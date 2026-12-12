@@ -1,0 +1,551 @@
+[
+  {
+    "game": "KLOT",
+    "coverage": {
+      "covered": 41,
+      "total": 41,
+      "score": 5
+    },
+    "before": [
+      100,
+      100,
+      100
+    ],
+    "after": [
+      100,
+      100,
+      100
+    ],
+    "fields": 300,
+    "white": 300,
+    "orange": 0,
+    "triplets": 100,
+    "newFields": 0,
+    "revised": 0,
+    "withheld": 0,
+    "comparisonDigest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "game": "GORI",
+    "coverage": {
+      "covered": 27,
+      "total": 27,
+      "score": 5
+    },
+    "before": [
+      46,
+      46,
+      44
+    ],
+    "after": [
+      46,
+      46,
+      46
+    ],
+    "fields": 138,
+    "white": 138,
+    "orange": 0,
+    "triplets": 46,
+    "newFields": 2,
+    "revised": 0,
+    "withheld": 23,
+    "comparisonDigest": "5f7a8936ef2dd48842d67a86a38de924a6fbe80a196f99b5afc93291cfcd940c"
+  },
+  {
+    "game": "REGN",
+    "coverage": {
+      "covered": 38,
+      "total": 38,
+      "score": 5,
+      "extraMoments": [
+        "REGN:L5:action:84"
+      ]
+    },
+    "before": [
+      117,
+      125,
+      73
+    ],
+    "after": [
+      132,
+      132,
+      132
+    ],
+    "fields": 396,
+    "white": 396,
+    "orange": 0,
+    "triplets": 132,
+    "newFields": 81,
+    "revised": 22,
+    "withheld": 91,
+    "comparisonDigest": "136320979b761215d4c6bdc0e142c4840e1b859147f61cca8229a989ed14127b"
+  },
+  {
+    "game": "CD82",
+    "coverage": {
+      "covered": 58,
+      "total": 58,
+      "score": 5
+    },
+    "before": [
+      111,
+      111,
+      111
+    ],
+    "after": [
+      111,
+      111,
+      111
+    ],
+    "fields": 333,
+    "white": 333,
+    "orange": 0,
+    "triplets": 111,
+    "newFields": 0,
+    "revised": 3,
+    "withheld": 0,
+    "comparisonDigest": "e15a24a6de67b99e5c2cf6bd375a076c791b7b70aca4c13822eb4665bae66928"
+  },
+  {
+    "game": "DC22",
+    "coverage": {
+      "covered": 131,
+      "total": 131,
+      "score": 5
+    },
+    "before": [
+      609,
+      612,
+      578
+    ],
+    "after": [
+      630,
+      630,
+      630
+    ],
+    "fields": 1890,
+    "white": 1890,
+    "orange": 0,
+    "triplets": 630,
+    "newFields": 91,
+    "revised": 0,
+    "withheld": 130,
+    "comparisonDigest": "8ce7c814a3ed082d6c0bc2a1fe44408fb9b3597091adf3acf061ff7a235a3b47"
+  },
+  {
+    "game": "ETAG",
+    "coverage": {
+      "covered": 91,
+      "total": 91,
+      "score": 5
+    },
+    "before": [
+      274,
+      274,
+      272
+    ],
+    "after": [
+      274,
+      274,
+      274
+    ],
+    "fields": 822,
+    "white": 822,
+    "orange": 0,
+    "triplets": 274,
+    "newFields": 2,
+    "revised": 0,
+    "withheld": 0,
+    "comparisonDigest": "3a674d1d28d81ec350eecd5267a4ae9fdc47c3df26404893641df7698621fb0a"
+  },
+  {
+    "game": "EVAS",
+    "coverage": {
+      "covered": 52,
+      "total": 52,
+      "score": 5
+    },
+    "before": [
+      86,
+      86,
+      86
+    ],
+    "after": [
+      86,
+      86,
+      86
+    ],
+    "fields": 258,
+    "white": 258,
+    "orange": 0,
+    "triplets": 86,
+    "newFields": 0,
+    "revised": 42,
+    "withheld": 0,
+    "comparisonDigest": "08638097ec496cd66b9711befed1eaa4e30a9acad9633d417d7d00640b2eae25"
+  },
+  {
+    "game": "FITE",
+    "coverage": {
+      "covered": 56,
+      "total": 56,
+      "score": 5
+    },
+    "before": [
+      64,
+      64,
+      57
+    ],
+    "after": [
+      64,
+      64,
+      64
+    ],
+    "fields": 192,
+    "white": 192,
+    "orange": 0,
+    "triplets": 64,
+    "newFields": 7,
+    "revised": 1,
+    "withheld": 14,
+    "comparisonDigest": "4cb3db01838d25835571a03085eac7808d639094092b2a1e549e4950e35f1612"
+  },
+  {
+    "game": "FUIT",
+    "coverage": {
+      "covered": 55,
+      "total": 55,
+      "score": 5
+    },
+    "before": [
+      190,
+      190,
+      190
+    ],
+    "after": [
+      190,
+      190,
+      190
+    ],
+    "fields": 570,
+    "white": 570,
+    "orange": 0,
+    "triplets": 190,
+    "newFields": 0,
+    "revised": 2,
+    "withheld": 0,
+    "comparisonDigest": "512ab55466b8a66736da0f78f967a8fd211ecdd195b209c960365640a64804a7"
+  },
+  {
+    "game": "G50T",
+    "coverage": {
+      "covered": 140,
+      "total": 140,
+      "score": 5
+    },
+    "before": [
+      277,
+      293,
+      228
+    ],
+    "after": [
+      301,
+      301,
+      301
+    ],
+    "fields": 903,
+    "white": 903,
+    "orange": 0,
+    "triplets": 301,
+    "newFields": 105,
+    "revised": 1,
+    "withheld": 298,
+    "comparisonDigest": "93ffc9bc09b2dab29199f5e06dc1b90fa93adb0adac60c66bf6fbbc8eb965bc7"
+  },
+  {
+    "game": "GIGO",
+    "coverage": {
+      "covered": 48,
+      "total": 48,
+      "score": 5
+    },
+    "before": [
+      70,
+      70,
+      70
+    ],
+    "after": [
+      70,
+      70,
+      70
+    ],
+    "fields": 210,
+    "white": 210,
+    "orange": 0,
+    "triplets": 70,
+    "newFields": 0,
+    "revised": 0,
+    "withheld": 0,
+    "comparisonDigest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "game": "HOLE",
+    "coverage": {
+      "covered": 64,
+      "total": 64,
+      "score": 5
+    },
+    "before": [
+      78,
+      78,
+      78
+    ],
+    "after": [
+      78,
+      78,
+      78
+    ],
+    "fields": 234,
+    "white": 234,
+    "orange": 0,
+    "triplets": 78,
+    "newFields": 0,
+    "revised": 0,
+    "withheld": 0,
+    "comparisonDigest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "game": "ISOS",
+    "coverage": {
+      "covered": 29,
+      "total": 29,
+      "score": 5
+    },
+    "before": [
+      33,
+      33,
+      33
+    ],
+    "after": [
+      33,
+      33,
+      33
+    ],
+    "fields": 99,
+    "white": 99,
+    "orange": 0,
+    "triplets": 33,
+    "newFields": 0,
+    "revised": 0,
+    "withheld": 0,
+    "comparisonDigest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "game": "KEYD",
+    "coverage": {
+      "covered": 86,
+      "total": 86,
+      "score": 5
+    },
+    "before": [
+      153,
+      153,
+      153
+    ],
+    "after": [
+      153,
+      153,
+      153
+    ],
+    "fields": 459,
+    "white": 459,
+    "orange": 0,
+    "triplets": 153,
+    "newFields": 0,
+    "revised": 0,
+    "withheld": 0,
+    "comparisonDigest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "game": "SB26",
+    "coverage": {
+      "covered": 49,
+      "total": 49,
+      "score": 5
+    },
+    "before": [
+      124,
+      124,
+      124
+    ],
+    "after": [
+      124,
+      124,
+      124
+    ],
+    "fields": 372,
+    "white": 372,
+    "orange": 0,
+    "triplets": 124,
+    "newFields": 0,
+    "revised": 48,
+    "withheld": 0,
+    "comparisonDigest": "694d61812697d2d3187c0df558bc4f96a7b8ddde8aaed07ae4685063d773e8b0"
+  },
+  {
+    "game": "SP80",
+    "coverage": {
+      "covered": 41,
+      "total": 41,
+      "score": 5
+    },
+    "before": [
+      110,
+      110,
+      110
+    ],
+    "after": [
+      110,
+      110,
+      110
+    ],
+    "fields": 330,
+    "white": 330,
+    "orange": 0,
+    "triplets": 110,
+    "newFields": 0,
+    "revised": 15,
+    "withheld": 0,
+    "comparisonDigest": "05dc16f5f64d9233a7582e268b8605844f9b382ed924d85d4e7070b03221c81e"
+  },
+  {
+    "game": "SS03",
+    "coverage": {
+      "covered": 77,
+      "total": 77,
+      "score": 5
+    },
+    "before": [
+      434,
+      483,
+      453
+    ],
+    "after": [
+      491,
+      491,
+      491
+    ],
+    "fields": 1473,
+    "white": 1473,
+    "orange": 0,
+    "triplets": 491,
+    "newFields": 103,
+    "revised": 2,
+    "withheld": 340,
+    "comparisonDigest": "7bc0661168b9db3fb95534c36bc52bfd9fb5f6e915e4c0e9031e92e7a1ea3159"
+  },
+  {
+    "game": "SS04",
+    "coverage": {
+      "covered": 75,
+      "total": 75,
+      "score": 5
+    },
+    "before": [
+      438,
+      439,
+      431
+    ],
+    "after": [
+      444,
+      444,
+      444
+    ],
+    "fields": 1332,
+    "white": 1332,
+    "orange": 0,
+    "triplets": 444,
+    "newFields": 24,
+    "revised": 0,
+    "withheld": 7,
+    "comparisonDigest": "f47f072f96f3b977d37abe5feca1e709a5f072e49839c10552c4a642e4bd4f04"
+  },
+  {
+    "game": "SWCH",
+    "coverage": {
+      "covered": 61,
+      "total": 61,
+      "score": 5
+    },
+    "before": [
+      198,
+      198,
+      198
+    ],
+    "after": [
+      198,
+      198,
+      198
+    ],
+    "fields": 594,
+    "white": 594,
+    "orange": 0,
+    "triplets": 198,
+    "newFields": 0,
+    "revised": 0,
+    "withheld": 0,
+    "comparisonDigest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "game": "THER",
+    "coverage": {
+      "covered": 26,
+      "total": 26,
+      "score": 5
+    },
+    "before": [
+      47,
+      47,
+      47
+    ],
+    "after": [
+      47,
+      47,
+      47
+    ],
+    "fields": 141,
+    "white": 141,
+    "orange": 0,
+    "triplets": 47,
+    "newFields": 0,
+    "revised": 32,
+    "withheld": 4,
+    "comparisonDigest": "ca78e14e6adf8f5f937f0592ea1a489f993a879605203726b395bbcc7173597b"
+  },
+  {
+    "game": "TU93",
+    "coverage": {
+      "covered": 61,
+      "total": 61,
+      "score": 5
+    },
+    "before": [
+      202,
+      205,
+      192
+    ],
+    "after": [
+      205,
+      205,
+      205
+    ],
+    "fields": 615,
+    "white": 615,
+    "orange": 0,
+    "triplets": 205,
+    "newFields": 16,
+    "revised": 0,
+    "withheld": 10,
+    "comparisonDigest": "44a251f192d29afafbc4d0da8fd8f514a9a15a729c805ab0c0606b4ea2c51da3"
+  }
+]

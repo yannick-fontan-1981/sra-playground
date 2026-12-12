@@ -1,0 +1,621 @@
+{
+  "start": "2026-12-10T19:40:50.798Z",
+  "nativeLast": "2026-12-10T20:30:54.788Z",
+  "nativeElapsedMs": 3003990,
+  "nativeWorkerMs": 1248948,
+  "peak": 3,
+  "reports": [
+    {
+      "id": 149467599772,
+      "sourceSha": "01422dd5ed8c7e87e0ef563bdb7ff3dad43adfad",
+      "games": [
+        "LOGI",
+        "MEMO",
+        "R11L"
+      ],
+      "errors": [],
+      "rows": 187,
+      "startedAt": "2026-12-10T20:08:08.695Z",
+      "finishedAt": "2026-12-10T20:09:38.858Z",
+      "usedFor": [
+        "R11L",
+        "LOGI",
+        "MEMO"
+      ]
+    },
+    {
+      "id": 149479305699,
+      "sourceSha": "530ad61c1270c326ba7d8290a5599c6b66d95f9e",
+      "games": [
+        "SEQN",
+        "UPST",
+        "COMB",
+        "COLM"
+      ],
+      "errors": [],
+      "rows": 311,
+      "startedAt": "2026-12-10T20:24:34.717Z",
+      "finishedAt": "2026-12-10T20:26:37.460Z",
+      "usedFor": [
+        "UPST",
+        "COLM",
+        "COMB",
+        "SEQN"
+      ]
+    },
+    {
+      "id": 149467599698,
+      "sourceSha": "01422dd5ed8c7e87e0ef563bdb7ff3dad43adfad",
+      "games": [
+        "M0R0",
+        "DNOI",
+        "CATR"
+      ],
+      "errors": [],
+      "rows": 390,
+      "startedAt": "2026-12-10T20:05:08.872Z",
+      "finishedAt": "2026-12-10T20:07:35.871Z",
+      "usedFor": [
+        "CATR",
+        "DNOI",
+        "M0R0"
+      ]
+    },
+    {
+      "id": 149467599811,
+      "sourceSha": "01422dd5ed8c7e87e0ef563bdb7ff3dad43adfad",
+      "games": [
+        "RE86",
+        "AR25",
+        "SNAR"
+      ],
+      "errors": [],
+      "rows": 979,
+      "startedAt": "2026-12-10T20:06:31.919Z",
+      "finishedAt": "2026-12-10T20:11:33.124Z",
+      "usedFor": [
+        "AR25",
+        "RE86"
+      ]
+    },
+    {
+      "id": 149467599748,
+      "sourceSha": "01422dd5ed8c7e87e0ef563bdb7ff3dad43adfad",
+      "games": [
+        "BP35"
+      ],
+      "errors": [],
+      "rows": 397,
+      "startedAt": "2026-12-10T20:09:15.585Z",
+      "finishedAt": "2026-12-10T20:12:31.082Z",
+      "usedFor": [
+        "BP35"
+      ]
+    },
+    {
+      "id": 149452853824,
+      "sourceSha": "07a6009915ff8f7a688b086f021c05d56c74b24b",
+      "games": [
+        "CATL"
+      ],
+      "errors": [],
+      "rows": 48,
+      "startedAt": "2026-12-10T19:40:50.798Z",
+      "finishedAt": "2026-12-10T19:41:19.296Z",
+      "usedFor": [
+        "CATL"
+      ]
+    },
+    {
+      "id": 149479305719,
+      "sourceSha": "530ad61c1270c326ba7d8290a5599c6b66d95f9e",
+      "games": [
+        "SK48",
+        "CGWL"
+      ],
+      "errors": [],
+      "rows": 515,
+      "startedAt": "2026-12-10T20:24:04.177Z",
+      "finishedAt": "2026-12-10T20:26:53.000Z",
+      "usedFor": [
+        "CGWL",
+        "SK48"
+      ]
+    },
+    {
+      "id": 149467599807,
+      "sourceSha": "01422dd5ed8c7e87e0ef563bdb7ff3dad43adfad",
+      "games": [
+        "CGWL",
+        "SK48",
+        "CONN"
+      ],
+      "errors": [],
+      "rows": 581,
+      "startedAt": "2026-12-10T20:04:08.417Z",
+      "finishedAt": "2026-12-10T20:07:31.600Z",
+      "usedFor": [
+        "CONN"
+      ]
+    },
+    {
+      "id": 149479305550,
+      "sourceSha": "530ad61c1270c326ba7d8290a5599c6b66d95f9e",
+      "games": [
+        "CWSE"
+      ],
+      "errors": [],
+      "rows": 195,
+      "startedAt": "2026-12-10T20:21:44.194Z",
+      "finishedAt": "2026-12-10T20:23:27.139Z",
+      "usedFor": [
+        "CWSE"
+      ]
+    },
+    {
+      "id": 149486093061,
+      "sourceSha": "5ac1cee023f3e37233d81058eed1a10614a33e5f",
+      "games": [
+        "SELE",
+        "RECR"
+      ],
+      "errors": [],
+      "rows": 251,
+      "startedAt": "2026-12-10T20:28:40.426Z",
+      "finishedAt": "2026-12-10T20:30:54.788Z",
+      "usedFor": [
+        "RECR",
+        "SELE"
+      ]
+    },
+    {
+      "id": 149484616777,
+      "sourceSha": "6766a5021fa09b652169850165291b1f30e0127a",
+      "games": [
+        "SNAR"
+      ],
+      "errors": [],
+      "rows": 163,
+      "startedAt": "2026-12-10T20:27:51.345Z",
+      "finishedAt": "2026-12-10T20:29:09.217Z",
+      "usedFor": [
+        "SNAR"
+      ]
+    },
+    {
+      "id": 149479305683,
+      "sourceSha": "530ad61c1270c326ba7d8290a5599c6b66d95f9e",
+      "games": [
+        "SS07"
+      ],
+      "errors": [],
+      "rows": 549,
+      "startedAt": "2026-12-10T20:25:44.094Z",
+      "finishedAt": "2026-12-10T20:28:12.238Z",
+      "usedFor": [
+        "SS07"
+      ]
+    }
+  ],
+  "scope": "Peak computed from the intervals of the twelve native jobs supplying the receipts, including overlaps. The cumulative worker time counts just the 22 selected game receipts. No waiting time in native budgets.",
+  "fields": [
+    "game",
+    "recoveries",
+    "complete",
+    "invalid",
+    "future",
+    "untraceable",
+    "foreign",
+    "actions",
+    "commandsByLevel"
+  ],
+  "receipts": [
+    [
+      "R11L",
+      0,
+      true,
+      0,
+      0,
+      0,
+      0,
+      97,
+      [
+        3,
+        12,
+        20,
+        17,
+        19,
+        26
+      ]
+    ],
+    [
+      "UPST",
+      0,
+      true,
+      0,
+      0,
+      0,
+      0,
+      72,
+      [
+        19,
+        4,
+        11,
+        7,
+        14,
+        17
+      ]
+    ],
+    [
+      "CATR",
+      0,
+      true,
+      0,
+      0,
+      0,
+      0,
+      121,
+      [
+        32,
+        4,
+        5,
+        6,
+        66,
+        8
+      ]
+    ],
+    [
+      "AR25",
+      0,
+      true,
+      0,
+      0,
+      0,
+      0,
+      255,
+      [
+        17,
+        11,
+        40,
+        22,
+        28,
+        53,
+        37,
+        47
+      ]
+    ],
+    [
+      "BP35",
+      0,
+      true,
+      0,
+      0,
+      0,
+      0,
+      397,
+      [
+        16,
+        47,
+        34,
+        19,
+        32,
+        42,
+        46,
+        51,
+        110
+      ]
+    ],
+    [
+      "CATL",
+      0,
+      true,
+      0,
+      0,
+      0,
+      0,
+      48,
+      [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ]
+    ],
+    [
+      "CGWL",
+      0,
+      true,
+      0,
+      0,
+      0,
+      0,
+      167,
+      [
+        15,
+        16,
+        15,
+        18,
+        61,
+        42
+      ]
+    ],
+    [
+      "COLM",
+      0,
+      true,
+      0,
+      0,
+      0,
+      0,
+      103,
+      [
+        17,
+        17,
+        20,
+        23,
+        10,
+        16
+      ]
+    ],
+    [
+      "COMB",
+      0,
+      true,
+      0,
+      0,
+      0,
+      0,
+      90,
+      [
+        8,
+        7,
+        11,
+        15,
+        23,
+        26
+      ]
+    ],
+    [
+      "CONN",
+      0,
+      true,
+      0,
+      0,
+      0,
+      0,
+      66,
+      [
+        29,
+        5,
+        10,
+        4,
+        9,
+        9
+      ]
+    ],
+    [
+      "CWSE",
+      0,
+      true,
+      0,
+      0,
+      0,
+      0,
+      195,
+      [
+        4,
+        5,
+        40,
+        31,
+        36,
+        79
+      ]
+    ],
+    [
+      "DNOI",
+      0,
+      true,
+      0,
+      0,
+      0,
+      0,
+      59,
+      [
+        3,
+        6,
+        8,
+        12,
+        18,
+        12
+      ]
+    ],
+    [
+      "LOGI",
+      0,
+      true,
+      0,
+      0,
+      0,
+      0,
+      30,
+      [
+        2,
+        2,
+        3,
+        9,
+        5,
+        9
+      ]
+    ],
+    [
+      "M0R0",
+      0,
+      true,
+      0,
+      0,
+      0,
+      0,
+      210,
+      [
+        19,
+        27,
+        57,
+        11,
+        49,
+        47
+      ]
+    ],
+    [
+      "MEMO",
+      0,
+      true,
+      0,
+      0,
+      0,
+      0,
+      60,
+      [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ]
+    ],
+    [
+      "RE86",
+      0,
+      true,
+      0,
+      0,
+      0,
+      0,
+      561,
+      [
+        26,
+        47,
+        61,
+        52,
+        76,
+        46,
+        98,
+        155
+      ]
+    ],
+    [
+      "RECR",
+      0,
+      true,
+      0,
+      0,
+      0,
+      0,
+      134,
+      [
+        3,
+        29,
+        31,
+        11,
+        15,
+        45
+      ]
+    ],
+    [
+      "SELE",
+      0,
+      true,
+      0,
+      0,
+      0,
+      0,
+      117,
+      [
+        36,
+        11,
+        23,
+        12,
+        14,
+        21
+      ]
+    ],
+    [
+      "SEQN",
+      0,
+      true,
+      0,
+      0,
+      0,
+      0,
+      46,
+      [
+        4,
+        7,
+        7,
+        9,
+        10,
+        9
+      ]
+    ],
+    [
+      "SK48",
+      0,
+      true,
+      0,
+      0,
+      0,
+      0,
+      348,
+      [
+        19,
+        39,
+        33,
+        33,
+        33,
+        69,
+        80,
+        42
+      ]
+    ],
+    [
+      "SNAR",
+      0,
+      true,
+      0,
+      0,
+      0,
+      0,
+      163,
+      [
+        16,
+        24,
+        23,
+        36,
+        35,
+        29
+      ]
+    ],
+    [
+      "SS07",
+      0,
+      true,
+      0,
+      0,
+      0,
+      0,
+      549,
+      [
+        54,
+        59,
+        28,
+        73,
+        69,
+        45,
+        87,
+        134
+      ]
+    ]
+  ]
+}

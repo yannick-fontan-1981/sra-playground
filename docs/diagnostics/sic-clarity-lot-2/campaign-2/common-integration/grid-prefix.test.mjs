@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { createSicNavigateRevealedGrid } from '../../../../../src/sic/navigate-revealed-grid.ts';
+
+test('a guarded walk exposes the current position without recording or forecasting the next leg', () => {
+  const family=createSicNavigateRevealedGrid();
+  const grid={box:[0,0,11,2],pitch:3,columns:4,size:4,goal:3,actor:8,enemy:7,actorPixels:[[1,1]],charges:[],tint:1};
+  const last={position:0,obstacles:[],obstacle:null,charges:0,risk:[],memory:{0:'free',1:'free',2:'free',3:'free'}};
+  const local={epoch:1,score:0,grid,last,refs:[]};
+  const observation=i=>({level_epoch:1,levels_completed:0,observation_ref:'row-'+i});
+  const frame=i=>Array.from({length:3},(_,y)=>Array.from({length:12},(_,x)=>y===1 && x===3*i+1?8:1));
+  const proposal={local,binding:observation(0),actions:[{action_ref:'ACTION4'},{action_ref:'ACTION4'}],walk:[{target:1},{target:2}]};
+  const inspect=(p,index,a,b)=>family.after(p,index,observation(a),observation(b),frame(a),frame(b),[]);
+  const first=inspect(proposal,0,0,1);
+  assert.equal(first.seal_prefix,false);
+  assert.equal(first.matched,true);
+  const f=first.resolutionObservation;
+  assert.equal(f?.schema,'sic.grid-outcome.v1');
+  assert.deepEqual([f.previous.position,f.current.position,f.target],[0,1,1]);
+  assert.deepEqual([f.beforeObservationRef,f.afterObservationRef],['row-0','row-1']);
+  assert.equal(family.state().state,null);
+  const lastStep=inspect(proposal,1,1,2);
+  assert.equal(lastStep.seal_prefix,true);
+  assert.equal(lastStep.matched,true);
+  assert.equal(lastStep.resolutionObservation,undefined);
+  assert.equal(f.current.position,1);
+  const rejected=inspect({...proposal},0,0,2);
+  assert.equal(rejected.matched,false);
+  assert.equal(rejected.resolutionObservation,undefined);
+  assert.equal(inspect({...proposal},1,1,2).reason,'grid_preceding_return_missing');
+});

@@ -1,0 +1,982 @@
+{
+  "scope": "Text review only. Recomposition on the earlier measured controls and boards. See catr.md. No native admission or browser result here.",
+  "v382": "8ba33093ab9a5df17b87dfc1e78ff1cf37d76a65",
+  "candidate": "b0f70823c1a9acb6fb0445d5ba6ffc191491e9f5",
+  "receipts": {
+    "CATR": {
+      "source": "cb1edceabd04ab5cf431d932367d3a9a02271fd6",
+      "run": 48551471206,
+      "artifact": 16406359189
+    },
+    "UPST": {
+      "source": "4373f85f21e7e3b9359c5aad32abb1598c49d92a",
+      "run": 48550034475,
+      "artifact": 16406863294
+    }
+  },
+  "rows": [
+    {
+      "game": "CATR",
+      "sequence": 27,
+      "level": 1,
+      "criterion": "prepared.shortest_untried_configuration",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:27:frame:c4c330add76ce8cf",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:28:frame:7e66eff30fa157aa",
+      "choiceEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:27:frame:c4c330add76ce8cf",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:23:frame:addd7a326e497971",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:26:frame:c4c330add76ce8cf"
+      ],
+      "fields": {
+        "reason": {
+          "legacy": "Earlier controls changed separate sites. SIC chose a shortest route in its search to an untried combination with orange at column 32, row 48.",
+          "dynamicBefore": "The earlier controls changed 2 separate sites. The shortest route can reach the untried combination with an orange site at pixel (32, 48).",
+          "candidate": "The earlier controls changed 2 separate sites. The shortest route can reach the untried combination with an orange site at pixel (32, 48).",
+          "review": "retain-v382"
+        },
+        "expectation": {
+          "legacy": "Look for cyan to become orange at column 32, row 48 while the other tracked sites keep their colors.",
+          "dynamicBefore": "Check whether the cyan site at pixel (32, 48) becomes orange while the other sites keep their colors.",
+          "candidate": "Check whether the cyan site at pixel (32, 48) becomes orange while the other sites keep their colors.",
+          "stagedOnly": "Check whether the cyan site at pixel (32, 48) becomes orange while 1 tracked site keeps its color.",
+          "review": "keep-prewritten"
+        },
+        "result": {
+          "legacy": "The return shows orange at column 32, row 48. The other tracked sites keep their colors. The planned combination is now visible.",
+          "dynamicBefore": "SIC expected orange at pixel (32, 48). The targeted site at pixel (32, 48) became orange. The other sites kept their colors.",
+          "candidate": "SIC expected orange at pixel (32, 48). The targeted site at pixel (32, 48) became orange. The other sites kept their colors.",
+          "stagedOnly": "The site at pixel (32, 48) changed from cyan to orange. 1 tracked site kept its color. The planned combination is visible.",
+          "review": "keep-prewritten"
+        }
+      }
+    },
+    {
+      "game": "CATR",
+      "sequence": 28,
+      "level": 1,
+      "criterion": "prepared.shortest_untried_configuration",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:28:frame:7e66eff30fa157aa",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:29:frame:0b1a1af77ffebb63",
+      "choiceEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:28:frame:7e66eff30fa157aa",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:23:frame:addd7a326e497971",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:26:frame:c4c330add76ce8cf"
+      ],
+      "fields": {
+        "reason": {
+          "legacy": "Earlier controls changed separate sites. SIC chose a shortest route in its search to an untried combination with orange at column 28, row 52.",
+          "dynamicBefore": "The earlier controls changed 2 separate sites. The shortest route can reach the untried combination with an orange site at pixel (28, 52).",
+          "candidate": "The earlier controls changed 2 separate sites. The shortest route can reach the untried combination with an orange site at pixel (28, 52).",
+          "review": "retain-v382"
+        },
+        "expectation": {
+          "legacy": "Look for cyan to become orange at column 28, row 52 while the other tracked sites keep their colors.",
+          "dynamicBefore": "Check whether the cyan site at pixel (28, 52) becomes orange while the other sites keep their colors.",
+          "candidate": "Check whether the cyan site at pixel (28, 52) becomes orange while the other sites keep their colors.",
+          "stagedOnly": "Check whether the cyan site at pixel (28, 52) becomes orange while 1 tracked site keeps its color.",
+          "review": "keep-prewritten"
+        },
+        "result": {
+          "legacy": "The return shows orange at column 28, row 52. The other tracked sites keep their colors. The planned combination is now visible.",
+          "dynamicBefore": "SIC expected orange at pixel (28, 52). The targeted site at pixel (28, 52) became orange. The other sites kept their colors.",
+          "candidate": "SIC expected orange at pixel (28, 52). The targeted site at pixel (28, 52) became orange. The other sites kept their colors.",
+          "stagedOnly": "The site at pixel (28, 52) changed from cyan to orange. 1 tracked site kept its color. The planned combination is visible.",
+          "review": "keep-prewritten"
+        }
+      }
+    },
+    {
+      "game": "CATR",
+      "sequence": 31,
+      "level": 1,
+      "criterion": "prepared.shortest_untried_configuration",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:31:frame:97899bd5a83a8e2d",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:32:frame:e9cb107a0b7fb63c",
+      "choiceEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:31:frame:97899bd5a83a8e2d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:23:frame:addd7a326e497971",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:28:frame:7e66eff30fa157aa",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:26:frame:c4c330add76ce8cf",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:29:frame:0b1a1af77ffebb63",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:30:frame:97899bd5a83a8e2d"
+      ],
+      "fields": {
+        "reason": {
+          "legacy": "Earlier controls changed separate sites. SIC chose a shortest route in its search to an untried combination with cyan at column 32, row 48.",
+          "dynamicBefore": "The earlier controls changed 3 separate sites. The shortest route can reach the untried combination with a cyan site at pixel (32, 48).",
+          "candidate": "The earlier controls changed 3 separate sites. The shortest route can reach the untried combination with a cyan site at pixel (32, 48).",
+          "review": "retain-v382"
+        },
+        "expectation": {
+          "legacy": "Look for orange to become cyan at column 32, row 48 while the other tracked sites keep their colors.",
+          "dynamicBefore": "Check whether the orange site at pixel (32, 48) becomes cyan while the other sites keep their colors.",
+          "candidate": "Check whether the orange site at pixel (32, 48) becomes cyan while the other sites keep their colors.",
+          "stagedOnly": "Check whether the orange site at pixel (32, 48) becomes cyan while 2 tracked sites keep their colors.",
+          "review": "keep-prewritten"
+        },
+        "result": {
+          "legacy": "The return shows cyan at column 32, row 48. The other tracked sites keep their colors. The planned combination is now visible.",
+          "dynamicBefore": "SIC expected cyan at pixel (32, 48). The targeted site at pixel (32, 48) became cyan. The other sites kept their colors.",
+          "candidate": "SIC expected cyan at pixel (32, 48). The targeted site at pixel (32, 48) became cyan. The other sites kept their colors.",
+          "stagedOnly": "The site at pixel (32, 48) changed from orange to cyan. 2 tracked sites kept their colors. The planned combination is visible.",
+          "review": "keep-prewritten"
+        }
+      }
+    },
+    {
+      "game": "CATR",
+      "sequence": 32,
+      "level": 1,
+      "criterion": "prepared.shortest_untried_configuration",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:32:frame:e9cb107a0b7fb63c",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:33:frame:0381adcb6fd6155f",
+      "choiceEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:32:frame:e9cb107a0b7fb63c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:23:frame:addd7a326e497971",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:28:frame:7e66eff30fa157aa",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:26:frame:c4c330add76ce8cf",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:29:frame:0b1a1af77ffebb63",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:30:frame:97899bd5a83a8e2d"
+      ],
+      "fields": {
+        "reason": {
+          "legacy": "Earlier controls changed separate sites. SIC chose a shortest route in its search to an untried combination with cyan at column 28, row 52.",
+          "dynamicBefore": "The earlier controls changed 3 separate sites. The shortest route can reach the untried combination with a cyan site at pixel (28, 52).",
+          "candidate": "The earlier controls changed 3 separate sites. The shortest route can reach the untried combination with a cyan site at pixel (28, 52).",
+          "review": "retain-v382"
+        },
+        "expectation": {
+          "legacy": "Look for orange to become cyan at column 28, row 52 while the other tracked sites keep their colors.",
+          "dynamicBefore": "Check whether the orange site at pixel (28, 52) becomes cyan while the other sites keep their colors.",
+          "candidate": "Check whether the orange site at pixel (28, 52) becomes cyan while the other sites keep their colors.",
+          "stagedOnly": "Check whether the orange site at pixel (28, 52) becomes cyan while 2 tracked sites keep their colors.",
+          "review": "keep-prewritten"
+        },
+        "result": {
+          "legacy": "All 3 framed positions are occupied in the same animation frame after the selected control changes. The game recorded another completed level.",
+          "dynamicBefore": "SIC completed level 1.",
+          "candidate": "SIC completed level 1.",
+          "review": "keep-prewritten"
+        }
+      }
+    },
+    {
+      "game": "CATR",
+      "sequence": 43,
+      "level": 4,
+      "criterion": "relations.addressed_minimum_toggles_toward",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:43:frame:8807d16ec0f6ea27",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:44:frame:ad9c1ff774394748",
+      "choiceEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:43:frame:8807d16ec0f6ea27",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:32:frame:e9cb107a0b7fb63c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:33:frame:0381adcb6fd6155f",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:37:frame:ce1fda4d59a5bad9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:42:frame:8a191c465f1df37a"
+      ],
+      "fields": {
+        "reason": {
+          "legacy": "The small panel shows the yellow and orange samples on either side of the control at row 52, column 15. Changing it is predicted to make one neighbouring pair of those colors tend to move toward each other. The plan fills all 5 frames in 5 control changes, the fewest found. SIC starts with the first control in panel order within that combination.",
+          "dynamicBefore": "The earlier return confirmed the predicted positions of the pieces. The small panel shows the control at pixel (15, 52) between the yellow sample and the orange sample. Click at pixel (15, 52) may reduce the separation between the yellow pieces and the orange pieces. 1 neighboring pair shares this control. The search found a plan of 5 changes to fill all 5 known frames. This plan requires the fewest changes among the compared plans. The order of the panel ranks the control at pixel (15, 52) first among 5 planned controls.",
+          "candidate": "The earlier return confirmed the predicted positions of the pieces. The small panel shows the control at pixel (15, 52) between the yellow sample and the orange sample. Click at pixel (15, 52) may reduce the separation between the yellow pieces and the orange pieces. 1 neighboring pair shares this control. The search found a plan of 5 changes to fill all 5 known frames. This plan requires the fewest changes among the compared plans. The piece should move temporarily from the frame at pixel (38, 36) to pixel (35, 36). The order of the panel ranks the control at pixel (15, 52) first among 5 planned controls.",
+          "review": "propose"
+        },
+        "expectation": {
+          "legacy": "2 pieces should move after the control changes. 0 of the 5 framed positions should then be occupied.",
+          "dynamicBefore": "2 pieces should move after Click at pixel (15, 52). 0 of 5 known frames should be occupied.",
+          "candidate": "2 pieces should move after Click at pixel (15, 52). 0 of 5 known frames should be occupied.",
+          "review": "retain-v382"
+        },
+        "result": {
+          "legacy": "The selected control reversed the arrangement of the two samples. 2 pieces moved as projected, and 0 of the 5 framed positions are occupied.",
+          "dynamicBefore": "The control at pixel (15, 52) reduced the vertical separation between the orange sample and the yellow sample. The spacing changed from 11 pixels to 5 pixels. 2 pieces reached their predicted positions. 0 of 5 tracked frames were occupied.",
+          "candidate": "The control at pixel (15, 52) reduced the vertical separation between the orange sample and the yellow sample. The spacing changed from 11 pixels to 5 pixels. 2 pieces reached their predicted positions. 0 of 5 tracked frames were occupied.",
+          "review": "retain-v382"
+        }
+      }
+    },
+    {
+      "game": "CATR",
+      "sequence": 50,
+      "level": 5,
+      "criterion": "relations.addressed_minimum_toggles_toward",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:50:frame:cdfea213b46f2a1a",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:51:frame:87452e56771e7d46",
+      "choiceEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:50:frame:cdfea213b46f2a1a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:33:frame:0381adcb6fd6155f",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:37:frame:ce1fda4d59a5bad9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:42:frame:8a191c465f1df37a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:48:frame:f04ebc57c8c040d9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:49:frame:e2e4b3731fd0abab"
+      ],
+      "fields": {
+        "reason": {
+          "legacy": "The small panel shows the yellow and purple samples on either side of the control at row 56, column 32. Changing it is predicted to make one neighbouring pair of those colors tend to move toward each other. The plan fills all 5 frames in 3 control changes, the fewest found. SIC starts with the first control in panel order within that combination.",
+          "dynamicBefore": "The earlier return confirmed the predicted positions of the pieces. The earlier plan included 4 known frames. The current observation reveals the additional frame at pixel (23, 24). The small panel shows the control at pixel (32, 56) between the yellow sample and the purple sample. Click at pixel (32, 56) may reduce the separation between the yellow pieces and the purple pieces. 1 neighboring pair shares this control. The search found a plan of 3 changes to fill all 5 known frames. This plan requires the fewest changes among the compared plans. The order of the panel ranks the control at pixel (32, 56) first among 3 planned controls.",
+          "candidate": "The earlier return confirmed the predicted positions of the pieces. The earlier plan included 4 known frames. The current observation reveals the additional frame at pixel (23, 24). The small panel shows the control at pixel (32, 56) between the yellow sample and the purple sample. Click at pixel (32, 56) may reduce the separation between the yellow pieces and the purple pieces. 1 neighboring pair shares this control. The search found a plan of 3 changes to fill all 5 known frames. This plan requires the fewest changes among the compared plans. The piece should move temporarily from the frame at pixel (17, 21) to pixel (17, 18). The order of the panel ranks the control at pixel (32, 56) first among 3 planned controls.",
+          "review": "retain-v382"
+        },
+        "expectation": {
+          "legacy": "2 pieces should move after the control changes. 2 of the 5 framed positions should then be occupied.",
+          "dynamicBefore": "2 pieces should move after Click at pixel (32, 56). 2 of 5 known frames should be occupied.",
+          "candidate": "2 pieces should move after Click at pixel (32, 56). 2 of 5 known frames should be occupied.",
+          "review": "retain-v382"
+        },
+        "result": {
+          "legacy": "The selected control reversed the arrangement of the two samples. 2 pieces moved as projected, and 2 of the 5 framed positions are occupied.",
+          "dynamicBefore": "The control at pixel (32, 56) reduced the horizontal separation between the yellow sample and the purple sample. The spacing changed from 11 pixels to 5 pixels. 2 pieces reached their predicted positions. 2 of 5 tracked frames were occupied.",
+          "candidate": "The control at pixel (32, 56) reduced the horizontal separation between the yellow sample and the purple sample. The spacing changed from 11 pixels to 5 pixels. 2 pieces reached their predicted positions. 2 of 5 tracked frames were occupied.",
+          "review": "retain-v382"
+        }
+      }
+    },
+    {
+      "game": "CATR",
+      "sequence": 52,
+      "level": 5,
+      "criterion": "relations.addressed_minimum_toggles_apart",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:52:frame:de2219e4abe7d40b",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:53:frame:38c2edda7c3c9d3f",
+      "choiceEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:52:frame:de2219e4abe7d40b",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:33:frame:0381adcb6fd6155f",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:37:frame:ce1fda4d59a5bad9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:42:frame:8a191c465f1df37a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:48:frame:f04ebc57c8c040d9"
+      ],
+      "fields": {
+        "reason": {
+          "legacy": "The small panel shows the magenta and green samples on either side of the control at row 52, column 57. Changing it is predicted to make one neighbouring pair of those colors tend to move away from each other. The plan fills all 5 frames in one control change, the fewest found.",
+          "dynamicBefore": "The earlier return confirmed the predicted positions of the pieces. The small panel shows the control at pixel (57, 52) between the magenta sample and the green sample. Click at pixel (57, 52) may increase the separation between the magenta pieces and the green pieces. 1 neighboring pair shares this control. The search found a plan of 1 change to fill all 5 known frames. This plan requires the fewest changes among the compared plans.",
+          "candidate": "The earlier return confirmed the predicted positions of the pieces. The small panel shows the control at pixel (57, 52) between the magenta sample and the green sample. Click at pixel (57, 52) may increase the separation between the magenta pieces and the green pieces. 1 neighboring pair shares this control. The search found a plan of 1 change to fill all 5 known frames. This plan requires the fewest changes among the compared plans.",
+          "review": "retain-v382"
+        },
+        "expectation": {
+          "legacy": "2 pieces should move after the control changes. 5 of the 5 framed positions should then be occupied.",
+          "dynamicBefore": "2 pieces should move after Click at pixel (57, 52). All 5 known frames should be occupied. Check whether the counter of the level advances.",
+          "candidate": "2 pieces should move after Click at pixel (57, 52). All 5 known frames should be occupied. Check whether the counter of the level advances.",
+          "review": "retain-v382"
+        },
+        "result": {
+          "legacy": "The selected control reversed the arrangement of the two samples. 2 pieces moved as projected, and 5 of the 5 framed positions are occupied.",
+          "dynamicBefore": "The control at pixel (57, 52) increased the vertical separation between the green sample and the magenta sample. The spacing changed from 5 pixels to 11 pixels. 2 pieces reached their predicted positions. All 5 tracked frames were occupied. The counter of the level did not advance.",
+          "candidate": "The control at pixel (57, 52) increased the vertical separation between the green sample and the magenta sample. The spacing changed from 5 pixels to 11 pixels. 2 pieces reached their predicted positions. All 5 tracked frames were occupied. The counter of the level did not advance.",
+          "review": "retain-v382"
+        }
+      }
+    },
+    {
+      "game": "CATR",
+      "sequence": 53,
+      "level": 5,
+      "criterion": "view.submit_only_exact_window",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:53:frame:38c2edda7c3c9d3f",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:54:frame:38c2edda7c3c9d3f",
+      "choiceEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:53:frame:38c2edda7c3c9d3f"
+      ],
+      "fields": {
+        "reason": {
+          "legacy": "The area beginning at row 21, column 38 is the only one of 25 positions that matches the 5 × 5 sample pixel for pixel. Selecting it tests whether an exact match is the level condition.",
+          "dynamicBefore": "1 of 25 windows matches the sample of 5 horizontal pixels and 5 vertical pixels. Check whether the selection of the unique match at pixel (38, 21) satisfies the condition of the level.",
+          "candidate": "SIC compared 25 windows with the sample of 5 horizontal pixels and 5 vertical pixels at pixel (5, 46). The window at pixel (38, 21) is the unique match. SIC uses the click at pixel (40, 23) to check whether this exact match completes the level.",
+          "review": "propose"
+        },
+        "expectation": {
+          "legacy": "If the game accepts this match, the level counter should advance.",
+          "dynamicBefore": null,
+          "candidate": "Check whether the counter of the level advances after the click at pixel (40, 23).",
+          "review": "propose"
+        },
+        "result": {
+          "legacy": "The click on the measured match did not advance the game in this view.",
+          "dynamicBefore": "The board did not change after Click at pixel (40, 23).",
+          "candidate": "The selected window at pixel (38, 21) matched the reference sample before the click. The game did not advance.",
+          "review": "propose"
+        }
+      }
+    },
+    {
+      "game": "CATR",
+      "sequence": 54,
+      "level": 5,
+      "criterion": "prepared.shortest_untried_configuration",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:54:frame:38c2edda7c3c9d3f",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:55:frame:4f3435ecfbc4e4d0",
+      "choiceEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:54:frame:38c2edda7c3c9d3f",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:49:frame:e2e4b3731fd0abab",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:50:frame:cdfea213b46f2a1a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:51:frame:87452e56771e7d46",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:52:frame:de2219e4abe7d40b",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:53:frame:38c2edda7c3c9d3f"
+      ],
+      "fields": {
+        "reason": {
+          "legacy": "Earlier controls changed separate sites. SIC chose a shortest route in its search to an untried combination with cyan at column 11, row 48.",
+          "dynamicBefore": "The earlier controls changed 5 separate sites. The shortest route can reach the untried combination with a cyan site at pixel (11, 48).",
+          "candidate": "The earlier controls changed 5 separate sites. The shortest route can reach the untried combination with a cyan site at pixel (11, 48).",
+          "review": "keep-prewritten"
+        },
+        "expectation": {
+          "legacy": "Look for orange to become cyan at column 11, row 48 while the other tracked sites keep their colors.",
+          "dynamicBefore": "Check whether the orange site at pixel (11, 48) becomes cyan while the other sites keep their colors.",
+          "candidate": "Check whether the orange site at pixel (11, 48) becomes cyan while the other sites keep their colors.",
+          "stagedOnly": "Check whether the orange site at pixel (11, 48) becomes cyan while 4 tracked sites keep their colors.",
+          "review": "keep-prewritten"
+        },
+        "result": {
+          "legacy": "The return shows cyan at column 11, row 48. The other tracked sites keep their colors. The planned combination is now visible.",
+          "dynamicBefore": "SIC expected cyan at pixel (11, 48). The targeted site at pixel (11, 48) became cyan. The other sites kept their colors.",
+          "candidate": "SIC expected cyan at pixel (11, 48). The targeted site at pixel (11, 48) became cyan. The other sites kept their colors.",
+          "stagedOnly": "The site at pixel (11, 48) changed from orange to cyan. 4 tracked sites kept their colors. The planned combination is visible.",
+          "review": "keep-prewritten"
+        }
+      }
+    },
+    {
+      "game": "CATR",
+      "sequence": 55,
+      "level": 5,
+      "criterion": "relations.addressed_minimum_toggles_apart",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:55:frame:4f3435ecfbc4e4d0",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:56:frame:97635a3fd765b70e",
+      "choiceEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:55:frame:4f3435ecfbc4e4d0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:33:frame:0381adcb6fd6155f",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:37:frame:ce1fda4d59a5bad9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:42:frame:8a191c465f1df37a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:48:frame:f04ebc57c8c040d9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:53:frame:38c2edda7c3c9d3f",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:52:frame:de2219e4abe7d40b"
+      ],
+      "fields": {
+        "reason": {
+          "legacy": "The small panel shows the blue and orange samples on either side of the control at row 48, column 11. Changing it is predicted to make one neighbouring pair of those colors tend to move away from each other. The plan fills all 5 frames in one control change, the fewest found.",
+          "dynamicBefore": "The earlier return confirmed the predicted positions of the pieces. All 5 known frames were occupied in the earlier return. The counter of the level did not advance after this return. The small panel shows the control at pixel (11, 48) between the blue sample and the orange sample. Click at pixel (11, 48) may increase the separation between the blue pieces and the orange pieces. 1 neighboring pair shares this control. The search found a plan of 1 change to fill all 5 known frames. This plan requires the fewest changes among the compared plans.",
+          "candidate": "All 5 known frames were occupied, but the game did not advance. The frame at pixel (53, 21) is empty after action 54. The small panel shows the control at pixel (11, 48) between the blue sample and the orange sample. This control may increase the separation between the blue pieces and the orange pieces. 1 neighboring pair shares this control. The piece at pixel (47, 21) should return to the frame at pixel (53, 21). The shortest plan can fill all 5 known frames in 1 change.",
+          "review": "propose"
+        },
+        "expectation": {
+          "legacy": "2 pieces should move after the control changes. 5 of the 5 framed positions should then be occupied.",
+          "dynamicBefore": "2 pieces should move after Click at pixel (11, 48). All 5 known frames should be occupied. Check whether the counter of the level advances.",
+          "candidate": "2 pieces should move after Click at pixel (11, 48). All 5 known frames should be occupied. Check whether the counter of the level advances.",
+          "review": "retain-v382"
+        },
+        "result": {
+          "legacy": "The selected control reversed the arrangement of the two samples. 2 pieces moved as projected, and 5 of the 5 framed positions are occupied.",
+          "dynamicBefore": "The control at pixel (11, 48) increased the horizontal separation between the blue sample and the orange sample. The spacing changed from 5 pixels to 11 pixels. 2 pieces reached their predicted positions. All 5 tracked frames were occupied. The counter of the level did not advance.",
+          "candidate": "The control at pixel (11, 48) increased the horizontal separation between the blue sample and the orange sample. The spacing changed from 5 pixels to 11 pixels. 2 pieces reached their predicted positions. All 5 tracked frames were occupied. The counter of the level did not advance.",
+          "review": "retain-v382"
+        }
+      }
+    },
+    {
+      "game": "CATR",
+      "sequence": 57,
+      "level": 5,
+      "criterion": "prepared.shortest_untried_configuration",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:57:frame:97635a3fd765b70e",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:58:frame:308188880151bcfa",
+      "choiceEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:57:frame:97635a3fd765b70e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:49:frame:e2e4b3731fd0abab",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:55:frame:4f3435ecfbc4e4d0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:50:frame:cdfea213b46f2a1a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:51:frame:87452e56771e7d46",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:52:frame:de2219e4abe7d40b",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:53:frame:38c2edda7c3c9d3f"
+      ],
+      "fields": {
+        "reason": {
+          "legacy": "Earlier controls changed separate sites. SIC chose a shortest route in its search to an untried combination with cyan at column 7, row 52.",
+          "dynamicBefore": "The earlier controls changed 5 separate sites. The shortest route can reach the untried combination with a cyan site at pixel (7, 52).",
+          "candidate": "The earlier controls changed 5 separate sites. The shortest route can reach the untried combination with a cyan site at pixel (7, 52).",
+          "review": "keep-prewritten"
+        },
+        "expectation": {
+          "legacy": "Look for orange to become cyan at column 7, row 52 while the other tracked sites keep their colors.",
+          "dynamicBefore": "Check whether the orange site at pixel (7, 52) becomes cyan while the other sites keep their colors.",
+          "candidate": "Check whether the orange site at pixel (7, 52) becomes cyan while the other sites keep their colors.",
+          "stagedOnly": "Check whether the orange site at pixel (7, 52) becomes cyan while 4 tracked sites keep their colors.",
+          "review": "keep-prewritten"
+        },
+        "result": {
+          "legacy": "The return shows cyan at column 7, row 52. The other tracked sites keep their colors. The planned combination is now visible.",
+          "dynamicBefore": "SIC expected cyan at pixel (7, 52). The targeted site at pixel (7, 52) became cyan. The other sites kept their colors.",
+          "candidate": "SIC expected cyan at pixel (7, 52). The targeted site at pixel (7, 52) became cyan. The other sites kept their colors.",
+          "stagedOnly": "The site at pixel (7, 52) changed from orange to cyan. 4 tracked sites kept their colors. The planned combination is visible.",
+          "review": "keep-prewritten"
+        }
+      }
+    },
+    {
+      "game": "CATR",
+      "sequence": 58,
+      "level": 5,
+      "criterion": "relations.addressed_minimum_toggles_apart",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:58:frame:308188880151bcfa",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:59:frame:fa0d7e9482de68ee",
+      "choiceEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:58:frame:308188880151bcfa",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:33:frame:0381adcb6fd6155f",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:37:frame:ce1fda4d59a5bad9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:42:frame:8a191c465f1df37a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:48:frame:f04ebc57c8c040d9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:53:frame:38c2edda7c3c9d3f",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:56:frame:97635a3fd765b70e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:55:frame:4f3435ecfbc4e4d0"
+      ],
+      "fields": {
+        "reason": {
+          "legacy": "The small panel shows the magenta and blue samples on either side of the control at row 52, column 7. Changing it is predicted to make 3 neighbouring pairs of those colors tend to move away from each other. The plan fills all 5 frames in one control change, the fewest found.",
+          "dynamicBefore": "The earlier return confirmed the predicted positions of the pieces. All 5 known frames were occupied in the earlier return. The counter of the level did not advance after this return. The small panel shows the control at pixel (7, 52) between the magenta sample and the blue sample. Click at pixel (7, 52) may increase the separation between the magenta pieces and the blue pieces. 3 neighboring pairs share this control. The search found a plan of 1 change to fill all 5 known frames. This plan requires the fewest changes among the compared plans.",
+          "candidate": "All 5 known frames were occupied, but the game did not advance. The frame at pixel (23, 6) and the frame at pixel (23, 24) are empty after action 57. The small panel shows the control at pixel (7, 52) between the magenta sample and the blue sample. This control may increase the separation between the magenta pieces and the blue pieces. 3 neighboring pairs share this control. The piece at pixel (23, 12) should return to the frame at pixel (23, 6). The piece at pixel (26, 21) should return to the frame at pixel (23, 24). The shortest plan can fill all 5 known frames in 1 change.",
+          "review": "propose"
+        },
+        "expectation": {
+          "legacy": "4 pieces should move after the control changes. 5 of the 5 framed positions should then be occupied.",
+          "dynamicBefore": "4 pieces should move after Click at pixel (7, 52). All 5 known frames should be occupied. Check whether the counter of the level advances.",
+          "candidate": "4 pieces should move after Click at pixel (7, 52). All 5 known frames should be occupied. Check whether the counter of the level advances.",
+          "review": "retain-v382"
+        },
+        "result": {
+          "legacy": "The selected control reversed the arrangement of the two samples. 4 pieces moved as projected, and 5 of the 5 framed positions are occupied.",
+          "dynamicBefore": "The control at pixel (7, 52) increased the vertical separation between the blue sample and the magenta sample. The spacing changed from 5 pixels to 11 pixels. 4 pieces reached their predicted positions. All 5 tracked frames were occupied. The counter of the level did not advance.",
+          "candidate": "The control at pixel (7, 52) increased the vertical separation between the blue sample and the magenta sample. The spacing changed from 5 pixels to 11 pixels. 4 pieces reached their predicted positions. All 5 tracked frames were occupied. The counter of the level did not advance.",
+          "review": "retain-v382"
+        }
+      }
+    },
+    {
+      "game": "CATR",
+      "sequence": 60,
+      "level": 5,
+      "criterion": "prepared.shortest_untried_configuration",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:60:frame:fa0d7e9482de68ee",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:61:frame:0305abb7b6968425",
+      "choiceEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:60:frame:fa0d7e9482de68ee",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:49:frame:e2e4b3731fd0abab",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:55:frame:4f3435ecfbc4e4d0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:50:frame:cdfea213b46f2a1a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:58:frame:308188880151bcfa",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:51:frame:87452e56771e7d46",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:52:frame:de2219e4abe7d40b",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:53:frame:38c2edda7c3c9d3f"
+      ],
+      "fields": {
+        "reason": {
+          "legacy": "Earlier controls changed separate sites. SIC chose a shortest route in its search to an untried combination with orange at column 32, row 56.",
+          "dynamicBefore": "The earlier controls changed 5 separate sites. The shortest route can reach the untried combination with an orange site at pixel (32, 56).",
+          "candidate": "The earlier controls changed 5 separate sites. The shortest route can reach the untried combination with an orange site at pixel (32, 56).",
+          "review": "keep-prewritten"
+        },
+        "expectation": {
+          "legacy": "Look for cyan to become orange at column 32, row 56 while the other tracked sites keep their colors.",
+          "dynamicBefore": "Check whether the cyan site at pixel (32, 56) becomes orange while the other sites keep their colors.",
+          "candidate": "Check whether the cyan site at pixel (32, 56) becomes orange while the other sites keep their colors.",
+          "stagedOnly": "Check whether the cyan site at pixel (32, 56) becomes orange while 4 tracked sites keep their colors.",
+          "review": "keep-prewritten"
+        },
+        "result": {
+          "legacy": "The return shows orange at column 32, row 56. The other tracked sites keep their colors. The planned combination is now visible.",
+          "dynamicBefore": "SIC expected orange at pixel (32, 56). The targeted site at pixel (32, 56) became orange. The other sites kept their colors.",
+          "candidate": "SIC expected orange at pixel (32, 56). The targeted site at pixel (32, 56) became orange. The other sites kept their colors.",
+          "stagedOnly": "The site at pixel (32, 56) changed from cyan to orange. 4 tracked sites kept their colors. The planned combination is visible.",
+          "review": "keep-prewritten"
+        }
+      }
+    },
+    {
+      "game": "CATR",
+      "sequence": 61,
+      "level": 5,
+      "criterion": "relations.addressed_minimum_toggles_toward",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:61:frame:0305abb7b6968425",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:62:frame:3c5275af4ea3c37d",
+      "choiceEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:61:frame:0305abb7b6968425",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:33:frame:0381adcb6fd6155f",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:37:frame:ce1fda4d59a5bad9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:42:frame:8a191c465f1df37a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:48:frame:f04ebc57c8c040d9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:53:frame:38c2edda7c3c9d3f",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:56:frame:97635a3fd765b70e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:59:frame:fa0d7e9482de68ee",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:58:frame:308188880151bcfa"
+      ],
+      "fields": {
+        "reason": {
+          "legacy": "The small panel shows the yellow and purple samples on either side of the control at row 56, column 32. Changing it is predicted to make one neighbouring pair of those colors tend to move toward each other. The plan fills all 5 frames in one control change, the fewest found.",
+          "dynamicBefore": "The earlier return confirmed the predicted positions of the pieces. All 5 known frames were occupied in the earlier return. The counter of the level did not advance after this return. The small panel shows the control at pixel (32, 56) between the yellow sample and the purple sample. Click at pixel (32, 56) may reduce the separation between the yellow pieces and the purple pieces. 1 neighboring pair shares this control. The search found a plan of 1 change to fill all 5 known frames. This plan requires the fewest changes among the compared plans.",
+          "candidate": "All 5 known frames were occupied, but the game did not advance. The frame at pixel (17, 21) is empty after action 60. The small panel shows the control at pixel (32, 56) between the yellow sample and the purple sample. This control may reduce the separation between the yellow pieces and the purple pieces. 1 neighboring pair shares this control. The piece at pixel (17, 24) should return to the frame at pixel (17, 21). The shortest plan can fill all 5 known frames in 1 change.",
+          "review": "propose"
+        },
+        "expectation": {
+          "legacy": "2 pieces should move after the control changes. 5 of the 5 framed positions should then be occupied.",
+          "dynamicBefore": "2 pieces should move after Click at pixel (32, 56). All 5 known frames should be occupied. Check whether the counter of the level advances.",
+          "candidate": "2 pieces should move after Click at pixel (32, 56). All 5 known frames should be occupied. Check whether the counter of the level advances.",
+          "review": "retain-v382"
+        },
+        "result": {
+          "legacy": "The selected control reversed the arrangement of the two samples. 2 pieces moved as projected, and 5 of the 5 framed positions are occupied.",
+          "dynamicBefore": "The control at pixel (32, 56) reduced the horizontal separation between the yellow sample and the purple sample. The spacing changed from 11 pixels to 5 pixels. 2 pieces reached their predicted positions. All 5 tracked frames were occupied. The counter of the level did not advance.",
+          "candidate": "The control at pixel (32, 56) reduced the horizontal separation between the yellow sample and the purple sample. The spacing changed from 11 pixels to 5 pixels. 2 pieces reached their predicted positions. All 5 tracked frames were occupied. The counter of the level did not advance.",
+          "review": "retain-v382"
+        }
+      }
+    },
+    {
+      "game": "CATR",
+      "sequence": 63,
+      "level": 5,
+      "criterion": "prepared.shortest_untried_configuration",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:63:frame:3c5275af4ea3c37d",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:64:frame:4264f32fd6d463e0",
+      "choiceEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:63:frame:3c5275af4ea3c37d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:49:frame:e2e4b3731fd0abab",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:55:frame:4f3435ecfbc4e4d0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:50:frame:cdfea213b46f2a1a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:58:frame:308188880151bcfa",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:51:frame:87452e56771e7d46",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:61:frame:0305abb7b6968425",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:52:frame:de2219e4abe7d40b",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:53:frame:38c2edda7c3c9d3f"
+      ],
+      "fields": {
+        "reason": {
+          "legacy": "Earlier controls changed separate sites. SIC chose a shortest route in its search to an untried combination with orange at column 49, row 52.",
+          "dynamicBefore": "The earlier controls changed 5 separate sites. The shortest route can reach the untried combination with an orange site at pixel (49, 52).",
+          "candidate": "The earlier controls changed 5 separate sites. The shortest route can reach the untried combination with an orange site at pixel (49, 52).",
+          "review": "keep-prewritten"
+        },
+        "expectation": {
+          "legacy": "Look for cyan to become orange at column 49, row 52 while the other tracked sites keep their colors.",
+          "dynamicBefore": "Check whether the cyan site at pixel (49, 52) becomes orange while the other sites keep their colors.",
+          "candidate": "Check whether the cyan site at pixel (49, 52) becomes orange while the other sites keep their colors.",
+          "stagedOnly": "Check whether the cyan site at pixel (49, 52) becomes orange while 4 tracked sites keep their colors.",
+          "review": "keep-prewritten"
+        },
+        "result": {
+          "legacy": "The return shows orange at column 49, row 52. The other tracked sites keep their colors. The planned combination is now visible.",
+          "dynamicBefore": "SIC expected orange at pixel (49, 52). The targeted site at pixel (49, 52) became orange. The other sites kept their colors.",
+          "candidate": "SIC expected orange at pixel (49, 52). The targeted site at pixel (49, 52) became orange. The other sites kept their colors.",
+          "stagedOnly": "The site at pixel (49, 52) changed from cyan to orange. 4 tracked sites kept their colors. The planned combination is visible.",
+          "review": "keep-prewritten"
+        }
+      }
+    },
+    {
+      "game": "CATR",
+      "sequence": 64,
+      "level": 5,
+      "criterion": "relations.addressed_minimum_toggles_toward",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:64:frame:4264f32fd6d463e0",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:65:frame:bec57d1d28eccf01",
+      "choiceEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:64:frame:4264f32fd6d463e0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:33:frame:0381adcb6fd6155f",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:37:frame:ce1fda4d59a5bad9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:42:frame:8a191c465f1df37a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:48:frame:f04ebc57c8c040d9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:53:frame:38c2edda7c3c9d3f",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:56:frame:97635a3fd765b70e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:59:frame:fa0d7e9482de68ee",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:62:frame:3c5275af4ea3c37d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:61:frame:0305abb7b6968425"
+      ],
+      "fields": {
+        "reason": {
+          "legacy": "The small panel shows the orange and purple samples on either side of the control at row 52, column 49. Changing it is predicted to make 2 neighbouring pairs of those colors tend to move toward each other. The plan fills all 5 frames in one control change, the fewest found.",
+          "dynamicBefore": "The earlier return confirmed the predicted positions of the pieces. All 5 known frames were occupied in the earlier return. The counter of the level did not advance after this return. The small panel shows the control at pixel (49, 52) between the orange sample and the purple sample. Click at pixel (49, 52) may reduce the separation between the orange pieces and the purple pieces. 2 neighboring pairs share this control. The search found a plan of 1 change to fill all 5 known frames. This plan requires the fewest changes among the compared plans.",
+          "candidate": "All 5 known frames were occupied, but the game did not advance. The frame at pixel (17, 21) and the frame at pixel (53, 21) are empty after action 63. The small panel shows the control at pixel (49, 52) between the orange sample and the purple sample. This control may reduce the separation between the orange pieces and the purple pieces. 2 neighboring pairs share this control. The piece at pixel (17, 18) should return to the frame at pixel (17, 21). The piece at pixel (53, 24) should return to the frame at pixel (53, 21). The shortest plan can fill all 5 known frames in 1 change.",
+          "review": "propose"
+        },
+        "expectation": {
+          "legacy": "4 pieces should move after the control changes. 5 of the 5 framed positions should then be occupied.",
+          "dynamicBefore": "4 pieces should move after Click at pixel (49, 52). All 5 known frames should be occupied. Check whether the counter of the level advances.",
+          "candidate": "4 pieces should move after Click at pixel (49, 52). All 5 known frames should be occupied. Check whether the counter of the level advances.",
+          "review": "retain-v382"
+        },
+        "result": {
+          "legacy": "The selected control reversed the arrangement of the two samples. 4 pieces moved as projected, and 5 of the 5 framed positions are occupied.",
+          "dynamicBefore": "The control at pixel (49, 52) reduced the vertical separation between the orange sample and the purple sample. The spacing changed from 11 pixels to 5 pixels. 4 pieces reached their predicted positions. All 5 tracked frames were occupied. The counter of the level did not advance.",
+          "candidate": "The control at pixel (49, 52) reduced the vertical separation between the orange sample and the purple sample. The spacing changed from 11 pixels to 5 pixels. 4 pieces reached their predicted positions. All 5 tracked frames were occupied. The counter of the level did not advance.",
+          "review": "retain-v382"
+        }
+      }
+    },
+    {
+      "game": "CATR",
+      "sequence": 66,
+      "level": 5,
+      "criterion": "prepared.shortest_untried_configuration",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:66:frame:bec57d1d28eccf01",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:67:frame:4f3435ecfbc4e4d0",
+      "choiceEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:66:frame:bec57d1d28eccf01",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:49:frame:e2e4b3731fd0abab",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:55:frame:4f3435ecfbc4e4d0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:50:frame:cdfea213b46f2a1a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:58:frame:308188880151bcfa",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:51:frame:87452e56771e7d46",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:61:frame:0305abb7b6968425",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:52:frame:de2219e4abe7d40b",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:64:frame:4264f32fd6d463e0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:53:frame:38c2edda7c3c9d3f"
+      ],
+      "fields": {
+        "reason": {
+          "legacy": "Earlier controls changed separate sites. SIC chose a shortest route in its search to an untried combination with cyan at column 11, row 48 and cyan at column 7, row 52.",
+          "dynamicBefore": "The earlier controls changed 5 separate sites. The shortest route can reach the untried combination with a cyan site at pixel (11, 48) and a cyan site at pixel (7, 52).",
+          "candidate": "The earlier controls changed 5 separate sites. The shortest route can reach the untried combination with a cyan site at pixel (11, 48) and a cyan site at pixel (7, 52).",
+          "review": "keep-prewritten"
+        },
+        "expectation": {
+          "legacy": "Look for orange to become cyan at column 11, row 48 while the other tracked sites keep their colors.",
+          "dynamicBefore": "Check whether the orange site at pixel (11, 48) becomes cyan while the other sites keep their colors.",
+          "candidate": "Check whether the orange site at pixel (11, 48) becomes cyan while the other sites keep their colors.",
+          "stagedOnly": "Check whether the orange site at pixel (11, 48) becomes cyan while 4 tracked sites keep their colors.",
+          "review": "keep-prewritten"
+        },
+        "result": {
+          "legacy": "The return shows cyan at column 11, row 48. The other tracked sites keep their colors. The expected intermediate combination is visible.",
+          "dynamicBefore": "SIC expected cyan at pixel (11, 48). The targeted site at pixel (11, 48) became cyan. The other sites kept their colors.",
+          "candidate": "SIC expected cyan at pixel (11, 48). The targeted site at pixel (11, 48) became cyan. The other sites kept their colors.",
+          "stagedOnly": "The site at pixel (11, 48) changed from orange to cyan. 4 tracked sites kept their colors. The intermediate combination is visible.",
+          "review": "keep-prewritten"
+        }
+      }
+    },
+    {
+      "game": "CATR",
+      "sequence": 67,
+      "level": 5,
+      "criterion": "relations.addressed_minimum_toggles_apart",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:67:frame:4f3435ecfbc4e4d0",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:68:frame:97635a3fd765b70e",
+      "choiceEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:67:frame:4f3435ecfbc4e4d0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:33:frame:0381adcb6fd6155f",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:37:frame:ce1fda4d59a5bad9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:42:frame:8a191c465f1df37a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:48:frame:f04ebc57c8c040d9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:53:frame:38c2edda7c3c9d3f",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:56:frame:97635a3fd765b70e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:59:frame:fa0d7e9482de68ee",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:62:frame:3c5275af4ea3c37d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:65:frame:bec57d1d28eccf01",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:64:frame:4264f32fd6d463e0"
+      ],
+      "fields": {
+        "reason": {
+          "legacy": "The small panel shows the blue and orange samples on either side of the control at row 48, column 11. Changing it is predicted to make one neighbouring pair of those colors tend to move away from each other. The plan fills all 5 frames in one control change, the fewest found.",
+          "dynamicBefore": "The earlier return confirmed the predicted positions of the pieces. All 5 known frames were occupied in the earlier return. The counter of the level did not advance after this return. The small panel shows the control at pixel (11, 48) between the blue sample and the orange sample. Click at pixel (11, 48) may increase the separation between the blue pieces and the orange pieces. 1 neighboring pair shares this control. The search found a plan of 1 change to fill all 5 known frames. This plan requires the fewest changes among the compared plans.",
+          "candidate": "All 5 known frames were occupied, but the game did not advance. The frame at pixel (53, 21) is empty after action 66. The small panel shows the control at pixel (11, 48) between the blue sample and the orange sample. This control may increase the separation between the blue pieces and the orange pieces. 1 neighboring pair shares this control. The piece at pixel (47, 21) should return to the frame at pixel (53, 21). The shortest plan can fill all 5 known frames in 1 change.",
+          "review": "propose"
+        },
+        "expectation": {
+          "legacy": "2 pieces should move after the control changes. 5 of the 5 framed positions should then be occupied.",
+          "dynamicBefore": "2 pieces should move after Click at pixel (11, 48). All 5 known frames should be occupied. Check whether the counter of the level advances.",
+          "candidate": "2 pieces should move after Click at pixel (11, 48). All 5 known frames should be occupied. Check whether the counter of the level advances.",
+          "review": "retain-v382"
+        },
+        "result": {
+          "legacy": "The selected control reversed the arrangement of the two samples. 2 pieces moved as projected, and 5 of the 5 framed positions are occupied.",
+          "dynamicBefore": "The control at pixel (11, 48) increased the horizontal separation between the blue sample and the orange sample. The spacing changed from 5 pixels to 11 pixels. 2 pieces reached their predicted positions. All 5 tracked frames were occupied. The counter of the level did not advance.",
+          "candidate": "The control at pixel (11, 48) increased the horizontal separation between the blue sample and the orange sample. The spacing changed from 5 pixels to 11 pixels. 2 pieces reached their predicted positions. All 5 tracked frames were occupied. The counter of the level did not advance.",
+          "review": "retain-v382"
+        }
+      }
+    },
+    {
+      "game": "CATR",
+      "sequence": 71,
+      "level": 5,
+      "criterion": "relations.addressed_minimum_toggles_apart",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:71:frame:e8d1418e996e1dd3",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:72:frame:d92939a58a07c18a",
+      "choiceEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:71:frame:e8d1418e996e1dd3",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:33:frame:0381adcb6fd6155f",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:37:frame:ce1fda4d59a5bad9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:42:frame:8a191c465f1df37a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:48:frame:f04ebc57c8c040d9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:56:frame:97635a3fd765b70e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:59:frame:fa0d7e9482de68ee",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:62:frame:3c5275af4ea3c37d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:65:frame:bec57d1d28eccf01",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:68:frame:97635a3fd765b70e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:67:frame:4f3435ecfbc4e4d0"
+      ],
+      "fields": {
+        "reason": {
+          "legacy": "The small panel shows the blue and orange samples on either side of the control at row 48, column 11. Changing it is predicted to make one neighbouring pair of those colors tend to move away from each other. The plan fills all 6 frames in 4 control changes, the fewest found. SIC starts with the first control in panel order within that combination.",
+          "dynamicBefore": "The earlier return confirmed the predicted positions of the pieces. All 5 known frames were occupied in the earlier return. The counter of the level did not advance after this return. The earlier plan included 5 known frames. The current observation reveals the additional frame at pixel (29, 30). The small panel shows the control at pixel (11, 48) between the blue sample and the orange sample. Click at pixel (11, 48) may increase the separation between the blue pieces and the orange pieces. 1 neighboring pair shares this control. The search found a plan of 4 changes to fill all 6 known frames. This plan requires the fewest changes among the compared plans. The order of the panel ranks the control at pixel (11, 48) first among 4 planned controls.",
+          "candidate": "The earlier return confirmed the predicted positions of the pieces. All 5 known frames were occupied in the earlier return. The counter of the level did not advance after this return. The earlier plan included 5 known frames. The current observation reveals the additional frame at pixel (29, 30). The small panel shows the control at pixel (11, 48) between the blue sample and the orange sample. Click at pixel (11, 48) may increase the separation between the blue pieces and the orange pieces. 1 neighboring pair shares this control. The search found a plan of 4 changes to fill all 6 known frames. This plan requires the fewest changes among the compared plans. The order of the panel ranks the control at pixel (11, 48) first among 4 planned controls.",
+          "review": "retain-v382"
+        },
+        "expectation": {
+          "legacy": "2 pieces should move after the control changes. 3 of the 6 framed positions should then be occupied.",
+          "dynamicBefore": "2 pieces should move after Click at pixel (11, 48). 3 of 6 known frames should be occupied.",
+          "candidate": "2 pieces should move after Click at pixel (11, 48). 3 of 6 known frames should be occupied.",
+          "review": "retain-v382"
+        },
+        "result": {
+          "legacy": "The selected control reversed the arrangement of the two samples. 2 pieces moved as projected, and 3 of the 6 framed positions are occupied.",
+          "dynamicBefore": "The control at pixel (11, 48) increased the horizontal separation between the blue sample and the orange sample. The spacing changed from 5 pixels to 11 pixels. 2 pieces reached their predicted positions. 3 of 6 tracked frames were occupied.",
+          "candidate": "The control at pixel (11, 48) increased the horizontal separation between the blue sample and the orange sample. The spacing changed from 5 pixels to 11 pixels. 2 pieces reached their predicted positions. 3 of 6 tracked frames were occupied.",
+          "review": "retain-v382"
+        }
+      }
+    },
+    {
+      "game": "CATR",
+      "sequence": 74,
+      "level": 5,
+      "criterion": "relations.addressed_minimum_toggles_toward",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:74:frame:14f2cf8930eb1dec",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:75:frame:7c3572907af0b8bd",
+      "choiceEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:74:frame:14f2cf8930eb1dec",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:33:frame:0381adcb6fd6155f",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:37:frame:ce1fda4d59a5bad9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:42:frame:8a191c465f1df37a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:48:frame:f04ebc57c8c040d9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:59:frame:fa0d7e9482de68ee",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:62:frame:3c5275af4ea3c37d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:65:frame:bec57d1d28eccf01",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:68:frame:97635a3fd765b70e"
+      ],
+      "fields": {
+        "reason": {
+          "legacy": "The small panel shows the magenta and yellow samples on either side of the control at row 56, column 11. Changing it is predicted to make 2 neighbouring pairs of those colors tend to move toward each other. The plan fills all 6 frames in one control change, the fewest found.",
+          "dynamicBefore": "The earlier return confirmed the predicted positions of the pieces. All 5 known frames were occupied in the earlier return. The counter of the level did not advance after this return. The small panel shows the control at pixel (11, 56) between the magenta sample and the yellow sample. Click at pixel (11, 56) may reduce the separation between the magenta pieces and the yellow pieces. 2 neighboring pairs share this control. The search found a plan of 1 change to fill all 6 known frames. This plan requires the fewest changes among the compared plans.",
+          "candidate": "The earlier return confirmed the predicted positions of the pieces. All 5 known frames were occupied in the earlier return. The counter of the level did not advance after this return. The small panel shows the control at pixel (11, 56) between the magenta sample and the yellow sample. Click at pixel (11, 56) may reduce the separation between the magenta pieces and the yellow pieces. 2 neighboring pairs share this control. The search found a plan of 1 change to fill all 6 known frames. This plan requires the fewest changes among the compared plans.",
+          "review": "retain-v382"
+        },
+        "expectation": {
+          "legacy": "3 pieces should move after the control changes. 6 of the 6 framed positions should then be occupied.",
+          "dynamicBefore": "3 pieces should move after Click at pixel (11, 56). All 6 known frames should be occupied. Check whether the counter of the level advances.",
+          "candidate": "3 pieces should move after Click at pixel (11, 56). All 6 known frames should be occupied. Check whether the counter of the level advances.",
+          "review": "retain-v382"
+        },
+        "result": {
+          "legacy": "The selected control reversed the arrangement of the two samples. 3 pieces moved as projected, and 6 of the 6 framed positions are occupied.",
+          "dynamicBefore": "The control at pixel (11, 56) reduced the horizontal separation between the magenta sample and the yellow sample. The spacing changed from 11 pixels to 5 pixels. 3 pieces reached their predicted positions. All 6 tracked frames were occupied. The counter of the level did not advance.",
+          "candidate": "The control at pixel (11, 56) reduced the horizontal separation between the magenta sample and the yellow sample. The spacing changed from 11 pixels to 5 pixels. 3 pieces reached their predicted positions. All 6 tracked frames were occupied. The counter of the level did not advance.",
+          "review": "retain-v382"
+        }
+      }
+    },
+    {
+      "game": "CATR",
+      "sequence": 105,
+      "level": 5,
+      "criterion": "repeated_linear.input.encounter_order.input_order",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:105:frame:7c3572907af0b8bd",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:106:frame:6addc5bff09438c3",
+      "choiceEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:105:frame:7c3572907af0b8bd"
+      ],
+      "fields": {
+        "reason": {
+          "legacy": "Several visible lines have the same length. A click on the position at row 48, column 11 tests whether that spot responds on its own or affects another part of the board. This comparison has no recorded tests of Click at row 48, column 11 or Click at row 48, column 32. The test order breaks the tie by putting Click at row 48, column 11 first. There are 17 other inputs to test on this board.",
+          "dynamicBefore": "18 visible lines have the same length of 5 pixels. The effect of Click at pixel (11, 48) is unknown in this arrangement. Click at pixel (11, 48) and Click at pixel (32, 48) have no recorded test in this comparison. The test order ranks Click at pixel (11, 48) first. This comparison has 17 other inputs to test.",
+          "candidate": "18 visible lines have the same length of 5 pixels. The effect of Click at pixel (11, 48) is unknown in this arrangement. Click at pixel (11, 48) and Click at pixel (32, 48) have no recorded test in this comparison. The test order ranks Click at pixel (11, 48) first. This comparison has 17 other inputs to test. Check whether the effect of the click remains on the selected line at pixel (11, 48) or it reaches a different region.",
+          "review": "propose"
+        },
+        "expectation": {
+          "legacy": "Check whether the clicked line changes and whether other lines of the same length respond or the board changes elsewhere.",
+          "dynamicBefore": "Check whether the selected line at pixel (11, 48) changes. Check whether the other lines with the same length respond. Check whether the board changes elsewhere.",
+          "candidate": "Check whether the selected line at pixel (11, 48) changes. Check whether the other lines with the same length respond. Check whether the board changes elsewhere.",
+          "review": "retain-v382"
+        },
+        "result": {
+          "legacy": "At row 48, column 11, the clicked spot changed in the settled image. The 17 other lines of the same length looked the same at their original positions. Elsewhere on the board, a patch of 25 connected pixels changed between row 19, column 51 and row 23, column 55. 10 other regions changed.",
+          "dynamicBefore": "77 pixels changed.",
+          "candidate": "The selected site at pixel (11, 48) changed from orange to cyan. 17 matching lines remained unchanged at their initial positions. 25 connected pixels changed between pixel (51, 19) and pixel (55, 23). The center of this region is at pixel (53, 21). 10 other regions changed.",
+          "review": "propose"
+        }
+      }
+    },
+    {
+      "game": "CATR",
+      "sequence": 106,
+      "level": 5,
+      "criterion": "relations.addressed_minimum_toggles_apart",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:106:frame:6addc5bff09438c3",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:107:frame:3081270a0b00a6db",
+      "choiceEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:106:frame:6addc5bff09438c3",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:33:frame:0381adcb6fd6155f",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:37:frame:ce1fda4d59a5bad9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:42:frame:8a191c465f1df37a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:48:frame:f04ebc57c8c040d9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:59:frame:fa0d7e9482de68ee",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:62:frame:3c5275af4ea3c37d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:65:frame:bec57d1d28eccf01",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:68:frame:97635a3fd765b70e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:75:frame:7c3572907af0b8bd",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:74:frame:14f2cf8930eb1dec"
+      ],
+      "fields": {
+        "reason": {
+          "legacy": "The small panel shows the blue and orange samples on either side of the control at row 48, column 11. Changing it is predicted to make one neighbouring pair of those colors tend to move away from each other. The plan fills all 6 frames in one control change, the fewest found.",
+          "dynamicBefore": "The earlier return confirmed the predicted positions of the pieces. All 6 known frames were occupied in the earlier return. The counter of the level did not advance after this return. The small panel shows the control at pixel (11, 48) between the blue sample and the orange sample. Click at pixel (11, 48) may increase the separation between the blue pieces and the orange pieces. 1 neighboring pair shares this control. The search found a plan of 1 change to fill all 6 known frames. This plan requires the fewest changes among the compared plans.",
+          "candidate": "All 6 known frames were occupied, but the game did not advance. The frame at pixel (53, 21) is empty after action 105. The small panel shows the control at pixel (11, 48) between the blue sample and the orange sample. This control may increase the separation between the blue pieces and the orange pieces. 1 neighboring pair shares this control. The piece at pixel (47, 21) should return to the frame at pixel (53, 21). The shortest plan can fill all 6 known frames in 1 change.",
+          "review": "propose"
+        },
+        "expectation": {
+          "legacy": "2 pieces should move after the control changes. 6 of the 6 framed positions should then be occupied.",
+          "dynamicBefore": "2 pieces should move after Click at pixel (11, 48). All 6 known frames should be occupied. Check whether the counter of the level advances.",
+          "candidate": "2 pieces should move after Click at pixel (11, 48). All 6 known frames should be occupied. Check whether the counter of the level advances.",
+          "review": "retain-v382"
+        },
+        "result": {
+          "legacy": "The selected control reversed the arrangement of the two samples. 2 pieces moved as projected, and 6 of the 6 framed positions are occupied.",
+          "dynamicBefore": "The control at pixel (11, 48) increased the horizontal separation between the blue sample and the orange sample. The spacing changed from 5 pixels to 11 pixels. 2 pieces reached their predicted positions. All 6 tracked frames were occupied. The counter of the level did not advance.",
+          "candidate": "The control at pixel (11, 48) increased the horizontal separation between the blue sample and the orange sample. The spacing changed from 5 pixels to 11 pixels. 2 pieces reached their predicted positions. All 6 tracked frames were occupied. The counter of the level did not advance.",
+          "review": "retain-v382"
+        }
+      }
+    },
+    {
+      "game": "CATR",
+      "sequence": 111,
+      "level": 5,
+      "criterion": "relations.addressed_minimum_toggles_apart",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:111:frame:3028627d4c8b1679",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:112:frame:cad9174ec41ddbdb",
+      "choiceEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:111:frame:3028627d4c8b1679",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:33:frame:0381adcb6fd6155f",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:37:frame:ce1fda4d59a5bad9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:42:frame:8a191c465f1df37a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:48:frame:f04ebc57c8c040d9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:62:frame:3c5275af4ea3c37d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:65:frame:bec57d1d28eccf01",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:68:frame:97635a3fd765b70e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:75:frame:7c3572907af0b8bd",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:107:frame:3081270a0b00a6db",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:106:frame:6addc5bff09438c3"
+      ],
+      "fields": {
+        "reason": {
+          "legacy": "The small panel shows the blue and orange samples on either side of the control at row 48, column 11. Changing it is predicted to make one neighbouring pair of those colors tend to move away from each other. The plan fills all 7 frames in 3 control changes, the fewest found. SIC starts with the first control in panel order within that combination.",
+          "dynamicBefore": "The earlier return confirmed the predicted positions of the pieces. All 6 known frames were occupied in the earlier return. The counter of the level did not advance after this return. The earlier plan included 6 known frames. The current observation reveals the additional frame at pixel (38, 6). The small panel shows the control at pixel (11, 48) between the blue sample and the orange sample. Click at pixel (11, 48) may increase the separation between the blue pieces and the orange pieces. 1 neighboring pair shares this control. The search found a plan of 3 changes to fill all 7 known frames. This plan requires the fewest changes among the compared plans. The order of the panel ranks the control at pixel (11, 48) first among 3 planned controls.",
+          "candidate": "The earlier return confirmed the predicted positions of the pieces. All 6 known frames were occupied in the earlier return. The counter of the level did not advance after this return. The earlier plan included 6 known frames. The current observation reveals the additional frame at pixel (38, 6). The small panel shows the control at pixel (11, 48) between the blue sample and the orange sample. Click at pixel (11, 48) may increase the separation between the blue pieces and the orange pieces. 1 neighboring pair shares this control. The search found a plan of 3 changes to fill all 7 known frames. This plan requires the fewest changes among the compared plans. The order of the panel ranks the control at pixel (11, 48) first among 3 planned controls.",
+          "review": "retain-v382"
+        },
+        "expectation": {
+          "legacy": "2 pieces should move after the control changes. 5 of the 7 framed positions should then be occupied.",
+          "dynamicBefore": "2 pieces should move after Click at pixel (11, 48). 5 of 7 known frames should be occupied.",
+          "candidate": "2 pieces should move after Click at pixel (11, 48). 5 of 7 known frames should be occupied.",
+          "review": "retain-v382"
+        },
+        "result": {
+          "legacy": "The selected control reversed the arrangement of the two samples. 2 pieces moved as projected, and 5 of the 7 framed positions are occupied.",
+          "dynamicBefore": "The control at pixel (11, 48) increased the horizontal separation between the blue sample and the orange sample. The spacing changed from 5 pixels to 11 pixels. 2 pieces reached their predicted positions. 5 of 7 tracked frames were occupied.",
+          "candidate": "The control at pixel (11, 48) increased the horizontal separation between the blue sample and the orange sample. The spacing changed from 5 pixels to 11 pixels. 2 pieces reached their predicted positions. 5 of 7 tracked frames were occupied.",
+          "review": "retain-v382"
+        }
+      }
+    },
+    {
+      "game": "UPST",
+      "sequence": 30,
+      "level": 3,
+      "criterion": "view.submit_only_exact_window",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:30:frame:bd1cb4fcf61ffa25",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:31:frame:bd1cb4fcf61ffa25",
+      "choiceEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:30:frame:bd1cb4fcf61ffa25"
+      ],
+      "fields": {
+        "reason": {
+          "legacy": "The area beginning at row 48, column 3 is the only one of 8 positions that matches the 18 × 11 sample pixel for pixel. Selecting it tests whether an exact match is the level condition.",
+          "dynamicBefore": "1 of 8 windows matches the sample of 18 horizontal pixels and 11 vertical pixels. Check whether the selection of the unique match at pixel (3, 48) satisfies the condition of the level.",
+          "candidate": "SIC compared 8 windows with the sample of 18 horizontal pixels and 11 vertical pixels at pixel (3, 27). The window at pixel (3, 48) is the unique match. SIC uses the click at pixel (12, 53) to check whether this exact match completes the level.",
+          "review": "propose"
+        },
+        "expectation": {
+          "legacy": "If the game accepts this match, the level counter should advance.",
+          "dynamicBefore": null,
+          "candidate": "Check whether the counter of the level advances after the click at pixel (12, 53).",
+          "review": "propose"
+        },
+        "result": {
+          "legacy": "The click on the measured match did not advance the game in this view.",
+          "dynamicBefore": "The board did not change after Click at pixel (12, 53).",
+          "candidate": "The selected window at pixel (3, 48) matched the reference sample before the click. The game did not advance.",
+          "review": "propose"
+        }
+      }
+    },
+    {
+      "game": "UPST",
+      "sequence": 37,
+      "level": 4,
+      "criterion": "view.submit_only_exact_window",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:37:frame:78098997fdb77101",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:38:frame:78098997fdb77101",
+      "choiceEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:37:frame:78098997fdb77101"
+      ],
+      "fields": {
+        "reason": {
+          "legacy": "The area beginning at row 48, column 31 is the only one of 8 positions that matches the 11 × 11 sample pixel for pixel. Selecting it tests whether an exact match is the level condition.",
+          "dynamicBefore": "1 of 8 windows matches the sample of 11 horizontal pixels and 11 vertical pixels. Check whether the selection of the unique match at pixel (31, 48) satisfies the condition of the level.",
+          "candidate": "SIC compared 8 windows with the sample of 11 horizontal pixels and 11 vertical pixels at pixel (52, 48). The window at pixel (31, 48) is the unique match. SIC uses the click at pixel (36, 53) to check whether this exact match completes the level.",
+          "review": "propose"
+        },
+        "expectation": {
+          "legacy": "If the game accepts this match, the level counter should advance.",
+          "dynamicBefore": null,
+          "candidate": "Check whether the counter of the level advances after the click at pixel (36, 53).",
+          "review": "propose"
+        },
+        "result": {
+          "legacy": "The click on the measured match did not advance the game in this view.",
+          "dynamicBefore": "The board did not change after Click at pixel (36, 53).",
+          "candidate": "The selected window at pixel (31, 48) matched the reference sample before the click. The game did not advance.",
+          "review": "propose"
+        }
+      }
+    },
+    {
+      "game": "UPST",
+      "sequence": 71,
+      "level": 6,
+      "criterion": "view.submit_only_exact_window",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:71:frame:dd057af1fb77d448",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:72:frame:dd057af1fb77d448",
+      "choiceEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:71:frame:dd057af1fb77d448"
+      ],
+      "fields": {
+        "reason": {
+          "legacy": "The area beginning at row 34, column 17 is the only one of 8 positions that matches the 11 × 4 sample pixel for pixel. Selecting it tests whether an exact match is the level condition.",
+          "dynamicBefore": "1 of 8 windows matches the sample of 11 horizontal pixels and 4 vertical pixels. Check whether the selection of the unique match at pixel (17, 34) satisfies the condition of the level.",
+          "candidate": "SIC compared 8 windows with the sample of 11 horizontal pixels and 4 vertical pixels at pixel (3, 48). The window at pixel (17, 34) is the unique match. SIC uses the click at pixel (22, 36) to check whether this exact match completes the level.",
+          "review": "propose"
+        },
+        "expectation": {
+          "legacy": "If the game accepts this match, the level counter should advance.",
+          "dynamicBefore": null,
+          "candidate": "Check whether the counter of the level advances after the click at pixel (22, 36).",
+          "review": "propose"
+        },
+        "result": {
+          "legacy": "The click on the measured match did not advance the game in this view.",
+          "dynamicBefore": "The board did not change after Click at pixel (22, 36).",
+          "candidate": "The selected window at pixel (17, 34) matched the reference sample before the click. The game did not advance.",
+          "review": "propose"
+        }
+      }
+    }
+  ]
+}

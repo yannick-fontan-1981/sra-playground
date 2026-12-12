@@ -1,0 +1,86 @@
+[
+  {
+    "sourceSha": "42e7cd34789dd5807f255b8952930dd635c1bd3d",
+    "archiveSha256": "92475ed66f197cdcdc1680c7b32ebf539e32667020410fbcbdf7e89d783ddfcd",
+    "games": {
+      "CD82": {
+        "actions": 111,
+        "knownEvidence": 476,
+        "continuations": 5
+      },
+      "DC22": {
+        "actions": 630,
+        "knownEvidence": 4680,
+        "continuations": 131
+      },
+      "ETAG": {
+        "actions": 274,
+        "knownEvidence": 2942,
+        "continuations": 223
+      }
+    }
+  },
+  {
+    "sourceSha": "17ead5ea26d49f15c37a1e45d2ae9bf143feacda",
+    "archiveSha256": "91500369d51b4ff5cf435bb19951b25826467ea51a1490d567f0f7839ab588e0",
+    "games": {
+      "EVAS": {
+        "actions": 86,
+        "knownEvidence": 457,
+        "continuations": 1
+      },
+      "FITE": {
+        "actions": 64,
+        "knownEvidence": 302,
+        "continuations": 1
+      },
+      "FUIT": {
+        "actions": 190,
+        "knownEvidence": 977,
+        "continuations": 51
+      }
+    }
+  },
+  {
+    "sourceSha": "1cbf184b1993db969491a811fd242a7ecadd962f",
+    "archiveSha256": "3891fe342533d7c54d7fbac7a76e0ed717fcfae7a87e86e4892292bcd6af1e51",
+    "games": {
+      "G50T": {
+        "actions": 301,
+        "knownEvidence": 2962,
+        "continuations": 3
+      },
+      "GIGO": {
+        "actions": 70,
+        "knownEvidence": 262,
+        "continuations": 0
+      },
+      "HOLE": {
+        "actions": 78,
+        "knownEvidence": 304,
+        "continuations": 0
+      }
+    }
+  },
+  {
+    "sourceSha": "73aa8ed06f3bfdcf2d64e071d6ae750c8faf2817",
+    "archiveSha256": "5b4814a89ba687ca8f3bf49a715dec84082f6b2c12168f565dec47495f324a79",
+    "games": {
+      "ISOS": {
+        "actions": 33,
+        "knownEvidence": 169,
+        "continuations": 0
+      },
+      "KEYD": {
+        "actions": 153,
+        "knownEvidence": 886,
+        "continuations": 17
+      },
+      "SB26": {
+        "actions": 124,
+        "knownEvidence": 448,
+        "continuations": 0
+      }
+    }
+  }
+]

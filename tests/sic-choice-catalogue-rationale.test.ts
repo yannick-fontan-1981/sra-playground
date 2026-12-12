@@ -45,8 +45,8 @@ test('catalogue discovery distinguishes an unknown background from a reused view
 test('unique-card submission preserves its location, positive fit and measured empty space', () => {
   const chosen = single({ strategy: 'test_unique_catalogue_match', command: { action_ref: 'ACTION6', data: { x: 20, y: 26 } },
     target: 2, candidates: [2], backgrounds: [1] });
-  assert.match(explain(chosen).why, /red rightmost card at pixel \(21, 27\).*unique match/);
-  assert.match(explain(chosen).why, /covers both red visible pixels/);
+  assert.match(explain(chosen).why, /rightmost red card at pixel \(21, 27\).*unique match/);
+  assert.match(explain(chosen).why, /covers both visible red pixels/);
   assert.match(explain(chosen).why, /does not cover the empty pixels/);
   assert.match(explain(chosen).why, /No other card fits the retained views/);
   assert.match(explain(chosen).check, /game marks.*card.*or SIC completes the level/);
@@ -85,7 +85,15 @@ test('selecting a shape for information is distinct from executing its first shi
     box: [6, 9, 7, 10], preview });
   assert.equal(selecting.criterion, 'catalogue.joint.select_before_projected_shift');
   assert.match(explain(selecting).why, /rightward shift of the red shape.*requires the selection of the red control at pixel \(8, 4\)/);
-  assert.match(explain(selecting).why, /cost of 3 commands/);
+  assert.match(explain(selecting).why, /should open the red cards/);
+  assert.match(explain(selecting).why, /cost of 3 commands includes 1 selection and 2 shifts/);
+  const longer = joint(local, { ...scene, palette: 3 }, { kind: 'select', palette: 2,
+    action: { action_ref: 'ACTION6', data: { x: 7, y: 3 } }, box: scene.controls[0]!.bbox,
+    preview: { ...preview, shifts: 3 } });
+  assert.match(explain(longer).why, /may exclude 1 arrangement after 3 shifts/);
+  assert.match(explain(longer).why, /cost of 4 commands includes 1 selection and 3 shifts/);
+  assert.equal(explain(longer).check, explain(selecting).check);
+  assert.doesNotMatch(explain(moving).why, /1 selection|should open/);
   assert.match(explain(selecting).check, /visible shapes stay in place/);
   assert.equal(moving.criterion, 'catalogue.joint.test_projected_shift');
   assert.match(explain(moving).why, /Right tests the next shift/);
@@ -167,7 +175,7 @@ test('visible anchors, selector identity and card masks are retained from the so
   changed.cards[2]!.point = [23, 27];
   const value = singleCatalogueRationale(changed, rows, { ...selected, strategy: 'test_unique_catalogue_match', candidates: [2], backgrounds: [1],
     target: 3, command: { action_ref: 'ACTION6', data: { x: 23, y: 27 } } }, [ref(2)])!;
-  assert.match(explain(value).why, /green rightmost card at pixel \(24, 28\)/);
+  assert.match(explain(value).why, /rightmost green card at pixel \(24, 28\)/);
   assert.equal((value.facts.display as any).palette, 3);
   assert.deepEqual((value.facts.selected as any).candidates, [2]);
   assert.equal(captureChoiceRationale({ ...value, evidence: [ref(3)] },

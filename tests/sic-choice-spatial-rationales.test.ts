@@ -38,28 +38,29 @@ const repair: Parameters<typeof fieldRepairChoice>[0] = { point: [4, 7], before:
   unchangedSources: true, modelInputs: { symmetries: ['horizontal', 'vertical'] } };
 test('repair: geometric consensus remains a command-effect test until independent local rewrites exist', () => {
   const unmeasured = text(fieldRepairChoice(repair, refs));
-  assert.match(unmeasured, /3 retained models agree/);
-  assert.match(unmeasured, /[Cc]heck whether the click restores the correspondence in place/);
+  assert.match(unmeasured, /All 3 supported patterns predict/);
+  assert.match(unmeasured, /[Cc]heck whether this click restores the correspondence in place/);
+  const earlier = 'spatial-choice:epoch:2:revision:5:frame:abcdef03';
   const acquired = text(fieldRepairChoice({ ...repair, effectKnown: true,
-    priorRewrites: [{ address: '1,1', ref: prior, expected: 5 }, { address: '3,1', ref: prior, expected: 5 }] }, refs));
-  assert.match(acquired, /2 independent returns supported/);
-  assert.doesNotMatch(acquired, /[Cc]heck whether the click/);
+    priorRewrites: [{ address: '1,1', ref: prior, expected: 5 }, { address: '3,1', ref: earlier, expected: 5 }] }, [...refs, earlier]));
+  assert.match(acquired, /Both independent returns showed color 5/);
+  assert.doesNotMatch(acquired, /[Cc]heck whether (?:the|this) click/);
 });
 test('repair: a second field gives a different source value and support order, with no invented rewrite result', () => {
   const a = fieldRepairChoice(repair, refs);
   const b = fieldRepairChoice({ ...repair, expected: 8, sources: [{ point: [6, 1], value: 8 }], support: 1,
     candidates: [{ point: [6, 5], support: 1 }], continuation: true }, refs);
   assert.notEqual(text(a), text(b));
-  assert.match(text(a), /support ranks the selected repair first/);
+  assert.match(text(a), /repair has the highest support among 2 eligible repairs/);
   assert.doesNotMatch(text(b), /ranks.*first/);
   assert.match(text(b), /unchanged source without the edited cell/);
 });
 test('repair: equal support explicitly falls back to the recorded column-then-row order', () => {
   const ranked = text(fieldRepairChoice(repair, refs));
   const tied = text(fieldRepairChoice({ ...repair, candidates: [{ point: [4, 7], support: 2 }, { point: [6, 3], support: 2 }] }, refs));
-  assert.match(tied, /equal support/);
-  assert.match(tied, /column-then-row order ranks/);
-  assert.doesNotMatch(ranked, /column-then-row/);
+  assert.match(tied, /first among 2 tied repairs/);
+  assert.match(tied, /Column-then-row order ranks/);
+  assert.doesNotMatch(ranked, /column-then-row/i);
 });
 
 const trace: Parameters<typeof traceCoverageChoice>[0] = { covered: 3, total: 6, measuredExtensions: 0,

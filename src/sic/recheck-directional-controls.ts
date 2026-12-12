@@ -6,6 +6,7 @@ import { sicNeedId } from './need-identity.ts';
 import { recheckChoice } from './recheck-choice.ts';
 import type { ChoiceRationale } from './choice-rationale.ts';
 import { measureInputReturn } from './input-return.ts';
+import { inputChoiceRationale } from './choice-input-rationale.ts';
 import { explainInputChoice } from './observed-command-explanation.ts';
 import { commandPanelState, visibleCommandPanel, type VisibleCommandPanel } from './visible-command-panel.ts';
 import { observedCommandFrontier, observedCommandKey, observedCommandState, oppositeDirection, rememberCommandReturn,
@@ -125,10 +126,15 @@ export function createSicRecheckDirectionalControls(): NativeFamily<Proposal> {
       const actions = [command], expected = frontier.first?.destination;
       const witness = target ? await ObservedInputDomain.makeLocusWitness(observation, rows,
         [command.data.x!, command.data.y!], { reason: situation, evidence }) : null;
-      const certificate = choice && order && recheckChoice(choice, order, frontier.depth, history.transitions,
-        source, panel ? 'panel' : 'level_recheck', keys, lastChange,
-        new Map(targets.map(({ command, box, shape }) => [observedCommandKey(command), { box, shape }])), shapeSearch?.order, evidence);
       const explanation = choice && explainInputChoice(choice, frontier.depth, lastChange, undefined, observation.palette ?? []);
+      // Capture the comparison consumed by the selector, before any response.
+      // A named direction selected directly needs no ranking of shape targets.
+      const certificate = choice && stage === 'compare' && frontier.depth === 0 && !shapeSearch &&
+        directions.includes(choice.probe) && choice.probe === input
+        ? inputChoiceRationale(choice, frontier.depth, lastChange, undefined, evidence)
+        : choice && order && recheckChoice(choice, order, frontier.depth, history.transitions,
+          source, panel ? 'panel' : 'level_recheck', keys, lastChange,
+          new Map(targets.map(({ command, box, shape }) => [observedCommandKey(command), { box, shape }])), shapeSearch?.order, evidence);
       const premise = stage === 'activation' ? 'All directions tested in this arrangement left the interface unchanged.'
         : stage === 'recheck' ? 'An alternate key changed the interface. SIC checks the directional controls after that change.' : '';
       const resolutionExplanation = explanation && { ...explanation, ...(certificate ? { choice: certificate } : {}),

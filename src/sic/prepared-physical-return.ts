@@ -1,6 +1,13 @@
+import { observedAccessTest } from './observed-access-test.ts';
+import { relaySelectionReturn } from './relay-selection.ts';
+import { commandTerm } from './choice-input-rationale.ts';
+import { observedContactProgress } from './contact-progress.ts';
+import { observedTransferContact } from './transfer-contact.ts';
+import { observedPlacement } from './contact-placement.ts';
 import { observedContactLeg } from './contact-leg.ts';
 import type { NativeBox, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { cropReturn, measureChangedRegions } from '../logos-engine/v6-public-return-visuals.ts';
+import type { TerminalTrial } from './terminal-contact.ts';
 import type { CapturedChoiceRationale } from './choice-rationale.ts';
 import type { DirectionalReturn } from './directional-return.ts';
 import type { CursorTrial } from './marked-cursor-selection.ts';
@@ -73,6 +80,12 @@ function approachReturn(choice: CapturedChoiceRationale, r: DirectionalReturn, {
   if (!same(to, step.to)) clauses.push(action('be', { subject: noun('center', { modifier: 'measured' }), tense: 'past',
     destination: { preposition: 'within', term: noun('cell', { modifier: 'planned', location: pixel(step.to) }) } }));
   clauses.push(action('stay', { subject: noun('piece', { modifier: 'movable' }), location: pixel(step.c), tense: 'past' }));
+  if (proof.alignment && proof.steps > 0 && point(proof.read.p) && commandTerm(proof.read.op)) {
+    if (proof.steps === 1 && cellMatches(to,proof.read.p,proof.pitch))
+      clauses.push(action('test',{ object:commandTerm(proof.read.op)!, origin:pixel(to) }));
+    else if (proof.steps > 1) clauses.push(action('remain',{subject:count('move',proof.steps-1),
+      destination:{preposition:'before',term:noun('test',{of:commandTerm(proof.read.op)!})}}));
+  }
   return sentences(...clauses);
 }
 
@@ -166,11 +179,51 @@ function relayReturn(data: Relay, width: unknown, r: DirectionalReturn, won: boo
   return sentences(...clauses);
 }
 
+function partialContact(receipt: DirectionalReturn, choice: CapturedChoiceRationale, won: boolean, boards: Boards) {
+  const check = receipt.nativeCheck, f = check?.observationFacts;
+  if (!f || f.beforeRef !== choice.capturedAt.observationRef || f.afterRef !== check?.observationRef
+    || !String(f.beforeRef).endsWith(':frame:'+symbolicDigest(boards.before).slice(0,16))
+    || !String(f.afterRef).endsWith(':frame:'+symbolicDigest(boards.after).slice(0,16))) return;
+  const q = choice.facts, controlled = noun('piece',{modifier:'controlled'});
+  if (!won && choice.criterion === 'prepared.prepare_object_displacement' && f.schema === 'sic.contact-arrival.v1') {
+    const s = q.step as { op:string; to:number; placed:number; role:string } | undefined;
+    const width = f.width;
+    if (!natural(width) || !width || width !== q.width || q.purpose !== 'test_contact'
+      || !s?.role || s.op !== 'ACTION'+receipt.command || s.role !== f.role || !natural(s.to) || !natural(s.placed)
+      || f.actor !== s.to || f.projected !== s.placed || s.to === s.placed || check?.reason !== 'measure_prepared_return') return;
+    const at = (n:number) => site(n % width + 1, Math.floor(n / width) + 1);
+    return sentences(action('reach',{subject:controlled,object:at(s.to),tense:'past'}),
+      action('remain',{subject:noun('arrival',{modifier:'predicted',of:noun('object'),location:at(s.placed)}),state:'unconfirmed'}));
+  }
+  if (!won || choice.criterion !== 'prepared.test_terminal_contact' || f.schema !== 'sic.contact-unseen.v1'
+    || check?.reason !== 'official_boundary' || !check.matched) return;
+  const t = q.terminal as TerminalTrial | undefined;
+  const point = (p:XY) => site(p[0]/2+1,p[1]/2+1,'pixel');
+  if (!t || t.distance !== 1 || t.op !== 'ACTION'+receipt.command || ![t.from,t.site,t.goal,t.to].every(p=>Array.isArray(p) && p.length === 2 && p.every(natural)
+      && p[0] < boards.before[0]!.length*2 && p[1] < boards.before.length*2)
+    || !same(t.to,t.goal) || same(t.to,t.from)
+    || JSON.stringify([t.from,t.goal,t.site]) !== JSON.stringify([f.from,f.goal,f.site])) return;
+  const {regions,totalPixels} = measureChangedRegions(boards.before,boards.after);
+  if (regions.length !== 1 || totalPixels < 2) return;
+  const [l,top,r,b] = regions[0]!.box;
+  // The projected centre is a motion-grid coordinate. A changed region
+  // may be offset within that cell. Locate the change without identifying
+  // it as the actor, and never infer the trajectory from the final board.
+  if (t.from[0] < 2*l || t.from[0] > 2*r || t.from[1] < 2*top || t.from[1] > 2*b) return;
+  return sentences(action('show',{subject:noun('board',{modifier:'final'}),
+      object:noun('change',{article:'a',of:count('pixel',totalPixels)}),
+      destination:{preposition:'between',term:pair(site(l+1,top+1,'pixel'),site(r+1,b+1,'pixel'))}}),
+    action('be',{subject:noun('destination',{modifier:'projected'}),object:point(t.goal),tense:'past'}),
+    action('remain',{subject:noun('contact',{with:noun('mark',{location:point(t.site)})}),state:'unconfirmed'}),
+    action('complete',{subject:such('SIC'),object:reference('level',receipt.fromLevel),tense:'past'}),
+    action('remain',{subject:noun('rule',{modifier:'exact'}),state:'unknown'}));
+}
+
 export function preparedPhysicalReturn(receipt: DirectionalReturn, choice: CapturedChoiceRationale, won: boolean,
   boards?: Boards): Clause | undefined {
   const { nativeCheck, sessionId, fromLevel } = receipt, { observationRef, sequence, level } = choice.capturedAt;
   const after = nativeCheck?.observationRef;
-  if (!boards || !choice.expected || choice.facts.offset !== choice.capturedAt.stepIndex || !['prepared.reach_contact_stance', 'prepared.prepare_object_displacement', 'prepared.cursor_select', 'prepared.relay_finish', 'prepared.approach_mechanism_test'].includes(choice.criterion)
+  if (!boards || !choice.expected || choice.facts.offset !== choice.capturedAt.stepIndex || !['prepared.test_terminal_contact', 'prepared.read_prepared_access', 'prepared.use_confirmed_access', 'prepared.change_stalled_access', 'prepared.test_aligned_transfer', 'prepared.reuse_witnessed_access', 'prepared.reach_contact_stance', 'prepared.prepare_object_displacement', 'prepared.prepare_boundary_support', 'prepared.cursor_select', 'prepared.relay_finish', 'prepared.approach_mechanism_test'].includes(choice.criterion)
     || nativeCheck?.family !== 'sic_test_prepared_effects' || !after || !sessionId || receipt.restart || receipt.gameOver
     || fromLevel !== receipt.toLevel || fromLevel !== level || sequence + 1 !== receipt.sequence || !boards.before[0]?.length
     || boards.before.length !== boards.after.length || boards.before.some((row, y) => row.length !== boards.before[0]!.length
@@ -179,7 +232,30 @@ export function preparedPhysicalReturn(receipt: DirectionalReturn, choice: Captu
   const pre = /:revision:(\d+):frame:[a-f0-9]+$/.exec(observationRef), post = /:revision:(\d+):frame:([a-f0-9]+)$/.exec(after);
   if (!observationRef.startsWith(prefix) || !after.startsWith(prefix) || !pre || !post
     || Number(post[1]) !== Number(pre[1]) + 1 || nativeCheck.boardFingerprint && nativeCheck.boardFingerprint !== post[2]) return;
-  if (choice.criterion === 'prepared.reach_contact_stance' || choice.criterion === 'prepared.prepare_object_displacement')
+  // Boundary evidence for a terminal contact is distinct from a
+  // nonterminal access test, which must be tied to its settled frame.
+  if (won && choice.criterion === 'prepared.test_terminal_contact') return partialContact(receipt, choice, true, boards);
+  if (!won && choice.criterion === 'prepared.prepare_object_displacement'
+    && nativeCheck.observationFacts?.schema === 'sic.contact-arrival.v1')
+    return partialContact(receipt, choice, false, boards);
+  if (['prepared.test_terminal_contact', 'prepared.read_prepared_access', 'prepared.use_confirmed_access', 'prepared.change_stalled_access'].includes(choice.criterion))
+    return !won && boards.frames?.length && receipt.frameCount === boards.frames.length && identical(boards.after, boards.frames.at(-1)!)
+      ? observedAccessTest(choice, receipt, boards.before, boards.after) : undefined;
+  if (choice.facts.relaySelection) return won ? undefined : relaySelectionReturn(choice,receipt,boards);
+  if (choice.criterion === 'prepared.test_aligned_transfer' || choice.criterion === 'prepared.reuse_witnessed_access' && choice.facts.transfer)
+    return !won && receipt.frameCount === boards.frames?.length && boards.frames?.length && identical(boards.after, boards.frames.at(-1)!)
+      ? observedTransferContact(choice, receipt, boards.before, boards.after) : undefined;
+  if (!won && (choice.criterion === 'prepared.reach_contact_stance' || choice.criterion === 'prepared.prepare_object_displacement')) {
+    if (choice.facts.placement) return observedPlacement(choice, receipt, boards) ?? observedContactProgress(choice, receipt, boards);
+    if (receipt.frameCount === 1 && boards.frames?.length === 1 && identical(boards.after, boards.frames[0]!)) {
+      const leg = observedContactLeg(choice, receipt, boards.before, boards.after);
+      if (leg) return leg;
+    }
+    return observedContactProgress(choice, receipt, boards);
+  }
+  if (choice.criterion === 'prepared.prepare_boundary_support')
+    return won ? undefined : observedPlacement(choice, receipt, boards);
+  if (choice.criterion === 'prepared.reuse_witnessed_access')
     return !won && receipt.frameCount === 1 && boards.frames?.length === 1 && identical(boards.after, boards.frames[0]!)
       ? observedContactLeg(choice, receipt, boards.before, boards.after) : undefined;
   if (choice.criterion === 'prepared.approach_mechanism_test') return won ? undefined : approachReturn(choice, receipt, boards);

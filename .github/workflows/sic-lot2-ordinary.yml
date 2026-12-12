@@ -1,0 +1,111 @@
+name: SIC lot 2 · L1 to final level and ordinary Chromium panel
+on:
+  push:
+    branches: [codex/sic-clarity-lot-2]
+    paths:
+      - '.github/workflows/sic-lot2-ordinary.yml'
+      - 'docs/diagnostics/sic-clarity-lot-2/delivery/*.mjs'
+      - 'src/sic/**'
+      - 'src/main.ts'
+permissions:
+  contents: read
+  actions: read
+env:
+  D: docs/diagnostics/sic-clarity-lot-2/delivery
+  SIC_REPLAY_REFERENCES: docs/architecture/sic-replay-reference-levels-20261126.json
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      groups: ${{ steps.plan.outputs.groups }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - id: plan
+        run: |
+          node "$D/ordinary.mjs" plan 10 > /tmp/plan
+          echo "groups=$(cat /tmp/plan)" >> "$GITHUB_OUTPUT"
+  replay:
+    name: Strict and Chromium / ${{ matrix.games }}
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.groups) }}
+    env:
+      GAMES: ${{ matrix.games }}
+      GROUP: ${{ matrix.group }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Build the combined source and bind the original viewer
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          mkdir -p /tmp/results
+          git rev-parse HEAD > "/tmp/results/strict-$GROUP.jsonl.sha"
+          gh api "repos/{owner}/{repo}/actions/artifacts/16539490157/zip" > /tmp/c13.zip
+          echo '4e790c51279b39d21496fdf700db785de55e9d3541b0e5701d41c9e6a5a24a02  /tmp/c13.zip' | sha256sum -c -
+          unzip -q /tmp/c13.zip browser/viewer.json field-review-viewer.json -d /tmp/c13
+          npm ci > /tmp/npm.log
+          node scripts/prepare-python.mjs > /tmp/python.log
+          node_modules/.bin/vite build > /tmp/vite.log
+          git diff --exit-code --stat
+      - name: Verify the ordinary Summary from L1 without campaign mode
+        env:
+          PLAYWRIGHT_MODULE: /tmp/pw/node_modules/playwright/index.mjs
+          C13_DIR: /tmp/c13
+        run: |
+          npm install --prefix /tmp/pw --no-save --package-lock=false playwright@1.56.1 > /tmp/pw.log
+          /tmp/pw/node_modules/.bin/playwright install chromium >> /tmp/pw.log
+          node "$D/ordinary.mjs" run /tmp/results "$GAMES"
+      - name: Replay in sequence with the original native deadlines
+        if: ${{ !cancelled() }}
+        run: |
+          node scripts/check-sic-chronological.mjs "$GAMES" auto "/tmp/results/strict-$GROUP.jsonl" 1 sic > "/tmp/results/$GROUP.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lot2-ordinary-${{ github.sha }}-${{ matrix.group }}
+          path: /tmp/results/
+          retention-days: 30
+          if-no-files-found: error
+          overwrite: true
+  combine:
+    if: ${{ !cancelled() }}
+    needs: replay
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: lot2-ordinary-${{ github.sha }}-*
+          path: /tmp/results
+          merge-multiple: true
+      - run: node "$D/strict.mjs" /tmp/results
+      - if: ${{ !cancelled() }}
+        run: node "$D/ordinary.mjs" collect /tmp/results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lot2-totals-${{ github.sha }}
+          path: /tmp/results/
+          retention-days: 30
+          overwrite: true

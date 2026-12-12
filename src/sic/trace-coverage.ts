@@ -105,6 +105,14 @@ export function traceChoiceFromScene(scene: Scene, path: readonly NativePoint[],
     allowedEdges: scene.allowed_edges_hypothesis, forbiddenEdges }, evidence);
 }
 
+function extensionReceipt(proposal:Proposal,index:number,beforeRef:string,afterRef:string,frameIndex?:number) {
+  const to = proposal.route?.[index]?.to ?? proposal.to;
+  const from = index === 0 ? proposal.from : proposal.route?.[index-1]?.to;
+  return { schema:'sic.trace-extension.v1',beforeRef,afterRef,from,to,
+    click:traceFieldCenter(proposal.scene.geometry,to),covered:proposal.scene.prefix.length+index+1,
+    earlierPreserved:true,...(frameIndex === undefined ? {} : {frameIndex}) };
+}
+
 function predictedExtension(proposal: Proposal, index: number, before: NativeRows, after: NativeRows) {
   const scene = index === 0 ? proposal.scene : measureTraceField(before, proposal.scene.geometry, options);
   if (!scene) return false;
@@ -244,12 +252,16 @@ export function createSicVerifyTraceCoverage(): NativeFamily<Proposal> {
       if (after.levels_completed > before.levels_completed) return { matched: true, seal_prefix: true, reason: 'official_boundary',
         sic_need: { id: proposal.needId, status: 'satisfied' } };
       const matched = predictedExtension(proposal, index, first, second);
-      return { matched, seal_prefix: !matched || index + 1 >= proposal.actions.length,
+      return { matched, ...(matched ? { resolutionObservation:extensionReceipt(proposal,index,before.observation_ref,after.observation_ref) } : {}), seal_prefix: !matched || index + 1 >= proposal.actions.length,
         reason: matched ? 'local_trace_extension_observed' : 'trace_extension_unconfirmed' };
     },
     record(before, after, _command, first, second, proposal, index, frames) {
       const completion = after.levels_completed > before.levels_completed ? completedTrace(proposal, index, first, frames) : undefined;
-      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return completion ?? { events: [] };
+      if (before.level_epoch !== after.level_epoch || before.state !== after.state) {
+        const frame = completion?.resolutionCompletion?.frameIndex;
+        return typeof frame === 'number' ? { ...completion,events:[],resolutionObservation:
+          extensionReceipt(proposal,index,before.observation_ref,after.observation_ref,frame) } : completion ?? { events: [] };
+      }
       const local = index > 0 && state?.epoch === proposal.local.epoch ? state : proposal.local;
       const matched = predictedExtension(proposal, index, first, second);
       state = { ...local, count: local.count + 1, stopped: !matched,

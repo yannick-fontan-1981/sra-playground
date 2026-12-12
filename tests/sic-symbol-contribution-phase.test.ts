@@ -44,7 +44,7 @@ test('load dates the empty operand before the action and separately predicts its
 test('the guided full-symbol fact supplies the solid cue without inventing an operation before a delivery',()=>{
   const r=row(6);
   assert.equal(facts(r).valueSource,'pointed_solid');assert.match(text(r),/green solid symbol at pixel \(5, 22\)/);
-  assert.match(text(r),/test requires a selection/);assert.doesNotMatch(text(r),/operation requires/);
+  assert.match(text(r),/SIC must select this symbol to use it/);assert.doesNotMatch(text(r),/operation requires/);
   facts(r).valueSource='unavailable';assert.doesNotMatch(text(r),/green|solid/);
 });
 

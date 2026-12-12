@@ -162,7 +162,14 @@ export function createSicVerifyLinkedMotion(): NativeFamily<Proposal> {
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions: [action],
         steps: [{ action, expected_after: prediction, point_binding: witness, resolutionExplanation: { ...resolutionExplanation,
           choice: linkedMarkerChoice({ intent, actor: scene.actor.point, active: scene.active.point, passive: scene.passive.point,
-            target, prediction, goal: layout.goal, coupling: local.coupling }, evidence),
+            target, prediction, goal: layout.goal, coupling: local.coupling,
+            ...(intent === 'measure' ? { clearCorners: true } : {}),
+            // findLinkedGoal admitted a unique symmetric pattern of isolated pixels.
+            ...(intent === 'align' && same(prediction, layout.goal) ? { dotted: true } : {}),
+            ...(intent === 'select' ? { reflectionOutside: layout.goal.some((v,i) => {
+              const required = 2 * v - scene.passive.point[i]!;
+              return required < 0 || required >= (i === 0 ? rows[0]!.length : rows.length);
+            }) } : {}) }, evidence),
           retainDecisionBoard: true,
           boardFocus: [{ label: 'Active marker', box: scene.active.box }, { label: 'Other marker', box: scene.passive.box },
             { label: 'Central piece', box: scene.actor.box }, { label: 'Marked destination', box: layout.goalBox }],
@@ -207,6 +214,9 @@ export function createSicVerifyLinkedMotion(): NativeFamily<Proposal> {
             && same(next.passive.point, scene.passive.point);
         });
         if (witness) return { events: [], resolutionCompletion: witness,
+          resolutionObservation: { schema: 'sic.linked-finish.v1', kind: 'midpoint', frame: witness.frameIndex,
+            beforeRef: before.observation_ref, afterRef: after.observation_ref, goal: local.layout.goal,
+            active: target, passive: scene.passive.point },
           reviewEvidence: 'The winning animation shows the central piece on the dotted destination, halfway between the two markers.' };
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
@@ -230,6 +240,11 @@ export function createSicVerifyLinkedMotion(): NativeFamily<Proposal> {
       const proof = verified ? observedTrackedRegions(frames ?? [], second, focus)
         ?? observedSettledRegions(first, second, focus) : undefined;
       return { events: [], ...(proof ? { resolutionAnimation: proof } : {}),
+        ...(verified && next ? { resolutionObservation: {
+          schema: 'sic.midpoint-return.v1', beforeObservationRef: before.observation_ref,
+          afterObservationRef: after.observation_ref, active: next.active.point,
+          passive: next.passive.point, center: next.actor.point,
+        } } : {}),
         reviewEvidence: verified ? intent === 'select'
         ? 'The other marker became active and the central piece stayed in place.'
         : 'The central piece moved to the predicted midpoint.'

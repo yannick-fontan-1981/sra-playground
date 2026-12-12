@@ -1,3 +1,4 @@
+import { completesPortPairing, pairingObservation, shapeObservation } from './port-pairing-return.ts';
 import { portPairingChoiceRationale, portPairingLandmarks } from './choice-port-pairing.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
@@ -97,21 +98,6 @@ function describeConnectorSelection(model: PortModel, poses: readonly PortPose[]
   ]);
   return { events: [], reviewEvidence: observed, resolutionFinding: { verdict, observed } as const,
     ...(resolutionAnimation ? { resolutionAnimation } : {}) };
-}
-
-function completesPortPairing(model: PortModel, poses: readonly PortPose[]) {
-  if (model.bodies.some(body => !body.known)) return 0;
-  const placements = new Map<number, PortPose>();
-  const counts = new Map<string, number>();
-  for (const [index, pose] of poses.entries()) {
-    if (!compatiblePorts(model, index, pose, placements)) return 0;
-    placements.set(index, pose);
-    for (const point of placedPorts(model, index, pose)[1]) {
-      const key = pointKey(point);
-      counts.set(key, (counts.get(key) ?? 0) + 1);
-    }
-  }
-  return [...counts.values()].every(count => count === 2) ? counts.size : 0;
 }
 
 function describePortStep(strategy: Strategy, step: Choice, prior: readonly PortPose[], plan: {
@@ -346,7 +332,10 @@ export function createSicPortPairing(family = portPairingId): NativeFamily<Propo
             measuredTurn: local.rotate?.action === choice.command.action_ref ? local.rotate.turn : undefined,
           });
           return { action: step.command, expected_after: null, ...(binding ? { point_binding: binding } : {}),
-            resolutionExplanation: { ...explanation, evidence, choice: portPairingChoiceRationale({ strategy, input: step.command.action_ref,
+            resolutionExplanation: { ...explanation, evidence,
+              ...(strategy === 'orient_piece_for_matching' && local.rotate?.action === step.command.action_ref && local.rotationProofRef
+                ? { primaryEvidence: [local.rotationProofRef] } : {}),
+              choice: portPairingChoiceRationale({ strategy, input: step.command.action_ref,
               part: step.part, active, poses: choices[index - 1]?.expected ?? poses, expected: step.expected, goal, unknown,
               ...portPairingLandmarks(model, choices[index - 1]?.expected ?? poses, step.part, goal,
                 local.rotate?.action === step.command.action_ref ? local.rotate.turn : undefined),
@@ -385,17 +374,35 @@ export function createSicPortPairing(family = portPairingId): NativeFamily<Propo
       const { local, strategy } = proposal, choice = proposal.choices[index]!;
       const measured = { ...local, model: unpackModel(local.model) };
       if (strategy === 'test_piece_geometry' && local.control) {
-        const matched = !!observeGeometryControl(after, first, second, measured.model, local.poses, local.control);
-        return { matched, seal_prefix: true, reason: matched ? 'piece_geometry_changed_at_local_control' : 'local_control_did_not_verify_piece_geometry',
+        const changed = observeGeometryControl(after, first, second, measured.model, local.poses, local.control);
+        const matched = !!changed;
+        return { matched, seal_prefix: true,
+          ...(changed ? { resolutionObservation: shapeObservation(family, measured.model, local.poses, local.control,
+            changed, before.observation_ref, after.observation_ref) } : {}),
+          reason: matched ? 'piece_geometry_changed_at_local_control' : 'local_control_did_not_verify_piece_geometry',
           observed: matched ? 'The selected piece changed shape while the other pieces kept their positions.'
             : 'The return did not verify a shape change caused by the attached cell.' };
       }
       const matched = choice.expected ? portAgreement(second, measured.model, choice.expected) &&
         (strategy !== 'reveal_piece_connectors' || selectionChanged(measured, choice.part!, first, second)) : null;
       let observed: string | undefined;
+      // A multi-command route may still be open. Bind the current step,
+      // never the last pose of that route, to its own public return.
+      let resolutionObservation: ReturnType<typeof pairingObservation> | undefined;
+      if (strategy === 'reveal_piece_connectors' && matched && choice.expected) {
+        // Bind the poses and the knowledge *before* updatePorts learns the marks.
+        resolutionObservation = pairingObservation(measured.model, local.poses, choice.expected,
+          before.observation_ref, after.observation_ref);
+      }
+      if (strategy === 'translate_piece_for_matching' && matched && choice.expected) {
+        resolutionObservation = pairingObservation(measured.model, proposal.choices[index - 1]?.expected ?? local.poses,
+          choice.expected, before.observation_ref, after.observation_ref);
+      }
       if (strategy === 'learn_piece_motion') {
         const matches = closestPortPoseMatches(second, measured.model, local.poses);
         const poses = matches.length === 1 ? matches[0] : undefined;
+        if (poses) resolutionObservation = pairingObservation(measured.model, local.poses, poses,
+          before.observation_ref, after.observation_ref);
         const moved = (poses ?? []).flatMap(([rotation, x, y], i) => {
           const [previous, px, py] = local.poses[i]!;
           if (rotation === previous && x === px && y === py) return [];
@@ -420,11 +427,12 @@ export function createSicPortPairing(family = portPairingId): NativeFamily<Propo
           : 'The return did not verify a selection change for this piece.';
       }
       return { matched, seal_prefix: !matched || index + 1 >= proposal.choices.length, reason: 'compare_visible_rigid_piece_poses',
-        ...(observed ? { observed } : {}) };
+        ...(resolutionObservation ? { resolutionObservation } : {}), ...(observed ? { observed } : {}) };
     },
     record(before, after, issued, first, second, proposal, index, frames) {
       const { local: saved, strategy } = proposal, choice = proposal.choices[index]!;
-      let completion: { resolutionCompletion: NativeCompletionWitness; reviewEvidence: string } | undefined;
+      let completion: { resolutionCompletion: NativeCompletionWitness; reviewEvidence: string;
+        resolutionObservation: ReturnType<typeof pairingObservation> } | undefined;
       if (after.levels_completed > before.levels_completed && strategy === 'translate_piece_for_matching' && choice.expected) {
         const model = unpackModel(saved.model);
         const expected = choice.expected;
@@ -435,6 +443,8 @@ export function createSicPortPairing(family = portPairingId): NativeFamily<Propo
           const resolutionCompletion = observedCompletionFrame(frames ?? [], encloseReturnRegions(regions[0]!, regions.slice(1)),
             frame => portAgreement(frame, model, expected));
           if (resolutionCompletion) completion = { resolutionCompletion,
+            resolutionObservation: pairingObservation(model, positions, expected, before.observation_ref,
+              after.observation_ref, resolutionCompletion.frameIndex),
             reviewEvidence: `The winning animation shows the predicted piece positions. The connectors measured earlier form ${pairs} ${pairs === 1 ? 'pair' : 'pairs'} in this arrangement, with the solid parts separate.` };
         }
       }
@@ -480,6 +490,9 @@ export function createSicPortPairing(family = portPairingId): NativeFamily<Propo
         }
       }
       const selectedKnown = choice.part !== null && model.bodies[choice.part]!.known;
+      // Snapshot the old connector map before learning newly visible ports.
+      const rotationObservation = next && strategy === 'orient_piece_for_matching'
+        ? pairingObservation(model, local.poses, next, before.observation_ref, after.observation_ref) : undefined;
       if (next && active !== null) updatePorts(second, model, next, active);
       state = { ...local, model, active, motion, rotate, motionProofRefs,
         ...(rotationProofRef ? { rotationProofRef } : {}),
@@ -506,7 +519,8 @@ export function createSicPortPairing(family = portPairingId): NativeFamily<Propo
         const observed = name ? `The selected piece made ${name}. The other pieces kept their positions.`
           : 'The selected piece kept its orientation. This return does not establish a turn for the command.';
         const verdict = name && (!expectedTurn || expectedTurn === turn) ? 'supported' : 'refuted';
-        return { events: [], reviewEvidence: observed, resolutionFinding: { verdict, observed } };
+        return { events: [], reviewEvidence: observed, resolutionFinding: { verdict, observed },
+          ...(rotationObservation ? { resolutionObservation: rotationObservation } : {}) };
       }
       return { events: [], ...completion };
     },

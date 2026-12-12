@@ -1,3 +1,4 @@
+import { ordinaryPresentation } from './decision-reading.ts';
 import type { AgentAction } from '../runtime/contracts.ts';
 import { fieldExplanationContext, type FieldChoiceFacts } from './choice-field-rationale.ts';
 import type { FieldCorrespondence } from '../logos-engine/v6-field-constraints.ts';
@@ -2731,8 +2732,10 @@ export function renderResolutionSummary(panel: HTMLElement, levels: readonly Res
       row.focus();
     }
   };
+  const readings = new Map<NonNullable<ResolutionStep['choice']>, ResolutionStep['reading']>();
   const knownExplanationEvidence = new Set<string>();
   for (const entry of levels) for (const step of entry.timeline) {
+    if (step.choice && step.reading) readings.set(step.choice, step.reading);
     if (step.decisionBoard && step.choice) knownExplanationEvidence.add(step.choice.capturedAt.observationRef);
     if (step.reasoning?.evidenceRef) knownExplanationEvidence.add(step.reasoning.evidenceRef);
     for (const recovery of step.recoveryEvents ?? []) if (recovery.choice && recovery.board)
@@ -2764,8 +2767,11 @@ export function renderResolutionSummary(panel: HTMLElement, levels: readonly Res
     line.append(name, ' ', value);
     row.append(line);
   };
-  const explain = (field: ExplanationField, clause: Clause | undefined, legacy: string | undefined, choice?: ResolutionStep['choice'], returnedRef?: string) =>
-    explanationPresentation({ field, clause, legacy, choice, palette, knownEvidence: knownExplanationEvidence, gameCode, returnedRef });
+  const explain = (field: ExplanationField, clause: Clause | undefined, legacy: string | undefined, choice?: ResolutionStep['choice'], returnedRef?: string,
+    projectedPaths?: ResolutionStep['projectedPaths']) =>
+    reviewRevision ? explanationPresentation({ field, projectedPaths, clause, legacy, choice, palette, knownEvidence: knownExplanationEvidence, gameCode, returnedRef })
+      : ordinaryPresentation({ field, projectedPaths, clause, legacy, choice, palette, knownEvidence: knownExplanationEvidence, gameCode, returnedRef },
+        choice && readings.get(choice));
   const appendExplanation = (row: HTMLElement, caption: string, value: ReturnType<typeof explain>, field: ExplanationField) => {
     const span = document.createElement('span');
     span.dataset.sicExplanation = value.status;
@@ -2792,7 +2798,8 @@ export function renderResolutionSummary(panel: HTMLElement, levels: readonly Res
     return value.text;
   };
   const showExplanation = (row: HTMLElement, caption: string, field: ExplanationField, clause: Clause | undefined,
-    legacy: string | undefined, choice?: ResolutionStep['choice']) => appendExplanation(row, caption, explain(field, clause, legacy, choice), field);
+    legacy: string | undefined, choice?: ResolutionStep['choice'], projectedPaths?: ResolutionStep['projectedPaths']) =>
+    appendExplanation(row, caption, explain(field, clause, legacy, choice, undefined, projectedPaths), field);
   const findingPresentation = (step: ResolutionStep) => {
     const candidates = step.controlHoldingClaim
       ? [controlHoldingClause(step.controlHoldingClaim), ...resultClauses(step)] : resultClauses(step);
@@ -2810,7 +2817,7 @@ export function renderResolutionSummary(panel: HTMLElement, levels: readonly Res
   for (const level of levels) for (const step of level.timeline) {
     actionCount++;
     counts.reason[explain('reason', step.reasoning?.why, step.rationale, step.choice).status]++;
-    counts.expectation[explain('expectation', step.reasoning?.expected, step.expected, step.choice).status]++;
+    counts.expectation[explain('expectation', step.reasoning?.expected, step.expected, step.choice, undefined, step.projectedPaths).status]++;
     counts.result[findingPresentation(step).status]++;
     for (const recovery of step.recoveryEvents ?? []) {
       recoveryCount++;
@@ -2909,7 +2916,7 @@ export function renderResolutionSummary(panel: HTMLElement, levels: readonly Res
           trial.append(detail);
         }
         showExplanation(trial, 'Why it started', 'reason', intent?.why, first.rationale, first.choice);
-        showExplanation(trial, 'Test', 'expectation', intent?.expected, first.expected, first.choice);
+        showExplanation(trial, 'Test', 'expectation', intent?.expected, first.expected, first.choice, first.projectedPaths);
         const start = first.evidence?.find(item => item.primary && item.level === level.level && item.action !== null);
         if (start?.action != null) {
           const action = start.action, link = document.createElement('button');
@@ -2973,7 +2980,7 @@ export function renderResolutionSummary(panel: HTMLElement, levels: readonly Res
       const last = level.timeline.find(step => step.action === action);
       if (last) showFinding(content, `Last return · action ${action}`, last);
       if (plannedTest && last) {
-        showExplanation(content, 'Test still open', 'expectation', last.reasoning?.expected, last.expected, last.choice);
+        showExplanation(content, 'Test still open', 'expectation', last.reasoning?.expected, last.expected, last.choice, last.projectedPaths);
         if (plannedTest.setupCommands > 0) showField(content, 'Pending setup', preparationClause(plannedTest.setupCommands, true));
       }
       const lastAction = document.createElement('button');
@@ -3072,21 +3079,47 @@ export function renderResolutionSummary(panel: HTMLElement, levels: readonly Res
         row.append(line);
       }
       showExplanation(row, 'Why', 'reason', reasoning?.why, phase.rationale, phase.choice);
-      if (full || phase.expected || reasoning?.expected) showExplanation(row, 'Check', 'expectation', reasoning?.expected, phase.expected, phase.choice);
+      if (full || phase.expected || reasoning?.expected) showExplanation(row, 'Check', 'expectation', reasoning?.expected, phase.expected, phase.choice, phase.projectedPaths);
       showFinding(row, reasoning?.decision === 'continue' ? 'Continue' : reasoning?.decision === 'revise' ? 'Revise'
         : reasoning?.decision === 'end' || phase.completed ? 'Outcome' : 'Observed', phase);
+      if (phase.reading?.comparison) {
+        const { before, after } = phase.reading.comparison;
+        const detail = document.createElement('details'), caption = document.createElement('summary');
+        detail.dataset.sicPhase = `${level.level}:${phase.action}:comparison`;
+        detail.open = expanded.get(detail.dataset.sicPhase) ?? false;
+        caption.textContent = `Compare tool and piece · action ${phase.action}`;
+        detail.append(caption, renderFrames([['Before', before], ['After', after]], palette));
+        row.append(detail);
+        const next = level.timeline.find(step => step.action === phase.action + 1);
+        if (next?.reading?.comparison && phase.reasoning?.evidenceRef === next.choice?.capturedAt.observationRef) {
+          const link = document.createElement('button');
+          link.type = 'button';
+          link.className = 'sic-resolution-evidence-link';
+          link.textContent = `See the movement test · action ${next.action}`;
+          link.addEventListener('click', () => {
+            openAction(next.action, level.level);
+            const target = content.querySelector<HTMLDetailsElement>(`[data-sic-phase="${level.level}:${next.action}:comparison"]`);
+            if (target) target.open = true;
+          });
+          row.append(link);
+        }
+      }
       if (phase.controlHoldingClaim) showControlClaim(row, phase);
       if (phase.completed) row.dataset.sicResolutionStatus = 'completed';
       else if (phase.check?.experimentVerdict === 'refuted' || phase.check?.matched === false && phase.check.experimentVerdict !== 'undecided') {
         row.dataset.sicResolutionStatus = 'contradicted';
       }
       if (phase.recoveryEvents?.length) {
-        for (const event of phase.recoveryEvents) {
-          showMetadata(row, 'Recovery', event.method === 'undo' ? 'Undo' : 'Reset level');
-          showField(row, 'Recovery plan', event.choice?.goal, event.choice);
-          showExplanation(row, 'Recovery why', 'reason', event.choice?.clause, event.rationale ?? phase.recovery, event.choice);
-          showExplanation(row, 'Recovery check', 'expectation', event.choice?.expected, undefined, event.choice);
-          showExplanation(row, 'Recovery observed', 'result', event.resultClause, undefined, event.choice);
+        for (const [index, event] of phase.recoveryEvents.entries()) {
+          const recovery = document.createElement('section');
+          recovery.dataset.sicResolutionRecovery = [event.method, phase.action, index + 1].join(':');
+          recovery.setAttribute('aria-label', (event.method === 'undo' ? 'Undo' : 'Reset') + ' after action ' + phase.action);
+          row.append(recovery);
+          showMetadata(recovery, 'Recovery', event.method === 'undo' ? 'Undo' : 'Reset level');
+          showField(recovery, 'Recovery plan', event.choice?.goal, event.choice);
+          showExplanation(recovery, 'Recovery why', 'reason', event.choice?.clause, event.rationale ?? phase.recovery, event.choice);
+          showExplanation(recovery, 'Recovery check', 'expectation', event.choice?.expected, undefined, event.choice);
+          showExplanation(recovery, 'Recovery observed', 'result', event.resultClause, undefined, event.choice);
           if (full && event.board) {
             const focus = recoveryBoardFocus(event.choice, event.board, knownExplanationEvidence);
             if (focus.length) {
@@ -3094,7 +3127,7 @@ export function renderResolutionSummary(panel: HTMLElement, levels: readonly Res
               locations.dataset.sicRecoveryLocations = String(phase.action);
               heading.textContent = 'Locate the retained recovery evidence';
               locations.append(heading, renderFocusedFrames([['Board before recovery', event.board]], focus, palette));
-              row.append(locations);
+              recovery.append(locations);
             }
             const details = document.createElement('details'), caption = document.createElement('summary');
             caption.textContent = 'Compare the recovery with its expected arrangement';
@@ -3108,7 +3141,7 @@ export function renderResolutionSummary(panel: HTMLElement, levels: readonly Res
               link.addEventListener('click', () => openAction(event.targetAction!, level.level));
               details.append(link);
             }
-            row.append(details);
+            recovery.append(details);
           }
           if (full && event.evidence?.length) {
             const line = document.createElement('p');
@@ -3123,7 +3156,7 @@ export function renderResolutionSummary(panel: HTMLElement, levels: readonly Res
                 link.addEventListener('click', () => openAction(action, source.level)); line.append(link);
               } else line.append(source.observationRef ?? 'Unresolved recovery evidence');
             });
-            row.append(line);
+            recovery.append(line);
           }
         }
       } else if (phase.recovery) showExplanation(row, 'Recovery', 'reason', phase.recoveryClause, phase.recovery);
@@ -3338,6 +3371,24 @@ export function renderResolutionSummary(panel: HTMLElement, levels: readonly Res
           contact.append(renderFrames(finding.evidence.map(frame => [frame.label, frame.pixels]), palette));
         }
         row.append(contact);
+      }
+      if (phase.count === 1 && phase.passageProof?.length && phase.reasoning?.observation) {
+        const measured = explain('result', phase.reasoning.observation, phase.result, phase.choice, phase.reasoning.evidenceRef);
+        const displayed = findingPresentation(phase);
+        if (measured.status === 'composed_qualified' && displayed.status === measured.status
+          && measured.variant === displayed.variant && measured.text === displayed.text) {
+          const detail = document.createElement('details'), caption = document.createElement('summary');
+          detail.dataset.sicPhase = `${level.level}:${phase.action}:passages`;
+          detail.dataset.sicPassages = String(phase.action);
+          detail.open = expanded.get(detail.dataset.sicPhase) ?? true;
+          caption.textContent = phase.passageProof.length === 1 ? 'Passage that opened' : 'Passages that opened';
+          detail.append(caption);
+          for (const { cell: [x, y], box, before, after } of phase.passageProof) {
+            const label = `Passage at row ${y + 1}, column ${x + 1}`;
+            detail.append(renderFocusedFrames([['Before', before], ['After', after]], [{ label, box }], palette));
+          }
+          row.append(detail);
+        }
       }
       const proof = phase.proof;
       const proofFrames = proof ? [

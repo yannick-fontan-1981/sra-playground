@@ -133,6 +133,25 @@ function confirmedRanks(proposal: Pick<Proposal, 'local' | 'layout' | 'previous'
     : previous[i] === view[i]!.cells.length ? rank === previous[i] : rank === previous[i] || rank === 0) ? ranks : null;
 }
 
+export type SymbolRowSource = { panels: NativeBox[]; layout: Layout; clear: number; filled: number | null };
+
+// Re-read the symbol strips on both public images. Never substitute the
+// projected ranks for a missing measurement or a new level's initial board.
+export function measureSymbolRows(source: SymbolRowSource, first: NativeRows, second: NativeRows, glyph: string) {
+  const { panels } = source;
+  const model: Retained = { ...source, epoch: 0, completed: 0, commands: {}, boundary: '' };
+  const a = readStrips(first, panels, model), b = readStrips(second, panels, model);
+  if (!a || !b || !a.every(({ cells }, i) => same(cells.map(c => c.value), b[i]!.cells.map(c => c.value)))) return;
+  const previous = a.map(row => row.rank), { next: projected, affected } = predictedRanks(a, glyph);
+  const ranks = confirmedRanks({ local: { panels, epoch: 0, stopped: false, refs: [] }, layout: model, previous, affected }, second);
+  return { previous, affected, projected, lengths: a.map(row => row.cells.length),
+    rows: a.map(({rank,cells},i) => {
+      const box = cells[rank]?.box;
+      return { point: panels[i]!.slice(0, 2), ...(box ? { nextSymbol: [Math.floor((box[0] + box[2]) / 2),
+        Math.floor((box[1] + box[3]) / 2)] } : {}) };
+    }), actual: ranks ?? b.map(row => row.rank), confirmed: !!ranks };
+}
+
 export type SymbolPrefixAcquisition = { calibration: Calibration | null; retained: Retained | null };
 
 export function observeSymbolPrefix(prior: SymbolPrefixAcquisition | undefined, before: NativeObservation, after: NativeObservation,
@@ -280,7 +299,16 @@ export function createSicVerifyParallelSymbolPrefixes(): NativeFamily<Proposal> 
         reason: ranks ? same(ranks, proposal.projected) ? 'symbol_prefixes_confirmed' : 'open_prefix_preserved_replan'
           : 'symbol_prefix_advance_contradicted' };
     },
-    record(before, after, _command, first, second, proposal, _index, frames) {
+    record(before, after, command, first, second, proposal, _index, frames) {
+      const observe = (board: NativeRows, frameIndex?: number) => {
+        const { layout, clear, filled } = proposal.layout;
+        const source = { panels: proposal.local.panels, layout, clear, filled };
+        const glyph = proposal.layout.commands[command.action_ref]?.glyph;
+        const measured = glyph && measureSymbolRows(source, first, board, glyph);
+        if (!measured || !same(measured.previous, proposal.previous) || !same(measured.projected, proposal.projected)) return {};
+        return { resolutionObservation: { schema: 'sic.symbol-rows.v1', beforeRef: before.observation_ref,
+          afterRef: after.observation_ref, source, ...measured, ...(frameIndex == null ? {} : { frameIndex }) } };
+      };
       if (after.levels_completed > before.levels_completed) {
         retained = { ...proposal.layout, completed: after.levels_completed, boundary: after.observation_ref };
         const { panels } = proposal.local;
@@ -292,17 +320,17 @@ export function createSicVerifyParallelSymbolPrefixes(): NativeFamily<Proposal> 
             return !!returned && returned.every(({ rank, cells }, index) => rank === cells.length
               && same(cells.map(cell => cell.value), view[index]!.cells.map(cell => cell.value)));
           });
-          if (witness) return { events: [], resolutionCompletion: witness,
+          if (witness) return { events: [], resolutionCompletion: witness, ...observe(frames![witness.frameIndex]!, witness.frameIndex),
             reviewEvidence: 'The winning animation shows all the symbol sequences filled, including the rows finished by the last command.' };
         }
         return { events: [] };
       }
       const ranks = before.level_epoch === after.level_epoch ? confirmedRanks(proposal, second) : null;
       state = { ...proposal.local, refs: [...proposal.local.refs.slice(-3), after.observation_ref], stopped: !ranks };
-      if (!ranks) return { events: [], reviewEvidence: 'The returned symbol positions did not match the tested rule. The current plan stops.' };
+      if (!ranks) return { events: [], ...observe(second), reviewEvidence: 'The returned symbol positions did not match the tested rule. The current plan stops.' };
       const erased = ranks.filter((rank, i) => rank === 0 && proposal.previous[i]! > 0).length;
       const comparison = prefixProgressComparison(first, second, proposal.local.panels, frames ?? []);
-      return { events: [], ...(comparison ? { resolutionAnimation: comparison } : {}), reviewEvidence: erased ? `The matching rows advanced and ${erased === 1 ? 'one other row restarted' : `${erased} other rows restarted`}.`
+      return { events: [], ...observe(second), ...(comparison ? { resolutionAnimation: comparison } : {}), reviewEvidence: erased ? `The matching rows advanced and ${erased === 1 ? 'one other row restarted' : `${erased} other rows restarted`}.`
         : 'The matching rows advanced and the other rows kept their progress.' };
     },
     state: () => ({ calibration, retained, state }),

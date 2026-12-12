@@ -5,7 +5,7 @@ import { explainPushAccessStep } from '../src/sic/observed-push-access.ts';
 import { explainPullCircuitStep } from '../src/sic/pull-circuit-explanation.ts';
 import { explainBoundExchangeStep, explainExchangeTrialStep, explainExchangeSeriesStep } from '../src/sic/observed-exchange.ts';
 import { captureChoiceRationale } from '../src/sic/choice-rationale.ts';
-import { coveragePlanChoice, coverageMovementChoice, fieldCarryChoice, travelChoice } from '../src/sic/choice-transport-rationales.ts';
+import { pushAccessChoice, coveragePlanChoice, coverageMovementChoice, fieldCarryChoice, travelChoice } from '../src/sic/choice-transport-rationales.ts';
 import type { FieldCarryPlan } from '../src/sic/observed-field-carry.ts';
 import type { CoverageMovementStep } from '../src/sic/observed-coverage.ts';
 import { resolutionSentence } from '../src/sic/resolution-language-en.ts';
@@ -28,14 +28,18 @@ for(const row of fixtures)test(`pre-command ${row.game} L${row.level} action ${r
 });
 test('creating a support is a prediction; only the source interaction is in the past',()=>{
   const row=fixtures.find((r:any)=>r.criterion==='push.create_required_foothold'),{why}=explain(row);
-  assert.match(why,/earlier contact formed/);assert.match(why,/projected crossing requires/);
+  const base=pushAccessChoice(row.plan,row.index,{newSupport:raw(row).facts.newSupport as string},row.evidence);
+  const initial=resolutionSentence(base.clause)!;
+  assert.match(initial,/earlier contact formed/);assert.match(initial,/projected crossing requires/);
+  assert.match(why,/can form a foothold at pixel .* on the water/);
   assert.doesNotMatch(why,/movable piece formed/);
 });
 test('retaining the actual blocked walking frontier changes the cause for a push',()=>{
   const row=structuredClone(fixtures.find((r:any)=>r.criterion==='push.reuse_push_for_feasible_route'));
   const without=explain(row).why;row.plan.selection.initialWalkingAccess=false;
   const withFrontier=explain(row);assert.notEqual(withFrontier.why,without);
-  assert.match(withFrontier.why,/actor does not have the route/);
+  assert.match(resolutionSentence(pushAccessChoice(row.plan,row.index,{},row.evidence).clause)!,/actor does not have the route/);
+  assert.match(withFrontier.why,/controlled piece cannot reach .* without a push/);
   assert.equal(withFrontier.choice.facts.selection.initialWalkingAccess,false);
 });
 test('an unmeasured pressure mark is not described as an established gate dependency',()=>{

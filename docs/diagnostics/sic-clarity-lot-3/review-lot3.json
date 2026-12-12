@@ -21,7 +21,7 @@
     },
     {
       "path": "src/sic/choice-route-rationales.ts",
-      "sha256": "30ccf4682fc86da9dee145df9d297ee588991156667ca0996f9321c57b78f85f"
+      "sha256": "80ea191f1e27c53c73ce640c0e409a3bfc2fefe60395b5bc96769a4f237f6971"
     },
     {
       "path": "src/sic/periodic-relay-dependency.ts",
@@ -29,7 +29,7 @@
     },
     {
       "path": "src/sic/translate-coupled-pieces.ts",
-      "sha256": "27b628d49aa18039a874e3f10f3a3e81b3b78550aca27cd61bb4fe63f1298494"
+      "sha256": "17a59c37fa56cf68c40d70f32fea40b5c90ae1f49de1e336363103d743dd1d45"
     }
   ],
   "entries": [

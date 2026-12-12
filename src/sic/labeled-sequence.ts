@@ -175,8 +175,12 @@ export function createSicLabeledSequence(config: NativeRecord, now: () => number
     },
     record(before, after, _command, first, second, proposal, _index, frames = []) {
       const prior = state?.cache.epoch === before.level_epoch ? state : null;
-      const completion = after.levels_completed > before.levels_completed
+      const proof = after.levels_completed > before.levels_completed
         ? labelCompletion(proposal, prior?.progress, before.observation_ref, first, frames) : undefined;
+      const completion = proof && { ...proof, ...(proof.resolutionCompletion.frameIndex !== null && prior?.progress
+        ? { resolutionObservation: { schema: 'sic.label-progress.v1', beforeRef: before.observation_ref, afterRef: after.observation_ref,
+          frame: proof.resolutionCompletion.frameIndex, marks: prior.progress.marks, filled: prior.progress.filled + 1,
+          ink: proposal.submitted.ink, bounds: prior.progress.bounds } } : {}) };
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [], ...completion };
       state = { cache: proposal.cache, ref: prior && prior.cache.context_ref === proposal.cache.context_ref ? prior.ref : before.observation_ref,
         attempted: [...(prior?.attempted.slice(-63) ?? []), proposal.attempt],
@@ -201,6 +205,8 @@ export function createSicLabeledSequence(config: NativeRecord, now: () => number
           const animation = observedCompletionFrame(frames, progress.bounds,
             frame => JSON.stringify(cropReturn(frame, progress.bounds, 1)) === strip);
           return { events: [], reviewEvidence: observed, resolutionFinding: { verdict: 'supported', observed },
+            resolutionObservation: { schema: 'sic.label-progress.v1', beforeRef: before.observation_ref, afterRef: after.observation_ref,
+              marks: progress.marks, filled: progress.filled, ink, bounds: progress.bounds },
             ...(animation ? { resolutionAnimation: { ...animation, comparison: 'tracked_sites' } } : {}) };
         }
       }

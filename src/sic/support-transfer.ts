@@ -33,6 +33,8 @@ async function observeCompletedStack(proposal: TransferProposal, index: number, 
       || !same(observed.structural_supports, scene.structural_supports)) continue;
     const bounds = encloseReturnRegions(transfer.member.bbox, scene.structural_supports.map(support => support.bbox));
     return { resolutionCompletion: { frameIndex, bounds },
+      resolutionObservation: { schema: 'sic.support-return.v1', beforeRef: before.observation_ref, afterRef: after.observation_ref,
+        kind: 'placed', member: transfer.member, configuration: observed.configuration, target: observed.target, frameIndex },
       reviewEvidence: `The winning animation shows all ${stack.length} pieces stacked from widest to narrowest on the marked support.` };
   }
   return { reviewEvidence: `The last transfer was planned to place the remaining piece on marked support ${scene.target + 1}. The complete stack remains unverified in the animation.` };
@@ -42,9 +44,10 @@ export function createSicSupportTransfer(policy: OrderedSupportPolicy): NativeFa
   let refused: string[] = [];
   let witnessed: { epoch: number; ref: string } | null = null;
 
-  async function check(proposal: TransferProposal, index: number, rows: NativeRows) {
+  async function check(proposal: TransferProposal, index: number, rows: NativeRows, read?: (current: OrderedSupportScene) => void) {
     if (index === 0) return orderedSupportSelectionMatches(proposal.before, rows, proposal.transfer);
     const current = await measureOrderedSupportScene(rows);
+    if (current) read?.(current);
     return !!current && current.target === proposal.scene.target && same(current.configuration, proposal.transfer.expected)
       && same(current.structural_supports, proposal.scene.structural_supports);
   }
@@ -136,16 +139,26 @@ export function createSicSupportTransfer(policy: OrderedSupportPolicy): NativeFa
           ...(after.levels_completed > before.levels_completed ? { sic_need: { id: proposal.needId, status: 'satisfied' } } : {}) };
       }
       const matched = await check(proposal, index, rows);
-      return { matched, seal_prefix: !matched || index === 1, reason: index === 0 ? 'check_transfer_selection' : 'check_ordered_transfer' };
+      // The prefix remains open on selection. Publish that measurement here,
+      // before the placement can be admitted and independently of its result.
+      return { matched, seal_prefix: !matched || index === 1, reason: index === 0 ? 'check_transfer_selection' : 'check_ordered_transfer',
+        ...(matched && index === 0 ? { resolutionObservation: { schema: 'sic.support-return.v1', kind: 'selected',
+          beforeRef: before.observation_ref, afterRef: after.observation_ref, member: proposal.transfer.member } } : {}) };
     },
     async record(before, after, _command, _old, rows, proposal, index, frames) {
       const completion = after.levels_completed > before.levels_completed
         ? await observeCompletedStack(proposal, index, before, after, rows, frames ?? []) : undefined;
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [], ...completion };
-      const matched = await check(proposal, index, rows);
+      const measured: { configuration?: OrderedSupportScene['configuration']; target?: number } = {};
+      const matched = await check(proposal, index, rows, current => {
+        measured.configuration = current.configuration;
+        measured.target = current.target;
+      });
       if (!matched && !refused.includes(proposal.key)) refused = [...refused.slice(-31), proposal.key];
       if (matched && index === 1) witnessed = { epoch: after.level_epoch, ref: after.observation_ref };
-      return { events: [], ...completion };
+      return { events: [], ...(matched && index === 1 && !completion ? { resolutionObservation: { schema: 'sic.support-return.v1',
+        beforeRef: before.observation_ref, afterRef: after.observation_ref, member: proposal.transfer.member,
+        kind: 'placed', ...measured } } : {}), ...completion };
     },
     state: () => ({ refused, witnessed }),
     restore(state: NativeRecord) {

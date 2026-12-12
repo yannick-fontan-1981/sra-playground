@@ -1,0 +1,153 @@
+{
+  "schema": "sic.lot3.series22-validation.v1",
+  "verified": true,
+  "source": "78ff8aac5f8bcfe869777f02f1c1a9fe6ad6ea95",
+  "productionTreesEqual": true,
+  "validator": "b9a276aac2aa6e1a1d994b8f630beb51b88bb9ad",
+  "nativeRuns": [
+    48717283885,
+    48717283891
+  ],
+  "browserRun": 48719564472,
+  "firstNativeWorkflowConclusion": "failure",
+  "failure": "The former image-count assertion rejected explicitly unconfirmed completion statements. The retained-evidence workflow corrects this assertion and passes the unchanged production renderer.",
+  "tests": [
+    {
+      "file": "physical-tests.log",
+      "tests": 45,
+      "failures": 0
+    },
+    {
+      "file": "producer-tests.log",
+      "tests": 130,
+      "failures": 0
+    },
+    {
+      "file": "series-18-tests.log",
+      "tests": 5,
+      "failures": 0
+    },
+    {
+      "file": "series-19-tests.log",
+      "tests": 34,
+      "failures": 0
+    },
+    {
+      "file": "series-20-tests.log",
+      "tests": 9,
+      "failures": 0
+    },
+    {
+      "file": "series-21-tests.log",
+      "tests": 26,
+      "failures": 0
+    },
+    {
+      "file": "series-22-tests.log",
+      "tests": 27,
+      "failures": 0
+    }
+  ],
+  "targetedTests": 276,
+  "diagnosticContractTests": 2,
+  "localProducerTests": 69,
+  "localLimit": "Full local TypeScript and catalogue checks were not qualified because of memory limits and the sparse checkout. The full CI checks succeeded.",
+  "negativeControls": {
+    "SS01": 1323,
+    "SS05": 1179
+  },
+  "browser": {
+    "fields": 993,
+    "images": 979,
+    "links": 2514,
+    "decisions": 331,
+    "white": 798,
+    "orange": 195
+  },
+  "register": {
+    "before": 19108,
+    "after": 19357,
+    "removed": [],
+    "changedGames": [
+      "CAVA",
+      "DAME",
+      "ELAS",
+      "KA59",
+      "LF52",
+      "LIFE",
+      "LKEY",
+      "SIGN",
+      "SS01",
+      "SS05"
+    ],
+    "sha256": "4f1bd669e1b9efaf2fcb4db748040ef497ecf77c695cb75c8e753fb04a590be9",
+    "historicalSha256": "838d5d8bca2ebcea5aa12d94fdd7987cafe096933efe8c5993d1f4c6d6a26bcc"
+  },
+  "admissions": {
+    "principalBefore": 2127,
+    "principalAfter": 2262,
+    "panelBefore": 430,
+    "panelAfter": 544,
+    "totalBefore": 2557,
+    "totalAfter": 2806
+  },
+  "continuity": {
+    "file": "series-22-continuity.json",
+    "measures": 175,
+    "unchanged": true,
+    "actorsUnchanged": true
+  },
+  "images": [
+    {
+      "file": "series-22-images/SS01-13.png",
+      "sha256": "67d22f4337a45f67690058f2cff3a7cf12ea3674e6eac1235d2b84ebcc410205",
+      "artifact": 16491339152
+    },
+    {
+      "file": "series-22-images/SS01-270.png",
+      "sha256": "09fc849a27404f6060bce85d7da66fd4f52ca8522aaca909dda8d3d42be4bdae",
+      "artifact": 16491339152
+    },
+    {
+      "file": "series-22-images/SS01-299.png",
+      "sha256": "ebf8cf8c1790b9439ca6c30c7e3e599ebe8902063364809e3c02b8e9d1d00230",
+      "artifact": 16491339152
+    },
+    {
+      "file": "series-22-images/SS05-331.png",
+      "sha256": "c865680f7542047c8bf77aa7c8c7bc3edba5ae5bec4cc3a7e85b3b8a1b91c75c",
+      "artifact": 16491339152
+    }
+  ],
+  "remoteRefs": {
+    "refs/heads/codex/sic-clarity-lot-1": "3fb4aed9aa52b4869b35ea8947478cd1f92ee634",
+    "refs/heads/codex/sic-clarity-lot-2": "69491465ac3511f0f5d14b43fdd1098a4f01bf69",
+    "refs/heads/codex/sic-clarity-lot-3": "24ee05c75c12c0fdc3f15999854f06bc2d73f3cf",
+    "refs/heads/codex/sic-clarity-lot-4": "d74f659ae1e18bb2f40b314f3fff7dafbfd32ed0",
+    "refs/heads/codex/sic-clarity-lot-5": "fe48882abacf72fed9b34939049522afc14bfc0b",
+    "refs/heads/main": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01"
+  },
+  "checkedAt": "2026-12-11T06:04:31.916921+00:00",
+  "visualInspection": {
+    "cases": [
+      "SS01-13",
+      "SS01-270",
+      "SS01-299",
+      "SS05-330",
+      "SS05-331",
+      "LF52-23",
+      "LF52-49",
+      "LKEY-38",
+      "LKEY-39",
+      "AMZE-1",
+      "AMZE-29"
+    ],
+    "result": "No truncated text in inspected screenshots. Cropped differences and the measured restart at SS05 A331 are visible.",
+    "limits": [
+      "SS01 crops remain small without displayed axes or crop origin.",
+      "SS01 A13 Why and Check remain orange.",
+      "LF52 A23 identical orange crops do not show the selection change.",
+      "SS05 A331 still contains several coordinates."
+    ]
+  }
+}

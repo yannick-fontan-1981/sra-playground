@@ -1,3 +1,5 @@
+import { capturePassages } from './passage-proof.ts';
+import { captureReading, type DecisionReading } from './decision-reading.ts';
 import type { NativeBox, NativeProjectedMove, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { cropReturn, describeMeasuredPatch, encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { sicObservedControlRecovery, sicObservedCoverageDeadlock, sicObservedGameOver, sicObservedMotionCycle, sicObservedRecoverableSupportRoute, sicObservedTransportDeadlock,
@@ -27,10 +29,12 @@ export interface ResolutionRecoveryEvent {
 }
 
 export interface ResolutionStep {
+  readonly reading?: DecisionReading;
   readonly choice?: ResolutionEvidence['choice'];
   readonly reasoning?: ResolutionReasoning;
   readonly boardFinding?: Clause;
   readonly controlHoldingClaim?: NonNullable<NativeResolution['outcome']>['controlHoldingClaim'];
+  readonly passageProof?: ReturnType<typeof capturePassages>;
   readonly controlSprites?: readonly (readonly [string, NativeRows])[];
   readonly experimentReturn?: NonNullable<NativeResolution['outcome']>['experimentReturn'];
   readonly experiment?: Omit<NonNullable<ResolutionEvidence['experiment']>, 'transferred'> & {
@@ -121,6 +125,7 @@ type Landmark = { readonly priority: number; readonly step: ResolutionStep; read
 type Recovery = { readonly text: string; readonly clause: Clause; readonly events: NonNullable<ResolutionStep['recoveryEvents']> };
 type MutableLevel = { actions: number; decisions: number; reasons: number; checks: number; contradictions: number; completedAt?: number; stop?: string;
   stopEvidenceAction?: number; stopCode?: string;
+  lastReceipt?: { readonly returnedRef: string; readonly decisionRef: string };
   entryBoard?: NativeRows; entryAction?: number; lastDecisionBoard?: NativeRows; lastDecisionAction?: number;
   readonly actionsByNumber: Map<number, Landmark>; readonly recoveries: Map<number, Recovery>;
   readonly recordedEffects: Map<number, { text: string; proof?: ResolutionStep['proof']; supportingObservationRef?: string }>; };
@@ -338,8 +343,63 @@ function describePublicResponse(response: DirectionalReturn['publicResponse']) {
     transient && patch ? `The change in animation frame ${transient.frame} was temporary. ${patch}` : ''].filter(Boolean).join(' ');
 }
 
+// A translation may account for every changed pixel, leaving no residual sample.
+// Recheck both patches on both public boards. The crop assigns no role to either patch.
+function translatedPatternProof(receipt: DirectionalReturn, before?: NativeRows, after?: NativeRows) {
+  const shift = receipt.translation, width = before?.[0]?.length;
+  if (!shift || !before || !after || !width || before.length !== after.length
+      || receipt.fromLevel !== receipt.toLevel || receipt.restart || receipt.gameOver
+      || before.some(row => row.length !== width) || after.some(row => row.length !== width)) return;
+  const { from, to, sprite, targetBefore } = shift;
+  const fits = (box: NativeBox) => box.every(Number.isInteger)
+    && box[0] >= 0 && box[1] >= 0 && box[2] >= box[0] && box[3] >= box[1]
+    && box[2] < width && box[3] < before.length;
+  if (!fits(from) || !fits(to)) return;
+  const matches = (board: NativeRows, box: NativeBox, patch: NativeRows) =>
+    patch.length === box[3] - box[1] + 1 && patch.every((row, y) => row.length === box[2] - box[0] + 1
+      && row.every((pixel, x) => board[box[1] + y]![box[0] + x] === pixel));
+  if (!matches(before, from, sprite) || !matches(before, to, targetBefore)
+      || !matches(after, to, sprite) || !matches(after, from, targetBefore)
+      || matches(before, to, sprite)) return;
+  const area = encloseReturnRegions(from, [to]);
+  return { label: 'Pattern comparison', before: cropReturn(before, area, 1), after: cropReturn(after, area, 1) };
+}
+
+// A sprite can stay still while two indicators swap, and a coarse preview can
+// miss every changed pixel. Reframe the already measured pixel sites at 1:1.
+// Cell indices are not pixels. Never use a planned site or the next level.
+export function recropDifference(receipt: DirectionalReturn, reasoning: ResolutionReasoning | undefined,
+  crop: { before: NativeRows; after: NativeRows | null }, before?: NativeRows, after?: NativeRows) {
+  const width = before?.[0]?.length, finding = reasoning?.finding;
+  if (!width || !before || !after || !receipt.changes?.totalPixels || receipt.fromLevel !== receipt.toLevel
+    || receipt.restart || receipt.gameOver || !reasoning?.findingCoversObservation || !finding || !crop.after
+    || before.length !== after.length || before.some(row => row.length !== width) || after.some(row => row.length !== width)
+    || JSON.stringify(crop.before) !== JSON.stringify(crop.after)) return;
+  const points: NativeBox[] = [];
+  function visit(value: unknown): void {
+    if (!value || typeof value !== 'object') return;
+    const site = value as Record<string, unknown>;
+    if (site.kind === 'site' && site.unit === 'pixel') {
+      const { column, row } = site;
+      if (typeof column !== 'number' || typeof row !== 'number' || !Number.isFinite(column + row)) return;
+      points.push([Math.floor(column - 1), Math.floor(row - 1), Math.ceil(column - 1), Math.ceil(row - 1)]);
+    } else for (const child of Object.values(value)) visit(child);
+  }
+  visit(finding);
+  const [first, ...others] = points;
+  if (!first || !others.length) return;
+  const [x, y, right, bottom] = encloseReturnRegions(first, others);
+  if (x < 0 || y < 0 || right >= width || bottom >= before.length) return;
+  const area: NativeBox = [Math.max(0, x - 2), Math.max(0, y - 2), Math.min(width - 1, right + 2), Math.min(before.length - 1, bottom + 2)];
+  const a = cropReturn(before, area, 1), b = cropReturn(after, area, 1);
+  if (!a.some((row, i) => row.some((pixel, j) => pixel !== b[i]![j]))) return;
+  return { label: 'Measured area', before: a, after: b,
+    caption: 'Compare the same area before and after the action. The top left is pixel (' + (area[0] + 1) + ', ' + (area[1] + 1) + ').' };
+}
+
 function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | null, won: boolean,
-  before?: NativeRows, after?: NativeRows, frames?: readonly NativeRows[]) {
+  before?: NativeRows, after?: NativeRows, frames?: readonly NativeRows[], entry?: NativeRows,
+  previous?: { readonly board: NativeRows; readonly returnedRef: string; readonly decisionRef: string }) {
   const { nativeCheck: check, explorationTrial: trial, decision } = receipt;
   const transfer = plan?.orderedTransfer;
   const result = check?.reason, lastStep = trial && receipt.explorationStep === trial.steps.length - 1;
@@ -350,7 +410,7 @@ function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | nu
   const checkResult = recordedExplorationOutcome(result);
   const contradicted = check?.experimentVerdict === 'refuted' || check?.matched === false && check.experimentVerdict !== 'undecided';
   const evidence = plan?.resolutionEvidence;
-  const reasoning = projectResolutionReasoning(receipt, plan, won, before && after ? { before, after, frames } : undefined);
+  const reasoning = projectResolutionReasoning(receipt, plan, won, before && after ? { before, after, frames, entry, previous } : undefined);
   const boardFinding = observedBoardClause(receipt, won);
   const title = transfer ? `Transfer the exposed member from support ${transfer.from} to support ${transfer.to}`
     : won && trial?.pressure?.kind === 'exit' ? 'Reach the destinations through the open door'
@@ -395,7 +455,9 @@ function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | nu
     : animation?.[1] && animation[2] ? { label: 'Contact cell', before: animation[1].pixels, after: animation[2].pixels }
     : transient && transientPatch ? { label: 'Observed animation', beforeLabel: 'Before the tested action',
       afterLabel: `Animation frame ${transient.frame} from the tested action`, before: transientPatch.before, after: transientPatch.after }
-      : crop ? { label: 'label' in crop ? crop.label : 'Changed area', before: crop.before, after: crop.after } : undefined;
+      : crop ? (!won && recropDifference(receipt, reasoning, crop, before, after))
+        || { label: 'label' in crop ? crop.label : 'Changed area', before: crop.before, after: crop.after }
+      : won ? undefined : translatedPatternProof(receipt, before, after);
   const description = pressure?.result ?? explainResult(receipt, won, evidence?.mode === 'measurement');
   return { priority: grade, why, contradicted, measured,
     checked: Boolean(check && (check.matched !== null || checkResult
@@ -544,7 +606,7 @@ export class ResolutionHistory {
   private readonly returnedObservations = new Map<string, { readonly level: number; readonly action: number }>();
   private readonly decisionObservations = new Map<string, { readonly level: number; readonly beforeAction: number }>();
 
-  observe(action: PublicAction): void {
+  observe(action: PublicAction, before?: NativeRows): void {
     if (action.sessionId !== this.session) {
       this.session = action.sessionId;
       this.lastAction = 0;
@@ -556,6 +618,12 @@ export class ResolutionHistory {
     this.lastAction = action.sequence;
     const level: MutableLevel = this.levels.get(action.level) ?? { actions: 0, decisions: 0, reasons: 0, checks: 0, contradictions: 0,
       actionsByNumber: new Map(), recoveries: new Map(), recordedEffects: new Map() };
+    // Reset can arrive before the deferred projection of the first return.
+    // Keep one independent reference per level, before any recovery is possible.
+    if (level.actions === 0 && before?.length) {
+      level.entryBoard = structuredClone(before);
+      level.entryAction = action.sequence;
+    }
     level.actions++;
     level.stop = undefined;
     level.stopCode = undefined;
@@ -604,6 +672,8 @@ export class ResolutionHistory {
     const level = this.levels.get(receipt.fromLevel);
     const entry = level?.actionsByNumber.get(receipt.sequence);
     if (!level || receipt.sessionId !== this.session || !entry || entry.captured) return;
+    const previous = level.lastDecisionBoard && level.lastReceipt && level.lastDecisionAction === receipt.sequence - 1
+      && !level.recoveries.has(receipt.sequence - 1) ? { board: level.lastDecisionBoard, ...level.lastReceipt } : undefined;
     if (before?.length) {
       if (!level.entryBoard) { level.entryBoard = structuredClone(before); level.entryAction = receipt.sequence; }
       level.lastDecisionBoard = structuredClone(before); level.lastDecisionAction = receipt.sequence;
@@ -612,15 +682,22 @@ export class ResolutionHistory {
     if (observationRef?.startsWith(`${receipt.sessionId}:epoch:`)) {
       this.returnedObservations.set(observationRef, { level: receipt.fromLevel, action: receipt.sequence });
     }
-    const { priority, step, why, checked, contradicted, measured } = summarizeReturn(receipt, plan, level.completedAt === receipt.sequence, before, after, frames);
+    // A missing first board cannot be replaced by the first later capture.
+    const initial = level.entryAction === level.actionsByNumber.keys().next().value &&
+      level.entryAction !== undefined && level.entryAction < receipt.sequence ? level.entryBoard : undefined;
+    const { priority, step, why, checked, contradicted, measured } = summarizeReturn(receipt, plan,
+      level.completedAt === receipt.sequence, before, after, frames, initial, previous);
     const evidence = plan?.resolutionEvidence;
     const choiceRef = evidence?.choice?.capturedAt.observationRef;
+    level.lastReceipt = choiceRef && observationRef && before?.length
+      ? { decisionRef: choiceRef, returnedRef: observationRef } : undefined;
     if (choiceRef) this.decisionObservations.set(choiceRef, { level: receipt.fromLevel, beforeAction: receipt.sequence });
     const focus = evidence?.boardFocus;
     const decisionFocus = focus?.length ? focus : evidence?.choice && before?.length && before[0]?.length
       ? [{ label: 'Observed board', box: [0, 0, before[0].length - 1, before.length - 1] as const }] : undefined;
     const decisionBoard = (evidence?.choice || step.completed || evidence?.retainDecisionBoard) && before && decisionFocus
       && (evidence?.choice || !isCompletionProof(step.proof?.label)) ? captureDecisionBoard(before, decisionFocus) : undefined;
+    const passageProof = capturePassages(step, receipt, before, after);
     const focusByName = (name: string) => focus?.find(region => region.label === name)?.box;
     const square = step.controlHoldingClaim && focusByName('Marked square');
     const passage = step.controlHoldingClaim && focusByName('Passage');
@@ -643,8 +720,9 @@ export class ResolutionHistory {
     const unchangedClick = fingerprint && family && receipt.command === 6 && receipt.clickPosition
         && receipt.publicResponse?.commandsUnchanged && !step.returnedToStart && !step.completed
       ? { family, fingerprint, position: receipt.clickPosition.join(',') } : undefined;
-    level.actionsByNumber.set(receipt.sequence, { priority, step: { ...step, ...(decisionBoard ? { decisionBoard } : {}),
-      ...(controlSprites ? { controlSprites } : {}) },
+    const reading = captureReading(step.choice, receipt, before, after, frames);
+    level.actionsByNumber.set(receipt.sequence, { priority, step: { ...step, ...(reading && { reading }), ...(decisionBoard ? { decisionBoard } : {}),
+      ...(passageProof ? { passageProof } : {}), ...(controlSprites ? { controlSprites } : {}) },
       captured: true, measured, decided, returnIdentity, unchangedClick });
   }
 

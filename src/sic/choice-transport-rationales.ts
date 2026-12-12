@@ -2,8 +2,7 @@ import { choiceRationale } from './choice-rationale.ts';
 import { commandTerm } from './choice-input-rationale.ts';
 import { action, check, compareTerms, count, noun, pair, relate, sentences, site, type Clause, type Term } from './reasoning-english.ts';
 import type { PushAccessPlan } from './observed-push-access.ts';
-import type { BoundExchangePlan, ExchangePlan } from './observed-exchange.ts';
-import type { PullCircuitPlan } from './observed-pull-circuits.ts';
+import type { ExchangePlan } from './observed-exchange.ts';
 import type { CoverageMovementStep } from './observed-coverage.ts';
 import type { FieldCarryPlan } from './observed-field-carry.ts';
 const cell = (key: string): Term => { const [x,y] = key.split(',').map(Number); return site(x! + 1,y! + 1,'pixel'); };
@@ -48,6 +47,25 @@ export function pushAccessChoice(plan: PushAccessPlan, index: number, details: {
     {goal:action('reach',{object:goal})});
 }
 
+const controlled = noun('piece', { modifier: 'controlled' });
+type Placement = Pick<CoverageMovementStep, 'before' | 'after' | 'reading'>;
+function placementCheck({ before, after }: Placement, marks: string[]) {
+  const initial = before.arrangement.split(';'), projected = after.arrangement.split(';');
+  const covered = marks.filter(mark => projected.includes(mark));
+  const landing = projected.find(at => !initial.includes(at));
+  const source = initial.find(at => !projected.includes(at));
+  const status = action('occupy', {subject: noun('piece',{modifier:'movable',plural:true}),
+    object: count('mark', covered.length, marks.length)});
+  const movement = landing && source
+    ? action('reach', { subject: noun('piece',{location:cell(source)}), object:cell(landing) })
+    : initial.length === projected.length && !landing && !source
+      ? action('stay',{subject:noun('piece',{modifier:'movable',plural:true}),manner:'in place'}) : undefined;
+  return sentences(action('reach',{subject:controlled,object:cell(after.actor),tense:'should'}),
+    check(movement && landing ? relate('and',movement,status) : status),
+    ...(covered.length && covered.length === marks.length && initial.some(at => !projected.includes(at))
+      ? [check(action('open',{subject:noun('passage')}))] : []));
+}
+
 export function coverageMovementChoice(steps: readonly CoverageMovementStep[], motion:'push'|'pull',index:number,marks:string[],evidence:readonly string[]) {
   const step=steps[index]!,before=step.before.arrangement.split(';'),after=step.after.arrangement.split(';');
   const gained=marks.filter(at=>after.includes(at)&&!before.includes(at));
@@ -56,7 +74,7 @@ export function coverageMovementChoice(steps: readonly CoverageMovementStep[], m
   const nextBody=next?.before.arrangement.split(';').find(at=>!next.after.arrangement.split(';').includes(at));
   const nextLanding=motion==='pull'?next?.after.actor:next?.after.arrangement.split(';').find(at=>!next.before.arrangement.split(';').includes(at));
   const covered=marks.filter(at=>before.includes(at)).length;
-  const why=gained.length?relate('so',required(noun('placement',{modifier:'complete'}),count('mark',marks.length)),
+  let why=gained.length?relate('so',required(noun('placement',{modifier:'complete'}),count('mark',marks.length)),
       action('hold',{subject:noun('piece',{modifier:'movable'}),object:noun('control',{location:cell(gained[0]!)}),tense:'can',destination:{preposition:'after',term:noun('movement',{of:noun('actor')})}}))
     : moved?sentences(action('have',{subject:noun('arrangement',{modifier:'current'}),object:count('mark',covered,marks.length,'held')}),
       ...(next&&nextBody===moved?[required(noun(motion,{modifier:'later'}),pair(
@@ -69,15 +87,46 @@ export function coverageMovementChoice(steps: readonly CoverageMovementStep[], m
       action('have',{subject:noun('arrangement',{modifier:'current'}),object:count('mark',marks.length-covered,undefined,'unheld')}),
       required(noun('placement',{modifier:'next'}),noun('actor',{location:cell(next.before.actor)})))
     : action('preserve',{subject:noun('movement',{modifier:'projected'}),object:count('mark',covered,marks.length,'held'),purpose:action('reach',{object:noun('exit')})});
+  const source = before.find(at=>!after.includes(at));
+  if (step.reading && moved && source) {
+    const motionPlan = action(motion,{object:noun('piece',{location:cell(source)}),
+      destination:gained.length ? {preposition:'onto',term:noun('mark',{location:cell(moved)})} : {preposition:'to',term:cell(moved)}});
+    const samePiece = motion==='push' && next && nextBody===moved && nextLanding && nextLanding!==moved;
+    why = gained.length
+      ? relate('so',motionPlan,relate('while',
+          action('hold',{subject:noun('piece',{article:'this'}),object:noun('mark'),tense:'can'}),
+          action('move',{subject:controlled,manner:'away'})))
+      : samePiece && nextLanding
+        ? sentences(motionPlan,action('move',{subject:noun('push',{modifier:'next'}),object:noun('piece',{modifier:'same'}),
+            destination:marks.includes(nextLanding)
+              ? {preposition:'onto',term:noun('mark',{location:cell(nextLanding)})}
+              : {preposition:'to',term:cell(nextLanding)},tense:'would'}),
+            ...(step.projectedMark && marks.includes(step.projectedMark) && !marks.includes(nextLanding)
+              ? [action('be',{subject:noun('destination',{modifier:'planned',of:noun('piece',{article:'this'})}),
+                  object:noun('mark',{location:cell(step.projectedMark)})})] : []))
+        : relate('to',motionPlan,action('prepare',{object:noun('placement',{modifier:'next'})}));
+  } else if (step.reading && next && nextBody && nextLanding) {
+    why=sentences(action('reach',{object:cell(next.before.actor),purpose:action(motion,{object:noun('piece',{location:cell(nextBody)})})}),
+      action('remain',{subject:noun('landing',{location:cell(nextLanding)}),state:'empty',tense:'must'}));
+  } else if (step.reading?.layout?.exit && !next && !moved && marks.length && covered===marks.length
+    && before.length===after.length && before.every(at=>after.includes(at)) && step.before.actor!==step.after.actor) {
+    const exit=cell(step.reading.layout.exit);
+    why=sentences(relate('while',action('move',{destination:{preposition:'to',term:cell(step.after.actor)}}),
+      action('hold',{subject:noun('piece',{modifier:'placed',plural:true}),object:count('mark',covered,marks.length)})),
+      step.after.actor===step.reading.layout.exit
+        ? check(action('advance',{subject:noun('level'),destination:{preposition:'at',term:noun('exit',{location:exit})}}))
+        : check(action('allow',{subject:noun('placement',{article:'this'}),object:noun('level'),
+            purpose:action('advance',{destination:{preposition:'at',term:noun('exit',{location:exit})}})})));
+  }
   return choiceRationale('coverage.'+(gained.length?'hold_new_mark':moved?'prepare_remaining_placement':next?'reach_interaction_stance':'preserve_coverage'),why,
     {step,motion,gained,moved:moved??null,next:next??null,nextBody:nextBody??null,nextLanding:nextLanding??null,marks,covered},evidence,
-    {goal:action('cover',{object:count('mark',marks.length)})});
+    {goal:action('cover',{object:count('mark',marks.length)}), expected:placementCheck(step,marks)});
 }
 
-export function coveragePlanChoice(facts:{actor:string;bodyCount:number;held:number;marks:string[];motion:'push'|'pull';exit:string;
+export function coveragePlanChoice(facts:{projection?:Placement;actor:string;bodyCount:number;held:number;marks:string[];motion:'push'|'pull';exit:string;
   verify:boolean;retained:boolean;routeCommands:number;command:string},evidence:readonly string[]) {
   const complete=facts.held===facts.marks.length;
-  const why=facts.verify?sentences(action('find',{subject:noun('search'),object:noun('placement',{modifier:'complete'}),negative:true,tense:'past'}),
+  let why=facts.verify?sentences(action('find',{subject:noun('search'),object:noun('placement',{modifier:'complete'}),negative:true,tense:'past'}),
     action('have',{subject:noun('passage',{modifier:'unverified'}),object:noun('test',{modifier:'remaining'})}))
     :complete?sentences(action('hold',{subject:count('piece',facts.bodyCount),object:count('mark',facts.held,facts.marks.length)}),
       action('have',{subject:noun('arrangement',{modifier:'current'}),object:noun('route',{modifier:'projected'}),destination:{preposition:'to',term:noun('exit',{location:cell(facts.exit)})}}),
@@ -86,93 +135,29 @@ export function coveragePlanChoice(facts:{actor:string;bodyCount:number;held:num
       action('change',{subject:noun(facts.motion,{modifier:'measured'}),object:noun('occupancy'),tense:'can',destination:{preposition:'without',term:noun('actor',{modifier:'stationary'})}}),
       action('find',{subject:noun('search'),object:noun('placement',{modifier:'simultaneous',of:count('piece',facts.bodyCount)}),tense:'past',
         destination:{preposition:'within',term:count('command',facts.routeCommands)}}));
+  if(!facts.verify && !complete && facts.projection && facts.motion==='push'){
+    const {before,after}=facts.projection, start=before.arrangement.split(';'), end=after.arrangement.split(';');
+    const removed=start.filter(p=>!end.includes(p)), added=end.filter(p=>!start.includes(p));
+    if(removed.length===1 && added.length===1 && removed[0]===after.actor && before.actor===facts.actor
+      && start.length===facts.bodyCount && facts.held===facts.marks.filter(m=>start.includes(m)).length){
+      const target=added[0]!, held=facts.marks.filter(m=>end.includes(m)).length;
+      why=sentences(action('push',{object:noun('piece',{location:cell(removed[0]!)}),
+        destination:facts.marks.includes(target) ? {preposition:'onto',term:noun('mark',{location:cell(target)})}
+          : {preposition:'to',term:cell(target)}}),
+        action('occupy',{subject:noun('piece',{modifier:'movable',plural:true}),object:count('mark',held,facts.marks.length),
+          tense:'should',destination:{preposition:'after',term:noun('push',{article:'this'})}}),
+        action('use',{subject:noun('plan'),object:count('command',facts.routeCommands),
+          purpose:relate('and', action('cover',{object:count('mark',facts.marks.length,facts.marks.length)}),
+            action('reach',{object:noun('exit',{location:cell(facts.exit)})}))}));
+    }
+  }
   return choiceRationale('coverage.'+(facts.verify?'test_barrier_after_route_failure':complete?'test_exit_with_full_coverage':'prepare_simultaneous_coverage'),why,facts,evidence,
-    {goal:action(complete?'reach':'cover',{object:complete?noun('exit',{location:cell(facts.exit)}):count('mark',facts.marks.length)})});
+    {...(facts.projection ? {expected:placementCheck(facts.projection,facts.marks)} : {}), goal:action(complete?'reach':'cover',{object:complete?noun('exit',{location:cell(facts.exit)}):count('mark',facts.marks.length)})});
 }
 
-type CircuitChanges={bodies:string[];vacatedBodies:string[];pressed:string[];released:string[];opened:PullCircuitPlan['field']['gates'];closed:PullCircuitPlan['field']['gates']};
-export function pullCircuitChoice(plan:PullCircuitPlan,index:number,effect:CircuitChanges,evidence:readonly string[]) {
-  const before=plan.steps[index-1]?.after??plan.start,step=plan.steps[index]!;
-  const path=plan.choicePath??plan.steps;
-  const nextIndex=path.findIndex((leg,i)=>i>index&&(leg.after.bodies.some(at=>!path[i-1]!.after.bodies.includes(at))
-    ||leg.after.closed.some((closed,j)=>closed!==path[i-1]!.after.closed[j])));
-  const next=nextIndex<0?undefined:path[nextIndex]!,nextBefore=nextIndex<0?undefined:path[nextIndex-1]!.after;
-  const stance=nextBefore?.actor;
-  const futurePull=next&&!next.actuated&&nextBefore&&next.after.bodies.some(at=>!nextBefore.bodies.includes(at));
-  const futurePiece=futurePull?nextBefore!.bodies.find(at=>!next!.after.bodies.includes(at)):undefined;
-  const futureGateCrossing=path.slice(index+1).find(leg=>effect.opened.some(gate=>gate.at===leg.after.actor));
-  const gateEffects=[...effect.opened.map(gate=>action('open',{subject:noun('passage',{location:cell(gate.at)}),tense:'can'})),
-    ...effect.closed.map(gate=>action('close',{subject:noun('passage',{location:cell(gate.at)}),tense:'can'}))];
-  const pullStance=futurePiece&&stance?sentences(
-    required(noun('pull',{modifier:'measured'}),pair(noun('piece',{modifier:'adjacent',location:cell(futurePiece)}),noun('landing',{modifier:'free',location:cell(next!.after.actor)}))),
-    action('prepare',{subject:noun('approach',{modifier:'current'}),object:noun('position',{location:cell(stance)}),
-      purpose:action('pull',{object:noun('piece'),destination:{preposition:'to',term:cell(stance)}})})):undefined;
-  let criterion:string,why:Clause;
-  if(plan.revelation){criterion='uncover_ambiguous_gate';why=sentences(action('cover',{subject:noun('piece'),object:noun('orientation',{of:noun('passage')})}),
-    action('support',{subject:count('orientation',plan.revelation.length,undefined,'compatible'),object:noun('displacement',{modifier:'same'}),purpose:action('reveal',{object:noun('orientation')})}));}
-  else if(step.actuated){
-    const from=step.gateMotion??before, shiftedBodies=step.after.bodies.filter(at=>!from.bodies.includes(at));
-    const subject=noun(shiftedBodies.length?'piece':'actor');
-    const gate=step.gateMotion?.shifts[0]?.gate
-      ??effect.closed.find(gate=>from.bodies.includes(gate.at)||from.actor===gate.at)?.at;
-    criterion='use_gate_displacement';why=sentences(
-      action('predict',{subject:noun('model'),object:noun('passage',{modifier:'occupied',...(gate?{location:cell(gate)}:{})})}),
-      action('move',{subject:noun('movement',{modifier:'modeled',of:noun('passage')}),object:subject,tense:'can',
-        destination:{preposition:'to',term:shiftedBodies.length===1?cell(shiftedBodies[0]!):shiftedBodies.length?count('position',shiftedBodies.length,undefined,'free'):cell(step.after.actor)}}),
-      ...(shiftedBodies.some(at=>Object.hasOwn(plan.field.marks,at))?[action('hold',{subject:noun('piece',{modifier:'same'}),object:noun('control'),tense:'can',
-        purpose:action('change',{object:noun('passage',{modifier:'other'})})})]:[]));
-  }
-  else if((effect.pressed.length||effect.released.length)&&(effect.opened.length||effect.closed.length)){
-    const pressing=effect.pressed.length>0,mark=(pressing?effect.pressed:effect.released)[0]!;
-    criterion=pressing?'press_linked_gate':'release_linked_gate';
-    why=sentences(...(pullStance?[pullStance]:[]),
-      relate('when',sentences(...gateEffects),action(pressing?'hold':'release',{
-        subject:noun((pressing?step.after:before).bodies.includes(mark)?'piece':'actor'),object:noun('control',{location:cell(mark)}),tense:'present'})),
-      ...(futureGateCrossing?[required(noun('crossing',{modifier:'later'}),noun('passage',{modifier:'open',location:cell(futureGateCrossing.after.actor)}))]:[]));
-  }
-  else if(effect.pressed.some(at=>step.after.bodies.includes(at))){criterion='leave_control_held';why=relate('so',required(noun('passage'),noun('control',{modifier:'held'})),action('hold',{subject:noun('piece',{modifier:'movable'}),object:noun('control'),tense:'can',destination:{preposition:'after',term:noun('movement',{of:noun('actor')})}}));}
-  else if(effect.bodies.length){criterion='pull_for_later_access';why=sentences(required(noun('pull',{modifier:'measured'}),pair(noun('piece',{modifier:'adjacent'}),noun('landing',{modifier:'free'}))),
-    required(noun('route',{modifier:'projected'}),count('piece',effect.bodies.length,undefined,'placed')));}
-  else if(next&&stance){criterion='reach_gate_or_pull_stance';why=pullStance??required(noun(next.actuated?'movement':'contact',{modifier:'planned'}),noun('actor',{location:cell(stance)}),
-    action('change',{object:next.actuated?noun('position',{of:noun('piece')}):noun('access')}));}
-  else {criterion='walk_through_open_gates';why=sentences(action('have',{subject:noun('arrangement',{of:noun('passage',{plural:true})}),object:noun('route',{modifier:'projected'}),destination:{preposition:'to',term:noun('exit',{location:cell(plan.field.goal)})}}),
-    action('require',{subject:noun('movement',{modifier:'next'}),object:noun('displacement',{of:noun('piece')}),negative:true}));}
-  if(index===0&&plan.routeEvidence)why=sentences(why,plan.routeEvidence.retained?action('match',{subject:noun('return',{modifier:'earlier'}),object:noun('route',{modifier:'projected'}),tense:'past'})
-    :action('find',{subject:noun('model'),object:noun(plan.routeEvidence.reachesExit?'route':'placement',{of:count('command',plan.routeEvidence.commands)}),tense:'past'}));
-  return choiceRationale('circuit.'+criterion,why,{index,before,step,effect,next:next??null,nextBefore:nextBefore??null,stance:stance??null,
-    futurePiece:futurePiece??null,futureGateCrossing:futureGateCrossing??null,
-    routeEvidence:plan.routeEvidence??null,revelation:plan.revelation?.map(candidate=>candidate.pose)??null},evidence,
-    {goal:action('reach',{object:noun('exit',{location:cell(plan.field.goal)})})});
-}
+export { pullCircuitChoice } from './choice-pull-circuit-rationale.ts';
 
-export function boundExchangeChoice(plan:BoundExchangePlan,index:number,details:{swap:boolean;threatSwap:boolean;leavesWeight:boolean;preservedControl:boolean;openFloor:boolean;passageOpen:boolean;clearance:number},evidence:readonly string[]){
-  const before=plan.steps[index-1]?.after??plan.pose,step=plan.steps[index]!,{field}=plan;
-  let criterion:string,why:Clause;
-  if(plan.bridgeTarget&&!before.bridges?.includes(plan.bridgeTarget)){criterion='prepare_support_by_gate';why=sentences(
-    action('form',{subject:noun('contact',{modifier:'earlier'}),object:noun('foothold'),tense:'past'}),required(noun('route'),noun('foothold',{location:cell(plan.bridgeTarget)})));}
-  else if(details.leavesWeight){criterion='exchange_to_hold_control';why=relate('so',required(noun('passage'),noun('control',{modifier:'held',location:cell(before.actor)})),
-    action('preserve',{subject:noun('transfer',{modifier:'measured'}),object:noun('placement'),tense:'can',destination:{preposition:'after',term:noun('movement',{of:noun('actor')})}}));}
-  else if(plan.pressureTarget&&!before.pieces.includes(plan.pressureTarget)&&before.actor!==plan.pressureTarget){criterion=field.unresolvedControls?.includes(plan.pressureTarget)?'approach_unmeasured_control':'prepare_linked_pressure';why=criterion==='approach_unmeasured_control'
-    ?sentences(action('identify',{subject:noun('observation',{modifier:'earlier',plural:true}),object:noun('passage'),negative:true,
-        destination:{preposition:'for',term:noun('control',{location:cell(plan.pressureTarget)})}}),
-      relate('so',action('hold',{subject:noun('arrangement',{modifier:'current'}),object:noun('control',{location:cell(plan.pressureTarget)}),negative:true}),
-        action('hold',{subject:noun('route',{modifier:'projected',...(plan.pressureProbe?{of:count('command',plan.pressureProbe.pathLength)}:{})}),
-          object:noun('control',{location:cell(plan.pressureTarget)}),tense:'can',purpose:action('test',{object:noun('effect',{of:noun('control')})})})))
-    :placementNeed(cell(plan.pressureTarget));}
-  else if(details.threatSwap){criterion='exchange_avoiding_threat';why=sentences(action('move',{subject:noun('transfer',{modifier:'measured'}),object:noun('obstacle'),destination:{preposition:'to',term:cell(before.actor)}}),
-    action('have',{subject:noun('route',{modifier:'projected'}),object:noun('landing',{modifier:'free',plural:true}),destination:{preposition:'for',term:count('piece',2)}}));}
-  else if(details.swap){criterion='exchange_to_clear_landing';why=relate('so',action('occupy',{subject:noun('piece'),object:cell(step.after.actor)}),
-    action('clear',{subject:noun('transfer',{modifier:'measured'}),object:noun('landing'),tense:'can'}));}
-  else if(details.passageOpen){criterion='cross_open_passage';why=relate('so',action('stay',{subject:noun('passage',{location:cell(step.after.actor)}),state:'open'}),
-    action('support',{subject:noun('arrangement',{modifier:'current'}),object:noun('crossing')}));}
-  else if(details.preservedControl){criterion='keep_pressure_while_crossing';why=action('hold',{subject:noun('piece',{modifier:'placed'}),object:noun('control',{location:cell(plan.pressureTarget!)}),purpose:action('keep',{object:noun('passage'),state:'open'})});}
-  else if(field.threat&&details.clearance>=2){criterion='keep_hazard_clearance';why=sentences(action('end',{subject:noun('landing',{modifier:'earlier'}),object:noun('trial'),tense:'past'}),
-    action('have',{subject:noun('landing',{modifier:'projected'}),object:noun('distance',{of:count('square',details.clearance)}),destination:{preposition:'from',term:noun('hazard',{modifier:'nearest'})}}));}
-  else {criterion='use_unoccupied_route';why=sentences(action('occupy',{subject:noun('piece'),object:noun('landing',{modifier:'next',location:cell(step.after.actor)}),negative:true}),
-    action('preserve',{subject:noun('movement',{modifier:'projected'}),object:noun('placement',{of:noun('piece',{plural:true})})}));}
-  return choiceRationale('exchange.'+criterion,why,{index,before,step,...details,pressureTarget:plan.pressureTarget??null,bridgeTarget:plan.bridgeTarget??null,
-    pressureProbe:plan.pressureProbe??null,unresolvedControls:field.unresolvedControls??[],doors:field.doors,exit:field.exit},evidence,{goal:action('reach',{object:noun('exit',{location:cell(field.exit)})})});
-}
+export { boundExchangeChoice } from './choice-bound-exchange-rationale.ts';
 
 export function exchangeTrialChoice(plan:ExchangePlan, evidence:readonly string[], index=0,
   before?:{actor:string;pieces:string[]}, after=plan.route?.[index]?.pose??plan.prediction.pose) {
@@ -265,7 +250,7 @@ export function fieldCarryChoice(plan:FieldCarryPlan,index:number,details:{place
 type TravelScore={cell:string;score:number;goal:boolean;cost:number;near:number;switchBonus:number};
 export function travelChoice(phase:'unmapped_direction'|'switch_on_changed_surface'|'select_cheaper_actor'|'reach_mark_before_contact'|'rank_contact'|'reuse_switch'
   |'test_switch'|'approach_separation'|'test_separation', facts:{command:string;actor:string;target:string;active?:TravelScore|null;runner?:TravelScore|null;
-    peer?:TravelScore|null;reuse?:string;patternCount?:number;departure?:string;knownDirections?:number},evidence:readonly string[]) {
+    grid?:import('./observed-travel-frontier.ts').ObservedTravel['grid'];landing?:string;peer?:TravelScore|null;reuse?:string;patternCount?:number;departure?:string;knownDirections?:number},evidence:readonly string[]) {
   const target=noun('landing',{location:cell(facts.target)}),op=commandTerm(facts.command)??noun('control');
   let why:Clause;
   if(phase==='unmapped_direction')why=sentences(action('have',{subject:noun('comparison'),object:count('direction',facts.knownDirections!,undefined,'measured')}),
@@ -290,9 +275,40 @@ export function travelChoice(phase:'unmapped_direction'|'switch_on_changed_surfa
     action('have',{subject:noun('landing',{modifier:'observed',location:cell(facts.reuse!)}),object:noun('route'),destination:{preposition:'to',term:target}}));
   else if(phase==='test_switch')why=relate('so',action('have',{subject:noun('surface',{modifier:'changed'}),object:noun('control',{modifier:'untested'})}),
     action('open',{subject:op,object:noun('access'),tense:'may'}));
+  else if (facts.departure && facts.patternCount) {
+    const adjacent = noun('object',{location:cell(facts.target)});
+    const question = check(action('follow',{subject:adjacent,object:controlled,
+      destination:{preposition:'into',term:cell(facts.departure)}}));
+    const purpose = check(action('follow',{subject:adjacent,object:controlled}));
+    why = sentences(action('have',{subject:noun('board'),object:count('object',facts.patternCount,undefined,'matching')}),
+      phase === 'approach_separation'
+        ? action('reach',{subject:controlled,tense:'must',object:cell(facts.departure),purpose})
+        : action('leave',{subject:controlled,object:cell(facts.departure),tense:'can',purpose:question}));
+  }
   else why=sentences(action('have',{subject:noun('board'),object:count('object',facts.patternCount!,undefined,'matching')}),
     required(noun('test',{of:noun('following')}),noun('position',{modifier:'vacated',location:cell(facts.departure!)})),
     phase==='approach_separation'?required(noun('departure'),noun('actor',{location:cell(facts.departure!)}))
       :action('move',{subject:noun('object',{location:cell(facts.target)}),destination:{preposition:'to',term:cell(facts.departure!)},tense:'may'}));
-  return choiceRationale('travel.'+phase,why,facts,evidence,{goal:action(phase==='select_cheaper_actor'?'select':'test',{object:target})});
+  let expected:Clause|undefined;
+  if(facts.landing && facts.grid && facts.landing !== facts.actor) {
+    const landing = action('reach',{subject:controlled,object:cell(facts.landing),tense:'should'});
+    const pattern = noun('object',{location:cell(facts.target)});
+    if (phase==='rank_contact') {
+      expected=sentences(landing,check(action('change',{subject:noun('pattern',{location:cell(facts.target)})})));
+      const a=facts.active!, b=facts.runner;
+      if (b && a.cell===facts.target && a.cell!==b.cell && a.score<b.score && !a.switchBonus && a.cost+4*a.near===a.score) {
+        why=sentences(action(facts.landing===a.cell?'test':'approach',{object:noun('contact',{location:cell(a.cell)}),
+            destination:{preposition:'before',term:noun('contact',{location:cell(b.cell)})}}),
+          action('cost',{subject:noun('route',{modifier:'selected'}),object:count('point',a.cost)}),
+          action('be',{subject:noun('mark',{modifier:'nearest'}),object:count('cell',a.near),manner:'away'}),
+          action('add',{subject:noun('cell',{article:'each'}),object:count('point',4)}),
+          action('be',{subject:noun('score',{modifier:'total'}),object:count('point',a.score),
+            destination:{preposition:'against',term:count('point',b.score)}}));
+      }
+    } else if (phase==='approach_separation') expected=sentences(landing,
+      check(action('stay',{subject:pattern,manner:'in place'})));
+    else if (phase==='test_separation' && facts.departure===facts.actor) expected=sentences(landing,
+      check(action('move',{subject:pattern,destination:{preposition:'into',term:cell(facts.actor)}})));
+  }
+  return choiceRationale('travel.'+phase,why,facts,evidence,{...(expected?{expected}:{}),goal:action(phase==='select_cheaper_actor'?'select':'test',{object:target})});
 }

@@ -1,0 +1,26 @@
+{
+  "schema": "sic.clarity-lot-1-viewer-install.v1",
+  "game": "SS03",
+  "sourceSha": "9cd99f85155c81c634eeffa58b0069ca8324604b",
+  "reviewSha256": "61c6e19c7bcd2bb8f7bf63b894531cb0c52135e57b73ce8a89ab0ccb4639f2a1",
+  "proofSha256": "5f7359d669a39e459157c9fe0c677ce23926ac664756a7273d70c8fb4213fc29",
+  "counts": {
+    "reason": {
+      "approved": 130,
+      "rejected": 361,
+      "pending": 0
+    },
+    "expectation": {
+      "approved": 193,
+      "rejected": 298,
+      "pending": 0
+    },
+    "result": {
+      "approved": 0,
+      "rejected": 491,
+      "pending": 0
+    }
+  },
+  "fields": 1473,
+  "nativeReplay": false
+}

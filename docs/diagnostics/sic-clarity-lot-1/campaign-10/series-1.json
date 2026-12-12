@@ -1,0 +1,269 @@
+{
+  "series": 1,
+  "scope": {
+    "commands": 199,
+    "games": 2,
+    "editorialAnchors": 73,
+    "editorialFields": 219,
+    "nativeProofsReused": true,
+    "newNativeReplay": false,
+    "method": "Vérification automatique de chaque commande depuis le niveau 1. Revue ciblée des ancrages C9 complétés par les moments de décision et les révisions C10."
+  },
+  "games": [
+    {
+      "game": "GORI",
+      "anchors": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        21,
+        30,
+        32,
+        34,
+        43,
+        44,
+        46
+      ],
+      "axes": [
+        4.5,
+        4.6,
+        4.8,
+        4.8
+      ],
+      "axisReasons": [
+        "Les deux retours réunissent réglages et essai, au prix de deux phrases de plus. A16 et A17 restent difficiles à lire isolément.",
+        "La cause du choix reste celle des Why signés. Le compteur de remplissage est mesuré sur la plage de la jauge. Le fait antérieur et les deux mesures courantes restent distincts.",
+        "A5–7 et A16–18 permettent de suivre le même réemploi dans deux issues différentes. Le +3 ancien précède le 25 → 27, puis la seconde commande exploite le +2 et atteint 29.",
+        "Les pixels modifiés, la référence du retour précédent et le remplissage confirment le contraste. A7 garde les 9,2 pixels de distance en image 24. A18 garde le chevauchement en image 23."
+      ],
+      "gain": "Deux Observed libres relient la dernière mesure et son réemploi au test du contact. À A7, le contact reste sans confirmation. À A18, le jeu valide le niveau.",
+      "limits": "Les six champs A16–17 sont protégés. Le contraste ne devient explicite qu’à A18. A21 interdit de conclure à partir du seul chevauchement et A43 laisse l’identité des silhouettes ouverte.",
+      "decisions": [
+        {
+          "action": 7,
+          "field": "result",
+          "reason": "Relier les deux mesures et la préparation du clic à l’écart final."
+        },
+        {
+          "action": 18,
+          "field": "result",
+          "reason": "Rattacher la référence antérieure de trois pixels au réglage observé de deux, sans altérer le suivi ni le constat de fin."
+        }
+      ]
+    },
+    {
+      "game": "KEYD",
+      "anchors": [
+        5,
+        8,
+        20,
+        43,
+        44,
+        51,
+        54,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        81,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        114,
+        115,
+        116,
+        117,
+        118,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        132,
+        135,
+        139,
+        141,
+        142,
+        143,
+        144,
+        145,
+        152,
+        153
+      ],
+      "axes": [
+        4.6,
+        4.8,
+        4.8,
+        4.8
+      ],
+      "axisReasons": [
+        "La réserve minimale et la prévision sont lisibles séparément. Les adresses répétées des cases et du marqueur restent coûteuses dans les séquences de transfert.",
+        "Les quatre recharges gardent la prévision dans le Check. Les neuf opérations sous masque présentent la place ou le contenu comme une projection. La conservation attendue peut être contredite à A132.",
+        "A54, A60–62 conservent dépôt puis ouverture puis reprise. A8 montre une consommation, A99 prépare le passage, A105 constate le maintien et A118 réutilise ce fait. Les seize Why C9 restent identiques.",
+        "A51 confirme la prévision de 21. A81 donne 19 pour 21 prévus. À A107 la jauge affiche 18 pour 22 prévus et 15 nécessaires. A141 donne 16 pour 20 et 12 nécessaires. Le marqueur du slot permet une comparaison sans révéler la couleur."
+      ],
+      "gain": "Treize Why et treize Check séparent besoin, projection et vérification. En L6, les passages, les dépôts et les prises sous masque renvoient à la case et au marqueur consultables.",
+      "limits": "A126 et A144 limitent la lecture de l’inventaire. Le contrôle de passage peut étayer une conservation sans identification directe. Le manque de quatre unités à deux reprises ne prouve aucune pénalité systématique.",
+      "decisions": [
+        {
+          "action": 51,
+          "field": "reason",
+          "reason": "Motiver la recharge par le manque de réserve avant le geste."
+        },
+        {
+          "action": 51,
+          "field": "expectation",
+          "reason": "Distinguer la prévision sur la jauge du minimum nécessaire après recharge."
+        },
+        {
+          "action": 81,
+          "field": "reason",
+          "reason": "Motiver la recharge par le manque de réserve avant le geste."
+        },
+        {
+          "action": 81,
+          "field": "expectation",
+          "reason": "Distinguer la prévision sur la jauge du minimum nécessaire après recharge."
+        },
+        {
+          "action": 107,
+          "field": "reason",
+          "reason": "Motiver la recharge par le manque de réserve avant le geste."
+        },
+        {
+          "action": 107,
+          "field": "expectation",
+          "reason": "Distinguer la prévision sur la jauge du minimum nécessaire après recharge."
+        },
+        {
+          "action": 141,
+          "field": "reason",
+          "reason": "Motiver la recharge par le manque de réserve avant le geste."
+        },
+        {
+          "action": 141,
+          "field": "expectation",
+          "reason": "Distinguer la prévision sur la jauge du minimum nécessaire après recharge."
+        },
+        {
+          "action": 124,
+          "field": "reason",
+          "reason": "Situer le contenu supposé par la route et le passage visé sous masque."
+        },
+        {
+          "action": 124,
+          "field": "expectation",
+          "reason": "Comparer entrée, prédiction de maintien ou de libération et marqueur sans identifier directement le contenu."
+        },
+        {
+          "action": 132,
+          "field": "reason",
+          "reason": "Situer le contenu supposé par la route et le passage visé sous masque."
+        },
+        {
+          "action": 132,
+          "field": "expectation",
+          "reason": "Comparer entrée, prédiction de maintien ou de libération et marqueur sans identifier directement le contenu."
+        },
+        {
+          "action": 139,
+          "field": "reason",
+          "reason": "Situer le contenu supposé par la route et le passage visé sous masque."
+        },
+        {
+          "action": 139,
+          "field": "expectation",
+          "reason": "Comparer entrée, prédiction de maintien ou de libération et marqueur sans identifier directement le contenu."
+        },
+        {
+          "action": 152,
+          "field": "reason",
+          "reason": "Situer le contenu supposé par la route et le passage visé sous masque."
+        },
+        {
+          "action": 152,
+          "field": "expectation",
+          "reason": "Comparer entrée, prédiction de maintien ou de libération et marqueur sans identifier directement le contenu."
+        },
+        {
+          "action": 127,
+          "field": "reason",
+          "reason": "Présenter le dépôt comme un essai pour libérer une place."
+        },
+        {
+          "action": 127,
+          "field": "expectation",
+          "reason": "Croiser le retour au sol avec la variation du marqueur et le contrôle du transfert."
+        },
+        {
+          "action": 143,
+          "field": "reason",
+          "reason": "Présenter le dépôt comme un essai pour libérer une place."
+        },
+        {
+          "action": 143,
+          "field": "expectation",
+          "reason": "Croiser le retour au sol avec la variation du marqueur et le contrôle du transfert."
+        },
+        {
+          "action": 129,
+          "field": "reason",
+          "reason": "Distinguer place supposée libre et objet visible à prendre pour le passage."
+        },
+        {
+          "action": 129,
+          "field": "expectation",
+          "reason": "Tester le retrait au sol et le changement du marqueur sans présumer la couleur derrière le masque."
+        },
+        {
+          "action": 135,
+          "field": "reason",
+          "reason": "Distinguer place supposée libre et objet visible à prendre pour le passage."
+        },
+        {
+          "action": 135,
+          "field": "expectation",
+          "reason": "Tester le retrait au sol et le changement du marqueur sans présumer la couleur derrière le masque."
+        },
+        {
+          "action": 145,
+          "field": "reason",
+          "reason": "Distinguer place supposée libre et objet visible à prendre pour le passage."
+        },
+        {
+          "action": 145,
+          "field": "expectation",
+          "reason": "Tester le retrait au sol et le changement du marqueur sans présumer la couleur derrière le masque."
+        }
+      ]
+    }
+  ]
+}

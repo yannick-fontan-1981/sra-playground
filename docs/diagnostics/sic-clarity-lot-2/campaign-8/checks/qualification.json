@@ -1,0 +1,186 @@
+{
+  "sha": "adb559af3c176092e2fef0861d8f1d1a743052b0",
+  "runs": {
+    "playground": 48705774523,
+    "retained": 48705774536
+  },
+  "artifacts": {
+    "browser": "16485065492",
+    "contact": "16482903335",
+    "historical": "16483842744"
+  },
+  "words": [
+    299,
+    1105,
+    483
+  ],
+  "decisions": {
+    "preserve": 196,
+    "admit": 77,
+    "keep legacy": 15,
+    "reword": 6
+  },
+  "admissions": {
+    "SS07": 2,
+    "BP35": 9,
+    "RE86": 37,
+    "SK48": 1,
+    "CGWL": 2,
+    "COLM": 26
+  },
+  "rewordings": [
+    [
+      "SK48",
+      212,
+      "reason",
+      200,
+      77
+    ],
+    [
+      "SK48",
+      286,
+      "expectation",
+      141,
+      76
+    ],
+    [
+      "SK48",
+      293,
+      "expectation",
+      141,
+      76
+    ],
+    [
+      "SK48",
+      301,
+      "reason",
+      199,
+      77
+    ],
+    [
+      "CWSE",
+      113,
+      "reason",
+      222,
+      95
+    ],
+    [
+      "CWSE",
+      114,
+      "reason",
+      202,
+      82
+    ]
+  ],
+  "registry": "ef3a6c145fdc62c0f0d54cbf24e401d1240347f59f968f5d2a46112bb96f69b7",
+  "reviewsSha256": "c67494ecd53412f1972e2cc83166091a6a25f8aa72db9d26b30484cf450db978",
+  "retained": {
+    "games": {
+      "FT09": {
+        "actions": 75,
+        "fields": 225,
+        "white": {
+          "reason": 75,
+          "expectation": 75,
+          "result": 75
+        },
+        "orange": 0
+      },
+      "SPOR": {
+        "actions": 121,
+        "fields": 363,
+        "white": {
+          "reason": 89,
+          "expectation": 102,
+          "result": 113
+        },
+        "orange": 59
+      },
+      "ESCT": {
+        "actions": 118,
+        "fields": 354,
+        "white": {
+          "reason": 39,
+          "expectation": 101,
+          "result": 89
+        },
+        "orange": 125
+      }
+    },
+    "resets": {
+      "resets": 5,
+      "fields": 15,
+      "white": 11
+    },
+    "refreshed": false
+  },
+  "continuity": {
+    "games": 27,
+    "levels": 175,
+    "commands": 8551,
+    "sameAsLocal": true
+  },
+  "tests": {
+    "tests": 547,
+    "pass": 547,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "joint": [
+    {
+      "sha": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "actions": 3339,
+      "games": 21,
+      "signed": 8823,
+      "lotTwoSignatures": 3991,
+      "changes": 81
+    },
+    {
+      "sha": "bfd8373355acf35ddb00ad0db7a2c67112d58462",
+      "actions": 549,
+      "games": 1,
+      "signed": 1275,
+      "lotTwoSignatures": 1275,
+      "changes": 2
+    }
+  ],
+  "live": {
+    "start": {
+      "game": "R11L",
+      "plan": "sic",
+      "actions": "0",
+      "levels": "0",
+      "message": "Ready to run from level 1."
+    },
+    "end": {
+      "game": "R11L",
+      "plan": "sic",
+      "actions": "97",
+      "levels": "6",
+      "message": "The game reports WIN."
+    },
+    "levels": [
+      "Level 1 · completed",
+      "Level 2 · completed",
+      "Level 3 · completed",
+      "Level 4 · completed",
+      "Level 5 · completed",
+      "Level 6 · completed"
+    ]
+  },
+  "contact": {
+    "sourceSha": "6c234e2c47a41e22080ef35b4f8175dd984803a4",
+    "fields": 33,
+    "images": 33,
+    "links": 73,
+    "verified": true
+  },
+  "proofs": {
+    "C6": 127,
+    "C7": 101,
+    "otherLots": 11336,
+    "SPOR": 12,
+    "SS07": 219
+  }
+}

@@ -1,0 +1,37 @@
+# Série 3 · Distinguer le geste immédiat de sa cible
+
+**56 textes déjà blancs proposés au renouvellement sur 28 actions.** Les 28 Observed restent inchangés, dont celui de SK48 A341 en orange. Comparaison chronologique entre l’anglais hérité, le rendu admis de campagne 5 et la proposition de campagne 6, sur les mêmes certificats. Les [reçus](../campaign-4/sources.json) des deux jeux ont pour origine `bdb3c184`. Les textes C5 viennent de [l’artefact 16470177874](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48675892661/artifacts/16470177874) et du registre testé à `0681ed52`.
+
+| Lecture des trois champs | Why hérité → C5 → C6 | Check hérité → C5 → C6 | Observed hérité → C5 → C6 |
+|---|---:|---:|---:|
+| SK48 A220, 221, 253, 297, 341 | 393 → 920 → 358 | 90 → 650 → 332 | 150 → 182 → 182 |
+| LOGI A8–30 | 1 213 → 3 008 → 1 415 | 391 → 1 318 → 905 | 510 → 702 → 702 |
+
+Comptage par mots séparés par des espaces, sur ces fenêtres seulement. La sélection repose sur le contenu et les preuves. Le texte hérité souvent plus court omet, selon les cas, la comparaison des réglages, la position du prochain bouton ou une partie des pièces à vérifier.
+
+## SK48 · Conserver l’ordre pendant un déplacement latéral
+
+Le [composeur](../../../../src/sic/concise-choice-en.ts) vérifie les faits de [l’ordre par contact](../../../../src/sic/choice-ordered-contact-rationale.ts), la mesure de la commande, le support sélectionné, le décalage des deux extrémités et les couleurs attendues **dans le sens du support**. La représentation compacte exige que toutes les positions du groupe ordonné soient disponibles, que l’autre support reste en place et que le bilan de chaque ordre soit inchangé. Le cas où le simulateur omet le geste est présenté comme une prévision. Il dépend de la suite choisie.
+
+- **L6, A220–221.** Après A219, le support vertical est à la colonne 38. Le Why hérité donne seulement une partie des positions et enchaîne le présent et la suite. C5 donne les trois mais répète les coordonnées et les comparaisons de chaque axe. C6 annonce la translation de l’ensemble rouge. Le Check situe le support et ses trois pièces à la colonne 44. Le second Right et la colonne 50 restent une prévision du prochain contact. Le retour de A220 atteste la colonne 44, puis celui de A221 la colonne 50. Down en A222 déplace deux pièces. Le Check de A221 ne réclame aucun effet de Down. Conserver les deux Observed composés.
+- **L7, A253.** Une autre translation vers la colonne 44 doit garder l’ordre rouge, vert, rouge. Les positions sont triées depuis l’origine. Le risque d’un blocage si on omet ce geste se distingue du simple défaut d’ordre en L6. Les deux changements de sélection et les deux retraits sans mouvement de pièce de A254–257 expliquent le délai avant le contact attendu à A258. Le constat de A253 reste limité au déplacement présent.
+- **L7, A297.** Left vise la colonne 32. L’ordre des trois pièces doit subsister malgré les écarts entre leurs rangées. Le Check conserve ces écarts et le bilan de l’autre support. Le geste suivant, Down, produit le mouvement de deux pièces prévu pour A298.
+- **L8, A341.** Variante horizontale avec deux couleurs. Up doit porter les pièces bleue et verte à la ligne 29. Le retour natif signale un changement des liaisons de rail. Ce constat hérité reste orange. Il ne suffit pas à prouver séparément chaque position prédite.
+
+**Exemple de réduction, A220.** Le Why de 202 mots énumérait les positions courantes, les deux supports, la cible future, puis le nombre de commandes. La version de 75 mots commence par « Right should shift the vertical support with 3 red pieces from pixel (38, 5) to pixel (44, 5). » Le Check passe de 132 à 63 mots. L’incertitude sur l’ordre en cas d’omission reste dans le Why.
+
+## LOGI · Quel bouton, selon quelle comparaison ?
+
+L’hérité explique le rang du réglage, avec un Check générique. C5 localise les boutons, mais place souvent le clic après le détail des hypothèses et des rangs. C6 nomme d’abord **le seul bouton à cliquer maintenant**. Le [classement](../../../../src/sic/logic-cascade.ts) tient compte du nombre de clics supplémentaires. La règle de gauche à droite ne départage que les candidats de même nouveauté. Le résumé refuse les ex æquo au score réel. Les comparaisons qui disparaissent à l’arrondi ne sont pas présentées comme des écarts chiffrés. Les 23 retours de ces fenêtres conservent leur rédaction C5.
+
+- **L4, A8–13.** Chaque réglage est accessible en un clic. À A8, la couleur active n’est pas encore connue. Le Check demande de vérifier l’activation du bouton gris. A9–13 peuvent citer le vert. Les réponses précédentes écartent des hypothèses malgré un indicateur final toujours gris. À A13, le concurrent à quatre clics a une meilleure activation estimée. Les trois clics supplémentaires abaissent son score de 53 à 17 points. Le bouton en (41, 51) permet l’essai à 20 points immédiatement. Son retour ne confirme pas l’activation finale.
+- **L4, A14–16.** Les hypothèses passent de neuf à trois. A14 commence une préparation de trois clics par le bouton le plus à gauche parmi les trois admissibles. A15 garde la cible et réduit la préparation restante. Les deux Check demandent de comparer les signaux et le voyant. Seul A16 teste directement la cible. La deuxième image de l’animation justifie le constat final.
+- **L5, A17–21.** Repartir avec la couleur d’activation inconnue et suivre trois indicateurs. A18–20 utilisent les changements observés sans déduire du premier voyant l’état des deux autres. À A20, trois des quatre premiers clics possibles offrent une observation inédite. L’essai réduit les hypothèses de dix à cinq. A21 sélectionne une autre cible, accessible en un clic. Les 100 points internes n’attestent aucune réussite avant le retour.
+- **L6, A22–30.** A22 rétablit le contrôle sans couleur active présupposée. A23–26 distinguent activation et retour au gris. A27 préfère un état inédit à un état déjà visité. A28 change de cible avec quatre hypothèses restantes. A29 poursuit cette cible sans annoncer une nouvelle élimination. A30 compare les deux dernières hypothèses et attend la réponse. Les observations de fin de niveau restent rattachées à l’animation.
+
+## Portée des avis
+
+Les 56 formulations passent par la grammaire commune. Avant de les admettre, [les tests](concise.test.mjs) contrôlent un autre agencement, des couleurs différentes, une séquence horizontale, les scores ambigus, la sélection incertaine et une référence trop tardive. Les fenêtres étudiées ont conservé la concordance entre certificat initial et restitution du producteur. Chaque lien à la décision précédente des boutons a été confronté au certificat précédent et au réglage atteint. Aucune commande ni donnée native n’a changé.
+
+**Axes éditoriaux provisoires** dans l’ordre clarté, fidélité, enchaînement et preuves. LOGI obtient 3,9 / 4,5 / 4,3 / 4,5. La première phrase identifie le bouton. Les changements de cible se lisent mieux. Certains scores restent techniques et les deux premiers mécanismes, A1–7, n’ont pas été relus ici. Pour SK48, les lectures de cette série et de la [série 2](serie2.md) conduisent à 3,4 / 4,6 / 4,1 / 4,5. Les positions immédiates et futures se distinguent mieux. Le contrôle des deux ordres reste dense, beaucoup de variantes ne bénéficient pas de la réduction et les liaisons de rail de L8 méritent une lecture séparée. La couverture décisive se mesure à part, par le calcul commun.
+

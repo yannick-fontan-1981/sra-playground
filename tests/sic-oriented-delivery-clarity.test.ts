@@ -133,7 +133,7 @@ test('continued waits mark frozen positions and counts as earlier observations a
   const row=sample(613),why=text(row),expected=text(row,'expected'),ref=row.facts.wait!.reserved[0]!.sources.at(-1)!;
   assert.equal(row.facts.index,2);assert.notEqual(ref,row.capturedAt.observationRef);
   assert.match(why,/earlier observation showed that the other carrier moved the tracked piece to row 8, column 8/);
-  assert.match(why,/earlier observation showed that 5 unfilled receivers needed resting pieces/);
+  assert.match(why,/earlier observation showed before this sequence that 5 unfilled receivers needed resting pieces/);
   assert.match(expected,/tracked piece with the earlier position at row 8, column 8 moves/);
   assert.doesNotMatch(expected,/tracked piece at row 8, column 8 moves/);
   const captured=captureChoiceRationale(choice(row),row.capturedAt,row.continuation)!;

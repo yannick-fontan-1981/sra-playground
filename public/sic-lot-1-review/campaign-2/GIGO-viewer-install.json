@@ -1,0 +1,26 @@
+{
+  "schema": "sic.clarity-lot-1-viewer-install.v1",
+  "game": "GIGO",
+  "sourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+  "reviewSha256": "3c425b2dedeadd3cdeb7d980b14f58f3eda4eab89548534811d44c306e3733a5",
+  "proofSha256": "99f8a19a4067307d1890b08b39a27aeefba370576084c3eede7f343d97081450",
+  "counts": {
+    "reason": {
+      "approved": 7,
+      "rejected": 63,
+      "pending": 0
+    },
+    "expectation": {
+      "approved": 18,
+      "rejected": 52,
+      "pending": 0
+    },
+    "result": {
+      "approved": 2,
+      "rejected": 68,
+      "pending": 0
+    }
+  },
+  "fields": 210,
+  "nativeReplay": false
+}

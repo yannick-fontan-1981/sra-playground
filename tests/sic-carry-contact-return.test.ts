@@ -83,3 +83,18 @@ test('an interrupted motion, missing contact, wrong witness or reset does not pr
     assert.equal(t.read(), undefined);
   }
 });
+
+test('a local step reports the held mark only while every intermediate frame agrees', () => {
+  const file = '../docs/diagnostics/sic-clarity-lot-3/series-16-SS05-3.json.gz';
+  const p = JSON.parse(gunzipSync(readFileSync(new URL(file, import.meta.url))).toString()).find((v: any) => v.action === 31);
+  const choice = p.summary.choice;
+  const boards = { before: p.before.frame, after: p.after.frame, frames: p.after.frames };
+  const read = () => observedCarryContact(choice, p.receipt, false, boards);
+  choice.facts.remaining = 1;
+  assert.match(renderSentence(read()!), /to row 8, column 13.*stayed on the mark at row 10, column 3/);
+  choice.facts.remaining = 2;
+  assert.equal(read(), undefined);
+  choice.facts.remaining = 1;
+  boards.frames[1][30][9] ^= 1;
+  assert.equal(read(), undefined);
+});

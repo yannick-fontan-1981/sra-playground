@@ -1,3 +1,5 @@
+import { trackedPrediction } from './tracked-choice.ts';
+import { branchStepExplanation, type BranchAlignmentFacts } from './choice-branch-alignment-rationale.ts';
 import { choiceRationale, type ChoiceRationale } from './choice-rationale.ts';
 import { action, check, compareTerms, count, noun, pair, relate, sentences, site, termList, type Clause } from './reasoning-english.ts';
 import { commandTerm, inputChoiceRationale } from './choice-input-rationale.ts';
@@ -47,6 +49,39 @@ export interface CavityAccessChoiceFacts {
   replayFrame?: string | null;
   frontier?: { comparison: ObservedCommandChoice; depth: number; previousChange?: { action: string; evidence: string } | null };
 }
+// Only a complete direct comparison identifies every remaining input here.
+// The counts concern the retained graph, while the untried set is local.
+function directOpeningComparison(facts: CavityAccessChoiceFacts, control: CavityAccessChoiceFacts['frontier']) {
+  if (facts.strategy !== 'compare_access_to_slot' || facts.replayFrame || facts.tracked
+      || facts.slots < 1 || facts.slots > 3 || facts.openings?.length !== facts.slots
+      || control?.depth !== 0) return;
+  const c = control.comparison;
+  if (c.probe !== facts.command || !c.alternative || c.nearestAlternatives?.length !== c.otherInputs
+      || c.nearestAlternatives[0]?.action !== c.alternative || c.nearestAlternatives[0]?.returns !== c.alternativeReturns
+      || c.nearestAlternatives.some(item => item.deferred)) return;
+  const keys = [c.probe, ...c.nearestAlternatives.map(a=>a.action)];
+  if (new Set(keys).size !== keys.length || !keys.every(k=>/^ACTION[1-4]$/.test(k))) return;
+  const selected = commandTerm(c.probe)!, next = commandTerm(c.alternative)!;
+  const options = action('be', {subject:termList(...keys.map(k=>commandTerm(k)!)),
+    object:noun('command',{modifier:'untested',plural:true}), destination:{preposition:'in',term:noun('arrangement',{article:'this'})}});
+  // Each recorded transition is keyed by its starting board. A command
+  // untried on the current board can only have counts on other boards.
+  const scope = (tests: number) => ({preposition:'in' as const, term:tests
+    ? noun('arrangement',{modifier:'earlier',plural:true,article:undefined})
+    : noun('comparison',{article:'this'})});
+  if (c.criterion === 'encounter_order' && c.witnessedReturns === c.alternativeReturns) {
+    return sentences(options,
+      action('have',{subject:pair(selected,next),object:count('test',c.witnessedReturns,undefined,'recorded'),manner:'each',destination:scope(c.witnessedReturns)}),
+      action('rank',{subject:n('testOrder'),object:selected,state:'first',purpose:action('resolve',{object:n('tie')})}));
+  }
+  if (c.criterion === 'fewer_returns' && c.witnessedReturns < c.alternativeReturns) {
+    return sentences(options,
+      relate('because',action('rank',{subject:selected,state:'first',destination:{preposition:'before',term:next}}),
+        relate('while',action('have',{subject:selected,object:count('test',c.witnessedReturns,undefined,'recorded'),destination:scope(c.witnessedReturns)}),
+          action('have',{subject:next,object:count('test',c.alternativeReturns,undefined,'recorded'),destination:scope(c.alternativeReturns)}))));
+  }
+}
+
 export function cavityAccessChoice(facts: CavityAccessChoiceFacts, evidence: readonly string[], sourceFrontier?: ChoiceRationale) {
   // The family uses no target/peer classifier for this frontier. Recompose its
   // captured comparison rather than keeping an opaque, prewritten clause.
@@ -85,35 +120,52 @@ export function cavityAccessChoice(facts: CavityAccessChoiceFacts, evidence: rea
       why.push(timed
         ? action('agree', { subject: c('hypothesis', 2, 'compatible'), destination: { preposition: 'on', term: noun('stop', { modifier: 'projected', ...(stopSite ? { location: stopSite } : {}) }) } })
         : action('support', { subject: pair(n('direction', 'measured'), n('surface', 'observed')), object: n('route', 'projected') }),
-      action('have', { subject: n('route', 'projected'), object: c('command', facts.distance!, 'remaining') }),
-      action('follow', { subject: direction, object: n('route', 'projected'), purpose: action('reach', { object: opening }) }));
-      expected = list(check(action('stop', { subject: piece, destination: { preposition: 'at', term: stopSite ?? noun('stop', { modifier: 'projected' }) } })),
+      action('follow', { subject: direction, object: noun('route', { with: c('command', facts.distance!, 'remaining') }),
+        destination: { preposition: 'toward', term: opening } }));
+      expected = list(check(action('stop', { subject: piece, destination: { preposition: 'at', term: stopSite ?? (facts.distance === 1 && facts.openings?.length === 1 ? opening : noun('stop', { modifier: 'projected' })) } })),
         timed && action('compare', { object: noun('position', { modifier: 'next', of: n('obstacle') }), destination: { preposition: 'with', term: n('forecast') } }),
-        action('compare', { object: noun('stop', { of: piece }), destination: { preposition: 'with', term: opening } }));
+        (stopSite || facts.distance !== 1 || facts.openings?.length !== 1) && action('compare', { object: noun('stop', { of: piece }), destination: { preposition: 'with', term: opening } }));
     } else if (facts.strategy === 'learn_slide_control') {
-      why.push(facts.priorTests
-        ? action('establish', { subject: c('test', facts.priorTests, 'earlier'), object: noun('slide', { of: direction }), tense: 'past', negative: true })
-        : action('have', { subject: direction, object: noun('test', { article: 'no', modifier: 'recorded' }) }),
-      action('rank', { subject: direction, state: 'first', destination: { preposition: 'among', term: c('direction', facts.firstTests || facts.unmeasured, 'unmeasured') },
-        instrument: noun('order', { of: n(facts.firstTests ? 'inputValue' : 'test') }) }),
-      action('test', { subject: direction, object: noun('movement', { of: piece }), purpose: action('identify', { object: pair(n('piece', 'controlled'), n('stop')) }) }));
-      if (facts.priorTests) why.push(action('change', { subject: n('arrangement'), tense: 'past' }));
-      expected = action('compare', { object: pair(noun('piece', { modifier: 'matching', plural: true }), noun('position', { modifier: 'resting', plural: true })),
-        destination: { preposition: 'between', term: pair(n('board', 'current'), n('return', 'next')) } });
+      if (facts.priorTests) {
+        why.push(action('establish', { subject: c('test', facts.priorTests, 'earlier'), object: noun('slide', { of: direction }), tense: 'past', negative: true }),
+          action('change', { subject: n('arrangement'), tense: 'past' }));
+      } else if (facts.firstTests === 1) {
+        why.push(action('be', { subject: direction, object: n('direction', 'last untried') }));
+      } else {
+        why.push(action('rank', { subject: n('testOrder'), object: direction, state: 'first',
+          destination: { preposition: 'among', term: c('direction', facts.firstTests, 'untried') } }));
+      }
+      why.push(action('test', { object: direction, purpose: action('identify', {
+        object: facts.tracked ? noun('stop', { of: piece }) : pair(n('piece', 'controlled'), n('stop')) }) }));
+      expected = facts.priorTests
+        ? action('compare', { object: pair(noun('piece', { modifier: 'matching', plural: true }), noun('position', { modifier: 'resting', plural: true })),
+          destination: { preposition: 'between', term: pair(n('board', 'current'), n('return', 'next')) } })
+        : list(check(action('move', { subject: piece })), action('compare', {
+          object: pair(n('position', 'initial'), n('position', 'resting')), destination: { preposition: 'after', term: direction } }));
     } else {
       if (facts.slots) {
-        why.push(action('mark', { subject: n('border', 'paired'), object: c('opening', sites, 'candidate') }));
-        if (visible?.length) why.push(action('include', { subject: noun('opening', { modifier: 'candidate', plural: true }),
+        const locations = visible?.length === sites && sites <= 3
+          ? termList(...visible.map(center)) : undefined;
+        why.push(action('mark', { subject: n('border', 'paired'), object: c('opening', sites, 'candidate'),
+          ...(locations ? { location: locations } : {}) }));
+        if (!locations && visible?.length) why.push(action('include', { subject: noun('opening', { modifier: 'candidate', plural: true }),
           object: termList(...visible.slice(0, 3).map(center)) }));
-        why.push(action('remain', { subject: noun('role', { of: noun('opening', { article: 'these', plural: true }) }), state: 'unknown' }));
       } else why.push(action('change', { subject: n('obstacle'), object: noun('stop', { of: piece }), tense: 'may' }));
-      if (control?.depth && probe) why.push(action('repeat', { subject: direction, object: n('transition', 'observed'),
-        purpose: action('prepare', { object: noun('test', { of: probe }) }) }));
-      else why.push(facts.slots
-        ? action('test', { subject: direction, object: noun('entry', { of: piece }), destination: { preposition: 'into', term: opening } })
-        : action('measure', { subject: direction, object: noun('stop', { of: piece }), destination: { preposition: 'after', term: noun('movement', { of: n('obstacle') }) } }));
-      if (!control?.depth && !facts.tracked) why.push(action('identify', { subject: direction, object: n('piece', 'controlled'), tense: 'may' }));
-      if (frontier) why.push(frontier.clause);
+      const comparison = directOpeningComparison(facts, control);
+      if (comparison) {
+        why.push(comparison,
+          action('test',{subject:direction,object:noun('entry',{of:piece})}),
+          action('identify',{subject:direction,object:n('piece','controlled'),tense:'may'}));
+      } else {
+        if (control?.depth && probe) why.push(action('repeat', { subject: direction, object: n('transition', 'observed'),
+          purpose: action('prepare', { object: noun('test', { of: probe }) }) }));
+        else why.push(facts.slots
+          ? action('test', { subject: direction, object: noun('entry', { of: piece }), destination: { preposition: 'into', term: opening } })
+          : action('measure', { subject: direction, object: noun('stop', { of: piece }), destination: { preposition: 'after', term: noun('movement', { of: n('obstacle') }) } }));
+        if (!control?.depth && !facts.tracked) why.push(action('identify', { subject: direction, object: n('piece', 'controlled'), tense: 'may' }));
+        if (facts.slots) why.push(action('remain', { subject: noun('role', { of: noun('opening', { article: facts.slots === 1 ? 'this' : 'these', ...(facts.slots > 1 ? { plural: true } : {}) }) }), state: 'unknown' }));
+        if (frontier) why.push(frontier.clause);
+      }
       if (facts.revised) why.push(action('repeat', { subject: n('return', 'earlier'), object: n('arrangement', 'known'), tense: 'past' }));
       expected = control?.depth
         ? check(action('repeat', { subject: direction, object: n('arrangement', 'known') }))
@@ -122,6 +174,15 @@ export function cavityAccessChoice(facts: CavityAccessChoiceFacts, evidence: rea
           action('stop', { subject: piece, destination: { preposition: 'in', term: opening } })),
           action('stay', { subject: piece, destination: { preposition: 'outside', term: opening } }))) })
           : action('compare', { object: noun('stop', { of: piece }), destination: { preposition: 'with', term: noun('position', { of: n('obstacle') }) } });
+      if (comparison && facts.openings && facts.slots > 1) {
+        // The test already names the candidate opening. Point to the two
+        // centers first, so a crossing is checked before the board settles.
+        const centers = termList(...facts.openings.map(center));
+        const sites = facts.slots === 2 ? centers
+          : noun('opening', { modifier: 'candidate', plural: true, location: centers });
+        expected = sentences(action('compare', { object: sites,
+          destination: { preposition: 'during', term: n('animation') } }), expected);
+      }
     }
     // Multiple edges can point to the same gap. Only a later movement
     // can distinguish an actual passage from a stopping point.
@@ -205,12 +266,11 @@ export function cavityAccessChoice(facts: CavityAccessChoiceFacts, evidence: rea
 
 export { connectedMaterialChoice } from './choice-connected-material-rationale.ts';
 
-export function branchAlignmentChoice(facts: {
-  variant: 'linear' | 'directed' | 'stacked'; phase: 'learn' | 'select' | 'move' | 'launch';
-  total: number; projected: number | null; final: number | null; remainingPieces: number; moves: number | null;
-  emitting: boolean; deflecting: boolean; measuredControls: number; untestedControls: number; carried: boolean;
-  model: unknown; positions: unknown; placements: unknown; projection: unknown; minimumCost: number | null;
-}, evidence: readonly string[]) {
+export function branchAlignmentChoice(facts: BranchAlignmentFacts, evidence: readonly string[]) {
+  const explained = branchStepExplanation(facts);
+  if (explained) return choiceRationale('branch-alignment.flow-geometry-and-placement-access.v1', explained.clause,
+    facts, evidence, { goal: explained.goal, expected: explained.expected });
+  // Earlier captures have no per-command spatial witness.
   const geometry = facts.emitting || facts.carried
     ? action('supply', { subject: n('bar', 'marked'), object: n('source', 'second'), tense: 'may' })
     : facts.deflecting ? action('redirect', { subject: n('piece', 'selected'), object: n('flow'), destination: { preposition: 'toward', term: n('opening', 'lateral') }, tense: 'may' })
@@ -319,7 +379,8 @@ export function reactiveApproachChoice(facts: {
     action('compare', { subject: n('search'), object: pair(noun('length', { of: n('route') }), n('occurrence', 'earlier')) }),
     action('have', { subject: n('arrangement', 'projected'), object: c('occurrence', facts.visits, 'earlier') }))
     : action('support', { subject: n(facts.verified ? 'pattern' : 'hypothesis', facts.verified ? 'measured' : 'current'), object: n('route', 'shortest') });
-  return choiceRationale('reactive-target.response-hypotheses-and-contact-prerequisites.v1', list(cause,
+  const projection = trackedPrediction(facts);
+  return choiceRationale('reactive-target.response-hypotheses-and-contact-prerequisites.v1', projection?.why ?? list(cause,
     facts.kind !== 'sampled' && facts.routeLength !== null && action('reach', { subject: n('route', 'modeled'), object: facts.kind === 'grip' ? c('sprite', facts.beforePeers, 'remaining') : n(facts.routeGoal === 'probe' ? 'test' : 'contact'),
       extent: c('command', facts.routeLength), tense: 'may' }),
     facts.beforeDistance !== null && facts.afterDistance !== null && facts.beforeDistance !== facts.afterDistance
@@ -330,9 +391,9 @@ export function reactiveApproachChoice(facts: {
       facts.selectionScore === facts.alternateScore ? 'equals' : 'is less than', c('score', facts.alternateScore, 'other')),
     facts.kind === 'sampled' && action('combine', { subject: n('score'), object: pair(noun('length', { of: n('route') }),
       noun('cost', { of: pair(n('hypothesis'), n('test', 'repeated')) })) }),
-    !!facts.milestone && action('prepare', { subject: n('movement', 'selected'), object: n(facts.milestone === 'release' ? 'release' : facts.milestone === 'pickup' ? 'capture' : 'contact', 'next') }),
+    !!facts.milestone && action('prepare', { subject: n('movement', 'selected'), object: n(facts.milestone === 'release' ? 'release' : facts.milestone === 'pickup' ? 'pickup' : 'contact', 'next') }),
     facts.rejected > 0 && action('exclude', { subject: n('search'), object: c('forecast', facts.rejected, 'failed') })), facts,
-    [...evidence, ...(facts.previousEdge ? [facts.previousEdge] : []), ...(facts.revision ? [facts.revision] : [])]);
+    [...evidence, ...(facts.previousEdge ? [facts.previousEdge] : []), ...(facts.revision ? [facts.revision] : [])], projection ? {expected:projection.expected} : {});
 }
 
 export function mergeDemandChoice(facts: {
@@ -348,6 +409,32 @@ export function mergeDemandChoice(facts: {
   const demand = facts.demand && typeof facts.demand === 'object' ? facts.demand as Readonly<Record<string, unknown>> : {};
   const recipeMatchesDemand = typeof recipe.output === 'number' && typeof recipe.outputSide === 'number'
     && recipe.output === demand.color && recipe.outputSide === demand.side;
+  if (facts.variant === 'protect' && facts.intent === 'divert' && facts.criterion === 'maximum_clearance'
+    && facts.beforeClearance !== null && facts.projectedClearance !== null
+    && Number.isFinite(facts.beforeClearance) && Number.isFinite(facts.projectedClearance)
+    && facts.projectedClearance > Math.max(0, facts.beforeClearance)) {
+    // With several moving pieces the baseline is the *planned* click, not a measurement.
+    // With one piece it is the current distance. Never rank by the rounded figures.
+    const reserved = facts.reserved > 0;
+    const between = pair(noun('piece', { modifier: 'moving', ...(reserved ? { plural: true } : {}) }),
+      n('material', reserved ? 'reserved' : 'required'));
+    const from = Number(facts.beforeClearance.toFixed(1)), to = Number(facts.projectedClearance.toFixed(1));
+    const showValues = from < to && to > 0 && (from > 0 || facts.beforeClearance <= 0);
+    const click = noun('click', { article: 'this' });
+    const why = list(
+      reserved && action('require', { subject: n('request', 'remaining'), object: c('piece', facts.reserved, 'reserved') }),
+      showValues && reserved && action('leave', { subject: n('click', 'planned'), tense: 'would',
+        object: from <= 0 ? noun('clearance', { article: 'no' }) : noun('gap', { article: 'a', of: c('pixel', from) }),
+        destination: { preposition: 'between', term: between } }),
+      !showValues && action('increase', { subject: click, tense: 'should', object: n('gap'),
+        destination: { preposition: 'between', term: between } }),
+      showValues && !reserved && action('pull', { subject: click, tense: 'should', object: n('piece', 'moving'),
+        manner: 'away', origin: n('material', 'required') }),
+      showValues && action('increase', { subject: reserved ? click : n('clearance'), tense: 'should',
+        ...(reserved ? { object: n('clearance') } : { origin: c('pixel', from) }),
+        destination: { preposition: 'to', term: c('pixel', to) } }));
+    return choiceRationale('merge-for-demand.material-compatibility-and-preservation.v1', why, facts, evidence);
+  }
   let cause: Clause;
   if (facts.variant === 'protect') cause = list(
     facts.reserved > 0 && action('require', { subject: n('request', 'remaining'), object: c('piece', facts.reserved, 'reserved') }),

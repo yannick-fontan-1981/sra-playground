@@ -27,8 +27,8 @@ jobs:
           git ls-files -s -- src scripts public content reference experiments .openai package.json package-lock.json vite.config.ts tsconfig.json > delivery/inputs.txt
           sha256sum src/sic/exact-field-reviews.json src/sic/choice-rationale-reviewed.json > delivery/registry.sha256
           npm ci
-          git fetch --depth=1 --no-tags origin 00753456cbd47c47a9a2257e20cc30fd9a589e65
-          git diff --quiet 00753456cbd47c47a9a2257e20cc30fd9a589e65 HEAD -- src public content package.json package-lock.json
+          git fetch --depth=1 --no-tags origin 0831c47de2efed3467355569a24bf52a3ac141e9
+          git diff --quiet 0831c47de2efed3467355569a24bf52a3ac141e9 HEAD -- public content package.json package-lock.json
           node scripts/validate-sic-clarity-lot-3-admissions.mjs
           npm run build
           git diff --exit-code --stat -- scripts/sic-choice-rationale-reviewed.json src/sic/choice-rationale-reviewed.json
@@ -38,7 +38,9 @@ jobs:
           dist=pathlib.Path('dist')
           all_keys=set(re.findall('[a-f0-9]{64}',''.join(x.read_text() for x in dist.glob('assets/*.js'))))
           entries=json.load(open('docs/diagnostics/sic-clarity-lot-5/reader-admissions.json'))['entries']
-          assert len(entries)==2803 and all(x['signature'] in all_keys for x in entries)
+          registry=json.load(open('src/sic/exact-field-reviews.json'))
+          assert len(entries)==2803 and all(registry[x['game']][x['field']][x['action']-1] in all_keys for x in entries)
+          assert all(s in all_keys for t in registry.values() for a in t.values() for s in a if s)
           PY
           sha256sum -c delivery/registry.sha256
           test -s dist/index.html

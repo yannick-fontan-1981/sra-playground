@@ -13,7 +13,8 @@ import { protectedWindowBoxes } from './binary-field-effects.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
 import { publicCompletionFrames } from './observed-role-completion.ts';
 import { colorName } from './contact-discoveries.ts';
-import { fieldRepairChoice } from './choice-spatial-rationales.ts';
+import { checkRewrite } from './field-repair-return.ts';
+import { fieldRepairStep } from './choice-field-repair-step.ts';
 
 export const fieldRepairId = 'sic_field_repair';
 const objective = 'G_official_completion';
@@ -103,25 +104,6 @@ function explainRepair(repair: Repair, supported: boolean, palette: readonly str
   };
 }
 
-function checkRewrite(repair: Repair, before: NativeRows, after: NativeRows) {
-  const [x, y] = repair.point, [width, height] = repair.size;
-  const [left, top, right, bottom] = repair.bounds;
-  let fieldMatched = before.length === after.length;
-  let peripheralChanges = 0;
-  let otherFieldPixelsChanged = 0;
-  before.forEach((row, yy) => row.forEach((value, xx) => {
-    const returned = after[yy]?.[xx];
-    if (xx < left || right <= xx || yy < top || bottom <= yy) {
-      if (returned !== value) peripheralChanges++;
-      return;
-    }
-    const target = x <= xx && xx < x + width && y <= yy && yy < y + height;
-    if (!target && returned !== value) otherFieldPixelsChanged++;
-    if (returned !== (target ? repair.expected : value)) fieldMatched = false;
-  }));
-  return { fieldMatched, peripheralChanges, otherFieldPixelsChanged };
-}
-
 function describeRepairReturn(repair: Repair, rows: NativeRows, palette: readonly string[], check: ReturnType<typeof checkRewrite>) {
   const [x, y] = repair.point;
   const value = rows[y]?.[x];
@@ -188,16 +170,17 @@ export function createSicFieldRepair(policy: SymmetryPolicy): NativeFamily<Field
         const locus = await ObservedInputDomain.makeLocusWitness(observation, rows, [command.data.x!, command.data.y!], { reason: label, evidence: proof });
         const palette = observation.palette ?? [];
         const eligible = candidates.filter(option => !attempted.includes(trialKey(option)) && findCommand(option));
-        const explain = (selected: Repair, continuation: boolean, options: readonly Repair[], modeledFields = fields) => ({
-          ...explainRepair(selected, continuation || effectKnown, palette),
-          choice: fieldRepairChoice({ point: selected.point, before: selected.before, expected: selected.expected,
+        const explain = (selected: Repair, input: typeof command, prefix: readonly Repair[], options: readonly Repair[], modeledFields = fields) => {
+          const choice = fieldRepairStep({ point: selected.point, before: selected.before, expected: selected.expected,
             fits: selected.fits, support: selected.support, sources: selected.sources, effectKnown,
             priorRewrites: support, candidates: options.map(option => ({ point: option.point, support: option.support })),
-            continuation, unchangedSources: true, modelInputs: { policy, fields: modeledFields.map(field => ({
-              xs: field.xs, ys: field.ys, size: field.size, values: [...field.values] })) } }, proof),
-        });
+            continuation: !!prefix.length, unchangedSources: true, modelInputs: { policy, fields: modeledFields.map(field => ({
+              xs: field.xs, ys: field.ys, size: field.size, values: [...field.values] })) } }, proof, { ref, rows, command: input, size: selected.size, palette,
+                earlier: prefix.map(({ point, before, expected }) => ({ point, before, expected })) });
+          return { ...explainRepair(selected, !!prefix.length || effectKnown, palette), ...(choice ? { choice } : {}) };
+        };
         const route = [repair], actions = [command], steps = [{ action: command, expected_after: { value: repair.expected },
-          point_binding: locus, resolutionExplanation: explain(repair, false, eligible) }];
+          point_binding: locus, resolutionExplanation: explain(repair, command, [], eligible) }];
         if (support.length && locus && fields.length === 1) {
           const field = fields[0]!, projected = { ...field, values: new Map(field.values) };
           const changed = new Set<string>();
@@ -216,7 +199,7 @@ export function createSicFieldRepair(policy: SymmetryPolicy): NativeFamily<Field
             route.push(next);
             actions.push(action);
             steps.push({ action, expected_after: { value: next.expected }, point_binding: binding,
-              resolutionExplanation: explain(next, true, nextCandidates.filter(option => !attempted.includes(trialKey(option)) && findCommand(option)), [projected]) });
+              resolutionExplanation: explain(next, action, route.slice(0, -1), nextCandidates.filter(option => !attempted.includes(trialKey(option)) && findCommand(option)), [projected]) });
           }
         }
         return { status: 'proposed', kind: fieldRepairId, repair, actions,

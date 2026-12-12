@@ -1,3 +1,4 @@
+import { linkedCueObservation } from './linked-cue-return.ts';
 import { cuePreparationChoice } from './choice-cue-rationale.ts';
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
@@ -906,7 +907,9 @@ export function createSicReproduceCue(family = reproduceCueId, transferObservedC
           return { matched: null, seal_prefix: true, reason: 'check_projectile_and_linked_opening_in_frames' };
         }
         const outcome = observeLinkedCue(proposal.linked, proposal.linkedStep, first, second);
-        return { matched: !!outcome, seal_prefix: true, reason: outcome?.reason ?? 'linked_cue_prediction_contradicted' };
+        return { matched: !!outcome, seal_prefix: true, reason: outcome?.reason ?? 'linked_cue_prediction_contradicted',
+          ...(outcome ? { resolutionObservation: linkedCueObservation(proposal.linked, proposal.linkedStep, outcome,
+            before.observation_ref, after.observation_ref) } : {}) };
       }
       if (isRemote(proposal)) {
         const reason = remoteReturn(second, proposal, first);
@@ -934,12 +937,13 @@ export function createSicReproduceCue(family = reproduceCueId, transferObservedC
           refs: outcome ? [...route.refs.slice(-12), after.observation_ref] : route.refs,
           ...(opened ? { openingRefs: { ...route.openingRefs, [step.target]: after.observation_ref } } : {}) };
         const reviewEvidence = outcome && describeLinkedReturn(outcome, step, second, after.palette);
-        if (opened && reviewEvidence) {
+        if (opened && reviewEvidence && outcome) {
           const site = route.scene.routes[step.target]!;
           const animation = observedTrackedRegions(frames ?? [], second, [
             { label: 'Inset reached by the launch', box: site.target }, { label: 'Opening after the barrier cleared', box: site.barrier },
           ]);
-          return { events: [], reviewEvidence, resolutionFinding: { verdict: 'supported', observed: reviewEvidence },
+          return { events: [], reviewEvidence,
+            resolutionObservation: linkedCueObservation(route, step, outcome, before.observation_ref, after.observation_ref), resolutionFinding: { verdict: 'supported', observed: reviewEvidence },
             ...(animation ? { resolutionAnimation: animation } : {}) };
         }
         if (outcome?.reason === 'visible_recipe_selected' && step.work && reviewEvidence) {

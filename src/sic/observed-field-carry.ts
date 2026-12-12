@@ -907,7 +907,7 @@ export function checkFieldCarryReturn(plan: FieldCarryPlan, index: number, befor
   return samePose(visible, { ...expected, bodies: expected.bodies.filter(cell => !pair.includes(cell)) });
 }
 
-export function observeFieldCarryCompletion(plan: FieldCarryPlan, index: number, before: NativeRows, frames: readonly NativeRows[]) {
+export function observeFieldCarryCompletion(plan: Pick<FieldCarryPlan, 'memory' | 'marks' | 'steps'>, index: number, before: NativeRows, frames: readonly NativeRows[]) {
   const scene = picture(before, plan.memory, plan.marks);
   const expected = plan.steps[index]?.after.actor;
   if (!scene || scene.actor === scene.exit || expected !== scene.exit) return undefined;
@@ -999,9 +999,9 @@ export function observeFieldCarryAnimation(plan: FieldCarryPlan, index: number, 
   return observedTrackedRegions(frames, second, focus);
 }
 
-function explainFieldCarryStep(plan: FieldCarryPlan, index: number, exit: Cell | undefined) {
+function explainFieldCarryStep(plan: FieldCarryPlan, index: number, exit: Cell | undefined, gates?: Gate[]) {
   const { before, step, after, placed, movedSupport, addedSupport, onSupport, supportAt } = fieldStep(plan, index);
-  const choice = fieldCarryStepChoice(plan, index, { placed, movedSupport: !!movedSupport, addedSupport: !!addedSupport, onSupport: !!onSupport, supportAt }, exit, pitch);
+  const choice = fieldCarryStepChoice(plan, index, { placed, movedSupport: !!movedSupport, addedSupport: !!addedSupport, onSupport: !!onSupport, supportAt }, exit, pitch, gates);
   const evidence = plan.evidence, where = squareName(after.actor, plan.memory.profile);
   if (plan.observe) return {
     choice, purpose: 'Measure the effect of an untested input',
@@ -1097,8 +1097,8 @@ function explainFieldCarryStep(plan: FieldCarryPlan, index: number, exit: Cell |
 }
 
 export function explainFieldCarrySteps(plan: FieldCarryPlan, rows: NativeRows) {
-  const exit = plan.observe ? undefined : picture(rows, plan.memory, plan.marks)?.exit;
-  return plan.steps.map((_, index) => explainFieldCarryStep(plan, index, exit));
+  const scene = plan.observe ? undefined : picture(rows, plan.memory, plan.marks);
+  return plan.steps.map((_, index) => explainFieldCarryStep(plan, index, scene?.exit, scene?.gates));
 }
 
 export function describeFieldCarryReturn(plan: FieldCarryPlan, index: number, first: NativeRows, second: NativeRows,
@@ -1146,4 +1146,25 @@ export function describeFieldCarryReturn(plan: FieldCarryPlan, index: number, fi
     ? `A movable piece left ${squareName(vacated[0]!, profile)} and appeared at ${squareName(placed[0]!, profile)}.`
     : `A movable piece appeared at ${squareName(placed[0]!, profile)}.`;
   return `${landing} ${movement}${markResult}`;
+}
+
+// Re-read the public board for the explanation. The native verdict on a
+// control probe certifies a change, not which passage opened or who held it.
+export function readBridgeFrame(rows: NativeRows, memory: FieldCarryMemory, marks: Marks) {
+  const scene = picture(rows, memory, marks);
+  if (!scene) return;
+  const { pose } = chartForBridge(scene, rows, memory);
+  return { pose, gates: scene.gates, preview: scene.preview };
+}
+
+// Read the two public boards independently for the explanation. A contact
+// search tracks the motifs it selected, even before their first movement.
+export function readCarryReturn(before: NativeRows, after: NativeRows, reader: FieldCarryMemory, marks: Marks, signatures?: string[]) {
+  const first = picture(before, reader, marks), last = picture(after, reader, marks);
+  if (!first || !last) return;
+  const pose = (scene: Scene, rows: NativeRows) => signatures
+    ? withMotifs(scene, rows, reader.profile, signatures)
+    : chartForBridge(scene, rows, reader).pose;
+  return { start: pose(first, before), end: pose(last, after), gates: first.gates, returned: last.gates,
+    preview: first.preview, created: newSupport(first, last, reader)?.supportAt };
 }

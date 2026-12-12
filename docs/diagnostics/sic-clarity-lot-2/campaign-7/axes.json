@@ -1,0 +1,114 @@
+{
+  "SS07": {
+    "axes": [
+      3.9,
+      4.3,
+      4.1,
+      4.4
+    ],
+    "comments": [
+      "Le sens du pas et les deux pièces remplacent les compteurs. Certains motifs de trajet restent répétitifs.",
+      "L’effet du contrôle reste en suspens sans passage mesuré. Les charges et les nouveaux appuis ont leur propre traitement.",
+      "Le Check du pas courant rejoint le retour et la position de départ suivante. Le changement de sélection reste un geste distinct.",
+      "Deux paires ancrées sur les images mesurées, avec comptage des seuls passages comparables."
+    ]
+  },
+  "RE86": {
+    "axes": [
+      4.1,
+      4.8,
+      4.6,
+      4.8
+    ],
+    "comments": [
+      "Le contour est identifiable, mais les deux positions futures et la répétition du plan allongent le motif. Le geste, la largeur provisoire et les deux couleurs apparaissent dans leur ordre utile. La destination reste chargée en coordonnées.",
+      "Les centres et la pièce fixe concordent avec la pose native. Le contact ultérieur reste projeté. La première couleur n’est pas la destination. Les deux délais, la source visée et le rétablissement ultérieur des dimensions restent hypothétiques.",
+      "Le retour sur la position permet de suivre le trajet. Le rôle du prochain contact reste à lire dans le motif. Le retour précédent confirme le préfixe et la transformation immédiate prépare le contact plus lointain.",
+      "Le contrôle et le retour partagent le même repère. Un contour partiellement occulté reste hors de cette lecture. Le Check conserve largeur, hauteur et centre. Le Why repère la source et les marques finales."
+    ]
+  },
+  "BP35": {
+    "axes": [
+      3.7,
+      4.3,
+      4.0,
+      4.5
+    ],
+    "comments": [
+      "Les positions du geste se lisent dans un seul repère. Le motif répète encore le nom de la cible éloignée.",
+      "La première direction reste hypothétique. Le retour montre la pièce et ne lui prête aucune réussite sur le bloc.",
+      "À A2, Right est utilisable après le déplacement vu à A1. Les essais de retrait demandent une autre preuve.",
+      "Une vignette entière, unique sur chaque image, relie les deux centres au contrôle. La vignette recadrée du panneau prise isolément reste insuffisante."
+    ]
+  },
+  "M0R0": {
+    "axes": [
+      3.6,
+      4.1,
+      3.9,
+      4.4
+    ],
+    "comments": [
+      "Le retour localise le sol et les deux pièces. Les motifs de stationnement et de traversée restent denses.",
+      "Les deux tuiles et les deux positions fixes sont observées. La traversée reste une hypothèse.",
+      "La sélection précède le déplacement. Les retours permettent de suivre les trois placements de L3, puis le changement de fonction de l’obstacle à L4.",
+      "Les quatre emplacements sont vérifiés dans les deux images. Le recadrage de la seule première pièce ne suffit pas à tout montrer."
+    ]
+  },
+  "CGWL": {
+    "axes": [
+      4,
+      4.3,
+      4.3,
+      4.3
+    ],
+    "comments": [
+      "Les couleurs distinguent la pièce, l’objet et le cadre. Les approches et le passage entre les deux conventions de coordonnées demandent encore de l’attention. Le geste et la destination précèdent les objets à protéger. La liste de positions reste dense.",
+      "Les déplacements séparés, le test immobile et le dépôt sont mesurés. À la reprise, les paires à séparer restent une précaution. Le résultat dynamique de la traversée réfutée reste incomplet. Le déplacement du porteur seul, le délai avant la prise et les deux paires sont distincts.",
+      "La prise reste à confirmer jusqu’au mouvement commun. Après chaque retour au départ, la première commande de la nouvelle approche explicite les séparations prévues. Le choix entre les autres routes reste peu détaillé. La deuxième approche s’appuie sur le retour du premier déplacement. Aucune prise n’est déduite.",
+      "Les deux positions, les longueurs distinctes à la traversée et la première image du dépôt permettent de retrouver les effets. La cause exacte des retours au départ reste indéterminée. Les trois objets et la zone autour du porteur sont localisables. La portée est mesurée sur chaque axe. Son contour reste à reporter sur la scène."
+    ]
+  },
+  "SK48": {
+    "axes": [
+      3.8,
+      4.6,
+      4.2,
+      4.5
+    ],
+    "comments": [
+      "Le décalage et les quatre pièces précèdent l’ordre de trois pièces. Le Check reste long.",
+      "Le nombre déplacé ne remplace pas la longueur du motif. La conséquence de l’omission reste une prévision.",
+      "Le retour antérieur, la connexion et le contact suivant donnent un ordre de lecture. Les gestes intermédiaires restent denses.",
+      "L’origine, le nouveau repère et le modèle à suivre sont localisés. Le Check demande encore de nombreux allers-retours."
+    ]
+  },
+  "RECR": {
+    "axes": [
+      3.9,
+      4.1,
+      3.9,
+      4.1
+    ],
+    "comments": [
+      "Space précède la légende et la première comparaison. Le vocabulaire des files reste spécialisé.",
+      "La projection conditionnelle distingue le prochain survivant du bilan final et préserve les choix à égalité.",
+      "La décision partagée précède la première opposition, le résultat prévu et les renforts encore ouverts. Les comparaisons intermédiaires restent à reconstruire.",
+      "Les deux premières pièces sont localisées. La couleur restante et le quota se vérifient dans le Check et le retour."
+    ]
+  },
+  "COLM": {
+    "axes": [
+      3.9,
+      4.1,
+      3.9,
+      4.0
+    ],
+    "comments": [
+      "La colonne visée et le déplacement sont directs. Les deux critères de prévision demandent encore de l’attention.",
+      "Le minimum départage les plans sauf à égalité, où la moyenne fait la différence. La règle de suppression reste mesurée.",
+      "Le placement sans gain immédiat est relié aux trois groupes visibles. Le retour ne prétend pas avoir réalisé le gain prévu.",
+      "Couleurs et colonnes permettent le contrôle. Le retour de la rotation reste hérité et moins précis que son Check."
+    ]
+  }
+}

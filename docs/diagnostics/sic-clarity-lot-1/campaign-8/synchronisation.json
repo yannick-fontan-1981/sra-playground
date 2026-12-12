@@ -1,0 +1,143 @@
+{
+  "checkedAt": "2026-12-11 04:27:29 UTC",
+  "base": {
+    "codex/sic-clarity-lot-1": "ab4aa8a2a1630ea370fc04cb78ae191675b127b8",
+    "codex/sic-clarity-lot-2": "adb559af3c176092e2fef0861d8f1d1a743052b0",
+    "codex/sic-clarity-lot-3": "9b6060268b9ea117e32245c7700f1fded4ff5bb7",
+    "codex/sic-clarity-lot-4": "a7fec88ae03a27ea74b6a13836cdef5bf87e4247",
+    "codex/sic-clarity-lot-5": "caccb07d4505498138c8dd7233cc2585c4f9e871",
+    "codex/sic-clarity-integration-109": "68e774ac756073ea03e71441072f0e1adb42fbdd",
+    "main": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01"
+  },
+  "end": {
+    "codex/sic-clarity-integration-109": "68e774ac756073ea03e71441072f0e1adb42fbdd",
+    "codex/sic-clarity-lot-1": "2708f7277292f36a0f153670333f0e55c8942ad5",
+    "codex/sic-clarity-lot-2": "1b5d2483501020c5833b563d328f3e8e869ed50f",
+    "codex/sic-clarity-lot-3": "7c40a2e60f13f2a1c5f8e627f2dbda7307c0984f",
+    "codex/sic-clarity-lot-4": "ebdf07b1e470a980d89874aa98ca681e390500ac",
+    "codex/sic-clarity-lot-5": "51c48277a5a7cdf289d3c30e002aa2ad1678ae58",
+    "main": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01"
+  },
+  "changes": {
+    "codex/sic-clarity-lot-5": {
+      "commits": 5,
+      "behind": 0,
+      "title": "Validate the complete frozen receipts and four independent reviews, repairing the editorial export",
+      "grammars": []
+    },
+    "codex/sic-clarity-lot-4": {
+      "commits": 11,
+      "behind": 0,
+      "title": "SIC 4.8 · Conserver les choix éditoriaux séparés pendant les parcours du gel",
+      "grammars": []
+    },
+    "codex/sic-clarity-lot-3": {
+      "commits": 11,
+      "behind": 0,
+      "title": "SIC S22 — consigner 749 comparaisons du panel et 78 nouveaux Check retenus",
+      "grammars": []
+    },
+    "codex/sic-clarity-lot-2": {
+      "commits": 8,
+      "behind": 0,
+      "title": "Lot 2 C9 · record individual ratings, retained evidence and cross-branch conflicts",
+      "grammars": [
+        "src/sic/exact-field-reviews.json"
+      ]
+    }
+  },
+  "catalogues": {
+    "1": {
+      "ref": "2708f7277292f36a0f153670333f0e55c8942ad5",
+      "blob": "8f7a4e72e6d6deb206d36f8b0cda4262fe6a446d",
+      "size": 17012,
+      "added": 0,
+      "renewed": 0,
+      "removed": 0,
+      "inLot1": 0
+    },
+    "2": {
+      "ref": "1b5d2483501020c5833b563d328f3e8e869ed50f",
+      "blob": "5a8e06b7b6255873ffc167c9b61a75d5746b1179",
+      "size": 21470,
+      "added": 4458,
+      "renewed": 953,
+      "removed": 0,
+      "inLot1": 0
+    },
+    "3": {
+      "ref": "7c40a2e60f13f2a1c5f8e627f2dbda7307c0984f",
+      "blob": "0cb128924c0e264d9c2feaae74b8ae7945a1adfc",
+      "size": 19108,
+      "added": 2096,
+      "renewed": 11,
+      "removed": 0,
+      "inLot1": 0
+    },
+    "4": {
+      "ref": "ebdf07b1e470a980d89874aa98ca681e390500ac",
+      "blob": "8f7a4e72e6d6deb206d36f8b0cda4262fe6a446d",
+      "size": 17012,
+      "added": 0,
+      "renewed": 0,
+      "removed": 0,
+      "inLot1": 0
+    },
+    "5": {
+      "ref": "51c48277a5a7cdf289d3c30e002aa2ad1678ae58",
+      "blob": "7f217d4759c32d28ae1dfc1b12ec48170fd68be0",
+      "size": 18716,
+      "added": 1704,
+      "renewed": 490,
+      "removed": 0,
+      "inLot1": 0
+    },
+    "int": {
+      "ref": "68e774ac756073ea03e71441072f0e1adb42fbdd",
+      "blob": "0f456c92fd526d04357e19d4fa4b804fcba61984",
+      "size": 16983,
+      "added": 0,
+      "renewed": 0,
+      "removed": 29,
+      "inLot1": 0
+    },
+    "main": {
+      "ref": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01",
+      "blob": "8f7a4e72e6d6deb206d36f8b0cda4262fe6a446d",
+      "size": 17012,
+      "added": 0,
+      "renewed": 0,
+      "removed": 0,
+      "inLot1": 0
+    }
+  },
+  "compare": [
+    {
+      "a": "2",
+      "b": "5",
+      "n": 219,
+      "games": [
+        "SS07"
+      ],
+      "conflicts": 219
+    },
+    {
+      "a": "3",
+      "b": "int",
+      "n": 11,
+      "games": [
+        "SS01",
+        "SS05"
+      ],
+      "conflicts": 11
+    }
+  ],
+  "mainComparison": {
+    "aheadBy": 99,
+    "behindBy": 0,
+    "mergeBase": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01",
+    "head": "2708f7277292f36a0f153670333f0e55c8942ad5"
+  },
+  "integration": false,
+  "published": false
+}

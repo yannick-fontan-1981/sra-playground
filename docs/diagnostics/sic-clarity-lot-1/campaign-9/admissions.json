@@ -1,0 +1,226 @@
+[
+  {
+    "game": "KEYD",
+    "action": 54,
+    "field": "reason",
+    "criterion": "inventory-access.object-match-slot-and-reserve.v1",
+    "before": "374d8d345736673053c20489795d333480d4215d385ec3944596836f65bb5f4d",
+    "after": "43174a5fda9c0a7e7db7d06198d3454f3f0152c20d4308b27d242aeae3d3d9ea"
+  },
+  {
+    "game": "KEYD",
+    "action": 58,
+    "field": "reason",
+    "criterion": "inventory-access.object-match-slot-and-reserve.v1",
+    "before": "6ecb7b27592cf44babdd935661025702a256b08309d469f50a00170e2c88f8bc",
+    "after": "1bbd7e1c1a7171366acce8044d7f313e36f6d0a9b55abbe83847d4a7dd9c9b1e"
+  },
+  {
+    "game": "KEYD",
+    "action": 59,
+    "field": "reason",
+    "criterion": "inventory-access.object-match-slot-and-reserve.v1",
+    "before": "52a1e399d3d5f409e9859641084deb5cda36d00293c855ecbdf3db0a541c53d0",
+    "after": "57131abeef3cd97ad61a5ead26955842a7ecd2cc8d8ade197f57660c3d43f67c"
+  },
+  {
+    "game": "KEYD",
+    "action": 60,
+    "field": "reason",
+    "criterion": "inventory-access.object-match-slot-and-reserve.v1",
+    "before": "10df717c021a46e74f5bec605584c022acc1ac87afd3479b93a23cbb3d85b3c9",
+    "after": "417e023f657d63074725295aefc9e63a6b17a78a939965bf2b9ea32444582ce1"
+  },
+  {
+    "game": "KEYD",
+    "action": 61,
+    "field": "reason",
+    "criterion": "inventory-access.object-match-slot-and-reserve.v1",
+    "before": "8ecf2a81d1265faeb4c2bec22de927871c909275c3842e524d84b52d7e3d7d2e",
+    "after": "8b0ccc6f449cd5b316bc039a65873ceebe0211a5ca64c46e693115499af6225d"
+  },
+  {
+    "game": "KEYD",
+    "action": 62,
+    "field": "reason",
+    "criterion": "inventory-access.object-match-slot-and-reserve.v1",
+    "before": "db23d8ff844b3024ae7c7daa670dfe53298c91d1d705fca3c3dbfcb519cac069",
+    "after": "3fb3ef829099385f78d2b5f377d927942e5589270a74195d5f6e338a7b1c63b4"
+  },
+  {
+    "game": "KEYD",
+    "action": 63,
+    "field": "reason",
+    "criterion": "inventory-access.object-match-slot-and-reserve.v1",
+    "before": "ff0b5154d78e1aef678fef0456eb68588abf38759460496746b0ef5370055e64",
+    "after": "1eb2dc73a71289c47e9375a716e1b2df1d78d1c1e2f6c5dafeec1d76e8f0a528"
+  },
+  {
+    "game": "KEYD",
+    "action": 64,
+    "field": "reason",
+    "criterion": "inventory-access.object-match-slot-and-reserve.v1",
+    "before": "31a4b18d5c8bed155813b9059714ca757a14f3abb0c1042fbae1aa758bef8359",
+    "after": "c220eb17681bea4982b86435b03a19ab5d98bb4e95abeb11d27628d1c36d4147"
+  },
+  {
+    "game": "KEYD",
+    "action": 65,
+    "field": "reason",
+    "criterion": "inventory-access.object-match-slot-and-reserve.v1",
+    "before": "b8fdd3633f5ec29a89b5a780cf1aa5359ebceb828ad5aee6ea5cc87b1fb1c61e",
+    "after": "4fe159e94c4265bb00f0f9dac458f6a2aeb6cf1a4b64e7cfb178176e9481cd63"
+  },
+  {
+    "game": "KEYD",
+    "action": 100,
+    "field": "reason",
+    "criterion": "inventory-access.object-match-slot-and-reserve.v1",
+    "before": "c4beea16d721fe054a248f98a7f4036e8304ee1991229242d3b3614c54e68d0b",
+    "after": "c826bd23917d9515514d09f15a04c4f1ea6b1a752634162c1dbbc2f0248b00f2"
+  },
+  {
+    "game": "KEYD",
+    "action": 101,
+    "field": "reason",
+    "criterion": "inventory-access.object-match-slot-and-reserve.v1",
+    "before": "4ced2009f3da21c40e46b5a5457400778679c949d732aed673e3c6675d404c77",
+    "after": "9fe7d190082df28a3ffe6d1a63b85461a35758588b2700a02090a402029f2d57"
+  },
+  {
+    "game": "KEYD",
+    "action": 102,
+    "field": "reason",
+    "criterion": "inventory-access.object-match-slot-and-reserve.v1",
+    "before": "c76c99a5d42d129bde12e4e2513abb987c856b710f08170c65481710edb39d90",
+    "after": "0f9772d1d23ea4947fc6a5a25f5d2a5f962a50ba259dfb3be3551ad57533d486"
+  },
+  {
+    "game": "KEYD",
+    "action": 103,
+    "field": "reason",
+    "criterion": "inventory-access.object-match-slot-and-reserve.v1",
+    "before": "99b20796eaf189a118c791878bb9e7547ea4ad06222c80ad8fefce017ba679bb",
+    "after": "4b7c6b5cdc870a68e0e41880a6d4a7652160bb8eccdf9ed00c76bc310cb4477e"
+  },
+  {
+    "game": "KEYD",
+    "action": 104,
+    "field": "reason",
+    "criterion": "inventory-access.object-match-slot-and-reserve.v1",
+    "before": "1a5abf718281c2a801b0aec6842c18d9dc17b3a5eda3446d43334de5f5b3b1bb",
+    "after": "13cee53db4dc2541a06be53e32e4defb3256c50cb297b0dcdb0dd70306354fd1"
+  },
+  {
+    "game": "KEYD",
+    "action": 115,
+    "field": "reason",
+    "criterion": "inventory-access.object-match-slot-and-reserve.v1",
+    "before": "cc561f15d6227640eeb85b6cd0722482e8f86540df977f07f18a7f02a2f37fc8",
+    "after": "7c058f6c1f67e3c58c3ba12eeeb08e1b77c843f99be0f32e61be94e3ef23b2d5"
+  },
+  {
+    "game": "KEYD",
+    "action": 116,
+    "field": "reason",
+    "criterion": "inventory-access.object-match-slot-and-reserve.v1",
+    "before": "a74337cc87268f983fd6cbffba1319ed8d7b1e27b30fef54b251280c83f38d25",
+    "after": "40f3528d864d34b31bc4e9b1ea6d1221cda85e0ebc2aec3a36f55426530a35be"
+  },
+  {
+    "game": "EVAS",
+    "action": 50,
+    "field": "reason",
+    "criterion": "lit-route.exposure-ranking-and-measured-phase.v1",
+    "before": "43bb2e4c6ab7f076878421f9c78866edbfd69b18475e069540b01b6ac5672f0c",
+    "after": "d6f017ac3c25aef8eff91414c02e5b84e5991cb287f084622dc3874e141da3ca"
+  },
+  {
+    "game": "FITE",
+    "action": 18,
+    "field": "expectation",
+    "criterion": "cavity-access.measured-stop-or-contrasting-control.v1",
+    "before": "4d5c148a65bba8bf4efc21356d28e43600d3ac5a8b45dbbc27791ac55ab6caf4",
+    "after": "12bea6073d0ea7cf612dbf52060bf71731b8b84ab132cb98286a67e546939383"
+  },
+  {
+    "game": "THER",
+    "action": 12,
+    "field": "result",
+    "criterion": "input.encounter_order.input_order",
+    "before": "25306d63fec9b64dd6a73ac5d5eea1e6522cd13199684b0b6a3d41ea223656b4",
+    "after": "c0b0663edb450fce692581ea9676f60572ebf7424a666054d71ea5b46adfd814"
+  },
+  {
+    "game": "THER",
+    "action": 13,
+    "field": "result",
+    "criterion": "input.encounter_order.larger_shape",
+    "before": "3637d2efad7b3fb54f8388cbc2f6e9590554caf456b88edd324c24118be21490",
+    "after": "cd6ad1c1c9f06e4ff983bfe3abc6937495d5e4af56f63522c26b908926e85a45"
+  },
+  {
+    "game": "THER",
+    "action": 15,
+    "field": "result",
+    "criterion": "input.encounter_order.input_order",
+    "before": "bb2f1725effaf7699e219580f438c1113d8c2902b8089fbd66286408ff6b1ea8",
+    "after": "100682b71bcbb353f51903c644f472b20a8543807f5c6472f3e9f702dd32c22f"
+  },
+  {
+    "game": "THER",
+    "action": 16,
+    "field": "result",
+    "criterion": "input.encounter_order.larger_shape",
+    "before": "739e2c29292f91cb66816f814965ba69299ecbc5f6b38966a3c39e3bf18fecb1",
+    "after": "2c46102f8cfd4963e0486fdeb1f6fe061231d01b4c0aacc8ffac0dcfe29ca27d"
+  },
+  {
+    "game": "THER",
+    "action": 18,
+    "field": "result",
+    "criterion": "input.encounter_order.input_order",
+    "before": "2704fee6fc8f63a7e13d50e1ee9762b940c62df6a06130b49882f42c59b3c102",
+    "after": "ccd8f4058325367b636a52a0b3904144ceb7676407bb1fcd448a46c8d86fc7d9"
+  },
+  {
+    "game": "THER",
+    "action": 19,
+    "field": "result",
+    "criterion": "input.encounter_order.larger_shape",
+    "before": "d65826fbd21b0e8d3ea3ea1c74a9c5c85e822ab8f100486f1ef9820916e4a9c3",
+    "after": "36ce0f80be3ee95c4caff5c77c41afbddd280b8ace332922a0fa9c15ff1b7b44"
+  },
+  {
+    "game": "THER",
+    "action": 21,
+    "field": "result",
+    "criterion": "input.encounter_order.input_order",
+    "before": "dfdf5ffa0f0d1945366666e104571386ba45b8cdf3cfc4f7d1006342a2232166",
+    "after": "5963122c20f46b4d6ee6e8293be04a903083bf223ac5263f771143efe387d62d"
+  },
+  {
+    "game": "THER",
+    "action": 22,
+    "field": "result",
+    "criterion": "input.encounter_order.larger_shape",
+    "before": "53d34ff424f5a1b59dd889e36841d6dd3826aaae2a79714cd64d66d68c33ec61",
+    "after": "8ee36ff15ca08bfce7a97e6b03b82cf9e85695c7068d6b144af01f52ec288e29"
+  },
+  {
+    "game": "THER",
+    "action": 24,
+    "field": "result",
+    "criterion": "input.encounter_order.input_order",
+    "before": "ba39cdc9da53d87bc5555a89cdd3bc53f8a73edf50a147a5b8219bde2ac2c3a6",
+    "after": "f8164cb6a31e3110cb4c63d5d41ec3377fee84f1c103eb63cec198f044398c49"
+  },
+  {
+    "game": "SS04",
+    "action": 239,
+    "field": "expectation",
+    "criterion": "exchange.prepare_linked_pressure",
+    "before": "6a6bd4ffd966c4dc0db8eccf501301e7e23e5b3fd6091224cf240dc1983c3aa9",
+    "after": "b280dcedf831734cbd17323aa1990526047fe56658c50dab10f05edda4e45079"
+  }
+]

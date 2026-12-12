@@ -1,3 +1,4 @@
+import { measurementId } from './measure-and-match.ts';
 import { observedActorCompositionId } from './observed-actor-composition.ts';
 import { fieldRepairId } from './field-repair.ts';
 import { learnContactOrderId, verifyContactOrderId } from './ordered-contact.ts';
@@ -140,7 +141,7 @@ export const standalonePlanningGroups = [
   { id: 'visit_marked_surface', families: [verifyTraceCoverageId, verifyMarkedLatticeId, learnMarkedLatticeId] },
   { id: 'place_incoming_groups', families: [queuedPlacementId, learnQueuedPlacementId, gatedCascadeId, learnCascadeId, publicInputExplorationId],
     entryPoints: [null, null, null, null, continueObservedPanelGroup] },
-  { id: 'explore_available_inputs', families: [cursorRoleMemoryId, displayCouplingId, contrastControlsId, fieldIsolationId, learnFieldIsolationId, cavityAccessId, learnCorrespondenceId, verifyGaugeEffectId, learnGaugeEffectId, verifyChannelAccessId, compartmentGrowthId, learnGridAccessId, learnSelectedAccessId, contrastProbeId, compareAvailableControlsId, learnRepeatedCellsId, learnVisibleGroupEffectsId, learnReactiveMotionId, publicInputExplorationId, recheckDirectionalControlsId, trialRepeatedLinearControlsId] },
+  { id: 'explore_available_inputs', families: [cursorRoleMemoryId, displayCouplingId, contrastControlsId, fieldIsolationId, learnFieldIsolationId, cavityAccessId, learnCorrespondenceId, verifyGaugeEffectId, learnGaugeEffectId, verifyChannelAccessId, compartmentGrowthId, learnGridAccessId, learnSelectedAccessId, contrastProbeId, compareAvailableControlsId, learnRepeatedCellsId, learnVisibleGroupEffectsId, learnReactiveMotionId, measurementId, publicInputExplorationId, recheckDirectionalControlsId, trialRepeatedLinearControlsId] },
 ] as const;
 
 export const standalonePlanningFamilies: readonly string[] = Object.freeze([...new Set(standalonePlanningGroups.flatMap(group => group.families)), 'sic_test_observed_compositions','sic_test_prepared_effects']);

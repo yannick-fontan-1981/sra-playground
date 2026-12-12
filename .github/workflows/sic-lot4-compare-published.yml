@@ -1,0 +1,29 @@
+name: Lot 4 compare published fields without replay
+on:
+  push:
+    branches: [codex/sic-clarity-lot-4]
+    paths: ['scripts/sic-lot4-compare-published.mjs']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  read:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Read pinned archives and compare the three fields
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/sic-lot4-compare-published.mjs /tmp/lot4-published
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lot4-published-${{ github.sha }}
+          path: /tmp/lot4-published
+          retention-days: 30

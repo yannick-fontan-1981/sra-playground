@@ -244,13 +244,17 @@ for(const r of runs){
     r.levelStats.every(x=>x.won && x.actions<=x.budget.actions && x.scoredMs<=x.budget.activeTimeMs),
     ...['invalidChoice','futureEvidence','foreignEvidence','untraceableEvidence'].map(k=>!r.rationaleAudit[k])];
   const shared=sharedReview.filter(x=>x.game===r.code);
+  const combined=process.env.SIC_COMBINED_REVIEW==='1';
   for(const ref of shared){
     const row=a.find(x=>x.n===ref.action);
     for(const [i,key] of ['Why','Check','Observed'].entries()){
       const value=row.fields[i];
       const previousMatch=value.earlierPreview===ref.signatures[key];
       const liveMatch=value.display.variant==='exact-'+value.options[0]?.key;
-      const ok=value.display.status===ref.status[key] && (value.display.status!=='composed_qualified'
+      const token=installed[r.code]?.[fieldNames[i]]?.[ref.action-1];
+      const ok=combined ? (token ? value.display.status==='composed_qualified'
+        && value.display.variant==='exact-'+token : value.display.status==='prewritten')
+        : value.display.status===ref.status[key] && (value.display.status!=='composed_qualified'
         ||value.display.variant==='exact-'+ref.signatures[key]||(previousMatch&&liveMatch));
       if(value.earlierPreview)console.log('PREVIEW_CHECK '+JSON.stringify([r.code,row.n,key,previousMatch,liveMatch,value.earlierPreview]));
       console.log('SHARED '+JSON.stringify([r.code,row.n,key,ok,value.display.status]));

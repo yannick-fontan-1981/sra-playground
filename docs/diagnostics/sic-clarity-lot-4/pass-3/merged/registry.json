@@ -1,0 +1,20 @@
+{
+  "path": "src/sic/exact-field-reviews.json",
+  "previous": "0f456c92fd526d04357e19d4fa4b804fcba61984",
+  "current": "8f7a4e72e6d6deb206d36f8b0cda4262fe6a446d",
+  "otherChanges": {
+    "added": 29,
+    "removed": 0,
+    "updated": 0
+  },
+  "changedGames": [
+    "SS01",
+    "SS05"
+  ],
+  "sameLot4": true,
+  "totals": [
+    2126,
+    2578,
+    23
+  ]
+}

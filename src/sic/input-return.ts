@@ -5,7 +5,10 @@ import type { ChoiceRationale } from './choice-rationale.ts';
 import { describeRecheck, recheckResponse, validRecheck } from './recheck-response.ts';
 import { commandTerm, type RectangleTest } from './choice-input-rationale.ts';
 import { observedCommandKey, observedCommandState } from './observed-command-frontier.ts';
-import { action, color, count, noun, sentences, site, termList, type Clause } from './reasoning-english.ts';
+import type { CapturedChoiceRationale } from './choice-rationale.ts';
+import { observeDirectionalReturn, type DirectionalReturn } from './directional-return.ts';
+import { measureComponentTranslations } from './observed-translation.ts';
+import { action, color, tint, count, noun, pair, sentences, site, termList, type Clause } from './reasoning-english.ts';
 
 interface InputReturnFacts {
   readonly schema: 'sic.input-return.v1';
@@ -148,7 +151,15 @@ export function readInputReturn(value: unknown, beforeRef: string, afterRef: str
   return f;
 }
 
-export function composeInputReturn(f: InputReturnFacts): Clause | undefined {
+// Reuse the vocabulary of the captured comparison. Historical choices
+// without a tint distinction must keep their original color terms.
+export function distinguishesTint(term: unknown): boolean {
+  if (!term || typeof term !== 'object') return false;
+  return ('distinguishTint' in term && term.distinguishTint === true)
+    || Object.values(term).some(distinguishesTint);
+}
+
+export function composeInputReturn(f: InputReturnFacts, precise = true): Clause | undefined {
   if (f.group && f.target) {
     const { group, target } = f;
     const input = commandTerm(f.command);
@@ -180,13 +191,27 @@ export function composeInputReturn(f: InputReturnFacts): Clause | undefined {
   // this receipt can name an observed object or a measured color replacement.
   if (f.changedPixels && !f.rectangle && !f.target?.replacements.length) return;
   const clauses: Clause[] = [], command = commandTerm(f.command)!;
-  const named = f.target ? noun('shape', { ink: f.target.ink, modifier: 'selected',
+  const named = f.target ? noun('shape', { ...(precise ? { distinguishTint: true as const } : {}), ink: f.target.ink, modifier: 'selected',
     location: command.kind === 'input' && command.point ? site(command.point[0] + 1, command.point[1] + 1, 'pixel')
       : site(f.target.box[0] + 1, f.target.box[1] + 1, 'pixel') }) : undefined;
+  // A stable target, stable animation and stable settled board describe
+  // one test. Preserve the distinction if even one temporary change occurred.
+  if (precise && named && command.kind === 'input' && command.command === 6 && command.point && f.frames > 0
+    && !f.changedFrames && !f.changedPixels && !f.changedRegions && !f.rectangle && f.sameCommands
+    && !f.target!.regionChanges && !f.target!.replacements.length) {
+    clauses.push(action('show', { subject: named, object: noun('response', { article: 'no', modifier: 'visible' }), tense: 'past',
+      destination: { preposition: 'in', term: count('frame', f.frames, f.frames > 1 ? f.frames : undefined, 'observed') } }),
+    action('stay', { subject: pair(noun('board', { modifier: 'settled' }), count('command', f.commandsAfter.length,
+      f.commandsAfter.length > 1 ? f.commandsAfter.length : undefined, 'available')), state: 'unchanged', tense: 'past',
+      destination: { preposition: 'after', term: noun('click') } }));
+    if (f.otherInputs) clauses.push(action('have', { subject: count('inputValue', f.otherInputs, undefined, 'other'),
+      object: noun('test', { article: 'no', modifier: 'recorded' }), destination: { preposition: 'in', term: noun('arrangement', { article: 'this' }) } }));
+    return sentences(...clauses);
+  }
   if (named && !f.target!.regionChanges) clauses.push(action('stay', { subject: named, state: 'unchanged',
     destination: { preposition: 'in', term: noun('board', { modifier: 'settled' }) }, tense: 'past' }));
   else if (named && f.target!.replacements.length) for (const [ink, amount] of f.target!.replacements) clauses.push(action('become', {
-    subject: { ...count('pixel', amount), ink: f.target!.ink }, object: color(ink), destination: { preposition: 'in', term: named }, tense: 'past' }));
+    subject: { ...count('pixel', amount), ...(precise ? { distinguishTint: true as const } : {}), ink: f.target!.ink }, object: precise ? tint(ink) : color(ink), destination: { preposition: 'in', term: named }, tense: 'past' }));
   if (!f.changedPixels) clauses.push(action('stay', { subject: noun('board', { modifier: 'settled' }),
     state: 'unchanged', destination: { preposition: 'after', term: command }, tense: 'past' }));
   if (f.rectangle) {
@@ -218,4 +243,54 @@ export function composeInputReturn(f: InputReturnFacts): Clause | undefined {
   } else if (!f.changedPixels && !f.frames) clauses.push(action('remain', { subject: noun('animation'), state: 'unconfirmed' }));
   else clauses.push(action('establish', { subject: noun('return', { article: 'this' }), object: noun('control', { article: undefined, modifier: 'direct', of: noun('change', { modifier: 'observed', plural: true }) }), negative: true, tense: 'past' }));
   return sentences(...clauses);
+}
+
+/** Re-read the public endpoints of an untargeted test. A directional
+ * difference of image patches need not track the same object as a unique
+ * coloured silhouette. Neither licenses an attribution of direct control. */
+export function directProbeFinding(choice: CapturedChoiceRationale, r: DirectionalReturn,
+  {before,after}: {before:NativeRows;after:NativeRows}): Clause | undefined {
+  const q=choice.facts.comparison as {probe?:string;witnessedReturns?:number;alternativeReturns?:number}|undefined;
+  if (choice.criterion!=='input.encounter_order.input_order' || choice.facts.depth!==0
+    || r.command<1 || r.command>5 || q?.probe!=='ACTION'+r.command || q.witnessedReturns!==0 || q.alternativeReturns!==0
+    || !r.changes || !r.nativeCheck?.observationRef || r.nativeCheck.family!=='sic_public_input_exploration'
+    || r.publicResponse || r.gameOver || r.restart || r.fromLevel!==r.toLevel || r.fromLevel!==choice.capturedAt.level
+    || r.sequence!==choice.capturedAt.sequence+1 || r.nativeCheck.observationRef===choice.capturedAt.observationRef) return;
+  const measured=observeDirectionalReturn({sessionId:r.sessionId,sequence:r.sequence,command:r.command,fromLevel:r.fromLevel,toLevel:r.toLevel},before,after,false);
+  if (!measured.changes || JSON.stringify(measured.changes)!==JSON.stringify(r.changes)
+    || JSON.stringify(measured.translation)!==JSON.stringify(r.translation)) return;
+  const area=before.length*before[0]!.length;
+  const matches=measureComponentTranslations(before,after,p=>p.area>=4 && p.area*4<area);
+  const at=(b:NativeBox)=>site(b[0]+1,b[1]+1,'pixel');
+  const control=action('remain',{subject:noun('control',{modifier:'direct',article:undefined}),state:'unconfirmed'});
+  // A non-directional probe can affect many regions together. Even a
+  // unique translated silhouette elsewhere does not identify the direct
+  // response. Preserve the connected component measured in the receipt.
+  const lead=measured.changes.samples[0];
+  if (r.command===5 && !measured.translation && lead && lead.pixels>1 && measured.changes.regionCount>1) {
+    return sentences(action('change',{subject:count('pixel',lead.pixels,undefined,'connected'),tense:'past',
+      destination:{preposition:'between',term:pair(at(lead.box),site(lead.box[2]+1,lead.box[3]+1,'pixel'))}}),
+      action('change',{subject:count('region',measured.changes.regionCount-1,undefined,'other'),tense:'past'}),control);
+  }
+  if (matches.length===1) {
+    const {from,to,displacement:[dx,dy]}=matches[0]!;
+    if (dx && dy) return;
+    return sentences(action('appear',{subject:noun('shape',{article:'a',modifier:'matching',ink:from.color}),
+      object:count('pixel',Math.abs(dx||dy)),manner:dx ? dx>0?'right':'left' : dy>0?'down':'up',
+      origin:at(from.bbox),location:at(to.bbox),tense:'past'}),control);
+  }
+  const sample=measured.changes.samples[0];
+  if (matches.length || measured.translation || !sample || sample.pixels<2) return;
+  const [l,t,x,y]=sample.box, shifts:number[][]=[];
+  for (let j=t;j<=y;j++) for (let i=l;i<=x;i++) {
+    const old=before[j]![i]!, now=after[j]![i]!;
+    if (old!==now) shifts.push([old,now]);
+  }
+  const [first]=shifts, other=measured.changes.regionCount-1;
+  const uniform=first && shifts.length===sample.pixels && shifts.every(p=>same(p,first));
+  const bounds={preposition:'between' as const,term:pair(at(sample.box),site(x+1,y+1,'pixel'))};
+  return sentences(uniform ? action('become',{subject:{...count('pixel',sample.pixels),ink:first[0]},object:color(first[1]!),
+      destination:bounds,tense:'past'})
+    : action('change',{subject:count('pixel',sample.pixels),destination:bounds,tense:'past'}),
+    ...(other ? [action('change',{subject:count('region',other,undefined,'other'),tense:'past'})] : []),control);
 }

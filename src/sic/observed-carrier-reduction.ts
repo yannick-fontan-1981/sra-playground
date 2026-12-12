@@ -724,7 +724,9 @@ export function createSicObservedCarrierReduction(): NativeFamily<Proposal> {
           return { action: item, ...(locus ? { point_binding: locus } : {}),
             expected_after: directionalSeries[i]?.effect ?? choice.effect,
             resolutionExplanation: { ...explanation,
-              choice: carrierChoiceRationale({ stage: next.stage, command: item.action_ref, source: next.source, landing: next.landing, intermediate: next.intermediate,
+              choice: carrierChoiceRationale({
+                grid: { pitch: model.pitch, unit: model.unit, phase: model.phase, offset: view?.offset ?? origin, width: model.width, height: model.height },
+                stage: next.stage, command: item.action_ref, source: next.source, landing: next.landing, intermediate: next.intermediate,
                 dock: !!next.dock, peerTrial: !!next.peerTrial, reframes: !!next.reframes, purpose: segment.purpose, beforePieces: before[0].length, afterPieces: next.effect?.[0].length,
                 knownVector: local.controls[item.action_ref]?.vector, wantedVector: operation[0] === 'move' ? operation[1] : undefined,
                 pendingJump: jump ? { source: jump.source, landing: jump.landing, railMoves: Math.max(0, jump.railMoves - i) } : undefined,

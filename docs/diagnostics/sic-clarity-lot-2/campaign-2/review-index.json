@@ -1,0 +1,1053 @@
+{
+  "schema": "sic.lot2.campaign2.v1",
+  "registryCommit": "ea1d227ee3060f2ac9e4c064ad94959b2d3844e9",
+  "registrySha256": "1ea57efa93d9bd603ea1353dde2f9cd4599cff413674a359051a19b732edf3ea",
+  "fields": [
+    "reason",
+    "expectation",
+    "result"
+  ],
+  "scope": "Prior scores are historical. After scores are targeted editorial estimates. See browser.json for direct render checks.",
+  "rows": [
+    {
+      "game": "R11L",
+      "levels": 6,
+      "actions": 97,
+      "prior": {
+        "score": 3.5,
+        "source": "046ec049d8e29055889336e6fa86f8b0a376edd1",
+        "report": "r11l-proof-delta-046ec049.md"
+      },
+      "scoreAfter": 4.2,
+      "whiteBefore": [
+        41,
+        85,
+        73
+      ],
+      "orangeBefore": [
+        56,
+        12,
+        24
+      ],
+      "whiteAfter": [
+        96,
+        97,
+        91
+      ],
+      "orangeAfter": [
+        1,
+        0,
+        6
+      ],
+      "gain": 85,
+      "loss": 0,
+      "rebound": 76,
+      "notes": "centres.md",
+      "receipt": {
+        "source": "ad9a5958bf6dc98899502ce4f1ed937a64724335",
+        "run": 48605177814,
+        "artifact": 16434320397
+      },
+      "displayChecked": {
+        "actions": 57,
+        "white": 164,
+        "orange": 7,
+        "images": 171,
+        "links": 195
+      }
+    },
+    {
+      "game": "UPST",
+      "levels": 6,
+      "actions": 72,
+      "prior": {
+        "score": 3,
+        "source": "5c4e65977e91c78c68fa8b3ecca7304e4fb63659",
+        "report": "upst-delta-046-review.md"
+      },
+      "scoreAfter": 3.5,
+      "whiteBefore": [
+        50,
+        59,
+        15
+      ],
+      "orangeBefore": [
+        22,
+        13,
+        57
+      ],
+      "whiteAfter": [
+        53,
+        62,
+        47
+      ],
+      "orangeAfter": [
+        19,
+        10,
+        25
+      ],
+      "gain": 38,
+      "loss": 0,
+      "rebound": 0,
+      "notes": "upst.md",
+      "receipt": {
+        "source": "b0f70823c1a9acb6fb0445d5ba6ffc191491e9f5",
+        "run": 48601497854,
+        "artifact": 16430039607
+      },
+      "displayChecked": {
+        "actions": 34,
+        "white": 101,
+        "orange": 1,
+        "images": 102,
+        "links": 393
+      }
+    },
+    {
+      "game": "CATR",
+      "levels": 6,
+      "actions": 121,
+      "prior": {
+        "score": 3.3,
+        "source": "046ec049d8e29055889336e6fa86f8b0a376edd1",
+        "report": "catr-review.md"
+      },
+      "scoreAfter": 3.6,
+      "whiteBefore": [
+        38,
+        106,
+        36
+      ],
+      "orangeBefore": [
+        83,
+        15,
+        85
+      ],
+      "whiteAfter": [
+        47,
+        107,
+        38
+      ],
+      "orangeAfter": [
+        74,
+        14,
+        83
+      ],
+      "gain": 12,
+      "loss": 0,
+      "rebound": 18,
+      "notes": "catr.md",
+      "receipt": {
+        "source": "b0f70823c1a9acb6fb0445d5ba6ffc191491e9f5",
+        "run": 48601497854,
+        "artifact": 16430039607
+      },
+      "displayChecked": {
+        "actions": 24,
+        "white": 67,
+        "orange": 5,
+        "images": 72,
+        "links": 163
+      }
+    },
+    {
+      "game": "AR25",
+      "levels": 8,
+      "actions": 255,
+      "prior": {
+        "score": 4.2,
+        "source": "98fad8daecf669d72878416491c0d373c90f23a1",
+        "report": "ar25-delta-127b6c07-98fad8da.md"
+      },
+      "scoreAfter": 4.3,
+      "whiteBefore": [
+        255,
+        255,
+        0
+      ],
+      "orangeBefore": [
+        0,
+        0,
+        255
+      ],
+      "whiteAfter": [
+        255,
+        255,
+        2
+      ],
+      "orangeAfter": [
+        0,
+        0,
+        253
+      ],
+      "gain": 2,
+      "loss": 0,
+      "rebound": 0,
+      "notes": "physical.md",
+      "receipt": {
+        "source": "b0598931d974533f90cbb2d4e8cd3d3b5aecb833",
+        "run": 48603492783,
+        "artifact": 16431154637
+      },
+      "displayChecked": {
+        "actions": 10,
+        "white": 22,
+        "orange": 8,
+        "images": 30,
+        "links": 54
+      }
+    },
+    {
+      "game": "BP35",
+      "levels": 9,
+      "actions": 397,
+      "prior": {
+        "score": 3.3,
+        "source": "127b6c07d7823b3e7a0ab589dd573d70110dbf76",
+        "report": "bp35-delta-127-review.md"
+      },
+      "scoreAfter": 3.3,
+      "whiteBefore": [
+        162,
+        262,
+        0
+      ],
+      "orangeBefore": [
+        235,
+        135,
+        397
+      ],
+      "whiteAfter": [
+        162,
+        262,
+        0
+      ],
+      "orangeAfter": [
+        235,
+        135,
+        397
+      ],
+      "gain": 0,
+      "loss": 0,
+      "rebound": 0,
+      "notes": "next-1.md",
+      "receipt": {
+        "source": "fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5",
+        "run": 48573613590,
+        "artifact": 16418232746
+      },
+      "displayChecked": {
+        "actions": 12,
+        "white": 14,
+        "orange": 22,
+        "images": 36,
+        "links": 69
+      }
+    },
+    {
+      "game": "CATL",
+      "levels": 6,
+      "actions": 48,
+      "prior": {
+        "score": 3.9,
+        "source": "dcbcd84b121e55a51857781de9980ca40c570c91",
+        "report": "catl-review.md"
+      },
+      "scoreAfter": 3.9,
+      "whiteBefore": [
+        32,
+        48,
+        0
+      ],
+      "orangeBefore": [
+        16,
+        0,
+        48
+      ],
+      "whiteAfter": [
+        32,
+        48,
+        0
+      ],
+      "orangeAfter": [
+        16,
+        0,
+        48
+      ],
+      "gain": 0,
+      "loss": 0,
+      "rebound": 0,
+      "notes": "next-1.md",
+      "receipt": {
+        "source": "fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5",
+        "run": 48573613590,
+        "artifact": 16419573776
+      },
+      "displayChecked": {
+        "actions": 7,
+        "white": 10,
+        "orange": 11,
+        "images": 21,
+        "links": 11
+      }
+    },
+    {
+      "game": "CGWL",
+      "levels": 6,
+      "actions": 167,
+      "prior": {
+        "score": 3.6,
+        "source": "b1b076c9b4acbc7933f5737bfeaee02f15d1b74f",
+        "report": "cgwl-proof-delta-b1b076.md"
+      },
+      "scoreAfter": 3.6,
+      "whiteBefore": [
+        107,
+        149,
+        0
+      ],
+      "orangeBefore": [
+        60,
+        18,
+        167
+      ],
+      "whiteAfter": [
+        107,
+        149,
+        0
+      ],
+      "orangeAfter": [
+        60,
+        18,
+        167
+      ],
+      "gain": 0,
+      "loss": 0,
+      "rebound": 0,
+      "notes": "next-1.md",
+      "receipt": {
+        "source": "fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5",
+        "run": 48573613590,
+        "artifact": 16419626606
+      },
+      "displayChecked": {
+        "actions": 16,
+        "white": 29,
+        "orange": 19,
+        "images": 48,
+        "links": 127
+      }
+    },
+    {
+      "game": "COLM",
+      "levels": 6,
+      "actions": 103,
+      "prior": {
+        "score": 3.6,
+        "source": "eac52f907d0e1985727129e0da75be1443ff4f21",
+        "report": "colm-delta-c410d7e4-eac52f90.md"
+      },
+      "scoreAfter": 3.6,
+      "whiteBefore": [
+        67,
+        94,
+        0
+      ],
+      "orangeBefore": [
+        36,
+        9,
+        103
+      ],
+      "whiteAfter": [
+        67,
+        94,
+        0
+      ],
+      "orangeAfter": [
+        36,
+        9,
+        103
+      ],
+      "gain": 0,
+      "loss": 0,
+      "rebound": 0,
+      "notes": "next-1.md",
+      "receipt": {
+        "source": "fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5",
+        "run": 48573613590,
+        "artifact": 16420750406
+      },
+      "displayChecked": {
+        "actions": 11,
+        "white": 17,
+        "orange": 16,
+        "images": 33,
+        "links": 81
+      }
+    },
+    {
+      "game": "COMB",
+      "levels": 6,
+      "actions": 90,
+      "prior": {
+        "score": 3.7,
+        "source": "d693e56307b373918d39644c2491a4cbe6c23afd",
+        "report": "comb-review.md"
+      },
+      "scoreAfter": 3.7,
+      "whiteBefore": [
+        86,
+        86,
+        5
+      ],
+      "orangeBefore": [
+        4,
+        4,
+        85
+      ],
+      "whiteAfter": [
+        86,
+        86,
+        5
+      ],
+      "orangeAfter": [
+        4,
+        4,
+        85
+      ],
+      "gain": 0,
+      "loss": 0,
+      "rebound": 0,
+      "notes": "next-1.md",
+      "receipt": {
+        "source": "fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5",
+        "run": 48573613590,
+        "artifact": 16418957702
+      },
+      "displayChecked": {
+        "actions": 2,
+        "white": 4,
+        "orange": 2,
+        "images": 6,
+        "links": 11
+      }
+    },
+    {
+      "game": "CONN",
+      "levels": 6,
+      "actions": 66,
+      "prior": {
+        "score": 3.3,
+        "source": "5eeb12dabd49817bff985fd83e68c9c0cc46605a",
+        "report": "conn-delta-5eeb12da.md"
+      },
+      "scoreAfter": 3.3,
+      "whiteBefore": [
+        7,
+        66,
+        12
+      ],
+      "orangeBefore": [
+        59,
+        0,
+        54
+      ],
+      "whiteAfter": [
+        7,
+        66,
+        12
+      ],
+      "orangeAfter": [
+        59,
+        0,
+        54
+      ],
+      "gain": 0,
+      "loss": 0,
+      "rebound": 0,
+      "notes": "next-1.md",
+      "receipt": {
+        "source": "fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5",
+        "run": 48573613590,
+        "artifact": 16419751962
+      },
+      "displayChecked": {
+        "actions": 3,
+        "white": 6,
+        "orange": 3,
+        "images": 9,
+        "links": 18
+      }
+    },
+    {
+      "game": "CWSE",
+      "levels": 6,
+      "actions": 195,
+      "prior": {
+        "score": 3.9,
+        "source": "d693e56307b373918d39644c2491a4cbe6c23afd",
+        "report": "cwse-delta-b209-d693.md"
+      },
+      "scoreAfter": 3.9,
+      "whiteBefore": [
+        177,
+        141,
+        0
+      ],
+      "orangeBefore": [
+        18,
+        54,
+        195
+      ],
+      "whiteAfter": [
+        177,
+        141,
+        0
+      ],
+      "orangeAfter": [
+        18,
+        54,
+        195
+      ],
+      "gain": 0,
+      "loss": 0,
+      "rebound": 0,
+      "notes": "next-1.md",
+      "receipt": {
+        "source": "fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5",
+        "run": 48573613590,
+        "artifact": 16418198733
+      },
+      "displayChecked": {
+        "actions": 13,
+        "white": 15,
+        "orange": 24,
+        "images": 39,
+        "links": 177
+      }
+    },
+    {
+      "game": "DNOI",
+      "levels": 6,
+      "actions": 59,
+      "prior": {
+        "score": 1.6,
+        "source": "b2094b937aa7d163b4b596fdf704271511840e4f",
+        "report": "dnoi-review.md"
+      },
+      "scoreAfter": 2.8,
+      "whiteBefore": [
+        0,
+        0,
+        0
+      ],
+      "orangeBefore": [
+        59,
+        59,
+        59
+      ],
+      "whiteAfter": [
+        5,
+        59,
+        0
+      ],
+      "orangeAfter": [
+        54,
+        0,
+        59
+      ],
+      "gain": 64,
+      "loss": 0,
+      "rebound": 0,
+      "notes": "rewrite.md",
+      "receipt": {
+        "source": "fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5",
+        "run": 48573613590,
+        "artifact": 16419626606
+      },
+      "displayChecked": {
+        "actions": 59,
+        "white": 64,
+        "orange": 113,
+        "images": 177,
+        "links": 160
+      }
+    },
+    {
+      "game": "LOGI",
+      "levels": 6,
+      "actions": 30,
+      "prior": {
+        "score": 4,
+        "source": "a988df137c8d010bb5db96f8a6dd5ba161234eb3",
+        "report": "logi-review.md"
+      },
+      "scoreAfter": 4,
+      "whiteBefore": [
+        30,
+        30,
+        0
+      ],
+      "orangeBefore": [
+        0,
+        0,
+        30
+      ],
+      "whiteAfter": [
+        30,
+        30,
+        0
+      ],
+      "orangeAfter": [
+        0,
+        0,
+        30
+      ],
+      "gain": 0,
+      "loss": 0,
+      "rebound": 0,
+      "notes": "restant.md",
+      "receipt": {
+        "source": "fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5",
+        "run": 48573613590,
+        "artifact": 16420591458
+      },
+      "displayChecked": {
+        "actions": 7,
+        "white": 14,
+        "orange": 7,
+        "images": 21,
+        "links": 36
+      }
+    },
+    {
+      "game": "M0R0",
+      "levels": 6,
+      "actions": 210,
+      "prior": {
+        "score": 1.6,
+        "source": "b2094b937aa7d163b4b596fdf704271511840e4f",
+        "report": "m0r0-review.md"
+      },
+      "scoreAfter": 2.6,
+      "whiteBefore": [
+        0,
+        0,
+        0
+      ],
+      "orangeBefore": [
+        210,
+        210,
+        210
+      ],
+      "whiteAfter": [
+        6,
+        44,
+        0
+      ],
+      "orangeAfter": [
+        204,
+        166,
+        210
+      ],
+      "gain": 50,
+      "loss": 0,
+      "rebound": 0,
+      "notes": "rewrite.md",
+      "receipt": {
+        "source": "fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5",
+        "run": 48573613590,
+        "artifact": 16418957702
+      },
+      "displayChecked": {
+        "actions": 49,
+        "white": 50,
+        "orange": 97,
+        "images": 147,
+        "links": 349
+      }
+    },
+    {
+      "game": "MEMO",
+      "levels": 6,
+      "actions": 60,
+      "prior": {
+        "score": 3.8,
+        "source": "a988df137c8d010bb5db96f8a6dd5ba161234eb3",
+        "report": "memo-delta-98-a988.md"
+      },
+      "scoreAfter": 4,
+      "whiteBefore": [
+        60,
+        0,
+        0
+      ],
+      "orangeBefore": [
+        0,
+        60,
+        60
+      ],
+      "whiteAfter": [
+        60,
+        60,
+        0
+      ],
+      "orangeAfter": [
+        0,
+        0,
+        60
+      ],
+      "gain": 60,
+      "loss": 0,
+      "rebound": 60,
+      "notes": "centres.md",
+      "receipt": {
+        "source": "11e9a7be13ab3a55491920873054c519ef4bf556",
+        "run": 48603060246,
+        "artifact": 16432706171
+      },
+      "displayChecked": {
+        "actions": 60,
+        "white": 120,
+        "orange": 60,
+        "images": 180,
+        "links": 253
+      }
+    },
+    {
+      "game": "RE86",
+      "levels": 8,
+      "actions": 561,
+      "prior": {
+        "score": 4.4,
+        "source": "bd7359e19d5cfd8358f7f853a3975dffd5f0b03d",
+        "report": "re86-review-bd7359e1.md"
+      },
+      "scoreAfter": 4.4,
+      "whiteBefore": [
+        561,
+        561,
+        0
+      ],
+      "orangeBefore": [
+        0,
+        0,
+        561
+      ],
+      "whiteAfter": [
+        561,
+        561,
+        22
+      ],
+      "orangeAfter": [
+        0,
+        0,
+        539
+      ],
+      "gain": 22,
+      "loss": 0,
+      "rebound": 0,
+      "notes": "physical.md",
+      "receipt": {
+        "source": "b0598931d974533f90cbb2d4e8cd3d3b5aecb833",
+        "run": 48603492783,
+        "artifact": 16431154637
+      },
+      "displayChecked": {
+        "actions": 59,
+        "white": 140,
+        "orange": 37,
+        "images": 177,
+        "links": 523
+      }
+    },
+    {
+      "game": "RECR",
+      "levels": 6,
+      "actions": 134,
+      "prior": {
+        "score": 3.7,
+        "source": "eac52f907d0e1985727129e0da75be1443ff4f21",
+        "report": "recr-delta-eac52f.md"
+      },
+      "scoreAfter": 3.7,
+      "whiteBefore": [
+        107,
+        121,
+        61
+      ],
+      "orangeBefore": [
+        27,
+        13,
+        73
+      ],
+      "whiteAfter": [
+        107,
+        121,
+        61
+      ],
+      "orangeAfter": [
+        27,
+        13,
+        73
+      ],
+      "gain": 0,
+      "loss": 0,
+      "rebound": 0,
+      "notes": "restant.md",
+      "receipt": {
+        "source": "fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5",
+        "run": 48573613590,
+        "artifact": 16419626606
+      },
+      "displayChecked": {
+        "actions": 20,
+        "white": 35,
+        "orange": 25,
+        "images": 60,
+        "links": 56
+      }
+    },
+    {
+      "game": "SELE",
+      "levels": 6,
+      "actions": 117,
+      "prior": {
+        "score": 3.8,
+        "source": "eac52f907d0e1985727129e0da75be1443ff4f21",
+        "report": "sele-review.md"
+      },
+      "scoreAfter": 3.8,
+      "whiteBefore": [
+        88,
+        93,
+        27
+      ],
+      "orangeBefore": [
+        29,
+        24,
+        90
+      ],
+      "whiteAfter": [
+        88,
+        93,
+        27
+      ],
+      "orangeAfter": [
+        29,
+        24,
+        90
+      ],
+      "gain": 0,
+      "loss": 0,
+      "rebound": 0,
+      "notes": "restant.md",
+      "receipt": {
+        "source": "fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5",
+        "run": 48573613590,
+        "artifact": 16420245596
+      },
+      "displayChecked": {
+        "actions": 11,
+        "white": 22,
+        "orange": 11,
+        "images": 33,
+        "links": 118
+      }
+    },
+    {
+      "game": "SEQN",
+      "levels": 6,
+      "actions": 46,
+      "prior": {
+        "score": 3.9,
+        "source": "dd6b411537fe4ed755e428055e78fee84f6d0b5d",
+        "report": "seqn-review.md"
+      },
+      "scoreAfter": 4.4,
+      "whiteBefore": [
+        42,
+        42,
+        0
+      ],
+      "orangeBefore": [
+        4,
+        4,
+        46
+      ],
+      "whiteAfter": [
+        42,
+        42,
+        42
+      ],
+      "orangeAfter": [
+        4,
+        4,
+        4
+      ],
+      "gain": 42,
+      "loss": 0,
+      "rebound": 0,
+      "notes": "seqn.md",
+      "receipt": {
+        "source": "11e9a7be13ab3a55491920873054c519ef4bf556",
+        "run": 48603060246,
+        "artifact": 16432706171
+      },
+      "displayChecked": {
+        "actions": 42,
+        "white": 126,
+        "orange": 0,
+        "images": 126,
+        "links": 200
+      }
+    },
+    {
+      "game": "SK48",
+      "levels": 8,
+      "actions": 348,
+      "prior": {
+        "score": 4,
+        "source": "24cb204382dd0c488c9b8b882632b2e168dcea8f",
+        "report": "sk48-review-24cb2043.md"
+      },
+      "scoreAfter": 4,
+      "whiteBefore": [
+        332,
+        338,
+        1
+      ],
+      "orangeBefore": [
+        16,
+        10,
+        347
+      ],
+      "whiteAfter": [
+        332,
+        338,
+        1
+      ],
+      "orangeAfter": [
+        16,
+        10,
+        347
+      ],
+      "gain": 0,
+      "loss": 0,
+      "rebound": 0,
+      "notes": "restant.md",
+      "receipt": {
+        "source": "fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5",
+        "run": 48573613590,
+        "artifact": 16420600536
+      },
+      "displayChecked": {
+        "actions": 45,
+        "white": 74,
+        "orange": 61,
+        "images": 131,
+        "links": 408
+      }
+    },
+    {
+      "game": "SNAR",
+      "levels": 6,
+      "actions": 163,
+      "prior": {
+        "score": 4.1,
+        "source": "8216c070312c77c6eb4ed8a8881638178767f7b7",
+        "report": "snar-review-8216c070.md"
+      },
+      "scoreAfter": 4.2,
+      "whiteBefore": [
+        163,
+        163,
+        0
+      ],
+      "orangeBefore": [
+        0,
+        0,
+        163
+      ],
+      "whiteAfter": [
+        163,
+        163,
+        8
+      ],
+      "orangeAfter": [
+        0,
+        0,
+        155
+      ],
+      "gain": 8,
+      "loss": 0,
+      "rebound": 0,
+      "notes": "physical.md",
+      "receipt": {
+        "source": "bee68c12a1b41bd2bdc857ad60f4a1d3255efd46",
+        "run": 48607372979,
+        "artifact": 16434771257
+      },
+      "displayChecked": {
+        "actions": 28,
+        "white": 64,
+        "orange": 20,
+        "images": 84,
+        "links": 186
+      }
+    },
+    {
+      "game": "SS07",
+      "levels": 8,
+      "actions": 549,
+      "prior": {
+        "score": 2.5,
+        "source": "a7382ae96a4e05159326c5b18dd4a37d1b59ea7c",
+        "report": "ss07-review.md"
+      },
+      "scoreAfter": 2.5,
+      "whiteBefore": [
+        2,
+        340,
+        0
+      ],
+      "orangeBefore": [
+        547,
+        209,
+        549
+      ],
+      "whiteAfter": [
+        2,
+        340,
+        0
+      ],
+      "orangeAfter": [
+        547,
+        209,
+        549
+      ],
+      "gain": 0,
+      "loss": 0,
+      "rebound": 0,
+      "notes": "ss07.md",
+      "receipt": {
+        "source": "fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5",
+        "run": 48573613590,
+        "artifact": 16420196465
+      },
+      "displayChecked": {
+        "actions": 23,
+        "white": 5,
+        "orange": 64,
+        "images": 69,
+        "links": 258
+      }
+    }
+  ],
+  "browser": {
+    "source": "ea1d227ee3060f2ac9e4c064ad94959b2d3844e9",
+    "run": 48608536952,
+    "artifact": 16437228007,
+    "artifactSha256": "76fd751a48ca8699b026d45aa35d6c6512ceb2ed2f599e05269e00c9b59a15d6"
+  }
+}

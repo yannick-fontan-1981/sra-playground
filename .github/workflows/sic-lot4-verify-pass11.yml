@@ -1,0 +1,81 @@
+name: SIC lot 4 · eleventh review integrity
+on:
+  push:
+    branches: [codex/sic-clarity-lot-4]
+    paths:
+      - 'docs/diagnostics/sic-clarity-lot-4/pass-11/README.md'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  integrity:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            docs/diagnostics/sic-clarity-lot-4/pass-3
+            docs/diagnostics/sic-clarity-lot-4/pass-4
+            docs/diagnostics/sic-clarity-lot-4/pass-5
+            docs/diagnostics/sic-clarity-lot-4/pass-6
+            docs/diagnostics/sic-clarity-lot-4/pass-7
+            docs/diagnostics/sic-clarity-lot-4/pass-8
+            docs/diagnostics/sic-clarity-lot-4/pass-9
+            docs/diagnostics/sic-clarity-lot-4/pass-10
+            docs/diagnostics/sic-clarity-lot-4/pass-11
+            src/sic
+            scripts
+            tests
+      - name: Verify the 28 immutable continuity ZIPs independently
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd docs/diagnostics/sic-clarity-lot-4/pass-11
+          mkdir -p /tmp/lot4-continuity
+          python3 - <<'PY'
+          import json,os,pathlib,re,subprocess
+          here=pathlib.Path('/tmp/lot4-continuity')
+          for a in json.load(open('continuity-artifacts.json')):
+              assert type(a['id']) is int and re.fullmatch('[a-zA-Z0-9_.-]+',a['name'])
+              with (here/(a['name']+'.zip')).open('wb') as f:
+                  subprocess.run(['gh','api',f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/artifacts/{a['id']}/zip"],stdout=f,check=True)
+          audit=json.load(open('continuity.json'))
+          json.dump({k:audit[k] for k in ['contracts','timings']},open('/tmp/lot4-metadata.json','w'))
+          PY
+          cp continuity.json /tmp/lot4-initial.json
+          python3 continuity.py /tmp/lot4-continuity /tmp/lot4-metadata.json
+          python3 -c "import json;assert json.load(open('/tmp/lot4-initial.json'))==json.load(open('continuity.json'))"
+          cp /tmp/lot4-initial.json continuity.json
+      - name: Rebuild 21 matrices and compare all native and rendered receipts
+        run: |
+          cd docs/diagnostics/sic-clarity-lot-4/pass-11
+          python3 preflight.py | diff preflight.json -
+          cd ../../../..
+          python3 docs/diagnostics/sic-clarity-lot-4/pass-11/verify.py
+          python3 docs/diagnostics/sic-clarity-lot-4/pass-11/qualification.py --certificates > /dev/null
+          python3 docs/diagnostics/sic-clarity-lot-4/pass-11/qualification.py --historical --certificates > /tmp/historical.jsonl
+          test "$(wc -l < /tmp/historical.jsonl)" = 1935
+          python3 docs/diagnostics/sic-clarity-lot-4/pass-11/signatures.py
+          python3 docs/diagnostics/sic-clarity-lot-4/pass-11/aggregate.py
+          git diff --exit-code --stat -- docs/diagnostics/sic-clarity-lot-4/pass-11
+          echo "Verified handoff \`$GITHUB_SHA\`" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Record the final verification time
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from datetime import datetime,timezone
+          p='docs/diagnostics/sic-clarity-lot-4/pass-11/timings.json'
+          d=json.load(open(p))
+          d['verificationSource']=os.environ['GITHUB_SHA']
+          d['verifiedAt']=datetime.now(timezone.utc).isoformat()
+          d['throughIntegrityMs']=round((datetime.now(timezone.utc)-datetime.fromisoformat(d['start'].replace('Z','+00:00'))).total_seconds()*1000)
+          open('/tmp/lot4-handoff.json','w').write(json.dumps(d,separators=(',',':'))+'\n')
+          print('HANDOFF '+json.dumps(d,separators=(',',':')))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lot4-handoff-${{ github.sha }}
+          path: /tmp/lot4-handoff.json
+          retention-days: 30

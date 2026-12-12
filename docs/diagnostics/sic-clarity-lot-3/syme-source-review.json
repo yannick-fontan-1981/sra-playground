@@ -1,0 +1,484 @@
+{
+  "schema": "sic.clarity-lot-source-review.v1",
+  "lot": 3,
+  "series": "07",
+  "game": "SYME",
+  "branch": "codex/sic-clarity-lot-3",
+  "reviewDate": "2026-12-10",
+  "readAtSha": "23ac814e3a1c2956f0ace8f301d30270b17f67e1",
+  "basis": {
+    "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+    "runId": 48395000648,
+    "artifact": {
+      "id": 16332685366,
+      "sha256": "cd092811b70a843d8eb593c74f54545f4abd5b36510c14cd2c66f5525217c0d5",
+      "member": "candidate.jsonl.audit.jsonl"
+    },
+    "files": [
+      {
+        "path": "docs/diagnostics/sic-clarity-lot-3/series-07-prereview.json",
+        "sha256": "b4f2fdad89d0702a11b76f9ee3ed905dfa2a303fbe580498f591cc46746ae00d"
+      },
+      {
+        "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/SYME.json",
+        "sha256": "8ab1cb44d5ce8a475f8f299af22f732d5b4877f76d0c0a0fe86c1debf6db42f2"
+      }
+    ]
+  },
+  "scope": "Prototype réservé à la revue commune de field-repair avec DNOI. Seuls le correctif non appliqué et cette revue sont archivés. La source F fournit les observations. Les formulations calculées hors ligne ne constituent pas un rejeu de la série 07.",
+  "sourceFiles": [
+    {
+      "path": "src/sic/field-repair.ts",
+      "sha256": "e2778623313b347d4641ddbfe5b6716117da38a255d88822ddb8ba09ae8a03b3"
+    },
+    {
+      "path": "src/sic/choice-spatial-rationales.ts",
+      "sha256": "f8f68a848fb435c5939f2c440ab8219f14bed098ded2b9c2262d3256449af459"
+    }
+  ],
+  "patch": {
+    "path": "syme-field-repair.patch",
+    "sha256": "2cbccf061e479910647cc853bceb232b464290df2ae61f68d27cf60cec85d26c",
+    "appliedToLot": false,
+    "isolatedFiles": [
+      {
+        "path": "src/sic/field-repair.ts",
+        "sha256": "144edfc2126655ccd3e5f7d407011103df9ffdd2dc9f5154557668c07744550b"
+      },
+      {
+        "path": "src/sic/choice-field-repair-step.ts",
+        "sha256": "1a8bff18fafc94ba2c921b27c5c47b468bd6d438d7dbdbb1b2e394295bf18b8b"
+      },
+      {
+        "path": "tests/sic-choice-field-repair-step.test.ts",
+        "sha256": "5fc182ed9aa3db0e54d2f7c49899c333adbdf1e6e5302c89b501adfd4fa08d84"
+      }
+    ]
+  },
+  "constraints": [
+    "Les ancres (x,y) suivent les coordonnées publiques de l’hérité à partir de zéro. Elles ne désignent pas le centre cliqué. Harmoniser cette convention avec le rendu commun avant intégration.",
+    "Une couleur prédite par les sources ne prouve pas le résultat du clic. La spécialisation exige que les couleurs des cellules sources soient visibles sur tout leur rectangle avant le plan et qu’aucune n’ait été réécrite dans le préfixe. Le garde natif revérifie les sources juste avant l’action.",
+    "Dans les continuations A26, A31 et A71, effectKnown est le statut de la première décision. Le prototype calcule séparément stepEffectKnown pour la teinte de chaque étape avec les retours indépendants disponibles au gel du plan. Il laisse la stratégie, les commandes et le préfixe inchangés. Le rendu de continuation fournit seul la confirmation du retour précédent.",
+    "Les comparaisons de retour restent celles de F. Aucune modification de la grammaire, du rendu, des Observed, du registre ou du moteur d’exécution. Les champs composés ne sont pas admis. La longueur de A27 et l’ambiguïté entre ancre et centre restent à arbitrer."
+  ],
+  "checks": {
+    "patchCheck": "git apply --check docs/diagnostics/sic-clarity-lot-3/syme-field-repair.patch",
+    "patchApplicable": true,
+    "strictTypecheck": "TypeScript strict ciblé sur les producteurs puis tsc --noEmit global réussi sur copie isolée du commit lu avec le correctif appliqué. Les 69 tests et la recomposition des 78 décisions réussissent sur cette même copie.",
+    "targetedTests": 69,
+    "addedTests": 18,
+    "tests": [
+      "sic-choice-field-repair-step",
+      "sic-choice-spatial-rationales",
+      "sic-field-composition",
+      "sic-field-correspondence-causality",
+      "sic-field-prefix-rationale"
+    ],
+    "nativeFixtureFirstDecision": [
+      "SYME",
+      "DNOI"
+    ],
+    "negativeCases": [
+      "source absente ou modifiée",
+      "source incluse dans le préfixe",
+      "couleurs homonymes",
+      "commande voisine",
+      "ordre de départage différent",
+      "référence manquante, future ou étrangère",
+      "site dupliqué ou retour contradictoire",
+      "invalidation native entre deux gestes"
+    ],
+    "offline": {
+      "method": "Recalcul isolé sur les observations publiques de F dans l’ordre. À chaque début de plan, reconstruire l’observation et la proposition de famille. Comparer toutes les commandes du préfixe et contrôler chaque garde, point et référence. Transmettre le retour archivé à record uniquement après comparaison. Comparer aussi les sorties du producteur isolé à la recomposition directe à partir des certificats F via captureChoiceRationale et resolutionSentence.",
+      "actions": 78,
+      "plans": 56,
+      "whyRendered": 78,
+      "checkRendered": 78,
+      "stepKnown": 22,
+      "stepTest": 56,
+      "differentFromFirstDecision": [
+        {
+          "action": 26,
+          "why": "The return of action 25 supported the prediction. The plan predicted orange at pixel (16, 6). The unchanged cell at pixel (44, 34) is red. The yellow cell at pixel (16, 22) should match it. Column-then-row order ranks this cell first among 11 tied repairs. 2 earlier clicks changed yellow cells to red. Use the measured change to restore the pattern.",
+          "check": "Check whether the cell at pixel (16, 22) changes from yellow to red and the rest of the pattern stays unchanged.",
+          "known": true,
+          "root": false
+        },
+        {
+          "action": 31,
+          "why": "The return of action 30 supported the prediction. The plan predicted orange at pixel (32, 14). The unchanged cell at pixel (24, 34) is green. The yellow cell at pixel (36, 22) should match it. Column-then-row order ranks this cell first among 6 tied repairs. 5 earlier clicks produced no green cells from yellow cells. Check whether this click can restore the match in place.",
+          "check": "Check whether the cell at pixel (36, 22) changes from yellow to green and the rest of the pattern stays unchanged.",
+          "known": false,
+          "root": true
+        },
+        {
+          "action": 71,
+          "why": "The return of action 70 supported the prediction. The plan predicted blue at pixel (32, 10). The unchanged cells at pixel (28, 26), pixel (32, 26), and pixel (28, 30) are red. The orange cell at pixel (32, 30) should match them. Column-then-row order ranks this cell first among 8 tied repairs. 3 earlier clicks produced no red cells from orange cells. Check whether this click can restore the match in place.",
+          "check": "Check whether the cell at pixel (32, 30) changes from orange to red and the rest of the pattern stays unchanged.",
+          "known": false,
+          "root": true
+        }
+      ]
+    }
+  },
+  "samples": [
+    {
+      "action": 1,
+      "level": 1,
+      "detail": {
+        "artifact": "choice-rationale-lot-09-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+        "artifactSha256": "cd092811b70a843d8eb593c74f54545f4abd5b36510c14cd2c66f5525217c0d5",
+        "member": "candidate.jsonl.audit.jsonl",
+        "offset": 200441738,
+        "bytes": 88475,
+        "sha256": "b3980c02326a2e21f68783867d6a6ef33ba0313bded20e05637732527343d06d"
+      },
+      "decision": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:a8e7722fbd6f8241",
+      "frozenPrefixRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:a8e7722fbd6f8241",
+      "priorGuard": null,
+      "click": {
+        "x": 7,
+        "y": 35
+      },
+      "anchor": [
+        5,
+        33
+      ],
+      "before": 11,
+      "expected": 9,
+      "sources": [
+        {
+          "point": [
+            53,
+            33
+          ],
+          "value": 9
+        }
+      ],
+      "eligible": 9,
+      "tied": 9,
+      "priorRewrites": [],
+      "legacy": {
+        "rationale": "The supported patterns agree that the cell at (5, 33) should be blue. The corresponding cell at (53, 33) has that color. This click tests whether the cell can change in place.",
+        "expected": "Check that the cell changes from yellow to blue and the rest of the pattern stays unchanged.",
+        "result": "The selected cell at (5, 33) turned blue as predicted. The rest of the pattern stayed unchanged. The area outside the pattern also changed."
+      },
+      "prototype": {
+        "action": 1,
+        "why": "The corresponding cell at pixel (53, 33) is blue. The yellow cell at pixel (5, 33) should match it. Column-then-row order ranks this cell first among 9 tied repairs. Check whether this click can restore the match in place.",
+        "check": "Check whether the cell at pixel (5, 33) changes from yellow to blue and the rest of the pattern stays unchanged.",
+        "known": false,
+        "root": false
+      },
+      "observationsF": [
+        {
+          "frame": 1,
+          "targetInks": [
+            0,
+            9
+          ],
+          "targetChanges": 25,
+          "otherPatternChanges": 0,
+          "outsidePatternChanges": 3
+        },
+        {
+          "frame": 2,
+          "targetInks": [
+            9
+          ],
+          "targetChanges": 25,
+          "otherPatternChanges": 0,
+          "outsidePatternChanges": 3
+        }
+      ],
+      "reading": "La case jaune en (5,33) doit rejoindre le bleu à droite en (53,33). Les neuf réparations ont un appui identique. Le tri par colonne puis ligne donne la première. La commande vise le centre en (7,35). L’image 2 seule confirme le bleu après le blanc intermédiaire."
+    },
+    {
+      "action": 27,
+      "level": 3,
+      "detail": {
+        "artifact": "choice-rationale-lot-09-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+        "artifactSha256": "cd092811b70a843d8eb593c74f54545f4abd5b36510c14cd2c66f5525217c0d5",
+        "member": "candidate.jsonl.audit.jsonl",
+        "offset": 205287144,
+        "bytes": 248527,
+        "sha256": "bd0f892b7103f80edfd57e856143e581c15d99f6c9320a88240ee4d2df0d13e2"
+      },
+      "decision": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:27:frame:e2ab68a790773fee",
+      "frozenPrefixRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:25:frame:c1f85032ca0c2f94",
+      "priorGuard": {
+        "action": 26,
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:27:frame:e2ab68a790773fee",
+        "matched": true,
+        "reason": "local_correspondence_restored",
+        "guard": "current_repair_target_bound"
+      },
+      "click": {
+        "x": 17,
+        "y": 31
+      },
+      "anchor": [
+        16,
+        30
+      ],
+      "before": 11,
+      "expected": 9,
+      "sources": [
+        {
+          "point": [
+            44,
+            26
+          ],
+          "value": 9
+        }
+      ],
+      "eligible": 10,
+      "tied": 10,
+      "priorRewrites": [
+        {
+          "address": "8,14",
+          "actual": 8,
+          "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:23:frame:4d00738c1a75685e"
+        },
+        {
+          "address": "12,22",
+          "actual": 8,
+          "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:24:frame:bbef121c9be0d366"
+        }
+      ],
+      "legacy": {
+        "rationale": "The supported patterns agree that the cell at (16, 30) should be blue. The corresponding cell at (44, 26) has that color. An earlier click showed that a cell could change in place.",
+        "expected": "Check that the cell changes from yellow to blue and the rest of the pattern stays unchanged.",
+        "result": "The selected cell at (16, 30) turned blue as predicted. The rest of the pattern stayed unchanged. The area outside the pattern also changed."
+      },
+      "prototype": {
+        "action": 27,
+        "why": "The return of action 26 supported the prediction. The plan predicted red at pixel (16, 22). The unchanged cell at pixel (44, 26) is blue. The yellow cell at pixel (16, 30) should match it. Column-then-row order ranks this cell first among 10 tied repairs. 2 earlier clicks changed yellow cells to red. Check whether this click can restore the match in place.",
+        "check": "Check whether the cell at pixel (16, 30) changes from yellow to blue and the rest of the pattern stays unchanged.",
+        "known": false,
+        "root": false
+      },
+      "observationsF": [
+        {
+          "frame": 1,
+          "targetInks": [
+            0,
+            9
+          ],
+          "targetChanges": 9,
+          "otherPatternChanges": 0,
+          "outsidePatternChanges": 3
+        },
+        {
+          "frame": 2,
+          "targetInks": [
+            9
+          ],
+          "targetChanges": 9,
+          "otherPatternChanges": 0,
+          "outsidePatternChanges": 3
+        }
+      ],
+      "reading": "Le plan de A25 cite deux changements antérieurs du jaune au rouge. La confirmation de A26 en (16,22) arrive avant le geste suivant et ne transforme pas le bleu en effet acquis. La cellule bleue (44,26) n’a pas été retouchée. Elle prédit le bleu en (16,30) et le clic en (17,31) le teste. Les deux contrôles sur la cible et le reste du motif restent distincts des trois pixels périphériques."
+    },
+    {
+      "action": 78,
+      "level": 6,
+      "detail": {
+        "artifact": "choice-rationale-lot-09-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+        "artifactSha256": "cd092811b70a843d8eb593c74f54545f4abd5b36510c14cd2c66f5525217c0d5",
+        "member": "candidate.jsonl.audit.jsonl",
+        "offset": 218726376,
+        "bytes": 345713,
+        "sha256": "5962dac3e8210bfed6f3206177af5ce429ed684343dee9885dce1233ed26b681"
+      },
+      "decision": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:78:frame:5e441cad51c2b8f2",
+      "frozenPrefixRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:78:frame:5e441cad51c2b8f2",
+      "priorGuard": null,
+      "click": {
+        "x": 53,
+        "y": 35
+      },
+      "anchor": [
+        52,
+        34
+      ],
+      "before": 14,
+      "expected": 9,
+      "sources": [
+        {
+          "point": [
+            8,
+            22
+          ],
+          "value": 9
+        },
+        {
+          "point": [
+            52,
+            22
+          ],
+          "value": 9
+        },
+        {
+          "point": [
+            8,
+            34
+          ],
+          "value": 9
+        }
+      ],
+      "eligible": 1,
+      "tied": 1,
+      "priorRewrites": [
+        {
+          "address": "8,14",
+          "actual": 10,
+          "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:60:frame:cd225c3fbbd6693a"
+        },
+        {
+          "address": "8,30",
+          "actual": 12,
+          "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:61:frame:ab1521d68fa78512"
+        },
+        {
+          "address": "12,38",
+          "actual": 10,
+          "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:63:frame:390e45f9a7626b95"
+        },
+        {
+          "address": "24,30",
+          "actual": 10,
+          "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:66:frame:1779096a17b727f1"
+        },
+        {
+          "address": "44,38",
+          "actual": 10,
+          "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:75:frame:8139683f39560317"
+        },
+        {
+          "address": "52,6",
+          "actual": 10,
+          "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:77:frame:cdd21e78daeae85b"
+        }
+      ],
+      "legacy": {
+        "rationale": "The supported patterns agree that the cell at (52, 34) should be blue. The corresponding cells include (8, 22) and (52, 22), which have that color. This click tests whether the cell can change in place.",
+        "expected": "Check that the cell changes from green to blue and the rest of the pattern stays unchanged.",
+        "result": "The selected cell changed to the value predicted by the pattern. The other cells in the field stayed unchanged. The game recorded another completed level."
+      },
+      "prototype": {
+        "action": 78,
+        "why": "The corresponding cells at pixel (8, 22), pixel (52, 22), and pixel (8, 34) are blue. The green cell at pixel (52, 34) should match them. 6 earlier clicks produced no blue cells from green cells. Check whether this click can restore the match in place.",
+        "check": "Check whether the cell at pixel (52, 34) changes from green to blue and the rest of the pattern stays unchanged.",
+        "known": false,
+        "root": false
+      },
+      "observationsF": [
+        {
+          "frame": 1,
+          "targetInks": [
+            0,
+            9
+          ],
+          "targetChanges": 9,
+          "otherPatternChanges": 0,
+          "outsidePatternChanges": 3
+        },
+        {
+          "frame": 2,
+          "targetInks": [
+            9
+          ],
+          "targetChanges": 9,
+          "otherPatternChanges": 0,
+          "outsidePatternChanges": 3
+        },
+        {
+          "frame": 3,
+          "targetInks": [
+            0
+          ],
+          "targetChanges": 9,
+          "otherPatternChanges": 2200,
+          "outsidePatternChanges": 342
+        },
+        {
+          "frame": 4,
+          "targetInks": [
+            9
+          ],
+          "targetChanges": 9,
+          "otherPatternChanges": 0,
+          "outsidePatternChanges": 3
+        },
+        {
+          "frame": 5,
+          "targetInks": [
+            9
+          ],
+          "targetChanges": 9,
+          "otherPatternChanges": 0,
+          "outsidePatternChanges": 3
+        },
+        {
+          "frame": 6,
+          "targetInks": [
+            0
+          ],
+          "targetChanges": 9,
+          "otherPatternChanges": 2200,
+          "outsidePatternChanges": 342
+        },
+        {
+          "frame": 7,
+          "targetInks": [
+            9
+          ],
+          "targetChanges": 9,
+          "otherPatternChanges": 0,
+          "outsidePatternChanges": 3
+        },
+        {
+          "frame": 8,
+          "targetInks": [
+            9
+          ],
+          "targetChanges": 9,
+          "otherPatternChanges": 0,
+          "outsidePatternChanges": 3
+        },
+        {
+          "frame": 9,
+          "targetInks": [
+            0
+          ],
+          "targetChanges": 9,
+          "otherPatternChanges": 2200,
+          "outsidePatternChanges": 342
+        },
+        {
+          "frame": 10,
+          "targetInks": [
+            9
+          ],
+          "targetChanges": 9,
+          "otherPatternChanges": 0,
+          "outsidePatternChanges": 3
+        },
+        {
+          "frame": 11,
+          "targetInks": [
+            9
+          ],
+          "targetChanges": 9,
+          "otherPatternChanges": 0,
+          "outsidePatternChanges": 3
+        }
+      ],
+      "reading": "Les trois autres coins donnent la couleur attendue. Aucun des six changements antérieurs du vert ne donne le bleu. La couleur du motif et le résultat du clic sont deux hypothèses différentes. À l’image 2 la case devient bleue. Les images 3, 6 et 9 modifient aussi le motif pendant la fin de niveau, ce qui interdit d’affirmer une stabilité pendant toute l’animation."
+    }
+  ],
+  "nextAction": "En intégration commune, revoir le choix des coordonnées et la concision de A27. Après application sur une branche isolée, rejouer SYME et DNOI depuis L1. Vérifier les commandes, les préfixes et les retours avant de relire Why, Check et Observed séparément. Aucun blanc en attente de ce contrôle.",
+  "newAdmissions": 0
+}

@@ -1,0 +1,2086 @@
+{
+  "source": "7b44decb1b85317c1c0a2ebad02f95e69a4fc78c",
+  "run": 48805376543,
+  "artifacts": [
+    {
+      "id": 16533157681,
+      "name": "observed-actor-7b44decb1b85317c1c0a2ebad02f95e69a4fc78c-SS08",
+      "sha256": "908432c57aa62e728b9549a1ebab1750444be08dbeedb49101cd265449ca1144",
+      "size": 8816
+    },
+    {
+      "id": 16532463288,
+      "name": "observed-actor-7b44decb1b85317c1c0a2ebad02f95e69a4fc78c-SS09",
+      "sha256": "7cf5c9f2be19b85bc35e74803b8da3504ff9db75e9fca0551c0d12c20dc21872",
+      "size": 10574
+    },
+    {
+      "id": 16533853699,
+      "name": "sic-continuity-7b44decb1b85317c1c0a2ebad02f95e69a4fc78c-actor-composition",
+      "sha256": "8b17e36a3fe5732fc457e5906bccfd614a87e3a5723fe66bb155ddd72dd40cad",
+      "size": 18646
+    },
+    {
+      "id": 16534917196,
+      "name": "sic-continuity-7b44decb1b85317c1c0a2ebad02f95e69a4fc78c-cargo-transport",
+      "sha256": "6a81cfa2c8d72720d198b2dca8eb3b38cd10f8c8071e9551e42342461efa517c",
+      "size": 22789
+    },
+    {
+      "id": 16532899788,
+      "name": "sic-continuity-7b44decb1b85317c1c0a2ebad02f95e69a4fc78c-carrier-preparation",
+      "sha256": "48e57d1d1bb44150542336744511ba8b1bf6bc250b78a6fdf5a6b47dfcae0e55",
+      "size": 79133
+    },
+    {
+      "id": 16532603826,
+      "name": "sic-continuity-7b44decb1b85317c1c0a2ebad02f95e69a4fc78c-crossing-rows",
+      "sha256": "14551011816cab0707e97fe0420261f8cf9faf607ce7ad05ae2d278d06c31d9b",
+      "size": 34361
+    },
+    {
+      "id": 16532273277,
+      "name": "sic-continuity-7b44decb1b85317c1c0a2ebad02f95e69a4fc78c-destination-set",
+      "sha256": "6381b49cc00b4957e6ec6386b3987a6e94622a69f5e4aca6aa0eaf6bd5172ceb",
+      "size": 23042
+    },
+    {
+      "id": 16534094382,
+      "name": "sic-continuity-7b44decb1b85317c1c0a2ebad02f95e69a4fc78c-grid-navigation",
+      "sha256": "d8887055d61f521efda560f83d70f91e4769efb65cdc3c3252f0b978ddb434e9",
+      "size": 14971
+    },
+    {
+      "id": 16534094184,
+      "name": "sic-continuity-7b44decb1b85317c1c0a2ebad02f95e69a4fc78c-guarded-passengers",
+      "sha256": "67a2afc73e70a058f45883febce819637fca2130f2e16139dfad72c118577538",
+      "size": 21267
+    },
+    {
+      "id": 16534252042,
+      "name": "sic-continuity-7b44decb1b85317c1c0a2ebad02f95e69a4fc78c-l-axe-violet",
+      "sha256": "335b8ca4dcbacd02578aa44ffbbe5d480a9ab1c0030d0eb7dedfd209abaf7f3f",
+      "size": 16285
+    },
+    {
+      "id": 16533397597,
+      "name": "sic-continuity-7b44decb1b85317c1c0a2ebad02f95e69a4fc78c-la-force-rouge",
+      "sha256": "de28f69389b2d95813207cb4d46f1d92c6d656e640b7603f46fcbb2d700a6bd9",
+      "size": 16502
+    },
+    {
+      "id": 16532767846,
+      "name": "sic-continuity-7b44decb1b85317c1c0a2ebad02f95e69a4fc78c-la-ruse-verte",
+      "sha256": "8c3ef830a11414b939ad203e3d7756a9c91830d199a1eb9ad0e37d4ae2be94ec",
+      "size": 14726
+    },
+    {
+      "id": 16534306734,
+      "name": "sic-continuity-7b44decb1b85317c1c0a2ebad02f95e69a4fc78c-local-carry",
+      "sha256": "a5323b8a1845603983398e8da977bfe0dbf4b9345d9d602148335f2979fe0e8e",
+      "size": 12101
+    },
+    {
+      "id": 16534147208,
+      "name": "sic-continuity-7b44decb1b85317c1c0a2ebad02f95e69a4fc78c-marked-field",
+      "sha256": "c1ffbd41ae698494a35f0bc5e46ddb29f1747477152cd5ca86af893d3774911c",
+      "size": 15141
+    },
+    {
+      "id": 16534832348,
+      "name": "sic-continuity-7b44decb1b85317c1c0a2ebad02f95e69a4fc78c-matching-edges",
+      "sha256": "d2aefabfed1a4a4a79bad971a7fbc5afbf96586f75ac4d8e13d87da6a1fedbcd",
+      "size": 17263
+    },
+    {
+      "id": 16532288354,
+      "name": "sic-continuity-7b44decb1b85317c1c0a2ebad02f95e69a4fc78c-mirror-isles",
+      "sha256": "0b193d0a84db22bcdb48593c1a2a3921e9668464292bcc50a7fa0e29cceeb300",
+      "size": 26360
+    },
+    {
+      "id": 16535140242,
+      "name": "sic-continuity-7b44decb1b85317c1c0a2ebad02f95e69a4fc78c-native-sources",
+      "sha256": "67318fb002d14aef6afb737d58f3fdaa636a94f560c69365e8141e13788ffc83",
+      "size": 2500
+    },
+    {
+      "id": 16534053876,
+      "name": "sic-continuity-7b44decb1b85317c1c0a2ebad02f95e69a4fc78c-observed-openings",
+      "sha256": "da22d518e51b385346963611e8561afdc9205c9ef969bd902de95694368e9838",
+      "size": 15415
+    },
+    {
+      "id": 16533132929,
+      "name": "sic-continuity-7b44decb1b85317c1c0a2ebad02f95e69a4fc78c-oriented-delivery",
+      "sha256": "901fc95fde6fa07dc3b30151a61c11cb4d5d9dfca8f3a8e62966982b4a09a45f",
+      "size": 40408
+    },
+    {
+      "id": 16534966784,
+      "name": "sic-continuity-7b44decb1b85317c1c0a2ebad02f95e69a4fc78c-passage-walking",
+      "sha256": "a991e46095cc1c04ca3c4a4a792b0073794489c875c14fe0ef7732c42c534671",
+      "size": 14797
+    },
+    {
+      "id": 16532923273,
+      "name": "sic-continuity-7b44decb1b85317c1c0a2ebad02f95e69a4fc78c-population-preparation",
+      "sha256": "d9e246fb5e5ae1c5dd92fb545a337b970cdbcbbce077f4a22849c3dc590fb363",
+      "size": 22762
+    },
+    {
+      "id": 16534143403,
+      "name": "sic-continuity-7b44decb1b85317c1c0a2ebad02f95e69a4fc78c-pressure-transfer",
+      "sha256": "a8eb8b50267334a331eee10944d83b9d6a0e29be017309673b4d27543a73da81",
+      "size": 14093
+    },
+    {
+      "id": 16534108655,
+      "name": "sic-continuity-7b44decb1b85317c1c0a2ebad02f95e69a4fc78c-profile-preparation",
+      "sha256": "adf71e5ad692225d80113be5a2250e3035833f8fb69e6b0eee46019ff878d127",
+      "size": 9420
+    },
+    {
+      "id": 16534008942,
+      "name": "sic-continuity-7b44decb1b85317c1c0a2ebad02f95e69a4fc78c-public-panel",
+      "sha256": "3a2f13309c20859494fa63d6704d6a9ac47a32e4d797eee5116b59922cb804df",
+      "size": 149560
+    },
+    {
+      "id": 16531893624,
+      "name": "sic-continuity-7b44decb1b85317c1c0a2ebad02f95e69a4fc78c-queue-receipts",
+      "sha256": "229077a3a475e8ef4ee5e023ccff09e6338e1be41d75e8d1c5c19ae64954e6a3",
+      "size": 10465
+    },
+    {
+      "id": 16534832689,
+      "name": "sic-continuity-7b44decb1b85317c1c0a2ebad02f95e69a4fc78c-support-selection",
+      "sha256": "9559a94fc72b7efe19b572e38f19910d5677ee527fbbefd736fe40e259ab59aa",
+      "size": 33370
+    },
+    {
+      "id": 16531934358,
+      "name": "sic-continuity-7b44decb1b85317c1c0a2ebad02f95e69a4fc78c-surface-routes",
+      "sha256": "eb1a11caa5e29fd63156f8ddf1c2d9b3d055a5c64a9cbdc88b78fa9837a9fb9c",
+      "size": 145334
+    },
+    {
+      "id": 16534524231,
+      "name": "sic-continuity-7b44decb1b85317c1c0a2ebad02f95e69a4fc78c-workshop-phase",
+      "sha256": "f6e8ddb85e52214052b080b6582010bede0fd119b0a1af63424ed5f9b8ffd3c8",
+      "size": 25291
+    }
+  ],
+  "reference": {
+    "source": "045d0fcb40ab6174304b82b8a14b5593e4eb9d51",
+    "run": 48789988311,
+    "measuresSha256": "e18dbedf4d7d7e3b7f5c359a7ce9f9083a967d4adb101cbd9df62723fa36a351",
+    "fileSha256": "382c77a3be41642de921ea3fb344d7a2554477768044e5f132aa5de55eec90f1"
+  },
+  "verified": true,
+  "validation": {
+    "archiveHashes": 28,
+    "manifestHashes": 26,
+    "allCohortsFromLevelOne": true,
+    "parallelWorkers": 1,
+    "unchangedLevelMeasures": 175,
+    "unchangedActorTraces": [
+      "SS08",
+      "SS09"
+    ],
+    "actorBudgetsChecked": 16,
+    "nativeReplayPerformed": false
+  },
+  "totals": {
+    "cohorts": 26,
+    "games": 27,
+    "levels": 175,
+    "actions": 8551,
+    "continued": 4945,
+    "series": 866,
+    "changedLevels": []
+  },
+  "games": {
+    "AR25": {
+      "levels": 1,
+      "actions": 17,
+      "cap": 120
+    },
+    "CGWL": {
+      "levels": 6,
+      "actions": 167,
+      "cap": 74
+    },
+    "COLM": {
+      "levels": 6,
+      "actions": 103,
+      "cap": 69
+    },
+    "DC22": {
+      "levels": 6,
+      "actions": 630,
+      "cap": 271
+    },
+    "ESCT": {
+      "levels": 6,
+      "actions": 118,
+      "cap": 30
+    },
+    "ETAG": {
+      "levels": 6,
+      "actions": 274,
+      "cap": 80
+    },
+    "GABA": {
+      "levels": 6,
+      "actions": 447,
+      "cap": 128
+    },
+    "GRAV": {
+      "levels": 6,
+      "actions": 80,
+      "cap": 57
+    },
+    "HANO": {
+      "levels": 1,
+      "actions": 6,
+      "cap": 120
+    },
+    "LF52": {
+      "levels": 10,
+      "actions": 713,
+      "cap": 178
+    },
+    "LKEY": {
+      "levels": 6,
+      "actions": 119,
+      "cap": 36
+    },
+    "LS20": {
+      "levels": 7,
+      "actions": 393,
+      "cap": 129
+    },
+    "PORT": {
+      "levels": 6,
+      "actions": 116,
+      "cap": 32
+    },
+    "SIGN": {
+      "levels": 6,
+      "actions": 271,
+      "cap": 98
+    },
+    "SK48": {
+      "levels": 8,
+      "actions": 348,
+      "cap": 96
+    },
+    "SNAR": {
+      "levels": 6,
+      "actions": 163,
+      "cap": 44
+    },
+    "SS01": {
+      "levels": 8,
+      "actions": 444,
+      "cap": 120
+    },
+    "SS02": {
+      "levels": 8,
+      "actions": 546,
+      "cap": 160
+    },
+    "SS03": {
+      "levels": 8,
+      "actions": 491,
+      "cap": 240
+    },
+    "SS04": {
+      "levels": 8,
+      "actions": 443,
+      "cap": 150
+    },
+    "SS05": {
+      "levels": 8,
+      "actions": 393,
+      "cap": 155
+    },
+    "SS06": {
+      "levels": 8,
+      "actions": 405,
+      "cap": 125
+    },
+    "SS07": {
+      "levels": 8,
+      "actions": 549,
+      "cap": 180
+    },
+    "SS10": {
+      "levels": 5,
+      "actions": 307,
+      "cap": 150
+    },
+    "VOIS": {
+      "levels": 6,
+      "actions": 196,
+      "cap": 80
+    },
+    "WA30": {
+      "levels": 9,
+      "actions": 613,
+      "cap": 166
+    },
+    "WEAV": {
+      "levels": 6,
+      "actions": 199,
+      "cap": 48
+    }
+  },
+  "actors": {
+    "SS08": {
+      "levels": 8,
+      "actions": 463,
+      "trace": "78bba79ca683fe26b117822ad63735f36ca79a9bb037578fefec0a39dcb8b8fb"
+    },
+    "SS09": {
+      "levels": 8,
+      "actions": 739,
+      "trace": "aef28ecd11837bac3bbf7fffb606906de16e0b9f2f80908e4379f9007f178eb9"
+    }
+  },
+  "manifests": [
+    {
+      "name": "actor-composition",
+      "file": "actor-composition.jsonl",
+      "sha256": "7c44c679be36f2c9c9d07878b5a2864904fbb9fb6b8fb497b017032f87857fd5"
+    },
+    {
+      "name": "cargo-transport",
+      "file": "cargo-transport.jsonl",
+      "sha256": "75f8bad58dbe2487edabb84c1e9ddfa7fbdf2c727b2759c669b84a76273e2820"
+    },
+    {
+      "name": "carrier-preparation",
+      "file": "carrier-preparation.jsonl",
+      "sha256": "f5488c5c77156bac3c6ce65d86edfb631546286d5d7c8cc684866d1496fccaf0"
+    },
+    {
+      "name": "crossing-rows",
+      "file": "crossing-rows.jsonl",
+      "sha256": "f3233f5fbc4c3b788c392d2b452b5bda4ea9986eb63fee7018edc595b8559cdf"
+    },
+    {
+      "name": "destination-set",
+      "file": "destination-set.jsonl",
+      "sha256": "b25f13c7d30818544ca3906a7d37c5e24d9ad3441e657ef87b30304dfd56abe2"
+    },
+    {
+      "name": "grid-navigation",
+      "file": "grid-navigation.jsonl",
+      "sha256": "d0f04110475078d96188313581bbe52717d7ded2eae1395ed034a96358f4e55a"
+    },
+    {
+      "name": "guarded-passengers",
+      "file": "guarded-passengers.jsonl",
+      "sha256": "b43d93e3cc29ccc3b4a81a4f96eae941c941e9f9653eb8404dd33b90fbdcaa83"
+    },
+    {
+      "name": "l-axe-violet",
+      "file": "l-axe-violet.jsonl",
+      "sha256": "754e5ea679eef36194b1ca9e8ad277fd592abd5a95e4359911a30774cf28cd1c"
+    },
+    {
+      "name": "la-force-rouge",
+      "file": "la-force-rouge.jsonl",
+      "sha256": "6ff4b973cf50c00ebf4dd129107cd2d3ebdaddc13cf407e972ea185d2762e287"
+    },
+    {
+      "name": "la-ruse-verte",
+      "file": "la-ruse-verte.jsonl",
+      "sha256": "a6573546145b82ac3f8c23df43f7d0893fbf95dfb07163a06cfae5dfd9758704"
+    },
+    {
+      "name": "local-carry",
+      "file": "local-carry.jsonl",
+      "sha256": "afb6b1155c0c4fb5fe4b5c0ddf44abb65ecbc88f7213963cbbb20e957e0e6ff5"
+    },
+    {
+      "name": "marked-field",
+      "file": "marked-field.jsonl",
+      "sha256": "4e1261e9bd244457d5c8592fc1c9303867728b30f7eb6336d29016414dcb9ae6"
+    },
+    {
+      "name": "matching-edges",
+      "file": "matching-edges.jsonl",
+      "sha256": "9e6fda43b21a16fb9894d9d60492f4bec32d61521fca0d0aa3c135d43cc04d3e"
+    },
+    {
+      "name": "mirror-isles",
+      "file": "mirror-isles.jsonl",
+      "sha256": "f735ed035721f1d647a7ffae84ef42abaa1fddc84b5817d6248bdb33a27ff0a1"
+    },
+    {
+      "name": "native-sources",
+      "file": "native-sources.jsonl",
+      "sha256": "d969280a4d338cb3aa29595fb3cc85bb9dcbd473d8ce46cc4600f165dbd06c41"
+    },
+    {
+      "name": "observed-openings",
+      "file": "observed-openings.jsonl",
+      "sha256": "33339298417b8a0e53c01843ec72ebcdd093454ed29f2e0b053b43939c966081"
+    },
+    {
+      "name": "oriented-delivery",
+      "file": "oriented-delivery.jsonl",
+      "sha256": "65308f4d56447fdf3d8308ab35df17b2a53788aef0aa7f8b22fab2246797cb38"
+    },
+    {
+      "name": "passage-walking",
+      "file": "passage-walking.jsonl",
+      "sha256": "5e8e6d78d3148950f1b37450ca88dddc9ef097c606fbb72f4a30d1d9caaa0eef"
+    },
+    {
+      "name": "population-preparation",
+      "file": "population-preparation.jsonl",
+      "sha256": "997b1de371bb73c6ed55b07f9edfa251a3880c152fe8e320113de541c5f979f7"
+    },
+    {
+      "name": "pressure-transfer",
+      "file": "pressure-transfer.jsonl",
+      "sha256": "d221a11587468c51092eacfc2289905083ff84f30c597ea98ebab1a44cdcbb25"
+    },
+    {
+      "name": "profile-preparation",
+      "file": "profile-preparation.jsonl",
+      "sha256": "38f657af43a02091a66950df99e4c73705ad742b7e2376a2984c9b9e25c50d55"
+    },
+    {
+      "name": "public-panel",
+      "file": "public-panel.jsonl",
+      "sha256": "c25692aac6d9dd134d98595f1374c597e1c9cec001ee5219e2413cdf4c6c8b4a"
+    },
+    {
+      "name": "queue-receipts",
+      "file": "queue-receipts.jsonl",
+      "sha256": "ef1a3e89bb6d6ce2e58a9af0232bfe456f9b27709954abfca0043beae91cb8eb"
+    },
+    {
+      "name": "support-selection",
+      "file": "support-selection.jsonl",
+      "sha256": "9cce78786acf2f8554c6494648588c9e09ce01ba2d719dc74c45d1317bdea965"
+    },
+    {
+      "name": "surface-routes",
+      "file": "surface-routes.jsonl",
+      "sha256": "35363737262c9e6386a27166c09b2cd995a6573b41ce36f071be923e61ba6514"
+    },
+    {
+      "name": "workshop-phase",
+      "file": "workshop-phase.jsonl",
+      "sha256": "1313294ed885eccc2a9d3a1dde1ab000e332bd9db15f5af67f146c3d09587ec1"
+    }
+  ],
+  "measures": [
+    {
+      "game": "AR25",
+      "level": 1,
+      "commands": 17,
+      "continued": 12,
+      "physical": "",
+      "series": 2,
+      "longest": 10
+    },
+    {
+      "game": "CGWL",
+      "level": 1,
+      "commands": 15,
+      "continued": 3,
+      "physical": "",
+      "series": 1,
+      "longest": 4
+    },
+    {
+      "game": "CGWL",
+      "level": 2,
+      "commands": 16,
+      "continued": 0,
+      "physical": "",
+      "series": 0,
+      "longest": 1
+    },
+    {
+      "game": "CGWL",
+      "level": 3,
+      "commands": 15,
+      "continued": 0,
+      "physical": "",
+      "series": 0,
+      "longest": 1
+    },
+    {
+      "game": "CGWL",
+      "level": 4,
+      "commands": 18,
+      "continued": 0,
+      "physical": "",
+      "series": 0,
+      "longest": 1
+    },
+    {
+      "game": "CGWL",
+      "level": 5,
+      "commands": 61,
+      "continued": 29,
+      "physical": "passenger approach 0-1, loaded passenger walk 3-9, passenger approach 12-17, loaded passenger walk 19-25, passenger approach 29-30, loaded passenger walk 32-36, loaded passenger walk 38-39, loaded passenger walk 42-45, loaded passenger walk 50-52",
+      "series": 9,
+      "longest": 7
+    },
+    {
+      "game": "CGWL",
+      "level": 6,
+      "commands": 42,
+      "continued": 13,
+      "physical": "passenger approach 2-3, loaded passenger walk 5-7, loaded passenger walk 13-17, loaded passenger walk 19-20, loaded passenger walk 23-26, loaded passenger walk 31-33",
+      "series": 6,
+      "longest": 5
+    },
+    {
+      "game": "COLM",
+      "level": 1,
+      "commands": 17,
+      "continued": 7,
+      "physical": "queue preparation then receive 5-6, queue preparation then receive 7-8, queue preparation then receive 10-13, queue preparation then receive 14-16",
+      "series": 4,
+      "longest": 4
+    },
+    {
+      "game": "COLM",
+      "level": 2,
+      "commands": 17,
+      "continued": 11,
+      "physical": "queue preparation then receive 0-2, queue preparation then receive 4-7, queue preparation then receive 8-9, queue preparation then receive 10-13, queue preparation then receive 14-16",
+      "series": 5,
+      "longest": 4
+    },
+    {
+      "game": "COLM",
+      "level": 3,
+      "commands": 20,
+      "continued": 9,
+      "physical": "queue preparation then receive 0-2, queue preparation then receive 8-11, queue preparation then receive 12-14, queue preparation then receive 15-16, queue preparation then receive 18-19",
+      "series": 5,
+      "longest": 4
+    },
+    {
+      "game": "COLM",
+      "level": 4,
+      "commands": 23,
+      "continued": 13,
+      "physical": "queue preparation then receive 4-5, queue preparation then receive 6-9, queue preparation then receive 10-12, queue preparation then receive 13-15, queue preparation then receive 16-18, queue preparation then receive 19-22",
+      "series": 6,
+      "longest": 4
+    },
+    {
+      "game": "COLM",
+      "level": 5,
+      "commands": 10,
+      "continued": 7,
+      "physical": "queue preparation then receive 0-3, queue preparation then receive 4-7, queue preparation then receive 8-9",
+      "series": 3,
+      "longest": 4
+    },
+    {
+      "game": "COLM",
+      "level": 6,
+      "commands": 16,
+      "continued": 10,
+      "physical": "queue preparation then receive 0-2, queue preparation then receive 3-5, queue preparation then receive 6-8, queue preparation then receive 9-10, queue preparation then receive 11-12, queue preparation then receive 13-15",
+      "series": 6,
+      "longest": 3
+    },
+    {
+      "game": "DC22",
+      "level": 1,
+      "commands": 22,
+      "continued": 7,
+      "physical": "",
+      "series": 7,
+      "longest": 2
+    },
+    {
+      "game": "DC22",
+      "level": 2,
+      "commands": 44,
+      "continued": 22,
+      "physical": "",
+      "series": 12,
+      "longest": 3
+    },
+    {
+      "game": "DC22",
+      "level": 3,
+      "commands": 45,
+      "continued": 22,
+      "physical": "",
+      "series": 13,
+      "longest": 3
+    },
+    {
+      "game": "DC22",
+      "level": 4,
+      "commands": 76,
+      "continued": 0,
+      "physical": "",
+      "series": 0,
+      "longest": 1
+    },
+    {
+      "game": "DC22",
+      "level": 5,
+      "commands": 185,
+      "continued": 0,
+      "physical": "",
+      "series": 0,
+      "longest": 1
+    },
+    {
+      "game": "DC22",
+      "level": 6,
+      "commands": 258,
+      "continued": 80,
+      "physical": "known panel approach then actual contact 19-23, known panel approach then actual contact 29-31, known panel approach then actual contact 115-118",
+      "series": 17,
+      "longest": 16
+    },
+    {
+      "game": "ESCT",
+      "level": 1,
+      "commands": 16,
+      "continued": 1,
+      "physical": "",
+      "series": 1,
+      "longest": 2
+    },
+    {
+      "game": "ESCT",
+      "level": 2,
+      "commands": 17,
+      "continued": 0,
+      "physical": "",
+      "series": 0,
+      "longest": 1
+    },
+    {
+      "game": "ESCT",
+      "level": 3,
+      "commands": 21,
+      "continued": 3,
+      "physical": "cursor preparation then observed opening 2-5",
+      "series": 1,
+      "longest": 4
+    },
+    {
+      "game": "ESCT",
+      "level": 4,
+      "commands": 22,
+      "continued": 0,
+      "physical": "",
+      "series": 0,
+      "longest": 1
+    },
+    {
+      "game": "ESCT",
+      "level": 5,
+      "commands": 17,
+      "continued": 0,
+      "physical": "",
+      "series": 0,
+      "longest": 1
+    },
+    {
+      "game": "ESCT",
+      "level": 6,
+      "commands": 25,
+      "continued": 5,
+      "physical": "cursor preparation then observed opening 1-6",
+      "series": 1,
+      "longest": 6
+    },
+    {
+      "game": "ETAG",
+      "level": 1,
+      "commands": 7,
+      "continued": 2,
+      "physical": "surface route and measured passage 2-4",
+      "series": 1,
+      "longest": 3
+    },
+    {
+      "game": "ETAG",
+      "level": 2,
+      "commands": 35,
+      "continued": 29,
+      "physical": "surface route and measured passage 1-5, surface route and measured passage 6-17, surface route and measured passage 18-23, surface route and measured passage 24-33",
+      "series": 4,
+      "longest": 12
+    },
+    {
+      "game": "ETAG",
+      "level": 3,
+      "commands": 40,
+      "continued": 33,
+      "physical": "surface route and measured passage 1-6, surface route and measured passage 7-12, surface route and measured passage 13-26, surface route and measured passage 27-32, surface route and measured passage 33-38",
+      "series": 5,
+      "longest": 14
+    },
+    {
+      "game": "ETAG",
+      "level": 4,
+      "commands": 46,
+      "continued": 37,
+      "physical": "surface route and measured passage 1-7, surface route and measured passage 8-12, surface route and measured passage 13-15, surface route and measured passage 16-25, surface route and measured passage 26-32, surface route and measured passage 33-37, surface route and measured passage 38-44",
+      "series": 7,
+      "longest": 10
+    },
+    {
+      "game": "ETAG",
+      "level": 5,
+      "commands": 66,
+      "continued": 55,
+      "physical": "surface route and measured passage 1-6, surface route and measured passage 7-12, surface route and measured passage 13-18, surface route and measured passage 19-24, surface route and measured passage 25-40, surface route and measured passage 41-46, surface route and measured passage 47-52, surface route and measured passage 53-58, surface route and measured passage 59-64",
+      "series": 9,
+      "longest": 16
+    },
+    {
+      "game": "ETAG",
+      "level": 6,
+      "commands": 80,
+      "continued": 67,
+      "physical": "surface route and measured passage 1-6, surface route and measured passage 7-13, surface route and measured passage 14-18, surface route and measured passage 19-24, surface route and measured passage 25-31, surface route and measured passage 32-47, surface route and measured passage 48-53, surface route and measured passage 54-60, surface route and measured passage 61-65, surface route and measured passage 66-71, surface route and measured passage 72-78",
+      "series": 11,
+      "longest": 16
+    },
+    {
+      "game": "GABA",
+      "level": 1,
+      "commands": 47,
+      "continued": 38,
+      "physical": "cargo transport 14-29, cargo transport 30-45",
+      "series": 4,
+      "longest": 16
+    },
+    {
+      "game": "GABA",
+      "level": 2,
+      "commands": 37,
+      "continued": 34,
+      "physical": "cargo transport 0-15, cargo transport 16-31, cargo transport 32-36",
+      "series": 3,
+      "longest": 16
+    },
+    {
+      "game": "GABA",
+      "level": 3,
+      "commands": 67,
+      "continued": 62,
+      "physical": "cargo transport 0-15, cargo transport 16-31, cargo transport 32-47, cargo transport 48-63, cargo transport 64-66",
+      "series": 5,
+      "longest": 16
+    },
+    {
+      "game": "GABA",
+      "level": 4,
+      "commands": 88,
+      "continued": 82,
+      "physical": "cargo transport 0-15, cargo transport 16-31, cargo transport 32-47, cargo transport 48-63, cargo transport 64-79, cargo transport 80-87",
+      "series": 6,
+      "longest": 16
+    },
+    {
+      "game": "GABA",
+      "level": 5,
+      "commands": 106,
+      "continued": 99,
+      "physical": "cargo transport 0-15, cargo transport 16-31, cargo transport 32-47, cargo transport 48-63, cargo transport 64-79, cargo transport 80-95, cargo transport 96-105",
+      "series": 7,
+      "longest": 16
+    },
+    {
+      "game": "GABA",
+      "level": 6,
+      "commands": 102,
+      "continued": 93,
+      "physical": "cargo transport 2-10, cargo transport 11-26, cargo transport 27-42, cargo transport 43-58, cargo transport 59-74, cargo transport 75-90, cargo transport 91-101",
+      "series": 7,
+      "longest": 16
+    },
+    {
+      "game": "GRAV",
+      "level": 1,
+      "commands": 11,
+      "continued": 0,
+      "physical": "",
+      "series": 0,
+      "longest": 1
+    },
+    {
+      "game": "GRAV",
+      "level": 2,
+      "commands": 32,
+      "continued": 0,
+      "physical": "",
+      "series": 0,
+      "longest": 1
+    },
+    {
+      "game": "GRAV",
+      "level": 3,
+      "commands": 6,
+      "continued": 0,
+      "physical": "",
+      "series": 0,
+      "longest": 1
+    },
+    {
+      "game": "GRAV",
+      "level": 4,
+      "commands": 8,
+      "continued": 0,
+      "physical": "",
+      "series": 0,
+      "longest": 1
+    },
+    {
+      "game": "GRAV",
+      "level": 5,
+      "commands": 13,
+      "continued": 6,
+      "physical": "known settling and attachment 6-12",
+      "series": 1,
+      "longest": 7
+    },
+    {
+      "game": "GRAV",
+      "level": 6,
+      "commands": 10,
+      "continued": 9,
+      "physical": "known settling and attachment 0-9",
+      "series": 1,
+      "longest": 10
+    },
+    {
+      "game": "HANO",
+      "level": 1,
+      "commands": 6,
+      "continued": 3,
+      "physical": "",
+      "series": 3,
+      "longest": 2
+    },
+    {
+      "game": "LF52",
+      "level": 1,
+      "commands": 8,
+      "continued": 7,
+      "physical": "",
+      "series": 1,
+      "longest": 8
+    },
+    {
+      "game": "LF52",
+      "level": 2,
+      "commands": 40,
+      "continued": 0,
+      "physical": "",
+      "series": 0,
+      "longest": 1
+    },
+    {
+      "game": "LF52",
+      "level": 3,
+      "commands": 46,
+      "continued": 0,
+      "physical": "",
+      "series": 0,
+      "longest": 1
+    },
+    {
+      "game": "LF52",
+      "level": 4,
+      "commands": 54,
+      "continued": 0,
+      "physical": "",
+      "series": 0,
+      "longest": 1
+    },
+    {
+      "game": "LF52",
+      "level": 5,
+      "commands": 99,
+      "continued": 38,
+      "physical": "same carrier translation 34-35, same carried piece translation 34-35, same carrier translation 35-36, same carried piece translation 35-36, same carrier translation 36-37, same carried piece translation 36-37, same carrier translation 44-45, same carrier translation 45-46, same carrier translation 46-47, same carrier translation 47-48, same carrier translation 48-49, same carrier translation 49-50, same carrier translation 50-51, same carrier translation 51-52, same carrier translation 55-56, same carrier translation 56-57, same carrier translation 57-58, same carrier translation 58-59, same carrier translation 59-60, same carrier translation 60-61, same carrier translation 61-62, same carrier translation 69-70, same carrier translation 70-71, same carrier translation 76-77, same carrier translation 77-78, same carrier translation 83-84, same carrier translation 84-85, same carrier translation 85-86, same carrier translation 86-87, same carrier translation 87-88, same carrier translation 88-89, same carrier translation 89-90",
+      "series": 8,
+      "longest": 9
+    },
+    {
+      "game": "LF52",
+      "level": 6,
+      "commands": 91,
+      "continued": 18,
+      "physical": "same carrier translation 29-30, same carried piece translation 29-30, same carrier translation 35-36, same carried auxiliary translation 35-36, same carrier translation 36-37, same carried auxiliary translation 36-37, same carrier translation 37-38, same carried auxiliary translation 37-38, same carrier translation 43-44, same carrier translation 43-44, same carrier translation 44-45, same carrier translation 45-46, same carrier translation 46-47, same carrier translation 47-48, same carrier translation 47-48, same carrier translation 48-49, same carrier translation 49-50, same carrier translation 67-68, same carrier translation 67-68, same carried auxiliary translation 67-68, same carrier translation 73-74, same carried auxiliary translation 73-74, same carrier translation 74-75, same carried auxiliary translation 74-75, same carrier translation 75-76, same carried auxiliary translation 75-76, same carrier translation 76-77, same carried auxiliary translation 76-77, same carrier translation 77-78, same carried auxiliary translation 77-78, same carrier translation 81-82, same carried auxiliary translation 81-82",
+      "series": 6,
+      "longest": 8
+    },
+    {
+      "game": "LF52",
+      "level": 7,
+      "commands": 148,
+      "continued": 87,
+      "physical": "same carrier translation 0-1, same carrier translation 1-2, same carrier translation 2-3, same carrier translation 3-4, same carrier translation 4-5, same carrier translation 5-6, same carrier translation 9-10, same carried piece translation 9-10, same carrier translation 10-11, same carried piece translation 10-11, same carrier translation 11-12, same carried piece translation 11-12, same carrier translation 12-13, same carried piece translation 12-13, same carrier translation 13-14, same carried piece translation 13-14, same carrier translation 14-15, same carried piece translation 14-15, same carrier translation 15-16, same carried piece translation 15-16, same carrier translation 19-20, same carrier translation 20-21, same carrier translation 21-22, same carrier translation 22-23, same carrier translation 23-24, same carrier translation 24-25, same carrier translation 25-26, same carrier translation 29-30, same carried auxiliary translation 29-30, same carrier translation 30-31, same carried auxiliary translation 30-31, same carrier translation 31-32, same carried auxiliary translation 31-32, same carrier translation 32-33, same carried auxiliary translation 32-33, same carrier translation 33-34, same carried auxiliary translation 33-34, same carrier translation 34-35, same carried auxiliary translation 34-35, same carrier translation 35-36, same carried auxiliary translation 35-36, same carrier translation 36-37, same carried auxiliary translation 36-37, same carrier translation 48-49, same carrier translation 49-50, same carrier translation 50-51, same carrier translation 51-52, same carrier translation 52-53, same carrier translation 53-54, same carrier translation 54-55, same carrier translation 55-56, same carrier translation 56-57, same carrier translation 57-58, same carrier translation 65-66, same carried auxiliary translation 65-66, same carrier translation 66-67, same carried auxiliary translation 66-67, same carrier translation 67-68, same carried auxiliary translation 67-68, same carrier translation 68-69, same carried auxiliary translation 68-69, same carrier translation 69-70, same carried auxiliary translation 69-70, same carrier translation 70-71, same carried auxiliary translation 70-71, same carrier translation 71-72, same carried auxiliary translation 71-72, same carrier translation 72-73, same carried auxiliary translation 72-73, same carrier translation 73-74, same carried auxiliary translation 73-74, same carrier translation 74-75, same carried auxiliary translation 74-75, same carrier translation 78-79, same carrier translation 79-80, same carrier translation 80-81, same carrier translation 81-82, same carrier translation 82-83, same carrier translation 83-84, same carrier translation 84-85, same carrier translation 88-89, same carried piece translation 88-89, same carrier translation 89-90, same carried piece translation 89-90, same carrier translation 90-91, same carried piece translation 90-91, same carrier translation 91-92, same carried piece translation 91-92, same carrier translation 92-93, same carried piece translation 92-93, same carrier translation 93-94, same carried piece translation 93-94, same carrier translation 94-95, same carried piece translation 94-95, same carrier translation 95-96, same carried piece translation 95-96, same carrier translation 96-97, same carried piece translation 96-97, same carrier translation 97-98, same carried piece translation 97-98, same carrier translation 98-99, same carried piece translation 98-99, same carrier translation 99-100, same carried piece translation 99-100, same carrier translation 115-116, same carrier translation 116-117, same carrier translation 117-118, same carrier translation 118-119, same carrier translation 119-120, same carrier translation 119-120, same carrier translation 127-128, same carrier translation 127-128, same carried piece translation 127-128, same carrier translation 127-128, same carrier translation 128-129, same carried piece translation 128-129, same carrier translation 129-130, same carried piece translation 129-130, same carrier translation 130-131, same carried piece translation 130-131, same carrier translation 137-138, same carrier translation 139-140, same carrier translation 140-141, same carrier translation 141-142, same carrier translation 142-143, same carrier translation 143-144, same carrier translation 144-145, same carrier translation 144-145",
+      "series": 11,
+      "longest": 13
+    },
+    {
+      "game": "LF52",
+      "level": 8,
+      "commands": 68,
+      "continued": 14,
+      "physical": "same carrier translation 0-1, same carrier translation 3-4, same carrier translation 4-5, same carrier translation 5-6, same carrier translation 34-35, same carried piece translation 34-35, same carrier translation 35-36, same carried piece translation 35-36",
+      "series": 6,
+      "longest": 4
+    },
+    {
+      "game": "LF52",
+      "level": 9,
+      "commands": 112,
+      "continued": 0,
+      "physical": "",
+      "series": 0,
+      "longest": 1
+    },
+    {
+      "game": "LF52",
+      "level": 10,
+      "commands": 47,
+      "continued": 13,
+      "physical": "same carrier translation 8-9, same carrier translation 8-9, same carrier translation 9-10, same carrier translation 9-10, same carrier translation 10-11, same carrier translation 10-11, same carrier translation 11-12, same carrier translation 11-12, same carrier translation 17-18, same carrier translation 24-25, same carried piece translation 24-25, same carrier translation 24-25, same carrier translation 25-26, same carried piece translation 25-26, same carrier translation 26-27, same carried piece translation 26-27, same carrier translation 29-30, same carried piece translation 29-30, same carrier translation 29-30, same carried auxiliary translation 29-30, same carrier translation 29-30, same carrier translation 29-30",
+      "series": 4,
+      "longest": 6
+    },
+    {
+      "game": "LKEY",
+      "level": 1,
+      "commands": 8,
+      "continued": 0,
+      "physical": "",
+      "series": 0,
+      "longest": 1
+    },
+    {
+      "game": "LKEY",
+      "level": 2,
+      "commands": 8,
+      "continued": 5,
+      "physical": "profile preparation with grip 2-7",
+      "series": 1,
+      "longest": 6
+    },
+    {
+      "game": "LKEY",
+      "level": 3,
+      "commands": 20,
+      "continued": 14,
+      "physical": "profile preparation with grip 3-16",
+      "series": 2,
+      "longest": 14
+    },
+    {
+      "game": "LKEY",
+      "level": 4,
+      "commands": 29,
+      "continued": 20,
+      "physical": "profile preparation with grip 6-13, profile preparation with grip 15-28",
+      "series": 2,
+      "longest": 14
+    },
+    {
+      "game": "LKEY",
+      "level": 5,
+      "commands": 24,
+      "continued": 17,
+      "physical": "profile preparation with grip 0-2, profile preparation with grip 9-23",
+      "series": 3,
+      "longest": 15
+    },
+    {
+      "game": "LKEY",
+      "level": 6,
+      "commands": 30,
+      "continued": 22,
+      "physical": "profile preparation with grip 0-2, profile preparation with grip 9-24",
+      "series": 4,
+      "longest": 16
+    },
+    {
+      "game": "LS20",
+      "level": 1,
+      "commands": 15,
+      "continued": 9,
+      "physical": "",
+      "series": 2,
+      "longest": 6
+    },
+    {
+      "game": "LS20",
+      "level": 2,
+      "commands": 45,
+      "continued": 28,
+      "physical": "",
+      "series": 5,
+      "longest": 14
+    },
+    {
+      "game": "LS20",
+      "level": 3,
+      "commands": 41,
+      "continued": 20,
+      "physical": "",
+      "series": 4,
+      "longest": 11
+    },
+    {
+      "game": "LS20",
+      "level": 4,
+      "commands": 43,
+      "continued": 18,
+      "physical": "",
+      "series": 5,
+      "longest": 6
+    },
+    {
+      "game": "LS20",
+      "level": 5,
+      "commands": 48,
+      "continued": 15,
+      "physical": "",
+      "series": 4,
+      "longest": 8
+    },
+    {
+      "game": "LS20",
+      "level": 6,
+      "commands": 94,
+      "continued": 37,
+      "physical": "observed workshop phase walking 18-22, observed workshop phase walking 30-36, observed workshop phase walking 38-39, observed workshop phase walking 41-43, observed workshop phase walking 45-46, observed workshop phase walking 55-56, observed workshop phase walking 58-64, observed workshop phase walking 66-68, observed workshop phase walking 72-76, observed workshop phase walking 80-86, observed workshop phase walking 88-92",
+      "series": 11,
+      "longest": 7
+    },
+    {
+      "game": "LS20",
+      "level": 7,
+      "commands": 107,
+      "continued": 0,
+      "physical": "",
+      "series": 0,
+      "longest": 1
+    },
+    {
+      "game": "PORT",
+      "level": 1,
+      "commands": 16,
+      "continued": 10,
+      "physical": "known walking between passage contacts 1-3, known walking between passage contacts 5-6, known walking between passage contacts 8-15",
+      "series": 3,
+      "longest": 8
+    },
+    {
+      "game": "PORT",
+      "level": 2,
+      "commands": 18,
+      "continued": 12,
+      "physical": "known walking between passage contacts 0-8, known walking between passage contacts 13-17",
+      "series": 2,
+      "longest": 9
+    },
+    {
+      "game": "PORT",
+      "level": 3,
+      "commands": 26,
+      "continued": 17,
+      "physical": "known walking between passage contacts 0-8, known walking between passage contacts 10-12, known walking between passage contacts 14-18, known walking between passage contacts 20-22, known walking between passage contacts 24-25",
+      "series": 5,
+      "longest": 9
+    },
+    {
+      "game": "PORT",
+      "level": 4,
+      "commands": 19,
+      "continued": 11,
+      "physical": "known walking between passage contacts 2-5, known walking between passage contacts 8-9, known walking between passage contacts 11-18",
+      "series": 3,
+      "longest": 8
+    },
+    {
+      "game": "PORT",
+      "level": 5,
+      "commands": 19,
+      "continued": 10,
+      "physical": "known walking between passage contacts 2-4, known walking between passage contacts 8-10, known walking between passage contacts 12-18",
+      "series": 3,
+      "longest": 7
+    },
+    {
+      "game": "PORT",
+      "level": 6,
+      "commands": 18,
+      "continued": 5,
+      "physical": "known walking between passage contacts 2-4, known walking between passage contacts 9-10, known walking between passage contacts 15-17",
+      "series": 3,
+      "longest": 3
+    },
+    {
+      "game": "SIGN",
+      "level": 1,
+      "commands": 15,
+      "continued": 4,
+      "physical": "marker walk 4-5, marker walk 7-10",
+      "series": 2,
+      "longest": 4
+    },
+    {
+      "game": "SIGN",
+      "level": 2,
+      "commands": 44,
+      "continued": 26,
+      "physical": "marker walk 0-4, marker walk 8-9, marker walk 11-12, marker walk 14-19, marker walk 21-23, marker walk 25-28, marker walk 30-37, marker walk 39-42",
+      "series": 8,
+      "longest": 8
+    },
+    {
+      "game": "SIGN",
+      "level": 3,
+      "commands": 56,
+      "continued": 28,
+      "physical": "marker walk 0-1, marker walk 3-4, marker walk 7-8, marker walk 10-13, marker walk 15-16, marker walk 18-19, marker walk 21-26, marker walk 28-29, marker walk 32-33, marker walk 35-42, marker walk 44-47, marker walk 50-53",
+      "series": 12,
+      "longest": 8
+    },
+    {
+      "game": "SIGN",
+      "level": 4,
+      "commands": 22,
+      "continued": 0,
+      "physical": "",
+      "series": 0,
+      "longest": 1
+    },
+    {
+      "game": "SIGN",
+      "level": 5,
+      "commands": 53,
+      "continued": 28,
+      "physical": "marker walk 0-4, marker walk 6-9, marker walk 11-12, marker walk 14-19, marker walk 21-23, marker walk 26-29, marker walk 31-38, marker walk 40-43",
+      "series": 8,
+      "longest": 8
+    },
+    {
+      "game": "SIGN",
+      "level": 6,
+      "commands": 81,
+      "continued": 31,
+      "physical": "marker walk 0-5, marker walk 7-8, marker walk 10-13, marker walk 15-16, marker walk 18-21, marker walk 24-25, marker walk 27-34, marker walk 52-61, marker walk 63-64",
+      "series": 9,
+      "longest": 10
+    },
+    {
+      "game": "SK48",
+      "level": 1,
+      "commands": 19,
+      "continued": 13,
+      "physical": "",
+      "series": 2,
+      "longest": 8
+    },
+    {
+      "game": "SK48",
+      "level": 2,
+      "commands": 39,
+      "continued": 35,
+      "physical": "",
+      "series": 3,
+      "longest": 16
+    },
+    {
+      "game": "SK48",
+      "level": 3,
+      "commands": 33,
+      "continued": 30,
+      "physical": "",
+      "series": 2,
+      "longest": 16
+    },
+    {
+      "game": "SK48",
+      "level": 4,
+      "commands": 33,
+      "continued": 25,
+      "physical": "",
+      "series": 2,
+      "longest": 16
+    },
+    {
+      "game": "SK48",
+      "level": 5,
+      "commands": 33,
+      "continued": 30,
+      "physical": "",
+      "series": 2,
+      "longest": 16
+    },
+    {
+      "game": "SK48",
+      "level": 6,
+      "commands": 69,
+      "continued": 60,
+      "physical": "observed support movements and selections 1-2, observed support movements and selections 4-7, observed support movements and selections 9-24, observed support movements and selections 25-40, observed support movements and selections 41-56, observed support movements and selections 57-68",
+      "series": 6,
+      "longest": 16
+    },
+    {
+      "game": "SK48",
+      "level": 7,
+      "commands": 80,
+      "continued": 70,
+      "physical": "observed support movements and selections 1-2, observed support movements and selections 4-8, observed support movements and selections 10-25, observed support movements and selections 35-50, observed support movements and selections 51-66, observed support movements and selections 67-79",
+      "series": 7,
+      "longest": 16
+    },
+    {
+      "game": "SK48",
+      "level": 8,
+      "commands": 42,
+      "continued": 34,
+      "physical": "observed support movements and selections 3-7, observed support movements and selections 9-24, observed support movements and selections 25-40",
+      "series": 3,
+      "longest": 16
+    },
+    {
+      "game": "SNAR",
+      "level": 1,
+      "commands": 16,
+      "continued": 6,
+      "physical": "known grid walk 1-5, known grid walk 11-13",
+      "series": 2,
+      "longest": 5
+    },
+    {
+      "game": "SNAR",
+      "level": 2,
+      "commands": 24,
+      "continued": 6,
+      "physical": "known grid walk 2-5, known grid walk 13-15, known grid walk 17-18",
+      "series": 3,
+      "longest": 4
+    },
+    {
+      "game": "SNAR",
+      "level": 3,
+      "commands": 23,
+      "continued": 7,
+      "physical": "known grid walk 1-5, known grid walk 12-15",
+      "series": 2,
+      "longest": 5
+    },
+    {
+      "game": "SNAR",
+      "level": 4,
+      "commands": 36,
+      "continued": 8,
+      "physical": "known grid walk 1-2, known grid walk 9-14, known grid walk 24-26",
+      "series": 3,
+      "longest": 6
+    },
+    {
+      "game": "SNAR",
+      "level": 5,
+      "commands": 35,
+      "continued": 4,
+      "physical": "known grid walk 6-7, known grid walk 31-34",
+      "series": 2,
+      "longest": 4
+    },
+    {
+      "game": "SNAR",
+      "level": 6,
+      "commands": 29,
+      "continued": 11,
+      "physical": "stationary hold 9-11, known grid walk 15-22, known grid walk 23-24, probe with known exit 27-28",
+      "series": 4,
+      "longest": 8
+    },
+    {
+      "game": "SS01",
+      "level": 1,
+      "commands": 36,
+      "continued": 17,
+      "physical": "",
+      "series": 4,
+      "longest": 8
+    },
+    {
+      "game": "SS01",
+      "level": 2,
+      "commands": 32,
+      "continued": 22,
+      "physical": "mirror 7-8, position 9-12, mirror 21-24, position 25-29",
+      "series": 3,
+      "longest": 15
+    },
+    {
+      "game": "SS01",
+      "level": 3,
+      "commands": 42,
+      "continued": 20,
+      "physical": "crate 16-17, position 31-33, crate 36-37",
+      "series": 7,
+      "longest": 11
+    },
+    {
+      "game": "SS01",
+      "level": 4,
+      "commands": 79,
+      "continued": 58,
+      "physical": "mirror 19-21, position 22-25, crate 30-32, crate 41-42, crate 45-46, mirror 65-68, position 69-70, position 73-76",
+      "series": 7,
+      "longest": 16
+    },
+    {
+      "game": "SS01",
+      "level": 5,
+      "commands": 61,
+      "continued": 14,
+      "physical": "mirror 43-44, crate 55-56",
+      "series": 4,
+      "longest": 8
+    },
+    {
+      "game": "SS01",
+      "level": 6,
+      "commands": 116,
+      "continued": 59,
+      "physical": "crate 9-10, position 13-17, crate 38-39, position 42-46, position 58-61, position 70-75, position 77-80, mirror 84-88, mirror 97-101, position 102-103, position 105-112",
+      "series": 14,
+      "longest": 10
+    },
+    {
+      "game": "SS01",
+      "level": 7,
+      "commands": 37,
+      "continued": 23,
+      "physical": "position 19-20, crate 28-29",
+      "series": 4,
+      "longest": 8
+    },
+    {
+      "game": "SS01",
+      "level": 8,
+      "commands": 41,
+      "continued": 30,
+      "physical": "crate 5-9, position 23-29, mirror 35-37",
+      "series": 5,
+      "longest": 16
+    },
+    {
+      "game": "SS02",
+      "level": 1,
+      "commands": 40,
+      "continued": 20,
+      "physical": "stone 13-14, stone 27-28, stone 28-29",
+      "series": 6,
+      "longest": 7
+    },
+    {
+      "game": "SS02",
+      "level": 2,
+      "commands": 27,
+      "continued": 19,
+      "physical": "stone 3-4, stone 13-14, stone 17-18, stone 23-24",
+      "series": 8,
+      "longest": 6
+    },
+    {
+      "game": "SS02",
+      "level": 3,
+      "commands": 39,
+      "continued": 32,
+      "physical": "stone 3-4, stone 4-5, stone 21-22, stone 25-26",
+      "series": 7,
+      "longest": 13
+    },
+    {
+      "game": "SS02",
+      "level": 4,
+      "commands": 80,
+      "continued": 68,
+      "physical": "stone 10-11, stone 11-12, stone 17-18, stone 31-32, stone 44-45, stone 45-46, stone 46-47, stone 47-48, stone 51-52, stone 52-53, stone 53-54, stone 54-55, stone 69-70",
+      "series": 11,
+      "longest": 12
+    },
+    {
+      "game": "SS02",
+      "level": 5,
+      "commands": 126,
+      "continued": 111,
+      "physical": "stone 2-3, stone 6-7, stone 7-8, stone 11-12, stone 12-13, stone 13-14, stone 14-15, stone 15-16, stone 16-17, stone 17-18, stone 18-19, stone 26-27, stone 27-28, stone 28-29, stone 29-30, stone 33-34, stone 34-35, stone 35-36, stone 39-40, stone 69-70, stone 77-78, stone 78-79, stone 87-88, stone 88-89, stone 89-90, stone 90-91, stone 91-92, stone 108-109",
+      "series": 14,
+      "longest": 16
+    },
+    {
+      "game": "SS02",
+      "level": 6,
+      "commands": 96,
+      "continued": 78,
+      "physical": "stone 11-12, stone 12-13, stone 13-14, stone 34-35, stone 35-36, stone 58-59, stone 59-60, stone 63-64, stone 64-65, stone 88-89",
+      "series": 18,
+      "longest": 13
+    },
+    {
+      "game": "SS02",
+      "level": 7,
+      "commands": 54,
+      "continued": 43,
+      "physical": "stone 3-4, stone 17-18, stone 24-25, stone 36-37, stone 40-41, stone 41-42, stone 45-46",
+      "series": 10,
+      "longest": 8
+    },
+    {
+      "game": "SS02",
+      "level": 8,
+      "commands": 84,
+      "continued": 68,
+      "physical": "stone 4-5, stone 10-11, stone 36-37, stone 42-43, stone 43-44, stone 55-56, stone 61-62, stone 62-63",
+      "series": 16,
+      "longest": 16
+    },
+    {
+      "game": "SS03",
+      "level": 1,
+      "commands": 47,
+      "continued": 34,
+      "physical": "pull 7-8, pull 18-19, pull 19-20, pull 20-21, pull 30-31, pull 31-32",
+      "series": 3,
+      "longest": 16
+    },
+    {
+      "game": "SS03",
+      "level": 2,
+      "commands": 27,
+      "continued": 20,
+      "physical": "pull 8-9",
+      "series": 5,
+      "longest": 10
+    },
+    {
+      "game": "SS03",
+      "level": 3,
+      "commands": 63,
+      "continued": 58,
+      "physical": "pull 3-4, pull 9-10, pull 25-26, pull 49-50, pull 50-51",
+      "series": 5,
+      "longest": 16
+    },
+    {
+      "game": "SS03",
+      "level": 4,
+      "commands": 40,
+      "continued": 36,
+      "physical": "pull 2-3, pull 8-9, pull 9-10, pull 13-14, pull 14-15, pull 18-19, pull 19-20",
+      "series": 4,
+      "longest": 16
+    },
+    {
+      "game": "SS03",
+      "level": 5,
+      "commands": 38,
+      "continued": 35,
+      "physical": "pull 8-9, pull 12-13, pull 13-14, pull 26-27, pull 27-28, pull 28-29",
+      "series": 3,
+      "longest": 16
+    },
+    {
+      "game": "SS03",
+      "level": 6,
+      "commands": 56,
+      "continued": 51,
+      "physical": "pull 8-9, pull 17-18, pull 18-19, pull 28-29, pull 35-36",
+      "series": 5,
+      "longest": 16
+    },
+    {
+      "game": "SS03",
+      "level": 7,
+      "commands": 60,
+      "continued": 49,
+      "physical": "pull 11-12, pull 12-13, pull 13-14, pull 21-22, pull 28-29, pull 40-41, pull 41-42, pull 42-43",
+      "series": 7,
+      "longest": 16
+    },
+    {
+      "game": "SS03",
+      "level": 8,
+      "commands": 160,
+      "continued": 141,
+      "physical": "pull 1-2, pull 5-6, pull 30-31, pull 31-32, pull 32-33, pull 33-34, pull 34-35, pull 49-50, pull 55-56, pull 57-58, pull 83-84, pull 84-85, pull 85-86, pull 91-92, pull 92-93, pull 97-98, pull 98-99, pull 99-100, pull 100-101, pull 101-102, pull 107-108, pull 108-109, pull 114-115, pull 115-116, pull 116-117, pull 117-118, pull 118-119, pull 119-120, pull 125-126, pull 126-127, pull 139-140, pull 140-141, pull 141-142, pull 142-143, pull 143-144, pull 149-150, pull 150-151",
+      "series": 12,
+      "longest": 16
+    },
+    {
+      "game": "SS04",
+      "level": 1,
+      "commands": 51,
+      "continued": 25,
+      "physical": "walk then swap 15-16, walk then swap 19-20",
+      "series": 4,
+      "longest": 16
+    },
+    {
+      "game": "SS04",
+      "level": 2,
+      "commands": 54,
+      "continued": 50,
+      "physical": "walk then swap 2-3, walk then swap 8-9, walk then swap 18-19, walk then swap 29-30, walk then swap 44-45",
+      "series": 4,
+      "longest": 16
+    },
+    {
+      "game": "SS04",
+      "level": 3,
+      "commands": 14,
+      "continued": 9,
+      "physical": "walk then swap 8-9",
+      "series": 1,
+      "longest": 10
+    },
+    {
+      "game": "SS04",
+      "level": 4,
+      "commands": 47,
+      "continued": 33,
+      "physical": "walk then swap 13-14, walk then swap 22-23, walk then swap 28-29, walk then swap 40-41",
+      "series": 3,
+      "longest": 16
+    },
+    {
+      "game": "SS04",
+      "level": 5,
+      "commands": 79,
+      "continued": 74,
+      "physical": "walk then swap 9-10, walk then swap 27-28, walk then swap 43-44, walk then swap 51-52, walk then swap 55-56, walk then swap 60-61, walk then swap 62-63, load the pressure control 74-74, walk then swap 73-74",
+      "series": 5,
+      "longest": 16
+    },
+    {
+      "game": "SS04",
+      "level": 6,
+      "commands": 35,
+      "continued": 32,
+      "physical": "walk then swap 3-4, load a circuit control 7-7, walk then swap 6-7, walk then swap 9-10, walk then swap 14-15, load a circuit control 24-24, walk then swap 23-24, walk then swap 31-32",
+      "series": 3,
+      "longest": 16
+    },
+    {
+      "game": "SS04",
+      "level": 7,
+      "commands": 82,
+      "continued": 76,
+      "physical": "walk then swap 2-3, walk then swap 8-9, press a weight into water 12-12, walk then swap 25-26, walk then swap 29-30, press a weight into water 34-34, walk then swap 34-35, walk then swap 37-38, walk then swap 60-61",
+      "series": 6,
+      "longest": 16
+    },
+    {
+      "game": "SS04",
+      "level": 8,
+      "commands": 81,
+      "continued": 75,
+      "physical": "exchange via two mirrors 7-7, walk then swap 6-7, walk then swap 14-15, walk then swap 26-27, exchange via two mirrors 35-35, walk then swap 39-40, walk then swap 48-49, walk then swap 55-56, exchange via two mirrors 57-57, walk then swap 68-69",
+      "series": 6,
+      "longest": 16
+    },
+    {
+      "game": "SS05",
+      "level": 1,
+      "commands": 36,
+      "continued": 25,
+      "physical": "carry the same weight 2-3",
+      "series": 5,
+      "longest": 13
+    },
+    {
+      "game": "SS05",
+      "level": 2,
+      "commands": 65,
+      "continued": 60,
+      "physical": "approach then carry 4-5, carry the same weight 5-6, approach then carry 7-8, carry the same weight 8-9, carry the same weight 9-10, carry the same weight 10-11, carry the same weight 11-12, carry the same weight 12-13, approach then carry 14-15, carry the same weight 15-16, carry the same weight 17-18, approach then carry 20-21, carry the same weight 21-22, approach then carry 36-37, carry the same weight 37-38, carry the same weight 38-39, carry the same weight 39-40, approach then carry 41-42, approach then carry 47-48, carry the same weight 49-50, carry the same weight 50-51, carry the same weight 51-52, approach then carry 53-54",
+      "series": 4,
+      "longest": 16
+    },
+    {
+      "game": "SS05",
+      "level": 3,
+      "commands": 51,
+      "continued": 47,
+      "physical": "compose the two moving objects 37-38",
+      "series": 4,
+      "longest": 16
+    },
+    {
+      "game": "SS05",
+      "level": 4,
+      "commands": 87,
+      "continued": 81,
+      "physical": "place the moving object on the control and open access 77-78",
+      "series": 6,
+      "longest": 16
+    },
+    {
+      "game": "SS05",
+      "level": 5,
+      "commands": 31,
+      "continued": 29,
+      "physical": "reflect the preserved movable weight 4-5, reflect to another route 13-14, reflect to another route 21-22",
+      "series": 2,
+      "longest": 16
+    },
+    {
+      "game": "SS05",
+      "level": 6,
+      "commands": 26,
+      "continued": 24,
+      "physical": "separate the weight from the controller through reflection 4-5, reflect through the activated gate 24-24",
+      "series": 2,
+      "longest": 16
+    },
+    {
+      "game": "SS05",
+      "level": 7,
+      "commands": 59,
+      "continued": 52,
+      "physical": "slide the same floating support 9-10, slide the same floating support 10-11, slide the same floating support 11-12, slide the same floating support 12-13, slide the same floating support 13-14, cross to another bank using the support 16-17, slide the same floating support 18-19, slide the same floating support 19-20, slide the same floating support 20-21, slide the same floating support 32-33, slide the same floating support 35-36, slide the same floating support 43-44, slide the same floating support 44-45, slide the same floating support 45-46, slide the same floating support 46-47, slide the same floating support 47-48, slide the same floating support 48-49, slide the same floating support 49-50, slide the same floating support 51-52, cross to another bank using the support 54-55, slide the same floating support 56-57",
+      "series": 6,
+      "longest": 16
+    },
+    {
+      "game": "SS05",
+      "level": 8,
+      "commands": 38,
+      "continued": 33,
+      "physical": "reflect onto a supported landing 21-21, reflect onto a supported landing 35-35",
+      "series": 4,
+      "longest": 16
+    },
+    {
+      "game": "SS06",
+      "level": 1,
+      "commands": 36,
+      "continued": 20,
+      "physical": "test push with merchant 8-8, test push with warrior 14-14, push a row to create support 14-14, use transfer with warrior 19-19, use transfer with merchant 33-33",
+      "series": 6,
+      "longest": 9
+    },
+    {
+      "game": "SS06",
+      "level": 2,
+      "commands": 41,
+      "continued": 29,
+      "physical": "prepare reflector with merchant 8-8, prepare reflector with warrior 29-29, clear a transfer ray with the linked gate 39-39, transfer both actors together 41-41",
+      "series": 5,
+      "longest": 10
+    },
+    {
+      "game": "SS06",
+      "level": 3,
+      "commands": 89,
+      "continued": 62,
+      "physical": "test reachable row 2-2, test reachable pressure mark 6-6, activate witnessed transport 28-28",
+      "series": 10,
+      "longest": 16
+    },
+    {
+      "game": "SS06",
+      "level": 4,
+      "commands": 37,
+      "continued": 18,
+      "physical": "test longer reachable chain 2-2, land transportable load on an established support 17-17, cross supports and push from behind the reflector 24-24",
+      "series": 8,
+      "longest": 8
+    },
+    {
+      "game": "SS06",
+      "level": 5,
+      "commands": 45,
+      "continued": 30,
+      "physical": "align reflector by piston 2-2, carry the same load during a prefix 16-16, press the shared circuit 25-25, transfer both actors jointly 26-26",
+      "series": 6,
+      "longest": 9
+    },
+    {
+      "game": "SS06",
+      "level": 6,
+      "commands": 33,
+      "continued": 23,
+      "physical": "position the reflector in series 2-2, release the first occupied control 3-3, release the second occupied control 5-5, reflect an actor through the open access 14-14, reflect an actor through the open access 27-27",
+      "series": 5,
+      "longest": 8
+    },
+    {
+      "game": "SS06",
+      "level": 7,
+      "commands": 63,
+      "continued": 51,
+      "physical": "push the known row in series 3-3, hold the gate with a load 10-10, release the independent actuator 14-14, move a load over established footing 4-4, walk over new footing 34-34, reposition the reflector after crossing 36-36",
+      "series": 8,
+      "longest": 16
+    },
+    {
+      "game": "SS06",
+      "level": 8,
+      "commands": 61,
+      "continued": 54,
+      "physical": "reflect both loads onto controls 18-18, push the ray blocker in series 24-24, cross the observed platforms 50-50, unload the alternating control 53-53, load it again 56-56",
+      "series": 7,
+      "longest": 16
+    },
+    {
+      "game": "SS07",
+      "level": 1,
+      "commands": 54,
+      "continued": 36,
+      "physical": "learn an available withdrawal 11-11, walk on prepared access 26-26, reflect a participant to the reachable side 40-40, occupy all destinations in the same settled state 54-54",
+      "series": 9,
+      "longest": 11
+    },
+    {
+      "game": "SS07",
+      "level": 2,
+      "commands": 59,
+      "continued": 47,
+      "physical": "pull the reflector 10-10, continue a pull in series 11-11, leave the reflector by turning 12-12, leave it by reflection 18-18, occupy the whole destination set 59-59",
+      "series": 11,
+      "longest": 15
+    },
+    {
+      "game": "SS07",
+      "level": 3,
+      "commands": 28,
+      "continued": 19,
+      "physical": "reflect to the opened passage 2-2, walk up through the held gate 6-6, pull a reflector onto the second control 12-12, leave the reflector pressed by transferring 13-13, occupy the whole destination set 28-28",
+      "series": 7,
+      "longest": 7
+    },
+    {
+      "game": "SS07",
+      "level": 4,
+      "commands": 73,
+      "continued": 54,
+      "physical": "reflect a movable load 21-21, build footing from a load 39-39, occupy the whole destination set 73-73",
+      "series": 11,
+      "longest": 14
+    },
+    {
+      "game": "SS07",
+      "level": 5,
+      "commands": 69,
+      "continued": 59,
+      "physical": "use the observed gate actuator 2-2, pull the reflector 2-2, leave the reflector in place 5-5, occupy the whole destination set 69-69",
+      "series": 6,
+      "longest": 16
+    },
+    {
+      "game": "SS07",
+      "level": 6,
+      "commands": 45,
+      "continued": 34,
+      "physical": "reflect the independent subject to a staging cell 4-4, reflect it onto the control and open the gate 10-10, cross the gate held by the subject 31-31, occupy the whole destination set 45-45",
+      "series": 8,
+      "longest": 9
+    },
+    {
+      "game": "SS07",
+      "level": 7,
+      "commands": 87,
+      "continued": 73,
+      "physical": "reflect a weight onto the first control 19-19, actuate the occupied piston and observe the resulting combat 39-39, replace the holding weight without closing its gates 43-43, occupy the whole destination set 87-87",
+      "series": 9,
+      "longest": 16
+    },
+    {
+      "game": "SS07",
+      "level": 8,
+      "commands": 134,
+      "continued": 115,
+      "physical": "cross while another actor holds the control 20-20, test the remote control and free the load 29-29, release the control after all supports are loaded 83-83, occupy both destinations 134-134",
+      "series": 10,
+      "longest": 16
+    },
+    {
+      "game": "SS10",
+      "level": 1,
+      "commands": 73,
+      "continued": 39,
+      "physical": "",
+      "series": 9,
+      "longest": 12
+    },
+    {
+      "game": "SS10",
+      "level": 2,
+      "commands": 114,
+      "continued": 86,
+      "physical": "",
+      "series": 11,
+      "longest": 15
+    },
+    {
+      "game": "SS10",
+      "level": 3,
+      "commands": 62,
+      "continued": 37,
+      "physical": "",
+      "series": 11,
+      "longest": 11
+    },
+    {
+      "game": "SS10",
+      "level": 4,
+      "commands": 40,
+      "continued": 22,
+      "physical": "",
+      "series": 7,
+      "longest": 6
+    },
+    {
+      "game": "SS10",
+      "level": 5,
+      "commands": 18,
+      "continued": 8,
+      "physical": "",
+      "series": 4,
+      "longest": 5
+    },
+    {
+      "game": "VOIS",
+      "level": 1,
+      "commands": 14,
+      "continued": 5,
+      "physical": "",
+      "series": 2,
+      "longest": 4,
+      "preparedSelections": 0,
+      "movementsAfterSelection": 0,
+      "neighborEffects": 0,
+      "unknownSupportTickets": 0
+    },
+    {
+      "game": "VOIS",
+      "level": 2,
+      "commands": 18,
+      "continued": 6,
+      "physical": "",
+      "series": 3,
+      "longest": 3,
+      "preparedSelections": 0,
+      "movementsAfterSelection": 0,
+      "neighborEffects": 1,
+      "unknownSupportTickets": 0
+    },
+    {
+      "game": "VOIS",
+      "level": 3,
+      "commands": 34,
+      "continued": 22,
+      "physical": "",
+      "series": 7,
+      "longest": 6,
+      "preparedSelections": 6,
+      "movementsAfterSelection": 21,
+      "neighborEffects": 8,
+      "unknownSupportTickets": 0
+    },
+    {
+      "game": "VOIS",
+      "level": 4,
+      "commands": 23,
+      "continued": 16,
+      "physical": "",
+      "series": 5,
+      "longest": 6,
+      "preparedSelections": 4,
+      "movementsAfterSelection": 15,
+      "neighborEffects": 2,
+      "unknownSupportTickets": 0
+    },
+    {
+      "game": "VOIS",
+      "level": 5,
+      "commands": 36,
+      "continued": 26,
+      "physical": "",
+      "series": 6,
+      "longest": 9,
+      "preparedSelections": 6,
+      "movementsAfterSelection": 26,
+      "neighborEffects": 5,
+      "unknownSupportTickets": 0
+    },
+    {
+      "game": "VOIS",
+      "level": 6,
+      "commands": 71,
+      "continued": 55,
+      "physical": "",
+      "series": 14,
+      "longest": 12,
+      "preparedSelections": 13,
+      "movementsAfterSelection": 54,
+      "neighborEffects": 9,
+      "unknownSupportTickets": 71
+    },
+    {
+      "game": "WA30",
+      "level": 1,
+      "commands": 26,
+      "continued": 5,
+      "physical": "own carrier walk 7-8, own carrier walk 16-17, own carrier walk 17-18, own carrier walk 18-19, own carrier walk 23-24, same cargo translation 23-24",
+      "series": 3,
+      "longest": 4
+    },
+    {
+      "game": "WA30",
+      "level": 2,
+      "commands": 59,
+      "continued": 22,
+      "physical": "own carrier walk 10-11, own carrier walk 16-17, same cargo translation 16-17, own carrier walk 17-18, same cargo translation 17-18, own carrier walk 18-19, same cargo translation 18-19, own carrier walk 19-20, same cargo translation 19-20, own carrier walk 20-21, same cargo translation 20-21, own carrier walk 21-22, same cargo translation 21-22, own carrier walk 25-26, own carrier walk 26-27, own carrier walk 27-28, own carrier walk 28-29, own carrier walk 29-30, own carrier walk 30-31, own carrier walk 31-32, own carrier walk 32-33, own carrier walk 36-37, same cargo translation 36-37, own carrier walk 39-40, same cargo translation 39-40, own carrier walk 40-41, same cargo translation 40-41, own carrier walk 41-42, same cargo translation 41-42, own carrier walk 42-43, same cargo translation 42-43",
+      "series": 7,
+      "longest": 9
+    },
+    {
+      "game": "WA30",
+      "level": 3,
+      "commands": 76,
+      "continued": 27,
+      "physical": "own carrier walk 6-7, same cargo translation 6-7, own carrier walk 7-8, same cargo translation 7-8, own carrier walk 11-12, own carrier walk 12-13, own carrier walk 13-14, own carrier walk 14-15, own carrier walk 15-16, own carrier walk 19-20, same cargo translation 19-20, own carrier walk 20-21, same cargo translation 20-21, own carrier walk 21-22, same cargo translation 21-22, own carrier walk 22-23, same cargo translation 22-23, own carrier walk 23-24, same cargo translation 23-24, own carrier walk 26-27, own carrier walk 27-28, own carrier walk 28-29, own carrier walk 29-30, own carrier walk 30-31, own carrier walk 31-32, own carrier walk 32-33, own carrier walk 33-34, own carrier walk 34-35, own carrier walk 35-36, own carrier walk 36-37, own carrier walk 40-41, same cargo translation 40-41, own carrier walk 41-42, same cargo translation 41-42, own carrier walk 42-43, same cargo translation 42-43, own carrier walk 43-44, same cargo translation 43-44",
+      "series": 5,
+      "longest": 12
+    },
+    {
+      "game": "WA30",
+      "level": 4,
+      "commands": 48,
+      "continued": 7,
+      "physical": "",
+      "series": 5,
+      "longest": 3
+    },
+    {
+      "game": "WA30",
+      "level": 5,
+      "commands": 113,
+      "continued": 68,
+      "physical": "own carrier walk 0-1, own carrier walk 1-2, own carrier walk 8-9, same cargo translation 8-9, own carrier walk 9-10, same cargo translation 9-10, own carrier walk 10-11, same cargo translation 10-11, own carrier walk 13-14, own carrier walk 14-15, own carrier walk 15-16, own carrier walk 16-17, own carrier walk 17-18, own carrier walk 21-22, same cargo translation 21-22, own carrier walk 22-23, same cargo translation 22-23, own carrier walk 23-24, same cargo translation 23-24, own carrier walk 24-25, same cargo translation 24-25, own carrier walk 25-26, same cargo translation 25-26, own carrier walk 26-27, same cargo translation 26-27, own carrier walk 27-28, same cargo translation 27-28, own carrier walk 30-31, own carrier walk 31-32, own carrier walk 32-33, own carrier walk 33-34, own carrier walk 37-38, same cargo translation 37-38, own carrier walk 38-39, same cargo translation 38-39, own carrier walk 39-40, same cargo translation 39-40, own carrier walk 40-41, same cargo translation 40-41, own carrier walk 41-42, same cargo translation 41-42, own carrier walk 42-43, same cargo translation 42-43, own carrier walk 43-44, same cargo translation 43-44, own carrier walk 44-45, same cargo translation 44-45, own carrier walk 47-48, own carrier walk 48-49, own carrier walk 49-50, own carrier walk 50-51, own carrier walk 51-52, own carrier walk 52-53, own carrier walk 56-57, same cargo translation 56-57, own carrier walk 57-58, same cargo translation 57-58, own carrier walk 58-59, same cargo translation 58-59, own carrier walk 59-60, same cargo translation 59-60, own carrier walk 60-61, same cargo translation 60-61, own carrier walk 61-62, same cargo translation 61-62, own carrier walk 62-63, same cargo translation 62-63, own carrier walk 63-64, same cargo translation 63-64, own carrier walk 64-65, same cargo translation 64-65, own carrier walk 65-66, same cargo translation 65-66, own carrier walk 68-69, own carrier walk 69-70, own carrier walk 70-71, own carrier walk 71-72, own carrier walk 72-73, own carrier walk 76-77, same cargo translation 76-77, own carrier walk 77-78, same cargo translation 77-78, own carrier walk 78-79, same cargo translation 78-79, own carrier walk 79-80, same cargo translation 79-80, own carrier walk 80-81, same cargo translation 80-81, own carrier walk 81-82, same cargo translation 81-82, own carrier walk 82-83, same cargo translation 82-83, own carrier walk 83-84, same cargo translation 83-84, own carrier walk 84-85, same cargo translation 84-85, own carrier walk 102-103, same cargo translation 102-103, own carrier walk 103-104, same cargo translation 103-104, own carrier walk 104-105, same cargo translation 104-105, own carrier walk 105-106, same cargo translation 105-106, own carrier walk 106-107, same cargo translation 106-107, own carrier walk 107-108, same cargo translation 107-108, own carrier walk 108-109, same cargo translation 108-109, own carrier walk 109-110, same cargo translation 109-110, own carrier walk 110-111, same cargo translation 110-111",
+      "series": 11,
+      "longest": 11
+    },
+    {
+      "game": "WA30",
+      "level": 6,
+      "commands": 48,
+      "continued": 25,
+      "physical": "own carrier walk 0-1, own carrier walk 18-19, same cargo translation 18-19, own carrier walk 19-20, same cargo translation 19-20, own carrier walk 20-21, same cargo translation 20-21, own carrier walk 21-22, same cargo translation 21-22, own carrier walk 22-23, same cargo translation 22-23, own carrier walk 23-24, same cargo translation 23-24, own carrier walk 26-27, own carrier walk 27-28, own carrier walk 28-29, own carrier walk 29-30, own carrier walk 30-31, own carrier walk 31-32, own carrier walk 32-33, own carrier walk 33-34, own carrier walk 37-38, same cargo translation 37-38, own carrier walk 38-39, same cargo translation 38-39, own carrier walk 39-40, same cargo translation 39-40, own carrier walk 40-41, same cargo translation 40-41, own carrier walk 41-42, same cargo translation 41-42, own carrier walk 42-43, same cargo translation 42-43, own carrier walk 43-44, same cargo translation 43-44, own carrier walk 44-45, same cargo translation 44-45, own carrier walk 45-46, same cargo translation 45-46",
+      "series": 4,
+      "longest": 10
+    },
+    {
+      "game": "WA30",
+      "level": 7,
+      "commands": 42,
+      "continued": 21,
+      "physical": "own carrier walk 11-12, own carrier walk 12-13, own carrier walk 16-17, same cargo translation 16-17, own carrier walk 17-18, same cargo translation 17-18, own carrier walk 18-19, same cargo translation 18-19, own carrier walk 19-20, same cargo translation 19-20, own carrier walk 20-21, same cargo translation 20-21, own carrier walk 23-24, own carrier walk 24-25, own carrier walk 25-26, own carrier walk 26-27, own carrier walk 27-28, own carrier walk 28-29, own carrier walk 32-33, same cargo translation 32-33, own carrier walk 33-34, same cargo translation 33-34, own carrier walk 34-35, same cargo translation 34-35, own carrier walk 35-36, same cargo translation 35-36, own carrier walk 36-37, same cargo translation 36-37, own carrier walk 37-38, same cargo translation 37-38, own carrier walk 38-39, same cargo translation 38-39, own carrier walk 39-40, same cargo translation 39-40",
+      "series": 4,
+      "longest": 9
+    },
+    {
+      "game": "WA30",
+      "level": 8,
+      "commands": 135,
+      "continued": 56,
+      "physical": "own carrier walk 63-64, same cargo translation 63-64, own carrier walk 64-65, same cargo translation 64-65, own carrier walk 65-66, same cargo translation 65-66, own carrier walk 66-67, same cargo translation 66-67, own carrier walk 69-70, same cargo translation 69-70, own carrier walk 70-71, same cargo translation 70-71, own carrier walk 71-72, same cargo translation 71-72, own carrier walk 72-73, same cargo translation 72-73, own carrier walk 74-75, same cargo translation 74-75, own carrier walk 75-76, same cargo translation 75-76, own carrier walk 76-77, same cargo translation 76-77, own carrier walk 77-78, same cargo translation 77-78, own carrier walk 78-79, same cargo translation 78-79, own carrier walk 79-80, same cargo translation 79-80, own carrier walk 80-81, same cargo translation 80-81, own carrier walk 81-82, same cargo translation 81-82, own carrier walk 82-83, same cargo translation 82-83, own carrier walk 83-84, same cargo translation 83-84, own carrier walk 84-85, same cargo translation 84-85, own carrier walk 85-86, same cargo translation 85-86, own carrier walk 86-87, same cargo translation 86-87, own carrier walk 87-88, same cargo translation 87-88, own carrier walk 88-89, same cargo translation 88-89, own carrier walk 90-91, same cargo translation 90-91, own carrier walk 91-92, same cargo translation 91-92, own carrier walk 92-93, same cargo translation 92-93, own carrier walk 93-94, same cargo translation 93-94, own carrier walk 94-95, same cargo translation 94-95, own carrier walk 95-96, same cargo translation 95-96, own carrier walk 100-101, own carrier walk 103-104, own carrier walk 104-105, own carrier walk 105-106, own carrier walk 109-110, own carrier walk 110-111, own carrier walk 111-112, own carrier walk 112-113, own carrier walk 113-114, own carrier walk 117-118, same cargo translation 117-118, own carrier walk 118-119, same cargo translation 118-119, own carrier walk 119-120, same cargo translation 119-120, own carrier walk 120-121, same cargo translation 120-121, own carrier walk 121-122, same cargo translation 121-122, own carrier walk 122-123, same cargo translation 122-123, own carrier walk 123-124, same cargo translation 123-124, own carrier walk 124-125, same cargo translation 124-125, own carrier walk 125-126, same cargo translation 125-126, own carrier walk 126-127, same cargo translation 126-127, own carrier walk 127-128, same cargo translation 127-128, own carrier walk 128-129, same cargo translation 128-129, own carrier walk 129-130, same cargo translation 129-130, own carrier walk 130-131, same cargo translation 130-131, own carrier walk 131-132, same cargo translation 131-132",
+      "series": 9,
+      "longest": 16
+    },
+    {
+      "game": "WA30",
+      "level": 9,
+      "commands": 66,
+      "continued": 21,
+      "physical": "own carrier walk 18-19, same cargo translation 18-19, own carrier walk 22-23, own carrier walk 23-24, own carrier walk 27-28, same cargo translation 27-28, own carrier walk 30-31, own carrier walk 31-32, own carrier walk 32-33, own carrier walk 33-34, own carrier walk 34-35, own carrier walk 35-36, own carrier walk 36-37, own carrier walk 37-38, own carrier walk 49-50, own carrier walk 53-54, same cargo translation 53-54, own carrier walk 54-55, same cargo translation 54-55, own carrier walk 55-56, same cargo translation 55-56, own carrier walk 56-57, same cargo translation 56-57, own carrier walk 57-58, same cargo translation 57-58, own carrier walk 58-59, same cargo translation 58-59, own carrier walk 63-64",
+      "series": 7,
+      "longest": 9
+    },
+    {
+      "game": "WEAV",
+      "level": 1,
+      "commands": 27,
+      "continued": 10,
+      "physical": "known crossing-cell advances 6-7, known crossing-cell advances 9-11, known crossing-cell advances 13-15, known crossing-cell advances 17-18, known crossing-cell advances 20-22, known crossing-cell advances 24-26",
+      "series": 6,
+      "longest": 3
+    },
+    {
+      "game": "WEAV",
+      "level": 2,
+      "commands": 28,
+      "continued": 0,
+      "physical": "",
+      "series": 0,
+      "longest": 1
+    },
+    {
+      "game": "WEAV",
+      "level": 3,
+      "commands": 24,
+      "continued": 0,
+      "physical": "",
+      "series": 0,
+      "longest": 1
+    },
+    {
+      "game": "WEAV",
+      "level": 4,
+      "commands": 40,
+      "continued": 0,
+      "physical": "",
+      "series": 0,
+      "longest": 1
+    },
+    {
+      "game": "WEAV",
+      "level": 5,
+      "commands": 40,
+      "continued": 0,
+      "physical": "",
+      "series": 0,
+      "longest": 1
+    },
+    {
+      "game": "WEAV",
+      "level": 6,
+      "commands": 40,
+      "continued": 0,
+      "physical": "",
+      "series": 0,
+      "longest": 1
+    }
+  ],
+  "measuresSha256": "e18dbedf4d7d7e3b7f5c359a7ce9f9083a967d4adb101cbd9df62723fa36a351"
+}

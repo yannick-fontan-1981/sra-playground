@@ -1,0 +1,26 @@
+{
+  "schema": "sic.clarity-lot-1-viewer-install.v1",
+  "game": "KEYD",
+  "sourceSha": "73aa8ed06f3bfdcf2d64e071d6ae750c8faf2817",
+  "reviewSha256": "51a1051159d2e1445d9e3567df4a439727d063e813f0515af81bc91d0a2a02ec",
+  "proofSha256": "feca8cc1359c9e4a25371143944e6fb4ab52765f288b713b60807e0b929b1725",
+  "counts": {
+    "reason": {
+      "approved": 2,
+      "rejected": 151,
+      "pending": 0
+    },
+    "expectation": {
+      "approved": 89,
+      "rejected": 64,
+      "pending": 0
+    },
+    "result": {
+      "approved": 0,
+      "rejected": 153,
+      "pending": 0
+    }
+  },
+  "fields": 459,
+  "nativeReplay": false
+}

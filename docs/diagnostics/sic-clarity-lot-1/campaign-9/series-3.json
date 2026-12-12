@@ -1,0 +1,1294 @@
+{
+  "series": 3,
+  "baseSha": "599d440013c2493fa43a7ce2388c7b08261c877c",
+  "scope": "Targeted editorial reread of every listed C8 anchor, plus source checks for the revised fields. Native receipts and complete C8 projection are reused; no fresh solver replay. Every field comparison is delegated to the independent campaign verifier.",
+  "producer": "src/sic/decision-link-reading.ts",
+  "test": "tests/sic-decision-link-reading.test.mjs",
+  "syntheticTests": {
+    "passed": 10,
+    "failed": 0,
+    "types": [
+      "positive",
+      "negative",
+      "ambiguous",
+      "contradictory"
+    ],
+    "transfers": 2
+  },
+  "games": [
+    {
+      "game": "DC22",
+      "anchors": [
+        1,
+        42,
+        43,
+        96,
+        188,
+        190,
+        194,
+        195,
+        196,
+        197,
+        252,
+        281,
+        335,
+        349,
+        373,
+        374,
+        375,
+        376,
+        377,
+        378,
+        379,
+        380,
+        381,
+        382,
+        383,
+        384,
+        385,
+        386,
+        387,
+        388,
+        389,
+        390,
+        391,
+        397,
+        405,
+        406,
+        407,
+        408,
+        409,
+        410,
+        459,
+        460,
+        461,
+        462,
+        481,
+        492,
+        495,
+        506,
+        510,
+        511,
+        515,
+        518,
+        536,
+        549,
+        550,
+        570,
+        572,
+        573,
+        578,
+        591,
+        592,
+        600,
+        602,
+        607,
+        630
+      ],
+      "priorAnchorsRead": [
+        1,
+        42,
+        43,
+        96,
+        188,
+        190,
+        194,
+        195,
+        196,
+        197,
+        252,
+        281,
+        335,
+        349,
+        373,
+        374,
+        375,
+        376,
+        377,
+        378,
+        379,
+        380,
+        381,
+        382,
+        383,
+        384,
+        385,
+        386,
+        387,
+        388,
+        389,
+        390,
+        391,
+        397,
+        405,
+        406,
+        407,
+        408,
+        409,
+        410,
+        459,
+        460,
+        461,
+        462,
+        481,
+        492,
+        495,
+        506,
+        510,
+        511,
+        515,
+        518,
+        536,
+        549,
+        550,
+        570,
+        572,
+        573,
+        578,
+        591,
+        592,
+        600,
+        602,
+        607,
+        630
+      ],
+      "axes": [
+        4.6,
+        4.7,
+        4.8,
+        4.7
+      ],
+      "axisReasons": [
+        "A194–197 distinguent la forme de la pince et le suivi commun du support; A388–390 emploient le même bord pour les trois retours. Leur précision justifie le maintien de 4,6 en clarté malgré les longues séries de réessais.",
+        "A373–384 disent que les reprises échouent ici; A407–408 séparent la sélection supposée et la réponse de la pièce verte. A409 laisse le rôle du bouton ouvert.",
+        "A460–462 rendent la transformation préparatoire puis le transfert testable; A495–511 distinguent changement temporaire, changement du contexte et retour durable.",
+        "Les contours, coordonnées, 36 pixels d’A409 et arrêts refusés A600/A602 permettent de retrouver les observations; le contrôle direct demeure non établi sur les seuls déplacements."
+      ],
+      "gain": "Relecture C9 sans changement de texte retenu : A373–384 restent témoins. À A388–390, un même axe de référence permet de distinguer déplacement vertical, éloignement puis retour vers les ouvertures. Le nombre de retours décide du dernier essai. A405–409 séparent la liaison des marqueurs, la réponse de la pièce après sélection et les 36 pixels changés loin du bouton.",
+      "limits": "Aucune preuve de commande directe dans les trois essais de direction. À A409, le rôle du bouton reste indéterminé.",
+      "decisions": [],
+      "proposedGrade": 4.8,
+      "gradeCondition": "Scores unchanged after reread."
+    },
+    {
+      "game": "G50T",
+      "anchors": [
+        1,
+        3,
+        6,
+        8,
+        9,
+        11,
+        12,
+        19,
+        21,
+        22,
+        27,
+        29,
+        30,
+        31,
+        32,
+        33,
+        37,
+        45,
+        46,
+        61,
+        68,
+        69,
+        72,
+        73,
+        95,
+        102,
+        127,
+        136,
+        138,
+        143,
+        146,
+        147,
+        153,
+        154,
+        158,
+        159,
+        165,
+        168,
+        182,
+        192,
+        211,
+        213,
+        220,
+        262,
+        263,
+        264,
+        265,
+        266,
+        269,
+        270,
+        280,
+        283,
+        284,
+        298,
+        301
+      ],
+      "priorAnchorsRead": [
+        1,
+        3,
+        6,
+        8,
+        9,
+        11,
+        12,
+        19,
+        21,
+        22,
+        27,
+        29,
+        30,
+        31,
+        32,
+        33,
+        37,
+        45,
+        46,
+        61,
+        68,
+        69,
+        72,
+        73,
+        95,
+        102,
+        127,
+        136,
+        138,
+        143,
+        146,
+        147,
+        153,
+        154,
+        158,
+        159,
+        165,
+        168,
+        182,
+        192,
+        211,
+        213,
+        220,
+        262,
+        263,
+        264,
+        265,
+        266,
+        269,
+        270,
+        280,
+        283,
+        284,
+        298,
+        301
+      ],
+      "axes": [
+        4.7,
+        4.8,
+        4.8,
+        4.8
+      ],
+      "axisReasons": [
+        "A32 expose 12 mouvements contre 14 et deux étapes distinctes du plan; A138/A213 expliquent pourquoi une silhouette ne compte pas deux pièces. Les textes longs restent nécessaires aux dépendances temporelles.",
+        "A280 conserve exactement le pas 11; A153/A298 relient le signal mesuré au pas prévu sans en faire une cause unique.",
+        "A29–33 séparent approche, contact, enregistrement et réemploi. A262–266 font décroître le délai jusqu’au passage et A284 prépare le prochain enregistrement.",
+        "Les positions, pixels de terrain et frames du signal restent contrôlables; A27/A301 disent que le dernier tableau ne vérifie pas les positions séparées."
+      ],
+      "gain": "Relecture C9 sans changement de texte retenu : À A32, Down gagne deux gestes sur Up et le contact du pas 2 prépare le sol du pas 6. À A138 et A213, la projection commune permet de prévoir pourquoi une seule silhouette peut rester visible. A280 dépend toujours du pas 11. À A298, la traversée et le signal attendu au pas 14 sont vérifiables séparément.",
+      "limits": "Le passage et le bref changement de bande ne prouvent pas que ce signal est l’unique cause.",
+      "decisions": [],
+      "proposedGrade": 4.8,
+      "gradeCondition": "Scores unchanged after reread."
+    },
+    {
+      "game": "SS03",
+      "anchors": [
+        1,
+        6,
+        7,
+        8,
+        9,
+        37,
+        38,
+        39,
+        45,
+        47,
+        48,
+        49,
+        50,
+        51,
+        57,
+        60,
+        64,
+        65,
+        66,
+        68,
+        69,
+        71,
+        92,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        272,
+        273,
+        274,
+        304,
+        319,
+        334,
+        400,
+        401,
+        413,
+        459,
+        483,
+        491
+      ],
+      "priorAnchorsRead": [
+        1,
+        6,
+        7,
+        8,
+        9,
+        37,
+        38,
+        39,
+        45,
+        47,
+        48,
+        49,
+        50,
+        51,
+        57,
+        60,
+        64,
+        65,
+        66,
+        68,
+        69,
+        71,
+        92,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        272,
+        273,
+        274,
+        304,
+        319,
+        334,
+        400,
+        401,
+        413,
+        459,
+        483,
+        491
+      ],
+      "axes": [
+        4.6,
+        4.7,
+        4.8,
+        4.8
+      ],
+      "axisReasons": [
+        "A161–170 donne le maintien du premier appui et la préparation du second. A167 conserve l’alignement et A169 la dernière approche; les longues listes d’effets restent le coût principal de lecture.",
+        "A65/A66 restent des préparations; A69 et A483 rendent les déplacements liés à la fermeture conditionnels avant commande et observés ensuite.",
+        "A37–39 distinguent le contrôle tenu par l’acteur de sa reprise par une pièce; A272–274 révèlent une orientation puis préparent et exécutent la traction.",
+        "A64 sépare les frames de libération et d’ouverture; A304/A319 montrent les arrivées des pièces. Le suivi individuel de la ligne au moment des fermetures reste incomplet."
+      ],
+      "gain": "Relecture C9 sans changement de texte retenu : A65–66 préparent la traction sans la réaliser. A161–169 maintiennent le premier appui. A170 permet de vérifier le dernier placement avant la seconde pression d’A171. A483 distingue le décalage des six pièces et le décalage supplémentaire.",
+      "limits": "Les deux ouvertures sont visibles. Le suivi de chaque pièce pendant la fermeture reste incomplet.",
+      "decisions": [],
+      "proposedGrade": 4.8,
+      "gradeCondition": "Scores unchanged after reread."
+    },
+    {
+      "game": "CD82",
+      "anchors": [
+        1,
+        2,
+        6,
+        7,
+        9,
+        13,
+        14,
+        16,
+        19,
+        20,
+        21,
+        27,
+        30,
+        34,
+        35,
+        36,
+        39,
+        40,
+        42,
+        48,
+        51,
+        54,
+        55,
+        56,
+        57,
+        60,
+        61,
+        62,
+        65,
+        66,
+        67,
+        76,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        87,
+        88,
+        95,
+        98,
+        101,
+        102,
+        103,
+        104,
+        106,
+        109,
+        110
+      ],
+      "priorAnchorsRead": [
+        1,
+        2,
+        9,
+        13,
+        14,
+        16,
+        76,
+        81,
+        82,
+        84,
+        85,
+        95,
+        110
+      ],
+      "axes": [
+        4.5,
+        4.7,
+        4.7,
+        4.7
+      ],
+      "axisReasons": [
+        "Les 77 variantes sont refusées pour préserver les signatures et concordances. Le texte réellement affiché reste celui de C8 : A84 répète le repère et le pigment. La clarté reste à 4,5.",
+        "A14 conserve la comparaison des modèles et A85 les deux prévisions scellées avant Space. Aucun texte candidat refusé ne reçoit de crédit dans cet axe.",
+        "A84 prépare la position sans peindre ; A85 éprouve les deux modèles. L’enchaînement reste identique à C8 après la relecture.",
+        "Le retour A85 sépare les 55 pixels modifiés de la baisse de 80 à 55 écarts. Le nombre ne donne toujours pas la position des erreurs résiduelles."
+      ],
+      "gain": "Les 77 propositions de simplification ont été confrontées aux faits. Elles sont toutes écartées : 73 protègent des signatures et quatre des concordances potentielles. Les textes affichés et les quatre axes restent ceux de C8 après relecture des préparations et de la comparaison A85.",
+      "limits": "A84 répète encore le repère et le pigment ; A85 conserve une comparaison longue. Le compteur des erreurs ne situe pas leur distribution. Les variantes plus concises ne sont pas intégrées au résumé commun.",
+      "decisions": [
+        {
+          "action": 6,
+          "field": "reason",
+          "reason": "One visible copy anchor relates the current tool sector, required sector, selected pigment and retained comparison; no future return is read."
+        },
+        {
+          "action": 6,
+          "field": "expectation",
+          "reason": "State the projected tool sector with one copy anchor and preserve the unchanged-copy check."
+        },
+        {
+          "action": 7,
+          "field": "reason",
+          "reason": "One visible copy anchor relates the current tool sector, required sector, selected pigment and retained comparison; no future return is read."
+        },
+        {
+          "action": 7,
+          "field": "expectation",
+          "reason": "State the projected tool sector with one copy anchor and preserve the unchanged-copy check."
+        },
+        {
+          "action": 16,
+          "field": "reason",
+          "reason": "One visible copy anchor relates the current tool sector, required sector, selected pigment and retained comparison; no future return is read."
+        },
+        {
+          "action": 16,
+          "field": "expectation",
+          "reason": "State the projected tool sector with one copy anchor and preserve the unchanged-copy check."
+        },
+        {
+          "action": 19,
+          "field": "reason",
+          "reason": "One visible copy anchor relates the current tool sector, required sector, selected pigment and retained comparison; no future return is read."
+        },
+        {
+          "action": 19,
+          "field": "expectation",
+          "reason": "State the projected tool sector with one copy anchor and preserve the unchanged-copy check."
+        },
+        {
+          "action": 20,
+          "field": "reason",
+          "reason": "One visible copy anchor relates the current tool sector, required sector, selected pigment and retained comparison; no future return is read."
+        },
+        {
+          "action": 20,
+          "field": "expectation",
+          "reason": "State the projected tool sector with one copy anchor and preserve the unchanged-copy check."
+        },
+        {
+          "action": 21,
+          "field": "expectation",
+          "reason": "Use the copy and reference anchors once while keeping changed pixels separate from the mismatch forecast."
+        },
+        {
+          "action": 27,
+          "field": "reason",
+          "reason": "One visible copy anchor relates the current tool sector, required sector, selected pigment and retained comparison; no future return is read."
+        },
+        {
+          "action": 27,
+          "field": "expectation",
+          "reason": "State the projected tool sector with one copy anchor and preserve the unchanged-copy check."
+        },
+        {
+          "action": 30,
+          "field": "reason",
+          "reason": "One visible copy anchor relates the current tool sector, required sector, selected pigment and retained comparison; no future return is read."
+        },
+        {
+          "action": 30,
+          "field": "expectation",
+          "reason": "State the projected tool sector with one copy anchor and preserve the unchanged-copy check."
+        },
+        {
+          "action": 34,
+          "field": "reason",
+          "reason": "One visible copy anchor relates the current tool sector, required sector, selected pigment and retained comparison; no future return is read."
+        },
+        {
+          "action": 34,
+          "field": "expectation",
+          "reason": "State the projected tool sector with one copy anchor and preserve the unchanged-copy check."
+        },
+        {
+          "action": 35,
+          "field": "reason",
+          "reason": "One visible copy anchor relates the current tool sector, required sector, selected pigment and retained comparison; no future return is read."
+        },
+        {
+          "action": 35,
+          "field": "expectation",
+          "reason": "State the projected tool sector with one copy anchor and preserve the unchanged-copy check."
+        },
+        {
+          "action": 36,
+          "field": "reason",
+          "reason": "One visible copy anchor relates the current tool sector, required sector, selected pigment and retained comparison; no future return is read."
+        },
+        {
+          "action": 36,
+          "field": "expectation",
+          "reason": "State the projected tool sector with one copy anchor and preserve the unchanged-copy check."
+        },
+        {
+          "action": 39,
+          "field": "reason",
+          "reason": "One visible copy anchor relates the current tool sector, required sector, selected pigment and retained comparison; no future return is read."
+        },
+        {
+          "action": 39,
+          "field": "expectation",
+          "reason": "State the projected tool sector with one copy anchor and preserve the unchanged-copy check."
+        },
+        {
+          "action": 40,
+          "field": "expectation",
+          "reason": "Use the copy and reference anchors once while keeping changed pixels separate from the mismatch forecast."
+        },
+        {
+          "action": 42,
+          "field": "reason",
+          "reason": "One visible copy anchor relates the current tool sector, required sector, selected pigment and retained comparison; no future return is read."
+        },
+        {
+          "action": 42,
+          "field": "expectation",
+          "reason": "State the projected tool sector with one copy anchor and preserve the unchanged-copy check."
+        },
+        {
+          "action": 48,
+          "field": "reason",
+          "reason": "One visible copy anchor relates the current tool sector, required sector, selected pigment and retained comparison; no future return is read."
+        },
+        {
+          "action": 48,
+          "field": "expectation",
+          "reason": "State the projected tool sector with one copy anchor and preserve the unchanged-copy check."
+        },
+        {
+          "action": 51,
+          "field": "reason",
+          "reason": "One visible copy anchor relates the current tool sector, required sector, selected pigment and retained comparison; no future return is read."
+        },
+        {
+          "action": 51,
+          "field": "expectation",
+          "reason": "State the projected tool sector with one copy anchor and preserve the unchanged-copy check."
+        },
+        {
+          "action": 54,
+          "field": "reason",
+          "reason": "One visible copy anchor relates the current tool sector, required sector, selected pigment and retained comparison; no future return is read."
+        },
+        {
+          "action": 54,
+          "field": "expectation",
+          "reason": "State the projected tool sector with one copy anchor and preserve the unchanged-copy check."
+        },
+        {
+          "action": 55,
+          "field": "reason",
+          "reason": "One visible copy anchor relates the current tool sector, required sector, selected pigment and retained comparison; no future return is read."
+        },
+        {
+          "action": 55,
+          "field": "expectation",
+          "reason": "State the projected tool sector with one copy anchor and preserve the unchanged-copy check."
+        },
+        {
+          "action": 56,
+          "field": "reason",
+          "reason": "One visible copy anchor relates the current tool sector, required sector, selected pigment and retained comparison; no future return is read."
+        },
+        {
+          "action": 56,
+          "field": "expectation",
+          "reason": "State the projected tool sector with one copy anchor and preserve the unchanged-copy check."
+        },
+        {
+          "action": 57,
+          "field": "expectation",
+          "reason": "Use the copy and reference anchors once while keeping changed pixels separate from the mismatch forecast."
+        },
+        {
+          "action": 60,
+          "field": "reason",
+          "reason": "One visible copy anchor relates the current tool sector, required sector, selected pigment and retained comparison; no future return is read."
+        },
+        {
+          "action": 60,
+          "field": "expectation",
+          "reason": "State the projected tool sector with one copy anchor and preserve the unchanged-copy check."
+        },
+        {
+          "action": 61,
+          "field": "reason",
+          "reason": "One visible copy anchor relates the current tool sector, required sector, selected pigment and retained comparison; no future return is read."
+        },
+        {
+          "action": 61,
+          "field": "expectation",
+          "reason": "State the projected tool sector with one copy anchor and preserve the unchanged-copy check."
+        },
+        {
+          "action": 62,
+          "field": "reason",
+          "reason": "One visible copy anchor relates the current tool sector, required sector, selected pigment and retained comparison; no future return is read."
+        },
+        {
+          "action": 62,
+          "field": "expectation",
+          "reason": "State the projected tool sector with one copy anchor and preserve the unchanged-copy check."
+        },
+        {
+          "action": 65,
+          "field": "reason",
+          "reason": "One visible copy anchor relates the current tool sector, required sector, selected pigment and retained comparison; no future return is read."
+        },
+        {
+          "action": 65,
+          "field": "expectation",
+          "reason": "State the projected tool sector with one copy anchor and preserve the unchanged-copy check."
+        },
+        {
+          "action": 66,
+          "field": "reason",
+          "reason": "One visible copy anchor relates the current tool sector, required sector, selected pigment and retained comparison; no future return is read."
+        },
+        {
+          "action": 66,
+          "field": "expectation",
+          "reason": "State the projected tool sector with one copy anchor and preserve the unchanged-copy check."
+        },
+        {
+          "action": 67,
+          "field": "reason",
+          "reason": "One visible copy anchor relates the current tool sector, required sector, selected pigment and retained comparison; no future return is read."
+        },
+        {
+          "action": 67,
+          "field": "expectation",
+          "reason": "State the projected tool sector with one copy anchor and preserve the unchanged-copy check."
+        },
+        {
+          "action": 80,
+          "field": "reason",
+          "reason": "One visible copy anchor relates the current tool sector, required sector, selected pigment and retained comparison; no future return is read."
+        },
+        {
+          "action": 80,
+          "field": "expectation",
+          "reason": "State the projected tool sector with one copy anchor and preserve the unchanged-copy check."
+        },
+        {
+          "action": 83,
+          "field": "reason",
+          "reason": "One visible copy anchor relates the current tool sector, required sector, selected pigment and retained comparison; no future return is read."
+        },
+        {
+          "action": 83,
+          "field": "expectation",
+          "reason": "State the projected tool sector with one copy anchor and preserve the unchanged-copy check."
+        },
+        {
+          "action": 84,
+          "field": "reason",
+          "reason": "One visible copy anchor relates the current tool sector, required sector, selected pigment and retained comparison; no future return is read."
+        },
+        {
+          "action": 84,
+          "field": "expectation",
+          "reason": "State the projected tool sector with one copy anchor and preserve the unchanged-copy check."
+        },
+        {
+          "action": 85,
+          "field": "expectation",
+          "reason": "Use the copy and reference anchors once while keeping changed pixels separate from the mismatch forecast."
+        },
+        {
+          "action": 87,
+          "field": "reason",
+          "reason": "One visible copy anchor relates the current tool sector, required sector, selected pigment and retained comparison; no future return is read."
+        },
+        {
+          "action": 87,
+          "field": "expectation",
+          "reason": "State the projected tool sector with one copy anchor and preserve the unchanged-copy check."
+        },
+        {
+          "action": 88,
+          "field": "reason",
+          "reason": "One visible copy anchor relates the current tool sector, required sector, selected pigment and retained comparison; no future return is read."
+        },
+        {
+          "action": 88,
+          "field": "expectation",
+          "reason": "State the projected tool sector with one copy anchor and preserve the unchanged-copy check."
+        },
+        {
+          "action": 95,
+          "field": "reason",
+          "reason": "One visible copy anchor relates the current tool sector, required sector, selected pigment and retained comparison; no future return is read."
+        },
+        {
+          "action": 95,
+          "field": "expectation",
+          "reason": "State the projected tool sector with one copy anchor and preserve the unchanged-copy check."
+        },
+        {
+          "action": 98,
+          "field": "reason",
+          "reason": "One visible copy anchor relates the current tool sector, required sector, selected pigment and retained comparison; no future return is read."
+        },
+        {
+          "action": 98,
+          "field": "expectation",
+          "reason": "State the projected tool sector with one copy anchor and preserve the unchanged-copy check."
+        },
+        {
+          "action": 101,
+          "field": "reason",
+          "reason": "One visible copy anchor relates the current tool sector, required sector, selected pigment and retained comparison; no future return is read."
+        },
+        {
+          "action": 101,
+          "field": "expectation",
+          "reason": "State the projected tool sector with one copy anchor and preserve the unchanged-copy check."
+        },
+        {
+          "action": 102,
+          "field": "reason",
+          "reason": "One visible copy anchor relates the current tool sector, required sector, selected pigment and retained comparison; no future return is read."
+        },
+        {
+          "action": 102,
+          "field": "expectation",
+          "reason": "State the projected tool sector with one copy anchor and preserve the unchanged-copy check."
+        },
+        {
+          "action": 103,
+          "field": "reason",
+          "reason": "One visible copy anchor relates the current tool sector, required sector, selected pigment and retained comparison; no future return is read."
+        },
+        {
+          "action": 103,
+          "field": "expectation",
+          "reason": "State the projected tool sector with one copy anchor and preserve the unchanged-copy check."
+        },
+        {
+          "action": 104,
+          "field": "expectation",
+          "reason": "Use the copy and reference anchors once while keeping changed pixels separate from the mismatch forecast."
+        },
+        {
+          "action": 106,
+          "field": "reason",
+          "reason": "One visible copy anchor relates the current tool sector, required sector, selected pigment and retained comparison; no future return is read."
+        },
+        {
+          "action": 106,
+          "field": "expectation",
+          "reason": "State the projected tool sector with one copy anchor and preserve the unchanged-copy check."
+        },
+        {
+          "action": 109,
+          "field": "reason",
+          "reason": "One visible copy anchor relates the current tool sector, required sector, selected pigment and retained comparison; no future return is read."
+        },
+        {
+          "action": 109,
+          "field": "expectation",
+          "reason": "State the projected tool sector with one copy anchor and preserve the unchanged-copy check."
+        },
+        {
+          "action": 110,
+          "field": "reason",
+          "reason": "One visible copy anchor relates the current tool sector, required sector, selected pigment and retained comparison; no future return is read."
+        },
+        {
+          "action": 110,
+          "field": "expectation",
+          "reason": "State the projected tool sector with one copy anchor and preserve the unchanged-copy check."
+        }
+      ],
+      "proposedGrade": 4.7,
+      "gradeCondition": "Final rating follows the unchanged installed C8 fields after all proposed variants were refused.",
+      "comparisonSha256": "925d89968842ae7ade78fe8f3925f2e83c4763da35cd47aa129a715a3a3c2782",
+      "examples": [
+        {
+          "action": 84,
+          "field": "reason",
+          "before": "The return of action 83 supported the prediction. The next mark with the green pigment needs the tool at the position below and to the left of the surface at pixel (32, 39). Both compatible models predict that Down moves the tool to the position below and to the left of the surface at pixel (32, 39) to prepare the next mark with the green pigment. The projected progress of Down exceeds the projected progress of Left.",
+          "after": "The previous move matched its prediction. The tool is at the left of the copy around row 39, column 32, but the next green mark needs it at the lower left. Both remaining models predict that Down reaches the position needed without painting. Down ranks ahead of Left for progress toward this position."
+        },
+        {
+          "action": 85,
+          "field": "expectation",
+          "before": "Check whether 45 pixels change at the surface at pixel (32, 39) and 60 of 100 pixels differ from the reference at pixel (8, 8) or 55 pixels change at the surface at pixel (32, 39) and 55 of 100 pixels differ from the reference at pixel (8, 8).",
+          "after": "Compare the copy around row 39, column 32 with the reference around row 8, column 8. After Space, the two predictions are 45 pixels changed with 60 mismatches remaining, or 55 changed with 55 remaining. Count the mismatches across all 100 reference pixels."
+        }
+      ],
+      "proposedAxesBeforeGate": [
+        4.7,
+        4.7,
+        4.7,
+        4.7
+      ],
+      "proposedGradeBeforeGate": 4.8
+    },
+    {
+      "game": "ETAG",
+      "anchors": [
+        1,
+        2,
+        3,
+        6,
+        7,
+        8,
+        9,
+        14,
+        41,
+        42,
+        83,
+        129,
+        196,
+        197,
+        198,
+        207
+      ],
+      "priorAnchorsRead": [
+        1,
+        2,
+        3,
+        6,
+        7,
+        8,
+        9,
+        14,
+        41,
+        42,
+        83,
+        129,
+        196,
+        197,
+        198,
+        207
+      ],
+      "axes": [
+        4.6,
+        4.6,
+        4.7,
+        4.7
+      ],
+      "axisReasons": [
+        "A1–7 distingue ouverture, trajet, refus et contact; A196–198 explique la case d’approche sous l’ouverture. Les descriptions précises restent lisibles, sans nouvelle simplification suffisamment utile.",
+        "A41 teste une connexion encore inconnue; A83/A129 limitent la perte d’un contour au suivi. La réussite passée d’un type d’approche ne garantit pas sa destination.",
+        "A2–3 conserve le refus avant le détour; A14 réemploie le changement de surface malgré des coordonnées identiques; A197 décompte le test restant.",
+        "Les coordonnées des deux surfaces et le marqueur visible rendent la route vérifiable; A129 distingue un recouvrement décentré de la perte de suivi d’une autre forme."
+      ],
+      "gain": "Relecture C9 sans changement de texte retenu : A129 distingue le recouvrement du repère et la perte de suivi du contour vert. A196–197 justifient toujours le même essai. Le premier geste remonte d’une ligne, puis la route revient sous l’ouverture pour entrer par le bas. Donner la case d’approche évite de faire croire à un détour sans but.",
+      "limits": "La seule ouverture accessible et non éprouvée n’implique aucune certitude sur la destination du passage.",
+      "decisions": [],
+      "proposedGrade": 4.7,
+      "gradeCondition": "Scores unchanged after reread."
+    },
+    {
+      "game": "FUIT",
+      "anchors": [
+        1,
+        2,
+        14,
+        17,
+        28,
+        47,
+        48,
+        159
+      ],
+      "priorAnchorsRead": [
+        1,
+        2,
+        14,
+        17,
+        28,
+        47,
+        48,
+        159
+      ],
+      "axes": [
+        4.6,
+        4.7,
+        4.7,
+        4.7
+      ],
+      "axisReasons": [
+        "A2 oppose deux positions de cible et conserve celle de l’acteur. A47–48 distingue l’approche du contact et A159 le dépôt de l’obstacle; aucun remplacement supplémentaire ne paraît plus utile.",
+        "A14/A17/A28 conservent les réponses contradictoires et imposent de replanifier; les ordres concurrents représentent des hypothèses, pas des mesures indépendantes.",
+        "A47 atteint la position adjacente, A48 teste le contact immédiat. A159 annonce le futur ramassage sans confondre dépôt et effet de blocage.",
+        "A48 garde l’alternative entre disparition visible et recouvrement avec confirmation officielle séparée; A159 montre la forme libre de l’obstacle et la cible visible."
+      ],
+      "gain": "Relecture C9 sans changement de texte retenu : A2 conserve la position de la pièce à (8, 12) et oppose la cible observée à (28, 17) à sa prévision (23, 22). Le geste suivant éprouve un déplacement vers (28, 12). A47–48 puis A159 séparent approche, contact et libération de l’obstacle.",
+      "limits": "Les douze ordres concurrents ne sont pas douze mesures indépendantes. Le lâcher d’A159 ne prouve pas un blocage ultérieur.",
+      "decisions": [],
+      "proposedGrade": 4.7,
+      "gradeCondition": "Scores unchanged after reread."
+    },
+    {
+      "game": "ISOS",
+      "anchors": [
+        1,
+        6,
+        12,
+        27,
+        28,
+        29,
+        33
+      ],
+      "priorAnchorsRead": [
+        1,
+        6,
+        12,
+        27,
+        28,
+        29,
+        33
+      ],
+      "axes": [
+        4.6,
+        4.5,
+        4.8,
+        4.7
+      ],
+      "axisReasons": [
+        "A27–29 permet de suivre deux montées puis une extension latérale en gardant la référence et la face exposée. A28 reste plus générique sur la pièce suivante.",
+        "A6/A29 formule un essai de branchement; la couleur et le masque valident une projection locale, sans prouver seuls toute la suite du modèle.",
+        "A27/A28 relie hauteur et parties restantes, puis A29 change de direction pour la cinquième partie. A33 teste la dernière partie avec résultat officiel.",
+        "Les lignes, colonne, contour et couleurs sont indiqués. La lecture ne déduit aucune règle globale de la seule répétition de deux montées."
+      ],
+      "gain": "Relecture C9 sans changement de texte retenu : A27–28 vérifient deux montées en colonne 40, lignes 27, 21 et 15. A29 abandonne la montée parce que la cinquième partie du modèle est latérale. Le clic reste un essai sur la face exposée.",
+      "limits": "La couleur et le masque vérifient une projection locale. La suite du modèle ne se déduit pas de cette seule montée.",
+      "decisions": [],
+      "proposedGrade": 4.7,
+      "gradeCondition": "Scores unchanged after reread."
+    },
+    {
+      "game": "KLOT",
+      "anchors": [
+        8,
+        9,
+        13,
+        14,
+        17,
+        30,
+        47,
+        51,
+        52,
+        54,
+        55,
+        63,
+        66,
+        68,
+        81,
+        100
+      ],
+      "priorAnchorsRead": [
+        8,
+        9,
+        13,
+        14,
+        30,
+        47,
+        51,
+        52,
+        54,
+        55,
+        63,
+        66,
+        68,
+        81,
+        100
+      ],
+      "axes": [
+        4.7,
+        4.6,
+        4.7,
+        4.6
+      ],
+      "axisReasons": [
+        "A51 et A66 identifient déjà la pièce sélectionnée et la vacance préparée. Les trois Check proposés sont signés et restent inchangés ; aucun gain de clarté n’est crédité.",
+        "La sélection demeure une hypothèse sur le receveur : seule une réponse à la commande directionnelle peut la confirmer. La note C8 est conservée.",
+        "La route prépare la vacance nécessaire à l’autre pièce. Les Check A17, A51 et A66 mêlent encore le clic présent et le test suivant ; leur amélioration refusée ne relève pas la note.",
+        "Les images permettent de vérifier le repère et la position, mais une surbrillance seule ne prouve pas le contrôle. Les preuves et leurs limites restent identiques à C8."
+      ],
+      "gain": "Les trois propositions qui séparent la sélection du test directionnel ont été examinées puis refusées pour conserver les textes signés. La relecture confirme les préparations A51 et A66 ; les quatre axes C8 sont maintenus.",
+      "limits": "Le receveur demeure incertain avant le test directionnel. Les Check signés A17, A51 et A66 restent denses ; une sélection seule ne suffit pas à établir l’effet de la commande.",
+      "decisions": [
+        {
+          "action": 17,
+          "field": "expectation",
+          "reason": "Separate the current selection click from the following directional test, including its predicted destination."
+        },
+        {
+          "action": 51,
+          "field": "expectation",
+          "reason": "Separate the current selection click from the following directional test, including its predicted destination."
+        },
+        {
+          "action": 66,
+          "field": "expectation",
+          "reason": "Separate the current selection click from the following directional test, including its predicted destination."
+        }
+      ],
+      "proposedGrade": 4.7,
+      "gradeCondition": "Final rating follows the unchanged installed C8 fields after all proposed variants were refused.",
+      "comparisonSha256": "7aa346540a0e3414ba15fe818d411add7dd854bf9e9e55f2b69a20a25b646b09",
+      "examples": [
+        {
+          "action": 51,
+          "field": "expectation",
+          "before": "Check whether the highlight marks the yellow piece at row 3, column 1. Check whether the directional test moves the yellow piece at row 3, column 1. The receiver remains unconfirmed if all pieces stay in place.",
+          "after": "Look for the highlight on the yellow piece at row 3, column 1, with every piece still in place. The following Down move to row 4, column 1 would test whether this piece responds."
+        }
+      ],
+      "proposedAxesBeforeGate": [
+        4.7,
+        4.6,
+        4.8,
+        4.6
+      ],
+      "proposedGradeBeforeGate": 4.7
+    },
+    {
+      "game": "SS04",
+      "anchors": [
+        6,
+        9,
+        10,
+        11,
+        29,
+        36,
+        46,
+        48,
+        49,
+        50,
+        51,
+        95,
+        106,
+        107,
+        108,
+        109,
+        120,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        239,
+        240,
+        292,
+        314,
+        319,
+        364
+      ],
+      "priorAnchorsRead": [
+        6,
+        9,
+        10,
+        11,
+        29,
+        36,
+        46,
+        48,
+        49,
+        50,
+        51,
+        95,
+        106,
+        107,
+        108,
+        109,
+        120,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        239,
+        240,
+        292,
+        314,
+        319,
+        364
+      ],
+      "axes": [
+        4.6,
+        4.7,
+        4.7,
+        4.7
+      ],
+      "axisReasons": [
+        "A239 regroupe les quatre passages sur leur ligne commune en gardant les quatre colonnes. Ce gain local ne justifie pas une hausse de la note de toute la chronique.",
+        "A106–129 conserve les échecs de réemploi et les pertes de suivi; aucun objet physiquement disparu n’est déduit de ces seuls constats.",
+        "A49–51 reprend depuis la position observée. Le reset autonome reste une opération distincte après A130 et avant A131, avec ses trois champs et ses 45 commandes restantes.",
+        "A239 conserve chaque passage; A292/A314 séparent fermeture et nouveau support dans le même tour. Les centres parfois décalés restent explicités."
+      ],
+      "gain": "A239 regroupe les quatre passages alignés sur la ligne 45 tout en gardant les colonnes 36, 39, 42 et 45. A49–51, les hypothèses A106–129 et le reset après A130 restent inchangés; la note est maintenue.",
+      "limits": "La longue série de silhouettes et de reprises d’hypothèses reste exigeante. Un recouvrement antérieur ou un changement de contour n’établit aucune règle universelle.",
+      "decisions": [
+        {
+          "action": 239,
+          "field": "expectation",
+          "reason": "Name the common axis once and preserve every linked opening and the stationary movable piece."
+        }
+      ],
+      "proposedGrade": 4.7,
+      "gradeCondition": "Scores unchanged after reread.",
+      "comparisonSha256": "60086c7064bd9a9d825ac3b9194800079e88d26451008b5bf92cbcb2319d3b62",
+      "examples": [
+        {
+          "action": 239,
+          "field": "expectation",
+          "before": "Check whether Left takes the controlled piece from row 36, column 24 to row 36, column 21. The movable piece should stay in place. Check whether the passage at row 45, column 36 opens. Check whether the passage at row 45, column 39 opens. Check whether the passage at row 45, column 42 opens. Check whether the passage at row 45, column 45 opens.",
+          "after": "Check that Left takes the controlled piece from row 36, column 24 to row 36, column 21. The movable piece should stay in place. Look for all 4 linked passages to open on row 45, at columns 36, 39, 42 and 45."
+        }
+      ]
+    },
+    {
+      "game": "SWCH",
+      "anchors": [
+        1,
+        7,
+        13,
+        25,
+        28,
+        34,
+        96,
+        154,
+        157,
+        158,
+        165,
+        184,
+        198
+      ],
+      "priorAnchorsRead": [
+        1,
+        7,
+        13,
+        25,
+        28,
+        34,
+        96,
+        154,
+        157,
+        158,
+        165,
+        184,
+        198
+      ],
+      "axes": [
+        4.7,
+        4.5,
+        4.6,
+        4.6
+      ],
+      "axisReasons": [
+        "A96/A157 distingue l’approche du contrôle mural. A158 et A165 nomment l’ouverture et la réserve nette, tandis qu’A184 détaille le passage puis la sortie.",
+        "A28/A34 conserve le test d’une lumière ou d’un contrôle; A25 reconnaît une arrivée non vue même quand la réussite officielle est présente.",
+        "A13 garde un refus et la révision de la position; A157–158 sépare le déplacement et le contact; A198 distingue toucher le cadre et y entrer.",
+        "A158 conserve le contrôle, le passage et le slot libre; A165 mesure 34 à 40. Cette hausse ne démontre pas le futur trajet aller-retour."
+      ],
+      "gain": "Relecture C9 sans changement de texte retenu : À A96 et A157 la commande conduit vers la commande murale. A158 établit l’ouverture après l’essai. A165 la réserve gagne six unités nettes.",
+      "limits": "La hausse de la réserve ne démontre pas à elle seule que le retour empruntera le chemin envisagé.",
+      "decisions": [],
+      "proposedGrade": 4.7,
+      "gradeCondition": "Scores unchanged after reread."
+    }
+  ]
+}

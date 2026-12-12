@@ -1,0 +1,45 @@
+name: SIC lot 4 · seventh review candidate certificates
+on:
+  push:
+    branches: [codex/sic-clarity-lot-4]
+    paths:
+      - 'docs/diagnostics/sic-clarity-lot-4/pass-7/qualify-request.json'
+permissions:
+  actions: read
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      REVIEW: docs/diagnostics/sic-clarity-lot-4/pass-7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            docs/diagnostics/sic-clarity-lot-4/pass-3
+            docs/diagnostics/sic-clarity-lot-4/pass-4
+            docs/diagnostics/sic-clarity-lot-4/pass-5
+            docs/diagnostics/sic-clarity-lot-4/pass-6
+            docs/diagnostics/sic-clarity-lot-4/pass-7
+            src
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - id: plan
+        run: |
+          python3 "$REVIEW/qualification.py" > /tmp/review.jsonl
+          node -e "const s=require('./'+process.env.REVIEW+'/source.json');if(!Number.isSafeInteger(s.run))throw Error();console.log('run='+s.run)" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.plan.outputs.run }}
+          pattern: lot4-*
+          path: /tmp/receipts
+      - run: node "$REVIEW/prepare.mjs" /tmp/receipts /tmp/review.jsonl /tmp/candidates.json.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lot4-candidates-${{ github.sha }}
+          path: /tmp/candidates.json.gz
+          retention-days: 30

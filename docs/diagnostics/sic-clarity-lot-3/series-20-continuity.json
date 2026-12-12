@@ -1,0 +1,735 @@
+{
+  "schema": "sic.lot3.series20.continuity.v1",
+  "sourceSha": "215cb2d2278c97b539ae341c3d94620ef0a96b88",
+  "runId": 48693735847,
+  "mode": "sic",
+  "parallelWorkers": 1,
+  "start": 1,
+  "protectedLevels": 175,
+  "timing": {
+    "timedReplaySteps": 27,
+    "missingTiming": [
+      "native-sources"
+    ],
+    "peakObserved": 9,
+    "cumulativeSecondsObserved": 2977.0,
+    "firstReplay": "2026-12-11T01:54:37Z",
+    "lastReplay": "2026-12-11T02:08:22Z"
+  },
+  "cohorts": {
+    "actor-composition": {
+      "artifact": 16478442424,
+      "archiveSha256": "47287d0bc18e2f72218633a1c7796403bf7aee1e092154d1d934f7cfc2430ae7",
+      "createdAt": "2026-12-11T01:57:19Z",
+      "codes": [
+        "SS06"
+      ],
+      "end": 8,
+      "cap": 125,
+      "sha256": "67acacbb04c241602346c4ca13ec09d7f1dbd19d5694a8e7196ccfaef45997bc",
+      "receipts": {
+        "SS06": [
+          36,
+          41,
+          89,
+          37,
+          45,
+          33,
+          63,
+          61
+        ]
+      },
+      "jobId": 149675580805,
+      "replayStart": "2026-12-11T01:55:32Z",
+      "replayEnd": "2026-12-11T01:57:18Z",
+      "seconds": 106.0
+    },
+    "cargo-transport": {
+      "artifact": 16478403108,
+      "archiveSha256": "d058838da1f722fca5ffef7b141f5b2229e43d2e90549b87bf15132ac97c659d",
+      "createdAt": "2026-12-11T01:58:49Z",
+      "codes": [
+        "GABA"
+      ],
+      "end": 6,
+      "cap": 128,
+      "sha256": "fa97c0bacb3eef49188f926de756873a8ebd0116d32cfbe605745bb58f2a29dd",
+      "receipts": {
+        "GABA": [
+          47,
+          37,
+          67,
+          88,
+          106,
+          102
+        ]
+      },
+      "jobId": 149675580800,
+      "replayStart": "2026-12-11T01:57:30Z",
+      "replayEnd": "2026-12-11T01:58:48Z",
+      "seconds": 78.0
+    },
+    "carrier-preparation": {
+      "artifact": 16480005232,
+      "archiveSha256": "78b19121a93c49e91b2ff694837f6ae1a2d100882d9ea4b660a4d004f20e39f7",
+      "createdAt": "2026-12-11T02:08:23Z",
+      "codes": [
+        "LF52"
+      ],
+      "end": 10,
+      "cap": 178,
+      "sha256": "a01d351c560e4263e7d2ed9e5338d20ebebdfbcf3f4a57aa8ba1c7acb28f637d",
+      "receipts": {
+        "LF52": [
+          8,
+          40,
+          46,
+          54,
+          99,
+          91,
+          148,
+          68,
+          112,
+          47
+        ]
+      },
+      "jobId": 149675582486,
+      "replayStart": "2026-12-11T02:00:43Z",
+      "replayEnd": "2026-12-11T02:08:22Z",
+      "seconds": 459.0
+    },
+    "crossing-rows": {
+      "artifact": 16476899350,
+      "archiveSha256": "195fd8db032ffa69a8aa5a8e93eb1ea9eed05506961cc597a6b3a91c1873297e",
+      "createdAt": "2026-12-11T02:01:31Z",
+      "codes": [
+        "WEAV"
+      ],
+      "end": 6,
+      "cap": 48,
+      "sha256": "02974d43b6cededb91aa2a7f8506c1503dfcd83500b29f82b307ec9808eab094",
+      "receipts": {
+        "WEAV": [
+          27,
+          28,
+          24,
+          40,
+          40,
+          40
+        ]
+      },
+      "jobId": 149675582418,
+      "replayStart": "2026-12-11T02:00:25Z",
+      "replayEnd": "2026-12-11T02:01:29Z",
+      "seconds": 64.0
+    },
+    "destination-set": {
+      "artifact": 16478223148,
+      "archiveSha256": "6ff96eec5fecdc45b8951faf7f6525267cdcdd6e0609c0e2a984720d751d40b2",
+      "createdAt": "2026-12-11T01:57:27Z",
+      "codes": [
+        "SS07"
+      ],
+      "end": 8,
+      "cap": 180,
+      "sha256": "400618034fe2853328df55f7210bb6bfbc0ae3c6cff824b64779c95e37c9c0e1",
+      "receipts": {
+        "SS07": [
+          54,
+          59,
+          28,
+          73,
+          69,
+          45,
+          87,
+          134
+        ]
+      },
+      "jobId": 149675580837,
+      "replayStart": "2026-12-11T01:55:15Z",
+      "replayEnd": "2026-12-11T01:57:26Z",
+      "seconds": 131.0
+    },
+    "grid-navigation": {
+      "artifact": 16477679411,
+      "archiveSha256": "ce516454d7823f7655b3c647107824c14b0e3ebb78e276a28e9ed29ccd148194",
+      "createdAt": "2026-12-11T02:03:52Z",
+      "codes": [
+        "SNAR"
+      ],
+      "end": 6,
+      "cap": 44,
+      "sha256": "c380b977280a74f64d462957353dc40b5adb8fdcf5255369f6f2715b0f86c8af",
+      "receipts": {
+        "SNAR": [
+          16,
+          24,
+          23,
+          36,
+          35,
+          29
+        ]
+      },
+      "jobId": 149675582524,
+      "replayStart": "2026-12-11T02:02:43Z",
+      "replayEnd": "2026-12-11T02:03:51Z",
+      "seconds": 68.0
+    },
+    "guarded-passengers": {
+      "artifact": 16477084870,
+      "archiveSha256": "c4e3faeb2d194f7f8429e1fcb6c59fb8c423482ff4613b9ef19b3a174e6bd1c7",
+      "createdAt": "2026-12-11T02:01:48Z",
+      "codes": [
+        "CGWL"
+      ],
+      "end": 6,
+      "cap": 74,
+      "sha256": "ce16854852ca07e1849b56587d733c1a0aaa75cc32f1167ab0aa674cbb1263d9",
+      "receipts": {
+        "CGWL": [
+          15,
+          16,
+          15,
+          18,
+          61,
+          42
+        ]
+      },
+      "jobId": 149675582484,
+      "replayStart": "2026-12-11T02:00:38Z",
+      "replayEnd": "2026-12-11T02:01:47Z",
+      "seconds": 69.0
+    },
+    "l-axe-violet": {
+      "artifact": 16477744959,
+      "archiveSha256": "f732d7a7c8dcc33d30c241da2a4f4d7f6c183ddd2cd689e19b49bf3d72933118",
+      "createdAt": "2026-12-11T01:57:32Z",
+      "codes": [
+        "SS04"
+      ],
+      "end": 8,
+      "cap": 150,
+      "sha256": "e1ed2a74595f69241f5026119b98684b5033aa106d8ef40f9bd109cac7274912",
+      "receipts": {
+        "SS04": [
+          51,
+          54,
+          14,
+          47,
+          79,
+          35,
+          82,
+          81
+        ]
+      },
+      "jobId": 149675580851,
+      "replayStart": "2026-12-11T01:56:21Z",
+      "replayEnd": "2026-12-11T01:57:30Z",
+      "seconds": 69.0
+    },
+    "la-force-rouge": {
+      "artifact": 16477193936,
+      "archiveSha256": "733575343faa0f4147e935dbeadcbdc8600df9eafd24976b2510555704acaf01",
+      "createdAt": "2026-12-11T01:56:34Z",
+      "codes": [
+        "SS02"
+      ],
+      "end": 8,
+      "cap": 160,
+      "sha256": "0649070b36acb5727381499dd4369c9b1e50214220e87e42308505f8d1f7228f",
+      "receipts": {
+        "SS02": [
+          40,
+          27,
+          39,
+          80,
+          126,
+          96,
+          54,
+          84
+        ]
+      },
+      "jobId": 149675580720,
+      "replayStart": "2026-12-11T01:54:37Z",
+      "replayEnd": "2026-12-11T01:56:33Z",
+      "seconds": 116.0
+    },
+    "la-ruse-verte": {
+      "artifact": 16478262520,
+      "archiveSha256": "d066876c58a1d939d265c899d1cf1501a5242bac4f14127ab4c4b06aa6a92b8d",
+      "createdAt": "2026-12-11T01:56:03Z",
+      "codes": [
+        "SS03"
+      ],
+      "end": 8,
+      "cap": 240,
+      "sha256": "f7fa5967b029717630e6ff577bafdb11f92c8c9d5052c76f7b5bfef38433ce30",
+      "receipts": {
+        "SS03": [
+          47,
+          27,
+          63,
+          40,
+          38,
+          56,
+          60,
+          160
+        ]
+      },
+      "jobId": 149675580726,
+      "replayStart": "2026-12-11T01:54:41Z",
+      "replayEnd": "2026-12-11T01:56:01Z",
+      "seconds": 80.0
+    },
+    "local-carry": {
+      "artifact": 16477507669,
+      "archiveSha256": "21967a85c81c0f2564f030525b91c72e903fc3f50c869b52bb7cb79fe6c08ada",
+      "createdAt": "2026-12-11T01:55:38Z",
+      "codes": [
+        "SS05"
+      ],
+      "end": 8,
+      "cap": 155,
+      "sha256": "717e0047a324a7711ef20c16df9204cc4357f70fb6fc40dea91a3d58a4f7385d",
+      "receipts": {
+        "SS05": [
+          36,
+          65,
+          51,
+          87,
+          31,
+          26,
+          59,
+          38
+        ]
+      },
+      "jobId": 149675580781,
+      "replayStart": "2026-12-11T01:54:49Z",
+      "replayEnd": "2026-12-11T01:55:37Z",
+      "seconds": 48.0
+    },
+    "marked-field": {
+      "artifact": 16478101714,
+      "archiveSha256": "bbd54faa75c0c940b1b21730ec3d0038f65d72da6f5767d4f9a35f0e4e5e6aef",
+      "createdAt": "2026-12-11T01:58:21Z",
+      "codes": [
+        "SIGN"
+      ],
+      "end": 6,
+      "cap": 98,
+      "sha256": "fafc301073d3cf960431f32f75cab39cf50e9989d307a011f2b9f61cf10e014a",
+      "receipts": {
+        "SIGN": [
+          15,
+          44,
+          56,
+          22,
+          53,
+          81
+        ]
+      },
+      "jobId": 149675580810,
+      "replayStart": "2026-12-11T01:57:15Z",
+      "replayEnd": "2026-12-11T01:58:20Z",
+      "seconds": 65.0
+    },
+    "matching-edges": {
+      "artifact": 16478995412,
+      "archiveSha256": "bdd886f82190967341c31d6f8c864c9072986dd500d9ec2c35251f5e5c681991",
+      "createdAt": "2026-12-11T02:01:58Z",
+      "codes": [
+        "GRAV"
+      ],
+      "end": 6,
+      "cap": 57,
+      "sha256": "3d0a9480727f1a2deaa8bd0a798b1f39836ed595aa9b39b3ef7105dee7ab7fd4",
+      "receipts": {
+        "GRAV": [
+          11,
+          32,
+          6,
+          8,
+          13,
+          10
+        ]
+      },
+      "jobId": 149675580841,
+      "replayStart": "2026-12-11T02:01:30Z",
+      "replayEnd": "2026-12-11T02:01:56Z",
+      "seconds": 26.0
+    },
+    "mirror-isles": {
+      "artifact": 16478151528,
+      "archiveSha256": "baadd1b4a1bc3d030c35512caa90a8c5da26e3efa403bf2a64d51aa677b8fa55",
+      "createdAt": "2026-12-11T01:57:10Z",
+      "codes": [
+        "SS01"
+      ],
+      "end": 8,
+      "cap": 120,
+      "sha256": "d538dfe1afbe2e4905c2a15feacbe38d67d072beb55703a8369e10653ca734a6",
+      "receipts": {
+        "SS01": [
+          36,
+          32,
+          42,
+          79,
+          61,
+          116,
+          37,
+          41
+        ]
+      },
+      "jobId": 149675580922,
+      "replayStart": "2026-12-11T01:55:17Z",
+      "replayEnd": "2026-12-11T01:57:09Z",
+      "seconds": 112.0
+    },
+    "native-sources": {
+      "artifact": 16477539399,
+      "archiveSha256": "62bc3a12406645aa7732f1a58944d374de6eaf4ca423d439d30c4188ff83e0e2",
+      "createdAt": "2026-12-11T02:03:48Z",
+      "codes": [
+        "AR25",
+        "HANO"
+      ],
+      "end": 1,
+      "cap": 120,
+      "sha256": "528d8bdba44c4679a7a2c91b59986b868f7cf49c048daad554452d4eee80bb71",
+      "receipts": {
+        "AR25": [
+          17
+        ],
+        "HANO": [
+          6
+        ]
+      }
+    },
+    "observed-openings": {
+      "artifact": 16477013870,
+      "archiveSha256": "1c42edcb1c2dd9fe046abbafe4ffe6e9550cfe3ca90153123db25307a3bf8f30",
+      "createdAt": "2026-12-11T01:59:30Z",
+      "codes": [
+        "ESCT"
+      ],
+      "end": 6,
+      "cap": 30,
+      "sha256": "02574682fdc37df123b7b83ab89cd64e2f050e02ab8afe2f76e56115932173a1",
+      "receipts": {
+        "ESCT": [
+          16,
+          17,
+          21,
+          22,
+          17,
+          25
+        ]
+      },
+      "jobId": 149675580849,
+      "replayStart": "2026-12-11T01:58:29Z",
+      "replayEnd": "2026-12-11T01:59:29Z",
+      "seconds": 60.0
+    },
+    "oriented-delivery": {
+      "artifact": 16477178586,
+      "archiveSha256": "b1411debb0818727e4341f9fec68b0f31c9e26d1fefb2e80954ec8697ef941da",
+      "createdAt": "2026-12-11T01:58:22Z",
+      "codes": [
+        "WA30"
+      ],
+      "end": 9,
+      "cap": 166,
+      "sha256": "fe659a3c70330aa0d20350f17d029b11c0f4dbc4296bdf9d86a03b3067c521c1",
+      "receipts": {
+        "WA30": [
+          26,
+          59,
+          76,
+          48,
+          113,
+          48,
+          42,
+          135,
+          66
+        ]
+      },
+      "jobId": 149675580809,
+      "replayStart": "2026-12-11T01:54:55Z",
+      "replayEnd": "2026-12-11T01:58:20Z",
+      "seconds": 205.0
+    },
+    "passage-walking": {
+      "artifact": 16477783564,
+      "archiveSha256": "937fac757170b662309d2770862f2582784caf51de102c89f6f96b2eb5e9f219",
+      "createdAt": "2026-12-11T02:00:38Z",
+      "codes": [
+        "PORT"
+      ],
+      "end": 6,
+      "cap": 32,
+      "sha256": "f4fdbd3c68d9a50d51a7fd7d8936e47f9a74cd3da8c6198242200b65843d63a9",
+      "receipts": {
+        "PORT": [
+          16,
+          18,
+          26,
+          19,
+          19,
+          18
+        ]
+      },
+      "jobId": 149675580836,
+      "replayStart": "2026-12-11T01:59:48Z",
+      "replayEnd": "2026-12-11T02:00:37Z",
+      "seconds": 49.0
+    },
+    "population-preparation": {
+      "artifact": 16477053774,
+      "archiveSha256": "1222fadabac547ffa8918ceaaa57fb6a9a2b0d14c3ad14074c4275bb91924657",
+      "createdAt": "2026-12-11T01:59:36Z",
+      "codes": [
+        "VOIS"
+      ],
+      "end": 6,
+      "cap": 80,
+      "sha256": "3d7123119fa23014e3a455b0c4b62dfbb1d4a1238ef11486b8b51b085f6fcd3e",
+      "receipts": {
+        "VOIS": [
+          14,
+          18,
+          34,
+          23,
+          36,
+          71
+        ]
+      },
+      "jobId": 149675580876,
+      "replayStart": "2026-12-11T01:58:49Z",
+      "replayEnd": "2026-12-11T01:59:34Z",
+      "seconds": 45.0
+    },
+    "pressure-transfer": {
+      "artifact": 16476794138,
+      "archiveSha256": "da22ff5012e16c63cde0ad4a9d16ed0c0432e84d5f2930331b315bb75f836bef",
+      "createdAt": "2026-12-11T01:59:15Z",
+      "codes": [
+        "SS10"
+      ],
+      "end": 5,
+      "cap": 150,
+      "sha256": "8b0d16c7489d61b6e4bf53aad6439c892e5c04fcda7d39f2b8d1820183f850a7",
+      "receipts": {
+        "SS10": [
+          73,
+          114,
+          62,
+          40,
+          18
+        ]
+      },
+      "jobId": 149675580884,
+      "replayStart": "2026-12-11T01:58:06Z",
+      "replayEnd": "2026-12-11T01:59:13Z",
+      "seconds": 67.0
+    },
+    "profile-preparation": {
+      "artifact": 16476629545,
+      "archiveSha256": "4cecc02c92a58b386caf64c6ca6e10f78c379bf7ff44d9f7a5b7b6b6cdb160a1",
+      "createdAt": "2026-12-11T01:59:02Z",
+      "codes": [
+        "LKEY"
+      ],
+      "end": 6,
+      "cap": 36,
+      "sha256": "9196446bf88cb82b6537418f8066c929b51bcc8eeaa97703f17264126791d42f",
+      "receipts": {
+        "LKEY": [
+          8,
+          8,
+          20,
+          29,
+          24,
+          30
+        ]
+      },
+      "jobId": 149675580795,
+      "replayStart": "2026-12-11T01:58:22Z",
+      "replayEnd": "2026-12-11T01:59:01Z",
+      "seconds": 39.0
+    },
+    "public-panel": {
+      "artifact": 16479655551,
+      "archiveSha256": "77eab9ac64d7dedfd4a5ccb797f844d8bd34caed11210a5d3e7ed10e14b229b0",
+      "createdAt": "2026-12-11T02:07:23Z",
+      "codes": [
+        "DC22"
+      ],
+      "end": 6,
+      "cap": 271,
+      "sha256": "b5eeff41417976d392abf8179404894931c1b764b0395953bf3f32ea173f4776",
+      "receipts": {
+        "DC22": [
+          22,
+          44,
+          45,
+          76,
+          185,
+          258
+        ]
+      },
+      "jobId": 149675582338,
+      "replayStart": "2026-12-11T02:01:43Z",
+      "replayEnd": "2026-12-11T02:07:21Z",
+      "seconds": 338.0
+    },
+    "queue-receipts": {
+      "artifact": 16477894995,
+      "archiveSha256": "382f52bb4d7d26ff5345c6cf81b38a529f86a13a5af9522d23eb4e30175829ae",
+      "createdAt": "2026-12-11T01:59:10Z",
+      "codes": [
+        "COLM"
+      ],
+      "end": 6,
+      "cap": 69,
+      "sha256": "c7249da06b5c1055ef40b8c3ad1d526b1bd4e7f384574d4577505ef3ec57f701",
+      "receipts": {
+        "COLM": [
+          17,
+          17,
+          20,
+          23,
+          10,
+          16
+        ]
+      },
+      "jobId": 149675580806,
+      "replayStart": "2026-12-11T01:58:41Z",
+      "replayEnd": "2026-12-11T01:59:09Z",
+      "seconds": 28.0
+    },
+    "support-selection": {
+      "artifact": 16478780827,
+      "archiveSha256": "00caa9fd8c5bae622aace8a2aab647ba6e40fe6fc0a6efee7ee2275353e63150",
+      "createdAt": "2026-12-11T02:02:04Z",
+      "codes": [
+        "SK48"
+      ],
+      "end": 8,
+      "cap": 96,
+      "sha256": "8c7e21540c3388ecc809a575756267a8c917035ece174428330b612d41967b16",
+      "receipts": {
+        "SK48": [
+          19,
+          39,
+          33,
+          33,
+          33,
+          69,
+          80,
+          42
+        ]
+      },
+      "jobId": 149675582489,
+      "replayStart": "2026-12-11T02:00:45Z",
+      "replayEnd": "2026-12-11T02:02:03Z",
+      "seconds": 78.0
+    },
+    "surface-routes": {
+      "artifact": 16477309835,
+      "archiveSha256": "85648aeca725bcae55dd328fb97662ab77311861f6936d35016bf06b1694be34",
+      "createdAt": "2026-12-11T02:02:28Z",
+      "codes": [
+        "ETAG"
+      ],
+      "end": 6,
+      "cap": 80,
+      "sha256": "9c00911e947661c0644fed2c141820c11d4200e29924e001beb923d201d5c6de",
+      "receipts": {
+        "ETAG": [
+          7,
+          35,
+          40,
+          46,
+          66,
+          80
+        ]
+      },
+      "jobId": 149675582485,
+      "replayStart": "2026-12-11T02:01:34Z",
+      "replayEnd": "2026-12-11T02:02:27Z",
+      "seconds": 53.0
+    },
+    "workshop-phase": {
+      "artifact": 16478181902,
+      "archiveSha256": "5546fb34d3dec05b6b142ddc94a60283b465a451fc87be2a60af2540b930fb7c",
+      "createdAt": "2026-12-11T02:01:42Z",
+      "codes": [
+        "LS20"
+      ],
+      "end": 7,
+      "cap": 129,
+      "sha256": "f7343fcba972626a2f6d1e5f5907728334d69fce8b44cc7c45af7db852d14879",
+      "receipts": {
+        "LS20": [
+          15,
+          45,
+          41,
+          43,
+          48,
+          94,
+          107
+        ]
+      },
+      "jobId": 149675580856,
+      "replayStart": "2026-12-11T01:59:37Z",
+      "replayEnd": "2026-12-11T02:01:41Z",
+      "seconds": 124.0
+    }
+  },
+  "additionalActorCampaigns": {
+    "SS08": {
+      "artifact": 16478268015,
+      "archiveSha256": "fe92f603cb398724daf205dd621a500bbf1d256ccc35572c407794bcc8ff77b3",
+      "createdAt": "2026-12-11T01:57:12Z",
+      "sha256": "9e13f16330b2d72ff3bb19cd61cc7a6b45625a7909da310a17ab251de675a563",
+      "actions": 463,
+      "counts": [
+        42,
+        51,
+        59,
+        66,
+        95,
+        46,
+        66,
+        38
+      ],
+      "levelMs": 125966,
+      "jobId": 149675580167,
+      "replayStart": "2026-12-11T01:55:03Z",
+      "replayEnd": "2026-12-11T01:57:11Z",
+      "seconds": 128.0
+    },
+    "SS09": {
+      "artifact": 16478059460,
+      "archiveSha256": "32eb939daf577c524b953b5c55f1de99a814bb30520e8384b07813d1e470a88f",
+      "createdAt": "2026-12-11T01:59:16Z",
+      "sha256": "4d52facfda7c679c18e332499209939a1b98c078f5c3de9827139c14d03286e5",
+      "actions": 739,
+      "counts": [
+        133,
+        35,
+        49,
+        117,
+        22,
+        120,
+        128,
+        135
+      ],
+      "levelMs": 270219,
+      "jobId": 149675580195,
+      "replayStart": "2026-12-11T01:54:43Z",
+      "replayEnd": "2026-12-11T01:59:15Z",
+      "seconds": 272.0
+    }
+  }
+}

@@ -1,0 +1,1305 @@
+{
+  "schema": "sic.clarity-lot-1-browser-review.v1",
+  "viewerSha": "ee8038d0b1ab52ee4de4f1ce97d377da7874bb2b",
+  "nativeReplay": false,
+  "fields": 186,
+  "images": 124,
+  "actions": [
+    {
+      "game": "CD82",
+      "sequence": 1,
+      "level": 1,
+      "nativeSourceSha": "42e7cd34789dd5807f255b8952930dd635c1bd3d",
+      "screenshot": "CD82-A1.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "CD82",
+      "sequence": 21,
+      "level": 2,
+      "nativeSourceSha": "42e7cd34789dd5807f255b8952930dd635c1bd3d",
+      "screenshot": "CD82-A21.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "approved",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "CD82",
+      "sequence": 88,
+      "level": 5,
+      "nativeSourceSha": "42e7cd34789dd5807f255b8952930dd635c1bd3d",
+      "screenshot": "CD82-A88.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "approved",
+        "expectation": "approved",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "CD82",
+      "sequence": 90,
+      "level": 6,
+      "nativeSourceSha": "42e7cd34789dd5807f255b8952930dd635c1bd3d",
+      "screenshot": "CD82-A90.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "approved",
+        "expectation": "approved",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "CD82",
+      "sequence": 111,
+      "level": 6,
+      "nativeSourceSha": "42e7cd34789dd5807f255b8952930dd635c1bd3d",
+      "screenshot": "CD82-A111.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "approved",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "DC22",
+      "sequence": 1,
+      "level": 1,
+      "nativeSourceSha": "42e7cd34789dd5807f255b8952930dd635c1bd3d",
+      "screenshot": "DC22-A1.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "DC22",
+      "sequence": 389,
+      "level": 6,
+      "nativeSourceSha": "42e7cd34789dd5807f255b8952930dd635c1bd3d",
+      "screenshot": "DC22-A389.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "DC22",
+      "sequence": 553,
+      "level": 6,
+      "nativeSourceSha": "42e7cd34789dd5807f255b8952930dd635c1bd3d",
+      "screenshot": "DC22-A553.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "DC22",
+      "sequence": 569,
+      "level": 6,
+      "nativeSourceSha": "42e7cd34789dd5807f255b8952930dd635c1bd3d",
+      "screenshot": "DC22-A569.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "DC22",
+      "sequence": 570,
+      "level": 6,
+      "nativeSourceSha": "42e7cd34789dd5807f255b8952930dd635c1bd3d",
+      "screenshot": "DC22-A570.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "approved",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "DC22",
+      "sequence": 630,
+      "level": 6,
+      "nativeSourceSha": "42e7cd34789dd5807f255b8952930dd635c1bd3d",
+      "screenshot": "DC22-A630.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "ETAG",
+      "sequence": 1,
+      "level": 1,
+      "nativeSourceSha": "42e7cd34789dd5807f255b8952930dd635c1bd3d",
+      "screenshot": "ETAG-A1.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "ETAG",
+      "sequence": 8,
+      "level": 2,
+      "nativeSourceSha": "42e7cd34789dd5807f255b8952930dd635c1bd3d",
+      "screenshot": "ETAG-A8.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "ETAG",
+      "sequence": 131,
+      "level": 5,
+      "nativeSourceSha": "42e7cd34789dd5807f255b8952930dd635c1bd3d",
+      "screenshot": "ETAG-A131.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "approved",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "ETAG",
+      "sequence": 135,
+      "level": 5,
+      "nativeSourceSha": "42e7cd34789dd5807f255b8952930dd635c1bd3d",
+      "screenshot": "ETAG-A135.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "ETAG",
+      "sequence": 274,
+      "level": 6,
+      "nativeSourceSha": "42e7cd34789dd5807f255b8952930dd635c1bd3d",
+      "screenshot": "ETAG-A274.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "approved",
+        "expectation": "approved",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "EVAS",
+      "sequence": 1,
+      "level": 1,
+      "nativeSourceSha": "17ead5ea26d49f15c37a1e45d2ae9bf143feacda",
+      "screenshot": "EVAS-A1.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "approved",
+        "expectation": "approved",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "EVAS",
+      "sequence": 17,
+      "level": 3,
+      "nativeSourceSha": "17ead5ea26d49f15c37a1e45d2ae9bf143feacda",
+      "screenshot": "EVAS-A17.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "EVAS",
+      "sequence": 18,
+      "level": 3,
+      "nativeSourceSha": "17ead5ea26d49f15c37a1e45d2ae9bf143feacda",
+      "screenshot": "EVAS-A18.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "approved",
+        "expectation": "approved",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "EVAS",
+      "sequence": 86,
+      "level": 6,
+      "nativeSourceSha": "17ead5ea26d49f15c37a1e45d2ae9bf143feacda",
+      "screenshot": "EVAS-A86.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "approved",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "FITE",
+      "sequence": 1,
+      "level": 1,
+      "nativeSourceSha": "17ead5ea26d49f15c37a1e45d2ae9bf143feacda",
+      "screenshot": "FITE-A1.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "FITE",
+      "sequence": 34,
+      "level": 3,
+      "nativeSourceSha": "17ead5ea26d49f15c37a1e45d2ae9bf143feacda",
+      "screenshot": "FITE-A34.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "approved",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "FITE",
+      "sequence": 43,
+      "level": 4,
+      "nativeSourceSha": "17ead5ea26d49f15c37a1e45d2ae9bf143feacda",
+      "screenshot": "FITE-A43.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "approved",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "FITE",
+      "sequence": 61,
+      "level": 6,
+      "nativeSourceSha": "17ead5ea26d49f15c37a1e45d2ae9bf143feacda",
+      "screenshot": "FITE-A61.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "approved",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "FITE",
+      "sequence": 64,
+      "level": 6,
+      "nativeSourceSha": "17ead5ea26d49f15c37a1e45d2ae9bf143feacda",
+      "screenshot": "FITE-A64.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "approved",
+        "expectation": "approved",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "FUIT",
+      "sequence": 1,
+      "level": 1,
+      "nativeSourceSha": "17ead5ea26d49f15c37a1e45d2ae9bf143feacda",
+      "screenshot": "FUIT-A1.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "FUIT",
+      "sequence": 174,
+      "level": 6,
+      "nativeSourceSha": "17ead5ea26d49f15c37a1e45d2ae9bf143feacda",
+      "screenshot": "FUIT-A174.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "FUIT",
+      "sequence": 190,
+      "level": 6,
+      "nativeSourceSha": "17ead5ea26d49f15c37a1e45d2ae9bf143feacda",
+      "screenshot": "FUIT-A190.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "G50T",
+      "sequence": 1,
+      "level": 1,
+      "nativeSourceSha": "1cbf184b1993db969491a811fd242a7ecadd962f",
+      "screenshot": "G50T-A1.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "approved",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "G50T",
+      "sequence": 28,
+      "level": 2,
+      "nativeSourceSha": "1cbf184b1993db969491a811fd242a7ecadd962f",
+      "screenshot": "G50T-A28.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "rejected",
+        "result": "approved"
+      }
+    },
+    {
+      "game": "G50T",
+      "sequence": 258,
+      "level": 7,
+      "nativeSourceSha": "1cbf184b1993db969491a811fd242a7ecadd962f",
+      "screenshot": "G50T-A258.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "rejected",
+        "result": "approved"
+      }
+    },
+    {
+      "game": "G50T",
+      "sequence": 301,
+      "level": 7,
+      "nativeSourceSha": "1cbf184b1993db969491a811fd242a7ecadd962f",
+      "screenshot": "G50T-A301.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "GIGO",
+      "sequence": 1,
+      "level": 1,
+      "nativeSourceSha": "1cbf184b1993db969491a811fd242a7ecadd962f",
+      "screenshot": "GIGO-A1.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "GIGO",
+      "sequence": 25,
+      "level": 4,
+      "nativeSourceSha": "1cbf184b1993db969491a811fd242a7ecadd962f",
+      "screenshot": "GIGO-A25.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "approved",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "GIGO",
+      "sequence": 26,
+      "level": 4,
+      "nativeSourceSha": "1cbf184b1993db969491a811fd242a7ecadd962f",
+      "screenshot": "GIGO-A26.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "approved",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "GIGO",
+      "sequence": 27,
+      "level": 4,
+      "nativeSourceSha": "1cbf184b1993db969491a811fd242a7ecadd962f",
+      "screenshot": "GIGO-A27.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "GIGO",
+      "sequence": 70,
+      "level": 6,
+      "nativeSourceSha": "1cbf184b1993db969491a811fd242a7ecadd962f",
+      "screenshot": "GIGO-A70.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "approved",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "HOLE",
+      "sequence": 1,
+      "level": 1,
+      "nativeSourceSha": "1cbf184b1993db969491a811fd242a7ecadd962f",
+      "screenshot": "HOLE-A1.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "approved",
+        "expectation": "approved",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "HOLE",
+      "sequence": 43,
+      "level": 5,
+      "nativeSourceSha": "1cbf184b1993db969491a811fd242a7ecadd962f",
+      "screenshot": "HOLE-A43.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "approved",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "HOLE",
+      "sequence": 67,
+      "level": 6,
+      "nativeSourceSha": "1cbf184b1993db969491a811fd242a7ecadd962f",
+      "screenshot": "HOLE-A67.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "approved",
+        "expectation": "approved",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "HOLE",
+      "sequence": 78,
+      "level": 6,
+      "nativeSourceSha": "1cbf184b1993db969491a811fd242a7ecadd962f",
+      "screenshot": "HOLE-A78.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "approved",
+        "expectation": "approved",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "ISOS",
+      "sequence": 1,
+      "level": 1,
+      "nativeSourceSha": "73aa8ed06f3bfdcf2d64e071d6ae750c8faf2817",
+      "screenshot": "ISOS-A1.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "approved",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "ISOS",
+      "sequence": 2,
+      "level": 1,
+      "nativeSourceSha": "73aa8ed06f3bfdcf2d64e071d6ae750c8faf2817",
+      "screenshot": "ISOS-A2.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "ISOS",
+      "sequence": 3,
+      "level": 1,
+      "nativeSourceSha": "73aa8ed06f3bfdcf2d64e071d6ae750c8faf2817",
+      "screenshot": "ISOS-A3.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "ISOS",
+      "sequence": 7,
+      "level": 2,
+      "nativeSourceSha": "73aa8ed06f3bfdcf2d64e071d6ae750c8faf2817",
+      "screenshot": "ISOS-A7.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "approved",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "ISOS",
+      "sequence": 33,
+      "level": 6,
+      "nativeSourceSha": "73aa8ed06f3bfdcf2d64e071d6ae750c8faf2817",
+      "screenshot": "ISOS-A33.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "KEYD",
+      "sequence": 1,
+      "level": 1,
+      "nativeSourceSha": "73aa8ed06f3bfdcf2d64e071d6ae750c8faf2817",
+      "screenshot": "KEYD-A1.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "KEYD",
+      "sequence": 81,
+      "level": 4,
+      "nativeSourceSha": "73aa8ed06f3bfdcf2d64e071d6ae750c8faf2817",
+      "screenshot": "KEYD-A81.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "KEYD",
+      "sequence": 107,
+      "level": 5,
+      "nativeSourceSha": "73aa8ed06f3bfdcf2d64e071d6ae750c8faf2817",
+      "screenshot": "KEYD-A107.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "KEYD",
+      "sequence": 126,
+      "level": 6,
+      "nativeSourceSha": "73aa8ed06f3bfdcf2d64e071d6ae750c8faf2817",
+      "screenshot": "KEYD-A126.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "approved",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "KEYD",
+      "sequence": 131,
+      "level": 6,
+      "nativeSourceSha": "73aa8ed06f3bfdcf2d64e071d6ae750c8faf2817",
+      "screenshot": "KEYD-A131.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "approved",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "KEYD",
+      "sequence": 132,
+      "level": 6,
+      "nativeSourceSha": "73aa8ed06f3bfdcf2d64e071d6ae750c8faf2817",
+      "screenshot": "KEYD-A132.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "KEYD",
+      "sequence": 133,
+      "level": 6,
+      "nativeSourceSha": "73aa8ed06f3bfdcf2d64e071d6ae750c8faf2817",
+      "screenshot": "KEYD-A133.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "approved",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "KEYD",
+      "sequence": 141,
+      "level": 6,
+      "nativeSourceSha": "73aa8ed06f3bfdcf2d64e071d6ae750c8faf2817",
+      "screenshot": "KEYD-A141.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "KEYD",
+      "sequence": 153,
+      "level": 6,
+      "nativeSourceSha": "73aa8ed06f3bfdcf2d64e071d6ae750c8faf2817",
+      "screenshot": "KEYD-A153.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "SB26",
+      "sequence": 1,
+      "level": 1,
+      "nativeSourceSha": "73aa8ed06f3bfdcf2d64e071d6ae750c8faf2817",
+      "screenshot": "SB26-A1.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "approved",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "SB26",
+      "sequence": 9,
+      "level": 1,
+      "nativeSourceSha": "73aa8ed06f3bfdcf2d64e071d6ae750c8faf2817",
+      "screenshot": "SB26-A9.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "approved",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "SB26",
+      "sequence": 44,
+      "level": 4,
+      "nativeSourceSha": "73aa8ed06f3bfdcf2d64e071d6ae750c8faf2817",
+      "screenshot": "SB26-A44.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "approved",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "SB26",
+      "sequence": 45,
+      "level": 4,
+      "nativeSourceSha": "73aa8ed06f3bfdcf2d64e071d6ae750c8faf2817",
+      "screenshot": "SB26-A45.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "SB26",
+      "sequence": 86,
+      "level": 6,
+      "nativeSourceSha": "73aa8ed06f3bfdcf2d64e071d6ae750c8faf2817",
+      "screenshot": "SB26-A86.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "approved",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "SB26",
+      "sequence": 87,
+      "level": 6,
+      "nativeSourceSha": "73aa8ed06f3bfdcf2d64e071d6ae750c8faf2817",
+      "screenshot": "SB26-A87.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "approved",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "SB26",
+      "sequence": 124,
+      "level": 8,
+      "nativeSourceSha": "73aa8ed06f3bfdcf2d64e071d6ae750c8faf2817",
+      "screenshot": "SB26-A124.png",
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    }
+  ],
+  "links": [
+    {
+      "game": "CD82",
+      "name": "proof",
+      "file": "CD82-source-proof.json.gz",
+      "encoding": "gzip",
+      "storedSha256": "92d93b7106446df09b3914b931c61f563e0ae422e334cef21718eff0f9be2198",
+      "receivedSha256": "360eb328ede33575456a48b6fd7fa6a2e0ee59914cf64468d7e58e806637098f"
+    },
+    {
+      "game": "CD82",
+      "name": "comparisons",
+      "file": "CD82-editorial.json",
+      "encoding": "identity",
+      "storedSha256": "4941d0215ab5b4a9b0deb4993452cc71192ff2ba70eff43d1e5dc8428028a353",
+      "receivedSha256": "4941d0215ab5b4a9b0deb4993452cc71192ff2ba70eff43d1e5dc8428028a353"
+    },
+    {
+      "game": "CD82",
+      "name": "receipt",
+      "file": "CD82-receipt.json",
+      "encoding": "identity",
+      "storedSha256": "1e55b0b0d258814c000419041ac25cd1f488eb0e83bd2c3585b2d237d7f52800",
+      "receivedSha256": "1e55b0b0d258814c000419041ac25cd1f488eb0e83bd2c3585b2d237d7f52800"
+    },
+    {
+      "game": "CD82",
+      "name": "route",
+      "file": "CD82-route-comparison.json",
+      "encoding": "identity",
+      "storedSha256": "2206f3ac6e63402435b1c118890724a9f9a18f03aaae2f881b7f38a9f785967d",
+      "receivedSha256": "2206f3ac6e63402435b1c118890724a9f9a18f03aaae2f881b7f38a9f785967d"
+    },
+    {
+      "game": "DC22",
+      "name": "proof",
+      "file": "DC22-source-proof.json.gz",
+      "encoding": "gzip",
+      "storedSha256": "722362f02bb38d9776d66028cf33478808e5712a1561ce2cb4b6306e20a53129",
+      "receivedSha256": "fb4910d40d370037ada764b8390c5ec40ca68109fe9ccdd49def37c572fa28e0"
+    },
+    {
+      "game": "DC22",
+      "name": "comparisons",
+      "file": "DC22-editorial.json",
+      "encoding": "identity",
+      "storedSha256": "15b64569dd4c73ee480fa4ea80fe42f7fab457d7e65cc53f2c7539fccce2f0a0",
+      "receivedSha256": "15b64569dd4c73ee480fa4ea80fe42f7fab457d7e65cc53f2c7539fccce2f0a0"
+    },
+    {
+      "game": "DC22",
+      "name": "receipt",
+      "file": "DC22-receipt.json",
+      "encoding": "identity",
+      "storedSha256": "4dde1131268555ff6743cbd7b0a486276f0aef0afc7c71f7b6daa0d95169bb1e",
+      "receivedSha256": "4dde1131268555ff6743cbd7b0a486276f0aef0afc7c71f7b6daa0d95169bb1e"
+    },
+    {
+      "game": "DC22",
+      "name": "route",
+      "file": "DC22-route-comparison.json",
+      "encoding": "identity",
+      "storedSha256": "8243c341e7ff4b6455bb6118496803c14b1e22e1ea22897c5c949c8765fa6bf9",
+      "receivedSha256": "8243c341e7ff4b6455bb6118496803c14b1e22e1ea22897c5c949c8765fa6bf9"
+    },
+    {
+      "game": "ETAG",
+      "name": "proof",
+      "file": "ETAG-source-proof.json.gz",
+      "encoding": "gzip",
+      "storedSha256": "0d167d6b3bf552609bd05ca9879ab8434ce38c910fac08195c0c4b4071787d21",
+      "receivedSha256": "53fadb12a2d37a034d3ad6877816bd08493eeca5b706ebcaad1425d6204333e5"
+    },
+    {
+      "game": "ETAG",
+      "name": "comparisons",
+      "file": "ETAG-editorial.json",
+      "encoding": "identity",
+      "storedSha256": "aaf89b9cf3cc208519baa1988b0a077792050a988121be898d63b37f4ccb735f",
+      "receivedSha256": "aaf89b9cf3cc208519baa1988b0a077792050a988121be898d63b37f4ccb735f"
+    },
+    {
+      "game": "ETAG",
+      "name": "receipt",
+      "file": "ETAG-receipt.json",
+      "encoding": "identity",
+      "storedSha256": "38bd2af4230c4c24fb6fdbec5beb992ad14a9b2657eded056c62ac65985075f9",
+      "receivedSha256": "38bd2af4230c4c24fb6fdbec5beb992ad14a9b2657eded056c62ac65985075f9"
+    },
+    {
+      "game": "ETAG",
+      "name": "route",
+      "file": "ETAG-route-comparison.json",
+      "encoding": "identity",
+      "storedSha256": "db050653eebadf56b1a498cce51315cb306fbed3d31a57acd3bc5878f47043e2",
+      "receivedSha256": "db050653eebadf56b1a498cce51315cb306fbed3d31a57acd3bc5878f47043e2"
+    },
+    {
+      "game": "EVAS",
+      "name": "proof",
+      "file": "EVAS-source-proof.json.gz",
+      "encoding": "gzip",
+      "storedSha256": "ce3c76c161cbc4a81fa19d895bb131d2eb885197a5504f8d612c9cd4de629d65",
+      "receivedSha256": "e8c953af3ac2273f55f219be22c2a060510cb73a979f3da32064baf9572d32e1"
+    },
+    {
+      "game": "EVAS",
+      "name": "comparisons",
+      "file": "EVAS-editorial.json",
+      "encoding": "identity",
+      "storedSha256": "a9858f35ac0a2ae28de53ff942e180814eaae151adfa9605a83aded1d3549c2f",
+      "receivedSha256": "a9858f35ac0a2ae28de53ff942e180814eaae151adfa9605a83aded1d3549c2f"
+    },
+    {
+      "game": "EVAS",
+      "name": "receipt",
+      "file": "EVAS-receipt.json",
+      "encoding": "identity",
+      "storedSha256": "2d8067660cb74000faaa72bf6e8ce5524303ec33292a308c9e42c2bfc1bf6cbd",
+      "receivedSha256": "2d8067660cb74000faaa72bf6e8ce5524303ec33292a308c9e42c2bfc1bf6cbd"
+    },
+    {
+      "game": "EVAS",
+      "name": "route",
+      "file": "EVAS-route-comparison.json",
+      "encoding": "identity",
+      "storedSha256": "fc40c983b0e6ce4fb3ed97d078933b9f36aeab6dae005f5d1028a021d867520a",
+      "receivedSha256": "fc40c983b0e6ce4fb3ed97d078933b9f36aeab6dae005f5d1028a021d867520a"
+    },
+    {
+      "game": "FITE",
+      "name": "proof",
+      "file": "FITE-source-proof.json.gz",
+      "encoding": "gzip",
+      "storedSha256": "112a23f2cdd93028b114f6229ffb4b14662dcd57a356216543645e07b82ab30f",
+      "receivedSha256": "e91e0120df328552e2134d7e5678f0d77e95a5e15349a693cb06a20413a43056"
+    },
+    {
+      "game": "FITE",
+      "name": "comparisons",
+      "file": "FITE-editorial.json",
+      "encoding": "identity",
+      "storedSha256": "13abd94f2f14734e851c4e9c4fd25e0936db4fe18f7105bd504b5a647c8ba807",
+      "receivedSha256": "13abd94f2f14734e851c4e9c4fd25e0936db4fe18f7105bd504b5a647c8ba807"
+    },
+    {
+      "game": "FITE",
+      "name": "receipt",
+      "file": "FITE-receipt.json",
+      "encoding": "identity",
+      "storedSha256": "d6afc72c032064333a09f15725df3b4e5a63f8e9d82840a6a33073631bd90bfb",
+      "receivedSha256": "d6afc72c032064333a09f15725df3b4e5a63f8e9d82840a6a33073631bd90bfb"
+    },
+    {
+      "game": "FITE",
+      "name": "route",
+      "file": "FITE-route-comparison.json",
+      "encoding": "identity",
+      "storedSha256": "6f6f6251d5e31b00ae727242fa05bc7f396f541e923be4d1c513a0e422a9553f",
+      "receivedSha256": "6f6f6251d5e31b00ae727242fa05bc7f396f541e923be4d1c513a0e422a9553f"
+    },
+    {
+      "game": "FUIT",
+      "name": "proof",
+      "file": "FUIT-source-proof.json.gz",
+      "encoding": "gzip",
+      "storedSha256": "0673b96d8c03f5578ac28bbeaff472070ec56811b0fcc09f7ed8776fcb2f9f60",
+      "receivedSha256": "7718705930edff974fb1a8277a05c96e9edb70f52191fff0d9b06000659a4fd1"
+    },
+    {
+      "game": "FUIT",
+      "name": "comparisons",
+      "file": "FUIT-editorial.json",
+      "encoding": "identity",
+      "storedSha256": "a91e87852305c6ce9661256dfaf9c7ac5aaf8265e329915a817acf4ded09a760",
+      "receivedSha256": "a91e87852305c6ce9661256dfaf9c7ac5aaf8265e329915a817acf4ded09a760"
+    },
+    {
+      "game": "FUIT",
+      "name": "receipt",
+      "file": "FUIT-receipt.json",
+      "encoding": "identity",
+      "storedSha256": "4621840916ee9457f9433d834878fd40d3ad8c8caa2be9149961d29ad41229c6",
+      "receivedSha256": "4621840916ee9457f9433d834878fd40d3ad8c8caa2be9149961d29ad41229c6"
+    },
+    {
+      "game": "FUIT",
+      "name": "route",
+      "file": "FUIT-route-comparison.json",
+      "encoding": "identity",
+      "storedSha256": "4e85cc94e9cdf1277897dc88b14a950ff2558b9a520e6341a7a192d9e9771107",
+      "receivedSha256": "4e85cc94e9cdf1277897dc88b14a950ff2558b9a520e6341a7a192d9e9771107"
+    },
+    {
+      "game": "G50T",
+      "name": "proof",
+      "file": "G50T-source-proof.json.gz",
+      "encoding": "gzip",
+      "storedSha256": "7d36bdc46a909822f1f9724189c8cbffc46e5f592efe4cd81c041332e410f3ad",
+      "receivedSha256": "b2e4b1c3cc3bb904df11d9c6e583eaae4efb591e6cc74ca79ce7443004a636c5"
+    },
+    {
+      "game": "G50T",
+      "name": "comparisons",
+      "file": "G50T-editorial.json",
+      "encoding": "identity",
+      "storedSha256": "6e3e011efe9e2daf9f79e5046c87d5893277708f93a7830ec0529c56b5bebcd6",
+      "receivedSha256": "6e3e011efe9e2daf9f79e5046c87d5893277708f93a7830ec0529c56b5bebcd6"
+    },
+    {
+      "game": "G50T",
+      "name": "receipt",
+      "file": "G50T-receipt.json",
+      "encoding": "identity",
+      "storedSha256": "f22ae1e4dc5d1fd7b730338c703b897f8713b939f539f500313c7915bcaed5ec",
+      "receivedSha256": "f22ae1e4dc5d1fd7b730338c703b897f8713b939f539f500313c7915bcaed5ec"
+    },
+    {
+      "game": "G50T",
+      "name": "route",
+      "file": "G50T-route-comparison.json",
+      "encoding": "identity",
+      "storedSha256": "3626bdaf851c445d00694f5bba706e8534be82ed146085ed2192906a5045ab0d",
+      "receivedSha256": "3626bdaf851c445d00694f5bba706e8534be82ed146085ed2192906a5045ab0d"
+    },
+    {
+      "game": "GIGO",
+      "name": "proof",
+      "file": "GIGO-source-proof.json.gz",
+      "encoding": "gzip",
+      "storedSha256": "1b5a5092f4c202a4d1675c3f5ee503cf7b4eefd28f127c248ca504f6ffc9aebb",
+      "receivedSha256": "8ab5e9d932e7cba85ee3311c5dc9dc4879e3cfbb357259e80a0309f68f745ee3"
+    },
+    {
+      "game": "GIGO",
+      "name": "comparisons",
+      "file": "GIGO-editorial.json",
+      "encoding": "identity",
+      "storedSha256": "f2f80ac185fae872577c395d5c1515380170dd2cf593af02a9053e93f2ea9369",
+      "receivedSha256": "f2f80ac185fae872577c395d5c1515380170dd2cf593af02a9053e93f2ea9369"
+    },
+    {
+      "game": "GIGO",
+      "name": "receipt",
+      "file": "GIGO-receipt.json",
+      "encoding": "identity",
+      "storedSha256": "aaae7b42f1ab563acb0c40bd78783965676dda6ea39d8c3c656d6b5b1d81adff",
+      "receivedSha256": "aaae7b42f1ab563acb0c40bd78783965676dda6ea39d8c3c656d6b5b1d81adff"
+    },
+    {
+      "game": "GIGO",
+      "name": "route",
+      "file": "GIGO-route-comparison.json",
+      "encoding": "identity",
+      "storedSha256": "6fa77c93de0a07f22feaa98cb9c97e620611ed7cfd607983b6f5e0a86264b5ac",
+      "receivedSha256": "6fa77c93de0a07f22feaa98cb9c97e620611ed7cfd607983b6f5e0a86264b5ac"
+    },
+    {
+      "game": "HOLE",
+      "name": "proof",
+      "file": "HOLE-source-proof.json.gz",
+      "encoding": "gzip",
+      "storedSha256": "3c8c43d8645d74df19fdf1623a7c1f9a2b7b4bad216f19ca765c7dbfd685b544",
+      "receivedSha256": "27cb152e8f8f59d30c817fded5b908643ff4ca024c729fb3e2427771369a951e"
+    },
+    {
+      "game": "HOLE",
+      "name": "comparisons",
+      "file": "HOLE-editorial.json",
+      "encoding": "identity",
+      "storedSha256": "5b0c2b97caff084dddf2aac4658059511af30fef6bb3ae5f8a2a2620a6a09b21",
+      "receivedSha256": "5b0c2b97caff084dddf2aac4658059511af30fef6bb3ae5f8a2a2620a6a09b21"
+    },
+    {
+      "game": "HOLE",
+      "name": "receipt",
+      "file": "HOLE-receipt.json",
+      "encoding": "identity",
+      "storedSha256": "79d7b6f0e600dfd42a4465c167e19c0f11bd7fdb7bab472bd362c90c3e349442",
+      "receivedSha256": "79d7b6f0e600dfd42a4465c167e19c0f11bd7fdb7bab472bd362c90c3e349442"
+    },
+    {
+      "game": "HOLE",
+      "name": "route",
+      "file": "HOLE-route-comparison.json",
+      "encoding": "identity",
+      "storedSha256": "9c25cf1f5ff24d1a654aa21fc128e6f93449ea194a28ee971a66cf6d6b91fa65",
+      "receivedSha256": "9c25cf1f5ff24d1a654aa21fc128e6f93449ea194a28ee971a66cf6d6b91fa65"
+    },
+    {
+      "game": "ISOS",
+      "name": "proof",
+      "file": "ISOS-source-proof.json.gz",
+      "encoding": "gzip",
+      "storedSha256": "247d39f3e5119180e3fa399a8030dca0ae6a7ea87da50f005717c90fc6578d34",
+      "receivedSha256": "b1c623902f9321cc48da2612c1733351118961ae134897304a06b01976ecfca2"
+    },
+    {
+      "game": "ISOS",
+      "name": "comparisons",
+      "file": "ISOS-editorial.json",
+      "encoding": "identity",
+      "storedSha256": "3b77f6fe49e8bd08d51dbc39cadf21beb26f7c5207886800d91e8bf367a25ec0",
+      "receivedSha256": "3b77f6fe49e8bd08d51dbc39cadf21beb26f7c5207886800d91e8bf367a25ec0"
+    },
+    {
+      "game": "ISOS",
+      "name": "receipt",
+      "file": "ISOS-receipt.json",
+      "encoding": "identity",
+      "storedSha256": "efcfd669636d354b096bd1e6ac1068643e3762fa0d4a86a8c6ce4555625d2af7",
+      "receivedSha256": "efcfd669636d354b096bd1e6ac1068643e3762fa0d4a86a8c6ce4555625d2af7"
+    },
+    {
+      "game": "ISOS",
+      "name": "route",
+      "file": "ISOS-route-comparison.json",
+      "encoding": "identity",
+      "storedSha256": "380869d682ac701d677e0669ab0f6eb2126d2112328ff638eaf0a8e0ca742227",
+      "receivedSha256": "380869d682ac701d677e0669ab0f6eb2126d2112328ff638eaf0a8e0ca742227"
+    },
+    {
+      "game": "KEYD",
+      "name": "proof",
+      "file": "KEYD-source-proof.json.gz",
+      "encoding": "gzip",
+      "storedSha256": "feca8cc1359c9e4a25371143944e6fb4ab52765f288b713b60807e0b929b1725",
+      "receivedSha256": "35fdefc646adfce572ba89eedd85938d3b7b11c19dd00877e653c898ffa21933"
+    },
+    {
+      "game": "KEYD",
+      "name": "comparisons",
+      "file": "KEYD-editorial.json",
+      "encoding": "identity",
+      "storedSha256": "51a1051159d2e1445d9e3567df4a439727d063e813f0515af81bc91d0a2a02ec",
+      "receivedSha256": "51a1051159d2e1445d9e3567df4a439727d063e813f0515af81bc91d0a2a02ec"
+    },
+    {
+      "game": "KEYD",
+      "name": "receipt",
+      "file": "KEYD-receipt.json",
+      "encoding": "identity",
+      "storedSha256": "a921eda06a74579d5906d2ff8c0ebb5f2bd54f2e0fe7f14b560d624223a51a12",
+      "receivedSha256": "a921eda06a74579d5906d2ff8c0ebb5f2bd54f2e0fe7f14b560d624223a51a12"
+    },
+    {
+      "game": "KEYD",
+      "name": "route",
+      "file": "KEYD-route-comparison.json",
+      "encoding": "identity",
+      "storedSha256": "f24735b5a99fd9076103f85c3d63e1a279a22d1f9f6d12cc20c129b60819d445",
+      "receivedSha256": "f24735b5a99fd9076103f85c3d63e1a279a22d1f9f6d12cc20c129b60819d445"
+    },
+    {
+      "game": "SB26",
+      "name": "proof",
+      "file": "SB26-source-proof.json.gz",
+      "encoding": "gzip",
+      "storedSha256": "246b021cfab21608d164b728bf9975b8956c940b7eac4e5cbf8d734eed6d3fb8",
+      "receivedSha256": "5dcf82572779701132ff4a5162727449d6bbcfd34f45995fc0953a490aebeb1b"
+    },
+    {
+      "game": "SB26",
+      "name": "comparisons",
+      "file": "SB26-editorial.json",
+      "encoding": "identity",
+      "storedSha256": "4aeb5be9f2777d03ba6768e9c62270491563de5e91a1db305c8f901557a0459e",
+      "receivedSha256": "4aeb5be9f2777d03ba6768e9c62270491563de5e91a1db305c8f901557a0459e"
+    },
+    {
+      "game": "SB26",
+      "name": "receipt",
+      "file": "SB26-receipt.json",
+      "encoding": "identity",
+      "storedSha256": "961654ff532a6125ccbfc746053eaea2ab1aa109b8398e9ad8be8e20d7556d29",
+      "receivedSha256": "961654ff532a6125ccbfc746053eaea2ab1aa109b8398e9ad8be8e20d7556d29"
+    },
+    {
+      "game": "SB26",
+      "name": "route",
+      "file": "SB26-route-comparison.json",
+      "encoding": "identity",
+      "storedSha256": "0813269377405df8dd8dec355e0f7ef9f0ba024ca5319387148ae9405b2f96bf",
+      "receivedSha256": "0813269377405df8dd8dec355e0f7ef9f0ba024ca5319387148ae9405b2f96bf"
+    }
+  ],
+  "errors": [],
+  "reading": {
+    "approved": 43,
+    "inherited": 143
+  },
+  "readingOrder": [
+    {
+      "game": "CD82",
+      "nativeSourceSha": "42e7cd34789dd5807f255b8952930dd635c1bd3d",
+      "actions": 111,
+      "levels": 6,
+      "approved": 145,
+      "inherited": 188
+    },
+    {
+      "game": "DC22",
+      "nativeSourceSha": "42e7cd34789dd5807f255b8952930dd635c1bd3d",
+      "actions": 630,
+      "levels": 6,
+      "approved": 7,
+      "inherited": 1883
+    },
+    {
+      "game": "ETAG",
+      "nativeSourceSha": "42e7cd34789dd5807f255b8952930dd635c1bd3d",
+      "actions": 274,
+      "levels": 6,
+      "approved": 231,
+      "inherited": 591
+    },
+    {
+      "game": "EVAS",
+      "nativeSourceSha": "17ead5ea26d49f15c37a1e45d2ae9bf143feacda",
+      "actions": 86,
+      "levels": 6,
+      "approved": 35,
+      "inherited": 223
+    },
+    {
+      "game": "FITE",
+      "nativeSourceSha": "17ead5ea26d49f15c37a1e45d2ae9bf143feacda",
+      "actions": 64,
+      "levels": 6,
+      "approved": 46,
+      "inherited": 146
+    },
+    {
+      "game": "FUIT",
+      "nativeSourceSha": "17ead5ea26d49f15c37a1e45d2ae9bf143feacda",
+      "actions": 190,
+      "levels": 6,
+      "approved": 0,
+      "inherited": 570
+    },
+    {
+      "game": "G50T",
+      "nativeSourceSha": "1cbf184b1993db969491a811fd242a7ecadd962f",
+      "actions": 301,
+      "levels": 7,
+      "approved": 90,
+      "inherited": 813
+    },
+    {
+      "game": "GIGO",
+      "nativeSourceSha": "1cbf184b1993db969491a811fd242a7ecadd962f",
+      "actions": 70,
+      "levels": 6,
+      "approved": 25,
+      "inherited": 185
+    },
+    {
+      "game": "HOLE",
+      "nativeSourceSha": "1cbf184b1993db969491a811fd242a7ecadd962f",
+      "actions": 78,
+      "levels": 6,
+      "approved": 141,
+      "inherited": 93
+    },
+    {
+      "game": "ISOS",
+      "nativeSourceSha": "73aa8ed06f3bfdcf2d64e071d6ae750c8faf2817",
+      "actions": 33,
+      "levels": 6,
+      "approved": 6,
+      "inherited": 93
+    },
+    {
+      "game": "KEYD",
+      "nativeSourceSha": "73aa8ed06f3bfdcf2d64e071d6ae750c8faf2817",
+      "actions": 153,
+      "levels": 6,
+      "approved": 91,
+      "inherited": 368
+    },
+    {
+      "game": "SB26",
+      "nativeSourceSha": "73aa8ed06f3bfdcf2d64e071d6ae750c8faf2817",
+      "actions": 124,
+      "levels": 8,
+      "approved": 107,
+      "inherited": 265
+    }
+  ],
+  "verified": true
+}

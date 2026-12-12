@@ -399,6 +399,7 @@ export function createSicVerifyConnectedRoute(family = verifyConnectedRouteId): 
             alternatives: watch?.alternatives.length ?? patrol?.alternatives.length ?? patrolGroup?.next.length ?? 0,
             obstacles: encounter?.current.patrols.length ?? patrolGroup?.positions.length ?? (patrol ? 1 : topology?.guards.length ?? 0),
             clearLanding: !choice.contact, ordinary: choice.ordinary, guardState: encounter ?? watch ?? diversion ?? patrolGroup ?? patrol ?? conditional ?? null,
+            ...(encounter ? {} : { command: action.action_ref, routeEnd: projected?.at(-1) }),
             current: walk?.[index]?.actor ?? actor, projected: walk?.[index]?.choice.to ?? choice.to, controls,
             measuredEdges: local.edges, removals: local.removals ?? [] }, evidence) } })),
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,

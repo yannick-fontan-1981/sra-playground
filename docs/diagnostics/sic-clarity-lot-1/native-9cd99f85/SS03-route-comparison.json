@@ -1,0 +1,184 @@
+{
+  "game": "SS03",
+  "sourceSha": "9cd99f85155c81c634eeffa58b0069ca8324604b",
+  "baselineSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "officialLevels": 8,
+  "actions": 491,
+  "trace": "e06f94f8470254872b27af9d412318d13f21207938841c94e5976fed8cba791f",
+  "expectedTrace": "e06f94f8470254872b27af9d412318d13f21207938841c94e5976fed8cba791f",
+  "sameTrace": true,
+  "sameLevelCounts": true,
+  "sameActionCounts": true,
+  "reason": "target_levels_completed",
+  "operationComparison": {
+    "actions": 491,
+    "operations": 491,
+    "recoveries": {
+      "reset": 0,
+      "undo": 0
+    },
+    "eventTrace": "b57eea3dd7bba1b9e5228f8bc78c8039c80a39c8a37131192547815ccb9f1cbb",
+    "expectedEventTrace": "b57eea3dd7bba1b9e5228f8bc78c8039c80a39c8a37131192547815ccb9f1cbb",
+    "sameEventTrace": true,
+    "expectedRecoveries": {
+      "reset": 0,
+      "undo": 0
+    },
+    "sameRecoveries": true,
+    "expectedOperations": 491,
+    "stops": [
+      {
+        "sequence": 491,
+        "level": 8,
+        "reason": "target_levels_completed",
+        "location": {
+          "member": "native.jsonl.audit-events.jsonl",
+          "offset": 211239664,
+          "bytes": 69366,
+          "sha256": "15da17991179fc203717743f8563bc3998d1c290eed3c872752c64ac96e220b6"
+        }
+      }
+    ],
+    "sameOperations": true,
+    "verified": true
+  },
+  "levels": [
+    {
+      "level": 1,
+      "won": true,
+      "actions": 47,
+      "prefixHash": "219be742ac721423e39da339feddc026a98627f2d9a5d4d90020a9710db30fd3",
+      "expectedActions": 47,
+      "expectedPrefixHash": "219be742ac721423e39da339feddc026a98627f2d9a5d4d90020a9710db30fd3",
+      "sameActionsAndReturns": true,
+      "originalBudgetPreserved": true,
+      "activeMs": 6945,
+      "budget": {
+        "actions": 57,
+        "activeTimeMs": 96000,
+        "source": "docs/migration/ss22-evidence/sic-continuity.txt :: successful executed-ticket continuity table; game=SS03; level=1; commands=47; no measured time",
+        "timeBasis": "estimated_from_actions"
+      }
+    },
+    {
+      "level": 2,
+      "won": true,
+      "actions": 27,
+      "prefixHash": "59e8e87b7d961b8c2313cf5173aecbb1b8c5afead328dd32f504c15f053cefa6",
+      "expectedActions": 27,
+      "expectedPrefixHash": "59e8e87b7d961b8c2313cf5173aecbb1b8c5afead328dd32f504c15f053cefa6",
+      "sameActionsAndReturns": true,
+      "originalBudgetPreserved": true,
+      "activeMs": 3869,
+      "budget": {
+        "actions": 33,
+        "activeTimeMs": 55000,
+        "source": "docs/migration/ss22-evidence/sic-continuity.txt :: successful executed-ticket continuity table; game=SS03; level=2; commands=27; no measured time",
+        "timeBasis": "estimated_from_actions"
+      }
+    },
+    {
+      "level": 3,
+      "won": true,
+      "actions": 63,
+      "prefixHash": "665f6181bda059dee99bfd62fe8c6abdcad98bfbece8095399fda8a32ea77335",
+      "expectedActions": 63,
+      "expectedPrefixHash": "665f6181bda059dee99bfd62fe8c6abdcad98bfbece8095399fda8a32ea77335",
+      "sameActionsAndReturns": true,
+      "originalBudgetPreserved": true,
+      "activeMs": 7052,
+      "budget": {
+        "actions": 76,
+        "activeTimeMs": 128000,
+        "source": "docs/migration/ss22-evidence/sic-continuity.txt :: successful executed-ticket continuity table; game=SS03; level=3; commands=63; no measured time",
+        "timeBasis": "estimated_from_actions"
+      }
+    },
+    {
+      "level": 4,
+      "won": true,
+      "actions": 40,
+      "prefixHash": "655e49f8d57f94324bbe1a310e567b3903c9abcbabaac22a67594b6b6dae4bc8",
+      "expectedActions": 40,
+      "expectedPrefixHash": "655e49f8d57f94324bbe1a310e567b3903c9abcbabaac22a67594b6b6dae4bc8",
+      "sameActionsAndReturns": true,
+      "originalBudgetPreserved": true,
+      "activeMs": 4951,
+      "budget": {
+        "actions": 48,
+        "activeTimeMs": 81000,
+        "source": "docs/migration/ss22-evidence/sic-continuity.txt :: successful executed-ticket continuity table; game=SS03; level=4; commands=40; no measured time",
+        "timeBasis": "estimated_from_actions"
+      }
+    },
+    {
+      "level": 5,
+      "won": true,
+      "actions": 38,
+      "prefixHash": "506a837570b378441f40faa0c070a44d66bbfaed78980b41c1e1a35b320a45d3",
+      "expectedActions": 38,
+      "expectedPrefixHash": "506a837570b378441f40faa0c070a44d66bbfaed78980b41c1e1a35b320a45d3",
+      "sameActionsAndReturns": true,
+      "originalBudgetPreserved": true,
+      "activeMs": 5311,
+      "budget": {
+        "actions": 46,
+        "activeTimeMs": 77000,
+        "source": "docs/migration/ss22-evidence/sic-continuity.txt :: successful executed-ticket continuity table; game=SS03; level=5; commands=38; no measured time",
+        "timeBasis": "estimated_from_actions"
+      }
+    },
+    {
+      "level": 6,
+      "won": true,
+      "actions": 56,
+      "prefixHash": "4ed322a8edb2e16f320c56ef6b01f58df4cf03a52a4d8b40186b06e177cb0298",
+      "expectedActions": 56,
+      "expectedPrefixHash": "4ed322a8edb2e16f320c56ef6b01f58df4cf03a52a4d8b40186b06e177cb0298",
+      "sameActionsAndReturns": true,
+      "originalBudgetPreserved": true,
+      "activeMs": 7065,
+      "budget": {
+        "actions": 68,
+        "activeTimeMs": 114000,
+        "source": "docs/migration/ss22-evidence/sic-continuity.txt :: successful executed-ticket continuity table; game=SS03; level=6; commands=56; no measured time",
+        "timeBasis": "estimated_from_actions"
+      }
+    },
+    {
+      "level": 7,
+      "won": true,
+      "actions": 60,
+      "prefixHash": "ee9941d3a7766645779bfa1e965c2c24f963503332c5ef8724d6796f4b1c693a",
+      "expectedActions": 60,
+      "expectedPrefixHash": "ee9941d3a7766645779bfa1e965c2c24f963503332c5ef8724d6796f4b1c693a",
+      "sameActionsAndReturns": true,
+      "originalBudgetPreserved": true,
+      "activeMs": 9353,
+      "budget": {
+        "actions": 72,
+        "activeTimeMs": 122000,
+        "source": "docs/migration/ss22-evidence/sic-continuity.txt :: successful executed-ticket continuity table; game=SS03; level=7; commands=60; no measured time",
+        "timeBasis": "estimated_from_actions"
+      }
+    },
+    {
+      "level": 8,
+      "won": true,
+      "actions": 160,
+      "prefixHash": "e06f94f8470254872b27af9d412318d13f21207938841c94e5976fed8cba791f",
+      "expectedActions": 160,
+      "expectedPrefixHash": "e06f94f8470254872b27af9d412318d13f21207938841c94e5976fed8cba791f",
+      "sameActionsAndReturns": true,
+      "originalBudgetPreserved": true,
+      "activeMs": 28487,
+      "budget": {
+        "actions": 190,
+        "activeTimeMs": 324000,
+        "source": "docs/migration/ss22-evidence/sic-continuity.txt :: successful executed-ticket continuity table; game=SS03; level=8; commands=160; no measured time",
+        "timeBasis": "estimated_from_actions"
+      }
+    }
+  ],
+  "verified": true
+}

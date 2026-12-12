@@ -1,0 +1,92 @@
+name: SIC lot 2 · Retained editorial decisions after main
+on:
+  push:
+    branches: [codex/sic-clarity-lot-2]
+    paths:
+      - docs/diagnostics/sic-clarity-lot-2/campaign-13/import*.mjs
+      - docs/diagnostics/sic-clarity-lot-2/campaign-13/verdicts.json
+      - docs/diagnostics/sic-clarity-lot-2/campaign-13/supplement/*.mjs
+      - docs/diagnostics/sic-clarity-lot-2/campaign-12/import*.mjs
+      - docs/diagnostics/sic-clarity-lot-2/campaign-12/verdicts.json
+      - docs/diagnostics/sic-clarity-lot-2/campaign-12/supplement/*.mjs
+      - docs/diagnostics/sic-clarity-lot-2/campaign-11/import*.mjs
+      - docs/diagnostics/sic-clarity-lot-2/campaign-11/verdicts.json
+      - docs/diagnostics/sic-clarity-lot-2/campaign-11/supplement/*.mjs
+      - docs/diagnostics/sic-clarity-lot-2/campaign-10/import*.mjs
+      - docs/diagnostics/sic-clarity-lot-2/campaign-10/verdicts.json
+      - docs/diagnostics/sic-clarity-lot-2/campaign-4/common-integration/import.test.mjs
+      - docs/diagnostics/sic-clarity-lot-2/campaign-6/import*.mjs
+      - docs/diagnostics/sic-clarity-lot-2/campaign-9/import*.mjs
+      - docs/diagnostics/sic-clarity-lot-2/campaign-9/verdicts.json
+      - docs/diagnostics/sic-clarity-lot-2/campaign-8/import*.mjs
+      - docs/diagnostics/sic-clarity-lot-2/campaign-8/verdicts.json
+      - docs/diagnostics/sic-clarity-lot-2/campaign-7/import*.mjs
+      - docs/diagnostics/sic-clarity-lot-2/campaign-7/verdicts.json
+      - .github/workflows/sic-lot2-retained.yml
+      - docs/diagnostics/sic-clarity-lot-2/campaign-3/common-integration/import.test.mjs
+      - docs/diagnostics/sic-clarity-lot-2/campaign-3/common-integration/returned.json
+      - src/sic/clarity-continuity.ts
+      - src/sic/decision-reading.ts
+      - src/sic/transfer-contact.ts
+      - src/sic/outline-reading.ts
+      - src/sic/resolution-explanation-migration.ts
+      - src/sic/explanation-match.ts
+      - docs/diagnostics/sic-clarity-lot-2/campaign-5/retained.test.mjs
+      - src/sic/exact-field-reviews.json
+      - docs/diagnostics/sic-clarity-lot-2/campaign-5/import*.mjs
+      - scripts/verify-sic-integration-retained.mjs
+      - scripts/sic-choice-rationale-reviewed.json
+      - docs/diagnostics/sic-clarity-lot-2/campaign-3/common-integration/import-reviews.mjs
+permissions:
+  contents: read
+jobs:
+  retained:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Exercise the optional joint importer and its negative cases
+        run: |
+          root=docs/diagnostics/sic-clarity-lot-2
+          node --test --test-concurrency=1 "$root"/campaign-{2,3,4}/common-integration/import.test.mjs "$root"/campaign-5/*.test.mjs "$root"/campaign-{6,7,8,9,10,11,12,13}/import.test.mjs
+      - name: Build the ordinary Playground with the reviewed sources
+        run: |
+          mkdir -p /tmp/retained
+          git rev-parse HEAD > /tmp/retained/source.sha
+          npm ci > /tmp/retained/install.log 2>&1
+          node scripts/build-sic-choice-rationale-registry.mjs > /tmp/retained/index.log
+          npm run build > /tmp/retained/build.log 2>&1 || { tail -c 1500 /tmp/retained/build.log; exit 1; }
+      - name: Check the exact and historical registries and the retained decisions
+        run: |
+          git diff --exit-code --stat -- scripts/sic-choice-rationale-reviewed.json src/sic/choice-rationale-reviewed.json src/sic/exact-field-reviews.json
+          sha256sum src/sic/choice-rationale-reviewed.json src/sic/exact-field-reviews.json
+          set -o pipefail
+          node scripts/verify-sic-integration-retained.mjs | tee /tmp/retained/decisions.json
+          node docs/diagnostics/sic-clarity-lot-2/campaign-13/supplement/retention.mjs | tee /tmp/retained/campaign-13.json
+      - name: Verify and retain the static build of the combined source
+        run: |
+          git diff --exit-code --stat
+          mkdir -p /tmp/bundle
+          git rev-parse HEAD > /tmp/bundle/source.sha
+          git rev-parse HEAD^{tree} > /tmp/bundle/tree.sha
+          sha256sum src/sic/{exact-field-reviews,choice-rationale-reviewed}.json scripts/sic-choice-rationale-reviewed.json > /tmp/bundle/indices.sha256
+          find dist -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum > /tmp/bundle/files.sha256
+          tar cf /tmp/bundle/dist.tar dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lot2-combined-site-${{ github.sha }}
+          path: /tmp/bundle/
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lot2-retained-${{ github.sha }}
+          path: /tmp/retained/
+          retention-days: 30

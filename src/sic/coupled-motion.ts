@@ -694,7 +694,9 @@ export function createSicVerifyCoupledRoute(): NativeFamily<Proposal> {
       const matched = expected ? matchProjection(first, second, { ...proposal.local.pair, boxes }, expected) : null;
       return { matched, seal_prefix: matched !== true || index + 1 >= proposal.actions.length,
         reason: matched === true ? 'observed_joint_displacement' : 'compare_both_piece_returns',
-        ...(!expected ? { observed: describeCoupledProbe(second, { ...proposal.local.pair, boxes }) } : {}) };
+        ...(!expected ? { resolutionObservation: { schema: 'sic.framed-step.v1', family: verifyCoupledRouteId,
+          beforeRef: before.observation_ref, afterRef: after.observation_ref, input: proposal.actions[index]!.action_ref },
+          observed: describeCoupledProbe(second, { ...proposal.local.pair, boxes }) } : {}) };
     },
     record(before, after, command, first, second, proposal, index, frames) {
       const won = after.levels_completed > before.levels_completed;

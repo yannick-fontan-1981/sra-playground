@@ -1,5 +1,6 @@
 name: SIC lot 5 post-merge comparison
 on:
+  workflow_dispatch:
   push:
     branches: [codex/sic-clarity-lot-5]
     paths: ['.github/workflows/sic-lot5-reprojection.yml','scripts/verify-sic-lot5-reprojection.mjs','scripts/sic-exact-field-catalogue.mjs','scripts/build-sic-exact-field-reviews.mjs']
@@ -7,7 +8,34 @@ permissions:
   actions: read
   contents: read
 jobs:
+  reconcile:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Reconcile two parents before any replay
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          D=docs/diagnostics/sic-clarity-lot-5/delivery
+          git fetch --depth=1 --no-tags origin 967759ce09ab477871d52d7cfac154a56109024f 0831c47de2efed3467355569a24bf52a3ac141e9 1e48ce6c03513fe87ef14be3f751fe5031a7fd01
+          python "$D/combine.py"
+          python "$D/reconcile-producers.py"
+          for id in 16539490157 16537583499; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "/tmp/$id.zip"
+          done
+          python docs/diagnostics/sic-clarity-lot-2/delivery/ss07-shared.py /tmp/16539490157.zip /tmp/16537583499.zip
+          npm ci
+          node scripts/validate-sic-clarity-lot-3-admissions.mjs
+          node scripts/build-sic-choice-rationale-registry.mjs > /tmp/registry.log
+          node scripts/verify-sic-integration-retained.mjs
+          git diff --exit-code --stat -- src scripts
   compare:
+    # Historical C9 re-projection is defined only for the unchanged C9 producers.
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     env:
@@ -17,6 +45,8 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: 436616e57f3899d5ded245da4f267a27b24c39ae
       - uses: actions/setup-node@v4
         with:
           node-version: 24

@@ -1,0 +1,8983 @@
+{
+  "code": "SS03",
+  "sourceIdentitySchema": "sic.measured-source-identity.v2",
+  "sourceSha": "9cd99f85155c81c634eeffa58b0069ca8324604b",
+  "checkoutDirty": false,
+  "sourceDirty": false,
+  "sourceTreeFingerprint": "5abff8f1a1ae34d1790f965ccfe11f227d440aaae027eeac2c530857dbe3e52f",
+  "frozenSourceTreeFingerprint": "5abff8f1a1ae34d1790f965ccfe11f227d440aaae027eeac2c530857dbe3e52f",
+  "instrumentationSha": "9cd99f85155c81c634eeffa58b0069ca8324604b",
+  "startLevel": 1,
+  "target": 8,
+  "mode": "sic",
+  "parallelWorkers": 1,
+  "wallMs": 80543,
+  "rationaleAudit": {
+    "actions": 491,
+    "unavailable": 0,
+    "missingWhy": 0,
+    "restatedPlan": 0,
+    "missingChoice": 0,
+    "invalidChoice": 0,
+    "untraceableEvidence": 0,
+    "futureEvidence": 0,
+    "foreignEvidence": 0,
+    "unreviewed": 491,
+    "qualified": 0,
+    "gaps": 491,
+    "operations": 491,
+    "recoveryEvents": 0,
+    "recoveryGaps": 0,
+    "timelineActions": 491,
+    "coverageComplete": true,
+    "levelCoverage": [
+      {
+        "level": 1,
+        "actions": 47,
+        "timeline": 47,
+        "completedAt": 47
+      },
+      {
+        "level": 2,
+        "actions": 27,
+        "timeline": 27,
+        "completedAt": 74
+      },
+      {
+        "level": 3,
+        "actions": 63,
+        "timeline": 63,
+        "completedAt": 137
+      },
+      {
+        "level": 4,
+        "actions": 40,
+        "timeline": 40,
+        "completedAt": 177
+      },
+      {
+        "level": 5,
+        "actions": 38,
+        "timeline": 38,
+        "completedAt": 215
+      },
+      {
+        "level": 6,
+        "actions": 56,
+        "timeline": 56,
+        "completedAt": 271
+      },
+      {
+        "level": 7,
+        "actions": 60,
+        "timeline": 60,
+        "completedAt": 331
+      },
+      {
+        "level": 8,
+        "actions": 160,
+        "timeline": 160,
+        "completedAt": 491
+      }
+    ]
+  },
+  "eventTrace": "b57eea3dd7bba1b9e5228f8bc78c8039c80a39c8a37131192547815ccb9f1cbb",
+  "auditMs": 2827,
+  "recoveries": {
+    "reset": 0,
+    "undo": 0
+  },
+  "resumes": 66,
+  "gaps": {
+    "continued": {
+      "count": 424,
+      "median": 17
+    },
+    "boundary": {
+      "count": 66,
+      "median": 800
+    }
+  },
+  "series": [
+    16,
+    15,
+    6,
+    4,
+    2,
+    10,
+    5,
+    4,
+    16,
+    13,
+    16,
+    16,
+    2,
+    16,
+    16,
+    2,
+    6,
+    16,
+    16,
+    6,
+    16,
+    16,
+    16,
+    3,
+    5,
+    2,
+    16,
+    13,
+    3,
+    2,
+    9,
+    11,
+    12,
+    10,
+    16,
+    16,
+    14,
+    11,
+    13,
+    15,
+    16,
+    16,
+    7,
+    7
+  ],
+  "pathKinds": [
+    {
+      "length": 16,
+      "type": "move"
+    },
+    {
+      "length": 15,
+      "type": "move"
+    },
+    {
+      "length": 6,
+      "type": "move"
+    },
+    {
+      "length": 4,
+      "type": "move"
+    },
+    {
+      "length": 2,
+      "type": "move"
+    },
+    {
+      "length": 10,
+      "type": "move"
+    },
+    {
+      "length": 5,
+      "type": "move"
+    },
+    {
+      "length": 4,
+      "type": "move"
+    },
+    {
+      "length": 16,
+      "type": "move"
+    },
+    {
+      "length": 13,
+      "type": "move"
+    },
+    {
+      "length": 16,
+      "type": "move"
+    },
+    {
+      "length": 16,
+      "type": "move"
+    },
+    {
+      "length": 2,
+      "type": "move"
+    },
+    {
+      "length": 16,
+      "type": "move"
+    },
+    {
+      "length": 16,
+      "type": "move"
+    },
+    {
+      "length": 2,
+      "type": "move"
+    },
+    {
+      "length": 6,
+      "type": "move"
+    },
+    {
+      "length": 16,
+      "type": "move"
+    },
+    {
+      "length": 16,
+      "type": "move"
+    },
+    {
+      "length": 6,
+      "type": "move"
+    },
+    {
+      "length": 16,
+      "type": "move"
+    },
+    {
+      "length": 16,
+      "type": "move"
+    },
+    {
+      "length": 16,
+      "type": "move"
+    },
+    {
+      "length": 3,
+      "type": "move"
+    },
+    {
+      "length": 5,
+      "type": "move"
+    },
+    {
+      "length": 2,
+      "type": "move"
+    },
+    {
+      "length": 16,
+      "type": "move"
+    },
+    {
+      "length": 13,
+      "type": "move"
+    },
+    {
+      "length": 3,
+      "type": "move"
+    },
+    {
+      "length": 2,
+      "type": "move"
+    },
+    {
+      "length": 9,
+      "type": "move"
+    },
+    {
+      "length": 11,
+      "type": "move"
+    },
+    {
+      "length": 12,
+      "type": "move"
+    },
+    {
+      "length": 10,
+      "type": "move"
+    },
+    {
+      "length": 16,
+      "type": "move"
+    },
+    {
+      "length": 16,
+      "type": "move"
+    },
+    {
+      "length": 14,
+      "type": "move"
+    },
+    {
+      "length": 11,
+      "type": "move"
+    },
+    {
+      "length": 13,
+      "type": "move"
+    },
+    {
+      "length": 15,
+      "type": "move"
+    },
+    {
+      "length": 16,
+      "type": "move"
+    },
+    {
+      "length": 16,
+      "type": "move"
+    },
+    {
+      "length": 7,
+      "type": "move"
+    },
+    {
+      "length": 7,
+      "type": "move"
+    }
+  ],
+  "effects": [
+    [
+      1,
+      null,
+      2,
+      [
+        15,
+        26,
+        15,
+        28
+      ],
+      1,
+      0,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Test an available command on this board",
+      1
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        11,
+        26,
+        16,
+        28
+      ],
+      1,
+      0,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "The last direction changed the board. Test another input before trying its opposite.",
+      2
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        11,
+        26,
+        13,
+        31
+      ],
+      1,
+      0,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "The last direction changed the board. Test another input before trying its opposite.",
+      2
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        11,
+        29,
+        16,
+        31
+      ],
+      1,
+      0,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "The last direction changed the board. Test another input before trying its opposite.",
+      2
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        14,
+        26,
+        16,
+        31
+      ],
+      1,
+      0,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "The last direction changed the board. Test another input before trying its opposite.",
+      2
+    ],
+    [
+      2,
+      null,
+      23,
+      [
+        14,
+        23,
+        16,
+        31
+      ],
+      3,
+      0,
+      "compare_public_input",
+      "sic_public_input_exploration",
+      "Move away and check whether the adjacent object fills the vacated position",
+      6
+    ],
+    [
+      2,
+      null,
+      27,
+      [
+        14,
+        26,
+        16,
+        34
+      ],
+      3,
+      0,
+      "plan_observed_placement",
+      "sic_public_input_exploration",
+      "Cover the visible marks simultaneously using the measured pull effect",
+      6
+    ],
+    [
+      2,
+      null,
+      19,
+      [
+        14,
+        29,
+        16,
+        37
+      ],
+      3,
+      0,
+      "plan_observed_placement",
+      "sic_public_input_exploration",
+      "Cover the visible marks simultaneously using the measured pull effect",
+      6
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        14,
+        35,
+        19,
+        37
+      ],
+      1,
+      0,
+      "plan_observed_placement",
+      "sic_public_input_exploration",
+      "Cover the visible marks simultaneously using the measured pull effect",
+      6
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        17,
+        32,
+        19,
+        37
+      ],
+      1,
+      0,
+      "plan_observed_placement",
+      "sic_public_input_exploration",
+      "Cover the visible marks simultaneously using the measured pull effect",
+      6
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        17,
+        29,
+        19,
+        34
+      ],
+      1,
+      0,
+      "plan_observed_placement",
+      "sic_public_input_exploration",
+      "Cover the visible marks simultaneously using the measured pull effect",
+      6
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        17,
+        26,
+        19,
+        31
+      ],
+      1,
+      0,
+      "plan_observed_placement",
+      "sic_public_input_exploration",
+      "Cover the visible marks simultaneously using the measured pull effect",
+      6
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        17,
+        26,
+        22,
+        28
+      ],
+      1,
+      0,
+      "plan_observed_placement",
+      "sic_public_input_exploration",
+      "Cover the visible marks simultaneously using the measured pull effect",
+      6
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        20,
+        26,
+        25,
+        28
+      ],
+      1,
+      0,
+      "plan_observed_placement",
+      "sic_public_input_exploration",
+      "Cover the visible marks simultaneously using the measured pull effect",
+      6
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        23,
+        26,
+        28,
+        28
+      ],
+      1,
+      0,
+      "plan_observed_placement",
+      "sic_public_input_exploration",
+      "Cover the visible marks simultaneously using the measured pull effect",
+      6
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        26,
+        23,
+        28,
+        28
+      ],
+      1,
+      0,
+      "plan_observed_placement",
+      "sic_public_input_exploration",
+      "Cover the visible marks simultaneously using the measured pull effect",
+      6
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        26,
+        23,
+        31,
+        25
+      ],
+      1,
+      0,
+      "plan_observed_placement",
+      "sic_public_input_exploration",
+      "Cover the visible marks simultaneously using the measured pull effect",
+      6
+    ],
+    [
+      2,
+      null,
+      23,
+      [
+        29,
+        20,
+        31,
+        28
+      ],
+      3,
+      0,
+      "plan_observed_placement",
+      "sic_public_input_exploration",
+      "Cover the visible marks simultaneously using the measured pull effect",
+      6
+    ],
+    [
+      2,
+      null,
+      23,
+      [
+        29,
+        23,
+        31,
+        31
+      ],
+      3,
+      0,
+      "plan_observed_placement",
+      "sic_public_input_exploration",
+      "Cover the visible marks simultaneously using the measured pull effect",
+      6
+    ],
+    [
+      2,
+      null,
+      23,
+      [
+        29,
+        26,
+        31,
+        34
+      ],
+      3,
+      0,
+      "plan_observed_placement",
+      "sic_public_input_exploration",
+      "Cover the visible marks simultaneously using the measured pull effect",
+      6
+    ],
+    [
+      2,
+      null,
+      23,
+      [
+        29,
+        29,
+        31,
+        37
+      ],
+      3,
+      0,
+      "plan_observed_placement",
+      "sic_public_input_exploration",
+      "Cover the visible marks simultaneously using the measured pull effect",
+      6
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        29,
+        35,
+        34,
+        37
+      ],
+      1,
+      0,
+      "plan_observed_placement",
+      "sic_public_input_exploration",
+      "Cover the visible marks simultaneously using the measured pull effect",
+      6
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        32,
+        35,
+        34,
+        40
+      ],
+      1,
+      0,
+      "plan_observed_placement",
+      "sic_public_input_exploration",
+      "Cover the visible marks simultaneously using the measured pull effect",
+      12
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        32,
+        38,
+        37,
+        40
+      ],
+      1,
+      0,
+      "plan_observed_placement",
+      "sic_public_input_exploration",
+      "Cover the visible marks simultaneously using the measured pull effect",
+      12
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        35,
+        38,
+        40,
+        40
+      ],
+      1,
+      0,
+      "plan_observed_placement",
+      "sic_public_input_exploration",
+      "Cover the visible marks simultaneously using the measured pull effect",
+      12
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        38,
+        38,
+        43,
+        40
+      ],
+      1,
+      0,
+      "plan_observed_placement",
+      "sic_public_input_exploration",
+      "Cover the visible marks simultaneously using the measured pull effect",
+      12
+    ],
+    [
+      3,
+      null,
+      23,
+      [
+        38,
+        38,
+        46,
+        40
+      ],
+      3,
+      0,
+      "plan_observed_placement",
+      "sic_public_input_exploration",
+      "Cover the visible marks simultaneously using the measured pull effect",
+      12
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        38,
+        35,
+        40,
+        40
+      ],
+      1,
+      0,
+      "plan_observed_placement",
+      "sic_public_input_exploration",
+      "Cover the visible marks simultaneously using the measured pull effect",
+      12
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        38,
+        35,
+        43,
+        37
+      ],
+      1,
+      0,
+      "plan_observed_placement",
+      "sic_public_input_exploration",
+      "Cover the visible marks simultaneously using the measured pull effect",
+      12
+    ],
+    [
+      1,
+      null,
+      23,
+      [
+        41,
+        32,
+        43,
+        40
+      ],
+      3,
+      0,
+      "plan_observed_placement",
+      "sic_public_input_exploration",
+      "Cover the visible marks simultaneously using the measured pull effect",
+      12
+    ],
+    [
+      1,
+      null,
+      23,
+      [
+        41,
+        29,
+        43,
+        37
+      ],
+      3,
+      0,
+      "plan_observed_placement",
+      "sic_public_input_exploration",
+      "Cover the visible marks simultaneously using the measured pull effect",
+      12
+    ],
+    [
+      1,
+      null,
+      23,
+      [
+        41,
+        26,
+        43,
+        34
+      ],
+      3,
+      0,
+      "plan_observed_placement",
+      "sic_public_input_exploration",
+      "Cover the visible marks simultaneously using the measured pull effect",
+      12
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        38,
+        26,
+        43,
+        28
+      ],
+      1,
+      0,
+      "plan_observed_placement",
+      "sic_public_input_exploration",
+      "Cover the visible marks simultaneously using the measured pull effect",
+      12
+    ],
+    [
+      2,
+      null,
+      14,
+      [
+        38,
+        26,
+        40,
+        31
+      ],
+      1,
+      0,
+      "plan_observed_placement",
+      "sic_public_input_exploration",
+      "Cover the visible marks simultaneously using the measured pull effect",
+      12
+    ],
+    [
+      3,
+      null,
+      19,
+      [
+        35,
+        29,
+        43,
+        31
+      ],
+      3,
+      0,
+      "plan_observed_placement",
+      "sic_public_input_exploration",
+      "Cover the visible marks simultaneously using the measured pull effect",
+      12
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        35,
+        29,
+        37,
+        34
+      ],
+      1,
+      0,
+      "plan_observed_placement",
+      "sic_public_input_exploration",
+      "Cover the visible marks simultaneously using the measured pull effect",
+      12
+    ],
+    [
+      3,
+      null,
+      19,
+      [
+        32,
+        23,
+        49,
+        34
+      ],
+      1,
+      0,
+      "plan_observed_placement",
+      "sic_public_input_exploration",
+      "Cover the visible marks simultaneously using the measured pull effect",
+      12
+    ],
+    [
+      4,
+      null,
+      19,
+      [
+        29,
+        32,
+        37,
+        34
+      ],
+      3,
+      0,
+      "plan_observed_placement",
+      "sic_public_input_exploration",
+      "Cover the visible marks simultaneously using the measured pull effect",
+      12
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        35,
+        29,
+        37,
+        34
+      ],
+      1,
+      0,
+      "plan_observed_placement",
+      "sic_public_input_exploration",
+      "Check access to the exit while the observed marks stay covered",
+      11
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        35,
+        26,
+        37,
+        31
+      ],
+      1,
+      0,
+      "plan_observed_placement",
+      "sic_public_input_exploration",
+      "Check access to the exit while the observed marks stay covered",
+      11
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        35,
+        26,
+        40,
+        28
+      ],
+      1,
+      0,
+      "plan_observed_placement",
+      "sic_public_input_exploration",
+      "Check access to the exit while the observed marks stay covered",
+      11
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        38,
+        26,
+        43,
+        28
+      ],
+      1,
+      0,
+      "plan_observed_placement",
+      "sic_public_input_exploration",
+      "Check access to the exit while the observed marks stay covered",
+      11
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        41,
+        26,
+        46,
+        28
+      ],
+      1,
+      0,
+      "plan_observed_placement",
+      "sic_public_input_exploration",
+      "Check access to the exit while the observed marks stay covered",
+      11
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        44,
+        26,
+        49,
+        28
+      ],
+      1,
+      0,
+      "plan_observed_placement",
+      "sic_public_input_exploration",
+      "Check access to the exit while the observed marks stay covered",
+      11
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        47,
+        23,
+        49,
+        28
+      ],
+      1,
+      0,
+      "plan_observed_placement",
+      "sic_public_input_exploration",
+      "Check access to the exit while the observed marks stay covered",
+      12
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        47,
+        20,
+        49,
+        25
+      ],
+      1,
+      0,
+      "plan_observed_placement",
+      "sic_public_input_exploration",
+      "Check access to the exit while the observed marks stay covered",
+      12
+    ],
+    [
+      1,
+      null,
+      1708,
+      [
+        5,
+        11,
+        55,
+        49
+      ],
+      2,
+      1,
+      "plan_observed_placement",
+      "sic_public_input_exploration",
+      "Check access to the exit while the observed marks stay covered",
+      12
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        26,
+        35,
+        28,
+        40
+      ],
+      1,
+      1,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      7
+    ],
+    [
+      4,
+      null,
+      23,
+      [
+        23,
+        35,
+        31,
+        37
+      ],
+      3,
+      1,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      7
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        29,
+        32,
+        31,
+        37
+      ],
+      1,
+      1,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      7
+    ],
+    [
+      3,
+      null,
+      16,
+      [
+        26,
+        27,
+        31,
+        34
+      ],
+      2,
+      1,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      7
+    ],
+    [
+      1,
+      null,
+      19,
+      [
+        26,
+        29,
+        28,
+        37
+      ],
+      3,
+      1,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      7
+    ],
+    [
+      1,
+      null,
+      25,
+      [
+        26,
+        26,
+        30,
+        34
+      ],
+      4,
+      1,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      7
+    ],
+    [
+      1,
+      null,
+      23,
+      [
+        26,
+        23,
+        28,
+        31
+      ],
+      3,
+      1,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      7
+    ],
+    [
+      4,
+      null,
+      23,
+      [
+        23,
+        23,
+        31,
+        25
+      ],
+      3,
+      1,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      7
+    ],
+    [
+      4,
+      null,
+      23,
+      [
+        26,
+        23,
+        34,
+        25
+      ],
+      3,
+      1,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      7
+    ],
+    [
+      2,
+      null,
+      14,
+      [
+        32,
+        23,
+        34,
+        28
+      ],
+      1,
+      1,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      7
+    ],
+    [
+      3,
+      null,
+      14,
+      [
+        29,
+        26,
+        34,
+        28
+      ],
+      1,
+      1,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      7
+    ],
+    [
+      4,
+      null,
+      27,
+      [
+        26,
+        26,
+        34,
+        28
+      ],
+      3,
+      1,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      7
+    ],
+    [
+      2,
+      null,
+      14,
+      [
+        32,
+        26,
+        34,
+        31
+      ],
+      1,
+      1,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      7
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        32,
+        29,
+        34,
+        34
+      ],
+      1,
+      1,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      7
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        29,
+        32,
+        34,
+        34
+      ],
+      1,
+      1,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      7
+    ],
+    [
+      3,
+      null,
+      31,
+      [
+        26,
+        26,
+        34,
+        34
+      ],
+      4,
+      1,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      7
+    ],
+    [
+      1,
+      null,
+      16,
+      [
+        26,
+        27,
+        30,
+        34
+      ],
+      2,
+      1,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        26,
+        26,
+        28,
+        31
+      ],
+      1,
+      1,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      9,
+      [
+        26,
+        26,
+        30,
+        28
+      ],
+      1,
+      1,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      23,
+      [
+        29,
+        23,
+        31,
+        31
+      ],
+      3,
+      1,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        26,
+        29,
+        31,
+        31
+      ],
+      1,
+      1,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      33,
+      [
+        26,
+        26,
+        37,
+        36
+      ],
+      5,
+      1,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      16,
+      [
+        26,
+        27,
+        30,
+        37
+      ],
+      2,
+      1,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        26,
+        35,
+        31,
+        37
+      ],
+      1,
+      1,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        29,
+        35,
+        34,
+        37
+      ],
+      1,
+      1,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        32,
+        35,
+        37,
+        37
+      ],
+      1,
+      1,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      392,
+      [
+        14,
+        20,
+        46,
+        40
+      ],
+      2,
+      2,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        14,
+        23,
+        19,
+        25
+      ],
+      1,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        17,
+        23,
+        22,
+        25
+      ],
+      1,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      23,
+      [
+        17,
+        23,
+        25,
+        25
+      ],
+      3,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      23,
+      [
+        14,
+        23,
+        22,
+        25
+      ],
+      3,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        14,
+        20,
+        16,
+        25
+      ],
+      1,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        14,
+        20,
+        19,
+        22
+      ],
+      1,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        17,
+        20,
+        22,
+        22
+      ],
+      1,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        20,
+        20,
+        22,
+        25
+      ],
+      1,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      23,
+      [
+        17,
+        23,
+        25,
+        25
+      ],
+      3,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      23,
+      [
+        20,
+        23,
+        28,
+        25
+      ],
+      3,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      23,
+      [
+        26,
+        20,
+        28,
+        28
+      ],
+      3,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        26,
+        26,
+        31,
+        28
+      ],
+      1,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        29,
+        23,
+        31,
+        28
+      ],
+      1,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        29,
+        20,
+        31,
+        25
+      ],
+      1,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        29,
+        20,
+        34,
+        22
+      ],
+      1,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        32,
+        20,
+        34,
+        25
+      ],
+      1,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      23,
+      [
+        32,
+        20,
+        34,
+        28
+      ],
+      3,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        29,
+        20,
+        34,
+        22
+      ],
+      1,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        29,
+        20,
+        31,
+        25
+      ],
+      1,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        29,
+        23,
+        31,
+        28
+      ],
+      1,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        29,
+        26,
+        34,
+        28
+      ],
+      1,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        32,
+        26,
+        37,
+        28
+      ],
+      1,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        35,
+        26,
+        40,
+        28
+      ],
+      1,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        38,
+        26,
+        43,
+        28
+      ],
+      1,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      23,
+      [
+        41,
+        23,
+        43,
+        31
+      ],
+      3,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      23,
+      [
+        41,
+        26,
+        43,
+        34
+      ],
+      3,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        38,
+        32,
+        43,
+        34
+      ],
+      1,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        38,
+        32,
+        40,
+        37
+      ],
+      1,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      19,
+      [
+        35,
+        35,
+        43,
+        40
+      ],
+      1,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      19,
+      [
+        41,
+        32,
+        43,
+        40
+      ],
+      3,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        38,
+        32,
+        43,
+        34
+      ],
+      1,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        38,
+        32,
+        40,
+        37
+      ],
+      1,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        38,
+        35,
+        40,
+        40
+      ],
+      1,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        35,
+        38,
+        40,
+        40
+      ],
+      1,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        32,
+        38,
+        37,
+        40
+      ],
+      1,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        32,
+        35,
+        34,
+        40
+      ],
+      1,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        32,
+        32,
+        34,
+        37
+      ],
+      1,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        29,
+        32,
+        34,
+        34
+      ],
+      1,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        26,
+        32,
+        31,
+        34
+      ],
+      1,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      23,
+      [
+        23,
+        32,
+        31,
+        34
+      ],
+      3,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        29,
+        32,
+        31,
+        37
+      ],
+      1,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        26,
+        35,
+        31,
+        37
+      ],
+      1,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      23,
+      [
+        26,
+        32,
+        28,
+        40
+      ],
+      3,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        26,
+        38,
+        31,
+        40
+      ],
+      1,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        29,
+        35,
+        31,
+        40
+      ],
+      1,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        29,
+        32,
+        31,
+        37
+      ],
+      1,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        26,
+        32,
+        31,
+        34
+      ],
+      1,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        23,
+        32,
+        28,
+        34
+      ],
+      1,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      23,
+      [
+        20,
+        32,
+        28,
+        34
+      ],
+      3,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      23,
+      [
+        23,
+        32,
+        31,
+        34
+      ],
+      3,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      23,
+      [
+        26,
+        32,
+        34,
+        34
+      ],
+      3,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        32,
+        32,
+        34,
+        37
+      ],
+      1,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        29,
+        35,
+        34,
+        37
+      ],
+      1,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      23,
+      [
+        29,
+        32,
+        31,
+        40
+      ],
+      3,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        29,
+        38,
+        34,
+        40
+      ],
+      1,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        32,
+        35,
+        34,
+        40
+      ],
+      1,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        32,
+        32,
+        34,
+        37
+      ],
+      1,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        29,
+        32,
+        34,
+        34
+      ],
+      1,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        26,
+        32,
+        31,
+        34
+      ],
+      1,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        23,
+        32,
+        28,
+        34
+      ],
+      1,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        20,
+        32,
+        25,
+        34
+      ],
+      1,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        20,
+        32,
+        22,
+        37
+      ],
+      1,
+      2,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      377,
+      [
+        14,
+        20,
+        46,
+        40
+      ],
+      2,
+      3,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        20,
+        23,
+        25,
+        25
+      ],
+      1,
+      3,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      23,
+      [
+        20,
+        23,
+        28,
+        25
+      ],
+      3,
+      3,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      23,
+      [
+        17,
+        23,
+        25,
+        25
+      ],
+      3,
+      3,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        17,
+        20,
+        19,
+        25
+      ],
+      1,
+      3,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        17,
+        20,
+        22,
+        22
+      ],
+      1,
+      3,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        20,
+        20,
+        25,
+        22
+      ],
+      1,
+      3,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        23,
+        20,
+        25,
+        25
+      ],
+      1,
+      3,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      23,
+      [
+        20,
+        23,
+        28,
+        25
+      ],
+      3,
+      3,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      23,
+      [
+        23,
+        23,
+        31,
+        25
+      ],
+      3,
+      3,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      23,
+      [
+        26,
+        23,
+        34,
+        25
+      ],
+      3,
+      3,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        32,
+        23,
+        34,
+        28
+      ],
+      1,
+      3,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        29,
+        26,
+        34,
+        28
+      ],
+      1,
+      3,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      23,
+      [
+        29,
+        23,
+        31,
+        31
+      ],
+      3,
+      3,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      23,
+      [
+        29,
+        26,
+        31,
+        34
+      ],
+      3,
+      3,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      23,
+      [
+        29,
+        29,
+        31,
+        37
+      ],
+      3,
+      3,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        26,
+        35,
+        31,
+        37
+      ],
+      1,
+      3,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        26,
+        32,
+        28,
+        37
+      ],
+      1,
+      3,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      23,
+      [
+        23,
+        32,
+        31,
+        34
+      ],
+      3,
+      3,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      23,
+      [
+        20,
+        32,
+        28,
+        34
+      ],
+      3,
+      3,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      23,
+      [
+        17,
+        32,
+        25,
+        34
+      ],
+      3,
+      3,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        17,
+        32,
+        19,
+        37
+      ],
+      1,
+      3,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      14,
+      [
+        17,
+        35,
+        22,
+        37
+      ],
+      1,
+      3,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      19,
+      [
+        20,
+        32,
+        22,
+        40
+      ],
+      3,
+      3,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        20,
+        38,
+        25,
+        40
+      ],
+      1,
+      3,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        23,
+        35,
+        25,
+        40
+      ],
+      1,
+      3,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        23,
+        32,
+        25,
+        37
+      ],
+      1,
+      3,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        23,
+        32,
+        28,
+        34
+      ],
+      1,
+      3,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        26,
+        29,
+        28,
+        34
+      ],
+      1,
+      3,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        26,
+        29,
+        31,
+        31
+      ],
+      1,
+      3,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        29,
+        26,
+        31,
+        31
+      ],
+      1,
+      3,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        29,
+        26,
+        34,
+        28
+      ],
+      1,
+      3,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        32,
+        26,
+        37,
+        28
+      ],
+      1,
+      3,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        35,
+        26,
+        40,
+        28
+      ],
+      1,
+      3,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      24,
+      [
+        38,
+        23,
+        43,
+        37
+      ],
+      1,
+      3,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      19,
+      [
+        35,
+        29,
+        43,
+        31
+      ],
+      3,
+      3,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        41,
+        26,
+        43,
+        31
+      ],
+      1,
+      3,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        41,
+        23,
+        43,
+        28
+      ],
+      1,
+      3,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        41,
+        20,
+        43,
+        25
+      ],
+      1,
+      3,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        38,
+        20,
+        43,
+        22
+      ],
+      1,
+      3,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      364,
+      [
+        14,
+        20,
+        43,
+        40
+      ],
+      2,
+      4,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        23,
+        26,
+        25,
+        31
+      ],
+      1,
+      4,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      14,
+      [
+        23,
+        26,
+        28,
+        28
+      ],
+      1,
+      4,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      14,
+      [
+        26,
+        26,
+        31,
+        28
+      ],
+      1,
+      4,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        29,
+        23,
+        31,
+        28
+      ],
+      1,
+      4,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        29,
+        20,
+        31,
+        25
+      ],
+      1,
+      4,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        29,
+        20,
+        34,
+        22
+      ],
+      1,
+      4,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        32,
+        20,
+        37,
+        22
+      ],
+      1,
+      4,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      23,
+      [
+        32,
+        20,
+        40,
+        22
+      ],
+      3,
+      4,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      23,
+      [
+        29,
+        20,
+        37,
+        22
+      ],
+      3,
+      4,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        29,
+        20,
+        31,
+        25
+      ],
+      1,
+      4,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        29,
+        23,
+        34,
+        25
+      ],
+      1,
+      4,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      23,
+      [
+        32,
+        20,
+        34,
+        28
+      ],
+      3,
+      4,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      23,
+      [
+        32,
+        23,
+        34,
+        31
+      ],
+      3,
+      4,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      23,
+      [
+        32,
+        26,
+        34,
+        34
+      ],
+      3,
+      4,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        32,
+        32,
+        37,
+        34
+      ],
+      1,
+      4,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      14,
+      [
+        35,
+        29,
+        37,
+        34
+      ],
+      1,
+      4,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      19,
+      [
+        32,
+        29,
+        40,
+        31
+      ],
+      3,
+      4,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        38,
+        29,
+        40,
+        34
+      ],
+      1,
+      4,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        35,
+        32,
+        40,
+        34
+      ],
+      1,
+      4,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        32,
+        32,
+        37,
+        34
+      ],
+      1,
+      4,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        32,
+        32,
+        34,
+        37
+      ],
+      1,
+      4,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        32,
+        35,
+        34,
+        40
+      ],
+      1,
+      4,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      23,
+      [
+        29,
+        38,
+        37,
+        40
+      ],
+      3,
+      4,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        29,
+        35,
+        31,
+        40
+      ],
+      1,
+      4,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        29,
+        35,
+        34,
+        37
+      ],
+      1,
+      4,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      23,
+      [
+        32,
+        32,
+        34,
+        40
+      ],
+      3,
+      4,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      23,
+      [
+        32,
+        29,
+        34,
+        37
+      ],
+      3,
+      4,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      23,
+      [
+        32,
+        26,
+        34,
+        34
+      ],
+      3,
+      4,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      23,
+      [
+        32,
+        23,
+        34,
+        31
+      ],
+      3,
+      4,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        29,
+        23,
+        34,
+        25
+      ],
+      1,
+      4,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        29,
+        23,
+        31,
+        28
+      ],
+      1,
+      4,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      32,
+      [
+        20,
+        26,
+        34,
+        31
+      ],
+      3,
+      4,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      19,
+      [
+        23,
+        26,
+        31,
+        28
+      ],
+      3,
+      4,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        23,
+        26,
+        25,
+        31
+      ],
+      1,
+      4,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        20,
+        29,
+        25,
+        31
+      ],
+      1,
+      4,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        17,
+        29,
+        22,
+        31
+      ],
+      1,
+      4,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        17,
+        26,
+        19,
+        31
+      ],
+      1,
+      4,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      369,
+      [
+        14,
+        20,
+        46,
+        40
+      ],
+      2,
+      5,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      23,
+      [
+        23,
+        23,
+        25,
+        31
+      ],
+      3,
+      5,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        23,
+        23,
+        28,
+        25
+      ],
+      1,
+      5,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        26,
+        23,
+        31,
+        25
+      ],
+      1,
+      5,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        29,
+        23,
+        31,
+        28
+      ],
+      1,
+      5,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        29,
+        26,
+        31,
+        31
+      ],
+      1,
+      5,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        29,
+        29,
+        31,
+        34
+      ],
+      1,
+      5,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        26,
+        32,
+        31,
+        34
+      ],
+      1,
+      5,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      23,
+      [
+        26,
+        29,
+        28,
+        37
+      ],
+      3,
+      5,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      23,
+      [
+        26,
+        32,
+        28,
+        40
+      ],
+      3,
+      5,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        23,
+        38,
+        28,
+        40
+      ],
+      1,
+      5,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      14,
+      [
+        23,
+        35,
+        25,
+        40
+      ],
+      1,
+      5,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      19,
+      [
+        20,
+        35,
+        28,
+        37
+      ],
+      3,
+      5,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        20,
+        32,
+        22,
+        37
+      ],
+      1,
+      5,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        20,
+        29,
+        22,
+        34
+      ],
+      1,
+      5,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        20,
+        29,
+        25,
+        31
+      ],
+      1,
+      5,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        23,
+        29,
+        28,
+        31
+      ],
+      1,
+      5,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      23,
+      [
+        26,
+        26,
+        28,
+        34
+      ],
+      3,
+      5,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      23,
+      [
+        26,
+        29,
+        28,
+        37
+      ],
+      3,
+      5,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      23,
+      [
+        26,
+        32,
+        28,
+        40
+      ],
+      3,
+      5,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        23,
+        38,
+        28,
+        40
+      ],
+      1,
+      5,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        20,
+        38,
+        25,
+        40
+      ],
+      1,
+      5,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        20,
+        35,
+        22,
+        40
+      ],
+      1,
+      5,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        20,
+        32,
+        22,
+        37
+      ],
+      1,
+      5,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        20,
+        29,
+        22,
+        34
+      ],
+      1,
+      5,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        20,
+        29,
+        25,
+        31
+      ],
+      1,
+      5,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        23,
+        29,
+        28,
+        31
+      ],
+      1,
+      5,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        26,
+        26,
+        28,
+        31
+      ],
+      1,
+      5,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      23,
+      [
+        23,
+        26,
+        31,
+        28
+      ],
+      3,
+      5,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      23,
+      [
+        26,
+        26,
+        34,
+        28
+      ],
+      3,
+      5,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        32,
+        26,
+        34,
+        31
+      ],
+      1,
+      5,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        29,
+        29,
+        34,
+        31
+      ],
+      1,
+      5,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      23,
+      [
+        29,
+        26,
+        31,
+        34
+      ],
+      3,
+      5,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        29,
+        32,
+        34,
+        34
+      ],
+      1,
+      5,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        32,
+        29,
+        34,
+        34
+      ],
+      1,
+      5,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      23,
+      [
+        29,
+        29,
+        37,
+        31
+      ],
+      3,
+      5,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      23,
+      [
+        32,
+        29,
+        40,
+        31
+      ],
+      3,
+      5,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        38,
+        29,
+        40,
+        34
+      ],
+      1,
+      5,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        38,
+        32,
+        40,
+        37
+      ],
+      1,
+      5,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      14,
+      [
+        35,
+        35,
+        40,
+        37
+      ],
+      1,
+      5,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      14,
+      [
+        32,
+        35,
+        37,
+        37
+      ],
+      1,
+      5,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      14,
+      [
+        29,
+        35,
+        34,
+        37
+      ],
+      1,
+      5,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      19,
+      [
+        26,
+        35,
+        34,
+        37
+      ],
+      3,
+      5,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        32,
+        32,
+        34,
+        37
+      ],
+      1,
+      5,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        32,
+        29,
+        34,
+        34
+      ],
+      1,
+      5,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      23,
+      [
+        29,
+        29,
+        37,
+        31
+      ],
+      3,
+      5,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        29,
+        29,
+        31,
+        34
+      ],
+      1,
+      5,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        29,
+        32,
+        34,
+        34
+      ],
+      1,
+      5,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      23,
+      [
+        32,
+        29,
+        34,
+        37
+      ],
+      3,
+      5,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      23,
+      [
+        32,
+        32,
+        34,
+        40
+      ],
+      3,
+      5,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        32,
+        38,
+        37,
+        40
+      ],
+      1,
+      5,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      19,
+      [
+        35,
+        26,
+        40,
+        40
+      ],
+      1,
+      5,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      19,
+      [
+        32,
+        35,
+        40,
+        37
+      ],
+      3,
+      5,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        38,
+        32,
+        40,
+        37
+      ],
+      1,
+      5,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        38,
+        29,
+        40,
+        34
+      ],
+      1,
+      5,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        38,
+        26,
+        40,
+        31
+      ],
+      1,
+      5,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      522,
+      [
+        17,
+        17,
+        52,
+        43
+      ],
+      2,
+      6,
+      "compose_pull_pressure_access",
+      "sic_public_input_exploration",
+      "Free the passages and hold the matched pressure controls to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      9,
+      [
+        20,
+        26,
+        25,
+        28
+      ],
+      1,
+      6,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Reveal the direction of the occupied gate with a guarded pull or displacement",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        20,
+        26,
+        25,
+        28
+      ],
+      1,
+      6,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      32,
+      [
+        20,
+        23,
+        25,
+        31
+      ],
+      6,
+      6,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      16,
+      [
+        23,
+        27,
+        28,
+        31
+      ],
+      2,
+      6,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        26,
+        29,
+        31,
+        31
+      ],
+      1,
+      6,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        29,
+        29,
+        34,
+        31
+      ],
+      1,
+      6,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        32,
+        29,
+        37,
+        31
+      ],
+      1,
+      6,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      14,
+      [
+        35,
+        29,
+        40,
+        31
+      ],
+      1,
+      6,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      14,
+      [
+        38,
+        29,
+        43,
+        31
+      ],
+      1,
+      6,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        41,
+        29,
+        46,
+        31
+      ],
+      1,
+      6,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      23,
+      [
+        44,
+        26,
+        46,
+        34
+      ],
+      3,
+      6,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      23,
+      [
+        44,
+        23,
+        46,
+        31
+      ],
+      3,
+      6,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      23,
+      [
+        44,
+        20,
+        46,
+        28
+      ],
+      3,
+      6,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      23,
+      [
+        44,
+        17,
+        46,
+        25
+      ],
+      3,
+      6,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        44,
+        17,
+        49,
+        19
+      ],
+      1,
+      6,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        47,
+        17,
+        49,
+        22
+      ],
+      1,
+      6,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        47,
+        20,
+        49,
+        25
+      ],
+      1,
+      6,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        44,
+        23,
+        49,
+        25
+      ],
+      1,
+      6,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        41,
+        23,
+        46,
+        25
+      ],
+      1,
+      6,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        41,
+        20,
+        43,
+        25
+      ],
+      1,
+      6,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      23,
+      [
+        38,
+        20,
+        46,
+        22
+      ],
+      3,
+      6,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      27,
+      [
+        35,
+        20,
+        43,
+        22
+      ],
+      3,
+      6,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      14,
+      [
+        35,
+        20,
+        37,
+        25
+      ],
+      1,
+      6,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        32,
+        23,
+        37,
+        25
+      ],
+      1,
+      6,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        29,
+        23,
+        34,
+        25
+      ],
+      1,
+      6,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        26,
+        23,
+        31,
+        25
+      ],
+      1,
+      6,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        26,
+        20,
+        28,
+        25
+      ],
+      1,
+      6,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      23,
+      [
+        23,
+        20,
+        31,
+        22
+      ],
+      3,
+      6,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      23,
+      [
+        20,
+        20,
+        28,
+        22
+      ],
+      3,
+      6,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        20,
+        20,
+        22,
+        25
+      ],
+      1,
+      6,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        20,
+        23,
+        25,
+        25
+      ],
+      1,
+      6,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      22,
+      [
+        23,
+        20,
+        25,
+        27
+      ],
+      3,
+      6,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      31,
+      [
+        17,
+        23,
+        25,
+        31
+      ],
+      6,
+      6,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      16,
+      [
+        20,
+        27,
+        25,
+        31
+      ],
+      2,
+      6,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      23,
+      [
+        20,
+        26,
+        22,
+        34
+      ],
+      3,
+      6,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        20,
+        32,
+        25,
+        34
+      ],
+      1,
+      6,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      16,
+      [
+        23,
+        27,
+        25,
+        34
+      ],
+      2,
+      6,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      19,
+      [
+        20,
+        29,
+        28,
+        31
+      ],
+      3,
+      6,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      25,
+      [
+        23,
+        27,
+        31,
+        31
+      ],
+      4,
+      6,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      23,
+      [
+        26,
+        29,
+        34,
+        31
+      ],
+      3,
+      6,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      23,
+      [
+        29,
+        29,
+        37,
+        31
+      ],
+      3,
+      6,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      27,
+      [
+        32,
+        29,
+        40,
+        31
+      ],
+      3,
+      6,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      19,
+      [
+        35,
+        29,
+        43,
+        31
+      ],
+      3,
+      6,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        41,
+        26,
+        43,
+        31
+      ],
+      1,
+      6,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        41,
+        23,
+        43,
+        28
+      ],
+      1,
+      6,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        38,
+        23,
+        43,
+        25
+      ],
+      1,
+      6,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        35,
+        23,
+        40,
+        25
+      ],
+      1,
+      6,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      33,
+      [
+        35,
+        17,
+        51,
+        40
+      ],
+      5,
+      6,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      16,
+      [
+        35,
+        20,
+        39,
+        25
+      ],
+      2,
+      6,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        35,
+        23,
+        40,
+        25
+      ],
+      1,
+      6,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        38,
+        23,
+        43,
+        25
+      ],
+      1,
+      6,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        41,
+        23,
+        46,
+        25
+      ],
+      1,
+      6,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        44,
+        23,
+        49,
+        25
+      ],
+      1,
+      6,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        47,
+        23,
+        52,
+        25
+      ],
+      1,
+      6,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        50,
+        23,
+        52,
+        28
+      ],
+      1,
+      6,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        50,
+        26,
+        52,
+        31
+      ],
+      1,
+      6,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        50,
+        29,
+        52,
+        34
+      ],
+      1,
+      6,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        50,
+        32,
+        52,
+        37
+      ],
+      1,
+      6,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        50,
+        35,
+        52,
+        40
+      ],
+      1,
+      6,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      688,
+      [
+        17,
+        17,
+        52,
+        46
+      ],
+      2,
+      7,
+      "compose_matched_pull_circuits",
+      "sic_public_input_exploration",
+      "Match the marked controls to the gates, then combine pulling and gate movement to reach the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      23,
+      [
+        17,
+        23,
+        25,
+        25
+      ],
+      3,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      23,
+      [
+        20,
+        23,
+        28,
+        25
+      ],
+      3,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        26,
+        23,
+        28,
+        28
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        23,
+        26,
+        28,
+        28
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      23,
+      [
+        23,
+        23,
+        25,
+        31
+      ],
+      3,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      23,
+      [
+        23,
+        26,
+        25,
+        34
+      ],
+      3,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        20,
+        32,
+        25,
+        34
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        17,
+        32,
+        22,
+        34
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        17,
+        29,
+        19,
+        34
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        17,
+        26,
+        19,
+        31
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        17,
+        26,
+        22,
+        28
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      27,
+      [
+        20,
+        18,
+        36,
+        31
+      ],
+      4,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        20,
+        23,
+        25,
+        25
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        23,
+        23,
+        25,
+        28
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      23,
+      [
+        20,
+        26,
+        28,
+        28
+      ],
+      3,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        26,
+        26,
+        28,
+        31
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      23,
+      [
+        23,
+        29,
+        31,
+        31
+      ],
+      3,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        29,
+        29,
+        31,
+        34
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        29,
+        32,
+        31,
+        37
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        29,
+        35,
+        34,
+        37
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        32,
+        35,
+        37,
+        37
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      25,
+      [
+        35,
+        30,
+        40,
+        40
+      ],
+      4,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        35,
+        38,
+        40,
+        40
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      23,
+      [
+        35,
+        38,
+        43,
+        40
+      ],
+      3,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      23,
+      [
+        35,
+        35,
+        37,
+        43
+      ],
+      3,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        32,
+        41,
+        37,
+        43
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        29,
+        41,
+        34,
+        43
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        26,
+        41,
+        31,
+        43
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        23,
+        41,
+        28,
+        43
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      23,
+      [
+        20,
+        41,
+        28,
+        43
+      ],
+      3,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      23,
+      [
+        23,
+        41,
+        31,
+        43
+      ],
+      3,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      23,
+      [
+        26,
+        41,
+        34,
+        43
+      ],
+      3,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      23,
+      [
+        29,
+        41,
+        37,
+        43
+      ],
+      3,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      23,
+      [
+        32,
+        41,
+        40,
+        43
+      ],
+      3,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      23,
+      [
+        35,
+        41,
+        43,
+        43
+      ],
+      3,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        41,
+        41,
+        43,
+        46
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        38,
+        44,
+        43,
+        46
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        35,
+        44,
+        40,
+        46
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        32,
+        44,
+        37,
+        46
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        32,
+        41,
+        34,
+        46
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        32,
+        38,
+        34,
+        43
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        32,
+        35,
+        34,
+        40
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        32,
+        32,
+        34,
+        37
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        32,
+        29,
+        34,
+        34
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        32,
+        29,
+        37,
+        31
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        35,
+        29,
+        40,
+        31
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        38,
+        26,
+        40,
+        31
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        38,
+        23,
+        40,
+        28
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      23,
+      [
+        38,
+        20,
+        40,
+        28
+      ],
+      3,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      23,
+      [
+        38,
+        23,
+        40,
+        31
+      ],
+      3,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        35,
+        29,
+        40,
+        31
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        32,
+        29,
+        37,
+        31
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        29,
+        29,
+        34,
+        31
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      23,
+      [
+        26,
+        29,
+        34,
+        31
+      ],
+      3,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      23,
+      [
+        29,
+        29,
+        37,
+        31
+      ],
+      3,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      23,
+      [
+        32,
+        29,
+        40,
+        31
+      ],
+      3,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      23,
+      [
+        38,
+        26,
+        40,
+        34
+      ],
+      3,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      23,
+      [
+        38,
+        29,
+        40,
+        37
+      ],
+      3,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        35,
+        35,
+        40,
+        37
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        32,
+        35,
+        37,
+        37
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        32,
+        32,
+        34,
+        37
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        29,
+        32,
+        34,
+        34
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        29,
+        29,
+        31,
+        34
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      9,
+      [
+        27,
+        29,
+        31,
+        31
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      9,
+      [
+        23,
+        29,
+        28,
+        31
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      23,
+      [
+        23,
+        26,
+        25,
+        34
+      ],
+      3,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        20,
+        32,
+        25,
+        34
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      18,
+      [
+        20,
+        18,
+        36,
+        34
+      ],
+      2,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      18,
+      [
+        20,
+        18,
+        36,
+        31
+      ],
+      2,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        20,
+        26,
+        25,
+        28
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        23,
+        26,
+        28,
+        28
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        26,
+        26,
+        28,
+        31
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      23,
+      [
+        23,
+        29,
+        31,
+        31
+      ],
+      3,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        29,
+        29,
+        31,
+        34
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        29,
+        32,
+        34,
+        34
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        32,
+        29,
+        34,
+        34
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      23,
+      [
+        29,
+        29,
+        37,
+        31
+      ],
+      3,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        29,
+        29,
+        31,
+        34
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        29,
+        32,
+        34,
+        34
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      16,
+      [
+        32,
+        30,
+        40,
+        34
+      ],
+      2,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      16,
+      [
+        35,
+        29,
+        40,
+        34
+      ],
+      2,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      23,
+      [
+        32,
+        29,
+        40,
+        31
+      ],
+      3,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      23,
+      [
+        38,
+        26,
+        40,
+        34
+      ],
+      3,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      23,
+      [
+        38,
+        23,
+        40,
+        31
+      ],
+      3,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      23,
+      [
+        38,
+        20,
+        40,
+        28
+      ],
+      3,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      23,
+      [
+        38,
+        17,
+        40,
+        25
+      ],
+      3,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        38,
+        17,
+        43,
+        19
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        41,
+        17,
+        43,
+        22
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        41,
+        20,
+        43,
+        25
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        38,
+        23,
+        43,
+        25
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      23,
+      [
+        38,
+        20,
+        40,
+        28
+      ],
+      3,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      23,
+      [
+        38,
+        23,
+        40,
+        31
+      ],
+      3,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      23,
+      [
+        38,
+        26,
+        40,
+        34
+      ],
+      3,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      31,
+      [
+        32,
+        29,
+        40,
+        34
+      ],
+      4,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      16,
+      [
+        35,
+        30,
+        40,
+        34
+      ],
+      2,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        38,
+        32,
+        40,
+        37
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      23,
+      [
+        38,
+        32,
+        40,
+        40
+      ],
+      3,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      23,
+      [
+        38,
+        29,
+        40,
+        37
+      ],
+      3,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      23,
+      [
+        38,
+        26,
+        40,
+        34
+      ],
+      3,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      23,
+      [
+        38,
+        23,
+        40,
+        31
+      ],
+      3,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      23,
+      [
+        38,
+        20,
+        40,
+        28
+      ],
+      3,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      23,
+      [
+        38,
+        17,
+        40,
+        25
+      ],
+      3,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        38,
+        17,
+        43,
+        19
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        41,
+        17,
+        43,
+        22
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        41,
+        20,
+        43,
+        25
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        38,
+        23,
+        43,
+        25
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      23,
+      [
+        38,
+        20,
+        40,
+        28
+      ],
+      3,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      23,
+      [
+        38,
+        23,
+        40,
+        31
+      ],
+      3,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      23,
+      [
+        38,
+        26,
+        40,
+        34
+      ],
+      3,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      31,
+      [
+        29,
+        29,
+        40,
+        34
+      ],
+      4,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      16,
+      [
+        35,
+        30,
+        40,
+        34
+      ],
+      2,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        38,
+        32,
+        40,
+        37
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        38,
+        35,
+        40,
+        40
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      23,
+      [
+        38,
+        35,
+        40,
+        43
+      ],
+      3,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      23,
+      [
+        38,
+        32,
+        40,
+        40
+      ],
+      3,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      23,
+      [
+        38,
+        29,
+        40,
+        37
+      ],
+      3,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      23,
+      [
+        38,
+        26,
+        40,
+        34
+      ],
+      3,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      23,
+      [
+        38,
+        23,
+        40,
+        31
+      ],
+      3,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      23,
+      [
+        38,
+        20,
+        40,
+        28
+      ],
+      3,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      23,
+      [
+        38,
+        17,
+        40,
+        25
+      ],
+      3,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        38,
+        17,
+        43,
+        19
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        41,
+        17,
+        43,
+        22
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        41,
+        20,
+        43,
+        25
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        38,
+        23,
+        43,
+        25
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      23,
+      [
+        38,
+        20,
+        40,
+        28
+      ],
+      3,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      23,
+      [
+        38,
+        23,
+        40,
+        31
+      ],
+      3,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      23,
+      [
+        38,
+        26,
+        40,
+        34
+      ],
+      3,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      31,
+      [
+        23,
+        29,
+        40,
+        34
+      ],
+      4,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      16,
+      [
+        35,
+        30,
+        40,
+        34
+      ],
+      2,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        38,
+        32,
+        40,
+        37
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        38,
+        35,
+        40,
+        40
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      23,
+      [
+        35,
+        38,
+        43,
+        40
+      ],
+      3,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        41,
+        38,
+        43,
+        43
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        38,
+        41,
+        43,
+        43
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        35,
+        41,
+        40,
+        43
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        35,
+        38,
+        37,
+        43
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        35,
+        35,
+        37,
+        40
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        35,
+        35,
+        40,
+        37
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      23,
+      [
+        38,
+        32,
+        40,
+        40
+      ],
+      3,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      23,
+      [
+        38,
+        29,
+        40,
+        37
+      ],
+      3,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      23,
+      [
+        38,
+        26,
+        40,
+        34
+      ],
+      3,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      23,
+      [
+        38,
+        23,
+        40,
+        31
+      ],
+      3,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      23,
+      [
+        38,
+        20,
+        40,
+        28
+      ],
+      3,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      23,
+      [
+        38,
+        17,
+        40,
+        25
+      ],
+      3,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      10,
+      [
+        38,
+        17,
+        43,
+        19
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        41,
+        17,
+        43,
+        22
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      10,
+      [
+        41,
+        20,
+        43,
+        25
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      10,
+      [
+        38,
+        23,
+        43,
+        25
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      23,
+      [
+        38,
+        20,
+        40,
+        28
+      ],
+      3,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      23,
+      [
+        38,
+        23,
+        40,
+        31
+      ],
+      3,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      2,
+      null,
+      23,
+      [
+        38,
+        26,
+        40,
+        34
+      ],
+      3,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      50,
+      [
+        20,
+        18,
+        40,
+        34
+      ],
+      7,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      4,
+      null,
+      16,
+      [
+        35,
+        30,
+        40,
+        34
+      ],
+      2,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        38,
+        29,
+        40,
+        34
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        38,
+        26,
+        40,
+        31
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        38,
+        23,
+        40,
+        28
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        38,
+        20,
+        40,
+        25
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      1,
+      null,
+      10,
+      [
+        38,
+        17,
+        40,
+        22
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      9,
+      [
+        36,
+        17,
+        40,
+        19
+      ],
+      1,
+      7,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ],
+    [
+      3,
+      null,
+      9,
+      [
+        32,
+        17,
+        37,
+        19
+      ],
+      1,
+      8,
+      "compose_pull_press_relay",
+      "sic_public_input_exploration",
+      "Release the matched control, position the movable pieces and trigger the press to open the exit",
+      8
+    ]
+  ],
+  "decisions": {
+    "compare_public_input": 6,
+    "plan_observed_placement": 41,
+    "compose_matched_pull_circuits": 87,
+    "compose_pull_pressure_access": 197,
+    "compose_pull_press_relay": 160
+  },
+  "usage": {
+    "sic_public_input_exploration": 491
+  },
+  "actions": 491,
+  "levels": 8,
+  "reason": "target_levels_completed",
+  "status": "stopped",
+  "authority": 491,
+  "solverFamilies": 185,
+  "levelStats": [
+    {
+      "level": 1,
+      "won": true,
+      "activeMs": 6945,
+      "budget": {
+        "actions": 57,
+        "activeTimeMs": 96000,
+        "source": "docs/migration/ss22-evidence/sic-continuity.txt :: successful executed-ticket continuity table; game=SS03; level=1; commands=47; no measured time",
+        "timeBasis": "estimated_from_actions"
+      },
+      "actions": 47,
+      "ms": 7592,
+      "gameMs": 17,
+      "costs": {
+        "init": {
+          "ms": 676,
+          "count": 1
+        },
+        "advance": {
+          "ms": 5068,
+          "count": 47
+        },
+        "resume": {
+          "ms": 1330,
+          "count": 12
+        }
+      },
+      "graph": "8521d7d027a77dc7fcda8be0e3d6167a7504c261f5bf66ae7bb5d0325176bb78",
+      "deltas": 3402,
+      "acquiredRecords": 47,
+      "nodes": 642,
+      "traceEvents": 128,
+      "prefixHash": "219be742ac721423e39da339feddc026a98627f2d9a5d4d90020a9710db30fd3",
+      "scoredMs": 7464,
+      "settlementMs": 128
+    },
+    {
+      "level": 2,
+      "won": true,
+      "activeMs": 3869,
+      "budget": {
+        "actions": 33,
+        "activeTimeMs": 55000,
+        "source": "docs/migration/ss22-evidence/sic-continuity.txt :: successful executed-ticket continuity table; game=SS03; level=2; commands=27; no measured time",
+        "timeBasis": "estimated_from_actions"
+      },
+      "actions": 27,
+      "ms": 4299,
+      "gameMs": 15,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 3273,
+          "count": 27
+        },
+        "resume": {
+          "ms": 672,
+          "count": 7
+        }
+      },
+      "graph": "afa8601a4b4dd3d34d2d091f6f0fd62a73995977edf82b8d7a0c2767cb788d1c",
+      "deltas": 5061,
+      "acquiredRecords": 74,
+      "nodes": 809,
+      "traceEvents": 128,
+      "prefixHash": "59e8e87b7d961b8c2313cf5173aecbb1b8c5afead328dd32f504c15f053cefa6",
+      "scoredMs": 3874,
+      "settlementMs": 425
+    },
+    {
+      "level": 3,
+      "won": true,
+      "activeMs": 7052,
+      "budget": {
+        "actions": 76,
+        "activeTimeMs": 128000,
+        "source": "docs/migration/ss22-evidence/sic-continuity.txt :: successful executed-ticket continuity table; game=SS03; level=3; commands=63; no measured time",
+        "timeBasis": "estimated_from_actions"
+      },
+      "actions": 63,
+      "ms": 8028,
+      "gameMs": 22,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 6680,
+          "count": 63
+        },
+        "resume": {
+          "ms": 546,
+          "count": 5
+        }
+      },
+      "graph": "1df5bf5a2f565e5b182320426769293af5d03a7349f663524a05a51d54c0c76d",
+      "deltas": 6364,
+      "acquiredRecords": 137,
+      "nodes": 1046,
+      "traceEvents": 128,
+      "prefixHash": "665f6181bda059dee99bfd62fe8c6abdcad98bfbece8095399fda8a32ea77335",
+      "scoredMs": 7629,
+      "settlementMs": 400
+    },
+    {
+      "level": 4,
+      "won": true,
+      "activeMs": 4951,
+      "budget": {
+        "actions": 48,
+        "activeTimeMs": 81000,
+        "source": "docs/migration/ss22-evidence/sic-continuity.txt :: successful executed-ticket continuity table; game=SS03; level=4; commands=40; no measured time",
+        "timeBasis": "estimated_from_actions"
+      },
+      "actions": 40,
+      "ms": 5453,
+      "gameMs": 8,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 4589,
+          "count": 40
+        },
+        "resume": {
+          "ms": 466,
+          "count": 4
+        }
+      },
+      "graph": "57f5962d33c13c7d2f21380996399f40ec1f9a2e5567b86a0d0267c00e9afcb9",
+      "deltas": 7389,
+      "acquiredRecords": 177,
+      "nodes": 1218,
+      "traceEvents": 128,
+      "prefixHash": "655e49f8d57f94324bbe1a310e567b3903c9abcbabaac22a67594b6b6dae4bc8",
+      "scoredMs": 4753,
+      "settlementMs": 700
+    },
+    {
+      "level": 5,
+      "won": true,
+      "activeMs": 5311,
+      "budget": {
+        "actions": 46,
+        "activeTimeMs": 77000,
+        "source": "docs/migration/ss22-evidence/sic-continuity.txt :: successful executed-ticket continuity table; game=SS03; level=5; commands=38; no measured time",
+        "timeBasis": "estimated_from_actions"
+      },
+      "actions": 38,
+      "ms": 5946,
+      "gameMs": 7,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 5213,
+          "count": 38
+        },
+        "resume": {
+          "ms": 309,
+          "count": 3
+        }
+      },
+      "graph": "c3ed7d2d5b036cb7e184a7e79004a839a12b1da994a4d2d243149a08341528bb",
+      "deltas": 8183,
+      "acquiredRecords": 215,
+      "nodes": 1372,
+      "traceEvents": 128,
+      "prefixHash": "506a837570b378441f40faa0c070a44d66bbfaed78980b41c1e1a35b320a45d3",
+      "scoredMs": 5196,
+      "settlementMs": 750
+    },
+    {
+      "level": 6,
+      "won": true,
+      "activeMs": 7065,
+      "budget": {
+        "actions": 68,
+        "activeTimeMs": 114000,
+        "source": "docs/migration/ss22-evidence/sic-continuity.txt :: successful executed-ticket continuity table; game=SS03; level=6; commands=56; no measured time",
+        "timeBasis": "estimated_from_actions"
+      },
+      "actions": 56,
+      "ms": 7769,
+      "gameMs": 10,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 6577,
+          "count": 56
+        },
+        "resume": {
+          "ms": 641,
+          "count": 5
+        }
+      },
+      "graph": "f6ee51f4e608884daefe06bf047ad5812ed82e4ee58f813495d4e9869d29680a",
+      "deltas": 9461,
+      "acquiredRecords": 271,
+      "nodes": 1584,
+      "traceEvents": 128,
+      "prefixHash": "4ed322a8edb2e16f320c56ef6b01f58df4cf03a52a4d8b40186b06e177cb0298",
+      "scoredMs": 7110,
+      "settlementMs": 659
+    },
+    {
+      "level": 7,
+      "won": true,
+      "activeMs": 9353,
+      "budget": {
+        "actions": 72,
+        "activeTimeMs": 122000,
+        "source": "docs/migration/ss22-evidence/sic-continuity.txt :: successful executed-ticket continuity table; game=SS03; level=7; commands=60; no measured time",
+        "timeBasis": "estimated_from_actions"
+      },
+      "actions": 60,
+      "ms": 10162,
+      "gameMs": 13,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 8316,
+          "count": 60
+        },
+        "resume": {
+          "ms": 1203,
+          "count": 11
+        }
+      },
+      "graph": "18b948e935dd0fe5db8fb082fc4b6d349a67a9b7c6f1b933bb1866a4fdda57c1",
+      "deltas": 12151,
+      "acquiredRecords": 331,
+      "nodes": 1930,
+      "traceEvents": 128,
+      "prefixHash": "ee9941d3a7766645779bfa1e965c2c24f963503332c5ef8724d6796f4b1c693a",
+      "scoredMs": 8784,
+      "settlementMs": 1379
+    },
+    {
+      "level": 8,
+      "won": true,
+      "activeMs": 28487,
+      "budget": {
+        "actions": 190,
+        "activeTimeMs": 324000,
+        "source": "docs/migration/ss22-evidence/sic-continuity.txt :: successful executed-ticket continuity table; game=SS03; level=8; commands=160; no measured time",
+        "timeBasis": "estimated_from_actions"
+      },
+      "actions": 160,
+      "ms": 30736,
+      "gameMs": 34,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 25016,
+          "count": 160
+        },
+        "resume": {
+          "ms": 3965,
+          "count": 19
+        }
+      },
+      "graph": "a3dd4c7daec5b5c8ffa38e7f061f63b95f68eb6b16b91f0ab8c95b27f7f741f7",
+      "deltas": 17076,
+      "acquiredRecords": 491,
+      "nodes": 2807,
+      "traceEvents": 128,
+      "prefixHash": "e06f94f8470254872b27af9d412318d13f21207938841c94e5976fed8cba791f",
+      "scoredMs": 28714,
+      "settlementMs": 2022
+    }
+  ],
+  "trace": "e06f94f8470254872b27af9d412318d13f21207938841c94e5976fed8cba791f",
+  "detailsPath": "native.jsonl.audit.jsonl",
+  "eventsPath": "native.jsonl.audit-events.jsonl"
+}

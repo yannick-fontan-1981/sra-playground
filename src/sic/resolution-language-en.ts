@@ -1,4 +1,13 @@
 import { channelPigmentName } from './channel-pigment-name.ts';
+import { outlineResultText } from './outline-reading.ts';
+import { routeResultText } from './object-route-reading.ts';
+import { transferResultText } from './transfer-probe-reading.ts';
+import { pairResultText } from './gravity-pair-reading.ts';
+import { passageResultText } from './passage-count-reading.ts';
+import { squareResultText } from './repeated-square-reading.ts';
+import { supportResultText } from './support-transfer-reading.ts';
+import { isolatedResultText } from './isolated-readings.ts';
+import { previewResultText } from './witness-preview-reading.ts';
 import { captureChoiceRationale, choiceReasonClause, type CapturedChoiceRationale } from './choice-rationale.ts';
 import { action, count, hasBoundWording, input, noun, reference, relate, renderSentence, such, type Clause } from './reasoning-english.ts';
 import type { ResolutionLevel, ResolutionStep } from './resolution-summary.ts';
@@ -9,6 +18,20 @@ import type { ResolutionLevel, ResolutionStep } from './resolution-summary.ts';
 export function resolutionSentence(clause: Clause | undefined, palette: readonly string[] = [],
   choice?: CapturedChoiceRationale): string | undefined {
   if (!clause) return;
+  if (choice && clause.kind === 'sentences') {
+    const measured = squareResultText(choice,clause,palette) ?? supportResultText(choice,clause,palette)
+      ?? passageResultText(choice,clause,palette)
+      ?? pairResultText(choice,clause,palette)
+      ?? transferResultText(choice,clause,palette)
+      ?? routeResultText(choice,clause,palette)
+      ?? outlineResultText(choice,clause,palette)
+      ?? isolatedResultText(choice,clause,palette);
+    if (measured) return measured;
+  }
+  if (choice?.criterion === 'prepared.recheck_witnessed_preview') {
+    const preview = previewResultText(choice,clause);
+    if (preview) return preview;
+  }
   const describeInk = choice?.criterion.startsWith('channels.') ? channelPigmentName : undefined;
   if (hasBoundWording(clause, palette)) return renderSentence(clause, palette, describeInk);
   if (!choice || !captureChoiceRationale(choice, choice.capturedAt, choice.continuation)) return;
@@ -19,7 +42,8 @@ export function resolutionSentence(clause: Clause | undefined, palette: readonly
 }
 
 export function resultClauses(step: ResolutionStep): readonly (Clause | undefined)[] {
-  if (step.reasoning?.findingCoversObservation && step.reasoning.finding) return [step.reasoning.finding];
+  const extra = step.count === 1 && step.reasoning?.observation ? [step.reasoning.observation] : [];
+  if (step.reasoning?.findingCoversObservation && step.reasoning.finding) return [step.reasoning.finding, ...extra];
   const returns = step.check?.experimentVerdict;
   const check = returns === 'undecided' ? undefined : returns === 'supported' || returns === 'refuted'
     ? returns === 'supported' : step.check?.matched;
@@ -27,7 +51,7 @@ export function resultClauses(step: ResolutionStep): readonly (Clause | undefine
     subject: noun('return'), object: noun('prediction'), tense: 'past',
     destination: { preposition: 'after', term: input(step.command) },
   });
-  return [step.reasoning?.finding, step.boardFinding, prediction || undefined];
+  return [step.reasoning?.finding, step.boardFinding, prediction || undefined, ...extra];
 }
 
 export function preparationClause(commands: number, pending = false): Clause {

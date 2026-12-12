@@ -1,0 +1,84 @@
+name: SIC lot 1 verify and retain campaign viewer
+on:
+  push:
+    branches: [codex/sic-clarity-lot-1]
+    paths: [docs/diagnostics/sic-clarity-lot-1/campaign-2/install.json]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      actions: read
+      contents: write
+    env:
+      D: docs/diagnostics/sic-clarity-lot-1/campaign-2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Recover only the sealed replay archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/browser" "$RUNNER_TEMP/receipts"
+          file=$(jq -er '.file | select(test("^decisions-[0-9]+[.]json$"))' "$D/install.json")
+          id=$(jq -er '.id | select(test("^series-[0-9]+$"))' "$D/install.json")
+          echo "STAGE_ID=$id" >> "$GITHUB_ENV"
+          jq -r '.artifacts[] | [.id, .name, .digest] | @tsv' "$D/$file" |
+          while read -r aid name digest; do
+            [[ "$aid" =~ ^[0-9]+$ && "$name" =~ ^[a-z]+$ && "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$aid/zip" > "$RUNNER_TEMP/$name.zip"
+            echo "${digest#sha256:}  $RUNNER_TEMP/$name.zip" | sha256sum -c -
+            unzip -q "$RUNNER_TEMP/$name.zip" 'native/*' -d "$RUNNER_TEMP/receipts/$name"
+          done
+      - name: Install each independent field from its exact sealed evidence
+        run: |
+          node scripts/install-sic-lot1-campaign.mjs "$RUNNER_TEMP/receipts"
+          for file in "$RUNNER_TEMP"/receipts/*/native/execution.json; do echo "EXECUTION $(jq -c . "$file")"; done
+          npm ci > "$RUNNER_TEMP/browser/install.log" 2>&1
+          node node_modules/typescript/bin/tsc --noEmit
+          node --test tests/sic-lot1-viewer-admission.test.mjs tests/sic-clarity-lot-1-recovery.test.mjs > "$RUNNER_TEMP/browser/tests.log"
+          tail -9 "$RUNNER_TEMP/browser/tests.log"
+      - name: Check both reading modes, pixels and links in Chromium
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/browser-runtime/node_modules/playwright/index.mjs
+        run: |
+          dir="$RUNNER_TEMP/browser"
+          npm install --prefix "$RUNNER_TEMP/browser-runtime" --no-save --package-lock=false playwright@1.56.1 > "$dir/playwright.log" 2>&1
+          "$RUNNER_TEMP/browser-runtime/node_modules/.bin/playwright" install --with-deps chromium >> "$dir/playwright.log" 2>&1
+          node scripts/verify-sic-lot1-retained-viewer.mjs "$dir" "$D/$STAGE_ID-browser.json"
+          jq -e '.verified and (.errors|length == 0)' "$dir/viewer-check.json"
+          cp "$dir/viewer-check.json" "$D/$STAGE_ID-viewer.json"
+          jq -c '{chromium,verified,links:(.links|length),comparisonOrder,readingOrder}' "$dir/viewer-check.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lot1-browser-${{ github.sha }}
+          path: ${{ runner.temp }}/browser/
+          retention-days: 90
+      - name: Retain only the verified lot catalogues on the review branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/codex/sic-clarity-lot-1
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git add -- "$D/reviews" "$D/$STAGE_ID-results.json" "$D/$STAGE_ID-browser.json" "$D/$STAGE_ID-viewer.json" public/sic-lot-1-review/campaign-2
+          for source in $(jq -r '.[].sourceSha[:8]' "$D/$STAGE_ID-results.json" | sort -u); do
+            [[ "$source" =~ ^[a-f0-9]{8}$ ]]
+            git add -- "docs/diagnostics/sic-clarity-lot-1/native-$source"
+          done
+          git diff --cached --stat | tail -8
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Retain $STAGE_ID reviewed lot 1 catalogues, native receipts and Chromium verification"
+          gh auth setup-git
+          git push origin HEAD:refs/heads/codex/sic-clarity-lot-1
+          git rev-parse HEAD

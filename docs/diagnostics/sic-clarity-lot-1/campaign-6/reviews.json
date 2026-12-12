@@ -1,0 +1,212 @@
+{
+  "EVAS": {
+    "axes": [
+      4.4,
+      4.6,
+      4.6,
+      4.5
+    ],
+    "gain": "A16–18 puis A47–49 reprennent la longueur réellement acquise, sans annoncer une période. Après la rupture d’A49, A50 propose de changer de poste pour observer de nouveau.",
+    "limits": "La durée et les positions se répètent à A36 et A63. Après plusieurs attentes, le lecteur doit retrouver lui-même les autres fenêtres de franchissement possibles."
+  },
+  "SB26": {
+    "axes": [
+      4.6,
+      4.5,
+      4.7,
+      4.4
+    ],
+    "gain": "À A14–15, sélectionner le bon jeton laisse encore vide la troisième case. Le clic suivant répond à cette obligation. A57–58 et A74–75 donnent des témoins de sélection et de placement à comparer.",
+    "limits": "À A44 et A57, le lecteur doit vérifier sur l’image ce qui rend deux séquences identiques. L’ordre de l’inventaire désigne le premier candidat sans situer son rival. A108–112 répètent les mêmes contrôles au changement de case."
+  },
+  "SP80": {
+    "axes": [
+      4.6,
+      4.5,
+      4.7,
+      4.5
+    ],
+    "gain": "A67–69 confirment d’abord la position de la barre puis le choix du coude. Le déplacement est vérifiable immédiatement. La déviation du flux à A70–74 reste une prévision jusqu’au lancement.",
+    "limits": "À A35, le lecteur doit retrouver les chemins que libère la barre. A96–98 répètent les deux directions prévues sans isoler le couloir à préserver pour la pièce suivante. La différence entre un ordre possible et un ordre imposé reste difficile à juger."
+  },
+  "FUIT": {
+    "axes": [
+      4.6,
+      4.5,
+      4.6,
+      4.6
+    ],
+    "gain": "A2 dissocie la réponse inattendue et la position du sujet. A47–48 séparent contact et identité. À A159, le lâcher et la position observée désignent désormais le même pixel (39, 18).",
+    "limits": "A1, A14 et A28 demandent encore de comparer plusieurs ordres de fuite. À A190, la réussite ne permet pas de lever toute ambiguïté de superposition."
+  },
+  "CD82": {
+    "axes": [
+      4.3,
+      4.7,
+      4.7,
+      4.6
+    ],
+    "gain": "À A13, le déplacement sans peinture élimine huit hypothèses. A14 s’appuie sur l’accord des huit restantes et distingue les pixels modifiés des écarts à corriger. Le choix reste ouvert à A84–85.",
+    "limits": "Le lecteur doit distinguer les pixels modifiés des écarts restants. A85 donne 55 pour les deux mesures, ce qui peut masquer la différence malgré A14. Les positions répétées en A84 compliquent le passage du placement à la peinture."
+  },
+  "KLOT": {
+    "axes": [
+      4.5,
+      4.5,
+      4.5,
+      4.5
+    ],
+    "gain": "A8 sélectionne une pièce, A9 libère la place. À A13, les deux cases de la pièce jaune sont en position. A14 relie cette position à la descente finale et vérifie à l’image 4 l’insertion entière et la stabilité des autres pièces avant la transition. A63, A81 et A100 étendent le contrôle à trois cases.",
+    "limits": "A13 répète plusieurs fois la position et le contour. A51–55 demande de conserver en mémoire quelle pièce doit dégager le passage à une autre. L’enchaînement est plus lisible à l’arrivée que dans les manœuvres préparatoires."
+  },
+  "ISOS": {
+    "axes": [
+      4,
+      4.5,
+      4.5,
+      4.5
+    ],
+    "gain": "Le clic d’A1 permet de comparer la première face à l’exemple. A6 cible une extension latérale. À A27–28, le nombre de pièces manquantes passe de sept à six puis cinq, et la première élévation justifie de réutiliser une face similaire. A33 vérifie le motif entier.",
+    "limits": "À A28, passer des coordonnées de la face à la région modifiée demande de relire le contrôle. A6 et A28 expliquent le résultat local plus nettement que le choix de la branche dans l’ensemble de la construction."
+  },
+  "KEYD": {
+    "axes": [
+      4,
+      4.5,
+      4.5,
+      4.5
+    ],
+    "gain": "A5 puis A20 distinguent la ressemblance visuelle de l’effet de stockage testé. A43 montre l’objet dans le premier emplacement libre. A44 change de priorité pour regagner de la réserve. À A126 et A144, la libération d’une place et le futur passage justifient le déplacement immédiat.",
+    "limits": "Le changement d’objectif entre A43 et A44 laisse au lecteur le soin de relier la réserve à la destination de l’objet. À A99, il faut encore distinguer la position dans l’inventaire de la case du passage et attendre le test de dépense."
+  },
+  "REGN": {
+    "axes": [
+      4.5,
+      4.7,
+      4.6,
+      4.6
+    ],
+    "gain": "A42–43 comparent les retours après le même prédécesseur. A62 et A65 séparent un suivi incertain d’une arrivée contredite. À A83–84, l’ordre des deux tests est enfin vérifiable avant chaque geste. Le retour temporaire puis les deux déplacements observés se lisent séparément.",
+    "limits": "À A30–55, les contours se ressemblent et le lecteur doit encore comparer plusieurs marqueurs éloignés. A92 ne tranche pas l’identité de la forme. Le changement des barres à A2 ou A132 ne suffit pas à identifier la condition de réussite."
+  },
+  "SS04": {
+    "axes": [
+      4.5,
+      4.7,
+      4.7,
+      4.7
+    ],
+    "gain": "À A48–51, la première silhouette est recouverte. La position attendue à A49 est contredite, puis la position réellement visible fonde la nouvelle approche. A107–109 distingue un repère modifié d’une arrivée établie. A124–129 sépare visée, pixels changés et niveau toujours ouvert.",
+    "limits": "L’alternance entre les essais de contact et les vérifications de marque en A124–129 reste dense. Les indices locaux n’établissent pas le rôle exact de chaque pixel. A130 clôt la tentative, le reset reste indépendant et A131 reprend sur le plateau réinitialisé."
+  },
+  "TU93": {
+    "axes": [
+      4.5,
+      4.6,
+      4.7,
+      4.8
+    ],
+    "gain": "À A32–35 et A65–68, le lecteur distingue les deux carrés testés de la bordure et des motifs en mouvement. A62–64 rappelle le pas mesuré avant de le réutiliser. A142–143 puis A161 séparent un changement de marque d’un déplacement. A177 situe l’arrivée avant le mouvement des patrouilles.",
+    "limits": "Une série de tests sans mouvement, surtout A65–67, répète les deux positions. La stabilité des motifs ne prouve pas leur identité individuelle. Le recouvrement en A190 et A196 limite la localisation."
+  },
+  "FITE": {
+    "axes": [
+      4.3,
+      4.6,
+      4.5,
+      4.7
+    ],
+    "gain": "A17 distingue deux déplacements incompatibles avec une lecture trop simple de la commande. A18, A28 et A32 situent l’occupation d’une ouverture sans en faire une règle de réussite. À A38, A47, A57 et A64, la première arrivée et le dernier marqueur relèvent de deux images distinctes.",
+    "limits": "Les listes d’ouvertures restent longues en A17–18 et A28. La comparaison de deux formes qui se décalent ne dit pas toujours laquelle obéit à la commande. A32 laisse à juste titre la condition de réussite en suspens."
+  },
+  "ETAG": {
+    "axes": [
+      4.5,
+      4.6,
+      4.5,
+      4.7
+    ],
+    "gain": "A83 montre le centre de la pièce aligné sur le repère. À A129, la pièce le recouvre avec un léger décalage. Le suivi incertain de l’autre silhouette est isolé de cette réussite. A2–3 et A41–42 conservent le lien entre un essai et le contrôle de la surface.",
+    "limits": "La distinction entre centre et recouvrement reste coûteuse à lire aux demi-positions. À A196–197, les options de trajet et la répétition des contrôles ralentissent encore la lecture."
+  },
+  "GORI": {
+    "axes": [
+      4.3,
+      4.6,
+      4.6,
+      4.7
+    ],
+    "gain": "A13 garde le dernier point visible près de l’obstacle et A14 prépare l’essai de jauge. À A21, l’image 23 montre une superposition temporaire au bord. À A43, les images 6 et 7 situent deux silhouettes semblables sans forcer leur identification.",
+    "limits": "Les coordonnées dominent encore l’explication du réglage. La trajectoire entre les deux silhouettes d’A43 reste indéterminée. A21 ne permet pas d’attribuer l’ensemble du mouvement à une source certaine."
+  },
+  "G50T": {
+    "axes": [
+      4.5,
+      4.8,
+      4.8,
+      4.7
+    ],
+    "gain": "A29 explique le seul contact atteignable. Après les 23 pixels modifiés à A30 et la sauvegarde à A31, A32 sépare Down, Left et le besoin de sol au pas 6. A33 vérifie le retour. A220 signale la superposition et A280 garde la restauration au pas 11.",
+    "limits": "A32 et A298 restent denses. Une empreinte commune ne dénombre pas les pièces. Une variation simultanée ne prouve pas quelle pièce en est responsable."
+  },
+  "SS03": {
+    "axes": [
+      4.6,
+      4.7,
+      4.7,
+      4.7
+    ],
+    "gain": "A6–8 relient la case libérée, le premier essai et la marque. La barrière imprévue d’A37 interrompt la route. A161–171 distinguent le contrôle maintenu, la position à atteindre, la traction et la double ouverture. A65–66 restent intacts.",
+    "limits": "Le geste A170 ne répète plus le coût du trajet entier. A483 et A65–66 restent chargés. La file de silhouettes identiques ne donne pas d’identité individuelle."
+  },
+  "DC22": {
+    "axes": [
+      4.6,
+      4.7,
+      4.7,
+      4.7
+    ],
+    "gain": "Après la prise d’A194–196 et les repères d’A373–384, A387–390 départagent les directions et situent les arrêts hors des ouvertures. A405–409 séparent l’essai de direction du clic de sélection. Le compromis distance et coût d’A460–462 est conservé.",
+    "limits": "La réponse d’une même forme ne suffit pas à établir le contrôle direct. Le lien avec l’accès reste incertain à A391 et A409. Certaines positions intermédiaires sont des demi-pixels."
+  },
+  "THER": {
+    "axes": [
+      4.3,
+      4.5,
+      4.3,
+      4.5
+    ],
+    "gain": "A10–13 font passer le second choix au premier rang dans la comparaison suivante. Le lecteur voit quand la taille départage et quand seul l’ordre des essais décide. Les attentes suivent les mêmes repères que les choix.",
+    "limits": "Les mêmes débuts de phrase reviennent encore à A14–25. Les changements locaux ne donnent pas à eux seuls la règle globale de remplissage. Les constats chiffrés restent lourds."
+  },
+  "GIGO": {
+    "axes": [
+      4,
+      4.5,
+      4.5,
+      4.5
+    ],
+    "gain": "À A16, la sélection se vérifie avant le mouvement. A26–28 réemploient un déplacement précédemment observé puis préparent un dégagement. A52 suit le déplacement simultané de deux salles.",
+    "limits": "A27–28 demandent encore de visualiser des salles imbriquées et de retenir plusieurs ouvertures. La priorité des déplacements concurrents reste difficile à reconstruire."
+  },
+  "HOLE": {
+    "axes": [
+      4,
+      4.5,
+      4.5,
+      4.5
+    ],
+    "gain": "A4–5 distinguent la sélection de la peinture. A31 vérifie un repère déjà rencontré. À A78, les cinq régions restantes sont dénombrées avant que leur couleur ne se confonde avec le reste.",
+    "limits": "Le centre entre deux lignes à A31 ralentit la lecture. A78 répète la correspondance de couleur. La généralité de la propagation aux autres poches reste à vérifier."
+  },
+  "SWCH": {
+    "axes": [
+      4.5,
+      4.5,
+      4.5,
+      4.5
+    ],
+    "gain": "Le refus de mouvement en A7 et la redirection d’A13 ont des effets différents sur la suite. À A165 la hausse de 34 à 40 donne une vérification simple de la marge prévue pour le retour.",
+    "limits": "Les trajets répétés vers le cadre prennent beaucoup de place. A158–166 exigent de garder en mémoire le trajet de retour pour juger les autres options."
+  }
+}

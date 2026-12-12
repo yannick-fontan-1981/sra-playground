@@ -17,7 +17,7 @@ test('only the measured command reaching the enclosed mark establishes a one-mov
     from: [18, 8], to: [22, 8], target: [22, 8], controlledInk: 10, activeColor: 9,
     inactiveColor: 8, controls: { ACTION4: [4, 0] } };
   const why = (patch: Partial<SupportChoiceFacts>) => renderSentence(supportChoiceRationale({ ...facts, ...patch }, ['obs']).clause);
-  assert.match(why({}), /can reach the enclosed mark at pixel \(22, 8\) in 1 move/);
+  assert.match(why({}), /can reach the enclosed mark at pixel \(23, 9\) in 1 move/);
   for (const patch of [{ controls: {} }, { command: 'ACTION2' }, { from: null }, { to: [26, 8] as const }]) {
     assert.doesNotMatch(why(patch), /in 1 move/);
   }
@@ -57,21 +57,21 @@ test('public requests retain both alternatives, reset evidence and unresolved or
     await family.record(before, after, proposal.actions[0]!, board.frame, next.before.frame, proposal, 0, [next.before.frame]);
   }
   const at = (id: number) => texts.get(id)!;
-  assert.match(at(73).why, /11 commands.*blue unserved support.*request at pixel \(24, 57\) changes or the request at pixel \(31, 57\) changes/);
-  assert.match(at(75).why, /earlier crossing restored.*timing of the earlier crossing at pixel \(46, 34\)/);
+  assert.match(at(73).why, /11 commands.*blue unserved support.*request at pixel \(25, 58\) changes or the request at pixel \(32, 58\) changes/);
+  assert.match(at(75).why, /earlier crossing restored.*timing of the earlier crossing at pixel \(47, 35\)/);
   assert.doesNotMatch(at(77).why, /avoids the timing/);
-  assert.match(at(86).check, /stays.*request at pixel \(24, 57\).*or.*request at pixel \(31, 57\)/);
-  assert.match(at(93).why, /1 request lacks a recorded change.*request at pixel \(31, 57\) changes/);
-  assert.match(at(93).check, /earlier change of the request at pixel \(24, 57\) remains visible/);
-  assert.match(at(102).why, /projected position at pixel \(38, 34\) remains unconfirmed/);
+  assert.match(at(86).check, /stays.*request at pixel \(25, 58\).*or.*request at pixel \(32, 58\)/);
+  assert.match(at(93).why, /1 request lacks a recorded change.*request at pixel \(32, 58\) changes/);
+  assert.match(at(93).check, /earlier change of the request at pixel \(25, 58\) remains visible/);
+  assert.match(at(102).why, /projected position at pixel \(39, 35\) remains unconfirmed/);
   assert.doesNotMatch(at(102).check, /moves from/);
   assert.doesNotMatch(at(107).why, /unconfirmed/);
   assert.match(at(118).why, /earlier crossing restored/);
   assert.doesNotMatch(at(118).why, /did not remain/);
-  assert.match(at(138).why, /earlier change of the request at pixel \(24, 57\) did not remain visible/);
-  assert.match(at(141).why, /avoids the timing of the earlier crossing at pixel \(46, 26\)/);
+  assert.match(at(138).why, /earlier change of the request at pixel \(25, 58\) did not remain visible/);
+  assert.match(at(141).why, /avoids the timing of the earlier crossing at pixel \(47, 27\)/);
   assert.doesNotMatch(at(141).why, /\(50, 18\)/);
-  assert.match(at(156).why, /timing of the earlier crossing at pixel \(50, 18\)/);
+  assert.match(at(156).why, /timing of the earlier crossing at pixel \(51, 19\)/);
   assert.ok(at(156).evidence.includes(corpus.rows[138 - corpus.firstSequence].ref));
   assert.doesNotMatch(at(158).why, /avoids the timing/);
 });

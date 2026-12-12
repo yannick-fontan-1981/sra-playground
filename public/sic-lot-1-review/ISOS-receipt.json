@@ -1,0 +1,990 @@
+{
+  "code": "ISOS",
+  "sourceIdentitySchema": "sic.measured-source-identity.v2",
+  "sourceSha": "73aa8ed06f3bfdcf2d64e071d6ae750c8faf2817",
+  "checkoutDirty": false,
+  "sourceDirty": false,
+  "sourceTreeFingerprint": "ea16adb0b411848c34942e94eca31154b77bc37cd9291fac8c28aeba908224f4",
+  "frozenSourceTreeFingerprint": "ea16adb0b411848c34942e94eca31154b77bc37cd9291fac8c28aeba908224f4",
+  "instrumentationSha": "73aa8ed06f3bfdcf2d64e071d6ae750c8faf2817",
+  "startLevel": 1,
+  "target": 6,
+  "mode": "sic",
+  "parallelWorkers": 1,
+  "wallMs": 22912,
+  "rationaleAudit": {
+    "actions": 33,
+    "unavailable": 0,
+    "missingWhy": 0,
+    "restatedPlan": 0,
+    "missingChoice": 0,
+    "invalidChoice": 0,
+    "untraceableEvidence": 0,
+    "futureEvidence": 0,
+    "foreignEvidence": 0,
+    "unreviewed": 33,
+    "qualified": 0,
+    "gaps": 33,
+    "operations": 33,
+    "recoveryEvents": 0,
+    "recoveryGaps": 0,
+    "timelineActions": 33,
+    "coverageComplete": true,
+    "levelCoverage": [
+      {
+        "level": 1,
+        "actions": 3,
+        "timeline": 3,
+        "completedAt": 3
+      },
+      {
+        "level": 2,
+        "actions": 4,
+        "timeline": 4,
+        "completedAt": 7
+      },
+      {
+        "level": 3,
+        "actions": 5,
+        "timeline": 5,
+        "completedAt": 12
+      },
+      {
+        "level": 4,
+        "actions": 5,
+        "timeline": 5,
+        "completedAt": 17
+      },
+      {
+        "level": 5,
+        "actions": 7,
+        "timeline": 7,
+        "completedAt": 24
+      },
+      {
+        "level": 6,
+        "actions": 9,
+        "timeline": 9,
+        "completedAt": 33
+      }
+    ]
+  },
+  "eventTrace": "3f5e32f74e9ccbc04b330a3a580e98dd65a27b06b49a2f232e215d0653a45c8a",
+  "auditMs": 328,
+  "recoveries": {
+    "reset": 0,
+    "undo": 0
+  },
+  "resumes": 32,
+  "gaps": {
+    "continued": {
+      "count": 0,
+      "median": null
+    },
+    "boundary": {
+      "count": 32,
+      "median": 532
+    }
+  },
+  "series": [],
+  "pathKinds": [],
+  "effects": [
+    [
+      6,
+      {
+        "x": 33,
+        "y": 23
+      },
+      76,
+      [
+        29,
+        21,
+        39,
+        31
+      ],
+      1,
+      0,
+      "test_matching_surface",
+      "sic_facet_growth",
+      "Test a bounded area that matches the example",
+      1
+    ],
+    [
+      6,
+      {
+        "x": 33,
+        "y": 23
+      },
+      89,
+      [
+        29,
+        15,
+        39,
+        25
+      ],
+      1,
+      0,
+      "measure_visible_extension",
+      "sic_facet_growth",
+      "Test whether the top moves and the sides extend",
+      1
+    ],
+    [
+      6,
+      {
+        "x": 33,
+        "y": 17
+      },
+      240,
+      [
+        2,
+        15,
+        55,
+        62
+      ],
+      8,
+      1,
+      "repeat_verified_extension",
+      "sic_facet_growth",
+      "The previous click raised the top by 6 pixels, with both sides extending upward.",
+      2
+    ],
+    [
+      6,
+      {
+        "x": 27,
+        "y": 14
+      },
+      76,
+      [
+        23,
+        12,
+        33,
+        22
+      ],
+      1,
+      1,
+      "test_matching_surface",
+      "sic_facet_growth",
+      "Test a bounded area that matches the example",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 27,
+        "y": 14
+      },
+      89,
+      [
+        23,
+        6,
+        33,
+        16
+      ],
+      1,
+      1,
+      "repeat_verified_extension",
+      "sic_facet_growth",
+      "Repeat the measured extension toward the reference",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 31,
+        "y": 18
+      },
+      89,
+      [
+        29,
+        15,
+        39,
+        25
+      ],
+      1,
+      1,
+      "extend_visible_side_toward_reference",
+      "sic_facet_growth",
+      "Test an exposed side for the missing branch of the reference",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 37,
+        "y": 21
+      },
+      350,
+      [
+        8,
+        6,
+        55,
+        62
+      ],
+      8,
+      2,
+      "repeat_verified_side_extension",
+      "sic_facet_growth",
+      "Extend the branch from a face whose effect was verified",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 33,
+        "y": 23
+      },
+      76,
+      [
+        29,
+        21,
+        39,
+        31
+      ],
+      1,
+      2,
+      "test_matching_surface",
+      "sic_facet_growth",
+      "Test a bounded area that matches the example",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 33,
+        "y": 23
+      },
+      89,
+      [
+        29,
+        15,
+        39,
+        25
+      ],
+      1,
+      2,
+      "repeat_verified_extension",
+      "sic_facet_growth",
+      "Repeat the measured extension toward the reference",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 31,
+        "y": 28
+      },
+      89,
+      [
+        23,
+        24,
+        33,
+        34
+      ],
+      1,
+      2,
+      "extend_visible_side_toward_reference",
+      "sic_facet_growth",
+      "Test an exposed side for the missing branch of the reference",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 33,
+        "y": 17
+      },
+      99,
+      [
+        28,
+        9,
+        40,
+        19
+      ],
+      1,
+      2,
+      "repeat_verified_extension",
+      "sic_facet_growth",
+      "Repeat the measured extension toward the reference",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 25,
+        "y": 31
+      },
+      416,
+      [
+        14,
+        9,
+        55,
+        62
+      ],
+      8,
+      3,
+      "repeat_verified_side_extension",
+      "sic_facet_growth",
+      "Extend the branch from a face whose effect was verified",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 21,
+        "y": 23
+      },
+      76,
+      [
+        17,
+        21,
+        27,
+        31
+      ],
+      1,
+      3,
+      "test_matching_surface",
+      "sic_facet_growth",
+      "Test a bounded area that matches the example",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 25,
+        "y": 27
+      },
+      89,
+      [
+        23,
+        24,
+        33,
+        34
+      ],
+      1,
+      3,
+      "extend_visible_side_toward_reference",
+      "sic_facet_growth",
+      "Test an exposed side for the missing branch of the reference",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 27,
+        "y": 26
+      },
+      99,
+      [
+        22,
+        18,
+        34,
+        28
+      ],
+      1,
+      3,
+      "repeat_verified_extension",
+      "sic_facet_growth",
+      "Repeat the measured extension toward the reference",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 31,
+        "y": 30
+      },
+      97,
+      [
+        29,
+        27,
+        40,
+        37
+      ],
+      1,
+      3,
+      "repeat_verified_side_extension",
+      "sic_facet_growth",
+      "Extend the branch from a face whose effect was verified",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 27,
+        "y": 20
+      },
+      352,
+      [
+        17,
+        18,
+        55,
+        62
+      ],
+      8,
+      4,
+      "repeat_verified_extension",
+      "sic_facet_growth",
+      "Repeat the measured extension toward the reference",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 33,
+        "y": 23
+      },
+      76,
+      [
+        29,
+        21,
+        39,
+        31
+      ],
+      1,
+      4,
+      "test_matching_surface",
+      "sic_facet_growth",
+      "Test a bounded area that matches the example",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 33,
+        "y": 23
+      },
+      89,
+      [
+        29,
+        15,
+        39,
+        25
+      ],
+      1,
+      4,
+      "repeat_verified_extension",
+      "sic_facet_growth",
+      "Repeat the measured extension toward the reference",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 33,
+        "y": 17
+      },
+      99,
+      [
+        28,
+        9,
+        40,
+        19
+      ],
+      1,
+      4,
+      "repeat_verified_extension",
+      "sic_facet_growth",
+      "Repeat the measured extension toward the reference",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 31,
+        "y": 16
+      },
+      84,
+      [
+        23,
+        12,
+        33,
+        22
+      ],
+      1,
+      4,
+      "extend_visible_side_toward_reference",
+      "sic_facet_growth",
+      "Test an exposed side for the missing branch of the reference",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 25,
+        "y": 19
+      },
+      89,
+      [
+        17,
+        15,
+        27,
+        25
+      ],
+      1,
+      4,
+      "repeat_verified_side_extension",
+      "sic_facet_growth",
+      "Extend the branch from a face whose effect was verified",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 21,
+        "y": 17
+      },
+      99,
+      [
+        16,
+        9,
+        28,
+        19
+      ],
+      1,
+      4,
+      "repeat_verified_extension",
+      "sic_facet_growth",
+      "Repeat the measured extension toward the reference",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 25,
+        "y": 15
+      },
+      454,
+      [
+        16,
+        9,
+        57,
+        62
+      ],
+      8,
+      5,
+      "extend_visible_side_toward_reference",
+      "sic_facet_growth",
+      "Add a piece in front of an earlier piece using a face that is still visible",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 33,
+        "y": 23
+      },
+      76,
+      [
+        29,
+        21,
+        39,
+        31
+      ],
+      1,
+      5,
+      "test_matching_surface",
+      "sic_facet_growth",
+      "Test a bounded area that matches the example",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 37,
+        "y": 27
+      },
+      89,
+      [
+        35,
+        24,
+        45,
+        34
+      ],
+      1,
+      5,
+      "extend_visible_side_toward_reference",
+      "sic_facet_growth",
+      "Test an exposed side for the missing branch of the reference",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 39,
+        "y": 26
+      },
+      99,
+      [
+        34,
+        18,
+        46,
+        28
+      ],
+      1,
+      5,
+      "repeat_verified_extension",
+      "sic_facet_growth",
+      "Repeat the measured extension toward the reference",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 39,
+        "y": 20
+      },
+      81,
+      [
+        35,
+        12,
+        45,
+        22
+      ],
+      1,
+      5,
+      "repeat_verified_extension",
+      "sic_facet_growth",
+      "Repeat the measured extension toward the reference",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 37,
+        "y": 19
+      },
+      88,
+      [
+        29,
+        15,
+        39,
+        25
+      ],
+      1,
+      5,
+      "extend_visible_side_toward_reference",
+      "sic_facet_growth",
+      "Test an exposed side for the missing branch of the reference",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 33,
+        "y": 17
+      },
+      99,
+      [
+        28,
+        9,
+        40,
+        19
+      ],
+      1,
+      5,
+      "repeat_verified_extension",
+      "sic_facet_growth",
+      "Repeat the measured extension toward the reference",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 31,
+        "y": 16
+      },
+      84,
+      [
+        23,
+        12,
+        33,
+        22
+      ],
+      1,
+      5,
+      "repeat_verified_side_extension",
+      "sic_facet_growth",
+      "Extend the branch from a face whose effect was verified",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 25,
+        "y": 19
+      },
+      89,
+      [
+        17,
+        15,
+        27,
+        25
+      ],
+      1,
+      5,
+      "repeat_verified_side_extension",
+      "sic_facet_growth",
+      "Extend the branch from a face whose effect was verified",
+      6
+    ],
+    [
+      6,
+      {
+        "x": 21,
+        "y": 17
+      },
+      321,
+      [
+        0,
+        0,
+        63,
+        62
+      ],
+      8,
+      6,
+      "repeat_verified_extension",
+      "sic_facet_growth",
+      "Repeat the measured extension toward the reference",
+      6
+    ]
+  ],
+  "decisions": {
+    "test_matching_surface": 6,
+    "measure_visible_extension": 1,
+    "repeat_verified_extension": 13,
+    "extend_visible_side_toward_reference": 7,
+    "repeat_verified_side_extension": 6
+  },
+  "usage": {
+    "sic_facet_growth": 33
+  },
+  "actions": 33,
+  "levels": 6,
+  "reason": "target_levels_completed",
+  "status": "stopped",
+  "authority": 33,
+  "solverFamilies": 185,
+  "levelStats": [
+    {
+      "level": 1,
+      "won": true,
+      "activeMs": 2190,
+      "budget": {
+        "actions": 8,
+        "activeTimeMs": 10000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=ISOS; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 3,
+      "ms": 2302,
+      "gameMs": 39,
+      "costs": {
+        "init": {
+          "ms": 967,
+          "count": 1
+        },
+        "advance": {
+          "ms": 822,
+          "count": 3
+        },
+        "resume": {
+          "ms": 403,
+          "count": 2
+        }
+      },
+      "graph": "b02c3078540d9fd7548021d821d2bc507357daadba4398498ad5ff23d6e2c1b7",
+      "deltas": 1084,
+      "acquiredRecords": 3,
+      "nodes": 449,
+      "traceEvents": 18,
+      "prefixHash": "cfa123ebda88519e2a5678023784a2449be6381ccec41e40b4ade48ef515d39a",
+      "scoredMs": 2183,
+      "settlementMs": 117
+    },
+    {
+      "level": 2,
+      "won": true,
+      "activeMs": 1770,
+      "budget": {
+        "actions": 9,
+        "activeTimeMs": 9000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=ISOS; level=2; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 4,
+      "ms": 1892,
+      "gameMs": 49,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 915,
+          "count": 4
+        },
+        "resume": {
+          "ms": 841,
+          "count": 4
+        }
+      },
+      "graph": "a2fe9f2862d427fc07f4f864f51edd64acd6d2850188dd5bd9cccd7df137ec5d",
+      "deltas": 1980,
+      "acquiredRecords": 7,
+      "nodes": 490,
+      "traceEvents": 42,
+      "prefixHash": "91041f9c253597406e2aea456c90067be36b71b7f788f256cd75e3ffdc585d22",
+      "scoredMs": 1765,
+      "settlementMs": 127
+    },
+    {
+      "level": 3,
+      "won": true,
+      "activeMs": 2195,
+      "budget": {
+        "actions": 10,
+        "activeTimeMs": 10000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=ISOS; level=3; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 5,
+      "ms": 2341,
+      "gameMs": 62,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 1172,
+          "count": 5
+        },
+        "resume": {
+          "ms": 1004,
+          "count": 5
+        }
+      },
+      "graph": "9297edcaa2770475b354e9b52d7ccf62590f1fb28064449d0ebc426f136bd02a",
+      "deltas": 3110,
+      "acquiredRecords": 12,
+      "nodes": 551,
+      "traceEvents": 72,
+      "prefixHash": "5ff4400086ac0b08ba79ed68a3c530250b3bbab1d32003930ab45288b8404527",
+      "scoredMs": 2208,
+      "settlementMs": 134
+    },
+    {
+      "level": 4,
+      "won": true,
+      "activeMs": 2693,
+      "budget": {
+        "actions": 10,
+        "activeTimeMs": 11000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=ISOS; level=4; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 5,
+      "ms": 2844,
+      "gameMs": 53,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 1437,
+          "count": 5
+        },
+        "resume": {
+          "ms": 1249,
+          "count": 5
+        }
+      },
+      "graph": "ec56ff776038966223323bdb1a404c30200fbab79fd5f0d21577f9b0d7f9f1f0",
+      "deltas": 4255,
+      "acquiredRecords": 17,
+      "nodes": 627,
+      "traceEvents": 102,
+      "prefixHash": "b28d897249b258fcdd751f30448b7282e2c7931922b69dd875897bc76130e456",
+      "scoredMs": 2691,
+      "settlementMs": 153
+    },
+    {
+      "level": 5,
+      "won": true,
+      "activeMs": 3597,
+      "budget": {
+        "actions": 12,
+        "activeTimeMs": 14000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=ISOS; level=5; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 7,
+      "ms": 3822,
+      "gameMs": 63,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 1911,
+          "count": 7
+        },
+        "resume": {
+          "ms": 1693,
+          "count": 7
+        }
+      },
+      "graph": "6d285780076cfa5c13e86a3fa9bf7b883f8f281fafffe070c510c97527fef575",
+      "deltas": 5853,
+      "acquiredRecords": 24,
+      "nodes": 728,
+      "traceEvents": 128,
+      "prefixHash": "ed3c7c728839d5c496d4d0172a75a127e77218c113378e0d7997ee749dd1f695",
+      "scoredMs": 3651,
+      "settlementMs": 171
+    },
+    {
+      "level": 6,
+      "won": true,
+      "activeMs": 8635,
+      "budget": {
+        "actions": 14,
+        "activeTimeMs": 16000,
+        "source": "docs/architecture/sic-v8-validation.md :: ISOS niveau 6, borner la croissance par les dimensions de la référence",
+        "timeBasis": "measured"
+      },
+      "actions": 9,
+      "ms": 8990,
+      "gameMs": 89,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 2753,
+          "count": 9
+        },
+        "resume": {
+          "ms": 5899,
+          "count": 9
+        }
+      },
+      "graph": "db8e95c5922cc4655ba39f382b06be110a92e1a29196974e143616d21e8caff1",
+      "deltas": 7920,
+      "acquiredRecords": 33,
+      "nodes": 870,
+      "traceEvents": 128,
+      "prefixHash": "ea3baf915647f9f03c096f4dc90706a06966ef7307f462bd4b9c1263796db9b8",
+      "scoredMs": 8828,
+      "settlementMs": 163
+    }
+  ],
+  "trace": "ea3baf915647f9f03c096f4dc90706a06966ef7307f462bd4b9c1263796db9b8",
+  "detailsPath": "native.jsonl.audit.jsonl",
+  "eventsPath": "native.jsonl.audit-events.jsonl"
+}

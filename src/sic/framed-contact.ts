@@ -581,12 +581,15 @@ function route(rows: NativeRows, body: Body, surface: NativeBox, directions: rea
   return candidates[0]?.plan ?? null;
 }
 
+type ColorContactProof = { from: number; to: number; at: NativePoint; before: string; after: string };
+
 function cycleProposal(family: string, plan: { cycle: NonNullable<Proposal['cycle']> } | { composite: NonNullable<Proposal['composite']> }
   | { glyphRoute: NonNullable<Proposal['glyphRoute']> } | { glyphWorkshop: NonNullable<Proposal['glyphWorkshop']> },
   observation: NativeObservation,
   mode: ReasoningMode | undefined,
   remaining: number,
   rows: NativeRows,
+  firstColorContact?: ColorContactProof,
 ): Proposal | null {
   const { local, step } = 'cycle' in plan ? plan.cycle : 'composite' in plan ? plan.composite
     : 'glyphRoute' in plan ? plan.glyphRoute : plan.glyphWorkshop;
@@ -596,6 +599,16 @@ function cycleProposal(family: string, plan: { cycle: NonNullable<Proposal['cycl
   const evidence: [string, ...string[]] = [ref, ...new Set([...local.refs, ...observedCycle].filter(value => value !== ref))];
   const rotationEvidence = step.purpose === 'test_rotation' && 'composite' in plan && hasOrientation(plan.composite.local)
     ? plan.composite.local.rotationEvidence : undefined;
+  // The first witnessed change explains why this property is worth testing.
+  // It does not predict the next ink or certify the station in a new layout.
+  const colorProof = step.purpose === 'test_color' && 'composite' in plan && firstColorContact
+    && plan.composite.local.transitions?.color[firstColorContact.from] === firstColorContact.to
+    && pointKey(step.target) === pointKey(plan.composite.local.layout.color)
+    && !('requests' in plan.composite.local.layout && plan.composite.local.layout.requests)
+      ? firstColorContact : undefined;
+  const primaryEvidence = rotationEvidence ?? colorProof?.after;
+  const proofRefs = [...new Set([...evidence, ...(rotationEvidence ? [rotationEvidence] : []),
+    ...(colorProof ? [colorProof.before, colorProof.after] : [])])];
   const facts = { input: step.action, expected: step.step, evidence };
   const inContact = pointKey(step.step) === pointKey(step.target);
   const choice = resolveNavigationPrimitives({ mode: mode ?? 'assimilation', evidence,
@@ -642,12 +655,12 @@ function cycleProposal(family: string, plan: { cycle: NonNullable<Proposal['cycl
         ...(actions.length > 1 ? { landingBefore: pixelsAt(rows, landing, local.layout.pitch) } : {}),
         resolutionExplanation: { ...explainCycleChoice(step, landing, index, known),
           choice: framedChoiceRationale({ kind: 'cycle', purpose: step.purpose, input: command.action_ref, contact: inContact, known,
-            current: local.at, target: step.target, step, model: local, reserve: step.units, distance: step.distance,
+            current: local.at, target: step.target, step, model: colorProof ? { ...local, colorProof } : local,
+            reserve: step.units, distance: step.distance,
             ...(shown ? { shown } : {}),
             budget: 'budget' in step ? step.budget : undefined, index, tracking: 'tracking' in step ? step.tracking : undefined },
-            [...new Set([...evidence, ...(rotationEvidence ? [rotationEvidence] : [])])]),
-          evidence: rotationEvidence && !evidence.includes(rotationEvidence) ? [...evidence, rotationEvidence] : evidence,
-          ...(rotationEvidence ? { primaryEvidence: rotationEvidence } : {}) } };
+            proofRefs),
+          evidence: proofRefs, ...(primaryEvidence ? { primaryEvidence } : {}) } };
     }),
     sicSituationCard: { strategy, need: 'Match the symbol and reach the exit within the reserve',
       situation: `${reason}. Reserve for ${step.units} moves. Current route ${step.distance} moves.`, evidence,
@@ -684,6 +697,7 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
   let gauge: { epoch: number; reading: CycleGauge } | null = null;
   let cycleModel: CycleKnowledge | null = null;
   let cycle: CycleState | null = null;
+  let firstColorContact: ColorContactProof | undefined;
   let compositeModel: CompositeCycleEvidence | null = null;
   let composite: CompositeCycleState | null = null;
   let glyphMemory: GlyphRouteMemory | null = null;
@@ -705,6 +719,7 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
     if (!local || !step) return null;
     const { pitch } = local.carry.memory;
     const projection = fogGlyphPrediction(local, step);
+    // fogGlyphChoice retains the rotation and target witnesses throughout the approach.
     const evidence: [string, ...string[]] = [ref, ...new Set([...local.refs, ...(projection?.refs ?? [])].filter(previous => previous !== ref))];
     const effectKnown = projection && (step.effect !== 'rotation' || step.rotationConfidence === 1);
     const probe = !!step.band || !!step.effect && step.effect !== 'charge' && step.effect !== 'transport' && !effectKnown;
@@ -772,7 +787,7 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
       : readOrientedCycle(rows, compositeModel, observation.level_epoch) ?? readCompositeCycle(rows, compositeModel, observation.level_epoch);
     const step = local ? hasOrientation(local) ? chooseOrientedCycleStep(rows, local, available, remaining)
       : chooseCompositeCycleStep(rows, local, available, remaining) : null;
-    return local && step ? cycleProposal(family, { composite: { local, step } }, observation, mode, remaining, rows) : null;
+    return local && step ? cycleProposal(family, { composite: { local, step } }, observation, mode, remaining, rows, firstColorContact) : null;
   }
   return {
     id: family,
@@ -983,16 +998,20 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
           && pixelsAt(second, walk.from, body.pitch).some((pixel, i) => pixel !== prior[i]);
         return { matched, seal_prefix: !matched, reason: matched ? 'declared_bfs_translation_confirmed' : 'declared_bfs_translation_diverged' };
       }
+      // Bind each reading to its own pair of boards, including the middle
+      // of a prefix. A later record() must never backfill an earlier step.
+      const resolutionObservation = { schema: 'sic.framed-step.v1', family,
+        beforeRef: before.observation_ref, afterRef: after.observation_ref, input: proposal.actions[index]!.action_ref };
       if (proposal.fogGlyph && !scored) {
         const { local, step } = proposal.fogGlyph;
         const observed = observeFogGlyphStep(second, local, step, after.observation_ref);
-        return { matched: observed?.matched ?? false, seal_prefix: true, reason: observed?.evidence ?? 'partial_map_landing_unresolved' };
+        return { resolutionObservation, matched: observed?.matched ?? false, seal_prefix: true, reason: observed?.evidence ?? 'partial_map_landing_unresolved' };
       }
       if (proposal.glyphRoute && !scored) {
         const { local, step } = proposal.glyphRoute;
         const from = step.walk?.[index - 1]?.step;
         const result = observeGlyphRoute(first, second, from ? { ...local, at: from } : local, cycleLeg(step, index), after.observation_ref);
-        return { matched: result?.matched ?? false, seal_prefix: complete || result?.matched !== true, reason: result?.reason ?? 'glyph_or_landing_unresolved' };
+        return { resolutionObservation, matched: result?.matched ?? false, seal_prefix: complete || result?.matched !== true, reason: result?.reason ?? 'glyph_or_landing_unresolved' };
       }
       if (proposal.glyphWorkshop && !scored) {
         const { local, step } = proposal.glyphWorkshop;
@@ -1006,19 +1025,19 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
         workshopReturns.set(proposal, [...returns.slice(0, index), {
           beforeRef: before.observation_ref, afterRef: after.observation_ref, result,
         }]);
-        return { matched: result?.matched ?? false, seal_prefix: complete || result?.matched !== true,
+        return { resolutionObservation, matched: result?.matched ?? false, seal_prefix: complete || result?.matched !== true,
           reason: result?.reason ?? 'glyph_or_landing_unresolved' };
       }
       if (proposal.composite && !scored) {
         const { local, step } = proposal.composite;
         const leg = cycleLeg(step, index);
         const observed = hasOrientation(local) ? observeOrientedCycleStep(first, second, local, leg) : observeCompositeCycleStep(first, second, local, leg);
-        return { matched: !!observed, seal_prefix: complete || !observed, reason: observed?.reason ?? 'glyph_or_reserve_prediction_contradicted' };
+        return { resolutionObservation, matched: !!observed, seal_prefix: complete || !observed, reason: observed?.reason ?? 'glyph_or_reserve_prediction_contradicted' };
       }
       if (proposal.cycle && !scored) {
         const { local, step } = proposal.cycle;
         const observed = observeCycleStep(second, first, local, cycleLeg(step, index));
-        return { matched: !!observed, seal_prefix: complete || !observed, reason: observed?.reason ?? 'cycle_or_reserve_prediction_contradicted' };
+        return { resolutionObservation, matched: !!observed, seal_prefix: complete || !observed, reason: observed?.reason ?? 'cycle_or_reserve_prediction_contradicted' };
       }
       const body = fallback ? proposal.adoptedBody : state.body;
       const moved = !scored && proposal.plan && body ? sameLanding(first, second, body, proposal.plan.landing, state.beneath) : null;
@@ -1241,6 +1260,10 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
           return { events: [], ...(observed?.evidence ? { reviewEvidence: observed.evidence } : {}) };
         }
         const observed = observeCompositeCycleStep(first, second, local, step);
+        if (observed?.changedColor && !observed.changedShape && !firstColorContact) {
+          firstColorContact = { from: observed.changedColor[0], to: observed.changedColor[1], at: step.step,
+            before: before.observation_ref, after: after.observation_ref };
+        }
         const repeated = !!observed?.symbol && !observed.matchesGoal && local.seen.includes(observed.symbol);
         const shape = local.transitions?.shape ?? {}, color = local.transitions?.color ?? {};
         const transitions = { shape: observed?.changedShape ? { ...shape, [observed.changedShape[0]]: observed.changedShape[1] } : shape,
@@ -1365,17 +1388,19 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
       return { events: [] };
     },
     state: () => ({ ...state, transfer, reserveMeter: transfer ? meter.state() : null, gauge, cycleModel, cycle, compositeModel, composite, glyphMemory, glyphRoute,
+      ...(firstColorContact ? { firstColorContact } : {}),
       ...(glyphWorkshop ? { glyphWorkshop } : {}), ...(fogCarry ? { fogCarry } : {}), ...(fogGlyph ? { fogGlyph } : {}) }),
     restore(value: NativeRecord) {
       const { transfer: savedTransfer, reserveMeter, gauge: savedGauge, cycleModel: savedModel, cycle: savedCycle,
         compositeModel: savedCompositeModel, composite: savedComposite, glyphMemory: savedGlyphMemory, glyphRoute: savedGlyphRoute,
-        glyphWorkshop: savedGlyphWorkshop, fogCarry: savedFogCarry, fogGlyph: savedFogGlyph,
+        firstColorContact: savedColorContact, glyphWorkshop: savedGlyphWorkshop, fogCarry: savedFogCarry, fogGlyph: savedFogGlyph,
         ...local } = structuredClone(value);
       state = local as State;
       transfer = (savedTransfer ?? null) as Transfer | null;
       gauge = (savedGauge ?? null) as typeof gauge;
       cycleModel = (savedModel ?? null) as CycleKnowledge | null;
       cycle = (savedCycle ?? null) as CycleState | null;
+      firstColorContact = savedColorContact as ColorContactProof | undefined;
       compositeModel = (savedCompositeModel ?? null) as CompositeCycleEvidence | null;
       composite = (savedComposite ?? null) as CompositeCycleState | null;
       glyphMemory = (savedGlyphMemory ?? null) as GlyphRouteMemory | null;

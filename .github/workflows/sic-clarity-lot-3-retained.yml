@@ -1,0 +1,64 @@
+name: SIC lot 3 retained viewer
+on:
+  push:
+    branches: [codex/sic-clarity-lot-3]
+    paths: [docs/diagnostics/sic-clarity-lot-3/viewer-recheck-22.json]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  retained-viewer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 78ff8aac5f8bcfe869777f02f1c1a9fe6ad6ea95
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Bind the diagnostic correction to the unchanged production trees
+        env:
+          VALIDATOR_SHA: ${{ github.sha }}
+        run: |
+          git fetch --depth=1 origin "$VALIDATOR_SHA"
+          git diff --exit-code HEAD "$VALIDATOR_SHA" -- src scripts tests experiments
+          d=docs/diagnostics/sic-clarity-lot-3
+          for name in verify-18-integration.mjs image-count-22.mjs image-count-22.test.mjs; do
+            git show "$VALIDATOR_SHA:$d/$name" > "$d/$name"
+          done
+          mkdir -p "$RUNNER_TEMP/retained/validation"
+          printf '{"source":"%s","validator":"%s","productionTreesEqual":true}\n' "$(git rev-parse HEAD)" "$VALIDATOR_SHA" > "$RUNNER_TEMP/retained/validation/validator-source.json"
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          repository: yannick-fontan-1981/sra-playground
+          run-id: 48717283885
+          github-token: ${{ github.token }}
+          name: sic-clarity-lot-3-78ff8aac5f8bcfe869777f02f1c1a9fe6ad6ea95-attempt-1
+          path: ${{ runner.temp }}/retained
+      - name: Validate exact fields and the seven conservative completion statements
+        run: |
+          set -eo pipefail
+          node --test docs/diagnostics/sic-clarity-lot-3/image-count-22.test.mjs | tee "$RUNNER_TEMP/retained/validation/image-contract.log"
+          node docs/diagnostics/sic-clarity-lot-3/verify-18-integration.mjs "$RUNNER_TEMP/retained" | tee "$RUNNER_TEMP/retained/validation/retained-fields.log"
+      - name: Verify the production renderer on the retained native evidence
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/sic-browser/node_modules/playwright/index.mjs
+        run: |
+          npm install --prefix "$RUNNER_TEMP/sic-browser" --no-save --package-lock=false playwright@1.56.1
+          "$RUNNER_TEMP/sic-browser/node_modules/.bin/playwright" install chromium
+          node scripts/verify-sic-joint-viewer.mjs "$RUNNER_TEMP/retained/projection" "$RUNNER_TEMP/retained/viewer" --physical
+          node docs/diagnostics/sic-clarity-lot-3/verify-18-integration.mjs "$RUNNER_TEMP/retained" --check-browser
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lot3-retained-viewer-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/retained/viewer/
+            ${{ runner.temp }}/retained/validation/validator-source.json
+            ${{ runner.temp }}/retained/validation/image-contract.log
+            ${{ runner.temp }}/retained/validation/retained-fields.log
+          if-no-files-found: error
+          retention-days: 30

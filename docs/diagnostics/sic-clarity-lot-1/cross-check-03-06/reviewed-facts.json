@@ -1,0 +1,294 @@
+{
+  "totals": {
+    "actions": 2114,
+    "fields": 6342,
+    "hashes": 4228,
+    "joins": 2102,
+    "paths": 66461,
+    "snapshotValues": 3230,
+    "earlier": 18,
+    "laterReviewOnly": 100,
+    "approved": {
+      "reason": 178,
+      "expectation": 734,
+      "result": 12
+    },
+    "inherited": 5418
+  },
+  "series": [
+    {
+      "sourceSha": "42e7cd34789dd5807f255b8952930dd635c1bd3d",
+      "runId": 48471840399,
+      "games": [
+        {
+          "game": "CD82",
+          "actions": 111,
+          "fields": 333,
+          "approved": {
+            "reason": 58,
+            "expectation": 87,
+            "result": 0
+          },
+          "hashes": 222,
+          "joins": 110,
+          "paths": 3575,
+          "snapshotValues": 0,
+          "earlier": 5,
+          "laterReviewOnly": 40
+        },
+        {
+          "game": "DC22",
+          "actions": 630,
+          "fields": 1890,
+          "approved": {
+            "reason": 1,
+            "expectation": 0,
+            "result": 6
+          },
+          "hashes": 1260,
+          "joins": 629,
+          "paths": 13810,
+          "snapshotValues": 0,
+          "earlier": 0,
+          "laterReviewOnly": 0
+        },
+        {
+          "game": "ETAG",
+          "actions": 274,
+          "fields": 822,
+          "approved": {
+            "reason": 5,
+            "expectation": 226,
+            "result": 0
+          },
+          "hashes": 548,
+          "joins": 273,
+          "paths": 7926,
+          "snapshotValues": 0,
+          "earlier": 0,
+          "laterReviewOnly": 0
+        }
+      ]
+    },
+    {
+      "sourceSha": "17ead5ea26d49f15c37a1e45d2ae9bf143feacda",
+      "runId": 48473060324,
+      "games": [
+        {
+          "game": "EVAS",
+          "actions": 86,
+          "fields": 258,
+          "approved": {
+            "reason": 16,
+            "expectation": 19,
+            "result": 0
+          },
+          "hashes": 172,
+          "joins": 85,
+          "paths": 2437,
+          "snapshotValues": 0,
+          "earlier": 0,
+          "laterReviewOnly": 60
+        },
+        {
+          "game": "FITE",
+          "actions": 64,
+          "fields": 192,
+          "approved": {
+            "reason": 12,
+            "expectation": 34,
+            "result": 0
+          },
+          "hashes": 128,
+          "joins": 63,
+          "paths": 1564,
+          "snapshotValues": 0,
+          "earlier": 0,
+          "laterReviewOnly": 0
+        },
+        {
+          "game": "FUIT",
+          "actions": 190,
+          "fields": 570,
+          "approved": {
+            "reason": 0,
+            "expectation": 0,
+            "result": 0
+          },
+          "hashes": 380,
+          "joins": 189,
+          "paths": 0,
+          "snapshotValues": 3230,
+          "earlier": 0,
+          "laterReviewOnly": 0
+        }
+      ]
+    },
+    {
+      "sourceSha": "1cbf184b1993db969491a811fd242a7ecadd962f",
+      "runId": 48474411488,
+      "games": [
+        {
+          "game": "G50T",
+          "actions": 301,
+          "fields": 903,
+          "approved": {
+            "reason": 7,
+            "expectation": 77,
+            "result": 6
+          },
+          "hashes": 602,
+          "joins": 300,
+          "paths": 16332,
+          "snapshotValues": 0,
+          "earlier": 0,
+          "laterReviewOnly": 0
+        },
+        {
+          "game": "GIGO",
+          "actions": 70,
+          "fields": 210,
+          "approved": {
+            "reason": 7,
+            "expectation": 18,
+            "result": 0
+          },
+          "hashes": 140,
+          "joins": 69,
+          "paths": 2218,
+          "snapshotValues": 0,
+          "earlier": 0,
+          "laterReviewOnly": 0
+        },
+        {
+          "game": "HOLE",
+          "actions": 78,
+          "fields": 234,
+          "approved": {
+            "reason": 64,
+            "expectation": 77,
+            "result": 0
+          },
+          "hashes": 156,
+          "joins": 77,
+          "paths": 2755,
+          "snapshotValues": 0,
+          "earlier": 0,
+          "laterReviewOnly": 0
+        }
+      ]
+    },
+    {
+      "sourceSha": "73aa8ed06f3bfdcf2d64e071d6ae750c8faf2817",
+      "runId": 48550003121,
+      "games": [
+        {
+          "game": "ISOS",
+          "actions": 33,
+          "fields": 99,
+          "approved": {
+            "reason": 5,
+            "expectation": 1,
+            "result": 0
+          },
+          "hashes": 66,
+          "joins": 32,
+          "paths": 1124,
+          "snapshotValues": 0,
+          "earlier": 13,
+          "laterReviewOnly": 0
+        },
+        {
+          "game": "KEYD",
+          "actions": 153,
+          "fields": 459,
+          "approved": {
+            "reason": 2,
+            "expectation": 89,
+            "result": 0
+          },
+          "hashes": 306,
+          "joins": 152,
+          "paths": 9112,
+          "snapshotValues": 0,
+          "earlier": 0,
+          "laterReviewOnly": 0,
+          "secondStepDisagreements": [
+            {
+              "action": 126,
+              "reserve": [
+                19,
+                18,
+                17
+              ]
+            },
+            {
+              "action": 131,
+              "reserve": [
+                14,
+                13,
+                12
+              ]
+            },
+            {
+              "action": 134,
+              "reserve": [
+                11,
+                10,
+                9
+              ]
+            },
+            {
+              "action": 137,
+              "reserve": [
+                8,
+                7,
+                6
+              ]
+            },
+            {
+              "action": 147,
+              "reserve": [
+                12,
+                11,
+                10
+              ]
+            },
+            {
+              "action": 149,
+              "reserve": [
+                10,
+                9,
+                8
+              ]
+            },
+            {
+              "action": 151,
+              "reserve": [
+                8,
+                7,
+                6
+              ]
+            }
+          ]
+        },
+        {
+          "game": "SB26",
+          "actions": 124,
+          "fields": 372,
+          "approved": {
+            "reason": 1,
+            "expectation": 106,
+            "result": 0
+          },
+          "hashes": 248,
+          "joins": 123,
+          "paths": 5608,
+          "snapshotValues": 0,
+          "earlier": 0,
+          "laterReviewOnly": 0
+        }
+      ]
+    }
+  ]
+}

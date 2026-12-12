@@ -1,0 +1,338 @@
+{
+  "GORI": {
+    "axes": [
+      4.5,
+      4.6,
+      4.8,
+      4.8
+    ],
+    "axisReasons": [
+      "Les deux retours réunissent réglages et essai, au prix de deux phrases de plus. A16 et A17 restent difficiles à lire isolément.",
+      "La cause du choix reste celle des Why signés. Le compteur de remplissage est mesuré sur la plage de la jauge. Le fait antérieur et les deux mesures courantes restent distincts.",
+      "A5–7 et A16–18 permettent de suivre le même réemploi dans deux issues différentes. Le +3 ancien précède le 25 → 27, puis la seconde commande exploite le +2 et atteint 29.",
+      "Les pixels modifiés, la référence du retour précédent et le remplissage confirment le contraste. A7 garde les 9,2 pixels de distance en image 24. A18 garde le chevauchement en image 23."
+    ],
+    "gain": "Deux Observed libres relient la dernière mesure et son réemploi au test du contact. À A7, le contact reste sans confirmation. À A18, le jeu valide le niveau.",
+    "limits": "Les six champs A16–17 sont protégés. Le contraste ne devient explicite qu’à A18. A21 interdit de conclure à partir du seul chevauchement et A43 laisse l’identité des silhouettes ouverte."
+  },
+  "KEYD": {
+    "axes": [
+      4.6,
+      4.8,
+      4.8,
+      4.8
+    ],
+    "axisReasons": [
+      "La réserve minimale et la prévision sont lisibles séparément. Les adresses répétées des cases et du marqueur restent coûteuses dans les séquences de transfert.",
+      "Les quatre recharges gardent la prévision dans le Check. Les neuf opérations sous masque présentent la place ou le contenu comme une projection. La conservation attendue peut être contredite à A132.",
+      "A54, A60–62 conservent dépôt puis ouverture puis reprise. A8 montre une consommation, A99 prépare le passage, A105 constate le maintien et A118 réutilise ce fait. Les seize Why C9 restent identiques.",
+      "A51 confirme la prévision de 21. A81 donne 19 pour 21 prévus. À A107 la jauge affiche 18 pour 22 prévus et 15 nécessaires. A141 donne 16 pour 20 et 12 nécessaires. Le marqueur du slot permet une comparaison sans révéler la couleur."
+    ],
+    "gain": "Treize Why et treize Check séparent besoin, projection et vérification. En L6, les passages, les dépôts et les prises sous masque renvoient à la case et au marqueur consultables.",
+    "limits": "A126 et A144 limitent la lecture de l’inventaire. Le contrôle de passage peut étayer une conservation sans identification directe. Le manque de quatre unités à deux reprises ne prouve aucune pénalité systématique."
+  },
+  "SP80": {
+    "axes": [
+      4.6,
+      4.6,
+      4.8,
+      4.7
+    ],
+    "axisReasons": [
+      "Les cinq Why A95–99 restent répétitifs. À A100, trois directions regroupent les neuf gestes qui séparent les deux repères du dernier coude.",
+      "Le détour possible découle des cases disponibles avant la sélection. Le calcul tient compte de toutes les cellules occupées. La prévision des quatre ouvertures reste conditionnelle au lancement.",
+      "A99 place le premier coude. A100 distingue sa position acquise de la sélection suivante. Le premier déplacement du dernier coude vient à A101, puis la mise en place à A109 et le lancement à A110.",
+      "Le premier carré occupé de la forme vaut (colonne 10, ligne 15), décalé du coin vide de son rectangle. Le passage latéral conserve le gabarit complet jusqu’à la ligne 12, colonne 8."
+    ],
+    "gain": "Une révision A100 rend visible le passage préservé par A95–99. Le lecteur peut vérifier la suite gauche × 4, haut × 3, droite × 2 avant même le premier déplacement.",
+    "limits": "Les quinze champs A95–99 sont des concordances potentielles intactes. La géométrie fournit une possibilité de passage, sans engager neuf commandes ni démontrer le débit futur."
+  },
+  "TU93": {
+    "axes": [
+      4.6,
+      4.7,
+      4.7,
+      4.8
+    ],
+    "axisReasons": [
+      "Quatre Check associent maintenant chaque patrouille à sa destination lors des transitions de visibilité. La répétition des cinq comparaisons reste dense à A178–189.",
+      "Les origines et les destinations rétablissent la distinction des patrouilles, y compris quand une autre rejoint leur ancienne case. La position du poursuivant masqué demeure une projection.",
+      "A190–191 et A196–197 demandent quel signe rechercher quand le poursuivant redevient discernable. A193–194 conservent le contact latéral et la révélation du sol.",
+      "À A183 deux trajectoires se succèdent en (46, 17). Les nouveaux couples A190–191 en font autant sans conclure à une identité observée. Le sol visible à A194 ne démontre aucune disparition."
+    ],
+    "gain": "Quatre attentes révisées conservent la destination de chaque patrouille avec son point de départ, et signalent le statut incertain du poursuivant pendant et après la superposition.",
+    "limits": "Un état final ne décrit pas tous les croisements intermédiaires. Les trois champs A183 et le constat A194 restent protégés. La densité persiste hors des transitions de visibilité."
+  },
+  "SB26": {
+    "axes": [
+      4.6,
+      4.7,
+      4.7,
+      4.8
+    ],
+    "axisReasons": [
+      "Les noms de couleur et les rangs du modèle rendent lisibles les correspondances. Les deux exemplaires et le critère de priorité allongent encore certains Why.",
+      "La distinction creux ou plein reste explicite. La couleur du lien ne se substitue pas à celles de la suite, comme à A57 où le bleu pointe vers vert, rouge, rouge.",
+      "Le contour sélectionné précède la pose. À A74, la seconde pièce jaune répond au besoin voisin, puis A75 pose la première et A76 sélectionne la suivante.",
+      "Les contours sont contrôlés sur toute la référence. À A44, les rangs 3 à 5 montrent vert, bleu, magenta. À A57 le motif de 2 à 4 se répète de 5 à 7. Les doubles besoins sont ancrés sur le premier bord."
+    ],
+    "gain": "Huit Why rattachent la sélection à la séquence visible ou à une paire de cases de même couleur. Les Check signés ne changent pas.",
+    "limits": "La lecture se limite aux correspondances complètes observées. Les appels imbriqués ou une référence incomplète ne justifient aucune extrapolation. Les énoncés gagnent en précision et restent parfois longs."
+  },
+  "GIGO": {
+    "axes": [
+      4.6,
+      4.6,
+      4.7,
+      4.7
+    ],
+    "axisReasons": [
+      "À A27–28, l’ouverture en ligne 41 passe des colonnes 52 à 51 puis à 50. La cible 49 donne immédiatement le reste du trajet. Les deux dernières décisions de L6 restent denses.",
+      "Le mouvement de la salle sélectionnée entraîne quatre salles intérieures. A52 précise quelle salle doit encore bouger, sans lui attribuer ce déplacement.",
+      "Les essais sans déplacement durable A25–26 se distinguent du déplacement groupé A27. Le dégagement A52 précède la connexion visible à A56.",
+      "Les deux extrémités de la bande en ligne 32, colonnes 17 à 42, justifient le dégagement. Les images 42, 33 et 43 confirment séparément les connexions de L4 à L6."
+    ],
+    "gain": "Les six niveaux ont été réexaminés. La position du marqueur source passe de 24 à 23 puis 22 pendant que l’ouverture se rapproche de 49. Abréger les deux déplacements ou réduire le dégagement A52 à une case ferait perdre un contrôle utile. Textes conservés.",
+    "limits": "Le prochain emplacement de la salle 28 × 17 reste une projection à A52. La bande libérée ne prouve ni le déplacement ultérieur ni l’optimalité de l’itinéraire."
+  },
+  "HOLE": {
+    "axes": [
+      4.5,
+      4.6,
+      4.6,
+      4.7
+    ],
+    "axisReasons": [
+      "À A31, un clic en ligne 60 vise le centre entre 60 et 61. A78 répète encore le repère du modèle et celui du clic.",
+      "La réussite depuis la colonne 23 motive l’essai depuis la colonne 5. A78 distingue le pigment choisi de ce que le premier retour permet effectivement de conclure.",
+      "La bordure de sélection de A1 et A4 se distingue du remplissage de A5. La correspondance finale concerne 13 régions à A51 puis 25 à A78.",
+      "La colonne 14, le contour conservé et le centre entre deux lignes permettent de vérifier A31. La première image de A78 situe les cinq régions restantes et le modèle inchangé."
+    ],
+    "gain": "Les six niveaux ont été relus aux entrées et sorties. Les deux textes signés de A78 restent intacts. L’Observed permet déjà de comparer l’intention locale au résultat collectif dès la première image.",
+    "limits": "Le premier retour montre cinq régions jaunes. Il ne départage pas une propagation et un remplissage simultané. Les répétitions du Why signé persistent."
+  },
+  "EVAS": {
+    "axes": [
+      4.6,
+      4.7,
+      4.8,
+      4.7
+    ],
+    "axisReasons": [
+      "Les rayures horizontales du mobile et verticales de la sortie distinguent les deux repères. L’explication signée du cycle à A63 reste longue.",
+      "Le Check compare la durée prédite au numéro d’image sous condition que la première image montre le départ. La durée dérive du chemin déjà choisi, sans consulter son retour.",
+      "Les observations passent de 61 à 81 puis 101 à A47–48. A49 interrompt la série et A50 reprend le décompte ailleurs en gardant les expositions déjà relevées. Ce Why est préservé.",
+      "Le lecteur peut désormais contrôler le décalage entre durée et rang de l’image sur trois franchissements. Les 84, 60 et 16 intervalles conduisent respectivement aux images 85, 61 et 17. Les retours natifs ont chacun l’image de départ au rang 1."
+    ],
+    "gain": "Trois Check relient le calcul temporel à l’image à vérifier. À A63, le déplacement prévu de 15 cases sur 60 intervalles se vérifie à l’image 61 si l’image 1 montre le départ. Les Why et Observed correspondants restent exacts.",
+    "limits": "À A36, des pixels masquent partiellement les rayures de sortie au départ. Le lecteur s’abstient. À A49, la cause de l’interruption reste indéterminée. L’absence d’exposition enregistrée ne garantit pas la sécurité d’un arrêt."
+  },
+  "REGN": {
+    "axes": [
+      4.6,
+      4.7,
+      4.7,
+      4.8
+    ],
+    "axisReasons": [
+      "Les trois autres contours se distinguent maintenant du contour étudié. Les nombreux essais A30–55 et certains centres à demi-colonne restent exigeants.",
+      "Le verdict demeure indécis quand le suivi échoue, même si les pixels initiaux ont gardé leur couleur. A65 fournit séparément une contradiction au lieu d’une simple absence de preuve.",
+      "Le témoin A31 conserve la comparaison transitoire puis stabilisée. A83 revient à l’image initiale, A84 donne deux correspondances sans isoler le contrôle direct. A90 distingue le contact du franchissement tenté à A91.",
+      "Trois retours distinguent les 3 pixels initiaux conservés des 9 pixels modifiés sur les trois autres contours. Les repères comparés se distinguent par leur centre respectif en colonne 7, 58 ou 62. Les deux captures A83–84 sont préservées."
+    ],
+    "gain": "A44, A47 et A53 séparent la couleur des trois pixels du contour suivi de celle des neuf pixels des autres contours. Le repère est localisé par son centre et contrôlé sur son masque entier. Les ancrages A30–55 et les deux captures A83–84 ont été réexaminés.",
+    "limits": "Le maintien des couleurs ne rétablit pas l’identité d’une pièce. Le contrôle direct d’un contour et la condition de victoire restent incertains dans plusieurs retours."
+  },
+  "THER": {
+    "axes": [
+      4.6,
+      4.7,
+      4.7,
+      4.8
+    ],
+    "axisReasons": [
+      "La boîte de la forme, le pixel cliqué et les changements externes sont distingués. La succession des listes de couleurs à A10–25 reste dense.",
+      "À A10, la surface départage les essais. À A11–12, l’ordre départage les ex æquo. L’apparition d’une nouvelle couleur avant la fin à A25 n’explique pas à elle seule la réussite.",
+      "À A12–13, le motif interne se répète alors que les changements externes passent de 99 à 72 puis 95 pixels. A26 passe à une vérification distincte des longueurs et des comptes.",
+      "Les neuf retours C9 retiennent la répartition relative et les transitions. A17–19 et A20–22 comptent chacun 36 changements internes mais le sens des transitions s’inverse entre les séries."
+    ],
+    "gain": "Les neuf comparaisons de L1 ont été conservées après relecture de A10–25. A25 situe la zone de 3 × 12 pixels et les trois images précédant la fin. Les cinq niveaux suivants comparent les longueurs des tubes aux marques des lignes et colonnes.",
+    "limits": "Deux comptes identiques peuvent recouvrir des transitions inverses. Même un motif positionnel identique ne prouve pas que le clic l’a produit. Le mécanisme de la fin à A25 reste indéterminé."
+  },
+  "CD82": {
+    "axes": [
+      4.5,
+      4.7,
+      4.7,
+      4.7
+    ],
+    "axisReasons": [
+      "A83–84 situe l’outil à gauche puis en bas à gauche de la copie. La répétition de la position de la surface et du pigment allonge la lecture avant Space.",
+      "A81–82 élimine des modèles malgré l’immobilité de l’outil. Le départage de Up et Down à A82 tient à l’ordre des essais, après égalité sur les deux critères.",
+      "A84 laisse 80 écarts. A85 met en concurrence les prévisions de 60 et 55 écarts et associe le retour à un seul des deux modèles. Le lecteur peut vérifier pourquoi le second est écarté.",
+      "A40, A57 et A85 changent chacun 55 pixels mais réduisent les écarts respectivement de 43, 5 et 25. Les deux mesures ont des fonctions distinctes et les totaux ne localisent pas les changements."
+    ],
+    "gain": "Les 77 refus C9 restent justifiés. Les 73 champs signés et les quatre Why potentiels A7, A20, A84 et A88 conservent leur formulation. Aucun remplacement compté.",
+    "limits": "À A85, comparer les deux couples « pixels changés, écarts restants » demande encore de relire le Check. Une représentation spatiale des écarts aiderait à interpréter deux comptes égaux."
+  },
+  "DC22": {
+    "axes": [
+      4.6,
+      4.7,
+      4.8,
+      4.7
+    ],
+    "axisReasons": [
+      "À A194–196, la position de l’ouverture, le contour de l’outil, le support et le curseur ont chacun une fonction lisible. Les essais sur les marques à A373–384 répètent de longues coordonnées.",
+      "A195 préserve le doute après le changement de contour. A196 confirme la prise par le même déplacement de quatre pixels vers la gauche tandis que le curseur reste fixe. La variation temporaire d’A197 reste inconclusive.",
+      "A407 ne donne aucun retour visible. Répéter Right à A408 révèle que la forme initiale répond encore. A460–462 privilégie la destination proche malgré une autre suite plus courte et prépare le test du transfert.",
+      "Les étapes rouge et brun, jaune et orange puis bleu et cyan sont vérifiables à A460–462. Le retour à A492 donne la position atteinte. Les contacts manqués à A600 et A602 justifient chacun un arrêt."
+    ],
+    "gain": "Les 54 champs témoins restent inchangés. La prise, la sélection apparente et la préparation du transfert se distinguent toujours par leurs tests respectifs.",
+    "limits": "À A387–390, le décalage de la forme ne suffit pas à prouver une commande directe. Les modifications distantes à A409–410 ne déterminent pas à elles seules la fonction du bouton."
+  },
+  "ETAG": {
+    "axes": [
+      4.6,
+      4.6,
+      4.7,
+      4.7
+    ],
+    "axisReasons": [
+      "A1–3 donne le dernier emplacement connu du repère et le point de départ où Right a échoué. A14 rend explicite le changement de surface à coordonnées identiques.",
+      "A41 garde le lien incertain jusqu’à la traversée. À A196–198, le seul passage accessible encore à tester justifie l’approche, mais sa destination reste ouverte.",
+      "La réapparition du repère à A6 motive le test de contact à A7. A41–42 sépare à nouveau découverte de la liaison et entrée sur la destination.",
+      "Le lecteur peut contrôler la surface de départ et celle d’arrivée à A14. A83 et A129 localisent la forme cyan tout en précisant où le contour vert ne peut plus être suivi."
+    ],
+    "gain": "Les essais de franchissement et les approches restent distincts. Les décomptes de six, cinq puis quatre gestes à A196–198 incluent le test lui-même.",
+    "limits": "À A129, une couverture décentrée de la marque ne dit pas où se trouve désormais la silhouette dont la correspondance est perdue."
+  },
+  "FITE": {
+    "axes": [
+      4.6,
+      4.6,
+      4.6,
+      4.7
+    ],
+    "axisReasons": [
+      "Les huit ouvertures sont situées à A17. Le Check conservé à A18 ramène le regard aux trois colonnes utiles et distingue passage, arrêt dans une ouverture et maintien à l’extérieur.",
+      "A34 explique pourquoi Right, plus risqué immédiatement, garde deux suites ouvertes. A46 précise que toutes les pièces rivales entrent dans le calcul malgré une même distance au plus proche rival.",
+      "A44–46 montre à chaque fois l’arrêt du plan après une position finale différente de la projection. La commande suivante part de la position stabilisée.",
+      "À A18, la case orange remplit l’ouverture à l’image 19 puis l’a franchie à l’image 24. A28 montre un remplissage persistant sans fin de niveau. A32 laisse ouverte la fonction de l’ouverture."
+    ],
+    "gain": "Le Check raccourci en C9 résiste à la comparaison entre franchissement, occupation persistante et fin du niveau. Les axes restent stables.",
+    "limits": "La proximité temporelle entre remplissage et fin à A32 ne prouve aucune cause. Le calcul du risque s’appuie sur les positions actuelles des adversaires et un horizon limité."
+  },
+  "FUIT": {
+    "axes": [
+      4.6,
+      4.7,
+      4.7,
+      4.7
+    ],
+    "axisReasons": [
+      "A1 sépare le déplacement attendu de la pièce de deux réponses possibles de la cible. Les séries de coordonnées demandent toutefois de suivre les deux trajets en parallèle.",
+      "À A1, douze des vingt-quatre ordres de direction prévoyaient la réponse réelle. A17 reconnaît que même les meilleures hypothèses ont échoué. Ces résultats distincts évitent de surestimer le modèle.",
+      "A2 repart de la cible observée en (28, 17). À A47, la cible reste en (8, 7), ce qui justifie le test de contact immédiat à A48.",
+      "À A48, l’image montre une seule forme sur la dernière case de la cible. Le jeu confirme séparément la fin du niveau. À A159, la position et l’apparence libre de l’obstacle attestent son dépôt."
+    ],
+    "gain": "Le lien entre changement de prévision et nouveau départ reste vérifiable. L’occlusion et le lâcher d’obstacle gardent chacun une portée limitée.",
+    "limits": "Les douze hypothèses compatibles à A1 reposent sur le même retour. Le lâcher d’A159 ne montre pas que la retraite sera bloquée."
+  },
+  "G50T": {
+    "axes": [
+      4.7,
+      4.8,
+      4.8,
+      4.8
+    ],
+    "axisReasons": [
+      "À A280, le texte distingue les quatre gestes restants et le pas 11 du rejeu. Le Check donne deux points à regarder, l’arrivée en (33, 3) et l’appui en (15, 3).",
+      "À A270, une seule empreinte est visible malgré deux positions prévues au même endroit. A280 constate séparément le déplacement vers le haut et le maintien de l’appui par la pièce enregistrée.",
+      "A269 conserve un trajet de dix gestes. A280 dépend de l’appui au pas 11 du trajet courant. Le signal mesuré au pas 14 à A283 motive l’enregistrement à A284 puis le test synchronisé à A298.",
+      "Les deux positions d’A280 sont vérifiables au même pas. À A298, la bande change brièvement et la pièce atteint (51, 51). À A301, le plateau final ne permet plus le contrôle séparé des positions."
+    ],
+    "gain": "Le témoin du pas 11 et le passage testé au pas 14 sont conservés sans confondre longueur enregistrée et instant du nouvel essai.",
+    "limits": "L’arrivée et le bref changement de bande ne suffisent pas à isoler la cause du passage. Deux empreintes superposées restent indiscernables."
+  },
+  "ISOS": {
+    "axes": [
+      4.6,
+      4.5,
+      4.8,
+      4.7
+    ],
+    "axisReasons": [
+      "A27–28 situe la face supérieure dans la même colonne et explique les deux montées de six lignes. À A29, le lecteur sait quelle face latérale viser pour la branche suivante.",
+      "Le choix d’une face similaire repose sur un essai antérieur. À A28, le rappel d’A27 explique le réemploi, mais le lien entre le modèle complet et la prochaine pièce tient en peu de mots.",
+      "Le nombre de parties manquantes passe de sept à six puis cinq. La cinquième partie du modèle impose ensuite une extension latérale, ce qui explique le changement de face à A29.",
+      "Le premier masque de 26 pixels à A1, les contours projetés à A27–29 et les 394 pixels concordants à A33 permettent de distinguer validation locale et comparaison finale."
+    ],
+    "gain": "La reprise de l’effet vertical et le changement de direction restent compréhensibles sur la séquence A27–29. Aucun changement de note.",
+    "limits": "Les 89 pixels modifiés à A6 et les 88 à A29 concernent deux extensions différentes. La surface modifiée seule ne vérifie ni le contour ni l’ordre des parties restantes."
+  },
+  "KLOT": {
+    "axes": [
+      4.7,
+      4.6,
+      4.7,
+      4.6
+    ],
+    "axisReasons": [
+      "A51 distingue les huit mouvements des pièces des clics de sélection. A52 indique quelle case se libère et quelle pièce doit en profiter.",
+      "À A17, A51 et A66, le surlignage rend la sélection plausible. Le texte réserve la confirmation de la pièce commandée au déplacement suivant.",
+      "À A8–9 puis A51–52, sélectionner prépare le déplacement qui libère une case. À A54, déplacer la pièce grise libère à son tour une case utile à la pièce cyan.",
+      "À A14, les deux cellules jaunes remplissent l’ouverture à l’image 4 et les autres pièces restent fixes. À A63 et A100, le contrôle porte sur les trois cellules du nouveau contour."
+    ],
+    "gain": "Le témoin A14 et les trois Check signés refusés en C9 à A17, A51 et A66 restent intacts. Aucun gain associé aux variantes écartées.",
+    "limits": "Le Check de sélection décrit aussi le test directionnel à venir. Cette densité peut brouiller le moment où le lecteur est en mesure de confirmer le destinataire de la commande."
+  },
+  "SS03": {
+    "axes": [
+      4.6,
+      4.7,
+      4.8,
+      4.8
+    ],
+    "axisReasons": [
+      "A167 explique l’alignement sur la ligne d’approche. A169 indique qu’il reste une case à parcourir avant de pouvoir descendre. Ces motifs sont plus précis que la simple prochaine position.",
+      "A49 relie la traction mesurée vers la case libérée à la route de 27 commandes. A65–66 garde conditionnelles les conséquences de la fermeture et exige le maintien de l’appui existant.",
+      "A169 mène à la colonne 12, A170 à la colonne 13. Down à A171 presse alors le second appui tandis que le premier reste couvert. Les deux ouvertures sont constatées sur ce dernier retour.",
+      "A69 situe fermeture, déplacement du front de la ligne et ouverture du passage inférieur. A272 révèle une barrière sous la pièce avant le test de sa liaison à A273–274."
+    ],
+    "gain": "Les choix précis d’A49, A167 et A169 et les témoins A65–66 restent inchangés. Une destination identique dans une lecture expérimentale ne restitue pas toujours ces motifs.",
+    "limits": "La nouvelle occupation à l’avant de la ligne ne montre pas le parcours individuel de toutes les pièces durant la fermeture."
+  },
+  "SS04": {
+    "axes": [
+      4.6,
+      4.7,
+      4.7,
+      4.7
+    ],
+    "axisReasons": [
+      "À A130, le motif de l’essai Right reste séparé de la raison du reset. A239 regroupe les quatre passages sur la ligne 45 et conserve les quatre colonnes à contrôler.",
+      "La perte suit Right. Les 45 actions disponibles et l’impossibilité d’annuler justifient le reset autonome. A131 estime à quatre cases la distance au danger suivi après le mouvement projeté.",
+      "L’opération intercalée restaure la disposition initiale du niveau 4 avant Down à A131. Au niveau suivant, A239 ouvre quatre passages et A240 laisse une autre pièce sur l’appui.",
+      "A130 distingue le quart de tour à l’image 3 du motif final. Le reset a son propre triplet. A239 permet de vérifier séparément les colonnes 36, 39, 42 et 45."
+    ],
+    "gain": "Les neuf champs d’A130, du reset et d’A131 restent distincts. La formulation C9 d’A239 conserve les quatre vérifications et la pièce immobile.",
+    "limits": "A48 perd le contour initial. A364 constate une pièce qui n’est plus visible sur la barrière et un appui adjacent. Ces images seules ne permettent pas de conclure à une disparition physique."
+  },
+  "SWCH": {
+    "axes": [
+      4.7,
+      4.5,
+      4.6,
+      4.6
+    ],
+    "axisReasons": [
+      "A28 et A34 distinguent le coût d’un éclairage et celui d’une ouverture de passage. A165 exprime sur la même échelle le gain envisageable et le coût d’un aller-retour.",
+      "À A13, la position effectivement atteinte invalide le départ prévu pour la suite. À A158, la couleur du contrôle suggère un passage dont le test doit encore établir l’ouverture.",
+      "A154 vise la recharge avant l’ouverture. A157 prépare le contact puis A158 vérifie l’ouverture et le maintien d’un emplacement libre. À A184, le sol déjà observé guide le trajet partiellement obscur.",
+      "À A25, seule la transition de niveau est visible. À A198, le motif de la pièce apparaît dans le cadre. À A165, la réserve mesurée passe de 34 à 40."
+    ],
+    "gain": "Les deux fins de niveau ne fournissent pas les mêmes images. Les explications préservent la différence entre contact, entrée et confirmation du jeu.",
+    "limits": "Le gain net de six gestes à A165 est mesurable. Il ne garantit ni le trajet de retour envisagé ni son coût réel."
+  }
+}

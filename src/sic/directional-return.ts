@@ -26,6 +26,8 @@ export interface DirectionalReturn {
   readonly restart?: RestartWitness;
   readonly routeBoard?: NativeRows;
   readonly gameOver?: true;
+  readonly publicBoundary?: { readonly fromState: string; readonly state: string;
+    readonly completed: number; readonly total: number };
   readonly rotation?: { readonly tile: NativeRows; readonly before: NativeRows; readonly after: NativeRows };
   readonly animation?: readonly { readonly index: number; readonly rows: NativeRows }[];
   readonly publicResponse?: {
@@ -145,8 +147,8 @@ function stationaryIn(command: number, before: NativeRows, after: NativeRows, re
 }
 
 type PublicSignals = {
-  readonly before: { readonly availableActionIds: readonly number[]; readonly state?: string };
-  readonly after: { readonly availableActionIds: readonly number[]; readonly frames: readonly NativeRows[]; readonly state?: string };
+  readonly before: { readonly availableActionIds: readonly number[]; readonly state?: string; readonly levelsCompleted?: number };
+  readonly after: { readonly availableActionIds: readonly number[]; readonly frames: readonly NativeRows[]; readonly state?: string; readonly levelsCompleted?: number };
 };
 
 function transientOnStillBoard(before: NativeRows, frames: readonly NativeRows[]) {
@@ -164,6 +166,11 @@ export function observeDirectionalReturn(
   before: NativeRows, after: NativeRows, boundary: boolean,
   previous?: DirectionalReturn, signals?: PublicSignals,
 ): DirectionalReturn {
+  if (signals?.before.state && signals.after.state && signals.before.levelsCompleted !== undefined &&
+      signals.after.levelsCompleted !== undefined) {
+    scope = { ...scope, publicBoundary: { fromState: signals.before.state, state: signals.after.state,
+      completed: signals.before.levelsCompleted, total: signals.after.levelsCompleted } };
+  }
   const width = before[0]?.length;
   const comparable = width && before.length === after.length
     && before.every(row => row.length === width) && after.every(row => row.length === width);
@@ -182,7 +189,16 @@ export function observeDirectionalReturn(
   const transient = signals && !measured.totalPixels ? transientOnStillBoard(before, signals.after.frames) : undefined;
   const publicResponse = commandsUnchanged || available.length || unavailable.length || transient
     ? { available, unavailable, commandsUnchanged, transient } : undefined;
+  // No subject crop was supplied. Retain both full public frames only for
+  // an independently measured still return. A match does not prove contact.
+  const decision = scope.decision;
+  const same = decision && !decision.sprites.length && commandsUnchanged && !transient
+    && scope.fromLevel === scope.toLevel && !scope.restart && scope.frameCount === 1
+    && signals.after.frames.length === 1 && signals.before.state === signals.after.state
+    && signals.after.frames[0]?.length === after.length && after.every((row,y) =>
+      signals.after.frames[0]![y]?.length === width && row.every((v,x) => v === signals.after.frames[0]![y]![x]));
   return { ...scope, changes: previewChangedRegions(before, after, remaining), translation, stationary,
+    ...(same ? { decision: { ...decision, sprites: [{ label: 'Unchanged board', before, after }] } } : {}),
     ...(publicResponse ? { publicResponse } : {}) };
 }
 

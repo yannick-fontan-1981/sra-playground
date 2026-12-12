@@ -1,0 +1,490 @@
+{
+  "schema": "sic.clarity-series-verification.v1",
+  "lot": 3,
+  "series": "06c",
+  "sourceSha": "7aa72b19485d20989cfa1f010386c046dafa8acd",
+  "runId": 48582323733,
+  "artifactId": 16423865297,
+  "artifactSha256": "988c082061c72d6e4213b50f506f9ebe9eaec121acc62f66aef7aafcffb29f88",
+  "status": "Vérification des propositions éditoriales, sans modification du registre commun.",
+  "legend": "Chaque clé de proposedSha256 désigne un champ proposé. Sa valeur est le SHA-256 du texte anglais composé exact en UTF-8. Les champs absents de cet objet restent hérités. Les preuves sont relatives au dossier du lot. Chaque paquet conserve les deux textes et les ancrages du journal natif.",
+  "checks": [
+    "Identité du run, de la source, du jeu, du niveau et du geste.",
+    "Empreintes des paquets, des observations et du résumé, correspondance avec les tranches originales et la chronologie.",
+    "Les champs ont été recomposés et rattachés à la phrase héritée de la même action, avec ses images, les faits conservés et les verdicts éditoriaux. Le SHA du texte ne vaut pas admission.",
+    "Chaque chemin de preuve a été résolu sur le paquet de sa décision ou une décision antérieure du même jeu."
+  ],
+  "totals": {
+    "actions": 52,
+    "fields": 156,
+    "proposed": {
+      "Why": 17,
+      "Check": 29,
+      "Observed": 0
+    },
+    "totalProposed": 46,
+    "keepPrewritten": 110
+  },
+  "games": {
+    "STCK": {
+      "actions": 52,
+      "fields": 156,
+      "proposed": {
+        "Why": 17,
+        "Check": 29,
+        "Observed": 0
+      },
+      "totalProposed": 46,
+      "keepPrewritten": 110,
+      "report": "stck-native-review-7aa72b.json",
+      "reportSha256": "d3260f4039bc50bf6cbd5c7f2ed3ab685463ece611442a4996ad976dc2074edf"
+    }
+  },
+  "actions": [
+    {
+      "game": "STCK",
+      "level": 1,
+      "action": 1,
+      "proposedSha256": {
+        "Why": "241d68119fce7ce265114c0f542a31424bff4a396c1528d05edcb49fd97e1d8d",
+        "Check": "ef4e99c836f17b3f22ca829a01436fe52da37b7bd4da7e72dfc69b415d9cf0a3"
+      },
+      "proof": "evidence-7aa72b/STCK/action-1.json.gz"
+    },
+    {
+      "game": "STCK",
+      "level": 1,
+      "action": 2,
+      "proposedSha256": {
+        "Why": "b1166598c1c8d96b3c23fad5e546d4e256d9083de811d0b8ae0b7271852ca6e0",
+        "Check": "9c41ae0334892e38f626ac9653caa782512f8fe2c41aad49850ef2cce4ef2e26"
+      },
+      "proof": "evidence-7aa72b/STCK/action-2.json.gz"
+    },
+    {
+      "game": "STCK",
+      "level": 1,
+      "action": 3,
+      "proposedSha256": {
+        "Why": "7e354bdc4625537824484dc360b049c062f0065857b499a271d14ac9992b4c8f"
+      },
+      "proof": "evidence-7aa72b/STCK/action-3.json.gz"
+    },
+    {
+      "game": "STCK",
+      "level": 2,
+      "action": 4,
+      "proposedSha256": {
+        "Why": "08f8d54f2ec2afc03563c13d1fcaba949f030a44ab875f10a54a9283e0148d8d"
+      },
+      "proof": "evidence-7aa72b/STCK/action-4.json.gz"
+    },
+    {
+      "game": "STCK",
+      "level": 2,
+      "action": 5,
+      "proposedSha256": {
+        "Why": "c16ecfd8c0aac37354722581e24488f606d4bfe71092e4408321b67ad15af2a0",
+        "Check": "8b76b42912bf70e3c80139400b88dfceff37e73c90222d6ed6f7fae3f81046e0"
+      },
+      "proof": "evidence-7aa72b/STCK/action-5.json.gz"
+    },
+    {
+      "game": "STCK",
+      "level": 2,
+      "action": 6,
+      "proposedSha256": {
+        "Why": "abca8fbe08b35e1d25b860606f84f5cc405f2b45e8e48e014d9997e624ee3704",
+        "Check": "c9f84da80e396b6b04242a0bb263a53a073c587e47bec73e8fe6d73fa1c98ad9"
+      },
+      "proof": "evidence-7aa72b/STCK/action-6.json.gz"
+    },
+    {
+      "game": "STCK",
+      "level": 2,
+      "action": 7,
+      "proposedSha256": {
+        "Why": "17198b9bbde3b7395fef0efedd2164711c805df16f3dc8bc11fa3579ae797beb",
+        "Check": "3a850778e66b0398f2dfafbbbf0db509f554b5cdefea56f73d2458acf8f0b16a"
+      },
+      "proof": "evidence-7aa72b/STCK/action-7.json.gz"
+    },
+    {
+      "game": "STCK",
+      "level": 2,
+      "action": 8,
+      "proposedSha256": {
+        "Why": "a2c04c521ace2ea7336957dfaedb075f784b7338975027fe85e962209149b39c",
+        "Check": "1a4e82c2598e863b1706f5fb7e1d3198e46254d38c3180335cb3303528473750"
+      },
+      "proof": "evidence-7aa72b/STCK/action-8.json.gz"
+    },
+    {
+      "game": "STCK",
+      "level": 2,
+      "action": 9,
+      "proposedSha256": {
+        "Why": "d4cac03242ef350f40eb580958917a6bc591eff96bc4bc4d879b3a95f08ee820",
+        "Check": "e2a49f78f916de67d58d3cc06531e139b21c3b9a722c6f24aea1440f608e9432"
+      },
+      "proof": "evidence-7aa72b/STCK/action-9.json.gz"
+    },
+    {
+      "game": "STCK",
+      "level": 2,
+      "action": 10,
+      "proposedSha256": {
+        "Why": "5e782fdfb45b0c45419be3fc2c7f808be1a9fe09f1f8d654d155538fa1a6390b",
+        "Check": "96d139c2329cde39fcd3404ef4c72917ef1e67dc5d7cddeccb354fd69814f0d9"
+      },
+      "proof": "evidence-7aa72b/STCK/action-10.json.gz"
+    },
+    {
+      "game": "STCK",
+      "level": 3,
+      "action": 11,
+      "proposedSha256": {
+        "Why": "08f8d54f2ec2afc03563c13d1fcaba949f030a44ab875f10a54a9283e0148d8d"
+      },
+      "proof": "evidence-7aa72b/STCK/action-11.json.gz"
+    },
+    {
+      "game": "STCK",
+      "level": 3,
+      "action": 12,
+      "proposedSha256": {
+        "Check": "be65739c9c6bbc32e74e5b9cf84ca22d56ef2818e51c13d5142a46da9cfb99db"
+      },
+      "proof": "evidence-7aa72b/STCK/action-12.json.gz"
+    },
+    {
+      "game": "STCK",
+      "level": 3,
+      "action": 13,
+      "proposedSha256": {},
+      "proof": "evidence-7aa72b/STCK/action-13.json.gz"
+    },
+    {
+      "game": "STCK",
+      "level": 3,
+      "action": 14,
+      "proposedSha256": {
+        "Check": "cbd1c8ee39a7c91c60970650ed53f265f6626a847acb8dcd91880739f5494bb8"
+      },
+      "proof": "evidence-7aa72b/STCK/action-14.json.gz"
+    },
+    {
+      "game": "STCK",
+      "level": 3,
+      "action": 15,
+      "proposedSha256": {
+        "Check": "8cf0b5f3550d5ce6938dcadf14a25fd51d3fa74f831009c56ee3d275806e96c6"
+      },
+      "proof": "evidence-7aa72b/STCK/action-15.json.gz"
+    },
+    {
+      "game": "STCK",
+      "level": 3,
+      "action": 16,
+      "proposedSha256": {},
+      "proof": "evidence-7aa72b/STCK/action-16.json.gz"
+    },
+    {
+      "game": "STCK",
+      "level": 3,
+      "action": 17,
+      "proposedSha256": {},
+      "proof": "evidence-7aa72b/STCK/action-17.json.gz"
+    },
+    {
+      "game": "STCK",
+      "level": 3,
+      "action": 18,
+      "proposedSha256": {},
+      "proof": "evidence-7aa72b/STCK/action-18.json.gz"
+    },
+    {
+      "game": "STCK",
+      "level": 3,
+      "action": 19,
+      "proposedSha256": {
+        "Check": "ac5e62f86a7fad4406d2e122b779adf95621a3b256c565fb643fdd45ad9239f1"
+      },
+      "proof": "evidence-7aa72b/STCK/action-19.json.gz"
+    },
+    {
+      "game": "STCK",
+      "level": 3,
+      "action": 20,
+      "proposedSha256": {
+        "Check": "77526edcdbec4cf428f780121d59e17d7c76e25f0e638719e908f00934655112"
+      },
+      "proof": "evidence-7aa72b/STCK/action-20.json.gz"
+    },
+    {
+      "game": "STCK",
+      "level": 3,
+      "action": 21,
+      "proposedSha256": {
+        "Check": "2d8431755efb586169a2b801b520380e7ab6b8a313a65ee15be8dea5526b426a"
+      },
+      "proof": "evidence-7aa72b/STCK/action-21.json.gz"
+    },
+    {
+      "game": "STCK",
+      "level": 3,
+      "action": 22,
+      "proposedSha256": {
+        "Check": "77526edcdbec4cf428f780121d59e17d7c76e25f0e638719e908f00934655112"
+      },
+      "proof": "evidence-7aa72b/STCK/action-22.json.gz"
+    },
+    {
+      "game": "STCK",
+      "level": 3,
+      "action": 23,
+      "proposedSha256": {
+        "Check": "ac5e62f86a7fad4406d2e122b779adf95621a3b256c565fb643fdd45ad9239f1"
+      },
+      "proof": "evidence-7aa72b/STCK/action-23.json.gz"
+    },
+    {
+      "game": "STCK",
+      "level": 3,
+      "action": 24,
+      "proposedSha256": {
+        "Check": "49135a773198244774a4e30092b4a0518a01ba6caf7bd8fd190afeeb515bc01e"
+      },
+      "proof": "evidence-7aa72b/STCK/action-24.json.gz"
+    },
+    {
+      "game": "STCK",
+      "level": 3,
+      "action": 25,
+      "proposedSha256": {
+        "Check": "3e143b831d1de79121e756c00fd235ec720c71639aacfb67b1f076434fc6de9d"
+      },
+      "proof": "evidence-7aa72b/STCK/action-25.json.gz"
+    },
+    {
+      "game": "STCK",
+      "level": 3,
+      "action": 26,
+      "proposedSha256": {},
+      "proof": "evidence-7aa72b/STCK/action-26.json.gz"
+    },
+    {
+      "game": "STCK",
+      "level": 3,
+      "action": 27,
+      "proposedSha256": {},
+      "proof": "evidence-7aa72b/STCK/action-27.json.gz"
+    },
+    {
+      "game": "STCK",
+      "level": 3,
+      "action": 28,
+      "proposedSha256": {},
+      "proof": "evidence-7aa72b/STCK/action-28.json.gz"
+    },
+    {
+      "game": "STCK",
+      "level": 4,
+      "action": 29,
+      "proposedSha256": {
+        "Why": "08f8d54f2ec2afc03563c13d1fcaba949f030a44ab875f10a54a9283e0148d8d"
+      },
+      "proof": "evidence-7aa72b/STCK/action-29.json.gz"
+    },
+    {
+      "game": "STCK",
+      "level": 4,
+      "action": 30,
+      "proposedSha256": {},
+      "proof": "evidence-7aa72b/STCK/action-30.json.gz"
+    },
+    {
+      "game": "STCK",
+      "level": 4,
+      "action": 31,
+      "proposedSha256": {},
+      "proof": "evidence-7aa72b/STCK/action-31.json.gz"
+    },
+    {
+      "game": "STCK",
+      "level": 4,
+      "action": 32,
+      "proposedSha256": {},
+      "proof": "evidence-7aa72b/STCK/action-32.json.gz"
+    },
+    {
+      "game": "STCK",
+      "level": 4,
+      "action": 33,
+      "proposedSha256": {},
+      "proof": "evidence-7aa72b/STCK/action-33.json.gz"
+    },
+    {
+      "game": "STCK",
+      "level": 5,
+      "action": 34,
+      "proposedSha256": {
+        "Why": "08f8d54f2ec2afc03563c13d1fcaba949f030a44ab875f10a54a9283e0148d8d"
+      },
+      "proof": "evidence-7aa72b/STCK/action-34.json.gz"
+    },
+    {
+      "game": "STCK",
+      "level": 5,
+      "action": 35,
+      "proposedSha256": {},
+      "proof": "evidence-7aa72b/STCK/action-35.json.gz"
+    },
+    {
+      "game": "STCK",
+      "level": 5,
+      "action": 36,
+      "proposedSha256": {},
+      "proof": "evidence-7aa72b/STCK/action-36.json.gz"
+    },
+    {
+      "game": "STCK",
+      "level": 5,
+      "action": 37,
+      "proposedSha256": {
+        "Check": "9919396593e4a6acca3e7a6d60b7b78b80d03cb6da79de586bd593831116fed4"
+      },
+      "proof": "evidence-7aa72b/STCK/action-37.json.gz"
+    },
+    {
+      "game": "STCK",
+      "level": 5,
+      "action": 38,
+      "proposedSha256": {},
+      "proof": "evidence-7aa72b/STCK/action-38.json.gz"
+    },
+    {
+      "game": "STCK",
+      "level": 5,
+      "action": 39,
+      "proposedSha256": {},
+      "proof": "evidence-7aa72b/STCK/action-39.json.gz"
+    },
+    {
+      "game": "STCK",
+      "level": 6,
+      "action": 40,
+      "proposedSha256": {
+        "Why": "08f8d54f2ec2afc03563c13d1fcaba949f030a44ab875f10a54a9283e0148d8d"
+      },
+      "proof": "evidence-7aa72b/STCK/action-40.json.gz"
+    },
+    {
+      "game": "STCK",
+      "level": 6,
+      "action": 41,
+      "proposedSha256": {},
+      "proof": "evidence-7aa72b/STCK/action-41.json.gz"
+    },
+    {
+      "game": "STCK",
+      "level": 6,
+      "action": 42,
+      "proposedSha256": {},
+      "proof": "evidence-7aa72b/STCK/action-42.json.gz"
+    },
+    {
+      "game": "STCK",
+      "level": 6,
+      "action": 43,
+      "proposedSha256": {
+        "Check": "ae86c7fe3d8832e70d5dba8d70d6cc17440796d9bbafe70f2fa16ad2e282c12a"
+      },
+      "proof": "evidence-7aa72b/STCK/action-43.json.gz"
+    },
+    {
+      "game": "STCK",
+      "level": 6,
+      "action": 44,
+      "proposedSha256": {
+        "Check": "490120faa9be672b85ea9740c5c1013144e3b1de334ed990e6997eea64920f2a"
+      },
+      "proof": "evidence-7aa72b/STCK/action-44.json.gz"
+    },
+    {
+      "game": "STCK",
+      "level": 6,
+      "action": 45,
+      "proposedSha256": {
+        "Check": "8f617370e2d30e2b1e4813414e9d004a164672ecb2a76af76517591b49c4c244"
+      },
+      "proof": "evidence-7aa72b/STCK/action-45.json.gz"
+    },
+    {
+      "game": "STCK",
+      "level": 6,
+      "action": 46,
+      "proposedSha256": {
+        "Check": "b09852da23afb0081fd79024a7a44d49168a6ca5e70ca3c652e89c3a0ebd0606"
+      },
+      "proof": "evidence-7aa72b/STCK/action-46.json.gz"
+    },
+    {
+      "game": "STCK",
+      "level": 6,
+      "action": 47,
+      "proposedSha256": {
+        "Check": "900c84011c226a8dc41935d2168c5890e514143ce8b6201db0116f386d8c8ff4"
+      },
+      "proof": "evidence-7aa72b/STCK/action-47.json.gz"
+    },
+    {
+      "game": "STCK",
+      "level": 6,
+      "action": 48,
+      "proposedSha256": {
+        "Check": "2e90d47361f6ddd8b5b308e14da750dc04f7e1b8a6bea898facb1dcec7bc1803"
+      },
+      "proof": "evidence-7aa72b/STCK/action-48.json.gz"
+    },
+    {
+      "game": "STCK",
+      "level": 6,
+      "action": 49,
+      "proposedSha256": {
+        "Check": "4d5c6362a9484732920f626074ff4162a8c535c91bd05e91849698b104780051"
+      },
+      "proof": "evidence-7aa72b/STCK/action-49.json.gz"
+    },
+    {
+      "game": "STCK",
+      "level": 6,
+      "action": 50,
+      "proposedSha256": {
+        "Why": "619df53fcf7dc426c323a60ca6d0a80f2bf2e41cf7c352bea618f23bca8f5a39",
+        "Check": "ba10473ab3afeb7a2548e0c0ccfe6e41272f7e0cca4dc737d4d12df28cc82915"
+      },
+      "proof": "evidence-7aa72b/STCK/action-50.json.gz"
+    },
+    {
+      "game": "STCK",
+      "level": 6,
+      "action": 51,
+      "proposedSha256": {
+        "Why": "3c29492901244967b9a73a668b848a9ac66b036ec6b46d3a05eeb8b617b4a65e",
+        "Check": "aa0a9da8e4def29ef7e5f8004761cbd7b9442b1d8a274875fe8cfbd4df68551e"
+      },
+      "proof": "evidence-7aa72b/STCK/action-51.json.gz"
+    },
+    {
+      "game": "STCK",
+      "level": 6,
+      "action": 52,
+      "proposedSha256": {
+        "Why": "9fdd27db912781a4bbbafef75b3f7681cbda05bc919c70dd88db007b5046c9ac",
+        "Check": "d4d7db9c5ea266ab0ad61609101a7216eae0e6bf16daef9f3d2d5ecd3f26b321"
+      },
+      "proof": "evidence-7aa72b/STCK/action-52.json.gz"
+    }
+  ]
+}

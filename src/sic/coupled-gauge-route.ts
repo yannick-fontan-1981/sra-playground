@@ -1,3 +1,4 @@
+import { extensionObservation } from './extension-return.ts';
 import { gaugeChoiceRationale, type GaugeChoiceFacts } from './choice-gauge-rationale.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBoardFocus, NativeBox, NativeCommand, NativeEntity, NativeExecution, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
@@ -59,7 +60,7 @@ type Proposal = NativeProposal & { readonly memory: Memory; readonly step: Step;
 type ClearanceMemory = { epoch: number; layout: ClearanceLayout; lengths: number[]; route: ClearanceMove[];
   blocked: string[]; refs: string[]; lastRef: string; stopped: boolean };
 type ClearanceProposal = NativeProposal & { clearance: ClearanceMemory; expected: ClearanceProjection; move: ClearanceMove; needId: string };
-type TurningMemory = { epoch: number; lastRef: string; layout: TurningLayout; pose: TurningPose; direction: TurnSign | null;
+type TurningMemory = { epoch: number; directionProof?: string; lastRef: string; layout: TurningLayout; pose: TurningPose; direction: TurnSign | null;
   hypothesis: TurnSign; route: TurningMove[]; blocked: string[]; refs: string[]; stopped: boolean };
 type TurningStep = { move: TurningMove; before: TurningPose; after: TurningPose };
 type TurningProposal = NativeProposal & { turning: TurningMemory; turns: TurningStep[]; probe: boolean; needId: string };
@@ -553,6 +554,9 @@ export function createSicCoupledGaugeRoute(): NativeFamily<GaugeProposal> {
       const [x, y] = button.at, action = { action_ref: 'ACTION6', data: { x, y } };
       const next = moveTurningPose(pose, move, hypothesis);
       const step = { move, before: pose, after: next };
+      // The direction was established by a discriminating press. Do not
+      // replace its source with the latest continuation when refs roll over.
+      const proof = move.operation === 'turn' && current.direction === hypothesis ? current.directionProof : undefined;
       const alternatives = turns.length === 0
         ? explainTurningAlternatives(layout, pose, current.direction, current.blocked, move) : [];
       actions.push(action);
@@ -566,7 +570,9 @@ export function createSicCoupledGaugeRoute(): NativeFamily<GaugeProposal> {
             target: layout.target, targets: layout.alignments,
             projectionModel: layout, projectionState: pose,
             markerDependency: !move.receivers?.length && (current.direction !== null || move.operation !== 'turn')
-              ? turningChoiceDependency(layout, pose, route.slice(turns.length), hypothesis, current.direction !== null) : undefined }, evidence),
+              ? turningChoiceDependency(layout, pose, route.slice(turns.length), hypothesis, current.direction !== null) : undefined },
+            proof ? [...evidence, proof] : evidence),
+          ...(proof ? { primaryEvidence: [proof] } : {}),
           ...predictTurning(layout, step, route.length - turns.length,
             probe ? moveTurningPose(pose, move, hypothesis === 1 ? -1 : 1) : undefined),
           ...(alternatives.length ? { alternatives } : {}),
@@ -837,19 +843,23 @@ export function createSicCoupledGaugeRoute(): NativeFamily<GaugeProposal> {
             ? 'The bars and marks stayed in the previous arrangement. This change is ruled out from this configuration.'
             : 'The resulting shapes differ from the predicted arrangement. The remaining route needs a new check.';
         return { matched, seal_prefix: true, reason: matched ? 'extension_marker_and_attached_bodies_confirmed'
-          : 'extension_or_attachment_prediction_contradicted', observed };
+          : 'extension_or_attachment_prediction_contradicted', observed,
+          ...(matched ? { resolutionObservation: extensionObservation(before.observation_ref, after.observation_ref,
+            'clearance', proposal.expected) } : {}) };
       }
       if (isTurning(proposal)) {
         const step = proposal.turns[index]!;
-        if (proposal.probe) return { matched: null, seal_prefix: true, reason: 'compare_quarter_turn_and_carried_bars' };
         const { layout } = proposal.turning;
         const matched = turningObserved(second, layout, step.after);
+        const measured = matched ? { resolutionObservation: extensionObservation(before.observation_ref, after.observation_ref,
+          'turning', projectTurningPose(layout, step.after)) } : {};
+        if (proposal.probe) return { matched: null, seal_prefix: true, reason: 'compare_quarter_turn_and_carried_bars', ...measured };
         const observed = matched ? predictTurning(layout, step, proposal.turning.route.length - index).expected
           : turningObserved(second, layout, step.before)
             ? 'The bars and the moving markers remained at their previous positions. This press did not continue the route.'
             : 'The bars or the markers differ from the projected arrangement. The remaining presses need a new check.';
         return { matched, seal_prefix: !matched || index + 1 >= proposal.turns.length,
-          reason: matched ? 'linked_pivots_lengths_and_marker_confirmed' : 'linked_extension_prediction_contradicted', observed };
+          reason: matched ? 'linked_pivots_lengths_and_marker_confirmed' : 'linked_extension_prediction_contradicted', observed, ...measured };
       }
       const { step, memory } = proposal;
       const layout = readLayout(after.entities, memory.scene);
@@ -863,11 +873,19 @@ export function createSicCoupledGaugeRoute(): NativeFamily<GaugeProposal> {
         : layout
         ? describeBarChanges(previous.bodies, layout.bodies, markerChanges([previous.marker], [layout.marker], [memory.scene.target]))
         : 'The return does not identify the same marker and bars reliably enough to check their movement.';
-      return { matched, seal_prefix: true, reason: 'compare_marker_and_linked_piece_positions', ...(observed ? { observed } : {}) };
+      return { matched, seal_prefix: true, reason: 'compare_marker_and_linked_piece_positions', ...(observed ? { observed } : {}),
+        ...(step.kind === 'measure' && layout && sameLayout(previous, layout) && !same(_first.flat(), second.flat())
+          ? { resolutionObservation: extensionObservation(before.observation_ref, after.observation_ref, 'fixed',
+            { marker: layout.marker, bodies: layout.bodies, field: memory.scene.field }) } : {}) };
     },
     record(before, after, _action, first, second, proposal, index, frames) {
-      const completion = after.levels_completed > before.levels_completed
+      const proof = after.levels_completed > before.levels_completed
         ? observeExtensionCompletion(proposal, index, first, frames) : undefined;
+      const completion = proof && (isTurning(proposal) || isClearance(proposal))
+        ? { ...proof, resolutionObservation: extensionObservation(before.observation_ref, after.observation_ref,
+          isTurning(proposal) ? 'turning' : 'clearance',
+          isTurning(proposal) ? projectTurningPose(proposal.turning.layout, proposal.turns[index]!.after) : proposal.expected,
+          proof.resolutionCompletion.frameIndex) } : proof;
       if (isClearance(proposal) || isTurning(proposal)) {
         if (after.levels_completed > before.levels_completed && witnessed?.epoch === before.level_epoch) {
           witnessed = { ...witnessed, epoch: after.level_epoch,
@@ -879,8 +897,10 @@ export function createSicCoupledGaugeRoute(): NativeFamily<GaugeProposal> {
           const refs = [...(turning?.epoch === run.epoch ? turning.refs : run.refs).slice(-8), after.observation_ref];
           const next = { ...run, refs, lastRef: after.observation_ref };
           if (turningObserved(second, run.layout, step.after)) {
+            const distinguishes = proposal.probe && !turningObserved(second, run.layout,
+              moveTurningPose(step.before, step.move, run.hypothesis === 1 ? -1 : 1));
             turning = { ...next, pose: step.after, direction: proposal.probe ? run.hypothesis : run.direction,
-              route: run.route.slice(index + 1) };
+              ...(distinguishes ? { directionProof: after.observation_ref } : {}), route: run.route.slice(index + 1) };
             const reviewEvidence = step.move.quarterTurns === 2
               ? 'The pivot passed over the folded orientation and moved the attached bars.'
               : 'The pivot turned by one quarter-turn and moved the attached bars.';
@@ -889,7 +909,7 @@ export function createSicCoupledGaugeRoute(): NativeFamily<GaugeProposal> {
           if (proposal.probe) {
             const hypothesis = run.hypothesis === 1 ? -1 : 1, other = moveTurningPose(step.before, step.move, hypothesis);
             if (turningObserved(second, run.layout, other)) {
-              turning = { ...next, pose: other, direction: hypothesis, hypothesis, route: [] };
+              turning = { ...next, pose: other, direction: hypothesis, hypothesis, directionProof: after.observation_ref, route: [] };
               return { events: [], reviewEvidence: 'The linked bars turned in the opposite direction from the first prediction.' };
             }
           }

@@ -35,7 +35,9 @@ async function source(row: any) {
       row.choice.facts.forecast);
     assert.deepEqual(actorRouteExpectedClause(row.choice.facts.forecast),
       row.choice.expected);
-    assert.match(renderSentence(raw.expected!), /selection mark moves from .* to .*row 7, column 7 while both pieces stay in place/);
+    assert.equal(renderSentence(raw.expected!, row.before.palette),
+      'Check whether the selection mark moves from the green piece at row 7, column 8 to the orange piece at row 7, column 7. '
+      + 'Check whether the green piece and the orange piece stay in place.');
   } else {
     assert.deepEqual(raw.facts.forecast, row.choice.facts.forecast);
     assert.deepEqual(raw.expected, row.choice.expected);

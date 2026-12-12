@@ -1,3 +1,13 @@
+# SIC · Lot 5 · Intégration de la PR 325 · 12 décembre 2026
+
+## Gel des deux parents avant qualification
+
+Branche `codex/sic-clarity-lot-5`. Lot C9 `967759ce09ab477871d52d7cfac154a56109024f`, main `0831c47de2efed3467355569a24bf52a3ac141e9`, ancêtre `1e48ce6c03513fe87ef14be3f751fe5031a7fd01`. Site v389, source `094653f54428c25ce0a52314a46d3d1c19ff869c`. Reçus de contrôle antérieurs réussis 48820070411 (11 jobs), 48820070406 (30), 48820070436 (1), 48820057859 (1). Références natives 48811631160 et Chromium 48815224516, reconstitution 48815909769.
+
+Les 28 fichiers en conflit sont rapprochés. Les sept catalogues et 132 champs du lot 3 concordent après inversion des substitutions de 14 empreintes de producteurs. Les 942 champs historiques et 15 champs de reprise sont vérifiés. Les 219 Check de SS07 restent ceux du lot 2 selon [la comparaison des décisions et preuves](../sic-clarity-lot-2/delivery/ss07-shared.py), archives 16539490157 et 16537583499. Les 23 critères et les 52 réassociations sont retracés dans ce contrôle. Pour SS01/SS05 conserver les deux registres de main, dont A376 Why blanc et A37 Why orange. Le registre combiné provisoire compte 27 142 positions avec 2 315 ajouts et 269 remplacements. Voir [assemblage](delivery/combine.py) et [catalogues](delivery/reconcile-producers.py).
+
+Étape suivante sur la tête de ce gel, relever les identifiants GitHub Actions des quinze groupes natifs depuis L1, du contrôle des parents, de la compilation, des parcours Chromium ordinaires et des contrôles de PR. Vérifier les effets, les plafonds et chaque écart avant fusion. Les 21 notes C9 restent partielles. Aucun élargissement des accès.
+
 # SIC · Lot 5 · Reprise du 11 décembre 2026
 
 ## Campagne 9 · Clôture du 11 décembre 2026 à Recife

@@ -1,0 +1,443 @@
+{
+  "AMZE": {
+    "axes": [
+      3.8,
+      4.5,
+      3,
+      4.3
+    ],
+    "before": {
+      "axes": [
+        3.8,
+        4.5,
+        3,
+        4.3,
+        5
+      ],
+      "published": 4.1
+    },
+    "action": 29,
+    "plus": "Deux trajets de six et dix sauts sont comparés.",
+    "limite": "Le retour compte des pixels sans nommer la flèche qui reçoit le contour."
+  },
+  "CAVA": {
+    "axes": [
+      3.5,
+      3.9,
+      3.2,
+      3.3
+    ],
+    "before": {
+      "axes": [
+        4,
+        4,
+        2.5,
+        4,
+        5
+      ],
+      "published": 3.9
+    },
+    "action": 2,
+    "plus": "La future case éclairée du trajet est située.",
+    "limite": "A72 accumule des hypothèses que le retour en pixels ne départage pas."
+  },
+  "CLRS": {
+    "axes": [
+      3.5,
+      3,
+      3,
+      4
+    ],
+    "before": {
+      "axes": [
+        3.5,
+        3,
+        3,
+        4,
+        5
+      ],
+      "published": 3.7
+    },
+    "action": 84,
+    "plus": "Les repères et les candidats de la référence sont conservés.",
+    "limite": "La fidélité des retours et les liens entre décisions limitent encore la note."
+  },
+  "DAME": {
+    "axes": [
+      3.1,
+      4,
+      3.1,
+      3.4
+    ],
+    "before": {
+      "axes": [
+        3,
+        4,
+        2.5,
+        3.5,
+        5
+      ],
+      "published": 3.6
+    },
+    "action": 57,
+    "plus": "Le Check distingue la case d’arrivée et la pièce franchie.",
+    "limite": "Le parcours entier conserve des retours peu explicatifs."
+  },
+  "ELAS": {
+    "axes": [
+      3,
+      3.8,
+      2.8,
+      3.2
+    ],
+    "before": {
+      "axes": [
+        3,
+        4,
+        2.5,
+        3.5,
+        5
+      ],
+      "published": 3.6
+    },
+    "action": 6,
+    "plus": "La couleur attendue sous la pièce déplacée est nommée.",
+    "limite": "Les références changent parfois malgré le bon déplacement et les retours restent génériques."
+  },
+  "KA59": {
+    "axes": [
+      3,
+      3.6,
+      2.9,
+      3.2
+    ],
+    "before": {
+      "axes": [
+        2,
+        3,
+        2,
+        3,
+        0.9
+      ],
+      "published": 2.2
+    },
+    "action": 3,
+    "plus": "La sélection est localisée au départ et à l’arrivée, en conservant l’immobilité.",
+    "limite": "Le candidat Check de A1 reste absent, avec 31 moments décisifs complets sur 32. Les mouvements des deux participants restent difficiles à suivre dans les retours."
+  },
+  "LF52": {
+    "axes": [
+      3.1,
+      3.5,
+      2.6,
+      2.9
+    ],
+    "before": {
+      "axes": [
+        3.5,
+        4,
+        2.5,
+        3.5,
+        5
+      ],
+      "published": 3.7
+    },
+    "action": 155,
+    "plus": "Le Check localise le départ et l’arrivée attendue du contour.",
+    "limite": "A155–156 conserve une contradiction inexpliquée. Les décomptes de supports chargés identifient mal les objets. À A23, les deux vignettes identiques ne montrent pas le changement de sélection."
+  },
+  "LIFE": {
+    "axes": [
+      3.2,
+      3.7,
+      3,
+      3.1
+    ],
+    "before": {
+      "axes": [
+        3,
+        3.5,
+        2.5,
+        3.5,
+        5
+      ],
+      "published": 3.5
+    },
+    "action": 38,
+    "plus": "Le contrôle localise les marques à transférer et le cadre d’arrivée.",
+    "limite": "Les comptages de pixels limitent la lecture de plusieurs effets."
+  },
+  "LKEY": {
+    "axes": [
+      3.3,
+      3.7,
+      2.9,
+      3.2
+    ],
+    "before": {
+      "axes": [
+        3,
+        3.5,
+        2,
+        3.5,
+        3.8
+      ],
+      "published": 3.2
+    },
+    "action": 38,
+    "plus": "Les hauteurs initiales ordonnées distinguent hauteur et permutation.",
+    "limite": "La description de certains résultats reste à interpréter."
+  },
+  "LP85": {
+    "axes": [
+      3.5,
+      4,
+      3.2,
+      3.4
+    ],
+    "before": {
+      "axes": [
+        3.5,
+        4,
+        3,
+        3.5,
+        5
+      ],
+      "published": 3.8
+    },
+    "action": 185,
+    "plus": "Les obligations de la route et le retour de mesure restent disponibles.",
+    "limite": "La note porte désormais sur 189 gestes, avec des liens causaux encore incomplets."
+  },
+  "POLA": {
+    "axes": [
+      3.6,
+      4,
+      3.7,
+      4
+    ],
+    "before": {
+      "axes": [
+        3.5,
+        4,
+        3.5,
+        4,
+        3.6
+      ],
+      "published": 3.7
+    },
+    "action": 27,
+    "plus": "Les nouvelles attentes complètent les moments décisifs.",
+    "limite": "Les deux conséquences de A27–28 restent incomplètement annoncées."
+  },
+  "PRTL": {
+    "axes": [
+      2.7,
+      3.4,
+      2.1,
+      2.8
+    ],
+    "before": {
+      "axes": [
+        3,
+        4,
+        2,
+        3,
+        5
+      ],
+      "published": 3.4
+    },
+    "action": 28,
+    "plus": "Les acquis précédents sont préservés.",
+    "limite": "58 Why et 58 Check restent absents à partir de A28, soit 116 champs sur 58 gestes dans les candidats composés."
+  },
+  "SIGN": {
+    "axes": [
+      3.5,
+      3.7,
+      3.4,
+      3.2
+    ],
+    "before": {
+      "axes": [
+        3.5,
+        3.5,
+        3,
+        3,
+        3.4
+      ],
+      "published": 3.3
+    },
+    "action": 116,
+    "plus": "Le curseur et la position initiale de la marque mobile sont séparés.",
+    "limite": "Des retours en pixels et plusieurs enchaînements restent peu lisibles."
+  },
+  "SMLP": {
+    "axes": [
+      4,
+      4.5,
+      4,
+      4.5
+    ],
+    "before": {
+      "axes": [
+        4,
+        4.5,
+        4,
+        4.5,
+        5
+      ],
+      "published": 4.4
+    },
+    "action": 59,
+    "plus": "Les textes et les preuves de la référence sont conservés.",
+    "limite": "Les imperfections documentées persistent sur les trajets."
+  },
+  "SS01": {
+    "axes": [
+      4.4,
+      4.5,
+      4.5,
+      4.5
+    ],
+    "before": {
+      "axes": [
+        4.2,
+        4.4,
+        4.3,
+        4.4,
+        5
+      ],
+      "published": 4.5
+    },
+    "action": 40,
+    "plus": "La marche, la prochaine poussée et le transfert sont distingués.",
+    "limite": "Trois gestes restent sans vignette. Les recadrages restent petits, sans axes ni origine affichée. A440 conserve un Why de 65 mots."
+  },
+  "SS05": {
+    "axes": [
+      4.5,
+      4.6,
+      4.5,
+      4.6
+    ],
+    "before": {
+      "axes": [
+        4.3,
+        4.5,
+        4.3,
+        4.4,
+        5
+      ],
+      "published": 4.5
+    },
+    "action": 331,
+    "plus": "La route reprend depuis le contour réellement observé après l’ouverture.",
+    "limite": "Des Why ne donnent encore que le nombre de commandes. A383 et A388 restent denses."
+  },
+  "STCK": {
+    "axes": [
+      3.5,
+      3.9,
+      3.1,
+      3.6
+    ],
+    "before": {
+      "axes": [
+        3.5,
+        4,
+        3,
+        3.5,
+        3.3
+      ],
+      "published": 3.5
+    },
+    "action": 33,
+    "plus": "Le contrôle suit maintenant la pile voisine vers la tuile.",
+    "limite": "A33 reste orange. 15 candidats Check sont absents, dont huit moments décisifs incomplets sur 30. Le résultat ne suffit pas à décrire toute la trajectoire."
+  },
+  "SU15": {
+    "axes": [
+      3.2,
+      3.5,
+      2.9,
+      3
+    ],
+    "before": {
+      "axes": [
+        3,
+        3.3,
+        2.7,
+        3,
+        5
+      ],
+      "published": 3.4
+    },
+    "action": 62,
+    "plus": "Les marges du clic prévu et du choix alternatif sont présentées comme des projections.",
+    "limite": "Le Check et les comptages de pixels ne suffisent pas à expliquer certains détours."
+  },
+  "SYME": {
+    "axes": [
+      4.2,
+      4.7,
+      4.3,
+      4.8
+    ],
+    "before": {
+      "axes": [
+        4.2,
+        4.7,
+        4.3,
+        4.8,
+        5
+      ],
+      "published": 4.6
+    },
+    "action": 78,
+    "plus": "Les explications et les preuves de la référence sont préservées.",
+    "limite": "L’absence de nouvelle admission ne modifie pas le jugement de qualité."
+  },
+  "TN36": {
+    "axes": [
+      3.6,
+      4.1,
+      3.5,
+      3.9
+    ],
+    "before": {
+      "axes": [
+        3.5,
+        4.1,
+        3.3,
+        3.9,
+        4.2
+      ],
+      "published": 3.8
+    },
+    "action": 97,
+    "plus": "La destination immédiate est distinguée du trajet.",
+    "limite": "Certains Check perdent le chemin que précisait l’hérité."
+  },
+  "WEAV": {
+    "axes": [
+      4,
+      4.5,
+      4,
+      4.5
+    ],
+    "before": {
+      "axes": [
+        4,
+        4.5,
+        4,
+        4.5,
+        5
+      ],
+      "published": 4.4
+    },
+    "action": 199,
+    "plus": "Le croisement est lié au contrôle des centres.",
+    "limite": "Les limites antérieures persistent, notamment au changement de couleur du centre."
+  }
+}

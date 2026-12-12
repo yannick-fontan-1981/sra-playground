@@ -1,4 +1,5 @@
-import { action, input, isReasoningClause, noun, reference, sentences, type Clause } from './reasoning-english.ts';
+import { continuityReason } from './clarity-continuity.ts';
+import { action, count, input, isReasoningClause, noun, reference, sentences, type Clause } from './reasoning-english.ts';
 
 /** A certificate emitted by the branch which selected the command. It is not
  * reconstructed from the command's eventual return or from legacy prose. */
@@ -102,12 +103,32 @@ export function captureChoiceRationale(value: unknown, at: CapturedChoiceRationa
  * command's return cannot rewrite the reason why it was selected. */
 export function choiceReasonClause(choice: CapturedChoiceRationale): Clause {
   const prior = choice.continuation;
-  if (!prior) return choice.clause;
+  const reason = continuityReason(choice) ?? choice.clause;
+  if (!prior) return reason;
+  if (prior.matched === true && prior.reason === 'local_carry_witnessed' && prior.guard === 'local_carry_premises_witnessed'
+    && prior.observationRef === choice.capturedAt.observationRef && prior.action === choice.capturedAt.sequence
+    && choice.criterion.startsWith('carry.') && choice.capturedAt.stepIndex > 0) {
+    const subject = reference('action', prior.action);
+    const { previousCarry, previousHolds } = choice.facts;
+    const link = (clause: Clause) => sentences(clause, reason);
+    if (previousCarry === 'held' && typeof previousHolds === 'number' && Number.isSafeInteger(previousHolds) && previousHolds > 0)
+      return link(action('keep', { subject, object: previousHolds === 1 ? noun('mark') : count('mark', previousHolds),
+        state: 'occupied', tense: 'past' }));
+    if (previousCarry === 'support') return link(action('move', { subject, object: noun('support'), tense: 'past',
+      destination: { preposition: 'to', term: noun('position', { article: 'its', modifier: 'planned' }) } }));
+    if (previousCarry === 'positions') return link(action('match', { subject: noun('position', { plural: true }),
+      object: noun('plan'), destination: { preposition: 'after', term: subject }, tense: 'past' }));
+    if (previousCarry === 'paired_landing' || previousCarry === 'landing')
+      return link(action('confirm', { subject, object: noun('landing', { modifier: previousCarry === 'paired_landing'
+        ? 'paired' : 'predicted' }), tense: 'past' }));
+    if (previousCarry === 'repeat')
+      return link(action('match', { subject, object: noun('move', { modifier: 'planned' }), tense: 'past' }));
+  }
   const returned = noun('return', { of: reference('action', prior.action) });
   const allowed = prior.matched === true
     ? action('support', { subject: returned, object: noun('prediction'), tense: 'past' })
     : action('contradict', { subject: returned, object: noun('prediction'), tense: 'past', negative: true });
-  return sentences(allowed, choice.clause);
+  return sentences(allowed, reason);
 }
 
 export function choiceCommandGoal(command: number, point?: readonly [number, number]): Clause {

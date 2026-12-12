@@ -1,3 +1,4 @@
+import { framedChoice } from './choice-framed-rationale.ts';
 import { compareUnicode } from '../logos-engine/canonical.ts';
 import { candidates, extract, transition, type FramedOffer, type FramedRecord } from '../logos-engine/v6-framed-transfer-observation.ts';
 import { FramedPolicy } from '../logos-engine/v6-framed-transfer-policy.ts';
@@ -220,9 +221,11 @@ export function createSicFramedReception(family = framedReceptionId): NativeFami
         source = componentBox(sourceRef);
         marker = componentBox(markerRef);
       }
+      const choice = framedChoice(strategy, offer, ref, local.spans, local.receipts, source, marker);
       return { status: 'proposed', kind: family, actions, local, offer, needId: need.id, binding,
         ...(source && marker ? { reception: { source, marker } } : {}),
-        steps: [{ action, expected_after: null, point_binding: pointBinding, resolutionExplanation: explainReception(strategy, offer) }],
+        steps: [{ action, expected_after: null, point_binding: pointBinding, resolutionExplanation: {
+          ...explainReception(strategy, offer), ...(choice ? { choice, evidence: choice.evidence } : {}) } }],
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts } } : {}),
         sicSituationCard: { strategy: selectedStrategy, need: 'Find which controls move a piece into a compatible frame',
@@ -245,9 +248,13 @@ export function createSicFramedReception(family = framedReceptionId): NativeFami
       return { matched: null, seal_prefix: true, reason: 'compare_framed_displacement_and_reception' };
     },
     async record(before, after, command, first, second, proposal, _index, animation) {
-      if (after.levels_completed > before.levels_completed) {
+      const observed = { schema: 'sic.framed-return.v1', beforeRef: before.observation_ref,
+        afterRef: after.observation_ref, completed: after.levels_completed > before.levels_completed };
+      if (observed.completed) {
         const witness = observedFramedArrival(proposal, first, animation ?? []);
         return witness ? { events: [], resolutionCompletion: witness,
+          resolutionObservation: { ...observed, kind: 'animation', frameIndex: witness.frameIndex,
+            source: proposal.reception!.source, target: proposal.reception!.marker },
           reviewEvidence: 'The animation shows the original shape at one predicted receiving position. Its earlier position no longer has that pattern.' }
           : { events: [] };
       }
@@ -260,7 +267,11 @@ export function createSicFramedReception(family = framedReceptionId): NativeFami
       const effect = frameReturnEvidence(receipt, span);
       if (effect) {
         const proof = observedTrackedRegions(animation ?? [], second, effect.focus);
-        return { events: [], reviewEvidence: effect.observed, ...(proof ? { resolutionAnimation: proof } : {}) };
+        return { events: [], reviewEvidence: effect.observed, ...(proof ? { resolutionAnimation: proof } : {}),
+          resolutionObservation: { ...observed, frameIndex: null,
+            source: effect.focus[0]!.box, target: effect.focus[1]!.box,
+            ...(receipt ? { kind: 'reception', claim: receipt.source_claim_ref }
+              : { kind: 'motion', claim: span!.source_claim_ref, axis: span!.axis, delta: span!.delta }) } };
       }
       return { events: [], reviewEvidence: receipts.length > local.receipts.length
         ? 'SIC recorded a frame replacement after comparing the position and shape before and after the click.'

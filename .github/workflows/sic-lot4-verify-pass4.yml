@@ -1,0 +1,25 @@
+name: SIC lot 4 · fourth review integrity
+on:
+  push:
+    branches: [codex/sic-clarity-lot-4]
+    paths:
+      - 'docs/diagnostics/sic-clarity-lot-4/pass-4/continuity.json'
+      - 'docs/diagnostics/sic-clarity-lot-4/pass-4/verify.py'
+      - 'docs/diagnostics/sic-clarity-lot-4/pass-4/sync.json'
+permissions:
+  contents: read
+jobs:
+  integrity:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            docs/diagnostics/sic-clarity-lot-4/pass-3
+            docs/diagnostics/sic-clarity-lot-4/pass-4
+            src/sic
+      - name: Rebuild 21 matrices and compare all native and rendered receipts
+        run: |
+          python3 docs/diagnostics/sic-clarity-lot-4/pass-4/verify.py
+          echo "Verified handoff \`$GITHUB_SHA\`" >> "$GITHUB_STEP_SUMMARY"

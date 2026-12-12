@@ -1,3 +1,4 @@
+import { measurementStream } from './sic-measured-observation.mjs';
 // Run after sic-choice-rationale-campaign-report.mjs over the same four arguments.
 // Journal lines are streamed from the selected ZIPs. No command is replayed here.
 import assert from 'node:assert/strict';
@@ -9,7 +10,7 @@ import { artifactEntries, artifactLines, artifactJson, artifactDigest } from './
 import { address, hash, readFieldReviews } from './sic-exact-field-catalogue.mjs';
 import { controlHoldingClause } from '../src/sic/control-language-en.ts';
 import { resultClauses, resolutionSentence } from '../src/sic/resolution-language-en.ts';
-import { exactFieldDigest, exactFieldPresentation, explanationClauseShapeSha256,
+import { planReading, exactFieldDigest, exactFieldPresentation, explanationClauseShapeSha256,
   explanationPresentation } from '../src/sic/resolution-explanation-migration.ts';
 
 const fieldNames=['reason','expectation','result'];
@@ -25,7 +26,7 @@ const viewerTargets={
   REGN:[1,2,3,27],GARE:[1,16],PIPE:[1,13,84],KA59:[288,289],MOTO:[1,2],VALV:[1],VOIS:[1],
   FT09:[63,64,75],SPOR:[23,70,83],ESCT:[85],
 };
-function levelView(level,timeline) {
+export function levelView(level,timeline) {
   // Individual steps are retained for review, without grouping distinct actions.
   const check=s=>s.check?.experimentVerdict==='supported' || s.check?.experimentVerdict==='refuted' || s.check?.matched!=null;
   return {level,actions:timeline.length,decisions:timeline.filter(s=>s.choice).length,
@@ -34,7 +35,7 @@ function levelView(level,timeline) {
     completedAt:timeline.at(-1).action,phases:timeline,timeline,omitted:0};
 }
 
-function evidenceOf(step,known,actions) {
+export function evidenceOf(step,known,actions) {
   if(step.decisionBoard && step.choice)known.add(step.choice.capturedAt.observationRef);
   if(step.reasoning?.evidenceRef)known.add(step.reasoning.evidenceRef);
   for(const r of step.recoveryEvents??[])if(r.choice&&r.board)known.add(r.choice.capturedAt.observationRef);
@@ -44,12 +45,12 @@ function evidenceOf(step,known,actions) {
   }
 }
 
-function variants(step,gameCode,palette,knownEvidence,field) {
+export function variants(step,gameCode,palette,knownEvidence,field) {
   const clauses=field==='result'
     ? (step.controlHoldingClaim ? [controlHoldingClause(step.controlHoldingClaim), ...resultClauses(step)] : resultClauses(step))
     : [field==='reason'?step.reasoning?.why:step.reasoning?.expected];
   const legacy=field==='reason'?step.rationale:field==='expectation'?step.expected:step.result;
-  return clauses.map(clause=>({gameCode,field,clause,choice:step.choice,legacy,palette,knownEvidence,
+  return clauses.map(clause=>({gameCode,field,clause,choice:step.choice,legacy,palette,knownEvidence,projectedPaths:step.projectedPaths,
     returnedRef:step.reasoning?.evidenceRef}));
 }
 
@@ -84,12 +85,13 @@ function bound(row,step,r,field) {
   if(field==='result') {
     if(!native?.observationRef || step.reasoning?.evidenceRef!==native.observationRef ||
       !matches(r.after,native.observationRef) || !row.publicAfter?.frame)return 'return identity';
+    if(r.animationHash && digest(row.publicAfter.frames??[])!==r.animationHash)return 'return animation';
     if(!matchesBoard(native.observationRef,row.publicAfter,r.afterHash,r.lot))return 'return frame';
   }
 }
 
-export function createProjection(sourceSha,directory,targets=viewerTargets) {
-  const catalogue=readFieldReviews(), registry={}, proof=[], rejected=[], seen=new Map(), summaries={}, cases=[];
+export function createProjection(sourceSha,directory,targets=viewerTargets,catalogue=readFieldReviews()) {
+  const registry={}, proof=[], rejected=[], seen=new Map(), summaries={}, cases=[];
   const totals={actions:0,reviewedAddresses:catalogue.records.size,qualified:empty(),historical:empty(),
     exactMatches:empty(),additional:empty(),unavailable:empty(),prewritten:empty(),rejections:{}};
   const support=join(directory,'field-review-viewer');
@@ -98,8 +100,9 @@ export function createProjection(sourceSha,directory,targets=viewerTargets) {
     rejected.push({game,sequence,field,reason,files:reviews.map(r=>r.file)});
     totals.rejections[reason]=(totals.rejections[reason]??0)+1;
   }
+  const measure = measurementStream();
   function ingest(row) {
-    const game=row.code??row.game, sequence=row.sequence, step=row.summary;
+    const game=row.code??row.game, sequence=row.sequence, step=measure(row);
     assert.ok(!row.game || !row.code || row.game===row.code);
     assert.equal(row.sourceSha,sourceSha,game+' source');
     assert.match(game,/^[A-Z0-9]{4}$/);
@@ -136,7 +139,11 @@ export function createProjection(sourceSha,directory,targets=viewerTargets) {
           if(invalid){reason=invalid;continue}
           for(const option of options) {
             if(hash(option.legacy??'')!==r.legacyHash) {reason='changed legacy wording';continue}
-            const text=resolutionSentence(option.clause,palette,step.choice);
+            const plan=r.projection==='plan' ? planReading(option) : undefined;
+            if(r.projection==='plan' && !plan)continue;
+            if(r.pathHash && (!same(step.projectedPaths,row.decision.resolutionEvidence.projectedPaths)
+              || digest(step.projectedPaths)!==r.pathHash)){reason='changed decision path';continue}
+            const text=plan?.text??resolutionSentence(option.clause,palette,step.choice);
             if(!text || hash(text)!==r.composedHash)continue;
             // A reason catalogue binds the pre-step choice clause. A continuation
             // adds a separately checked prefix to the rendered sentence.
@@ -144,7 +151,7 @@ export function createProjection(sourceSha,directory,targets=viewerTargets) {
             if(r.clauseShape && explanationClauseShapeSha256(shapeSource)!==r.clauseShape){
               reason='changed clause shape';continue;
             }
-            const signature=exactFieldDigest(option);
+            const signature=plan?.signature??exactFieldDigest(option);
             if(!signature){reason='missing evidence or non-source clause';continue}
             if(r.reviewedSignature && r.reviewedSignature!==signature){reason='changed reviewed decision';continue}
             const fields=registry[game]??={}, tokens=fields[field]??=[];

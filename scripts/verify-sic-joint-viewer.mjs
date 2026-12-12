@@ -10,10 +10,11 @@ import {pathToFileURL} from 'node:url';
 import {createServer} from 'vite';
 
 const {chromium} = await import(process.env.PLAYWRIGHT_MODULE ? pathToFileURL(process.env.PLAYWRIGHT_MODULE).href : 'playwright');
+const panel=process.argv[4]==='--lot3-panel';
 const physical=process.argv[4]==='--physical';
 const [folder, out] = process.argv.slice(2,4).map(x=>resolve(x));
 const read = name=>readFileSync(join(folder,name));
-const {sourceSha,cases}=JSON.parse(read('field-review-viewer.json'));
+const {sourceSha,cases,requestedGames}=JSON.parse(read('field-review-viewer.json'));
 const sha=v=>createHash('sha256').update(v).digest('hex');
 const result={schema:'sic.joint-browser.v1',sourceSha,git:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
   registry:sha(readFileSync('src/sic/exact-field-reviews.json')),cases:[],colors:{},fields:0,images:0,links:0,errors:[]};
@@ -30,10 +31,23 @@ try {
   // Load the actual application renderer and dark theme without starting another live game.
   await page.route('**/retained.html',route=>route.fulfill({contentType:'text/html',body:
     '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>SIC review</title></head><body><section class="sic-panel"></section></body></html>'}));
-  const open=async(level,n)=>{
-    await page.locator('select.sic-resolution-level').selectOption(String(level));
-    await page.locator('.sic-resolution-jump input').fill(String(n));
-    await page.locator('.sic-resolution-jump button').click();
+  const open=async(level,n,returning=false)=>{
+    const select=page.locator('select.sic-resolution-level');
+    // Selecting an unchanged level redraws the whole timeline unnecessarily.
+    if(await select.inputValue()!==String(level))await select.selectOption(String(level));
+    if(returning) {
+      // After checking a link, use the same form and submit handler. The initial
+      // navigation of every sampled action still uses Playwright's direct click.
+      await page.locator('.sic-resolution-jump').evaluate((form,n)=>{
+        const input=form.querySelector('input');
+        input.value=String(n);
+        input.dispatchEvent(new Event('input',{bubbles:true}));
+        form.querySelector('button').click();
+      },n);
+    } else {
+      await page.locator('.sic-resolution-jump input').fill(String(n));
+      await page.locator('.sic-resolution-jump button').click();
+    }
     const row=page.locator('[data-sic-resolution-action="'+n+'"]');
     assert.equal(await row.count(),1);
     assert.equal(await row.evaluate(el=>document.activeElement===el),true);
@@ -41,19 +55,28 @@ try {
   };
   const ids=new Set(cases.map(x=>x.game+'-'+x.sequence));
   assert.equal(cases.length,ids.size);
-  for(const key of physical ? ['SS01-37','SS01-41','SS01-56','SS01-376','SS01-434','SS01-438','SS01-439','SS01-440','SS05-90','SS05-139','SS05-140'] : ['R11L-42','R11L-43','R11L-44','UPST-28','CATR-44','CATR-45','CATR-49','CATR-111','SNAR-105','RE86-411'])
+  if(panel) {
+    assert.equal(result.git,sourceSha);
+    const targets=JSON.parse(readFileSync('docs/diagnostics/sic-clarity-lot-3/panel-targets-25.json'));
+    assert.ok(requestedGames.length);
+    assert.deepEqual([...ids],requestedGames.flatMap(game=>targets[game].map(n=>game+'-'+n)));
+  }
+  for(const key of panel ? [] : physical ? ['SS01-37','SS01-41','SS01-56','SS01-376','SS01-434','SS01-438','SS01-439','SS01-440','SS05-90','SS05-139','SS05-140'] : ['R11L-42','R11L-43','R11L-44','UPST-28','CATR-44','CATR-45','CATR-49','CATR-111','SNAR-105','RE86-411'])
     assert.ok(ids.has(key),'missing target '+key);
   for(const game of new Set(cases.map(x=>x.game))) {
     const payload=JSON.parse(gunzipSync(read('field-review-viewer/'+game+'.json.gz')));
     assert.equal(payload.sourceSha,sourceSha);
     await page.goto('http://127.0.0.1:5179/retained.html');
-    await page.evaluate(async({levels,palette,game})=>{
+    // Send the retained JSON once. Serializing every pixel as a separate
+    // Playwright protocol object exhausts memory on a full trajectory.
+    await page.evaluate(async(raw)=>{
+      const {levels,palette,game}=JSON.parse(raw);
       await Promise.all([import('/src/styles.css'),import('/src/sra-agent.css')]);
       const {renderResolutionSummary}=await import('/src/sic/panel.ts');
       const panel=document.querySelector('.sic-panel');
       panel.innerHTML='<div id="sic-summary-pane" data-summary-view="full"><div data-sic-summary-content></div></div>';
       renderResolutionSummary(panel,levels,palette,game);
-    },payload);
+    },JSON.stringify(payload));
     for(const sample of cases.filter(x=>x.game===game)) {
       const {sequence:n,level,expected,step}=sample;
       const v={game,level,action:n,fields:{},images:0,links:[]};
@@ -93,7 +116,7 @@ try {
             'decision or observation canvas does not reproduce its public pixels');
           result.images++;v.images++;
         }
-        if(physical || ['R11L-42','R11L-43','R11L-44','UPST-28','CATR-111','SNAR-105','RE86-411'].includes(game+'-'+n)){
+        if(panel || physical || ['R11L-42','R11L-43','R11L-44','UPST-28','CATR-111','SNAR-105','RE86-411'].includes(game+'-'+n)){
           await row.evaluate(el=>el.querySelectorAll('details[data-sic-phase]').forEach(d=>{d.open=true}));
           await row.screenshot({path:join(out,game+'-'+n+'.png')});
         }
@@ -122,14 +145,14 @@ try {
             assert.deepEqual(proof,{focused:true,open:true,visible:true,action:target,level:targetLevel,rows,
               observationOpen:proof.observationOpen===null?null:true},label);
             result.links++;v.links.push({label,target,targetLevel,proof});
-            await open(level,n);
+            await open(level,n,true);
             continue;
           }
           const found=await page.evaluate(()=>[Number(document.activeElement.dataset.sicResolutionAction),
             Number(document.querySelector('select.sic-resolution-level').value)]);
           assert.deepEqual(found,[target,targetLevel],label);
           result.links++;v.links.push({label,target,targetLevel});
-          await open(level,n);
+          await open(level,n,true);
         }
       } catch(e) {
         result.errors.push({game,n,error:String(e).slice(0,700)});
@@ -137,10 +160,13 @@ try {
       save();
     }
   }
-  assert.ok(result.images>0 && result.links>0 && result.colors.prewritten>0 && result.colors.composed_qualified>0);
+  if(panel) {
+    assert.ok(result.images>0 && result.links>0);
+    assert.equal((result.colors.prewritten??0)+(result.colors.composed_qualified??0),cases.length*3);
+  } else assert.ok(result.images>0 && result.links>0 && result.colors.prewritten>0 && result.colors.composed_qualified>0);
   assert.deepEqual(result.errors,[]);
   if(physical)assert.ok(result.cases.every(v=>v.images && v.links.length));
-  else assert.deepEqual(result.cases.filter(v=>v.game==='FT09' && v.links.some(link=>link.proof))
+  else if(!panel) assert.deepEqual(result.cases.filter(v=>v.game==='FT09' && v.links.some(link=>link.proof))
     .map(v=>v.action).sort((a,b)=>a-b),[63,64,75]);
   assert.equal(result.fields,3*cases.length);
   result.verified=true;

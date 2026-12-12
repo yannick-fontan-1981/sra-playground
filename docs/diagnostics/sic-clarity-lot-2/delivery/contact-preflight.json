@@ -1,0 +1,176 @@
+{
+  "sourceSha": "6e3dd6d361a2ec8b8777997a60adaec6c9e80d42",
+  "run": 48863777262,
+  "registry": "c9a8c84628be0a713ecfc1f14858a392e160246ab8e360c5efc62b974070ad2f",
+  "counts": {
+    "SS01": {
+      "actions": 444,
+      "levels": 8,
+      "composed": 1227,
+      "prewritten": 105
+    },
+    "SS05": {
+      "actions": 393,
+      "levels": 8,
+      "composed": 1102,
+      "prewritten": 77
+    }
+  },
+  "physicalSource": "6c234e2c47a41e22080ef35b4f8175dd984803a4",
+  "physicalRun": "48636663300",
+  "physical": [
+    [
+      "CASC",
+      67,
+      "prepared.reach_contact_stance",
+      "test_contact"
+    ],
+    [
+      "CASC",
+      68,
+      "prepared.prepare_object_displacement",
+      "test_contact"
+    ],
+    [
+      "SC25",
+      152,
+      "prepared.prepare_object_displacement",
+      "test_contact"
+    ],
+    [
+      "SC25",
+      153,
+      "prepared.test_terminal_contact",
+      null
+    ]
+  ],
+  "regenerated": [
+    "SS01 A3",
+    "SS01 A4",
+    "SS01 A5",
+    "SS01 A6",
+    "SS01 A7",
+    "SS01 A193",
+    "SS01 A194",
+    "SS01 A195",
+    "SS01 A196",
+    "SS01 A197"
+  ],
+  "chromiumTargets": 11,
+  "comparisons": {
+    "17": {
+      "positions": 10,
+      "signatures": [
+        "SS01 A41 Why",
+        "SS01 A41 Check",
+        "SS01 A41 Observed",
+        "SS01 A56 Why",
+        "SS01 A56 Check",
+        "SS01 A56 Observed",
+        "SS01 A376 Why",
+        "SS01 A376 Check",
+        "SS01 A376 Observed",
+        "SS01 A434 Why",
+        "SS01 A434 Check",
+        "SS01 A434 Observed",
+        "SS01 A438 Why",
+        "SS01 A438 Check",
+        "SS01 A438 Observed",
+        "SS01 A439 Why",
+        "SS01 A439 Check",
+        "SS01 A439 Observed",
+        "SS01 A440 Why",
+        "SS01 A440 Check",
+        "SS01 A440 Observed",
+        "SS05 A90 Why",
+        "SS05 A90 Check",
+        "SS05 A90 Observed",
+        "SS05 A139 Why",
+        "SS05 A139 Check",
+        "SS05 A139 Observed",
+        "SS05 A140 Why",
+        "SS05 A140 Check",
+        "SS05 A140 Observed"
+      ],
+      "texts": [
+        {
+          "key": "SS01 A41 Why",
+          "before": "The return of action 40 supported the prediction. Use Down to approach the next contact at pixel (36.5, 16). 1 move remains before the push. This push may move the movable piece from pixel (33.5, 15.5) to pixel (30.5, 15.5). The plan requires the movable piece at pixel (24.5, 15.5) before Space. The projected route may reach pixel (24.5, 31) outside the current region. The search order resolves the tie among 3 routes.",
+          "after": "The return of action 40 supported the prediction. Use Down to reach pixel (36.5, 16). The next push may move the movable piece to pixel (30.5, 15.5). The plan requires the piece at pixel (24.5, 15.5) before Space."
+        },
+        {
+          "key": "SS01 A56 Why",
+          "before": "The return of action 55 supported the prediction. Use Left to approach the next contact at pixel (21.5, 43). 1 move remains before the push. This push may move the movable piece from pixel (21.5, 39.5) to pixel (21.5, 36.5). The plan requires the movable piece at pixel (21.5, 27.5) before Space. The projected route may reach pixel (39.5, 28) outside the current region.",
+          "after": "The return of action 55 supported the prediction. Use Left to reach pixel (21.5, 43). The next push may move the movable piece to pixel (21.5, 36.5). The plan requires the piece at pixel (21.5, 27.5) before Space."
+        },
+        {
+          "key": "SS01 A376 Why",
+          "before": "An earlier level advanced after a move aimed at a matching mark. The next push needs the controlled piece at row 10, column 15, on the opposite side of the object from its projected displacement.",
+          "after": "SIC completed an earlier level when the controlled piece moved toward a matching mark. The board shows 1 orange pixel at row 11, column 14. Use Left to reach row 11, column 13 to push the object at row 10, column 13 to row 9, column 13."
+        },
+        {
+          "key": "SS01 A434 Why",
+          "before": "The piece at row 15, column 14 must stay in place to prepare the transfer to row 6, column 5. Select the piece at row 9, column 16 to reach row 10, column 14. This piece can push the object from row 9, column 14 to row 8, column 14.",
+          "after": "Keep the piece at row 15, column 14 in place so that Space can transfer it to row 6, column 5. Select the piece at row 9, column 16 to reach row 10, column 14 for the first push. Push the object from row 9, column 14 to row 8, column 14."
+        },
+        {
+          "key": "SS01 A438 Why",
+          "before": "The return of action 437 supported the prediction. Up can push the object from row 9, column 14 to row 8, column 14. This push frees row 9, column 14 for the controlled piece at row 10, column 14. Use this cell to prepare the next push to row 7, column 14.",
+          "after": "The return of action 437 supported the prediction. Push the object from row 9, column 14 to row 8, column 14 with Up. Use this opening to prepare the next push to row 7, column 14."
+        },
+        {
+          "key": "SS01 A439 Why",
+          "before": "The return of action 438 supported the prediction. Up can push the object from row 8, column 14 to row 7, column 14. This push frees row 8, column 14 for the controlled piece at row 9, column 14. Use this cell to prepare the next push to row 6, column 14.",
+          "after": "The return of action 438 supported the prediction. Push the object from row 8, column 14 to row 7, column 14 with Up. Use this opening to prepare the next push to row 6, column 14."
+        },
+        {
+          "key": "SS01 A440 Why",
+          "before": "The return of action 439 supported the prediction. Up can push the object from row 7, column 14 to row 6, column 14. This push frees row 7, column 14 for the controlled piece at row 8, column 14. Use this cell to reach the position at row 7, column 15 to transfer the piece at row 15, column 14 to row 6, column 5.",
+          "after": "The return of action 439 supported the prediction. Push the object from row 7, column 14 to row 6, column 14 with Up. Use the vacated cell to reach row 7, column 15. Space may transfer the piece at row 15, column 14 to row 6, column 5."
+        },
+        {
+          "key": "SS01 A440 Check",
+          "before": "Check whether Up moves the object at row 7, column 14 to row 6, column 14 and the controlled piece reaches row 7, column 14. Check whether the piece at row 15, column 14 stays in place.",
+          "after": "Check whether Up pushes the object from row 7, column 14 to row 6, column 14. The controlled piece should enter the vacated cell while the piece at row 15, column 14 stays in place."
+        },
+        {
+          "key": "SS05 A90 Why",
+          "before": "The return of action 89 supported the prediction. The pieces at row 11, column 13 and row 12, column 13 are in the outline so Up should carry them together. SIC found a route of 17 commands to the exit at row 11, column 5. Up would move the piece with the outline to row 12, column 15.",
+          "after": "Action 89 confirmed the predicted landing. The pieces at row 11, column 13 and row 12, column 13 are in the outline so Up should carry them together. The planned route reaches the exit at row 11, column 5 in 12 moves."
+        },
+        {
+          "key": "SS05 A139 Why",
+          "before": "The return of action 138 supported the prediction. SIC found no route to the exit. Up would move the outline to row 9, column 16. Up may bring 2 pieces into contact at row 7, column 15 and row 7, column 16. The effect of this contact remains unknown.",
+          "after": "The positions matched the plan after action 138. SIC found no route to the exit. Up may bring 2 pieces into contact at row 7, column 15 and row 7, column 16. The effect of this contact remains unknown."
+        }
+      ],
+      "admissions": [
+        "SS01 A376 Why"
+      ]
+    },
+    "24": {
+      "positions": 11,
+      "signatures": [
+        "SS01 A434 Why",
+        "SS01 A434 Check",
+        "SS01 A434 Observed",
+        "SS01 A440 Why",
+        "SS01 A440 Check",
+        "SS01 A440 Observed"
+      ],
+      "texts": [
+        {
+          "key": "SS01 A434 Why",
+          "before": "Keep the piece at row 15, column 14 in place so that Space can transfer it to row 6, column 5. Select the piece at row 9, column 16 to prepare the first push from row 10, column 14. The first push should move the object from row 9, column 14 to row 8, column 14.",
+          "after": "Keep the piece at row 15, column 14 in place so that Space can transfer it to row 6, column 5. Select the piece at row 9, column 16 to reach row 10, column 14 for the first push. Push the object from row 9, column 14 to row 8, column 14."
+        },
+        {
+          "key": "SS01 A440 Check",
+          "before": "Check whether Up moves the object at row 7, column 14 to row 6, column 14 and the controlled piece reaches row 7, column 14. Check whether the piece at row 15, column 14 stays in place.",
+          "after": "Check whether Up pushes the object from row 7, column 14 to row 6, column 14. The controlled piece should enter the vacated cell while the piece at row 15, column 14 stays in place."
+        }
+      ],
+      "admissions": []
+    }
+  }
+}
