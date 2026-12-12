@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          fetch-depth: 3
+          fetch-depth: 5
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -60,7 +60,7 @@ jobs:
           npm run build > /tmp/p12/base-build.log 2>&1 || { tail -n 16 /tmp/p12/base-build.log | cut -c1-220; exit 1; }
           sha256sum scripts/sic-choice-rationale-reviewed.json src/sic/choice-rationale-reviewed.json > /tmp/p12/registries
           echo '6bf350ae8c6c394ba4e9951c10a44772d2dbafa1cc0d669647e2e94d6c1f6c3e  dist/assets/panel-Bs4uOke1.js' | sha256sum -c
-          echo '6e14bdb4e4230d42e070a91a17dbc91e55d1de82db31be3204bb0d6d7b426e0c  dist/index.html' | sha256sum -c
+          echo 'bcf5e398c54b9d230a237a808973c109aca2343949c140e006a88d088d5d8c0e  dist/index.html' | sha256sum -c
           git restore --worktree -- src scripts/sic-choice-rationale-reviewed.json
           git diff --exit-code --stat
           npm run build >/tmp/p12/build.log 2>&1 || { tail -n 18 /tmp/p12/build.log | cut -c1-240; exit 1; }
