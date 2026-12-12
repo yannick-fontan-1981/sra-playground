@@ -50,3 +50,7 @@ Les contrats TypeScript et les tests de continuité unitaires sont passés sur 4
 Sur 4f77fab4, les deux retraits les plus sévères s’arrêtent au budget du L3 après deux crédits. Sans rétention des faits, 11, 125 et 388 gestes. Sans comparaison des valeurs, 10, 20 et 421 gestes. Sur l’actif, le retour d’A6 rend exactement l’écran historique d’A123. La suite diffère dès la commande suivante. Les vues précédant A25 et A59 diffèrent respectivement de 35 et 55 pixels de celles précédant les nouveaux A2 et A6, mais les projections retenues concordent.
 
 La relecture avec `node verifier.mjs` doit contrôler les six sessions et les quatre décisions appariées. Régénérer le témoin de mémoire séparément avec `node memoire.mjs`. [Questions non résolues](LACUNES.md). Rédiger le bilan dès que la réconciliation distante est disponible.
+
+## Série 7 · Dossier de lecture
+
+[Journal des 29 décisions](PARCOURS.md), [bilan](BILAN.md) et [commandes de reproduction](README.md). La relecture des 1 561 commandes et des quatre décisions appariées a réussi. Les trois mutations de contrôle ont été rejetées. Le fichier produit lors d’une deuxième exécution de `memoire.mjs` est identique octet par octet. Le candidat, les tests natifs et le banc n’ont pas changé depuis 4f77fab4. Avant clôture, vérifier la conclusion globale et inventorier les empreintes des reçus distants.
