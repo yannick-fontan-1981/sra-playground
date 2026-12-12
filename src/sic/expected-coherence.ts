@@ -8,7 +8,7 @@ export type Scene = {
   choices: { control: string; value: string }[];
   requests: string[];
 };
-export type EvidenceMask = 'all' | 'without-gain' | 'without-value';
+export type EvidenceMask = 'all' | 'without-gain' | 'without-value' | 'without-transfer' | 'without-retention';
 export type Trial = {
   kind: 'measure' | 'reply' | 'reconfigure'; control: string; source: string;
   alternatives: { control: string; source: string; gain: number }[];
@@ -20,6 +20,8 @@ export function missingSources(scene: Scene, known: readonly Fact[]) {
 
 export function compareExpectations(scene: Scene, facts: readonly Fact[], excluded: ReadonlySet<string>,
   mask: EvidenceMask = 'all'): Trial | null {
+  if (!scene.sources.length || new Set(scene.sources).size !== scene.sources.length ||
+      new Set(scene.choices.map(c=>c.control)).size !== scene.choices.length) return null;
   const known = facts.filter(f => scene.sources.includes(f.source));
   const missing = missingSources(scene, known);
   if (new Set(known.map(f=>f.source)).size !== known.length) return null;
@@ -32,8 +34,8 @@ export function compareExpectations(scene: Scene, facts: readonly Fact[], exclud
     if (!fact) return null;
     const alternatives = scene.choices.map(c => ({control:c.control, source,
       gain: Number(mask !== 'without-value' && c.value === fact.value)}));
-    const matches = alternatives.filter(c => c.gain && !excluded.has(c.control));
-    if (matches.length !== 1) return null;
+    const matches = alternatives.filter(c => c.gain);
+    if (matches.length !== 1 || excluded.has(matches[0]!.control)) return null;
     return { kind:'reply', source, control:matches[0]!.control, known, alternatives,
       expected:'request advances or completion is credited', rival:'passive indication or unrelated selector' };
   }

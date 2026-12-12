@@ -11,6 +11,8 @@ on:
 permissions:
   contents: read
 jobs:
+  continuity:
+    uses: ./.github/workflows/sic-continuity.yml
   prismes:
     name: Prismes / ${{ matrix.check }}
     runs-on: ubuntu-24.04
@@ -47,6 +49,7 @@ jobs:
       - name: Native SIC from L1
         if: matrix.check == 'native'
         run: |
+          node --test tests/sic-expected-coherence.test.ts tests/sic-linked-displays-transfer.test.ts
           node scripts/probe-prismes.mjs > artifacts/prismes/sic.json
       - name: Native outcome
         if: always() && matrix.check == 'native'

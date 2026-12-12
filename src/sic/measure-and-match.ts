@@ -62,7 +62,7 @@ export function createMeasureAndMatch(mask:EvidenceMask='all'):NativeFamily<Offe
     if(!scene) return null;
     const facts=local?.facts??[], context=keyFor(scene,facts);
     const rejected=new Set(local?.tried[context]??[]);
-    const role=state.changedLink;
+    const role=mask==='without-transfer'?undefined:state.changedLink;
     // An earlier successful switch breaks ties between aliases only.
     // The current link, not the remembered point, determines its source.
     const recalled=role && !facts.length && !scene.choices.length && new Set(scene.links.map(l=>l.source)).size===1
@@ -92,7 +92,7 @@ export function createMeasureAndMatch(mask:EvidenceMask='all'):NativeFamily<Offe
     if(a.level_epoch!==b.level_epoch || a.levels_completed>b.levels_completed) delete state.local;
     else {
       local.tried[context]=[...(local.tried[context]??[]),q.control];
-      local.facts=[...result.facts];
+      local.facts=mask==='without-retention'?[]:[...result.facts];
       local.last=a.observation_ref;
       if(result.status==='conflict' || (q.kind==='reply' && result.status!=='next_request')) local.halted=true;
       state.local=local;
@@ -122,10 +122,20 @@ export function createMeasureAndMatch(mask:EvidenceMask='all'):NativeFamily<Offe
       const source=noun('source',{location:site(sx+1,sy+1,'pixel')});
       const clause=reply?action('match',{subject:noun('response'),object:noun('measurement',{of:source})}):
         access?action('test',{object:noun('connection',{of:source})}):action('measure',{object:source});
+      const address='row '+(sy+1)+', column '+(sx+1);
+      const tied=trial.alternatives.filter(a=>a.gain===1).length>1;
+      const why=reply?'The highlighted source at '+address+' has a recorded reading. Only this open choice matches its symbol.':
+        access?'The linked source at '+address+' is already measured. Test whether the connection can change.':
+        prior?'Both controls point to the unread source at '+address+'. This control previously separated their links.':
+        tied?'Several controls reach unread sources. Try the first and check the source at '+address+'.':
+        'The mark on this control points to the unread source at '+address+'.';
+      const expected=reply?'Check for a new highlighted source or official credit.':
+        access?'Check whether a previously unreachable source can now be measured.':
+        'Look for a change on the linked source and a symbol in the display. A symbol alone cannot identify its source.';
       const choice=choiceRationale('coherence.'+trial.kind,clause,{...trial,prior,mask},evidence);
       const witness=await ObservedInputDomain.makeLocusWitness(o,rows,[x,y],{reason:label,evidence});
       return {status:'proposed',facts:{current_interface:true},kind:measurementId,layout:m,trial,context,coherenceForecast:choice.facts,actions:[command],
-        steps:[{action:command,point_binding:witness,expected_after:{test:trial.expected},resolutionExplanation:{choice}}],
+        steps:[{action:command,point_binding:witness,expected_after:{test:trial.expected},resolutionExplanation:{choice,why,expected,purpose:label,...(!reply?{mode:'measurement'}:{})}}],
         binding:{observation_ref:ref,level_epoch:o.level_epoch,frame_hash:o.frame_hash},
         sicSituationCard:{strategy:measurementId,need:label,mode:'exploration',situation:label,evidence,agenda:[]},
         compositions:[{id:need.id,observed:false,open_question:label,relations:['contributes_to:'+parent]}],

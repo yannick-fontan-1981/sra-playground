@@ -1,13 +1,14 @@
 import type { NativeRows, NativePoint } from '../logos-engine/v6-native-types.ts';
 import type { Scene } from './expected-coherence.ts';
 
-type Cell = { x:number; y:number; w:number; h:number };
+type Cell = { x:number; y:number; w:number; h:number; vertical?:boolean };
 export type Interface = {
   background:number; ports:Cell[]; display:Cell; fields:Cell[]; buttons:Cell[];
   colours:number[]; direction:number; radius:number; idle:string; blank:string;
 };
 const centre = (b:Cell): NativePoint => [b.x,b.y];
-const edge = (rows:NativeRows,b:Cell,d:number) => rows[b.y+d*(b.h+1)]!.slice(b.x-b.w,b.x+b.w+1);
+const edge = (rows:NativeRows,b:Cell,d:number) => b.vertical ?
+  rows.slice(b.y-b.h,b.y+b.h+1).map(row=>row[b.x+d*(b.w+1)]!) : rows[b.y+d*(b.h+1)]!.slice(b.x-b.w,b.x+b.w+1);
 function dominant(values: readonly number[], except?:number) {
   const counts = new Map<number,number>();
   for(const v of values) if(v!==except) counts.set(v,1+(counts.get(v)??0));
@@ -48,6 +49,21 @@ export function locateDisplays(rows:NativeRows):Interface|null {
   if(background<0) return null;
   const cells=wells(rows,background);
   if(cells.length<7 || cells.length>48) return null;
+  const horizontal=layouts(rows,cells,background);
+  // Try the other axis without assigning any meaning to a screen direction.
+  // A second viable reading of the interface makes its roles ambiguous.
+  const swapped=({x,y,w,h}:Cell):Cell=>({x:y,y:x,w:h,h:w});
+  const vertical=layouts(rows[0].map((_,i)=>rows.map(row=>row[i]!)),cells.map(swapped),background);
+  if(horizontal.length+vertical.length!==1) return null;
+  if(horizontal.length) return horizontal[0]!;
+  const m=vertical[0]!;
+  const rotate=(b:Cell)=>({...swapped(b),vertical:true});
+  const buttons=m.buttons.map(rotate), display=rotate(m.display);
+  return {...m,ports:m.ports.map(rotate),fields:m.fields.map(rotate),buttons,display,
+    blank:sample(rows,display,m.radius),idle:sample(rows,buttons[0]!,m.radius)};
+}
+
+function layouts(rows:NativeRows,cells:Cell[],background:number) {
   const pairs=cells.flatMap(a=>cells.filter(b=>b.y===a.y && b.x>a.x+a.w+b.w &&
     a.h===b.h && a.w===b.w).map(b=>[a,b] as const));
   const results:Interface[]=[];
@@ -78,7 +94,7 @@ export function locateDisplays(rows:NativeRows):Interface|null {
       }
     }
   }
-  return results.length===1 ? results[0]! : null;
+  return results;
 }
 
 export const fieldState=(rows:NativeRows,m:Interface)=>m.fields.map(f=>dominant(edge(rows,f,m.direction),m.background));
@@ -105,6 +121,7 @@ export function portSignature(rows:NativeRows,m:Interface,control:string) {
   const p=m.ports.find(b=>centre(b).join(',')===control);
   if (!p) return null;
   const r=Math.min(p.h,p.w)-1;
-  return rows.slice(p.y-r,p.y+r+1).map(row=>row.slice(p.x-r,p.x+r+1)
-    .map(v=>Number(v!==m.background)).join('')).join('/');
+  const pixels=rows.slice(p.y-r,p.y+r+1).map(row=>row.slice(p.x-r,p.x+r+1));
+  const oriented=p.vertical?pixels[0]!.map((_,i)=>pixels.map(row=>row[i]!)):pixels;
+  return oriented.map(row=>row.map(v=>Number(v!==m.background)).join('')).join('/');
 }

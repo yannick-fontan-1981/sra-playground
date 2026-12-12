@@ -22,3 +22,11 @@ Le témoin relancé depuis L1 termine L1 en 34 actions et consomme le temps acti
 Moteur expérimental et capture avant action poussés à `ab67241cff6c56694de7fb349784c77b77954845`. [Contrôle natif et Chromium](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48904779940) lancé. Retraits séparés de la priorité de couverture et de la correspondance de valeur en cours depuis L1.
 
 [Carte des mécanismes](MECANISMES.md) sur la base main et [inventaire historique](inventaire/README.md) sur F. Contrôle `python3 -B inventaire/inventaire.py` réussi, 109 jeux, 119 familles de choix, 609 critères, 113 lectures dont 89 citées, 11 implicites, 5 non couvertes localement et 8 inconnues. Les nouvelles mesures de PRSM restent séparées. Prochaine série, tests de transfert et de réfutation puis continuité protégée sur la source retenue.
+
+## Série 3 · Transfert et témoins
+
+[Inventaire poussé](https://github.com/yannick-fontan-1981/sra-playground/commit/d5689b109cfd3d07841b9d6509ee764d03ff3b29). Sur ab67241c, le natif distant termine les six niveaux. Sans priorité de couverture, deux relectures de plus en local, 31 gestes au total. Le retrait de la correspondance laisse d’autres familles agir dès A3.
+
+Neuf tests locaux passent, dont deux sessions avec tickets et changement d’interface, un témoin à froid par session, un cas à deux réponses identiques et un retour qui contredit la liaison. L’adaptateur reconnaît aussi les rangées transposées. Le calcul sur trois sources est vérifié séparément, sans pixels. Lancer sur le même SHA les contrôles de continuité protégés, les neuf tests, le parcours natif et Chromium. Conserver séparément les quatre retraits, y compris l’oubli des mesures et la suppression du rappel inter-niveaux. Aucune campagne complète sur les 109 jeux.
+
+Le [premier Chromium](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48904779940/job/150404751824) confirme WIN en 29 clics, mais A24 affiche une raison indisponible. Ajout d’une explication de secours produite avant l’action et d’un contrôle attendu, sans modifier les critères d’admission des justifications. Revérifier dans le rendu.

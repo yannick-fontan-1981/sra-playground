@@ -16,7 +16,7 @@ const [common,strategy] = await Promise.all([
   load('laya_proto/common_frontier_policy.drm.json'), load('morphology_policy/strategy.drm'),
 ]);
 const mask = process.argv[2] ?? 'all';
-assert.ok(['all','without-gain','without-value'].includes(mask));
+assert.ok(['all','without-gain','without-value','without-transfer','without-retention'].includes(mask));
 const service = new V6AgentService(recovery => createNativeV6Runtime({common,strategy},mask==='all'?{recovery}:{recovery,coherenceEvidence:mask}));
 const games = createGameDispatcher(async () => {throw Error('Unexpected legacy game');});
 let current = await games.dispatch({type:'load',code:'PRSM'});
