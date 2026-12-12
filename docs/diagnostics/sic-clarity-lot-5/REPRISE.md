@@ -1,3 +1,11 @@
+# PR 325 · LS20 · vérification en ligne réussie
+
+Main `405f7fb9a28a0383ff344d6c6210d88adfc98b79`, paquet 48993735627, v390 `fb4887dedcbdcac4ee15caa81985ccb423637e5d`, référence 48931858963 / 16599136936. [LS20](https://sra-playground.yannick-fontan.chatgpt.site/?game=LS20&runThrough=7#playground) en SIC ordinaire, VICTORY depuis L1, 15 / 45 / 41 / 43 / 48 / 94 / 107 gestes. Les 393 lignes et 2 934 références coïncident, contrôles `378441-a40d2ba-d71a49c` et `21762-a9460a59-69edb3f3` pour les 22 témoins. Why 154/239, Check 124/269, Observed 55/338, aucun absent. Les 19 Why et les 10 Check admis sont blancs. A102 et A145 orange/blanc/orange. A108 et A154 blanc/blanc/orange. Quatre sauts vérifiés avec niveau, focus et empreinte, A102→L3 A101, A108→L4 A107, A145→L4 A144 et A154→L5 A153.
+
+Prochaine session isolée SS07 depuis L1. Vérifier les 23 critères, les 1 647 champs, les liens et le maintien du lot 2. Continuité 48993735611 et stricts 48993735614 réussis.
+
+Suivi précédent `be03ebd0933ea76ab415dde0943ca5ada33af5ee` sur `docs/sic-lot-5-livraison-20261212`.
+
 # PR 325 · SS09 en ligne et contrôles finaux de main réussis
 
 [Livraison et liens des 21 jeux](delivery/LIVRAISON-390.md) · [Références](delivery/qualification-390.json). GitHub `405f7fb9a28a0383ff344d6c6210d88adfc98b79`, site v390 `fb4887dedcbdcac4ee15caa81985ccb423637e5d`, compilation 48993735627. Sur main les 30 jobs de continuité 48993735611 et les 11 jobs stricts 48993735614 réussissent. Les 175 lignes de continuité coïncident avec la PR. 16626120258 contre 16598749294, mêmes 3 308 effets, séries, types de parcours, 69 préfixes, plafonds et résultats. WA30 L9, 50 844 ms décomptées sur 51 000, marge 156 ms, 66 gestes sur 80. Il s’agit du témoin strict, hors lot 5.
