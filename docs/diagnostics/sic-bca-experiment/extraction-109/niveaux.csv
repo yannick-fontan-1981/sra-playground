@@ -1,0 +1,709 @@
+jeu,niveau,gestes,sans_critere,extraits,lectures,criteres_sans_extrait
+AMZE,1,3,0,2,A1,
+AMZE,2,4,0,0,,
+AMZE,3,5,0,1,,
+AMZE,4,6,0,0,,
+AMZE,5,7,0,0,,
+AMZE,6,9,0,2,A34,
+AR25,1,17,0,2,A1 A4,
+AR25,2,11,0,0,,reflection.select_required_contributor
+AR25,3,40,0,1,,reflection.reposition_before_covering reflection.select_required_contributor
+AR25,4,22,0,0,,reflection.select_required_contributor
+AR25,5,28,0,0,,reflection.reposition_before_covering reflection.select_required_contributor
+AR25,6,53,0,0,,reflection.reposition_before_covering reflection.select_required_contributor
+AR25,7,37,0,0,,reflection.reposition_before_covering reflection.select_required_contributor
+AR25,8,47,0,2,A209 A255,reflection.reposition_before_covering reflection.select_required_contributor
+AS66,1,4,0,1,A1,
+AS66,2,9,0,0,,
+AS66,3,16,0,1,A14,
+AS66,4,31,0,1,,
+AS66,5,19,0,0,,
+AS66,6,37,0,0,,
+AS66,7,13,0,0,,
+AS66,8,17,0,0,,
+AS66,9,15,0,2,A147,
+BP35,1,16,0,2,A1 A5,descent.approach_removal_test descent.approach_visible_marker descent.remove_corridor_obstacle
+BP35,2,47,0,0,,descent.approach_removal_test descent.remove_corridor_obstacle
+BP35,3,34,0,1,A65,gravity.prepare_protected_stop gravity.reach_protected_landing
+BP35,4,19,0,0,,gravity.measure_required_reversal gravity.reach_protected_landing gravity.reuse_observed_reversal
+BP35,5,32,0,0,,gravity.prepare_protected_stop gravity.reach_protected_landing gravity.reuse_observed_reversal
+BP35,6,42,0,0,,gravity.prepare_protected_stop gravity.reach_protected_landing gravity.reuse_observed_reversal gravity.reveal_clear_frontier
+BP35,7,46,0,0,,gravity.prepare_protected_stop gravity.reach_protected_landing gravity.reuse_observed_reversal gravity.reveal_clear_frontier
+BP35,8,51,0,0,,gravity.reach_protected_landing gravity.reuse_observed_reversal
+BP35,9,110,0,2,A288 A397,gravity.reach_protected_landing gravity.reuse_observed_reversal
+CASC,1,6,0,1,,
+CASC,2,14,0,0,,
+CASC,3,22,0,0,,
+CASC,4,20,0,0,,
+CASC,5,11,0,1,A67,
+CASC,6,22,0,2,A74,
+CATL,1,8,0,2,A1,
+CATL,2,8,0,0,,
+CATL,3,8,0,0,,
+CATL,4,8,0,0,,
+CATL,5,8,0,0,,
+CATL,6,8,0,2,,
+CATR,1,32,0,3,,prepared.shortest_untried_configuration
+CATR,2,4,0,0,,
+CATR,3,5,0,0,,
+CATR,4,6,0,0,,
+CATR,5,66,1,1,,composition.reuse_operand_at_new_site prepared.local_prepare prepared.local_test prepared.local_use prepared.shortest_untried_configuration
+CATR,6,8,0,2,A114 A121,
+CAVA,1,7,0,1,,
+CAVA,2,12,0,1,,
+CAVA,3,17,0,0,,
+CAVA,4,12,0,0,,
+CAVA,5,15,0,0,,
+CAVA,6,20,0,3,A64,
+CD82,1,9,0,1,A1,
+CD82,2,12,0,0,,
+CD82,3,22,0,0,,
+CD82,4,27,0,0,,
+CD82,5,19,0,1,,
+CD82,6,22,0,2,,
+CGWL,1,15,0,2,A1 A2,carry.minimum_measured_gap carry.test_attachment_with_minimum_gap carry.test_delivery_after_transport carry.test_reachable_pickup
+CGWL,2,16,0,0,,carry.approach_matching_pickup carry.prepare_crossing_departure carry.prepare_following_pickup carry.return_after_deposit carry.reuse_observed_crossing carry.test_delivery_after_transport carry.test_reachable_pickup
+CGWL,3,15,0,0,,carry.approach_matching_pickup carry.prepare_crossing_departure carry.prepare_following_pickup carry.return_after_deposit carry.reuse_observed_crossing carry.test_delivery_after_transport carry.test_reachable_pickup
+CGWL,4,18,0,0,,carry.approach_matching_pickup carry.prepare_crossing_departure carry.prepare_following_pickup carry.return_after_deposit carry.reuse_observed_crossing carry.test_delivery_after_transport carry.test_reachable_pickup
+CGWL,5,61,0,1,,carry.guarded_cross carry.guarded_move carry.guarded_take
+CGWL,6,42,0,2,A167,carry.guarded_cross carry.guarded_move carry.guarded_take
+CLRS,1,8,0,1,,
+CLRS,2,10,0,0,,
+CLRS,3,13,0,0,,
+CLRS,4,15,0,0,,
+CLRS,5,14,0,1,,
+CLRS,6,24,0,2,A61,
+CN04,1,18,0,2,A1 A2,ports.reuse_measured_rotation ports.test_required_rotation
+CN04,2,43,0,1,,ports.reuse_measured_rotation ports.select_displaced_piece ports.test_required_rotation
+CN04,3,32,0,0,,ports.approach_temporary_overlap ports.reuse_measured_rotation ports.reveal_unmeasured_connections ports.select_displaced_piece ports.test_required_rotation ports.test_temporary_overlap
+CN04,4,43,0,0,,ports.reuse_measured_rotation ports.reveal_unmeasured_connections ports.select_displaced_piece ports.test_required_rotation
+CN04,5,55,0,0,,ports.reuse_measured_rotation ports.reveal_unmeasured_connections ports.select_displaced_piece ports.test_local_shape_control ports.test_required_rotation
+CN04,6,49,0,2,A240,ports.reveal_unmeasured_connections ports.select_displaced_piece ports.test_local_shape_control
+COLM,1,17,0,1,,
+COLM,2,17,0,0,,
+COLM,3,20,0,2,A42,
+COLM,4,23,0,0,,
+COLM,5,10,0,0,,
+COLM,6,16,0,2,A88,
+COMB,1,8,0,2,,
+COMB,2,7,0,0,,
+COMB,3,11,0,0,,
+COMB,4,15,0,0,,
+COMB,5,23,0,0,,
+COMB,6,26,0,2,A65 A90,
+CONN,1,29,0,2,,prepared.shortest_untried_configuration
+CONN,2,5,0,1,,
+CONN,3,10,0,0,,column.block
+CONN,4,4,0,0,,
+CONN,5,9,0,0,,
+CONN,6,9,0,2,A58 A66,
+CRAF,1,9,0,3,A1 A2,symbols.apply_indicated_transformation
+CRAF,2,11,0,0,,symbols.apply_indicated_transformation
+CRAF,3,16,0,0,,symbols.apply_indicated_transformation
+CRAF,4,19,0,0,,symbols.apply_indicated_transformation
+CRAF,5,24,0,0,,symbols.apply_indicated_transformation
+CRAF,6,27,0,2,A106,symbols.apply_indicated_transformation
+CWSE,1,4,0,3,A1 A2 A4,
+CWSE,2,5,0,0,,reception.align_beam_with_receiver reception.test_adjacent_following
+CWSE,3,40,0,0,,reception.release_match_for_completion
+CWSE,4,31,0,0,,reception.release_match_for_completion
+CWSE,5,36,0,0,,reception.release_match_for_completion
+CWSE,6,79,0,2,A117 A195,reception.release_match_for_completion
+DAME,1,7,0,2,A1 A2,captures.preserve_complete_reduction
+DAME,2,11,0,0,,captures.preserve_complete_reduction
+DAME,3,12,0,0,,captures.preserve_complete_reduction
+DAME,4,10,0,0,,captures.complete_survivor_recoloring captures.free_recoloring_square captures.preserve_complete_reduction captures.test_recoloring_square
+DAME,5,11,0,0,,captures.preserve_complete_reduction captures.test_paired_exit
+DAME,6,14,0,2,A52 A65,captures.preserve_complete_reduction captures.test_paired_exit captures.test_recoloring_square
+DC22,1,22,0,2,A1 A2,remote.follow_supported_footprints remote.prepare_measured_support
+DC22,2,44,0,0,,remote.follow_supported_footprints remote.prepare_measured_support remote.reach_missing_control_marker
+DC22,3,45,0,0,,remote.follow_supported_footprints remote.prepare_measured_support remote.reach_missing_control_marker remote.test_matching_pad_control
+DC22,4,76,0,0,,remote.follow_supported_footprints remote.measure_next_support_phase remote.prepare_measured_support remote.prepare_safe_waiting_foothold remote.reuse_verified_pad_transfer
+DC22,5,185,0,0,,remote.closest_measured_grip_approach remote.cross_on_placed_support remote.follow_supported_footprints remote.follow_supported_footprints_after_refused_walk remote.measure_next_support_phase remote.measure_tool_control remote.prepare_measured_support remote.reach_missing_control_marker remote.reposition_attached_support remote.reuse_verified_pad_transfer remote.test_aligned_grip
+DC22,6,258,0,3,A630,composition.retained_input_order cursor.reuse_compatible_landing panel.align_support panel.compare_marker panel.move_attached_support panel.prepare_selector panel.reach_bridge_control panel.reach_matching_marker panel.reach_mechanism_control panel.recheck_prior_level_direction panel.retest_transient_control panel.reuse_terrain_change panel.test_new_control panel.test_new_terrain_context panel.uncover_source
+DICO,1,5,0,2,A1,scope.single_candidate
+DICO,2,6,0,0,,
+DICO,3,8,0,0,,
+DICO,4,8,0,0,,
+DICO,5,7,0,1,A29,
+DICO,6,37,0,2,A35 A71,scope.unknown_access
+DNOI,1,3,0,1,,
+DNOI,2,6,0,0,,
+DNOI,3,8,0,1,,
+DNOI,4,12,0,0,,
+DNOI,5,18,0,0,,
+DNOI,6,12,0,2,A48,
+ELAS,1,2,0,2,A1 A2,
+ELAS,2,9,0,0,,metric.expose_required_underlayer metric.fill_required_reference_color
+ELAS,3,22,0,0,,metric.expose_required_underlayer metric.fill_required_reference_color
+ELAS,4,46,0,0,,layout.align_select layout.park_select layout.uncover_move
+ELAS,5,82,0,1,A92,layout.align_select layout.park_select layout.uncover_move
+ELAS,6,107,0,2,A162 A268,layout.align_select layout.park_select layout.uncover_move
+ESCT,1,16,0,0,A6,outlines.accompany_marked_body outlines.approach_framed_locus outlines.test_marker_turn outlines.test_outline_motion outlines.verify_outline_contact
+ESCT,2,17,0,0,,route_intervention.accompany_approach route_intervention.contain_approach route_intervention.contain_test route_intervention.divert_approach route_intervention.divert_test route_intervention.open_approach route_intervention.open_test
+ESCT,3,21,0,0,,route_intervention.accompany_approach route_intervention.open_approach route_intervention.open_continue route_intervention.open_test route_intervention.shield_approach route_intervention.shield_test
+ESCT,4,22,0,0,,route_intervention.accompany_approach route_intervention.contain_approach route_intervention.contain_test route_intervention.open_approach
+ESCT,5,17,0,0,,route_intervention.escort_approach route_intervention.hold_test route_intervention.meet_approach route_intervention.prepare_approach route_intervention.prepare_test route_intervention.release_approach route_intervention.release_test route_intervention.seal_test
+ESCT,6,25,0,0,,route_intervention.cage_interceptor_test route_intervention.clear_interceptor_test route_intervention.escort_approach route_intervention.open_approach route_intervention.open_continue route_intervention.open_test route_intervention.reach_interceptor_approach
+ETAG,1,7,0,2,A1 A2,surfaces.test_adjacent_destination surfaces.test_return_to_last_destination
+ETAG,2,35,0,0,,surfaces.reuse_observed_crossing surfaces.test_paired_opening_on_goal_route
+ETAG,3,40,0,0,,surfaces.test_paired_opening_on_goal_route
+ETAG,4,46,0,0,,surfaces.test_paired_opening_on_goal_route
+ETAG,5,66,0,1,A131,surfaces.test_paired_opening_on_goal_route
+ETAG,6,80,0,2,A195 A274,surfaces.test_paired_opening_on_goal_route
+EVAS,1,3,0,1,,
+EVAS,2,4,0,0,,
+EVAS,3,13,0,0,,
+EVAS,4,16,0,0,,
+EVAS,5,27,0,1,,
+EVAS,6,23,0,2,A64,
+FITE,1,12,0,2,A4,survival.reuse_separated_corridor_motion
+FITE,2,20,0,1,,
+FITE,3,6,0,0,,survival.lower_continuation_exposure survival.only_open_adjacent_cell
+FITE,4,9,0,0,,survival.lower_continuation_exposure survival.only_open_adjacent_cell
+FITE,5,10,0,0,,survival.lower_continuation_exposure survival.only_open_adjacent_cell
+FITE,6,7,0,2,A58,survival.lower_continuation_exposure survival.only_open_adjacent_cell
+FOGW,1,18,0,2,A1 A2,support.closest_measured_frontier support.follow_complete_measured_route support.hold_without_leaving_receiver
+FOGW,2,7,0,0,,support.follow_complete_measured_route
+FOGW,3,18,0,0,,support.follow_complete_measured_route support.hold_without_leaving_receiver
+FOGW,4,29,0,1,,support.contact_activation support.hold_activation support.route_activation
+FOGW,5,38,0,0,,support.shortest_unserved_receiver
+FOGW,6,63,0,2,A111 A173,support.contact_activation support.shortest_unserved_receiver
+FT09,1,4,0,0,,field.measure_unknown_cell_effect field.replicate_single_cell_effect field.reuse_observed_cell_rewrite
+FT09,2,7,0,0,,field.measure_unknown_cell_effect field.replicate_single_cell_effect field.reuse_observed_cell_rewrite
+FT09,3,14,0,0,,field.measure_unknown_cell_effect field.replicate_single_cell_effect field.reuse_observed_cell_rewrite
+FT09,4,16,0,0,,field.known_intermediate_rewrite field.measure_unknown_cell_effect field.replicate_single_cell_effect field.reuse_observed_cell_rewrite
+FT09,5,21,0,0,A42,field.group_repair
+FT09,6,13,0,0,,field.group_repair
+FUIT,1,48,0,1,A1,
+FUIT,2,18,0,0,,
+FUIT,3,25,0,0,,
+FUIT,4,47,0,0,,
+FUIT,5,26,0,0,,
+FUIT,6,26,0,3,,
+G50T,1,27,0,2,A1 A6,replay.continue_after_held_contact replay.retest_contact_after_restoration replay.test_remaining_control_after_reversible_effect
+G50T,2,32,0,1,,replay.only_reachable_contact replay.record_sustained_contact replay.use_recorded_held_support
+G50T,3,65,0,0,,replay.only_reachable_contact replay.record_sustained_contact replay.use_recorded_held_support replay.use_timed_prepared_floor
+G50T,4,32,0,0,,replay.enter_during_signal replay.only_reachable_contact replay.prepare_timed_crossing replay.record_sustained_contact replay.record_timed_signal replay.test_visible_signal_connection
+G50T,5,51,0,0,,replay.enter_during_signal replay.only_reachable_contact replay.prepare_timed_crossing replay.record_sustained_contact replay.record_timed_signal replay.test_linked_obstruction_shift replay.test_visible_signal_connection replay.use_recorded_held_support replay.use_timed_prepared_floor
+G50T,6,50,0,0,,replay.only_reachable_contact replay.record_sustained_contact
+G50T,7,44,0,2,,replay.enter_during_signal replay.prepare_timed_crossing replay.record_sustained_contact replay.record_timed_signal replay.test_linked_obstruction_shift replay.test_visible_signal_connection
+GABA,1,47,0,2,A1 A2,cargo.attach_measured cargo.drop_modeled cargo.move_measured cargo.turn_modeled
+GABA,2,37,0,0,,cargo.attach_measured cargo.move_measured
+GABA,3,67,0,0,,cargo.attach_measured cargo.move_measured
+GABA,4,88,0,1,A211,cargo.attach_measured cargo.move_measured
+GABA,5,106,0,0,,cargo.attach_measured cargo.move_measured
+GABA,6,102,0,2,A447,cargo.attach_measured cargo.move_measured
+GARE,1,7,7,1,A1,
+GARE,2,9,9,0,,
+GARE,3,2,2,0,,
+GARE,4,16,16,0,,
+GARE,5,16,16,0,,
+GARE,6,6,6,2,,
+GIGO,1,6,0,1,,
+GIGO,2,9,0,0,,
+GIGO,3,9,0,0,,
+GIGO,4,13,0,2,,
+GIGO,5,19,0,0,,
+GIGO,6,14,0,2,A57,
+GLOB,1,4,0,2,A1 A2,origin.confirmed_compatible_start origin.unique_compatible_start
+GLOB,2,2,0,0,,origin.isolate_new_instruction
+GLOB,3,4,0,0,,origin.prepare_repeat_hypothesis origin.run_repeat_hypothesis
+GLOB,4,2,0,1,A12,origin.prepare_neighbor_hypothesis
+GLOB,5,19,0,0,,
+GLOB,6,48,2,3,A79,prepared.shortest_untried_configuration
+GMAP,1,5,0,2,A1,
+GMAP,2,7,0,0,,
+GMAP,3,17,0,0,,
+GMAP,4,9,0,0,,
+GMAP,5,14,0,0,,
+GMAP,6,17,0,3,A53,chart.test_suggested_connection
+GORI,1,2,2,1,,
+GORI,2,6,6,0,,
+GORI,3,7,7,0,,
+GORI,4,3,3,0,,
+GORI,5,25,11,2,A30,
+GORI,6,3,3,2,,
+GRAV,1,11,0,2,,
+GRAV,2,32,0,1,,panel.recheck_prior_level_direction
+GRAV,3,6,0,0,,edges.slide_prepare_contact
+GRAV,4,8,0,0,,edges.slide_prepare_contact
+GRAV,5,13,0,0,,edges.attach_hypothesis edges.slide_prepare_contact
+GRAV,6,10,0,2,A71,edges.attach_measured edges.release_measured edges.slide_prepare_contact
+GRIL,1,5,5,1,,
+GRIL,2,5,5,0,,
+GRIL,3,8,8,0,,
+GRIL,4,8,8,0,,
+GRIL,5,13,13,0,,
+GRIL,6,35,32,2,A40,
+HANO,1,6,0,2,A1,
+HANO,2,10,0,0,,
+HANO,3,14,0,0,,
+HANO,4,30,0,3,A60,
+HOLE,1,5,0,1,,
+HOLE,2,6,0,0,,
+HOLE,3,10,0,0,,
+HOLE,4,9,0,0,,
+HOLE,5,21,0,2,,
+HOLE,6,27,0,2,A52,
+HPDL,1,3,0,1,,
+HPDL,2,6,0,0,,
+HPDL,3,7,0,0,,
+HPDL,4,7,0,0,,
+HPDL,5,11,0,1,,
+HPDL,6,20,0,2,A35,
+ISOS,1,3,0,2,A1 A2,
+ISOS,2,4,0,0,,facets.reuse_side_effect facets.test_exposed_branch
+ISOS,3,5,0,0,,facets.reuse_side_effect facets.test_exposed_branch
+ISOS,4,5,0,0,,facets.reuse_side_effect facets.test_exposed_branch
+ISOS,5,7,0,0,,facets.front_layer facets.reuse_side_effect facets.test_exposed_branch
+ISOS,6,9,0,2,A33,facets.reuse_side_effect facets.test_exposed_branch
+KA59,1,15,0,2,A1 A2,contacts.prepare_reachable_transfer contacts.test_transfer_across_separator
+KA59,2,43,0,0,,contacts.prepare_reachable_transfer contacts.reuse_measured_transfer
+KA59,3,37,0,0,,contacts.prepare_reachable_transfer contacts.reuse_measured_transfer
+KA59,4,38,0,0,,contacts.prepare_reachable_transfer contacts.reuse_measured_transfer
+KA59,5,20,0,1,A145,contacts.prepare_reachable_transfer contacts.reuse_measured_transfer
+KA59,6,51,0,0,,contacts.approach_extension_window contacts.fit_shaped_payload contacts.observe_rhythm_without_motion contacts.prepare_reachable_transfer contacts.reuse_measured_transfer contacts.use_measured_extension_window
+KA59,7,107,11,3,A205 A311,contacts.approach_extension_window contacts.fit_shaped_payload contacts.observe_rhythm_without_motion contacts.prepare_reachable_transfer contacts.reuse_measured_transfer contacts.transfer_selectable_piece contacts.use_measured_extension_window
+KATA,1,8,0,1,,
+KATA,2,11,0,0,,
+KATA,3,17,0,0,,
+KATA,4,33,0,0,,
+KATA,5,34,0,0,,
+KATA,6,41,0,3,A104,
+KEYD,1,34,0,1,A1,
+KEYD,2,6,0,0,,
+KEYD,3,30,0,0,,
+KEYD,4,26,0,0,,
+KEYD,5,26,0,0,,
+KEYD,6,31,0,2,,
+KLOT,1,14,14,1,A1,
+KLOT,2,16,16,0,,
+KLOT,3,17,17,0,,
+KLOT,4,16,16,0,,
+KLOT,5,18,18,0,,
+KLOT,6,19,19,2,,
+LF52,1,8,8,1,,
+LF52,2,40,0,1,A9,carriers.select_reachable_jump
+LF52,3,46,0,0,,carriers.move_reveal carriers.select_reachable_jump
+LF52,4,54,0,0,,carriers.move_reduce carriers.reuse_preserved_support carriers.select_reachable_jump
+LF52,5,99,0,0,,carriers.move_reduce carriers.move_reveal carriers.reuse_preserved_support carriers.select_reachable_jump
+LF52,6,91,0,0,,carriers.move_reveal carriers.reuse_preserved_support carriers.select_reachable_jump
+LF52,7,148,0,0,,carriers.move_reveal carriers.reuse_preserved_support carriers.select_reachable_jump
+LF52,8,68,0,1,A521,carriers.move_reveal carriers.reuse_preserved_support carriers.select_reachable_jump carriers.test_preserved_pair
+LF52,9,112,0,0,,carriers.move_reveal carriers.reuse_preserved_support carriers.reveal_jump_endpoints carriers.select_reachable_jump
+LF52,10,47,0,2,A667 A713,carriers.reuse_preserved_support carriers.select_reachable_jump
+LIFE,1,14,0,2,,
+LIFE,2,14,0,0,,
+LIFE,3,18,0,0,,
+LIFE,4,27,0,0,,
+LIFE,5,33,0,0,,
+LIFE,6,33,0,2,A107,
+LKEY,1,8,0,1,,
+LKEY,2,8,0,1,,
+LKEY,3,20,0,1,,
+LKEY,4,29,0,0,,
+LKEY,5,24,0,0,,
+LKEY,6,30,0,2,A90,
+LOGI,1,2,0,1,A1,
+LOGI,2,2,0,0,,
+LOGI,3,3,0,0,,
+LOGI,4,9,0,2,,
+LOGI,5,5,0,0,,
+LOGI,6,9,0,2,A22,
+LP85,1,5,0,2,A1 A2,
+LP85,2,20,0,0,,slots.distinguish
+LP85,3,18,0,0,,
+LP85,4,13,0,0,,
+LP85,5,18,0,0,,
+LP85,6,20,0,0,,
+LP85,7,13,0,0,,
+LP85,8,82,0,3,,
+LS19,1,5,0,2,A1 A2,
+LS19,2,31,0,0,,frames.refill_before_required_contacts frames.reuse_shape_change frames.test_shape_change
+LS19,3,42,0,0,,frames.refill_before_required_contacts frames.reuse_color_change frames.reuse_shape_change frames.test_color_change frames.test_shape_change
+LS19,4,65,0,0,,frames.refill_before_required_contacts frames.reuse_color_change frames.reuse_rotation_change frames.reuse_shape_change
+LS19,5,30,0,0,,frames.refill_before_required_contacts frames.reuse_color_change frames.reuse_shape_change
+LS19,6,47,0,0,,frames.refill_before_required_contacts frames.reuse_color_change frames.reuse_rotation_change frames.reuse_shape_change
+LS19,7,58,0,0,,frames.refill_before_required_contacts frames.reuse_color_change frames.reuse_rotation_change frames.reuse_shape_change
+LS19,8,54,0,3,A279 A332,frames.refill_before_required_contacts frames.reuse_color_change frames.reuse_shape_change frames.test_color_change frames.test_shape_change
+LS20,1,15,0,2,A2,frames.test_matching_contact
+LS20,2,45,0,0,,frames.refill_before_required_contacts frames.reuse_rotation_change
+LS20,3,41,0,0,,frames.measure_unknown_transfer_landing frames.refill_before_required_contacts frames.reuse_rotation_change frames.test_color_change
+LS20,4,43,0,0,,frames.measure_unknown_transfer_landing frames.refill_before_required_contacts frames.reuse_color_change frames.test_color_change frames.test_shape_change
+LS20,5,48,0,0,,frames.measure_unknown_transfer_landing frames.refill_before_required_contacts frames.reuse_color_change frames.reuse_rotation_change frames.reuse_shape_change frames.test_color_change frames.test_shape_change
+LS20,6,94,0,0,,frames.measure_unknown_transfer_landing frames.refill_before_required_contacts frames.reuse_color_change frames.reuse_rotation_change frames.reuse_shape_change frames.test_shape_change frames.track_color_station frames.track_rotation_station
+LS20,7,107,0,3,A287 A346,frames.measure_unknown_transfer_landing frames.refill_before_required_contacts frames.reuse_color_change frames.reuse_rotation_change frames.reuse_shape_change frames.test_color_change frames.test_shape_change
+M0R0,1,19,0,2,A5,coupled.hold_member_during_approach coupled.reach_common_position coupled.reduce_measured_spacing
+M0R0,2,27,0,0,,coupled.hold_member_during_approach coupled.reach_common_position coupled.reduce_measured_spacing
+M0R0,3,57,0,0,,coupled.prepare_obstacle_position coupled.restore_shared_controls coupled.select_obstacle_for_clearance
+M0R0,4,11,0,0,,coupled.hold_member_during_approach coupled.prepare_obstacle_position coupled.restore_shared_controls coupled.select_obstacle_for_clearance
+M0R0,5,49,0,1,A125,coupled.open_required_passage
+M0R0,6,47,0,2,A210,coupled.hold_member_during_approach coupled.open_required_passage coupled.prepare_obstacle_position coupled.restore_shared_controls coupled.select_obstacle_for_clearance
+MEMO,1,10,0,1,,
+MEMO,2,10,0,0,,
+MEMO,3,10,0,0,,
+MEMO,4,10,0,0,,
+MEMO,5,10,0,1,A44,
+MEMO,6,10,0,2,,
+MIND,1,8,0,2,A1,feedback.test_only_submission_control
+MIND,2,8,0,0,,
+MIND,3,15,0,0,,feedback.unique_answer
+MIND,4,20,0,0,,feedback.unique_answer
+MIND,5,18,0,0,,feedback.unique_answer
+MIND,6,24,0,3,A70 A72 A93,
+MOTO,1,6,6,1,A1,
+MOTO,2,7,7,0,,
+MOTO,3,9,9,0,,
+MOTO,4,11,11,0,,
+MOTO,5,11,11,0,,
+MOTO,6,13,13,2,,
+ONDE,1,7,0,2,,
+ONDE,2,16,0,0,,input.encounter_order.central_mark
+ONDE,3,3,0,0,,profiles.select_required_contributor
+ONDE,4,6,0,0,,profiles.select_required_contributor
+ONDE,5,6,0,0,,profiles.select_required_contributor
+ONDE,6,6,0,3,A39 A44,profiles.test_inverse_shared_shift
+PIPE,1,4,0,2,A1 A2,
+PIPE,2,8,0,0,,
+PIPE,3,15,1,1,,
+PIPE,4,14,0,0,,
+PIPE,5,19,0,1,,
+PIPE,6,24,0,2,,
+POLA,1,2,0,2,A1 A2,
+POLA,2,3,0,0,,poles.pair_stage_0 poles.pair_stage_1 poles.pair_stage_2
+POLA,3,4,0,0,,poles.network_direct_select poles.network_direct_turn
+POLA,4,7,0,0,,poles.network_direct_select poles.network_direct_turn
+POLA,5,9,0,0,,poles.network_direct_select poles.network_direct_turn
+POLA,6,15,0,2,A26 A40,poles.network_approach_turn poles.network_continuation_select poles.network_measurement_turn
+PORT,1,16,0,2,A3,
+PORT,2,18,0,0,,
+PORT,3,26,0,0,,
+PORT,4,19,0,1,,
+PORT,5,19,0,0,,
+PORT,6,18,0,2,,
+PRTL,1,6,6,1,,
+PRTL,2,19,18,1,,
+PRTL,3,13,10,0,,
+PRTL,4,15,13,0,,
+PRTL,5,21,20,0,,
+PRTL,6,34,33,2,A75,
+R11L,1,3,3,1,A1,
+R11L,2,12,12,0,,
+R11L,3,20,20,0,,
+R11L,4,17,17,0,,
+R11L,5,19,19,0,,
+R11L,6,26,26,2,,
+RE86,1,26,0,2,A1 A4,markers.distinguish_following_pixels markers.reduce_distance_to_fit markers.reuse_selector markers.test_selector
+RE86,2,47,0,0,,markers.distinguish_following_pixels markers.reduce_distance_to_fit markers.reuse_selector markers.test_selector
+RE86,3,61,0,0,,markers.distinguish_following_pixels markers.reduce_distance_to_fit markers.reuse_selector markers.test_selector
+RE86,4,52,0,0,,markers.approach_color_source markers.distinguish_following_pixels markers.reduce_distance_to_fit markers.reuse_selector markers.test_color_contact markers.test_selector
+RE86,5,76,0,0,,markers.approach_color_source markers.distinguish_following_pixels markers.reduce_distance_to_fit markers.reuse_selector markers.test_color_contact markers.test_selector
+RE86,6,46,0,0,,markers.contact_required_shape markers.select_unfinished_fit
+RE86,7,98,0,0,,markers.contact_required_shape markers.prepare_color_contact markers.select_unfinished_fit
+RE86,8,155,0,3,A407 A489 A561,markers.contact_required_shape markers.prepare_color_contact markers.select_unfinished_fit
+RECR,1,3,0,2,A1 A2,
+RECR,2,29,0,0,,
+RECR,3,31,0,1,,
+RECR,4,11,0,0,,prepared.shortest_untried_configuration
+RECR,5,15,0,0,,prepared.shortest_untried_configuration
+RECR,6,45,0,2,A90 A134,prepared.local_prepare
+REGN,1,2,0,2,A1 A2,
+REGN,2,7,0,0,,
+REGN,3,10,0,0,,
+REGN,4,59,0,1,,prepared.compare_visible_indicator prepared.comparison_confirmA prepared.comparison_confirmB prepared.comparison_confirmControl prepared.measure_untried_mobility prepared.probe_known_arrangement prepared.return_to_open_experiment
+REGN,5,26,2,1,,prepared.boundary_interact prepared.boundary_land prepared.measure_untried_mobility prepared.transfer_approach
+REGN,6,28,0,2,,
+REWI,1,3,0,2,A1 A2,
+REWI,2,5,0,0,,
+REWI,3,3,0,0,,
+REWI,4,8,0,0,,
+REWI,5,7,0,0,,
+REWI,6,5,0,2,A31,
+RSWP,1,3,0,1,,
+RSWP,2,8,0,0,,
+RSWP,3,8,0,0,,
+RSWP,4,11,0,0,,
+RSWP,5,30,0,0,,
+RSWP,6,50,0,3,A61,
+S5I5,1,13,0,2,A1 A2,
+S5I5,2,38,0,0,,gauges.first_color_matched_control gauges.other_control_after_no_effect gauges.verify_reverse_effect
+S5I5,3,37,0,0,,gauges.clear_obstructing_bars
+S5I5,4,30,0,0,,gauges.clear_obstructing_bars
+S5I5,5,28,0,0,,gauges.clear_obstructing_bars gauges.release_alignment_for_clearance gauges.restore_released_alignment
+S5I5,6,25,0,0,,gauges.distinguish_required_turn
+S5I5,7,45,0,1,A181,gauges.distinguish_required_turn
+S5I5,8,36,0,2,A217,gauges.distinguish_required_turn
+SB26,1,9,0,2,A1 A2,
+SB26,2,15,0,0,,
+SB26,3,15,0,0,,
+SB26,4,15,0,0,,
+SB26,5,17,0,0,,
+SB26,6,19,0,1,,
+SB26,7,17,0,0,,
+SB26,8,17,0,2,A124,
+SC25,1,17,0,1,,
+SC25,2,5,0,0,,
+SC25,3,12,0,0,,
+SC25,4,27,0,0,,
+SC25,5,45,0,0,,
+SC25,6,47,0,3,A107 A152 A153,
+SELE,1,36,0,3,A1 A2,
+SELE,2,11,0,0,,relays.fewer_turns_to_receiver relays.first_unmapped_control relays.recover_unrecognized_heading
+SELE,3,23,0,0,,relays.fewer_turns_to_receiver relays.first_unmapped_control relays.recover_unrecognized_heading relays.reuse_measured_binding
+SELE,4,12,0,0,,relays.fewer_turns_to_receiver relays.first_unmapped_control
+SELE,5,14,0,0,,relays.fewer_turns_to_receiver relays.recover_unrecognized_heading
+SELE,6,21,0,2,A97 A117,relays.fewer_turns_to_receiver
+SEQN,1,4,0,2,A3,
+SEQN,2,7,0,0,,
+SEQN,3,7,0,0,,
+SEQN,4,9,0,1,A22,
+SEQN,5,10,0,0,,
+SEQN,6,9,0,2,A38,
+SERI,1,4,0,1,A1,
+SERI,2,4,0,0,,
+SERI,3,4,0,0,,
+SERI,4,4,0,0,,
+SERI,5,4,0,0,,
+SERI,6,34,0,3,,
+SIGN,1,15,0,2,A1 A4,
+SIGN,2,44,0,0,,lattice.retain_reachable_marker_test lattice.switch_exhausted_group
+SIGN,3,56,0,1,A105,lattice.retain_reachable_marker_test lattice.switch_exhausted_group
+SIGN,4,22,0,0,,lattice.arrive_in_predicted_contact_window lattice.use_predicted_contact_window
+SIGN,5,53,0,0,,lattice.arrive_in_predicted_contact_window lattice.observe_cycle_from_safe_position lattice.retain_reachable_marker_test lattice.switch_exhausted_group lattice.use_predicted_contact_window
+SIGN,6,81,0,2,A191 A271,lattice.arrive_in_predicted_contact_window lattice.observe_cycle_from_safe_position lattice.retain_reachable_marker_test lattice.switch_exhausted_group lattice.use_predicted_contact_window
+SK48,1,19,0,2,A1 A5,
+SK48,2,39,0,1,,
+SK48,3,33,0,0,,
+SK48,4,33,0,0,,
+SK48,5,33,0,0,,
+SK48,6,69,0,0,,contact.select_required_support
+SK48,7,80,0,0,,contact.release_prefix_for_reconstruction contact.select_required_support
+SK48,8,42,0,2,A307 A348,contact.select_required_support
+SKBN,1,22,0,2,,
+SKBN,2,10,0,0,,
+SKBN,3,19,0,0,,
+SKBN,4,18,0,0,,
+SKBN,5,21,0,0,,
+SKBN,6,19,0,2,A91,
+SMLP,1,3,0,1,,
+SMLP,2,28,0,2,,
+SMLP,3,6,0,0,,
+SMLP,4,7,0,0,,
+SMLP,5,6,0,0,,
+SMLP,6,9,0,2,A51,
+SNAR,1,16,0,2,A1 A2,grid.wait_approaching_obstacle
+SNAR,2,24,0,0,,grid.wait_approaching_obstacle
+SNAR,3,23,0,0,,grid.wait_approaching_obstacle
+SNAR,4,36,0,0,,grid.wait_approaching_obstacle
+SNAR,5,35,0,0,,grid.pending_scanned_pad grid.scan_unmeasured_marker grid.timed_route grid.wait_predicted_hazard
+SNAR,6,29,0,3,A135 A163,grid.hold_observed_period grid.preserve_pulse_reserve grid.protected_alternate grid.pulse_closed_passage grid.reveal_unmapped_route
+SP80,1,8,0,1,,
+SP80,2,11,0,0,,
+SP80,3,10,0,0,,
+SP80,4,25,0,0,,
+SP80,5,21,0,0,,
+SP80,6,35,0,3,A76,
+SPOR,1,14,0,0,,prepared.shortest_untried_configuration
+SPOR,2,14,0,0,,compartment.available_input compartment.confirmed_outlet compartment.marked_process
+SPOR,3,17,0,0,A37,compartment.available_input compartment.confirmed_outlet compartment.marked_process
+SPOR,4,17,0,0,,compartment.available_input compartment.confirmed_outlet compartment.marked_process
+SPOR,5,29,0,0,,compartment.available_input compartment.confirmed_outlet
+SPOR,6,30,0,0,,compartment.aligned_mixture compartment.available_input compartment.confirmed_outlet compartment.marked_process compartment.unused_source
+SS01,1,36,0,2,A1 A2,travel.reach_mark_before_contact travel.reuse_switch travel.select_cheaper_actor travel.switch_on_changed_surface
+SS01,2,32,0,1,,prepared.change_stalled_access prepared.read_prepared_access prepared.use_confirmed_access
+SS01,3,42,0,0,,prepared.prepare_boundary_support prepared.test_aligned_transfer
+SS01,4,79,0,0,,prepared.prepare_boundary_support prepared.test_aligned_transfer
+SS01,5,61,0,0,,prepared.prepare_boundary_support prepared.read_prepared_access prepared.test_aligned_transfer travel.rank_contact travel.switch_on_changed_surface travel.unmapped_direction
+SS01,6,116,0,0,,prepared.prepare_boundary_support prepared.read_prepared_access prepared.test_aligned_transfer
+SS01,7,37,0,0,,prepared.prepare_boundary_support prepared.test_aligned_transfer
+SS01,8,41,0,2,A444,prepared.prepare_boundary_support prepared.test_aligned_transfer
+SS02,1,40,0,3,A16,coverage.hold_new_mark coverage.prepare_remaining_placement coverage.prepare_simultaneous_coverage coverage.preserve_coverage travel.approach_separation travel.rank_contact travel.test_separation
+SS02,2,27,0,0,,push.clear_occupied_destination push.reuse_push_for_feasible_route
+SS02,3,39,0,0,,push.create_required_foothold push.hold_control_during_departure push.reuse_push_for_feasible_route
+SS02,4,80,0,0,,push.create_required_foothold push.hold_control_during_departure push.reuse_push_for_feasible_route
+SS02,5,126,0,0,,push.create_required_foothold push.hold_control_during_departure push.reuse_push_for_feasible_route
+SS02,6,96,0,0,,push.create_required_foothold push.hold_control_during_departure push.reuse_push_for_feasible_route
+SS02,7,54,0,0,,push.hold_control_during_departure push.reuse_push_for_feasible_route
+SS02,8,84,0,2,A463 A546,push.create_required_foothold push.hold_control_during_departure push.reuse_push_for_feasible_route
+SS03,1,47,0,2,,coverage.hold_new_mark coverage.prepare_remaining_placement coverage.prepare_simultaneous_coverage coverage.preserve_coverage coverage.test_exit_with_full_coverage travel.test_separation
+SS03,2,27,0,0,,circuit.press_linked_gate circuit.reach_gate_or_pull_stance circuit.use_gate_displacement
+SS03,3,63,0,0,,circuit.press_linked_gate circuit.reach_gate_or_pull_stance
+SS03,4,40,0,0,,circuit.press_linked_gate circuit.reach_gate_or_pull_stance
+SS03,5,38,0,0,,circuit.press_linked_gate circuit.reach_gate_or_pull_stance
+SS03,6,56,0,0,,circuit.press_linked_gate circuit.reach_gate_or_pull_stance
+SS03,7,60,0,0,,circuit.press_linked_gate circuit.reach_gate_or_pull_stance circuit.uncover_ambiguous_gate circuit.use_gate_displacement
+SS03,8,160,0,3,A332 A343 A491,circuit.press_linked_gate circuit.reach_gate_or_pull_stance circuit.use_gate_displacement
+SS04,1,51,0,2,,exchange.prepare_unmeasured_gate_transport exchange.preserve_pieces_on_clear_route exchange.test_uncertain_route_interaction travel.approach_separation travel.reach_mark_before_contact travel.test_separation
+SS04,2,54,0,0,,exchange.cross_open_passage exchange.exchange_to_hold_control exchange.keep_pressure_while_crossing exchange.use_unoccupied_route
+SS04,3,14,0,0,,exchange.exchange_to_clear_landing exchange.exchange_to_hold_control exchange.use_unoccupied_route
+SS04,4,47,0,0,,exchange.exchange_avoiding_threat exchange.exchange_to_clear_landing exchange.keep_hazard_clearance
+SS04,5,79,0,0,,exchange.cross_open_passage exchange.exchange_to_hold_control exchange.keep_pressure_while_crossing
+SS04,6,35,0,0,,exchange.cross_open_passage exchange.exchange_to_clear_landing exchange.exchange_to_hold_control exchange.keep_pressure_while_crossing exchange.use_unoccupied_route
+SS04,7,82,0,0,,exchange.cross_open_passage exchange.exchange_avoiding_threat exchange.exchange_to_clear_landing exchange.exchange_to_hold_control exchange.keep_hazard_clearance exchange.keep_pressure_while_crossing exchange.prepare_support_by_gate
+SS04,8,81,0,3,A363 A443,exchange.exchange_avoiding_threat exchange.exchange_to_clear_landing exchange.exchange_to_hold_control exchange.keep_hazard_clearance exchange.keep_pressure_while_crossing
+SS05,1,36,0,2,A1,carry.approach_unmeasured_control carry.measure_prepared_control_access carry.separate_direction_test_from_weight carry.test_matching_reflection
+SS05,2,65,0,0,,
+SS05,3,51,0,1,A103,carry.test_joint_effect
+SS05,4,87,0,0,,
+SS05,5,31,0,0,,carry.reuse_measured_reflection
+SS05,6,26,0,0,,carry.reuse_measured_reflection
+SS05,7,59,0,0,,carry.measure_prepared_control_access carry.place_crossing_support carry.prepare_unmeasured_crossing_control carry.use_supported_landing
+SS05,8,38,0,2,A356 A393,carry.measure_prepared_control_access carry.place_crossing_support carry.reuse_measured_reflection carry.use_supported_landing
+SS06,1,36,0,2,A1 A5,actors.complete_joint_destination_assignment actors.prepare_transfer_alignment actors.test_joint_contact
+SS06,2,41,0,0,,actors.contrast_control_release actors.prepare_transfer_alignment actors.test_control_link
+SS06,3,89,0,1,,actors.prepare_support_for_access actors.test_control_link actors.test_joint_contact
+SS06,4,37,0,0,,actors.prepare_support_for_access actors.test_capacity_above_observed_bound
+SS06,5,45,0,0,,actors.complete_joint_destination_assignment actors.pressure_independent_test actors.pressure_persistent_weight actors.pressure_transport_alignment
+SS06,6,33,0,0,,actors.test_control_link
+SS06,7,63,0,0,,actors.contrast_control_release actors.prepare_support_for_access actors.test_control_link
+SS06,8,61,0,2,,
+SS07,1,54,0,2,A5,actors.prepare_support_for_access actors.test_control_link
+SS07,2,59,0,0,,actors.prepare_support_for_access
+SS07,3,28,0,0,,
+SS07,4,73,0,0,,actors.prepare_support_for_access
+SS07,5,69,0,1,,actors.prepare_support_for_access actors.test_control_link
+SS07,6,45,0,0,,actors.prepare_support_for_access
+SS07,7,87,0,0,,actors.contrast_control_release actors.test_control_link
+SS07,8,134,0,2,A416 A549,actors.prepare_support_for_access actors.test_control_link
+SS08,1,42,0,2,A2,actors.compare_untested_input actors.complete_joint_destination_assignment actors.prepare_transfer_alignment actors.restore_comparable_arrangement actors.test_reverse_exchange
+SS08,2,51,0,0,,actors.prepare_support_for_access
+SS08,3,59,0,0,,actors.exchange_for_access
+SS08,4,66,0,0,,actors.compare_untested_input actors.exchange_for_access actors.prepare_pressure_support_test actors.prepare_support_for_access actors.test_control_link actors.test_support_after_pressure_release
+SS08,5,95,0,0,,actors.exchange_for_access actors.prepare_transfer_alignment actors.test_control_link
+SS08,6,46,0,1,A335,actors.complete_joint_destination_assignment actors.exchange_for_access actors.prepare_pressure_support_test
+SS08,7,66,0,0,,actors.compare_untested_input actors.contrast_control_release actors.exchange_for_access actors.prepare_support_for_access actors.prepare_transfer_alignment actors.restore_comparable_arrangement actors.test_control_link
+SS08,8,38,0,2,A426,actors.contrast_control_release actors.exchange_for_access actors.prepare_support_for_access actors.test_control_link
+SS09,1,133,0,2,,actors.compare_untested_input actors.complete_joint_destination_assignment actors.prepare_transfer_alignment actors.restore_comparable_arrangement
+SS09,2,35,0,0,,actors.measure_joint_motion actors.preserve_control_coverage actors.verify_cooperative_recipient
+SS09,3,49,0,0,,actors.test_control_link
+SS09,4,117,0,0,,actors.compare_untested_input actors.prepare_transfer_alignment actors.test_control_link
+SS09,5,22,0,0,,
+SS09,6,120,0,1,,actors.prepare_support_for_access actors.test_control_link
+SS09,7,128,0,0,,actors.isolate_control_from_receiver actors.prepare_receiver_test actors.use_retained_control_effect
+SS09,8,135,0,2,A605 A739,actors.complete_joint_destination_assignment actors.prepare_transfer_alignment
+STCK,1,3,0,2,A1 A2,collection.run_edited_collection
+STCK,2,7,0,1,A5,program.run_stack_reduction
+STCK,3,18,0,0,,program.prepare_return_probe program.preserve_shared_suffix program.run_return_probe program.run_supported_respondent_forecast
+STCK,4,5,0,0,,program.prepare_unfamiliar_contact program.test_unfamiliar_contact
+STCK,5,6,0,0,,program.compare_unmeasured_surfaces program.prepare_supported_contact
+STCK,6,13,0,2,A40 A52,program.prepare_maximum_guaranteed_reduction
+SU15,1,7,0,2,A1 A2,point.test_receiver_with_measured_range
+SU15,2,15,0,1,,
+SU15,3,19,0,0,,
+SU15,4,16,0,0,,
+SU15,5,20,0,0,,
+SU15,6,11,0,0,,
+SU15,7,6,0,0,,
+SU15,8,15,0,0,,
+SU15,9,13,0,2,A110,
+SWCH,1,25,0,1,,
+SWCH,2,20,0,0,,
+SWCH,3,30,0,0,,
+SWCH,4,28,0,0,,
+SWCH,5,48,0,0,,
+SWCH,6,47,0,3,A152,
+SYME,1,9,0,1,,
+SYME,2,12,0,0,,
+SYME,3,15,0,1,,
+SYME,4,8,0,0,,
+SYME,5,14,0,0,,
+SYME,6,20,0,2,A59,
+TEQU,1,8,0,2,A1 A2,staged.advance staged.align_reference staged.combine staged.narrow
+TEQU,2,18,0,0,,spans.align spans.place
+TEQU,3,23,0,0,,spans.align spans.place
+TEQU,4,22,0,0,,spans.align spans.place
+TEQU,5,15,0,0,,spans.align spans.place
+TEQU,6,20,0,2,A87 A106,spans.align spans.place
+THER,1,25,0,3,,
+THER,2,3,0,0,,
+THER,3,4,0,0,,
+THER,4,4,0,0,,
+THER,5,5,0,0,,
+THER,6,6,0,2,A42,
+TICT,1,3,0,1,A1,
+TICT,2,12,0,1,,lines.fixed_board_order lines.more_geometric_lines
+TICT,3,7,0,1,A16,lines.last_vacant_cell lines.more_geometric_lines
+TICT,4,10,0,0,,lines.more_geometric_lines
+TICT,5,12,0,0,,lines.fixed_board_order lines.last_vacant_cell lines.more_geometric_lines
+TICT,6,14,0,2,A45 A58,lines.fixed_board_order lines.more_geometric_lines
+TN36,1,8,0,2,A1 A2,
+TN36,2,11,0,0,,code.first_separate_measurement
+TN36,3,14,0,0,,code.first_separate_measurement
+TN36,4,16,0,0,,code.first_separate_measurement
+TN36,5,22,0,1,,code.first_separate_measurement
+TN36,6,26,0,0,,code.first_separate_measurement
+TN36,7,41,0,2,A138,code.first_separate_measurement
+TR87,1,26,0,2,,
+TR87,2,37,0,0,,
+TR87,3,28,0,0,,
+TR87,4,30,0,0,,
+TR87,5,29,0,0,,
+TR87,6,49,0,3,A151,
+TRCP,1,24,0,2,A1,
+TRCP,2,30,0,0,,
+TRCP,3,37,0,0,,
+TRCP,4,46,0,0,,
+TRCP,5,54,0,1,A143,
+TRCP,6,49,0,2,A240,
+TRIA,1,15,0,2,,prepared.comparison_control
+TRIA,2,14,0,0,,actuators.expose_unmeasured_controls actuators.measure_unresolved_axis actuators.select_measured_route
+TRIA,3,4,0,0,,actuators.measure_needed_axis
+TRIA,4,31,0,0,,actuators.expose_unmeasured_controls actuators.measure_needed_axis actuators.measure_unresolved_axis actuators.select_measured_route
+TRIA,5,23,0,0,,actuators.expose_unmeasured_controls actuators.select_measured_route
+TRIA,6,32,0,3,A88 A97,actuators.expose_unmeasured_controls actuators.select_measured_route
+TU93,1,30,0,1,,
+TU93,2,15,0,1,,
+TU93,3,19,0,0,,
+TU93,4,20,0,0,,
+TU93,5,29,0,0,,
+TU93,6,28,0,0,,
+TU93,7,14,0,0,,
+TU93,8,21,0,0,,
+TU93,9,29,0,2,A177,
+UPST,1,19,1,3,A1,
+UPST,2,4,0,0,,recall.compartment_connect recall.compartment_feed recall.compartment_grow
+UPST,3,11,7,0,,recall.compartment_feed
+UPST,4,7,6,0,,
+UPST,5,14,11,0,,recall.compartment_feed recall.compartment_grow
+UPST,6,17,16,2,,
+VALV,1,10,10,1,A1,
+VALV,2,8,8,0,,
+VALV,3,8,8,0,,
+VALV,4,3,3,0,,
+VALV,5,13,13,0,,
+VALV,6,15,15,2,,
+VC33,1,5,0,1,,
+VC33,2,9,0,0,,
+VC33,3,23,0,1,,
+VC33,4,21,0,0,,
+VC33,5,65,0,0,,
+VC33,6,20,0,0,,
+VC33,7,49,0,2,A144,
+VOIS,1,14,0,1,,
+VOIS,2,18,0,0,,
+VOIS,3,34,0,0,,
+VOIS,4,23,0,0,,
+VOIS,5,36,0,0,,
+VOIS,6,71,0,3,A126,
+WA30,1,26,0,2,A1 A3,delivery.verify_resting_receiver
+WA30,2,59,0,0,,delivery.verify_resting_receiver
+WA30,3,76,0,0,,delivery.observe_other_transport delivery.prepare_shared_handoff
+WA30,4,48,0,0,,delivery.observe_other_transport delivery.prepare_shared_handoff
+WA30,5,113,0,0,,delivery.observe_other_transport delivery.prepare_shared_handoff delivery.transfer_to_receiver
+WA30,6,48,0,1,,delivery.prepare_carrier_contact delivery.test_interfering_carrier delivery.verify_resting_receiver
+WA30,7,42,0,0,,delivery.prepare_carrier_contact delivery.test_interfering_carrier delivery.verify_resting_receiver delivery.wait_for_front_contact
+WA30,8,135,0,0,,delivery.prepare_carrier_contact delivery.test_interfering_carrier delivery.verify_resting_receiver
+WA30,9,66,0,2,A548 A613,delivery.prepare_carrier_contact delivery.prepare_shared_handoff delivery.test_interfering_carrier delivery.verify_resting_receiver
+WEAV,1,27,0,2,A1 A2,crossings.measure_color_owner crossings.reuse_line_advance crossings.select_unfinished_contributor
+WEAV,2,28,0,0,,crossings.measure_color_owner crossings.reuse_line_advance crossings.select_unfinished_contributor
+WEAV,3,24,0,0,,crossings.reuse_line_advance
+WEAV,4,40,0,0,,crossings.reuse_line_advance
+WEAV,5,40,0,0,,crossings.reuse_line_advance
+WEAV,6,40,0,2,A160 A199,crossings.reuse_line_advance
+ZIPP,1,8,0,1,,
+ZIPP,2,15,0,0,,
+ZIPP,3,15,0,1,A24,
+ZIPP,4,15,0,0,,
+ZIPP,5,24,0,1,,
+ZIPP,6,24,0,2,A78,
