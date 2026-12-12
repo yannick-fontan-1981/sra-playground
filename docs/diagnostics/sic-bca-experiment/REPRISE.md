@@ -1,3 +1,11 @@
+# BCA-02d · Clôture hors ligne · 12 décembre 2026
+
+**Retrouver un écran ne garantit pas qu'on pourra encore y obtenir la preuve manquante.** [Bilan et reproduction](BCA-02d/README.md) · [Contrat](BCA-02d/CONTRAT.md) · [Prompt BCA-02e](BCA-02d/PROMPT-BCA-02e.md).
+
+Branche `experiment/sic-bca-02d-reversibilite-20261212` depuis `c9db72b10abd18c2640c11734213450bd06efbea`. Gel `2bad834f`, veille `bca0e5ec`, contacts `afb5478e`, géométrie `6adb1acd`, copies `b5be7b5b`, coût `632e4bc1`, engagement `939a0eb7`, délais `4a32b823`, [dernière source contrôlée](https://github.com/yannick-fontan-1981/sra-playground/commit/5178dbb35bf301f527600a7b5284b00349f28a27) `5178dbb3`, puis cette clôture documentaire. Moteur `e2b16336`, main observé `0831c47d`. L'autre branche 02d, `experiment/sic-bca-02d-acces-20261212`, demeure séparée. Ni fusion, ni publication, ni vérification du site actuel.
+
+Sur copies, la première ouverture proposée à A9 atteint la grille d'A52 en un geste. Aucun gain autonome établi. Compléter d'abord coûte trois gestes dans les jumeaux, contre un, quatre, cinq ou une perte d'accès selon la suite. Dans les six règles d'engagement, 32 erreurs et 32 succès disparaissent après relecture. L'exclusion avec valeur stable trompe encore la copie. Avant de reprendre, vérifier les têtes distantes et suivre le bilan. La prochaine question est celle d'une preuve de la convention avant dépôt.
+
 # BCA-02d · Série 9 · Contrat et intégrité
 
 Après `4a32b823`, [contrat révisé](BCA-02d/CONTRAT.md). Vérification de l’ordre des appels, de l’isolation des copies et des 110 raisons préalables sur les deux historiques distincts. `bash docs/diagnostics/sic-bca-experiment/BCA-02d/verifier.sh` a reproduit les sept reçus à l’octet. Pas de preuve de non-interférence native. Suite, clôture documentaire et prochain prompt.
