@@ -1,3 +1,7 @@
+# BCA-02d · Série 4 · Coût d’information et engagement
+
+Après [ea9d7b49](https://github.com/yannick-fontan-1981/sra-playground/commit/ea9d7b49cb8da8b58ed91988efcab6aa247a8338), [comparaison des coûts](BCA-02d/cout.md) sur 32 configurations et 12 préfixes publics. Ouvrir d’abord coûte 1, 4 ou 5 gestes jusqu’à une banque justifiable, ou rend la preuve inaccessible. Compléter coûte 3. Les reprises sont imposées. Vérification par `node cout.mjs | cmp - cout.json`. Suite, éprouver la suspension d’un centre après une visite supplémentaire à écran inchangé.
+
 # BCA-02d · Série 3 · L’apparence d’une commande
 
 Après [06c4b7f1](https://github.com/yannick-fontan-1981/sra-playground/commit/06c4b7f14b6b519bc5ce4fcb16ef6c2f0134349a), [contre-exemples](BCA-02d/rivaux.md). Quatre départages par mémoire d’un retour déplacé. Le même premier essai peut aussi être terminal dans quatre mondes construits. Une tuile fixe sait ouvrir et une tuile changeante peut rester passive. Quatre refus dus à un cadre rectangulaire conservés. Vérification par `node rivaux.mjs | cmp - rivaux.json`. Suite, opposer les coûts de l’ouverture et de la protection contre une demande révisable.

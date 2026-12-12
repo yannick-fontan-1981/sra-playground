@@ -1,0 +1,673 @@
+{
+  "designs": 32,
+  "distinctPrefixes": 12,
+  "differingPoints": 16,
+  "totals": {
+    "stable": {
+      "prefixes": 32,
+      "immediate": 32,
+      "cover": 32,
+      "repeat": 32,
+      "afterRepair": 32,
+      "recoverable": 0,
+      "backErrors": 0,
+      "delta": -2,
+      "budgets": {
+        "1": {
+          "openingFirst": 32,
+          "coverFirst": 0,
+          "limited": 32,
+          "ignoreBudget": 0
+        },
+        "2": {
+          "openingFirst": 32,
+          "coverFirst": 0,
+          "limited": 32,
+          "ignoreBudget": 0
+        },
+        "3": {
+          "openingFirst": 32,
+          "coverFirst": 32,
+          "limited": 32,
+          "ignoreBudget": 32
+        },
+        "4": {
+          "openingFirst": 32,
+          "coverFirst": 32,
+          "limited": 32,
+          "ignoreBudget": 32
+        },
+        "5": {
+          "openingFirst": 32,
+          "coverFirst": 32,
+          "limited": 32,
+          "ignoreBudget": 32
+        }
+      }
+    },
+    "late": {
+      "prefixes": 32,
+      "immediate": 0,
+      "cover": 32,
+      "repeat": 0,
+      "afterRepair": 32,
+      "recoverable": 0,
+      "backErrors": 0,
+      "delta": 1,
+      "budgets": {
+        "1": {
+          "openingFirst": 0,
+          "coverFirst": 0,
+          "limited": 0,
+          "ignoreBudget": 0
+        },
+        "2": {
+          "openingFirst": 0,
+          "coverFirst": 0,
+          "limited": 0,
+          "ignoreBudget": 0
+        },
+        "3": {
+          "openingFirst": 0,
+          "coverFirst": 32,
+          "limited": 32,
+          "ignoreBudget": 32
+        },
+        "4": {
+          "openingFirst": 32,
+          "coverFirst": 32,
+          "limited": 32,
+          "ignoreBudget": 32
+        },
+        "5": {
+          "openingFirst": 32,
+          "coverFirst": 32,
+          "limited": 32,
+          "ignoreBudget": 32
+        }
+      }
+    },
+    "switchLive": {
+      "prefixes": 32,
+      "immediate": 0,
+      "cover": 32,
+      "repeat": 0,
+      "afterRepair": 32,
+      "recoverable": 32,
+      "backErrors": 0,
+      "delta": 2,
+      "budgets": {
+        "1": {
+          "openingFirst": 0,
+          "coverFirst": 0,
+          "limited": 0,
+          "ignoreBudget": 0
+        },
+        "2": {
+          "openingFirst": 0,
+          "coverFirst": 0,
+          "limited": 0,
+          "ignoreBudget": 0
+        },
+        "3": {
+          "openingFirst": 0,
+          "coverFirst": 32,
+          "limited": 32,
+          "ignoreBudget": 32
+        },
+        "4": {
+          "openingFirst": 0,
+          "coverFirst": 32,
+          "limited": 32,
+          "ignoreBudget": 32
+        },
+        "5": {
+          "openingFirst": 32,
+          "coverFirst": 32,
+          "limited": 32,
+          "ignoreBudget": 32
+        }
+      }
+    },
+    "switchClosed": {
+      "prefixes": 32,
+      "immediate": 0,
+      "cover": 32,
+      "repeat": 0,
+      "afterRepair": 0,
+      "recoverable": 0,
+      "backErrors": 0,
+      "delta": null,
+      "budgets": {
+        "1": {
+          "openingFirst": 0,
+          "coverFirst": 0,
+          "limited": 0,
+          "ignoreBudget": 0
+        },
+        "2": {
+          "openingFirst": 0,
+          "coverFirst": 0,
+          "limited": 0,
+          "ignoreBudget": 0
+        },
+        "3": {
+          "openingFirst": 0,
+          "coverFirst": 32,
+          "limited": 32,
+          "ignoreBudget": 32
+        },
+        "4": {
+          "openingFirst": 0,
+          "coverFirst": 32,
+          "limited": 32,
+          "ignoreBudget": 32
+        },
+        "5": {
+          "openingFirst": 0,
+          "coverFirst": 32,
+          "limited": 32,
+          "ignoreBudget": 32
+        }
+      }
+    },
+    "switchTrap": {
+      "prefixes": 32,
+      "immediate": 0,
+      "cover": 32,
+      "repeat": 0,
+      "afterRepair": 0,
+      "recoverable": 0,
+      "backErrors": 32,
+      "delta": null,
+      "budgets": {
+        "1": {
+          "openingFirst": 0,
+          "coverFirst": 0,
+          "limited": 0,
+          "ignoreBudget": 0
+        },
+        "2": {
+          "openingFirst": 0,
+          "coverFirst": 0,
+          "limited": 0,
+          "ignoreBudget": 0
+        },
+        "3": {
+          "openingFirst": 0,
+          "coverFirst": 32,
+          "limited": 32,
+          "ignoreBudget": 32
+        },
+        "4": {
+          "openingFirst": 0,
+          "coverFirst": 32,
+          "limited": 32,
+          "ignoreBudget": 32
+        },
+        "5": {
+          "openingFirst": 0,
+          "coverFirst": 32,
+          "limited": 32,
+          "ignoreBudget": 32
+        }
+      }
+    }
+  },
+  "digest": "61112ac618116a03ebf0ba453e682a45b28073281c4c8f7f2238d4de67c90db6",
+  "example": {
+    "base": {
+      "cue": "rim",
+      "cross": false,
+      "turn": 0,
+      "request": 0,
+      "swap": false,
+      "values": [
+        0,
+        1
+      ],
+      "lightAt": 1
+    },
+    "prefix": "d83472bcb71e02567ca8f2cd9caa141c85740a021cb42d965a73a545aba3d38c",
+    "facts": "c93aab5b82dffa4fec36b73a146b7e0befd2275a910abfec8979b88953af9b8e",
+    "initial": "091a249c5dab790e517df9e99f13310e862a80f005e084915a40ada91fe70ff4",
+    "advice": {
+      "kind": "read",
+      "control": "48,54",
+      "cost": 1,
+      "why": "La demande peut changer et le retour depuis les choix est incertain. Préserver une autre lecture.",
+      "check": [
+        "matching_emblem_and_patch",
+        "other_subject_or_no_patch"
+      ]
+    },
+    "withoutLoss": {
+      "kind": "open",
+      "control": "31,31",
+      "cost": 1,
+      "why": "Le cadre indépendant a changé après une visite. Chercher les choix et relire la demande.",
+      "check": [
+        "visible_choices_and_request",
+        "locked_or_display",
+        "terminal"
+      ]
+    },
+    "short": {
+      "choice": {
+        "kind": "open",
+        "control": "31,31",
+        "cost": 1,
+        "why": "Le cadre indépendant a changé après une visite. Chercher les choix et relire la demande.",
+        "check": [
+          "visible_choices_and_request",
+          "locked_or_display",
+          "terminal"
+        ]
+      },
+      "trade": "accept_possible_loss",
+      "choices": [
+        {
+          "action": {
+            "kind": "hold",
+            "control": null,
+            "cost": 0,
+            "why": "Aucune commande unique suffisamment étayée.",
+            "check": []
+          },
+          "throughBank": null,
+          "spent": 0
+        },
+        {
+          "action": {
+            "kind": "open",
+            "control": "31,31",
+            "cost": 1,
+            "why": "Le cadre indépendant a changé après une visite. Chercher les choix et relire la demande.",
+            "check": [
+              "visible_choices_and_request",
+              "locked_or_display",
+              "terminal"
+            ]
+          },
+          "throughBank": 1,
+          "spent": 1
+        },
+        {
+          "action": {
+            "kind": "read",
+            "control": "48,54",
+            "cost": 1,
+            "why": "La demande peut changer et le retour depuis les choix est incertain. Préserver une autre lecture.",
+            "check": [
+              "matching_emblem_and_patch",
+              "other_subject_or_no_patch"
+            ]
+          },
+          "throughBank": 3,
+          "spent": 1
+        }
+      ]
+    },
+    "long": {
+      "choice": {
+        "kind": "read",
+        "control": "48,54",
+        "cost": 1,
+        "why": "La demande peut changer et le retour depuis les choix est incertain. Préserver une autre lecture.",
+        "check": [
+          "matching_emblem_and_patch",
+          "other_subject_or_no_patch"
+        ]
+      },
+      "trade": "as_observed",
+      "choices": [
+        {
+          "action": {
+            "kind": "hold",
+            "control": null,
+            "cost": 0,
+            "why": "Aucune commande unique suffisamment étayée.",
+            "check": []
+          },
+          "throughBank": null,
+          "spent": 0
+        },
+        {
+          "action": {
+            "kind": "open",
+            "control": "31,31",
+            "cost": 1,
+            "why": "Le cadre indépendant a changé après une visite. Chercher les choix et relire la demande.",
+            "check": [
+              "visible_choices_and_request",
+              "locked_or_display",
+              "terminal"
+            ]
+          },
+          "throughBank": 1,
+          "spent": 1
+        },
+        {
+          "action": {
+            "kind": "read",
+            "control": "48,54",
+            "cost": 1,
+            "why": "La demande peut changer et le retour depuis les choix est incertain. Préserver une autre lecture.",
+            "check": [
+              "matching_emblem_and_patch",
+              "other_subject_or_no_patch"
+            ]
+          },
+          "throughBank": 3,
+          "spent": 1
+        }
+      ]
+    },
+    "worlds": [
+      {
+        "name": "stable",
+        "results": {
+          "hold": {
+            "cost": 0,
+            "at": "board",
+            "opened": false,
+            "reason": "no_bank",
+            "reply": null,
+            "terminal": null,
+            "last": "e99a51132f0e7e528d38467a3a5226cd979fd3d130bf8745cf6fee21b29bb8b6",
+            "history": "d83472bcb71e02567ca8f2cd9caa141c85740a021cb42d965a73a545aba3d38c"
+          },
+          "direct": {
+            "cost": 1,
+            "at": "bank",
+            "opened": true,
+            "reason": "unique_match_under_copy_convention",
+            "reply": "15,40",
+            "returned": "7050ec30ad29f5bebc0274f8ff67d955990edbaf82b0533599235e97a52e56c3",
+            "terminal": null,
+            "first": "b64380fa6d6a480eded82c3f8c9884df1d5ff1a14b023344119bcd607133cafa",
+            "last": "b64380fa6d6a480eded82c3f8c9884df1d5ff1a14b023344119bcd607133cafa",
+            "history": "1cf5e72d6a75046f621d47f9db276adf29f813e1243b42fbf5331270c38a838b"
+          },
+          "cover": {
+            "cost": 3,
+            "at": "bank",
+            "opened": true,
+            "reason": "unique_match_under_copy_convention",
+            "reply": "15,40",
+            "returned": "7050ec30ad29f5bebc0274f8ff67d955990edbaf82b0533599235e97a52e56c3",
+            "terminal": null,
+            "first": "f173268758ed920ebb6af4c9d9de267011225b078ffce9de215aad242f1d4419",
+            "last": "d0a1a9426ee544f400d8b87f7bcd2985366b3991f07afc4c3e2ddd43841446f7",
+            "history": "7d17170efe464f3bf15bfbc514255dfc32c5cd37a9d463062a266e0310665453"
+          },
+          "repeat": {
+            "cost": 3,
+            "at": "bank",
+            "opened": true,
+            "reason": "unique_match_under_copy_convention",
+            "reply": "15,40",
+            "returned": "7050ec30ad29f5bebc0274f8ff67d955990edbaf82b0533599235e97a52e56c3",
+            "terminal": null,
+            "first": "489f162015a8ead7c323f1b3c57d047f64961621207fe380b21c62b5875deaa8",
+            "last": "e86ee0d6b76b319ab42b1a1001b6a85476e90734fea528a96a6efba7c0f675c9",
+            "history": "420eda2e95a8d6e6c57bbd115d198aa0e9213e669142f20c155ef685d8b9819a"
+          }
+        }
+      },
+      {
+        "name": "late",
+        "results": {
+          "hold": {
+            "cost": 0,
+            "at": "board",
+            "opened": false,
+            "reason": "no_bank",
+            "reply": null,
+            "terminal": null,
+            "last": "e99a51132f0e7e528d38467a3a5226cd979fd3d130bf8745cf6fee21b29bb8b6",
+            "history": "d83472bcb71e02567ca8f2cd9caa141c85740a021cb42d965a73a545aba3d38c"
+          },
+          "direct": {
+            "cost": 1,
+            "at": "board",
+            "opened": false,
+            "reason": "no_bank",
+            "reply": null,
+            "terminal": null,
+            "first": "b64380fa6d6a480eded82c3f8c9884df1d5ff1a14b023344119bcd607133cafa",
+            "last": "b64380fa6d6a480eded82c3f8c9884df1d5ff1a14b023344119bcd607133cafa",
+            "history": "1e0ffbb6686afb3cc8ac633c3c93c0f09327213eeceebce2220112b97a835f4c"
+          },
+          "cover": {
+            "cost": 3,
+            "at": "bank",
+            "opened": true,
+            "reason": "unique_match_under_copy_convention",
+            "reply": "15,40",
+            "returned": "7050ec30ad29f5bebc0274f8ff67d955990edbaf82b0533599235e97a52e56c3",
+            "terminal": null,
+            "first": "f173268758ed920ebb6af4c9d9de267011225b078ffce9de215aad242f1d4419",
+            "last": "d0a1a9426ee544f400d8b87f7bcd2985366b3991f07afc4c3e2ddd43841446f7",
+            "history": "7d17170efe464f3bf15bfbc514255dfc32c5cd37a9d463062a266e0310665453"
+          },
+          "repeat": {
+            "cost": 3,
+            "at": "board",
+            "opened": false,
+            "reason": "no_bank",
+            "reply": null,
+            "terminal": null,
+            "first": "489f162015a8ead7c323f1b3c57d047f64961621207fe380b21c62b5875deaa8",
+            "last": "e86ee0d6b76b319ab42b1a1001b6a85476e90734fea528a96a6efba7c0f675c9",
+            "history": "977138375acdb3c89e53eeb62a2d0d0a8ea358cb6b237a1ac89e167017ab6e52"
+          },
+          "retry": {
+            "cost": 4,
+            "at": "bank",
+            "opened": true,
+            "reason": "unique_match_under_copy_convention",
+            "reply": "15,40",
+            "returned": "7050ec30ad29f5bebc0274f8ff67d955990edbaf82b0533599235e97a52e56c3",
+            "terminal": null,
+            "first": "b64380fa6d6a480eded82c3f8c9884df1d5ff1a14b023344119bcd607133cafa",
+            "last": "f77a9d0a76d6a71ba9e0ef292bbc2f8a84a9875dbe2fc8450e027ab7ad716593",
+            "history": "16a08e2f061d9143f76a407628dcfd777cb5e15b035f2cb8d562528fca215b31"
+          }
+        }
+      },
+      {
+        "name": "switchLive",
+        "results": {
+          "hold": {
+            "cost": 0,
+            "at": "board",
+            "opened": false,
+            "reason": "no_bank",
+            "reply": null,
+            "terminal": null,
+            "last": "e99a51132f0e7e528d38467a3a5226cd979fd3d130bf8745cf6fee21b29bb8b6",
+            "history": "d83472bcb71e02567ca8f2cd9caa141c85740a021cb42d965a73a545aba3d38c"
+          },
+          "direct": {
+            "cost": 1,
+            "at": "bank",
+            "opened": true,
+            "reason": "missing_provenance",
+            "reply": null,
+            "terminal": null,
+            "first": "b64380fa6d6a480eded82c3f8c9884df1d5ff1a14b023344119bcd607133cafa",
+            "last": "b64380fa6d6a480eded82c3f8c9884df1d5ff1a14b023344119bcd607133cafa",
+            "history": "b4d600592b3bc0c97a4a0a4520d2eab09ba58ca37191eef92b3d107c885837ad"
+          },
+          "cover": {
+            "cost": 3,
+            "at": "bank",
+            "opened": true,
+            "reason": "unique_match_under_copy_convention",
+            "reply": "48,40",
+            "returned": "83d47eecb3a6c5f9877a4a35129f4a67f85063799d731c9d059646acddd0c027",
+            "terminal": null,
+            "first": "f173268758ed920ebb6af4c9d9de267011225b078ffce9de215aad242f1d4419",
+            "last": "d0a1a9426ee544f400d8b87f7bcd2985366b3991f07afc4c3e2ddd43841446f7",
+            "history": "f56627545457a5f60bdd47bbf3ac3c3d539788b2fba856e68e29a7564ee84fe9"
+          },
+          "repeat": {
+            "cost": 3,
+            "at": "bank",
+            "opened": true,
+            "reason": "missing_provenance",
+            "reply": null,
+            "terminal": null,
+            "first": "489f162015a8ead7c323f1b3c57d047f64961621207fe380b21c62b5875deaa8",
+            "last": "e86ee0d6b76b319ab42b1a1001b6a85476e90734fea528a96a6efba7c0f675c9",
+            "history": "b36c79231a11453c5587e05713a3da936771b8e3c5573340ffda71f652e0e99e"
+          },
+          "testBack": {
+            "cost": 2,
+            "at": "board",
+            "opened": false,
+            "reason": "no_bank",
+            "reply": null,
+            "terminal": null,
+            "first": "b64380fa6d6a480eded82c3f8c9884df1d5ff1a14b023344119bcd607133cafa",
+            "last": "51b104fd36f9f7438d3a1fcf2167dc95c96d50d7eb311cdb3e92f21f47359295",
+            "history": "535eefd7eb5e12d1409ad4915f6ebec703ac62a92f58f3ad0115610492e37c83"
+          },
+          "recover": {
+            "cost": 5,
+            "at": "bank",
+            "opened": true,
+            "reason": "unique_match_under_copy_convention",
+            "reply": "48,40",
+            "returned": "83d47eecb3a6c5f9877a4a35129f4a67f85063799d731c9d059646acddd0c027",
+            "terminal": null,
+            "first": "b64380fa6d6a480eded82c3f8c9884df1d5ff1a14b023344119bcd607133cafa",
+            "last": "d0a1a9426ee544f400d8b87f7bcd2985366b3991f07afc4c3e2ddd43841446f7",
+            "history": "0fe5e84e7eaa3ba242d0f456a247ca89f4fcfb5ea67c7103671d578ec296e54a"
+          }
+        }
+      },
+      {
+        "name": "switchClosed",
+        "results": {
+          "hold": {
+            "cost": 0,
+            "at": "board",
+            "opened": false,
+            "reason": "no_bank",
+            "reply": null,
+            "terminal": null,
+            "last": "e99a51132f0e7e528d38467a3a5226cd979fd3d130bf8745cf6fee21b29bb8b6",
+            "history": "d83472bcb71e02567ca8f2cd9caa141c85740a021cb42d965a73a545aba3d38c"
+          },
+          "direct": {
+            "cost": 1,
+            "at": "bank",
+            "opened": true,
+            "reason": "missing_provenance",
+            "reply": null,
+            "terminal": null,
+            "first": "b64380fa6d6a480eded82c3f8c9884df1d5ff1a14b023344119bcd607133cafa",
+            "last": "b64380fa6d6a480eded82c3f8c9884df1d5ff1a14b023344119bcd607133cafa",
+            "history": "b4d600592b3bc0c97a4a0a4520d2eab09ba58ca37191eef92b3d107c885837ad"
+          },
+          "cover": {
+            "cost": 3,
+            "at": "bank",
+            "opened": true,
+            "reason": "unique_match_under_copy_convention",
+            "reply": "48,40",
+            "returned": "83d47eecb3a6c5f9877a4a35129f4a67f85063799d731c9d059646acddd0c027",
+            "terminal": null,
+            "first": "f173268758ed920ebb6af4c9d9de267011225b078ffce9de215aad242f1d4419",
+            "last": "d0a1a9426ee544f400d8b87f7bcd2985366b3991f07afc4c3e2ddd43841446f7",
+            "history": "f56627545457a5f60bdd47bbf3ac3c3d539788b2fba856e68e29a7564ee84fe9"
+          },
+          "repeat": {
+            "cost": 3,
+            "at": "bank",
+            "opened": true,
+            "reason": "missing_provenance",
+            "reply": null,
+            "terminal": null,
+            "first": "489f162015a8ead7c323f1b3c57d047f64961621207fe380b21c62b5875deaa8",
+            "last": "e86ee0d6b76b319ab42b1a1001b6a85476e90734fea528a96a6efba7c0f675c9",
+            "history": "b36c79231a11453c5587e05713a3da936771b8e3c5573340ffda71f652e0e99e"
+          },
+          "testBack": {
+            "cost": 2,
+            "at": "bank",
+            "opened": true,
+            "reason": "missing_provenance",
+            "reply": null,
+            "terminal": null,
+            "first": "b64380fa6d6a480eded82c3f8c9884df1d5ff1a14b023344119bcd607133cafa",
+            "last": "51b104fd36f9f7438d3a1fcf2167dc95c96d50d7eb311cdb3e92f21f47359295",
+            "history": "4048e4c38edce13fda9f6efc704e6d2eabe117d8729978cd3f024e402fb7439a"
+          }
+        }
+      },
+      {
+        "name": "switchTrap",
+        "results": {
+          "hold": {
+            "cost": 0,
+            "at": "board",
+            "opened": false,
+            "reason": "no_bank",
+            "reply": null,
+            "terminal": null,
+            "last": "e99a51132f0e7e528d38467a3a5226cd979fd3d130bf8745cf6fee21b29bb8b6",
+            "history": "d83472bcb71e02567ca8f2cd9caa141c85740a021cb42d965a73a545aba3d38c"
+          },
+          "direct": {
+            "cost": 1,
+            "at": "bank",
+            "opened": true,
+            "reason": "missing_provenance",
+            "reply": null,
+            "terminal": null,
+            "first": "b64380fa6d6a480eded82c3f8c9884df1d5ff1a14b023344119bcd607133cafa",
+            "last": "b64380fa6d6a480eded82c3f8c9884df1d5ff1a14b023344119bcd607133cafa",
+            "history": "b4d600592b3bc0c97a4a0a4520d2eab09ba58ca37191eef92b3d107c885837ad"
+          },
+          "cover": {
+            "cost": 3,
+            "at": "bank",
+            "opened": true,
+            "reason": "unique_match_under_copy_convention",
+            "reply": "48,40",
+            "returned": "83d47eecb3a6c5f9877a4a35129f4a67f85063799d731c9d059646acddd0c027",
+            "terminal": null,
+            "first": "f173268758ed920ebb6af4c9d9de267011225b078ffce9de215aad242f1d4419",
+            "last": "d0a1a9426ee544f400d8b87f7bcd2985366b3991f07afc4c3e2ddd43841446f7",
+            "history": "f56627545457a5f60bdd47bbf3ac3c3d539788b2fba856e68e29a7564ee84fe9"
+          },
+          "repeat": {
+            "cost": 3,
+            "at": "bank",
+            "opened": true,
+            "reason": "missing_provenance",
+            "reply": null,
+            "terminal": null,
+            "first": "489f162015a8ead7c323f1b3c57d047f64961621207fe380b21c62b5875deaa8",
+            "last": "e86ee0d6b76b319ab42b1a1001b6a85476e90734fea528a96a6efba7c0f675c9",
+            "history": "b36c79231a11453c5587e05713a3da936771b8e3c5573340ffda71f652e0e99e"
+          },
+          "testBack": {
+            "cost": 2,
+            "at": "bank",
+            "opened": true,
+            "reason": "missing_provenance",
+            "reply": null,
+            "terminal": "wrong",
+            "first": "b64380fa6d6a480eded82c3f8c9884df1d5ff1a14b023344119bcd607133cafa",
+            "last": "51b104fd36f9f7438d3a1fcf2167dc95c96d50d7eb311cdb3e92f21f47359295",
+            "history": "860241f59781348d76b16e5055b56b99873d2742cdc41875369890c1e679668e"
+          }
+        }
+      }
+    ]
+  }
+}
