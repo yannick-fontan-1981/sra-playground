@@ -93,7 +93,7 @@ export function createMaterialVoice():VoiceAdapter {
     const read=aimsAtFrame && piece && model && target && version===recalled?.core &&
       prior && returned===ref && c.evidence.includes(prior) ?
       factRef(session,p,child,request,version,prior,returned):undefined;
-    return {read,acquire({after,frames,outcome,credit}){
+    return {read,use:read ? 'The delivery compares these marks with the model for the original frame.' : undefined,acquire({after,frames,outcome,credit}){
       const receipt=outcome.observationRef;
       if(!receipt || !bound(receipt) || outcome.family!==p.kind) return;
       const arrival=aimsAtFrame && present && !materialSuspension(request,open) &&

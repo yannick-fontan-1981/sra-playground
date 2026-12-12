@@ -53,6 +53,8 @@ test('Selection releases one command. The future test is conditional and the con
   assert.equal(voice(input(5, first, { ...offer, test: 'other' }, 0, continuity))!.read, undefined);
   assert.equal(voice(input(5, first, offer, 0, continuity, 1))!.read, undefined);
   assert.equal(voice(input(5, first, offer))!.read, undefined);
+  assert.equal(voice({ ...next, before: mark }), undefined);
+  assert.equal(voice({ ...next, session: 'another' }), undefined);
   assert.ok(consumes(returned.fact!, voice(next)!.read!, session, 5, [next.ref]));
   const hidden = structuredClone(offer);
   delete hidden.steps[1]!.action;

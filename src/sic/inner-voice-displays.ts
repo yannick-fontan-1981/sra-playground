@@ -84,7 +84,8 @@ export function createDisplayVoice():VoiceAdapter {
       q.alternatives.every(a=>a.source===q.source && a.gain===1))
       before={onRequest:true,question:'Does either reader promise more information?',
         answer:'Both point to the same unread source. I have no recalled switch to break this tie.'};
-    return {before,read:recalled && prior ? roleRef(session,prior) : undefined, acquire({after:second,outcome,credit}){
+    return {before,use:recalled ? 'The choice compares the reader shapes using the earlier switch.' : undefined,
+      read:recalled && prior ? roleRef(session,prior) : undefined, acquire({after:second,outcome,credit}){
       const after=outcome.observationRef, observed=outcome.observationFacts;
       if(!after || after===ref || !after.startsWith(session+':epoch:'+level+':') || credit ||
          outcome.family!==p.kind || observed?.source!==q.source) return;

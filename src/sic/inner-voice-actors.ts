@@ -144,7 +144,7 @@ function experiment(input: VoiceInput, f: ActorChoiceFacts, offer: Offer, step: 
   const finish = effect === 'check_destinations', holding = effect === 'check_holding', transfer = effect === 'check_transfer';
   const terminal = holding || finish || effect === 'check_separation';
   const trial = !!measured && !!id && measured.experimentId === id && forecast?.id === id
-    && measured.effect === effect && f.experiment?.effect === effect && f.experiment.goal === goal.kind
+    && measured.effect === effect && !!f.experiment && f.experiment.effect === effect && f.experiment.goal === goal.kind
     && measured.stop === terminal && measured.verdict === 'supported' && r.credit === finish
     && (!finish || goal.kind === 'occupy_destinations' && measured.reason === 'official_progress')
     && (!transfer || !!tr?.projected.length) && (!holding || goal.kind === 'gain_access'
@@ -185,8 +185,10 @@ export function createActorVoice(): VoiceAdapter {
     const offer = proposal.offer as Offer | undefined, step = offer?.steps?.[index];
     const f = choice?.facts as unknown as ActorChoiceFacts | undefined;
     if (!offer || !step || !f || !cell(f.from) || !Number.isSafeInteger(f.actor) || (f.to && !cell(f.to))
+      || (f.contact && (!cell(f.contact.at) || !cell(f.contact.stance)))
       || !current || !start || current.scope !== start.scope || current.revision !== start.revision + index
-      || choice?.capturedAt.observationRef !== ref || choice.capturedAt.stepIndex !== index
+      || current.session !== session || current.epoch !== input.level || current.frame !== symbolicDigest(input.before).slice(0, 16)
+      || choice?.capturedAt?.observationRef !== ref || choice.capturedAt.stepIndex !== index
       || f.kind !== offer.kind || f.index !== index || step.actor !== f.actor || step.from !== f.from.join()
       || step.select !== f.select || f.to?.join() !== step.to || step.action?.action_ref !== f.command
       || f.command !== 'ACTION' + input.command || proposal.actions[index]?.action_ref !== f.command) return;
@@ -197,7 +199,10 @@ export function createActorVoice(): VoiceAdapter {
       approach = previous = undefined;
       context = key;
     }
-    const agrees = proposal.actions.every((a, i) => a.action_ref === offer.steps[i]?.action?.action_ref);
+    const agrees = proposal.actions.every((a, i) => {
+      const offered = offer.steps[i]?.action;
+      return a.action_ref === offered?.action_ref && a.data?.x === offered.data?.x && a.data?.y === offered.data?.y;
+    });
     const first = index === 0 && f.contact ? plannedContact(offer, f, frame, proposal.actions.length, agrees, history) : undefined;
     const active = index === 0 ? first?.route
       : approach?.start === proposal.binding?.observation_ref && approach?.index === index && approach.next === ref
@@ -220,12 +225,14 @@ export function createActorVoice(): VoiceAdapter {
           before: previous.before, after: actorTrial.knownAccess };
       }
     }
-    return { before: first?.before, read, acquire(r) {
+    const use = read?.property === 'selection' ? 'The next plan resumes the test with the selected piece.'
+      : read?.property === 'access' ? 'The next plan relies on the passage staying open without the departing piece.' : undefined;
+    return { before: first?.before, read, use, acquire(r) {
       const { outcome: o, credit } = r;
       const source = o.observationRef, result = stamp(source);
       const identity = !!result && result.session === current.session && result.epoch === current.epoch + Number(credit)
         && result.revision === current.revision + 1 && o.family === plan.family
-        && frame === symbolicDigest(input.before).slice(0, 16) && result.frame === symbolicDigest(r.after).slice(0, 16);
+        && result.frame === symbolicDigest(r.after).slice(0, 16);
       previous = undefined;
       approach = undefined;
       if (offer.experiment) {
@@ -241,7 +248,7 @@ export function createActorVoice(): VoiceAdapter {
       if (offer.access) return crossing(offer, step, identity && choice.evidence.includes(offer.access.evidence), o);
       const terminal = !!step.contact && !!f.contact;
       const to = identity && (terminal || !!step.to) ? landing(input.before, r.after, step) : undefined;
-      const contact = terminal && f.contact?.at.join() === step.contact && f.contact.stance.join() === step.from;
+      const contact = terminal && !!f.contact && f.contact.at.join() === step.contact && f.contact.stance.join() === step.from;
       const identified = !terminal || !!to;
       const { trigger, verdicts } = review({ premises: { identity, identified, contact }, claims: [
         { id: 'immediate', needs: ['identity', 'identified'], tested: true, witness: o.matched },

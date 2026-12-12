@@ -42,10 +42,17 @@ jobs:
         if: matrix.check == 'life' || matrix.check == 'ss10'
         run: |
           mkdir -p receipts
-          python3 -m pip install numpy
+          python3 -m pip install numpy 'pydantic>=2,<3'
           cd docs/diagnostics/inner-voice/iv04
           node native.mjs "${{ matrix.check }}" --levels "$GITHUB_WORKSPACE/receipts/levels.json" --write
           cp "${{ matrix.check }}.json" "$GITHUB_WORKSPACE/receipts/"
+      - name: Render acquired histories in Chromium
+        if: matrix.check == 'life' || matrix.check == 'ss10'
+        run: |
+          python3 -m pip install playwright==1.56.0
+          python3 -m playwright install chromium --only-shell
+          node docs/diagnostics/inner-voice/iv04/browser-build.mjs "$RUNNER_TEMP/app"
+          python3 -B docs/diagnostics/inner-voice/iv04/projection.py "$RUNNER_TEMP/app" receipts "${{ matrix.check }}"
       - uses: actions/upload-artifact@v4
         if: always() && matrix.check != 'contracts'
         with:

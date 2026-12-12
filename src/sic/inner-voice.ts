@@ -1,3 +1,4 @@
+import { symbolicDigest } from '../logos-engine/v6-hash.ts';
 import type { NativeProposal, NativeRows } from '../logos-engine/v6-native-types.ts';
 import type { AgentAction } from '../runtime/contracts.ts';
 import type { V6AgentSnapshot } from '../runtime/v6-agent.ts';
@@ -7,13 +8,21 @@ import { createActorVoice } from './inner-voice-actors.ts';
 import { createDisplayVoice } from './inner-voice-displays.ts';
 import { createMaterialVoice } from './inner-voice-material.ts';
 
-export type VoiceLocation = {level:number; action:number};
+export type VoiceLocation = {level:number; action:number; use?:string};
 export type VoiceEntry = VoiceLocation & {
   session:string; command:number; selected:string; returned:string;
+  why?:string; check?:string;
   before?:Dialogue; after?:Dialogue; read?:VoiceRead; fact?:VoiceFact;
   verdicts?:Record<string,VoiceVerdict>;
   source?:VoiceLocation; usedAt?:readonly VoiceLocation[];
 };
+
+function observation(ref:string, session:string, level:number, rows:NativeRows) {
+  const prefix = session + ':epoch:' + level + ':revision:';
+  if (!ref.startsWith(prefix)) return;
+  const stamp = /^(\d+):frame:([a-f0-9]+)$/.exec(ref.slice(prefix.length));
+  if (stamp && stamp[2] === symbolicDigest(rows).slice(0,16)) return Number(stamp[1]);
+}
 
 const observers = () => [createActorVoice(), createDisplayVoice(), createMaterialVoice()];
 
@@ -23,7 +32,7 @@ const observers = () => [createActorVoice(), createDisplayVoice(), createMateria
 export class InnerVoice {
   private session?: string;
   private adapters: VoiceAdapter[] = [];
-  private pending?: Omit<VoiceEntry,'returned'> & { acquire: Prepared['acquire'] };
+  private pending?: Omit<VoiceEntry,'returned'> & { acquire: Prepared['acquire']; revision:number };
   private lastProposal?: unknown;
 
   reset() {
@@ -31,6 +40,10 @@ export class InnerVoice {
     this.pending = undefined;
     this.session = undefined;
     this.lastProposal = undefined;
+  }
+
+  get selection(): Pick<VoiceEntry,'why'|'check'> | undefined {
+    if (this.pending) return {why:this.pending.why,check:this.pending.check};
   }
 
   prepare(state: V6AgentSnapshot, action: AgentAction, before: NativeRows): Dialogue | undefined {
@@ -58,6 +71,8 @@ export class InnerVoice {
       const selected = proposal.actions[index];
       if (selected?.action_ref !== 'ACTION' + command || (action.id === 6 &&
           (selected.data?.x !== action.data.x || selected.data?.y !== action.data.y))) return;
+      const revision = observation(ref,session,level,before);
+      if (revision === undefined) return;
       if (cached && proposal === this.lastProposal && cached.selected === ref && cached.command === command) {
         this.pending = cached;
         return cached.before;
@@ -66,7 +81,8 @@ export class InnerVoice {
         const draft = adapt({session,n,level,ref,index,command,before,proposal,plan});
         if (!draft) continue;
         this.lastProposal = proposal;
-        this.pending = {session,action:n,level,command,selected:ref,acquire:draft.acquire,
+        this.pending = {session,action:n,level,command,selected:ref,acquire:draft.acquire,revision,use:draft.use,
+          why:plan.resolutionEvidence?.why, check:plan.resolutionEvidence?.expected,
           before:draft.before && Object.freeze({...draft.before}), read:draft.read && Object.freeze({...draft.read})};
         return this.pending.before;
       }
@@ -78,12 +94,16 @@ export class InnerVoice {
     this.pending = this.lastProposal = undefined;
     if (!draft) return;
     try {
-      const { acquire, ...entry } = draft;
+      const { acquire, revision, ...entry } = draft;
       if (state.sessionId !== entry.session || entry.action !== state.sequence || state.actions !== state.sequence
           || state.status === 'error') { this.reset(); return; }
       const outcome = readNativeResolution(state)?.outcome;
       const returned = outcome?.observationRef;
-      if (!outcome || !returned || returned === entry.selected || !returned.startsWith(entry.session + ':epoch:')) return;
+      if (!outcome || !returned || (state.level !== entry.level && !(credit && state.level === entry.level + 1))
+          || observation(returned,entry.session,state.level,after) !== revision + 1) {
+        this.reset();
+        return;
+      }
       const result = acquire({after, frames, outcome, credit});
       if (!result && !entry.before && !entry.read) return;
       return {...entry, returned, ...result};

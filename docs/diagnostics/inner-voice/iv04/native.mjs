@@ -1,6 +1,6 @@
 // Run one independent cold campaign per process. The existing driver owns all
 // proposals, dispatches, budgets, captures and checks against physical returns.
-// node --max-old-space-size=270 docs/diagnostics/inner-voice/iv04/native.mjs life [--write] [--levels PATH]
+// node --max-old-space-size=512 docs/diagnostics/inner-voice/iv04/native.mjs life [--write] [--levels PATH]
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFile,writeFile} from 'node:fs/promises';
@@ -45,19 +45,16 @@ function displaced({request,binding,filled,rows},count) {
 // The recorder sees a transient publication before advance. Use exactly its
 // acquisition guard. The second projection in the original capture sees the
 // same ticket, and its unmodified capture path receives one optional argument.
-const progress=process.argv.includes('--verbose');
-if(progress) console.error('Loaded',process.memoryUsage());
 const iv=new InnerVoice(), proto=ChoiceRationaleRecorder.prototype;
 const {prepared,capture,recovery}=proto;
-let audit, session, held, variant, prepMs=0, acquireMs=0;
+let audit, session, palette, held, variant, prepMs=0, acquireMs=0;
 const projected=[], previews=new Map();
 proto.prepared=function(state,action,board) {
   const started=performance.now();
-  if(progress && state.sequence%5===0) console.error(state.sequence,process.memoryUsage().rss/1e6);
   const preview=iv.prepare(state,action,board.frame);
   prepMs+=performance.now()-started;
-  audit=this; session=state.sessionId;
-  if(preview) previews.set(state.sequence+1,structuredClone(preview));
+  audit=this; session=state.sessionId; palette??=structuredClone(board.palette);
+  if(iv.selection) previews.set(state.sequence+1,structuredClone({...iv.selection,before:preview}));
   const p=state.proposal;
   if(life && p.strategy==='select_produced_piece' && p.choice.reorient)
     held=structuredClone({request:p.choice.request,binding:p.binding,filled:p.local.filled});
@@ -74,9 +71,13 @@ proto.capture=function(draft,state) {
   const started=performance.now();
   const voice=iv.acquire(state,after.frame,after.frames,after.levelsCompleted>before.levelsCompleted);
   acquireMs+=performance.now()-started;
-  assert.deepEqual(voice?.before,previews.get(draft.sequence));
+  const saved=previews.get(draft.sequence);
+  assert.deepEqual(voice?.before,saved?.before);
   if(voice) {
     assert.equal(voice.action,draft.sequence);
+    assert.deepEqual({why:voice.why,check:voice.check,before:voice.before},saved);
+    assert.equal(voice.why,draft.decision.resolutionEvidence.why);
+    assert.equal(voice.check,draft.decision.resolutionEvidence.expected);
     assert.equal(voice.selected,draft.decisionRef);
     assert.ok(!voice.usedAt && !voice.source);
     projected.push(voice.action);
@@ -96,11 +97,15 @@ const levels=audit.history.within(session), steps=levels.flatMap(l=>l.timeline);
 const index=process.argv.indexOf('--levels');
 if(index!==-1) await writeFile(process.argv[index+1],JSON.stringify(levels));
 const evidence=steps.map(step=>step.voice).filter(Boolean);
-const moments=evidence.map(({action,before,after,verdicts,source,usedAt})=>({action,before,after,verdicts,source,usedAt}));
+const moments=evidence.map(({action,why,check,before,after,verdicts,source,usedAt})=>({action,why,check,before,after,verdicts,source,usedAt}));
 const links=evidence.filter(v=>v.source).map(v=>[v.source.action,v.action]);
-const result={schema:'iv04.'+name+'.v1',actions:steps.length,byLevel:levels.map(l=>l.timeline.length),
+const additions=Object.fromEntries(['question','answer','revision','usedAt'].map(field=>{
+  const present=evidence.filter(v=>field==='usedAt'?v.usedAt?.length:[v.before,v.after].some(d=>d?.[field])).length;
+  return [field,{prewritten:present,absent:steps.length-present}];
+}));
+const result={schema:'iv04.'+name+'.v1',palette,actions:steps.length,byLevel:levels.map(l=>l.timeline.length),
   credits:life?run.series.length:run.credits,trajectory:life?run.series.at(-1).hash:run.trajectory,
-  acquired:projected.length,attached:evidence.length,links};
+  acquired:projected.length,attached:evidence.length,links,additions};
 const timing={node:process.version,elapsedMs:Math.round(life?run.ms:run.elapsed),
   prepareMs:+prepMs.toFixed(3),acquireMs:+acquireMs.toFixed(3)};
 console.log(JSON.stringify({result,timing}));
@@ -123,7 +128,23 @@ if(life) {
   for(const [key,value] of Object.entries({actions:steps.length,credits:run.credits,trajectory:run.trajectory,
     tickets,summary,resets:run.resets})) assert.equal(value,baseline[key],key);
   assert.deepEqual(result.byLevel,[73,114,62,40,18]);
-  Object.assign(result,{tickets,summary,resets:run.resets,
+  // Compare only the reviewed claims. An absent live assessment cannot
+  // qualify as a deliberate silence, even if no message reached the screen.
+  const {inspect}=await import('../iv03/ss10-adapter.mjs');
+  const checks=run.tickets.map(inspect);
+  assert.equal(normalized(checks),ref.judgements);
+  const reviewed=checks.flatMap((check,i)=>check?[{...check,action:i+1,voice:steps[i]?.voice}]:[]);
+  const boundaries=reviewed.filter(c=>c.boundary);
+  const absent=reviewed.filter(c=>!c.voice?.verdicts).map(c=>c.action);
+  const differences=reviewed.filter(c=>c.voice?.verdicts && Object.entries(c.verdicts)
+    .some(([key,value])=>c.voice.verdicts[key]!==value)).map(c=>c.action);
+  const silent=boundaries.filter(c=>c.voice?.verdicts && !differences.includes(c.action) &&
+    [c.voice.before,c.voice.after].every(d=>!d || d.onRequest)).length;
+  const coverage={reviewed:reviewed.length,boundaries:boundaries.length,silent,absent,differences};
+  console.log(JSON.stringify({coverage}));
+  assert.equal(coverage.reviewed,63);
+  assert.equal(coverage.boundaries,31);
+  Object.assign(result,{tickets,summary,resets:run.resets,coverage,
     moments:moments.filter(m=>[198,199,200,295,296,301,307].includes(m.action)),
     all:normalized(moments)});
 }

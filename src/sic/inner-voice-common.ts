@@ -11,7 +11,7 @@ export type VoiceInput = {session:string;n:number;level:number;ref:string;index:
   before:NativeRows;proposal:NativeProposal;plan:NativeResolution};
 export type VoiceReturn = {after: NativeRows; frames:readonly NativeRows[]; outcome: NonNullable<NativeResolution['outcome']>; credit:boolean};
 export type Prepared = {
-  before?:Dialogue; read?:VoiceRead;
+  before?:Dialogue; read?:VoiceRead; use?:string;
   acquire:(r:VoiceReturn)=>{after?:Dialogue;fact?:VoiceFact;verdicts?:Record<string,VoiceVerdict>}|undefined
 };
 export type VoiceAdapter = (input:VoiceInput)=>Prepared|undefined;
@@ -25,14 +25,14 @@ export function review({premises, claims, goal, boundary, handled}: Contract) {
   const missing = Object.fromEntries(claims.map(({id, needs}) =>
     [id, needs.filter(key => !Object.hasOwn(premises,key) || premises[key] !== true)]));
   const verdicts = Object.fromEntries<VoiceVerdict>(claims.map(({id, tested, witness}) => [
-    id, missing[id].length ? 'suspended' :
+    id, missing[id]!.length ? 'suspended' :
       tested === false ? 'not-tested' :
       tested !== true || typeof witness !== 'boolean' ? 'unknown' :
       witness ? 'confirmed' : 'contradicted'
   ]));
   const keep = ids.filter(id => verdicts[id] === 'confirmed');
   const reopen = ids.filter(id => verdicts[id] !== 'confirmed');
-  const suspend = reopen.filter(id => ['suspended','unknown'].includes(verdicts[id]));
+  const suspend = reopen.filter(id => ['suspended','unknown'].includes(verdicts[id]!));
   const has = (verdict:VoiceVerdict) => Object.values(verdicts).includes(verdict);
   // The owner may have already handled the distinction. Preserve the audit, skip the interruption.
   const trigger = !boundary || handled || keep.includes(goal) ? null :
@@ -81,7 +81,7 @@ export function voiceLinks(steps: Iterable<{voice?:VoiceEntry; choice?:{evidence
     if (!source?.fact || !consumes(source.fact,read,v.session,v.action,choice.evidence)) continue;
     sources.set(v.action,{level:source.level,action:source.action});
     const uses = targets.get(source.action) ?? [];
-    uses.push({level:v.level,action:v.action});
+    uses.push({level:v.level,action:v.action,...(v.use && {use:v.use})});
     targets.set(source.action,uses);
   }
   return (v:VoiceEntry):VoiceEntry => ({...v,source:sources.get(v.action),usedAt:targets.get(v.action)});

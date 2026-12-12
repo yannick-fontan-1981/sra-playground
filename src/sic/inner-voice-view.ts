@@ -8,14 +8,36 @@ function valid(text?:string) {
   return !!text?.trim() && !/\b(undefined|NaN|\[object Object\])/.test(text);
 }
 
-function mark(node:HTMLElement, field:keyof typeof labels) {
-  node.dataset.voiceField = field;
+function mark(node:HTMLElement, field:keyof typeof labels|'why'|'check') {
+  if (field === 'why' || field === 'check') node.dataset.voiceSelected = field;
+  else node.dataset.voiceField = field;
   node.dataset.status = 'prewritten';
   node.className = 'sic-prewritten-explanation';
   const label = document.createElement('strong');
   label.className = 'sic-explanation-status';
   label.textContent = 'Prewritten explanation';
   node.append(label, ' · ');
+}
+
+// Keep the owner's original prewritten words separate from qualified summary prose.
+export function selectedField(row:Element, field:'why'|'check', text?:string) {
+  if (!valid(text)) return;
+  const line = document.createElement('p'), value = document.createElement('span');
+  line.append(field === 'why' ? 'Why · ' : 'Check · ');
+  mark(value, field);
+  value.append(text!);
+  line.append(value);
+  row.append(line);
+}
+
+export function selectedWording(row:Element, voice?:VoiceEntry) {
+  if (!voice || (!valid(voice.why) && !valid(voice.check))) return;
+  const detail = document.createElement('details'), title = document.createElement('summary');
+  title.textContent = 'Wording at selection';
+  detail.append(title);
+  selectedField(detail,'why',voice.why);
+  selectedField(detail,'check',voice.check);
+  row.append(detail);
 }
 
 export function showDialogue(row:Element, phase:'before'|'after'|'pause', dialogue?:Dialogue) {
@@ -49,6 +71,7 @@ export function showVoiceLink(row:HTMLElement, phase:'source'|'used', target:Voi
   button.textContent = (phase === 'source' ? 'Evidence · A' : 'Used at A') + target.action;
   button.addEventListener('click', () => open(target.action,target.level));
   line.append(button);
+  if (phase === 'used' && valid(target.use)) line.append(' · ',target.use!);
   row.append(line);
 }
 

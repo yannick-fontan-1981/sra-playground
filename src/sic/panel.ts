@@ -1,4 +1,4 @@
-import { showDialogue, showVoiceLink, voiceCoverage } from './inner-voice-view.ts';
+import { selectedWording, showDialogue, showVoiceLink, voiceCoverage } from './inner-voice-view.ts';
 import { ordinaryPresentation } from './decision-reading.ts';
 import type { AgentAction } from '../runtime/contracts.ts';
 import { fieldExplanationContext, type FieldChoiceFacts } from './choice-field-rationale.ts';
@@ -3090,6 +3090,8 @@ export function renderResolutionSummary(panel: HTMLElement, levels: readonly Res
         : reasoning?.decision === 'end' || phase.completed ? 'Outcome' : 'Observed', phase);
       showDialogue(row, 'after', voice?.after);
       for (const target of voice?.usedAt ?? []) showVoiceLink(row, 'used', target, openAction);
+      if (voice && (voice.why !== phase.rationale || voice.check !== phase.expected))
+        selectedWording(row,voice);
       if (phase.reading?.comparison) {
         const { before, after } = phase.reading.comparison;
         const detail = document.createElement('details'), caption = document.createElement('summary');

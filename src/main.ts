@@ -1,6 +1,6 @@
-import { InnerVoice, type VoiceEntry } from './sic/inner-voice.ts';
-import { showDialogue } from './sic/inner-voice-view.ts';
 /// <reference types="vite/client" />
+import { InnerVoice, type VoiceEntry } from './sic/inner-voice.ts';
+import { selectedField, showDialogue } from './sic/inner-voice-view.ts';
 import './styles.css';
 import { fallbackPalette } from './runtime/display-palette.ts';
 import './sra-agent.css';
@@ -2442,7 +2442,12 @@ function updateSicPanel(): void {
     if (innerVoice && mode === 'agent' && board && state?.pendingAction && state.level === board.level) {
       const preview = innerVoice.prepare(state, state.pendingAction, board.frame);
       const current = sicPanel.querySelector('#sic-present');
-      if (current) showDialogue(current, 'before', preview);
+      const selected = innerVoice.selection;
+      if (current && selected) {
+        selectedField(current, 'why', selected.why);
+        showDialogue(current, 'before', preview);
+        selectedField(current, 'check', selected.check);
+      }
     }
   };
   if (pendingSicReturns.length && !sicSummaryPane.closest('[hidden]') && document.visibilityState === 'visible') {

@@ -147,22 +147,29 @@ def timeline(page, game, mode, out):
             pane.locator('li[data-sic-resolution-action="41"]').wait_for()
             rows.extend(items.evaluate_all(COLLECT))
             if mode == 'dialogue':
-                navigate(61, 'Used at A62', 62)
-                navigate(62, 'Evidence · A61', 61)
+                assert 'Used at A62' not in rows[60]['links']
+                pane.locator('li[data-sic-resolution-action="54"]').screenshot(path=out/'SS11-A54.png')
+        if mode == 'dialogue' and game == 'PRSM' and level in (1, 2):
+            details = pane.locator(f'li[data-sic-resolution-action="{2 if level == 1 else 6}"] details[data-inner-voice="before"]')
+            details.locator('summary').press('Enter')
+            details.locator('[data-voice-field="answer"]').wait_for()
+            details.locator('summary').press('Enter')
+            assert not details.locator('[data-voice-field="answer"]').is_visible()
     coverage = pane.locator('[data-sic-coverage-field]').evaluate_all(
         "rows => rows.map(row => Array.from(row.cells, c => c.textContent))")
-    return dict(rows=rows, links=visits, coverage=coverage, **durations)
+    voice_counts = pane.locator('[data-voice-count]').evaluate_all(
+        "rows => Object.fromEntries(rows.map(row => [row.dataset.voiceCount,row.textContent]))")
+    return dict(rows=rows, links=visits, coverage=coverage, voiceCoverage=voice_counts, **durations)
 
 
 def session(pw, url, game, mode, out):
     browser = pw.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH'),
-                                 args=['--disable-gpu', '--single-process', '--js-flags=--max-old-space-size=196 --optimize-for-size --memory-reducer --max-semi-space-size=1'])
+                                 args=['--js-flags=--max-old-space-size=640'])
     try:
         page = browser.new_page(viewport={'width': 1440, 'height': 1080})
         page.set_default_timeout(30000)
         errors = []
-        page.on('pageerror', lambda error: (errors.append(str(error)),print(error,flush=True)))
-        page.on('console', lambda message: print(message.text[:240],flush=True) if message.type=='error' else None)
+        page.on('pageerror', lambda error: errors.append(str(error)))
         page.add_init_script(script=OBSERVE)
         page.goto(f'{url}/?game={game}{MODES[mode]}#playground')
         page.locator('#game-canvas[aria-busy="false"]').wait_for()
@@ -182,9 +189,17 @@ def session(pw, url, game, mode, out):
                 cost = act(page, 'prepare', prior)
                 assert state(page)['actions'] == prior
                 preview = page.locator('#sic-present-pane')
-                if mode == 'dialogue' and game == 'SS11':
-                    preview.locator('[data-voice-field]').first.wait_for(state='attached', timeout=5000)
-                prepared = dict(n=prior+1, ms=cost, fields=preview.locator('[data-voice-field]').all_text_contents())
+                if mode == 'dialogue':
+                    preview.locator('[data-voice-selected="check"]').first.wait_for(state='visible')
+                    assert not preview.locator('[data-inner-voice="after"], [data-voice-field="usedAt"]').count()
+                    colors = preview.locator('[data-voice-selected], [data-voice-field]').evaluate_all(
+                        "nodes=>nodes.map(n=>[n.dataset.status,getComputedStyle(n).color])")
+                    assert colors and all(c == ['prewritten',ORANGE] for c in colors)
+                    if prior == 35:
+                        preview.screenshot(path=out/'SS11-A36-before.png')
+                prepared = dict(n=prior+1, ms=cost,
+                                fields=preview.locator('[data-voice-field]').all_text_contents(),
+                                selected=preview.locator('[data-voice-selected]').all_text_contents())
                 print(game, mode, prepared, flush=True)
                 run.setdefault('prepared', []).append(prepared)
             elapsed = act(page, 'step' if expected == prior + 1 else 'batch', prior)
@@ -229,7 +244,7 @@ def check(run):
                   closures=[entry[0] for entry in observed['closures']], errors=run['errors'],
                   executionMs=sum(s['ms'] for s in run['batches']), prepared=run['prepared'])
     if mode == 'closed':
-        assert all(not p['fields'] for p in run['prepared'])
+        assert all(not p['fields'] and not p['selected'] for p in run['prepared'])
         return report
     assert run['coverage'] == [[field, '0', str(n), '0'] for field in ('Why', 'Check', 'Observed')]
     rows = run['rows']
@@ -254,12 +269,38 @@ def check(run):
             counts[field] += 1
         if mode == 'plain':
             assert not row['voice'] and not row['links']
-    report.update(coverage=run['coverage'], frozenChecked=2*n, openMs=run['openMs'], fields=digest([r['fields'] for r in rows]), originalChecked=3*n,
+    if mode == 'dialogue':
+        for pre in run['prepared']:
+            before = [v[3] for v in rows[pre['n'] - 1]['voice'] if v[0] == 'before']
+            assert pre['fields'] == before and before, pre
+            assert pre['selected'] == [PREFIX + steps[pre['n']-1][k] for k in ('why','check')], pre
+        for field in ('question', 'answer', 'revision', 'usedAt'):
+            present = sum(any(v[1] == field for v in row['voice']) for row in rows)
+            assert run['voiceCoverage'][field].endswith(f'{present} prewritten · {n - present} absent')
+        for row in rows:
+            order = row['order']
+            assert order == sorted(order, key=['reason','source','before','expectation','result','after','used'].index)
+        if game == 'SS11':
+            for a, word in [(17, 'Left'), (18, 'Left'), (36, 'A27'), (54, 'Space')]:
+                assert any(word in v[3] for v in rows[a-1]['voice'] if v[0] == 'before')
+            for a in (16, 61, 70):
+                assert any(v[0] == 'after' for v in rows[a-1]['voice'])
+        else:
+            assert 'Used at A24' not in rows[16]['links']
+            for a in (17, 18, 20):
+                assert any(v[0] == 'after' for v in rows[a-1]['voice']), rows[a-1]
+    else:
+        assert not run['voiceCoverage'] and all(not p['fields'] and not p['selected'] for p in run['prepared'])
+    report.update(voiceCoverage=run['voiceCoverage'], coverage=run['coverage'], frozenChecked=2*n, openMs=run['openMs'], fields=digest([r['fields'] for r in rows]), originalChecked=3*n,
                   voice=dict(counts), keyboard=run['links'])
     return report
 
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
+    protocol_version = 'HTTP/1.1'
+    disable_nagle_algorithm = True
+    extensions_map = {**http.server.SimpleHTTPRequestHandler.extensions_map, '.ts':'text/javascript'}
+
     def log_message(self, *args):
         pass
 
