@@ -25,8 +25,8 @@ jobs:
         run: |
           git diff --exit-code --stat d284fbc4e2f8748348d2272333c93e65fa5bab11 b42bed089986aa8dce8de93d372d5d1921c8e292 -- src public tests package.json package-lock.json
           git merge-base --is-ancestor b42bed089986aa8dce8de93d372d5d1921c8e292 HEAD
-          git merge-base --is-ancestor a892ea9f7bde40ee8f3b8d13615660591a5d0441 HEAD
-          git diff --exit-code --stat a892ea9f7bde40ee8f3b8d13615660591a5d0441 HEAD -- src/sic/choice-rationale-reviewed.json src/sic/exact-field-reviews.json public package.json package-lock.json
+          git merge-base --is-ancestor e2b163365c6dbd3c8e41c51d9d56ef4502ce8864 HEAD
+          git diff --exit-code --stat e2b163365c6dbd3c8e41c51d9d56ef4502ce8864 HEAD -- src/sic/choice-rationale-reviewed.json src/sic/exact-field-reviews.json public package.json package-lock.json
           git diff --exit-code --stat b42bed089986aa8dce8de93d372d5d1921c8e292 HEAD -- docs/diagnostics/sic-clarity-lot-4/pass-11/certificates
           git merge-base --is-ancestor 1e48ce6c03513fe87ef14be3f751fe5031a7fd01 HEAD
           mkdir -p /tmp/delivery
