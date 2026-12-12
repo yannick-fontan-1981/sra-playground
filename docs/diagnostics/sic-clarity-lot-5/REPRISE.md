@@ -1,3 +1,11 @@
+# PR 325 · Treize jeux et les trois témoins revérifiés sur le domaine privé
+
+Main `405f7fb9a28a0383ff344d6c6210d88adfc98b79`, v390 `fb4887dedcbdcac4ee15caa81985ccb423637e5d`, 48993735627, 48993735611 et 48993735614 réussis. Référence de comparaison 48931858963 / 16599136936. Aux sept jeux précédents s’ajoutent KATA (432/0), REWI (39/54), TR87 (497/100), GRAV (157/83), GLOB (197/40) et GMAP (205/2). Chaque parcours ordinaire part de L1 et se termine par WIN. KATA A104 cite les huit partitions et le coût de 41 commandes. Le panneau « candidate F » affiche une note historique, distincte de la note C9. Sur les treize jeux, 2 812 gestes, 3 675 blancs et 4 761 orange, hors les trois récupérations.
+
+Compléter le contrôle des compteurs de MOTO, TEQU, RSWP, TRCP, TRIA, VALV, VC33 et VOIS. Comparer chaque canal, archiver le relevé en ligne et revérifier l’état distant avant de clôturer.
+
+Suivi précédent `c8724a2321a03f5477dbe31824e4131aa6870adb` sur `docs/sic-lot-5-livraison-20261212`.
+
 # PR 325 · Les cinq chronologies prioritaires concordent avec le site
 
 État revérifié après les sessions, main `405f7fb9a28a0383ff344d6c6210d88adfc98b79`, v390 `fb4887dedcbdcac4ee15caa81985ccb423637e5d`, politique et adresse identiques. Source 48993735627, contrôles 48931858963, 48993735611 et 48993735614. SS01, SS05, SS07, LS20 et SS09 terminés. Les contrôles rapides sur les 2 518 lignes et leurs 26 545 boutons concordent avec les archives de Chromium, y compris les 84 gestes ciblés. Les 36 sauts testés en ligne retrouvent la bonne action et le bon niveau. Les arrêts du navigateur lors du premier passage parallèle n’ont pas été comptés.
