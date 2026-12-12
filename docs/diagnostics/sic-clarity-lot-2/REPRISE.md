@@ -1,8 +1,13 @@
-# C14 · Site privé v392 mis en ligne
+# SIC lot 2 · C14 terminée · Site v392
 
-Fusion `a22b9f0d2ca7e84a5db92985772c2870cb44f06c`, source Sites `b851339fed51b759bf68bcca80f0289c1e2dfdf7`, arbre commun `6b7f0c2e39a42d4c67610430359a8517d85fe433`. Run intégré 49019507518, archive 16635368526. Les 512 contenus concordent. Le GET authentifié de la page CGWL retourne 200. Les deux documents d’entrée correspondent au build après identification du script annexe de l'hébergeur, les 40 ressources applicatives concordent octet par octet. [Empreintes HTTP](delivery/site-392/responses.json).
+[PR #333](https://github.com/yannick-fontan-1981/sra-playground/pull/333) · [Bilan](campaign-14/BILAN.md) · [Compteurs et durées](campaign-14/qualification.json) · [Livraison, captures et limite de vérification](delivery/site-392/README.md).
 
-Le navigateur géré n'est pas disponible pour le domaine privé. Rejouer CGWL et UPST en Chromium CI sur l'archive réellement livrée, vérifiée contre les réponses du site. Conserver la distinction entre les réponses de production et les captures du paquet déployé.
+- Dernière tête de code contrôlée `bdfae73ab332371d27bad1bd07a42b97ff8cc111`. Fusion sur main `a22b9f0d2ca7e84a5db92985772c2870cb44f06c`. Source Sites `b851339fed51b759bf68bcca80f0289c1e2dfdf7`, version 392. Même arbre Git `6b7f0c2e39a42d4c67610430359a8517d85fe433`. Les reçus de livraison sont sur la branche du lot.
+- Après fusion, les 30 jobs de continuité 49019507644 et les 11 jobs de rejeu strict 49019507436 ont tous réussi. Archive stricte 16636741663. Reconstruction 49019507518, archive 16635368526. 512 fichiers vérifiés. Même URL et accès propriétaire.
+- Vérification HTTP sur le domaine privé, puis [Chromium après livraison](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49020298049) sur le paquet intégré comparé aux 40 ressources réellement servies, archive 16636232812. Le navigateur géré manquait pour une interaction directe dans la page privée. Les 12 niveaux de CGWL et UPST sont gagnés depuis L1. Les 717 champs correspondent au passage de qualification. A21, A25, A26, A29, A55 ont 15 images et 29 liens vérifiés. Observed A26 reste orange.
+- C14 concerne CGWL uniquement. Au total 143 niveaux, 3 888 gestes et 11 664 champs. 10 420 composés et 1 244 orange, soit 398 Why, 109 Check, 737 Observed. 673 restaurations liées aux intégrations et 51 gains nouveaux. CGWL 448/53, note maintenue à 4,7/5. Autres notes reconduites.
+- Suite proposée pour C15, SK48 niveau 4 sur l'ordre du contact. A105, A112–115 puis A118–119, A121–122 et A124. Sur 44 Observed décisifs seuls en orange, 41 se rattachent à la famille P07. Ne pas extrapoler à partir du seul nom de famille. Examiner les preuves action par action. A157 ambigu et A158 témoin. Utiliser campaign-13/checks/proofs.json, candidate-fields.json et candidate-absence.json, le reçu F natif 16460451199 du run 48653889696 et le rendu ordinaire 16636106339.
+- Le générateur historique C13 sur le nouveau producteur signale COLM A39. Voir la section suivante pour la double preuve. Ne pas substituer un nouveau registre au registre historique.
 
 # C14 · Revalidation après #332 · PR #333
 
@@ -12,20 +17,6 @@ Qualification finale sur `bdfae73ab332371d27bad1bd07a42b97ff8cc111`, arbre `6b7f
 - Conservation 49016180763, archive 16634537584. Build comparatif 16634014232. Contrôle ciblé 49016180750, archive 16634838052.
 - Rejeux stricts de PR 49016186927, archive 16635558082. Dix jeux, 69 niveaux, 3 308 actions. Temps mural 1 344,068 s, pic de 5, cumul 1 475,922 s.
 - Le générateur historique C13 a aussi été déclenché par le changement de main. Son témoin de contact réussit. Le job 150766731623 du run 49016180744 s’arrête sur COLM A39 Why. Il tente de recréer directement la signature native C13 sur un producteur différent. Le registre conserve `cbdab7ac0e790ff45d566c95b45662f69f95f9b5967393fcc0b9c5d9fb6c7a6d`. Le certificat complémentaire `ed582fae17ef40c22c4fb2df6baddd43f725d7e31562b1032de423fe100bfc73` est vérifié dans [join.mjs](campaign-14/join.mjs), avec comparaison des choix, des faits, des preuves et du texte identique. Les deux passages ordinaires l'admettent. Garder l'archive historique de référence 16539490157 et la validation C13 48911794714. Aucune assertion historique modifiée.
-
-Continuité de la PR 49016186979, 30 jobs réussis. Vérifier les têtes, intégrer puis reconstruire après fusion.
-
-# C14 · Synchronisation du lot 5 avant fusion de #333
-
-Main `a89ff0b3177bc2a110f6f2897311c7a4fb417103` vient d’intégrer #332. Les 15 nouvelles signatures sont des ajouts sur cases vides, 5 Why SS09 et 10 Observed LS20. Toutes les autres cases sont identiques. La projection historique valide les 15 signatures et l'empreinte de leur relevé avant de reconstruire le parent. Le rendu garde l'intégralité des nouvelles décisions. SS07 inchangé.
-
-La première qualification de #333 est passée sur les cinq runs cités dans [le bilan](campaign-14/BILAN.md) y compris la continuité 49009190918, 30 jobs réussis. Le contrôle obligatoire de la nouvelle combinaison reste à effectuer. Neuf téléchargements de dépendances avaient échoué avant le jeu. Seules les erreurs réseau transitoires de la préparation font désormais l'objet de deux nouvelles tentatives au maximum. Aucun budget de jeu ou contrôle de contenu modifié. Vérifier sur ce nouveau SHA les trois contrôles du lot, la continuité et les rejeux stricts avant fusion.
-
-# C14 · PR #333 · Avant intégration
-
-Source qualifiée du lot 2 `012b9c07083e827aef140d3cff0d22d441ae111d`, main inclus `180c8213941a24358a4680f39386bac57af3c449`. [Bilan et protocole](campaign-14/BILAN.md) · [Table des 22 jeux](campaign-14/counts.json). Archives GitHub Actions 16633661184 et 16633082297. Le panel intégral et les dix rejeux stricts sont passés. La continuité 49009190918 doit réussir avec les mêmes seuils après reprise des téléchargements interrompus. Ne pas changer la source de la PR durant cette validation.
-
-Au total, 10 420 champs composés, 1 244 préécrits dont 398 Why, 109 Check et 737 Observed. CGWL a 448 composés, 53 orange et une note réévaluée de 4,7/5. Les autres notes sont reconduites. La baisse de 724 par rapport au main synchronisé inclut 673 restaurations et 51 nouveautés. Site antérieur v391, source `3bf3d6e326da4ec4cb256c1235f300987287807e`. Refaire le build après fusion. Ne pas publier le build de vérification.
 
 # Campagne 14 · Qualification après PR #329
 
