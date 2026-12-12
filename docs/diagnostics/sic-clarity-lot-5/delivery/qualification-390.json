@@ -1,0 +1,1111 @@
+[
+  {
+    "game": "CASC",
+    "actions": 95,
+    "levels": [
+      6,
+      14,
+      22,
+      20,
+      11,
+      22
+    ],
+    "white": 284,
+    "orange": 1,
+    "coverage": {
+      "reason": [
+        95,
+        0,
+        0
+      ],
+      "expectation": [
+        95,
+        0,
+        0
+      ],
+      "result": [
+        94,
+        1,
+        0
+      ]
+    },
+    "verdict": "VICTORY",
+    "targets": [
+      67,
+      68
+    ],
+    "fieldsAndLinks": "85792-b2533518-d6482f44",
+    "targetFieldsAndLinks": "1051-3ff30bed-55867a23",
+    "links": 2,
+    "allReferences": 354,
+    "sha256": "a64a6516587382c5e341dda4a986ca2c7b8565d43e20b39bffcb85b08df0b84e"
+  },
+  {
+    "game": "DICO",
+    "actions": 71,
+    "levels": [
+      5,
+      6,
+      8,
+      8,
+      7,
+      37
+    ],
+    "white": 104,
+    "orange": 109,
+    "coverage": {
+      "reason": [
+        32,
+        39,
+        0
+      ],
+      "expectation": [
+        31,
+        40,
+        0
+      ],
+      "result": [
+        41,
+        30,
+        0
+      ]
+    },
+    "verdict": "VICTORY",
+    "targets": [
+      4,
+      11,
+      19,
+      23,
+      24,
+      25,
+      26,
+      27,
+      33,
+      34,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71
+    ],
+    "fieldsAndLinks": "55592-1fc5549-132180af",
+    "targetFieldsAndLinks": "21259-524388bb-e83c4917",
+    "links": 52,
+    "allReferences": 132,
+    "sha256": "ded92bf3b9f7a91d4a3d8234f22da13480927873471efab3d2173ee7a80bd42e"
+  },
+  {
+    "game": "GLOB",
+    "actions": 79,
+    "levels": [
+      4,
+      2,
+      4,
+      2,
+      19,
+      48
+    ],
+    "white": 197,
+    "orange": 40,
+    "coverage": {
+      "reason": [
+        67,
+        12,
+        0
+      ],
+      "expectation": [
+        66,
+        13,
+        0
+      ],
+      "result": [
+        64,
+        15,
+        0
+      ]
+    },
+    "verdict": "VICTORY",
+    "targets": [
+      1
+    ],
+    "fieldsAndLinks": "75272-d9bcd284-af43a9f2",
+    "targetFieldsAndLinks": "630-54779bd1-2607979b",
+    "links": 1,
+    "allReferences": 204,
+    "sha256": "48ccf5019d1e6bce5f185adbf8db381961d10a3b0137fd169a19f2ad60484e48"
+  },
+  {
+    "game": "GMAP",
+    "actions": 69,
+    "levels": [
+      5,
+      7,
+      17,
+      9,
+      14,
+      17
+    ],
+    "white": 205,
+    "orange": 2,
+    "coverage": {
+      "reason": [
+        68,
+        1,
+        0
+      ],
+      "expectation": [
+        68,
+        1,
+        0
+      ],
+      "result": [
+        69,
+        0,
+        0
+      ]
+    },
+    "verdict": "VICTORY",
+    "targets": [
+      19,
+      20
+    ],
+    "fieldsAndLinks": "65447-507fb002-4d695b4a",
+    "targetFieldsAndLinks": "1476-1391cf22-77696ef8",
+    "links": 3,
+    "allReferences": 295,
+    "sha256": "989dbff0f18c4b5269a73dabe3777cb35df09af5ea61caf29d0fbb71f7399bea"
+  },
+  {
+    "game": "GRAV",
+    "actions": 80,
+    "levels": [
+      11,
+      32,
+      6,
+      8,
+      13,
+      10
+    ],
+    "white": 157,
+    "orange": 83,
+    "coverage": {
+      "reason": [
+        59,
+        21,
+        0
+      ],
+      "expectation": [
+        59,
+        21,
+        0
+      ],
+      "result": [
+        39,
+        41,
+        0
+      ]
+    },
+    "verdict": "VICTORY",
+    "targets": [
+      1
+    ],
+    "fieldsAndLinks": "87591-7c24e9d6-80a33aba",
+    "targetFieldsAndLinks": "748-b06eef3f-c260fb9d",
+    "links": 1,
+    "allReferences": 362,
+    "sha256": "9cacc2a9380815ada65407379baafebdcad3dcf6ed13198c86664698b0a44f85"
+  },
+  {
+    "game": "KATA",
+    "actions": 144,
+    "levels": [
+      8,
+      11,
+      17,
+      33,
+      34,
+      41
+    ],
+    "white": 432,
+    "orange": 0,
+    "coverage": {
+      "reason": [
+        144,
+        0,
+        0
+      ],
+      "expectation": [
+        144,
+        0,
+        0
+      ],
+      "result": [
+        144,
+        0,
+        0
+      ]
+    },
+    "verdict": "VICTORY",
+    "targets": [
+      104
+    ],
+    "fieldsAndLinks": "146287-7275a235-39828b47",
+    "targetFieldsAndLinks": "1459-df402f7d-a7df142f",
+    "links": 11,
+    "allReferences": 996,
+    "sha256": "01b7fd9596b7e6afe4a178413656adac2d16fe0bef51a7d1485009ff164d722d"
+  },
+  {
+    "game": "LS20",
+    "actions": 393,
+    "levels": [
+      15,
+      45,
+      41,
+      43,
+      48,
+      94,
+      107
+    ],
+    "white": 333,
+    "orange": 846,
+    "coverage": {
+      "reason": [
+        154,
+        239,
+        0
+      ],
+      "expectation": [
+        124,
+        269,
+        0
+      ],
+      "result": [
+        55,
+        338,
+        0
+      ]
+    },
+    "verdict": "VICTORY",
+    "targets": [
+      15,
+      102,
+      108,
+      113,
+      114,
+      116,
+      118,
+      120,
+      122,
+      123,
+      127,
+      128,
+      129,
+      131,
+      145,
+      154,
+      155,
+      157,
+      159,
+      161,
+      170,
+      174
+    ],
+    "fieldsAndLinks": "378441-a40d2ba-d71a49c",
+    "targetFieldsAndLinks": "21762-a9460a59-69edb3f3",
+    "links": 151,
+    "allReferences": 2934,
+    "sha256": "5f48b34aa2faeec2afc7adb999d65c8a237647ee4be5e4d1d0641db4eb8433d7"
+  },
+  {
+    "game": "MOTO",
+    "actions": 57,
+    "levels": [
+      6,
+      7,
+      9,
+      11,
+      11,
+      13
+    ],
+    "white": 171,
+    "orange": 0,
+    "coverage": {
+      "reason": [
+        57,
+        0,
+        0
+      ],
+      "expectation": [
+        57,
+        0,
+        0
+      ],
+      "result": [
+        57,
+        0,
+        0
+      ]
+    },
+    "verdict": "VICTORY",
+    "targets": [
+      1
+    ],
+    "fieldsAndLinks": "53761-4a636a07-332b1a99",
+    "targetFieldsAndLinks": "813-249ec731-755e16c5",
+    "links": 1,
+    "allReferences": 247,
+    "sha256": "ea226518d9f079686ebffcaa8928b7fa56c9452ad9b799fa00c7fc51f73a509d"
+  },
+  {
+    "game": "ONDE",
+    "actions": 44,
+    "levels": [
+      7,
+      16,
+      3,
+      6,
+      6,
+      6
+    ],
+    "white": 98,
+    "orange": 34,
+    "coverage": {
+      "reason": [
+        32,
+        12,
+        0
+      ],
+      "expectation": [
+        32,
+        12,
+        0
+      ],
+      "result": [
+        34,
+        10,
+        0
+      ]
+    },
+    "verdict": "VICTORY",
+    "targets": [
+      1
+    ],
+    "fieldsAndLinks": "49643-a80d132f-809bddf9",
+    "targetFieldsAndLinks": "816-77cb219b-22804383",
+    "links": 1,
+    "allReferences": 134,
+    "sha256": "8cfa79015ab04ea514bbd231ad997ad372f70e3152515ca8e7ea30eae5327fc2"
+  },
+  {
+    "game": "REWI",
+    "actions": 31,
+    "levels": [
+      3,
+      5,
+      3,
+      8,
+      7,
+      5
+    ],
+    "white": 39,
+    "orange": 54,
+    "coverage": {
+      "reason": [
+        15,
+        16,
+        0
+      ],
+      "expectation": [
+        12,
+        19,
+        0
+      ],
+      "result": [
+        12,
+        19,
+        0
+      ]
+    },
+    "verdict": "VICTORY",
+    "targets": [
+      1
+    ],
+    "fieldsAndLinks": "27142-fce97dc6-96d08d74",
+    "targetFieldsAndLinks": "721-9bcea3f3-b8fbafef",
+    "links": 1,
+    "allReferences": 106,
+    "sha256": "e236487ae42b60ce3e092cce978ccf6b03d6547d10371be3c16640c815db58b0"
+  },
+  {
+    "game": "RSWP",
+    "actions": 110,
+    "levels": [
+      3,
+      8,
+      8,
+      11,
+      30,
+      50
+    ],
+    "white": 192,
+    "orange": 138,
+    "coverage": {
+      "reason": [
+        53,
+        57,
+        0
+      ],
+      "expectation": [
+        80,
+        30,
+        0
+      ],
+      "result": [
+        59,
+        51,
+        0
+      ]
+    },
+    "verdict": "VICTORY",
+    "targets": [
+      48,
+      56,
+      60,
+      75,
+      89,
+      106,
+      110
+    ],
+    "fieldsAndLinks": "100971-fbb444bc-e42eb6b8",
+    "targetFieldsAndLinks": "9453-565741c6-766077f4",
+    "links": 49,
+    "allReferences": 671,
+    "sha256": "afa1c3db460a68792a5adfeb7b9911f24015cf3e66f7f2fc363511077e902d23"
+  },
+  {
+    "game": "SS01",
+    "actions": 444,
+    "levels": [
+      36,
+      32,
+      42,
+      79,
+      61,
+      116,
+      37,
+      41
+    ],
+    "white": 1227,
+    "orange": 105,
+    "coverage": {
+      "reason": [
+        387,
+        58,
+        0
+      ],
+      "expectation": [
+        445,
+        0,
+        0
+      ],
+      "result": [
+        397,
+        48,
+        0
+      ]
+    },
+    "verdict": "VICTORY",
+    "targets": [
+      37,
+      41,
+      56,
+      69,
+      376,
+      434,
+      438,
+      439,
+      440
+    ],
+    "fieldsAndLinks": "349266-cc5c5ef3-357ca98d",
+    "targetFieldsAndLinks": "7854-1cd848f6-d892bb92",
+    "links": 47,
+    "allReferences": 2406,
+    "sha256": "84511c652ea737f13db43989321d20c1edef20978f8a6bc743b11ae6e2648aa8"
+  },
+  {
+    "game": "SS05",
+    "actions": 393,
+    "levels": [
+      36,
+      65,
+      51,
+      87,
+      31,
+      26,
+      59,
+      38
+    ],
+    "white": 1102,
+    "orange": 77,
+    "coverage": {
+      "reason": [
+        346,
+        47,
+        0
+      ],
+      "expectation": [
+        392,
+        1,
+        0
+      ],
+      "result": [
+        364,
+        29,
+        0
+      ]
+    },
+    "verdict": "VICTORY",
+    "targets": [
+      90,
+      139,
+      140
+    ],
+    "fieldsAndLinks": "406553-281c0f10-81ddbf14",
+    "targetFieldsAndLinks": "3042-b31ccf-f28c5bf1",
+    "links": 27,
+    "allReferences": 4030,
+    "sha256": "a44a4da3f544e741863ae0c9e8cdad7a703c467d1218def9ccf6c6701b3cf8d7"
+  },
+  {
+    "game": "SS06",
+    "actions": 405,
+    "levels": [
+      36,
+      41,
+      89,
+      37,
+      45,
+      33,
+      63,
+      61
+    ],
+    "white": 390,
+    "orange": 825,
+    "coverage": {
+      "reason": [
+        100,
+        305,
+        0
+      ],
+      "expectation": [
+        145,
+        260,
+        0
+      ],
+      "result": [
+        145,
+        260,
+        0
+      ]
+    },
+    "verdict": "Le Guerrier a atteint sa destination",
+    "targets": [
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      310,
+      311,
+      312,
+      313,
+      325,
+      337
+    ],
+    "fieldsAndLinks": "448188-5543fd42-ca44f31c",
+    "targetFieldsAndLinks": "14275-85edf149-9c7190ad",
+    "links": 161,
+    "allReferences": 5270,
+    "sha256": "6b729ffec4bc542b7bc84d25aa5cf792222d813a015533c2866c8379ca2fa383"
+  },
+  {
+    "game": "SS07",
+    "actions": 549,
+    "levels": [
+      54,
+      59,
+      28,
+      73,
+      69,
+      45,
+      87,
+      134
+    ],
+    "white": 1329,
+    "orange": 318,
+    "coverage": {
+      "reason": [
+        314,
+        235,
+        0
+      ],
+      "expectation": [
+        508,
+        41,
+        0
+      ],
+      "result": [
+        507,
+        42,
+        0
+      ]
+    },
+    "verdict": "Les deux destinations sont occupées",
+    "targets": [
+      39,
+      49,
+      68,
+      71,
+      74,
+      89,
+      92,
+      95,
+      106,
+      109,
+      121,
+      125,
+      137,
+      145,
+      156,
+      171,
+      220,
+      231,
+      282,
+      289,
+      305,
+      541,
+      547
+    ],
+    "fieldsAndLinks": "614537-aaf9cc53-d179a841",
+    "targetFieldsAndLinks": "26676-600ab538-d3618de4",
+    "links": 314,
+    "allReferences": 7053,
+    "sha256": "02e6718b1c2c8ee8008cd0153329bcd54170919a3875f753078c66a5e82c0241"
+  },
+  {
+    "game": "SS08",
+    "actions": 463,
+    "levels": [
+      42,
+      51,
+      59,
+      66,
+      95,
+      46,
+      66,
+      38
+    ],
+    "white": 409,
+    "orange": 980,
+    "coverage": {
+      "reason": [
+        105,
+        359,
+        0
+      ],
+      "expectation": [
+        150,
+        314,
+        0
+      ],
+      "result": [
+        156,
+        308,
+        0
+      ]
+    },
+    "verdict": "Les deux destinations sont occupées",
+    "targets": [
+      97,
+      102,
+      108,
+      117,
+      119,
+      120,
+      122,
+      131,
+      139,
+      149
+    ],
+    "fieldsAndLinks": "539304-c3ffdc14-abd46836",
+    "targetFieldsAndLinks": "12461-da4a984d-e0aa77db",
+    "links": 135,
+    "allReferences": 7015,
+    "sha256": "4a11ee558a1268e8632728acd1d35b4b1872252a060ca930fc7cdedb31f16215"
+  },
+  {
+    "game": "SS09",
+    "actions": 739,
+    "levels": [
+      133,
+      35,
+      49,
+      117,
+      22,
+      120,
+      128,
+      135
+    ],
+    "white": 530,
+    "orange": 1687,
+    "coverage": {
+      "reason": [
+        202,
+        539,
+        0
+      ],
+      "expectation": [
+        167,
+        574,
+        0
+      ],
+      "result": [
+        165,
+        576,
+        0
+      ]
+    },
+    "verdict": "Les deux destinations sont occupées",
+    "targets": [
+      45,
+      85,
+      86,
+      93,
+      94,
+      101,
+      102,
+      109,
+      110,
+      111,
+      112,
+      485,
+      488,
+      527,
+      529,
+      530,
+      531,
+      532,
+      533,
+      534,
+      535,
+      536,
+      537,
+      538,
+      539,
+      540,
+      555
+    ],
+    "fieldsAndLinks": "815125-ea62c6f2-dfa2d72",
+    "targetFieldsAndLinks": "30708-9873a3ad-5fb30f7f",
+    "links": 315,
+    "allReferences": 10122,
+    "sha256": "dc69337ecc7746bc62c85be7caf7c7b770c34ec0d6b15997a0cd9bce0799d68c"
+  },
+  {
+    "game": "TEQU",
+    "actions": 106,
+    "levels": [
+      8,
+      18,
+      23,
+      22,
+      15,
+      20
+    ],
+    "white": 318,
+    "orange": 0,
+    "coverage": {
+      "reason": [
+        106,
+        0,
+        0
+      ],
+      "expectation": [
+        106,
+        0,
+        0
+      ],
+      "result": [
+        106,
+        0,
+        0
+      ]
+    },
+    "verdict": "VICTORY",
+    "targets": [
+      1
+    ],
+    "fieldsAndLinks": "89021-6fa6fc07-71bc2047",
+    "targetFieldsAndLinks": "748-130a02cd-be1911a1",
+    "links": 1,
+    "allReferences": 599,
+    "sha256": "d5f93b9d2f149ddc2fb1249d73620f35c7e510d680b5e796a9dadbf07d7b153c"
+  },
+  {
+    "game": "TR87",
+    "actions": 199,
+    "levels": [
+      26,
+      37,
+      28,
+      30,
+      29,
+      49
+    ],
+    "white": 497,
+    "orange": 100,
+    "coverage": {
+      "reason": [
+        199,
+        0,
+        0
+      ],
+      "expectation": [
+        199,
+        0,
+        0
+      ],
+      "result": [
+        99,
+        100,
+        0
+      ]
+    },
+    "verdict": "VICTORY",
+    "targets": [
+      1
+    ],
+    "fieldsAndLinks": "217502-af0e0d10-28731d66",
+    "targetFieldsAndLinks": "590-157c736e-9172b254",
+    "links": 1,
+    "allReferences": 1164,
+    "sha256": "312beabdc8161e8f0a0555e6f4549d6e6cb4aafd9600be4c653dc2dd9fb8e86c"
+  },
+  {
+    "game": "TRCP",
+    "actions": 240,
+    "levels": [
+      24,
+      30,
+      37,
+      46,
+      54,
+      49
+    ],
+    "white": 717,
+    "orange": 3,
+    "coverage": {
+      "reason": [
+        237,
+        3,
+        0
+      ],
+      "expectation": [
+        240,
+        0,
+        0
+      ],
+      "result": [
+        240,
+        0,
+        0
+      ]
+    },
+    "verdict": "VICTORY",
+    "targets": [
+      1
+    ],
+    "fieldsAndLinks": "263942-7b9abeca-8cf61730",
+    "targetFieldsAndLinks": "1040-79b4e0b6-e7358e",
+    "links": 1,
+    "allReferences": 1295,
+    "sha256": "f240e0ccc5025e79727db5cab96ad9f22dcb9c50c007492988ea1a185a0cad5c"
+  },
+  {
+    "game": "TRIA",
+    "actions": 119,
+    "levels": [
+      15,
+      14,
+      4,
+      31,
+      23,
+      32
+    ],
+    "white": 344,
+    "orange": 13,
+    "coverage": {
+      "reason": [
+        114,
+        5,
+        0
+      ],
+      "expectation": [
+        111,
+        8,
+        0
+      ],
+      "result": [
+        119,
+        0,
+        0
+      ]
+    },
+    "verdict": "VICTORY",
+    "targets": [
+      1
+    ],
+    "fieldsAndLinks": "127026-3f2b8128-be6a836a",
+    "targetFieldsAndLinks": "719-792e3eda-6ed9fe5c",
+    "links": 2,
+    "allReferences": 822,
+    "sha256": "286f206a46fc4cb635bf8cca8abc198c8522f6530bd04848b50dfaf2d2e23c13"
+  },
+  {
+    "game": "VALV",
+    "actions": 57,
+    "levels": [
+      10,
+      8,
+      8,
+      3,
+      13,
+      15
+    ],
+    "white": 171,
+    "orange": 0,
+    "coverage": {
+      "reason": [
+        57,
+        0,
+        0
+      ],
+      "expectation": [
+        57,
+        0,
+        0
+      ],
+      "result": [
+        57,
+        0,
+        0
+      ]
+    },
+    "verdict": "VICTORY",
+    "targets": [
+      2,
+      10
+    ],
+    "fieldsAndLinks": "74295-6a290995-8ffd9c5d",
+    "targetFieldsAndLinks": "2174-c64826d8-854dc5f4",
+    "links": 6,
+    "allReferences": 314,
+    "sha256": "198b51cf3d48b7ec4c8842109430cc1e21aca6b7bc168d688e0a53c2bbbcb45f"
+  },
+  {
+    "game": "VC33",
+    "actions": 192,
+    "levels": [
+      5,
+      9,
+      23,
+      21,
+      65,
+      20,
+      49
+    ],
+    "white": 436,
+    "orange": 140,
+    "coverage": {
+      "reason": [
+        192,
+        0,
+        0
+      ],
+      "expectation": [
+        192,
+        0,
+        0
+      ],
+      "result": [
+        52,
+        140,
+        0
+      ]
+    },
+    "verdict": "VICTORY",
+    "targets": [
+      1
+    ],
+    "fieldsAndLinks": "321391-72eefd8d-8e5a7b75",
+    "targetFieldsAndLinks": "998-9e6e4883-88e7fec1",
+    "links": 1,
+    "allReferences": 1162,
+    "sha256": "2c4b373076ad985ab99229beae30003c90290ce2039c8041ac76b8b4f1231713"
+  },
+  {
+    "game": "VOIS",
+    "actions": 196,
+    "levels": [
+      14,
+      18,
+      34,
+      23,
+      36,
+      71
+    ],
+    "white": 464,
+    "orange": 124,
+    "coverage": {
+      "reason": [
+        196,
+        0,
+        0
+      ],
+      "expectation": [
+        196,
+        0,
+        0
+      ],
+      "result": [
+        72,
+        124,
+        0
+      ]
+    },
+    "verdict": "VICTORY",
+    "targets": [
+      1
+    ],
+    "fieldsAndLinks": "233744-31036161-eaa52f73",
+    "targetFieldsAndLinks": "760-2ca863ee-b5eb726",
+    "links": 1,
+    "allReferences": 1854,
+    "sha256": "e80f669badaba832e96b0b3583982e103c6126dd6b53fb641d60f6e173acaa86"
+  }
+]
