@@ -44,3 +44,9 @@ Les [29 prédictions et retours](preuves/all.json), la [référence locale](preu
 [119 entrées de code](inventaire/AUTOMATISMES.md) et [table des mécanismes](inventaire/automatismes.csv) reliées aux 211 couples jeu–famille actifs dans F. Contrôles `python3 -B inventaire/catalogue.py` et `python3 -B inventaire/inventaire.py` réussis. Exemples relus sur DICO, R11L, le transport et les symétries. Les deux scripts séparent les fréquences historiques, la revue du code actuel et les interprétations. Le lien au code identifie une branche par famille et ne reconstitue pas chaque décision des 19 768 gestes.
 
 Les contrats TypeScript et les tests de continuité unitaires sont passés sur 4f77fab4. Attendre la réconciliation des cohortes protégées et contrôler les reçus des retraits avant le bilan.
+
+## Série 6 · Témoins terminés
+
+Sur 4f77fab4, les deux retraits les plus sévères s’arrêtent au budget du L3 après deux crédits. Sans rétention des faits, 11, 125 et 388 gestes. Sans comparaison des valeurs, 10, 20 et 421 gestes. Sur l’actif, le retour d’A6 rend exactement l’écran historique d’A123. La suite diffère dès la commande suivante. Les vues précédant A25 et A59 diffèrent respectivement de 35 et 55 pixels de celles précédant les nouveaux A2 et A6, mais les projections retenues concordent.
+
+La relecture avec `node verifier.mjs` doit contrôler les six sessions et les quatre décisions appariées. Régénérer le témoin de mémoire séparément avec `node memoire.mjs`. [Questions non résolues](LACUNES.md). Rédiger le bilan dès que la réconciliation distante est disponible.
