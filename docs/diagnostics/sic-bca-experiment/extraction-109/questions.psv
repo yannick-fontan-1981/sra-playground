@@ -1,0 +1,17 @@
+critere|question_a_isoler
+actors.test_reachable_object_response|L’acteur atteint-il l’objet, puis l’objet quitte-t-il effectivement sa place ?
+prepared.reach_contact_stance|La marche change-t-elle la disposition des participants avant le premier contact ?
+delivery.fewest_complete_commands|Le chargement garde-t-il sa position relative jusqu’à la remise effective ?
+panel.reach_floor_edge|Au bord, le déplacement est-il bloqué ou le panneau change-t-il ailleurs ?
+grid.weighted_route|Quel premier changement de case ou de risque rend la route projetée invalide ?
+crossings.measure_line_advance|Le trait avance-t-il sous cette commande, ou seule la sélection change-t-elle ?
+prepared.prepare_object_displacement|La destination de la charge est-elle encore libre au moment de la poussée ?
+contact.prepare_next_piece_contact|Le support et la pièce atteignent-ils le point prévu à la même échéance ?
+actors.measure_control_direction|Une immobilité tient-elle à une mauvaise attribution de la commande ou à une destination bloquée ?
+cavity-access.measured-stop-or-contrasting-control.v1|Le déplacement est-il absent ou simplement décalé dans le temps ?
+metric.test_unmeasured_transfer_geometry|La pièce a-t-elle atteint le support, et quel matériau est révélé sous son départ ?
+surfaces.follow_visible_approach|La première cellule refusée est-elle praticable depuis l’autre direction ?
+frames.test_contrasting_surface|Le motif est-il resté sur place ou a-t-il changé sans quitter la surface ?
+prepared.approach_mechanism_test|La variation porte-t-elle sur la marche préalable ou sur le mécanisme lui-même ?
+coverage.reach_interaction_stance|Une barrière a-t-elle changé pendant la préparation avant que la traction puisse être testée ?
+actors.prepare_object_placement|Quel sujet a quitté son emplacement lors de la seconde occupation ?

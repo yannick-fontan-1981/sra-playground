@@ -1,5 +1,7 @@
 # Bibliothèque de cohérences attendues · inventaire des 109 jeux
 
+**Mise à jour** · [Les archives des 609 critères ont été récupérées. Les 44 autres occurrences sont comparées.](campagne-f.md) Le bilan ci-dessous conserve le périmètre du premier relevé.
+
 **12 décembre 2026 · Lot 138** · [Annotations](relations.psv) · [Extraits et empreintes](extraits.csv) · [Couverture par niveau](niveaux.csv) · [Critères sans extrait](a-retrouver.csv)
 
 La forme suggère une fonction possible. L’organisation de plusieurs indices suggère une relation à satisfaire, conserver, rétablir ou tester. Un alignement peut annoncer une propagation, mais aussi une simple ressemblance. Documenter ce qui distinguerait ces deux explications avant de conclure.

@@ -1,0 +1,45 @@
+repere|lecture|interpretation_et_test
+SK48 L2 A43|préparation|Un déplacement du support est observé. Vérifier séparément le contact des trois pièces après la marche restante.
+WA30 L6 A361|préparation|Le chargement suit le porteur. Il faut tester le dépôt au récepteur avant de comparer les coûts complets.
+TRCP L1 A2|préparation|Après une ouverture sur cinq prévues, vérifier que la suite conserve la séparation des réseaux.
+SS01 L8 A404|précision|La destination est déjà occupée. Tester si l’objet se déplace avant d’affirmer la disponibilité de la case.
+SS09 L1 A5|précision|Un clic vise l’objet. Distinguer une sélection de la pièce d’une translation de l’objet.
+AS66 L4 A34|bifurcation|La paire de bords suggère deux ouvertures. L’entrée dans une ouverture est distincte de l’attribution de la commande.
+CN04 L2 A31|effet local|La translation verticale de trois pixels identifie une réponse. L’appartenance du motif à la pièce cible reste à vérifier.
+DC22 L6 A389|bifurcation|Quatorze entrées candidates et neuf pixels modifiés. Contrôler le franchissement du bord par la pièce.
+FITE L2 A15|bifurcation|Huit ouvertures possibles. Isoler la pièce au-delà du bord parmi les changements.
+THER L1 A1|indéterminé|Douze pixels changent. Il faut localiser le motif commandé avant de lui attribuer une direction.
+TRIA L1 A2|bifurcation|Avec 460 ouvertures proposées, éliminer les fausses paires par l’occupation réelle après le mouvement.
+COLM L3 A38|indéterminé|Le nombre de pixels ne donne aucune des deux trajectoires nécessaires pour tester la rencontre.
+M0R0 L1 A1|indéterminé|Séparer les deux déplacements derrière les cent pixels modifiés et contrôler leurs axes respectifs.
+M0R0 L6 A164|indéterminé|Comparer les vecteurs avec ceux du premier niveau avant de réutiliser un couplage.
+SB26 L8 A108|préparation|La sélection rouge reste à distinguer de l’occupation de la case cible.
+SB26 L6 A86|préparation|La sélection vise ici un jeton magenta. Faire varier la référence de la case en gardant les jetons fixes.
+LP85 L8 A108|absence de changement|Aucun changement visible au premier point. Le clic ne produit pas la réponse collective immédiate envisagée.
+LP85 L8 A110|absence de changement|Le second point reste lui aussi sans effet visible. Ne pas exclure une réponse différée ou un autre point.
+CRAF L6 A80|préparation|La demande porte sur un symbole cyan en réserve. Vérifier sa consommation après sélection.
+SNAR L6 A159|précision|Une destination antérieure devient risquée. La garde doit porter sur le risque au moment d’arriver.
+GMAP L6 A69|crédit|Une seule salle est compatible au terme de la route. Ce crédit ne teste pas un accord entre plusieurs hypothèses.
+GMAP L1 A3|précision|Une seule salle est inférée ici aussi. Construire deux salles compatibles qui divergent au pas suivant.
+HANO L4 A31|préparation|Le support récepteur est libre à la sélection. Vérifier sa disponibilité au moment du transfert.
+SS02 L1 A3|indéterminé|La commande peu testée change dix pixels. Identifier le sujet déplacé avant de qualifier le résultat.
+SS03 L1 A3|indéterminé|Même action et même quantité de pixels modifiés que dans SS02. Comparer les positions et la forme du sujet.
+SS04 L1 A3|indéterminé|Vérifier que le même geste atteint le même rôle malgré les différences de scène.
+REGN L4 A45|bifurcation|La pièce est accessible mais son déplacement est inconnu. La question devient celle de la découverte du rôle.
+SS01 L2 A39|préparation|La relation est modélisée. Contrôler l’accès à la nouvelle région après l’approche.
+TRCP L6 A192|préparation|Vérifier l’ouverture choisie, puis la cinquième et la sortie. Une ouverture isolée ne garantit pas la connexion.
+TICT L2 A4|précision|Huit placements sont comparés. Tester si la meilleure riposte réelle conserve leur ordre.
+SS07 L1 A1|effet local|L’acteur marqué en noir monte d’une case. Permuter la marque entre acteurs pour tester la sélection.
+SS08 L1 A1|effet local|L’acteur marqué en gris clair monte d’une case. La teinte noire de SS07 est dispensable pour cette association observée.
+SS09 L1 A1|effet local|Même déplacement vertical depuis une nouvelle position. Inverser le rôle marqué pour distinguer commande et couleur.
+LS20 L1 A1|effet local|Translation de cinq pixels vers le haut. Contrôler la rigidité sur toutes les parties du motif.
+TR87 L1 A1|indéterminé|Treize pixels modifiés ne suffisent pas à établir la rigidité du mouvement.
+ONDE L6 A41|précision|L’écart projeté augmente de dix à douze. Un pas peut être utile sans réduire immédiatement l’écart.
+ISOS L6 A25|préparation|Contrôler après le premier placement que toutes les faces suivantes disposent encore d’un emplacement.
+AMZE L1 A3|crédit|L’orientation vers la sortie est suivie du crédit. Changer la direction à l’arrivée pour isoler le rôle de la flèche.
+AMZE L3 A12|crédit|La sortie est au-dessus au lieu d’être en dessous. Le crédit est compatible avec une règle relative à la flèche.
+PIPE L6 A61|précision|La pièce possède trois ouvertures. Suivre la rotation de chaque branche et la conservation des angles entre toutes les paires.
+FOGW L4 A49|préparation|Une approche du support rouge est observée après un succès bleu. Contrôler l’activation et le franchissement séparément.
+REWI L6 A27|préparation|Aucune des 1 749 fenêtres ne convient au départ. Recompter les correspondances dans la nouvelle vue.
+REGN L6 A105|indéterminé|Le déplacement à gauche modifie la scène. Obtenir le second retour pour attribuer une fonction propre à chaque commande.
+SS04 L8 A364|préparation|La liaison à la commande reste inconnue après l’approche. Suivre l’état du passage au contact.

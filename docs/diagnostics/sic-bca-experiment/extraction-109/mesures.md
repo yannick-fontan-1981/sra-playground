@@ -24,10 +24,11 @@ Le test de projection transpose et translate les deux scènes publiques, change 
 
 ```sh
 node docs/diagnostics/sic-bca-experiment/extraction-109/transferts.mjs
+export SIC_STUDY_SOLVER=sic SIC_STUDY_WORKERS=1 SIC_STUDY_CONTINUITY=1
 node scripts/compare-source100.mjs . . ss10.jsonl SS10 1 6 150
 node scripts/compare-source100.mjs . . ss11.jsonl SS11 1 4 240
 python -B docs/diagnostics/sic-bca-experiment/extraction-109/verifier-ui.py 'http://127.0.0.1:4173/?game=SS10&runThrough=6#playground' ss10.jsonl
 python -B docs/diagnostics/sic-bca-experiment/extraction-109/verifier-ui.py 'http://127.0.0.1:4173/?game=SS11&runThrough=4#playground' ss11.jsonl
 ```
 
-Le test de continuité rejoue les tickets dans le jeu et contrôle les effets physiques. Pour le prochain lot, conserver le même départ et comparer les premiers désaccords de SS11 L5 et le premier essai de SS10 L7. Examiner aussi les 44 autres occurrences du lot 138 pour rechercher ce qui réfute une attente.
+Le test de continuité rejoue les tickets dans le jeu et contrôle les effets physiques. Pour le prochain lot, conserver le même départ et comparer les premiers désaccords de SS11 L5 et le premier essai de SS10 L7. Les [44 autres occurrences](comparaisons.csv) et les [71 désaccords](desaccords-138.csv) précisent les conditions à tester.
