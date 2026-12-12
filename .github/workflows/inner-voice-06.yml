@@ -174,3 +174,37 @@ jobs:
           name: guards-${{ matrix.game }}-${{ matrix.mode }}
           path: receipts/
           retention-days: 14
+  verify:
+    if: contains(github.event.head_commit.message, '[verify]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            docs/diagnostics/inner-voice
+            src
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 48990376891
+          github-token: ${{ github.token }}
+          path: receipts/
+          merge-multiple: true
+      - name: Check frozen trajectories, endpoint texts and laboratory reader
+        run: |
+          python3 -m pip install playwright==1.56.0
+          python3 -m playwright install chromium --only-shell
+          cd "$D/iv06"
+          node compare.mjs "$GITHUB_WORKSPACE/receipts"
+          node reader.mjs "$GITHUB_WORKSPACE/receipts"
+          python3 -B reader-test.py
+          node prsm-verify.mjs
+          node transfer.mjs
+          python3 -B browser-verify.py
