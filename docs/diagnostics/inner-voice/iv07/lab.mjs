@@ -36,6 +36,17 @@ export async function measure(policy,observer){
       }); `+key);
     }
     if(url.endsWith('/iv05/ss11-native.mjs')&&policy){
+      // Observe a change of native family without attributing its evidence
+      // to an actor. The issued command and the public return remain bound.
+      insert('assert.equal(draft.decision.family,observedActorCompositionId);',
+        'const other=draft.decision.family!==observedActorCompositionId;');
+      insert('assert.equal(choice.facts.command,command);','if(!other)assert.equal(choice.facts.command,command);');
+      insert('assert.equal(choice.facts.index,index);','if(!other)assert.equal(choice.facts.index,index);');
+      insert('offer:p.offer,released:', 'offer:other?{kind:draft.decision.family,steps:p.steps}:p.offer,released:');
+      insert('facts:choice.facts,criterion:choice.criterion,evidence:choice.evidence',
+        'facts:other?{family:draft.decision.family}:choice.facts,criterion:choice?.criterion,evidence:choice?.evidence??[]');
+      insert("assert.equal(iv.why,why,'pre-action Why '+action);","if(!iv.facts.family)assert.equal(iv.why,why,'pre-action Why '+action);");
+      insert("assert.equal(iv.check,check,'pre-action Check '+action);","if(!iv.facts.family)assert.equal(iv.check,check,'pre-action Check '+action);");
       // No comparable pair of within-level patches on a level transition.
       insert('pixels:receipt.changes.totalPixels', 'pixels:receipt.changes?.totalPixels??null');
       insert('if(effect.from&&effect.to){', 'if(effect.credit){effect.to=null;} if(effect.from&&effect.to){');

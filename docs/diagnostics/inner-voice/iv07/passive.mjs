@@ -6,6 +6,6 @@ const {policy,obs,events}=setup('shadow');
 const run=await measure(policy,obs);
 assert.equal(run.trace,JSON.parse(readFileSync(new URL('../iv06/exchange-full.json',import.meta.url))).trace);
 const points=[13,14,15,16,27,36,43,44,50,51,52,53,54,55,56,63,95,107,120,121,122,127,180,184,185,215];
-const report={trace:run.trace,points:obs.log.filter(r=>points.includes(r.n)),predictions:obs.predictions,first:events[0]};
+const report={trace:run.trace,points:obs.log.filter(r=>points.includes(r.n)).map(({gate,pad,...r})=>r),predictions:obs.predictions,first:events[0]};
 writeFileSync(process.argv[2],JSON.stringify(report,null,1)+'\n');
 console.log(report.first?.selected,report.first?.cost,report.first?.stop,obs.predictions.map(p=>[p.n,p.position,p.motif]));

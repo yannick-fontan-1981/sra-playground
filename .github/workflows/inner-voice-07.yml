@@ -6,6 +6,7 @@ on:
       - 'docs/diagnostics/inner-voice/iv07/PROTOCOL.md'
       - 'docs/diagnostics/inner-voice/iv07/ADDENDUM.md'
       - 'docs/diagnostics/inner-voice/iv07/CREDIT.md'
+      - 'docs/diagnostics/inner-voice/iv07/RECHECK.md'
 permissions:
   contents: read
 jobs:
@@ -44,6 +45,14 @@ jobs:
     if: always()
     needs: actor
     steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            docs/diagnostics/inner-voice
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
       - uses: actions/download-artifact@v4
         with:
           pattern: actor-*
@@ -55,3 +64,6 @@ jobs:
           name: iv07-results
           path: receipts
           retention-days: 10
+
+      - name: Compare the 23 fresh runs with the archived receipts
+        run: node docs/diagnostics/inner-voice/iv07/compare.mjs receipts
