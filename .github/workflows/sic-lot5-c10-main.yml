@@ -1,0 +1,66 @@
+name: C10 · Contrôle du paquet de main
+on:
+  push:
+    branches: [diagnostic/sic-lot5-c10-ls20-332]
+    paths: [.github/workflows/sic-lot5-c10-main.yml]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: a89ff0b3177bc2a110f6f2897311c7a4fb417103
+          persist-credentials: false
+          sparse-checkout: |
+            .openai
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49015878822
+          name: lot5-static-a89ff0b3177bc2a110f6f2897311c7a4fb417103
+          path: package
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49012883821
+          pattern: c10-synced-31fb80b5d353e564ae18fbd18be3bb48f2927bb6-*
+          path: receipts
+      - name: Match the two verified replay bundles to the exact production package
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "a89ff0b3177bc2a110f6f2897311c7a4fb417103"
+          test "$(cat package/source.sha)" = "a89ff0b3177bc2a110f6f2897311c7a4fb417103"
+          test "$(git rev-parse 'HEAD^{tree}')" = "$(cat package/tree.sha)"
+          echo C10SOURCE $(cat package/source.sha) $(cat package/tree.sha)
+          tar -xf package/site.tar
+          sha256sum --check --quiet package/checksums.txt
+          find dist -type f -print0 | sort -z | xargs -0 sha256sum | cmp - package/checksums.txt
+          echo C10FILES $(wc -l < package/checksums.txt) $(sha256sum package/checksums.txt)
+          python - <<'PY'
+          import json, pathlib
+          p=pathlib.Path('package')
+          assert json.load(open('.openai/hosting.json'))==dict(project_id='appgprj_6adbc388d79081918581b93b919d7258',static=dict(directory='dist'))
+          for game in ['SS09','LS20']:
+              dirs=sorted(pathlib.Path('receipts').glob('*-'+game+'-*'))
+              d=dirs[-1]
+              receipt=json.load((d/(game+'-ordinary.json')).open())
+              assert receipt['verified'] and receipt['sha']=='31fb80b5d353e564ae18fbd18be3bb48f2927bb6'
+              assert (d/'tree.sha').read_bytes()==(p/'tree.sha').read_bytes()
+              assert (d/'checksums.txt').read_bytes()==(p/'checksums.txt').read_bytes()
+              print('C10OK',game,receipt['solved'],receipt['actions'],receipt['composed'],receipt['orange'])
+          PY
+          tar -cf deployment.tar .openai/hosting.json dist
+          echo C10TAR $(sha256sum deployment.tar)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-c10-a89ff0b3177bc2a110f6f2897311c7a4fb417103
+          path: |
+            deployment.tar
+            package/source.sha
+            package/tree.sha
+            package/checksums.txt
+          retention-days: 30
