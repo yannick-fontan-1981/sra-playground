@@ -1287,7 +1287,11 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
             ? { ...(previewReaction ? { resolutionCompletion: previewReaction.resolutionCompletion } : {}),
               reviewEvidence: fallbackReturn ?? previewReturn } : {})),
         ...(finding ? { resolutionFinding: finding } : {}),
-        ...(previewObservation || observedContact ? { resolutionObservation: previewObservation ?? observedContact } : {}),
+        ...(previewObservation || observedContact ? { resolutionObservation: previewObservation ?? observedContact }
+          : trial.phase === 'control' && outcome?.result === 'differential' && finding?.verdict === 'supported' ? {
+            resolutionObservation: { schema: 'sic.preparation-contrast.v1', beforeRef: b.observation_ref, afterRef: a.observation_ref,
+              preparation: trial.a, probe: trial.b, outcome: outcome.result },
+          } : {}),
         ...(returnImage ? { resolutionAnimation: returnImage } : {}),
         events: [
           ...(outcome ? [{ kind: 'sic_preparation_outcome', epoch: b.level_epoch, ...outcome }] : []),

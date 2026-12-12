@@ -39,7 +39,7 @@ import { readProgramOriginReturn, composeProgramOriginReturn } from './program-o
 import { readCascadeReturn, composeCascadeReturn } from './gated-cascade-clarity.ts';
 import { readChartRouteReturn, composeChartRouteReturn } from './chart-route-explanation.ts';
 import { readMatchingEdgesReturn, composeMatchingEdgesReturn } from './settle-matching-edges-clarity.ts';
-import { readPreviewPlacementReturn, composePreviewPlacementReturn } from './preview-placement-clarity.ts';
+import { readPreviewPlacementReturn, composePreviewPlacementReturn, measurePreviewTranslation } from './preview-placement-clarity.ts';
 import { readPeriodicProfileReturn, composePeriodicProfileReturn } from './periodic-profile-explanation.ts';
 import { readStagedMarksReturn, composeStagedMarksReturn } from './staged-marks-clarity.ts';
 import { readGlyphReturn, composeGlyphReturn } from './glyph-editing-clarity.ts';
@@ -135,7 +135,15 @@ export function measuredFinding(receipt: DirectionalReturn, plan: NativeResoluti
       const result = observedCarrierReturn(choice, receipt, won, boards);
       return result && isReasoningClause(result) ? result : undefined;
     }
-    if (!facts) return;
+    // Intermediate commands in a verified prefix need not publish the closing
+    // observationFacts. Require an independent witness in both public boards.
+    if (!facts) {
+      if (!won && boards && check.family === 'sic_verify_preview_placement' && check.matched === true
+        && check.reason === 'preview_pose_confirmed' && choice.criterion === 'preview-placement.move_preview_into_partition.v2') {
+        return measurePreviewTranslation(choice.facts, receipt.command, boards.before, boards.after);
+      }
+      return;
+    }
     if (check.family === 'sic_defend_or_complete_observed_line' && facts.schema==='sic.drop-turn.v1')
       return observedDrop(facts,choice,after,won);
     if (!won && check.family === 'sic_protect_gravity_route' && facts.schema === 'sic.aligned-fall.v1')

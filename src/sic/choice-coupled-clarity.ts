@@ -212,6 +212,27 @@ function directionProbe(f: CoupledClarityFacts, evidence:readonly string[]) {
   return choiceRationale('coupled_clarity.measure_direction',sentences(...why),{...f},evidence,{expected});
 }
 
+// Ranking a set of probes for a meeting requires the measured separation
+// of the two tracked footprints. A short list on its own cannot establish
+// that an earlier direction has been tried. A single remaining direction
+// can still be explained from the preceding displacement of both pieces.
+function measuredProbeOrder(f: CoupledClarityFacts, evidence: readonly string[]) {
+  const order = f.untested;
+  if (!order?.length || !evidence.length || !Array.isArray(f.samples)
+      || !order.every(k => /^ACTION[1-4]$/.test(k)) || new Set(order).size !== order.length) return false;
+  if (order.length <= 2) {
+    const prior = f.samples.at(-1);
+    if (!/^ACTION[1-4]$/.test(prior?.input) || order.includes(prior.input)
+        || ![prior.first, prior.second].every(p => Array.isArray(p) && p.length === 2 && p.every(Number.isSafeInteger))) return false;
+    if (order.length === 1) return true;
+  }
+  const [a,b] = f.sites.pieces;
+  return Array.isArray(f.previous) && f.previous.length === 2
+    && f.previous.every((box,i) => Array.isArray(box) && box.length === 4 && box.every(Number.isSafeInteger)
+      && box[0] <= box[2] && box[1] <= box[3] && box[0] === f.sites.pieces[i]![1] && box[1] === f.sites.pieces[i]![0])
+    && f.gapBefore === Math.abs(a[0]-b[0]) + Math.abs(a[1]-b[1]);
+}
+
 /** The cause of holding and the passage it affects are deliberately separate facts. */
 export function coupledClarityRationale(f: CoupledClarityFacts, evidence: readonly string[]) {
   const measured = directionProbe(f,evidence);
@@ -239,43 +260,80 @@ export function coupledClarityRationale(f: CoupledClarityFacts, evidence: readon
   const obstacle = s.obstacle && noun('obstacle', { modifier: 'movable', location: at(s.obstacle.before) });
   if (f.kind === 'probe') {
     criterion = 'measure_direction';
-    // A plate experiment compares displacement against occupancy. A series
-    // of stationary trials likewise needs an independent reading of each piece.
-    // Retain the explicit rank only for a recorded, nonempty order.
-    const still = (v:unknown) => Array.isArray(v) && v.length===2 && v[0]===0 && v[1]===0;
-    const stayed = Array.isArray(f.samples) && f.samples.length>0
-      && f.samples.every(sample=>still(sample?.first) && still(sample?.second));
-    const last = Array.isArray(f.samples) ? f.samples.at(-1) : undefined;
-    if (s.unit === 'pixel' && !f.field && s.matchingAppearance && f.untested?.[0] === f.input && f.untested.length > 1
-      && /^ACTION[1-4]$/.test(last?.input) && !f.untested.includes(last.input) && still(last.first) && still(last.second)) {
-      const command = input(Number(f.input.slice(6)));
-      const pieces = noun('piece', {plural:true,location:termList(...s.pieces.map(at))});
-      clauses.push(action('stay', { subject:pieces, manner:'in place', tense:'past',
-          destination:{preposition:'after', term:input(Number(last.input.slice(6)))} }),
-        action('rank', {subject:command,state:'first',destination:{preposition:'among',
-          term:count('direction',f.untested.length,undefined,'untested')} }),
-        action('test', {object:command,purpose:action('predict',{object:noun('meeting',{article:'their'})})}));
-      checks.push(action('follow', {object:pieces,destination:{preposition:'during',term:noun('animation')}}),
-        action('compare',{object:pair(noun('direction'),noun('distance')),destination:{preposition:'for',term:noun('movement',{article:'each'})}}));
-    } else if (f.untested?.[0] === f.input && (s.unit === 'cell' && f.field || stayed)) {
+    if (s.unit === 'pixel' && !f.field && s.matchingAppearance && f.untested?.[0] === f.input && measuredProbeOrder(f,evidence)
+        && (f.untested.length <= 2 || s.pieces[0][0] !== s.pieces[1][0] && s.pieces[0][1] !== s.pieces[1][1])) {
       if (s.matchingAppearance) clauses.push(action('share', { subject: both, object: noun('appearance', { modifier: 'same' }) }));
-      clauses.push(action('lack', { subject: input(Number(f.input.slice(6))), object: noun('comparison', { article: 'a', modifier: 'recorded' }) }));
-      clauses.push(action('rank', { subject: input(Number(f.input.slice(6))), state: 'first', destination: { preposition: 'in',
-        term: noun('order', { of: termList(...(f.untested ?? []).map(command => input(Number(command.slice(6))))) }) } }),
-      action('test', { object: input(Number(f.input.slice(6))), purpose: action('measure', { object: noun('displacement', { of: both }),
-        purpose: action('predict', { object: noun('meeting') }) }) }));
+      const selected = input(Number(f.input.slice(6)));
+      const last = f.untested?.length === 1 && f.untested[0] === f.input;
+      const prior = Array.isArray(f.samples) ? f.samples.at(-1) : undefined;
+      const still = (d: unknown) => Array.isArray(d) && d.length === 2 && d.every(v => v === 0);
+      if (prior && /^ACTION[1-4]$/.test(prior.input) && prior.input !== f.input
+        && still(prior.first) && still(prior.second) && evidence.length && (last || s.matchingAppearance && f.untested?.[0] === f.input && !f.untested.includes(prior.input))) {
+        clauses.push(action('stay', { subject: noun('piece', { modifier: 'both' }), manner: 'in place', tense: 'past',
+          destination: { preposition: 'after', term: input(Number(prior.input.slice(6))) } }));
+      }
+      if (last) {
+        clauses.push(action('be', { subject: selected, object: noun('direction', { modifier: 'last untested' }) }),
+          action('compare', { object: noun('movement', { of: noun('piece', { article: 'each' }) }), destination: { preposition: 'after', term: selected },
+            purpose: check(action('meet', { subject: noun('piece', { plural: true }), tense: 'can' })) }));
+      } else {
+        if (s.matchingAppearance && f.untested?.[0] === f.input && f.untested.length > 1) {
+          clauses.push(action('be', { subject: termList(...f.untested.map(k => input(Number(k.slice(6))))),
+            object: noun('direction', { modifier: 'untested', plural: true }) }),
+            action('rank', { subject: noun('testOrder'), object: selected, state: 'first' }),
+            action('compare', { object: noun('movement', { of: noun('piece', { article: 'each' }) }),
+              destination: { preposition: 'after', term: selected }, purpose: check(action('meet', { subject: noun('piece', { plural: true }), tense: 'can' })) }));
+        } else {
+          clauses.push(action('lack', { subject: input(Number(f.input.slice(6))), object: noun('comparison', { article: 'a', modifier: 'recorded' }) }));
+          clauses.push(action('rank', { subject: input(Number(f.input.slice(6))), state: 'first', destination: { preposition: 'in',
+            term: noun('order', { of: termList(...(f.untested ?? []).map(command => input(Number(command.slice(6))))) }) } }),
+          action('test', { object: input(Number(f.input.slice(6))), purpose: action('measure', { object: noun('displacement', { of: both }),
+            purpose: action('predict', { object: noun('meeting') }) }) }));
+        }
+      }
+      // Give each starting position once. A direction probe can leave either piece still.
       checks.push(check(action('move', { subject: piece(0) })), check(action('move', { subject: piece(1) })),
-        action('measure', { object: noun('displacement', { of: both }) }),
-        action('compare', { object: noun('direction', { of: piece(0) }), destination: { preposition: 'with', term: noun('direction', { of: piece(1) }) } }));
+        action('compare', { object: pair(noun('distance'), noun('direction')),
+          destination: { preposition: 'for', term: noun('piece', { article: 'each' }) } }));
     } else {
-      if (s.matchingAppearance) clauses.push(action('share', { subject: both, object: noun('appearance', { modifier: 'same' }) }));
-      const command = input(Number(f.input.slice(6)));
-      if (f.untested?.[0] === f.input) clauses.push(action('be', { subject: noun('testOrder', { modifier: 'remaining' }),
-        object: termList(...f.untested.map(key => input(Number(key.slice(6))))) }));
-      clauses.push(action('use', { object: command, purpose: check(action('move', { subject: count('piece', 2, 2), state: 'together' })) }));
-      checks.push(check(action('move', { subject: piece(0) })), check(action('move', { subject: piece(1) })),
-        action('measure', { object: noun('displacement', { of: noun('piece', { article: 'each' }) }) }),
-        action('compare', { object: noun('direction', { plural: true }) }));
+      // A plate experiment compares displacement against occupancy. A series
+      // of stationary trials likewise needs an independent reading of each piece.
+      // Retain the explicit rank only for a recorded, nonempty order.
+      const still = (v:unknown) => Array.isArray(v) && v.length===2 && v[0]===0 && v[1]===0;
+      const stayed = Array.isArray(f.samples) && f.samples.length>0
+        && f.samples.every(sample=>still(sample?.first) && still(sample?.second));
+      const last = Array.isArray(f.samples) ? f.samples.at(-1) : undefined;
+      if (s.unit === 'pixel' && !f.field && s.matchingAppearance && f.untested?.[0] === f.input && f.untested.length > 1
+        && /^ACTION[1-4]$/.test(last?.input) && !f.untested.includes(last.input) && still(last.first) && still(last.second)) {
+        const command = input(Number(f.input.slice(6)));
+        const pieces = noun('piece', {plural:true,location:termList(...s.pieces.map(at))});
+        clauses.push(action('stay', { subject:pieces, manner:'in place', tense:'past',
+            destination:{preposition:'after', term:input(Number(last.input.slice(6)))} }),
+          action('rank', {subject:command,state:'first',destination:{preposition:'among',
+            term:count('direction',f.untested.length,undefined,'untested')} }),
+          action('test', {object:command,purpose:action('predict',{object:noun('meeting',{article:'their'})})}));
+        checks.push(action('follow', {object:pieces,destination:{preposition:'during',term:noun('animation')}}),
+          action('compare',{object:pair(noun('direction'),noun('distance')),destination:{preposition:'for',term:noun('movement',{article:'each'})}}));
+      } else if (f.untested?.[0] === f.input && (s.unit === 'cell' && f.field || stayed)) {
+        if (s.matchingAppearance) clauses.push(action('share', { subject: both, object: noun('appearance', { modifier: 'same' }) }));
+        clauses.push(action('lack', { subject: input(Number(f.input.slice(6))), object: noun('comparison', { article: 'a', modifier: 'recorded' }) }));
+        clauses.push(action('rank', { subject: input(Number(f.input.slice(6))), state: 'first', destination: { preposition: 'in',
+          term: noun('order', { of: termList(...(f.untested ?? []).map(command => input(Number(command.slice(6))))) }) } }),
+        action('test', { object: input(Number(f.input.slice(6))), purpose: action('measure', { object: noun('displacement', { of: both }),
+          purpose: action('predict', { object: noun('meeting') }) }) }));
+        checks.push(check(action('move', { subject: piece(0) })), check(action('move', { subject: piece(1) })),
+          action('measure', { object: noun('displacement', { of: both }) }),
+          action('compare', { object: noun('direction', { of: piece(0) }), destination: { preposition: 'with', term: noun('direction', { of: piece(1) }) } }));
+      } else {
+        if (s.matchingAppearance) clauses.push(action('share', { subject: both, object: noun('appearance', { modifier: 'same' }) }));
+        const command = input(Number(f.input.slice(6)));
+        if (f.untested?.[0] === f.input) clauses.push(action('be', { subject: noun('testOrder', { modifier: 'remaining' }),
+          object: termList(...f.untested.map(key => input(Number(key.slice(6))))) }));
+        clauses.push(action('use', { object: command, purpose: check(action('move', { subject: count('piece', 2, 2), state: 'together' })) }));
+        checks.push(check(action('move', { subject: piece(0) })), check(action('move', { subject: piece(1) })),
+          action('measure', { object: noun('displacement', { of: noun('piece', { article: 'each' }) }) }),
+          action('compare', { object: noun('direction', { plural: true }) }));
+      }
     }
     if (f.field) checks.push(check(action('change', { subject: noun('occupancy', { of: noun('plate', { modifier: 'marked' }) }),
       object: noun('passage', { modifier: 'matching' }) })));

@@ -4,11 +4,13 @@
 
 Construire Playground à la source indiquée, démarrer **SIC depuis le niveau 1**, puis laisser le parcours atteindre les repères. Les acquis des niveaux précédents font partie du raisonnement. **L** est le niveau, **g** la commande dans ce niveau et **A** l'action globale du reçu. Les resets ont des événements séparés.
 
-Le [rejeu 48553580133](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48553580133) de VALV et VOIS sur `a59347e0cfd97cff345e0896a72583728bb5d618` couvre 12 niveaux et 253 gestes. Les deux jeux ont passé les neuf contrôles face à F. Le typage et les 48 tests ciblés ont réussi. Les autres sources natives restent inchangées.
+Le [rejeu 48553580133](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48553580133) de VALV et VOIS sur `a59347e0cfd97cff345e0896a72583728bb5d618` couvre 12 niveaux et 253 gestes. Les deux jeux ont passé les neuf contrôles face à F. Le typage et les 48 tests ciblés ont réussi. GLOB a ensuite été rejoué sur `cadbd207`. Les treize autres parcours propres conservent leurs sources respectives.
 
 Lire séparément **Why**, **Check** et **Observed**, puis comparer à l'hérité de la même action. Le retour propre proposé dans le ledger reste distinct du retour actuellement composé par le rendu commun. Une candidature éditoriale n'active pas automatiquement le blanc. Les champs insuffisants conservent la formulation héritée en orange ; une absence de texte est comptée séparément.
 
 ## Lecture guidée
+
+- **GLOB L1 g1–4 / A1–4**. Le premier essai atteint la cible trop tôt. En A3, conserver les deux premiers pas. Voir les images 4, 44 et 48 du retour d’A4. En **L2 g1–2 / A5–6**, quatre positions sont inchangées. En **L3 g1–4 / A7–10**, ne pas déduire une cinquième position en A8. Comparer les images 20 et 24 d’A10. [Ouvrir les preuves et les verdicts](glob-cadbd207-review.md).
 
 - **VALV L1 g2–5 / A2–5**. Le deuxième clic compare les trois champs. Après le contrôle inverse, vérifier la première apparence, puis l’apparence initiale. À A4, le contrôle en (51,34) n’est identifié qu’après le retour. A5 teste s’il protège (51,24).
 - **VALV L3 g6–8 / A24–26**. Regarder le vide dans le compartiment (13,34) et les trois récepteurs du haut. À A25 il reste 9 pixels vides et les trois récepteurs en ont encore 81 chacun. À A26 seulement, comparer les images 6 et 7. Chaque récepteur passe à 63 pixels vides. Comparer aussi L5 g12–13 / A41–42 et L6 g14–15 / A56–57, où le premier essai ne confirme rien.
@@ -20,7 +22,7 @@ Lire séparément **Why**, **Check** et **Observed**, puis comparer à l'hérit�
 |---|---|---|---|
 | [**MOTO**](moto-b60b274e-field-review.json) | `b60b274e` | L1 g3 / A3 ; L2 g1 / A7 ; L2 g3 / A9 ; L3 g1 / A14 ; L4 g2 / A24 ; L6 g12–13 / A56–57 | Pièce sélectionnée, plots préservés, trajet du véhicule et dernier placement. |
 | [**VALV**](valv-a59347e0-field-review.json) | `a59347e0` | L1 g1–10 / A1–10 · L2 g1 / A11 · L2 g3–4 / A13–14 · L2 g8 / A18 · L3 g1–3 / A19–21 · L3 g6–8 / A24–26 · L5 g4–6 / A33–35 · L5 g11–13 / A40–42 · L6 g1–9 / A43–51 · L6 g13–15 / A55–57 | Repérer les trois champs, puis celui à préserver. Comparer le seuil de libération aux gains réels dans les récepteurs. |
-| [**GLOB**](glob-7f8293b2-field-review.json) | `7f8293b2` | L1 g1–4 / A1–4 ; L4 g1–2 / A11–12 ; L6 g43–44 / A74–75 ; L6 g48 / A79 | Forme d'instruction distincte du surlignage ; origine choisie ; relecture commune A74–75 ; composition finale. |
+| [**GLOB**](glob-cadbd207-field-review.json) | `cadbd207` | L1 g1–4 / A1–4 · L2 g1–2 / A5–6 · L3 g1–4 / A7–10 · L4 g1–2 / A11–12 ; L6 g43–44 / A74–75 ; L6 g48 / A79 | Forme d'instruction distincte du surlignage ; origine choisie ; relecture commune A74–75 ; composition finale. |
 | [**CASC**](casc-2d56-review.json) | `2d56bdb4` | L1 g1–3 / A1–3 ; L2 g1 / A7 ; L2 g11–12 / A17–18 ; L3 g13 / A33 ; L3 g18 / A38 ; L4 g1 / A43 ; L4 g13 / A55 ; L5 g1 / A63 ; L5 g5–6 / A67–68 ; L6 g9–10 / A82–83 ; L6 g22 / A95 | Prendre le contrôle de cette pièce pour dévoiler une connexion, combler un trou ou préparer une jonction ; vérifier la sélection obtenue. |
 | [**DICO**](dico-review.md) | `4f9d2632` | L1 g1 / A1 ; L5 g2 / A29 ; L6 g37 / A71 | Relier l'ensemble visible retiré aux candidats éliminés ; séparer apparition de la fin et plein effet. |
 | [**GMAP**](gmap-db100123-field-review.json) | `db100123` | L1 g3–5 / A3–5 ; L3 g1 / A13 ; L3 g9 / A21 ; L4 g4 / A33 ; L5 g4 / A42 ; L5 g6 / A44 ; L5 g9 / A47 ; L5 g11 / A49 ; L6 g4 / A56 ; L6 g6 / A58 ; L6 g13–15 / A65–67 ; L6 g17 / A69 | Acquis conservés et fragment de carte ajouté ; à A66, une connexion mesurée et neuf possibles, puis décision A67. |
