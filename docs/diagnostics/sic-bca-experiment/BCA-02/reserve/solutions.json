@@ -1,0 +1,16 @@
+{
+  "A": {
+    "clicks": [[10,51], [31,56], [53,51], [31,56], [31,52], [16,39]],
+    "sourceDemandee": "goutte",
+    "valeur": "verticale",
+    "choix": "gauche",
+    "cout": 6
+  },
+  "B": {
+    "clicks": [[10,51], [31,56], [53,51], [31,56], [31,52], [47,39]],
+    "sourceDemandee": "goutte",
+    "valeur": "horizontale",
+    "choix": "droite",
+    "cout": 6
+  }
+}

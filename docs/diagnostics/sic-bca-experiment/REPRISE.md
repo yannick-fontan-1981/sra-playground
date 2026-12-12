@@ -1,3 +1,9 @@
+# BCA-02 · Série 4 · Cible ouverte et vérifiée
+
+Le [sceau](https://github.com/yannick-fontan-1981/sra-playground/commit/9369a48b30731a5ad564cbc6d989fb78a64c65cd) a été vérifié sur la branche avant la lecture de la [cible originale](BCA-02/reserve/README.md). Les quatre empreintes concordent. `node docs/diagnostics/sic-bca-experiment/BCA-02/reserve/controle.mjs` vérifie 90 112 transitions, 11 états par variante, ordre inverse, relectures et inaccessibilité de la réponse si l’une ou l’autre lecture est supprimée. Le minimum est de six clics. La goutte à droite se lit par l’œil de gauche. Sa mesure verticale en A et horizontale en B disparaît avant la demande. Le soleil a une mesure horizontale dans les deux cas. Les solutions opposées se réfutent mutuellement.
+
+Le concepteur a également changé le passage entre écrans. Un éventuel échec ne pourra donc pas être imputé à la seule suppression des bordures. Les hypothèses initiales et le banc restent inchangés. Après ce push, lancer une fois `node docs/diagnostics/sic-bca-experiment/BCA-02/essai.mjs ../sessions-bca02` puis conserver les quatre reçus et statuer.
+
 # BCA-02 · Série 3 · Dépôt des empreintes avant révélation
 
 [Gel](https://github.com/yannick-fontan-1981/sra-playground/commit/720ba3a1e3efa345f2e09fcd2ae2773becbbb23f) puis [banc](https://github.com/yannick-fontan-1981/sra-playground/commit/a745939ea5784cd78fe31bec019d141d70e310ab) vérifiés. L’évaluateur a travaillé dans un dossier distinct sans historique ni accès demandé au dépôt. Il a reçu les contraintes relationnelles, le format des échanges, les plafonds et la consigne de contrôler ses cas. Il a communiqué uniquement le SHA-256 du [sceau](BCA-02/sceau.sha256), `9f21ab8929917cb715c473e94b81ecf8d03c1fcbbbbfb37cafa56643ba414ef1`. Les quatre fichiers correspondent, sans consultation de leur contenu par l’expérimentateur à ce stade.
