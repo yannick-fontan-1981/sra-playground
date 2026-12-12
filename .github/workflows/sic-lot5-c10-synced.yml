@@ -1,0 +1,96 @@
+name: C10 · Contrôle après synchronisation avec main sur SS09 et LS20
+on:
+  push:
+    branches: [diagnostic/sic-lot5-c10-ls20-332]
+    paths: [.github/workflows/sic-lot5-c10-synced.yml]
+permissions:
+  actions: read
+  contents: read
+env:
+  INTEGRATED: 31fb80b5d353e564ae18fbd18be3bb48f2927bb6
+  D: docs/diagnostics/sic-clarity-lot-5
+jobs:
+  chromium:
+    strategy:
+      fail-fast: false
+      matrix:
+        game: [SS09, LS20]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 31fb80b5d353e564ae18fbd18be3bb48f2927bb6
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Build the combined sources and record their exact identity
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$INTEGRATED"
+          mkdir -p /tmp/receipts
+          git rev-parse HEAD > /tmp/receipts/source.sha
+          git rev-parse 'HEAD^{tree}' > /tmp/receipts/tree.sha
+          npm ci > /tmp/ci.log
+          node scripts/prepare-python.mjs || node scripts/prepare-python.mjs
+          npm run build > /tmp/build.log || { tail -c 650 /tmp/build.log; exit 1; }
+          git diff --exit-code --stat -- src scripts/sic-choice-rationale-reviewed.json
+          find dist -type f -print0 | sort -z | xargs -0 sha256sum > /tmp/receipts/checksums.txt
+          echo C10SOURCE "$INTEGRATED" $(cat /tmp/receipts/tree.sha)
+          echo C10FILES $(wc -l < /tmp/receipts/checksums.txt) $(sha256sum /tmp/receipts/checksums.txt)
+      - name: Follow the ordinary evidence links on the integrated dist
+        env:
+          PLAYWRIGHT_MODULE: /tmp/pw/node_modules/playwright/index.mjs
+        run: |
+          set -euo pipefail
+          npm install --prefix /tmp/pw --no-save --package-lock=false playwright@1.56.1 > /tmp/pw.log
+          /tmp/pw/node_modules/.bin/playwright install chromium >> /tmp/pw.log
+          # The workflow is stored separately. The browser receipt must use the verified source revision.
+          echo "Verification workflow $GITHUB_SHA / verified checkout $INTEGRATED"
+          test "$(git rev-parse HEAD)" = "$INTEGRATED"
+          GITHUB_SHA="$INTEGRATED" node "$D/delivery/ordinary.mjs" run /tmp/receipts "${{ matrix.game }}"
+      - name: Match the admitted fields and the targets of the original clicks
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GAME: ${{ matrix.game }}
+        run: |
+          set -euo pipefail
+          name=SS09
+          group=1
+          if [[ "$GAME" = LS20 ]]; then name=LS20,LS19,TR87; group=2; fi
+          gh run download 48931859054 -n "reader-$name-1" -D /tmp/before
+          test "$(cat /tmp/before/source.sha)" = d4f3d6b469d2098228b60f97eb5bb8e0861c1876
+          python3 "$D/c10/compare.py" "$GAME" /tmp/receipts /tmp/before | grep '^PANEL'
+          gh run download 49002491484 -n "lot5-ordinary-3c3f9891d2cb9acfaf9a9b79e71edb9e8093733c-$group" -D /tmp/branch
+          python - <<'PY'
+          import json,os
+          game=os.environ['GAME']
+          a,b=[json.load(open(f'/tmp/{folder}/{game}-ordinary.json')) for folder in ('branch','receipts')]
+          assert b['sha']==os.environ['INTEGRATED'] and b['verified'] and a['verified']
+          assert a['sha']=='3c3f9891d2cb9acfaf9a9b79e71edb9e8093733c'
+          entries=[e for e in json.load(open(os.environ['D']+'/c10/fields.json')) if e['game']==game]
+          jumps=primary=0
+          for e in entries:
+              n=e['n']
+              r=b['rows'][n-1]
+              assert r==a['rows'][n-1], (game,n)
+              f,=[s for s in r['fields'] if not s['recovery'] and s['field']==e['field']]
+              assert f['caption']==('Why' if e['field']=='reason' else 'Observed') and f['text']==e['text']
+              links,ref=[[l for l in d['links'] if l['from']==n] for d in (b,a)]
+              assert links and links==ref and all(l['verified'] for l in links)
+              if e['primary']:
+                  assert len(r['links'])==len(links)
+                  jumps+=len(links)
+                  primary+=1
+                  print('C10LINK',game,n,f['caption'],len(links))
+          assert (primary,len(entries),jumps)==((5,5,55) if game=='SS09' else (2,10,17))
+          print('C10OK',game,primary,len(entries),jumps)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c10-synced-31fb80b5d353e564ae18fbd18be3bb48f2927bb6-${{ matrix.game }}-${{ github.run_attempt }}
+          path: /tmp/receipts
+          retention-days: 30
