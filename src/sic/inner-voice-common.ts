@@ -86,3 +86,17 @@ export function voiceLinks(steps: Iterable<{voice?:VoiceEntry; choice?:{evidence
   }
   return (v:VoiceEntry):VoiceEntry => ({...v,source:sources.get(v.action),usedAt:targets.get(v.action)});
 }
+
+// Some sealed executions carry a plan and a guard, without a compositional
+// choice. They support effect checks only. Never manufacture a choice or read.
+export function selectionReference(plan: NativeResolution | null) {
+  const evidence = plan?.resolutionEvidence;
+  if (evidence?.choice) return evidence.choice.capturedAt.observationRef;
+  const execution = evidence?.execution;
+  if (!plan || !execution || execution.index !== plan.nextIndex || !execution.id.startsWith('sic-plan:')) return;
+  const start = execution.id.slice('sic-plan:'.length);
+  if (execution.index === 0) return start;
+  const ref = plan.outcome?.observationRef;
+  const match = /^(.+:epoch:\d+:revision:)(\d+):frame:[a-f0-9]+$/.exec(start);
+  if (match && ref?.startsWith(match[1]! + (Number(match[2]) + execution.index) + ':frame:')) return ref;
+}

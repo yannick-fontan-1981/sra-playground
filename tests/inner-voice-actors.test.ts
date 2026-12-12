@@ -179,3 +179,17 @@ test('Verified access has one immediate reader. A citation and a projected trans
   assert.equal(end.verdicts!.end, 'confirmed');
   assert.ok(end.after?.onRequest);
 });
+
+test('A guarded plan without a choice can establish a crossing, never a consumer', () => {
+  const voice = createActorVoice();
+  const access = {footing:[1,2,3,4],landing:[6,2,8,4],crossing:true,evidence:ref(2,first)};
+  const sample = input(41, first, {kind:'cross', access,target:move.to,steps:[move]});
+  const plan = {...sample.plan,resourceAccess:{...access,phase:'cross'},resolutionEvidence:{
+    observations:[{observationRef:access.evidence}]}};
+  const measured = voice({...sample,plan})!;
+  assert.equal(measured.read,undefined);
+  const after = receipt(41,stance,{reason:'reserved_access_reached'});
+  assert.equal(measured.acquire(after)!.verdicts!.use,'confirmed');
+  const incomplete = voice({...sample,plan:{...plan,resolutionEvidence:{observations:[]}}})!;
+  assert.equal(incomplete.acquire(after)!.verdicts!.use,'suspended');
+});

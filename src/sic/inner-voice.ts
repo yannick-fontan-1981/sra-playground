@@ -3,6 +3,7 @@ import type { NativeProposal, NativeRows } from '../logos-engine/v6-native-types
 import type { AgentAction } from '../runtime/contracts.ts';
 import type { V6AgentSnapshot } from '../runtime/v6-agent.ts';
 import { readNativeResolution } from './native-resolution.ts';
+import { selectionReference } from './inner-voice-common.ts';
 import type { Dialogue, Prepared, VoiceAdapter, VoiceFact, VoiceRead, VoiceVerdict } from './inner-voice-common.ts';
 import { createActorVoice } from './inner-voice-actors.ts';
 import { createDisplayVoice } from './inner-voice-displays.ts';
@@ -24,7 +25,17 @@ function observation(ref:string, session:string, level:number, rows:NativeRows) 
   if (stamp && stamp[2] === symbolicDigest(rows).slice(0,16)) return Number(stamp[1]);
 }
 
-const observers = () => [createActorVoice(), createDisplayVoice(), createMaterialVoice()];
+// Official progress is a public witness. It says nothing about a plan's hidden goal.
+const progress: VoiceAdapter = ({plan,proposal}) => {
+  if (plan.resolutionEvidence?.choice || plan.family !== proposal.kind) return;
+  return {acquire: ({outcome,credit}) => {
+    if (!credit || outcome.family !== plan.family
+        || (outcome.reason !== 'official_boundary' && outcome.reason !== 'official_progress')) return;
+    return {verdicts:{end:'confirmed'},after:{onRequest:true,question:'What tells me to stop?',
+      answer:'The game credited the level. The exact winning condition may still be unknown.'}};
+  }};
+};
+const observers = () => [createActorVoice(), createDisplayVoice(), createMaterialVoice(), progress];
 
 // Separate from solver memory and from the asynchronous rendering queue.
 // A preview can only inspect the current ticket. Only an acquisition may
@@ -65,9 +76,10 @@ export class InnerVoice {
       const plan = readNativeResolution(state);
       const choice = plan?.resolutionEvidence?.choice;
       const at = choice?.capturedAt, index = plan?.nextIndex;
-      if (!proposal || !plan || !at || index == null || at.sequence !== sequence || at.level !== level
-          || at.stepIndex !== index || !at.observationRef.startsWith(session + ':epoch:' + level + ':revision:')) return;
-      const ref = at.observationRef, command = action.id;
+      if (!proposal || !plan || index == null || (at &&
+          (at.sequence !== sequence || at.level !== level || at.stepIndex !== index))) return;
+      const ref = selectionReference(plan), command = action.id;
+      if (!ref || (!at && plan.resolutionEvidence?.execution?.id !== 'sic-plan:' + proposal.binding?.observation_ref)) return;
       const selected = proposal.actions[index];
       if (selected?.action_ref !== 'ACTION' + command || (action.id === 6 &&
           (selected.data?.x !== action.data.x || selected.data?.y !== action.data.y))) return;

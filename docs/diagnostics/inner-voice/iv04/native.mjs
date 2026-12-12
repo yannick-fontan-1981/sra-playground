@@ -144,6 +144,13 @@ if(life) {
   console.log(JSON.stringify({coverage}));
   assert.equal(coverage.reviewed,63);
   assert.equal(coverage.boundaries,31);
+  assert.deepEqual(coverage.absent,[]);
+  assert.deepEqual(coverage.differences,[]);
+  assert.equal(coverage.silent,31);
+  assert.deepEqual(links,[[244,245],[295,296]]);
+  assert.equal(steps[294].voice.verdicts.independent,'confirmed');
+  assert.equal(steps[300].voice.verdicts.end,'not-tested');
+  assert.equal(steps[306].voice.verdicts.end,'confirmed');
   Object.assign(result,{tickets,summary,resets:run.resets,coverage,
     moments:moments.filter(m=>[198,199,200,295,296,301,307].includes(m.action)),
     all:normalized(moments)});

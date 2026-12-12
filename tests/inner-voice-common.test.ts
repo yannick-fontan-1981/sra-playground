@@ -50,3 +50,16 @@ test('a suspension without any ticket is scoped to the stop and disappears on re
   history.observe({sessionId:'s',sequence:1,level:1,completed:false,command:2});
   assert.equal(history.within('s')[0]?.suspension,undefined);
 });
+
+import { selectionReference } from '../src/sic/inner-voice-common.ts';
+test('A continuation needs its own preceding observation, never the one at the start of the plan', () => {
+  const first='session:epoch:5:revision:45:frame:aaaa', next='session:epoch:5:revision:46:frame:abcd';
+  const at=(index:number,ref?:string)=>selectionReference({nextIndex:index,resolutionEvidence:{
+    execution:{index,id:'sic-plan:'+first}},outcome:{observationRef:ref}});
+  assert.equal(at(0),first);
+  assert.equal(at(1),undefined);
+  assert.equal(at(1,first),undefined);
+  assert.equal(at(1,next),next);
+  assert.equal(at(1,next.replace('session','another')),undefined);
+  assert.equal(at(1,next.replace('epoch:5','epoch:6')),undefined);
+});

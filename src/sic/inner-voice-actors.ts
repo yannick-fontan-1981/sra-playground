@@ -183,6 +183,25 @@ export function createActorVoice(): VoiceAdapter {
     const evidence = plan.resolutionEvidence, choice = evidence?.choice;
     const current = stamp(ref), start = stamp(proposal.binding?.observation_ref);
     const offer = proposal.offer as Offer | undefined, step = offer?.steps?.[index];
+    // A witnessed crossing can be checked even if the selected owner's
+    // explanation does not contain a structured choice. No reuse is inferred.
+    if (!choice && offer?.access && step && plan.resourceAccess && current && start
+        && start.scope === current.scope && current.revision === start.revision + index
+        && current.session === session && current.epoch === input.level
+        && current.frame === symbolicDigest(input.before).slice(0,16)
+        && step.action.action_ref === 'ACTION' + input.command && proposal.actions[index]?.action_ref === step.action.action_ref
+        && (step.supportAccess || offer.access.crossing)) {
+      const access = plan.resourceAccess;
+      const cited = access.evidence === offer.access.evidence
+        && evidence?.observations.some(o => o.observationRef === access.evidence) === true
+        && access.phase === (step.supportAccess ? 'commit' : 'cross');
+      return {acquire(r) {
+        const ref = stamp(r.outcome.observationRef);
+        const identity = !!ref && ref.scope === current.scope && ref.revision === current.revision + 1
+          && ref.frame === symbolicDigest(r.after).slice(0,16) && r.outcome.family === plan.family && !r.credit;
+        return crossing(offer, step, identity && cited, r.outcome);
+      }};
+    }
     const f = choice?.facts as unknown as ActorChoiceFacts | undefined;
     if (!offer || !step || !f || !cell(f.from) || !Number.isSafeInteger(f.actor) || (f.to && !cell(f.to))
       || (f.contact && (!cell(f.contact.at) || !cell(f.contact.stance)))

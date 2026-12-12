@@ -1,5 +1,5 @@
 import type { VoiceEntry } from './inner-voice.ts';
-import { voiceLinks, type Dialogue } from './inner-voice-common.ts';
+import { voiceLinks, selectionReference, type Dialogue } from './inner-voice-common.ts';
 import { capturePassages } from './passage-proof.ts';
 import { captureReading, type DecisionReading } from './decision-reading.ts';
 import type { NativeBox, NativeProjectedMove, NativeRows } from '../logos-engine/v6-native-types.ts';
@@ -736,7 +736,7 @@ export class ResolutionHistory {
       ? { family, fingerprint, position: receipt.clickPosition.join(',') } : undefined;
     const reading = captureReading(step.choice, receipt, before, after, frames);
     const bound = voice && voice.session === receipt.sessionId && voice.level === receipt.fromLevel
-      && voice.action === receipt.sequence && voice.command === receipt.command && voice.selected === choiceRef
+      && voice.action === receipt.sequence && voice.command === receipt.command && voice.selected === selectionReference(plan)
       && voice.returned === observationRef;
     level.actionsByNumber.set(receipt.sequence, { priority, step: { ...step, ...(bound && {voice}), ...(reading && { reading }), ...(decisionBoard ? { decisionBoard } : {}),
       ...(passageProof ? { passageProof } : {}), ...(controlSprites ? { controlSprites } : {}) },

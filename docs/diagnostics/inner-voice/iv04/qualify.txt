@@ -1,0 +1,4 @@
+IV-04 / 03
+Include executions that have a bound plan and no captured choice.
+Require 63 checked SS10 returns and 31 verified quiet boundaries.
+Protect both Chromium campaigns, all original fields and all native budgets.
