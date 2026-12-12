@@ -16,3 +16,9 @@ Mesurer d’abord le passage réel du L2 puis poursuivre jusqu’à la fin du je
 ## Série 1 · Première exécution native
 
 Le témoin relancé depuis L1 termine L1 en 34 actions et consomme le temps actif du L2 en 459 actions supplémentaires. Première exécution de la famille de mesure avec les mêmes plafonds et les seules observations publiques, six crédits en 4, 4, 4, 4, 7, 6 gestes. Ce résultat de développement doit être reproduit avec les prédictions capturées avant la commande et dans Chromium. Vérifier à part les retraits de preuve, le transfert et la continuité avant toute intégration. Aucune publication demandée.
+
+## Série 2 · Inventaire du fonctionnement existant
+
+Moteur expérimental et capture avant action poussés à `ab67241cff6c56694de7fb349784c77b77954845`. [Contrôle natif et Chromium](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48904779940) lancé. Retraits séparés de la priorité de couverture et de la correspondance de valeur en cours depuis L1.
+
+[Carte des mécanismes](MECANISMES.md) sur la base main et [inventaire historique](inventaire/README.md) sur F. Contrôle `python3 -B inventaire/inventaire.py` réussi, 109 jeux, 119 familles de choix, 609 critères, 113 lectures dont 89 citées, 11 implicites, 5 non couvertes localement et 8 inconnues. Les nouvelles mesures de PRSM restent séparées. Prochaine série, tests de transfert et de réfutation puis continuité protégée sur la source retenue.
