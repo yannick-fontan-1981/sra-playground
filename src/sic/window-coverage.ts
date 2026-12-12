@@ -259,7 +259,14 @@ export function createSicWindowCoverage(family = windowCoverageId): NativeFamily
       if (after.levels_completed > before.levels_completed) return { matched: true, seal_prefix: true,
         reason: 'official_boundary', sic_need: { id: proposal.needId, status: 'satisfied' } };
       const matched = verifiesEdit(proposal, second);
-      return { matched, seal_prefix: true, reason: matched ? 'receiver_edit_observed' : 'receiver_coverage_unconfirmed' };
+      const edit = proposal.edit;
+      return { matched, seal_prefix: true,
+        ...(matched && edit ? { resolutionObservation:{schema:'sic.receiver-edit.v1',
+          beforeRef:before.observation_ref,afterRef:after.observation_ref,
+          receiver:edit.box,point:edit.point,field:edit.field,
+          previous:value(proposal.measurement.boxes[edit.box]!,edit.field),current:proposal.expected,
+          sequenceAndOtherSettingsUnchanged:true} } : {}),
+        reason: matched ? 'receiver_edit_observed' : 'receiver_coverage_unconfirmed' };
     },
     record(before, after, command, first, second, proposal, _index, frames) {
       const completion = after.levels_completed > before.levels_completed && !proposal.edit

@@ -1,3 +1,4 @@
+import { selectorChoice } from './selector-evidence.ts';
 import { returnedOutline } from './preview-outline.ts';
 import { choiceRationale } from './choice-rationale.ts';
 import { action as reasonAction, count as reasonCount, noun as reasonNoun, sentences as reasonSentences } from './reasoning-english.ts';
@@ -12,7 +13,7 @@ import { sicObservedTransportDeadlock } from '../logos-engine/v6-native-types.ts
 import {rememberRelayControl} from './relay-control.ts';
 import { contactCellBox, proposeRelayContact, observeStrandedTransport, newContactMemory, proposeFrontierContact, recordFrontierContact, inheritFrontierContacts, observeRegionArrival, observeContactDisplacement } from './contact-frontier.ts';
 import { continuePreparedControlGroup, coveragePlanGroup, evidencedPlanGroup, recurrentExperimentGroup, transferredPreviewGroup, hasExperimentOpportunity, isUnwitnessedDirectionalPreparation, mayPursueWitnessedEffect, requiresPreviewRevalidation, witnessedObjective } from './experiment-arbitration.ts';
-import {acceptPreviewCarry,carryPreviewBindings,compareUnobservedPreview,newPreviewLearning,observePreviewBindings,observeWinningPreviewArrival,observeWinningPreviewReaction,showRefutedPreview,visualLayout} from './witnessed-preview-transfer.ts';
+import {previousPreviewContrast,acceptPreviewCarry,carryPreviewBindings,compareUnobservedPreview,newPreviewLearning,observePreviewBindings,observeWinningPreviewArrival,observeWinningPreviewReaction,showRefutedPreview,visualLayout} from './witnessed-preview-transfer.ts';
 import {repeatedFrameCommand} from './inverse-frame-experiment.ts';
 import {offerCursorTrial,newCursorMemory,measuredReturnSelection} from './marked-cursor-selection.ts';
 import {observeLandmarks,observeLandmarkAccess,proposeLandmark,refreshedSelection} from './paired-landmark-placement.ts';
@@ -769,7 +770,7 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
       if(comparePreparations && /^ACTION[5-7]$/.test(key))
         retainSituatedOperations(learning,observedSituatedOperations(learning,b,a,before,after,key));
       if(learning.terminal?.length)observeContactDisplacement(m.contactFrontier??=newContactMemory(),learning,b,a,before,after,key);
-      observePreviewBindings(learning,b,a,before,after,key);
+      observePreviewBindings(learning,b,a,before,after,key,{before:rows,after:next});
       if(comparePreparations){
         if(prepareArrival && b.available_action_refs.includes('ACTION6')){
           m.landmarkMemory=observeLandmarks(m.landmarkMemory,before,after,b.observation_ref);
@@ -1009,7 +1010,8 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
       const revision = mechanismRevision(m.lastMechanismRefutation, experiment.mechanism, ref)
         ?? (experiment.contactProject || experiment.mechanism ? walkingRevision(m.lastWalkInterruption, ref) : undefined);
       const explainStep = (index: number, explanation: Record<string, unknown> | null) => {
-        const choice = preparedChoiceRationale(experiment, index, evidence, m.configurations, rows);
+        const choice = selectorChoice(preparedChoiceRationale(experiment, index, evidence, m.configurations, rows,
+          experiment.witnessedPreview ? previousPreviewContrast(m.previewLearning, o, experiment.witnessedPreview) : undefined), rows, ref);
         const detail: Record<string, unknown> = { ...explanation, ...(choice ? { choice } : {}) };
         return index === 0 && revision && !detail.revision ? { ...detail, revision } : detail;
       };
@@ -1249,6 +1251,18 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
       const frontierImage = trial.frontier && a.level_epoch === b.level_epoch && a.state === b.state && n[0]?.length
         ? observedTrackedRegions(frames ?? [], n, [{ label: 'Board used to compare the tested control', box: [0, 0, n[0].length - 1, n.length - 1] }])
         : undefined;
+      // A measured arrival and an unconfirmed object displacement can
+      // coexist. Keep that split separate from a score without a visible hit.
+      const observedContact = contactOutcome === 'contact_effect_refuted' && transfer?.project.purpose === 'test_contact'
+        && !transfer.relay && !transfer.step.passenger && !transfer.step.boundary && transfer.step.placed !== undefined
+        && a.levels_completed === b.levels_completed && transfer.step.op === c.action_ref
+        ? { schema:'sic.contact-arrival.v1', beforeRef:b.observation_ref, afterRef:a.observation_ref,
+            width:transfer.width, actor:transfer.step.to, projected:transfer.step.placed, role:transfer.step.role }
+        : trial.terminalContact && a.levels_completed === b.levels_completed + 1 && a.level_epoch === b.level_epoch
+          && completion?.resolutionCompletion?.frameIndex === null && trial.terminalContact.op === c.action_ref
+          ? { schema:'sic.contact-unseen.v1', beforeRef:b.observation_ref, afterRef:a.observation_ref,
+              site:trial.terminalContact.site, from:trial.terminalContact.from, goal:trial.terminalContact.goal }
+          : undefined;
       const measuredPreview = outcome?.witnessedPreview;
       const outline = measuredPreview?.status === 'realized' && returnedOutline(measuredPreview.forecast, r, n);
       const previewObservation = measuredPreview && measuredPreview.status !== 'inapplicable'
@@ -1257,6 +1271,7 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
           schema: 'sic.preview-return.v1', beforeRef: b.observation_ref, afterRef: a.observation_ref,
           from: measuredPreview.forecast.from, indicated: measuredPreview.forecast.indicated,
           actual: measuredPreview.actual, status: measuredPreview.status, peers: measuredPreview.forecast.peers.length,
+          ...(measuredPreview.counts ? { counts: measuredPreview.counts } : {}),
           ...(outline ? { outline } : {}),
         } : undefined;
       const returnImage = unresolvedPreview?.resolutionAnimation ?? (!completion && !configurationReview && measuredFinding
@@ -1272,7 +1287,7 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
             ? { ...(previewReaction ? { resolutionCompletion: previewReaction.resolutionCompletion } : {}),
               reviewEvidence: fallbackReturn ?? previewReturn } : {})),
         ...(finding ? { resolutionFinding: finding } : {}),
-        ...(previewObservation ? { resolutionObservation: previewObservation } : {}),
+        ...(previewObservation || observedContact ? { resolutionObservation: previewObservation ?? observedContact } : {}),
         ...(returnImage ? { resolutionAnimation: returnImage } : {}),
         events: [
           ...(outcome ? [{ kind: 'sic_preparation_outcome', epoch: b.level_epoch, ...outcome }] : []),

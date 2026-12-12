@@ -1,9 +1,33 @@
 import { colorName as baseColorName } from './contact-discoveries.ts';
 import { publicActionLabels } from './public-command-label.ts';
+import { refillForecast } from './refill-forecast-english.ts';
 
+function rankWord(n: number): string {
+  const small = ['','first','second','third','fourth','fifth','sixth','seventh','eighth','ninth','tenth'];
+  if (small[n]) return small[n]!;
+  const form = new Intl.PluralRules('en',{type:'ordinal'}).select(n);
+  return n + (form==='one'?'st':form==='two'?'nd':form==='few'?'rd':'th');
+}
+// Distinguish blue from cyan only for terms requesting that contrast.
+function distinctInk(ink: number, palette: readonly string[], contrast?: boolean | 'swatch', distinguishTint?: true) {
+  const name = colorName(ink,palette,distinguishTint);
+  if (!contrast || (name !== 'cyan' && !(contrast==='swatch' && name==='light gray'))) return name;
+  const rgb = palette[ink]!;
+  const [r,g,b] = [1,3,5].map(i=>parseInt(rgb.slice(i,i+2),16)) as [number,number,number];
+  // Nearest RGB anchors can merge two distinct settings on a muted palette.
+  // Refine only explicitly labelled swatches using hue and channel separation.
+  if (contrast==='swatch') {
+    if(name==='light gray' && g-Math.max(r,b)>30) return 'light green';
+    if(name==='cyan' && b>g && g>r && (b-g)/(b-r)>0.42) return 'blue';
+    return name;
+  }
+  return b > g && g > r && (b-g)/(b-r) > 0.5 ? 'blue' : name;
+}
 const nouns = {
   framedPosition: 'framed position', average: 'average', landingCell: 'available landing cell', testedRoute: 'tested route',
   fallingDiagonal: 'downward-right diagonal', risingDiagonal: 'downward-left diagonal',
+  palette: 'palette', background: 'background', train: 'train', rail: 'rail', railCell: 'rail cell', transferArm: 'transfer arm',
+  rear: 'rear', interior: 'interior', corner: 'corner',
   coordinate: 'coordinate', marker: 'marker', midpoint: 'midpoint', averagePosition: 'average position', quarter: 'quarter',
   cursor: 'cursor', hold: 'hold', threat: 'threat', revision: 'revision', check: 'check',
   relationship: 'relationship', colorReference: 'color reference', rest: 'rest', type: 'type', reuse: 'reuse', batch: 'batch',
@@ -23,7 +47,7 @@ const nouns = {
   feedback: 'feedback', group: 'group', inputValue: 'input', label: 'label', layout: 'layout', line: 'line',
   model: 'model', opening: 'opening', operand: 'operand', opponent: 'opponent', orientation: 'orientation',
   outline: 'outline', piece: 'piece', placement: 'placement', point: 'point', recipe: 'recipe', reply: 'reply',
-  request: 'request', rotation: 'rotation', rule: 'rule', scan: 'scan', score: 'score', search: 'search',
+  badge: 'badge', request: 'request', rotation: 'rotation', rule: 'rule', scan: 'scan', score: 'score', search: 'search',
   barrier: 'barrier', segment: 'segment', grip: 'grip', stripe: 'stripe', shape: 'shape', slot: 'slot', stock: 'stock', submission: 'submission', symbol: 'symbol', tile: 'tile',
   turn: 'turn', width: 'width', height: 'height', center: 'center', count: 'count', spacing: 'spacing',
   completion: 'completion', comparison: 'comparison', order: 'order', prefix: 'prefix', fill: 'fill',
@@ -82,6 +106,8 @@ const nouns = {
 
 const verbs = {
   press: ['press', 'presses', 'pressed'], watch: ['watch', 'watches', 'watched'], grip: ['grip', 'grips', 'gripped'],
+  cost: ['cost','costs','cost'], add: ['add','adds','added'],
+  accept: ['accept','accepts','accepted'],
   roundDown: ['round down', 'rounds down', 'rounded down'],
   be: ['be', 'is', 'was'],
   belong: ['belong to', 'belongs to', 'belonged to'],
@@ -93,6 +119,7 @@ const verbs = {
   anchor: ['anchor', 'anchors', 'anchored'],
   increase: ['increase', 'increases', 'increased'], tie: ['tie', 'ties', 'tied'],
   limit: ['limit', 'limits', 'limited'],
+  skip: ['skip', 'skips', 'skipped'],
   include: ['include', 'includes', 'included'],
   depend: ['depend on', 'depends on', 'depended on'], indicate: ['indicate', 'indicates', 'indicated'],
   appear: ['appear', 'appears', 'appeared'], approach: ['approach', 'approaches', 'approached'],
@@ -179,13 +206,13 @@ type Modifier = 'linked' | 'upper left' | 'upper right' | 'lower left' | 'lower 
   | 'nearby' | 'open' | 'paired' | 'planned' | 'repeated' | 'reserved' | 'selected' | 'visible' | 'highlighted'
   | 'both' | 'all' | 'upper-right' | 'verified' | 'earlier' | 'lost' | 'preparatory' | 'new' | 'unmeasured' | 'first' | 'projected'
   | 'available' | 'compatible' | 'connected' | 'distinctive' | 'empty' | 'filled' | 'fitted' | 'intermediate'
-  | 'measured' | 'missing' | 'modeled' | 'next' | 'other' | 'remaining' | 'same' | 'shortest' | 'supported'
+  | 'measured' | 'missing' | 'modeled' | 'next' | 'other' | 'remaining' | 'same' | 'shortest' | 'shortest complete' | 'supported'
   | 'tested' | 'unchanged' | 'unmatched' | 'worst-case' | 'clockwise' | 'counterclockwise'
   | 'upward' | 'rightward' | 'downward' | 'leftward' | 'quarter' | 'half' | 'central' | 'positional'
   | 'observed' | 'individual' | 'alternating' | 'loaded' | 'later' | 'different' | 'untested' | 'known'
   | 'smallest' | 'highest' | 'eligible' | 'leftmost' | 'uppermost' | 'unaddressed'
   | 'nearest' | 'farthest' | 'least' | 'identical' | 'enclosed' | 'remote' | 'initial' | 'final' | 'unfilled'
-  | 'stationary' | 'horizontal' | 'vertical' | 'successful' | 'free' | 'distinct' | 'second'
+  | 'stationary' | 'diagonal' | 'horizontal' | 'vertical' | 'successful' | 'free' | 'distinct' | 'second'
   | 'unselected' | 'lower' | 'upper' | 'longer' | 'shorter' | 'lateral' | 'exposed' | 'required'
   | 'widest' | 'incoming' | 'opposite' | 'conflicting' | 'separate' | 'top' | 'total'
   | 'changed' | 'shared' | 'transferred' | 'search' | 'reference' | 'unplaced' | 'assigned' | 'placed' | 'held' | 'prepared'
@@ -195,7 +222,7 @@ type Modifier = 'linked' | 'upper left' | 'upper right' | 'lower left' | 'lower 
   | 'remembered' | 'retained' | 'internal' | 'smaller' | 'behind' | 'occupied' | 'unplanned' | 'failed'
   | 'equal' | 'unknown' | 'predicted' | 'narrow' | 'wider' | 'facing' | 'autonomous'
   | 'waiting' | 'allowed' | 'resting' | 'fixed' | 'feasible' | 'swatch' | 'solid' | 'clear' | 'mapped' | 'additional' | 'protected'
-  | 'stored' | 'local' | 'relative' | 'unrefused' | 'rightmost' | 'lowest' | 'aligned' | 'tracked' | 'pending' | 'minimum' | 'unconfirmed' | 'vacated' | 'periodic' | 'directional' | 'direct' | 'unmapped' | 'recorded' | 'displayed' | 'moving' | 'last' | 'untried' | 'refused'
+  | 'stored' | 'local' | 'relative' | 'unrefused' | 'rightmost' | 'lowest' | 'aligned' | 'tracked' | 'pending' | 'minimum' | 'unconfirmed' | 'vacated' | 'periodic' | 'directional' | 'direct' | 'unmapped' | 'recorded' | 'displayed' | 'moving' | 'last' | 'last untried' | 'untried' | 'refused'
   | 'either' | 'unique' | 'nominal' | 'unserved' | 'unlit' | 'clipped' | 'unvisited' | 'enclosing' | 'independent'
   | 'corresponding' | 'local' | 'consecutive' | 'covered' | 'competing' | 'contradicted' | 'occluded' | 'patterned' | 'unavailable'
   | 'conditional' | 'opposing' | 'closest' | 'trapped' | 'composed' | 'material' | 'connected'
@@ -203,21 +230,21 @@ type Modifier = 'linked' | 'upper left' | 'upper right' | 'lower left' | 'lower 
   | 'larger' | 'confirmed' | 'observation' | 'used' | 'official' | 'largest' | 'exact' | 'reverse' | 'refuted' | 'gated' | 'unheld'
   | 'small' | 'large' | 'unused' | 'farther' | 'best' | 'fewest' | 'settled' | 'indicated' | 'targeted' | 'most' | 'tied'
   | 'winning' | 'dotted' | 'earliest' | 'unmarked' | 'visited' | 'returned' | 'unexpected';
-export type Term = { kind: 'noun'; head: Noun; article?: 'the' | 'a' | 'this' | 'these' | 'each' | 'its' | 'their' | 'no'; modifier?: Modifier; plural?: true; ink?: number; distinguishTint?: true; of?: Term; with?: Term; containing?: Term; location?: Term;
-    relativeTo?: { anchor: Term; dx: number; dy: number; unit: 'cell' | 'square' }; evidenceActionRef?: string }
-  | { kind: 'color'; ink: number; distinguishTint?: true }
+export type Term = { kind: 'noun'; head: Noun; article?: 'the' | 'a' | 'this' | 'these' | 'each' | 'its' | 'their' | 'no'; modifier?: Modifier; plural?: true; ink?: number; of?: Term; with?: Term; containing?: Term; location?: Term;
+    numberLabel?: number; widthPixels?: number; rankFromLeft?: number; distinguishTint?: true; contrast?: true | 'swatch'; relativeTo?: { anchor: Term; dx: number; dy: number; unit: 'cell' | 'square' | 'pixel' }; evidenceActionRef?: string }
+  | { kind: 'color'; ink: number; distinguishTint?: true; contrast?: true | 'swatch' }
   | { kind: 'input'; command: number; point?: readonly [number, number] }
-  | { kind: 'reference'; unit: 'level' | 'frame' | 'action' | 'step' | 'indicator' | 'column' | 'control' | 'swatch' | 'row' | 'slot' | 'layout' | 'switch'; index: number }
+  | { kind: 'reference'; unit: 'turn' | 'receiver' | 'level' | 'frame' | 'action' | 'step' | 'indicator' | 'column' | 'control' | 'swatch' | 'row' | 'slot' | 'layout' | 'switch'; index: number }
   | { kind: 'site'; column: number; row: number; unit: 'cell' | 'pixel' }
-  | { kind: 'count'; count: number; total?: number; head: Noun; modifier?: Modifier; ink?: number; distinguishTint?: true; state?: 'active'; literal?: true; quantity?: 'no' | 'at most' | 'at least' | 'exactly' }
+  | { kind: 'count'; count: number; total?: number; head: Noun; modifier?: Modifier; distinguishTint?: true; contrast?: true | 'swatch'; ink?: number; state?: 'active'; literal?: true; quantity?: 'no' | 'at most' | 'at least' | 'exactly' }
   | { kind: 'such'; value: 'SIC' | 'it' | 'them' | 'its place' | 'the same color' | 'level completion' }
-  | { kind: 'list'; items: readonly Term[] }
+  | { kind: 'list'; items: readonly Term[]; groupCells?: true }
   | { kind: 'pair'; left: Term; right: Term };
 
 type Action = {
-  kind: 'action'; subject?: Term; verb: keyof typeof verbs; object?: Term;
+  kind: 'action'; afterMoves?: { moves: number; anchor: Term }; inMoves?: number; subject?: Term; verb: keyof typeof verbs; object?: Term;
   manner?: 'each' | 'up and right' | 'up and left' | 'down and right' | 'down and left' | 'up' | 'down' | 'left' | 'right' | 'in place' | 'one cell' | 'elsewhere' | 'away' | 'temporarily' | 'clockwise' | 'counterclockwise';
-  state?: 'held' | 'together' | 'open' | 'closed' | 'unclear' | 'active' | 'inactive' | 'complete' | 'visible' | 'first' | 'empty' | 'filled' | 'unchanged' | 'occupied' | 'unknown' | 'known' | 'unmatched' | 'farther' | 'unconfirmed';
+  state?: 'held' | 'together' | 'open' | 'closed' | 'unclear' | 'active' | 'inactive' | 'complete' | 'visible' | 'first' | 'empty' | 'filled' | 'unchanged' | 'occupied' | 'unknown' | 'known' | 'unmatched' | 'farther' | 'unconfirmed' | 'vertical' | 'horizontal';
   before?: Term;
   origin?: Term;
   instrument?: Term;
@@ -242,7 +269,7 @@ export const noun = (head: Noun, fields: Omit<Extract<Term, { kind: 'noun' }>, '
 export const input = (command: number, point?: readonly [number, number]): Term => ({ kind: 'input', command, point });
 export const color = (ink: number): Term => ({ kind: 'color', ink });
 export const tint = (ink: number): Term => ({ kind: 'color', ink, distinguishTint: true });
-export const reference = (unit: 'level' | 'frame' | 'action' | 'step' | 'indicator' | 'column' | 'control' | 'swatch' | 'row' | 'slot' | 'layout' | 'switch', index: number): Term => ({ kind: 'reference', unit, index });
+export const reference = (unit: 'turn' | 'receiver' | 'level' | 'frame' | 'action' | 'step' | 'indicator' | 'column' | 'control' | 'swatch' | 'row' | 'slot' | 'layout' | 'switch', index: number): Term => ({ kind: 'reference', unit, index });
 export const site = (column: number, row: number, unit: 'cell' | 'pixel' = 'cell'): Term => ({ kind: 'site', column, row, unit });
 export const count = (head: Noun, count: number, total?: number, modifier?: Modifier, state?: 'active'): Extract<Term, { kind: 'count' }> =>
   ({ kind: 'count', head, count, total, modifier, state });
@@ -256,6 +283,39 @@ export const relate = (relation: Extract<Clause, { kind: 'link' }>['relation'], 
 export const compareTerms = (left: Term, relation: Extract<Clause, { kind: 'comparison' }>['relation'], right: Term): Clause =>
   ({ kind: 'comparison', left, relation, right });
 export const sentences = (...clauses: readonly Clause[]): Clause => ({ kind: 'sentences', clauses });
+
+/** Unordered cell sets only. Keep every gap and never compact a route, a
+ * repeated position, or screen coordinates into an apparently solid run. */
+export const cellGroup = (...items: readonly Term[]): Term => ({ kind: 'list', items, groupCells: true });
+function groupedCells(items: readonly Term[]): string | undefined {
+  if (items.length < 3) return;
+  const cells = items.filter((p): p is Extract<Term,{kind:'site'}> => p.kind==='site' && p.unit==='cell'
+    && Number.isSafeInteger(p.row) && Number.isSafeInteger(p.column));
+  if (cells.length !== items.length || new Set(cells.map(p=>p.row+','+p.column)).size!==items.length) return;
+  const along = (axis: 'row'|'column') => {
+    const cross = axis === 'row' ? 'column' : 'row';
+    const lines = new Map<number,number[]>();
+    for (const p of cells) {
+      if (!lines.has(p[axis])) lines.set(p[axis],[]);
+      lines.get(p[axis])!.push(p[cross]);
+    }
+    const runs: string[]=[];
+    for (const [line,indices] of [...lines].sort(([a],[b])=>a-b)) {
+      indices.sort((a,b)=>a-b);
+      for (let i=0; i<indices.length; i++) {
+        const first=indices[i]!;
+        while (indices[i+1]===indices[i]!+1) i++;
+        const last=indices[i]!;
+        runs.push(first===last ? axis+' '+line+', '+cross+' '+first
+          : axis+' '+line+', '+cross+'s '+first+'–'+last);
+      }
+    }
+    return runs;
+  };
+  const rows=along('row'),columns=along('column');
+  const best=rows.length<=columns.length ? rows : columns;
+  if (best.length<cells.length) return new Intl.ListFormat('en',{type:'conjunction'}).format(best);
+}
 
 // In light palettes the nearest basic name can hide a strong hue. Refine
 // only explicitly requested descriptions. Leave archived wording unchanged.
@@ -275,7 +335,7 @@ function colorName(ink: number, palette: readonly string[], distinguishTint?: tr
 
 export function renderTerm(value: Term, palette: readonly string[] = []): string {
   switch (value.kind) {
-    case 'color': return colorName(value.ink, palette, value.distinguishTint);
+    case 'color': return distinctInk(value.ink, palette, value.contrast, value.distinguishTint);
     case 'such': return value.value;
     case 'input': {
       const name = publicActionLabels['ACTION' + value.command] ?? 'command ' + value.command;
@@ -283,20 +343,32 @@ export function renderTerm(value: Term, palette: readonly string[] = []): string
     }
     case 'reference': return value.unit + ' ' + value.index + (value.unit === 'indicator' ? ' from the left' : '');
     case 'pair': return renderTerm(value.left, palette) + ' and ' + renderTerm(value.right, palette);
-    case 'list': return new Intl.ListFormat('en', { type: 'conjunction' }).format(value.items.map(item => renderTerm(item, palette)));
+    case 'list': {
+      const directions:string[]=[];
+      for(const item of value.items) {
+        if(item.kind !== 'noun' || item.head !== 'opening' || item.article!=='a' || !item.modifier ||
+           !['upward','rightward','downward','leftward'].includes(item.modifier) ||
+           !Object.keys(item).every(key=>['kind','head','article','modifier'].includes(key))) break;
+        directions.push(item.modifier);
+      }
+      if(directions.length>1 && directions.length===value.items.length && new Set(directions).size===directions.length)
+        return new Intl.ListFormat('en',{type:'conjunction'}).format(directions)+' openings';
+      return (value.groupCells ? groupedCells(value.items) : undefined) ?? new Intl.ListFormat('en', { type: 'conjunction' }).format(value.items.map(item => renderTerm(item, palette)));
+    }
     case 'site': return value.unit === 'cell' ? `row ${value.row}, column ${value.column}` : `pixel (${value.column}, ${value.row})`;
     case 'count': {
       const quantity = value.count === value.total && value.count > 1 ? (value.count === 2 ? 'both' : `all ${value.count}`)
         : value.total === undefined ? String(value.count) : `${value.count} of ${value.total}`;
-      const ink = value.ink !== undefined && palette[value.ink] ? colorName(value.ink, palette, value.distinguishTint) : undefined;
-      return [value.quantity === 'no' ? 'no' : [value.quantity, quantity].filter(Boolean).join(' '), ink, value.modifier, value.total !== undefined || value.count !== 1 ? pluralNoun(value.head) : nouns[value.head], value.state].filter(Boolean).join(' ');
+      const ink = value.ink !== undefined && palette[value.ink] ? distinctInk(value.ink, palette, value.contrast, value.distinguishTint) : undefined;
+      const early = value.contrast && value.modifier === 'visible';
+      return [value.quantity === 'no' ? 'no' : [value.quantity, quantity].filter(Boolean).join(' '), early ? value.modifier : undefined, ink, early ? undefined : value.modifier, value.total !== undefined || value.count !== 1 ? pluralNoun(value.head) : nouns[value.head], value.state].filter(Boolean).join(' ');
     }
     case 'noun': {
-      const ink = value.ink !== undefined && palette[value.ink] ? colorName(value.ink, palette, value.distinguishTint) : undefined;
+      const ink = value.ink !== undefined && palette[value.ink] ? distinctInk(value.ink, palette, value.contrast, value.distinguishTint) : undefined;
       const quantifier = value.modifier === 'both' || value.modifier === 'all';
-      const earlyModifier = quantifier || value.modifier === 'brightest' || value.modifier === 'selected'
+      const earlyModifier = (value.head === 'shape' && value.modifier === 'matching') || quantifier || (value.contrast && ['visible','controlled','leftmost','rightmost'].includes(value.modifier??'')) || value.modifier === 'brightest' || value.modifier === 'selected'
         || value.modifier === 'larger' || value.modifier === 'smaller' || value.modifier === 'largest' || value.modifier === 'smallest';
-      const body = [earlyModifier ? value.modifier : undefined, ink, earlyModifier ? undefined : value.modifier,
+      const body = [value.widthPixels && value.widthPixels+'-pixel-wide', value.rankFromLeft && rankWord(value.rankFromLeft), earlyModifier ? value.modifier : undefined, ink, earlyModifier ? undefined : value.modifier,
         value.plural || quantifier ? pluralNoun(value.head) : nouns[value.head]].filter(Boolean).join(' ');
       const article = value.article === 'a' && /^[aeiou]/i.test(body) && !/^unique\b/i.test(body) ? 'an' : value.article;
       const relative = value.relativeTo;
@@ -309,7 +381,7 @@ export function renderTerm(value: Term, palette: readonly string[] = []): string
           : !relative.dy ? (Math.abs(relative.dx) === 1 ? 'directly ' : '') + axis(relative.dx, horizontal)
             : axis(relative.dy, vertical) + ' and ' + axis(relative.dx, horizontal)) + ' ' + renderTerm(relative.anchor, palette);
       })();
-      return [quantifier ? undefined : article, body, value.of && `of ${renderTerm(value.of, palette)}`, value.with && `with ${renderTerm(value.with, palette)}`, value.containing && `containing ${renderTerm(value.containing, palette)}`, value.location && 'at ' + renderTerm(value.location, palette), position].filter(Boolean).join(' ');
+      return [quantifier || value.numberLabel ? undefined : article, body, value.numberLabel, value.rankFromLeft && 'from the left', value.of && `of ${renderTerm(value.of, palette)}`, value.with && `with ${renderTerm(value.with, palette)}`, value.containing && `containing ${renderTerm(value.containing, palette)}`, value.location && 'at ' + renderTerm(value.location, palette) + (position && relative?.unit === 'pixel' ? ',' : ''), position].filter(Boolean).join(' ');
     }
   }
 }
@@ -320,12 +392,35 @@ function plural(value: Term | undefined): boolean {
 }
 
 export function renderClause(clause: Clause, palette: readonly string[] = []): string {
-  if (clause.kind === 'sentences') return clause.clauses.map(part => {
-    const text = renderClause(part, palette); return text.charAt(0).toUpperCase() + text.slice(1);
-  }).join('. ');
+  if (clause.kind === 'sentences') {
+    const forecast = refillForecast(clause.clauses, term => renderTerm(term, palette));
+    const parts = forecast ? clause.clauses.slice(0, -forecast.length) : clause.clauses;
+    const words = parts.map(part => {
+      const text = renderClause(part, palette); return text.charAt(0).toUpperCase() + text.slice(1);
+    });
+    if (forecast) words.push(forecast.text);
+    return words.join('. ');
+  }
   if (clause.kind === 'comparison') {
     const relation = plural(clause.left) ? { exceeds: 'exceed', 'is less than': 'are less than', equals: 'equal', 'is at most': 'are at most' }[clause.relation] : clause.relation;
     return `${renderTerm(clause.left, palette)} ${relation} ${renderTerm(clause.right, palette)}`;
+  }
+  // Factor the common subject and destination only when all three
+  // alternatives have exactly the same arguments and no other qualifiers.
+  if (clause.kind === 'test' && clause.prediction.kind === 'link' && clause.prediction.relation === 'or') {
+    const {lead,follow}=clause.prediction;
+    if (lead.kind==='link' && lead.relation==='or' && follow.kind==='action' && follow.subject && follow.destination) {
+      const alternatives=[lead.lead,lead.follow,follow];
+      if (alternatives.every((part,i)=>part.kind==='action' && part.verb===['cross','stop','stay'][i]
+        && Object.keys(part).every(k=>['kind','verb','subject','destination'].includes(k))
+        && !!part.destination && part.destination.preposition===['through','in','outside'][i]
+        && JSON.stringify(part.subject)===JSON.stringify(follow.subject)
+        && JSON.stringify(part.destination.term)===JSON.stringify(follow.destination?.term))
+        && !plural(follow.subject) && !plural(follow.destination.term)) {
+        const [cross,stop,stay]=alternatives.map(a=>a.kind==='action' ? verbs[a.verb][1] : '');
+        return `check ${clause.certainty} ${renderTerm(follow.subject,palette)} ${cross} through ${renderTerm(follow.destination.term,palette)}, ${stop} in it, or ${stay} outside`;
+      }
+    }
   }
   if (clause.kind === 'test') return `check ${clause.certainty} ${renderClause(clause.prediction, palette)}`;
   if (clause.kind === 'link') return `${renderClause(clause.lead, palette)}${clause.punctuation === 'comma' ? ',' : clause.punctuation === 'semicolon' ? ';' : ''} ${clause.relation} ${renderClause(clause.follow, palette)}`;
@@ -351,7 +446,10 @@ export function renderClause(clause: Clause, palette: readonly string[] = []): s
     && subject.count === 1 && !subject.quantity && destination?.preposition === 'in'
     && destination.term.kind === 'noun' && destination.term.head === 'position' && destination.term.modifier === 'same';
   const actor = singleStay ? noun(subject.head, { modifier: subject.modifier, ink: subject.ink }) : subject;
-  return [clause.before && 'before ' + renderTerm(clause.before, palette) + ',',
+  const delay = clause.afterMoves;
+  const when = delay ? renderTerm(count('move',delay.moves),palette)+' after '+renderTerm(delay.anchor,palette)+','
+    : clause.inMoves === undefined ? undefined : 'in ' + renderTerm(count('move',clause.inMoves),palette)+',';
+  return [clause.before && 'before ' + renderTerm(clause.before, palette) + ',', when,
     actor && renderTerm(actor, palette), verb, complement, object && renderTerm(object, palette), state, manner,
     origin && `from ${renderTerm(origin, palette)}`,
     along && `along ${renderTerm(along, palette)}`,
@@ -397,20 +495,24 @@ export function isReasoningClause(value: unknown, depth = 0, validActionEvidence
   const term = (value: unknown, n = depth + 1): value is Term => {
     if (n > 48 || !value || typeof value !== 'object' || Array.isArray(value)) return false;
     const t = value as Record<string, unknown>, finite = (v: unknown) => typeof v === 'number' && Number.isFinite(v);
+    if (t.contrast !== undefined && t.contrast !== true && t.contrast !== 'swatch') return false;
     switch (t.kind) {
       case 'color': return finite(t.ink);
       case 'noun': return typeof t.head === 'string' && Object.hasOwn(nouns, t.head)
         && (t.article === undefined || ['the', 'a', 'this', 'these', 'each', 'its', 'their', 'no'].includes(String(t.article)))
+        && (t.numberLabel === undefined || Number.isSafeInteger(t.numberLabel) && Number(t.numberLabel)>0 && t.rankFromLeft===undefined)
+        && (t.widthPixels === undefined || Number.isSafeInteger(t.widthPixels) && Number(t.widthPixels)>0)
+        && (t.rankFromLeft === undefined || Number.isSafeInteger(t.rankFromLeft) && Number(t.rankFromLeft)>0)
         && (t.evidenceActionRef === undefined || typeof t.evidenceActionRef === 'string' && (!validActionEvidence || validActionEvidence(t.evidenceActionRef)))
         && (t.ink === undefined || finite(t.ink)) && (t.of === undefined || term(t.of, n + 1))
         && (t.with === undefined || term(t.with, n + 1)) && (t.containing === undefined || term(t.containing, n + 1)) && (t.location === undefined || term(t.location, n + 1))
         && (t.relativeTo === undefined || (() => {
           const r = t.relativeTo as Record<string, unknown>;
           return !!r && typeof r === 'object' && term(r.anchor, n + 1) && finite(r.dx) && finite(r.dy)
-            && ['cell', 'square'].includes(String(r.unit));
+            && ['cell', 'square', 'pixel'].includes(String(r.unit));
         })());
       case 'input': return finite(t.command) && (t.point === undefined || Array.isArray(t.point) && t.point.length === 2 && t.point.every(finite));
-      case 'reference': return ['level', 'frame', 'action', 'step', 'indicator', 'column', 'control', 'swatch', 'row', 'slot', 'layout', 'switch'].includes(String(t.unit)) && finite(t.index);
+      case 'reference': return ['turn', 'receiver', 'level', 'frame', 'action', 'step', 'indicator', 'column', 'control', 'swatch', 'row', 'slot', 'layout', 'switch'].includes(String(t.unit)) && finite(t.index);
       case 'site': return ['cell', 'pixel'].includes(String(t.unit)) && finite(t.column) && finite(t.row);
       case 'count': return typeof t.head === 'string' && Object.hasOwn(nouns, t.head) && finite(t.count)
         && (t.ink === undefined || finite(t.ink))
@@ -419,7 +521,7 @@ export function isReasoningClause(value: unknown, depth = 0, validActionEvidence
           || (t.quantity === 'exactly' || t.quantity === 'at least') && typeof t.count === 'number' && Number.isSafeInteger(t.count) && t.count >= 0 && t.total === undefined);
       case 'such': return ['SIC', 'it', 'them', 'its place', 'the same color', 'level completion'].includes(String(t.value));
       case 'pair': return term(t.left, n + 1) && term(t.right, n + 1);
-      case 'list': return Array.isArray(t.items) && t.items.length > 0 && t.items.every(item => term(item, n + 1));
+      case 'list': return (t.groupCells === undefined || t.groupCells === true) && Array.isArray(t.items) && t.items.length > 0 && t.items.every(item => term(item, n + 1));
       default: return false;
     }
   };
@@ -434,6 +536,12 @@ export function isReasoningClause(value: unknown, depth = 0, validActionEvidence
     case 'action': {
       if (typeof clause.verb !== 'string' || !Object.hasOwn(verbs, clause.verb)) return false;
       if (!['subject', 'object', 'before', 'origin', 'instrument', 'location', 'extent', 'along'].every(key => clause[key] === undefined || term(clause[key]))) return false;
+      if (clause.inMoves !== undefined && (typeof clause.inMoves !== 'number' || !Number.isSafeInteger(clause.inMoves)
+          || clause.inMoves < 1 || clause.afterMoves !== undefined)) return false;
+      if (clause.afterMoves !== undefined) {
+        const delay = clause.afterMoves as Record<string, unknown>;
+        if (!delay || typeof delay.moves!=='number' || !Number.isSafeInteger(delay.moves) || delay.moves < 1 || !term(delay.anchor)) return false;
+      }
       const destination = clause.destination as Record<string, unknown> | undefined;
       return (!destination || typeof destination.preposition === 'string' && term(destination.term))
         && (clause.purpose === undefined || child(clause.purpose)) && (clause.content === undefined || child(clause.content));

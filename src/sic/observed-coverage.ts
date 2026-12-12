@@ -33,6 +33,8 @@ export type CoverageMovementStep = {
   landing: string;
   substrate: string;
   changed: NativeBox[];
+  reading?: { grid: ObservedTravel['grid']; body: string; layout: Layout };
+  projectedMark?: string;
   nextContact?: { before: CoveragePose; after: CoveragePose; input: string };
 };
 export type CoveragePullSeries = { steps: CoverageMovementStep[]; gates: { cell: string; pixels: string }[] };
@@ -51,7 +53,7 @@ const refusalKey = (actor: string, arrangement: string, input: string) => `${act
 const pullAnchor = (actor: string, arrangement: string, layout: Layout, cells: Cells) =>
   refusalKey(actor, arrangement, layout.gate.map(gate => stamp(cells.get(gate))).join(';'));
 
-function bodiesAt(cells: Cells, pattern: string, layout?: Layout): string[] {
+export function bodiesAt(cells: Cells, pattern: string, layout?: Layout): string[] {
   const bodies = bySignature(cells, pattern);
   if (!layout) return bodies;
   const shape = pattern.split(',').map(Number), center = Math.floor(shape.length / 2);
@@ -469,18 +471,39 @@ function bindPushSeries(route: ReturnType<typeof pushSteps>, initial: Position, 
   }
   bindCoverageDependencies(series, route.map(step=>({input:step.input,
     before:{actor:step.from.actor,arrangement:arrangementOf(step.from.bodies)},
-    after:{actor:step.to.actor,arrangement:arrangementOf(step.to.bodies)}})));
+    after:{actor:step.to.actor,arrangement:arrangementOf(step.to.bodies)}})),layout.marks);
   return series.length > 1 ? series : undefined;
 }
 
 /** Keep the physical dependency from the already selected complete route even
  * when the issued prefix stops before changing direction or observing a gate. */
-function bindCoverageDependencies(steps: CoverageMovementStep[], route: {before:CoveragePose;after:CoveragePose;input:string}[]) {
+type ProjectedContact = { before: CoveragePose; after: CoveragePose; input: string };
+
+/** Follow one block in the selected route, never in the replay. A change
+ * to a different block can intervene. Ambiguous shifts cannot name a mark. */
+export function projectedPushMark(landing: string, route: readonly ProjectedContact[], marks: readonly string[]) {
+  let position = landing;
+  for (const {before, after} of route) {
+    const start = before.arrangement.split(';'), end = after.arrangement.split(';');
+    if (!start.includes(position)) return;
+    if (end.includes(position)) continue;
+    const added = end.filter(at => !start.includes(at));
+    if (start.length !== end.length || added.length !== 1 || after.actor !== position) return;
+    position = added[0]!;
+    if (marks.includes(position)) return position;
+  }
+}
+
+function bindCoverageDependencies(steps: CoverageMovementStep[], route: ProjectedContact[], pushMarks?: string[]) {
   for (const [index,step] of steps.entries()) {
     const moved=step.after.arrangement.split(';').find(at=>!step.before.arrangement.split(';').includes(at));
     const contact=route.slice(index+1).find(leg=>leg.before.arrangement!==leg.after.arrangement
       &&(!moved||leg.before.arrangement.split(';').includes(moved)&&!leg.after.arrangement.split(';').includes(moved)));
     if(contact)step.nextContact={before:contact.before,after:contact.after,input:contact.input};
+    if (contact && moved && pushMarks && !pushMarks.includes(moved)) {
+      const mark = projectedPushMark(moved, route.slice(index+1), pushMarks);
+      if (mark && !contact.after.arrangement.split(';').includes(mark)) step.projectedMark = mark;
+    }
   }
 }
 
@@ -675,7 +698,15 @@ export function chooseCoverage(local: CoverageLearning | undefined, travel: Obse
     ? bindPullSeries(route, start.actor, bodies, cells, layout, travel.grid.pitch, remaining) : undefined;
   const verify = input || motion === 'pull' ? undefined : measureBarrier(local, layout, cells, ground, travel.actor, bodies, moves, travel.grid.floor);
   const evidence = [...new Set([...local.refs, ...moves.map(move => travel.moves[move.input]!.ref)])];
-  return input || verify ? { choice: coveragePlanChoice({ actor: travel.actor, bodyCount: bodies.size, held: layout.marks.filter(mark => bodies.has(mark)).length, marks: layout.marks, motion, exit: layout.exit, verify: !!verify, retained: !!retained?.length, routeCommands: route?.length ?? pushed.length, command: (input ?? verify)! }, evidence), command: { action_ref: (input ?? verify)!, data: {} }, motion, marks: layout.marks, exit: layout.exit,
+  // Bind the same learned signatures to the immediate prediction and each
+  // committed leg. Neither a projected stop nor a held mark proves an opening.
+  const reading = { grid: travel.grid, body: local.body, layout };
+  for (const leg of pushSeries ?? pullSeries?.steps ?? []) leg.reading = reading;
+  const first = pushed[0]?.to;
+  const after = first ? { actor: first.actor, arrangement: arrangementOf(first.bodies) } : route?.[0];
+  const projection = after && input ? { reading, before: { actor: travel.actor, arrangement: arrangementOf(bodies) },
+    after: { actor: after.actor, arrangement: after.arrangement } } : undefined;
+  return input || verify ? { choice: coveragePlanChoice({ projection, actor: travel.actor, bodyCount: bodies.size, held: layout.marks.filter(mark => bodies.has(mark)).length, marks: layout.marks, motion, exit: layout.exit, verify: !!verify, retained: !!retained?.length, routeCommands: route?.length ?? pushed.length, command: (input ?? verify)! }, evidence), command: { action_ref: (input ?? verify)!, data: {} }, motion, marks: layout.marks, exit: layout.exit,
     evidence: [...new Set([...local.refs, ...moves.map(move => travel.moves[move.input]!.ref)])],
     covered: layout.marks.every(mark => bodies.has(mark)), ...(verify ? { verifyBarrier: true } : {}),
     ...(route?.length ? { pullRoute: route } : {}), ...(pushSeries ? { pushSeries } : {}), ...(pullSeries ? { pullSeries } : {}) } : undefined;

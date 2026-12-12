@@ -1,0 +1,42 @@
+name: SIC lot 4 retained comparisons
+on:
+  push:
+    branches: [codex/sic-clarity-lot-4]
+    paths: [docs/diagnostics/sic-clarity-lot-4/pass-3/receipt.json]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  read:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        game: [GABA, GARE]
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 48633819752
+          name: lot4-59a57c18af80d2e2f5abcbf2029f437d7ab4aa61-4-1
+          path: /tmp/prior
+      - name: Verify the archived comparison with its original source and viewer
+        env:
+          GAME: ${{ matrix.game }}
+        run: |
+          cd /tmp/prior
+          node - <<'JS'
+          const fs=require('fs'),r=require('./receipt.json'),viewer=require('./lot4-links.json')
+          const game=process.env.GAME
+          const assert=require('assert/strict')
+          assert.equal(r.sourceSha,'59a57c18af80d2e2f5abcbf2029f437d7ab4aa61')
+          assert.ok(r.validationPassed && viewer.verified && viewer.viewerSha===r.sourceSha && !viewer.errors.length)
+          const p=fs.readFileSync(game+'-comparison.json.gz')
+          const data=require("zlib").gunzipSync(p), rows=JSON.parse(data)
+          assert.equal(rows.length,r.compositionCounts[game].actions)
+          console.log('SIC_SERIES '+JSON.stringify(r))
+          console.log('SIC_LINKS '+JSON.stringify({source:r.sourceSha,viewer:viewer.viewerSha,fields:viewer.fields,images:viewer.images,links:viewer.links,errors:viewer.errors}))
+          console.log('SIC_VISITS '+JSON.stringify(viewer.cases.flatMap(c=>c.views.map(v=>[c.game,v.n,v.local,Object.values(v.fields).map(f=>f.status==='prewritten'?0:1).join('')]))))
+          console.log('SIC_DELTA '+JSON.stringify({game,sha256:require('crypto').createHash('sha256').update(data).digest('hex')}))
+          for (const part of p.toString('base64').match(/.{1,12000}/g)) console.log('SIC_MATRIX '+game+' '+part)
+          JS

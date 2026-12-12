@@ -75,11 +75,26 @@ export function inputChoiceRationale(choice: ObservedCommandChoice, depth: numbe
   const unknown = action('be', { subject: noun('effect', { of: target?.shape && probe.kind === 'input' ? input(probe.command) : probe,
       ...(target?.shape ? { location: shape(target, probe) } : {}) }), state: 'unknown',
     destination: { preposition: 'in', term: noun('arrangement', { article: 'this' }) } });
+  // At an untested locus the comparison orders probes. It supplies no
+  // evidence that the selected shape is a card, or that a click will work.
+  const directProbe = choice.criterion === 'encounter_order' && !choice.witnessedReturns
+    && !choice.alternativeReturns && evidence.length && probe.kind === 'input';
+  const question = directProbe && target?.shape && probe.command === 6 && probe.point
+    ? check(relate('or', action('change', { subject: input(6), object: shape(target, probe), tense: 'can' }),
+        action('affect', { object: noun('region', { article: 'a', modifier: 'different' }) })))
+    : directProbe && [1, 2, 3, 4].includes(probe.command)
+      ? action('compare', { object: noun('position', { plural:true, of:noun('shape',{modifier:'visible',plural:true}) }),
+        purpose:check(action('move',{subject:probe,object:noun('shape',{article:'a'})})) })
+      : directProbe && probe.command===5
+        ? check(relate('or', action('change',{subject:probe,tense:'can',object:noun('board')}),
+          action('produce',{object:noun('response',{article:'a',modifier:'visible'}),
+            destination:{preposition:'during',term:noun('animation')}})))
+        : unknown;
   // Use the observation's arrangement only for a direct probe. A route is a
   // preparation for the nearest *known* arrangement with an untested input.
   let location: Clause = depth ? relate('so', action('have', { subject: noun('arrangement', { modifier: 'nearest' }),
     object: noun('inputValue', { modifier: 'untested', of: probe }) }),
-    action('require', { subject: noun('test', { of: probe }), object: count('step', depth, undefined, 'observed') })) : unknown;
+    action('require', { subject: noun('test', { of: probe }), object: count('step', depth, undefined, 'observed') })) : question;
   let rank: Clause;
   let remaining = choice.otherInputs > 1 ? action('have', { subject: noun('comparison', { article: 'this' }),
     object: count('inputValue', choice.otherInputs, undefined, 'other'), purpose: action('test') }) : undefined;
@@ -100,6 +115,8 @@ export function inputChoiceRationale(choice: ObservedCommandChoice, depth: numbe
     const equal = choice.witnessedReturns === 0 && choice.alternativeReturns === 0 && alternate
       ? action('have', { subject: pair(probe, alternate), object: noun('test', { article: 'no', modifier: 'recorded' }),
         destination: { preposition: 'in', term: noun('comparison', { article: 'this' }) } })
+      : alternate && choice.witnessedReturns === choice.alternativeReturns
+        ? action('have', { subject: pair(probe, alternate), object: count('test', choice.witnessedReturns, undefined, 'recorded'), manner: 'each' })
       : compareTerms(count('test', choice.witnessedReturns), 'equals', count('test', choice.alternativeReturns));
     const nearer = target?.markerDistanceToCenter !== undefined && peer?.markerDistanceToCenter !== undefined
       && target.markerDistanceToCenter < peer.markerDistanceToCenter;
@@ -111,7 +128,9 @@ export function inputChoiceRationale(choice: ObservedCommandChoice, depth: numbe
       : larger && alternate ? relate('because', action('rank', { subject: shape(target, probe, true),
           destination: { preposition: 'before', term: shape(peer!, alternate) } }),
         compareTerms(count('pixel', target.shape!.area), 'exceeds', count('pixel', peer!.shape!.area)))
-      : action('rank', { subject: noun('testOrder'), object: probe, state: 'first' });
+      : action('rank', { subject: noun('testOrder'), object: probe, state: 'first',
+          ...(alternate && choice.witnessedReturns === choice.alternativeReturns
+            ? { purpose: action('resolve', { object: noun('tie') }) } : {}) });
     criterion += nearer ? '.central_mark' : larger ? '.larger_shape' : '.input_order';
     rank = sentences(equal, tiebreak);
     const next = choice.nearestAlternatives?.[0];

@@ -1,0 +1,479 @@
+{
+  "schema": "sic.lot4.primary-links.v1",
+  "nativeReplay": false,
+  "viewerSha": "73390649d96505d83a8838f98132e11939a3a4ab",
+  "registrySha256": "7e608dd3fcd44efbd61854108cc3168bee7c747d9028a49e491b12d7696d2789",
+  "cases": [
+    {
+      "game": "GRIL",
+      "n": 40,
+      "level": 6,
+      "local": 1,
+      "target": 29,
+      "targetLevel": 5,
+      "targetLocal": 3,
+      "views": [
+        {
+          "n": 40,
+          "level": 6,
+          "local": 1,
+          "fields": {
+            "reason": {
+              "status": "prewritten",
+              "textHash": "0f0bfa9dbed9b967df35618f0893b1a4a989bfb5821aae72bcca094e0c993eec",
+              "color": "rgb(232, 149, 56)"
+            },
+            "expectation": {
+              "status": "prewritten",
+              "textHash": "d6e48a6c4cf668705b698efa6ac6eefd09b8217c3d75ebce7eb0cf7ece92f039",
+              "color": "rgb(232, 149, 56)"
+            },
+            "result": {
+              "status": "prewritten",
+              "textHash": "667fb8df5874fa225daea22c8f8f3a8bb5f532dbef8e8c6ab5ec0ddca9c11987",
+              "color": "rgb(232, 149, 56)"
+            }
+          },
+          "images": 3
+        },
+        {
+          "n": 29,
+          "level": 5,
+          "local": 3,
+          "fields": {
+            "reason": {
+              "status": "prewritten",
+              "textHash": "3b1763f75d7e813975b3e2ed51af29996a7825510dd924c1ec4588e3aeb973df",
+              "color": "rgb(232, 149, 56)"
+            },
+            "expectation": {
+              "status": "prewritten",
+              "textHash": "c2696de4cf73e659959d2d62efcd6dac299e714bbcb75916a23f66ae7a5374e8",
+              "color": "rgb(232, 149, 56)"
+            },
+            "result": {
+              "status": "prewritten",
+              "textHash": "c71c4b573d1587215468f729181ee7f03f9669f32ddf9c5400879fb7c4dc1bec",
+              "color": "rgb(232, 149, 56)"
+            }
+          },
+          "images": 3
+        }
+      ],
+      "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:30:frame:5529f807cfa8d45d"
+    },
+    {
+      "game": "GRIL",
+      "n": 41,
+      "level": 6,
+      "local": 2,
+      "target": 32,
+      "targetLevel": 5,
+      "targetLocal": 6,
+      "views": [
+        {
+          "n": 41,
+          "level": 6,
+          "local": 2,
+          "fields": {
+            "reason": {
+              "status": "prewritten",
+              "textHash": "9ab88f9a55b9108f3f0d8ca1823d02612afdb3fbb2c4618c5d8c6d46a68d0448",
+              "color": "rgb(232, 149, 56)"
+            },
+            "expectation": {
+              "status": "prewritten",
+              "textHash": "8a7116cc37081486805af0bbb1284015d8f70aa8dbd4904ae10634929dbadf50",
+              "color": "rgb(232, 149, 56)"
+            },
+            "result": {
+              "status": "prewritten",
+              "textHash": "08f955d12133c89f18889686137bbe988630f8e7b88448c16e9ceaa48e1cd75e",
+              "color": "rgb(232, 149, 56)"
+            }
+          },
+          "images": 3
+        },
+        {
+          "n": 32,
+          "level": 5,
+          "local": 6,
+          "fields": {
+            "reason": {
+              "status": "prewritten",
+              "textHash": "3b1763f75d7e813975b3e2ed51af29996a7825510dd924c1ec4588e3aeb973df",
+              "color": "rgb(232, 149, 56)"
+            },
+            "expectation": {
+              "status": "prewritten",
+              "textHash": "c2696de4cf73e659959d2d62efcd6dac299e714bbcb75916a23f66ae7a5374e8",
+              "color": "rgb(232, 149, 56)"
+            },
+            "result": {
+              "status": "prewritten",
+              "textHash": "c71c4b573d1587215468f729181ee7f03f9669f32ddf9c5400879fb7c4dc1bec",
+              "color": "rgb(232, 149, 56)"
+            }
+          },
+          "images": 3
+        }
+      ],
+      "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:33:frame:dfc8264aaa463d8f"
+    },
+    {
+      "game": "GRIL",
+      "n": 42,
+      "level": 6,
+      "local": 3,
+      "target": 35,
+      "targetLevel": 5,
+      "targetLocal": 9,
+      "views": [
+        {
+          "n": 42,
+          "level": 6,
+          "local": 3,
+          "fields": {
+            "reason": {
+              "status": "prewritten",
+              "textHash": "ed1a99b93a2733123a7c2058cc773d770e1e47cc41057cc1ef89643845e1c380",
+              "color": "rgb(232, 149, 56)"
+            },
+            "expectation": {
+              "status": "prewritten",
+              "textHash": "a5eb78cb06c0cdeee6a5dc84be9c446a4f04ba84a01da9e29307d04816f29c2b",
+              "color": "rgb(232, 149, 56)"
+            },
+            "result": {
+              "status": "prewritten",
+              "textHash": "572197c2985a69323a3471b4b0ce2b5bf7c8550274f0b21914a77e4b6646d0c6",
+              "color": "rgb(232, 149, 56)"
+            }
+          },
+          "images": 3
+        },
+        {
+          "n": 35,
+          "level": 5,
+          "local": 9,
+          "fields": {
+            "reason": {
+              "status": "prewritten",
+              "textHash": "3b1763f75d7e813975b3e2ed51af29996a7825510dd924c1ec4588e3aeb973df",
+              "color": "rgb(232, 149, 56)"
+            },
+            "expectation": {
+              "status": "prewritten",
+              "textHash": "c2696de4cf73e659959d2d62efcd6dac299e714bbcb75916a23f66ae7a5374e8",
+              "color": "rgb(232, 149, 56)"
+            },
+            "result": {
+              "status": "prewritten",
+              "textHash": "c71c4b573d1587215468f729181ee7f03f9669f32ddf9c5400879fb7c4dc1bec",
+              "color": "rgb(232, 149, 56)"
+            }
+          },
+          "images": 3
+        }
+      ],
+      "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:36:frame:1220dd4cb7d6bb65"
+    },
+    {
+      "game": "GRIL",
+      "n": 72,
+      "level": 6,
+      "local": 33,
+      "target": 61,
+      "targetLevel": 6,
+      "targetLocal": 22,
+      "views": [
+        {
+          "n": 72,
+          "level": 6,
+          "local": 33,
+          "fields": {
+            "reason": {
+              "status": "prewritten",
+              "textHash": "1523da337df05d13d0dc0963b1b27e93f791ec69e61cfc75597d1c2a3ab7532c",
+              "color": "rgb(232, 149, 56)"
+            },
+            "expectation": {
+              "status": "prewritten",
+              "textHash": "38ca1b52cd16e101c9e2567687f48ab15e8f6673d2559f42c84e24088c40ce45",
+              "color": "rgb(232, 149, 56)"
+            },
+            "result": {
+              "status": "prewritten",
+              "textHash": "739760716422993d3054b8c49396dd74ad411c3f72f290c72620c3143ba7d191",
+              "color": "rgb(232, 149, 56)"
+            }
+          },
+          "images": 3
+        },
+        {
+          "n": 61,
+          "level": 6,
+          "local": 22,
+          "fields": {
+            "reason": {
+              "status": "prewritten",
+              "textHash": "da24fcf493f86572a7846b974180042ee7d7a5cac6098856cf5cf4507171a441",
+              "color": "rgb(232, 149, 56)"
+            },
+            "expectation": {
+              "status": "prewritten",
+              "textHash": "cc2acf4aebb6e6b732ebae0a2a2e853d0ec553e6a3a5ac7bf11c1c0ed3bf4705",
+              "color": "rgb(232, 149, 56)"
+            },
+            "result": {
+              "status": "prewritten",
+              "textHash": "246caa0409d39dd20adbd5c414e3def6cafdb8d65e1db49256de409bd5ccf7a1",
+              "color": "rgb(232, 149, 56)"
+            }
+          },
+          "images": 3
+        }
+      ],
+      "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:62:frame:0788cf695ae0679e"
+    },
+    {
+      "game": "PIPE",
+      "n": 49,
+      "level": 5,
+      "local": 8,
+      "target": 42,
+      "targetLevel": 5,
+      "targetLocal": 1,
+      "views": [
+        {
+          "n": 49,
+          "level": 5,
+          "local": 8,
+          "fields": {
+            "reason": {
+              "status": "prewritten",
+              "textHash": "9f93465bdb018eef7b0f2d0cc264d7df9a70e4439441641dee0dcd32ca5debe8",
+              "color": "rgb(232, 149, 56)"
+            },
+            "expectation": {
+              "status": "composed_qualified",
+              "textHash": "cab6fbc2b8f7ee95e33f77b0f3ee35983893b6a3f83fbceb34843edeafeeca6e",
+              "color": "rgb(227, 225, 223)"
+            },
+            "result": {
+              "status": "prewritten",
+              "textHash": "c22174662744a0650fd25763deff1d09cdd8fbf61d7cb1a25b4ab18791fe8834",
+              "color": "rgb(232, 149, 56)"
+            }
+          },
+          "images": 3
+        },
+        {
+          "n": 42,
+          "level": 5,
+          "local": 1,
+          "fields": {
+            "reason": {
+              "status": "composed_qualified",
+              "textHash": "7e9f58998b18442ee160b3d6d45a3bad61cadd3ec510ca388d8829f2d26410fc",
+              "color": "rgb(227, 225, 223)"
+            },
+            "expectation": {
+              "status": "composed_qualified",
+              "textHash": "e844e126d6c0719291d5f1b92c6d7b6b9112a0316bf4e567982e51f19e8ecf22",
+              "color": "rgb(227, 225, 223)"
+            },
+            "result": {
+              "status": "prewritten",
+              "textHash": "c22174662744a0650fd25763deff1d09cdd8fbf61d7cb1a25b4ab18791fe8834",
+              "color": "rgb(232, 149, 56)"
+            }
+          },
+          "images": 3
+        }
+      ],
+      "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:43:frame:bd731d523d532268"
+    },
+    {
+      "game": "PIPE",
+      "n": 50,
+      "level": 5,
+      "local": 9,
+      "target": 42,
+      "targetLevel": 5,
+      "targetLocal": 1,
+      "views": [
+        {
+          "n": 50,
+          "level": 5,
+          "local": 9,
+          "fields": {
+            "reason": {
+              "status": "prewritten",
+              "textHash": "2ed8151dd6ed7faceb12c0476f6f75c1b6f814aeda2705091c7bf3456f2e7ed8",
+              "color": "rgb(232, 149, 56)"
+            },
+            "expectation": {
+              "status": "composed_qualified",
+              "textHash": "725612d020fd45840f203ed42c74f966c77c8ffd5bf85fd52f2a42f0e0e0a0e5",
+              "color": "rgb(227, 225, 223)"
+            },
+            "result": {
+              "status": "prewritten",
+              "textHash": "c22174662744a0650fd25763deff1d09cdd8fbf61d7cb1a25b4ab18791fe8834",
+              "color": "rgb(232, 149, 56)"
+            }
+          },
+          "images": 3
+        },
+        {
+          "n": 42,
+          "level": 5,
+          "local": 1,
+          "fields": {
+            "reason": {
+              "status": "composed_qualified",
+              "textHash": "7e9f58998b18442ee160b3d6d45a3bad61cadd3ec510ca388d8829f2d26410fc",
+              "color": "rgb(227, 225, 223)"
+            },
+            "expectation": {
+              "status": "composed_qualified",
+              "textHash": "e844e126d6c0719291d5f1b92c6d7b6b9112a0316bf4e567982e51f19e8ecf22",
+              "color": "rgb(227, 225, 223)"
+            },
+            "result": {
+              "status": "prewritten",
+              "textHash": "c22174662744a0650fd25763deff1d09cdd8fbf61d7cb1a25b4ab18791fe8834",
+              "color": "rgb(232, 149, 56)"
+            }
+          },
+          "images": 3
+        }
+      ],
+      "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:43:frame:bd731d523d532268"
+    },
+    {
+      "game": "PIPE",
+      "n": 51,
+      "level": 5,
+      "local": 10,
+      "target": 42,
+      "targetLevel": 5,
+      "targetLocal": 1,
+      "views": [
+        {
+          "n": 51,
+          "level": 5,
+          "local": 10,
+          "fields": {
+            "reason": {
+              "status": "prewritten",
+              "textHash": "f5e864e58f3cc7b396a792f1d1bb80d788ca7e6e352bc76a73c21502b522e8d7",
+              "color": "rgb(232, 149, 56)"
+            },
+            "expectation": {
+              "status": "composed_qualified",
+              "textHash": "64b4f41b9a378320ce5ea2532dcba710768616933fd605563718b990f6b9d6f9",
+              "color": "rgb(227, 225, 223)"
+            },
+            "result": {
+              "status": "prewritten",
+              "textHash": "c22174662744a0650fd25763deff1d09cdd8fbf61d7cb1a25b4ab18791fe8834",
+              "color": "rgb(232, 149, 56)"
+            }
+          },
+          "images": 3
+        },
+        {
+          "n": 42,
+          "level": 5,
+          "local": 1,
+          "fields": {
+            "reason": {
+              "status": "composed_qualified",
+              "textHash": "7e9f58998b18442ee160b3d6d45a3bad61cadd3ec510ca388d8829f2d26410fc",
+              "color": "rgb(227, 225, 223)"
+            },
+            "expectation": {
+              "status": "composed_qualified",
+              "textHash": "e844e126d6c0719291d5f1b92c6d7b6b9112a0316bf4e567982e51f19e8ecf22",
+              "color": "rgb(227, 225, 223)"
+            },
+            "result": {
+              "status": "prewritten",
+              "textHash": "c22174662744a0650fd25763deff1d09cdd8fbf61d7cb1a25b4ab18791fe8834",
+              "color": "rgb(232, 149, 56)"
+            }
+          },
+          "images": 3
+        }
+      ],
+      "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:43:frame:bd731d523d532268"
+    },
+    {
+      "game": "PIPE",
+      "n": 84,
+      "level": 6,
+      "local": 24,
+      "target": 61,
+      "targetLevel": 6,
+      "targetLocal": 1,
+      "views": [
+        {
+          "n": 84,
+          "level": 6,
+          "local": 24,
+          "fields": {
+            "reason": {
+              "status": "prewritten",
+              "textHash": "535c1cb1e6a5553e64337e8b773f0070bf05883873d1513dc527b17bb69c1a05",
+              "color": "rgb(232, 149, 56)"
+            },
+            "expectation": {
+              "status": "composed_qualified",
+              "textHash": "3ac40a4597a044f93823e757665e57c441176c2249bb10bd5e0cde122eb6e082",
+              "color": "rgb(227, 225, 223)"
+            },
+            "result": {
+              "status": "prewritten",
+              "textHash": "2fdf19ba79ffa1cd87e1c78ca87759c7388bc991427e66fbe25478e69d888512",
+              "color": "rgb(232, 149, 56)"
+            }
+          },
+          "images": 3
+        },
+        {
+          "n": 61,
+          "level": 6,
+          "local": 1,
+          "fields": {
+            "reason": {
+              "status": "composed_qualified",
+              "textHash": "7daf827177fcc7c1f67750d6ea6faae6ea43bf6c33ed7387cfafcdc9ead77172",
+              "color": "rgb(227, 225, 223)"
+            },
+            "expectation": {
+              "status": "composed_qualified",
+              "textHash": "499983220b57b68fffff90cbb9634a6aa45c3040364782ae1d4fc3d1f542493a",
+              "color": "rgb(227, 225, 223)"
+            },
+            "result": {
+              "status": "prewritten",
+              "textHash": "c22174662744a0650fd25763deff1d09cdd8fbf61d7cb1a25b4ab18791fe8834",
+              "color": "rgb(232, 149, 56)"
+            }
+          },
+          "images": 3
+        }
+      ],
+      "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:62:frame:7937047fa35f7779"
+    }
+  ],
+  "links": 8,
+  "fields": 48,
+  "images": 48,
+  "errors": [],
+  "sourceSha": "a6c98319b45392a6d1a211f9e7feab9b589e70af",
+  "auditSha256": "076c03fb5208c4d51cb88b350bb1eb9a78b02d6d03b3f0b28bbd2fafa8136d1d",
+  "verified": true
+}

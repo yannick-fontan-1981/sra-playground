@@ -26,9 +26,9 @@ test('a preparation binds the current carrier, next shift and later transfer wit
   assert.ok(choice.expected && isReasoningClause(choice.expected));
   assert.equal(choice.criterion, 'rail.prepare_later_transfer');
   const text = renderSentence(choice.clause);
-  assert.match(text, /no available alignment projects a filled slot/i);
-  assert.match(text, /next move should move the carrier/i);
-  assert.match(text, /projected transfer at pixel \(23, 18\) should move the load/i);
+  assert.match(text, /no available shift should fill a slot or expose a slot in 1 move/i);
+  assert.match(text, /next move should shift the train/i);
+  assert.match(text, /transfer arm at pixel \(23, 18\) should move the load/i);
   assert.match(text, /matching slot at pixel \(23, 23\)/i);
   assert.doesNotMatch(text, /completed|was filled|confirmed/i);
   const changed = railTransferChoice({ ...facts, continuation: { ...facts.continuation!,
@@ -62,22 +62,22 @@ test('the selected ranking criterion is preserved instead of always claiming the
 test('Check distinguishes carrying loads unchanged from placing a load and uncovering a slot', () => {
   const unchanged = railTransferChoice({ ...facts, continuation: null,
     prediction: { ...facts.prediction, transfers: 0 } }, [current]);
-  assert.match(renderSentence(unchanged.expected!), /each load stays unchanged on its carrier/i);
-  assert.doesNotMatch(renderSentence(unchanged.expected!), /predicts a transfer/i);
+  assert.match(renderSentence(unchanged.expected!), /each load keeps its place on its train/i);
+  assert.doesNotMatch(renderSentence(unchanged.expected!), /transfer arm/i);
   const effect = { ...facts.continuation!.terminalEffect!, fills: false, exposes: true };
   const uncover = railTransferChoice({ ...facts, effect, continuation: null }, [current]);
   const check = renderSentence(uncover.expected!);
-  assert.match(check, /load occupies the receiving position/i);
+  assert.match(check, /load occupies the receiver/i);
   assert.match(check, /slot at pixel \(23, 13\) is visible/i);
   assert.doesNotMatch(check, /completed|confirmed/i);
-  assert.match(check, /model predicts a transfer at pixel \(18, 8\)/i);
+  assert.match(check, /transfer arm at pixel \(18, 8\)/i);
 });
 
 test('a retained route cites the preceding actual action and rejects future evidence', () => {
   const choice = railTransferChoice({ ...facts, selection: 'retained', retainedReturn: current }, [current]);
   const captured = captureChoiceRationale(choice, at);
   assert.ok(captured);
-  assert.match(renderSentence(choiceReasonClause(captured)), /return of action 16 confirmed the predicted placement/i);
+  assert.match(renderSentence(choiceReasonClause(captured)), /action 16 confirmed the predicted placement/i);
   const future = railTransferChoice({ ...facts, selection: 'retained', retainedReturn: ref(18) }, [current, ref(18)]);
   assert.equal(captureChoiceRationale(future, at), undefined);
 });

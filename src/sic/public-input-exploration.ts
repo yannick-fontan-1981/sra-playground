@@ -47,7 +47,7 @@ import { chooseCoverage, coveragePullPremise, coveragePullReturn, coveragePushPr
   describeCoveragePullRefutation, hasObservedCoverage,
   observeCoverage, observeCoverageCompletion, observedCoverageDeadlock, rememberCoverageWin, retainCoverageAfterReset, reviewCoverageMovement,
   type CoverageLearning, type CoverageMovementStep, type CoveragePullSeries, type CoverageTransfer, type PullStep } from './observed-coverage.ts';
-import { choosePushAccess, explainPushAccessStep, matchesPushAccess, observePushAccess, observedPushAccessStep, observePushAccessAnimation,
+import { measurePushAccessReturn, choosePushAccess, explainPushAccessStep, matchesPushAccess, observePushAccess, observedPushAccessStep, observePushAccessAnimation,
   observePushAccessCompletion, pushAccessBindingAfter, pushAccessBox, rebindPushAccess, rememberPushAccess,
   type PushAccessBinding, type PushAccessKnowledge, type PushAccessMemory, type PushAccessPlan } from './observed-push-access.ts';
 import { matchesPullCircuit, observePullCircuitBinding, planPullCircuit, provesPullCircuitDeadlock, witnessedPullCircuitReturn,
@@ -2046,7 +2046,10 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const access = proposal.pushAccessPlan;
       if (access) {
         const matched = matchesPushAccess(access.roles, access.travel, afterRows, access, access.steps[index]!.after);
+        const measured = !scored && matched && measurePushAccessReturn(access, index,
+          before.observation_ref, after.observation_ref, rows, afterRows);
         return { matched: scored || matched, seal_prefix: scored || !matched,
+          ...(measured ? { resolutionObservation: measured } : {}),
           reason: scored ? 'official_boundary' : matched ? 'push_access_step_confirmed' : 'push_access_model_contradicted',
           ...(!scored ? { observed: matched ? observedPushAccessStep(access, index, access.roles, access.travel, rows, afterRows).observed
             : 'The board differs from the projected arrangement. SIC stopped this route and will check what changed.' } : {}),

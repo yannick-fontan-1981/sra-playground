@@ -1,0 +1,23 @@
+{
+  "commit": "e0929f86b66e8f3f506a2019d1c34185a8c65cb2",
+  "gitBlobs": {
+    "series-18/GRIL-review.json.gz": "8140ee583d88355d684aa69b9d707a45f26661e5",
+    "series-19/GARE-review.json.gz": "790f7ca103b5f763e1b98cbd593484bedc877f7a",
+    "series-20/PIPE-review.json.gz": "d3192a613becafa9532a56fba510657e82e29b62",
+    "series-27/CN04-review.json.gz": "f506c1f4153847842b692e2c0b2b12f5ef6ec6f7",
+    "series-26/CRAF-review.json.gz": "7c750e118437f2e62859f696575fbb464da9f86e",
+    "series-28/FOGW-review.json.gz": "75df4ff4640b9c8ce5cb7d018e87f8e33af53cfe",
+    "series-25/GABA-review.json.gz": "95763a6218e03557d24e1338cf39242b718795bf",
+    "series-26/HANO-review.json.gz": "f0fc5838028e5d2fff198b701091aadd701cd3c4",
+    "series-28/HPDL-review.json.gz": "75a23a4929f6d469817e294d0bba67f0c89f1b5b",
+    "series-26/MIND-review.json.gz": "f3a46dcf6b29a5afe54b719453cc3ea6643daf97",
+    "series-23/PORT-review.json.gz": "ad5d447141997d3e51bc933ec21601f914dff9fb",
+    "series-27/S5I5-review.json.gz": "648c6336b7132aa77e20458bb5fc1057fd63af5a",
+    "series-27/SC25-review.json.gz": "e2f0bf9705ffdaa6eaaaaf2f44a733ce3bd77a14",
+    "series-23/SERI-review.json.gz": "c8ae293ef7b4c9c8c9b4703bde4feb3f49238b37",
+    "series-21/SKBN-review.json.gz": "db61677dcacb367cd1b27e01429945fd347d9688",
+    "series-23/TICT-review.json.gz": "8c01bffa333168edd09f76c6380e9be4732322b9",
+    "series-22/WA30-review.json.gz": "dc95dbf92bac74d40721ba8ec14b238b92490267",
+    "series-28/ZIPP-review.json.gz": "43332e2910189c38576256ca22924e7be148f685"
+  }
+}

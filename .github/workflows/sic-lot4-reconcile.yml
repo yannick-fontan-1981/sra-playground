@@ -1,0 +1,36 @@
+name: SIC lot 4 reconciliation
+on:
+  push:
+    branches: [codex/sic-clarity-lot-4]
+    paths: ['.github/workflows/sic-lot4-reconcile.yml']
+permissions:
+  contents: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Record the two inputs and their common base for three-way comparison
+        run: |
+          base=a892ea9f7bde40ee8f3b8d13615660591a5d0441
+          upstream=e2b163365c6dbd3c8e41c51d9d56ef4502ce8864
+          test "$(git merge-base HEAD $upstream)" = "$base"
+          mkdir /tmp/lot4-input
+          git rev-parse HEAD HEAD^{tree} $upstream $upstream^{tree} $base $base^{tree} | tee /tmp/lot4-input/trees
+          git diff --raw --no-abbrev --no-renames $upstream HEAD > /tmp/lot4-input/changes
+          git diff --name-only $base HEAD | sort > /tmp/local
+          git diff --name-only $base $upstream | sort > /tmp/remote
+          comm -12 /tmp/local /tmp/remote | tee /tmp/lot4-input/common
+          git diff --binary --full-index --no-renames $upstream $base -- $(cat /tmp/lot4-input/common) > /tmp/lot4-input/ancestor.patch
+          git diff --binary --full-index --no-renames $base HEAD > /tmp/lot4-input/lot.patch
+          git diff --binary --full-index --no-renames $upstream HEAD -- $(cat /tmp/local) > /tmp/lot4-input/branch.patch
+          du -h /tmp/lot4-input/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lot4-input
+          path: /tmp/lot4-input
+          retention-days: 7

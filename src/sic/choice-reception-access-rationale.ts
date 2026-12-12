@@ -2,7 +2,7 @@ import { choiceRationale } from './choice-rationale.ts';
 import { action, check, count, input, noun, relate, sentences, site, termList, type Clause } from './reasoning-english.ts';
 type Point = readonly [number, number];
 type Box = readonly [number, number, number, number];
-const px = (p: Point) => site(p[0], p[1], 'pixel');
+const px = (p: Point) => site(p[0]+1, p[1]+1, 'pixel');
 const command = (ref: string) => input(Number(ref.replace(/^ACTION/, '')));
 
 export interface SupportChoiceFacts {
@@ -35,7 +35,24 @@ export function supportChoiceRationale(f:SupportChoiceFacts,evidence:readonly st
     clauses.push(action('remain', { subject: noun('change', { modifier: 'earlier', of: noun('request',
       { location: px([box[0], box[1]]) }) }), state: 'visible', tense: 'past', negative: true }));
   }
-  if (f.stage !== 'hold' && f.timing?.excluded.length) clauses.push(action('avoid', { subject: noun('route', { modifier: 'selected' }),
+  // A route can reuse the same square at another time. Keep each
+  // excluded turn with its own site and receipt, without predicting success.
+  const timing = f.timing, next = f.to;
+  const retry = f.kind === 'activation' && f.stage === 'route' && next && timing
+    && Number.isSafeInteger(timing.tick) && timing.tick >= 0 && timing.excluded.length === 2
+    && timing.excluded.every(x => x.evidence && evidence.includes(x.evidence)
+      && Number.isSafeInteger(x.tick) && x.tick > 0 && x.site.length === 2 && x.site.every(Number.isSafeInteger))
+    && timing.excluded[0]!.evidence !== timing.excluded[1]!.evidence
+    && timing.excluded.some(x => x.tick !== timing.tick + 1 && x.site[0] === next[0] && x.site[1] === next[1])
+    && timing.excluded.some(x => x.tick === timing.tick + 1 && (x.site[0] !== next[0] || x.site[1] !== next[1]))
+    && !timing.excluded.some(x => x.tick === timing.tick + 1 && x.site[0] === next[0] && x.site[1] === next[1]);
+  if (retry) {
+    const turn = (tick: number) => noun('turn', { numberLabel: tick });
+    clauses.push(action('avoid', { subject: noun('route', { modifier: 'selected' }),
+      object: termList(...timing.excluded.map(x => noun('turn', { numberLabel: x.tick, location: px(x.site) }))) }),
+      action('test', { subject: command(f.command), object: noun('crossing', { location: px(next) }),
+        destination: { preposition: 'on', term: turn(timing.tick + 1) } }));
+  } else if (f.stage !== 'hold' && f.timing?.excluded.length) clauses.push(action('avoid', { subject: noun('route', { modifier: 'selected' }),
     object: noun('timing', { of: noun('crossing', { modifier: 'earlier', plural: f.timing.excluded.length > 1 ? true : undefined,
       location: termList(...f.timing.excluded.map(failure => px(failure.site))) }) }) }));
   if(f.kind==='sequence'){
@@ -47,11 +64,18 @@ export function supportChoiceRationale(f:SupportChoiceFacts,evidence:readonly st
       if (f.stage === 'hold') {
         clauses.push(action('stay', { subject: controlled, tense: 'should', destination: { preposition: 'on', term: support }, purpose: check(pendingChange) }));
       } else {
-        clauses.push(action('lead', { subject: noun('route', { modifier: 'shortest', of: count('command', f.distance!) }),
-          destination: { preposition: 'to', term: noun('support', { modifier: 'unserved', ink: f.activeColor, location: px(f.target) }) } }));
+        clauses.push(action('require', { subject: noun('route', { modifier: 'shortest' }), object: count('command', f.distance!),
+          purpose: action('reach', { object: noun('support', { modifier: 'unserved', ink: f.activeColor, location: px(f.target) }) }) }));
         if (f.from && f.to && f.from[0] === f.to[0] && f.from[1] === f.to[1]) clauses.push(action('stay', {
           subject: controlled, location: px(f.to), purpose: action('change', { object: noun('timing', { of: noun('arrival') }) }) }));
-        clauses.push(action('occupy', { subject: controlled, object: noun('support'), tense: 'should', purpose: check(pendingChange) }));
+        // A long approach cannot yet establish occupancy or settle a request.
+        if (!f.projectedOrigin && f.from && f.to && f.distance! > 1
+          && (f.from[0] !== f.to[0] || f.from[1] !== f.to[1])
+          && (f.to[0] !== f.target[0] || f.to[1] !== f.target[1])) {
+          clauses.push(action('move', { subject: controlled, tense: 'should',
+            destination: { preposition: 'to', term: px(f.to) }, purpose: action('follow', { object: noun('route', { article: 'this' }) }) }));
+          clauses.push(relate('when',check(pendingChange),action('reach',{subject:noun('piece'),object:noun('support',{ink:f.activeColor})})));
+        } else clauses.push(action('occupy', { subject: controlled, object: noun('support'), tense: 'should', purpose: check(pendingChange) }));
       }
     } else {
       // Sparse captures do not establish the locations of the outstanding requests.
@@ -152,4 +176,3 @@ export function supportChoiceRationale(f:SupportChoiceFacts,evidence:readonly st
     subject: noun('change', { modifier: 'earlier', of: noun('request', { location: px([box[0], box[1]]) }) }), state: 'visible' })));
   return choiceRationale(criterion,sentences(...clauses),{...f},evidence, { ...(checks.length ? { expected: sentences(...checks) } : {}) });
 }
-

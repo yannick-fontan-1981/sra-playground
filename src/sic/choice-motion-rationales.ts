@@ -49,6 +49,39 @@ export interface CavityAccessChoiceFacts {
   replayFrame?: string | null;
   frontier?: { comparison: ObservedCommandChoice; depth: number; previousChange?: { action: string; evidence: string } | null };
 }
+// Only a complete direct comparison identifies every remaining input here.
+// The counts concern the retained graph, while the untried set is local.
+function directOpeningComparison(facts: CavityAccessChoiceFacts, control: CavityAccessChoiceFacts['frontier']) {
+  if (facts.strategy !== 'compare_access_to_slot' || facts.replayFrame || facts.tracked
+      || facts.slots < 1 || facts.slots > 3 || facts.openings?.length !== facts.slots
+      || control?.depth !== 0) return;
+  const c = control.comparison;
+  if (c.probe !== facts.command || !c.alternative || c.nearestAlternatives?.length !== c.otherInputs
+      || c.nearestAlternatives[0]?.action !== c.alternative || c.nearestAlternatives[0]?.returns !== c.alternativeReturns
+      || c.nearestAlternatives.some(item => item.deferred)) return;
+  const keys = [c.probe, ...c.nearestAlternatives.map(a=>a.action)];
+  if (new Set(keys).size !== keys.length || !keys.every(k=>/^ACTION[1-4]$/.test(k))) return;
+  const selected = commandTerm(c.probe)!, next = commandTerm(c.alternative)!;
+  const options = action('be', {subject:termList(...keys.map(k=>commandTerm(k)!)),
+    object:noun('command',{modifier:'untested',plural:true}), destination:{preposition:'in',term:noun('arrangement',{article:'this'})}});
+  // Each recorded transition is keyed by its starting board. A command
+  // untried on the current board can only have counts on other boards.
+  const scope = (tests: number) => ({preposition:'in' as const, term:tests
+    ? noun('arrangement',{modifier:'earlier',plural:true,article:undefined})
+    : noun('comparison',{article:'this'})});
+  if (c.criterion === 'encounter_order' && c.witnessedReturns === c.alternativeReturns) {
+    return sentences(options,
+      action('have',{subject:pair(selected,next),object:count('test',c.witnessedReturns,undefined,'recorded'),manner:'each',destination:scope(c.witnessedReturns)}),
+      action('rank',{subject:n('testOrder'),object:selected,state:'first',purpose:action('resolve',{object:n('tie')})}));
+  }
+  if (c.criterion === 'fewer_returns' && c.witnessedReturns < c.alternativeReturns) {
+    return sentences(options,
+      relate('because',action('rank',{subject:selected,state:'first',destination:{preposition:'before',term:next}}),
+        relate('while',action('have',{subject:selected,object:count('test',c.witnessedReturns,undefined,'recorded'),destination:scope(c.witnessedReturns)}),
+          action('have',{subject:next,object:count('test',c.alternativeReturns,undefined,'recorded'),destination:scope(c.alternativeReturns)}))));
+  }
+}
+
 export function cavityAccessChoice(facts: CavityAccessChoiceFacts, evidence: readonly string[], sourceFrontier?: ChoiceRationale) {
   // The family uses no target/peer classifier for this frontier. Recompose its
   // captured comparison rather than keeping an opaque, prewritten clause.
@@ -82,35 +115,52 @@ export function cavityAccessChoice(facts: CavityAccessChoiceFacts, evidence: rea
       why.push(timed
         ? action('agree', { subject: c('hypothesis', 2, 'compatible'), destination: { preposition: 'on', term: noun('stop', { modifier: 'projected', ...(stopSite ? { location: stopSite } : {}) }) } })
         : action('support', { subject: pair(n('direction', 'measured'), n('surface', 'observed')), object: n('route', 'projected') }),
-      action('have', { subject: n('route', 'projected'), object: c('command', facts.distance!, 'remaining') }),
-      action('follow', { subject: direction, object: n('route', 'projected'), purpose: action('reach', { object: opening }) }));
-      expected = list(check(action('stop', { subject: piece, destination: { preposition: 'at', term: stopSite ?? noun('stop', { modifier: 'projected' }) } })),
+      action('follow', { subject: direction, object: noun('route', { with: c('command', facts.distance!, 'remaining') }),
+        destination: { preposition: 'toward', term: opening } }));
+      expected = list(check(action('stop', { subject: piece, destination: { preposition: 'at', term: stopSite ?? (facts.distance === 1 && facts.openings?.length === 1 ? opening : noun('stop', { modifier: 'projected' })) } })),
         timed && action('compare', { object: noun('position', { modifier: 'next', of: n('obstacle') }), destination: { preposition: 'with', term: n('forecast') } }),
-        action('compare', { object: noun('stop', { of: piece }), destination: { preposition: 'with', term: opening } }));
+        (stopSite || facts.distance !== 1 || facts.openings?.length !== 1) && action('compare', { object: noun('stop', { of: piece }), destination: { preposition: 'with', term: opening } }));
     } else if (facts.strategy === 'learn_slide_control') {
-      why.push(facts.priorTests
-        ? action('establish', { subject: c('test', facts.priorTests, 'earlier'), object: noun('slide', { of: direction }), tense: 'past', negative: true })
-        : action('have', { subject: direction, object: noun('test', { article: 'no', modifier: 'recorded' }) }),
-      action('rank', { subject: direction, state: 'first', destination: { preposition: 'among', term: c('direction', facts.firstTests || facts.unmeasured, 'unmeasured') },
-        instrument: noun('order', { of: n(facts.firstTests ? 'inputValue' : 'test') }) }),
-      action('test', { subject: direction, object: noun('movement', { of: piece }), purpose: action('identify', { object: pair(n('piece', 'controlled'), n('stop')) }) }));
-      if (facts.priorTests) why.push(action('change', { subject: n('arrangement'), tense: 'past' }));
-      expected = action('compare', { object: pair(noun('piece', { modifier: 'matching', plural: true }), noun('position', { modifier: 'resting', plural: true })),
-        destination: { preposition: 'between', term: pair(n('board', 'current'), n('return', 'next')) } });
+      if (facts.priorTests) {
+        why.push(action('establish', { subject: c('test', facts.priorTests, 'earlier'), object: noun('slide', { of: direction }), tense: 'past', negative: true }),
+          action('change', { subject: n('arrangement'), tense: 'past' }));
+      } else if (facts.firstTests === 1) {
+        why.push(action('be', { subject: direction, object: n('direction', 'last untried') }));
+      } else {
+        why.push(action('rank', { subject: n('testOrder'), object: direction, state: 'first',
+          destination: { preposition: 'among', term: c('direction', facts.firstTests, 'untried') } }));
+      }
+      why.push(action('test', { object: direction, purpose: action('identify', {
+        object: facts.tracked ? noun('stop', { of: piece }) : pair(n('piece', 'controlled'), n('stop')) }) }));
+      expected = facts.priorTests
+        ? action('compare', { object: pair(noun('piece', { modifier: 'matching', plural: true }), noun('position', { modifier: 'resting', plural: true })),
+          destination: { preposition: 'between', term: pair(n('board', 'current'), n('return', 'next')) } })
+        : list(check(action('move', { subject: piece })), action('compare', {
+          object: pair(n('position', 'initial'), n('position', 'resting')), destination: { preposition: 'after', term: direction } }));
     } else {
       if (facts.slots) {
-        why.push(action('mark', { subject: n('border', 'paired'), object: c('opening', facts.slots, 'candidate') }));
-        if (facts.openings?.length) why.push(action('include', { subject: noun('opening', { modifier: 'candidate', plural: true }),
-          object: termList(...facts.openings.slice(0, 3).map(box => noun('opening', { location: center(box) }))) }));
-        why.push(action('remain', { subject: noun('role', { of: noun('opening', { article: 'these', plural: true }) }), state: 'unknown' }));
+        const locations = facts.openings?.length === facts.slots && facts.slots <= 3
+          ? termList(...facts.openings.map(center)) : undefined;
+        why.push(action('mark', { subject: n('border', 'paired'), object: c('opening', facts.slots, 'candidate'),
+          ...(locations ? { location: locations } : {}) }));
+        if (!locations && facts.openings?.length) why.push(action('include', { subject: noun('opening', { modifier: 'candidate', plural: true }),
+          object: termList(...facts.openings.slice(0, 3).map(center)) }));
       } else why.push(action('change', { subject: n('obstacle'), object: noun('stop', { of: piece }), tense: 'may' }));
-      if (control?.depth && probe) why.push(action('repeat', { subject: direction, object: n('transition', 'observed'),
-        purpose: action('prepare', { object: noun('test', { of: probe }) }) }));
-      else why.push(facts.slots
-        ? action('test', { subject: direction, object: noun('entry', { of: piece }), destination: { preposition: 'into', term: opening } })
-        : action('measure', { subject: direction, object: noun('stop', { of: piece }), destination: { preposition: 'after', term: noun('movement', { of: n('obstacle') }) } }));
-      if (!control?.depth && !facts.tracked) why.push(action('identify', { subject: direction, object: n('piece', 'controlled'), tense: 'may' }));
-      if (frontier) why.push(frontier.clause);
+      const comparison = directOpeningComparison(facts, control);
+      if (comparison) {
+        why.push(comparison,
+          action('test',{subject:direction,object:noun('entry',{of:piece})}),
+          action('identify',{subject:direction,object:n('piece','controlled'),tense:'may'}));
+      } else {
+        if (control?.depth && probe) why.push(action('repeat', { subject: direction, object: n('transition', 'observed'),
+          purpose: action('prepare', { object: noun('test', { of: probe }) }) }));
+        else why.push(facts.slots
+          ? action('test', { subject: direction, object: noun('entry', { of: piece }), destination: { preposition: 'into', term: opening } })
+          : action('measure', { subject: direction, object: noun('stop', { of: piece }), destination: { preposition: 'after', term: noun('movement', { of: n('obstacle') }) } }));
+        if (!control?.depth && !facts.tracked) why.push(action('identify', { subject: direction, object: n('piece', 'controlled'), tense: 'may' }));
+        if (facts.slots) why.push(action('remain', { subject: noun('role', { of: noun('opening', { article: facts.slots === 1 ? 'this' : 'these', ...(facts.slots > 1 ? { plural: true } : {}) }) }), state: 'unknown' }));
+        if (frontier) why.push(frontier.clause);
+      }
       if (facts.revised) why.push(action('repeat', { subject: n('return', 'earlier'), object: n('arrangement', 'known'), tense: 'past' }));
       expected = control?.depth
         ? check(action('repeat', { subject: direction, object: n('arrangement', 'known') }))
@@ -119,6 +169,15 @@ export function cavityAccessChoice(facts: CavityAccessChoiceFacts, evidence: rea
           action('stop', { subject: piece, destination: { preposition: 'in', term: opening } })),
           action('stay', { subject: piece, destination: { preposition: 'outside', term: opening } })))
           : action('compare', { object: noun('stop', { of: piece }), destination: { preposition: 'with', term: noun('position', { of: n('obstacle') }) } });
+      if (comparison && facts.openings && facts.slots > 1) {
+        // The test already names the candidate opening. Point to the two
+        // centers first, so a crossing is checked before the board settles.
+        const centers = termList(...facts.openings.map(center));
+        const sites = facts.slots === 2 ? centers
+          : noun('opening', { modifier: 'candidate', plural: true, location: centers });
+        expected = sentences(action('compare', { object: sites,
+          destination: { preposition: 'during', term: n('animation') } }), expected);
+      }
     }
     return choiceRationale('cavity-access.measured-stop-or-contrasting-control.v1', sentences(...why),
       { ...facts, ...(frontier ? { frontier: frontier.facts } : {}) }, [...evidence, ...(frontier?.evidence ?? [])], { expected });

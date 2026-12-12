@@ -1,0 +1,48 @@
+name: SIC lot 4 · audit P7 and test the next series
+on:
+  push:
+    branches: [codex/sic-clarity-lot-4]
+    paths: ['docs/diagnostics/sic-clarity-lot-4/pass-8/preflight.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    env:
+      D: docs/diagnostics/sic-clarity-lot-4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            docs/diagnostics/sic-clarity-lot-4
+            src
+            scripts
+            tests
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: |
+          python3 "$D/pass-7/verify.py"
+          python3 "$D/pass-8/preflight.py"
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48704722495
+          pattern: lot4-*
+          path: /tmp/P7
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48691148926
+          pattern: lot4-*-[367]-*
+          path: /tmp/P6
+      - run: |
+          for p in P6 P7; do
+            find /tmp/$p -mindepth 2 -name '*-review.json.gz' -exec cp '{}' /tmp/$p/ \;
+          done
+          node "$D/pass-7/audit-orange.mjs" /tmp/P6 /tmp/P7
+      - run: |
+          npm ci
+          node --test tests/sic-cargo-expectation.test.ts

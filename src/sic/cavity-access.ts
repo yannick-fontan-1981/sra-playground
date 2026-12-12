@@ -1,3 +1,5 @@
+import { controlSample, openingSample } from './slide-control-return.ts';
+import { explainSlide, measureSlide } from './slide-projection-clarity.ts';
 import { cavityAccessChoice, jointSlideChoice } from './choice-motion-rationales.ts';
 import { inputChoiceRationale } from './choice-input-rationale.ts';
 import { measureOpenCavityStopGeometry, rectangularOpenComplements } from '../logos-engine/v6-cavity-measurements.ts';
@@ -489,14 +491,14 @@ export function createSicCavityAccess(): NativeFamily<Proposal> {
         return { status: 'proposed', kind: cavityAccessId, actions,
           steps: [{ action: jointAction, expected_after: jointStep.next,
             resolutionExplanation: { ...explainJointSlide(shared, jointStep, observedSeam, local.rejectedSlotContactRef),
-              choice: jointSlideChoice({ goal: jointStep.goal, multiple, vacates: !!jointStep.temporarilyVacatesSeat,
+              choice: explainSlide(jointSlideChoice({ goal: jointStep.goal, multiple, vacates: !!jointStep.temporarilyVacatesSeat,
                 crossesSeam: !!jointStep.crossedSeam, seamEvidence: observedSeam ?? null,
                 ...projectedSlideChange(shared, jointStep), distance: jointStep.distance,
                 beforeOccupied: occupiedSlideOpenings(shared.world, shared.board).length,
                 afterOccupied: occupiedSlideOpenings(jointStep.next, shared.board).length,
                 obstacleCount: shared.world.patrols.length, rejectedContact: local.rejectedSlotContactRef ?? null,
                 nextPlacement: jointStep.nextPlacement ?? null, before: shared.world, projected: jointStep.next,
-                model: { board: shared.board, rules: shared.rules, inputs: shared.inputs } }, proof) } }], joint: { local: shared, step: jointStep },
+                model: { board: shared.board, rules: shared.rules, inputs: shared.inputs } }, proof), shared, jointStep, rows) } }], joint: { local: shared, step: jointStep },
           key: observation.frame_hash + ':' + jointAction.action_ref, needId: need.id,
           binding: { observation_ref: ref, level_epoch: observation.level_epoch },
           sicSituationCard: { strategy, need: multiple ? 'Bring both pieces to their compatible seats on the same return' : 'Bring the piece to its matching slot',
@@ -674,17 +676,30 @@ export function createSicCavityAccess(): NativeFamily<Proposal> {
       const admitted = index === 0 && proposal.binding?.observation_ref === observation.observation_ref;
       return { admitted, reason: admitted ? 'current_cavity_scope_bound' : 'cavity_scope_changed' };
     },
-    after(proposal, _index, before, after, _first, second) {
+    after(proposal, _index, before, after, first, second, frames) {
       const scored = after.levels_completed > before.levels_completed;
       if (proposal.joint) {
         const { local, step } = proposal.joint;
         const matched = scored || before.level_epoch === after.level_epoch && !!observeJointSlide(second, local, step, after);
         return { matched, seal_prefix: true, reason: scored ? 'official_boundary'
           : matched ? 'slide_projection_confirmed' : 'slide_projection_refuted',
-          ...(!scored ? { observed: matched ? observedJointStop(local, step)
+          ...(!scored ? { resolutionObservation: measureSlide(local, step, before.observation_ref, after.observation_ref, first, second, frames),
+            observed: matched ? observedJointStop(local, step)
             : 'The return differs from the predicted resting positions or obstacle phase. SIC ended this route to reassess the board.' } : {}),
           ...(scored ? { sic_need: { id: proposal.needId, status: 'satisfied' } } : {}) };
       }
+      const overlap = (scored || proposal.comparesSlot && !proposal.expectedFrame && before.level_epoch === after.level_epoch
+        && before.state === after.state) && proposal.reviewOpenings && observeMeasuredOpening(first,frames ?? [],state,proposal.reviewOpenings);
+      const sample = overlap && (scored || overlap.contactOnly) ? { family:cavityAccessId,
+        schema:overlap.contactOnly ? 'sic.slide-contact.v1' : 'sic.slide-overlap.v1',
+        input:proposal.actions[_index]!.action_ref, beforeRef:before.observation_ref, afterRef:after.observation_ref,
+        frameIndex:overlap.proof.frameIndex, target:overlap.target }
+        : !scored && proposal.measuresDirection && before.level_epoch === after.level_epoch
+        ? controlSample(proposal.actions[_index]!.action_ref, before.observation_ref, after.observation_ref, { before:first, after:second, frames })
+        : !scored && proposal.comparesSlot && !proposal.expectedFrame && before.level_epoch === after.level_epoch
+          && before.state === after.state && proposal.reviewOpenings && !overlap
+          ? openingSample(proposal.actions[_index]!.action_ref, before.observation_ref, after.observation_ref,
+            { before:first, after:second, frames }, proposal.reviewOpenings) : undefined;
       const boxes = proposal.expectedStop && state.body ? bodyOutsideMask(second, state.body, state.motion) : [];
       const matched = scored ? null : proposal.expectedFrame ? after.frame_hash === proposal.expectedFrame
         : proposal.expectedStop && boxes.length === 1
@@ -692,6 +707,8 @@ export function createSicCavityAccess(): NativeFamily<Proposal> {
       return { matched, seal_prefix: true, reason: scored ? 'official_boundary'
         : matched === false ? proposal.expectedFrame ? 'observed_board_differs_from_replayed_transition'
           : 'observed_return_contradicts_timing_forecast' : 'observe_slide_and_stop',
+        ...(sample ? { resolutionObservation: sample.schema === 'sic.settled-openings.v1'
+          ? { ...sample, revisited:Object.hasOwn(state.transitions, after.frame_hash) } : sample } : {}),
         ...(!scored && matched === true ? { observed: proposal.expectedFrame ? 'The board returned to the observed arrangement selected for the next comparison.'
           : 'The moving piece stopped at the projected square.' } : {}),
         ...(scored ? { sic_need: { id: proposal.needId, status: 'satisfied' } } : {}) };

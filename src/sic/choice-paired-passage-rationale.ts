@@ -21,14 +21,15 @@ const moving = (facts: PairedPassageChoiceFacts) => noun('square', { modifier: '
 const exit = (facts: PairedPassageChoiceFacts) => noun('exit', { modifier: 'marked', ink: facts.goal.color, location: at(facts.goal.point) });
 
 function pairing(facts: PairedPassageChoiceFacts, crossing: Crossing): Clause {
-  const openings = pair(opening(crossing.from), opening(crossing.to));
+  const openings = facts.neutral ? pair(opening(crossing.from), opening(crossing.to))
+    : noun('opening',{plural:true,location:pair(at(crossing.from.point),at(crossing.to.point))});
   return facts.neutral
     ? sentences(action('share', { subject: openings, object: noun('pattern', { modifier: 'internal' }) }),
-      action('appear', { subject: noun('pattern', { modifier: 'shared' }),
+      action('appear', { subject: noun('pattern', { article:'this' }),
         destination: { preposition: 'on', term: noun('indicator', { of: noun('passage'), plural: true }) } }))
     : sentences(action('share', { subject: openings, object: pair(noun('border', { ink: crossing.from.color }), noun('size', { modifier: 'same' })) }),
       action('match', { subject: noun('color', { of: noun('mark', { modifier: 'internal', plural: true }) }),
-        object: noun('color', { of: moving(facts) }) }));
+        object: noun('color', { of: noun('square',{modifier:'moving'}) }) }));
 }
 
 /** Captured from the selected route, current pairing and measured visit memory.
@@ -108,19 +109,33 @@ export function pairedPassageChoice(facts: PairedPassageChoiceFacts, evidence: r
         destination: { preposition: 'beyond', term: opening(link.to) } })));
     }
   } else if (crossing && !switchLanding) {
-    why.push(action('allow', { subject: noun('floor', { modifier: 'visible' }), object: square,
-      purpose: action('reach', { object: opening(crossing.from) }) }),
-      action('require', { subject: noun('crossing', { modifier: 'next', location: at(crossing.from.point) }), object: count('move', nextCrossing + 1) }),
+    // A movement across the floor already identifies the moving square.
+    // Preserve both opening sites, the cost of this leg and the total.
+    const actor = noun('square',{ink:facts.actor.color,location:at(facts.actor.point)});
+    why.push(action('reach', { subject: actor, tense: 'can',
+      object: noun('crossing', { modifier: 'next', location: at(crossing.from.point) }),
+      along: noun('floor'),
+      destination: { preposition: 'in', term: count('move', nextCrossing + 1) } }),
       pairing(facts, crossing), action('suggest', { subject: noun('appearance', { modifier: 'matching' }),
         object: noun('connection', { article: 'a' }), destination: { preposition: 'between', term: noun('opening', { plural: true }) } }));
   }
   if (facts.remainingVisits && !facts.switching) {
-    why.push(action('remain', { subject: count('visit', facts.remainingVisits, undefined, 'unverified') }));
+    if (!facts.completeCoverage) why.push(action('remain', { subject: count('visit', facts.remainingVisits, undefined, 'unverified') }));
     const objective = facts.completeCoverage
-      ? relate('and', action('cover', { object: noun('visit', { modifier: 'remaining', plural: true }) }), action('reach', { object: exit(facts) }))
+      ? relate('and', action('cover', { object: count('visit',facts.remainingVisits,undefined,'remaining') }), action('reach', { object: exit(facts) }))
       : action('reach', { object: noun('passage', { modifier: 'unverified' }) });
-    why.push(action('require', { subject: noun('route', { modifier: 'shortest', of: noun('plan', { modifier: facts.completeCoverage ? 'complete' : 'next' }) }),
-      object: count('move', facts.routeLength), purpose: objective }));
+    // The first crossing can be the whole *local* route. Do not add
+    // its cost twice, or imply that this also covers the rest of the board.
+    if (!facts.completeCoverage && crossing && nextCrossing>0 && nextCrossing+1===facts.routeLength) {
+      why.push(action('reach',{subject:noun('route',{modifier:'shortest'}),object:noun('passage',{modifier:'unverified'})}));
+    } else {
+      // Full coverage was optimized over routes that include the exit.
+      // Do not assign that minimum to the local approach to the opening.
+      const subject = facts.completeCoverage ? noun('plan',{modifier:'shortest complete'})
+        : noun('route',{modifier:'shortest',of:noun('plan',{modifier:'next'})});
+      why.push(action('need', { subject,
+        object: count('move', facts.routeLength), purpose: objective }));
+    }
   }
   if (facts.rejected.length) why.push(action('exclude', { subject: noun('route', { modifier: 'selected' }), object: count('step', facts.rejected.length, undefined, 'contradicted') }));
   const terminal = same(step.point, facts.goal.point);

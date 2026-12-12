@@ -239,14 +239,26 @@ export function coupledClarityRationale(f: CoupledClarityFacts, evidence: readon
   const obstacle = s.obstacle && noun('obstacle', { modifier: 'movable', location: at(s.obstacle.before) });
   if (f.kind === 'probe') {
     criterion = 'measure_direction';
-    if (s.matchingAppearance) clauses.push(action('share', { subject: both, object: noun('appearance', { modifier: 'same' }) }));
     // A plate experiment compares displacement against occupancy. A series
     // of stationary trials likewise needs an independent reading of each piece.
     // Retain the explicit rank only for a recorded, nonempty order.
     const still = (v:unknown) => Array.isArray(v) && v.length===2 && v[0]===0 && v[1]===0;
     const stayed = Array.isArray(f.samples) && f.samples.length>0
       && f.samples.every(sample=>still(sample?.first) && still(sample?.second));
-    if (f.untested?.[0] === f.input && (s.unit === 'cell' && f.field || stayed)) {
+    const last = Array.isArray(f.samples) ? f.samples.at(-1) : undefined;
+    if (s.unit === 'pixel' && !f.field && s.matchingAppearance && f.untested?.[0] === f.input && f.untested.length > 1
+      && /^ACTION[1-4]$/.test(last?.input) && !f.untested.includes(last.input) && still(last.first) && still(last.second)) {
+      const command = input(Number(f.input.slice(6)));
+      const pieces = noun('piece', {plural:true,location:termList(...s.pieces.map(at))});
+      clauses.push(action('stay', { subject:pieces, manner:'in place', tense:'past',
+          destination:{preposition:'after', term:input(Number(last.input.slice(6)))} }),
+        action('rank', {subject:command,state:'first',destination:{preposition:'among',
+          term:count('direction',f.untested.length,undefined,'untested')} }),
+        action('test', {object:command,purpose:action('predict',{object:noun('meeting',{article:'their'})})}));
+      checks.push(action('follow', {object:pieces,destination:{preposition:'during',term:noun('animation')}}),
+        action('compare',{object:pair(noun('direction'),noun('distance')),destination:{preposition:'for',term:noun('movement',{article:'each'})}}));
+    } else if (f.untested?.[0] === f.input && (s.unit === 'cell' && f.field || stayed)) {
+      if (s.matchingAppearance) clauses.push(action('share', { subject: both, object: noun('appearance', { modifier: 'same' }) }));
       clauses.push(action('lack', { subject: input(Number(f.input.slice(6))), object: noun('comparison', { article: 'a', modifier: 'recorded' }) }));
       clauses.push(action('rank', { subject: input(Number(f.input.slice(6))), state: 'first', destination: { preposition: 'in',
         term: noun('order', { of: termList(...(f.untested ?? []).map(command => input(Number(command.slice(6))))) }) } }),
@@ -256,6 +268,7 @@ export function coupledClarityRationale(f: CoupledClarityFacts, evidence: readon
         action('measure', { object: noun('displacement', { of: both }) }),
         action('compare', { object: noun('direction', { of: piece(0) }), destination: { preposition: 'with', term: noun('direction', { of: piece(1) }) } }));
     } else {
+      if (s.matchingAppearance) clauses.push(action('share', { subject: both, object: noun('appearance', { modifier: 'same' }) }));
       const command = input(Number(f.input.slice(6)));
       if (f.untested?.[0] === f.input) clauses.push(action('be', { subject: noun('testOrder', { modifier: 'remaining' }),
         object: termList(...f.untested.map(key => input(Number(key.slice(6))))) }));

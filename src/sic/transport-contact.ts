@@ -1,4 +1,6 @@
+import { symbolicDigest } from '../logos-engine/v6-hash.ts';
 import { transportContactChoice } from './choice-access-rationales.ts';
+import { explainTransportOccupation } from './transport-occupation-clarity.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 import { exactJointPath, jointLayers, jointStatePair, measureJointTransport, type JointScene } from '../logos-engine/v6-joint-transport.ts';
 import type { NativeBox, NativeCompletionWitness, NativeFamily, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
@@ -276,16 +278,17 @@ function createSicTransportContact(family: string, readPeerPush: ReadPushWitness
             nextPush >= 0 ? pushes.get(index + nextPush) : undefined, !induced && index === 0 ? route.length : undefined);
           const onlyStart = index === 0 && alternatives.length && alternatives.every(option => option.result === 'no_plan');
           const pushPlan = nextPush >= 0 ? pushes.get(index + nextPush) : undefined;
+          const choice = transportContactChoice({ push: legs[index]!.push, occupied: sitesOccupied(geometry, legs[index]!.before[1]),
+            projected: sitesOccupied(geometry, legs[index]!.predicted[1]), targets: geometry.targets.length,
+            nextPush: !!pushPlan, movesToPush: nextPush, shortest: !induced ? route.length - index : null,
+            onlyStart: !!onlyStart, learned: !!local.pushRef || !!retainedDirection,
+            vacates: sitesOccupied(geometry, legs[index]!.predicted[1]) < sitesOccupied(geometry, legs[index]!.before[1]),
+            stance: pushPlan?.stance ?? null, from: pushPlan?.from ?? null, to: pushPlan?.to ?? null,
+            futureSite: pushPlan ? geometry.targets.find(point => equal(point, pushPlan.body.end)) ?? null : null }, evidence);
           return { action, expected_after: legs[index]!.predicted,
             resolutionExplanation: {
               ...explanation,
-              choice: transportContactChoice({ push: legs[index]!.push, occupied: sitesOccupied(geometry, legs[index]!.before[1]),
-                projected: sitesOccupied(geometry, legs[index]!.predicted[1]), targets: geometry.targets.length,
-                nextPush: !!pushPlan, movesToPush: nextPush, shortest: !induced ? route.length - index : null,
-                onlyStart: !!onlyStart, learned: !!local.pushRef || !!retainedDirection,
-                vacates: sitesOccupied(geometry, legs[index]!.predicted[1]) < sitesOccupied(geometry, legs[index]!.before[1]),
-                stance: pushPlan?.stance ?? null, from: pushPlan?.from ?? null, to: pushPlan?.to ?? null,
-                futureSite: pushPlan ? geometry.targets.find(point => equal(point, pushPlan.body.end)) ?? null : null }, evidence),
+              choice: explainTransportOccupation(choice, legs[index]!, geometry.targets, learns),
               ...(onlyStart ? { why: `${explanation.why} Every other available direction either hits an obstruction or leaves a piece where it cannot be pushed to a marked site.` } : {}),
               ...(index === 0 && alternatives.length ? { alternatives } : {}),
               ...(index === 0 && routePoints.length > 2
@@ -317,6 +320,13 @@ function createSicTransportContact(family: string, readPeerPush: ReadPushWitness
         ? measureWithAppearance(second, proposal.geometry, retained.appearance) : measure(second, proposal.geometry.targets);
       const matched = scored ? null : !!scene && sameGeometry(layers(scene), proposal.geometry) && equal(jointStatePair(scene), proposal.route[index]!.predicted);
       return { matched, seal_prefix: !matched || index + 1 >= proposal.route.length, reason: scored ? 'official_boundary' : matched ? 'observed_joint_occupation' : 'joint_occupation_contradicted',
+        ...(matched && scene ? { resolutionObservation: {
+          schema: 'sic.transport-occupation.return.v1', family,
+          beforeRef: before.observation_ref, afterRef: after.observation_ref,
+          before: proposal.route[index]!.before, after: jointStatePair(scene), marks: layers(scene).targets,
+          ...(proposal.route[index]!.push && proposal.usesRetainedAppearance && !state.geometry && retained?.evidence[0]
+            ? { retainedPushRef: retained.evidence[0] } : {}),
+        } } : {}),
         ...(scored ? { sic_need: { id: proposal.needId, status: 'satisfied' } } : {}) };
     },
     record(before, after, command, first, second, proposal, index, frames) {
@@ -328,17 +338,24 @@ function createSicTransportContact(family: string, readPeerPush: ReadPushWitness
           evidence: [state.pushRef, ...state.evidence.slice(-3), after.observation_ref], inputRefs: state.inputRefs };
       }
       let finishExplanation: string | undefined;
+      let alignment: { resolutionObservation: Record<string, unknown> } | undefined;
       let lastArrangement: NativeCompletionWitness | undefined;
       const total = geometry.targets.length, occupied = sitesOccupied(geometry, leg.before[1]);
       if (won && leg.push && total > 0 && occupied === total - 1 && sitesOccupied(geometry, leg.predicted[1]) === total) {
         const bounds = encloseReturnRegions(sprite(geometry, leg.before[0]), geometry.targets.map(point => sprite(geometry, point)));
         const visible = new Set(publicCompletionFrames(before, after, second, frames ?? []));
+        let measured: Occupancy | undefined;
         const witness = !proposal.contactBasis && observedCompletionFrame(frames ?? [], bounds, frame => {
           if (!visible.has(frame)) return false;
           const observed = (appearance ? measureWithAppearance(frame, geometry, appearance) : null) ?? measure(frame, geometry.targets);
-          return !!observed && sameGeometry(layers(observed), geometry) && equal(jointStatePair(observed), leg.predicted);
+          if (!observed || !sameGeometry(layers(observed), geometry)) return false;
+          measured = jointStatePair(observed);
+          return equal(measured, leg.predicted);
         });
-        if (witness) return { events: [], resolutionCompletion: witness,
+        if (witness && measured) return { events: [], resolutionCompletion: witness,
+          resolutionObservation: { schema: 'sic.transport-occupation.completion.v1', family,
+            beforeRef: before.observation_ref, afterRef: after.observation_ref, before: leg.before, after: measured,
+            marks: geometry.targets, frameIndex: witness.frameIndex, frameHash: symbolicDigest(frames![witness.frameIndex]) },
           reviewEvidence: 'The winning animation shows every marked site occupied after the last push.' };
         const remaining = geometry.targets.find(target => !leg.before[1].some(body => equal(body, target)))!;
         const pushedFrom = leg.before[1].find(body => equal(body, leg.predicted[0])
@@ -347,6 +364,10 @@ function createSicTransportContact(family: string, readPeerPush: ReadPushWitness
         const peerPush = localPush?.filledMark ? undefined : readPeerPush(before.level_epoch, geometry);
         const earlier = peerPush?.filledMark ? peerPush : localPush ?? peerPush;
         if (pushedFrom) {
+          alignment = { resolutionObservation: { schema: 'sic.transport-alignment.v1', family,
+            beforeRef: before.observation_ref, afterRef: after.observation_ref, before: leg.before,
+            marks: geometry.targets, command: command.action_ref, from: pushedFrom, to: remaining,
+            ...(earlier ? { precedent: earlier.observationRef, filledMark: earlier.filledMark } : {}) } };
           const focus = [
             { label: 'Controlled piece before the push', box: sprite(geometry, leg.before[0]) },
             { label: 'Piece lined up for the push', box: sprite(geometry, pushedFrom) },
@@ -365,7 +386,7 @@ function createSicTransportContact(family: string, readPeerPush: ReadPushWitness
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) {
         return { events: [], ...(finishExplanation ? { reviewEvidence: finishExplanation } : {}),
-          ...(lastArrangement ? { resolutionCompletion: lastArrangement } : {}) };
+          ...(lastArrangement ? { resolutionCompletion: lastArrangement } : {}), ...alignment };
       }
       if (state.epoch !== before.level_epoch) state = empty(before.level_epoch);
       const scene = proposal.contactBasis ? contactScene(proposal.contactBasis,after,second) : proposal.usesRetainedAppearance && retained
@@ -411,7 +432,7 @@ function createSicTransportContact(family: string, readPeerPush: ReadPushWitness
         state.refuted.push(contextKey(proposal.geometry,leg.before));
         if(proposal.contactBasis)state={...empty(after.level_epoch),strictEntry:false,refuted:state.refuted};
       }
-      return { events: [], ...(lastArrangement ? { resolutionCompletion: lastArrangement } : {}), reviewEvidence: finishExplanation
+      return { events: [], ...(lastArrangement ? { resolutionCompletion: lastArrangement } : {}), ...alignment, reviewEvidence: finishExplanation
         ?? 'The return differed from the projected positions. SIC discarded this route from the current arrangement.' };
     },
     state: () => ({ ...state, ...(retained ? { retained } : {}) }),

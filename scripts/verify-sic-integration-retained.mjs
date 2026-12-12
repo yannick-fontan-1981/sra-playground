@@ -1,12 +1,15 @@
-/** Verify the exact F reset and post-chronology G admissions after the five lots.
- * Run after build-sic-choice-rationale-registry.mjs. No engine, no new approvals.
- * --refresh is a one-time migration from 966661d1 with its browser registry loaded.
- * The historical candidate catalogues and all human decisions stay immutable.
- */
+/** Recheck frozen F/G and the current native rendering against the same admissions.
+ * Require the new region clauses to agree with the connected changes in public frames.
+ * Validate the source fingerprints against each parent after verifying every decision. */
+import { isDeepStrictEqual } from 'node:util';
+import { Readable } from 'node:stream';
+import { createInterface } from 'node:readline';
+import { measureChangedRegions } from '../src/logos-engine/v6-public-return-visuals.ts';
+import { changedRegionFinding } from '../src/sic/resolution-reasoning.ts';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readFileSync, writeFileSync } from 'node:fs';
-import { gunzipSync } from 'node:zlib';
+import { readFileSync } from 'node:fs';
+import { createGunzip, gunzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { recomposeRecoveryDecision } from './verify-sic-recovery-frozen-review.mjs';
 import { describeRecoveryReturn } from '../src/sic/recovery-return.ts';
@@ -44,7 +47,19 @@ function availableEvidence(levels) {
   return refs;
 }
 
-function checkNative(code) {
+const enriched = {}, equal = (a, b) => isDeepStrictEqual(canonical(a), canonical(b));
+// Project the public receipt to the earlier total-only vocabulary. Neither
+// the count, the frame number nor any choice or verdict can change.
+function historicalReceipt(receipt) {
+  const transient = receipt.publicResponse?.transient;
+  const totals = changes => changes && ({ ...changes, samples: [] });
+  return { ...receipt, changes: totals(receipt.changes),
+    ...(transient ? { publicResponse: { ...receipt.publicResponse,
+      transient: { ...transient, changes: totals(transient.changes) } } } : {}) };
+}
+
+async function checkNative(code) {
+  const tally = enriched[code] = { regions: 0, reused: 0, fields: 0 };
   const slug = code.toLowerCase();
   const projection = json(slug + '-g-post-chronology-admission-projection.json');
   const expected = new Map(projection.rows.map(row => [row.id, row]));
@@ -57,16 +72,18 @@ function checkNative(code) {
   assert.equal(digest(archive), trace.sha256);
   const white = { reason: 0, expectation: 0, result: 0 };
   let n = 0;
-  for (const line of gunzipSync(archive).toString().trim().split('\n')) {
+  const records = createInterface({ input: Readable.from([archive]).pipe(createGunzip()), crlfDelay: Infinity });
+  for await (const line of records) {
     const row = JSON.parse(line);
     if (row.kind !== 'action') continue;
-    const { receipt, decision, summary, publicBefore: before, publicAfter: after, sequence } = row;
+    const { receipt: full, decision, summary, publicBefore: before, publicAfter: after, sequence } = row;
     const step = steps[n], review = viewer.actions[n++];
     const label = code + ':' + row.level + ':' + sequence;
     assert.equal(row.sourceSha, g.nativeSourceSha);
     assert.equal(sequence, n);
     assert.equal(step.action, n);
     const won = after.levelsCompleted > before.levelsCompleted;
+    const receipt = historicalReceipt(full);
     const recomposed = projectResolutionReasoning(receipt, decision, won,
       { before: before.frame, after: after.frame, frames: after.frames });
     same(recomposed, summary.reasoning, label + ' native reasoning');
@@ -74,6 +91,33 @@ function checkNative(code) {
     same(step.reasoning, summary.reasoning, label + ' viewer reasoning');
     same(step.choice, summary.choice, label + ' captured choice');
     same(step.boardFinding, summary.boardFinding, label + ' viewer board');
+    // Also check the full receipt. A delta is legal only if the entire
+    // clause matches a fresh reading of the first connected component.
+    const board = observedBoardClause(full, won);
+    const live = projectResolutionReasoning(full, decision, won,
+      { before: before.frame, after: after.frame, frames: after.frames });
+    const changed = !equal(board, summary.boardFinding);
+    if (changed) {
+      const transient = full.publicResponse?.transient;
+      const frame = transient ? after.frames[transient.frame - 1] : after.frame;
+      assert.ok(frame && !won, label + ' observed frame');
+      const measured = measureChangedRegions(before.frame, frame);
+      const changes = transient?.changes ?? full.changes;
+      assert.equal(measured.totalPixels, changes.totalPixels, label + ' pixel count');
+      assert.equal(measured.regions.length, changes.regionCount, label + ' region count');
+      same(measured.regions[0], { box: changes.samples[0].box, pixels: changes.samples[0].pixels }, label + ' first region');
+      same(board, changedRegionFinding({ totalPixels: measured.totalPixels,
+        regionCount: measured.regions.length, samples: measured.regions }, transient?.frame), label + ' measured board');
+      tally.regions++;
+    }
+    if (!equal(live, summary.reasoning)) {
+      assert.ok(changed, label + ' requires a new board clause');
+      same(summary.reasoning.finding, summary.boardFinding, label + ' historical fallback');
+      same(live, { ...summary.reasoning, finding: board }, label + ' only the measured fallback may change');
+      tally.reused++;
+    }
+    const dynamic = { reason: [live.why], expectation: [live.expected],
+      result: resultClauses({ ...step, reasoning: live, boardFinding: board }) };
     const render = clause => resolutionSentence(clause, viewer.palette, step.choice) ?? null;
     const legacy = { reason: step.rationale, expectation: step.expected, result: step.result };
     const clauses = { reason: [step.reasoning.why], expectation: [step.reasoning.expected], result: resultClauses(step) };
@@ -91,6 +135,12 @@ function checkNative(code) {
       const shown = presentations.find(item => item.status === 'composed_qualified') ?? presentations[0];
       assert.equal(shown.status, baseline.status, id + ' admission');
       assert.equal(shown.text, baseline.text, id + ' displayed English');
+      const current = dynamic[field].map(clause => explanationPresentation({ field, clause, knownEvidence,
+        choice: step.choice, palette: viewer.palette, gameCode: code, legacy: legacy[field], returnedRef: live.evidenceRef }));
+      const displayed = current.find(item => item.status === 'composed_qualified') ?? current[0];
+      assert.equal(displayed.status, baseline.status, id + ' live admission');
+      assert.equal(displayed.text, baseline.text, id + ' live displayed English');
+      tally.fields++;
       if (shown.status === 'composed_qualified') {
         assert.equal(reviewed.verdict, 'approved', id);
         assert.equal(shown.text, candidate, id);
@@ -135,9 +185,186 @@ function checkResets() {
   return { resets: 5, fields: 15, white };
 }
 
-const games = Object.fromEntries(['FT09', 'SPOR', 'ESCT'].map(code => [code, checkNative(code)]));
+const games = {};
+for (const code of ['FT09', 'SPOR', 'ESCT']) games[code] = await checkNative(code);
 const resets = checkResets();
 assert.deepEqual(Object.values(games).map(item => [item.fields, item.orange]), [[225, 0], [363, 59], [354, 125]]);
+
+
+assert.deepEqual(enriched, {
+  FT09: { regions: 69, reused: 0, fields: 225 },
+  SPOR: { regions: 107, reused: 0, fields: 363 },
+  ESCT: { regions: 88, reused: 13, fields: 354 },
+});
+
+// Restore each parent from the same bytes. Only reviewed source hashes can vary.
+// Each row holds this merge, e2b16336, e9a20a99 and a892ea9f in that order.
+const joined = {
+  "src/sic/choice-rationale.ts": [
+    "6bbf178e26669b0b0b636a1de4a3adf465713948f4e5c0c341cc210787d01846",
+    "6bbf178e26669b0b0b636a1de4a3adf465713948f4e5c0c341cc210787d01846",
+    "b0b4ce681489e0411a8a6399ce00f4bd27b98b923f9959d954e4fa35b0fca293",
+    "b0b4ce681489e0411a8a6399ce00f4bd27b98b923f9959d954e4fa35b0fca293"
+  ],
+  "src/sic/reasoning-english.ts": [
+    "84c0cdfaf69fd8a4ef5825d9c2ce7d01536637ecc1417747d99c7446232ac078",
+    "3a19cdc6ab6301ea954ec2cd62ec06c814c0a4dc1a6b05f12b0921adf2fe833c",
+    "1806d23935e204fe1dae7e3b52aaa3b06aa468e17fd328d4698a5848b8d205e8",
+    "4d221b39a8ef123d0fcce3113e8990287c5c5dbe73b7ef3369c73b4b93767a41"
+  ],
+  "src/sic/resolution-reasoning.ts": [
+    "d6a79384e5d63c8c7539aa6fc618b1789981942f75d18f3e5a922095d575c062",
+    "e019310a7e2f062964b36f03ed60450e1a0f8a33193220188bc8019295518389",
+    "12ae6e3d15bc8883b8d77308b9082a3003769cd322426659928781c3cd0f5ced",
+    "aab6563ab7634799735bfabb23debb94a41e9cc1a7124a1c2a81a342b6dc1a60"
+  ],
+  "src/sic/resolution-language-en.ts": [
+    "e5c75a27b7ea6cc0a583c07987e83130f9f2312f66b423de47bf22c00baf3b78",
+    "e5c75a27b7ea6cc0a583c07987e83130f9f2312f66b423de47bf22c00baf3b78",
+    "7c3f11fc6340b4729700b28627c19864ca4b33e2e85fcf3ad84d79b69bb5e715",
+    "7c3f11fc6340b4729700b28627c19864ca4b33e2e85fcf3ad84d79b69bb5e715"
+  ],
+  "src/sic/resolution-summary.ts": [
+    "33233577e48f5f01020d4309721b8612b8f1be33d6c98030e992119ffdcab1c9",
+    "33233577e48f5f01020d4309721b8612b8f1be33d6c98030e992119ffdcab1c9",
+    "9d5bcf60551a9ffa5635d530dd56b34273201c6e1e8249694ae961f2c8369269",
+    "9d5bcf60551a9ffa5635d530dd56b34273201c6e1e8249694ae961f2c8369269"
+  ],
+  "src/sic/completion-evidence.ts": [
+    "edc61ad5f3a95e8485516f592f2dfb880f1f827cd85d6ff37284fd237f1c2e78",
+    "edc61ad5f3a95e8485516f592f2dfb880f1f827cd85d6ff37284fd237f1c2e78",
+    "864d749fecc086762c832e9170806cbf259096a0c36f493e61fe77a53ccc6558",
+    "864d749fecc086762c832e9170806cbf259096a0c36f493e61fe77a53ccc6558"
+  ],
+  "src/logos-engine/v6-native-runtime.ts": [
+    "734d06c29df73a03dac4e83be01a7e729135be2c638385f2e4435ed5e69723c9",
+    "03a00ed54325a35d6d1fe652c64120bbaed4bf129778a9eb00e467d24f9a18e6",
+    "03a00ed54325a35d6d1fe652c64120bbaed4bf129778a9eb00e467d24f9a18e6",
+    "03a00ed54325a35d6d1fe652c64120bbaed4bf129778a9eb00e467d24f9a18e6"
+  ],
+  "src/sic/prepared-return.ts": [
+    "33154ec6374261e4f075bcf212d302e923417c56b79fd5bccb8d95b5f5421228",
+    "aea7094d65a4161db61135b57bc12aa3bf5e30dbc433d3ad5160f6c1c07e7866",
+    "33154ec6374261e4f075bcf212d302e923417c56b79fd5bccb8d95b5f5421228",
+    "aea7094d65a4161db61135b57bc12aa3bf5e30dbc433d3ad5160f6c1c07e7866"
+  ],
+  "src/sic/choice-input-rationale.ts": [
+    "02e84d39801d8eed401c9e36394a637d6a37fd5762d002a95bcbc2728900bb3b",
+    "5f2066329c23fd5bed158e2fa39b7af14f4b987a93ee8a38cb2e831997b83ac6",
+    "c0f38d9986523215b037e99ee59e8be45f8ed84db0df5a7efda879b5a4e278e3",
+    "cf670c5be2588a3cb0752d6b2be1bde1fd2fce663b8381175151d357bef2f9e7"
+  ],
+  "src/sic/choice-prepared-rationale.ts": [
+    "5744ddecdd189571fee6450727074de9621d5b85d21913cc4bdf9f2da1427f27",
+    "3b33ea59400179e8df7ff03cb1d61539a4781482a06097afee382aff313def21",
+    "70b8476b4e41ec427169883e97d8c39e121aff78f09147283ccb657195d44d3c",
+    "2f6865cedfd1f5c2fbe656b46bd87bbb344d539cb050594b4356c72939124c77"
+  ],
+  "src/sic/test-prepared-effects.ts": [
+    "3e4ffca7547d10c7664d634bd3e03b952c2fec7ce31df1ffe8b646ffd6c6ee32",
+    "56e25cb1208cc2f146351117ebcbaed804a912b79567271f04abd11dcff901f2",
+    "3e4ffca7547d10c7664d634bd3e03b952c2fec7ce31df1ffe8b646ffd6c6ee32",
+    "56e25cb1208cc2f146351117ebcbaed804a912b79567271f04abd11dcff901f2"
+  ],
+  "src/sic/public-input-exploration.ts": [
+    "660e5dfa9419694fac87b2f2d799daadfa1cc570e2cccb283e7d246ba3da9fbd",
+    "bebd2491d3c3d317e660a3d5713b1467a6bfd08086cf9fbb44166650b08e8136",
+    "40f3a3ed33023c7aaf1c0b6f88a2035e8490e22dc5242b5078ff5b67434a6b39",
+    "202e85aa095ba15024ec94d9bf4f70c21a2ef0fa5dc34a0a0eee7db7967ae1bb"
+  ],
+  "src/sic/input-return.ts": [
+    "4084a2512f1b8ff16523fcfe3ae4e901fa0aa314bbcd5ca82b722ce9d6393406",
+    "47b64eb47f70c2ead71b43c57302329138cdff5dedd99efb009ea957f0f07efe",
+    "4084a2512f1b8ff16523fcfe3ae4e901fa0aa314bbcd5ca82b722ce9d6393406",
+    "47b64eb47f70c2ead71b43c57302329138cdff5dedd99efb009ea957f0f07efe"
+  ],
+  "src/sic/choice-actor-rationales.ts": [
+    "75af8968bd54c3b9592516ff28fb6f535a208c0f03f34d9495982de8563274a2",
+    "75af8968bd54c3b9592516ff28fb6f535a208c0f03f34d9495982de8563274a2",
+    "06c8dc3a3fd32cb9e9c66a82a3c68896ddc80f775e7be3079a45b9ff63cf1266",
+    "06c8dc3a3fd32cb9e9c66a82a3c68896ddc80f775e7be3079a45b9ff63cf1266"
+  ],
+  "src/sic/observed-actor-composition.ts": [
+    "74d41a30eb717809cedc0a5bc5dfafdcc504f50d9f164e81d0a397d1aec6497f",
+    "74d41a30eb717809cedc0a5bc5dfafdcc504f50d9f164e81d0a397d1aec6497f",
+    "37544abce8c616c5f1b6d3b03ba0d94b8fdeab235c1cedff62d5bc537cf59838",
+    "37544abce8c616c5f1b6d3b03ba0d94b8fdeab235c1cedff62d5bc537cf59838"
+  ],
+  "src/sic/choice-route-rationales.ts": [
+    "105d17989072e31db01590c6df48845cb3a8ecf01f108e09a12a21c3ab02eaa4",
+    "e906ceb243b49a71515f74808adee4888110633ec134d88ded6d6b08a490333d",
+    "924daadd48606d9626d11c8fb881a1b6742cffc641133ccfac75dca4f03d7030",
+    "e906ceb243b49a71515f74808adee4888110633ec134d88ded6d6b08a490333d"
+  ],
+  "src/sic/framed-contact.ts": [
+    "6af7b0a63fbe6ea9c7dd353d3ba7c5d2c7b0d21d89d38935df4138953267a083",
+    "e4a43c2058e9605aefc4fbc61af885517ffa7322b8c027b3afe10c39e41101dc",
+    "6af7b0a63fbe6ea9c7dd353d3ba7c5d2c7b0d21d89d38935df4138953267a083",
+    "e4a43c2058e9605aefc4fbc61af885517ffa7322b8c027b3afe10c39e41101dc"
+  ]
+};
+const specific = {
+  "docs/diagnostics/sic-clarity-lot-3/review-lot3.json": {
+    "src/sic/choice-route-rationales.ts": [
+      "105d17989072e31db01590c6df48845cb3a8ecf01f108e09a12a21c3ab02eaa4",
+      "a37bcb05ff9dcf7710ac7e9e171eb35c016f8d503636532e6c127dce32df91f1",
+      "924daadd48606d9626d11c8fb881a1b6742cffc641133ccfac75dca4f03d7030",
+      "e906ceb243b49a71515f74808adee4888110633ec134d88ded6d6b08a490333d"
+    ]
+  }
+};
+const pinnedCatalogues = {
+  "docs/diagnostics/sic-choice-rationale-109/review-ft09.json": [
+    "fda0b2395767d80611ca05319a22de1dd2c51c6dda0062b0efb0e7d24df727f6",
+    "def9bd2a04f03c8d3d43e657c1e7679d68ddeb3671cca0ae479a8f503cb946ca",
+    "74042546e4c9aa45ea7ed3b56f1a9d3fb021563c99b3285c15a75d91b778499b"
+  ],
+  "docs/diagnostics/sic-choice-rationale-109/review-esct.json": [
+    "9b947e44397ce47c9ce578b3396a0ed3f3b4bc211b3bf2840f1bf536b0f38e28",
+    "079495413f0e24b6c18395be73a454a06a09882662618e9e5d82deeace81839b",
+    "757677a0d7cf2824e987d222f848a857b14ae2e201d63c6f93ae27fef82a1af2"
+  ],
+  "docs/diagnostics/sic-choice-rationale-109/review-spor.json": [
+    "c96c96614ccdfad1bb88dfae36c243fe813ad95e165d5e2696f7c103d59614fa",
+    "5cd9f45934bce2ce304580a8d1fcd870ae6ab7adff91f75374e05b26d21f534a",
+    "9355c64568201790b4e896aeba6dfddda47b627376e6dd66428cb4ec684fd505"
+  ],
+  "docs/diagnostics/sic-choice-rationale-109/review-recovery.json": [
+    "094514b1acc5f2225d16a52ecf92538ffa3f305aecdf29a64ae260e0de83d990",
+    "e7e979e77fad2f703c610d642e2efb3fb1abf80fe9617e0f411be7a2c410de36",
+    "fc4b41a61bc38462209ac162121b8e2c02d7e44c5daf216f4bdacfe1cde75fcf"
+  ],
+  "docs/diagnostics/sic-choice-rationale-109/review-scope.json": [
+    "dbc9f6ff0d4476f388e6c7c2bbe588fff940dc2b19caa20ad8fde34120c24f80",
+    "40f238c01ed0fa8c9d5a794ce4db865ef93def022b97fc0329f378a82a9cba44",
+    "dbc9f6ff0d4476f388e6c7c2bbe588fff940dc2b19caa20ad8fde34120c24f80"
+  ],
+  "docs/diagnostics/sic-choice-rationale-109/review-scope-b.json": [
+    "420bc2c75d30998e73aacaf9291e92748ef513f293ccb9399fc09f46cd901158",
+    "59aafd84d95181e0cc900bed2b95fef90e325e225f27a6aea42d89dd24744ebf",
+    "420bc2c75d30998e73aacaf9291e92748ef513f293ccb9399fc09f46cd901158"
+  ],
+  "docs/diagnostics/sic-clarity-lot-3/review-lot3.json": [
+    "689b0afd8ddac163d9a5dc47121bc25c456167936d6677c349d575788e64ed98",
+    "80df2f9fbac93aa243d15d74abf865aa15755e58a02fdf864630b0541b8e32be",
+    "5ba7b6f1c40510c34974c9540848a9eed2aea8735a7847b62dad7dc43694f6c9"
+  ]
+};
+const checked = new Set();
+for (const [file, parents] of Object.entries(pinnedCatalogues)) {
+  const raw = bytes(file).toString();
+  const restored = parents.map(() => raw);
+  for (const {path, sha256} of JSON.parse(raw).sourceFingerprints) {
+    if (!joined[path]) continue;
+    const [source, ...old] = specific[file]?.[path] ?? joined[path];
+    assert.equal(sha256, source, path);
+    assert.equal(digest(bytes(path)), source, path);
+    old.forEach((hash, i) => { restored[i] = restored[i].replace(source, hash); });
+    checked.add(path);
+  }
+  assert.deepEqual(restored.map(digest), parents, file + ' exact parents');
+}
+assert.equal(checked.size, Object.keys(joined).length);
 
 // Only the pinned source replacements may differ from the active 966661d1 catalogues.
 // Reversing them must reconstruct the original catalogue byte for byte, including all refusals.
@@ -296,10 +523,9 @@ const checkedNinth = new Set();
 const checkedEighth = new Set();
 const checkedSeventh = new Set();
 const checkedFourth = new Set();
-const refresh = process.argv.includes('--refresh'), updates = new Map();
 for (const [key, original] of Object.entries(originals)) {
   const name = directory + 'review-' + key + '.json', raw = bytes(name).toString();
-  let previous = raw, current = raw, parentTwo = raw, parentThree = raw;
+  let previous = raw, parentTwo = raw, parentThree = raw;
   let priorBranch = raw, priorMain = raw;
   for (const source of JSON.parse(raw).sourceFingerprints) {
     const pair = replacements[source.path], update = fourth[source.path];
@@ -309,7 +535,7 @@ for (const [key, original] of Object.entries(originals)) {
     const prior = update?.[1] ?? pair?.[1];
     if (latest && prior) assert.equal(latest[0], prior, source.path + ' pre-C7 producer');
     const branch = lotThree[source.path];
-    const initial = pair?.[0] ?? update?.[0] ?? latest?.[0] ?? eighth[source.path]?.[0] ?? branch?.[0] ?? source.sha256;
+    const initial = pair?.[0] ?? update?.[0] ?? latest?.[0] ?? eighth[source.path]?.[0] ?? branch?.[0] ?? joined[source.path]?.[1] ?? source.sha256;
     const currentPair = eighth[source.path];
     const preEighth = latest?.[1] ?? prior ?? currentPair?.[0] ?? initial;
     if (currentPair) {
@@ -353,7 +579,11 @@ for (const [key, original] of Object.entries(originals)) {
     if (onMain !== onThree) checkedMain.add(source.path);
     expected = releaseProducers[source.path] ?? onBranch;
     if (expected !== onBranch) checkedRelease.add(source.path);
-    const recorded = refresh ? initial : expected;
+    if (joined[source.path]) {
+      assert.equal(expected, joined[source.path][1], source.path + ' before lot 4');
+      expected = joined[source.path][0];
+    }
+    const recorded = expected;
     priorBranch = priorBranch.replace(recorded, onBranch);
     priorMain = priorMain.replace(recorded, onMain);
     parentTwo = parentTwo.replace(recorded, onTwo);
@@ -363,12 +593,10 @@ for (const [key, original] of Object.entries(originals)) {
     assert.equal(source.sha256, recorded, name + ' source fingerprint');
     if (update) checkedFourth.add(source.path);
     previous = previous.replace(expected, initial);
-    current = current.replace(initial, expected);
   }
   assert.equal(digest(previous), original, name + ' historical catalogue');
   assert.deepEqual([digest(parentTwo), digest(parentThree)], parentCatalogues[key], name + ' both parent catalogues');
   assert.deepEqual([digest(priorBranch), digest(priorMain)], releaseParents[key], name + ' PR 324 parents');
-  updates.set(name, current);
 }
 assert.equal(checkedMain.size, Object.keys(mainSinceLotThree).length, 'All main replacements are accounted for');
 assert.equal(checkedRelease.size, Object.keys(releaseProducers).length, 'All release replacements are accounted for');
@@ -381,5 +609,5 @@ assert.equal(checkedNinth.size, Object.keys(ninth).length, 'Every C9 source must
 assert.equal(checkedEighth.size, Object.keys(eighth).length, 'Every C8 source must be accounted for');
 assert.equal(checkedSeventh.size, Object.keys(seventh).length, 'Every C7 fingerprint must match a source record');
 assert.equal(checkedFourth.size, Object.keys(fourth).length, 'Every C4 fingerprint must match a source record');
-if (refresh) for (const [name, content] of updates) writeFileSync(path(name), content);
-console.log(JSON.stringify({ games, resets, refreshed: refresh }));
+
+console.log(JSON.stringify({ games, resets, enriched, producerCount: checked.size }));
