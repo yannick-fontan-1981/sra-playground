@@ -1,3 +1,5 @@
+import { InnerVoice, type VoiceEntry } from './sic/inner-voice.ts';
+import { showDialogue } from './sic/inner-voice-view.ts';
 /// <reference types="vite/client" />
 import './styles.css';
 import { fallbackPalette } from './runtime/display-palette.ts';
@@ -2173,12 +2175,14 @@ let spaceReturns: readonly SpaceReturn[] = [];
 let stckRankReturns: readonly (StckRankTrial & { sessionId: string; sequence: number })[] = [];
 let agentReturns: readonly DirectionalReturn[] = [];
 type AgentReturnDraft = { sessionId: string; sequence: number; action: AgentAction; before: GameObservation;
-  next: GameObservation; decision: V6AgentSnapshot | null; acquired?: V6AgentSnapshot };
+  next: GameObservation; decision: V6AgentSnapshot | null; acquired?: V6AgentSnapshot; voice?: VoiceEntry };
 const pendingSicReturns: AgentReturnDraft[] = [];
 const sicDisplayEnabled = new URLSearchParams(window.location.search).get('sicDisplay') !== 'off';
 sicPanel.hidden = !sicDisplayEnabled;
 let objectiveLedger: { sessionId: string; entries: readonly PursuedObjective[] } | null = null;
 const resolutionHistory = new ResolutionHistory();
+const innerVoice = sicDisplayEnabled && new URLSearchParams(window.location.search).get('innerVoice') !== 'off'
+  ? new InnerVoice() : null;
 let manualReturns: readonly DirectionalReturn[] = [];
 let manualSequence = 0;
 let lastSicReturns: readonly DirectionalReturn[] | null = null;
@@ -2242,6 +2246,7 @@ async function presentAgentRecovery(recover:()=>Promise<GameObservation>, method
     const next=await recover();
     await present(next,generation);
     if (generation===selectionGeneration && state?.sessionId && state.reason) {
+      innerVoice?.reset();
       resolutionHistory.recordRecovery(state.sessionId, state.level, state.sequence, method, state.reason, state.recoveryChoice, recoveryBoard, next);
     }
     return next;
@@ -2277,6 +2282,7 @@ const agent = new BrowserV6Agent({
     busy = true;
     updateInterface();
     try {
+      if (nativeSnapshot?.level === before.level) innerVoice?.prepare(nativeSnapshot, action, before.frame);
       const actionStarted = performance.now();
       const next = await runtime.action(action.id, action.id === 6 ? action.data : undefined);
       const executionMs = performance.now() - actionStarted;
@@ -2310,6 +2316,8 @@ const agent = new BrowserV6Agent({
     if (last && last.sessionId !== state.sessionId) pendingSicReturns.length = 0;
     else if (last && !last.acquired && last.sequence === state.sequence && state.actions === last.sequence && state.status !== 'error') {
       last.acquired = state;
+      last.voice = innerVoice?.acquire(state, last.next.frame, last.next.frames,
+        last.next.levelsCompleted > last.before.levelsCompleted);
       const recorded = readRecordedResolutionReturns({
         sessionId: last.sessionId, sequence: state.sequence, trace: state.trace,
       });
@@ -2320,7 +2328,11 @@ const agent = new BrowserV6Agent({
       }
     }
     if (state.status === 'stopped' && state.sessionId && state.reason) {
-      resolutionHistory.recordStop(state.sessionId, state.level, state.reason, readResolutionStop(state));
+      resolutionHistory.recordStop(state.sessionId, state.level, state.reason, readResolutionStop(state),
+        innerVoice && !state.pendingAction && state.reason === 'no_admissible_prefix' ? {
+          suspended: true, question: 'Can I test the next step?',
+          answer: 'No command was authorized. The next test remains open.'
+        } : undefined);
     }
     agentState = state;
     refreshSrcEditor(state);
@@ -2329,7 +2341,7 @@ const agent = new BrowserV6Agent({
 });
 const refreshSrcEditor = bindSrcStrategyEditor(sicPanel.querySelector<HTMLElement>('[data-sic-src-editor]')!, agent);
 
-function projectAgentReturn({ sessionId, sequence, action, before, next, decision: nativeSnapshot, acquired }: AgentReturnDraft): void {
+function projectAgentReturn({ sessionId, sequence, action, before, next, decision: nativeSnapshot, acquired, voice }: AgentReturnDraft): void {
   let decision: NativeResolution | null = null;
   if (nativeSnapshot?.level === before.level && nativeSnapshot.phase === 'authorised_not_executed') {
     try { decision = readNativeResolution(nativeSnapshot); } catch { /* An optional explanation was unavailable. */ }
@@ -2342,7 +2354,7 @@ function projectAgentReturn({ sessionId, sequence, action, before, next, decisio
     const manipulation = rememberRoleExperiment(before, next, sequence, action.id, decision, outcome ?? null);
     const detailed = outcome ? { ...receipt, nativeCheck: outcome, ...(manipulation ? { manipulation } : {}) } : receipt;
     if (outcome) agentReturns = [...agentReturns.slice(0, -1), detailed];
-    resolutionHistory.capture(detailed, decision, before.frame, next.frame, next.frames);
+    resolutionHistory.capture(detailed, decision, before.frame, next.frame, next.frames, voice);
     const entries = objectiveLedger?.sessionId === sessionId ? objectiveLedger.entries : [];
     objectiveLedger = { sessionId, entries: recordPursuedObjective(entries, receipt) };
   }
@@ -2359,7 +2371,7 @@ function projectAgentReturn({ sessionId, sequence, action, before, next, decisio
   }
 }
 
-function retainResolutionReturn({ sessionId, sequence, action, before, next, decision, acquired }: AgentReturnDraft): void {
+function retainResolutionReturn({ sessionId, sequence, action, before, next, decision, acquired, voice }: AgentReturnDraft): void {
   // Keep the summary when the detailed frame history rolls over during a long run.
   // Record only bounded crops and the native decision fields, without rebuilding the review panels.
   try {
@@ -2382,7 +2394,7 @@ function retainResolutionReturn({ sessionId, sequence, action, before, next, dec
       ...(gate && before.level === next.level ? { pressureProof: { before: cropReturn(before.frame, gate, 1),
         after: cropReturn(next.frame, gate, 1) } } : {}) }, before.frame, next.frame,
     before.level !== next.level || before.state !== next.state, undefined, { before, after: next });
-    resolutionHistory.capture(receipt, plan, before.frame, next.frame, next.frames);
+    resolutionHistory.capture(receipt, plan, before.frame, next.frame, next.frames, voice);
   } catch { /* A display projection cannot interrupt the agent's run. */ }
 }
 
@@ -2427,6 +2439,11 @@ function updateSicPanel(): void {
       mode === 'agent' && objectiveLedger && objectiveLedger.sessionId === state?.sessionId && state.status !== 'error'
         ? objectiveLedger.entries.filter(item => item.last <= state.sequence) : [],
       mode === 'agent' ? resolutionHistory.within(state?.sessionId) : []);
+    if (innerVoice && mode === 'agent' && board && state?.pendingAction && state.level === board.level) {
+      const preview = innerVoice.prepare(state, state.pendingAction, board.frame);
+      const current = sicPanel.querySelector('#sic-present');
+      if (current) showDialogue(current, 'before', preview);
+    }
   };
   if (pendingSicReturns.length && !sicSummaryPane.closest('[hidden]') && document.visibilityState === 'visible') {
     window.requestAnimationFrame(() => renderWhenIdle(5));

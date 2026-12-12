@@ -1,3 +1,5 @@
+import type { VoiceEntry } from './inner-voice.ts';
+import { voiceLinks, type Dialogue } from './inner-voice-common.ts';
 import { capturePassages } from './passage-proof.ts';
 import { captureReading, type DecisionReading } from './decision-reading.ts';
 import type { NativeBox, NativeProjectedMove, NativeRows } from '../logos-engine/v6-native-types.ts';
@@ -29,6 +31,7 @@ export interface ResolutionRecoveryEvent {
 }
 
 export interface ResolutionStep {
+  readonly voice?: VoiceEntry;
   readonly reading?: DecisionReading;
   readonly choice?: ResolutionEvidence['choice'];
   readonly reasoning?: ResolutionReasoning;
@@ -88,6 +91,7 @@ export interface ResolutionLevel {
   readonly phases: readonly ResolutionStep[];
   readonly timeline: readonly ResolutionStep[];
   readonly stop?: string;
+  readonly suspension?: Dialogue;
   readonly stopEvidenceAction?: number;
   readonly stopCode?: string;
   readonly stoppedAt?: { readonly action: number; readonly result: string; readonly plannedTest?: ResolutionEvidence['plannedTest'] };
@@ -124,7 +128,7 @@ type Landmark = { readonly priority: number; readonly step: ResolutionStep; read
   readonly unchangedClick?: UnchangedClick };
 type Recovery = { readonly text: string; readonly clause: Clause; readonly events: NonNullable<ResolutionStep['recoveryEvents']> };
 type MutableLevel = { actions: number; decisions: number; reasons: number; checks: number; contradictions: number; completedAt?: number; stop?: string;
-  stopEvidenceAction?: number; stopCode?: string;
+  stopEvidenceAction?: number; stopCode?: string; suspension?: Dialogue;
   lastReceipt?: { readonly returnedRef: string; readonly decisionRef: string };
   entryBoard?: NativeRows; entryAction?: number; lastDecisionBoard?: NativeRows; lastDecisionAction?: number;
   readonly actionsByNumber: Map<number, Landmark>; readonly recoveries: Map<number, Recovery>;
@@ -628,6 +632,7 @@ export class ResolutionHistory {
       level.entryAction = action.sequence;
     }
     level.actions++;
+    level.suspension = undefined;
     level.stop = undefined;
     level.stopCode = undefined;
     level.stopEvidenceAction = undefined;
@@ -662,16 +667,22 @@ export class ResolutionHistory {
     return entries ? event : undefined;
   }
 
-  recordStop(sessionId: string, level: number, reason: string, evidence?: ResolutionStopEvidence): void {
+  recordStop(sessionId: string, level: number, reason: string, evidence?: ResolutionStopEvidence, suspension?: Dialogue): void {
+    if (suspension?.suspended && sessionId && (!this.session || this.session === sessionId) && !this.levels.has(level)) {
+      this.session = sessionId;
+      this.levels.set(level, {actions:0, decisions:0, reasons:0, checks:0, contradictions:0,
+        actionsByNumber:new Map(), recoveries:new Map(), recordedEffects:new Map()});
+    }
     const current = this.levels.get(level);
     if (sessionId !== this.session || !current || current.completedAt) return;
     current.stop = evidence?.description ?? stopCause[reason] ?? reason;
     current.stopCode = reason;
+    current.suspension = suspension?.suspended ? {...suspension} : undefined;
     const lossAction = evidence?.lossAction;
     current.stopEvidenceAction = lossAction !== undefined && current.actionsByNumber.has(lossAction) ? lossAction : undefined;
   }
 
-  capture(receipt: DirectionalReturn, plan: NativeResolution | null, before?: NativeRows, after?: NativeRows, frames?: readonly NativeRows[]): void {
+  capture(receipt: DirectionalReturn, plan: NativeResolution | null, before?: NativeRows, after?: NativeRows, frames?: readonly NativeRows[], voice?: VoiceEntry): void {
     const level = this.levels.get(receipt.fromLevel);
     const entry = level?.actionsByNumber.get(receipt.sequence);
     if (!level || receipt.sessionId !== this.session || !entry || entry.captured) return;
@@ -724,7 +735,10 @@ export class ResolutionHistory {
         && receipt.publicResponse?.commandsUnchanged && !step.returnedToStart && !step.completed
       ? { family, fingerprint, position: receipt.clickPosition.join(',') } : undefined;
     const reading = captureReading(step.choice, receipt, before, after, frames);
-    level.actionsByNumber.set(receipt.sequence, { priority, step: { ...step, ...(reading && { reading }), ...(decisionBoard ? { decisionBoard } : {}),
+    const bound = voice && voice.session === receipt.sessionId && voice.level === receipt.fromLevel
+      && voice.action === receipt.sequence && voice.command === receipt.command && voice.selected === choiceRef
+      && voice.returned === observationRef;
+    level.actionsByNumber.set(receipt.sequence, { priority, step: { ...step, ...(bound && {voice}), ...(reading && { reading }), ...(decisionBoard ? { decisionBoard } : {}),
       ...(passageProof ? { passageProof } : {}), ...(controlSprites ? { controlSprites } : {}) },
       captured: true, measured, decided, returnIdentity, unchangedClick });
   }
@@ -759,9 +773,12 @@ export class ResolutionHistory {
       return before && before.beforeAction <= action ? { ...before, ...proof, action: null }
         : { level: source.level, ...proof, action: null };
     };
+    const resolveVoice = voiceLinks([...this.levels.values()].flatMap(record =>
+      [...record.actionsByNumber.values()].map(item => item.step)));
     return [...this.levels].map(([level, record]) => {
       const history = [...record.actionsByNumber.values()];
-      const entries = history.map(({ step: captured, priority, measured }, index) => {
+      const entries = history.map(({ step: original, priority, measured }, index) => {
+        const captured = original.voice ? {...original, voice:resolveVoice(original.voice)} : original;
         const effect = record.recordedEffects.get(captured.action);
         const evidence = new Map<string, ResolutionEvidenceSource>();
         for (const source of captured.evidence ?? []) {
@@ -809,6 +826,7 @@ export class ResolutionHistory {
       const stoppedAt = last ? { action: last.action, result: last.result, ...(plannedTest ? { plannedTest } : {}) } : undefined;
       const repeatedReturns = stop ? findRepeatedReturns(history, record.recoveries) : undefined;
       return { level, actions, decisions, reasons, checks, contradictions, completedAt, stop, stopCode, stopEvidenceAction, stoppedAt, repeatedReturns, recentObjectives,
+        ...(record.suspension && {suspension:record.suspension}),
         phases: selectPhases(entries), timeline: entries.map(item => item.step), omitted: actions - decisions };
     });
   }

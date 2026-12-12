@@ -1,0 +1,92 @@
+import type { NativeProposal, NativeRows } from '../logos-engine/v6-native-types.ts';
+import type { AgentAction } from '../runtime/contracts.ts';
+import type { V6AgentSnapshot } from '../runtime/v6-agent.ts';
+import { readNativeResolution } from './native-resolution.ts';
+import type { Dialogue, Prepared, VoiceAdapter, VoiceFact, VoiceRead, VoiceVerdict } from './inner-voice-common.ts';
+import { createActorVoice } from './inner-voice-actors.ts';
+import { createDisplayVoice } from './inner-voice-displays.ts';
+import { createMaterialVoice } from './inner-voice-material.ts';
+
+export type VoiceLocation = {level:number; action:number};
+export type VoiceEntry = VoiceLocation & {
+  session:string; command:number; selected:string; returned:string;
+  before?:Dialogue; after?:Dialogue; read?:VoiceRead; fact?:VoiceFact;
+  verdicts?:Record<string,VoiceVerdict>;
+  source?:VoiceLocation; usedAt?:readonly VoiceLocation[];
+};
+
+const observers = () => [createActorVoice(), createDisplayVoice(), createMaterialVoice()];
+
+// Separate from solver memory and from the asynchronous rendering queue.
+// A preview can only inspect the current ticket. Only an acquisition may
+// enter an observation into the history used to assess a later choice.
+export class InnerVoice {
+  private session?: string;
+  private adapters: VoiceAdapter[] = [];
+  private pending?: Omit<VoiceEntry,'returned'> & { acquire: Prepared['acquire'] };
+  private lastProposal?: unknown;
+
+  reset() {
+    this.adapters = [];
+    this.pending = undefined;
+    this.session = undefined;
+    this.lastProposal = undefined;
+  }
+
+  prepare(state: V6AgentSnapshot, action: AgentAction, before: NativeRows): Dialogue | undefined {
+    const { sessionId: session, sequence, level } = state;
+    if (!session || state.phase !== 'authorised_not_executed' || state.actions !== sequence) {
+      this.reset();
+      return;
+    }
+    try {
+      const n = sequence + 1;
+      if (session !== this.session || (this.pending && this.pending.action !== n)) {
+        this.reset();
+        this.session = session;
+        this.adapters = observers();
+      }
+      const cached = this.pending;
+      this.pending = undefined;
+      const proposal = state.proposal as NativeProposal | null;
+      const plan = readNativeResolution(state);
+      const choice = plan?.resolutionEvidence?.choice;
+      const at = choice?.capturedAt, index = plan?.nextIndex;
+      if (!proposal || !plan || !at || index == null || at.sequence !== sequence || at.level !== level
+          || at.stepIndex !== index || !at.observationRef.startsWith(session + ':epoch:' + level + ':revision:')) return;
+      const ref = at.observationRef, command = action.id;
+      const selected = proposal.actions[index];
+      if (selected?.action_ref !== 'ACTION' + command || (action.id === 6 &&
+          (selected.data?.x !== action.data.x || selected.data?.y !== action.data.y))) return;
+      if (cached && proposal === this.lastProposal && cached.selected === ref && cached.command === command) {
+        this.pending = cached;
+        return cached.before;
+      }
+      for (const adapt of this.adapters) {
+        const draft = adapt({session,n,level,ref,index,command,before,proposal,plan});
+        if (!draft) continue;
+        this.lastProposal = proposal;
+        this.pending = {session,action:n,level,command,selected:ref,acquire:draft.acquire,
+          before:draft.before && Object.freeze({...draft.before}), read:draft.read && Object.freeze({...draft.read})};
+        return this.pending.before;
+      }
+    } catch { this.reset(); } // Missing display evidence must never block a command.
+  }
+
+  acquire(state: V6AgentSnapshot, after: NativeRows, frames: readonly NativeRows[], credit: boolean): VoiceEntry | undefined {
+    const draft = this.pending;
+    this.pending = this.lastProposal = undefined;
+    if (!draft) return;
+    try {
+      const { acquire, ...entry } = draft;
+      if (state.sessionId !== entry.session || entry.action !== state.sequence || state.actions !== state.sequence
+          || state.status === 'error') { this.reset(); return; }
+      const outcome = readNativeResolution(state)?.outcome;
+      const returned = outcome?.observationRef;
+      if (!outcome || !returned || returned === entry.selected || !returned.startsWith(entry.session + ':epoch:')) return;
+      const result = acquire({after, frames, outcome, credit});
+      if (!result && !entry.before && !entry.read) return;
+      return {...entry, returned, ...result};
+    } catch { this.reset(); }
+  }
+}

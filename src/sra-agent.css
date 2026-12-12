@@ -192,3 +192,11 @@
 @media(max-width:900px){.is-agent-mode .minimal-play-area{grid-template-columns:minmax(0,1fr) 280px}.is-agent-mode .minimal-play-area .board-column,.is-agent-mode .minimal-control-column{padding:22px 18px}}
 @media(max-width:760px){.is-agent-mode .minimal-play-area{grid-template-columns:1fr}.is-agent-mode .minimal-control-column{border-left:0;border-top:1px solid var(--line)}.is-agent-mode .minimal-control-column #agent-panel{max-width:600px}.agent-live-stats strong{font-size:26px}.agent-live-stats span{font-size:13px}.agent-mode-label{font-size:10px}.sic-panel{padding:20px 16px}.sic-grid{grid-template-columns:1fr}}
 @media(max-width:420px){.agent-mode-label{padding:2px 4px}.mode-tabs{gap:10px}.mode-tabs button{gap:5px}.sic-card dl{grid-template-columns:1fr;gap:3px}.sic-card dd:not(:last-child){margin-bottom:7px}}
+
+/* Timing stays visible when an optional question is collapsed. */
+[data-inner-voice]{border-inline-start:2px solid #778da9;padding:.35rem .7rem;margin:.55rem 0;line-height:1.5}
+[data-inner-voice] p{margin:.35rem 0}
+[data-inner-voice] summary{cursor:pointer}
+[data-inner-voice] button{color:inherit;text-decoration:underline;text-underline-offset:.2em}
+[data-inner-voice] button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+[data-inner-voice] .sic-prewritten-explanation,[data-inner-voice].sic-prewritten-explanation{color:#e89538}

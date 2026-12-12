@@ -1,0 +1,58 @@
+name: Inner Voice observation
+on:
+  push:
+    branches: [docs/inner-voice-20261211]
+    paths:
+      - '.github/workflows/inner-voice.yml'
+      - 'docs/diagnostics/inner-voice/iv04/qualify.txt'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  observation:
+    name: IV / ${{ matrix.check }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        check: [contracts, SS11, PRSM, life, ss10]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Validate types and summary contracts
+        if: matrix.check == 'contracts'
+        run: |
+          npm run typecheck
+          node --test tests/inner-voice-*.test.ts tests/sic-resolution-summary.test.ts
+      - name: Verify ordinary Chromium sessions
+        if: matrix.check == 'SS11' || matrix.check == 'PRSM'
+        run: |
+          python3 -m pip install playwright==1.56.0
+          python3 -m playwright install chromium --only-shell
+          npx vite build
+          python3 -B docs/diagnostics/inner-voice/iv04/browser.py dist receipts --game "${{ matrix.check }}"
+      - name: Verify native references
+        if: matrix.check == 'life' || matrix.check == 'ss10'
+        run: |
+          mkdir -p receipts
+          python3 -m pip install numpy
+          cd docs/diagnostics/inner-voice/iv04
+          node native.mjs "${{ matrix.check }}" --levels "$GITHUB_WORKSPACE/receipts/levels.json" --write
+          cp "${{ matrix.check }}.json" "$GITHUB_WORKSPACE/receipts/"
+      - uses: actions/upload-artifact@v4
+        if: always() && matrix.check != 'contracts'
+        with:
+          name: iv04-${{ matrix.check }}
+          path: receipts/
+          retention-days: 7
+          if-no-files-found: warn
+  continuity:
+    if: contains(github.event.head_commit.message, '[continuity]') || github.event_name == 'workflow_dispatch'
+    uses: ./.github/workflows/sic-continuity.yml

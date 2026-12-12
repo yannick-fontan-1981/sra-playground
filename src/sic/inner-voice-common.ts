@@ -1,3 +1,4 @@
+import type { VoiceLocation, VoiceEntry } from './inner-voice.ts';
 import type { NativeRows, NativeProposal } from '../logos-engine/v6-native-types.ts';
 import type { NativeResolution } from './native-resolution.ts';
 export type VoiceVerdict = 'suspended'|'unknown'|'not-tested'|'confirmed'|'contradicted';
@@ -58,4 +59,30 @@ export function consumes(fact: VoiceFact, read: VoiceRead, session: string, acti
     && Number.isSafeInteger(fact.order) && fact.order > 0 && Number.isSafeInteger(action) && fact.order < action
     && fact.before !== fact.after && citations.includes(fact.after)
     && keys.every(key => typeof fact[key] === 'string' && fact[key].trim() !== '' && fact[key] === read[key]);
+}
+
+
+// Resolve in a fresh projection. A shorter history cannot inherit a future link.
+export function voiceLinks(steps: Iterable<{voice?:VoiceEntry; choice?:{evidence:readonly string[]}}>) {
+  const facts = new Map<string, VoiceEntry | null>();
+  const targets = new Map<number,VoiceLocation[]>();
+  const sources = new Map<number,VoiceLocation>();
+  const consumers = [];
+  for (const item of steps) {
+    const v = item.voice;
+    if (v?.fact && v.fact.order === v.action && v.fact.session === v.session
+        && v.fact.before === v.selected && v.fact.after === v.returned) {
+      facts.set(v.returned, facts.has(v.returned) ? null : v);
+    }
+    if (v?.read && item.choice) consumers.push({v, read:v.read, choice:item.choice});
+  }
+  for (const {v, read, choice} of consumers) {
+    const source = facts.get(read.after);
+    if (!source?.fact || !consumes(source.fact,read,v.session,v.action,choice.evidence)) continue;
+    sources.set(v.action,{level:source.level,action:source.action});
+    const uses = targets.get(source.action) ?? [];
+    uses.push({level:v.level,action:v.action});
+    targets.set(source.action,uses);
+  }
+  return (v:VoiceEntry):VoiceEntry => ({...v,source:sources.get(v.action),usedAt:targets.get(v.action)});
 }
