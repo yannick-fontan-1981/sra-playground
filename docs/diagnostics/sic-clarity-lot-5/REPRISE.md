@@ -1,3 +1,11 @@
+# PR 325 · Premiers résultats de la v390 et reprise des sessions interrompues
+
+GitHub `405f7fb9a28a0383ff344d6c6210d88adfc98b79`, Sites `fb4887dedcbdcac4ee15caa81985ccb423637e5d`, version 390 et mêmes accès revérifiés. Compilation 48993735627, Chromium 48931858963. Sur le domaine publié, SS05 atteint huit niveaux en 393 actions, 1 102 blancs, 77 orange, aucun absent. Les champs des 393 gestes et les 4 030 boutons de référence concordent avec l’archive 16599136936, contrôle `406553-281c0f10-81ddbf14`. A139 vers A138 et A140 vers A139 redonnent le focus au geste cité dans L3. CASC atteint six niveaux en 95 gestes, 284 blancs et un Observed orange.
+
+La lecture parallèle de huit jeux s’est heurtée à l’arrêt du moteur de rendu de cinq onglets Chrome. Aucune de ces parties interrompues ne vaut comme résultat. SS09 relancé depuis L1, puis LS20, SS07, SS01 et SS08 à reprendre en groupes réduits. Relever le tableau de couverture des autres jeux. Les 21 parties Chromium du paquet identique gardent leur preuve indépendante. Contrôles sur main 48993735611 et 48993735614 toujours en cours.
+
+Suivi précédent `d9b692f087e289fcd3068e27dc7df6d6341bf0bc` sur `docs/sic-lot-5-livraison-20261212`.
+
 # PR 325 · Départs depuis L1 et rapprochement du panneau en ligne
 
 Site v390 `fb4887dedcbdcac4ee15caa81985ccb423637e5d` et GitHub main `405f7fb9a28a0383ff344d6c6210d88adfc98b79` inchangés, compilation 48993735627 et contrôles 48931858963 / 48931859054. Le navigateur du programme local n’étant pas installé, le contrôle en ligne passe par Chrome connecté au site privé. Les cinq parcours ordinaires SS09, LS20, SS07, SS01 et SS05 sont lancés depuis L1. Le dernier pointage intermédiaire relève respectivement 188, 218, 221, 101 et 122 commandes en mode SIC. Rejeux sur main 48993735614 et continuité 48993735611 en cours.
