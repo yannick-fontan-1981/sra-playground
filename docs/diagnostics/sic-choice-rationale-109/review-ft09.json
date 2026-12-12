@@ -19,27 +19,27 @@
     },
     {
       "path": "src/sic/choice-rationale.ts",
-      "sha256": "b0b4ce681489e0411a8a6399ce00f4bd27b98b923f9959d954e4fa35b0fca293"
+      "sha256": "6bbf178e26669b0b0b636a1de4a3adf465713948f4e5c0c341cc210787d01846"
     },
     {
       "path": "src/sic/reasoning-english.ts",
-      "sha256": "5136b5f24f56d0fcd083c9ee87b75c49f7777c836da610c572ee1848e5600c62"
+      "sha256": "51bae6e64bec60421459388dd9934a9a03eb3c54d3b48d043bb3a61b6eedf8fb"
     },
     {
       "path": "src/sic/resolution-reasoning.ts",
-      "sha256": "dcd1a6894d12972c22b52f1df8d402a94944ba405fc93abecd64a7b3d4ffcf1c"
+      "sha256": "ecc126356e41ffee70c63139454138e5c6a18555b9244fd501e8c226a3ad6711"
     },
     {
       "path": "src/sic/resolution-language-en.ts",
-      "sha256": "7c3f11fc6340b4729700b28627c19864ca4b33e2e85fcf3ad84d79b69bb5e715"
+      "sha256": "5276b366270750d4995ba97bbb53a427a073c27fc69c31fbe54b99e70d8c4051"
     },
     {
       "path": "src/sic/resolution-summary.ts",
-      "sha256": "eac55b3ab3347d24d3277bf6cd31998fb4960ab6488ebe722ff4cac0f083ee49"
+      "sha256": "d1059563c221c9aee2734c94638ad52f7d24203771740b6fdb86e7280fc8947d"
     },
     {
       "path": "src/sic/completion-evidence.ts",
-      "sha256": "864d749fecc086762c832e9170806cbf259096a0c36f493e61fe77a53ccc6558"
+      "sha256": "fa04f22234bbb24c59df7f95397c761774dbb4aee7c27475bf3f58a7c5b934af"
     },
     {
       "path": "src/sic/native-resolution.ts",
@@ -47,7 +47,7 @@
     },
     {
       "path": "src/logos-engine/v6-native-runtime.ts",
-      "sha256": "03a00ed54325a35d6d1fe652c64120bbaed4bf129778a9eb00e467d24f9a18e6"
+      "sha256": "734d06c29df73a03dac4e83be01a7e729135be2c638385f2e4435ed5e69723c9"
     },
     {
       "path": "src/logos-engine/v6-field-constraints.ts",

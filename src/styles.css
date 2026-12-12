@@ -730,3 +730,9 @@ button:disabled{opacity:.32}
   .playground-heading{font-size:22px}
   .section-line{gap:12px}
 }
+
+/* The experimental board owns its manual controls, including the win screen. */
+.player.prismes:not(.is-agent-mode) .minimal-play-area{grid-template-columns:1fr}
+.player.prismes:not(.is-agent-mode) .minimal-control-column{display:none}
+.player.prismes:not(.is-agent-mode) .canvas-stage:not(:fullscreen) #game-canvas.native-scale{width:64px;height:64px}
+.player.prismes .canvas-stage #game-canvas{cursor:pointer}

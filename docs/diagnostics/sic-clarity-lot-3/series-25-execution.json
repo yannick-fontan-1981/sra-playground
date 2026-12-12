@@ -1,0 +1,420 @@
+{
+  "source": "086fb05d8d0edc80edbd45ade523a50928c49cff",
+  "strictRuns": [
+    {
+      "conclusion": "cancelled",
+      "created_at": "2026-12-11T20:11:38Z",
+      "head_sha": "086fb05d8d0edc80edbd45ade523a50928c49cff",
+      "id": 48866190092,
+      "run_started_at": "2026-12-11T20:11:38Z",
+      "status": "completed",
+      "updated_at": "2026-12-11T20:59:07Z"
+    },
+    {
+      "conclusion": "success",
+      "created_at": "2026-12-11T20:11:38Z",
+      "head_sha": "086fb05d8d0edc80edbd45ade523a50928c49cff",
+      "id": 48866190087,
+      "run_started_at": "2026-12-11T20:11:38Z",
+      "status": "completed",
+      "updated_at": "2026-12-11T20:41:36Z"
+    },
+    {
+      "conclusion": "success",
+      "created_at": "2026-12-11T21:00:23Z",
+      "head_sha": "035cf8b1b2836d4f97fdca086428e78708ff92a4",
+      "id": 48874670548,
+      "run_started_at": "2026-12-11T21:00:23Z",
+      "status": "completed",
+      "updated_at": "2026-12-11T21:14:23Z"
+    }
+  ],
+  "jobs": {
+    "48866190092": [
+      {
+        "completed_at": "2026-12-11T20:13:02Z",
+        "conclusion": "success",
+        "id": 150270018121,
+        "name": "request",
+        "started_at": "2026-12-11T20:12:52Z"
+      },
+      {
+        "completed_at": "2026-12-11T20:59:06Z",
+        "conclusion": "cancelled",
+        "id": 150270909552,
+        "name": "Lot 3 producer tests and chronological evidence",
+        "started_at": "2026-12-11T20:13:29Z"
+      },
+      {
+        "completed_at": "2026-12-11T20:20:59Z",
+        "conclusion": "success",
+        "id": 150270910366,
+        "name": "continuity / TypeScript and continuity contracts",
+        "started_at": "2026-12-11T20:14:51Z"
+      },
+      {
+        "completed_at": "2026-12-11T20:20:50Z",
+        "conclusion": "success",
+        "id": 150270910383,
+        "name": "continuity / Complete actor campaign / SS09",
+        "started_at": "2026-12-11T20:14:18Z"
+      },
+      {
+        "completed_at": "2026-12-11T20:18:06Z",
+        "conclusion": "success",
+        "id": 150270910551,
+        "name": "continuity / Complete actor campaign / SS08",
+        "started_at": "2026-12-11T20:14:43Z"
+      },
+      {
+        "completed_at": "2026-12-11T20:21:22Z",
+        "conclusion": "success",
+        "id": 150270911299,
+        "name": "continuity / Continuity / oriented-delivery",
+        "started_at": "2026-12-11T20:16:17Z"
+      },
+      {
+        "completed_at": "2026-12-11T20:23:12Z",
+        "conclusion": "success",
+        "id": 150270911307,
+        "name": "continuity / Continuity / marked-field",
+        "started_at": "2026-12-11T20:21:02Z"
+      },
+      {
+        "completed_at": "2026-12-11T20:25:08Z",
+        "conclusion": "success",
+        "id": 150270911328,
+        "name": "continuity / Continuity / queue-receipts",
+        "started_at": "2026-12-11T20:23:16Z"
+      },
+      {
+        "completed_at": "2026-12-11T20:18:27Z",
+        "conclusion": "success",
+        "id": 150270911332,
+        "name": "continuity / Continuity / l-axe-violet",
+        "started_at": "2026-12-11T20:16:07Z"
+      },
+      {
+        "completed_at": "2026-12-11T20:21:36Z",
+        "conclusion": "success",
+        "id": 150270911335,
+        "name": "continuity / Continuity / destination-set",
+        "started_at": "2026-12-11T20:18:09Z"
+      },
+      {
+        "completed_at": "2026-12-11T20:25:24Z",
+        "conclusion": "success",
+        "id": 150270911336,
+        "name": "continuity / Continuity / passage-walking",
+        "started_at": "2026-12-11T20:23:43Z"
+      },
+      {
+        "completed_at": "2026-12-11T20:25:32Z",
+        "conclusion": "success",
+        "id": 150270911340,
+        "name": "continuity / Continuity / observed-openings",
+        "started_at": "2026-12-11T20:23:21Z"
+      },
+      {
+        "completed_at": "2026-12-11T20:23:33Z",
+        "conclusion": "success",
+        "id": 150270911343,
+        "name": "continuity / Continuity / la-force-rouge",
+        "started_at": "2026-12-11T20:20:04Z"
+      },
+      {
+        "completed_at": "2026-12-11T20:21:13Z",
+        "conclusion": "success",
+        "id": 150270911345,
+        "name": "continuity / Continuity / local-carry",
+        "started_at": "2026-12-11T20:18:30Z"
+      },
+      {
+        "completed_at": "2026-12-11T20:20:52Z",
+        "conclusion": "success",
+        "id": 150270911365,
+        "name": "continuity / Continuity / mirror-isles",
+        "started_at": "2026-12-11T20:17:51Z"
+      },
+      {
+        "completed_at": "2026-12-11T20:25:37Z",
+        "conclusion": "success",
+        "id": 150270911386,
+        "name": "continuity / Continuity / population-preparation",
+        "started_at": "2026-12-11T20:23:36Z"
+      },
+      {
+        "completed_at": "2026-12-11T20:27:49Z",
+        "conclusion": "success",
+        "id": 150270911387,
+        "name": "continuity / Continuity / workshop-phase",
+        "started_at": "2026-12-11T20:23:56Z"
+      },
+      {
+        "completed_at": "2026-12-11T20:26:00Z",
+        "conclusion": "success",
+        "id": 150270911388,
+        "name": "continuity / Continuity / matching-edges",
+        "started_at": "2026-12-11T20:24:22Z"
+      },
+      {
+        "completed_at": "2026-12-11T20:22:23Z",
+        "conclusion": "success",
+        "id": 150270911409,
+        "name": "continuity / Continuity / actor-composition",
+        "started_at": "2026-12-11T20:19:58Z"
+      },
+      {
+        "completed_at": "2026-12-11T20:23:54Z",
+        "conclusion": "success",
+        "id": 150270911433,
+        "name": "continuity / Continuity / pressure-transfer",
+        "started_at": "2026-12-11T20:20:53Z"
+      },
+      {
+        "completed_at": "2026-12-11T20:25:17Z",
+        "conclusion": "success",
+        "id": 150270911441,
+        "name": "continuity / Continuity / cargo-transport",
+        "started_at": "2026-12-11T20:22:47Z"
+      },
+      {
+        "completed_at": "2026-12-11T20:24:59Z",
+        "conclusion": "success",
+        "id": 150270911483,
+        "name": "continuity / Continuity / profile-preparation",
+        "started_at": "2026-12-11T20:23:07Z"
+      },
+      {
+        "completed_at": "2026-12-11T20:24:20Z",
+        "conclusion": "success",
+        "id": 150270911635,
+        "name": "continuity / Continuity / la-ruse-verte",
+        "started_at": "2026-12-11T20:20:50Z"
+      },
+      {
+        "completed_at": "2026-12-11T20:27:20Z",
+        "conclusion": "success",
+        "id": 150270913950,
+        "name": "continuity / Continuity / guarded-passengers",
+        "started_at": "2026-12-11T20:25:10Z"
+      },
+      {
+        "completed_at": "2026-12-11T20:34:24Z",
+        "conclusion": "success",
+        "id": 150270914048,
+        "name": "continuity / Continuity / public-panel",
+        "started_at": "2026-12-11T20:25:02Z"
+      },
+      {
+        "completed_at": "2026-12-11T20:27:58Z",
+        "conclusion": "success",
+        "id": 150270914135,
+        "name": "continuity / Continuity / crossing-rows",
+        "started_at": "2026-12-11T20:25:20Z"
+      },
+      {
+        "completed_at": "2026-12-11T20:34:21Z",
+        "conclusion": "success",
+        "id": 150270914285,
+        "name": "continuity / Continuity / carrier-preparation",
+        "started_at": "2026-12-11T20:25:26Z"
+      },
+      {
+        "completed_at": "2026-12-11T20:28:33Z",
+        "conclusion": "success",
+        "id": 150270914404,
+        "name": "continuity / Continuity / support-selection",
+        "started_at": "2026-12-11T20:25:35Z"
+      },
+      {
+        "completed_at": "2026-12-11T20:28:50Z",
+        "conclusion": "success",
+        "id": 150270914468,
+        "name": "continuity / Continuity / native-sources",
+        "started_at": "2026-12-11T20:27:23Z"
+      },
+      {
+        "completed_at": "2026-12-11T20:27:55Z",
+        "conclusion": "success",
+        "id": 150270914534,
+        "name": "continuity / Continuity / surface-routes",
+        "started_at": "2026-12-11T20:25:39Z"
+      },
+      {
+        "completed_at": "2026-12-11T20:28:21Z",
+        "conclusion": "success",
+        "id": 150270914542,
+        "name": "continuity / Continuity / grid-navigation",
+        "started_at": "2026-12-11T20:26:02Z"
+      },
+      {
+        "completed_at": "2026-12-11T20:35:27Z",
+        "conclusion": "success",
+        "id": 150284351696,
+        "name": "continuity / Executed series and final reconciliation",
+        "started_at": "2026-12-11T20:34:27Z"
+      }
+    ],
+    "48866190087": [
+      {
+        "completed_at": "2026-12-11T20:16:46Z",
+        "conclusion": "success",
+        "id": 150270017404,
+        "name": "Panel 1",
+        "started_at": "2026-12-11T20:12:42Z"
+      },
+      {
+        "completed_at": "2026-12-11T20:24:12Z",
+        "conclusion": "success",
+        "id": 150270017625,
+        "name": "Panel 4",
+        "started_at": "2026-12-11T20:12:46Z"
+      },
+      {
+        "completed_at": "2026-12-11T20:22:21Z",
+        "conclusion": "success",
+        "id": 150270017704,
+        "name": "Panel 2",
+        "started_at": "2026-12-11T20:12:50Z"
+      },
+      {
+        "completed_at": "2026-12-11T20:24:32Z",
+        "conclusion": "success",
+        "id": 150270017757,
+        "name": "Panel 5",
+        "started_at": "2026-12-11T20:12:58Z"
+      },
+      {
+        "completed_at": "2026-12-11T20:41:35Z",
+        "conclusion": "success",
+        "id": 150270017843,
+        "name": "Panel 0",
+        "started_at": "2026-12-11T20:13:10Z"
+      },
+      {
+        "completed_at": "2026-12-11T20:29:39Z",
+        "conclusion": "success",
+        "id": 150270017855,
+        "name": "Panel 3",
+        "started_at": "2026-12-11T20:13:59Z"
+      },
+      {
+        "completed_at": "2026-12-11T20:17:48Z",
+        "conclusion": "success",
+        "id": 150270017898,
+        "name": "Panel 6",
+        "started_at": "2026-12-11T20:13:10Z"
+      },
+      {
+        "completed_at": "2026-12-11T20:20:02Z",
+        "conclusion": "success",
+        "id": 150270017966,
+        "name": "Panel 7",
+        "started_at": "2026-12-11T20:14:14Z"
+      }
+    ],
+    "48874670548": [
+      {
+        "completed_at": "2026-12-11T21:14:22Z",
+        "conclusion": "success",
+        "id": 150300103351,
+        "name": "viewer",
+        "started_at": "2026-12-11T21:00:26Z"
+      }
+    ]
+  },
+  "createdAt": "2026-12-11T20:11:38Z",
+  "lastCheckAt": "2026-12-11T21:14:22Z",
+  "wallMs": 3764000,
+  "groups": [
+    {
+      "group": "ss",
+      "games": [
+        "SS01",
+        "SS05"
+      ],
+      "start": "2026-12-11T20:15:32.825Z",
+      "end": "2026-12-11T20:19:22.665Z"
+    },
+    {
+      "group": "readings-0",
+      "games": [
+        "LF52"
+      ],
+      "start": "2026-12-11T20:14:09.907Z",
+      "end": "2026-12-11T20:24:43.700Z"
+    },
+    {
+      "group": "readings-1",
+      "games": [
+        "KA59"
+      ],
+      "start": "2026-12-11T20:13:44.584Z",
+      "end": "2026-12-11T20:15:52.850Z"
+    },
+    {
+      "group": "readings-2",
+      "games": [
+        "ELAS",
+        "SYME"
+      ],
+      "start": "2026-12-11T20:14:18.430Z",
+      "end": "2026-12-11T20:16:39.846Z"
+    },
+    {
+      "group": "readings-3",
+      "games": [
+        "SIGN",
+        "TN36",
+        "POLA"
+      ],
+      "start": "2026-12-11T20:15:18.336Z",
+      "end": "2026-12-11T20:17:25.719Z"
+    },
+    {
+      "group": "readings-4",
+      "games": [
+        "WEAV",
+        "LKEY",
+        "AMZE"
+      ],
+      "start": "2026-12-11T20:13:50.895Z",
+      "end": "2026-12-11T20:15:43.811Z"
+    },
+    {
+      "group": "readings-5",
+      "games": [
+        "PRTL",
+        "CAVA",
+        "STCK"
+      ],
+      "start": "2026-12-11T20:14:06.964Z",
+      "end": "2026-12-11T20:16:06.451Z"
+    },
+    {
+      "group": "readings-6",
+      "games": [
+        "LIFE",
+        "LP85",
+        "CLRS"
+      ],
+      "start": "2026-12-11T20:14:24.563Z",
+      "end": "2026-12-11T20:16:42.732Z"
+    },
+    {
+      "group": "readings-7",
+      "games": [
+        "SMLP",
+        "SU15",
+        "DAME"
+      ],
+      "start": "2026-12-11T20:15:32.619Z",
+      "end": "2026-12-11T20:17:30.856Z"
+    }
+  ],
+  "peakConcurrentGroups": 9,
+  "peakConcurrentGames": 9,
+  "nativeWallMs": 1564445,
+  "replaySpanMs": 659116
+}

@@ -186,3 +186,7 @@ Les 3 886 actions et la récupération autonome de SS04 donnent 3 887 triplets, 
 ### Suite
 
 Livraison terminée. Conserver la publication la plus récente et ces preuves. Pour une éventuelle campagne ultérieure, repartir du main courant, maintenir les deux témoins et réévaluer le rendu ordinaire avant de lui attribuer une note.
+
+## Campagne 11 · ISOS et GIGO
+
+Synchronisation de la branche documentaire 2254becf avec main 405f7fb9a28a0383ff344d6c6210d88adfc98b79. Départ vérifié sur la v390 privée, source fb4887dedcbdcac4ee15caa81985ccb423637e5d, révision d’accès 3. Preuves v384 conservées. Prochaine étape, mesurer les trois champs sur les 103 décisions depuis L1, puis revoir les familles dominantes. Aucun résultat C11 acquis à ce stade.

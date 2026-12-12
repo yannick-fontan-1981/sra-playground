@@ -1,0 +1,1258 @@
+{
+  "source": "fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5",
+  "run": 48573613590,
+  "status": "Text review on the existing receipts. Proposed signatures have no effect on the registry. Separate experiments are excluded.",
+  "games": [
+    {
+      "code": "DNOI",
+      "artifact": 16419626606,
+      "fields": [
+        {
+          "level": 1,
+          "sequence": 1,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:fe8185baa681f8b6",
+          "field": "expectation",
+          "legacy": "Check that the cell changes from yellow to red and the rest of the pattern stays unchanged.",
+          "composed": "Check whether the cell at pixel (24, 4) changes in place from yellow to red and the rest of the pattern stays unchanged.",
+          "exactFieldDigest": "b473caa780a3ed78be01c60f64b6be0f38b7426691a766dfc8f6e481be555089"
+        },
+        {
+          "level": 1,
+          "sequence": 2,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:6f54e4c651d7c496",
+          "field": "expectation",
+          "legacy": "Check that the cell changes from yellow to blue and the rest of the pattern stays unchanged.",
+          "composed": "Check whether the cell at pixel (48, 10) changes in place from yellow to blue and the rest of the pattern stays unchanged.",
+          "exactFieldDigest": "c73536f923e6bf0cc3819a2f84f2f5c16ec8183358ab558511f6d86413a3891d"
+        },
+        {
+          "level": 1,
+          "sequence": 3,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:b1e0e312953b5830",
+          "field": "expectation",
+          "legacy": "Check that the cell changes from yellow to blue and the rest of the pattern stays unchanged.",
+          "composed": "Check whether the cell at pixel (30, 34) changes in place from yellow to blue and the rest of the pattern stays unchanged.",
+          "exactFieldDigest": "5eb9162f559a3aa2221e17c46d1f1fc623fd649bfd0f6a9d1c29ee08dd6d727c"
+        },
+        {
+          "level": 2,
+          "sequence": 4,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:4:frame:4113971323c1221c",
+          "field": "expectation",
+          "legacy": "Check that the cell changes from yellow to green and the rest of the pattern stays unchanged.",
+          "composed": "Check whether the cell at pixel (12, 22) changes in place from yellow to green and the rest of the pattern stays unchanged.",
+          "exactFieldDigest": "23e1226c70a1c7b705b66ed68fe68b72a659e811ecff2d1bcc6a474ddad5d5f2"
+        },
+        {
+          "level": 2,
+          "sequence": 5,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:5:frame:5f36fabf5c276800",
+          "field": "expectation",
+          "legacy": "Check that the cell changes from yellow to green and the rest of the pattern stays unchanged.",
+          "composed": "Check whether the cell at pixel (24, 10) changes in place from yellow to green and the rest of the pattern stays unchanged.",
+          "exactFieldDigest": "7a2148b103637c3ec0b7e7b6ecf797562655bf8d96631088d7ad56f1e445c025"
+        },
+        {
+          "level": 2,
+          "sequence": 6,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:6:frame:9a2fafb17b8e3f32",
+          "field": "expectation",
+          "legacy": "Check that the cell changes from yellow to green and the rest of the pattern stays unchanged.",
+          "composed": "Check whether the cell at pixel (42, 22) changes in place from yellow to green and the rest of the pattern stays unchanged.",
+          "exactFieldDigest": "296eeeb3411451d6d3448203114c3f3cefbeae680ce33f0a3258059cb33b1eda"
+        },
+        {
+          "level": 2,
+          "sequence": 7,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:7:frame:5c71db92a21f1f4f",
+          "field": "expectation",
+          "legacy": "Check that the cell changes from yellow to green and the rest of the pattern stays unchanged.",
+          "composed": "Check whether the cell at pixel (48, 28) changes in place from yellow to green and the rest of the pattern stays unchanged.",
+          "exactFieldDigest": "eacfcf6d58d9cc405033ea84195b47999c841ba8cb3c4b679a1c8ad96ae81896"
+        },
+        {
+          "level": 2,
+          "sequence": 8,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:8:frame:8a3710fe33369076",
+          "field": "expectation",
+          "legacy": "Check that the cell changes from yellow to blue and the rest of the pattern stays unchanged.",
+          "composed": "Check whether the cell at pixel (24, 52) changes in place from yellow to blue and the rest of the pattern stays unchanged.",
+          "exactFieldDigest": "bf2dc7ac520c5ca1f2f09d80a10a3fa89e35db28c095b41d8f3b582bf727f80a"
+        },
+        {
+          "level": 2,
+          "sequence": 9,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:9:frame:a96b40b575d29ecc",
+          "field": "reason",
+          "legacy": "The supported patterns agree that the cell at (41, 51) should be blue. The corresponding cells include (5, 15) and (5, 33), which have that color. An earlier click showed that a cell could change in place.",
+          "composed": "The cell at pixel (42, 52) is yellow. 1 retained model predicts blue at pixel (42, 52). The corresponding cell at pixel (6, 16) is blue. The corresponding cell at pixel (6, 34) is blue. 8 corresponding cells show blue. 5 independent returns supported the local cell rewrite from yellow. 1 of 5 independent returns showed blue. Use the observed cell rewrite to restore the correspondence at the cell at pixel (42, 52).",
+          "exactFieldDigest": "5e4223d3a6d8077c38d2e88474c5725511781369db30c649e87e645cdd220cca"
+        },
+        {
+          "level": 2,
+          "sequence": 9,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:9:frame:a96b40b575d29ecc",
+          "field": "expectation",
+          "legacy": "Check that the cell changes from yellow to blue and the rest of the pattern stays unchanged.",
+          "composed": "Check whether the cell at pixel (42, 52) changes in place from yellow to blue and the rest of the pattern stays unchanged.",
+          "exactFieldDigest": "2b3cd74b8d0a9c1e225b58bb773fe295ecf4c5ecea6547b4b51339b8533b3def"
+        },
+        {
+          "level": 3,
+          "sequence": 10,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:10:frame:3cbbb1dee0fe6c8f",
+          "field": "expectation",
+          "legacy": "Check that the cell changes from yellow to orange and the rest of the pattern stays unchanged.",
+          "composed": "Check whether the cell at pixel (13, 51) changes in place from yellow to orange and the rest of the pattern stays unchanged.",
+          "exactFieldDigest": "1b08656ad05881f0ee44be328b4dbdc8b406616c34af16c18fe44fb0dde17069"
+        },
+        {
+          "level": 3,
+          "sequence": 11,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:11:frame:0b9d52e1abf622db",
+          "field": "expectation",
+          "legacy": "Check that the cell changes from yellow to orange and the rest of the pattern stays unchanged.",
+          "composed": "Check whether the cell at pixel (29, 27) changes in place from yellow to orange and the rest of the pattern stays unchanged.",
+          "exactFieldDigest": "f58df8a04edafacb14b9cb958c82b0ad0f073a5bc80345c2616d635d9042de47"
+        },
+        {
+          "level": 3,
+          "sequence": 12,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:12:frame:9147f0cfa4a74be2",
+          "field": "expectation",
+          "legacy": "Check that the cell changes from yellow to orange and the rest of the pattern stays unchanged.",
+          "composed": "Check whether the cell at pixel (45, 23) changes in place from yellow to orange and the rest of the pattern stays unchanged.",
+          "exactFieldDigest": "a15ba0ac610a096c9fe2c7ee70684e292186e7403e9fd84db8b4b66a79641d51"
+        },
+        {
+          "level": 3,
+          "sequence": 13,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:13:frame:4b60065aacd06ed7",
+          "field": "expectation",
+          "legacy": "Check that the cell changes from yellow to orange and the rest of the pattern stays unchanged.",
+          "composed": "Check whether the cell at pixel (45, 43) changes in place from yellow to orange and the rest of the pattern stays unchanged.",
+          "exactFieldDigest": "efa12299e2e2db84171143797deca4dec17074fabc50872b4fb7a9696e0623be"
+        },
+        {
+          "level": 3,
+          "sequence": 14,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:14:frame:779a28ea4be06ad8",
+          "field": "expectation",
+          "legacy": "Check that the cell changes from green to orange and the rest of the pattern stays unchanged.",
+          "composed": "Check whether the cell at pixel (9, 51) changes in place from green to orange and the rest of the pattern stays unchanged.",
+          "exactFieldDigest": "8b44e2464552716ee410f7a177b8b870b3d1e49c7e37d60167195dabda897e69"
+        },
+        {
+          "level": 3,
+          "sequence": 15,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:15:frame:69ee814f278858ff",
+          "field": "expectation",
+          "legacy": "Check that the cell changes from green to orange and the rest of the pattern stays unchanged.",
+          "composed": "Check whether the cell at pixel (45, 15) changes in place from green to orange and the rest of the pattern stays unchanged.",
+          "exactFieldDigest": "3185bdebdee8da97d3a37f31659e443bf96616a88527cd514aa9994e439c0fa0"
+        },
+        {
+          "level": 3,
+          "sequence": 16,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:16:frame:7ac33a79a2a10c62",
+          "field": "expectation",
+          "legacy": "Check that the cell changes from yellow to orange and the rest of the pattern stays unchanged.",
+          "composed": "Check whether the cell at pixel (13, 47) changes in place from yellow to orange and the rest of the pattern stays unchanged.",
+          "exactFieldDigest": "a367479fbe1a8c19361fada626ccdf5646c7d81e22e9a1889e5ada107e921989"
+        },
+        {
+          "level": 3,
+          "sequence": 17,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:17:frame:5595a1e3538fc1bb",
+          "field": "reason",
+          "legacy": "The supported patterns agree that the cell at (48, 10) should be orange. The corresponding cells include (12, 10) and (12, 22), which have that color. An earlier click showed that a cell could change in place.",
+          "composed": "The cell at pixel (49, 11) is green. 4 retained models agree on orange at pixel (49, 11). The corresponding cell at pixel (13, 11) is orange. The corresponding cell at pixel (13, 23) is orange. 15 corresponding cells show orange. 2 independent returns supported the local cell rewrite from green. Both independent returns showed orange. Use the observed cell rewrite to restore the correspondence at the cell at pixel (49, 11).",
+          "exactFieldDigest": "4f6c4b3db1aca987c12b79beafba213b99702712995c3baad0a293813c250806"
+        },
+        {
+          "level": 3,
+          "sequence": 17,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:17:frame:5595a1e3538fc1bb",
+          "field": "expectation",
+          "legacy": "Check that the cell changes from green to orange and the rest of the pattern stays unchanged.",
+          "composed": "Check whether the cell at pixel (49, 11) changes in place from green to orange and the rest of the pattern stays unchanged.",
+          "exactFieldDigest": "2099cb8026cb7d03c03091f90fb55f8c1b1832218fd16894d7604b4576ca9c11"
+        },
+        {
+          "level": 4,
+          "sequence": 18,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:18:frame:27483354b8630a02",
+          "field": "expectation",
+          "legacy": "Check that the cell changes from green to red and the rest of the pattern stays unchanged.",
+          "composed": "Check whether the cell at pixel (13, 7) changes in place from green to red and the rest of the pattern stays unchanged.",
+          "exactFieldDigest": "f5ed1956f8e674e038d93a9cd56a201bde72b43dbb380e30196f202542b3c58b"
+        },
+        {
+          "level": 4,
+          "sequence": 19,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:19:frame:0011b0f078c02845",
+          "field": "expectation",
+          "legacy": "Check that the cell changes from green to red and the rest of the pattern stays unchanged.",
+          "composed": "Check whether the cell at pixel (33, 31) changes in place from green to red and the rest of the pattern stays unchanged.",
+          "exactFieldDigest": "60ce1b79f71afade431d685e84f373d3e2ef8f6703176dc6e6664c32ccc2ab81"
+        },
+        {
+          "level": 4,
+          "sequence": 20,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:20:frame:4863a5678b932622",
+          "field": "expectation",
+          "legacy": "Check that the cell changes from red to blue and the rest of the pattern stays unchanged.",
+          "composed": "Check whether the cell at pixel (33, 39) changes in place from red to blue and the rest of the pattern stays unchanged.",
+          "exactFieldDigest": "dbab0ba2a1ec9d05efb9a44ba668594b46e87c4e3b38706f35ea496ace872d03"
+        },
+        {
+          "level": 4,
+          "sequence": 21,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:21:frame:e67b3a6634f3d00d",
+          "field": "expectation",
+          "legacy": "Check that the cell changes from green to blue and the rest of the pattern stays unchanged.",
+          "composed": "Check whether the cell at pixel (29, 15) changes in place from green to blue and the rest of the pattern stays unchanged.",
+          "exactFieldDigest": "bad0c2325febbdd4622ee1179f6be21f1b1aaa0bc1f70fef87aca2f8612e871b"
+        },
+        {
+          "level": 4,
+          "sequence": 22,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:22:frame:d41123f9d5ce3f83",
+          "field": "expectation",
+          "legacy": "Check that the cell changes from red to blue and the rest of the pattern stays unchanged.",
+          "composed": "Check whether the cell at pixel (45, 39) changes in place from red to blue and the rest of the pattern stays unchanged.",
+          "exactFieldDigest": "17ea84e631efc4f66ea98e92c6d96f25dd2e8cd3ae80dc7277f722732c410715"
+        },
+        {
+          "level": 4,
+          "sequence": 23,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:23:frame:f01e0dbdd994918c",
+          "field": "expectation",
+          "legacy": "Check that the cell changes from green to blue and the rest of the pattern stays unchanged.",
+          "composed": "Check whether the cell at pixel (41, 19) changes in place from green to blue and the rest of the pattern stays unchanged.",
+          "exactFieldDigest": "6a66b41e453bf70f21d0efd950d33d6487bb755cbade4b9ea486dc36455e175b"
+        },
+        {
+          "level": 4,
+          "sequence": 24,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:24:frame:cc50dc253709c4db",
+          "field": "expectation",
+          "legacy": "Check that the cell changes from red to blue and the rest of the pattern stays unchanged.",
+          "composed": "Check whether the cell at pixel (41, 43) changes in place from red to blue and the rest of the pattern stays unchanged.",
+          "exactFieldDigest": "6c6b653371f1d4eb9503ff35e57ce172112d419bbe1ebf6941fdf1d2563c14c8"
+        },
+        {
+          "level": 4,
+          "sequence": 25,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:25:frame:df1b15b1999f2649",
+          "field": "expectation",
+          "legacy": "Check that the cell changes from blue to red and the rest of the pattern stays unchanged.",
+          "composed": "Check whether the cell at pixel (21, 19) changes in place from blue to red and the rest of the pattern stays unchanged.",
+          "exactFieldDigest": "4af1f362b57ac6936fad3de8c8e53fa0cbad7d8a59f44bad056fec3526f4b7d0"
+        },
+        {
+          "level": 4,
+          "sequence": 26,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:26:frame:880a13edbcf11761",
+          "field": "expectation",
+          "legacy": "Check that the cell changes from blue to red and the rest of the pattern stays unchanged.",
+          "composed": "Check whether the cell at pixel (37, 31) changes in place from blue to red and the rest of the pattern stays unchanged.",
+          "exactFieldDigest": "58f92fd793ff64c34bd9f36315f56e5ccd3a0df21c65ea7854930e774979838c"
+        },
+        {
+          "level": 4,
+          "sequence": 27,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:27:frame:47f342aaa54e2a26",
+          "field": "expectation",
+          "legacy": "Check that the cell changes from green to red and the rest of the pattern stays unchanged.",
+          "composed": "Check whether the cell at pixel (37, 43) changes in place from green to red and the rest of the pattern stays unchanged.",
+          "exactFieldDigest": "0a7b91e569c33812163018e972e84763059d2f0b9ed2ea88f3cb0291c97fcd0a"
+        },
+        {
+          "level": 4,
+          "sequence": 28,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:28:frame:7c4bff3a5767228c",
+          "field": "expectation",
+          "legacy": "Check that the cell changes from green to red and the rest of the pattern stays unchanged.",
+          "composed": "Check whether the cell at pixel (53, 31) changes in place from green to red and the rest of the pattern stays unchanged.",
+          "exactFieldDigest": "942293a0a0b5bab108d890acbd51ecfecd799a81d2ad830f8d40d8c66a7a3c5d"
+        },
+        {
+          "level": 4,
+          "sequence": 29,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:29:frame:0f2cba8a1d477a4b",
+          "field": "reason",
+          "legacy": "The supported patterns agree that the cell at (52, 42) should be red. The corresponding cells include (20, 6) and (20, 18), which have that color. An earlier click showed that a cell could change in place.",
+          "composed": "The cell at pixel (53, 43) is blue. 2 retained models agree on red at pixel (53, 43). The corresponding cell at pixel (21, 7) is red. The corresponding cell at pixel (21, 19) is red. 11 corresponding cells show red. 2 independent returns supported the local cell rewrite from blue. Both independent returns showed red. Use the observed cell rewrite to restore the correspondence at the cell at pixel (53, 43).",
+          "exactFieldDigest": "5c1f16e787f0d5680f40210657cd82c915ccc187ce2e6cb70265570bc3b099a7"
+        },
+        {
+          "level": 4,
+          "sequence": 29,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:29:frame:0f2cba8a1d477a4b",
+          "field": "expectation",
+          "legacy": "Check that the cell changes from blue to red and the rest of the pattern stays unchanged.",
+          "composed": "Check whether the cell at pixel (53, 43) changes in place from blue to red and the rest of the pattern stays unchanged.",
+          "exactFieldDigest": "e758b845b0e937291b7cd219ea79eff165a6cb37ad0c850eee64e331b7161bd1"
+        },
+        {
+          "level": 5,
+          "sequence": 30,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:30:frame:3e450a7f2b4cac57",
+          "field": "expectation",
+          "legacy": "Check that the cell changes from green to red and the rest of the pattern stays unchanged.",
+          "composed": "Check whether the cell at pixel (9, 39) changes in place from green to red and the rest of the pattern stays unchanged.",
+          "exactFieldDigest": "9fa83f39e1e4a61946cc09d985692ba8c46f245019bcc8a471b3f057c889847d"
+        },
+        {
+          "level": 5,
+          "sequence": 31,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:31:frame:728175d2af0faffb",
+          "field": "expectation",
+          "legacy": "Check that the cell changes from green to red and the rest of the pattern stays unchanged.",
+          "composed": "Check whether the cell at pixel (17, 23) changes in place from green to red and the rest of the pattern stays unchanged.",
+          "exactFieldDigest": "95a27ef5ab97a59dc4b4afe181301efdd8e0e0eeb79984f807bcf610377ef7e3"
+        },
+        {
+          "level": 5,
+          "sequence": 32,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:32:frame:bf1077dbb6c220f0",
+          "field": "expectation",
+          "legacy": "Check that the cell changes from cyan to blue and the rest of the pattern stays unchanged.",
+          "composed": "Check whether the cell at pixel (17, 43) changes in place from cyan to blue and the rest of the pattern stays unchanged.",
+          "exactFieldDigest": "f1cc4a8b328cfdb6232d06bc4c143823e6093eb05c4227c47a0e7500f932befd"
+        },
+        {
+          "level": 5,
+          "sequence": 33,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:33:frame:9c50231f6233278d",
+          "field": "expectation",
+          "legacy": "Check that the cell changes from cyan to blue and the rest of the pattern stays unchanged.",
+          "composed": "Check whether the cell at pixel (21, 15) changes in place from cyan to blue and the rest of the pattern stays unchanged.",
+          "exactFieldDigest": "db21750805557f0cecfe1f444b39c661104a7736833a6b84b73a070ee68a2d94"
+        },
+        {
+          "level": 5,
+          "sequence": 34,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:34:frame:9cfb9172ca9be013",
+          "field": "expectation",
+          "legacy": "Check that the cell changes from blue to green and the rest of the pattern stays unchanged.",
+          "composed": "Check whether the cell at pixel (21, 19) changes in place from blue to green and the rest of the pattern stays unchanged.",
+          "exactFieldDigest": "e8f20cc4bda551b42020afb3171730a9e04400b11e1065ac5e5d60b8a5e8e3d8"
+        },
+        {
+          "level": 5,
+          "sequence": 35,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:35:frame:f64bf14960a64937",
+          "field": "expectation",
+          "legacy": "Check that the cell changes from cyan to red and the rest of the pattern stays unchanged.",
+          "composed": "Check whether the cell at pixel (29, 35) changes in place from cyan to red and the rest of the pattern stays unchanged.",
+          "exactFieldDigest": "dea939d81117a866937f4c2a2ba70e26498865ffd942cfe8f4d91ceddddb275c"
+        },
+        {
+          "level": 5,
+          "sequence": 36,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:36:frame:dc4cfc9ba3ba4f78",
+          "field": "expectation",
+          "legacy": "Check that the cell changes from cyan to red and the rest of the pattern stays unchanged.",
+          "composed": "Check whether the cell at pixel (33, 19) changes in place from cyan to red and the rest of the pattern stays unchanged.",
+          "exactFieldDigest": "79f4249ee786283f4773b72829e177f5bf3eb8cd03414d2cddd9417be5437ff3"
+        },
+        {
+          "level": 5,
+          "sequence": 37,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:37:frame:1152ad8f9d4025b5",
+          "field": "expectation",
+          "legacy": "Check that the cell changes from green to blue and the rest of the pattern stays unchanged.",
+          "composed": "Check whether the cell at pixel (37, 27) changes in place from green to blue and the rest of the pattern stays unchanged.",
+          "exactFieldDigest": "1ada908ebcbe0d36960280a65c86039b6f24fd92ab9d83629b4d3277c6ebb74c"
+        },
+        {
+          "level": 5,
+          "sequence": 38,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:38:frame:a0e7ef0d673c9b70",
+          "field": "expectation",
+          "legacy": "Check that the cell changes from red to blue and the rest of the pattern stays unchanged.",
+          "composed": "Check whether the cell at pixel (45, 31) changes in place from red to blue and the rest of the pattern stays unchanged.",
+          "exactFieldDigest": "b872451eeeb7dff342def6424c63b6f66263d8ea500240c80873b3d584eb2f00"
+        },
+        {
+          "level": 5,
+          "sequence": 39,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:39:frame:e4e6fa31bde53e9e",
+          "field": "expectation",
+          "legacy": "Check that the cell changes from cyan to blue and the rest of the pattern stays unchanged.",
+          "composed": "Check whether the cell at pixel (53, 7) changes in place from cyan to blue and the rest of the pattern stays unchanged.",
+          "exactFieldDigest": "16600859e6ba53f544925933c853cf3c6f1d4efa361542d60eb7a64cf66e4224"
+        },
+        {
+          "level": 5,
+          "sequence": 40,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:40:frame:b36bdfcd8b78e636",
+          "field": "expectation",
+          "legacy": "Check that the cell changes from cyan to blue and the rest of the pattern stays unchanged.",
+          "composed": "Check whether the cell at pixel (17, 15) changes in place from cyan to blue and the rest of the pattern stays unchanged.",
+          "exactFieldDigest": "b876966970ba22fe8a83edc0030353eb1a5a4ca29b1113fb8dbc19a2e8d81c47"
+        },
+        {
+          "level": 5,
+          "sequence": 41,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:41:frame:7049476e5f9637fa",
+          "field": "expectation",
+          "legacy": "Check that the cell changes from green to blue and the rest of the pattern stays unchanged.",
+          "composed": "Check whether the cell at pixel (33, 31) changes in place from green to blue and the rest of the pattern stays unchanged.",
+          "exactFieldDigest": "1e40600efa6009f365ba12e7398395b4bc7213310fbccba248735641b7fce3d1"
+        },
+        {
+          "level": 5,
+          "sequence": 42,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:42:frame:c4f669fb13c52e3c",
+          "field": "expectation",
+          "legacy": "Check that the cell changes from green to red and the rest of the pattern stays unchanged.",
+          "composed": "Check whether the cell at pixel (25, 19) changes in place from green to red and the rest of the pattern stays unchanged.",
+          "exactFieldDigest": "2d7b71f277795d40604aa10cfcbe35b92d4972687fa4f1c5dd7a0ab378486050"
+        },
+        {
+          "level": 5,
+          "sequence": 43,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:43:frame:22e758e3fe205dca",
+          "field": "expectation",
+          "legacy": "Check that the cell changes from blue to red and the rest of the pattern stays unchanged.",
+          "composed": "Check whether the cell at pixel (25, 51) changes in place from blue to red and the rest of the pattern stays unchanged.",
+          "exactFieldDigest": "ddeed1ebe705fab1075d8adbbfb017313e5961c97cc159baf2771825c3221f67"
+        },
+        {
+          "level": 5,
+          "sequence": 44,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:44:frame:1f57bf1c27d898fe",
+          "field": "expectation",
+          "legacy": "Check that the cell changes from cyan to red and the rest of the pattern stays unchanged.",
+          "composed": "Check whether the cell at pixel (41, 19) changes in place from cyan to red and the rest of the pattern stays unchanged.",
+          "exactFieldDigest": "71254ac3218b3f4c9b8f5e38db20f929faedbcbab8b7c5e7b5fd7f6c6e862d9b"
+        },
+        {
+          "level": 5,
+          "sequence": 45,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:45:frame:c032c2a25e98d9f9",
+          "field": "expectation",
+          "legacy": "Check that the cell changes from blue to red and the rest of the pattern stays unchanged.",
+          "composed": "Check whether the cell at pixel (29, 7) changes in place from blue to red and the rest of the pattern stays unchanged.",
+          "exactFieldDigest": "06e0650ba0e6e408f5af3e530dacd6add78c6900080a5e0adaca974306c1f199"
+        },
+        {
+          "level": 5,
+          "sequence": 46,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:46:frame:5afccf6a2594692b",
+          "field": "expectation",
+          "legacy": "Check that the cell changes from green to red and the rest of the pattern stays unchanged.",
+          "composed": "Check whether the cell at pixel (45, 7) changes in place from green to red and the rest of the pattern stays unchanged.",
+          "exactFieldDigest": "194f6a2ed5dfe69979a143ceb155797912329d24b507ae0e740385cc3915021f"
+        },
+        {
+          "level": 5,
+          "sequence": 47,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:47:frame:4fc739845a7af5d5",
+          "field": "reason",
+          "legacy": "The supported patterns agree that the cell at (44, 22) should be red. The corresponding cells include (12, 6) and (12, 22), which have that color. An earlier click showed that a cell could change in place.",
+          "composed": "The cell at pixel (45, 23) is blue. 1 retained model predicts red at pixel (45, 23). The corresponding cell at pixel (13, 7) is red. The corresponding cell at pixel (13, 23) is red. 8 corresponding cells show red. 3 independent returns supported the local cell rewrite from blue. 2 of 3 independent returns showed red. Use the observed cell rewrite to restore the correspondence at the cell at pixel (45, 23).",
+          "exactFieldDigest": "c80eb1c7961f70a23aa8de15079c389ad4f3093e33c1a6ea2488b47e69806de8"
+        },
+        {
+          "level": 5,
+          "sequence": 47,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:47:frame:4fc739845a7af5d5",
+          "field": "expectation",
+          "legacy": "Check that the cell changes from blue to red and the rest of the pattern stays unchanged.",
+          "composed": "Check whether the cell at pixel (45, 23) changes in place from blue to red and the rest of the pattern stays unchanged.",
+          "exactFieldDigest": "e80a724c62263e8687d472692f8d9ac797cb7ac2296f0a3e8eab8dbcf09c537e"
+        },
+        {
+          "level": 6,
+          "sequence": 48,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:48:frame:8dd794903c56ecf1",
+          "field": "expectation",
+          "legacy": "Check that the cell changes from red to cyan and the rest of the pattern stays unchanged.",
+          "composed": "Check whether the cell at pixel (17, 15) changes in place from red to cyan and the rest of the pattern stays unchanged.",
+          "exactFieldDigest": "9887d0844242b27973da1bddcbe6afeb1e1b12ec81a09c88768eee7b9c151984"
+        },
+        {
+          "level": 6,
+          "sequence": 49,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:49:frame:9ac350237cd3c1cc",
+          "field": "expectation",
+          "legacy": "Check that the cell changes from green to red and the rest of the pattern stays unchanged.",
+          "composed": "Check whether the cell at pixel (25, 23) changes in place from green to red and the rest of the pattern stays unchanged.",
+          "exactFieldDigest": "720d7eb6b4f124d7245ecc6ed5293153638aafdd6d9e242d3c9199e19192a63c"
+        },
+        {
+          "level": 6,
+          "sequence": 50,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:50:frame:29ca646822412c42",
+          "field": "expectation",
+          "legacy": "Check that the cell changes from blue to red and the rest of the pattern stays unchanged.",
+          "composed": "Check whether the cell at pixel (41, 31) changes in place from blue to red and the rest of the pattern stays unchanged.",
+          "exactFieldDigest": "6b174ebe2bb3c2066451ccec04174c98dd67334d7705154dd56d00518cf00321"
+        },
+        {
+          "level": 6,
+          "sequence": 51,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:51:frame:4690e71d9bdadf9b",
+          "field": "expectation",
+          "legacy": "Check that the cell changes from blue to cyan and the rest of the pattern stays unchanged.",
+          "composed": "Check whether the cell at pixel (45, 31) changes in place from blue to cyan and the rest of the pattern stays unchanged.",
+          "exactFieldDigest": "b481086350a0ae4e688cfbac8d5f598dbf71a00bd79dafa47c02a7a875fdee97"
+        },
+        {
+          "level": 6,
+          "sequence": 52,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:52:frame:4948075134f96eb2",
+          "field": "expectation",
+          "legacy": "Check that the cell changes from blue to cyan and the rest of the pattern stays unchanged.",
+          "composed": "Check whether the cell at pixel (49, 39) changes in place from blue to cyan and the rest of the pattern stays unchanged.",
+          "exactFieldDigest": "a23d2c91fa462fcde57102670867c15264e30ccc5a90a441f17cd71b39f1f83e"
+        },
+        {
+          "level": 6,
+          "sequence": 53,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:53:frame:fe89d2c7f098eee1",
+          "field": "expectation",
+          "legacy": "Check that the cell changes from red to green and the rest of the pattern stays unchanged.",
+          "composed": "Check whether the cell at pixel (53, 35) changes in place from red to green and the rest of the pattern stays unchanged.",
+          "exactFieldDigest": "4a074bc22bb36638478ea1c95d21616716f0a4d5cd4564263a478f5ebf77f240"
+        },
+        {
+          "level": 6,
+          "sequence": 54,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:54:frame:65de0cd16832bd54",
+          "field": "expectation",
+          "legacy": "Check that the cell changes from green to red and the rest of the pattern stays unchanged.",
+          "composed": "Check whether the cell at pixel (13, 7) changes in place from green to red and the rest of the pattern stays unchanged.",
+          "exactFieldDigest": "0be7143ab773b7d0f7ace893c0a2fafe8ce1f82a418befd32379b792a33315a1"
+        },
+        {
+          "level": 6,
+          "sequence": 55,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:55:frame:4bbcd459a286bbaf",
+          "field": "expectation",
+          "legacy": "Check that the cell changes from green to red and the rest of the pattern stays unchanged.",
+          "composed": "Check whether the cell at pixel (37, 31) changes in place from green to red and the rest of the pattern stays unchanged.",
+          "exactFieldDigest": "2507006565722969ab5f42e74103a45ce01ce42dff3a5faa3acfff8363528479"
+        },
+        {
+          "level": 6,
+          "sequence": 56,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:56:frame:6864f5e517ba907a",
+          "field": "expectation",
+          "legacy": "Check that the cell changes from blue to red and the rest of the pattern stays unchanged.",
+          "composed": "Check whether the cell at pixel (49, 7) changes in place from blue to red and the rest of the pattern stays unchanged.",
+          "exactFieldDigest": "8d0cb30c0b55c4a4b698ec29bc1f72c4cba894925bde46dbcbd343af16c36e99"
+        },
+        {
+          "level": 6,
+          "sequence": 57,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:57:frame:7d493542b33d3f51",
+          "field": "expectation",
+          "legacy": "Check that the cell changes from green to cyan and the rest of the pattern stays unchanged.",
+          "composed": "Check whether the cell at pixel (21, 35) changes in place from green to cyan and the rest of the pattern stays unchanged.",
+          "exactFieldDigest": "555afa9c38f949a07685ebbffe5432d658950f8cf3b776fc6a534023fa9e43ae"
+        },
+        {
+          "level": 6,
+          "sequence": 58,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:58:frame:0c3e9404fc5be406",
+          "field": "expectation",
+          "legacy": "Check that the cell changes from green to cyan and the rest of the pattern stays unchanged.",
+          "composed": "Check whether the cell at pixel (45, 11) changes in place from green to cyan and the rest of the pattern stays unchanged.",
+          "exactFieldDigest": "631c7be24d561475723faa46af735cabe5274164898d340dd696a21eb073ede5"
+        },
+        {
+          "level": 6,
+          "sequence": 59,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:59:frame:3d40b932222148b6",
+          "field": "reason",
+          "legacy": "The supported patterns agree that the cell at (44, 22) should be cyan. The corresponding cell at (36, 14) has that color. An earlier click showed that a cell could change in place.",
+          "composed": "The cell at pixel (45, 23) is blue. 5 retained models agree on cyan at pixel (45, 23). The corresponding cell at pixel (37, 15) is cyan. 4 independent returns supported the local cell rewrite from blue. 2 of 4 independent returns showed cyan. Use the observed cell rewrite to restore the correspondence at the cell at pixel (45, 23).",
+          "exactFieldDigest": "5515ad83ec440ff8ae3e0dc3108ae476787a5dba2bc934fbfdcd9b7618661085"
+        },
+        {
+          "level": 6,
+          "sequence": 59,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:59:frame:3d40b932222148b6",
+          "field": "expectation",
+          "legacy": "Check that the cell changes from blue to cyan and the rest of the pattern stays unchanged.",
+          "composed": "Check whether the cell at pixel (45, 23) changes in place from blue to cyan and the rest of the pattern stays unchanged.",
+          "exactFieldDigest": "11b41179682c6bfcb15eb16454d5574e3cf17c945b9459e73abd80d5e9465a1e"
+        }
+      ],
+      "experiments": [
+        {
+          "level": 1,
+          "sequence": 1,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:fe8185baa681f8b6",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:6f54e4c651d7c496",
+          "field": "result",
+          "legacy": "The selected cell at (23, 3) turned red as predicted. The rest of the pattern stayed unchanged. The area outside the pattern also changed.",
+          "current": [
+            "28 pixels changed.",
+            "28 pixels changed.",
+            "The return supported the prediction after Click."
+          ],
+          "experimental": "The cell at pixel (24, 4) changed from yellow to red. The rest of the pattern stayed unchanged. 3 pixels changed outside the pattern."
+        },
+        {
+          "level": 1,
+          "sequence": 3,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:b1e0e312953b5830",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:4:frame:4113971323c1221c",
+          "field": "result",
+          "legacy": "The selected cell changed to the value predicted by the pattern. The other cells in the field stayed unchanged. The game recorded another completed level.",
+          "current": [
+            "SIC completed level 1.",
+            "SIC completed level 1.",
+            null
+          ],
+          "experimental": "Frame 2 showed that the cell at pixel (30, 34) changed from yellow to blue. The rest of the pattern stayed unchanged. 3 pixels changed outside the pattern. SIC completed level 1."
+        },
+        {
+          "level": 5,
+          "sequence": 42,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:42:frame:c4f669fb13c52e3c",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:43:frame:22e758e3fe205dca",
+          "field": "result",
+          "legacy": "The selected cell at (24, 18) turned red as predicted. The rest of the pattern stayed unchanged. The area outside the pattern also changed.",
+          "current": [
+            "12 pixels changed.",
+            "12 pixels changed.",
+            "The return supported the prediction after Click."
+          ],
+          "experimental": "The cell at pixel (25, 19) changed from green to red. The rest of the pattern stayed unchanged. 3 pixels changed outside the pattern."
+        },
+        {
+          "level": 6,
+          "sequence": 59,
+          "criterion": "field-repair.model-consensus-and-independent-rewrite.v1",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:59:frame:3d40b932222148b6",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:60:frame:7da5cfbf687406fd",
+          "field": "result",
+          "legacy": "The selected cell changed to the value predicted by the pattern. The other cells in the field stayed unchanged. The game recorded another completed level.",
+          "current": [
+            "SIC completed level 6.",
+            "SIC completed level 6.",
+            null
+          ],
+          "experimental": "Frame 2 showed that the cell at pixel (45, 23) changed from blue to cyan. The rest of the pattern stayed unchanged. 3 pixels changed outside the pattern. SIC completed level 6."
+        }
+      ]
+    },
+    {
+      "code": "M0R0",
+      "artifact": 16418957702,
+      "fields": [
+        {
+          "level": 1,
+          "sequence": 5,
+          "criterion": "coupled_clarity.prepare_approach",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:fe53d78df592f831",
+          "field": "expectation",
+          "legacy": "Check for one piece at column 20, row 45 and the other at column 40, row 45.",
+          "composed": "Check whether the first piece at pixel (20, 50) reaches pixel (20, 45). Check whether the second piece at pixel (40, 50) reaches pixel (40, 45).",
+          "exactFieldDigest": "16fafeea89feae2a0fe200e7d2c6f4996e68befd0a7f8609899cb5d6e68c4aec"
+        },
+        {
+          "level": 1,
+          "sequence": 6,
+          "criterion": "coupled_clarity.hold_member",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:3073d66796696c29",
+          "field": "reason",
+          "legacy": "The model leaves the piece at column 40, row 45 in place while the other reaches column 20, row 40. The route leads to column 30, row 10 in 14 moves from here.",
+          "composed": "The return of action 5 supported the prediction. The second piece at pixel (40, 45) remains in place. The first piece at pixel (20, 45) may reach pixel (20, 40). The selected route projects the meeting at pixel (30, 10) over 14 remaining commands.",
+          "exactFieldDigest": "df344cbbe629562d924194bce4637b24bf81ed63f25f1f52a8b9e98f5760dd6d"
+        },
+        {
+          "level": 1,
+          "sequence": 6,
+          "criterion": "coupled_clarity.hold_member",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:3073d66796696c29",
+          "field": "expectation",
+          "legacy": "Check for one piece at column 20, row 40 and the other at column 40, row 45.",
+          "composed": "Check whether the first piece at pixel (20, 45) reaches pixel (20, 40). Check whether the second piece at pixel (40, 45) remains at pixel (40, 45).",
+          "exactFieldDigest": "51c1cbd44d5dc8bdbdbc4c5329cf4a2954dfa659364369a79d1720d32d913fc0"
+        },
+        {
+          "level": 1,
+          "sequence": 7,
+          "criterion": "coupled_clarity.prepare_approach",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:7:frame:f7ce2ce0e5a35c76",
+          "field": "expectation",
+          "legacy": "Check for one piece at column 15, row 40 and the other at column 45, row 45.",
+          "composed": "Check whether the first piece at pixel (20, 40) reaches pixel (15, 40). Check whether the second piece at pixel (40, 45) reaches pixel (45, 45).",
+          "exactFieldDigest": "c6a717ab91e8a3c5f22be5bc637fde5d288a169a2d96211b2e708eb3d2fb7ac0"
+        },
+        {
+          "level": 1,
+          "sequence": 8,
+          "criterion": "coupled_clarity.prepare_approach",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:8:frame:90a22dc0e32fdb4d",
+          "field": "expectation",
+          "legacy": "Check for one piece at column 15, row 35 and the other at column 45, row 40.",
+          "composed": "Check whether the first piece at pixel (15, 40) reaches pixel (15, 35). Check whether the second piece at pixel (45, 45) reaches pixel (45, 40).",
+          "exactFieldDigest": "a390a7a1a5c32a3c5cce4bbaca0d9d5347a6e325b28fe2be0618f1f51865a2bd"
+        },
+        {
+          "level": 1,
+          "sequence": 9,
+          "criterion": "coupled_clarity.hold_member",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:9:frame:e000765d3c24057c",
+          "field": "expectation",
+          "legacy": "Check for one piece at column 15, row 35 and the other at column 50, row 40.",
+          "composed": "Check whether the first piece at pixel (15, 35) remains at pixel (15, 35). Check whether the second piece at pixel (45, 40) reaches pixel (50, 40).",
+          "exactFieldDigest": "87c62c7d252c4f164b7ab8e50699f20c0920757ea1ccc4a8bae1bbc6d3157da5"
+        },
+        {
+          "level": 1,
+          "sequence": 10,
+          "criterion": "coupled_clarity.prepare_approach",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:10:frame:315caf441beb8d74",
+          "field": "expectation",
+          "legacy": "Check for one piece at column 15, row 30 and the other at column 50, row 35.",
+          "composed": "Check whether the first piece at pixel (15, 35) reaches pixel (15, 30). Check whether the second piece at pixel (50, 40) reaches pixel (50, 35).",
+          "exactFieldDigest": "0b2fea517380c6a7cf453e00c1322bc2b2b72ee6f24e524ec72e742a4f174108"
+        },
+        {
+          "level": 1,
+          "sequence": 11,
+          "criterion": "coupled_clarity.prepare_approach",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:afe60a5a2cc86d88",
+          "field": "expectation",
+          "legacy": "Check for one piece at column 15, row 25 and the other at column 50, row 30.",
+          "composed": "Check whether the first piece at pixel (15, 30) reaches pixel (15, 25). Check whether the second piece at pixel (50, 35) reaches pixel (50, 30).",
+          "exactFieldDigest": "d0b980cf6b232a63c9e1bf264450e9b4cd1ff57d283e2e965d281c384fec26d1"
+        },
+        {
+          "level": 1,
+          "sequence": 12,
+          "criterion": "coupled_clarity.prepare_approach",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:19f65d869fd81313",
+          "field": "expectation",
+          "legacy": "Check for one piece at column 15, row 20 and the other at column 50, row 25.",
+          "composed": "Check whether the first piece at pixel (15, 25) reaches pixel (15, 20). Check whether the second piece at pixel (50, 30) reaches pixel (50, 25).",
+          "exactFieldDigest": "5eda40c1ee725c3d5fc623625f0400be024c6c5260c7d36e311e23f6db7f2170"
+        },
+        {
+          "level": 1,
+          "sequence": 13,
+          "criterion": "coupled_clarity.prepare_approach",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:13:frame:6e11688bcb56b893",
+          "field": "expectation",
+          "legacy": "Check for one piece at column 15, row 15 and the other at column 50, row 20.",
+          "composed": "Check whether the first piece at pixel (15, 20) reaches pixel (15, 15). Check whether the second piece at pixel (50, 25) reaches pixel (50, 20).",
+          "exactFieldDigest": "fa1c8a73220b8b1b2d1fa849857121febb5cfac0776768dd1cae8e0cafe20b97"
+        },
+        {
+          "level": 1,
+          "sequence": 14,
+          "criterion": "coupled_clarity.hold_member",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:14:frame:e745570f0a615f96",
+          "field": "expectation",
+          "legacy": "Check for one piece at column 15, row 15 and the other at column 50, row 15.",
+          "composed": "Check whether the first piece at pixel (15, 15) remains at pixel (15, 15). Check whether the second piece at pixel (50, 20) reaches pixel (50, 15).",
+          "exactFieldDigest": "a1681860ca1933f8d03f33c6c69fae53db6a35ee6dc35c6f5791d127a730356a"
+        },
+        {
+          "level": 1,
+          "sequence": 15,
+          "criterion": "coupled_clarity.approach",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:60f9506db88ec211",
+          "field": "expectation",
+          "legacy": "Check for one piece at column 20, row 15 and the other at column 45, row 15.",
+          "composed": "Check whether the first piece at pixel (15, 15) reaches pixel (20, 15). Check whether the second piece at pixel (50, 15) reaches pixel (45, 15).",
+          "exactFieldDigest": "0b1ab448299dc6023164f3920090f6c5b8bc8ade09d8c81c34ae1044f06f4bc9"
+        },
+        {
+          "level": 1,
+          "sequence": 16,
+          "criterion": "coupled_clarity.approach",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:16:frame:6b7e463119fc5ab4",
+          "field": "expectation",
+          "legacy": "Check for one piece at column 25, row 15 and the other at column 40, row 15.",
+          "composed": "Check whether the first piece at pixel (20, 15) reaches pixel (25, 15). Check whether the second piece at pixel (45, 15) reaches pixel (40, 15).",
+          "exactFieldDigest": "5bbf5753dc13853e5f84434b15fa2905d5b7a1c8cfa850505392667bd291591e"
+        },
+        {
+          "level": 1,
+          "sequence": 17,
+          "criterion": "coupled_clarity.hold_member",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:17:frame:6cf35b930e82b93c",
+          "field": "expectation",
+          "legacy": "Check for one piece at column 25, row 15 and the other at column 35, row 15.",
+          "composed": "Check whether the first piece at pixel (25, 15) remains at pixel (25, 15). Check whether the second piece at pixel (40, 15) reaches pixel (35, 15).",
+          "exactFieldDigest": "02e7baf21340e0e021d5104b921e7331341daea55516675bb8a406f42ff11e2e"
+        },
+        {
+          "level": 1,
+          "sequence": 18,
+          "criterion": "coupled_clarity.prepare_approach",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:18:frame:c68650f7c77bfefc",
+          "field": "expectation",
+          "legacy": "Check for one piece at column 25, row 10 and the other at column 35, row 10.",
+          "composed": "Check whether the first piece at pixel (25, 15) reaches pixel (25, 10). Check whether the second piece at pixel (35, 15) reaches pixel (35, 10).",
+          "exactFieldDigest": "3e49154c355762d358e1693ed572a79b4a4447ab364d85bdba100ae6ff961d9c"
+        },
+        {
+          "level": 1,
+          "sequence": 19,
+          "criterion": "coupled_clarity.meeting",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:19:frame:1a513cf1f437f314",
+          "field": "reason",
+          "legacy": "This command projects both pieces onto the same place at column 30, row 10. The route leads to column 30, row 10 in 1 move from here.",
+          "composed": "The return of action 18 supported the prediction. The measured controls predict that the first piece at pixel (25, 10) and the second piece at pixel (35, 10) meet at pixel (30, 10). The selected route projects the meeting at pixel (30, 10) over 1 remaining command.",
+          "exactFieldDigest": "f1133df3198328986a66d9b4a518f0c79eeb500584a97313fcc6abf6b8309bda"
+        },
+        {
+          "level": 1,
+          "sequence": 19,
+          "criterion": "coupled_clarity.meeting",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:19:frame:1a513cf1f437f314",
+          "field": "expectation",
+          "legacy": "Check whether the two pieces reach the same place.",
+          "composed": "Check whether the first piece at pixel (25, 10) and the second piece at pixel (35, 10) form a shared shape at pixel (30, 10).",
+          "exactFieldDigest": "15791a4e9446b2905e1dd0bf69ee4b66f20e0f507d62658f80581fa905a8274b"
+        },
+        {
+          "level": 2,
+          "sequence": 24,
+          "criterion": "coupled_clarity.prepare_approach",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:24:frame:fc42da40c32baa41",
+          "field": "expectation",
+          "legacy": "Check for one piece at column 23, row 15 and the other at column 39, row 15.",
+          "composed": "Check whether the first piece at pixel (23, 11) reaches pixel (23, 15). Check whether the second piece at pixel (39, 11) reaches pixel (39, 15).",
+          "exactFieldDigest": "abb851fa39789f6e1015774e812822b86c175f1c9b14198a918bf3d6b24a25aa"
+        },
+        {
+          "level": 2,
+          "sequence": 25,
+          "criterion": "coupled_clarity.prepare_approach",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:25:frame:9f979f91e1ab60e2",
+          "field": "expectation",
+          "legacy": "Check for one piece at column 19, row 15 and the other at column 43, row 15.",
+          "composed": "Check whether the first piece at pixel (23, 15) reaches pixel (19, 15). Check whether the second piece at pixel (39, 15) reaches pixel (43, 15).",
+          "exactFieldDigest": "3856353e20f4c0f8de7a51596d11a41570ab494f4bc768124e2726d5bca00f6c"
+        },
+        {
+          "level": 2,
+          "sequence": 26,
+          "criterion": "coupled_clarity.prepare_approach",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:26:frame:96f279c99dd7bb20",
+          "field": "expectation",
+          "legacy": "Check for one piece at column 15, row 15 and the other at column 47, row 15.",
+          "composed": "Check whether the first piece at pixel (19, 15) reaches pixel (15, 15). Check whether the second piece at pixel (43, 15) reaches pixel (47, 15).",
+          "exactFieldDigest": "f05eb3a50f7b2758fca0cb7c5405dd42059393e7305395922798287246e3850d"
+        },
+        {
+          "level": 2,
+          "sequence": 27,
+          "criterion": "coupled_clarity.prepare_approach",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:27:frame:dc3303c20548eba6",
+          "field": "expectation",
+          "legacy": "Check for one piece at column 11, row 15 and the other at column 51, row 15.",
+          "composed": "Check whether the first piece at pixel (15, 15) reaches pixel (11, 15). Check whether the second piece at pixel (47, 15) reaches pixel (51, 15).",
+          "exactFieldDigest": "6a3614e9f083892c4b74bb51082a96026f3a3d5ee0fd51a619a0cbc658d50640"
+        },
+        {
+          "level": 2,
+          "sequence": 28,
+          "criterion": "coupled_clarity.prepare_approach",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:06dda8e95a8ac6b6",
+          "field": "expectation",
+          "legacy": "Check for one piece at column 11, row 19 and the other at column 51, row 19.",
+          "composed": "Check whether the first piece at pixel (11, 15) reaches pixel (11, 19). Check whether the second piece at pixel (51, 15) reaches pixel (51, 19).",
+          "exactFieldDigest": "d25786f96ace9626253f18af0c5e1b3383ee18df6845e182327a9b08399622c3"
+        },
+        {
+          "level": 2,
+          "sequence": 29,
+          "criterion": "coupled_clarity.prepare_approach",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:29:frame:2041b6a45fcb6bbf",
+          "field": "expectation",
+          "legacy": "Check for one piece at column 11, row 23 and the other at column 51, row 23.",
+          "composed": "Check whether the first piece at pixel (11, 19) reaches pixel (11, 23). Check whether the second piece at pixel (51, 19) reaches pixel (51, 23).",
+          "exactFieldDigest": "f8454ff8f8b762c7d7724b10f668ab1331261ca2e45255f472fe231482dc2efb"
+        },
+        {
+          "level": 2,
+          "sequence": 30,
+          "criterion": "coupled_clarity.prepare_approach",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:30:frame:5f66f746c83d6ba5",
+          "field": "expectation",
+          "legacy": "Check for one piece at column 11, row 27 and the other at column 51, row 27.",
+          "composed": "Check whether the first piece at pixel (11, 23) reaches pixel (11, 27). Check whether the second piece at pixel (51, 23) reaches pixel (51, 27).",
+          "exactFieldDigest": "ece8ba1138b75c97e65230b423bdaa363d903780302b5fc0690d085365f010fd"
+        },
+        {
+          "level": 2,
+          "sequence": 31,
+          "criterion": "coupled_clarity.approach",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:31:frame:36a9d570d924d792",
+          "field": "expectation",
+          "legacy": "Check for one piece at column 15, row 27 and the other at column 47, row 27.",
+          "composed": "Check whether the first piece at pixel (11, 27) reaches pixel (15, 27). Check whether the second piece at pixel (51, 27) reaches pixel (47, 27).",
+          "exactFieldDigest": "2548b5722f14a3d7bc5a26dab8d31c88041d055ce27847d56a9cdcfa26055844"
+        },
+        {
+          "level": 2,
+          "sequence": 32,
+          "criterion": "coupled_clarity.approach",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:32:frame:d7119954e8b5ad11",
+          "field": "expectation",
+          "legacy": "Check for one piece at column 19, row 27 and the other at column 43, row 27.",
+          "composed": "Check whether the first piece at pixel (15, 27) reaches pixel (19, 27). Check whether the second piece at pixel (47, 27) reaches pixel (43, 27).",
+          "exactFieldDigest": "6c7854b13e36f4351394e8ff7e5cd27c1a158462dbf2ce019490d92485764503"
+        },
+        {
+          "level": 2,
+          "sequence": 33,
+          "criterion": "coupled_clarity.hold_member",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:33:frame:612aeac41ed18bbe",
+          "field": "expectation",
+          "legacy": "Check for one piece at column 19, row 23 and the other at column 43, row 27.",
+          "composed": "Check whether the first piece at pixel (19, 27) reaches pixel (19, 23). Check whether the second piece at pixel (43, 27) remains at pixel (43, 27).",
+          "exactFieldDigest": "3c95816ee4a42e7494bb02d94343b50f7d11d653f0a9e132a295d40f5f6143d7"
+        },
+        {
+          "level": 2,
+          "sequence": 34,
+          "criterion": "coupled_clarity.hold_member",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:34:frame:0d9a630f22fbe450",
+          "field": "expectation",
+          "legacy": "Check for one piece at column 19, row 23 and the other at column 39, row 27.",
+          "composed": "Check whether the first piece at pixel (19, 23) remains at pixel (19, 23). Check whether the second piece at pixel (43, 27) reaches pixel (39, 27).",
+          "exactFieldDigest": "c216d7c8755cb17bd759182ae0d4ea1ecb0dc6ae65cf6607c6d3fdc3a23d0e89"
+        },
+        {
+          "level": 2,
+          "sequence": 35,
+          "criterion": "coupled_clarity.hold_member",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:35:frame:a8623925976ccb57",
+          "field": "expectation",
+          "legacy": "Check for one piece at column 19, row 23 and the other at column 35, row 27.",
+          "composed": "Check whether the first piece at pixel (19, 23) remains at pixel (19, 23). Check whether the second piece at pixel (39, 27) reaches pixel (35, 27).",
+          "exactFieldDigest": "0057a93badf808fdabdb79642784d8b9699e51cb0a1117fc23f458e5dcbad3c8"
+        },
+        {
+          "level": 2,
+          "sequence": 36,
+          "criterion": "coupled_clarity.prepare_approach",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:36:frame:9cb95b9158ffe829",
+          "field": "expectation",
+          "legacy": "Check for one piece at column 19, row 27 and the other at column 35, row 31.",
+          "composed": "Check whether the first piece at pixel (19, 23) reaches pixel (19, 27). Check whether the second piece at pixel (35, 27) reaches pixel (35, 31).",
+          "exactFieldDigest": "38ffc9843b4896a1ab9757dae5ea0eb439008c9623758a9d045630ea4e070fcb"
+        },
+        {
+          "level": 2,
+          "sequence": 37,
+          "criterion": "coupled_clarity.prepare_approach",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:37:frame:2830a37d169f3015",
+          "field": "expectation",
+          "legacy": "Check for one piece at column 19, row 31 and the other at column 35, row 35.",
+          "composed": "Check whether the first piece at pixel (19, 27) reaches pixel (19, 31). Check whether the second piece at pixel (35, 31) reaches pixel (35, 35).",
+          "exactFieldDigest": "7d65fcbd8b2711e30a65051166fed33296ee6b034a0fd6a2dac3b789f09b7b9b"
+        },
+        {
+          "level": 2,
+          "sequence": 38,
+          "criterion": "coupled_clarity.prepare_approach",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:38:frame:f7960763853d8e68",
+          "field": "expectation",
+          "legacy": "Check for one piece at column 19, row 35 and the other at column 35, row 39.",
+          "composed": "Check whether the first piece at pixel (19, 31) reaches pixel (19, 35). Check whether the second piece at pixel (35, 35) reaches pixel (35, 39).",
+          "exactFieldDigest": "5c1ca478a52b3dcd4ca5e8612baf2a6efc2652bfc80bce968505a144a8f5eab0"
+        },
+        {
+          "level": 2,
+          "sequence": 39,
+          "criterion": "coupled_clarity.prepare_approach",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:39:frame:fc663422054dc28f",
+          "field": "expectation",
+          "legacy": "Check for one piece at column 19, row 39 and the other at column 35, row 43.",
+          "composed": "Check whether the first piece at pixel (19, 35) reaches pixel (19, 39). Check whether the second piece at pixel (35, 39) reaches pixel (35, 43).",
+          "exactFieldDigest": "c481d9e7b3f1093d4205e52d76d7d3c2743f550dc607abb987aaad51aa06d9e8"
+        },
+        {
+          "level": 2,
+          "sequence": 40,
+          "criterion": "coupled_clarity.prepare_approach",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:40:frame:b3569f59bed325a2",
+          "field": "expectation",
+          "legacy": "Check for one piece at column 19, row 43 and the other at column 35, row 47.",
+          "composed": "Check whether the first piece at pixel (19, 39) reaches pixel (19, 43). Check whether the second piece at pixel (35, 43) reaches pixel (35, 47).",
+          "exactFieldDigest": "febc37d31143d5105a2d4f83dd3afdd102786fa50db31b87eed97b52bcaf4afd"
+        },
+        {
+          "level": 2,
+          "sequence": 41,
+          "criterion": "coupled_clarity.prepare_approach",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:41:frame:41420d3e8594ba6a",
+          "field": "expectation",
+          "legacy": "Check for one piece at column 19, row 47 and the other at column 35, row 51.",
+          "composed": "Check whether the first piece at pixel (19, 43) reaches pixel (19, 47). Check whether the second piece at pixel (35, 47) reaches pixel (35, 51).",
+          "exactFieldDigest": "468b1a92a75b3f1d88bae5f99777aae4e07587ffdb3e4a08019dfc4e4c79535f"
+        },
+        {
+          "level": 2,
+          "sequence": 42,
+          "criterion": "coupled_clarity.approach",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:42:frame:c8f7436a64b42ae0",
+          "field": "expectation",
+          "legacy": "Check for one piece at column 23, row 47 and the other at column 31, row 51.",
+          "composed": "Check whether the first piece at pixel (19, 47) reaches pixel (23, 47). Check whether the second piece at pixel (35, 51) reaches pixel (31, 51).",
+          "exactFieldDigest": "3703bb2775fb973df2c55bc6fce37cc70fed72080f800476e5fa5b988f96e75c"
+        },
+        {
+          "level": 2,
+          "sequence": 43,
+          "criterion": "coupled_clarity.approach",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:43:frame:80d421d57a31ca8b",
+          "field": "expectation",
+          "legacy": "Check for one piece at column 27, row 47 and the other at column 27, row 51.",
+          "composed": "Check whether the first piece at pixel (23, 47) reaches pixel (27, 47). Check whether the second piece at pixel (31, 51) reaches pixel (27, 51).",
+          "exactFieldDigest": "3782320dd6bdb96dc145492b722e51878e1aa92b93f6c4052e9b7bf0c8e0d74b"
+        },
+        {
+          "level": 2,
+          "sequence": 44,
+          "criterion": "coupled_clarity.prepare_approach",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:44:frame:c4f0bd5c3135a52a",
+          "field": "expectation",
+          "legacy": "Check for one piece at column 31, row 47 and the other at column 23, row 51.",
+          "composed": "Check whether the first piece at pixel (27, 47) reaches pixel (31, 47). Check whether the second piece at pixel (27, 51) reaches pixel (23, 51).",
+          "exactFieldDigest": "e9ad02b1d67b1d435e58330f942650c3e1fc507fabb4b66886f1da09327d8fcc"
+        },
+        {
+          "level": 2,
+          "sequence": 45,
+          "criterion": "coupled_clarity.hold_member",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:45:frame:e18cf7d0a6ad9fca",
+          "field": "expectation",
+          "legacy": "Check for one piece at column 31, row 47 and the other at column 23, row 47.",
+          "composed": "Check whether the first piece at pixel (31, 47) remains at pixel (31, 47). Check whether the second piece at pixel (23, 51) reaches pixel (23, 47).",
+          "exactFieldDigest": "7f66163e7dc740fb890329029d34372ad015abcd0825353003f3417d02b0a284"
+        },
+        {
+          "level": 2,
+          "sequence": 46,
+          "criterion": "coupled_clarity.meeting",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:46:frame:434ff533f987dbe4",
+          "field": "reason",
+          "legacy": "This command projects both pieces onto the same place at column 27, row 47. The route leads to column 27, row 47 in 1 move from here.",
+          "composed": "The return of action 45 supported the prediction. The measured controls predict that the first piece at pixel (31, 47) and the second piece at pixel (23, 47) meet at pixel (27, 47). The retained route projects the meeting at pixel (27, 47) over 1 remaining command.",
+          "exactFieldDigest": "9c6349e988864e7428de2c070cd03cf9fa2f59a1de39b4688ce667cdce074a21"
+        },
+        {
+          "level": 2,
+          "sequence": 46,
+          "criterion": "coupled_clarity.meeting",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:46:frame:434ff533f987dbe4",
+          "field": "expectation",
+          "legacy": "Check whether the two pieces reach the same place.",
+          "composed": "Check whether the first piece at pixel (31, 47) and the second piece at pixel (23, 47) form a shared shape at pixel (27, 47).",
+          "exactFieldDigest": "15ea77474912a0c03b01b9057588e2aed5b1e7ea8231ee83516659e4107adcb2"
+        },
+        {
+          "level": 5,
+          "sequence": 120,
+          "criterion": "coupled_clarity.open_passage",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:120:frame:46402accf4a7298e",
+          "field": "expectation",
+          "legacy": "Check for the two pieces at column 4, row 13 and column 12, row 13. Check whether the passage at column 11, row 6 opens.",
+          "composed": "Check whether the first piece at row 13, column 3 reaches row 13, column 4. Check whether the second piece at row 13, column 13 reaches row 13, column 12. Check whether the passages at row 6, column 11 and row 10, column 11 open.",
+          "exactFieldDigest": "600ef487f5583df7bcc3c9543d312ad3418f2caa42776a6049d879dae879a68b"
+        },
+        {
+          "level": 5,
+          "sequence": 125,
+          "criterion": "coupled_clarity.release_plate",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:125:frame:e15b3a0d31c9554e",
+          "field": "reason",
+          "legacy": "This move takes a piece off the mark at column 4, row 13. The matching passage is predicted to close. The model projects a meeting at column 8, row 2 in 39 commands, including this one.",
+          "composed": "The release of the plate at row 13, column 4 may close the passages at row 6, column 11 and row 10, column 11. The selected route does not cross the passages at row 6, column 11 and row 10, column 11 before the next opening. The selected route projects the meeting at row 2, column 8 over 39 remaining commands.",
+          "exactFieldDigest": "ee907cd1b3e4e72de4459098514d0d1086697f8884c3fd84c3e35e54a1a91021"
+        },
+        {
+          "level": 5,
+          "sequence": 125,
+          "criterion": "coupled_clarity.release_plate",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:125:frame:e15b3a0d31c9554e",
+          "field": "expectation",
+          "legacy": "Check for the two pieces at column 5, row 13 and column 11, row 9. Check whether the passage at column 11, row 6 closes.",
+          "composed": "Check whether the first piece at row 13, column 4 reaches row 13, column 5. Check whether the second piece at row 9, column 12 reaches row 9, column 11. Check whether the passages at row 6, column 11 and row 10, column 11 close.",
+          "exactFieldDigest": "07fc4110903077ebabfc69ff60053886c50d457d2f8eb91f3883a69a0810708c"
+        },
+        {
+          "level": 6,
+          "sequence": 181,
+          "criterion": "coupled_clarity.obstacle_holds_member",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:181:frame:26b4509c15d87ad0",
+          "field": "expectation",
+          "legacy": "Check for the two pieces at column 5, row 4 and column 11, row 5. Check for the obstacle at column 5, row 5. Check whether the passage at column 4, row 8 closes.",
+          "composed": "Check whether the first piece at row 4, column 5 remains at row 4, column 5. Check whether the second piece at row 4, column 11 reaches row 5, column 11. Check whether the movable obstacle at row 5, column 5 remains at row 5, column 5. Check whether the passage at row 8, column 4 closes.",
+          "exactFieldDigest": "bc4ba7879879872b352cfa60f5f699c79d4eea62ff78944e34350352a5893f7c"
+        },
+        {
+          "level": 6,
+          "sequence": 198,
+          "criterion": "coupled_clarity.obstacle_holds_member",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:198:frame:6d657ba2ef5c06bd",
+          "field": "expectation",
+          "legacy": "Check for the two pieces at column 5, row 7 and column 5, row 11. Check for the obstacle at column 6, row 7. Check whether the passage at column 4, row 8 opens.",
+          "composed": "Check whether the first piece at row 7, column 5 remains at row 7, column 5. Check whether the second piece at row 11, column 6 reaches row 11, column 5. Check whether the movable obstacle at row 7, column 6 remains at row 7, column 6. Check whether the passage at row 8, column 4 opens.",
+          "exactFieldDigest": "888f836c08c2bff91b9076421e37d54d9a04dc4b85fbcba499ea471ad9c9daad"
+        },
+        {
+          "level": 6,
+          "sequence": 207,
+          "criterion": "coupled_clarity.obstacle_holds_member",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:207:frame:49f47324f9418e16",
+          "field": "reason",
+          "legacy": "The obstacle at column 5, row 12 holds the piece at column 5, row 11 while the other advances. The plan projects a meeting at column 5, row 11 in 4 commands, including this one.",
+          "composed": "The movable obstacle at row 12, column 5 blocks the projected move of the second piece at row 11, column 5. The first piece at row 7, column 5 can move to row 8, column 5 with Down. The piece at row 11, column 5 remains at the plate at row 11, column 5 while the occupancy of the plate at row 11, column 5 can keep the passage at row 8, column 4 open. The selected route projects the meeting at row 11, column 5 over 4 remaining commands.",
+          "exactFieldDigest": "c811c777a9cb84fc062246b0ea47bf613668197329bd53b636e0d36d1abc7f08"
+        },
+        {
+          "level": 6,
+          "sequence": 207,
+          "criterion": "coupled_clarity.obstacle_holds_member",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:207:frame:49f47324f9418e16",
+          "field": "expectation",
+          "legacy": "Check for the two pieces at column 5, row 8 and column 5, row 11. Check for the obstacle at column 5, row 12.",
+          "composed": "Check whether the first piece at row 7, column 5 reaches row 8, column 5. Check whether the second piece at row 11, column 5 remains at row 11, column 5. Check whether the movable obstacle at row 12, column 5 remains at row 12, column 5. Check whether the passage at row 8, column 4 remains open.",
+          "exactFieldDigest": "c107428d90743d73d21c1fda44e594aec8d3c38b0f89eb698a86bc5071fbb15d"
+        },
+        {
+          "level": 6,
+          "sequence": 210,
+          "criterion": "coupled_clarity.obstacle_holds_member",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:210:frame:5713826b07e905c3",
+          "field": "reason",
+          "legacy": "The obstacle at column 5, row 12 holds the piece at column 5, row 11 while the other advances. The plan projects a meeting at column 5, row 11 in 1 command, including this one.",
+          "composed": "The movable obstacle at row 12, column 5 blocks the projected move of the second piece at row 11, column 5. The first piece at row 10, column 5 can move to row 11, column 5 with Down. The selected route projects the meeting at row 11, column 5 over 1 remaining command.",
+          "exactFieldDigest": "0df39e0dfc114cafe6f132864105e7e2069ea69e3bfed17feea3ac742e2ae554"
+        },
+        {
+          "level": 6,
+          "sequence": 210,
+          "criterion": "coupled_clarity.obstacle_holds_member",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:210:frame:5713826b07e905c3",
+          "field": "expectation",
+          "legacy": "Check for the two pieces at column 5, row 11 and column 5, row 11. Check for the obstacle at column 5, row 12.",
+          "composed": "Check whether the first piece at row 10, column 5 and the second piece at row 11, column 5 form a shared shape at row 11, column 5. Check whether the movable obstacle at row 12, column 5 remains at row 12, column 5.",
+          "exactFieldDigest": "a295c48c66d633f42d8266530a2ef54a4a74f616f36d6762c85b5d7e7a132ce5"
+        }
+      ],
+      "experiments": [
+        {
+          "level": 1,
+          "sequence": 3,
+          "criterion": "coupled_clarity.measure_direction",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:014b65adf2c6358f",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:196a14a2522f2a4b",
+          "field": "result",
+          "legacy": "The piece at column 20, row 50 moved to column 15, row 50. The piece at column 40, row 50 moved to column 45, row 50.",
+          "current": [
+            "A pattern moved from pixel (40, 50) to pixel (15, 50).",
+            "A pattern moved from pixel (40, 50) to pixel (15, 50).",
+            null
+          ],
+          "experimental": "The first piece at pixel (20, 50) moved to pixel (15, 50). The second piece at pixel (40, 50) moved to pixel (45, 50). Both pieces moved in opposite directions."
+        },
+        {
+          "level": 6,
+          "sequence": 181,
+          "criterion": "coupled_clarity.obstacle_holds_member",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:181:frame:26b4509c15d87ad0",
+          "field": "reason",
+          "legacy": "The obstacle at column 5, row 5 holds the piece at column 5, row 4 while the other advances. The plan projects a meeting at column 5, row 11 in 30 commands, including this one.",
+          "current": "The movable obstacle at row 5, column 5 blocks the projected move of the first piece at row 4, column 5. The second piece at row 4, column 11 can move to row 5, column 11 with Down. The piece at row 4, column 5 remains at the plate at row 4, column 5 while the occupancy of the plate at row 4, column 5 can keep the passage at row 8, column 10 open. The selected route projects the meeting at row 11, column 5 over 30 remaining commands.",
+          "experimental": "The obstacle at row 5, column 5 blocks the first piece at row 4, column 5. The second piece at row 4, column 11 can leave the plate at row 4, column 11 with Down. This move may close the passage at row 8, column 4. The plate at row 4, column 5 can keep the passage at row 8, column 10 open. The selected route projects the meeting at row 11, column 5 over 30 remaining commands."
+        },
+        {
+          "level": 6,
+          "sequence": 198,
+          "criterion": "coupled_clarity.obstacle_holds_member",
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:198:frame:6d657ba2ef5c06bd",
+          "field": "reason",
+          "legacy": "The obstacle at column 6, row 7 holds the piece at column 5, row 7 while the other advances. The plan projects a meeting at column 5, row 11 in 13 commands, including this one.",
+          "current": "The movable obstacle at row 7, column 6 blocks the projected move of the first piece at row 7, column 5. The second piece at row 11, column 6 can move to row 11, column 5 with Right. The selected route projects the meeting at row 11, column 5 over 13 remaining commands.",
+          "experimental": "The obstacle at row 7, column 6 blocks the first piece at row 7, column 5. The second piece at row 11, column 6 can reach the plate at row 11, column 5 with Right. This move can open the passage at row 8, column 4. The first piece can cross the passage on step 10 at row 8, column 5. The selected route projects the meeting at row 11, column 5 over 13 remaining commands."
+        }
+      ]
+    }
+  ]
+}

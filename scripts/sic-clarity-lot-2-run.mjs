@@ -13,7 +13,7 @@ import { createGzip } from 'node:zlib';
 import { resolve, join } from 'node:path';
 import { resolutionSentence, resultClauses } from '../src/sic/resolution-language-en.ts';
 
-const requestPath = 'docs/diagnostics/sic-clarity-lot-2/replay-request.json';
+const requestPath = process.env.SIC_LOT2_REVIEW_REQUEST ?? 'docs/diagnostics/sic-clarity-lot-2/replay-request.json';
 const request = JSON.parse(readFileSync(requestPath, 'utf8'));
 const allowed = new Set('R11L UPST CATR AR25 BP35 CATL CGWL COLM COMB CONN CWSE DNOI LOGI M0R0 MEMO RE86 RECR SELE SEQN SK48 SNAR SS07'.split(' '));
 assert.ok(Array.isArray(request.games) && request.games.length > 0 && request.games.length <= 4, 'One small explicit series');

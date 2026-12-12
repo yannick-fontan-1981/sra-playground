@@ -1,3 +1,4 @@
+import { measurePivotCargo } from './pivot-cargo-return.ts';
 import { cargoChoiceRationale, type CargoChoiceFacts } from './choice-pivot-cargo-rationale.ts';
 import { withCargoExpectation } from './choice-cargo-expectation.ts';
 import { cargoOperationReceipt, linkedCargoOperation, retainCargoOperation, type CargoOperationEvidence, type CargoOperationReceipt } from './cargo-operation-evidence.ts';
@@ -750,7 +751,12 @@ export function createSicPivotCargo(family = pivotCargoId, transferObservedMotio
         return { matched: true, seal_prefix: true, reason: 'attachment_distinguishes_touching_loads' };
       }
       const observed = matched ? describeCargoReturn(at, move) : undefined;
-      return { matched, ...(observed ? { observed } : {}), seal_prefix: !matched || index + 1 === proposal.actions.length,
+      // after sees each primitive inside a committed prefix. Only a split
+      // needs record's later, same-command search result.
+      return { matched, ...(observed ? { observed } : {}),
+        ...(matched && family === pivotCargoId ? { resolutionObservation:
+          measurePivotCargo(before.observation_ref, after.observation_ref, local.layout, at, move.next, first, second) } : {}),
+        seal_prefix: !matched || index + 1 === proposal.actions.length,
         reason: matched ? { move: 'cargo_translation_confirmed', attach: 'cargo_attachment_confirmed',
           turn: 'cargo_rotation_confirmed', drop: 'cargo_delivery_confirmed' }[move.intent] : 'cargo_projection_contradicted' };
     },
@@ -808,7 +814,13 @@ export function createSicPivotCargo(family = pivotCargoId, transferObservedMotio
           { label: 'Tiles that attached', box: tileGroupBox(local.layout, split.changed) },
           { label: 'Tiles that stayed separate', box: tileGroupBox(local.layout, split.resting) },
         ]);
-        return { events: [], reviewEvidence: observed, resolutionFinding: { verdict: 'refuted', observed }, resolutionAnimation };
+        const resolutionObservation = family === pivotCargoId && steps?.length
+          ? measurePivotCargo(before.observation_ref, after.observation_ref, local.layout, local.at, move.next,
+            first, second, { changed: split.changed, resting: split.resting, commands: steps.length,
+              groups: 1 + split.next.cargo.length - local.at.cargo.length })
+          : undefined;
+        return { events: [], reviewEvidence: observed, resolutionFinding: { verdict: 'refuted', observed }, resolutionAnimation,
+          ...(resolutionObservation ? { resolutionObservation } : {}) };
       }
       state = { ...local, failed: !matched, at: matched ? move.next : local.at, steps: matched ? local.steps.slice(1) : local.steps,
         ...(matched ? { operationEvidence: local.operationEvidence?.[move.intent] ? local.operationEvidence : retainCargoOperation(local.operationEvidence,

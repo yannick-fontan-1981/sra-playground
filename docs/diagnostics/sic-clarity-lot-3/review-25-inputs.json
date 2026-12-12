@@ -1,0 +1,149 @@
+{
+  "review": {
+    "source": "6e3dd6d361a2ec8b8777997a60adaec6c9e80d42",
+    "panelSource": "c390dfdcac24d9c75791ca1767e735ce235ab267",
+    "centerSource": "cd957c95092a98fb74feb2cf9cf8b2ace0dbf1a9",
+    "targetedRun": 48863777262,
+    "panelRun": 48861673390,
+    "centerRun": 48862095903,
+    "status": "native receipts verified separately; preliminary Chromium target list corrected before strict replay",
+    "artifacts": [
+      {
+        "id": 16564675058,
+        "group": "proofs-4",
+        "run": 48861673390,
+        "source": "c390dfdcac24d9c75791ca1767e735ce235ab267",
+        "bytes": 19541938,
+        "sha256": "3ad95bd8b76d2eea621b515dfa07e6454e803820acaa5959f80224861d1deba0"
+      },
+      {
+        "id": 16564580151,
+        "group": "readings-4",
+        "run": 48861673390,
+        "source": "c390dfdcac24d9c75791ca1767e735ce235ab267",
+        "bytes": 152759,
+        "sha256": "d0ca4b02ae5e6c7b4ae0dd0bc6d802152b293eb285a043450afbd1084f63f8f1"
+      },
+      {
+        "id": 16563775941,
+        "group": "readings-7",
+        "run": 48861673390,
+        "source": "c390dfdcac24d9c75791ca1767e735ce235ab267",
+        "bytes": 127164,
+        "sha256": "75612f9472a1450e3cc64677181091cbb82a0e8cd3f854a4f12c5f60d1e1e7fb"
+      },
+      {
+        "id": 16563428289,
+        "group": "readings-6",
+        "run": 48861673390,
+        "source": "c390dfdcac24d9c75791ca1767e735ce235ab267",
+        "bytes": 180335,
+        "sha256": "89ef1852f8f5b72244b98175caefa4d3778d3d7560c969bc4bfc3b6f1576abab"
+      },
+      {
+        "id": 16563363366,
+        "group": "proofs-6",
+        "run": 48861673390,
+        "source": "c390dfdcac24d9c75791ca1767e735ce235ab267",
+        "bytes": 24365554,
+        "sha256": "08e556bbc5b54179f4ba7fe1098f4afc46fe693568bca985568cb7a0ec7af064"
+      },
+      {
+        "id": 16563263027,
+        "group": "readings-3",
+        "run": 48861673390,
+        "source": "c390dfdcac24d9c75791ca1767e735ce235ab267",
+        "bytes": 200798,
+        "sha256": "f81109d9cb108df96b20d73ec7623f6eb5e8c398f14c84d5c26ffe1c698f8ee4"
+      },
+      {
+        "id": 16563018160,
+        "group": "proofs-2",
+        "run": 48861673390,
+        "source": "c390dfdcac24d9c75791ca1767e735ce235ab267",
+        "bytes": 20023848,
+        "sha256": "42e64f78d8c41145c8daae8032d52087b939a137c2d0ba15aa3cec67f4b5d550"
+      },
+      {
+        "id": 16562953296,
+        "group": "readings-2",
+        "run": 48861673390,
+        "source": "c390dfdcac24d9c75791ca1767e735ce235ab267",
+        "bytes": 152935,
+        "sha256": "18ec60725585fd4a0287138721c3f82f8d1acd3f481badee09ef706afcd6bafd"
+      },
+      {
+        "id": 16562853497,
+        "group": "proofs-3",
+        "run": 48861673390,
+        "source": "c390dfdcac24d9c75791ca1767e735ce235ab267",
+        "bytes": 24223979,
+        "sha256": "2c9a6c9e3875379817c595e54aaf71d98eb2b15624a8dbe34e16ac8a71f9c0bb"
+      },
+      {
+        "id": 16561414864,
+        "group": "proofs-7",
+        "run": 48861673390,
+        "source": "c390dfdcac24d9c75791ca1767e735ce235ab267",
+        "bytes": 15252202,
+        "sha256": "ef655ec925c8b4f4b3a8f40d1f1201275423cf6679b9ffe8ed2cb9435fae15b9"
+      },
+      {
+        "id": 16564167299,
+        "group": "readings-1",
+        "run": 48862095903,
+        "source": "cd957c95092a98fb74feb2cf9cf8b2ace0dbf1a9",
+        "bytes": 137529,
+        "sha256": "49969db0b3616398e169b020ae0ed8fd1fde41b868925ec8b14d07054c2e3ba9"
+      },
+      {
+        "id": 16563626795,
+        "group": "proofs-1",
+        "run": 48862095903,
+        "source": "cd957c95092a98fb74feb2cf9cf8b2ace0dbf1a9",
+        "bytes": 19651499,
+        "sha256": "5e92bed347fed259195ff66528b74a3d9b2e356b05bd2b7ec42fd9a764e610d6"
+      },
+      {
+        "id": 16565135167,
+        "group": "readings-0",
+        "run": 48861673390,
+        "source": "c390dfdcac24d9c75791ca1767e735ce235ab267",
+        "bytes": 307115,
+        "sha256": "0fb7f8dfe024998a46cb8937d35920008fd0ccedde878e918f324649c6319fd0"
+      },
+      {
+        "id": 16564236606,
+        "group": "proofs-5",
+        "run": 48861673390,
+        "source": "c390dfdcac24d9c75791ca1767e735ce235ab267",
+        "bytes": 23481191,
+        "sha256": "c05bfa6b6ea9b276589b02583daa81720c4bceddec9036e00208cbf4cd8c1aa1"
+      },
+      {
+        "id": 16563876535,
+        "group": "readings-5",
+        "run": 48861673390,
+        "source": "c390dfdcac24d9c75791ca1767e735ce235ab267",
+        "bytes": 133374,
+        "sha256": "c854255f6c47cfdf07426f0b10690ac284f9d3b835e36c223e45e313f570c354"
+      },
+      {
+        "id": 16563544573,
+        "group": "proofs-0",
+        "run": 48861673390,
+        "source": "c390dfdcac24d9c75791ca1767e735ce235ab267",
+        "bytes": 49992090,
+        "sha256": "71ef613b3a70c8ec128189386c0d039e3f12da983d78385c93b61848e7360cab"
+      },
+      {
+        "id": 16564707406,
+        "group": "ss",
+        "run": 48863777262,
+        "source": "6e3dd6d361a2ec8b8777997a60adaec6c9e80d42",
+        "bytes": 54717008,
+        "sha256": "b321f41b1bd7e684e713e342aef1d826f019bdd4bd4e8de1b0357caa4a838427"
+      }
+    ]
+  }
+}

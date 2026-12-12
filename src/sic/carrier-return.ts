@@ -1,16 +1,84 @@
 import { sha256Bytes } from '../logos-engine/v6-hash.ts';
-import type { NativeRows } from '../logos-engine/v6-native-types.ts';
+import type { NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { carrierCell, projectedCarrierPair } from './choice-carrier-expectation.ts';
 import type { CapturedChoiceRationale } from './choice-rationale.ts';
 import type { CarrierChoiceFacts } from './choice-structure-rationales.ts';
 import type { DirectionalReturn } from './directional-return.ts';
-import { action, noun, sentences, type Clause } from './reasoning-english.ts';
+import { action, count, noun, sentences, type Clause } from './reasoning-english.ts';
 
 type Boards = { before: NativeRows; after: NativeRows };
 type Cell = NonNullable<ReturnType<typeof carrierCell>>;
 const fingerprint = (rows: NativeRows) => sha256Bytes(new TextEncoder().encode(JSON.stringify(rows))).slice(0, 16);
 const patch = (rows: NativeRows, { x, y }: Cell, size: number) => rows.slice(y, y + size).flatMap(row => row.slice(x, x + size));
 const same = (a: readonly number[], b: readonly number[]) => a.length === b.length && a.every((ink, i) => b[i] === ink);
+
+const points = (value: unknown): value is NativePoint[] => Array.isArray(value)
+  && value.every(p => Array.isArray(p) && p.length === 2 && p.every(Number.isSafeInteger))
+  && new Set(value.map(p => p.join(','))).size === value.length;
+
+// Count the tracked group only when its complete set difference is this
+// jump. An unchanged off-screen position belongs to the map, not the image.
+function countedRemoval(f: CarrierChoiceFacts, { before, after }: Boards, mid: NativePoint, ink: number): Clause[] {
+  const g = f.grid, source = f.source, landing = f.landing;
+  const start = Array.isArray(f.current) && f.current[0], end = Array.isArray(f.expected) && f.expected[0];
+  if (!g || !source || !landing || !points(start) || !points(end)
+    || start.length !== f.beforePieces || end.length !== f.afterPieces
+    || !start.some(p => same(p, source)) || !start.some(p => same(p, mid)) || start.some(p => same(p, landing))
+    || !end.some(p => same(p, landing)) || end.some(p => same(p, source) || same(p, mid))) return [];
+  let hidden = 0;
+  for (const p of start) {
+    if (same(p, source) || same(p, mid)) continue;
+    if (!end.some(q => same(p, q))) return [];
+    const cell = carrierCell(g, p);
+    if (!cell) { hidden++; continue; }
+    for (let dx = 0; dx < g.unit; dx++) for (let dy = 0; dy < g.unit; dy++) {
+      if ((dx === 0 || dx === g.unit - 1) && (dy === 0 || dy === g.unit - 1)) continue;
+      if (before[cell.y + dy]![cell.x + dx] !== ink || after[cell.y + dy]![cell.x + dx] !== ink) return [];
+    }
+  }
+  const reduction = action('reduce', { subject: noun('jump'), object: noun('group', { modifier: 'tracked' }),
+    origin: count('piece', start.length), destination: { preposition: 'to', term: count('piece', end.length) }, tense: 'past' });
+  return hidden ? [reduction, action('remain', { subject: count('piece', hidden, undefined, 'tracked'),
+    destination: { preposition: 'outside', term: noun('region', { modifier: 'visible' }) }, tense: 'past' })] : [reduction];
+}
+
+// Match complete, disjoint rail outlines along the measured vector. Packed
+// positions are sets, so their array order cannot establish correspondence.
+// Adjacent replacements use the separate follower test below.
+function railReturn(f: CarrierChoiceFacts, receipt: DirectionalReturn, { before, after }: Boards) {
+  const g = f.grid, d = f.knownVector, a = f.current, b = f.expected;
+  if (!g || g.unit < 3 || g.pitch < g.unit + 2 || f.stage !== 'move' || f.reframes || !d
+    || !Number.isSafeInteger(d[0]) || !Number.isSafeInteger(d[1]) || Math.abs(d[0]) + Math.abs(d[1]) !== 1
+    || ![1, 2, 3, 4].includes(receipt.command) || receipt.nativeCheck?.matched !== true
+    || receipt.nativeCheck.reason !== 'carrier_and_population_projection_confirmed'
+    || f.beforePieces !== f.afterPieces || !Array.isArray(a) || !Array.isArray(b)) return;
+  const start = a[1], end = b[1];
+  if (!points(start) || !points(end) || start.length < 1 || start.length > 2 || start.length !== end.length) return;
+  const rim = (rows: NativeRows, cell: Cell) => {
+    const { x, y } = cell;
+    const ink = rows[y - 1]![x - 1];
+    for (let i = -1; i <= g.unit; i++) {
+      if (rows[y - 1]![x + i] !== ink || rows[y + g.unit]![x + i] !== ink
+        || rows[y + i]![x - 1] !== ink || rows[y + i]![x + g.unit] !== ink) return;
+    }
+    if (patch(rows, cell, g.unit).some(v => v !== ink)) return ink;
+  };
+  const steps: Clause[] = [];
+  for (const p of start) {
+    const q: NativePoint = [p[0] + d[0], p[1] + d[1]];
+    if (!end.some(t => same(t, q)) || start.some(t => same(t, q))) return;
+    const from = carrierCell(g, p), to = carrierCell(g, q);
+    if (!from || !to || [from, to].some(c => c.x < 1 || c.y < 2 || c.x + g.unit >= g.width || c.y + g.unit >= g.height)) return;
+    const ink = rim(before, from);
+    if (ink === undefined || rim(after, to) !== ink || rim(before, to) !== undefined || rim(after, from) !== undefined
+      || !same(patch(before, from, g.unit), patch(after, to, g.unit))) return;
+    const loaded = [0, 2, 3].some(i => points(a[i]) && points(b[i]) && a[i].some((v: NativePoint) => same(v, p))
+      && b[i].some((v: NativePoint) => same(v, q)) && !b[i].some((v: NativePoint) => same(v, p)));
+    steps.push(action('move', { subject: noun('outline', { modifier: loaded ? 'loaded' : steps.length ? 'other' : undefined }),
+      manner: 'one cell', origin: from.center, destination: { preposition: 'to', term: to.center }, tense: 'past' }));
+  }
+  return sentences(...steps);
+}
 
 // The click itself establishes neither a selection nor a successful jump.
 // Require a new, continuous rim outside the source, a preserved center and
@@ -71,7 +139,8 @@ function jumpReturn(f: CarrierChoiceFacts, receipt: DirectionalReturn, { before,
   return sentences(action('move', { subject: noun('piece', { modifier: 'selected' }), origin: from.center,
     destination: { preposition: 'to', term: to.center }, tense: 'past' }),
   removes ? action('disappear', { subject: noun('piece', { location: via.center }), tense: 'past' })
-    : action('stay', { subject: noun('support', { modifier: 'intermediate' }), location: via.center, tense: 'past' }));
+    : action('stay', { subject: noun('support', { modifier: 'intermediate' }), location: via.center, tense: 'past' }),
+  ...(removes ? countedRemoval(f, { before, after }, mid, ink) : []));
 }
 
 export function observedCarrierReturn(choice: CapturedChoiceRationale, receipt: DirectionalReturn, won: boolean,
@@ -85,8 +154,9 @@ export function observedCarrierReturn(choice: CapturedChoiceRationale, receipt: 
   const select = choice.criterion === 'carriers.select_reachable_jump' && f.stage === 'select';
   const removes = choice.criterion === 'carriers.remove_crossed_piece';
   const jump = f.stage === 'jump' && (removes || choice.criterion === 'carriers.reuse_preserved_support');
-  const pair = choice.criterion === 'carriers.move_' + f.purpose && projectedCarrierPair(f);
-  if ((!select && !pair && !jump) || !g || f.command !== 'ACTION' + receipt.command || g.pitch <= g.unit
+  const move = choice.criterion === 'carriers.move_' + f.purpose && f.stage === 'move';
+  const pair = move && projectedCarrierPair(f);
+  if ((!select && !move && !jump) || !g || f.command !== 'ACTION' + receipt.command || g.pitch <= g.unit
     || ![boards.before, boards.after].every(rows => rows.length === g.height && rows.every(row => row.length === g.width))) return;
   const prefix = receipt.sessionId + ':epoch:' + at.level + ':revision:';
   const revision = /:revision:(\d+):frame:[a-f0-9]+$/.exec(at.observationRef)?.[1];
@@ -95,6 +165,7 @@ export function observedCarrierReturn(choice: CapturedChoiceRationale, receipt: 
     || check.boardFingerprint !== fingerprint(boards.after)) return;
   if (jump) return jumpReturn(f, receipt, boards, removes);
   if (select) return selectionReturn(f, receipt, boards);
+  if (move && !pair) return railReturn(f, receipt, boards);
   if (!pair || ![1, 2, 3, 4].includes(receipt.command)) return;
   const { from, to, follower, follows } = pair;
   if (follows ? check.matched !== true || check.reason !== 'carrier_and_population_projection_confirmed'

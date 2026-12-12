@@ -1,0 +1,647 @@
+{
+  "schema": "sic.lot2.campaign3.post-main.v1",
+  "commonBase": "8ba33093ab9a5df17b87dfc1e78ff1cf37d76a65",
+  "before": "65c62187d5a6de454e4228a4b2ba48f889b468ea",
+  "main": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01",
+  "merge": "ee25188fd76ad129dad35f9a6eaae93462fd54e6",
+  "registryBlobBefore": "f121c5e33660f5cb3b9427db6660bdf9bbef53b1",
+  "registryBlobAfter": "33c7f1e4cc2c70ee06975b90c0ac1dcf2ca985e9",
+  "beforeSignatures": 19728,
+  "mainSignatures": 17012,
+  "mergedSignatures": 19757,
+  "inheritedScopes": [
+    "SS01",
+    "SS05"
+  ],
+  "lot2Changed": [],
+  "replacements": [
+    {
+      "path": "src/sic/reasoning-english.ts",
+      "from": "3e212088556a390605dd587b3f240ae11a9757424a96b43bf3b48c75af619930",
+      "to": "2c2dd1ecc9cc2a9191315ad8e7dc62d24fee46d2d0aeb14ec6645283198ddd59"
+    },
+    {
+      "path": "src/sic/resolution-reasoning.ts",
+      "from": "7f55ddb322c21c85a0073344e71937c4f6b4c9a14218b56f4dd337a9ea2b4518",
+      "to": "0d907b0c0455303e9ac645f834c0ad8faa6d46d2624a06ee7b4aa59f01e4be26"
+    },
+    {
+      "path": "src/sic/completion-evidence.ts",
+      "from": "864d749fecc086762c832e9170806cbf259096a0c36f493e61fe77a53ccc6558",
+      "to": "edc61ad5f3a95e8485516f592f2dfb880f1f827cd85d6ff37284fd237f1c2e78"
+    },
+    {
+      "path": "src/sic/observed-actor-composition.ts",
+      "from": "37544abce8c616c5f1b6d3b03ba0d94b8fdeab235c1cedff62d5bc537cf59838",
+      "to": "56ed329c9966017bc7c9b620c6bf3dba601c0ca8291212aeadf90d4aeac5ca4b"
+    },
+    {
+      "path": "src/sic/choice-input-rationale.ts",
+      "from": "fd5c2d28e30a02ee2086c064a9d4b02cc4eac3d54b7054b4c51076e8082fe4ca",
+      "to": "8123d70c552832b507a90d6104464e0e0a4fb1a56cdd9f01474903482ccb591a"
+    },
+    {
+      "path": "src/sic/choice-prepared-rationale.ts",
+      "from": "f43485f1d3cd926d1d0e9c27bfdedf29c38c8f143aaf085d779c1ad38ca969dc",
+      "to": "472c3ae169570bf5befd7c5e9da01d0b35b73f7f4b72d8a4f8935637a303b1df"
+    }
+  ],
+  "pr": 320,
+  "mainCommitsIntegrated": 4,
+  "sharedPaths": [
+    "src/sic/choice-prepared-rationale.ts",
+    "src/sic/exact-field-reviews.json",
+    "src/sic/reasoning-english.ts",
+    "src/sic/resolution-reasoning.ts"
+  ],
+  "registrySha256": "4823aa1a44cf4540058098675f8d60e4872415e0811176a17ddda0cae844722e",
+  "priorRegistrySha256": "3bd1fd257be39b36d3f3747bd685093f85433e5656d517d6498b2be3313c4d6d",
+  "preMerge": "review-index.json",
+  "nativeAlignment": {
+    "run": 48644560653,
+    "job": 149503267232,
+    "archive": 16456351552,
+    "sha256": "d0bb79e148b175a23cee5ba8c114b3515faa68f1b1470d548265b0e41e2ac6a6",
+    "source": "ee25188fd76ad129dad35f9a6eaae93462fd54e6",
+    "games": [
+      {
+        "game": "COLM",
+        "actions": 103,
+        "changes": {},
+        "sameReview": true,
+        "timing": {
+          "game": "COLM",
+          "source": "ee25188fd76ad129dad35f9a6eaae93462fd54e6",
+          "continuous": "791073c80234d176cb732e6b3e4853944c3634585f0d096a0e01fd484eeda768",
+          "wallMs": 32519,
+          "times": [
+            [
+              5900,
+              20000
+            ],
+            [
+              4013,
+              24000
+            ],
+            [
+              5433,
+              43000
+            ],
+            [
+              5801,
+              19000
+            ],
+            [
+              2445,
+              43000
+            ],
+            [
+              4420,
+              13000
+            ]
+          ],
+          "prefixAndBudgetDigest": "a063fbc283b14d0c4dbb780d798d6f9523a2d0580da40a763b492fbced3e748f",
+          "commandsAndPublicBoards": "9d2dbcadf88d6b0a009db0564e04c86cba565769491f72616482dfc3633b4046"
+        },
+        "finalFields": {
+          "reason": {
+            "before": 67,
+            "after": 67
+          },
+          "expectation": {
+            "before": 94,
+            "after": 96
+          },
+          "result": {
+            "before": 0,
+            "after": 35
+          }
+        },
+        "alignedDigests": true
+      },
+      {
+        "game": "CWSE",
+        "actions": 195,
+        "changes": {},
+        "sameReview": true,
+        "timing": {
+          "game": "CWSE",
+          "source": "ee25188fd76ad129dad35f9a6eaae93462fd54e6",
+          "continuous": "bc548810b574e7284af3900f322777728b7fa7cfefeee66bb3b0581d2c3e54d1",
+          "wallMs": 113218,
+          "times": [
+            [
+              1814,
+              90000
+            ],
+            [
+              1717,
+              90000
+            ],
+            [
+              15847,
+              90000
+            ],
+            [
+              13802,
+              90000
+            ],
+            [
+              20625,
+              90000
+            ],
+            [
+              56469,
+              90000
+            ]
+          ],
+          "prefixAndBudgetDigest": "3dceaebf70c0b6cb3f7d75a2044f538d0587d5e768391f6b8350dc7dbab79da6",
+          "commandsAndPublicBoards": "a247333c88ac6bdb1796c95d7d703320418ed00424128ae6425d9fac9d19c57d"
+        },
+        "finalFields": {
+          "reason": {
+            "before": 177,
+            "after": 180
+          },
+          "expectation": {
+            "before": 141,
+            "after": 193
+          },
+          "result": {
+            "before": 0,
+            "after": 176
+          }
+        },
+        "alignedDigests": true
+      }
+    ]
+  },
+  "release": {
+    "source": "dfc9453d1c973d88ac7532e786c061facee5f08d",
+    "run": 48644790579,
+    "job": 149503800826,
+    "artifact": 16456757582,
+    "sha256": "7843cff489d2d1fb44d5fcd3326f13dc57ed02746c84f4731d11e5bc034d5136",
+    "unitTests": 397,
+    "failures": 0,
+    "continuityWitnesses": 26,
+    "same22Accounts": true,
+    "unresolved": [],
+    "columns": [
+      "game",
+      "actions",
+      "white",
+      "images",
+      "linksClicked"
+    ],
+    "registry": "4823aa1a44cf4540058098675f8d60e4872415e0811176a17ddda0cae844722e",
+    "cases": 3888,
+    "colors": {
+      "composed_qualified": 8421,
+      "prewritten": 3243
+    },
+    "images": 11656,
+    "links": 435,
+    "fields": 11664,
+    "jumps": 617,
+    "captures": 43,
+    "destinations": 33095,
+    "games": [
+      [
+        "BP35",
+        397,
+        772,
+        1191,
+        20
+      ],
+      [
+        "SEQN",
+        46,
+        138,
+        138,
+        14
+      ],
+      [
+        "MEMO",
+        60,
+        180,
+        180,
+        12
+      ],
+      [
+        "SS07",
+        549,
+        881,
+        1647,
+        79
+      ],
+      [
+        "RE86",
+        561,
+        1269,
+        1683,
+        22
+      ],
+      [
+        "COLM",
+        103,
+        198,
+        309,
+        14
+      ],
+      [
+        "R11L",
+        97,
+        291,
+        291,
+        22
+      ],
+      [
+        "LOGI",
+        30,
+        90,
+        90,
+        12
+      ],
+      [
+        "SELE",
+        117,
+        292,
+        351,
+        22
+      ],
+      [
+        "CWSE",
+        195,
+        549,
+        585,
+        25
+      ],
+      [
+        "M0R0",
+        210,
+        171,
+        630,
+        14
+      ],
+      [
+        "COMB",
+        90,
+        254,
+        266,
+        8
+      ],
+      [
+        "RECR",
+        134,
+        327,
+        402,
+        8
+      ],
+      [
+        "CGWL",
+        167,
+        294,
+        501,
+        13
+      ],
+      [
+        "DNOI",
+        59,
+        175,
+        177,
+        17
+      ],
+      [
+        "SK48",
+        348,
+        832,
+        1040,
+        17
+      ],
+      [
+        "SNAR",
+        163,
+        473,
+        489,
+        36
+      ],
+      [
+        "UPST",
+        72,
+        172,
+        216,
+        24
+      ],
+      [
+        "AR25",
+        255,
+        641,
+        765,
+        14
+      ],
+      [
+        "CATL",
+        48,
+        96,
+        144,
+        6
+      ],
+      [
+        "CATR",
+        121,
+        209,
+        363,
+        24
+      ],
+      [
+        "CONN",
+        66,
+        117,
+        198,
+        12
+      ]
+    ],
+    "live": {
+      "end": {
+        "game": "R11L",
+        "plan": "sic",
+        "actions": "97",
+        "levels": "6",
+        "message": "The game reports WIN."
+      },
+      "actions": [
+        3,
+        15,
+        35,
+        42,
+        43,
+        44,
+        52,
+        71,
+        97
+      ]
+    }
+  },
+  "otherLots": {
+    "source": "dfc9453d1c973d88ac7532e786c061facee5f08d",
+    "run": 48644790579,
+    "job": 149503801594,
+    "artifact": 16456642025,
+    "sha256": "8123abc22ca64ea5f2ae8eb2bea095527cb1edb7ab962c9d0f9ea3db687da8ec",
+    "receiptsRun": 48636663300,
+    "receiptsArtifact": 16452227975,
+    "witnesses": [
+      [
+        "CASC",
+        67,
+        "prepared.reach_contact_stance",
+        "test_contact",
+        false
+      ],
+      [
+        "CASC",
+        68,
+        "prepared.prepare_object_displacement",
+        "test_contact",
+        false
+      ],
+      [
+        "SC25",
+        152,
+        "prepared.prepare_object_displacement",
+        "test_contact",
+        false
+      ],
+      [
+        "SC25",
+        153,
+        "prepared.test_terminal_contact",
+        null,
+        false
+      ]
+    ],
+    "matches": {
+      "SS01": {
+        "actions": 444,
+        "additional": {
+          "reason": 6,
+          "expectation": 8,
+          "result": 8
+        },
+        "matched": {
+          "reason": 6,
+          "expectation": 8,
+          "result": 8
+        },
+        "qualified": {
+          "reason": 6,
+          "expectation": 8,
+          "result": 8
+        }
+      },
+      "SS05": {
+        "actions": 393,
+        "additional": {
+          "reason": 3,
+          "expectation": 3,
+          "result": 3
+        },
+        "matched": {
+          "reason": 3,
+          "expectation": 3,
+          "result": 3
+        },
+        "qualified": {
+          "reason": 3,
+          "expectation": 3,
+          "result": 3
+        }
+      },
+      "CASC": {
+        "actions": 95,
+        "additional": {
+          "reason": 93,
+          "expectation": 93,
+          "result": 92
+        },
+        "matched": {
+          "reason": 93,
+          "expectation": 93,
+          "result": 92
+        },
+        "qualified": {
+          "reason": 93,
+          "expectation": 93,
+          "result": 92
+        }
+      },
+      "SC25": {
+        "actions": 153,
+        "additional": {
+          "reason": 151,
+          "expectation": 151,
+          "result": 0
+        },
+        "matched": {
+          "reason": 151,
+          "expectation": 151,
+          "result": 0
+        },
+        "qualified": {
+          "reason": 151,
+          "expectation": 151,
+          "result": 0
+        }
+      }
+    },
+    "viewer": {
+      "verified": true,
+      "fields": 33,
+      "images": 33,
+      "links": 73,
+      "colors": {
+        "prewritten": 2,
+        "composed_qualified": 31
+      },
+      "errors": [],
+      "registry": "4823aa1a44cf4540058098675f8d60e4872415e0811176a17ddda0cae844722e",
+      "git": "dfc9453d1c973d88ac7532e786c061facee5f08d",
+      "cases": [
+        [
+          "SS01",
+          37,
+          3,
+          4
+        ],
+        [
+          "SS01",
+          41,
+          3,
+          10
+        ],
+        [
+          "SS01",
+          56,
+          3,
+          13
+        ],
+        [
+          "SS01",
+          376,
+          3,
+          5
+        ],
+        [
+          "SS01",
+          434,
+          3,
+          2
+        ],
+        [
+          "SS01",
+          438,
+          3,
+          4
+        ],
+        [
+          "SS01",
+          439,
+          3,
+          4
+        ],
+        [
+          "SS01",
+          440,
+          3,
+          4
+        ],
+        [
+          "SS05",
+          90,
+          3,
+          9
+        ],
+        [
+          "SS05",
+          139,
+          3,
+          10
+        ],
+        [
+          "SS05",
+          140,
+          3,
+          8
+        ]
+      ]
+    }
+  },
+  "retained": {
+    "source": "aab56ff2102d400aed3493f6a39ffa2aa5b7d4a6",
+    "run": 48645183304,
+    "job": 149505203809,
+    "artifact": 16455413070,
+    "sha256": "dab758f7f8e5fc92f3542cdac52f9e02316b73bd354123a54a8dac18182a8445",
+    "historicalSha256": "838d5d8bca2ebcea5aa12d94fdd7987cafe096933efe8c5993d1f4c6d6a26bcc",
+    "games": {
+      "FT09": {
+        "actions": 75,
+        "fields": 225,
+        "white": {
+          "reason": 75,
+          "expectation": 75,
+          "result": 75
+        },
+        "orange": 0
+      },
+      "SPOR": {
+        "actions": 121,
+        "fields": 363,
+        "white": {
+          "reason": 89,
+          "expectation": 102,
+          "result": 113
+        },
+        "orange": 59
+      },
+      "ESCT": {
+        "actions": 118,
+        "fields": 354,
+        "white": {
+          "reason": 39,
+          "expectation": 101,
+          "result": 89
+        },
+        "orange": 125
+      }
+    },
+    "resets": {
+      "resets": 5,
+      "fields": 15,
+      "white": 11
+    },
+    "refreshed": false
+  },
+  "importer": {
+    "source": "b28e6b13ae99d72f614b28fe474096d9abc3bfad",
+    "run": 48646083838,
+    "job": 149508490633,
+    "artifact": 16454403341,
+    "sha256": "cbdcce95b040df8888f1d322dbebe651060fc25798c0d1591f26ee3c52dd5fa0",
+    "tests": 3,
+    "failures": 0,
+    "uniqueAddresses": 2876,
+    "publicReturns": 1918,
+    "retainedVerifiedAgain": true,
+    "build": "success",
+    "jointProjectionRun": false
+  },
+  "comparisonBeforeDocumentation": {
+    "main": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01",
+    "head": "b28e6b13ae99d72f614b28fe474096d9abc3bfad",
+    "base": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01",
+    "ahead": 36,
+    "behind": 0
+  }
+}

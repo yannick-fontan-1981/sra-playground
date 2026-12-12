@@ -378,9 +378,14 @@ export function createSicObservedLinePlacement(): NativeFamily<Proposal> {
       if (next && matched) {
         const [columns, rows] = next.field.geometry.shape;
         return { matched: true, seal_prefix: true, reason: 'field_completed_and_another_field_visible',
+          resolutionObservation:{schema:'sic.mark-and-reply.v1',beforeRef:before.observation_ref,
+            afterRef:after.observation_ref,placed:proposal.point,next:next.field.geometry.origin,shape:[columns,rows],vacant:true},
           observed: `The mark appeared at ${cellLocation(proposal.point)}. A separate ${rows} × ${columns} grid has free squares. SIC will check whether the same mark roles apply there.` };
       }
-      return { matched, seal_prefix: true, reason: matched === null ? 'observed_return_to_initial_arrangement'
+      return { matched, seal_prefix: true,
+        ...(matched===true && reply ? {resolutionObservation:{schema:'sic.mark-and-reply.v1',beforeRef:before.observation_ref,
+          afterRef:after.observation_ref,placed:proposal.point,reply}} : {}),
+        reason: matched === null ? 'observed_return_to_initial_arrangement'
         : matched ? 'local_mark_and_opposing_reply_confirmed' : 'mark_or_reply_prediction_contradicted',
         observed: reply ? placedMarkAndReply(proposal.point, reply)
           : matched === null ? 'The return restored an earlier starting arrangement. SIC records the clicked square as tried.'
@@ -391,6 +396,10 @@ export function createSicObservedLinePlacement(): NativeFamily<Proposal> {
       learnPlacement(before, after, first, second, [x, y], proposal.field);
       const completion = after.levels_completed > before.levels_completed
         ? completedLineEvidence(proposal.field, proposal.point, proposal.model.own, frames) : undefined;
+      if (completion && after.levels_completed > before.levels_completed && before.level_epoch !== after.level_epoch)
+        return { events:[], ...completion, resolutionObservation:{schema:'sic.mark-and-reply.v1',
+          beforeRef:before.observation_ref,afterRef:after.observation_ref,placed:proposal.point,
+          frameIndex:completion.resolutionCompletion.frameIndex,line:lineThrough(proposal.field,proposal.point,proposal.model.own)} };
       if (before.level_epoch !== after.level_epoch) return { events: [], ...completion };
       const state = proposal.local, tried = state.tried;
       const { matched, next, verified, reply } = placementEffect(proposal, first, second);
@@ -433,7 +442,10 @@ export function createSicObservedLinePlacement(): NativeFamily<Proposal> {
           frameIndex: proof.frameIndex, bounds, focus, comparison: 'tracked_sites',
         } };
       }
-      return { events: [], ...completion };
+      return { events: [], ...completion, ...(completion && after.levels_completed>before.levels_completed
+        ? {resolutionObservation:{schema:'sic.mark-and-reply.v1',beforeRef:before.observation_ref,afterRef:after.observation_ref,
+            placed:proposal.point,frameIndex:completion.resolutionCompletion.frameIndex,
+            line:lineThrough(proposal.field,proposal.point,proposal.model.own)}}:{}) };
     },
     state: () => ({ training, witness, local }),
     restore(value: NativeRecord) {

@@ -1,0 +1,420 @@
+{
+  "totals": {
+    "WhyReverted": 9,
+    "WhyNew": 119,
+    "WhyChanged": 575,
+    "WhyProposed": 2236,
+    "WhyMissing": 0,
+    "CheckReverted": 9,
+    "CheckNew": 183,
+    "CheckChanged": 580,
+    "CheckProposed": 2752,
+    "CheckMissing": 7,
+    "ObservedReverted": 0,
+    "ObservedNew": 2021,
+    "ObservedChanged": 2199,
+    "ObservedProposed": 2044,
+    "ObservedMissing": 0
+  },
+  "games": {
+    "GRIL": {
+      "WhyReverted": 4,
+      "WhyNew": 28,
+      "WhyChanged": 50,
+      "WhyProposed": 55,
+      "WhyMissing": 0,
+      "CheckReverted": 9,
+      "CheckNew": 21,
+      "CheckChanged": 55,
+      "CheckProposed": 60,
+      "CheckMissing": 0,
+      "ObservedReverted": 0,
+      "ObservedNew": 57,
+      "ObservedChanged": 59,
+      "ObservedProposed": 57,
+      "ObservedMissing": 0,
+      "withdrawn": [
+        [
+          2,
+          "Check"
+        ],
+        [
+          7,
+          "Check"
+        ],
+        [
+          12,
+          "Check"
+        ],
+        [
+          18,
+          "Check"
+        ],
+        [
+          20,
+          "Check"
+        ],
+        [
+          26,
+          "Check"
+        ],
+        [
+          28,
+          "Check"
+        ],
+        [
+          34,
+          "Check"
+        ],
+        [
+          35,
+          "Why"
+        ],
+        [
+          39,
+          "Check"
+        ],
+        [
+          69,
+          "Why"
+        ],
+        [
+          71,
+          "Why"
+        ],
+        [
+          73,
+          "Why"
+        ]
+      ]
+    },
+    "GARE": {
+      "WhyReverted": 0,
+      "WhyNew": 38,
+      "WhyChanged": 56,
+      "WhyProposed": 38,
+      "WhyMissing": 0,
+      "CheckReverted": 0,
+      "CheckNew": 39,
+      "CheckChanged": 56,
+      "CheckProposed": 39,
+      "CheckMissing": 0,
+      "ObservedReverted": 0,
+      "ObservedNew": 40,
+      "ObservedChanged": 56,
+      "ObservedProposed": 40,
+      "ObservedMissing": 0,
+      "withdrawn": []
+    },
+    "PIPE": {
+      "WhyReverted": 0,
+      "WhyNew": 0,
+      "WhyChanged": 0,
+      "WhyProposed": 12,
+      "WhyMissing": 0,
+      "CheckReverted": 0,
+      "CheckNew": 0,
+      "CheckChanged": 0,
+      "CheckProposed": 83,
+      "CheckMissing": 0,
+      "ObservedReverted": 0,
+      "ObservedNew": 83,
+      "ObservedChanged": 83,
+      "ObservedProposed": 83,
+      "ObservedMissing": 0,
+      "withdrawn": []
+    },
+    "CN04": {
+      "WhyReverted": 0,
+      "WhyNew": 0,
+      "WhyChanged": 0,
+      "WhyProposed": 215,
+      "WhyMissing": 0,
+      "CheckReverted": 0,
+      "CheckNew": 0,
+      "CheckChanged": 0,
+      "CheckProposed": 222,
+      "CheckMissing": 0,
+      "ObservedReverted": 0,
+      "ObservedNew": 186,
+      "ObservedChanged": 186,
+      "ObservedProposed": 186,
+      "ObservedMissing": 0,
+      "withdrawn": []
+    },
+    "CRAF": {
+      "WhyReverted": 0,
+      "WhyNew": 0,
+      "WhyChanged": 6,
+      "WhyProposed": 106,
+      "WhyMissing": 0,
+      "CheckReverted": 0,
+      "CheckNew": 0,
+      "CheckChanged": 0,
+      "CheckProposed": 106,
+      "CheckMissing": 0,
+      "ObservedReverted": 0,
+      "ObservedNew": 93,
+      "ObservedChanged": 106,
+      "ObservedProposed": 93,
+      "ObservedMissing": 0,
+      "withdrawn": []
+    },
+    "FOGW": {
+      "WhyReverted": 0,
+      "WhyNew": 0,
+      "WhyChanged": 173,
+      "WhyProposed": 167,
+      "WhyMissing": 0,
+      "CheckReverted": 0,
+      "CheckNew": 0,
+      "CheckChanged": 172,
+      "CheckProposed": 167,
+      "CheckMissing": 0,
+      "ObservedReverted": 0,
+      "ObservedNew": 99,
+      "ObservedChanged": 114,
+      "ObservedProposed": 99,
+      "ObservedMissing": 0,
+      "withdrawn": []
+    },
+    "GABA": {
+      "WhyReverted": 0,
+      "WhyNew": 0,
+      "WhyChanged": 0,
+      "WhyProposed": 219,
+      "WhyMissing": 0,
+      "CheckReverted": 0,
+      "CheckNew": 0,
+      "CheckChanged": 0,
+      "CheckProposed": 447,
+      "CheckMissing": 0,
+      "ObservedReverted": 0,
+      "ObservedNew": 308,
+      "ObservedChanged": 439,
+      "ObservedProposed": 310,
+      "ObservedMissing": 0,
+      "withdrawn": []
+    },
+    "HANO": {
+      "WhyReverted": 0,
+      "WhyNew": 0,
+      "WhyChanged": 60,
+      "WhyProposed": 60,
+      "WhyMissing": 0,
+      "CheckReverted": 0,
+      "CheckNew": 0,
+      "CheckChanged": 60,
+      "CheckProposed": 60,
+      "CheckMissing": 0,
+      "ObservedReverted": 0,
+      "ObservedNew": 60,
+      "ObservedChanged": 60,
+      "ObservedProposed": 60,
+      "ObservedMissing": 0,
+      "withdrawn": []
+    },
+    "HPDL": {
+      "WhyReverted": 4,
+      "WhyNew": 14,
+      "WhyChanged": 48,
+      "WhyProposed": 45,
+      "WhyMissing": 0,
+      "CheckReverted": 0,
+      "CheckNew": 16,
+      "CheckChanged": 48,
+      "CheckProposed": 54,
+      "CheckMissing": 0,
+      "ObservedReverted": 0,
+      "ObservedNew": 48,
+      "ObservedChanged": 48,
+      "ObservedProposed": 48,
+      "ObservedMissing": 0,
+      "withdrawn": [
+        [
+          25,
+          "Why"
+        ],
+        [
+          35,
+          "Why"
+        ],
+        [
+          36,
+          "Why"
+        ],
+        [
+          49,
+          "Why"
+        ]
+      ]
+    },
+    "MIND": {
+      "WhyReverted": 0,
+      "WhyNew": 0,
+      "WhyChanged": 75,
+      "WhyProposed": 93,
+      "WhyMissing": 0,
+      "CheckReverted": 0,
+      "CheckNew": 0,
+      "CheckChanged": 75,
+      "CheckProposed": 93,
+      "CheckMissing": 0,
+      "ObservedReverted": 0,
+      "ObservedNew": 93,
+      "ObservedChanged": 93,
+      "ObservedProposed": 93,
+      "ObservedMissing": 0,
+      "withdrawn": []
+    },
+    "PORT": {
+      "WhyReverted": 0,
+      "WhyNew": 0,
+      "WhyChanged": 0,
+      "WhyProposed": 110,
+      "WhyMissing": 0,
+      "CheckReverted": 0,
+      "CheckNew": 0,
+      "CheckChanged": 0,
+      "CheckProposed": 116,
+      "CheckMissing": 0,
+      "ObservedReverted": 0,
+      "ObservedNew": 110,
+      "ObservedChanged": 110,
+      "ObservedProposed": 110,
+      "ObservedMissing": 0,
+      "withdrawn": []
+    },
+    "S5I5": {
+      "WhyReverted": 0,
+      "WhyNew": 0,
+      "WhyChanged": 0,
+      "WhyProposed": 252,
+      "WhyMissing": 0,
+      "CheckReverted": 0,
+      "CheckNew": 0,
+      "CheckChanged": 0,
+      "CheckProposed": 252,
+      "CheckMissing": 0,
+      "ObservedReverted": 0,
+      "ObservedNew": 202,
+      "ObservedChanged": 202,
+      "ObservedProposed": 205,
+      "ObservedMissing": 0,
+      "withdrawn": []
+    },
+    "SC25": {
+      "WhyReverted": 0,
+      "WhyNew": 0,
+      "WhyChanged": 0,
+      "WhyProposed": 151,
+      "WhyMissing": 0,
+      "CheckReverted": 0,
+      "CheckNew": 0,
+      "CheckChanged": 2,
+      "CheckProposed": 151,
+      "CheckMissing": 2,
+      "ObservedReverted": 0,
+      "ObservedNew": 89,
+      "ObservedChanged": 89,
+      "ObservedProposed": 89,
+      "ObservedMissing": 0,
+      "withdrawn": []
+    },
+    "SERI": {
+      "WhyReverted": 0,
+      "WhyNew": 0,
+      "WhyChanged": 0,
+      "WhyProposed": 7,
+      "WhyMissing": 0,
+      "CheckReverted": 0,
+      "CheckNew": 0,
+      "CheckChanged": 0,
+      "CheckProposed": 49,
+      "CheckMissing": 0,
+      "ObservedReverted": 0,
+      "ObservedNew": 21,
+      "ObservedChanged": 21,
+      "ObservedProposed": 33,
+      "ObservedMissing": 0,
+      "withdrawn": []
+    },
+    "SKBN": {
+      "WhyReverted": 0,
+      "WhyNew": 39,
+      "WhyChanged": 107,
+      "WhyProposed": 39,
+      "WhyMissing": 0,
+      "CheckReverted": 0,
+      "CheckNew": 107,
+      "CheckChanged": 109,
+      "CheckProposed": 107,
+      "CheckMissing": 2,
+      "ObservedReverted": 0,
+      "ObservedNew": 101,
+      "ObservedChanged": 102,
+      "ObservedProposed": 101,
+      "ObservedMissing": 0,
+      "withdrawn": []
+    },
+    "TICT": {
+      "WhyReverted": 0,
+      "WhyNew": 0,
+      "WhyChanged": 0,
+      "WhyProposed": 51,
+      "WhyMissing": 0,
+      "CheckReverted": 0,
+      "CheckNew": 0,
+      "CheckChanged": 0,
+      "CheckProposed": 54,
+      "CheckMissing": 0,
+      "ObservedReverted": 0,
+      "ObservedNew": 49,
+      "ObservedChanged": 49,
+      "ObservedProposed": 49,
+      "ObservedMissing": 0,
+      "withdrawn": []
+    },
+    "WA30": {
+      "WhyReverted": 1,
+      "WhyNew": 0,
+      "WhyChanged": 0,
+      "WhyProposed": 516,
+      "WhyMissing": 0,
+      "CheckReverted": 0,
+      "CheckNew": 0,
+      "CheckChanged": 3,
+      "CheckProposed": 592,
+      "CheckMissing": 3,
+      "ObservedReverted": 0,
+      "ObservedNew": 282,
+      "ObservedChanged": 282,
+      "ObservedProposed": 288,
+      "ObservedMissing": 0,
+      "withdrawn": [
+        [
+          403,
+          "Why"
+        ]
+      ]
+    },
+    "ZIPP": {
+      "WhyReverted": 0,
+      "WhyNew": 0,
+      "WhyChanged": 0,
+      "WhyProposed": 100,
+      "WhyMissing": 0,
+      "CheckReverted": 0,
+      "CheckNew": 0,
+      "CheckChanged": 0,
+      "CheckProposed": 100,
+      "CheckMissing": 0,
+      "ObservedReverted": 0,
+      "ObservedNew": 100,
+      "ObservedChanged": 100,
+      "ObservedProposed": 100,
+      "ObservedMissing": 0,
+      "withdrawn": []
+    }
+  }
+}

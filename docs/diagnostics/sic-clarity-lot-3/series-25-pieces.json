@@ -1,0 +1,1634 @@
+{
+  "reference": "7b44decb1b85317c1c0a2ebad02f95e69a4fc78c",
+  "games": {
+    "LF52": {
+      "counts": {
+        "rail": 30,
+        "removal": 26,
+        "support": 135
+      },
+      "revision": [
+        155,
+        156
+      ],
+      "changed": [
+        {
+          "action": 15,
+          "level": 2,
+          "type": "rail",
+          "positions": [
+            [
+              34,
+              36
+            ],
+            [
+              40,
+              36
+            ]
+          ],
+          "loaded": false,
+          "count": 1,
+          "channels": {
+            "Observed": {
+              "legacy": "The rail outline moved 1 square right.",
+              "s24": "122 pixels changed. The return supported the prediction after Right.",
+              "s25": "The outline moved one cell from pixel (34, 36) to pixel (40, 36)."
+            }
+          }
+        },
+        {
+          "action": 16,
+          "level": 2,
+          "type": "rail",
+          "positions": [
+            [
+              40,
+              36
+            ],
+            [
+              46,
+              36
+            ]
+          ],
+          "loaded": false,
+          "count": 1,
+          "channels": {
+            "Observed": {
+              "legacy": "The rail outline moved 1 square right.",
+              "s24": "122 pixels changed. The return supported the prediction after Right.",
+              "s25": "The outline moved one cell from pixel (40, 36) to pixel (46, 36)."
+            }
+          }
+        },
+        {
+          "action": 17,
+          "level": 2,
+          "type": "rail",
+          "positions": [
+            [
+              46,
+              36
+            ],
+            [
+              52,
+              36
+            ]
+          ],
+          "loaded": false,
+          "count": 1,
+          "channels": {
+            "Observed": {
+              "legacy": "The rail outline moved 1 square right.",
+              "s24": "122 pixels changed. The return supported the prediction after Right.",
+              "s25": "The outline moved one cell from pixel (46, 36) to pixel (52, 36)."
+            }
+          }
+        },
+        {
+          "action": 18,
+          "level": 2,
+          "type": "rail",
+          "positions": [
+            [
+              52,
+              36
+            ],
+            [
+              58,
+              36
+            ]
+          ],
+          "loaded": false,
+          "count": 1,
+          "channels": {
+            "Observed": {
+              "legacy": "The rail outline moved 1 square right.",
+              "s24": "124 pixels changed. The return supported the prediction after Right.",
+              "s25": "The outline moved one cell from pixel (52, 36) to pixel (58, 36)."
+            }
+          }
+        },
+        {
+          "action": 20,
+          "level": 2,
+          "type": "rail",
+          "positions": [
+            [
+              58,
+              30
+            ],
+            [
+              58,
+              24
+            ]
+          ],
+          "loaded": false,
+          "count": 1,
+          "channels": {
+            "Observed": {
+              "legacy": "The rail outline moved 1 square up.",
+              "s24": "122 pixels changed. The return supported the prediction after Up.",
+              "s25": "The outline moved one cell from pixel (58, 30) to pixel (58, 24)."
+            }
+          }
+        },
+        {
+          "action": 21,
+          "level": 2,
+          "type": "rail",
+          "positions": [
+            [
+              58,
+              24
+            ],
+            [
+              58,
+              18
+            ]
+          ],
+          "loaded": false,
+          "count": 1,
+          "channels": {
+            "Observed": {
+              "legacy": "The rail outline moved 1 square up.",
+              "s24": "122 pixels changed. The return supported the prediction after Up.",
+              "s25": "The outline moved one cell from pixel (58, 24) to pixel (58, 18)."
+            }
+          }
+        },
+        {
+          "action": 22,
+          "level": 2,
+          "type": "rail",
+          "positions": [
+            [
+              58,
+              18
+            ],
+            [
+              52,
+              18
+            ]
+          ],
+          "loaded": false,
+          "count": 1,
+          "channels": {
+            "Observed": {
+              "legacy": "The rail outline moved 1 square left.",
+              "s24": "112 pixels changed. The return supported the prediction after Left.",
+              "s25": "The outline moved one cell from pixel (58, 18) to pixel (52, 18)."
+            }
+          }
+        },
+        {
+          "action": 24,
+          "level": 2,
+          "type": "removal",
+          "before": 5,
+          "after": 4,
+          "outside": 0,
+          "positions": [
+            [
+              16,
+              18
+            ],
+            [
+              28,
+              18
+            ],
+            [
+              22,
+              18
+            ]
+          ],
+          "channels": {
+            "Observed": {
+              "legacy": "The piece reached row 18, column 28. The crossed piece disappeared from row 18, column 22. The measured piece count decreased by one.",
+              "s24": "The selected piece moved from pixel (16, 18) to pixel (28, 18). The piece at pixel (22, 18) disappeared.",
+              "s25": "The selected piece moved from pixel (16, 18) to pixel (28, 18). The piece at pixel (22, 18) disappeared. The jump reduced the tracked group from 5 pieces to 4 pieces."
+            }
+          }
+        },
+        {
+          "action": 26,
+          "level": 2,
+          "type": "removal",
+          "before": 4,
+          "after": 3,
+          "outside": 0,
+          "positions": [
+            [
+              28,
+              18
+            ],
+            [
+              40,
+              18
+            ],
+            [
+              34,
+              18
+            ]
+          ],
+          "channels": {
+            "Observed": {
+              "legacy": "The piece reached row 18, column 40. The crossed piece disappeared from row 18, column 34. The measured piece count decreased by one.",
+              "s24": "The selected piece moved from pixel (28, 18) to pixel (40, 18). The piece at pixel (34, 18) disappeared.",
+              "s25": "The selected piece moved from pixel (28, 18) to pixel (40, 18). The piece at pixel (34, 18) disappeared. The jump reduced the tracked group from 4 pieces to 3 pieces."
+            }
+          }
+        },
+        {
+          "action": 28,
+          "level": 2,
+          "type": "removal",
+          "before": 3,
+          "after": 2,
+          "outside": 0,
+          "positions": [
+            [
+              40,
+              18
+            ],
+            [
+              52,
+              18
+            ],
+            [
+              46,
+              18
+            ]
+          ],
+          "channels": {
+            "Observed": {
+              "legacy": "The piece reached row 18, column 52. The crossed piece disappeared from row 18, column 46. The measured piece count decreased by one.",
+              "s24": "The selected piece moved from pixel (40, 18) to pixel (52, 18). The piece at pixel (46, 18) disappeared.",
+              "s25": "The selected piece moved from pixel (40, 18) to pixel (52, 18). The piece at pixel (46, 18) disappeared. The jump reduced the tracked group from 3 pieces to 2 pieces."
+            }
+          }
+        },
+        {
+          "action": 29,
+          "level": 2,
+          "type": "rail",
+          "positions": [
+            [
+              52,
+              18
+            ],
+            [
+              58,
+              18
+            ]
+          ],
+          "loaded": true,
+          "count": 1,
+          "channels": {
+            "Observed": {
+              "legacy": "The rail outline moved 1 square right. A piece or support moved with a rail outline from row 18, column 52 to row 18, column 58.",
+              "s24": "112 pixels changed. The return supported the prediction after Right.",
+              "s25": "The loaded outline moved one cell from pixel (52, 18) to pixel (58, 18)."
+            }
+          }
+        },
+        {
+          "action": 31,
+          "level": 2,
+          "type": "rail",
+          "positions": [
+            [
+              58,
+              24
+            ],
+            [
+              58,
+              30
+            ]
+          ],
+          "loaded": true,
+          "count": 1,
+          "channels": {
+            "Observed": {
+              "legacy": "The rail outline moved 1 square down. A piece or support moved with a rail outline from row 24, column 58 to row 30, column 58.",
+              "s24": "122 pixels changed. The return supported the prediction after Down.",
+              "s25": "The loaded outline moved one cell from pixel (58, 24) to pixel (58, 30)."
+            }
+          }
+        },
+        {
+          "action": 32,
+          "level": 2,
+          "type": "rail",
+          "positions": [
+            [
+              58,
+              30
+            ],
+            [
+              58,
+              36
+            ]
+          ],
+          "loaded": true,
+          "count": 1,
+          "channels": {
+            "Observed": {
+              "legacy": "The rail outline moved 1 square down. A piece or support moved with a rail outline from row 30, column 58 to row 36, column 58.",
+              "s24": "124 pixels changed. The return supported the prediction after Down.",
+              "s25": "The loaded outline moved one cell from pixel (58, 30) to pixel (58, 36)."
+            }
+          }
+        },
+        {
+          "action": 33,
+          "level": 2,
+          "type": "rail",
+          "positions": [
+            [
+              58,
+              36
+            ],
+            [
+              52,
+              36
+            ]
+          ],
+          "loaded": true,
+          "count": 1,
+          "channels": {
+            "Observed": {
+              "legacy": "The rail outline moved 1 square left. A piece or support moved with a rail outline from row 36, column 58 to row 36, column 52.",
+              "s24": "124 pixels changed. The return supported the prediction after Left.",
+              "s25": "The loaded outline moved one cell from pixel (58, 36) to pixel (52, 36)."
+            }
+          }
+        },
+        {
+          "action": 34,
+          "level": 2,
+          "type": "rail",
+          "positions": [
+            [
+              52,
+              36
+            ],
+            [
+              46,
+              36
+            ]
+          ],
+          "loaded": true,
+          "count": 1,
+          "channels": {
+            "Observed": {
+              "legacy": "The rail outline moved 1 square left. A piece or support moved with a rail outline from row 36, column 52 to row 36, column 46.",
+              "s24": "122 pixels changed. The return supported the prediction after Left.",
+              "s25": "The loaded outline moved one cell from pixel (52, 36) to pixel (46, 36)."
+            }
+          }
+        },
+        {
+          "action": 35,
+          "level": 2,
+          "type": "rail",
+          "positions": [
+            [
+              46,
+              36
+            ],
+            [
+              40,
+              36
+            ]
+          ],
+          "loaded": true,
+          "count": 1,
+          "channels": {
+            "Observed": {
+              "legacy": "The rail outline moved 1 square left. A piece or support moved with a rail outline from row 36, column 46 to row 36, column 40.",
+              "s24": "122 pixels changed. The return supported the prediction after Left.",
+              "s25": "The loaded outline moved one cell from pixel (46, 36) to pixel (40, 36)."
+            }
+          }
+        },
+        {
+          "action": 36,
+          "level": 2,
+          "type": "rail",
+          "positions": [
+            [
+              40,
+              36
+            ],
+            [
+              34,
+              36
+            ]
+          ],
+          "loaded": true,
+          "count": 1,
+          "channels": {
+            "Observed": {
+              "legacy": "The rail outline moved 1 square left. A piece or support moved with a rail outline from row 36, column 40 to row 36, column 34.",
+              "s24": "122 pixels changed. The return supported the prediction after Left.",
+              "s25": "The loaded outline moved one cell from pixel (40, 36) to pixel (34, 36)."
+            }
+          }
+        },
+        {
+          "action": 37,
+          "level": 2,
+          "type": "rail",
+          "positions": [
+            [
+              34,
+              36
+            ],
+            [
+              28,
+              36
+            ]
+          ],
+          "loaded": true,
+          "count": 1,
+          "channels": {
+            "Observed": {
+              "legacy": "The rail outline moved 1 square left. A piece or support moved with a rail outline from row 36, column 34 to row 36, column 28.",
+              "s24": "122 pixels changed. The return supported the prediction after Left.",
+              "s25": "The loaded outline moved one cell from pixel (34, 36) to pixel (28, 36)."
+            }
+          }
+        },
+        {
+          "action": 38,
+          "level": 2,
+          "type": "rail",
+          "positions": [
+            [
+              28,
+              36
+            ],
+            [
+              22,
+              36
+            ]
+          ],
+          "loaded": true,
+          "count": 1,
+          "channels": {
+            "Observed": {
+              "legacy": "The rail outline moved 1 square left. A piece or support moved with a rail outline from row 36, column 28 to row 36, column 22.",
+              "s24": "122 pixels changed. The return supported the prediction after Left.",
+              "s25": "The loaded outline moved one cell from pixel (28, 36) to pixel (22, 36)."
+            }
+          }
+        },
+        {
+          "action": 39,
+          "level": 2,
+          "type": "rail",
+          "positions": [
+            [
+              22,
+              36
+            ],
+            [
+              16,
+              36
+            ]
+          ],
+          "loaded": true,
+          "count": 1,
+          "channels": {
+            "Observed": {
+              "legacy": "The rail outline moved 1 square left. A piece or support moved with a rail outline from row 36, column 22 to row 36, column 16.",
+              "s24": "120 pixels changed. The return supported the prediction after Left.",
+              "s25": "The loaded outline moved one cell from pixel (22, 36) to pixel (16, 36)."
+            }
+          }
+        },
+        {
+          "action": 40,
+          "level": 2,
+          "type": "rail",
+          "positions": [
+            [
+              16,
+              36
+            ],
+            [
+              16,
+              42
+            ]
+          ],
+          "loaded": true,
+          "count": 1,
+          "channels": {
+            "Observed": {
+              "legacy": "The rail outline moved 1 square down. A piece or support moved with a rail outline from row 36, column 16 to row 42, column 16.",
+              "s24": "120 pixels changed. The return supported the prediction after Down.",
+              "s25": "The loaded outline moved one cell from pixel (16, 36) to pixel (16, 42)."
+            }
+          }
+        },
+        {
+          "action": 41,
+          "level": 2,
+          "type": "rail",
+          "positions": [
+            [
+              16,
+              42
+            ],
+            [
+              16,
+              48
+            ]
+          ],
+          "loaded": true,
+          "count": 1,
+          "channels": {
+            "Observed": {
+              "legacy": "The rail outline moved 1 square down. A piece or support moved with a rail outline from row 42, column 16 to row 48, column 16.",
+              "s24": "122 pixels changed. The return supported the prediction after Down.",
+              "s25": "The loaded outline moved one cell from pixel (16, 42) to pixel (16, 48)."
+            }
+          }
+        },
+        {
+          "action": 42,
+          "level": 2,
+          "type": "rail",
+          "positions": [
+            [
+              16,
+              48
+            ],
+            [
+              16,
+              54
+            ]
+          ],
+          "loaded": true,
+          "count": 1,
+          "channels": {
+            "Observed": {
+              "legacy": "The rail outline moved 1 square down. A piece or support moved with a rail outline from row 48, column 16 to row 54, column 16.",
+              "s24": "122 pixels changed. The return supported the prediction after Down.",
+              "s25": "The loaded outline moved one cell from pixel (16, 48) to pixel (16, 54)."
+            }
+          }
+        },
+        {
+          "action": 43,
+          "level": 2,
+          "type": "rail",
+          "positions": [
+            [
+              16,
+              54
+            ],
+            [
+              22,
+              54
+            ]
+          ],
+          "loaded": true,
+          "count": 1,
+          "channels": {
+            "Observed": {
+              "legacy": "The rail outline moved 1 square right. A piece or support moved with a rail outline from row 54, column 16 to row 54, column 22.",
+              "s24": "122 pixels changed. The return supported the prediction after Right.",
+              "s25": "The loaded outline moved one cell from pixel (16, 54) to pixel (22, 54)."
+            }
+          }
+        },
+        {
+          "action": 44,
+          "level": 2,
+          "type": "rail",
+          "positions": [
+            [
+              22,
+              54
+            ],
+            [
+              28,
+              54
+            ]
+          ],
+          "loaded": true,
+          "count": 1,
+          "channels": {
+            "Observed": {
+              "legacy": "The rail outline moved 1 square right. A piece or support moved with a rail outline from row 54, column 22 to row 54, column 28.",
+              "s24": "122 pixels changed. The return supported the prediction after Right.",
+              "s25": "The loaded outline moved one cell from pixel (22, 54) to pixel (28, 54)."
+            }
+          }
+        },
+        {
+          "action": 45,
+          "level": 2,
+          "type": "rail",
+          "positions": [
+            [
+              28,
+              54
+            ],
+            [
+              34,
+              54
+            ]
+          ],
+          "loaded": true,
+          "count": 1,
+          "channels": {
+            "Observed": {
+              "legacy": "The rail outline moved 1 square right. A piece or support moved with a rail outline from row 54, column 28 to row 54, column 34.",
+              "s24": "122 pixels changed. The return supported the prediction after Right.",
+              "s25": "The loaded outline moved one cell from pixel (28, 54) to pixel (34, 54)."
+            }
+          }
+        },
+        {
+          "action": 46,
+          "level": 2,
+          "type": "rail",
+          "positions": [
+            [
+              34,
+              54
+            ],
+            [
+              40,
+              54
+            ]
+          ],
+          "loaded": true,
+          "count": 1,
+          "channels": {
+            "Observed": {
+              "legacy": "The rail outline moved 1 square right. A piece or support moved with a rail outline from row 54, column 34 to row 54, column 40.",
+              "s24": "107 pixels changed. The return supported the prediction after Right.",
+              "s25": "The loaded outline moved one cell from pixel (34, 54) to pixel (40, 54)."
+            }
+          }
+        },
+        {
+          "action": 49,
+          "level": 3,
+          "type": "rail",
+          "positions": [
+            [
+              39,
+              51
+            ],
+            [
+              33,
+              51
+            ],
+            [
+              45,
+              15
+            ],
+            [
+              39,
+              15
+            ]
+          ],
+          "loaded": false,
+          "count": 2,
+          "channels": {
+            "Observed": {
+              "legacy": "The 2 tracked rail outlines shifted 1 square left together.",
+              "s24": "223 pixels changed. The return supported the prediction after Left.",
+              "s25": "The outline moved one cell from pixel (39, 51) to pixel (33, 51). The other outline moved one cell from pixel (45, 15) to pixel (39, 15)."
+            }
+          }
+        },
+        {
+          "action": 51,
+          "level": 3,
+          "type": "removal",
+          "before": 8,
+          "after": 7,
+          "outside": 0,
+          "positions": [
+            [
+              15,
+              15
+            ],
+            [
+              15,
+              27
+            ],
+            [
+              15,
+              21
+            ]
+          ],
+          "channels": {
+            "Observed": {
+              "legacy": "The piece reached row 27, column 15. The crossed piece disappeared from row 21, column 15. The measured piece count decreased by one.",
+              "s24": "The selected piece moved from pixel (15, 15) to pixel (15, 27). The piece at pixel (15, 21) disappeared.",
+              "s25": "The selected piece moved from pixel (15, 15) to pixel (15, 27). The piece at pixel (15, 21) disappeared. The jump reduced the tracked group from 8 pieces to 7 pieces."
+            }
+          }
+        },
+        {
+          "action": 53,
+          "level": 3,
+          "type": "removal",
+          "before": 7,
+          "after": 6,
+          "outside": 0,
+          "positions": [
+            [
+              15,
+              27
+            ],
+            [
+              27,
+              27
+            ],
+            [
+              21,
+              27
+            ]
+          ],
+          "channels": {
+            "Observed": {
+              "legacy": "The piece reached row 27, column 27. The crossed piece disappeared from row 27, column 21. The measured piece count decreased by one.",
+              "s24": "The selected piece moved from pixel (15, 27) to pixel (27, 27). The piece at pixel (21, 27) disappeared.",
+              "s25": "The selected piece moved from pixel (15, 27) to pixel (27, 27). The piece at pixel (21, 27) disappeared. The jump reduced the tracked group from 7 pieces to 6 pieces."
+            }
+          }
+        },
+        {
+          "action": 55,
+          "level": 3,
+          "type": "removal",
+          "before": 6,
+          "after": 5,
+          "outside": 0,
+          "positions": [
+            [
+              27,
+              27
+            ],
+            [
+              27,
+              15
+            ],
+            [
+              27,
+              21
+            ]
+          ],
+          "channels": {
+            "Observed": {
+              "legacy": "The piece reached row 15, column 27. The crossed piece disappeared from row 21, column 27. The measured piece count decreased by one.",
+              "s24": "The selected piece moved from pixel (27, 27) to pixel (27, 15). The piece at pixel (27, 21) disappeared.",
+              "s25": "The selected piece moved from pixel (27, 27) to pixel (27, 15). The piece at pixel (27, 21) disappeared. The jump reduced the tracked group from 6 pieces to 5 pieces."
+            }
+          }
+        },
+        {
+          "action": 57,
+          "level": 3,
+          "type": "removal",
+          "before": 5,
+          "after": 4,
+          "outside": 0,
+          "positions": [
+            [
+              27,
+              15
+            ],
+            [
+              39,
+              15
+            ],
+            [
+              33,
+              15
+            ]
+          ],
+          "channels": {
+            "Observed": {
+              "legacy": "The piece reached row 15, column 39. The crossed piece disappeared from row 15, column 33. The measured piece count decreased by one.",
+              "s24": "The selected piece moved from pixel (27, 15) to pixel (39, 15). The piece at pixel (33, 15) disappeared.",
+              "s25": "The selected piece moved from pixel (27, 15) to pixel (39, 15). The piece at pixel (33, 15) disappeared. The jump reduced the tracked group from 5 pieces to 4 pieces."
+            }
+          }
+        },
+        {
+          "action": 69,
+          "level": 3,
+          "type": "removal",
+          "before": 10,
+          "after": 9,
+          "outside": 1,
+          "positions": [
+            [
+              33,
+              15
+            ],
+            [
+              45,
+              15
+            ],
+            [
+              39,
+              15
+            ]
+          ],
+          "channels": {
+            "Observed": {
+              "legacy": "The piece reached row 15, column 45. The crossed piece disappeared from row 15, column 39. The measured piece count decreased by one.",
+              "s24": "The selected piece moved from pixel (33, 15) to pixel (45, 15). The piece at pixel (39, 15) disappeared.",
+              "s25": "The selected piece moved from pixel (33, 15) to pixel (45, 15). The piece at pixel (39, 15) disappeared. The jump reduced the tracked group from 10 pieces to 9 pieces. 1 tracked piece remained outside the visible region."
+            }
+          }
+        },
+        {
+          "action": 71,
+          "level": 3,
+          "type": "removal",
+          "before": 9,
+          "after": 8,
+          "outside": 1,
+          "positions": [
+            [
+              57,
+              21
+            ],
+            [
+              45,
+              21
+            ],
+            [
+              51,
+              21
+            ]
+          ],
+          "channels": {
+            "Observed": {
+              "legacy": "The piece reached row 21, column 45. The crossed piece disappeared from row 21, column 51. The measured piece count decreased by one.",
+              "s24": "The selected piece moved from pixel (57, 21) to pixel (45, 21). The piece at pixel (51, 21) disappeared.",
+              "s25": "The selected piece moved from pixel (57, 21) to pixel (45, 21). The piece at pixel (51, 21) disappeared. The jump reduced the tracked group from 9 pieces to 8 pieces. 1 tracked piece remained outside the visible region."
+            }
+          }
+        },
+        {
+          "action": 73,
+          "level": 3,
+          "type": "removal",
+          "before": 8,
+          "after": 7,
+          "outside": 1,
+          "positions": [
+            [
+              45,
+              15
+            ],
+            [
+              45,
+              27
+            ],
+            [
+              45,
+              21
+            ]
+          ],
+          "channels": {
+            "Observed": {
+              "legacy": "The piece reached row 27, column 45. The crossed piece disappeared from row 21, column 45. The measured piece count decreased by one.",
+              "s24": "The selected piece moved from pixel (45, 15) to pixel (45, 27). The piece at pixel (45, 21) disappeared.",
+              "s25": "The selected piece moved from pixel (45, 15) to pixel (45, 27). The piece at pixel (45, 21) disappeared. The jump reduced the tracked group from 8 pieces to 7 pieces. 1 tracked piece remained outside the visible region."
+            }
+          }
+        },
+        {
+          "action": 75,
+          "level": 3,
+          "type": "removal",
+          "before": 7,
+          "after": 6,
+          "outside": 1,
+          "positions": [
+            [
+              57,
+              33
+            ],
+            [
+              45,
+              33
+            ],
+            [
+              51,
+              33
+            ]
+          ],
+          "channels": {
+            "Observed": {
+              "legacy": "The piece reached row 33, column 45. The crossed piece disappeared from row 33, column 51. The measured piece count decreased by one.",
+              "s24": "The selected piece moved from pixel (57, 33) to pixel (45, 33). The piece at pixel (51, 33) disappeared.",
+              "s25": "The selected piece moved from pixel (57, 33) to pixel (45, 33). The piece at pixel (51, 33) disappeared. The jump reduced the tracked group from 7 pieces to 6 pieces. 1 tracked piece remained outside the visible region."
+            }
+          }
+        },
+        {
+          "action": 77,
+          "level": 3,
+          "type": "removal",
+          "before": 6,
+          "after": 5,
+          "outside": 1,
+          "positions": [
+            [
+              45,
+              27
+            ],
+            [
+              45,
+              39
+            ],
+            [
+              45,
+              33
+            ]
+          ],
+          "channels": {
+            "Observed": {
+              "legacy": "The piece reached row 39, column 45. The crossed piece disappeared from row 33, column 45. The measured piece count decreased by one.",
+              "s24": "The selected piece moved from pixel (45, 27) to pixel (45, 39). The piece at pixel (45, 33) disappeared.",
+              "s25": "The selected piece moved from pixel (45, 27) to pixel (45, 39). The piece at pixel (45, 33) disappeared. The jump reduced the tracked group from 6 pieces to 5 pieces. 1 tracked piece remained outside the visible region."
+            }
+          }
+        },
+        {
+          "action": 79,
+          "level": 3,
+          "type": "removal",
+          "before": 5,
+          "after": 4,
+          "outside": 1,
+          "positions": [
+            [
+              45,
+              39
+            ],
+            [
+              45,
+              51
+            ],
+            [
+              45,
+              45
+            ]
+          ],
+          "channels": {
+            "Observed": {
+              "legacy": "The piece reached row 51, column 45. The crossed piece disappeared from row 45, column 45. The measured piece count decreased by one.",
+              "s24": "The selected piece moved from pixel (45, 39) to pixel (45, 51). The piece at pixel (45, 45) disappeared.",
+              "s25": "The selected piece moved from pixel (45, 39) to pixel (45, 51). The piece at pixel (45, 45) disappeared. The jump reduced the tracked group from 5 pieces to 4 pieces. 1 tracked piece remained outside the visible region."
+            }
+          }
+        },
+        {
+          "action": 81,
+          "level": 3,
+          "type": "removal",
+          "before": 4,
+          "after": 3,
+          "outside": 1,
+          "positions": [
+            [
+              51,
+              51
+            ],
+            [
+              39,
+              51
+            ],
+            [
+              45,
+              51
+            ]
+          ],
+          "channels": {
+            "Observed": {
+              "legacy": "The piece reached row 51, column 39. The crossed piece disappeared from row 51, column 45. The measured piece count decreased by one.",
+              "s24": "The selected piece moved from pixel (51, 51) to pixel (39, 51). The piece at pixel (45, 51) disappeared.",
+              "s25": "The selected piece moved from pixel (51, 51) to pixel (39, 51). The piece at pixel (45, 51) disappeared. The jump reduced the tracked group from 4 pieces to 3 pieces. 1 tracked piece remained outside the visible region."
+            }
+          }
+        },
+        {
+          "action": 92,
+          "level": 3,
+          "type": "removal",
+          "before": 3,
+          "after": 2,
+          "outside": 0,
+          "positions": [
+            [
+              33,
+              51
+            ],
+            [
+              21,
+              51
+            ],
+            [
+              27,
+              51
+            ]
+          ],
+          "channels": {
+            "Observed": {
+              "legacy": "The piece reached row 51, column 21. The crossed piece disappeared from row 51, column 27. The measured piece count decreased by one.",
+              "s24": "The selected piece moved from pixel (33, 51) to pixel (21, 51). The piece at pixel (27, 51) disappeared.",
+              "s25": "The selected piece moved from pixel (33, 51) to pixel (21, 51). The piece at pixel (27, 51) disappeared. The jump reduced the tracked group from 3 pieces to 2 pieces."
+            }
+          }
+        },
+        {
+          "action": 99,
+          "level": 4,
+          "type": "rail",
+          "positions": [
+            [
+              57,
+              27
+            ],
+            [
+              51,
+              27
+            ]
+          ],
+          "loaded": false,
+          "count": 1,
+          "channels": {
+            "Observed": {
+              "legacy": "The rail outline moved 1 square left.",
+              "s24": "112 pixels changed. The return supported the prediction after Left.",
+              "s25": "The outline moved one cell from pixel (57, 27) to pixel (51, 27)."
+            }
+          }
+        },
+        {
+          "action": 111,
+          "level": 4,
+          "type": "removal",
+          "before": 4,
+          "after": 3,
+          "outside": 1,
+          "positions": [
+            [
+              21,
+              27
+            ],
+            [
+              33,
+              27
+            ],
+            [
+              27,
+              27
+            ]
+          ],
+          "channels": {
+            "Observed": {
+              "legacy": "The piece reached row 27, column 33. The crossed piece disappeared from row 27, column 27. The measured piece count decreased by one.",
+              "s24": "The selected piece moved from pixel (21, 27) to pixel (33, 27). The piece at pixel (27, 27) disappeared.",
+              "s25": "The selected piece moved from pixel (21, 27) to pixel (33, 27). The piece at pixel (27, 27) disappeared. The jump reduced the tracked group from 4 pieces to 3 pieces. 1 tracked piece remained outside the visible region."
+            }
+          }
+        },
+        {
+          "action": 142,
+          "level": 4,
+          "type": "removal",
+          "before": 3,
+          "after": 2,
+          "outside": 0,
+          "positions": [
+            [
+              30,
+              45
+            ],
+            [
+              18,
+              45
+            ],
+            [
+              24,
+              45
+            ]
+          ],
+          "channels": {
+            "Observed": {
+              "legacy": "The piece reached row 45, column 18. The crossed piece disappeared from row 45, column 24. The measured piece count decreased by one.",
+              "s24": "The selected piece moved from pixel (30, 45) to pixel (18, 45). The piece at pixel (24, 45) disappeared.",
+              "s25": "The selected piece moved from pixel (30, 45) to pixel (18, 45). The piece at pixel (24, 45) disappeared. The jump reduced the tracked group from 3 pieces to 2 pieces."
+            }
+          }
+        },
+        {
+          "action": 163,
+          "level": 5,
+          "type": "removal",
+          "before": 2,
+          "after": 1,
+          "outside": 0,
+          "positions": [
+            [
+              45,
+              27
+            ],
+            [
+              33,
+              27
+            ],
+            [
+              39,
+              27
+            ]
+          ],
+          "channels": {
+            "Observed": {
+              "legacy": "The piece reached row 27, column 33. The crossed piece disappeared from row 27, column 39. The measured piece count decreased by one.",
+              "s24": "The selected piece moved from pixel (45, 27) to pixel (33, 27). The piece at pixel (39, 27) disappeared.",
+              "s25": "The selected piece moved from pixel (45, 27) to pixel (33, 27). The piece at pixel (39, 27) disappeared. The jump reduced the tracked group from 2 pieces to 1 piece."
+            }
+          }
+        },
+        {
+          "action": 217,
+          "level": 5,
+          "type": "removal",
+          "before": 4,
+          "after": 3,
+          "outside": 0,
+          "positions": [
+            [
+              48,
+              33
+            ],
+            [
+              48,
+              21
+            ],
+            [
+              48,
+              27
+            ]
+          ],
+          "channels": {
+            "Observed": {
+              "legacy": "The piece reached row 21, column 48. The crossed piece disappeared from row 27, column 48. The measured piece count decreased by one.",
+              "s24": "The selected piece moved from pixel (48, 33) to pixel (48, 21). The piece at pixel (48, 27) disappeared.",
+              "s25": "The selected piece moved from pixel (48, 33) to pixel (48, 21). The piece at pixel (48, 27) disappeared. The jump reduced the tracked group from 4 pieces to 3 pieces."
+            }
+          }
+        },
+        {
+          "action": 224,
+          "level": 5,
+          "type": "removal",
+          "before": 3,
+          "after": 2,
+          "outside": 0,
+          "positions": [
+            [
+              54,
+              9
+            ],
+            [
+              42,
+              9
+            ],
+            [
+              48,
+              9
+            ]
+          ],
+          "channels": {
+            "Observed": {
+              "legacy": "The piece reached row 9, column 42. The crossed piece disappeared from row 9, column 48. The measured piece count decreased by one.",
+              "s24": "The selected piece moved from pixel (54, 9) to pixel (42, 9). The piece at pixel (48, 9) disappeared.",
+              "s25": "The selected piece moved from pixel (54, 9) to pixel (42, 9). The piece at pixel (48, 9) disappeared. The jump reduced the tracked group from 3 pieces to 2 pieces."
+            }
+          }
+        },
+        {
+          "action": 257,
+          "level": 6,
+          "type": "removal",
+          "before": 3,
+          "after": 2,
+          "outside": 0,
+          "positions": [
+            [
+              15,
+              51
+            ],
+            [
+              27,
+              51
+            ],
+            [
+              21,
+              51
+            ]
+          ],
+          "channels": {
+            "Observed": {
+              "legacy": "The piece reached row 51, column 27. The crossed piece disappeared from row 51, column 21. The measured piece count decreased by one.",
+              "s24": "The selected piece moved from pixel (15, 51) to pixel (27, 51). The piece at pixel (21, 51) disappeared.",
+              "s25": "The selected piece moved from pixel (15, 51) to pixel (27, 51). The piece at pixel (21, 51) disappeared. The jump reduced the tracked group from 3 pieces to 2 pieces."
+            }
+          }
+        },
+        {
+          "action": 259,
+          "level": 6,
+          "type": "removal",
+          "before": 2,
+          "after": 1,
+          "outside": 0,
+          "positions": [
+            [
+              27,
+              57
+            ],
+            [
+              27,
+              45
+            ],
+            [
+              27,
+              51
+            ]
+          ],
+          "channels": {
+            "Observed": {
+              "legacy": "The piece reached row 45, column 27. The crossed piece disappeared from row 51, column 27. The measured piece count decreased by one.",
+              "s24": "The selected piece moved from pixel (27, 57) to pixel (27, 45). The piece at pixel (27, 51) disappeared.",
+              "s25": "The selected piece moved from pixel (27, 57) to pixel (27, 45). The piece at pixel (27, 51) disappeared. The jump reduced the tracked group from 2 pieces to 1 piece."
+            }
+          }
+        },
+        {
+          "action": 282,
+          "level": 6,
+          "type": "removal",
+          "before": 2,
+          "after": 1,
+          "outside": 0,
+          "positions": [
+            [
+              31,
+              21
+            ],
+            [
+              43,
+              21
+            ],
+            [
+              37,
+              21
+            ]
+          ],
+          "channels": {
+            "Observed": {
+              "legacy": "The piece reached row 21, column 43. The crossed piece disappeared from row 21, column 37. The measured piece count decreased by one.",
+              "s24": "The selected piece moved from pixel (31, 21) to pixel (43, 21). The piece at pixel (37, 21) disappeared.",
+              "s25": "The selected piece moved from pixel (31, 21) to pixel (43, 21). The piece at pixel (37, 21) disappeared. The jump reduced the tracked group from 2 pieces to 1 piece."
+            }
+          }
+        },
+        {
+          "action": 318,
+          "level": 6,
+          "type": "removal",
+          "before": 4,
+          "after": 3,
+          "outside": 0,
+          "positions": [
+            [
+              59,
+              21
+            ],
+            [
+              59,
+              33
+            ],
+            [
+              59,
+              27
+            ]
+          ],
+          "channels": {
+            "Observed": {
+              "legacy": "The piece reached row 33, column 59. The crossed piece disappeared from row 27, column 59. The measured piece count decreased by one.",
+              "s24": "The selected piece moved from pixel (59, 21) to pixel (59, 33). The piece at pixel (59, 27) disappeared.",
+              "s25": "The selected piece moved from pixel (59, 21) to pixel (59, 33). The piece at pixel (59, 27) disappeared. The jump reduced the tracked group from 4 pieces to 3 pieces."
+            }
+          }
+        },
+        {
+          "action": 332,
+          "level": 6,
+          "type": "removal",
+          "before": 3,
+          "after": 2,
+          "outside": 0,
+          "positions": [
+            [
+              35,
+              33
+            ],
+            [
+              35,
+              45
+            ],
+            [
+              35,
+              39
+            ]
+          ],
+          "channels": {
+            "Observed": {
+              "legacy": "The piece reached row 45, column 35. The crossed piece disappeared from row 39, column 35. The measured piece count decreased by one.",
+              "s24": "The selected piece moved from pixel (35, 33) to pixel (35, 45). The piece at pixel (35, 39) disappeared.",
+              "s25": "The selected piece moved from pixel (35, 33) to pixel (35, 45). The piece at pixel (35, 39) disappeared. The jump reduced the tracked group from 3 pieces to 2 pieces."
+            }
+          }
+        },
+        {
+          "action": 339,
+          "level": 7,
+          "type": "rail",
+          "positions": [
+            [
+              39,
+              39
+            ],
+            [
+              33,
+              39
+            ]
+          ],
+          "loaded": false,
+          "count": 1,
+          "channels": {
+            "Observed": {
+              "legacy": "The rail outline moved 1 square left.",
+              "s24": "122 pixels changed. The return supported the prediction after Left.",
+              "s25": "The outline moved one cell from pixel (39, 39) to pixel (33, 39)."
+            }
+          }
+        },
+        {
+          "action": 348,
+          "level": 7,
+          "type": "rail",
+          "positions": [
+            [
+              9,
+              27
+            ],
+            [
+              15,
+              27
+            ]
+          ],
+          "loaded": true,
+          "count": 1,
+          "channels": {
+            "Observed": {
+              "legacy": "The rail outline moved 1 square right. A piece or support moved with a rail outline from row 27, column 9 to row 27, column 15.",
+              "s24": "117 pixels changed. The return supported the prediction after Right.",
+              "s25": "The loaded outline moved one cell from pixel (9, 27) to pixel (15, 27)."
+            }
+          }
+        },
+        {
+          "action": 358,
+          "level": 7,
+          "type": "rail",
+          "positions": [
+            [
+              15,
+              45
+            ],
+            [
+              15,
+              39
+            ]
+          ],
+          "loaded": false,
+          "count": 1,
+          "channels": {
+            "Observed": {
+              "legacy": "The rail outline moved 1 square up.",
+              "s24": "105 pixels changed. The return supported the prediction after Up.",
+              "s25": "The outline moved one cell from pixel (15, 45) to pixel (15, 39)."
+            }
+          }
+        },
+        {
+          "action": 368,
+          "level": 7,
+          "type": "rail",
+          "positions": [
+            [
+              45,
+              27
+            ],
+            [
+              39,
+              27
+            ]
+          ],
+          "loaded": true,
+          "count": 1,
+          "channels": {
+            "Observed": {
+              "legacy": "The rail outline moved 1 square left. A piece or support moved with a rail outline from row 27, column 45 to row 27, column 39.",
+              "s24": "117 pixels changed. The return supported the prediction after Left.",
+              "s25": "The loaded outline moved one cell from pixel (45, 27) to pixel (39, 27)."
+            }
+          }
+        },
+        {
+          "action": 578,
+          "level": 9,
+          "type": "removal",
+          "before": 2,
+          "after": 1,
+          "outside": 0,
+          "positions": [
+            [
+              33,
+              51
+            ],
+            [
+              33,
+              39
+            ],
+            [
+              33,
+              45
+            ]
+          ],
+          "channels": {
+            "Observed": {
+              "legacy": "The piece reached row 39, column 33. The crossed piece disappeared from row 45, column 33. The measured piece count decreased by one.",
+              "s24": "The selected piece moved from pixel (33, 51) to pixel (33, 39). The piece at pixel (33, 45) disappeared.",
+              "s25": "The selected piece moved from pixel (33, 51) to pixel (33, 39). The piece at pixel (33, 45) disappeared. The jump reduced the tracked group from 2 pieces to 1 piece."
+            }
+          }
+        }
+      ]
+    },
+    "KA59": {
+      "counts": {
+        "selection": 3
+      },
+      "revision": [],
+      "changed": [
+        {
+          "action": 1,
+          "level": 1,
+          "type": "selection",
+          "centers": [
+            [
+              29,
+              32
+            ],
+            [
+              20,
+              32
+            ]
+          ],
+          "otherPixel": [
+            64,
+            64
+          ],
+          "next": [
+            "Right",
+            [
+              32,
+              32
+            ]
+          ],
+          "channels": {
+            "Why": {
+              "legacy": "Select the piece at (27, 30). The selected route needs this piece to take the next step to (30, 30).",
+              "s24": "The next leg requires the movement of the unselected piece so the selection may transfer the directional controls to the unselected piece.",
+              "s25": "Select the piece at pixel (29, 32) for the next step. The plan uses Right to move this piece to pixel (32, 32)."
+            },
+            "Observed": {
+              "legacy": "The selection mark changed while both pieces stayed in place.",
+              "s24": "3 pixels changed. The return supported the prediction after Click.",
+              "s25": "The central marks at pixel (29, 32) and pixel (20, 32) changed while both pieces stayed in place. This change supported the selection at pixel (29, 32). Pixel (64, 64) changed outside both pieces."
+            }
+          }
+        },
+        {
+          "action": 3,
+          "level": 1,
+          "type": "selection",
+          "centers": [
+            [
+              20,
+              32
+            ],
+            [
+              32,
+              32
+            ]
+          ],
+          "otherPixel": [
+            63,
+            64
+          ],
+          "next": [
+            "Right",
+            [
+              23,
+              32
+            ]
+          ],
+          "channels": {
+            "Why": {
+              "legacy": "Select the piece at (18, 30). The selected route needs this piece to take the next step to (21, 30).",
+              "s24": "The next leg requires the movement of the unselected piece so the selection may transfer the directional controls to the unselected piece.",
+              "s25": "Select the piece at pixel (20, 32) for the next step. The plan uses Right to move this piece to pixel (23, 32)."
+            },
+            "Check": {
+              "legacy": "Check whether its center mark changes to show selection while both pieces stay in place.",
+              "s24": "Check whether the selection mark moves from pixel (31, 31) to pixel (19, 31) while both pieces stay in place.",
+              "s25": "Check whether the selection mark moves from pixel (32, 32) to pixel (20, 32) while both pieces stay in place."
+            },
+            "Observed": {
+              "legacy": "The selection mark changed while both pieces stayed in place.",
+              "s24": "3 pixels changed. The return supported the prediction after Click.",
+              "s25": "The central marks at pixel (20, 32) and pixel (32, 32) changed while both pieces stayed in place. This change supported the selection at pixel (20, 32). Pixel (63, 64) changed outside both pieces."
+            }
+          }
+        },
+        {
+          "action": 14,
+          "level": 1,
+          "type": "selection",
+          "centers": [
+            [
+              47,
+              32
+            ],
+            [
+              14,
+              35
+            ]
+          ],
+          "otherPixel": [
+            56,
+            64
+          ],
+          "next": [
+            "Up",
+            [
+              47,
+              29
+            ]
+          ],
+          "channels": {
+            "Why": {
+              "legacy": "Select the piece at (45, 30). The selected route needs this piece to take the next step to (45, 27).",
+              "s24": "The next leg requires the movement of the unselected piece so the selection may transfer the directional controls to the unselected piece.",
+              "s25": "Select the piece at pixel (47, 32) for the next step. The plan uses Up to move this piece to pixel (47, 29)."
+            },
+            "Check": {
+              "legacy": "Check whether its center mark changes to show selection while both pieces stay in place.",
+              "s24": "Check whether the selection mark moves from pixel (13, 34) to pixel (46, 31) while both pieces stay in place.",
+              "s25": "Check whether the selection mark moves from pixel (14, 35) to pixel (47, 32) while both pieces stay in place."
+            },
+            "Observed": {
+              "legacy": "The selection mark changed while both pieces stayed in place.",
+              "s24": "3 pixels changed. The return supported the prediction after Click.",
+              "s25": "The central marks at pixel (47, 32) and pixel (14, 35) changed while both pieces stayed in place. This change supported the selection at pixel (47, 32). Pixel (56, 64) changed outside both pieces."
+            }
+          }
+        }
+      ]
+    }
+  },
+  "strict": true,
+  "source": "086fb05d8d0edc80edbd45ade523a50928c49cff"
+}

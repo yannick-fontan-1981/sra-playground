@@ -1,0 +1,17 @@
+{
+  "main": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01",
+  "lot": "a376ef0e98cf8334e45108270875626a609d1055",
+  "ahead": 63,
+  "behind": 0,
+  "at": "2026-12-10 22:13:45 UTC",
+  "source": "f0c2ff2bd74787ec316ee23b91af7d8ab214163e",
+  "request": "511876cc726bd03807c99f30cf3fd466e884e31b",
+  "branch": "codex/sic-clarity-lot-4",
+  "branchAtEntryAhead": 50,
+  "branchAtEntryBehind": 0,
+  "registry": "8f7a4e72e6d6deb206d36f8b0cda4262fe6a446d",
+  "mergeNeeded": false,
+  "canonicalIntegration": false,
+  "sitePublished": false,
+  "finalHead": "See the integrity run summary for the commit that includes this file."
+}

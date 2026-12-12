@@ -1,3 +1,4 @@
+import { gridRecord } from './physical-results.ts';
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { observedPatternArrival, observedSettledRegions, observedTrackedRegions } from './completion-evidence.ts';
@@ -1092,7 +1093,18 @@ export function createSicNavigateRevealedGrid(): NativeFamily<Proposal> {
       const holdChanged = proposal.hold && (!next.obstacles.includes(proposal.hold.target)
         || next.nextHazards?.includes(next.position)
         || acquired?.state.timing?.clock?.rails[proposal.hold.rail]?.period !== proposal.hold.period);
-      return { matched, seal_prefix: !matched || !!terrainContradicted || !!routeChanged || !!exitChanged || !!holdChanged || index + 1 >= proposal.actions.length, reason: choice.kind === 'pulse' ? 'check_revealed_cells' : choice.kind === 'move'
+      const seal = !matched || !!terrainContradicted || !!routeChanged || !!exitChanged || !!holdChanged || index + 1 >= proposal.actions.length;
+      // The runtime defers record() until the prefix closes. Capture the
+      // intermediate public return here without advancing the acquired state.
+      const intermediate = proposal.hold && matched && prior.obstacles.includes(choice.target)
+        ? { schema:'sic.crossing-wait.v1', beforeRef:before.observation_ref, afterRef:after.observation_ref,
+          from:coordinate(prior.position,local.grid), to:coordinate(next.position,local.grid),
+          crossing:coordinate(choice.target,local.grid), occupied:next.obstacles.includes(choice.target)
+            || !!next.sentries?.includes(choice.target), charges:next.charges, changed:before.frame_hash!==after.frame_hash }
+        : !seal && proposal.walk && choice.kind === 'move'
+        ? gridRecord(local.grid, prior, next, choice.target, before.observation_ref, after.observation_ref)
+        : undefined;
+      return { matched, seal_prefix: seal, ...(intermediate ? { resolutionObservation: intermediate } : {}), reason: choice.kind === 'pulse' ? 'check_revealed_cells' : choice.kind === 'move'
         ? probeLanding ? 'check_directional_marker_landing' : matched ? 'observed_grid_step' : 'grid_step_contradicted' : proposal.hold ? 'verify_stationary_control_return' : 'observe_obstacle_phase' };
     },
     record(before, after, _action, first, second, proposal, index, frames) {
@@ -1111,6 +1123,8 @@ export function createSicNavigateRevealedGrid(): NativeFamily<Proposal> {
           const witness = pixels.length > 1 && observedPatternArrival(first, frames ?? [],
             { source, destination: tile(grid, grid.goal), mask: pixels, ink: grid.actor });
           if (witness) return { events: [], resolutionCompletion: witness,
+            resolutionObservation: { schema: 'sic.exit-arrival.v1', beforeRef: before.observation_ref, afterRef: after.observation_ref,
+              from: coordinate(last.position, grid), exit: coordinate(grid.goal, grid), frame: witness.frameIndex },
             reviewEvidence: 'The winning animation shows the controlled piece reach the marked exit.' };
         }
         return { events: [] };
@@ -1144,6 +1158,11 @@ export function createSicNavigateRevealedGrid(): NativeFamily<Proposal> {
         const contrast = changedLanding ? ` The previously observed landing was at ${gridLocation(earlierLanding, grid)}.` : '';
         const observed = `The animation shows the piece enter the marker at ${gridLocation(entry, grid)} and slide to ${gridLocation(landing, grid)}.${contrast}${continuation}`;
         return { events: [], reviewEvidence: observed,
+          ...(comparison && !changedLanding && nextCell !== undefined && entryFrame >= 0 && entryFrame < comparison.frameIndex
+            ? { resolutionObservation: { schema: 'sic.marker-landing.v1', beforeRef: before.observation_ref, afterRef: after.observation_ref,
+              entry: coordinate(entry, grid), landing: coordinate(landing, grid), next: coordinate(nextCell, grid),
+              available: knownWalkCell(state, next, nextCell, 1) && !next.closedDoors?.includes(nextCell),
+              entryFrame, frame: comparison.frameIndex } } : {}),
           resolutionFinding: { verdict: changedLanding ? 'refuted' : 'supported', observed },
           ...(resolutionAnimation ? { resolutionAnimation } : {}) };
       }
@@ -1155,7 +1174,9 @@ export function createSicNavigateRevealedGrid(): NativeFamily<Proposal> {
           { label: 'Piece before the command', box: tile(grid, local.last.position) },
           { label: 'Observed entry', box: tile(grid, returned.position) },
         ]);
-        return { events: [], reviewEvidence: observed, ...(proof ? { resolutionAnimation: proof } : {}) };
+        const resolutionObservation = gridRecord(grid, local.last, returned, choice.target,
+          before.observation_ref, after.observation_ref);
+        return { events: [], reviewEvidence: observed, resolutionObservation, ...(proof ? { resolutionAnimation: proof } : {}) };
       }
       const revealed = choice.kind === 'pulse' ? Object.keys(returned.memory).filter(key => local.last.memory[Number(key)] === undefined).length : 0;
       const reviewEvidence = acquired.reviewEvidence ?? (choice.kind === 'pulse'
@@ -1168,7 +1189,10 @@ export function createSicNavigateRevealedGrid(): NativeFamily<Proposal> {
               : 'The piece landed on a different tile. The next route uses the observed position.');
       const focus = navigationDetailFocus(local.grid, local.last.position, choice.entry ?? choice.target, navigationDestination(local));
       const resolutionAnimation = observedTrackedRegions(frames, second, focus) ?? observedSettledRegions(first, second, focus);
-      return { events: [], ...(reviewEvidence ? { reviewEvidence } : {}), ...(resolutionAnimation ? { resolutionAnimation } : {}) };
+      // Keep the immediate comparison of a stationary prefix. Its earlier
+      // patrol positions can differ from the ones seen when it was planned.
+      return { events: [], ...(proposal.hold ? {} : { resolutionObservation: gridRecord(local.grid, local.last, returned, choice.target,
+        before.observation_ref, after.observation_ref) }), ...(reviewEvidence ? { reviewEvidence } : {}), ...(resolutionAnimation ? { resolutionAnimation } : {}) };
     },
     state: () => ({ state }),
     restore(value: NativeRecord) { state = structuredClone(value.state as State | null); },

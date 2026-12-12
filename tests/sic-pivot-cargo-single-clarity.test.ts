@@ -152,7 +152,7 @@ test('a lateral approach names the blocked tile and the later input without ruli
     floor: ['1,0','0,0','1,1','0,1','1,2','1,3','1,4','1,7','1,8'],
     detour: { input: 'ACTION2', start: [0,0], conflict: { origin: [1,1], blocked: [1,2], occupied: true } },
     approachComparison: { plannedMoves: 9, stance: [1,7], shortestAlternative: 9, otherInputs: ['ACTION4'] } };
-  assert.match(explain(f), /held tile at row 2, column 2 cannot enter the occupied cell at row 3, column 2 with Down.*Left should move.*plan uses Down from row 1, column 1.*9 moves.*Right/i);
+  assert.match(explain(f), /held tile at row 2, column 2 cannot enter the occupied cell at row 3, column 2 with Down.*Use Left to enable Down from row 1, column 1.*Left and Right tie at 9 moves/i);
   f.at.cargo[1]!.shift();
   assert.doesNotMatch(explain(f), /cannot enter/);
   f.detour!.conflict!.occupied = false;
@@ -160,7 +160,7 @@ test('a lateral approach names the blocked tile and the later input without ruli
   f.floor = f.floor.filter(p => p !== '1,2');
   assert.match(explain(f), /cannot enter the blocked cell at row 3, column 2/);
   delete f.detour;
-  assert.doesNotMatch(explain(f), /cannot enter|plan uses Down/);
+  assert.doesNotMatch(explain(f), /cannot enter|enable Down/);
 });
 
 

@@ -54,6 +54,17 @@ export function contactExpectation(f: ContactChoiceFacts, evidence: readonly str
         action('stay', { subject: count('piece', a.length, a.length), manner: 'in place' })));
     }
     if (!valid(i)) return;
+    // A pair stores each piece by its top-left pixel. The mark changes
+    // at its center. Verify the click against the same offset at both ends.
+    if (f.kind === 'pair' && a.length === 2 && i < a.length && !same(a[0], a[1])
+      && (model.pitch !== undefined || leg.click !== undefined)) {
+      const from = a[i], to = a[j], n = model.pitch;
+      if (!xy(from) || !xy(to) || !valid(n) || n < 3 || n % 2 !== 1 || leg.input !== 'ACTION6') return;
+      const center = (p: number[]) => p.map(v => v + Math.floor(n / 2));
+      if (!same(leg.click, center(to))) return;
+      const transfer = motion(noun('mark', { modifier: 'selection' }), center(from), center(to));
+      return transfer && check(relate('while', transfer, action('stay', { subject: count('piece', 2, 2), manner: 'in place' })));
+    }
     const mark = motion(noun('mark', { modifier: 'selection' }), a[i], a[j]);
     return mark && check(relate('while', mark, action('stay', { subject: count('piece', a.length, a.length), manner: 'in place' })));
   }

@@ -1,0 +1,26 @@
+# UPST · Un tour pour grandir, une ouverture pour avancer
+
+**29 résultats proposés après comparaison.** Ils portent sur A29, A31–33, A38–40, A44–47, A49–54 et A58–69. [Les 30 comparaisons](upst-results.json) contiennent aussi le refus à A70. Cette revue se limite au producteur de croissance. Elle ne statue pas sur les essais de fenêtre exacte à A30, A37 et A71.
+
+| État sur 72 actions | Why blanc / orange | Check blanc / orange | Observed blanc / orange |
+|---|---:|---:|---:|
+| Registre v382 | 50 / 22 | 59 / 13 | 15 / 57 |
+| Projection de ces seuls avis | 50 / 22 | 59 / 13 | 44 / 28 |
+
+La [première note de 3,0/5](../upst-review.md) porte sur `5c4e6597`. J’estime la clarté de cette proposition à **3,5/5**, note de lecture provisoire. La chaîne des niveaux 4 à 6 gagne un lien entre la taille obtenue et les portes restantes. Les départages en exploration, le rappel au niveau 2 et la fin du niveau 6 demandent encore au lecteur de reconstituer le raisonnement. Ce jugement ne qualifie ni une version déployée ni les comptages en navigateur.
+
+## Lecture dans l’ordre
+
+- **L3 A28.** Les trois champs v382 sont conservés. L’ouverture en (50, 35) donne accès à une salle où deux autres pièces avaient été vues. La rouge va de (32, 35) à (46, 35). Le retour n’établit aucune rencontre. À A29, l’ouverture en (36, 49) accompagne une croissance de 5 à 9 pixels. Quatre passages de la route restent fermés. La taille seule ne permet donc pas de conclure.
+- **L4 A38–39.** Le Why compare les tailles avant le geste, 4 puis 5 pour chacune des deux pièces de l’essai correspondant. Le Check attend une croissance. Les alternatives « 31 pixels changed. » et « 37 pixels changed. » perdent la réponse. Le texte hérité donnait la taille, sans montrer où retrouver la pièce. Les deux résultats proposés situent la plus grande pièce rouge en (32, 7), puis (46, 28). Sa taille passe de 4 à 5, puis de 5 à 9. Il ne reste alors que le passage en (50, 42) vers la référence violette de 13 pixels.
+- **L4 A40 → A41.** Le Why explique pourquoi fermer le passage latéral en (39, 18) fait avancer le temps sans couper l’approche. Le Check situe l’attente de croissance au-dessus de 9. L’hérité disait « The largest piece in the tracked growth state now covers 13 pixels, up from 9. » L’alternative « 40 pixels changed. » perd cette information. La proposition donne la conséquence utile à A41. « The passage at pixel (39, 18) closed. The largest red piece at pixel (39, 42) increased from 9 pixels to 13 pixels. It matches the purple reference piece in size, but the passage at pixel (50, 42) remains closed. The reserve changed from 12 turns to 11 turns. » L’ouverture vers la référence devient le prochain essai.
+- **L5 A49 → A50 et L6 A61 → A62.** A49 et A61 atteignent 21 pixels, à égalité avec la référence. Le Why et le Check visent ensuite la préparation du passage. L’hérité « Growth is still unconfirmed. » ne dit pas si cette préparation a avancé. Les décomptes de 62 et 66 pixels modifiés perdent également la route. À A50, après l’ouverture en (43, 21), la plus grande pièce rouge en (32, 21) reste à 21 pixels et cinq passages sont encore fermés. À A62, après l’ouverture en (43, 28), la rouge en (53, 28) mesure toujours 21 pixels, avec neuf passages encore fermés. Le lecteur voit pourquoi continuer à ouvrir.
+- **L6 A70 et A72.** Deux pièces rouges atteignent 21 pixels à A70. Le résultat reste orange, faute de maximum unique à situer. À A72, Why et Check conservent l’hypothèse de rencontre. L’alternative « SIC completed level 6. » perd les réserves de l’hérité. Dans les huit images publiques du geste, le passage en (39, 53) s’ouvre à la première. La pièce violette arrive en (39, 49) à la troisième. Les composantes violette et rouge sont contiguës à la sixième. La violette disparaît à la septième. Le témoin courant ne distingue pas les deux rouges de 21 pixels ni la cause de la victoire. Conserver le résultat hérité jusqu’à production d’une preuve ordonnée et liée aux acteurs.
+
+## Portée de la preuve
+
+Le [reçu depuis L1](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48550034475/artifacts/16406863294) est celui de `4373f85f21e7e3b9359c5aad32abb1598c49d92a`. Le contrôle préalable applique hors ligne le nouveau `record` aux plateaux de ce reçu et aux choix capturés. La carte est mesurée au premier geste de la famille sur chaque niveau et la réserve lue dans la rangée observée. Les faits produits par cette simulation n’étaient pas dans l’archive. Les signatures natives et l’affichage nécessitent leur propre contrôle sur la source corrigée.
+
+Le nouveau résultat compare les deux plateaux du seul geste. L’image montre la fin du tour. Le premier changement du verrou peut précéder la croissance. La mesure vérifie les deux tailles, la référence, les passages de la route initiale et la dépense du tour. Le maximum de couleur est comparé séparément sur chaque plateau. Une nouvelle pièce plus petite de la même couleur ne suffit pas à invalider le maximum.
+
+Les [trois tests supplémentaires](common-integration/upst.test.mjs) exercent le planificateur et le producteur natif sur deux dispositions, puis refusent treize substitutions de preuves, dont une ancienne image, deux maxima égaux et une autre cible. Les huit tests existants de la famille passent aussi. Aucun budget ni choix du solveur n’a changé.

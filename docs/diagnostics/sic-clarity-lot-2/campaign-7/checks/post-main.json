@@ -1,0 +1,31 @@
+{
+  "branch": "codex/sic-clarity-lot-2",
+  "start": "8c498d6eff3886ecd97b9a9a8e9298cf4618d0ca",
+  "before": "65b49920dac684b0dc04302c22f362f60b296436",
+  "after": "65b49920dac684b0dc04302c22f362f60b296436",
+  "main": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01",
+  "mergeBase": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01",
+  "behindBy": 0,
+  "aheadBy": 64,
+  "method": "main already fully included",
+  "campaign": 48697155213,
+  "historical": 48697155191,
+  "jobs": [
+    {
+      "name": "contact",
+      "id": 149687198500,
+      "conclusion": "success"
+    },
+    {
+      "name": "render",
+      "id": 149687198959,
+      "conclusion": "success"
+    },
+    {
+      "name": "retained",
+      "id": 149687198326,
+      "conclusion": "success"
+    }
+  ],
+  "checkedAt": "2026-12-11 02:30:16 UTC"
+}

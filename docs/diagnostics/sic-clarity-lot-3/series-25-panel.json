@@ -1,0 +1,43 @@
+{
+  "phase": "strict",
+  "series": 25,
+  "groups": [
+    [
+      "LF52"
+    ],
+    [
+      "KA59"
+    ],
+    [
+      "ELAS",
+      "SYME"
+    ],
+    [
+      "SIGN",
+      "TN36",
+      "POLA"
+    ],
+    [
+      "WEAV",
+      "LKEY",
+      "AMZE"
+    ],
+    [
+      "PRTL",
+      "CAVA",
+      "STCK"
+    ],
+    [
+      "LIFE",
+      "LP85",
+      "CLRS"
+    ],
+    [
+      "SMLP",
+      "SU15",
+      "DAME"
+    ]
+  ],
+  "reviewRevision": 2,
+  "integratedMain": "7a2ff5950a1dcd0eb5a18fb483719ae0952e9fb6"
+}

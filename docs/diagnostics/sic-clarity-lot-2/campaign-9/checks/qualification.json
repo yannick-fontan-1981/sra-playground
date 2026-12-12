@@ -1,0 +1,75 @@
+{
+  "code": "ed26a001489fe6e70c69c6dd5435d7292d3516bc",
+  "runs": {
+    "campaign": 48711693641,
+    "retained": 48711693671
+  },
+  "artifacts": {
+    "campaign": 16486034598,
+    "retained": 16486093996,
+    "contact": 16486546946
+  },
+  "sync": {
+    "before": "1b5d2483501020c5833b563d328f3e8e869ed50f",
+    "after": "1b5d2483501020c5833b563d328f3e8e869ed50f",
+    "main": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01",
+    "ahead_by": 79,
+    "behind_by": 0,
+    "mergeBase": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01",
+    "status": "ahead"
+  },
+  "tests": 566,
+  "historicalTests": 18,
+  "continuity": {
+    "games": 27,
+    "levels": 175,
+    "commands": 8551
+  },
+  "nativeReplayed": [],
+  "live": {
+    "game": "R11L",
+    "fromLevel": 1,
+    "levels": 6,
+    "actions": 97,
+    "won": true
+  },
+  "browser": {
+    "fields": 11664,
+    "images": 11656,
+    "links": 544,
+    "jumps": 726,
+    "captures": 62,
+    "destinations": 33095,
+    "errors": 0
+  },
+  "passages": {
+    "images": 8,
+    "actions": [
+      347,
+      367,
+      368
+    ],
+    "noReleaseLaw": true
+  },
+  "joint": {
+    "fields": 33,
+    "images": 33,
+    "links": 73,
+    "errors": 0
+  },
+  "timing": {
+    "firstJob": "2026-12-11T04:15:05.9749886Z",
+    "lastJob": "2026-12-11T04:28:47.8055617Z",
+    "wallSeconds": 821.831,
+    "peakJobs": 3,
+    "note": "Aucun rejeu natif neuf des 22 jeux. L'essai R11L ne dispose pas d'un chronomètre autonome."
+  },
+  "local": {
+    "disconnected": true,
+    "typecheckKilled": true,
+    "chromiumCrashed": true,
+    "finalQualification": "GitHub Actions"
+  },
+  "reviewsSha256": "924d378a6bad66c06ddc407e73572605c764670e07ff4a42c8050c78101ccf13",
+  "archiveSha256": "d5a3ce20f79d34166c45a974d13987195931e186c3558746a96dac40ac176a50"
+}

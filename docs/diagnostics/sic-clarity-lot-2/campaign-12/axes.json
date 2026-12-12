@@ -1,0 +1,56 @@
+{
+  "RECR": {
+    "axes": [4.3, 4.6, 4.3, 4.6],
+    "comments": [
+      "Le coin cliqué et les lignes et colonnes couvertes se retrouvent sans ambiguïté. La répétition des six essais alourdit la lecture.",
+      "Les comparaisons portent sur deux clics encore sans essai dans la configuration. L’ordre de test explique le choix, sans prêter un rôle aux couleurs.",
+      "L’absence de changement laisse une autre cible à essayer. A15 et A49 nomment la région réellement proposée. Les raisons de l’ordre de recherche au-delà du duo restent peu visibles.",
+      "Le reçu du clic, les quatre pixels, la grille entière et les commandes concordent. L’immobilité de l’image ne permet pas d’exclure un état caché."
+    ]
+  },
+  "SS07": {
+    "axes": [4.2, 4.6, 4.5, 4.8],
+    "comments": [
+      "Le lecteur sait où regarder quand l’acteur reste immobile. Les deux destinations de l’échange et les coordonnées successives demandent encore de l’attention.",
+      "L’appui est une hypothèse de passage. La transformation visible et la portance sont séparées. A392 garde l’échange partiellement indéterminé.",
+      "Les gestes voisins distinguent le cas où la pièce avance sur le motif et celui où elle bifurque. A331 situe la commande encore à atteindre. Le choix de la totalité du détour reste hors champ.",
+      "Les grilles et le reçu permettent de vérifier deux positions et les passages, y compris la différence entre A287 et A293. Le motif recouvert ne reçoit aucune identité inventée."
+    ]
+  },
+  "BP35": {
+    "axes": [4.2, 4.6, 4.3, 4.7],
+    "comments": [
+      "Le support sous la pièce donne un repère stable quand le cadre change. Le lecteur doit encore convertir les lignes entre deux vues.",
+      "Le clic réemploie une inversion apprise. La position finale sur le support laisse la direction réelle à vérifier.",
+      "A360 crée un appui. A361 le conserve dans le nouveau cadre. A362 intervient sur le support, sans que le texte couvre toute la suite du trajet.",
+      "La translation commune explique la nouvelle ligne de la pièce. La case cliquée sort du champ et son état reste inconnu."
+    ]
+  },
+  "COLM": {
+    "axes": [4.2, 4.6, 4.1, 4.6],
+    "comments": [
+      "Deux carrés puis trois donnent un critère visuel simple. La liste des trois coins reste dense.",
+      "Le choix de Down suit Up sans mouvement. Le retour ne donne pas de correspondance unique, même si deux déplacements paraissent plausibles.",
+      "Le texte explique pourquoi la mesure ne suffit plus à prévoir un mouvement. Le passage à un autre plan à A40 reste abrupt.",
+      "Les deux motifs initiaux et les trois motifs finaux sont localisés indépendamment. La géométrie ne fournit pas leur identité."
+    ]
+  },
+  "CWSE": {
+    "axes": [4.4, 4.7, 4.4, 4.7],
+    "comments": [
+      "La marque et la position de départ suffisent pour suivre le clic. Le parcours suivant réintroduit davantage d’objets.",
+      "Le témoin de L2 précède le nouvel essai de L3. La conclusion reste limitée à cette disposition.",
+      "Le repère observé au niveau précédent guide le premier clic du suivant. La transition au trajet des quatre récepteurs reste brève.",
+      "Les deux positions, le changement de marque et l’arrivée après animation sont vérifiés. Le texte n’attribue aucune stabilité à des pièces non mesurées."
+    ]
+  },
+  "CATR": {
+    "axes": [4.1, 4.5, 4.1, 4.5],
+    "comments": [
+      "Le centre cliqué, les cinq pixels et les deux bandes basses sont repérables. Les mesures voisines restent plus techniques.",
+      "La réutilisation de l’effet exige à la fois le changement de la cible et la conservation des deux bandes déjà acquises.",
+      "Après A109, le lecteur sait quelle autre bande modifier et quoi garder. Le changement de tâche à A111 est moins expliqué.",
+      "Les huit images permettent de vérifier la conservation des deux bandes. Le retour de A109 reste plus difficile à rattacher au motif."
+    ]
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "BP35/361": {
+    "reason": null,
+    "expectation": null,
+    "result": null
+  },
+  "SS07/115": {
+    "reason": null,
+    "expectation": null,
+    "result": null
+  },
+  "SS07/162": {
+    "reason": null,
+    "expectation": null,
+    "result": null
+  },
+  "SS07/174": {
+    "reason": null,
+    "expectation": null,
+    "result": null
+  },
+  "SS07/180": {
+    "reason": "A weight made a foothold on a similar surface earlier. Push this one up to try the same crossing at row 10, column 14.",
+    "expectation": "Look for the orange piece at row 11, column 14. Does a foothold form again at row 10, column 14? Stepping onto it would test whether it holds.",
+    "result": null
+  },
+  "SS07/182": {
+    "reason": null,
+    "expectation": null,
+    "result": null
+  },
+  "SS07/204": {
+    "reason": "A weight made a foothold on a similar surface earlier. Push this one down to try the same crossing at row 13, column 18.",
+    "expectation": "Look for the orange piece at row 12, column 18. Does a foothold form again at row 13, column 18? Stepping onto it would test whether it holds.",
+    "result": null
+  },
+  "SS07/249": {
+    "reason": null,
+    "expectation": null,
+    "result": null
+  },
+  "SS07/272": {
+    "reason": "A weight made a foothold on a similar surface earlier. Push this one right to try the same crossing at row 11, column 10.",
+    "expectation": "Look for the orange piece at row 11, column 9. Does a foothold form again at row 11, column 10? Stepping onto it would test whether it holds.",
+    "result": null
+  },
+  "SS07/287": {
+    "reason": null,
+    "expectation": null,
+    "result": null
+  },
+  "SS07/293": {
+    "reason": null,
+    "expectation": null,
+    "result": null
+  },
+  "SS07/331": {
+    "reason": "The control at row 3, column 13 shares its color with the passage markers. Move the orange piece right along the route to test that link.",
+    "expectation": "Look for the orange piece at row 10, column 8. If it gets there, the next step leads to row 10, column 9. The link is still untested.",
+    "result": null
+  },
+  "SS07/392": {
+    "reason": null,
+    "expectation": null,
+    "result": null
+  },
+  "COLM/39": {
+    "reason": null,
+    "expectation": null,
+    "result": null
+  },
+  "CWSE/10": {
+    "reason": null,
+    "expectation": null,
+    "result": null
+  },
+  "RECR/10": {
+    "reason": null,
+    "expectation": null,
+    "result": null
+  },
+  "RECR/11": {
+    "reason": null,
+    "expectation": null,
+    "result": null
+  },
+  "RECR/12": {
+    "reason": null,
+    "expectation": null,
+    "result": null
+  },
+  "RECR/13": {
+    "reason": null,
+    "expectation": null,
+    "result": null
+  },
+  "RECR/14": {
+    "reason": null,
+    "expectation": null,
+    "result": null
+  },
+  "RECR/15": {
+    "reason": null,
+    "expectation": null,
+    "result": null
+  },
+  "RECR/44": {
+    "reason": null,
+    "expectation": null,
+    "result": null
+  },
+  "RECR/45": {
+    "reason": null,
+    "expectation": null,
+    "result": null
+  },
+  "RECR/46": {
+    "reason": null,
+    "expectation": null,
+    "result": null
+  },
+  "RECR/47": {
+    "reason": null,
+    "expectation": null,
+    "result": null
+  },
+  "RECR/48": {
+    "reason": null,
+    "expectation": null,
+    "result": null
+  },
+  "RECR/49": {
+    "reason": null,
+    "expectation": null,
+    "result": null
+  },
+  "CATR/110": {
+    "reason": "The orange strip matches the earlier pattern. Click at row 48, column 11 tests whether SIC can repeat the change and keep the earlier gains.",
+    "expectation": "Do the orange pixels at rows 46–50, column 11 turn cyan? Check that the lower strips at columns 11 and 32 stay cyan.",
+    "result": null
+  }
+}

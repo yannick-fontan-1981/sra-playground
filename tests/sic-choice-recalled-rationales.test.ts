@@ -86,7 +86,7 @@ test('catalogue routing explains missing visits, actual click distance and an un
 test('feeding records the compared participants and resources while protecting the larger reference',()=>{
   const first=rendered(compartmentRecallRationale(compartment,evidence));
   const changed=rendered(compartmentRecallRationale({...compartment,feeding:[{participants:1,resources:5,links:2,score:5}]},evidence));
-  assert.match(first.text,/can connect 2 pieces and 3 resources.*maximizes the product.*among 2 compared passages.*preserves the separation/);
+  assert.match(first.text,/can connect 2 small pieces and 3 resources.*score of this passage exceeds.*1 small piece and 4 resources.*keeps the reference outside the group/);
   assert.match(changed.text,/can connect 1 piece and 5 resources.*among 1 compared passage/);
   assert.notEqual(first.text,changed.text);
 });
@@ -95,8 +95,10 @@ test('growth stops being a preparation when the measured area reaches the isolat
   const growing=rendered(compartmentRecallRationale({...compartment,phase:'grow'},evidence));
   const ready=rendered(compartmentRecallRationale({...compartment,phase:'connect',areas:[16,16]},evidence));
   const larger=rendered(compartmentRecallRationale({...compartment,phase:'connect',areas:[20,20]},evidence));
-  assert.match(growing.text,/4 pixels are less than 16 pixels.*connected region.*remote opening allows.*check whether.*growth/i);
-  assert.match(ready.text,/16 pixels equal 16 pixels.*encounter.*requires the connection.*check whether/i);
+  assert.match(growing.text,/largest piece covers 5 pixels and the reference covers 16 pixels.*allows 1 additional turn.*check whether.*size.*increases/i);
+  assert.match(ready.text,/Each piece covers 16 pixels.*connect 2 compartments to test the encounter/i);
+  assert.ok(ready.choice.expected);
+  assert.match(resolutionSentence(ready.choice.expected,[],ready.choice)!,/opens and.*share a compartment/);
   assert.match(larger.text,/20 pixels exceed 16 pixels/);
   assert.notEqual(growing.choice.criterion,ready.choice.criterion);
 });

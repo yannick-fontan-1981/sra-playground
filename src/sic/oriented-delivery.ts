@@ -11,6 +11,7 @@ import { maximumCommittedActions } from './plan-step.ts';
 import { observedMechanicsGroup } from './strategy-agenda.ts';
 import { measureSectorNetwork, type SectorNetwork } from './sector-delivery.ts';
 import { measureDeliveryPassage, type DeliveryPassage } from './delivery-passage.ts';
+import { measureDeliveryWalk, type PriorReceiverRemoval } from './delivery-walk-return.ts';
 import { deliveryChoiceRationale, type DeliveryChoiceFacts } from './choice-oriented-delivery-rationale.ts';
 
 export const orientedDeliveryId = 'sic_oriented_delivery';
@@ -30,7 +31,8 @@ type State = { epoch: number; geometry: Geometry; color: number; held: NativePoi
   contactAppearance?: ContactAppearance; releasedContact?: { point: NativePoint; ink: number; sources: readonly string[] };
   ownTransportRef?: string;
   relay?: Relay; sectorNetwork?: SectorNetwork; passage?: DeliveryPassage; waits?: number; stalledWaits?: number; stopped?: boolean;
-  interference?: { ink: number; ref: string }; interceptionRef?: string; interceptedInk?: number;
+  interference?: { ink: number; ref: string; removal?: { from: NativePoint; to: NativePoint } }; interceptionRef?: string; interceptedInk?: number;
+  removalWitness?: PriorReceiverRemoval;
   rendezvousWaits?: number; transferEvidence?: { part: NativePoint; ref: string }; parallel?: ParallelDelivery;
   sectorInterception?: ParallelDelivery; routeRevision?: RouteRevision };
 type Transport = { readonly carrier: string; readonly pose: NativePoint; readonly box: NativePoint;
@@ -1502,6 +1504,10 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
       const interference = predecessor ?? sectorOpponent;
       let local: State = !prior && (handsOff || inset) && previous
         ? { ...initial, ...(interference ? { interference } : {}), ...(relay ? { relay } : {}), ...(sectorNetwork ? { sectorNetwork } : {}), ...(passage ? { passage } : {}),
+          // Only a unique recovered peer retains a link to the previous
+          // interception. Never feed its receiver sites into the new plan.
+          ...(predecessor && previous.removalWitness?.contactRef === predecessor.ref
+            ? { removalWitness: previous.removalWitness } : {}),
           ...(parallel ? { parallel } : {}),
           free: previous.free, loaded: previous.loaded, sharedEvidence: previous.sharedEvidence!,
           transportCarriers: [...(previous.transportCarriers ?? [])], transportCouplings: [...(previous.transportCouplings ?? [])],
@@ -1665,6 +1671,9 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
             : !motion && local.held ? 'Check whether the part follows the controlled piece and keeps the same relative position when it moves.'
               : deliveryMovement(origin, motion) + partsForecast;
           const transportRef = index === 0 ? deliveryMotionRef : undefined;
+          const witness = local.removalWitness;
+          const removalRef = step.intercept && witness && witness.contactRef === rendezvousRef
+            && witness.level === observation.levels_completed && evidence.includes(witness.ref) ? witness.ref : undefined;
           const explanation = explainDeliveryChoice(local, origin, step, index, !!known, observation.palette ?? []);
           const why = transportRef ? `An earlier move showed an attached part following the controlled piece. ${explanation}` : explanation;
           const alternatives = index === 0 ? explainDeliveryAlternatives(step) : [];
@@ -1715,7 +1724,8 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
             ...(index===0&&revision?.detail?{revisionDetail:revision.detail}:{}),
           },evidence);
           return { action, expected_after, resolutionExplanation: { why, expected, evidence,choice,
-            ...(transportRef || rendezvousRef ? { primaryEvidence: transportRef ?? rendezvousRef } : {}),
+            ...(removalRef && rendezvousRef ? { primaryEvidence: [rendezvousRef, removalRef] }
+              : transportRef || rendezvousRef ? { primaryEvidence: transportRef ?? rendezvousRef } : {}),
             ...(deliveryFocus.length ? { boardFocus: deliveryFocus, retainDecisionBoard: true } : {}),
             ...(step.rendezvous ? { boardFocus: rendezvousFocus(geometry, step.rendezvous), retainDecisionBoard: true } : {}),
             ...(index === 0 && revision ? { revision: { ...revision,
@@ -1778,7 +1788,43 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
     },
     after(proposal, index, before, after, first, second) {
       if (after.levels_completed > before.levels_completed) return { matched: true, seal_prefix: true, reason: 'official_boundary',
+        // The return reader compares the pre-command board to the retained
+        // animation. This packet gives geometry, never a success count.
+        ...(family === verifyOrientedDeliveryId && proposal.step.waitForTransport ? { resolutionObservation: {
+          schema: 'sic.delivery-wait.completion.v1', family, beforeRef: before.observation_ref,
+          afterRef: after.observation_ref, input: proposal.actions[index]!.action_ref,
+          pitch: proposal.local.geometry.pitch, phase: proposal.local.geometry.phase,
+          core: proposal.local.geometry.core, resting: proposal.local.geometry.rest_shell,
+          targets: proposal.local.geometry.targets,
+        } } : {}),
         sic_need: { id: proposal.needId, status: 'satisfied' } };
+      // Read both carriers on this command, before any later prefix
+      // reconciliation. The peer forecast and the player's pose have
+      // independent verdicts, even if the route guard accepted the pose.
+      const contactReading = (actual: Scene | null) => {
+        const { local, step } = proposal;
+        if (family !== verifyOrientedDeliveryId || !actual || before.level_epoch !== after.level_epoch
+          || before.state !== after.state || !(step.rendezvous || step.intercept || step.interceptApproach
+            || step.waitForTransport || step.intent === 'release' || step.intent === 'attach'
+            || (step.intent === 'motion' && !proposal.walk))) return {};
+        const old = orientedCouplingScene(first, local.geometry, local.color) as Scene | null;
+        if (!old) return {};
+        const peer = step.interceptApproach || step.rendezvous || step.intercept;
+        const ink = peer && (local.parallel?.ink ?? local.sectorInterception?.ink ?? local.interference?.ink);
+        const forms = (rows: NativeRows) => typeof ink === 'number' ? carrierForms(rows, local.geometry, ink) : [];
+        return { resolutionObservation: {
+          schema: 'sic.carrier-contact.v1', family, beforeRef: before.observation_ref, afterRef: after.observation_ref,
+          input: proposal.actions[index]!.action_ref, old, actual, targets: local.geometry.targets,
+          resting: local.geometry.rest_shell, initialPeers: forms(first), finalPeers: forms(second),
+          shifts: step.waitForTransport ? transportReturn(before, after, local, old, actual).shifts : [],
+          ...(step.intercept && local.interference?.removal && ink === local.interference.ink
+            ? { removal: { ...local.interference.removal, ref: local.interference.ref } } : {}),
+          ...(step.intercept && local.interference && ink === local.interference.ink
+            && local.removalWitness?.contactRef === local.interference.ref
+            ? { previousRemoval: local.removalWitness } : {}),
+          due: contactForecastDue(step, index),
+        } };
+      };
       const walk = proposal.walk?.[index];
       if (walk) {
         const { local } = proposal;
@@ -1805,10 +1851,11 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
               if (continues) deliveryWaitReturns.set(proposal, { index: index + 1, ref: after.observation_ref, state: next });
             }
           }
-          return { matched, seal_prefix: !continues, reason: matched ? 'observed_parallel_delivery_turn' : 'relay_carrier_prediction_contradicted' };
+          return { ...contactReading(actual), matched, seal_prefix: !continues, reason: matched ? 'observed_parallel_delivery_turn' : 'relay_carrier_prediction_contradicted' };
         }
         let matched = false, interceptionReached = false;
         let peerDifference: PeerPartDifference | undefined;
+        let resolutionObservation: ReturnType<typeof measureDeliveryWalk>;
         if (before.state === after.state && (!local.parallel || !carrierForms(second, local.geometry, local.parallel.ink).length)) {
           const actual = orientedCouplingScene(second, local.geometry, local.color) as Scene | null;
           const old = walk.withdrawnContact || proposal.peerGuard
@@ -1817,6 +1864,18 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
             && (proposal.peerGuard
               ? peerRouteReturn(proposal, walk, before, after, old, actual, difference => { peerDifference = difference; })
               : matchesScene(actual, walk.after));
+          const firstScene = proposal.peerGuard ? old : walk.before;
+          const difference = peerDifference as PeerPartDifference | undefined;
+          if (family === verifyOrientedDeliveryId && firstScene && actual && !walk.withdrawnContact
+            && (!difference || difference.kind === 'unaccounted_parts')) {
+            const checked = proposal.peerGuard?.protectedCells ?? [];
+            // A route snapshot is a forecast. Read the carrier again on the
+            // public board before describing its displacement on this step.
+            const measured = old ?? orientedCouplingScene(first, local.geometry, local.color) as Scene | null;
+            if (measured) resolutionObservation = measureDeliveryWalk(before.observation_ref, after.observation_ref,
+              measured, walk.after, actual, local.geometry.targets,
+              checked.some(p => Object.hasOwn(walk.after.boxes, key(p))) ? checked : [], difference?.expected);
+          }
           if (matched && actual && proposal.sectorWalk && local.interference) {
             const forms = carrierForms(second, local.geometry, local.interference.ink);
             interceptionReached = forms.length === 1 && distance(forms[0]!.point, actual.pose) <= sectorInterceptionRange;
@@ -1824,7 +1883,8 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
         }
         if (!matched) rejectedWalkReturns.set(proposal, { ref: after.observation_ref, peerDifference });
         return { matched, seal_prefix: !matched || interceptionReached || index + 1 === proposal.actions.length,
-          reason: matched ? 'carrier_and_parts_followed_declared_route' : 'carrier_or_parts_diverged' };
+          reason: matched ? 'carrier_and_parts_followed_declared_route' : 'carrier_or_parts_diverged',
+          ...(resolutionObservation ? { resolutionObservation } : {}) };
       }
       const parallel = proposal.local.parallel;
       if (parallel) {
@@ -1837,7 +1897,7 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
           : step.intent === 'attach' ? same(held, step.target) : step.intent === 'release' ? !held
           : step.prediction && same(actual.pose, step.prediction.pose) && same(actual.face, step.prediction.face)
             && same(held, step.prediction.cargo));
-        return { matched: !!matched, seal_prefix: true, reason: !matched ? 'parallel_delivery_replanned_from_return'
+        return { ...contactReading(actual), matched: !!matched, seal_prefix: true, reason: !matched ? 'parallel_delivery_replanned_from_return'
           : step.intercept ? 'frontal_carrier_contact_observed' : step.waitForTransport ? 'autonomous_delivery_turn_observed'
           : 'own_pose_and_coupling_remeasured' };
       }
@@ -1845,19 +1905,19 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
         const { geometry, color } = proposal.local;
         const scene = orientedCouplingScene(second, geometry, color) as Scene | null;
         const matched = confirmsInterception(proposal, second, scene);
-        return { matched, seal_prefix: true, reason: matched ? 'interfering_carrier_removed' : 'contact_effect_unconfirmed' };
+        return { ...contactReading(scene), matched, seal_prefix: true, reason: matched ? 'interfering_carrier_removed' : 'contact_effect_unconfirmed' };
       }
       if (proposal.step.waitForTransport && proposal.local.geometry.transferPads && proposal.local.interference) {
         const { geometry, color } = proposal.local;
         const scene = orientedCouplingScene(second, geometry, color) as Scene | null;
         const matched = !!scene && before.state === after.state
           && same(scene.pose, proposal.scene.pose) && same(scene.face, proposal.scene.face);
-        return { matched, seal_prefix: true, reason: matched ? 'observed_carrier_rendezvous_turn' : 'waiting_changed_the_player_pose' };
+        return { ...contactReading(scene), matched, seal_prefix: true, reason: matched ? 'observed_carrier_rendezvous_turn' : 'waiting_changed_the_player_pose' };
       }
       if (proposal.local.relay || proposal.local.sectorNetwork || proposal.local.passage) {
         const scene = orientedCouplingScene(second, proposal.local.geometry, proposal.local.color) as Scene | null;
         const matched = !!scene && before.state === after.state && relayMatches(proposal, scene);
-        return { matched, seal_prefix: true, reason: !matched ? 'relay_carrier_prediction_contradicted'
+        return { ...contactReading(scene), matched, seal_prefix: true, reason: !matched ? 'relay_carrier_prediction_contradicted'
           : proposal.step.waitForTransport ? 'observed_parallel_delivery_turn'
             : proposal.step.intent === 'release' ? 'observed_release_on_the_shared_strip' : 'observed_own_carrier_and_part' };
       }
@@ -1868,7 +1928,7 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
         const shell = scene?.boxes[contact];
         const matched = !!scene && same(scene.pose, previous.pose) && same(scene.face, previous.face) &&
           shell !== undefined && shell !== previous.boxes[contact] && (shell === scene.face_value) === (proposal.step.intent === 'attach');
-        return { matched, seal_prefix: true, reason: 'compare_shell_at_current_carrier_contact' };
+        return { ...contactReading(scene), matched, seal_prefix: true, reason: 'compare_shell_at_current_carrier_contact' };
       }
       const scene = orientedCouplingScene(second, proposal.local.geometry, proposal.local.color) as Scene | null;
       const publicShifts = scene && (predicted || proposal.local.held) ? transportReturn(before, after, proposal.local, previous, scene).shifts : [];
@@ -1895,7 +1955,7 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
             : held ? 'The part’s movement remains unresolved.' : '';
         observed = [carrier, part].filter(Boolean).join(' ');
       }
-      return { matched, seal_prefix: true, reason: 'compare_carrier_orientation_and_part_positions', observed };
+      return { ...contactReading(scene), matched, seal_prefix: true, reason: 'compare_carrier_orientation_and_part_positions', observed };
     },
     record(before, after, action, first, second, proposal, index, frames) {
       const completion = after.levels_completed > before.levels_completed ? deliveryCompletion(proposal, first, frames) : undefined;
@@ -1981,7 +2041,8 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
         const removed = external.shifts.find(shift => inReceiver(shift.from) && !inReceiver(shift.to));
         const carrier = removed && external.transports.find(item => same(item.box, removed.to));
         const body = carrier && after.entities.find(part => part.signature === carrier.carrier);
-        if (body) next.interference = { ink: body.palette_value, ref: after.observation_ref };
+        if (body && removed) next.interference = { ink: body.palette_value, ref: after.observation_ref,
+          removal: { from: removed.from, to: removed.to } };
       }
       if (step.intercept && local.interference) {
         if (confirmsInterception(proposal, second, scene)) {
@@ -1989,6 +2050,13 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
           delete next.sectorInterception;
           next.interceptionRef = after.observation_ref;
           next.interceptedInk = local.interference.ink;
+          // Preserve the removal and its own board, not just the later
+          // contact. A repeated contact cannot renew a historical removal.
+          if (local.interference.removal) next.removalWitness = {
+            ...local.interference.removal, ref: local.interference.ref, contactRef: after.observation_ref,
+            level: before.levels_completed + 1, targets: local.geometry.targets,
+          };
+          else delete next.removalWitness;
           delete next.transferEvidence;
           delete next.rendezvousWaits;
           state = next;

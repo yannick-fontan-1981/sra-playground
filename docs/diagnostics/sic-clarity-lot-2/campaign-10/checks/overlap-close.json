@@ -1,0 +1,852 @@
+{
+  "checkedAtUtc": "2026-12-11T13:14:37.639189+00:00",
+  "refs": {
+    "1": "896fcb059a5b87857af369eb8b44da7099c21717",
+    "2": "69491465ac3511f0f5d14b43fdd1098a4f01bf69",
+    "3": "045d0fcb40ab6174304b82b8a14b5593e4eb9d51",
+    "4": "bcccbed3952dce5cf66e669975ca63f5306054a8",
+    "5": "f347fe4876b88e6755d844a3a287be219aca6d3f",
+    "main": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01"
+  },
+  "remoteLot2": "69491465ac3511f0f5d14b43fdd1098a4f01bf69",
+  "baselineLot2": "f37a475fe74f4f3c4b5cb87b691b48bc0b8d566c",
+  "previousLot5": "f59dbead86bf57b5cc48f96c6691d0b5996b1717",
+  "sourceScope": "src and scripts (.ts, .tsx, .js, .mjs), common changes relative to main, git merge-file",
+  "localTreeDigest": "05eae5856eb4444fc86d9fa998b70db6f30235c301aa5ea0d633c48f98e921eb",
+  "localRegistrySha256": "ac99a5f7ab2d4dbfb32f6a2e490e6335d8e6c1c2058a5a0abcd5057c26d8d1e4",
+  "matchesLocalHead": true,
+  "matchesRemoteLot2": true,
+  "C10changedPaths": [
+    "src/sic/check-balance-reading.ts",
+    "src/sic/measured-observation.ts",
+    "src/sic/observed-clipped-fit.ts",
+    "src/sic/observed-contact-limit.ts",
+    "src/sic/observed-highlight-appearance.ts",
+    "src/sic/observed-highlight.ts",
+    "src/sic/resolution-explanation-migration.ts"
+  ],
+  "C10plannedChanges": 12,
+  "C10planMatchesRegistryDelta": true,
+  "C10registryChanges": 12,
+  "C10sharedCheckChanges": 0,
+  "branches": {
+    "1": {
+      "conflictHunksByComparedPath": {
+        "scripts/verify-sic-integration-retained.mjs": 1,
+        "src/sic/choice-panel-rationales.ts": 2,
+        "src/sic/choice-prepared-rationale.ts": 0,
+        "src/sic/panel.ts": 0,
+        "src/sic/reasoning-english.ts": 3,
+        "src/sic/resolution-explanation-migration.ts": 2,
+        "src/sic/resolution-reasoning.ts": 4,
+        "src/sic/resolution-summary.ts": 3
+      },
+      "C9hunksOnC10modifiedPaths": {
+        "src/sic/resolution-explanation-migration.ts": 2
+      },
+      "registryDeltaFromMain": 0,
+      "sharedReviews": 0,
+      "sharedGames": [],
+      "C10plannedOverlapping": [],
+      "C10changesOverlapping": []
+    },
+    "3": {
+      "conflictHunksByComparedPath": {
+        "scripts/build-sic-exact-field-reviews.mjs": 0,
+        "scripts/verify-sic-integration-retained.mjs": 2,
+        "src/sic/choice-input-rationale.ts": 2,
+        "src/sic/choice-prepared-rationale.ts": 1,
+        "src/sic/choice-rationale.ts": 2,
+        "src/sic/measured-finding.ts": 2,
+        "src/sic/public-input-exploration.ts": 0,
+        "src/sic/reasoning-english.ts": 5,
+        "src/sic/resolution-reasoning.ts": 3,
+        "src/sic/resolution-summary.ts": 0
+      },
+      "C9hunksOnC10modifiedPaths": {},
+      "registryDeltaFromMain": 2441,
+      "sharedReviews": 0,
+      "sharedGames": [],
+      "C10plannedOverlapping": [],
+      "C10changesOverlapping": []
+    },
+    "4": {
+      "conflictHunksByComparedPath": {
+        "src/sic/choice-input-rationale.ts": 0,
+        "src/sic/choice-prepared-rationale.ts": 0,
+        "src/sic/measured-finding.ts": 2,
+        "src/sic/public-input-exploration.ts": 0,
+        "src/sic/reasoning-english.ts": 5,
+        "src/sic/resolution-reasoning.ts": 2
+      },
+      "C9hunksOnC10modifiedPaths": {},
+      "registryDeltaFromMain": 0,
+      "sharedReviews": 0,
+      "sharedGames": [],
+      "C10plannedOverlapping": [],
+      "C10changesOverlapping": []
+    },
+    "5": {
+      "conflictHunksByComparedPath": {
+        "scripts/build-sic-exact-field-reviews.mjs": 0,
+        "src/sic/choice-actor-rationales.ts": 0,
+        "src/sic/choice-coupled-clarity.ts": 0,
+        "src/sic/choice-input-rationale.ts": 1,
+        "src/sic/choice-panel-rationales.ts": 3,
+        "src/sic/choice-prepared-rationale.ts": 1,
+        "src/sic/completion-evidence.ts": 0,
+        "src/sic/framed-search.ts": 2,
+        "src/sic/measured-finding.ts": 1,
+        "src/sic/observed-actor-composition.ts": 3,
+        "src/sic/public-input-exploration.ts": 1,
+        "src/sic/reasoning-english.ts": 9,
+        "src/sic/resolution-language-en.ts": 0,
+        "src/sic/resolution-reasoning.ts": 3,
+        "src/sic/resolution-summary.ts": 0
+      },
+      "C9hunksOnC10modifiedPaths": {},
+      "registryDeltaFromMain": 2506,
+      "sharedReviews": 219,
+      "sharedGames": [
+        "SS07"
+      ],
+      "C10plannedOverlapping": [],
+      "C10changesOverlapping": []
+    }
+  },
+  "lot5SharedChecks": [
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    51,
+    52,
+    53,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    70,
+    71,
+    73,
+    74,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    91,
+    92,
+    94,
+    95,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    108,
+    109,
+    111,
+    112,
+    120,
+    121,
+    123,
+    124,
+    125,
+    132,
+    133,
+    135,
+    136,
+    137,
+    140,
+    143,
+    144,
+    145,
+    148,
+    149,
+    150,
+    151,
+    152,
+    153,
+    154,
+    155,
+    156,
+    158,
+    159,
+    160,
+    161,
+    164,
+    165,
+    166,
+    167,
+    168,
+    169,
+    170,
+    171,
+    173,
+    177,
+    181,
+    185,
+    186,
+    187,
+    188,
+    189,
+    190,
+    191,
+    192,
+    195,
+    196,
+    199,
+    200,
+    201,
+    202,
+    205,
+    206,
+    207,
+    210,
+    211,
+    212,
+    213,
+    217,
+    218,
+    219,
+    220,
+    222,
+    223,
+    224,
+    225,
+    226,
+    227,
+    228,
+    229,
+    230,
+    231,
+    235,
+    236,
+    237,
+    238,
+    239,
+    240,
+    241,
+    242,
+    243,
+    247,
+    248,
+    250,
+    251,
+    252,
+    253,
+    254,
+    255,
+    259,
+    260,
+    261,
+    262,
+    263,
+    264,
+    265,
+    269,
+    270,
+    273,
+    274,
+    275,
+    276,
+    277,
+    278,
+    279,
+    280,
+    281,
+    282,
+    289,
+    294,
+    295,
+    296,
+    297,
+    298,
+    301,
+    302,
+    303,
+    304,
+    305,
+    307,
+    308,
+    309,
+    311,
+    312,
+    315,
+    316,
+    317,
+    318,
+    319,
+    320,
+    324,
+    325,
+    326,
+    327,
+    394,
+    395,
+    396,
+    397,
+    398,
+    399,
+    400,
+    401,
+    402,
+    403,
+    404,
+    405,
+    406,
+    407,
+    408,
+    411,
+    412,
+    413,
+    414,
+    541,
+    547
+  ],
+  "previousSharedChecks": 23,
+  "previousSharedChecksUnchanged": true,
+  "C7SharedChecks": 219,
+  "C7SharedChecksStillDistinct": true,
+  "C7Lot2ChecksUnchanged": true,
+  "C7MainChecksUnchanged": true,
+  "lot5CheckRebindings": [
+    235,
+    236,
+    237,
+    238,
+    239,
+    240,
+    241,
+    242,
+    243,
+    247,
+    248,
+    250,
+    251,
+    252,
+    253,
+    254,
+    255,
+    259,
+    260,
+    261,
+    262,
+    263,
+    264,
+    265,
+    269,
+    270
+  ],
+  "lot5RebindingEvidence": {
+    "documents": [
+      {
+        "campaign": 5,
+        "source": "817d3b1ba8c21b86c501dad71ad486b0b0e6d5db",
+        "run": 48700193413,
+        "previousRun": 48692911994,
+        "path": "docs/diagnostics/sic-clarity-lot-5/campagne-5-signatures.json",
+        "blob": "3cf1e0222e408b425204d676427a7446aac73de6"
+      },
+      {
+        "campaign": 6,
+        "source": "2c26eef61de36a482495b4e143317d7f056ac7aa",
+        "run": 48710417075,
+        "previousRun": 48700193413,
+        "path": "docs/diagnostics/sic-clarity-lot-5/campagne-6-signatures.json",
+        "blob": "1446f1bbd118ba1c7f605c766d185289fb921206"
+      }
+    ],
+    "identicalTextsAndBothSignatures": 26,
+    "verifiedLinks": 52,
+    "allRebindingsAccountedFor": true,
+    "chains": [
+      {
+        "action": 235,
+        "links": [
+          {
+            "campaign": 5,
+            "before": "7fb2133d361cafbee4c9fc7d18e2ae08f40e18b4335524cbe0de57c86f2fbfcd",
+            "signature": "517dc4aaf666ce3cda100b8dfb916f78a07de6ecd027928cedc9266ee0a2c2fe",
+            "identicalTextSha256": "f3d9638088370ab2c83193a65551befe201d2293ae68a8e77e187091db453680"
+          },
+          {
+            "campaign": 6,
+            "before": "517dc4aaf666ce3cda100b8dfb916f78a07de6ecd027928cedc9266ee0a2c2fe",
+            "signature": "f1d6b1607441fe01ba4a5e327499675247701b5faebdd96cbda119248e2af3db",
+            "identicalTextSha256": "f3d9638088370ab2c83193a65551befe201d2293ae68a8e77e187091db453680"
+          }
+        ]
+      },
+      {
+        "action": 236,
+        "links": [
+          {
+            "campaign": 5,
+            "before": "b9ff95d4182c32a1deb61c3e219815d22ef4e05f5af0e56e881f77a0dafc2dab",
+            "signature": "a7324a4b602f579d9ae467ed378aa6cb3fdbc76a0b25eed72d52a8bbd81a8245",
+            "identicalTextSha256": "504683ab888813ce8f4306f297ed3121d91c5f8a76a58c46d545769f978cc027"
+          },
+          {
+            "campaign": 6,
+            "before": "a7324a4b602f579d9ae467ed378aa6cb3fdbc76a0b25eed72d52a8bbd81a8245",
+            "signature": "17aec6d406cc8e6b5c51810bd79f3b002595b6b6f909cc28aeb1ea81676f4db6",
+            "identicalTextSha256": "504683ab888813ce8f4306f297ed3121d91c5f8a76a58c46d545769f978cc027"
+          }
+        ]
+      },
+      {
+        "action": 237,
+        "links": [
+          {
+            "campaign": 5,
+            "before": "7cbb5d79ab6da173c8f989059b6fce20f49835bab3b63764fe5fdb0d64c0f470",
+            "signature": "8ed4ba10d1b43a9a5ef1f629afd2e46b9d9edbd9534c4a997e3ad8cbabf17f2e",
+            "identicalTextSha256": "780daf394f16939befda67ed68172e201f7739115d963d4ad378cfc4934b41bd"
+          },
+          {
+            "campaign": 6,
+            "before": "8ed4ba10d1b43a9a5ef1f629afd2e46b9d9edbd9534c4a997e3ad8cbabf17f2e",
+            "signature": "f98f242a795c3145d263421bd0bd1475bd18ddd4bae255ca0a9faa1df053d1b4",
+            "identicalTextSha256": "780daf394f16939befda67ed68172e201f7739115d963d4ad378cfc4934b41bd"
+          }
+        ]
+      },
+      {
+        "action": 238,
+        "links": [
+          {
+            "campaign": 5,
+            "before": "3a0c2f0f2ab3850bde76c8c7560d729c63ecb1de022588804a86c7a3972e5ab8",
+            "signature": "a80bf0fef3c95b94357ef94e05d96ac6aadd541d151233ed0d769715046d5313",
+            "identicalTextSha256": "b4d1db1a5af88c5da71df65e37d31e3f2dca8efc4f2476208f55b00621667aa3"
+          },
+          {
+            "campaign": 6,
+            "before": "a80bf0fef3c95b94357ef94e05d96ac6aadd541d151233ed0d769715046d5313",
+            "signature": "fb8d5774adfbab3373365c09360059fc4ce3dcedf2dd58129b87a356d06088dc",
+            "identicalTextSha256": "b4d1db1a5af88c5da71df65e37d31e3f2dca8efc4f2476208f55b00621667aa3"
+          }
+        ]
+      },
+      {
+        "action": 239,
+        "links": [
+          {
+            "campaign": 5,
+            "before": "31434a11f4b5051adde8d6777d95f8244adfeeb4bdb5465138b3e434c3501af8",
+            "signature": "68133f4dbe6b1b610a851a0368739d837e41584e84ebc7fb3932210711235004",
+            "identicalTextSha256": "4cca569bf9a64a10925b902c32836d3a9f3090de3edd2eac4a4ca71c37b7dd0a"
+          },
+          {
+            "campaign": 6,
+            "before": "68133f4dbe6b1b610a851a0368739d837e41584e84ebc7fb3932210711235004",
+            "signature": "d19b6f55aee210c4ab9b9f031929e9a314338169c250db77258a951fe3ce69f5",
+            "identicalTextSha256": "4cca569bf9a64a10925b902c32836d3a9f3090de3edd2eac4a4ca71c37b7dd0a"
+          }
+        ]
+      },
+      {
+        "action": 240,
+        "links": [
+          {
+            "campaign": 5,
+            "before": "f7fd752897968b338b85d643f1199f0b1ad1710754e809e20016dbfaf9b745e7",
+            "signature": "37e4fc99bde70927a5cb8604ba50eb32f936c221672da3933d41580ae8f90634",
+            "identicalTextSha256": "06d41c2436ea11e434604cdb339963552023a84452d34307deb9b43953ac4e46"
+          },
+          {
+            "campaign": 6,
+            "before": "37e4fc99bde70927a5cb8604ba50eb32f936c221672da3933d41580ae8f90634",
+            "signature": "e09d1e510cb7d4e300bae531f79fab1c5d8f9d6e89646a6184233531d92a3d0b",
+            "identicalTextSha256": "06d41c2436ea11e434604cdb339963552023a84452d34307deb9b43953ac4e46"
+          }
+        ]
+      },
+      {
+        "action": 241,
+        "links": [
+          {
+            "campaign": 5,
+            "before": "4b077286ce89e991ac929d034b5f7e057089f17590a47b8b91d3871be7a6072d",
+            "signature": "bd4858e341306721f1ce7eea925c4eebb97d237450443f5b9b4a24e1d3283413",
+            "identicalTextSha256": "9c33c60c848001cfc6411d9890d35adfa79f10b4ec836111d1b091794bad64a5"
+          },
+          {
+            "campaign": 6,
+            "before": "bd4858e341306721f1ce7eea925c4eebb97d237450443f5b9b4a24e1d3283413",
+            "signature": "b3c48ad0ce8d7ab1aa65a181acb1f612b5259bbf972cf42420a353bbf856be1c",
+            "identicalTextSha256": "9c33c60c848001cfc6411d9890d35adfa79f10b4ec836111d1b091794bad64a5"
+          }
+        ]
+      },
+      {
+        "action": 242,
+        "links": [
+          {
+            "campaign": 5,
+            "before": "bdbcde2992c799a570c695d94dad6005f3bebfc63f7061696a807fde3ec6efa0",
+            "signature": "b8872c88dccd06b479adef0c2239de6fa44d4b27848df110c4d3a548a5cd4260",
+            "identicalTextSha256": "0ad0f597d035284047bdf3ea6b75ccb54d6bc239fb78ea9f70d9a4958f851911"
+          },
+          {
+            "campaign": 6,
+            "before": "b8872c88dccd06b479adef0c2239de6fa44d4b27848df110c4d3a548a5cd4260",
+            "signature": "9350b469f5be23d3e4a519a6ed5473bdae01a32c1731fad6d539f001d083f6ee",
+            "identicalTextSha256": "0ad0f597d035284047bdf3ea6b75ccb54d6bc239fb78ea9f70d9a4958f851911"
+          }
+        ]
+      },
+      {
+        "action": 243,
+        "links": [
+          {
+            "campaign": 5,
+            "before": "4a72ef98b2a2b76797aed71b970200431d9e1c5a588b122606b306905c1178d5",
+            "signature": "885af0ffa4e1d0679d545e2094869eb856d09a81efc7ee8b287af76e8e0d9f69",
+            "identicalTextSha256": "326934e1c3b5f7ff480198f37751b12bf6bf0f67294b3ebd8c5ff308ba1da0ff"
+          },
+          {
+            "campaign": 6,
+            "before": "885af0ffa4e1d0679d545e2094869eb856d09a81efc7ee8b287af76e8e0d9f69",
+            "signature": "054ad9f04e128f04eb2eea0dbf93b1524e7f2b4213b0d86ae7aa531178136827",
+            "identicalTextSha256": "326934e1c3b5f7ff480198f37751b12bf6bf0f67294b3ebd8c5ff308ba1da0ff"
+          }
+        ]
+      },
+      {
+        "action": 247,
+        "links": [
+          {
+            "campaign": 5,
+            "before": "9e9e78f7d705b3501813e2665a9ff920f76ae87fb5251db65fff29df4ce95fdc",
+            "signature": "d98b8522fd9998b382d3db7b927d756873016294c234c1b2dd5dcda998bb5a42",
+            "identicalTextSha256": "86aa94cd1ccb167a75ea5ac5ecf43e80071ac8255ca1916f4f78ad0347c4c08a"
+          },
+          {
+            "campaign": 6,
+            "before": "d98b8522fd9998b382d3db7b927d756873016294c234c1b2dd5dcda998bb5a42",
+            "signature": "ac9cdf028b1075f4695c6b1c14b2262539cdbb7d1db0c65f0f96928e4293cf49",
+            "identicalTextSha256": "86aa94cd1ccb167a75ea5ac5ecf43e80071ac8255ca1916f4f78ad0347c4c08a"
+          }
+        ]
+      },
+      {
+        "action": 248,
+        "links": [
+          {
+            "campaign": 5,
+            "before": "3ec0839ffc225c1f67acfe10da7350b49f24a0beeac58e531bf9e9f866668efd",
+            "signature": "c36067b84990bb28c5961fcac0abae273ae85b04a5623a9864bb97a7e2c45b1c",
+            "identicalTextSha256": "2e15e0dff74f744ba404c29703910f6038d9aec993d0d411c85e7a7631ed2782"
+          },
+          {
+            "campaign": 6,
+            "before": "c36067b84990bb28c5961fcac0abae273ae85b04a5623a9864bb97a7e2c45b1c",
+            "signature": "b6419e7a80fd813400675edefa9ac9225160155ecd419c56d0ad17dee4fb1c9b",
+            "identicalTextSha256": "2e15e0dff74f744ba404c29703910f6038d9aec993d0d411c85e7a7631ed2782"
+          }
+        ]
+      },
+      {
+        "action": 250,
+        "links": [
+          {
+            "campaign": 5,
+            "before": "21a50448f19e9c0311446ef79ef8ff9358679985df28979ef3d048d8b2a14912",
+            "signature": "e77b0ce5d688c40cd37214eff13f09e2140e0093e8f496213edcaca70dab66b3",
+            "identicalTextSha256": "5782195806ad7f7b6bc054bb97fd40646313ac61cfa4dcbd873f6d4583e0469a"
+          },
+          {
+            "campaign": 6,
+            "before": "e77b0ce5d688c40cd37214eff13f09e2140e0093e8f496213edcaca70dab66b3",
+            "signature": "b3ebf0189ca8423a0537b2b44f3d9b4eea504bfd8d0ff9ab2a8cb479760357ff",
+            "identicalTextSha256": "5782195806ad7f7b6bc054bb97fd40646313ac61cfa4dcbd873f6d4583e0469a"
+          }
+        ]
+      },
+      {
+        "action": 251,
+        "links": [
+          {
+            "campaign": 5,
+            "before": "e007d64a8f32ad87032251477763de0d1eef1b24611eaa80d653f7aed410d53e",
+            "signature": "8a5f05254d426e0f419a24c5e8e5d56e912eb3fbee3fbf0de95a81e744ae1a31",
+            "identicalTextSha256": "86aa94cd1ccb167a75ea5ac5ecf43e80071ac8255ca1916f4f78ad0347c4c08a"
+          },
+          {
+            "campaign": 6,
+            "before": "8a5f05254d426e0f419a24c5e8e5d56e912eb3fbee3fbf0de95a81e744ae1a31",
+            "signature": "9982bcd06f40aa922c20046a45a607ff823c440c89f0c676d318666d0e7b059d",
+            "identicalTextSha256": "86aa94cd1ccb167a75ea5ac5ecf43e80071ac8255ca1916f4f78ad0347c4c08a"
+          }
+        ]
+      },
+      {
+        "action": 252,
+        "links": [
+          {
+            "campaign": 5,
+            "before": "6e19f28fafcc9f22ef17c83d172be3f55f11e6072ee9f03a1bae50c0f3bde041",
+            "signature": "6e1244d46d01e301e1acfb71ba3a2ad097c273c2580df203b0792514cb1c50b6",
+            "identicalTextSha256": "6d44202f98eb8fc863cda2bc71568254e6b7331545e4216c593f8dc608741bae"
+          },
+          {
+            "campaign": 6,
+            "before": "6e1244d46d01e301e1acfb71ba3a2ad097c273c2580df203b0792514cb1c50b6",
+            "signature": "03c740341620094d065428cbedb9e610a4db57b8b42cb2026bce36c6e945b954",
+            "identicalTextSha256": "6d44202f98eb8fc863cda2bc71568254e6b7331545e4216c593f8dc608741bae"
+          }
+        ]
+      },
+      {
+        "action": 253,
+        "links": [
+          {
+            "campaign": 5,
+            "before": "091bd7e1368f4872fca39eed8edc2181a100837083e2d4f37c21b279dc9aaed4",
+            "signature": "a5abab9378f530de1c76dd4067b68d321362b888ce4697e4d2dc3b0d6aaee3d7",
+            "identicalTextSha256": "3a04c69d6cfb927983b4683009bb85da78954a8d350229f7b97b86d731c4aee8"
+          },
+          {
+            "campaign": 6,
+            "before": "a5abab9378f530de1c76dd4067b68d321362b888ce4697e4d2dc3b0d6aaee3d7",
+            "signature": "4d9233a56b54da7e580cc0b034660dc5646abc7a5de91b6acbc5e2c6d2c5425d",
+            "identicalTextSha256": "3a04c69d6cfb927983b4683009bb85da78954a8d350229f7b97b86d731c4aee8"
+          }
+        ]
+      },
+      {
+        "action": 254,
+        "links": [
+          {
+            "campaign": 5,
+            "before": "0454e6d42deca51dc151459851e290100961c19288c918ec5ba6c1ad3dc43565",
+            "signature": "d31350933139e68a6bb97ad1a31d559fae9eab739403b8d6085783b6fc630202",
+            "identicalTextSha256": "504683ab888813ce8f4306f297ed3121d91c5f8a76a58c46d545769f978cc027"
+          },
+          {
+            "campaign": 6,
+            "before": "d31350933139e68a6bb97ad1a31d559fae9eab739403b8d6085783b6fc630202",
+            "signature": "f8e30bb505afc441644d00e5b1dd7232f7f80a5bb8e6a35e249a7dd090b8bb50",
+            "identicalTextSha256": "504683ab888813ce8f4306f297ed3121d91c5f8a76a58c46d545769f978cc027"
+          }
+        ]
+      },
+      {
+        "action": 255,
+        "links": [
+          {
+            "campaign": 5,
+            "before": "08c06aa7a56a946a7bc6e82b944d5bd2c5f9cc0bcf250d5dc7aad4b6f9785c06",
+            "signature": "7e2223939eec1e48de41c2612437932f41eac80efcc252145d11e462804c686e",
+            "identicalTextSha256": "780daf394f16939befda67ed68172e201f7739115d963d4ad378cfc4934b41bd"
+          },
+          {
+            "campaign": 6,
+            "before": "7e2223939eec1e48de41c2612437932f41eac80efcc252145d11e462804c686e",
+            "signature": "5b7d023b6b1e76326b45737e44117933d618bd47507de94a125ed70b71cc18dc",
+            "identicalTextSha256": "780daf394f16939befda67ed68172e201f7739115d963d4ad378cfc4934b41bd"
+          }
+        ]
+      },
+      {
+        "action": 259,
+        "links": [
+          {
+            "campaign": 5,
+            "before": "248fed6d493369dbe332dcf003787fe12c7e76dbbc6e69dccb7728a1d35b9e1e",
+            "signature": "45051c078508e4036da7f2193c791eb1f7840f33de90728e280a31d6b4134ea6",
+            "identicalTextSha256": "3ec42cba0cf8cdc58db7f48a117300d16adb280966fa74ed7d2b2b0db82827fc"
+          },
+          {
+            "campaign": 6,
+            "before": "45051c078508e4036da7f2193c791eb1f7840f33de90728e280a31d6b4134ea6",
+            "signature": "f10fd26928148b673f8788f0195294a41db28e91102bf074475dab21dc754c8c",
+            "identicalTextSha256": "3ec42cba0cf8cdc58db7f48a117300d16adb280966fa74ed7d2b2b0db82827fc"
+          }
+        ]
+      },
+      {
+        "action": 260,
+        "links": [
+          {
+            "campaign": 5,
+            "before": "198a51415d910bd0879e6e59f49b8da11d8d8a5fbf8246d958a51159dd04a9cf",
+            "signature": "928afc529f6223f0825935961ec896f370ee04945de59663af22cadad0d2bcb4",
+            "identicalTextSha256": "b4d1db1a5af88c5da71df65e37d31e3f2dca8efc4f2476208f55b00621667aa3"
+          },
+          {
+            "campaign": 6,
+            "before": "928afc529f6223f0825935961ec896f370ee04945de59663af22cadad0d2bcb4",
+            "signature": "950d947f82f3178fb6962b7ea4f6a5c05790cf7b239282fc1bdbc295e55bf530",
+            "identicalTextSha256": "b4d1db1a5af88c5da71df65e37d31e3f2dca8efc4f2476208f55b00621667aa3"
+          }
+        ]
+      },
+      {
+        "action": 261,
+        "links": [
+          {
+            "campaign": 5,
+            "before": "5bd8a15807e44da4a30bf0a41dfd10a9a50c288cb3fe9625a594f52a8038e281",
+            "signature": "df22d5ff4dccca46b796754eaf806a8eb17638a47f850d53ae54fec811f68df9",
+            "identicalTextSha256": "4cca569bf9a64a10925b902c32836d3a9f3090de3edd2eac4a4ca71c37b7dd0a"
+          },
+          {
+            "campaign": 6,
+            "before": "df22d5ff4dccca46b796754eaf806a8eb17638a47f850d53ae54fec811f68df9",
+            "signature": "d141fd8e1b729a205e3f8979014a9e5d7df059e315787e602409e0b2ca870a12",
+            "identicalTextSha256": "4cca569bf9a64a10925b902c32836d3a9f3090de3edd2eac4a4ca71c37b7dd0a"
+          }
+        ]
+      },
+      {
+        "action": 262,
+        "links": [
+          {
+            "campaign": 5,
+            "before": "b1a3c3132e8b1e7760d088833714d92f6fd7dcc354c0070e2adba43786e3889b",
+            "signature": "8bbee5a734dc792fdbfcb968214a744bf6a30f67d4a73ffd2de9de49d3e3b87e",
+            "identicalTextSha256": "06d41c2436ea11e434604cdb339963552023a84452d34307deb9b43953ac4e46"
+          },
+          {
+            "campaign": 6,
+            "before": "8bbee5a734dc792fdbfcb968214a744bf6a30f67d4a73ffd2de9de49d3e3b87e",
+            "signature": "8d7719eaf9804d23a9287e96d469aa759120dfc88ebae74c2be41dd2d62e8dda",
+            "identicalTextSha256": "06d41c2436ea11e434604cdb339963552023a84452d34307deb9b43953ac4e46"
+          }
+        ]
+      },
+      {
+        "action": 263,
+        "links": [
+          {
+            "campaign": 5,
+            "before": "00f8b0d4e20c7f9d3a73b6c8f39820329e47c68595dadd5213790b080788334f",
+            "signature": "03ed9fee105fd8b424994fa03ebe3352613612dce083ddfb81a856822e26276c",
+            "identicalTextSha256": "9c33c60c848001cfc6411d9890d35adfa79f10b4ec836111d1b091794bad64a5"
+          },
+          {
+            "campaign": 6,
+            "before": "03ed9fee105fd8b424994fa03ebe3352613612dce083ddfb81a856822e26276c",
+            "signature": "05abdfac0f6499f3a943c563eb7624ebe4aa13db70b6f4b10016d1be3670402a",
+            "identicalTextSha256": "9c33c60c848001cfc6411d9890d35adfa79f10b4ec836111d1b091794bad64a5"
+          }
+        ]
+      },
+      {
+        "action": 264,
+        "links": [
+          {
+            "campaign": 5,
+            "before": "facc9aaea6093af734893db76edffcb5b716f4ad56f5f4037a922959c9b7eaf1",
+            "signature": "ac5397eb90f9fa407f29d918505327890a7088c1b3b75e4849f9acadc083575e",
+            "identicalTextSha256": "0ad0f597d035284047bdf3ea6b75ccb54d6bc239fb78ea9f70d9a4958f851911"
+          },
+          {
+            "campaign": 6,
+            "before": "ac5397eb90f9fa407f29d918505327890a7088c1b3b75e4849f9acadc083575e",
+            "signature": "205d54509b29ff21d66b59d3f974522946da29f603adfcc485d182705c92803e",
+            "identicalTextSha256": "0ad0f597d035284047bdf3ea6b75ccb54d6bc239fb78ea9f70d9a4958f851911"
+          }
+        ]
+      },
+      {
+        "action": 265,
+        "links": [
+          {
+            "campaign": 5,
+            "before": "9476e3d08c2412fb2fe634912a3b3ea824349ba938cb2f25b01e2f01aee2af98",
+            "signature": "dcbf1bdfaa8e21de3c48572d3002b46ccdd6ebf09c3a7c49a92c8ab21793781c",
+            "identicalTextSha256": "326934e1c3b5f7ff480198f37751b12bf6bf0f67294b3ebd8c5ff308ba1da0ff"
+          },
+          {
+            "campaign": 6,
+            "before": "dcbf1bdfaa8e21de3c48572d3002b46ccdd6ebf09c3a7c49a92c8ab21793781c",
+            "signature": "3f78c8853dc97243e6e98f7b078a67c00bf05b199ed0bad07af0b63950349e20",
+            "identicalTextSha256": "326934e1c3b5f7ff480198f37751b12bf6bf0f67294b3ebd8c5ff308ba1da0ff"
+          }
+        ]
+      },
+      {
+        "action": 269,
+        "links": [
+          {
+            "campaign": 5,
+            "before": "1c9614f19cc073fed175030dfaf0bd05d886a7ec567592c9fa09a3bde7355a5e",
+            "signature": "1c8ef39d40c02c0acd4d9a7702d5b2bc956ef713922003f66c94edc1292f5109",
+            "identicalTextSha256": "86aa94cd1ccb167a75ea5ac5ecf43e80071ac8255ca1916f4f78ad0347c4c08a"
+          },
+          {
+            "campaign": 6,
+            "before": "1c8ef39d40c02c0acd4d9a7702d5b2bc956ef713922003f66c94edc1292f5109",
+            "signature": "3496b03d0ab7bffb44389e508b834a114731b70b38ff018b6fe905f5cda2e2d6",
+            "identicalTextSha256": "86aa94cd1ccb167a75ea5ac5ecf43e80071ac8255ca1916f4f78ad0347c4c08a"
+          }
+        ]
+      },
+      {
+        "action": 270,
+        "links": [
+          {
+            "campaign": 5,
+            "before": "d81ea4992f3192b3caddbb833c68fb89805aa4accd99430f120d4d1866fb01c9",
+            "signature": "9314856d4c042cd44705942e992d10b08c1dce537d91711e69cccfb35a4afda7",
+            "identicalTextSha256": "2e15e0dff74f744ba404c29703910f6038d9aec993d0d411c85e7a7631ed2782"
+          },
+          {
+            "campaign": 6,
+            "before": "9314856d4c042cd44705942e992d10b08c1dce537d91711e69cccfb35a4afda7",
+            "signature": "95e97fc8bbd22bbdd41d31b916d10e73b942a64da90d3bed193a14fc1b45b043",
+            "identicalTextSha256": "2e15e0dff74f744ba404c29703910f6038d9aec993d0d411c85e7a7631ed2782"
+          }
+        ]
+      }
+    ]
+  },
+  "lot5CheckDigest": "9d3500d65c8a530395c12359bff508b585f78500633577240b4ceaffa22b9df7",
+  "externalSignatures": {
+    "baseline": 11336,
+    "preserved": 11336,
+    "changes": []
+  },
+  "lot2Signatures": {
+    "baseline": 10134,
+    "current": 10142,
+    "new": 8,
+    "rewritten": 4
+  },
+  "qualificationScope": "final registry"
+}

@@ -225,7 +225,11 @@ test('selection tests and reports its color while keeping outline movement separ
 test('the returned fit enables the next piece; property order does not change physical pose equality',()=>{
   const f=facts();
   const observed={mask:f.assignedPose.mask,anchor:f.assignedPose.anchor};
-  const r=previewPlacementReturnFacts(f,beforeRef,afterRef,{pose:observed,learnedEffect:f.measuredControl},true,1,null);
+  // The earlier control informed the choice. Only the actual pair of frames can certify the returned translation.
+  const prior=previewPlacementReturnFacts(f,beforeRef,afterRef,{pose:observed,learnedEffect:f.measuredControl},true,1,null);
+  assert.equal(readPreviewPlacementReturn(prior,beforeRef,afterRef),undefined);
+  const learnedEffect={...f.measuredControl!,evidence:[beforeRef,afterRef]};
+  const r=previewPlacementReturnFacts(f,beforeRef,afterRef,{pose:observed,learnedEffect},true,1,null);
   assert.equal(r.fitted,true);assert.equal(readPreviewPlacementReturn(r,beforeRef,afterRef),r);
   const text=renderSentence(composePreviewPlacementReturn(r));
   assert.match(text,/from pixel \(3, 28\) to pixel \(3, 23\)/);
@@ -280,4 +284,33 @@ test('a measured rotation retains its direction and stable anchor, while a repea
   assert.match(renderSentence(composePreviewPlacementReturn(r)),/rotated by 1 quarter turn with the clockwise direction/);
   assert.match(renderSentence(composePreviewPlacementReturn(r)),/anchor of the outline stayed in place/);
   assert.match(renderSentence(previewPlacementClarityChoice(f,[beforeRef]).clause),/tested Space with the different arrangement/);
+});
+
+test('a predicted intermediate anchor and the assigned space have distinct addresses', () => {
+  const f=facts();
+  const step=previewPlacementClarityChoice({...f, predictedFits:false, stepsLeft:1,
+    assignedPose:{...f.assignedPose,anchor:[3,0]}},[beforeRef]);
+  const text=renderSentence(step.clause);
+  assert.match(text,/reaches pixel .*shortest route leads to the assigned space at pixel .*1 input remains after Up/);
+  assert.doesNotMatch(text,/fills the assigned/);
+});
+
+test('a prefix translation requires the full outline, even where it changes ink across a slot', async () => {
+  const { measurePreviewTranslation } = await import('../src/sic/preview-placement-clarity.ts');
+  const mask = [[0,0],[0,1]];
+  const choice = { phase:'move_preview_into_partition', input:'ACTION2', predictedFits:false,
+    currentPose:{anchor:[0,0],mask}, predictedPose:{anchor:[1,0],mask}, offset:[0,1], pitch:2,
+    measuredControl:{kind:'translation',delta:[1,0]} };
+  const draw = (y:number) => Array.from({length:5},(_,row)=>Array.from({length:6},(_,col)=>
+    row >= y && row < y+2 && col >= 1 && col <= 4 ? col < 3 ? 7 : 9 : 3));
+  const first = draw(0), second = draw(2);
+  const result = measurePreviewTranslation(choice,2,first,second);
+  assert.ok(result);
+  assert.match(renderSentence(result), /Down moved the selected outline one cell from pixel \(2, 1\) to pixel \(2, 3\).*shape stayed unchanged/);
+  assert.equal(measurePreviewTranslation(choice,3,first,second),undefined);
+  assert.equal(measurePreviewTranslation(choice,2,first,first),undefined);
+  second[2][1] = 3;
+  assert.equal(measurePreviewTranslation(choice,2,first,second),undefined);
+  first[4][5] = 7;
+  assert.equal(measurePreviewTranslation(choice,2,first,draw(2)),undefined);
 });

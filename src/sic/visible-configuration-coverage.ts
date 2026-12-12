@@ -328,8 +328,13 @@ export function createSicVisibleConfigurationCoverage(): NativeFamily<Proposal> 
     record(before, after, command, first, second, proposal, _index, frames) {
       const border = witness?.visitedBorder;
       this.observePublicOutcome!(before, after, command, first, second, frames);
-      const completion = border !== undefined && after.levels_completed > before.levels_completed
+      const proof = border !== undefined && after.levels_completed > before.levels_completed
         ? catalogueCompletion(proposal.current, proposal.choice, border, frames) : undefined;
+      const completion = proof && { ...proof, resolutionObservation: {
+        schema: 'sic.catalogue-closure.v1', beforeRef: before.observation_ref, afterRef: after.observation_ref,
+        frame: proof.resolutionCompletion.frameIndex, total: proposal.current.cards.length,
+        visited: proposal.current.visited.length, expected: proposal.choice.expected, factor: proposal.choice.factor,
+      } };
       if (before.level_epoch === after.level_epoch) {
         const next = readCatalogue(after, second, witness?.visitedBorder);
         if (!next || !verifyChange(proposal.current, next, proposal.choice.expected)) stopped = before.level_epoch;

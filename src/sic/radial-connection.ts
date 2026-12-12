@@ -29,19 +29,20 @@ const graph = compileStrategyGraph({ id: 'connect_fixed_tiles_by_rotation', vers
   },
 }, ['known']);
 type Scene = RadialExplanationScene;
-type State = { epoch: number; geometry: string; turn: number | null; rotationProofRef?: string; evidence: string[]; count: number; stopped: boolean };
+type RotationWitness = { ref: string; point: readonly [number,number] };
+type State = { epoch: number; geometry: string; turn: number | null; rotationProofRef?: string; witness?: RotationWitness; evidence: string[]; count: number; stopped: boolean };
 type Rotation = { before: Scene; cell: number };
 type Proposal = NativeProposal & { local: State; rotations: Rotation[]; connected?: number[][]; needId: string };
 const equal = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 const openingDirections = ['up', 'right', 'down', 'left'];
 
 function explainTurn({ before, cell }: Rotation, turn: number | null, connected: readonly number[][],
-  evidence: readonly string[], projected = false, rotationProofRef?: string) {
+  evidence: readonly string[], projected = false, rotationProofRef?: string, witness?: RotationWitness) {
   const tile = before.cells[cell]!, directions = (ports: readonly number[]) => ports.map(port => openingDirections[port]).join(', ');
   const target = directions(connected[cell]!);
   const position = boardPixelLocation(...tile.point), opens = directions(tile.ports);
   const predicted = turn === null ? undefined : rotateRadialPorts(tile.ports, turn);
-  const choice = radialTurnChoiceRationale({ point: tile.point, grid: tile.grid, before: tile.ports, target: connected[cell]!, turn, predicted, rotationProofRef,
+  const choice = radialTurnChoiceRationale({ point: tile.point, grid: tile.grid, before: tile.ports, target: connected[cell]!, turn, predicted, rotationProofRef, witness,
     completesLayout: !!predicted && before.cells.every((value, index) => equal(index === cell ? predicted : value.ports, connected[index])),
     projected, tileCount: before.cells.length, selectedCell: cell,
     unmatchedCells: before.cells.flatMap((value, index) => equal(value.ports, connected[index]) ? [] : [index]),
@@ -65,6 +66,9 @@ function explainTurn({ before, cell }: Rotation, turn: number | null, connected:
     : `The measured ${direction} turn brings it through openings facing ${directions(expected)} on the way to that orientation.`;
   return {
     choice,
+    // The continuation can cite the preceding command as well. Give the
+    // separate turn measurement the primary link in the evidence viewer.
+    ...(rotationProofRef && evidence.includes(rotationProofRef) ? { primaryEvidence: [rotationProofRef] } : {}),
     why: last ? `The tile at ${position} still opens ${opens}. One measured ${direction} turn should bring its openings to ${target} and connect every tile.`
       : `The tile at ${position} opens ${opens}. It is the first tile in the scan that still needs to turn for the planned layout, which needs openings facing ${target} here. ${progress}`,
     expected: `Check for openings facing ${directions(expected)} on the tile that turns.`,
@@ -128,7 +132,7 @@ export function createSicRadialConnection(family = radialConnectionId): NativeFa
       const rotations: Rotation[] = [{ before: scene, cell }];
       const connected = target.map(([rotation], index) => rotateRadialPorts(scene.cells[index]!.ports, rotation));
       const steps: NativeRecord[] = [{ action: command, expected_after: null, point_binding: binding,
-        resolutionExplanation: explainTurn(rotations[0]!, local.turn, connected, evidence, false, local.rotationProofRef) }];
+        resolutionExplanation: explainTurn(rotations[0]!, local.turn, connected, evidence, false, local.rotationProofRef, local.witness) }];
       if (local.turn !== null) {
         let projected = scene;
         for (const [index, [rotation]] of target.entries()) {
@@ -141,7 +145,7 @@ export function createSicRadialConnection(family = radialConnectionId): NativeFa
             actions.push(next);
             const step = { before: projected, cell: index };
             steps.push({ action: next, expected_after: null, point_binding: witness,
-              resolutionExplanation: explainTurn(step, local.turn, connected, evidence, true, local.rotationProofRef) });
+              resolutionExplanation: explainTurn(step, local.turn, connected, evidence, true, local.rotationProofRef, local.witness) });
             rotations.push(step);
           }
           if (rotation !== local.turn) break;
@@ -179,8 +183,18 @@ export function createSicRadialConnection(family = radialConnectionId): NativeFa
     after(proposal, index, before, after, _first, second) {
       if (after.levels_completed > before.levels_completed) return { matched: true, seal_prefix: true, reason: 'official_boundary',
         sic_need: { id: proposal.needId, status: 'satisfied' } };
-      const matched = returnedTurn(proposal.rotations[index]!, proposal.local.turn, second) !== null;
-      return { matched, seal_prefix: !matched || index + 1 >= proposal.actions.length, reason: matched ? 'tile_rotation_observed' : 'tile_rotation_unconfirmed' };
+      const rotation = proposal.rotations[index]!;
+      const matched = returnedTurn(rotation, proposal.local.turn, second) !== null;
+      const seal_prefix = !matched || index + 1 >= proposal.actions.length;
+      // In an open prefix record() has not run yet. Publish only this
+      // transition's own measurement, with no change to state or guards.
+      // A sealed prefix already delivers the record for its final command.
+      const resolutionObservation = seal_prefix ? undefined : radialExplanationReturn({
+        scene: rotation.before, cell: rotation.cell, connected: proposal.connected, knownTurn: proposal.local.turn,
+        beforeObservationRef: before.observation_ref, observationRef: after.observation_ref,
+      }, second);
+      return { matched, seal_prefix, reason: matched ? 'tile_rotation_observed' : 'tile_rotation_unconfirmed',
+        ...(resolutionObservation ? { resolutionObservation } : {}) };
     },
     record(before, after, _command, _first, second, proposal, index, frames) {
       const rotation = proposal.rotations[index]!;
@@ -204,6 +218,8 @@ export function createSicRadialConnection(family = radialConnectionId): NativeFa
       const local = (index > 0 && state?.count === proposal.local.count + index ? state : null) ?? proposal.local;
       const turn = returnedTurn(rotation, local.turn, second);
       state = { ...local, turn,
+        witness: local.turn === null && turn !== null
+          ? {ref:after.observation_ref, point:rotation.before.cells[rotation.cell]!.point} : local.witness,
         rotationProofRef: local.turn === null && turn !== null ? after.observation_ref : local.rotationProofRef,
         count: local.count + 1, stopped: turn === null, evidence: [...local.evidence.slice(-4), after.observation_ref] };
       return { events: [], resolutionObservation: radialExplanationReturn({

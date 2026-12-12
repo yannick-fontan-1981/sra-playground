@@ -1,5 +1,5 @@
 import type { PreviewPackingControl as Control, PreviewPackingPose as Pose } from '../logos-engine/v6-preview-packing-types.ts';
-import type { NativeBox } from '../logos-engine/v6-native-types.ts';
+import type { NativeBox, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { previewPackingTransform } from '../logos-engine/v6-preview-packing-calculus.ts';
 import type { previewPlacementChoice } from './choice-visual-rationales.ts';
 import { choiceRationale } from './choice-rationale.ts';
@@ -104,8 +104,11 @@ export function previewPlacementClarityChoice(f:PreviewPlacementClarityFacts,evi
       why.push(action('fill',{subject:noun('placement',{modifier:'projected'}),object:assigned(f)}));
       if(f.remainingPieces)why.push(action('require',{subject:noun('plan'),object:count('placement',f.remainingPieces,undefined,'remaining')}));
       else why.push(action('fill',{subject:noun('placement',{modifier:'projected'}),object:noun('region',{modifier:'last',of:noun('frame')})}));
-    }else why.push(action('require',{subject:noun('route'),object:count('inputValue',f.stepsLeft,undefined,'remaining')}));
-    why.push(action('use',{subject:noun('route',{modifier:'shortest'}),object:noun('control',{modifier:'measured',of:command(f)})}));
+      why.push(action('use',{subject:noun('route',{modifier:'shortest'}),object:noun('control',{modifier:'measured',of:command(f)})}));
+    }else{
+      why.push(action('lead',{subject:noun('route',{modifier:'shortest'}),destination:{preposition:'to',term:assigned(f)}}));
+      why.push(action('remain',{subject:count('inputValue',f.stepsLeft),destination:{preposition:'after',term:command(f)}}));
+    }
     if(!transformed(f))expected.push(check(action('appear',{subject:noun('outline',{modifier:'selected'}),destination:{preposition:'at',term:at(f,predicted)}})));
     expected.push(check(action('match',{subject:noun('shape',{of:noun('outline',{modifier:'returned'})}),object:noun('shape',{modifier:'projected'})})));
     if(f.predictedFits)expected.push(check(action('fill',{subject:noun('outline',{modifier:'selected'}),object:assigned(f)})));
@@ -189,6 +192,18 @@ export function composePreviewPlacementReturn(r:PreviewPlacementReturnFacts):Cla
       }
       else if(r.observed==='completion')clauses.push(action('fill',{subject:noun('outline',{modifier:'selected'}),object:noun('region',{modifier:'last',of:noun('frame')}),
         location:reference('frame',r.frameIndex!+1)}));
+    }else if(f.phase==='move_preview_into_partition'&&r.learnedEffect?.kind==='translation'
+      &&f.predictedPose&&samePose(to,f.predictedPose)&&!equal(to.anchor,f.assignedPose.anchor)){
+      // Measure the remaining offset independently of the number of planned
+      // commands. A later turn can still be needed once the anchors coincide.
+      const gap=(pose:Pose)=>Math.abs(pose.anchor[0]-f.assignedPose.anchor[0])+Math.abs(pose.anchor[1]-f.assignedPose.anchor[1]);
+      const before=gap(f.currentPose),remaining=gap(to);
+      if(before===remaining+1){
+        clauses.push(action('be',{subject:noun('anchor',{modifier:'planned',location:at(f,f.assignedPose)}),
+          object:count('cell',remaining),manner:'away'}));
+        if(!equal(to.mask,f.assignedPose.mask))clauses.push(action('differ',{subject:noun('outline',{modifier:'selected'}),
+          object:noun('outline',{of:assigned(f)})}));
+      }else clauses.push(action('match',{subject:noun('movement'),object:noun('prediction'),tense:'past'}));
     }else if(r.learnedEffect)clauses.push(action('support',{subject:noun('return'),object:noun('control',{modifier:'measured',of:command(f)}),tense:'past'}));
     else if(r.sameShape)clauses.push(action('remain',{subject:noun('effect',{of:command(f)}),state:'unconfirmed'}));
   }else if(r.observed==='unverified_completion')clauses.push(action('remain',{subject:noun('fit',{of:noun('frame')}),state:'unconfirmed'}));
@@ -225,7 +240,7 @@ export function readPreviewPlacementReturn(value:unknown,beforeRef:string,afterR
       if(!integer(r.selectionColor)||r.selectionColor===f.addressedColor||r.sameShape!==null||r.fitted!==null)return;
       return candidate;
     }
-    if(!pose(r.pose))return;
+    if(!pose(r.pose)||f.predictedPose!=null&&!pose(f.predictedPose))return;
     const base=r.observed==='selection'||r.observed==='switch'?candidate.choice.addressedPose:candidate.choice.currentPose;
     if(r.sameShape!==equal(base.mask,r.pose.mask)||r.fitted!==samePose(candidate.choice.assignedPose,r.pose))return;
     if((r.observed==='selection'||r.observed==='switch')&&(!integer(r.selectionColor)||r.selectionColor===f.addressedColor||!samePose(base,r.pose)))return;
@@ -235,7 +250,7 @@ export function readPreviewPlacementReturn(value:unknown,beforeRef:string,afterR
     if(r.observed==='completion'&&(f.remainingPieces!==0||r.completedLevel===null||r.frameIndex===null||r.fitted!==true||r.otherPiecesPreserved!==true))return;
     if(r.learnedEffect!==null){
       const e=record(r.learnedEffect);
-      if(!e||!(e.kind==='translation'&&cell(e.delta)||e.kind==='transform'&&['rotate_cw','rotate_ccw','reflect_rows','reflect_columns'].includes(String(e.transform))))return;
+      if(!e||!equal(e.evidence,[beforeRef,afterRef])||!(e.kind==='translation'&&cell(e.delta)||e.kind==='transform'&&['rotate_cw','rotate_ccw','reflect_rows','reflect_columns'].includes(String(e.transform))))return;
       const measured=candidate.learnedEffect!;
       if(measured.kind==='translation'){
         if(!equal(base.mask,r.pose.mask)||!equal(measured.delta,[r.pose.anchor[0]-base.anchor[0],r.pose.anchor[1]-base.anchor[1]])
@@ -244,4 +259,41 @@ export function readPreviewPlacementReturn(value:unknown,beforeRef:string,afterR
     }
   }
   return candidate;
+}
+
+/** Check the entire silhouette, including every vacated and newly occupied
+ * cell. The preview can change ink over a slot. In either image all its inks
+ * must be exclusive to the mask and every cell must be solid. */
+export function measurePreviewTranslation(raw: unknown, id: number, before: NativeRows, after: NativeRows) {
+  const f = raw as PreviewPlacementClarityFacts;
+  if (f?.phase !== 'move_preview_into_partition' || f.input !== 'ACTION' + id || f.predictedFits !== false
+    || !pose(f.currentPose) || !pose(f.predictedPose) || !cell(f.offset) || !integer(f.pitch) || f.pitch <= 0
+    || f.measuredControl?.kind !== 'translation' || !cell(f.measuredControl.delta)
+    || !equal(f.currentPose.mask, f.predictedPose.mask) || !before.length || !before[0]?.length
+    || before.length !== after.length || before.some((row,i) => row.length !== before[0]!.length || row.length !== after[i]?.length)) return;
+  const [dr, dc] = f.measuredControl.delta;
+  const source = f.currentPose, target = f.predictedPose;
+  if (Math.abs(dr) + Math.abs(dc) !== 1 || target.anchor[0] !== source.anchor[0] + dr
+    || target.anchor[1] !== source.anchor[1] + dc || f.pitch > Math.min(before.length, before[0].length)) return;
+
+  function exclusive(board: NativeRows, outline: Pose) {
+    const inks = new Set<number>(), width = board[0]!.length;
+    const occupied = new Set<number>();
+    for (const [r,c] of cells(outline)) {
+      const top = f.offset[0] + r * f.pitch, left = f.offset[1] + c * f.pitch;
+      const ink = board[top]?.[left];
+      if (ink === undefined) return false;
+      inks.add(ink);
+      for (let y = top; y < top + f.pitch; y++) for (let x = left; x < left + f.pitch; x++) {
+        if (board[y]?.[x] !== ink || occupied.has(y * width + x)) return false;
+        occupied.add(y * width + x);
+      }
+    }
+    return board.every((row,y) => row.every((value,x) => !inks.has(value) || occupied.has(y * width + x)));
+  }
+  if (!exclusive(before, source) || !exclusive(after, target)) return;
+  return sentences(action('move', { subject: command(f), object: noun('outline', { modifier: 'selected' }),
+    manner: 'one cell', origin: at(f,source), destination: { preposition: 'to', term: at(f,target) }, tense: 'past' }),
+    action('stay', { subject: noun('shape'), state: 'unchanged', tense: 'past' }),
+    action('match', { subject: noun('movement'), object: noun('prediction'), tense: 'past' }));
 }

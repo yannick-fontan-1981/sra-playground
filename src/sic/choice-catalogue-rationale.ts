@@ -36,37 +36,41 @@ export function catalogueDisplayWitness(scene: CatalogueDisplay, rows: NativeRow
     visible, backgrounds, empty, coordinateBasis: 'zero_based_public_pixels' as const };
 }
 type DisplayWitness = ReturnType<typeof catalogueDisplayWitness>;
-const shape = (display: DisplayWitness, palette: number) => noun('shape', { ink: palette,
+const shape = (display: DisplayWitness, palette: number) => noun('shape', { ink: palette, contrast:true,
   ...(display.visible.find(item => item.palette === palette)?.anchor
     ? { location: pixel(display.visible.find(item => item.palette === palette)!.anchor!) } : {}) });
-const selector = (control: CatalogueSelector) => noun('control', { ink: control.palette, location: pixel(control.point) });
-const cards = (palette: number) => noun('card', { ink: palette, plural: true });
+const selector = (control: CatalogueSelector) => noun('control', { ink: control.palette, contrast:true, location: pixel(control.point) });
+const cards = (palette: number) => noun('card', { ink: palette, contrast:true, plural: true });
 function card(scene: CatalogueDisplay, index: number): Term {
-  return noun('card', { ink: scene.palette, location: pixel(scene.cards[index]!.point),
+  return noun('card', { ink: scene.palette, contrast:true, location: pixel(scene.cards[index]!.point),
     ...(index === 0 ? { modifier: 'leftmost' as const }
-      : index === scene.cards.length - 1 ? { modifier: 'rightmost' as const } : {}) });
-}
-function cardOrder(scene: CatalogueDisplay, index: number): Clause[] {
-  // The lower bank is sorted left to right by both public catalogue readers.
-  return index > 0 && index < scene.cards.length - 1
-    ? [action('precede', { subject: count('card', index), object: card(scene, index) })] : [];
+      : index === scene.cards.length - 1 ? { modifier: 'rightmost' as const } : {rankFromLeft:index+1}) });
 }
 function fitReason(scene: CatalogueDisplay, display: DisplayWitness, index: number): Clause[] {
   const selected = card(scene, index), visible = display.visible.find(item => item.palette === scene.palette)!;
-  const pixels = { ...count('pixel', visible.pixels.length, visible.pixels.length, 'visible'), ink: scene.palette };
+  const pixels = { ...count('pixel', visible.pixels.length, visible.pixels.length, 'visible'), ink: scene.palette, contrast:true as const };
   return [
     action('be', { subject: selected, object: noun('match', { modifier: 'unique' }),
       destination: { preposition: 'for', term: shape(display, scene.palette) } }),
-    ...cardOrder(scene, index),
     action('cover', { subject: noun('placement', { modifier: 'compatible', of: selected }), object: pixels }),
     action('cover', { subject: noun('placement', { article: 'this' }), object: noun('pixel', { modifier: 'empty', plural: true }), negative: true }),
     action('fit', { subject: noun('card', { article: 'no', modifier: 'other' }), object: noun('view', { modifier: 'retained', plural: true }) }),
   ];
 }
 const fixedField = () => action('stay', { subject: noun('shape', { modifier: 'visible', plural: true }), manner: 'in place' });
-const submissionCheck = (scene: CatalogueDisplay, index: number) => check(relate('or',
+function submissionCheck(scene: CatalogueDisplay, index: number, display: DisplayWitness, submitted: readonly number[]) {
+  const remaining = [...new Set(scene.controls.map(c=>c.palette))]
+    .filter(p=>p!==scene.palette && !submitted.includes(p) && display.visible.some(v=>v.palette===p && v.anchor));
+  const mark = action('mark', { subject: noun('game'), object: card(scene, index) });
+  if (remaining.length) {
+    return sentences(check(relate('or', mark, action('complete', { subject: such('SIC'), object: noun('level') }))),
+      ...remaining.map(p=>check(action('need', { subject: shape(display,p),
+        object: noun('comparison', { of: cards(p) }) }))));
+  }
+  return check(relate('or',
   action('mark', { subject: noun('game'), object: card(scene, index) }),
   action('complete', { subject: such('SIC'), object: noun('level') })));
+}
 
 /** Pure presentation of the branch's selected candidates and actual input order.
  * No future frame is accepted and no alternative command is selected here. */
@@ -79,18 +83,18 @@ export function singleCatalogueRationale(scene: CatalogueDisplay, rows: NativeRo
     const index = selected.candidates[0];
     if (selected.candidates.length !== 1 || index === undefined || !scene.cards[index] || !selected.backgrounds.length) return;
     why = sentences(...fitReason(scene, display, index));
-    expected = submissionCheck(scene, index);
+    expected = submissionCheck(scene, index, display, selected.submitted);
     goal = action('test', { object: noun('submission', { of: card(scene, index) }), instrument: gesture });
   } else if (selected.strategy === 'change_catalogue_subject') {
     const control = scene.controls.find(item => item.palette === selected.target);
     if (!control || !selected.submitted.includes(scene.palette)) return;
     why = sentences(
-      action('record', { subject: such('SIC'), object: noun('submission', { of: noun('card', { ink: scene.palette }) }), tense: 'past' }),
+      action('record', { subject: such('SIC'), object: noun('submission', { of: noun('card', { ink: scene.palette, contrast:true }) }), tense: 'past' }),
       action('need', { subject: shape(display, control.palette), object: noun('comparison', { of: cards(control.palette) }) }),
       action('rank', { subject: noun('order', { of: noun('control', { plural: true }) }), object: selector(control), state: 'first',
         destination: { preposition: 'among', term: count('control', selected.selectorOrder.length, undefined, 'remaining') } }),
       action('open', { subject: gesture, object: cards(control.palette), tense: 'can' }));
-    expected = check(relate('while', action('show', { subject: gesture, object: cards(control.palette) }), fixedField()));
+    expected = check(relate('while', action('show', { subject: noun('button',{ink:control.palette,contrast:true,location:pixel(control.point)}), object: cards(control.palette) }), fixedField()));
     goal = action('open', { object: cards(control.palette), instrument: gesture });
   } else {
     if (selected.candidates.length < 2 || !selected.directionOrder.includes(selected.command.action_ref)) return;
@@ -130,6 +134,9 @@ function jointProjection(local: JointCatalogue, scene: SlottedCatalogue, choice:
   return { from: subject.origin, next: destination(1), projected: destination(preview.shifts), stride,
     strideBasis: local.step === null ? 'shape_scale_hypothesis' : 'measured_shift',
     gain: preview.gain, shifts: preview.shifts, revealed: preview.revealed, direction: preview.direction,
+    ...(preview.oppositeGain !== undefined && Number.isSafeInteger(preview.oppositeGain)
+      && preview.oppositeGain >= 0 && preview.oppositeGain < preview.gain && preview.shifts === 1 && !selectionCommands
+      ? { oppositeGain: preview.oppositeGain } : {}),
     selectionCommands, commandCost: preview.shifts + selectionCommands,
     gainPerCommand: preview.gain / (preview.shifts + selectionCommands) };
 }
@@ -139,8 +146,15 @@ function projectedGain(display: DisplayWitness, projection: NonNullable<ReturnTy
       of: termList(...projection.revealed.map(palette => shape(display, palette))) }),
       object: count('arrangement', projection.gain), tense: 'may',
       destination: { preposition: 'after', term: count('shift', projection.shifts) } }),
-    action('compare', { subject: such('SIC'), object: noun('reduction', { modifier: 'projected' }),
-      instrument: noun('cost', { of: count('command', projection.commandCost) }) }),
+    projection.oppositeGain !== undefined
+      ? action('exclude', { subject: input(projection.direction === 'left' ? 4 : 3), tense: 'may',
+        object: count('arrangement', projection.oppositeGain), destination: { preposition: 'for', term: noun('cost', {
+          modifier: 'same', of: count('command', projection.commandCost) }) } })
+      : projection.selectionCommands
+        ? action('include', { subject: noun('cost', { of: count('command', projection.commandCost) }),
+          object: termList(count('selection', projection.selectionCommands), count('shift', projection.shifts)) })
+        : action('compare', { subject: such('SIC'), object: noun('reduction', { modifier: 'projected' }),
+          instrument: noun('cost', { of: count('command', projection.commandCost) }) }),
     ...(projection.strideBasis === 'shape_scale_hypothesis'
       ? [action('use', { subject: noun('view', { modifier: 'projected' }), object: count('pixel', projection.stride),
           destination: { preposition: 'for', term: count('shift', 1) } }),
@@ -155,14 +169,21 @@ export function jointCatalogueRationale(local: JointCatalogue, scene: SlottedCat
   const display = catalogueDisplayWitness(scene, rows, [scene.background]);
   const subject = shape(display, choice.palette), known = local.subjects.find(item => item.palette === choice.palette);
   const projection = jointProjection(local, scene, choice), gesture = command(choice.action);
+  const exclusion = choice.kind === 'submit' ? local.exclusions?.find(e=>e.palette===choice.palette
+    && e.remaining===choice.card && e.removed.every(i=>i!==choice.card && scene.cards[i])
+    && evidence.includes(e.before) && evidence.includes(e.after)) : undefined;
   let criterion: string, why: Clause, expected: Clause, goal: Clause;
   if (choice.kind === 'submit') {
     const index = choice.card;
     if (index === undefined || !scene.cards[index] || !known || known.options.length !== 1 || known.options[0]!.card !== index) return;
     criterion = 'submit_unique_card';
-    why = sentences(...fitReason(scene, display, index),
+    why = exclusion ? sentences(
+      action('exclude', {subject:noun('comparison',{modifier:'earlier',evidenceActionRef:exclusion.after}),
+        object:exclusion.removed.length>2 ? count('card',exclusion.removed.length,undefined,'other') : termList(...exclusion.removed.map(i=>noun('card',{rankFromLeft:i+1,ink:scene.palette,contrast:true}))),tense:'past'}),
+      action('remain',{subject:noun('card',{rankFromLeft:index+1,ink:scene.palette,contrast:true,location:pixel(scene.cards[index]!.point)}),object:noun('match',{modifier:'unique'}),
+        destination:{preposition:'for',term:subject}})) : sentences(...fitReason(scene, display, index),
       action('preserve', { subject: noun('arrangement', { modifier: 'retained' }), object: noun('order', { of: noun('layer', { plural: true }) }) }));
-    expected = submissionCheck(scene, index);
+    expected = submissionCheck(scene, index, display, local.submitted);
     goal = action('test', { object: noun('submission', { of: card(scene, index) }), instrument: gesture });
   } else if (choice.kind === 'select') {
     const control = scene.controls.find(item => item.palette === choice.palette);
@@ -172,6 +193,7 @@ export function jointCatalogueRationale(local: JointCatalogue, scene: SlottedCat
       why = sentences(
         action('require', { subject: noun('shift', { modifier: projection.direction === 'left' ? 'leftward' : 'rightward', of: subject }), object: noun('selection', { of: selector(control) }) }),
         action('be', { subject: cards(scene.palette), state: 'visible' }),
+        action('open', { subject: noun('click', { article: 'this' }), object: cards(choice.palette), tense: 'should' }),
         ...projectedGain(display, projection));
     } else if (known) {
       criterion = 'select_before_submission';
@@ -184,11 +206,11 @@ export function jointCatalogueRationale(local: JointCatalogue, scene: SlottedCat
       criterion = 'read_unseen_cards';
       why = sentences(
         action('compare', { subject: such('SIC'), object: cards(choice.palette), tense: 'past', negative: true }),
-        action('open', { subject: gesture, object: cards(choice.palette), tense: 'can', instrument: selector(control),
+        action('open', { subject: noun('button',{ink:choice.palette,contrast:true,location:pixel(control.point)}), object: cards(choice.palette), tense: 'can',
           purpose: action('compare', { object: noun('arrangement', { modifier: 'possible', plural: true,
             of: noun('shape', { modifier: 'visible', plural: true }) }) }) }));
     }
-    expected = check(relate('while', action('show', { subject: gesture, object: cards(choice.palette) }), fixedField()));
+    expected = check(relate('while', action('show', { subject: noun('button',{ink:control.palette,contrast:true,location:pixel(control.point)}), object: cards(choice.palette) }), fixedField()));
     goal = action('open', { object: cards(choice.palette), instrument: gesture });
   } else {
     if (!projection) return;
@@ -217,6 +239,6 @@ export function jointCatalogueRationale(local: JointCatalogue, scene: SlottedCat
     goal = action('distinguish', { object: noun('arrangement', { modifier: 'remaining', plural: true }), instrument: gesture });
   }
   return choiceRationale('catalogue.joint.' + criterion, why,
-    { choice, context, display, subjects: local.subjects, submitted: local.submitted, measuredStep: local.step, projection },
+    { choice, context, display, ...(exclusion ? {exclusion} : {}), subjects: local.subjects, submitted: local.submitted, measuredStep: local.step, projection },
     evidence, { expected, goal });
 }

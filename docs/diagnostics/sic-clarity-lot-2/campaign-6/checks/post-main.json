@@ -1,0 +1,148 @@
+{
+  "before": "776d758d11dab4bbe5282496032e2d726bea0a00",
+  "main": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01",
+  "remote": "776d758d11dab4bbe5282496032e2d726bea0a00",
+  "ancestor": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01",
+  "ahead": 58,
+  "behind": 0,
+  "tested": "aef7f570d551eafd49ea096ce5afdb9737707901",
+  "docsOnly": true,
+  "after": "776d758d11dab4bbe5282496032e2d726bea0a00",
+  "branch": "codex/sic-clarity-lot-2",
+  "initial": "73afc39d30b44663943cd628fae3c824bc2519e9",
+  "historical": {
+    "run": 48691564114,
+    "artifact": 16478010428,
+    "games": {
+      "FT09": {
+        "actions": 75,
+        "fields": 225,
+        "white": {
+          "reason": 75,
+          "expectation": 75,
+          "result": 75
+        },
+        "orange": 0
+      },
+      "SPOR": {
+        "actions": 121,
+        "fields": 363,
+        "white": {
+          "reason": 89,
+          "expectation": 102,
+          "result": 113
+        },
+        "orange": 59
+      },
+      "ESCT": {
+        "actions": 118,
+        "fields": 354,
+        "white": {
+          "reason": 39,
+          "expectation": 101,
+          "result": 89
+        },
+        "orange": 125
+      }
+    },
+    "resets": {
+      "resets": 5,
+      "fields": 15,
+      "white": 11
+    },
+    "refreshed": false
+  },
+  "browser": {
+    "run": 48691564021,
+    "artifact": 16475994948,
+    "sha256": "a0b72c3ab7e42bec6855c162615f75e911e8915202620d36894b4910229b7921",
+    "tests": 505,
+    "failed": 0,
+    "continuity": {
+      "games": 27,
+      "levels": 175,
+      "commands": 8551
+    },
+    "dom": {
+      "from": "0681ed52370085531e6fdb374808fb13a671be38",
+      "to": "aef7f570d551eafd49ea096ce5afdb9737707901",
+      "unchangedWhite": 9803,
+      "unchangedOrange": 1734,
+      "newWhite": 71,
+      "reworded": 56,
+      "fields": 11664,
+      "images": 11656,
+      "links": 544,
+      "jumps": 726,
+      "captures": 62,
+      "destinations": 33095,
+      "verified": true
+    },
+    "live": {
+      "game": "R11L",
+      "route": "/?game=R11L#playground",
+      "errors": [],
+      "verified": true,
+      "start": {
+        "game": "R11L",
+        "plan": "sic",
+        "actions": "0",
+        "levels": "0",
+        "message": "Ready to run from level 1."
+      },
+      "end": {
+        "game": "R11L",
+        "plan": "sic",
+        "actions": "97",
+        "levels": "6",
+        "message": "The game reports WIN."
+      },
+      "levels": [
+        "Level 1 · completed",
+        "Level 2 · completed",
+        "Level 3 · completed",
+        "Level 4 · completed",
+        "Level 5 · completed",
+        "Level 6 · completed"
+      ]
+    }
+  },
+  "witnesses": {
+    "artifact": 16477670707,
+    "schema": "sic.joint-browser.v1",
+    "sourceSha": "6c234e2c47a41e22080ef35b4f8175dd984803a4",
+    "git": "aef7f570d551eafd49ea096ce5afdb9737707901",
+    "registry": "9218da8d98c61b6f5cb45f31533c693eae97edd104395f17fe5e3c661cf8c6ef",
+    "colors": {
+      "prewritten": 2,
+      "composed_qualified": 31
+    },
+    "fields": 33,
+    "images": 33,
+    "links": 73,
+    "errors": [],
+    "verified": true
+  },
+  "projection": {
+    "previous": 9859,
+    "retained": 9859,
+    "foreign": 11336,
+    "added": 71,
+    "reworded": 56,
+    "identicalRenewals": 0,
+    "white": 9930,
+    "orange": 1734,
+    "triplets": 2464,
+    "complete": 1120,
+    "moments": 1120,
+    "reviewed": 64,
+    "counts": [
+      3371,
+      3719,
+      2840
+    ],
+    "mean": 4.281818181818182,
+    "clarity": 3.700000000000001,
+    "registry": "9218da8d98c61b6f5cb45f31533c693eae97edd104395f17fe5e3c661cf8c6ef"
+  }
+}

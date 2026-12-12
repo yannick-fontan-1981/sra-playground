@@ -1,3 +1,4 @@
+import { firstContactTest, firstContactFinding } from './first-contact-test.ts';
 import { interruptedWalk } from './observed-board-changes.ts';
 import type { NativeBox, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { measureChangedRegions } from '../logos-engine/v6-public-return-visuals.ts';
@@ -68,6 +69,7 @@ export function scoredApproach(c: FrontierContact, index: number, expected: Clau
 
 // Capture the actual contact grid. No subsequent picture can inform this choice.
 export function contactLeg(c: FrontierContact, index: number, rows: NativeRows | undefined, expected?: Clause) {
+  if (!index && c.project.purpose === 'test_contact') return firstContactTest(c, rows);
   const s = c.project.steps[index] as Partial<RelayStep> | undefined;
   if (!c.priorContact || !expected || !s || c.project.purpose !== 'reach_goal'
     || !valid(s.from) || !valid(s.to) || !s.op || s.boundary || s.passenger || !c.width
@@ -118,10 +120,11 @@ export function contactLeg(c: FrontierContact, index: number, rows: NativeRows |
       return { proof, expected, why: sentences(
         action('keep', { object: parked, manner: 'in place', purpose: action('transfer', {
           subject: fire, tense: 'can', object: such('it'), destination: { preposition: 'to', term: at(remote) } }) }),
-        action('select', { object: noun('piece', { location: at(to) }), purpose: action('prepare', {
-          object: noun('push', { modifier: 'first' }), origin: at(push.from) }) }),
-        action('move', { subject: noun('push', { modifier: 'first' }), object: noun('object'),
-          origin: at(push.to), destination: { preposition: 'to', term: at(push.placed) }, tense: 'should' })) };
+        action('select', { object: noun('piece', { location: at(to) }),
+          purpose: action('reach', { object: at(push.from), destination: {
+            preposition: 'for', term: noun('push', { modifier: 'first' }) } }) }),
+        action('push', { object: noun('object'), origin: at(push.to),
+          destination: { preposition: 'to', term: at(push.placed) } })) };
     return { proof, expected, why: sentences(
       action('keep', { object: parked, manner: 'in place',
         destination: { preposition: 'for', term: noun('transfer') } }),
@@ -140,7 +143,11 @@ export function contactLeg(c: FrontierContact, index: number, rows: NativeRows |
   if (!again && fire && transfer && transfer.from === transfer.to && s.role === c.relay.pivotRole
     && dest === second && !next.select && !next.passenger && next.to !== to && /^ACTION[1-4]$/.test(next.op)) {
     return { proof: { ...proof, fixed: contactCellBox(c, landing), destination: contactCellBox(c, dest) },
-      expected, why: sentences(
+      expected: sentences(check(action('push', { subject: cmd, object: noun('object'), origin: at(to),
+        destination: { preposition: 'to', term: at(dest) } })),
+        relate('while', action('enter', { subject: controlled, object: noun('cell', { modifier: 'vacated' }), tense: 'should' }),
+          action('stay', { subject: parked, manner: 'in place' }))),
+      why: sentences(
         action('push', { object: noun('object'), origin: at(to), destination: { preposition: 'to', term: at(dest) }, instrument: cmd }),
         action('use', { object: noun('cell', { modifier: 'vacated' }),
           purpose: action('reach', { object: at(next.to) }) }),
@@ -159,6 +166,7 @@ export function contactLeg(c: FrontierContact, index: number, rows: NativeRows |
 
 type Proof = { source: NativeBox; target: NativeBox; actor: string; single?: number; walk?: boolean; stationary?: NativeBox; objectCell?: number; objectRole?: string; fixed?: NativeBox; destination?: NativeBox };
 export function observedContactLeg(choice: CapturedChoiceRationale, r: DirectionalReturn, before: NativeRows, after: NativeRows): Clause | undefined {
+  if (choice.facts.firstContact) return firstContactFinding(choice, r, before, after);
   const { leg, step: s, width, priorContact } = choice.facts as unknown as { leg?: Proof; step: RelayStep; width: number; priorContact: string };
   if (!leg || !priorContact || !choice.evidence.includes(priorContact) || !valid(width) || !width || !s || !valid(s.from) || !valid(s.to)
     || s.from === s.to || (s.select ? s.op !== 'ACTION6:' + r.clickPosition?.join() : s.op !== 'ACTION' + r.command)) return;

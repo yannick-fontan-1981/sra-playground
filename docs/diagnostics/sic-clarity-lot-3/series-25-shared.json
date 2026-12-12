@@ -1,0 +1,37 @@
+{
+  "SYME": {
+    "source": "086fb05d8d0edc80edbd45ade523a50928c49cff",
+    "measurements": {
+      "local rewrite and separate exterior": 78
+    },
+    "rows": 78,
+    "digest": "f5266bc3dc95bfd26715fe983ae9a2b907f00f529fb099ad8f6410de923db5d1"
+  },
+  "TN36": {
+    "source": "086fb05d8d0edc80edbd45ade523a50928c49cff",
+    "measurements": {
+      "switch": 99,
+      "outline": 4
+    },
+    "rows": 103,
+    "digest": "68c448d6cdca18e0fe26596aca20569292bf464527e80aef31b65a39905dcea6"
+  },
+  "WEAV": {
+    "source": "086fb05d8d0edc80edbd45ade523a50928c49cff",
+    "measurements": {
+      "matching centers": 122,
+      "other color needed": 20
+    },
+    "rows": 142,
+    "digest": "1162f7a9cd1b0fd9891deea273802b190fc61804fbbf629cd0f9cc1050a6b321"
+  },
+  "SU15": {
+    "source": "086fb05d8d0edc80edbd45ade523a50928c49cff",
+    "measurements": {
+      "landing and reserve": 6,
+      "material": 15
+    },
+    "rows": 22,
+    "digest": "517664aabcf158fe98da925eceb4a2a1d3703e62bf66162cc4c14bc8ff798f73"
+  }
+}

@@ -57,15 +57,27 @@ export function scopeChoiceRationale(f: ScopeChoiceFacts, evidence: readonly str
   }
   const allRespond = action('reach', { subject: noun('response'), object: count('cell', f.totalSites, f.totalSites) });
   const staysInside = action('stay', { subject: noun('response'), destination: { preposition: 'within', term: chosen.mode === 'candidate' ? noun('cell', { modifier: 'selected' }) : group } });
+  const individual = f.basis === 'first_candidate' && f.knownSplits===0 && f.posterior && evidence.includes(f.posterior.ref);
+  // The outcomes of a one-cell test follow from membership in the current
+  // candidate set. They do not require a receipt from a previous click.
+  const singleCandidateProbe = f.basis === 'first_candidate' && chosen.mode === 'candidate'
+    && chosen.group.length === 1 && f.possible.includes(chosen.group[0]!) && new Set(f.possible).size === remaining
+    && chosen.inside === 1 && remaining > 1 && chosen.outside === remaining - 1;
   const noKnownSplit = action('divide', {
-    subject: { ...count('groupTest', f.knownSplits, undefined, 'available'), ...(f.knownSplits === 0 ? { quantity: 'no' as const } : {}) },
-    object: noun('answerCell', { modifier: 'remaining', plural: true }), destination: { preposition: 'in', term: noun('view', { modifier: 'current' }) },
+    subject: individual ? noun('groupTest',{article:'no',modifier:'known'}) : { ...count('groupTest', f.knownSplits, undefined, 'available'), ...(f.knownSplits === 0 ? { quantity: 'no' as const } : {}) },
+    object: individual ? such('them') : noun(f.basis === 'first_candidate' ? 'candidate' : 'answerCell', { modifier: 'remaining', plural: true }), destination: { preposition: 'in', term: individual ? noun('view',{article:'this'}) : noun('view', { modifier: 'current' }) },
   });
-  if (f.posterior && evidence.includes(f.posterior.ref)) clauses.push(relate('so',
+  if (individual && f.posterior) {
+    clauses.push(action('leave',{
+      subject:noun('response',{modifier:f.posterior.response === 'GLOBAL' ? 'board-wide' : 'local'}),
+      object:count('candidate',remaining,f.posterior.previousCount),
+      destination:{preposition:'under',term:singleCandidateProbe ? noun('singleTriggerHypothesis') : noun('hypothesis',{article:'this'})}
+    }));
+  } else if (f.posterior && evidence.includes(f.posterior.ref)) clauses.push(relate('so',
     f.posterior.response === 'GLOBAL'
       ? action('reach', { subject: noun('response', { modifier: 'earlier' }), object: count('cell', f.totalSites, f.totalSites), tense: 'past' })
       : action('stay', { subject: noun('response', { modifier: 'earlier' }), destination: { preposition: 'within', term: noun('group', { modifier: 'tested' }) }, tense: 'past' }),
-    action('keep', { subject: such('SIC'), object: count('answerCell', remaining, f.posterior.previousCount),
+    action('keep', { subject: such('SIC'), object: count(f.basis === 'first_candidate' ? 'candidate' : 'answerCell', remaining, f.posterior.previousCount),
       destination: { preposition: 'under', term: noun('hypothesis', { modifier: 'current' }) } })));
   if (chosen.mode !== 'candidate') clauses.push(action('share', {
     subject: control, object: such('the same color'), destination: { preposition: 'with', term: noun('group', { article: 'a', containing: count('answerCell', chosen.inside, remaining) }) },
@@ -86,7 +98,11 @@ export function scopeChoiceRationale(f: ScopeChoiceFacts, evidence: readonly str
         destination: { preposition: 'among', term: count('groupTest', f.compared.length, undefined, 'available') } }));
       if (chosen.worstRemaining === next.worstRemaining) clauses.push(action('resolve', { subject: noun('testOrder', { modifier: 'current' }), object: noun('tie') }));
     }
-    expected = sentences(check(relate('or', allRespond, staysInside)), keepInside, keepOutside);
+    const forecast = (size: number, side: 'within' | 'outside', response: 'local' | 'board-wide') =>
+      action('leave', { subject: noun('response', { article: 'a', modifier: response }), object: count('candidate', size),
+        destination: { preposition: side, term: group }, tense: 'would' });
+    expected = sentences(check(relate('or', allRespond, staysInside)), forecast(chosen.inside, 'within', 'board-wide'),
+      forecast(chosen.outside, 'outside', 'local'));
   } else if (f.basis === 'dense_probe') {
     clauses.push(action('be', { subject: noun('effect', { of: noun('control', { article: 'this' }) }), state: 'unknown' }));
     clauses.push(relate('because', action('rank', { subject: noun('testOrder', { modifier: 'current' }), object: noun('control', { article: 'this' }), state: 'first' }),
@@ -107,14 +123,32 @@ export function scopeChoiceRationale(f: ScopeChoiceFacts, evidence: readonly str
     const reveal = action('reveal', { subject: command, object: noun('group', { article: 'a', modifier: 'different' }) });
     expected = sentences(check(f.basis === 'known_navigation' ? reveal : relate('or', reveal, action('respond', { subject: group }))), preserveOnViewChange);
   } else {
-    if (!f.posterior) clauses.push(action('keep', { subject: noun('hypothesis', { modifier: 'current' }), object: count('answerCell', remaining) }));
+    if (!f.posterior) clauses.push(singleCandidateProbe
+      ? action('leave', { subject: noun('singleTriggerHypothesis'), object: count('candidate', remaining) })
+      : action('keep', { subject: noun('hypothesis', { modifier: 'current' }), object: count('answerCell', remaining) }));
     if (f.basis === 'first_candidate') {
-      clauses.push(noKnownSplit);
-      clauses.push(relate('so', action('rank', { subject: cell, state: 'first',
+      // Describe the selector's actual order. Some producers enumerate a different order.
+      const byRow = f.compared.length > 1 && f.compared.every(({ point: [x,y], mode }, i, options) => {
+        if (mode !== 'candidate') return false;
+        if (!i) return x === chosen.point[0] && y === chosen.point[1];
+        const [px,py] = options[i-1]!.point;
+        return y > py || (y === py && x > px);
+      });
+      if (byRow) clauses.push(relate('so', noKnownSplit, action('test', { subject: such('SIC'),
+        object: noun('cell', { modifier: 'first untested', location: site(chosen.point[0] + 1, chosen.point[1] + 1, 'pixel') }),
+        destination: { preposition: 'in', term: noun('rowOrder') } }), 'comma'));
+      else clauses.push(noKnownSplit, relate('so', action('rank', { subject: cell, state: 'first',
         destination: { preposition: 'in', term: noun('testOrder', { modifier: 'current' }) } }),
         action('test', { subject: such('SIC'), object: noun('cell', { modifier: 'selected' }) })));
     } else clauses.push(action('test', { subject: such('SIC'), object: cell, purpose: action('confirm', { object: noun('answerCell', { modifier: 'remaining' }) }) }));
-    expected = sentences(check(relate('or', allRespond, staysInside)),
+    expected = singleCandidateProbe
+      ? sentences(check(relate('or', action('respond', { subject: count('cell', f.totalSites, f.totalSites) }),
+          action('respond', { subject: noun('cell', { location: site(chosen.point[0] + 1, chosen.point[1] + 1, 'pixel') }),
+            manner: 'alone' }))),
+        action('leave', { subject: noun('reply', { article: 'a', modifier: 'local' }), object: count('candidate', chosen.outside, remaining),
+          destination: { preposition: 'under', term: noun('singleTriggerHypothesis') }, tense: 'would' }),
+        check(action('advance', { subject: noun('game') })))
+      : sentences(check(relate('or', allRespond, staysInside)),
       relate('when', action('exclude', { subject: noun('hypothesis', { modifier: 'current' }), object: noun('cell', { modifier: 'selected' }) }), staysInside),
       check(action('advance', { subject: noun('game') })));
   }

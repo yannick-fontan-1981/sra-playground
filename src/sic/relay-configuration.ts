@@ -307,7 +307,10 @@ export function retainScoredRelay(witness: RelayWitness, route: RelayRoute, befo
     : ` The signal can be followed along ${measured.length} of the ${route.legs.length} planned relay legs.`;
   const proof = observedReceiverResponse(scene, lastRelay, rows, frames, launched,
     'The animation shows the receiver change appearance on the same board after launch.' + path);
-  return { retained, proof };
+  return { retained, proof: proof ? { ...proof, resolutionObservation: {
+    schema: 'sic.relay-launch.v1', beforeRef: before.observation_ref, afterRef: after.observation_ref,
+    frame: proof.resolutionCompletion.frameIndex, launched, observed: measured.length, total: route.legs.length,
+  } } : undefined };
 }
 
 function observedReceiverResponse(scene: RelayScene, lastRelay: Body, rows: NativeRows, frames: readonly NativeRows[],

@@ -1,3 +1,4 @@
+import { withReceptionBearing } from './reception-obligations.ts';
 import type { NativePoint } from '../logos-engine/v6-native-types.ts';
 import type { ExposureBoard, ExposureState } from './coupled-exposure.ts';
 import { exposurePoint, exposureBearings } from './coupled-exposure.ts';
@@ -135,6 +136,6 @@ export function receptionClarityChoice(f: ReceptionChoiceFacts, evidence: readon
       object: noun('position', { modifier: 'returned', of: noun('piece', { modifier: 'neighboring', plural: true }) }),
       destination: { preposition: 'with', term: noun('position', { modifier: 'earlier', plural: true }) } }));
   }
-  return choiceRationale('reception_detail.' + base.criterion, sentences(...why), { ...f, display }, evidence,
-    { expected: sentences(...expected) });
+  return withReceptionBearing(choiceRationale('reception_detail.' + base.criterion, sentences(...why), { ...f, display }, evidence,
+    { expected: sentences(...expected) }));
 }

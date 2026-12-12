@@ -91,7 +91,47 @@ export function compartmentRecallRationale(f:CompartmentRecallFacts,evidence:rea
     clauses.push(action('match',{subject:noun('shape',{of:noun('piece')}),object:noun('shape',{of:noun('reference')})}));
     clauses.push(check(action('change',{subject:noun('encounter'),object:noun('piece')})));
   }
-  return choiceRationale('recall.compartment_'+f.phase,sentences(...clauses),{...f},evidence);
+  const choice = (why: Clause, expected?: Clause) =>
+    choiceRationale('recall.compartment_'+f.phase,why,{...f},evidence,{ expected });
+  if (f.gate.length !== 2 || !f.gate.every(v => Number.isSafeInteger(v) && v >= 0)
+    || !f.areas.length || !f.areas.every(v => Number.isSafeInteger(v) && v > 0)
+    || !Number.isSafeInteger(f.reference) || f.reference <= 0 || f.rooms.length !== 2
+    || f.rooms[0] === f.rooms[1] || !evidence.length) return choice(sentences(...clauses));
+  const gate = noun('passage',{location:site(f.gate[0]!+1,f.gate[1]!+1,'pixel')});
+  const opens = action('open',{subject:gate});
+  const isolated = action('keep',{subject:noun('passage',{article:'this'}),object:noun('reference'),
+    destination:{preposition:'outside',term:noun('group')}});
+  const largest = Math.max(...f.areas);
+  const piece = noun('piece',{modifier:'largest',ink:f.grower});
+  const size = action('cover',{subject:piece,object:count('pixel',largest)});
+  const reference = action('cover',{subject:noun('reference'),object:count('pixel',f.reference)});
+  if (f.phase === 'feed') {
+    const pick = f.feeding[0];
+    if (pick && pick.links === 1 && f.feeding.every((o,i) => o.links === 1 && o.participants > 0 && o.resources > 0
+      && o.score === o.participants * o.resources && (i === 0 || o.score < pick.score))) {
+      const why:Clause[] = [action('connect',{subject:gate,tense:'can',object:pair(
+        count('piece',pick.participants,undefined,'small'),{...count('resource',pick.resources),ink:f.food})})];
+      const rival = f.feeding[1];
+      if (rival && f.feeding.slice(1).every(o=>o.score<=rival.score)) why.push(
+        compareTerms(noun('score',{of:noun('passage',{article:'this'})}),'exceeds',
+          noun('score',{of:noun('passage',{article:'a',modifier:'competing',with:pair(
+            count('piece',rival.participants,undefined,'small'),{...count('resource',rival.resources),ink:f.food})})})));
+      return choice(sentences(...why,isolated),check(relate('and',opens,
+        action('use',{subject:noun('piece',{modifier:'small',plural:true}),object:noun('resource',{ink:f.food,plural:true})}))));
+    }
+  } else if (f.phase==='grow' && largest < f.reference) {
+    return choice(sentences(relate('and',size,reference),
+      action('allow',{subject:gate,object:count('turn',1,undefined,'additional'),purpose:check(
+        action('increase',{subject:noun('size',{of:piece})}))}),isolated),
+      check(relate('and',opens,action('increase',{subject:noun('size',{of:piece})}))));
+  } else if (f.phase==='connect' && largest === f.reference) {
+    const actors = pair(noun('piece',{ink:f.grower}),noun('reference'));
+    return choice(sentences(action('cover',{subject:noun('piece',{article:'each'}),object:count('pixel',largest)}),
+      action('connect',{subject:gate,object:count('compartment',2),tense:'can',purpose:
+        action('test',{object:noun('encounter',{of:actors})})})),
+      check(relate('and',opens,action('share',{subject:actors,object:noun('compartment',{article:'a'})}))));
+  }
+  return choice(sentences(...clauses));
 }
 
 export interface DisplayRecallFacts {

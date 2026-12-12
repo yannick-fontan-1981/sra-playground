@@ -1,0 +1,117 @@
+{
+  "sha": "65b49920dac684b0dc04302c22f362f60b296436",
+  "artifacts": {
+    "browser": "16478604805",
+    "contact": "16478638770",
+    "historical": "16478603674"
+  },
+  "test": {
+    "tests": 528,
+    "pass": 528,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "continuity": {
+    "games": 27,
+    "levels": 175,
+    "commands": 8551,
+    "orderedRowsAsC6": true
+  },
+  "joint": [
+    {
+      "sha": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "actions": 3339,
+      "games": 21,
+      "signed": 8748,
+      "lotTwoSignatures": 3910,
+      "changes": 67
+    },
+    {
+      "sha": "bfd8373355acf35ddb00ad0db7a2c67112d58462",
+      "actions": 549,
+      "games": 1,
+      "signed": 1273,
+      "lotTwoSignatures": 1273,
+      "changes": 34
+    }
+  ],
+  "unchangedC6": 127,
+  "words": [
+    1673,
+    813
+  ],
+  "retained": {
+    "games": {
+      "FT09": {
+        "actions": 75,
+        "fields": 225,
+        "white": {
+          "reason": 75,
+          "expectation": 75,
+          "result": 75
+        },
+        "orange": 0
+      },
+      "SPOR": {
+        "actions": 121,
+        "fields": 363,
+        "white": {
+          "reason": 89,
+          "expectation": 102,
+          "result": 113
+        },
+        "orange": 59
+      },
+      "ESCT": {
+        "actions": 118,
+        "fields": 354,
+        "white": {
+          "reason": 39,
+          "expectation": 101,
+          "result": 89
+        },
+        "orange": 125
+      }
+    },
+    "resets": {
+      "resets": 5,
+      "fields": 15,
+      "white": 11
+    },
+    "refreshed": false
+  },
+  "contact": {
+    "verified": true,
+    "fields": 33,
+    "images": 33,
+    "links": 73,
+    "sourceSha": "6c234e2c47a41e22080ef35b4f8175dd984803a4"
+  },
+  "live": {
+    "start": {
+      "game": "R11L",
+      "plan": "sic",
+      "actions": "0",
+      "levels": "0",
+      "message": "Ready to run from level 1."
+    },
+    "end": {
+      "game": "R11L",
+      "plan": "sic",
+      "actions": "97",
+      "levels": "6",
+      "message": "The game reports WIN."
+    },
+    "levels": [
+      "Level 1 · completed",
+      "Level 2 · completed",
+      "Level 3 · completed",
+      "Level 4 · completed",
+      "Level 5 · completed",
+      "Level 6 · completed"
+    ]
+  },
+  "reviewsSha256": "0c9acd2ce6793b87eb2d524265c5a5c52e889275322ab9e747d035a21fad8d4d",
+  "registry": "bf1def1be98b94d47d2ccd5cc9d2ab20074fa4c35085e9b9d64b50c19c74c855"
+}

@@ -85,6 +85,9 @@ import {
 } from './observed-platform-relay.ts';
 import { sicNeedId } from './need-identity.ts';
 import { actorChoiceRationale, actorStopRationale, type ActorChoiceFacts, type ActorChoiceSelection, type ActorStopFacts } from './choice-actor-rationales.ts';
+import { withRoutePremise } from './actor-route-premise.ts';
+import { measureRelayReturn } from './actor-relay-return.ts';
+import { withImmediateActorObligations } from './choice-actor-obligations.ts';
 import { withActorRouteExpectation, type ActorRouteForecast } from './choice-actor-expectation.ts';
 import { withActorRevisionRecoveryEvidence, type ActorRevisionRecoveryDetail, type RevisionReflectorObservation, type RevisionRouteSearch } from './actor-revision-recovery-evidence.ts';
 import { chooseTransport } from './compose-transport.ts';
@@ -245,6 +248,11 @@ type History = {
   selections: Record<number, string>;
   transfer?: RoleTransfer;
   incompleteRosterReturns?: {state:string; reference:string}[];
+  // Read only by the explanation. A proposal expires with its return frame.
+  // Retained only for the explanation. Neither record filters offers or changes a guard.
+  approachChange?: { actor: number; start: Cell; mirror: Cell; stance: Cell; destination: Cell;
+    square: Cell; expected: string; observed: string; before: string; after: string };
+  proposedContact?: { tile?: string; actor: number; from: Cell; target: Cell; command: string; before: string; after: string };
   rosterReviewAt?:string;
   guarded: string[];
   goals: Cell[];
@@ -4152,8 +4160,13 @@ function learnRemoteBarrier(h:History,before:Scene,after:Scene,step:RelayStep,b:
   h.relayChecked=[];
 }
 
-function relayAgreement(scene:Scene,h:History,expected:RelayState,policy:Readonly<PhaseResumePolicy>,stage:'before'|'after',step?:RelayStep){
-  if(!sameRelayPose(relayPose(scene,h),expected))return false;
+function relayAgreement(scene:Scene,h:History,expected:RelayState,policy:Readonly<PhaseResumePolicy>,stage:'before'|'after',step?:RelayStep,
+  onPoseMismatch?: (actual: RelayState) => void){
+  const actual = relayPose(scene,h);
+  if(!sameRelayPose(actual,expected)){
+    if (actual) onPoseMismatch?.(actual);
+    return false;
+  }
   const field=h.relayField!;
   if(field.measuredGround&&(!canPlanOnFixedGround(scene,h)||!matchingMeasuredGround(scene,h,field)))return false;
   const platformsAgree=field.platforms?.every(mark=>{
@@ -4600,6 +4613,28 @@ function actorChoiceFacts(o: NativeObservation, offer: Offer, step: Step, index:
     withdrawal: offer.kind === 'test_displacement_on_withdrawal',
     ...(offer.exchangeScope ? { exchangeEvidence: offer.exchangeScope } : {}),
     ...(offer.contactContrast ? { contrastEvidence: offer.contactContrast } : {}) };
+  const proposal = h.proposedContact;
+  if (!index && offer.kind === 'test_observed_object_interaction' && facts.contact && step.to
+      && proposal?.after === o.observation_ref && proposal.actor === step.actor && proposal.from === step.from
+      && proposal.command !== step.action.action_ref && proposal.target !== target)
+    facts.replacedContact = { command: proposal.command, at: point(proposal.target),
+      ...(proposal.tile && scene.tiles.has(proposal.target) && proposal.tile !== tileKey(scene.tiles.get(proposal.target))
+        ? { previousPattern: proposal.tile, currentPattern: tileKey(scene.tiles.get(proposal.target)) } : {}),
+      evidence: [proposal.before, proposal.after] };
+  const interruptedRoute = h.approachChange;
+  if (interruptedRoute && ink === interruptedRoute.actor && scene.active.ink === ink && !index
+      && scene.active.cell === step.from && scene.tiles.has(interruptedRoute.square)) {
+    const now = tileKey(scene.tiles.get(interruptedRoute.square));
+    const retry = alignment && offer.kind === 'approach_a_visible_transfer_alignment'
+      && interruptedRoute.start === step.from && interruptedRoute.stance === alignment.stance
+      && interruptedRoute.mirror === alignment.mirror && interruptedRoute.destination === alignment.destination
+      && now === interruptedRoute.expected && offer.steps.some(s => s.to === interruptedRoute.square && s.tile === now);
+    const redirect = o.observation_ref === interruptedRoute.after && now === interruptedRoute.observed
+      && step.to && step.to !== interruptedRoute.square && (alignment || facts.contact);
+    if (retry || redirect) facts.routeChange = { retry: !!retry, at: point(interruptedRoute.square),
+      expected: interruptedRoute.expected, observed: interruptedRoute.observed, current: now,
+      evidence: [interruptedRoute.before, interruptedRoute.after, o.observation_ref] };
+  }
   if (alignment) facts.alignment = { mirror: point(alignment.mirror), stance: point(alignment.stance), destination: point(alignment.destination),
     ...(alignment.placement ? { placement: point(alignment.placement) } : {}), ...(alignment.gain === undefined ? {} : { gain: alignment.gain }),
     ...(alignment.distanceToMarks === undefined ? {} : { distanceToMarks: alignment.distanceToMarks }),
@@ -4656,8 +4691,69 @@ function actorChoiceFacts(o: NativeObservation, offer: Offer, step: Step, index:
     const futureKind = future?.projected.length ? 'transfer' : future?.after.supports.some(cell => !future.before.supports.includes(cell)) ? 'support' : 'contact';
     const endpoints = relayLine.at(-1)?.after.actors ?? linked.after.actors;
     const actorLanding = linked.after.actors[linked.actor]!;
+    // The command recipient can stay still while a different piece is reflected.
+    // Bind both poses by the model's actor order, never by screen order.
+    const inks = h.shape?.inks;
+    // With observed traction, the object left behind the mover can occupy
+    // its previous square. Follow that mover up to the next handoff, even
+    // when the partner has the controls now. Otherwise track both poses.
+    const tractionLeg = linkedIndex >= 0 && field && inks?.[linked.actor] === ink && relayLine[0] === linked
+      && scene.actors.some(actor => h.roles[actor.ink]?.pull);
+    if (!tractionLeg && inks && (step.relay || offer.kind === 'select_actor_for_relay_plan') &&
+      inks[linked.actor] === ink && linked.before.actors.length === inks.length && linked.after.actors.length === inks.length) {
+      const motions = (part: RelayStep) => inks.map((color, i) => ({ ink: color,
+        from: point(decodeCell(part.before.actors[i]!)), to: point(decodeCell(part.after.actors[i]!)) }));
+      const transfer = future?.projected.length && future.before.actors.length === inks.length && future.after.actors.length === inks.length
+        ? { command: future.action, pieces: motions(future).filter(item =>
+          future.projected.includes(encode(key(item.to))) && key(item.to) !== key(item.from)) } : undefined;
+      const handoff = relayLine.findIndex(part => part.actor !== linked.actor);
+      const endpoint = relayLine.at(-1)?.after.actors[linked.actor];
+      const goal = endpoint !== undefined && actorDestinations(offer, h).includes(decodeCell(endpoint));
+      const moves = relayLine.slice(1).filter(part => part.before.actors[linked.actor] !== part.after.actors[linked.actor]).length;
+      const subsequent = relayLine[1];
+      const nextHolder = handoff === 1 && held && subsequent && subsequent.before.actors[subsequent.actor] === held.control
+        ? inks[subsequent.actor] : undefined;
+      // The first change in the group can move a load or the partner.
+      // Look past it for the projected transfer of this particular body.
+      const later = linkedIndex >= 0 && goal && moves && step.select === undefined && !held
+        && (offer.kind === 'compose_group_destination_after_access' || offer.kind === 'compose_reflection_and_linked_gate_access')
+        && (!transfer?.pieces.length || offer.kind === 'compose_reflection_and_linked_gate_access')
+        ? relayLine.find((part, i) => i > 0 && part.projected.length
+          && part.before.actors[linked.actor] !== part.after.actors[linked.actor]
+          && part.projected.includes(part.after.actors[linked.actor]!)) : undefined;
+      const laterTransfer = later && later.action === h.trigger && h.transfer?.triggerEvidence && h.transfer.trigger === later.action
+        && later.before.actors.length === inks.length && later.after.actors.length === inks.length
+        ? { command: later.action, offset: relayLine.indexOf(later), evidence: h.transfer.triggerEvidence,
+          piece: motions(later)[linked.actor]! } : undefined;
+      facts.relayStep = {
+        pieces: motions(linked),
+        ...(linkedIndex >= 0 && goal && endpoint !== undefined && moves ? { remaining: { moves, goal: point(decodeCell(endpoint)) } } : {}),
+        ...(linkedIndex >= 0 && nextHolder !== undefined ? { nextHolder } : {}),
+        ...(transfer?.pieces.length ? { transfer } : {}),
+        ...(laterTransfer ? { laterTransfer } : {}),
+        ...(step.select !== undefined && handoff > 0 ? { turnLength: handoff } : {}),
+      };
+    }
     const goals = actorDestinations(offer,h);
     const goal = endpoints.find(cell => goals.includes(decodeCell(cell)));
+    // Bind the next effect to its actual mover. The shared suffix may
+    // contain a different piece's transfer after this piece stops.
+    if (tractionLeg) {
+      const turn = relayLine.findIndex(s=>s.actor!==linked.actor);
+      const leg = turn < 0 ? relayLine : relayLine.slice(0,turn);
+      const end = leg.at(-1)!.after.actors[linked.actor]!;
+      const event = future && leg.includes(future) ? future : undefined;
+      const route = event?.projected.length ? reflectedRoute(field,event,event.before.actors[event.actor]!,event.after.actors[event.actor]!) : undefined;
+      const assigned = endpoints[linked.actor];
+      facts.routeLeg = {actor:ink,from:point(decodeCell(linked.before.actors[linked.actor]!)),
+        end:point(decodeCell(end)),moves:leg.length,
+        ...(assigned!==undefined && goals.includes(decodeCell(assigned)) ? {assigned:point(decodeCell(assigned))} : {}),
+        ...(event ? {event:true} : {}), ...(route ? {mirror:point(decodeCell(route.center))} : {}),
+        gates:field.gates.flatMap(g=>{
+          const closed=relayGateClosed(g,linked.before,field.plate), later=relayGateClosed(g,linked.after,field.plate);
+          return closed===later ? [] : [{cell:point(decodeCell(g.cell)),open:!later}];
+        })};
+    }
     const passage = field?.gates.find(gate => gate.cell === actorLanding && !relayGateClosed(gate,linked.before,field.plate));
     facts.relay = { goals: goals.map(point), remaining: relayLine.length,
       addedSupports: linked.after.supports.filter(cell => !linked.before.supports.includes(cell)).map(cell => point(decodeCell(cell))),
@@ -4683,6 +4779,18 @@ function actorChoiceFacts(o: NativeObservation, offer: Offer, step: Step, index:
     const held = field.platforms.find(mark => mark.activeWhenPressed && platformAvailable(mark,planned.before));
     const future = line.find(candidate => candidate.projected.length || candidate.before.loads.some(cell => !candidate.after.loads.includes(cell)));
     const cell = (value:number) => point(decodeCell(value));
+    // Single-piece platform routes also carry a step-local pose. The roster in
+    // the initial proposal cannot supply the origin of a later prefix edge.
+    if (planned.after.actor === field.goal && planned.before.actor !== planned.after.actor)
+      facts.relayStep = { pieces: [{ ink: step.actor, from: cell(planned.before.actor), to: cell(planned.after.actor) }] };
+    else if (held && offer.kind === 'compose_reflection_and_conditional_platform_access'
+        && planned.before.actor !== planned.after.actor && line.at(-1)?.after.actor === field.goal) {
+      const moves = line.slice(1).filter(part => part.before.actor !== part.after.actor).length;
+      if (moves) facts.relayStep = {
+        pieces: [{ ink: step.actor, from: cell(planned.before.actor), to: cell(planned.after.actor) }],
+        remaining: { moves, goal: cell(field.goal) },
+      };
+    }
     facts.relay = { goals: [cell(field.goal)], remaining: line.length, addedSupports: [],
       movedLoads: planned.after.loads.filter(value => !planned.before.loads.includes(value)).map(cell),
       finalActors: [cell(line.at(-1)?.after.actor ?? planned.after.actor)],
@@ -4840,12 +4948,27 @@ function proposed(o: NativeObservation, offer: Offer, steps: (Step & { point_bin
     const why = [topology, deferredWhy, revised].filter(Boolean).join(' ');
     const facts = actorChoiceFacts(o,offer,step,index,h,scene);
     const references = [...new Set([...evidence, ...(facts.control?.evidence ?? []), ...(facts.revision?.evidence ?? []),
-      ...(facts.exchangeTrial ? [facts.exchangeTrial.evidence] : []), ...(facts.battery?.evidence ?? []),
+      ...(facts.exchangeTrial ? [facts.exchangeTrial.evidence] : []), ...(facts.replacedContact?.evidence ?? []), ...(facts.routeChange?.evidence ?? []), ...(facts.battery?.evidence ?? []),
       ...(facts.relay?.future?.evidence ? [facts.relay.future.evidence] : []),
+      ...(facts.relayStep?.laterTransfer ? [facts.relayStep.laterTransfer.evidence] : []),
       ...(facts.pressure?.evidence ?? []), ...(facts.hydraulic?.supportEvidence ? [facts.hydraulic.supportEvidence] : []),
       ...(facts.hydraulic?.responseEvidence ? [facts.hydraulic.responseEvidence] : []),
       ...(facts.reflection?.evidence ? [facts.reflection.evidence] : [])])];
-    const choice = withActorRouteExpectation(actorChoiceRationale(facts,references),actorRouteForecast(step,h));
+    const baseChoice = withActorRouteExpectation(actorChoiceRationale(facts,references),actorRouteForecast(step,h));
+    // A joint pose already carries the checks for its own command.
+    let choice = facts.relay && !facts.routeLeg ? baseChoice : withImmediateActorObligations(baseChoice);
+    if (baseChoice && (baseChoice.criterion === 'actors.prepare_transfer_alignment' ||
+        baseChoice.criterion === 'actors.test_reachable_object_response')) {
+      const future = [];
+      let origin = step.to;
+      for (const next of offer.steps.slice(index+1)) {
+        const cell = next.to ?? next.contact;
+        if (!origin || next.from !== origin || next.actor !== step.actor || !cell || !next.tile || next.select !== undefined) break;
+        future.push({at:point(cell), tile:next.tile, command:next.action.action_ref, contact:!next.to});
+        origin = next.to;
+      }
+      choice = withRoutePremise(choice ?? baseChoice,h.shape,future);
+    }
     return { ...step, expected_after: step.to ? point(step.to) : null,
       resolutionExplanation: explanation || plannedTest || why || choice ? { ...explanation, ...(why ? { why } : {}), ...(plannedTest ? { plannedTest } : {}), ...(choice ? { choice } : {}) } : null };
   });
@@ -6084,7 +6207,10 @@ function observeActorCompletion(first: NativeRows, frames: readonly NativeRows[]
     const stillOnOldBoard = distinctAnchors.filter(({ cell, before }) => samePixels(pixelsAt(rows, cell), before)).length;
     return stillOnOldBoard > distinctAnchors.length / 2;
   });
-  return proof ? { resolutionCompletion: proof, reviewEvidence: goals.length === 1
+  return proof ? { resolutionCompletion: proof,
+    ...(step.relay && goals.length === 2 ? { resolutionObservation: {kind:'shared_arrival',frame:proof.frameIndex,
+      pieces:positions.map(p=>({ink:p.ink,cell:point(p.cell)}))} } : {}),
+    reviewEvidence: goals.length === 1
     ? 'The winning animation shows the controlled piece on the marked destination.'
     : 'The winning animation shows all of the marked destinations occupied together in one frame.' } : undefined;
 }
@@ -6502,6 +6628,26 @@ function observedHeldPassage(observation: NativeObservation, step: Step, offer: 
       actorCellFocus(shape, held.site, 'Passage after the command')] };
 }
 
+// Measure visible pieces and gate glyphs on the two public boards. Agreement
+// with the plan cannot establish an open gate under an obscuring piece.
+function readRelayPair(step:RelayStep, before:Scene, after:Scene, field:RelayField, beforeRef:string, afterRef:string) {
+  const pieces=after.actors.map(p=>({ink:p.ink,cell:point(p.cell)}));
+  const prior=before.actors.map(p=>({ink:p.ink,cell:point(p.cell)}));
+  const gates=field.gates.flatMap(g=>{
+    const cell=decodeCell(g.cell), old=before.tiles.get(cell)?.gate, now=after.tiles.get(cell)?.gate;
+    return old && now ? [{cell:point(cell),before:old.open,after:now.open}] : [];
+  });
+  const start=step.before.loads.filter(x=>!step.after.loads.includes(x)).map(decodeCell);
+  const end=step.after.loads.filter(x=>!step.before.loads.includes(x)).map(decodeCell);
+  const from=start[0],to=end[0];
+  const tile=from && before.tiles.get(from);
+  const shift=from && to && start.length===1 && end.length===1 && tile && portable(tile)
+    && tileKey(after.tiles.get(from))!==tileKey(tile) && tileKey(before.tiles.get(to))!==tileKey(tile)
+    && tileKey(after.tiles.get(to))===tileKey(tile) && !after.actors.some(p=>p.cell===to)
+    ? {from:point(from),to:point(to)} : undefined;
+  return {kind:'relay_pair',beforeRef,afterRef,pieces,prior,gates,...(shift?{shift}:{})};
+}
+
 function observedPassagesAfterLoadShift(step: Step, before: Scene, after: Scene, h: History): CompositionReturn | undefined {
   const transfer = step.relay ?? step.platform;
   const prior = transfer?.before.loads, projected = transfer?.after.loads;
@@ -6643,6 +6789,9 @@ function showObservedCells(shape: Shape, scene: Scene, cells: readonly Cell[], f
 
 export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy>=measuredPhasePolicy,handoff=true): NativeFamily<Proposal> {
   let h=fresh(-1);
+  // One observation can be read twice. Keep the failing guard separate
+  // from learned history: earlier steps are recorded only after sealing.
+  const missedSupports = new WeakMap<NativeObservation, { step: Step; before: NativeObservation; first: number[] }>();
   let controlHolding: Awaited<ReturnType<typeof loadControlHoldingPolicy>> | undefined;
   const family: NativeFamily<Proposal> = {
     id:observedActorCompositionId,
@@ -6995,7 +7144,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       const valid=admitted&&setupBound&&coverageBound&&controlBound&&joint&&modelBound&&contactBound&&projectionBound&&platformBound&&rosterBound&&linkedEffectBound&&transportBound&&accessBound&&gateTrialBound&&gateHoldBound&&measurementBound;
       return {admitted:valid,reason:valid?'observed_actor_and_local_contact_preserved':'actor_or_contact_changed'};
     },
-    after(p,index,b,a,first,second) {
+    after(p,index,b,a,first,second,frames=[]) {
       const step=p.steps[index]!;
       const boundary=b.level_epoch!==a.level_epoch||b.levels_completed!==a.levels_completed;
       const scene=h.shape&&decode(second,h.shape,h);
@@ -7079,7 +7228,14 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       const question=step.detachedQuestion;
       const forecast=question&&scene?pressureHeld(scene,question.required)
         &&(question.arrives?pressureHeld(scene,question.target):sameRelayPose(detachedControlPose(scene,h),question.after))
-        :step.relay&&scene?relayAgreement(scene,h,step.relay.after,policy,'after',step.relay):undefined;
+        :step.relay&&scene?relayAgreement(scene,h,step.relay.after,policy,'after',step.relay, actual => {
+          if (boundary || !index || !step.to || h.supports[step.to]
+            || step.resolutionExplanation?.choice?.criterion !== 'actors.follow_required_route') return;
+          const at = encode(step.to);
+          if (actual.actors.includes(at) && !actual.supports.includes(at)
+            && sameRelayPose({ ...actual, supports: sorted([...actual.supports, at]) }, step.relay!.after))
+            missedSupports.set(a, { step, before:b, first:[...actual.supports] });
+        }):undefined;
       const control=step.controlTransfer;
       const platform=step.platform;
       const othersStayed=!step.roster||step.roster.every(actor=>actor.ink===step.actor
@@ -7113,7 +7269,29 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         ? { ink: step.actor, from: point(prior.active.cell), to: point(scene.active.cell) } : undefined;
       const observed = interruption ? changedApproachResult : selection ?? (p.offer.kind === 'calibrate_actor_action'
         && prior && scene && prior.active.ink === step.actor ? describeCalibrationReturn(a, prior.active, scene.active) : undefined);
+      // Publish the current return before deferred recording or review can
+      // replace it. Crossing levels needs an independent old-board witness.
+      const choice = step.resolutionExplanation?.choice;
+      const won = a.levels_completed > b.levels_completed;
+      const arrival = won && choice?.criterion === 'actors.relay_destination'
+        ? observeActorCompletion(first, frames, p, index, h, b.level_epoch !== a.level_epoch ? second : undefined)
+          ?.resolutionCompletion?.frameIndex : undefined;
+      const immediate = matched && (won || (!boundary && prior && scene))
+        ? measureRelayReturn(choice, h.shape, b.observation_ref, a.observation_ref,
+          { before: first, after: second, frames }, won, arrival) : undefined;
+      const pairReading = !boundary && matched && step.relay && prior && scene
+        && prior.actors.length===2 && scene.actors.length===2 && h.relayField
+        ? readRelayPair(step.relay,prior,scene,h.relayField,b.observation_ref,a.observation_ref) : undefined;
+      const handover = selection && selected && prior && scene && scene.active.marker != null
+        && prior.active.marker != null && prior.active.ink !== scene.active.ink && prior.actors.length===2
+        && scene.actors.length===2 && prior.actors.every(p=>scene.actors.some(q=>p.ink===q.ink && p.cell===q.cell))
+        ? {kind:'stationary_selection',beforeRef:b.observation_ref,afterRef:a.observation_ref,
+          source:prior.active.ink,target:scene.active.ink,pieces:scene.actors.map(p=>({ink:p.ink,cell:point(p.cell)}))} : undefined;
+      // Keep the same frame witness here and in record. If there is none,
+      // a stationary selection or a leg can still have a measured return.
+      const resolutionObservation = immediate ?? handover ?? pairReading;
       return {matched,seal_prefix:sealed,...(observed?{observed}:{}), ...(actorMotion ? { actorMotion } : {}),
+        ...(resolutionObservation ? {resolutionObservation}:{}),
         reason:boundary?'official_boundary':matched && step.supportAccess && p.offer.access
         ? 'reserved_support_formed' : matched && p.offer.access?.crossing && step.to === p.offer.target
           ? 'reserved_access_reached' : matched?'actor_outcome_observed':'actor_outcome_contradicted'};
@@ -7126,13 +7304,44 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         const colors=roster.map(actor=>color(b,actor.ink)).filter(ink=>h.transfer!.roles[ink]?.moved);
         if(colors.length>1)h.transfer.verifiedRoster={colors,observation:b.observation_ref,boundary:a.observation_ref};
       }
-      const proof = a.levels_completed > b.levels_completed ? (p.steps[index]?.coverage && h.cooperativeCoverage
+      const witness = a.levels_completed > b.levels_completed ? (p.steps[index]?.coverage && h.cooperativeCoverage
         ? occupiedCoverageFrame(h.cooperativeCoverage, frames ?? []) : undefined)
         ?? observeActorCompletion(first, frames ?? [], p, index, h, b.level_epoch !== a.level_epoch ? second : undefined)
         ?? describeUnverifiedActorArrival(first, p, index, h) : undefined;
+      // A terminal victory can leave the epoch unchanged. Bind its actual
+      // animation witness as well, without changing the learning path.
+      const completion = witness && 'resolutionObservation' in witness && witness.resolutionObservation
+        ? {...witness,resolutionObservation:{...witness.resolutionObservation,beforeRef:b.observation_ref,afterRef:a.observation_ref}}
+        : witness;
+      const resolutionObservation = measureRelayReturn(p.steps[index]?.resolutionExplanation?.choice, h.shape,
+        b.observation_ref, a.observation_ref, { before: first, after: second, frames },
+        a.levels_completed > b.levels_completed, completion?.resolutionCompletion?.frameIndex);
+      const proof = resolutionObservation ? { ...completion, resolutionObservation } : completion;
       if(!h.shape||b.level_epoch!==a.level_epoch)return {events:[],...proof};
 
       const before=decode(first,h.shape,h), after=decode(second,h.shape,h), step=p.steps[index]!;
+      // Record the independent reading before learning new bindings. The
+      // renderer will compare it with the original forecast, never the next
+      // plan (which may already have revised an occluded foothold).
+      if (resolutionObservation && after && step.relay
+        && step.resolutionExplanation?.choice?.criterion === 'actors.follow_required_route') {
+        const pose = relayPose(after, h);
+        const missed = missedSupports.get(a);
+        if (pose && !sameRelayPose(pose, step.relay.after)) {
+          const loc = (id: number) => point(decodeCell(id));
+          Object.assign(resolutionObservation, { reading: {
+            actors: pose.actors.map(loc), load: pose.loads.map(loc), reflector: pose.reflectors.map(loc),
+            support: pose.supports.map(loc), subject: (pose.subjects ?? []).map(loc),
+          } });
+        } else if (pose && before && missed?.step === step && missed.before === b && step.to
+          && h.supports[step.to] && h.supports[step.to] === tileKey(before.tiles.get(step.to))) {
+          const loc = (id: number) => point(decodeCell(id));
+          Object.assign(resolutionObservation, { recheckedSupport: {
+            at: point(step.to), first: missed.first.map(loc), later: pose.supports.map(loc),
+            pattern: [...before.tiles.get(step.to)!.pixels],
+          } });
+        }
+      }
       if(!before) return {events:[],...proof};
       const risk = h.riskExperiment;
       if (p.offer.experiment && risk && !step.experimentStep) {
@@ -7342,6 +7551,11 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       if(handoff)recordRepeatedTransition(h,b,a,action);
       if(p.offer.kind==='test_observed_object_interaction'&&!p.offer.testsAccessTo?.length&&step.to!==undefined
         &&!step.relay&&h.transfer?.verifiedRoster&&before.actors.length<h.transfer.verifiedRoster.colors.length){
+        const proposed = p.offer.steps[index + 1];
+        if (proposed?.contact && proposed.actor === step.actor && proposed.from === step.to
+            && after.active.cell === step.to && after.active.ink === step.actor)
+          h.proposedContact = { actor: step.actor, from: step.to, command: proposed.action.action_ref,
+            target: proposed.contact, tile: proposed.tile, before: b.observation_ref, after: a.observation_ref };
         const prior=h.incompleteRosterReturns;
         const visits=prior?.at(-1)?.reference===b.observation_ref ? prior.slice(-18) : [{state:batteryState(b),reference:b.observation_ref}];
         visits.push({state:batteryState(a),reference:a.observation_ref});
@@ -7370,6 +7584,15 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       if(p.offer.kind==='test_gate_response_after_repeated_route'&&step.select===after.active.ink&&h.revisionCause)
         h.revisionCause={...h.revisionCause,signature:a.frame_hash};
       keepMotionEvidence(h,b,a,before,after);
+      const upcoming = p.steps[index + 1];
+      const approach = p.offer.alignment;
+      if (approach && p.offer.kind === 'approach_a_visible_transfer_alignment' && upcoming?.to && upcoming.tile
+          && after.active.ink === step.actor && after.active.cell === step.to && upcoming.from === step.to
+          && after.tiles.has(upcoming.to) && tileKey(after.tiles.get(upcoming.to)) !== upcoming.tile) {
+        h.approachChange = { actor: step.actor, start: p.steps[0]!.from, mirror: approach.mirror,
+          stance: approach.stance, destination: approach.destination, square: upcoming.to, expected: upcoming.tile,
+          observed: tileKey(after.tiles.get(upcoming.to)), before: p.binding.observation_ref, after: a.observation_ref };
+      }
       const interruption = changedApproach(p, index, after, a);
       if (interruption) {
         h.interruptedApproach = interruption;
@@ -7685,7 +7908,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         if (actor || coverage) {
           const reviewEvidence = [actor?.observed, coverage?.observed].filter(Boolean).join(' ');
           const comparison = observedTrackedRegions(frames, second, [...(actor?.focus ?? []), ...(coverage?.focus ?? [])]);
-          return { events: [], reviewEvidence, ...(comparison ? { resolutionAnimation: comparison } : {}) };
+          return { events: [], reviewEvidence, ...(comparison ? { resolutionAnimation: comparison } : {}), ...proof };
         }
       }
       return {events:[],...proof};

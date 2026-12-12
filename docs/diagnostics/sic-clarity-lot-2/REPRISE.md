@@ -1,32 +1,64 @@
-# SIC — lot 2 | Point de reprise
+# Livraison du lot 2 · PR [#324](https://github.com/yannick-fontan-1981/sra-playground/pull/324)
 
-Branche `codex/sic-clarity-lot-2` issue de main PR #318 `966661d1a2537918c5bb9be20f980efafdabd2ef`. Dernière source de production `cb1edceabd04ab5cf431d932367d3a9a02271fd6`. Les revues 15–16 ont été déposées sur `f04b17260c1f50cb83cdcaf404ca70400a97dccc`, puis les preuves 17–18 sur `3d054e2ff4a8cf059086e526cb745acca6521e77`. Le présent assemblage améliore l’essai isolé de A43 et regroupe les liens. Les SHA des reçus restent distincts.
+## Correction après la première qualification combinée
 
-**[Bilan des 22 jeux](BILAN.md) · [342 repères Playground](PLAYGROUND.md) · [Sources, artefacts et empreintes](review-index.json) · [Rapprochement des cinq lots](rapprochement-observed.md) · [État opérateur](operator-checkpoint.json) · [Historique](HISTORIQUE.md)**
+Source `105fbf2eb56b989b6a86c1898673a20bb8bdc202`, arbre `42f3b865100c0e79be9ce9565ce2c2f08ee14880`. Retained 48909518830, archive 16587786802, et contact du run 48909518769, archive 16588612232, sont passés. Le contact compte 33 champs, 33 images et 73 liens. Le contrôle strict de PR 48909523858 passe. Continuité 48909523861 réussie, 30 jobs dont l’agrégat.
 
-## Prochaine action exacte
+Sur [48909518865](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48909518865), dix groupes, 22 jeux, 143 niveaux, 3 888 gestes dans les budgets F, sans Undo ni Reset. 1 146,523 s cumulées, dont 1 098,937 s décomptées. Du plan à l’agrégat 898,596 s et pic de dix jobs. Les commandes, effets, trajectoires, préfixes et décisions sont identiques. Seuls des décomptes de références augmentent sur 217 gestes BP35, 18 MEMO et un R11L. Le comparateur strict vérifie aussi les sources des budgets et l’absence de recul de ces décomptes.
 
-Lors de l’intégration commune, ouvrir **R11L L4 A42, A43 puis A44** depuis la session continue de L1. Pour A42, accepter un fait de refus prouvé même si la prédiction a échoué. Vérifier séparément le centre testé (33, 56), le marqueur essayé en (20, 59) et la pièce restée en (47, 45). Contrôler le lien du retour de A42 vers la décision de A43. À A43 c’est le marqueur en (47, 53) qui devient actif. À A44 la pièce rejoint (25, 44). Échanger les reçus doit annuler la substitution.
+Le panneau ordinaire ne conservait que 10 172 compositions et 1 492 replis. Les écarts suivants bloquaient la fusion.
 
-Poursuivre par **UPST L3 A28** puis **CATR L4 A44–46, L5 A49–50 et A111**. Reproduire le [comparateur des huit retours](common-candidates/observed-priority/review.md) avec les artefacts 16406863294 et 16406359189. Vérifier une seule alternative à la fois, les images avant et après et le maintien des verdicts indépendants de Why et Check. Les [17 groupes de cas et les 14 contrôles SS07](common-integration.md) restent à rapprocher dans le code commun. Reprendre en particulier DNOI et M0R0 pour les Check manquants.
+- COMB A1 Check puis Observed. Première erreur de la projection intégrale C13 dans 48909518769. Sans plateau, le lecteur rétablissait un essai direct que le contour avait écarté. Vérifier les deux formes complètes avec leurs faits, prédiction et preuves. Le test rejette une prédiction contradictoire.
+- [SK48 A93 à A97](delivery/sk48.json). Le test de contact a changé de formulation. Les cinq choix gardent leurs faits et preuves. La reconstruction exige la forme courante valide et le certificat historique. 13 compositions rétablies, deux replis conservés. Les 372 textes et statuts de L1 à L4 coïncident et 83 contrôles négatifs passent.
+- [CATR A109 et A110](delivery/catr.json). La clé JSON d’un opérande contenait la session. Avec les mêmes décisions, un nouvel identifiant invalidait cinq champs. Vérifier les couples de références, l’ordre, la cible et les témoins avant de neutraliser ce préfixe. Les cinq signatures historiques restent exigées. 46 contre-épreuves. [Le test indépendant](delivery/operand-revalidation.mjs) vérifie aussi huit champs signés et un repli sur deux sessions avec 92 contre-épreuves. Le diagnostic natif local de ces gestes va jusqu’à L5, la qualification complète relève du workflow ordinaire.
+- [DNOI](delivery/dnoi.json). Le lecteur de main ajoute aux faits le clic, la taille, les retours de même couleur et le préfixe de la réparation. [Les 177 comparaisons avant et après](delivery/dnoi-review.json) lient chaque certificat initial au nouveau choix complet. Les deux lecteurs retrouvent les mêmes commandes et observations sur les mêmes plateaux. Les 59 Check sont identiques. Les 59 Why et les 59 Observed sont reformulés et 767 contre-épreuves passent. Aucune admission supplémentaire. Ces 118 changements sont les seuls textes différents attendus dans le panneau.
+- BP35 A311, lien vers L8 A272. Le bon plateau et le bon retour étaient ciblés, mais au-delà de 96 gestes le résumé conservait une zone modifiée à droite au lieu du clic. Les deux empreintes observées 0cb343fa et bd6eb873 correspondent exactement à la zone [43,21,59,54] au pas 2, sur les 1 726 pixels modifiés. La comparaison des plateaux C13 A272 et A273 rétablit le cadrage 7 × 7 du clic (33,3). Conserver la même preuve compacte au débordement, sans changer les 33 empreintes attendues.
 
-## Résultat vérifié
+Pour reproduire les diagnostics ciblés, lancer `node scripts/check-sic-choice-rationale.mjs CODE auto /tmp/CODE.jsonl 1 sic` avec les références de budget du [workflow](../../../../.github/workflows/sic-lot2-ordinary.yml). Passer le journal .audit.jsonl et le dossier extrait de 16539490157 aux scripts [SK48](delivery/verify-sk48.mjs), [CATR](delivery/verify-catr.mjs) et [DNOI](delivery/verify-dnoi.mjs), avec un troisième argument de sortie JSON pour CATR et DNOI. Les journaux ciblés sont des diagnostics locaux de l’arbre de travail. Requalifier sur SHA propre les relectures, la continuité, les 22 parcours et les liens. Attendre ces contrôles avant fusion et avant reconstruction pour le site. Garder les accès privés et suspendre C14.
 
-22 jeux, 143 niveaux, 3 888 actions distinctes, 11 664 champs, contrôlés sur les sources de chaque ligne. Les 139 Why absents sur F ont un candidat. **5 566 avis favorables** se répartissent en 2 407 Why, 3 039 Check et 120 Observed. Les 6 098 autres champs ne sont pas proposés. Ces chiffres ne mesurent pas les couleurs de l’écran. Les textes des trois priorités restent identiques à ceux de 046. Leurs notes antérieures sont conservées, dont UPST sur 5c.
+## Code combiné prêt à qualifier
 
-| Série | Source et reçu depuis L1 | Contrôle et portée |
-|---|---|---|
-| 15 · SNAR | `8216c070312c77c6eb4ed8a8881638178767f7b7` · [48548855768](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48548855768) | 297 tests · 6 niveaux · 163 actions · 163 / 163 / 0 · **4,1/5** |
-| 16 · RE86 | `bd7359e19d5cfd8358f7f853a3975dffd5f0b03d` · [48549146496](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48549146496) | 299 tests · 8 niveaux · 561 actions · 561 / 561 / 0 · **4,4/5** |
-| 17 · R11L, UPST, CATR | `4373f85f21e7e3b9359c5aad32abb1598c49d92a` · [48550034475](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48550034475) | 303 tests · 18 niveaux · 290 actions · 110 faits transmis. Les trois écarts CATR sont repris en série 18. |
-| 18 · CATR | `cb1edceabd04ab5cf431d932367d3a9a02271fd6` · [48551471206](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48551471206) | 304 tests · 6 niveaux · 121 actions déjà comptées · 429 positions et 101 mouvements vérifiés sur les 36 retours concernés. |
+Le point `526de09ab552a59cf97e2a893e15dde7ff0db01b` précède la résolution des conflits avec `e11361ea`. Le registre de 24 827 signatures reconstitue les deux parents à l’octet. Les 28 tests d’import passent. [Comparaison des décisions et textes avant mise à jour](delivery/retained-proof.json). Les sources scope attendues ont les empreintes dbc9f6ff et 420bc2c7, les références obsolètes de l’index étaient 1bcec941 et e3507b6f. Le navigateur garde son index 838d5d8b. Les 942 champs G et 15 champs F sont identiques.
 
-Tous ces rejeux retrouvent les préfixes F. Les journaux restent dans les artefacts. Les contrôles physiques et les décisions de revue figurent dans les dossiers liés.
+[Contact](delivery/contact-preflight.json). L’ancien catalogue ne répertoriait pas les admissions S25. Avec les reçus alignés sur les décisions S25, neuf Why de SS01 restaient altérés par la reformulation d’un test directionnel déjà explicite. Le producteur conserve désormais ce test, même si la liste des directions est une sélection parmi des clics. Reconstruction indépendante des 241 décisions directes sur les deux corpus. Les 837 gestes et 2 511 champs S25 correspondent. Les quatre contacts physiques historiques restent vérifiés.
 
-## Exemples et preuves
+Contrôles à suivre sur le commit de fusion de branche, puis sur la PR. Les workflows retained et Campaign 13 vérifient les témoins, les archives et le rendu. [La campagne ordinaire](../../../../.github/workflows/sic-lot2-ordinary.yml) compare dix groupes de durées équilibrées aux 22 reçus F, sans changer les budgets. Capturer le premier écart, son champ, sa décision et son texte avant toute correction. Contrôler les jobs de la PR avant intégration. Publication en attente.
 
-- [SNAR L5 A103–106 et A114–115](snar-review-8216c070.md). « The known opening … » devient « The earlier crossing at row 7, column 6 remains occupied, but the passage at row 8, column 7 opened after Space. » Le retour de A104 explique le choix de Right à A105. Le deuxième témoin conserve sa cible. [Test de six substitutions](common-candidates/snar/README.md).
-- [RE86 L8 A411–412](re86-review-bd7359e1.md). Le changement de dimensions ne disait pas pourquoi il fallait revenir ensuite à la taille finale. « The selected route uses a temporary width of 22 pixels to touch the magenta source at pixel (10, 21). » Le Check immédiat reste 19 × 7. Contrôler A419–420, A430, A448–452, A458–466, A494–496 et A533. [Test de quatre échanges](common-candidates/re86/README.md).
-- [R11L, UPST, CATR](common-candidates/observed-priority/native-verification.md). À R11L A43, « The selected piece » a été retiré du candidat au profit de « The mark at pixel (47, 53) became active. » À UPST A28, la salle s’ouvre et les deux pièces deviennent accessibles. À CATR A111, « reversed the arrangement » devient dans l’essai une séparation horizontale de 5 à 11 pixels. En A44, A45 et A49, les cibles déjà reconnues avant le clic donnent respectivement 1/5, 2/6 et 2/4. [Anglais et références](common-candidates/observed-priority/candidate-review.json).
+## Synchronisation avec le site 386
 
-Le lecteur isolé produit 110 phrases, dont huit paires relues ici. Il rejette 103 variantes invalides. Aucun avis supplémentaire ne découle de ce nombre. Les 14 tests locaux des priorités passent sur les témoins. [Le contrôle de périmètre](source-boundary.json) confirme l’identité de la grammaire, du rendu et des registres communs avec la base. Aucun essai de navigateur, changement d’admission, fusion sur main, campagne globale ou publication du site.
+Branche `codex/sic-clarity-lot-2` à `49668af600cc272f12e136408b29dcf60ba7d480`. Main `e11361eafc109901e2beeaf1a0eb017d51dd500e` et source Sites `be78ed74f181f6800e68a27e92f0f312c7121a83` ont exactement l’arbre `fb4b3e7485ac0b1e86b19e0d202d0d38e363afae`. Ancêtre commun `a892ea9f`, avance 103, retard 152. Les runs 48825834019 et 48825834068 réussissent sur l’ancienne source uniquement.
+
+- 48825813211, job 150126578612. Les 28 tests passent, puis la reconstruction de l’index échoue au contrôle du diff. Première différence dans review-scope.json, empreinte attendue dbc9f6ff, valeur obsolète 1bcec941. Deux sources scope obsolètes ont produit 148 et 65 diagnostics en excès. Comparer les décisions, textes et empreintes F et G avant de reconstruire.
+- 48825813068, job 150126577362. Premier écart SS01 A3 Check, absent dans la projection du journal S17 et signé 742f6bb7 dans les deux parents. Conserver les contrôles physiques S17 de CASC et SC25. Vérifier les 837 actions de SS01 et SS05 avec les décisions et le journal S25, puis les 11 témoins Chromium.
+- Les deux ensembles de changements de signatures sont disjoints. Reconstituer à l’octet les parents C13 et main. Le registre attendu est `c9a8c84628be0a713ecfc1f14858a392e160246ab8e360c5efc62b974070ad2f`, 24 827 signatures sur 90 jeux, dont 10 369 C13 et 14 458 hors lot. Aucune mise en blanc par défaut.
+- [SS07](delivery/ss07.json) et [contrôle reproductible](delivery/ss07-shared.py). Archives 16539490157 (48811220422) et 16537583499 (48811631160). Les 219 Check partagés ont les mêmes prédictions, commandes, captures et textes. Les producteurs conservent des faits distincts et 23 critères diffèrent dès A39. Conserver les certificats routeLeg du producteur C13. La PR #325 est indépendante.
+
+Prochain contrôle sur le code combiné après résolution des 15 conflits. Vérifier les registres, les budgets, la continuité et les textes et liens du panneau ordinaire des 22 jeux en Chromium. Fusionner après validation, reconstruire depuis main intégré et contrôler COLM A56 et BP35 A311 à l’adresse privée existante. C14 reste en attente.
+
+---
+
+# SIC · Lot 2 · Campagne 13 close
+
+Branche `codex/sic-clarity-lot-2`. Production qualifiée `86ccbcaecc033e0f0b6e39c5392a7e007c2fc254`. Main inclus `1e48ce6c03513fe87ef14be3f751fe5031a7fd01`. Yannick a demandé l’intégration du lot 2 complet à main et la livraison sur le site existant. Vérifier les deux têtes et la version effectivement déployée avant C14.
+
+[Bilan et 22 notes](campaign-13/BILAN.md) · [Cinq axes et versions](campaign-13/checks/notes.json) · [55 gestes avant et après](campaign-13/LECTURE.md) · [Qualification](campaign-13/checks/qualification.json) · [Reproduction](campaign-13/INTEGRATION.md) · [C12](campaign-12/BILAN.md)
+
+## Intégration de main après la clôture
+
+La [PR 324](https://github.com/yannick-fontan-1981/sra-playground/pull/324) inclut aussi main `a892ea9f7bde40ee8f3b8d13615660591a5d0441` (lot 3). Le registre combiné contient 24 301 signatures pour 86 jeux, dont 10 369 du lot 2 et 13 932 hors lot. Les deux registres parents sont vérifiés par empreinte. Une première simulation perdait 61 correspondances sur COLM, M0R0 et RECR. La distinction des teintes à l’écran et du contour des objets rétablit les 11 664 champs de C13 sur les traces archivées. Pour la validation de la source intégrée et son rendu Chromium, consulter les contrôles de la PR.
+
+## Résultat
+
+Les 53 gestes décisifs à deux champs orange, COLM A56 et BP35 A311 ont chacun trois blancs. Les six séries ajoutent 48 Why, 17 Check et 45 Observed. Les 10 259 admissions du lot et les 11 336 signatures externes sont préservées. Sur 11 664 champs, 10 369 sont blancs et 1 295 restent orange. Les 130 relectures concernent huit jeux. Les quatorze autres gardent leur dernière version.
+
+[UPST](campaign-13/passage.md) · [COLM et BP35](campaign-13/gravity-pair.md) · [SS07 et CWSE](campaign-13/transfer-probe.md) · [M0R0 et CGWL](campaign-13/object-route.md) · [COMB](campaign-13/outline.md)
+
+## Reçus à réutiliser
+
+Campagne 48811220422, rendu 16539490157 et témoins 16536437542. Conservation 48811219843, archive 16536573052. Construction depuis la production 48813934830, archive 16537243852. Rapprochement 48815409547, archive 16536854830. Les 633 tests et 28 contrôles historiques réussissent. Les [dix archives natives](campaign-4/sources.json) sont inchangées. Le SHA-256 de `reviews-c13.json.gz` est `a3864a3fed2fde85d2119a9c88d22933029ad82023239bfcb97e833ba8b5444b`.
+
+## Départ C14
+
+La [liste des 318 décisions](campaign-13/checks/proofs.json) contient 232 Observed, 74 Why et 12 Check à relire. Commencer par CGWL A25, où la charge rejoint le bord, puis UPST A22 et A48. Conserver A26 et A43 comme témoins. Reprendre les [155 propositions complémentaires](campaign-13/checks/candidate-fields.json) et [235 absences](campaign-13/checks/candidate-absence.json) avant de modifier les lecteurs. Pour les instantanés de campagne, appliquer `twelfthRegistry` avant `eleventhRegistry`. Si de nouveaux lots sont arrivés sur main, comparer les signatures avant toute reconstruction.
+
+Travailler par petites séries avec tests, reprise et push après chaque série validée. Contrôler séparément Why, Check et Observed, les 10 369 admissions, les 22 notes et leurs cinq axes. Qualifier puis synchroniser et vérifier le registre et le rendu combinés.

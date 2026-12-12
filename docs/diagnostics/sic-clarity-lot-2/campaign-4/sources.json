@@ -1,0 +1,126 @@
+{
+  "archives": [
+    {
+      "kind": "fresh",
+      "run": 48653889696,
+      "source": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "job": 149536518929,
+      "artifact": 16458204205,
+      "sha256": "e0e168c14a516470ff4b1ff255faf47ac2aa5d86b07485cf4a8e44220424387e",
+      "games": [
+        "CATR",
+        "CONN",
+        "SEQN"
+      ]
+    },
+    {
+      "kind": "fresh",
+      "run": 48653889696,
+      "source": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "job": 149536519002,
+      "artifact": 16459728108,
+      "sha256": "b0b56e2c372f7a03ae3c41b71465b77cf76dff63a724ee3f0ae3fe0f03680f47",
+      "games": [
+        "SNAR",
+        "COMB",
+        "COLM"
+      ]
+    },
+    {
+      "kind": "fresh",
+      "run": 48653889696,
+      "source": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "job": 149536518971,
+      "artifact": 16460451199,
+      "sha256": "ca1b3fe4624558e4245842af82490ab0bfc57d53839085be5ab3c7ea0c01a3c3",
+      "games": [
+        "M0R0",
+        "SK48"
+      ]
+    },
+    {
+      "kind": "fresh",
+      "run": 48653889696,
+      "source": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "job": 149536519135,
+      "artifact": 16460240699,
+      "sha256": "10967ff7be9c3adcef48ab9b9c6d558742ad71dc8cb7549063dce22a29ce07c3",
+      "games": [
+        "CWSE",
+        "UPST",
+        "CATL"
+      ]
+    },
+    {
+      "kind": "fresh",
+      "run": 48653889696,
+      "source": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "job": 149536518992,
+      "artifact": 16461315000,
+      "sha256": "49903d3c5aca47ac2b714adce8a283ea923e17025df074b8b46876fd31295683",
+      "games": [
+        "RE86"
+      ]
+    },
+    {
+      "kind": "fresh",
+      "run": 48653889696,
+      "source": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "job": 149536518957,
+      "artifact": 16458629794,
+      "sha256": "ccebc4c5d3ff8805045f88546115f51e69833acc9f54307074ecb47077713137",
+      "games": [
+        "R11L",
+        "LOGI",
+        "MEMO"
+      ]
+    },
+    {
+      "kind": "fresh",
+      "run": 48653889696,
+      "source": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "job": 149536519046,
+      "artifact": 16460795533,
+      "sha256": "181ca1ca21e9c9dede28e5d0e2824f88aa0f610453b4b8ce25ed7dd758370654",
+      "games": [
+        "BP35"
+      ]
+    },
+    {
+      "kind": "fresh",
+      "run": 48653889696,
+      "source": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "job": 149536519017,
+      "artifact": 16460431831,
+      "sha256": "9a8f67d26771c76d6088a6568d5889988235a3b840dd546303ad91779d224a43",
+      "games": [
+        "AR25",
+        "CGWL",
+        "DNOI"
+      ]
+    },
+    {
+      "kind": "fresh",
+      "run": 48653889696,
+      "source": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "job": 149536519082,
+      "artifact": 16459931942,
+      "sha256": "2fcb7fb0d592152784c46404ba5b83a8a2dff0bffcd086e00c978e64b7cf5617",
+      "games": [
+        "RECR",
+        "SELE"
+      ]
+    },
+    {
+      "kind": "fresh",
+      "run": 48656159747,
+      "source": "bfd8373355acf35ddb00ad0db7a2c67112d58462",
+      "job": 149544703848,
+      "artifact": 16461656309,
+      "sha256": "e0b70a6a46ea8e01181bafd7cfe9b33530429f087b6886e30f773fcf6f16fc21",
+      "games": [
+        "SS07"
+      ]
+    }
+  ]
+}

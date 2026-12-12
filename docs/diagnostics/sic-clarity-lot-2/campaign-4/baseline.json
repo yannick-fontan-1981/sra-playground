@@ -1,0 +1,253 @@
+{
+  "source": "59d8700bc3d945bf59907c57efd8cf6580f050d9",
+  "registrySha256": "4823aa1a44cf4540058098675f8d60e4872415e0811176a17ddda0cae844722e",
+  "fields": [
+    "reason",
+    "expectation",
+    "result"
+  ],
+  "rows": [
+    {
+      "game": "R11L",
+      "score": 4.5,
+      "actions": 97,
+      "levels": 6,
+      "white": [
+        97,
+        97,
+        97
+      ]
+    },
+    {
+      "game": "UPST",
+      "score": 3.8,
+      "actions": 72,
+      "levels": 6,
+      "white": [
+        53,
+        62,
+        57
+      ]
+    },
+    {
+      "game": "CATR",
+      "score": 3.7,
+      "actions": 121,
+      "levels": 6,
+      "white": [
+        47,
+        116,
+        46
+      ]
+    },
+    {
+      "game": "AR25",
+      "score": 4.5,
+      "actions": 255,
+      "levels": 8,
+      "white": [
+        255,
+        255,
+        131
+      ]
+    },
+    {
+      "game": "BP35",
+      "score": 3.8,
+      "actions": 397,
+      "levels": 9,
+      "white": [
+        162,
+        336,
+        274
+      ]
+    },
+    {
+      "game": "CATL",
+      "score": 4.1,
+      "actions": 48,
+      "levels": 6,
+      "white": [
+        48,
+        48,
+        0
+      ]
+    },
+    {
+      "game": "CGWL",
+      "score": 3.8,
+      "actions": 167,
+      "levels": 6,
+      "white": [
+        107,
+        149,
+        38
+      ]
+    },
+    {
+      "game": "COLM",
+      "score": 3.8,
+      "actions": 103,
+      "levels": 6,
+      "white": [
+        67,
+        96,
+        35
+      ]
+    },
+    {
+      "game": "COMB",
+      "score": 4.1,
+      "actions": 90,
+      "levels": 6,
+      "white": [
+        86,
+        86,
+        82
+      ]
+    },
+    {
+      "game": "CONN",
+      "score": 3.7,
+      "actions": 66,
+      "levels": 6,
+      "white": [
+        7,
+        66,
+        44
+      ]
+    },
+    {
+      "game": "CWSE",
+      "score": 4.3,
+      "actions": 195,
+      "levels": 6,
+      "white": [
+        180,
+        193,
+        176
+      ]
+    },
+    {
+      "game": "DNOI",
+      "score": 4.1,
+      "actions": 59,
+      "levels": 6,
+      "white": [
+        57,
+        59,
+        59
+      ]
+    },
+    {
+      "game": "LOGI",
+      "score": 4.3,
+      "actions": 30,
+      "levels": 6,
+      "white": [
+        30,
+        30,
+        30
+      ]
+    },
+    {
+      "game": "M0R0",
+      "score": 3.3,
+      "actions": 210,
+      "levels": 6,
+      "white": [
+        16,
+        52,
+        103
+      ]
+    },
+    {
+      "game": "MEMO",
+      "score": 4.3,
+      "actions": 60,
+      "levels": 6,
+      "white": [
+        60,
+        60,
+        60
+      ]
+    },
+    {
+      "game": "RE86",
+      "score": 4.5,
+      "actions": 561,
+      "levels": 8,
+      "white": [
+        561,
+        561,
+        147
+      ]
+    },
+    {
+      "game": "RECR",
+      "score": 4,
+      "actions": 134,
+      "levels": 6,
+      "white": [
+        107,
+        121,
+        99
+      ]
+    },
+    {
+      "game": "SELE",
+      "score": 4.1,
+      "actions": 117,
+      "levels": 6,
+      "white": [
+        88,
+        93,
+        111
+      ]
+    },
+    {
+      "game": "SEQN",
+      "score": 4.6,
+      "actions": 46,
+      "levels": 6,
+      "white": [
+        46,
+        46,
+        46
+      ]
+    },
+    {
+      "game": "SK48",
+      "score": 4.2,
+      "actions": 348,
+      "levels": 8,
+      "white": [
+        332,
+        338,
+        162
+      ]
+    },
+    {
+      "game": "SNAR",
+      "score": 4.5,
+      "actions": 163,
+      "levels": 6,
+      "white": [
+        163,
+        163,
+        147
+      ]
+    },
+    {
+      "game": "SS07",
+      "score": 3.3,
+      "actions": 549,
+      "levels": 8,
+      "white": [
+        92,
+        462,
+        327
+      ]
+    }
+  ]
+}

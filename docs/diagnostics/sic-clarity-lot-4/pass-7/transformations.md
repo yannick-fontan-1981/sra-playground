@@ -1,0 +1,11 @@
+# LS19 et CN04
+
+Les matrices de la sixième campagne fixent le point de comparaison. Le verdict définitif appartient à la sélection postérieure au rejeu.
+
+**LS19**. A66 et A71 gardent un déficit de quatre gestes. La distance de chaque recharge part de la commande actuelle. Deux délais ne s’additionnent donc pas. La formulation raccourcie conserve les deux valeurs de réserve, le lieu et le caractère prévisionnel. À A204 et A225–227 le trajet inclut une recharge malgré une réserve initialement suffisante. A315–324 gardent les références de rotation et trois temps distincts, réserve avant, au contact prévu puis effectivement mesurée. À A324, vérifier 16, 15 puis 15.
+
+Les deux lectures de masque à un contact de forme doivent différer et conserver la couleur. Une nouvelle forme ne vaut pas correspondance de couleur. Quand le contour en mémoire est accessible, comparer séparément son adéquation avec la sortie. Pour un contour masqué, recompter les carrés sur les deux images. Un nombre inchangé n’empêche pas une nouvelle disposition. Conserver l’incertitude sans référence de sortie. A42 est une hypothèse de changement, A44 et A46 disposent de mesures. À A175, ni A173 ni A174 n’établissent l’origine de l’effet ancien. Garder cette réserve même si la cible blanche est lisible.
+
+**CN04**. A155 garde la distinction entre le dernier quart de tour, le coin de l’enveloppe et le futur alignement dépendant d’autres déplacements. La marche séparée donne le coût restant en tête et regroupe les connexions sur une ligne ou une colonne commune. L’essai de recouvrement ne reçoit pas ce qualificatif. À A202 apparaît un connecteur parmi trois cellules ajoutées. A203 change deux cellules mais conserve les trois connexions aux mêmes sites. Le constat exige l'accord entre le nombre initial mémorisé et les marqueurs relus sur la pièce isolée. A204 et A206 ajoutent des connecteurs. A207–208 examinent encore des pièces, A209–211 changent encore la géométrie. A212 est le premier trajet d’appariement suivant ces essais. Aucune preuve n’isole A202 comme sa cause unique.
+
+Douze tests locaux sur les trois séries de transformations et le contrôle des pas cadrés, y compris le coût restant, le recouvrement, les délais relatifs, la couleur altérée et les preuves absentes.

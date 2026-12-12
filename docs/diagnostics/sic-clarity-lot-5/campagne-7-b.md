@@ -1,0 +1,30 @@
+# Série B · La route, le maintien et le changement de cible
+
+Les [reçus de campagne 6](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48710417075) ont fourni les images, les commandes et les retours de départ. [Le vérificateur](verify-c7-b.py) contrôle les 97 gestes présélectionnés sur six couples jeu et niveau, les 55 transferts et les 91 Why de campagne 6. La lecture de référence passe sur les trois archives de tentative 1. Ces listes sont propres au diagnostic. Seules les décisions éditoriales consignées dans le registre peuvent modifier le rendu.
+
+## SS06 · Après la vérification de l’appui
+
+Au niveau 4, A189 repart de la position réellement atteinte à A188. La phrase héritée comptait les mouvements jusqu’au but. La nouvelle lecture relie Down au prochain Left susceptible de déplacer la charge, de la colonne 13 à la colonne 12, ligne 11. A189 déplace la pièce rouge avant ce contact. Il faut lire A190 pour contrôler l’effet du geste suivant. L’orange reste en ligne 11, colonne 6.
+
+Au niveau 7, A316–324. Après A315, le trajet reprend en ligne 11, colonne 13. L’hérité indiquait seulement la position nécessaire à la réflexion. Le candidat identifie l’arrivée immédiate, le coût en mouvements de la pièce orange et les deux positions du transfert projeté. Le déplacement après A317 ramène aussi la pièce sur une case déjà vue. Le nombre de mouvements concerne cette route et ne mesure donc pas une distance minimale. A325 rejoint la position de départ en ligne 7, colonne 11. A326 rejoint la ligne 12, colonne 16. Ces deux retours ultérieurs ne justifient aucune certitude anticipée.
+
+Au niveau 8, A363–396 puis A401–404. Un mouvement de la pièce rouge compte une fois, une commande qui ne déplace qu’une charge compte zéro. Le geste A363 laisse ainsi 40 mouvements de la pièce pour 42 commandes prévues après cette action. A395–396 préparent le transfert de la charge qui tient la commande de ligne 5, colonne 5. À A397, la pièce rouge reste en place. A398–400 demandent de relire la situation avant de réutiliser la condition à A401. L’hérité conservait le coût mais taisait la dépendance à la commande. Le maintien reste conditionnel, sans attribuer la commande à une deuxième pièce imaginaire.
+
+## SS08 · Maintien et identité
+
+Au niveau 4, A161 rejoint la colonne 8 de la ligne 8. Un second Right peut rejoindre la commande en colonne 9. L’arrivée seule ne démontre pas que les appuis s’activent. Le motif à contrôler reste explicite, comme à A162.
+
+A184–192, A195–199, A206–207 et A210–212. L’hérité demande d’envoyer « l’autre pièce » vers un but. Le candidat distingue la pièce orange de la violette qui maintient la commande en ligne 14, colonne 18. Le vérificateur confronte les deux poses prévues pour chaque geste aux masques de la grille. A184 prévoit un contact neuf commandes plus loin. A192 seulement atteint la case de préparation. A193 et A194 demandent leur propre contrôle du contact. A200–201 séparent la position de départ et le transfert. La suite du trajet est recalculable. Un compte de mouvements peut donc changer au passage d’un plan au suivant. A213 confirme l’arrivée de l’orange en ligne 13, colonne 18.
+
+## SS09 · Reprise ou prévision abandonnée
+
+- A85–110. À A85–86, A93–94, A101–102 et A109–110, le même alignement lointain vise la ligne 14, colonne 7. Son gain géométrique de 14 cases est exact. Seuls deux gestes du projet initial sont exécutés à chaque passage. A86 et A102 signalent un changement de la prochaine case. À A94 et A110, la seule différence de pixels ne localise pas ce même garde. Les alignements proches A87, A95 et A103 conservent leur propre preuve. La proposition lointaine n’explique pas encore la raison de chaque reprise. Ces huit Why restent orange.
+- A315–321. Les retours A305, A307, A309 partagent une empreinte. A306, A308, A310 en partagent une autre. La révision utilise les six références avant A315. La première proposition de sélection cède la place à un alignement après ces répétitions. Le déplacement rapproche la pièce orange de la case de lancement en ligne 2, colonne 9. Le gain de dix cases porte sur la projection jusqu’en ligne 7, colonne 4. Le transfert est contrôlé à A322. L’explication de la révision se répète encore dans le préfixe.
+- A486–487, A502–509. Le candidat précédent disait « object ». Le masque de la pièce magenta est lisible avant la commande. À A487, Down permet de vérifier séparément le déplacement de la magenta et l’entrée de l’orange en ligne 14, colonne 6. À A509, Left fournit la même distinction en ligne 15, colonne 6. Les deux mouvements coexistent à chaque fois.
+- A529–540. Une seule pièce est alors identifiée dans les faits de choix. Les formes adjacentes sont décrites comme des motifs. Le Why distingue la marche et le test envisagé. À A531 le test proposé est Space, puis la commande exécutée à A532 est Up. À A535–540, les déplacements alternent entre les colonnes 3 et 4 de la ligne 11. Les cibles prévues et remplacées sont distinctes des gestes exécutés. La reprise de sélection à A541 ne prouve aucun contact pendant la boucle.
+
+## Choix de lecture et contrôles
+
+Les nouveaux choix de cette série portent exclusivement sur Why. Pour Check, conserver la distinction entre arrivée, maintien, réponse et autre modification visible. Les candidats ne justifient pas de réduire la vérification à la seule arrivée. Pour Observed, distinguer une pose, une variation de motif et une cause. Les trois observations des refus sont évaluées dans la série A. Les témoins SS08 A218, A337–338, A381 et A390–392, SS09 A303, A313, A466–476 et A716–717 restent hors des demandes de changement de cette série.
+
+Exécuter `python verify-c7-b.py RACINE_NATIVE --baseline` sur les archives C6 décompressées puis `python verify-c7-b.py RACINE_NATIVE --rendered RACINE_CHROMIUM` sur les deux ensembles C7. L’option `--out` conserve les résultats par geste. Le contrôle vérifie les références de direction, les masques, la chronologie du préfixe, les trois champs du rendu et l’identité des 146 Why précédents. Le registre et la comparaison globale restent responsables des autres témoins.

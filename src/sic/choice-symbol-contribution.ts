@@ -4,7 +4,7 @@ import type { NativeBox, NativePoint } from '../logos-engine/v6-native-types.ts'
 import type { SymbolConsumer, SymbolStep, SymbolTransaction } from './observed-symbol-transactions.ts';
 import type { VisibleInstruction } from './visible-instruction-card.ts';
 import { choiceRationale } from './choice-rationale.ts';
-import { action, check, count, input, noun, pair, relate, sentences, site, termList, type Clause, type Term } from './reasoning-english.ts';
+import { action, check, count, input, noun, pair, relate, sentences, site, such, termList, type Clause, type Term } from './reasoning-english.ts';
 
 export interface SymbolContributionChoiceFacts {
   instruction: VisibleInstruction;
@@ -79,7 +79,7 @@ export function transferredSymbolChoiceFacts(step: SymbolStep, transaction: Symb
 }
 
 const pixel = ([x, y]: NativePoint) => site(x + 1, y + 1, 'pixel');
-const quantities = (values: readonly number[]): Term => {
+export const quantities = (values: readonly number[]): Term => {
   const totals = new Map<number, number>();
   for (const value of values) totals.set(value, (totals.get(value) ?? 0) + 1);
   const items = [...totals].map(([ink, amount]) => ({ ...count('symbol', amount), ink }));
@@ -111,7 +111,17 @@ export function symbolContributionChoiceRationale(facts: SymbolContributionChoic
     && consumer.required > consumer.alternativeCopies
     && consumer.required - consumer.alternativeCopies <= row.right_values.filter(ink => ink === consumer.value).length
     && consumer.recipe.right_values.length) {
-    later.push(action('need', { subject: noun('recipe', { article: 'a', modifier: 'later' }),
+    // The direct request and the downstream ingredient cannot consume
+    // the same copy. State feasibility only for two independently cited
+    // demands with enough output, without pre-assigning stock locations.
+    if (out && out.value===consumer.value && evidence.includes(out.observationRef) &&
+        row.right_values.filter(ink=>ink===out.value).length >= 1+consumer.required-consumer.alternativeCopies) {
+      const applying = facts.instruction === 'apply_indicated_transformation';
+      const productCount = row.right_values.filter(ink => ink === out.value).length;
+      later.push(action('supply',{subject:applying ? quantities(Array(productCount).fill(out.value)) : noun('recipe',{modifier:'visible'}),tense:'can',
+        object:pair(noun('request',{modifier:'open'}),noun('recipe',{article:'a',modifier:'later'}))}));
+    }
+    if (facts.instruction !== 'apply_indicated_transformation' || later.length < 2) later.push(action('need', { subject: noun('recipe', { article: 'a', modifier: 'later' }),
       object: quantities(consumer.recipe.left_values), purpose: action('produce', { object: quantities(consumer.recipe.right_values) }) }));
   }
   const slot = noun('slot', { of: noun('operand'), location: target });
@@ -125,16 +135,20 @@ export function symbolContributionChoiceRationale(facts: SymbolContributionChoic
   switch (facts.instruction) {
     case 'select_indicated_symbol':
       goal = action('select', { object: symbol, instrument: input(6, facts.target) });
-      clause = facts.transferred ? sentences(
-        action('be', { subject: noun('symbol', { ...(value === undefined ? {} : { ink: value }), location: target }),
-          destination: { preposition: 'in', term: noun('stock') } }),
-        ...(facts.recipeInput && row?.left_values.length && row.right_values.length && value !== undefined && row.left_values.includes(value)
-          ? [action('need', { subject: recipe, object: quantities(row.left_values), purpose: action('produce', { object: quantities(row.right_values) }) }), ...later]
-          : [action('need', { subject: facts.recipeInput ? recipe : noun('request', { modifier: 'open', ...(facts.demand ? {
+      // Put the consuming recipe before the stock location when the selected
+      // symbol is a measured operand. Keep the later demands in plan order.
+      const inStock = action('be', { subject: noun('symbol', { ...(value === undefined ? {} : { ink: value }), location: target }),
+        destination: { preposition: 'in', term: noun('stock') } });
+      clause = facts.transferred ? facts.recipeInput && row?.left_values.length && row.right_values.length && value !== undefined && row.left_values.includes(value)
+        ? sentences(action('need', { subject: recipe, object: quantities(row.left_values), purpose: action('produce', { object: quantities(row.right_values) }) }),
+          action('select', { object: noun('symbol', { ink:value, location:target }), origin: noun('stock'),
+            purpose: action('supply', { object: noun('inputValue', { article:'a', modifier:'required' }) }) }), ...later)
+        : sentences(inStock, action('need', { subject: facts.recipeInput ? recipe : noun('request', { modifier: 'open', ...(facts.demand ? {
           location: pixel([(facts.demand.box[0]+facts.demand.box[2])/2,(facts.demand.box[1]+facts.demand.box[3])/2]) } : {}) }),
-          object: noun('symbol', { article: 'this' }) })]))
+          object: noun('symbol', { article: 'this' }) }))
         : sentences(action('mark', { subject: noun('guide'), object: symbol, location: target }),
-          action('require', { subject: noun('test'), object: noun('selection', { article: 'a' }) }));
+          action('select', { subject: such('SIC'), object: noun('symbol', { article: 'this' }), tense: 'must',
+            purpose: action('use', { object: such('it') }) }));
       expected = check(action('appear', { subject: noun('outline', { modifier: 'selection', of: symbol }), location: target }));
       break;
     case 'load_indicated_operand':
@@ -142,8 +156,8 @@ export function symbolContributionChoiceRationale(facts: SymbolContributionChoic
       clause = facts.transferred
         ? sentences(action('match', { subject: selected, object: noun('inputValue', { modifier: 'next', of: recipe }) }),
           action('be', { subject: slot, state: 'empty' }))
-        : action('require', { subject: slot, object: selected,
-          purpose: action('test', { object: noun('operation', { modifier: 'indicated' }) }) });
+        : sentences(action('need', { subject: noun('operation', { modifier: 'indicated' }), object: noun('inputValue', { article: 'a' }) }),
+          action('fill', { subject: selected, object: slot, tense: 'may' }));
       expected = sentences(check(action('appear', { subject: symbol, destination: { preposition: 'in', term: slot } })),
         check(action('disappear', { subject: outline })));
       break;
@@ -169,8 +183,8 @@ export function symbolContributionChoiceRationale(facts: SymbolContributionChoic
           destination: { preposition: 'without', term: noun('operation', { article: 'a', modifier: 'additional' }) } }))
         : sentences(action('match', { subject: selected, object: request }),
           action('test', { subject: input(6, facts.target), object: noun('delivery', { of: noun('symbol', { article: 'this' }) }) }));
-      expected = sentences(check(action('fill', { subject: symbol, object: request })),
-        check(action('disappear', { subject: outline })), check(action('advance', { subject: noun('game') })));
+      expected = sentences(check(relate('and', action('fill', { subject: symbol, object: request }),
+        action('disappear', { subject: outline }))), check(action('advance', { subject: noun('game') })));
       break;
   }
   return choiceRationale(`symbols.${facts.instruction}`, clause, { ...facts }, evidence, { goal, expected });

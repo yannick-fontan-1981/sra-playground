@@ -37770,7 +37770,7 @@
   "sourceFingerprints": [
     {
       "path": "src/sic/choice-route-rationales.ts",
-      "sha256": "e906ceb243b49a71515f74808adee4888110633ec134d88ded6d6b08a490333d"
+      "sha256": "80ea191f1e27c53c73ce640c0e409a3bfc2fefe60395b5bc96769a4f237f6971"
     },
     {
       "path": "src/sic/choice-structure-rationales.ts",
@@ -37794,7 +37794,7 @@
     },
     {
       "path": "src/sic/framed-contact.ts",
-      "sha256": "e4a43c2058e9605aefc4fbc61af885517ffa7322b8c027b3afe10c39e41101dc"
+      "sha256": "27a642cab7934d438d867cfa708c7cf2ed1d214f28b4862d48d8c04243cd3b88"
     },
     {
       "path": "src/sic/marked-lattice.ts",

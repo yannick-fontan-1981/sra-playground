@@ -81,9 +81,10 @@ test('the executed physical push distinguishes a gap support from freeing an occ
   assert.equal(support.choice.criterion, 'prepared.prepare_boundary_support');
   assert.equal(displacement.choice.criterion, 'prepared.prepare_object_displacement');
   assert.match(support.why, /gap divides 2 regions.*placed object may form.*foothold/);
-  assert.match(displacement.why, /object occupies.*required landing.*whether.*displacement frees/);
+  assert.match(displacement.why, /object at row 2, column 3 blocks the required landing/);
   assert.match(support.why, /free landing beyond.*current position/);
-  assert.match(displacement.why, /free landing beyond.*current position/);
+  assert.match(displacement.why, /contact from row 2, column 2 to check whether the object moves to the free square at row 2, column 4/);
+  assert.doesNotMatch(displacement.why, /minimizes|shortest|foothold/);
   assert.notEqual(support.why, displacement.why);
   assert.equal((support.choice.facts.premise as any).connectsRegions, true);
   assert.equal((displacement.choice.facts.premise as any).destinationOnFloor, true);

@@ -1,0 +1,104 @@
+{
+  "reviewSha256": "c9a8c84628be0a713ecfc1f14858a392e160246ab8e360c5efc62b974070ad2f",
+  "archiveSha256": "891cc4539caf24cc15c1db4978964b43eba1dd1df42fa0bde101945b29a86a5f",
+  "actions": 124,
+  "verifiedFields": 372,
+  "statusAndTextSha256": "0d4ec14b8e3aa15d1cc8fd98f244a8f98a6b0a51288833dc953a3d4e3ce95f78",
+  "changed": [
+    93,
+    94,
+    95,
+    96,
+    97
+  ],
+  "retained": 13,
+  "ledger": [
+    [
+      93,
+      "reason",
+      "exact-4e03469843b8a41340c545fe66780c47acd81064c2a12191cde0dd881f5b7ecb",
+      "cf149a84c4a437719ece33a3960c5c0426860ed9e9549cbd60b7f8000ee0a788"
+    ],
+    [
+      93,
+      "expectation",
+      "exact-c8e5297e54b1a08845ab59889abd5b9f7394e2959b8f7d8512578830386c7e2f",
+      "1887d8ede10f3405f12c5876299a990e0b1d03baf8ed55aded6b565cf8d10b0e"
+    ],
+    [
+      93,
+      "result",
+      "exact-c61908d96dc592048df6a0a3cc6711f7cfad1749c2bfcf1988c8078bdd26f979",
+      "25b901d9342dbbdc4804b1527a21fbc9f16e3c4f12b7cc712e443ee36443b73c"
+    ],
+    [
+      94,
+      "reason",
+      "exact-5b0550d754a77ad204931a94a3579e25e182198964b81e2cbbc4d13a56ec98f9",
+      "cf149a84c4a437719ece33a3960c5c0426860ed9e9549cbd60b7f8000ee0a788"
+    ],
+    [
+      94,
+      "expectation",
+      "exact-b9ddbe98f25a24610fde4714ce49d24328ad0eadf6339e4002ea76d817e98c38",
+      "81fd3dc3606b2f32054fa0ed779e447b60114fb6e0241c5427b36b62b4818ef6"
+    ],
+    [
+      94,
+      "result",
+      "exact-e0d8600a03932d394e6eb20042853cefb9cb619825b59c03dabfe03040e5309e",
+      "fde102a61db808c956f069408911248d359e8eef846e3c4d1a0361bf3a018542"
+    ],
+    [
+      95,
+      "reason",
+      "exact-0d53dfd9d4c06f41d631255a03b7b12f76affc78b0fa5897c27b3b59ad89b6b7",
+      "cf149a84c4a437719ece33a3960c5c0426860ed9e9549cbd60b7f8000ee0a788"
+    ],
+    [
+      95,
+      "expectation",
+      "exact-7262d820423c967394374b7a5f992df8c8c96bf67676668b154634dca7e0230b",
+      "71d81a241e5f066c85e202c1dd501c711d27bab494c2ab2b1fafeb3e3815a3d2"
+    ],
+    [
+      95,
+      "result",
+      "exact-e6a67af83235f0fc3b55bdad737992080184e66e7cc4aa2cf34dbb49462b03dc",
+      "61df82be6e8bf4292415cd827337827e9c3f0b733bfd3ba4ed9e02ecffd8dad3"
+    ],
+    [
+      96,
+      "expectation",
+      "exact-133de8ea120c153a1d2bda125f71bcc530084bab9d718ba9d64b38b926e1564f",
+      "d27c0f6c8092c5b5866ac0ced838aca2679ba32e1258936fc991e27de7f21a7c"
+    ],
+    [
+      96,
+      "result",
+      "exact-ed8a5994b712349d36350b30aa306542d123a2a709acb7fce4d2a4fcdf1e6cd6",
+      "babab42d40150de6db59cbac0e7b1e8993aa2dad2bd0e6737b778fce0e7e6559"
+    ],
+    [
+      97,
+      "expectation",
+      "exact-d0b4f7c90e52e71918e1054702e738cb789e6777812c7ba4d7b313b5066b4905",
+      "81fd3dc3606b2f32054fa0ed779e447b60114fb6e0241c5427b36b62b4818ef6"
+    ],
+    [
+      97,
+      "result",
+      "exact-b264765aeeb842f9456eaf833596553387a3b42cb81e944e7049f8dbb755eeb2",
+      "ccbf64f22a888fc757f0bb6298584efe1c5509f8ea463061acd4a0d70f1d31e9"
+    ]
+  ],
+  "negatives": {
+    "removeWitness": 13,
+    "changeLegacy": 13,
+    "changeGoal": 13,
+    "changeClause": 13,
+    "anotherDistance": 13,
+    "unmatchedSource": 13,
+    "removeReturn": 5
+  }
+}

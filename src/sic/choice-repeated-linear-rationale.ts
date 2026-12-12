@@ -2,7 +2,7 @@ import type { NativeBox, NativePoint } from '../logos-engine/v6-native-types.ts'
 import { inputChoiceRationale } from './choice-input-rationale.ts';
 import { choiceRationale } from './choice-rationale.ts';
 import type { ObservedCommandChoice } from './observed-command-frontier.ts';
-import { action, check, count, input, noun, sentences, site } from './reasoning-english.ts';
+import { action, check, count, input, noun, relate, sentences, site, such } from './reasoning-english.ts';
 
 export interface RepeatedLinearChoiceFacts {
   readonly point: NativePoint;
@@ -31,7 +31,10 @@ export function repeatedLinearChoiceRationale(choice: ObservedCommandChoice, dep
       check(action('change', { subject: noun('board'), manner: 'elsewhere' })),
     );
   return choiceRationale('repeated_linear.' + base.criterion,
-    sentences(depth > 0 ? preparation : context, base.clause),
+    sentences(depth > 0 ? preparation : context, base.clause,
+      ...(depth === 0 ? [check(relate('or', action('remain', { subject: noun('effect', { of: noun('click') }),
+        destination: { preposition: 'on', term: selected } }), action('reach', { subject: such('it'),
+          object: noun('region', { article: 'a', modifier: 'different' }) })))] : [])),
     { ...base.facts, repeatedLines: { ...facts } }, base.evidence,
     { ...(base.goal ? { goal: base.goal } : {}), expected });
 }

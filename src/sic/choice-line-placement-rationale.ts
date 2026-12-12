@@ -1,6 +1,6 @@
 import { choiceRationale } from './choice-rationale.ts';
 import { linePlacementRationale as originalLineChoice, type LinePlacementFacts } from './choice-structure-rationales.ts';
-import { action, check, count, input, noun, pair, sentences, site, termList, type Clause } from './reasoning-english.ts';
+import { action, cellGroup, check, count, input, noun, pair, sentences, site, termList, type Clause } from './reasoning-english.ts';
 
 type Point = readonly [number, number];
 export type LocatedLineFacts = LinePlacementFacts & {
@@ -33,7 +33,8 @@ export function linePlacementRationale(facts: LocatedLineFacts, evidence: readon
   if (facts.restoredRef) clauses.push(action('restore', { subject: noun('return', { of: noun('action', { modifier: 'earlier', evidenceActionRef: facts.restoredRef }) }), object: grid, tense: 'past' }));
   if (facts.needsConfirmation) {
     clauses.push(action('differ', { subject: grid, destination: { preposition: 'from', term: noun('grid', { modifier: 'earlier' }) } }));
-    clauses.push(check(action('preserve', { subject: pair(own, opposing), object: noun('role', { modifier: 'earlier', plural: true }) })));
+    const candidate = facts.clickPoint ? noun('mark', {modifier:'controlled', ...(ownInk === undefined ? {} : {ink:ownInk})}) : own;
+    clauses.push(check(action('preserve', { subject: pair(candidate, opposing), object: noun('role', { modifier: 'earlier', plural: true }) })));
   }
   if (facts.immediate || facts.ownLineLength > 1) {
     const earlier = facts.lineCells?.filter(p => !same(p, selected.point));
@@ -59,12 +60,21 @@ export function linePlacementRationale(facts: LocatedLineFacts, evidence: readon
       clauses.push(action('belong', { subject: noun('cell', { location: cell(selected.point) }), object: count('line', selected.windows, undefined, 'possible') }));
       clauses.push(action('belong', { subject: noun('cell', { location: cell(fewerLines.point) }), object: count('line', fewerLines.windows, undefined, 'possible') }));
     }
-    if (sameWindows.length > 1) clauses.push(action('rank', { subject: chosen, state: 'first', instrument: noun('boardOrder'), destination: { preposition: 'among', term: termList(...sameWindows.map(p => placement(p.point))) } }));
+    if (sameWindows.length > 2) {
+      // Retain the exact final tie, without naming the selected cell twice.
+      const others = sameWindows.filter(p => !same(p.point,selected.point));
+      clauses.push(action('rank',{subject:noun('boardOrder'),object:chosen,
+        destination:{preposition:'before',term:cellGroup(...others.map(p=>cell(p.point)))}}));
+    } else if (sameWindows.length > 1) clauses.push(action('rank', { subject: chosen, state: 'first', instrument: noun('boardOrder'), destination: { preposition: 'among', term: termList(...sameWindows.map(p => placement(p.point))) } }));
     if (tied.length === 1 && !facts.blocks) clauses.push(action('leave', { subject: chosen, object: noun('position', { modifier: 'best' }), tense: 'should', destination: { preposition: 'against', term: noun('reply', { modifier: 'modeled', plural: true }) } }));
-    if (facts.strongestReply) clauses.push(action('use', { subject: noun('comparison'), object: noun('reply', { modifier: 'modeled', location: cell(facts.strongestReply) }) }));
-    if (facts.replyForecast === 'open') clauses.push(action('remain', { subject: noun('completion', { of: noun('line') }), state: 'open', destination: { preposition: 'under', term: noun('reply', { modifier: 'modeled', plural: true }) } }));
+    if (facts.strongestReply && facts.replyForecast === 'open' && tied.length > 1)
+      clauses.push(action('remain',{subject:noun('completion',{of:noun('line')}),state:'open',
+        destination:{preposition:'after',term:noun('reply',{modifier:'modeled',location:cell(facts.strongestReply)})}}));
+    else if (facts.strongestReply) clauses.push(action('use', { subject: noun('comparison'), object: noun('reply', { modifier: 'modeled', location: cell(facts.strongestReply) }) }));
+    if (facts.replyForecast === 'open' && !(facts.strongestReply && tied.length > 1)) clauses.push(action('remain', { subject: noun('completion', { of: noun('line') }), state: 'open', destination: { preposition: 'under', term: noun('reply', { modifier: 'modeled', plural: true }) } }));
   }
-  if (facts.clickPoint) clauses.push(action('select', { subject: click, object: noun('cell', { location: cell(selected.point) }), destination: { preposition: 'in', term: grid } }));
+  if (facts.clickPoint) clauses.push(action('select', { subject: click, object: noun('cell', { location: cell(selected.point) }),
+    ...(!facts.needsConfirmation ? {destination: { preposition: 'in' as const, term: grid }} : {}) }));
   const checks: Clause[] = [check(action('appear', { subject: own, destination: { preposition: 'in', term: grid } }))];
   if (facts.immediate || facts.ownLineLength > 1) {
     checks.push(check(action('complete', { subject: own, object: noun('line', { of: count('mark', facts.lineLength), ...(lineDirection ? { modifier: lineDirection } : {}), ...(facts.lineCells?.length ? { location: termList(...facts.lineCells.map(cell)) } : {}) }) })));

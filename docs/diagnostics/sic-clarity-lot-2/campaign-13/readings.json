@@ -1,0 +1,313 @@
+{
+  "UPST": {
+    "19": [],
+    "20": [
+      "expectation",
+      "result"
+    ],
+    "21": [
+      "expectation",
+      "result"
+    ],
+    "22": [],
+    "23": [],
+    "24": [
+      "expectation",
+      "result"
+    ],
+    "25": [],
+    "26": [],
+    "27": [
+      "expectation",
+      "result"
+    ],
+    "28": [],
+    "41": [],
+    "42": [
+      "expectation",
+      "result"
+    ],
+    "43": []
+  },
+  "COLM": {
+    "55": [],
+    "56": [
+      "reason",
+      "expectation"
+    ],
+    "57": [
+      "reason",
+      "expectation"
+    ],
+    "58": [
+      "reason",
+      "expectation"
+    ],
+    "59": []
+  },
+  "BP35": {
+    "67": [],
+    "68": [
+      "expectation",
+      "result"
+    ],
+    "69": [],
+    "84": [],
+    "85": [
+      "reason",
+      "result"
+    ],
+    "86": [
+      "reason",
+      "result"
+    ],
+    "87": [],
+    "91": [],
+    "92": [
+      "reason",
+      "result"
+    ],
+    "93": [],
+    "109": [],
+    "110": [
+      "reason",
+      "expectation"
+    ],
+    "111": [],
+    "153": [],
+    "154": [
+      "reason",
+      "expectation"
+    ],
+    "155": [],
+    "194": [],
+    "195": [
+      "reason",
+      "expectation"
+    ],
+    "196": [],
+    "197": [
+      "reason",
+      "expectation"
+    ],
+    "198": [],
+    "202": [],
+    "203": [
+      "reason",
+      "result"
+    ],
+    "204": [],
+    "206": [],
+    "207": [
+      "reason",
+      "result"
+    ],
+    "208": [],
+    "211": [],
+    "212": [
+      "reason",
+      "expectation"
+    ],
+    "213": [],
+    "223": [],
+    "224": [
+      "reason",
+      "expectation"
+    ],
+    "225": [],
+    "310": [],
+    "311": [
+      "reason",
+      "expectation"
+    ],
+    "312": [],
+    "350": [],
+    "351": [
+      "reason",
+      "result"
+    ],
+    "352": [
+      "reason",
+      "result"
+    ],
+    "353": []
+  },
+  "SS07": {
+    "21": [],
+    "22": [
+      "reason",
+      "result"
+    ],
+    "23": [],
+    "25": [],
+    "26": [
+      "reason",
+      "result"
+    ],
+    "27": [],
+    "55": [],
+    "56": [
+      "reason",
+      "result"
+    ],
+    "57": [],
+    "174": [],
+    "175": [
+      "reason",
+      "result"
+    ],
+    "176": [],
+    "180": [],
+    "181": [
+      "reason",
+      "result"
+    ],
+    "182": [],
+    "192": [],
+    "193": [
+      "reason",
+      "result"
+    ],
+    "194": [],
+    "204": [],
+    "205": [
+      "reason",
+      "result"
+    ],
+    "206": [],
+    "314": [],
+    "315": [
+      "reason",
+      "result"
+    ],
+    "316": [],
+    "328": [],
+    "329": [
+      "reason",
+      "result"
+    ],
+    "330": []
+  },
+  "CWSE": {
+    "1": [
+      "reason",
+      "result"
+    ],
+    "2": [
+      "reason",
+      "result"
+    ],
+    "3": [
+      "reason",
+      "result"
+    ],
+    "4": [],
+    "49": [],
+    "50": [
+      "reason",
+      "result"
+    ],
+    "51": []
+  },
+  "M0R0": {
+    "43": [],
+    "44": [
+      "reason",
+      "result"
+    ],
+    "45": [],
+    "46": [],
+    "72": [
+      "reason",
+      "result"
+    ],
+    "73": [],
+    "95": [
+      "reason",
+      "result"
+    ],
+    "96": [],
+    "109": [
+      "reason",
+      "result"
+    ],
+    "110": [],
+    "111": [
+      "reason",
+      "result"
+    ],
+    "112": [],
+    "170": [
+      "reason",
+      "result"
+    ],
+    "171": [
+      "reason",
+      "result"
+    ],
+    "172": [],
+    "180": [
+      "reason",
+      "result"
+    ],
+    "181": [],
+    "185": [
+      "reason",
+      "result"
+    ],
+    "186": [],
+    "189": [
+      "reason",
+      "result"
+    ],
+    "190": [],
+    "199": [
+      "reason",
+      "result"
+    ],
+    "200": []
+  },
+  "CGWL": {
+    "16": [
+      "reason",
+      "result"
+    ],
+    "17": [],
+    "18": [],
+    "19": [
+      "reason",
+      "result"
+    ],
+    "20": [
+      "reason",
+      "result"
+    ],
+    "22": [],
+    "23": [
+      "reason",
+      "result"
+    ],
+    "24": [
+      "reason",
+      "result"
+    ],
+    "25": [],
+    "33": [
+      "reason",
+      "result"
+    ],
+    "34": [],
+    "47": [
+      "reason",
+      "result"
+    ],
+    "48": []
+  },
+  "COMB": {
+    "1": [
+      "expectation",
+      "result"
+    ],
+    "2": []
+  }
+}

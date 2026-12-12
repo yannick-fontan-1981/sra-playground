@@ -1,0 +1,10 @@
+# Prismes dans le Playground expérimental
+
+Branche `experiment/prismes-sra-playground-20261211` depuis `a892ea9f7bde40ee8f3b8d13615660591a5d0441`. Jeu humain PRSM copié depuis [la version autonome vérifiée](https://github.com/yannick-fontan-1981/sra-playground/tree/5fa920c9ec60e446a5e78e0c7768ea0d073ae2ca/experiments/sic-g03-r04/arc3-v3) avec ses deux dépendances. Aucun témoin du banc de recherche n’est embarqué. Le test du fichier autonome est `node experiments/sic-g03-r04/arc3-v3/test.mjs`. Son empreinte SHA-256 attendue est `a1e02cb811962bf4c6da07b7049e77c11c7e0d76e8c03365d84153cb51f00dd0`.
+
+## Conditions arrêtées avant essai
+
+1. Vérifier le choix Experimental, la navigation directe et le jeu manuel. Comparer la grille aux images de la version déjà jouable. Les six niveaux doivent se terminer depuis L1 par 4, 4, 4, 4, 5 et 5 clics, sans saut ni intervention de l'agent.
+2. Dans un contexte vierge, lancer SRA Agent, planification SIC ordinaire, Solve all depuis L1. Un seul moteur, 600 actions au plus par niveau selon le protocole V6, même mémoire après le passage d'un niveau. Pas de changement de solveur ni de correction. Le test en ligne de commande vise le même protocole. Les délais de sécurité de CI sont distincts des budgets de jeu.
+3. Seul le jeu est détenteur de ses règles. Le décideur reçoit la projection publique V6, notamment les images et commandes observables. Les clics de contrôle manuel ne traversent jamais cette frontière. Aucun code PRSM, état du circuit, destination, trajectoire de référence ni solution comme entrée de raisonnement.
+4. Exiger six niveaux crédités et WIN pour conclure à un succès complet. Sinon conserver l'arrêt, les gestes réellement effectués, les premiers retours observés et le dernier niveau crédité. Distinguer une erreur d'interface, une absence de proposition, des actions sans effet et une réponse rejetée. Une victoire sur ces six tableaux publics ne prouverait pas la maîtrise générale de R04. Cette édition montre des indices et autorise des lectures libres.

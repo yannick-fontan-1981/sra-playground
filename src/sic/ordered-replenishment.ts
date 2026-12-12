@@ -1,3 +1,4 @@
+import { sha256Bytes } from '../logos-engine/v6-hash.ts';
 import { measureOrderedRecruitment } from '../logos-engine/v6-ordered-recruitment-geometry.ts';
 import { orderedRecruitmentAlternativesCooperative, orderedRecruitmentSummary } from '../logos-engine/v6-ordered-recruitment-projection.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
@@ -222,6 +223,9 @@ export function createSicOrderedReplenishment(family = orderedReplenishmentId, t
       return { matched, seal_prefix: true, reason: matched ? 'ordered_encounter_confirmed' : 'ordered_encounter_contradicted' };
     },
     record(before, after, command, _first, second, proposal, _index, frames) {
+      const piecesSeen = (line: readonly { type: number; value: number }[]) =>
+        line.map(piece => [piece.type, piece.value]);
+      const refs = { schema: 'sic.queue-observation.v1', beforeRef: before.observation_ref, afterRef: after.observation_ref };
       if (transferObservedEncounter && after.levels_completed > before.levels_completed && proposal.local.interactionRef) {
         scored = { epoch: after.level_epoch, interaction: proposal.local.interactionRef,
           refs: [...proposal.local.evidence.slice(-4), before.observation_ref, after.observation_ref] };
@@ -243,6 +247,9 @@ export function createSicOrderedReplenishment(family = orderedReplenishmentId, t
           const colors = winningLine.map(piece => colorName(piece.value, palette)).join(' → ');
           const projected = types && winningLine.every((piece, i) => piece.type === types[i]);
           return { events: [], resolutionCompletion: witness,
+            ...(projected && frames?.[witness.frameIndex] ? { resolutionObservation: { ...refs, room,
+              frame: witness.frameIndex, frameDigest: sha256Bytes(new TextEncoder().encode(JSON.stringify(frames[witness.frameIndex]))).slice(0, 16),
+              queue: piecesSeen(winningLine), enemy: [], quota: null } } : {}),
             reviewEvidence: `The winning animation shows the opposing queue empty. The controlled survivors read ${colors} from front to back.${projected
               ? ' This matches the projected order.' : order ? ` The projection expected ${order}.` : ' The surviving count matches the projection.'}` };
         }
@@ -266,7 +273,11 @@ export function createSicOrderedReplenishment(family = orderedReplenishmentId, t
         : `The next stage began with ${order} from front to back.${allowance}${next}`
         : order && actual ? `The returned encounter is ${actual.room + 1}, with ${order} in the controlled queue.${allowance}${next} The forecast differs from this arrangement, so SIC ends this plan.`
           : 'The returned board leaves the forecast order unverified. SIC ends this plan to measure the new arrangement.';
-      return { events: [], reviewEvidence };
+      const room = scene?.rooms[scene.current];
+      return { events: [], reviewEvidence, ...(matched && room && actual ? { resolutionObservation: {
+        ...refs, frame: null, room: actual.room, queue: piecesSeen(room.left),
+        enemy: piecesSeen(room.right), quota: actual.quota, phase: actual.phase,
+      } } : {}) };
     },
     state: () => ({ ...state, ...(scored ? { scored } : {}) }),
     restore(value: NativeRecord) {

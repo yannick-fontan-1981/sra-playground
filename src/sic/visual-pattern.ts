@@ -102,6 +102,40 @@ export async function uniquePatternOption(observation: NativeObservation, rows: 
   return { layout, choice, relation, cycles, pattern, patternLaws };
 }
 
+/** Read only the already selected cycle and its witnessed reference card.
+ * No new law, score, tie-break or post-click observation enters this report. */
+export function cycleMismatches(cards: readonly Raster[], missing: number, options: readonly Raster[],
+  selected: number, background: number, laws: VisualPatternChoiceFacts['laws']) {
+  const exclusions: Array<NonNullable<VisualPatternChoiceFacts['exclusions']>[number]> = [];
+  if (!laws || !options[selected]) return exclusions;
+  const inkOf = (r: Raster) => {
+    const inks = new Set(r.flat().filter(v => v !== background));
+    return inks.size === 1 ? [...inks][0] : undefined;
+  };
+  const mask = (r: Raster, ink?: number) => r.map(row => row.map(v => Number(ink === undefined ? v !== background : v === ink)));
+  function compare(law: { period?: number; support_ranks?: readonly number[] } | undefined, dimension: 'color'|'shape', layer?: number) {
+    const period = law?.period;
+    if (!period || period <= 0 || !Number.isSafeInteger(period)) return;
+    const ref = law?.support_ranks?.filter(rank => rank !== missing && Number.isInteger(rank) && !!cards[rank]
+      && (rank - missing) % period === 0).sort((a,b) => Math.abs(a-missing)-Math.abs(b-missing))[0];
+    if (ref === undefined) return;
+    const card = cards[ref]!;
+    const matches = (raster: Raster) => dimension === 'color'
+      ? inkOf(card) !== undefined && inkOf(raster) === inkOf(card) : sameRaster(mask(card, layer), mask(raster, layer));
+    if (!matches(options[selected]!)) return;
+    options.forEach((raster, i) => {
+      if (i === selected || exclusions.some(x => x.rank === i+1) || matches(raster)) return;
+      if (dimension === 'color' && inkOf(raster) === undefined) return;
+      exclusions.push({ rank:i+1, dimension, reference:ref+1, ...(layer === undefined ? {} : { layer }) });
+    });
+  }
+  if (laws.color_laws?.[0]?.law === 'finite_cyclic_value') compare(laws.color_laws[0], 'color');
+  if (laws.geometry_laws?.[0]?.model === 'mask_cycle') compare(laws.geometry_laws[0], 'shape');
+  for (const layer of laws.layers ?? []) if (layer.laws[0]?.model === 'mask_cycle')
+    compare(layer.laws[0], 'shape', layer.palette_value);
+  return exclusions;
+}
+
 export function createSicVerifyPatternChoice(): NativeFamily<Proposal> {
   let state: State | null = null;
   let configuration: ReturnType<typeof visualSequenceConfiguration> | undefined;
@@ -118,6 +152,8 @@ export function createSicVerifyPatternChoice(): NativeFamily<Proposal> {
       const measured = await uniquePatternOption(observation, rows, configuration ??= visualSequenceConfiguration());
       if (!measured) return null;
       const { layout, choice, relation, cycles, pattern, patternLaws } = measured, { active, options } = layout;
+      const exclusions = cycleMismatches(active.rasters, active.missing, options.map(o => o.raster),
+        options.indexOf(choice), layout.background, patternLaws);
       const [l, t, r, b] = choice.box;
       const point: NativePoint = [Math.floor((l + r) / 2), Math.floor((t + b) / 2)];
       const command = { action_ref: 'ACTION6', data: { x: point[0], y: point[1] } };
@@ -143,8 +179,9 @@ export function createSicVerifyPatternChoice(): NativeFamily<Proposal> {
         steps: [{ action: command, expected_after: null, point_binding: binding,
           resolutionExplanation: {
             choice: visualPatternChoiceRationale({ options: options.length, missing: active.missing,
-              cards: active.boxes, target, option: choice.box,
-              laws: patternLaws, relation: relation?.kind, orbit: relation?.orbit }, evidence),
+              cards: active.boxes, target, option: choice.box, optionBoxes: options.map(o => o.box), click: point,
+              laws: patternLaws, relation: relation?.kind, orbit: relation?.orbit,
+              ...(exclusions.length ? { exclusions } : {}) }, evidence),
             why: `${reading} Only one of the ${options.length} available cards fits at position ${active.missing + 1}.`,
             expected: 'The missing space should show the chosen card. The other cards should stay the same.',
           } }],
@@ -171,7 +208,8 @@ export function createSicVerifyPatternChoice(): NativeFamily<Proposal> {
       const boundary = after.levels_completed > before.levels_completed;
       const matched = boundary || fillsTarget(proposal, first, second);
       return { matched, seal_prefix: true, reason: boundary ? 'official_boundary' : matched ? 'predicted_card_observed' : 'predicted_card_unconfirmed',
-        ...(!boundary && matched ? { observed: 'The missing space now shows the chosen card. The other cards stayed the same.' } : {}),
+        ...(!boundary && matched ? { resolutionObservation: {schema:'sic.filled-card.v1',beforeRef:before.observation_ref,
+          afterRef:after.observation_ref,target:proposal.target,preserve:proposal.preserve}, observed: 'The missing space now shows the chosen card. The other cards stayed the same.' } : {}),
         ...(matched ? { sic_need: { id: proposal.needId, status: 'satisfied' } } : {}) };
     },
     record(before, after, _command, first, second, proposal, _index, frames = []) {
@@ -183,6 +221,8 @@ export function createSicVerifyPatternChoice(): NativeFamily<Proposal> {
         const resolutionCompletion = observedCompletionFrame(frames, encloseReturnRegions(proposal.target, proposal.preserve),
           frame => fillsTarget(proposal, first, frame));
         if (resolutionCompletion) return { events: [], resolutionCompletion,
+          resolutionObservation:{schema:'sic.filled-card.v1',beforeRef:before.observation_ref,afterRef:after.observation_ref,
+            frameIndex:resolutionCompletion.frameIndex,target:proposal.target,preserve:proposal.preserve},
           reviewEvidence: 'The winning animation shows the predicted card filling the gap. The other cards in the pattern stayed the same.' };
       }
       return { events: [] };

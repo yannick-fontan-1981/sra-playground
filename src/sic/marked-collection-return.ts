@@ -24,15 +24,16 @@ export function measureMarkedReturn(choice: ProgramChoice, { model }: ProgramWit
   const completed = after.levels_completed > before.levels_completed;
   if (choice.contactTrial || choice.respondentProbe || !choice.actor || !word.length || !frames.length
     || (completed ? proofIndex === undefined : before.level_epoch !== after.level_epoch || before.state !== after.state)) return;
-  const last = proofIndex ?? frames.length - 1;
-  const finish = frames[last];
+  let last = proofIndex ?? frames.length - 1;
+  let finish = frames[last];
   if (!finish || !completed && finish !== second && !same(finish, second)) return;
   const controls = new Set<number>(model.editor_geometry.controls.map((c: { color: number }) => c.color));
   const shown = projectedProgramMembers(finish, choice.display, controls);
   const display = (rows: NativeRows) => projectedProgramMembers(rows, choice.display, controls).map(m => m.color);
   if (!same(shown.map(m => m.color), word)) return;
   const world = (rows: NativeRows) => programWorld(rows, model) as Stack[];
-  const initial = world(first), ends = world(finish);
+  const initial = world(first);
+  let ends = world(finish);
   const refs = { schema: 'sic.marked-return.v1', beforeRef: before.observation_ref, afterRef: after.observation_ref,
     command: choice.action.action_ref, word, lastFrame: last + 1, completed };
   if (region) {
@@ -49,7 +50,30 @@ export function measureMarkedReturn(choice: ProgramChoice, { model }: ProgramWit
   // trajectory field. Require a unique turn and decode the whole board.
   const turn = !roundBase && !next && choice.respondents?.length === 1 ? choice.respondents[0] : undefined;
   const base = roundBase ?? next ?? turn?.base;
-  if (!point(base) || !ends.some(b => same(b.base, base) && same(b.word, word))) return;
+  if (!point(base)) return;
+  // During execution a highlighted instruction may lose its two edge
+  // columns. Its entire interior and position must still match. Keep
+  // requiring full rectangles on the anchor and the final proof frame.
+  const sameEditor = (rows: NativeRows) => {
+    const [x] = choice.display.member_box, [width, height] = choice.display.member_size;
+    if (!width || width <= 2 || !height) return same(display(rows), word);
+    const layout = { ...choice.display, member_box: [x + 1], member_size: [width - 2, height] };
+    const interior = projectedProgramMembers(rows, layout, controls);
+    return interior.length === shown.length && interior.every((m, j) =>
+      m.color === shown[j]!.color && m.bbox[1] === shown[j]!.bbox[1]);
+  };
+  // The native completion witness can fall in a flash in which even
+  // the controlled stack is undecodable. Keep the witness untouched.
+  // For an empty forecast require a stable end of the SAME animation,
+  // before the editor changes or the next board appears.
+  if (completed && turn && !turn.targets.length) {
+    if (last >= frames.length - 1 || !programWordAt(finish, model, base, word)) return;
+    while (last + 1 < frames.length - 1 && sameEditor(frames[last + 1]!)) last++;
+    finish = frames[last]!;
+    if (!same(display(finish), word)) return;
+    ends = world(finish);
+  }
+  if (!ends.some(b => same(b.base, base) && same(b.word, word))) return;
   const neighbors = initial.filter(b => choice.affected.some(box => same(box, wordBounds(b, model))));
   if (!neighbors.length || neighbors.length !== choice.affected.length) return;
   const others = ends.filter(b => !same(b.base, base));
@@ -74,7 +98,36 @@ export function measureMarkedReturn(choice: ProgramChoice, { model }: ProgramWit
       || (!others.length && (!completed || !lastNeighbor))) return;
     const positions = turn.targets.map(t => others.find(b => same(b.base, t.base))!)
       .map(b => ({ base: b.base, layers: b.word.length }));
-    return { ...refs, kind: 'joint', base, positions, initial: total(neighbors), remaining: total(others) };
+    const result = { ...refs, kind: 'joint', base, positions, initial: total(neighbors), remaining: total(others) };
+    const source = neighbors.length === 1 ? neighbors[0] : undefined;
+    if (!source || same(source.base, base)) return result;
+    if (others.length === 1 && !same(source.base, others[0]!.base)
+      && same(source.word, others[0]!.word) && clear(finish, source))
+      return { ...result, vacated: source.base };
+    if (others.length) return result;
+    // Locate the last resolved view of this neighbor. An intermediate
+    // flash can hide a stack, or move it away from its original base.
+    for (let i = last - 1; i >= 0; i--) {
+      const rows = frames[i]!;
+      if (!sameEditor(rows)) return;
+      const view = world(rows);
+      const seen = view.filter(b => !same(b.base, base));
+      if (!seen.length) continue;
+      if (seen.length !== 1 || view.length > 2 || !same(seen[0]!.base, source.base) && view.length !== 2) return;
+      const neighbor = seen[0]!;
+      if (!same(neighbor.word, source.word.slice(-neighbor.word.length))) return;
+      let start = last + 1;
+      for (let j = last; j > i; j--) {
+        const frame = frames[j]!, stable = world(frame);
+        if (stable.length !== 1 || !same(stable[0]!.base, base) || !same(stable[0]!.word, word)
+          || !clear(frame, source) || !clear(frame, neighbor)) break;
+        start = j;
+      }
+      if (start >= last) return;
+      return { ...result, lastFrame: last + 1, source: source.base, sighting: neighbor.base,
+        seenLayers: neighbor.word.length, seenFrame: i + 1, clearFrom: start + 1 };
+    }
+    return;
   }
   let reduction = {};
   if (completed && lastNeighbor?.word.length === 2) {
@@ -154,7 +207,29 @@ export function observedMarkedReturn(choice: CapturedChoiceRationale, receipt: D
     && r.positions.reduce((sum, p) => sum + p.layers, 0) === r.remaining && (r.remaining > 0 || won)) {
     const findings: Clause[] = [action('show', { subject: reference('frame', r.lastFrame), tense: 'past',
       object: actor, location: at(r.base) })];
-    if (r.initial !== r.remaining) findings.push(action('change', { subject: noun('stack', { modifier: 'other',
+    if (r.vacated !== undefined) {
+      if (f.affectedStacks !== 1 || !point(r.vacated) || r.positions.length !== 1 || r.initial !== r.remaining
+        || same(r.vacated, r.base) || same(r.vacated, r.positions[0].base)) return;
+      findings.push(action('remain', { subject: noun('stack', { article: 'no' }), tense: 'past', location: at(r.vacated) }),
+        action('show', { subject: reference('frame', r.lastFrame), tense: 'past', object: layers(r.remaining),
+          location: at(r.positions[0].base) }));
+      return sentences(...findings);
+    }
+    if (!r.remaining) {
+      if (!won || f.affectedStacks !== 1 || !point(r.source) || !point(r.sighting)
+        || same(r.base, r.sighting) || same(r.base, r.source)
+        || !natural(r.seenLayers) || !r.seenLayers || r.seenLayers > r.initial
+        || !natural(r.seenFrame) || !r.seenFrame || !natural(r.clearFrom)
+        || r.seenFrame >= r.clearFrom || r.clearFrom >= r.lastFrame) return;
+      findings.unshift(action('show', { subject: reference('frame', r.seenFrame), tense: 'past',
+        object: layers(r.seenLayers), location: at(r.sighting) }));
+      if (r.seenLayers !== r.initial || !same(r.source, r.sighting))
+        findings.unshift(action('count', { subject: such('SIC'), object: layers(r.initial),
+          location: at(r.source), tense: 'past', before: noun('run') }));
+      findings.push(action('remain', { subject: noun('stack', { article: 'no', modifier: 'other' }),
+        state: 'visible', tense: 'past', origin: reference('frame', r.clearFrom),
+        destination: { preposition: 'to', term: reference('frame', r.lastFrame) } }));
+    } else if (r.initial !== r.remaining) findings.push(action('change', { subject: noun('stack', { modifier: 'other',
       plural: f.affectedStacks === 1 ? undefined : true }), tense: 'past', origin: layers(r.initial),
       destination: { preposition: 'to', term: layers(r.remaining) } }));
     for (const p of r.positions) findings.push(action('remain', { subject: layers(p.layers), tense: 'past', location: at(p.base) }));

@@ -1,0 +1,424 @@
+{
+  "code": "86ccbcaecc033e0f0b6e39c5392a7e007c2fc254",
+  "registry": "b8b658e4589453e9ff9391fde246149d60c93fdbcecb387cef4ed9819963ab40",
+  "tests": 633,
+  "retention": {
+    "protect": {
+      "C6": 127,
+      "C7": 101,
+      "C8": 83,
+      "C9": 51,
+      "C10": 12,
+      "C11": 33,
+      "C12": 84
+    },
+    "retained": 10259,
+    "external": 11336,
+    "added": 110,
+    "reworded": 0,
+    "sharedChecks": 219,
+    "unchangedReviews": 14,
+    "registry": "b8b658e4589453e9ff9391fde246149d60c93fdbcecb387cef4ed9819963ab40"
+  },
+  "continuity": {
+    "games": 27,
+    "levels": 175,
+    "commands": 8551,
+    "identicalRows": true
+  },
+  "historicalCorporaIdenticalApartFromSource": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "nativeReplayed": [],
+  "nativeSources": [
+    {
+      "sha": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "actions": 3339,
+      "games": 21,
+      "signed": 9040,
+      "lotTwoSignatures": 4227,
+      "changes": 92
+    },
+    {
+      "sha": "bfd8373355acf35ddb00ad0db7a2c67112d58462",
+      "actions": 549,
+      "games": 1,
+      "signed": 1329,
+      "lotTwoSignatures": 1329,
+      "changes": 18
+    }
+  ],
+  "live": {
+    "game": "R11L",
+    "fromLevel": 1,
+    "levels": 6,
+    "actions": 97,
+    "won": true
+  },
+  "browser": {
+    "fields": 11664,
+    "images": 11656,
+    "links": 1260,
+    "jumps": 1442,
+    "captures": 149,
+    "destinations": 33095,
+    "errors": []
+  },
+  "passages": {
+    "images": 8,
+    "actions": [
+      347,
+      367,
+      368
+    ]
+  },
+  "joint": {
+    "fields": 33,
+    "images": 33,
+    "links": 73,
+    "errors": [],
+    "identicalShots": 11
+  },
+  "dom": {
+    "from": "24dac89a1085a61895925e26fd35749ae5360801",
+    "to": "86ccbcaecc033e0f0b6e39c5392a7e007c2fc254",
+    "unchangedWhite": 10259,
+    "unchangedOrange": 1295,
+    "newWhite": 110,
+    "reworded": 0,
+    "admitted": {
+      "reason": 48,
+      "expectation": 17,
+      "result": 45
+    },
+    "fields": 11664,
+    "images": 11656,
+    "links": 1260,
+    "jumps": 1442,
+    "captures": 149,
+    "destinations": 33095,
+    "verified": true
+  },
+  "reviewsSha256": "a3864a3fed2fde85d2119a9c88d22933029ad82023239bfcb97e833ba8b5444b",
+  "scriptIndexSha256": "4c01df3d5b866ca7b429334d1d22eae136eff9d3dd077e10af265c70940d426e",
+  "browserIndexSha256": "838d5d8bca2ebcea5aa12d94fdd7987cafe096933efe8c5993d1f4c6d6a26bcc",
+  "runs": {
+    "campaign": 48811220422,
+    "retained": 48811219843,
+    "siteBuild": 48813934830,
+    "reconciliation": 48815409547
+  },
+  "artifacts": {
+    "contacts": 16536437542,
+    "viewer": 16539490157,
+    "retained": 16536573052,
+    "siteBuild": 16537243852,
+    "reconciliation": 16536854830
+  },
+  "zipSha256": {
+    "16539490157": "4e790c51279b39d21496fdf700db785de55e9d3541b0e5701d41c9e6a5a24a02",
+    "16536437542": "40b1f260a1cd0c44518fd57acf0d9cc3dc56b3db5d6a2e8b5d8afd2955c59cff",
+    "16536573052": "e4deaed63ace76e6e865d0920ea605d26f2f147c613bd4dfca8609d6e33c485b",
+    "16537243852": "3524feddca6971d6dd48fffa71e5e717938c1ee59e81a6ea6951059072c22ca8",
+    "16536854830": "78290bb04aba35ddc98bdaf6caa1cf5efb03b4c4524f3d4245afd0a6c0ef6ece"
+  },
+  "historicalTests": 28,
+  "timing": {
+    "firstJob": "2026-12-11T15:14:30.7556662Z",
+    "lastJob": "2026-12-11T15:35:16.0817725Z",
+    "wallSeconds": 1245.326,
+    "peakJobs": 3,
+    "jobs": {
+      "contact": {
+        "id": 150074794942,
+        "first": "2026-12-11T15:14:30.7556662Z",
+        "last": "2026-12-11T15:18:18.4828511Z",
+        "durationSeconds": 227.727,
+        "steps": [
+          [
+            1,
+            "Set up job",
+            "success"
+          ],
+          [
+            2,
+            "Run actions/checkout@v4",
+            "success"
+          ],
+          [
+            3,
+            "Run actions/setup-node@v4",
+            "success"
+          ],
+          [
+            4,
+            "Read PR 320's retained SS01, SS05, CASC and SC25 journals",
+            "success"
+          ],
+          [
+            5,
+            "Recompute the lot 3 fields and verify the combined registry in Chromium",
+            "success"
+          ],
+          [
+            6,
+            "Run actions/upload-artifact@v4",
+            "success"
+          ],
+          [
+            11,
+            "Post Run actions/setup-node@v4",
+            "success"
+          ],
+          [
+            12,
+            "Post Run actions/checkout@v4",
+            "success"
+          ],
+          [
+            13,
+            "Complete job",
+            "success"
+          ]
+        ]
+      },
+      "render": {
+        "id": 150074795578,
+        "first": "2026-12-11T15:17:16.1155195Z",
+        "last": "2026-12-11T15:35:16.0817725Z",
+        "durationSeconds": 1079.966,
+        "steps": [
+          [
+            1,
+            "Set up job",
+            "success"
+          ],
+          [
+            2,
+            "Run actions/checkout@v4",
+            "success"
+          ],
+          [
+            3,
+            "Run actions/setup-node@v4",
+            "success"
+          ],
+          [
+            4,
+            "Install the existing runtime and Chromium",
+            "success"
+          ],
+          [
+            5,
+            "Run actions/checkout@v4",
+            "success"
+          ],
+          [
+            6,
+            "Check retained archives including the continuity witnesses",
+            "success"
+          ],
+          [
+            7,
+            "Verify the exact registry, command stream and all public returns",
+            "success"
+          ],
+          [
+            8,
+            "Check SIC continuity and the common counterexamples",
+            "success"
+          ],
+          [
+            9,
+            "Run a fresh Solve All on the built Playground",
+            "success"
+          ],
+          [
+            10,
+            "Check rendered explanations, colors, image pixels and evidence links",
+            "success"
+          ],
+          [
+            11,
+            "Run actions/upload-artifact@v4",
+            "success"
+          ],
+          [
+            20,
+            "Post Run actions/checkout@v4",
+            "success"
+          ],
+          [
+            21,
+            "Post Run actions/setup-node@v4",
+            "success"
+          ],
+          [
+            22,
+            "Post Run actions/checkout@v4",
+            "success"
+          ],
+          [
+            23,
+            "Complete job",
+            "success"
+          ]
+        ]
+      },
+      "retained": {
+        "id": 150074792498,
+        "first": "2026-12-11T15:16:53.6056024Z",
+        "last": "2026-12-11T15:18:51.9026161Z",
+        "durationSeconds": 118.297,
+        "steps": [
+          [
+            1,
+            "Set up job",
+            "success"
+          ],
+          [
+            2,
+            "Run actions/checkout@v4",
+            "success"
+          ],
+          [
+            3,
+            "Run actions/setup-node@v4",
+            "success"
+          ],
+          [
+            4,
+            "Exercise the optional joint importer and its negative cases",
+            "success"
+          ],
+          [
+            5,
+            "Build the ordinary Playground with the reviewed sources",
+            "success"
+          ],
+          [
+            6,
+            "Check the exact and historical registries and the retained decisions",
+            "success"
+          ],
+          [
+            7,
+            "Run actions/upload-artifact@v4",
+            "success"
+          ],
+          [
+            13,
+            "Post Run actions/setup-node@v4",
+            "success"
+          ],
+          [
+            14,
+            "Post Run actions/checkout@v4",
+            "success"
+          ],
+          [
+            15,
+            "Complete job",
+            "success"
+          ]
+        ]
+      }
+    },
+    "nativeFullReplays": 0,
+    "liveR11LSeconds": null
+  },
+  "archiveSha256": "4e790c51279b39d21496fdf700db785de55e9d3541b0e5701d41c9e6a5a24a02",
+  "reviewShaByCampaign": {
+    "5": "0681ed52370085531e6fdb374808fb13a671be38",
+    "6": "aef7f570d551eafd49ea096ce5afdb9737707901",
+    "7": "65b49920dac684b0dc04302c22f362f60b296436",
+    "8": "adb559af3c176092e2fef0861d8f1d1a743052b0",
+    "9": "ed26a001489fe6e70c69c6dd5435d7292d3516bc",
+    "10": "69491465ac3511f0f5d14b43fdd1098a4f01bf69",
+    "11": "4643d86e60c396292e43e0591322fcd16f484c39",
+    "12": "24dac89a1085a61895925e26fd35749ae5360801",
+    "13": "86ccbcaecc033e0f0b6e39c5392a7e007c2fc254"
+  },
+  "reviewVersionByGame": {
+    "SS07": "86ccbcaecc033e0f0b6e39c5392a7e007c2fc254",
+    "M0R0": "86ccbcaecc033e0f0b6e39c5392a7e007c2fc254",
+    "BP35": "86ccbcaecc033e0f0b6e39c5392a7e007c2fc254",
+    "RE86": "69491465ac3511f0f5d14b43fdd1098a4f01bf69",
+    "SK48": "69491465ac3511f0f5d14b43fdd1098a4f01bf69",
+    "CGWL": "86ccbcaecc033e0f0b6e39c5392a7e007c2fc254",
+    "AR25": "0681ed52370085531e6fdb374808fb13a671be38",
+    "DNOI": "0681ed52370085531e6fdb374808fb13a671be38",
+    "SNAR": "0681ed52370085531e6fdb374808fb13a671be38",
+    "COMB": "86ccbcaecc033e0f0b6e39c5392a7e007c2fc254",
+    "CWSE": "86ccbcaecc033e0f0b6e39c5392a7e007c2fc254",
+    "CATL": "0681ed52370085531e6fdb374808fb13a671be38",
+    "UPST": "86ccbcaecc033e0f0b6e39c5392a7e007c2fc254",
+    "CATR": "24dac89a1085a61895925e26fd35749ae5360801",
+    "COLM": "86ccbcaecc033e0f0b6e39c5392a7e007c2fc254",
+    "SELE": "0681ed52370085531e6fdb374808fb13a671be38",
+    "CONN": "0681ed52370085531e6fdb374808fb13a671be38",
+    "RECR": "24dac89a1085a61895925e26fd35749ae5360801",
+    "MEMO": "0681ed52370085531e6fdb374808fb13a671be38",
+    "LOGI": "aef7f570d551eafd49ea096ce5afdb9737707901",
+    "SEQN": "0681ed52370085531e6fdb374808fb13a671be38",
+    "R11L": "0681ed52370085531e6fdb374808fb13a671be38"
+  },
+  "sync": {
+    "checkedAtUtc": "2026-12-11 15:38:47 UTC",
+    "before": "665b2aa2f3821d66653ee363d35b024407282351",
+    "main": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01",
+    "after": "665b2aa2f3821d66653ee363d35b024407282351",
+    "ahead": 101,
+    "behind": 0,
+    "result": "Already up to date.",
+    "production": "86ccbcaecc033e0f0b6e39c5392a7e007c2fc254"
+  },
+  "otherLotsIntegration": "main plus lot 2 only",
+  "otherLotsRegistryDeltaOverlap": {
+    "1": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0
+  },
+  "otherLotsCodeConflictHunks": {
+    "1": 18,
+    "3": 17,
+    "4": 9,
+    "5": 27
+  },
+  "missingOptionalCatalogues": [
+    "docs/diagnostics/sic-choice-rationale-109/review-root.json",
+    "docs/diagnostics/sic-choice-rationale-109/review-architecture-b.json"
+  ],
+  "checkpoints": {
+    "selection": "1cecf6f0798968a94b34c2eb06b081fe8b7f5160",
+    "UPST": "23729019f8ee8df915ecba5fa4fa76b35784229b",
+    "COLM and BP35 A311": "37bb7a35e9a7f8ecbf440937f2f67475727ba2c5",
+    "SS07 and CWSE": "a1ebe4744ed469b3987c1d90dd1aa632d4a5c7f5",
+    "BP35": "391b7e8072dba0365dd2b4b65e91ca3b9f13df15",
+    "M0R0 and CGWL": "61143b1ab4f17ae541ce93b74729e87ba80cc507",
+    "COMB": "f6ce8dd24e2b5eb8763f916506838d67456b3069",
+    "projection": "70ec5d7d8fdc433005e7f356fcbf0d6efd413c5a",
+    "qualification": "86ccbcaecc033e0f0b6e39c5392a7e007c2fc254"
+  },
+  "siteBuild": {
+    "runCommit": "9ea0353d6e03515a42611940b0b97ece7758e7c8",
+    "checkout": "86ccbcaecc033e0f0b6e39c5392a7e007c2fc254",
+    "gitTree": "02bf0e30263bed105db14ee68b72603d91c40771",
+    "verifiedFiles": 89,
+    "verificationCommit": "665b2aa2f3821d66653ee363d35b024407282351"
+  },
+  "incidents": {
+    "retentionFirstRun": 48810367202,
+    "correction": "86ccbcaecc033e0f0b6e39c5392a7e007c2fc254",
+    "localBrowser": "interrupted at SS07 A182",
+    "localBuild": "insufficient memory; GitHub production build succeeded"
+  }
+}

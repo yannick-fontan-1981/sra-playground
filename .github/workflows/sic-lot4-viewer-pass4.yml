@@ -1,0 +1,44 @@
+name: SIC lot 4 · all review fields in Chromium
+on:
+  push:
+    branches: [codex/sic-clarity-lot-4]
+    paths: ['docs/diagnostics/sic-clarity-lot-4/pass-4/viewer-request.json']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  summary:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - id: input
+        run: |
+          node -e "for(const [key,v] of Object.entries(require('./docs/diagnostics/sic-clarity-lot-4/pass-4/viewer-request.json'))) {if(!Number.isSafeInteger(v.run)||!['before','after'].includes(key))throw Error();console.log(key+'='+v.run)}" >> "$GITHUB_OUTPUT"
+          npm ci
+          npm install --prefix /tmp/tools --no-save --package-lock=false playwright@1.56.1
+          /tmp/tools/node_modules/.bin/playwright install chromium
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.input.outputs.before }}
+          path: /tmp/before
+          pattern: lot4-*
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.input.outputs.after }}
+          path: /tmp/after
+          pattern: lot4-*
+      - run: node docs/diagnostics/sic-clarity-lot-4/pass-4/viewer.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lot4-rendered-${{ github.sha }}
+          path: /tmp/viewer.json
+          retention-days: 30

@@ -1,0 +1,100 @@
+{
+  "RE86": {
+    "axes": [
+      4.2,
+      4.8,
+      4.7,
+      4.9
+    ],
+    "comments": [
+      "La distinction entre le repère et le motif est nette. Le classement des essais reste dense.",
+      "Les réponses aux commandes sont datées. La pièce est encore hypothétique pendant les premiers essais.",
+      "La première prédiction réutilisée est lisible après le changement de cible. Le passage de plusieurs essais à une identité reste peu expliqué.",
+      "Les deux positions et les échantillons de couleur séparent déplacement compatible et points stables. Les masques limitent les conclusions."
+    ]
+  },
+  "CGWL": {
+    "axes": [
+      4.2,
+      4.4,
+      4.5,
+      4.5
+    ],
+    "comments": [
+      "La fin de chaque animation est identifiable. Les descriptions du plan de transport restent denses.",
+      "Les paires sont des causes possibles, la contradiction est vérifiée sur le plateau.",
+      "La précaution de reprise se lit dans Down puis Up. La première commande qui en découle est localisée.",
+      "Les deux images finales retrouvent la même entrée. La comparaison avec celle-ci demande encore de remonter le journal."
+    ]
+  },
+  "SS07": {
+    "axes": [
+      3.9,
+      4.5,
+      4.3,
+      4.5
+    ],
+    "comments": [
+      "Les passages sont localisés. La liste de positions et la priorité des essais restent difficiles à suivre.",
+      "Une modification locale ne garantit ni transfert ni ouverture durable.",
+      "A367 puis A368 distinguent appui et relâchement sans étendre la conclusion au-delà de la mesure.",
+      "Les passages visibles sont mesurés des deux côtés. Leur ensemble varie au relâchement."
+    ]
+  },
+  "BP35": {
+    "axes": [
+      3.9,
+      4.4,
+      4.2,
+      4.6
+    ],
+    "comments": [
+      "Les coordonnées du centre coïncident avec le Check. Le texte antérieur sur le plan reste long.",
+      "Le lecteur sépare le déplacement durable et la remontée transitoire.",
+      "Le centre mesuré permet de retrouver le départ du geste suivant. La cause de la remontée reste ouverte.",
+      "Les centres sont suivis sur cinq ou vingt-cinq images. Le point extrême est localisé."
+    ]
+  },
+  "SK48": {
+    "axes": [
+      4.0,
+      4.6,
+      4.3,
+      4.5
+    ],
+    "comments": [
+      "Quatre positions et trois éléments ordonnés sont distingués. Les listes restent longues.",
+      "Le constat sépare le mouvement attendu du bleu et la prémisse démentie sur l’orange. Le Why du premier essai est encore incomplet.",
+      "La perte du point d’appui motive l’abandon. Sur les supports, la suite conserve le retour précédent et les dépendances.",
+      "Le chemin et les deux empreintes de forme sont confrontés à la grille. Le contrôle des deux ordres nécessite encore plusieurs repères."
+    ]
+  },
+  "CWSE": {
+    "axes": [
+      3.8,
+      4.2,
+      4.1,
+      4.2
+    ],
+    "comments": [
+      "Les deux projections se lisent plus vite. Le détail des correspondances reste dense.",
+      "La perte provisoire d’une concordance reste une projection. Le décompte provient du choix.",
+      "Le retour précédent et le prochain gain expliquent le maintien de la route. Le détour n’est pas comparé à toutes les variantes.",
+      "Les positions de perte et de gain guident le regard. L’omission ne vaut que pour la suite étudiée."
+    ]
+  },
+  "COLM": {
+    "axes": [
+      4.1,
+      4.3,
+      4.1,
+      4.3
+    ],
+    "comments": [
+      "Les trois teintes rendent l’ordre vérifiable. Les critères de classement restent plus techniques.",
+      "La règle est unique parmi les hypothèses testées, sans universalité implicite.",
+      "La distinction entre rotation de l’ordre et déplacement des cellules posées explique la vérification suivante.",
+      "La colonne et les deux triplets rendent le retour localisable. L’inventaire des autres hypothèses demande de consulter le plan."
+    ]
+  }
+}
