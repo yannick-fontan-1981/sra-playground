@@ -1,0 +1,41 @@
+name: SIC lot 4 · package the integrated site
+on:
+  push:
+    branches: [codex/sic-clarity-lot-4]
+    paths: ['.github/workflows/sic-lot4-integrated-site.yml']
+permissions:
+  contents: read
+jobs:
+  integrated:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: '0831c47de2efed3467355569a24bf52a3ac141e9'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Build the exact tree checked in Chromium
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir /tmp/release
+          git rev-parse HEAD HEAD^{tree} | tee /tmp/release/source
+          test "$(git rev-parse HEAD)" = '0831c47de2efed3467355569a24bf52a3ac141e9'
+          test "$(git rev-parse HEAD^{tree})" = '53bd9a3992537a4d307cbd331a1f27c966c7f5d1'
+          npm ci > /tmp/release/install.log
+          npm run build > /tmp/release/build.log 2>&1 || { tail -n 16 /tmp/release/build.log | cut -c1-200; exit 1; }
+          git diff --exit-code --stat
+          find dist -type f -print0 | sort -z | xargs -0 sha256sum > /tmp/release/checksums
+          echo '14a011a2e708ceccafd397ccb60d031b2f857efa7ec2bc6ba816f22148252b3f  /tmp/release/checksums' | sha256sum --check
+          test "$(wc -l < /tmp/release/checksums)" = 512
+          mv dist /tmp/release/dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lot4-integrated-0831c47de2efed3467355569a24bf52a3ac141e9
+          path: /tmp/release/
+          retention-days: 14
+          include-hidden-files: true
