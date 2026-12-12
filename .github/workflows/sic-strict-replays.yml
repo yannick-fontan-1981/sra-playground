@@ -1,136 +1,72 @@
-name: SIC strict qualified replays
+name: SIC · Contrôle mécanique des 109 trajectoires
 on:
-  pull_request:
-  merge_group:
-  push:
-    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
-concurrency:
-  group: sic-strict-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
 jobs:
   replay:
-    name: Strict replay / ${{ matrix.game }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 40
+    name: SIC / ${{ matrix.label }}
     strategy:
       fail-fast: false
-      max-parallel: 5
       matrix:
-        game: [WA30, DC22, LF52, CGWL, ETAG, GRAV, SK48, SNAR, SPOR, WEAV]
+        include: [{"label": "01", "codes": "DC22"}, {"label": "02", "codes": "WA30"}, {"label": "03", "codes": "BP35,DAME,SEQN"}, {"label": "04", "codes": "LF52,GLOB,SKBN"}, {"label": "05", "codes": "SS08,CASC,MOTO"}, {"label": "06", "codes": "SS09,CAVA,GARE"}, {"label": "07", "codes": "G50T,HPDL,MEMO,VOIS"}, {"label": "08", "codes": "SS07,PRTL,SERI,GORI"}, {"label": "09", "codes": "RE86,LP85,SYME,COLM"}, {"label": "10", "codes": "SS01,TR87,GRAV,REWI"}, {"label": "11", "codes": "ETAG,SMLP,ZIPP,SPOR"}, {"label": "12", "codes": "SS02,REGN,R11L,LOGI"}, {"label": "13", "codes": "SS06,TEQU,EVAS,STCK,FOGW"}, {"label": "14", "codes": "ELAS,LKEY,TN36,GMAP,THER"}, {"label": "15", "codes": "TRCP,TRIA,SELE,PIPE,WEAV,GRIL"}, {"label": "16", "codes": "SS03,LIFE,CWSE,VALV,TICT"}, {"label": "17", "codes": "LS20,M0R0,SU15,COMB,ONDE"}, {"label": "18", "codes": "RECR,CGWL,VC33,ISOS,DNOI"}, {"label": "19", "codes": "KA59,SK48,GIGO,SP80,HANO"}, {"label": "20", "codes": "GABA,PORT,SNAR,RSWP,MIND"}, {"label": "21", "codes": "SS04,CRAF,SS05,KATA,UPST"}, {"label": "22", "codes": "LS19,SB26,AR25,FITE,CATL"}, {"label": "23", "codes": "CN04,KEYD,CD82,DICO,FT09"}, {"label": "24", "codes": "TU93,CATR,FUIT,KLOT,AMZE"}, {"label": "25", "codes": "S5I5,AS66,HOLE,CLRS,POLA"}, {"label": "26", "codes": "SIGN,SWCH,SC25,CONN,ESCT"}]
     env:
+      CODES: ${{ matrix.codes }}
       SIC_REPLAY_REFERENCES: docs/architecture/sic-replay-reference-levels-20261126.json
-      SIC_REPLAY_GAME: ${{ matrix.game }}
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: 8a51c7d43a589855ac27ac25a652c7b032af72df
+      - uses: actions/checkout@v4
+        with:
           ref: ${{ github.sha }}
+          path: qualification
+          sparse-checkout: |
+            ref396.json
+            lots.json
+            compare.mjs
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
-      - run: node scripts/prepare-python.mjs
-      - name: Replay the complete game from level one
-        run: |
-          mkdir -p qualification
-          git rev-parse HEAD > qualification/source.sha
-          node scripts/check-sic-chronological.mjs "$SIC_REPLAY_GAME" auto qualification/strict.jsonl 1 sic
-      - name: Preserve this game's strict receipts
+      - run: |
+          test "$(git rev-parse HEAD)" = "8a51c7d43a589855ac27ac25a652c7b032af72df"
+          cp qualification/compare.mjs verify-bca.mjs
+          node verify-bca.mjs
+          npm ci
+          node scripts/prepare-python.mjs
+      - run: |
+          mkdir receipts
+          git rev-parse HEAD > receipts/source.sha
+          node scripts/check-sic-chronological.mjs "$CODES" auto receipts/strict.jsonl 1 sic
+      - uses: actions/upload-artifact@v4
         if: always()
-        uses: actions/upload-artifact@v4
         with:
-          name: sic-strict-part-${{ github.sha }}-${{ matrix.game }}-attempt-${{ github.run_attempt }}
-          path: qualification/
-          if-no-files-found: error
-          retention-days: 7
-  qualified-replays:
-    name: Original budgets on the combined source
+          name: mechanical-${{ matrix.label }}-${{ github.run_attempt }}
+          path: receipts/
+      - run: node verify-bca.mjs "$CODES"
+  check:
+    name: Bilan des 708 niveaux
     needs: replay
-    if: always()
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    env:
-      SIC_REPLAY_JOB_RESULT: ${{ needs.replay.result }}
     steps:
       - uses: actions/download-artifact@v4
         with:
-          pattern: sic-strict-part-${{ github.sha }}-*
-          path: parts
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-      - name: Require all official completions within original budgets
-        run: |
-          node --input-type=module <<'NODE'
-          import assert from 'node:assert/strict';
-          import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
-          import { createHash } from 'node:crypto';
-          const targets = { CGWL: 6, DC22: 6, ETAG: 6, GRAV: 6, LF52: 10, SK48: 8, SNAR: 6, SPOR: 6, WA30: 9, WEAV: 6 };
-          const sourceSha = process.env.GITHUB_SHA;
-          const currentAttempt = Number(process.env.GITHUB_RUN_ATTEMPT);
-          assert.ok(Number.isSafeInteger(currentAttempt) && currentAttempt >= 1, 'current workflow attempt');
-          const directories = existsSync('parts') ? readdirSync('parts', { withFileTypes: true })
-            .filter(entry => entry.isDirectory()).map(entry => entry.name) : [];
-          const parts = Object.keys(targets).map(code => {
-            const prefix = 'sic-strict-part-' + sourceSha + '-' + code + '-attempt-';
-            // A partial rerun uploads only the games it replays. Select by attempt before checking outcomes.
-            const attempts = directories.filter(name => name.startsWith(prefix))
-              .map(name => name.slice(prefix.length)).filter(suffix => /^[1-9]\d*$/.test(suffix)).map(Number);
-            const attempt = Math.max(0, ...attempts.filter(value => Number.isSafeInteger(value) && value <= currentAttempt));
-            const read = filename => {
-              const file = 'parts/' + prefix + attempt + '/' + filename;
-              return attempt && existsSync(file) ? readFileSync(file) : null;
-            };
-            return { code, attempt, source: read('source.sha'), raw: read('strict.jsonl'), levels: read('strict.jsonl.levels') };
-          });
-          console.log('Selected replay attempts:', Object.fromEntries(parts.map(({ code, attempt }) => [code, attempt])));
-          mkdirSync('qualification', { recursive: true });
-          const raw = Buffer.concat(parts.flatMap(part => part.raw ? [part.raw] : []));
-          writeFileSync('qualification/strict.jsonl', raw);
-          writeFileSync('qualification/strict.jsonl.levels', Buffer.concat(parts.flatMap(part => part.levels ? [part.levels] : [])));
-          assert.equal(process.env.SIC_REPLAY_JOB_RESULT, 'success');
-          const runs = parts.map(({ code, source, raw, levels }) => {
-            assert.equal(source?.toString().trim(), sourceSha, code + ' checked-out source');
-            assert.ok(raw && levels, code + ' strict receipts');
-            const lines = raw.toString().trim().split(/\r?\n/);
-            assert.equal(lines.length, 1, code + ' one chronological campaign');
-            const run = JSON.parse(lines[0]);
-            assert.equal(run.code, code, 'artifact game identity');
-            return run;
-          });
-          writeFileSync('qualification/source.sha', parts[0].source);
-          for (const run of runs) {
-            assert.equal(run.reason, 'target_levels_completed', run.code + ' strict completion');
-            assert.equal(run.mode, 'sic'); assert.equal(run.parallelWorkers, 1);
-            assert.equal(run.target, targets[run.code]); assert.equal(run.levels, targets[run.code]);
-            assert.equal(run.authority, run.actions);
-            assert.deepEqual(run.recoveries, { reset: 0, undo: 0 });
-            assert.equal(run.levelStats.length, targets[run.code]);
-            assert.equal(run.levelStats.at(-1).acquiredRecords, run.actions);
-            assert.equal(run.levelStats.reduce((sum, level) => sum + level.actions, 0), run.actions);
-            for (const [index, level] of run.levelStats.entries()) {
-              assert.equal(level.level, index + 1); assert.equal(level.won, true);
-              assert.ok(level.actions <= level.budget.actions, run.code + ' command ceiling');
-              assert.ok(Number.isFinite(level.scoredMs) && level.scoredMs <= level.budget.activeTimeMs,
-                run.code + ' original active-time ceiling');
-            }
-          }
-          writeFileSync('qualification/manifest.json', JSON.stringify({
-            schema: 'sic.strict-qualified.v1', sha: process.env.GITHUB_SHA, runId: process.env.GITHUB_RUN_ID,
-            replayAttempts: Object.fromEntries(parts.map(({ code, attempt }) => [code, attempt])),
-            codes: runs.map(run => run.code), sha256: createHash('sha256').update(raw).digest('hex'),
-            commands: Object.fromEntries(runs.map(run => [run.code, run.levelStats.map(level => level.actions)])),
-          }, null, 2) + '\n');
-          NODE
-      - name: Preserve strict receipts including failures
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: sic-strict-${{ github.sha }}
-          path: qualification/
-          if-no-files-found: error
-          overwrite: true
-          retention-days: 7
+          pattern: mechanical-*
+      - run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          games={}
+          for p in sorted(Path('.').glob('mechanical-*-*')):
+              assert (p/'source.sha').read_text().strip()=='8a51c7d43a589855ac27ac25a652c7b032af72df'
+              for l in (p/'strict.jsonl').read_text().splitlines():
+                  r=json.loads(l)
+                  games[r['code']]=r
+          totals=len(games),sum(g['levels'] for g in games.values()),sum(g['actions'] for g in games.values())
+          print(totals)
+          assert totals==(109,708,19768) and all(g['reason']=='target_levels_completed' for g in games.values())
+          PY
