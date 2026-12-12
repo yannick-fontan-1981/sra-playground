@@ -1,4 +1,8 @@
-## Résumé ordinaire des 21 jeux
+# Résumé ordinaire des 21 jeux · v389
+
+[Site](https://sra-playground.yannick-fontan.chatgpt.site) · [PR 323](https://github.com/yannick-fontan-1981/sra-playground/pull/323) · [Vérifications et reprise](../progress.md) · [Fichiers servis](live.json)
+
+Les 512 fichiers du build de main `0831c47de2efed3467355569a24bf52a3ac141e9` concordent avec ceux utilisés dans Chromium. Les contrôles après publication confirment les ressources de l’interface sur le domaine privé.
 
 Les notes sur 5 concernent les candidats relus de P10 et P11. La colonne « Certifiés » reprend les positions de P11. Les trois colonnes suivantes comptent les textes blancs réellement affichés par champ. Chaque lien lance SIC depuis L1, puis s’arrête au dernier niveau du jeu.
 

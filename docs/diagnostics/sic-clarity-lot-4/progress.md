@@ -1,4 +1,19 @@
-# SIC · lot 4 · campagne 11
+# SIC · lot 4 · livraison v389
+
+[PR 323 fusionnée](https://github.com/yannick-fontan-1981/sra-playground/pull/323) et [site privé publié](https://sra-playground.yannick-fontan.chatgpt.site). La branche `codex/sic-clarity-lot-4` a livré les 21 jeux. [Main intégré](https://github.com/yannick-fontan-1981/sra-playground/commit/0831c47de2efed3467355569a24bf52a3ac141e9) `0831c47de2efed3467355569a24bf52a3ac141e9`. Commit local et distant Sites `094653f54428c25ce0a52314a46d3d1c19ff869c`. Arbre partagé `53bd9a3992537a4d307cbd331a1f27c966c7f5d1`. Accès privé inchangé, révision 3.
+
+[Tableau des 21 jeux, notes et captures](delivery/table.md) · [WA30](https://sra-playground.yannick-fontan.chatgpt.site/?game=WA30&runThrough=9#playground) · [LS19](https://sra-playground.yannick-fontan.chatgpt.site/?game=LS19&runThrough=8#playground) · [GRIL](https://sra-playground.yannick-fontan.chatgpt.site/?game=GRIL&runThrough=6#playground)
+
+Chaque lien démarre au L1 en mode SIC. Après résolution, ouvrir Resolution Summary, choisir le niveau et afficher le détail complet. WA30 L9 A608 a deux champs blancs et un Observed orange. LS19 L6 A190 et GRIL L6 A48 restent entièrement orange. Les 21 jeux conservent 1 739 champs blancs sur 11 646, dont 754 Why, 982 Check et 3 Observed. Douze jeux ont uniquement des champs orange.
+
+Après interruption de la compilation locale, [GitHub Actions](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48924647464) a compilé le SHA exact de main. Les 512 fichiers de [l’archive intégrée](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48924647464/artifacts/16595725750) ont été comparés un par un aux dix sorties Chromium et au paquet de publication, qui ajoute le manifeste d’hébergement. Aucun écart.
+
+[Contrôle après déploiement](delivery/live.json) · la version 389 est liée à la source Sites attendue. La page d’accueil et les trois entrées de test ont renvoyé HTTP 200 et référencent les mêmes fichiers que le build. Les 14 ressources téléchargées directement sur le domaine, dont le panneau, ses styles et le worker, concordent à l’octet près. Les jeux, textes, couleurs et clics de preuve ont été vérifiés dans Chromium sur le build identique en CI. Aucune seconde session Chromium n’a été exécutée sur le domaine privé. Les contrôles automatiques du push main reprennent ceux déjà validés sur le même arbre.
+
+**Premier point restant pour P12** · relire les 68 formulations modifiées à des positions certifiées avant toute candidature à l’affichage. Commencer par les Why de SERI. Sur WA30 A608, vérifier séparément le retour du porteur et celui de la charge. Les 8 340 positions certifiées restées orange ne sont pas admises automatiquement.
+
+## Historique de la campagne 11
+
 
 [Bilan](pass-11/README.md) · [Notes et réserves](pass-11/review.md) · [Comparaisons](pass-11/examples.md) · [Preuves](pass-11/evidence.md) · [Suivi P10](history-pass-11.md)
 
@@ -63,4 +78,4 @@ La [PR 323](https://github.com/yannick-fontan-1981/sra-playground/pull/323) est 
 
 [Tableau des 21 jeux et captures](delivery/table.md) · [Par niveau](delivery/timings.json) · [Résultats](delivery/report.json) · [Durées et archives](delivery/checks.json) · [Empreintes du build](delivery/checksums.sha256)
 
-Le [premier relevé de livraison](https://github.com/yannick-fontan-1981/sra-playground/commit/5c52aa4077bb1a24ad770973bd841996f40d1457) est poussé. Le checkout de publication `094653f54428c25ce0a52314a46d3d1c19ff869c` reprend l’arbre exact de main. Des essais de compilation locale ont été interrompus, l’un par le système durant le contrôle TypeScript et l’autre durant la transformation Vite. La source reste inchangée. Premier point ouvert · [compiler sur GitHub Actions](https://github.com/yannick-fontan-1981/sra-playground/actions/workflows/sic-lot4-integrated-site.yml) au SHA intégré, exiger l’empreinte des 512 fichiers, puis publier et vérifier les ressources du site privé.
+Le [premier relevé de livraison](https://github.com/yannick-fontan-1981/sra-playground/commit/5c52aa4077bb1a24ad770973bd841996f40d1457) est poussé. Le checkout de publication `094653f54428c25ce0a52314a46d3d1c19ff869c` reprend l’arbre exact de main. Des essais de compilation locale ont été interrompus, l’un par le système durant le contrôle TypeScript et l’autre durant la transformation Vite. La source reste inchangée. La compilation a réussi sur GitHub Actions. Les résultats et le point de reprise figurent en tête de ce journal.

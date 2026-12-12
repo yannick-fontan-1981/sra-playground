@@ -1,0 +1,120 @@
+{
+  "version": 389,
+  "source": "094653f54428c25ce0a52314a46d3d1c19ff869c",
+  "deployment": "appgdep_6b1cbe91b5a481918587e1b430c194db",
+  "archive": "sha256:d3ec01a1838d304dbdbd29f0bee8fe79ef3c4b9b09b556c2428ffcd7d02f1580",
+  "url": "https://sra-playground.yannick-fontan.chatgpt.site",
+  "main": "0831c47de2efed3467355569a24bf52a3ac141e9",
+  "tree": "53bd9a3992537a4d307cbd331a1f27c966c7f5d1",
+  "buildRun": 48924647464,
+  "buildArtifact": 16595725750,
+  "accessRevision": 3,
+  "entryPoints": [
+    {
+      "path": "/",
+      "http": 200,
+      "entryReferencesMatched": true
+    },
+    {
+      "path": "/?game=WA30&runThrough=9",
+      "http": 200,
+      "entryReferencesMatched": true
+    },
+    {
+      "path": "/?game=LS19&runThrough=8",
+      "http": 200,
+      "entryReferencesMatched": true
+    },
+    {
+      "path": "/?game=GRIL&runThrough=6",
+      "http": 200,
+      "entryReferencesMatched": true
+    }
+  ],
+  "resources": [
+    {
+      "path": "/assets/bundle-DhSwXDTY.json",
+      "http": 200,
+      "sha256": "809bb77585831cb8a43a6e91c2a2e18eec84e8c3a5a772fddb82596823b1cd3a",
+      "matched": true
+    },
+    {
+      "path": "/assets/common_frontier_policy.drm-Dl1WBFy2.json",
+      "http": 200,
+      "sha256": "a6f6fe587dfe5e6d65b19d44b45120bd807d4bfaa80117821999d5bfd4b8d91f",
+      "matched": true
+    },
+    {
+      "path": "/assets/game-worker-Lwhx4L5z.js",
+      "http": 200,
+      "sha256": "c061de182b34fa8c7df5ffebd3dc769caf6e125adcd3bb6b72f8c6b79b509042",
+      "matched": true
+    },
+    {
+      "path": "/assets/index-D90fFkoV.js",
+      "http": 200,
+      "sha256": "449b1f84098e9f301199e0cd83c4f9c43c3609b9f0efdb42b97ee400c86d1605",
+      "matched": true
+    },
+    {
+      "path": "/assets/panel-CDehZWUx.js",
+      "http": 200,
+      "sha256": "188bb022dd57002f16bd8f2b783b51e74664cca28fdbd439f31196fdc365597e",
+      "matched": true
+    },
+    {
+      "path": "/assets/panel-CFp0-bfM.css",
+      "http": 200,
+      "sha256": "0f1c852b1ea757e2c3541aa1353d1f27256b47e604f0d15eb8065256df8ec403",
+      "matched": true
+    },
+    {
+      "path": "/assets/site-header-MleIjQYK.js",
+      "http": 200,
+      "sha256": "d7f7a8622d0bbf840b33f79ea35646b08c9e86a8f5b2a95b072f7127859c28bb",
+      "matched": true
+    },
+    {
+      "path": "/assets/strategy-g4UuL-Tb.drm",
+      "http": 200,
+      "sha256": "6e8aee941d56511273be79222b03c88d092cdc3ca1c295c91509b9cc93b15f44",
+      "matched": true
+    },
+    {
+      "path": "/assets/styles-BveUbdwx.js",
+      "http": 200,
+      "sha256": "785597bca2e7dd97a652a20a197c077079e635a5663433448e0e1d9fd8c98a64",
+      "matched": true
+    },
+    {
+      "path": "/assets/styles-DTHSFyrN.css",
+      "http": 200,
+      "sha256": "b93a31c131c9bd5faacc941c3da51811ac7ee8defcef0bcff5ab55018227e364",
+      "matched": true
+    },
+    {
+      "path": "/assets/v6-agent-worker-DVYuqSXp.js",
+      "http": 200,
+      "sha256": "01a9d50e8da5e3751da9e062d252eaa711e0bf22595e9f85ecf249f9b8da1094",
+      "matched": true
+    },
+    {
+      "path": "/python/custom-games.zip",
+      "http": 200,
+      "sha256": "44d108fe4feed3ce0c9587e90f071876b13730af8136cd54cbfa5c1562d87822",
+      "matched": true
+    },
+    {
+      "path": "/python/official-games.zip",
+      "http": 200,
+      "sha256": "90b5aeaee21ec11285799287445b33d3c19f4ea4894a8a60964117f7757f59ed",
+      "matched": true
+    },
+    {
+      "path": "/sic-explainability-progress.json",
+      "http": 200,
+      "sha256": "930355c36d3eedcda8e404c7133f4fdd983c1dfd0cac05912e43f4d3760ef72e",
+      "matched": true
+    }
+  ]
+}
