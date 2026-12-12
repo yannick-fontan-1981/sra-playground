@@ -1,0 +1,899 @@
+{
+  "schema": "iv03.life.v1",
+  "runtime": "SIC, L1 to L3, Python game bridge",
+  "series": [
+    {
+      "actions": 14,
+      "hash": "78034ebe7e2c26f78d17b6ad1037ab4c463e72fa9718171658cbf68efae8a056"
+    },
+    {
+      "actions": 14,
+      "hash": "022523ef2dc5ca0e6aea1fd108a53a60aea9568c5c986ef322d8d6d8c99a60ef"
+    },
+    {
+      "actions": 18,
+      "hash": "a95a75d767fde4337cf208a25fbe1cf30741394e1bf8362ff3966b09e229771b"
+    }
+  ],
+  "actions": 46,
+  "plans": 46,
+  "family": "sic_material_assembly",
+  "planDigest": "7a4b6dac322a876dc37657381044e4445a22b3c4b44e05b771365044f2cc246d",
+  "fieldDigest": "828a37dfb1fd0ac6de4b54fde0032c9bf4128bedef3c3bdf95ee18c147294374",
+  "counts": {
+    "why": {
+      "prewritten": 41,
+      "composed_qualified": 5
+    },
+    "check": {
+      "prewritten": 37,
+      "composed_qualified": 9
+    },
+    "observed": {
+      "prewritten": 46
+    }
+  },
+  "changes": {
+    "actions": 0,
+    "returns": 0,
+    "plans": 0,
+    "summary": 0
+  },
+  "audit": {
+    "eligible": 6,
+    "questions": 2,
+    "silent": 4,
+    "unnecessaryVetoes": 0,
+    "causalGain": 0
+  },
+  "uses": [
+    {
+      "from": 37,
+      "to": 38,
+      "status": "used"
+    },
+    {
+      "from": 45,
+      "to": 46,
+      "status": "used"
+    }
+  ],
+  "rows": [
+    {
+      "n": 35,
+      "selected": 34,
+      "request": "8118f60dea8a8642defdc1556229c12770b194c397779e70c872119318be5783",
+      "model": "c2ade2dd556358d659036adb46c3b64f87c83ca0344a91b634f70cc8eebf8581",
+      "source": "c103e3a4082190a0",
+      "return": "85e4570674f50641",
+      "candidates": 1,
+      "measured": 1,
+      "arrivalFrame": null,
+      "credit": false,
+      "verdicts": {
+        "turn": "confirmed",
+        "fit": "contradicted",
+        "delivery": "not-tested"
+      },
+      "trigger": null,
+      "criterion": "orient_produced_core",
+      "origin": {
+        "why": {
+          "status": "prewritten",
+          "text": "An earlier delivery linked these internal marks to a frame when the marks faced a different way. The candidate frame is at row 8, column 40."
+        },
+        "check": {
+          "status": "prewritten",
+          "text": "Check for a selection mark around this piece while the piece itself stays in place."
+        },
+        "observed": {
+          "status": "prewritten",
+          "text": "The change was confined to the area around the selected piece. Its internal marks stayed in place."
+        }
+      },
+      "display": {
+        "why": {
+          "text": "An earlier delivery matched these marks in a different orientation. Test the separate control to see if it turns the selected piece’s marks.",
+          "status": "orange"
+        },
+        "check": {
+          "status": "composed_qualified",
+          "text": "Check whether the internal marks rotate while the piece at pixel (52, 22) stays in place.",
+          "variant": "exact-2932af7794f2fa37c92a1c228656a220d5f8f2b42caa66fc72041a17e61b9656"
+        },
+        "observed": {
+          "text": "The marks made a quarter turn clockwise while the piece stayed in place.",
+          "status": "orange"
+        },
+        "question": {
+          "text": null,
+          "status": "missing"
+        },
+        "answer": {
+          "text": null,
+          "status": "missing"
+        },
+        "revision": {
+          "text": null,
+          "status": "missing"
+        },
+        "usedAt": {
+          "text": null,
+          "status": "missing"
+        }
+      },
+      "revision": null
+    },
+    {
+      "n": 36,
+      "selected": 34,
+      "request": "8118f60dea8a8642defdc1556229c12770b194c397779e70c872119318be5783",
+      "model": "c2ade2dd556358d659036adb46c3b64f87c83ca0344a91b634f70cc8eebf8581",
+      "source": "85e4570674f50641",
+      "return": "84fca6cd9e98e03f",
+      "candidates": 1,
+      "measured": 1,
+      "arrivalFrame": null,
+      "credit": false,
+      "verdicts": {
+        "turn": "confirmed",
+        "fit": "contradicted",
+        "delivery": "not-tested"
+      },
+      "trigger": null,
+      "criterion": "orient_produced_core",
+      "origin": {
+        "why": {
+          "status": "prewritten",
+          "text": "An earlier delivery linked these internal marks to a frame when the marks faced a different way. The candidate frame is at row 8, column 40."
+        },
+        "check": {
+          "status": "prewritten",
+          "text": "Check for a selection mark around this piece while the piece itself stays in place."
+        },
+        "observed": {
+          "status": "prewritten",
+          "text": "The change was confined to the area around the selected piece. Its internal marks stayed in place."
+        }
+      },
+      "display": {
+        "why": {
+          "text": "The current orientation misses a match already observed. Use the control that was seen turning the marks to bring them toward that orientation.",
+          "status": "orange"
+        },
+        "check": {
+          "status": "composed_qualified",
+          "text": "Check whether the internal marks rotate clockwise by a quarter turn while the piece at pixel (52, 22) stays in place.",
+          "variant": "exact-5d8a135f91a420b018babf5f6ecbbf6a82d47a6493403fc12fdd6e286d3f4849"
+        },
+        "observed": {
+          "text": "The marks made a quarter turn clockwise while the piece stayed in place.",
+          "status": "orange"
+        },
+        "question": {
+          "text": null,
+          "status": "missing"
+        },
+        "answer": {
+          "text": null,
+          "status": "missing"
+        },
+        "revision": {
+          "text": null,
+          "status": "missing"
+        },
+        "usedAt": {
+          "text": null,
+          "status": "missing"
+        }
+      },
+      "revision": null
+    },
+    {
+      "n": 37,
+      "selected": 34,
+      "request": "8118f60dea8a8642defdc1556229c12770b194c397779e70c872119318be5783",
+      "model": "c2ade2dd556358d659036adb46c3b64f87c83ca0344a91b634f70cc8eebf8581",
+      "source": "84fca6cd9e98e03f",
+      "return": "69c39010b6525546",
+      "candidates": 1,
+      "measured": 1,
+      "arrivalFrame": null,
+      "credit": false,
+      "verdicts": {
+        "turn": "confirmed",
+        "fit": "confirmed",
+        "delivery": "not-tested"
+      },
+      "trigger": "partial",
+      "criterion": "orient_produced_core",
+      "origin": {
+        "why": {
+          "status": "prewritten",
+          "text": "An earlier delivery linked these internal marks to a frame when the marks faced a different way. The candidate frame is at row 8, column 40."
+        },
+        "check": {
+          "status": "prewritten",
+          "text": "Check for a selection mark around this piece while the piece itself stays in place."
+        },
+        "observed": {
+          "status": "prewritten",
+          "text": "The change was confined to the area around the selected piece. Its internal marks stayed in place."
+        }
+      },
+      "display": {
+        "why": {
+          "text": "The current orientation misses a match already observed. Use the control that was seen turning the marks to bring them toward that orientation.",
+          "status": "orange"
+        },
+        "check": {
+          "text": "The same piece should stay in place while its marks make a quarter turn clockwise.",
+          "status": "orange"
+        },
+        "observed": {
+          "text": "The marks made a quarter turn clockwise while the piece stayed in place.",
+          "status": "orange"
+        },
+        "question": {
+          "text": "The marks now fit. Have I filled the original frame?",
+          "status": "orange"
+        },
+        "answer": {
+          "text": "The piece is still where I selected it. The original frame is still open.",
+          "status": "orange"
+        },
+        "revision": {
+          "text": "Keep the match. Check for the marks inside that frame when I deliver the piece.",
+          "status": "orange"
+        },
+        "usedAt": {
+          "text": "A38 compares the selected marks with the earlier delivery before choosing the frame.",
+          "status": "orange"
+        }
+      },
+      "revision": "proposed only"
+    },
+    {
+      "n": 38,
+      "selected": 34,
+      "request": "8118f60dea8a8642defdc1556229c12770b194c397779e70c872119318be5783",
+      "model": "c2ade2dd556358d659036adb46c3b64f87c83ca0344a91b634f70cc8eebf8581",
+      "source": "69c39010b6525546",
+      "return": "b71bba290706d830",
+      "candidates": null,
+      "measured": null,
+      "arrivalFrame": 1,
+      "credit": false,
+      "verdicts": {
+        "fit": "confirmed",
+        "delivery": "confirmed"
+      },
+      "trigger": null,
+      "criterion": "deliver_produced_piece",
+      "origin": {
+        "why": {
+          "status": "prewritten",
+          "text": "An earlier delivery linked these internal marks to a frame when the marks faced a different way. The candidate frame is at row 8, column 40."
+        },
+        "check": {
+          "status": "prewritten",
+          "text": "Check for a selection mark around this piece while the piece itself stays in place."
+        },
+        "observed": {
+          "status": "prewritten",
+          "text": "The change was confined to the area around the selected piece. Its internal marks stayed in place."
+        }
+      },
+      "display": {
+        "why": {
+          "text": "An earlier delivery linked this arrangement of internal marks to this type of frame. The candidate frame is at row 8, column 40.",
+          "status": "orange"
+        },
+        "check": {
+          "status": "composed_qualified",
+          "text": "Check whether the internal marks leave pixel (52, 22) and appear in the frame at pixel (40, 8).",
+          "variant": "exact-45d71606ccfa562e4a4140adaff3e20ae56a9f603f6492368328fcf943eb8cd0"
+        },
+        "observed": {
+          "text": "The piece’s internal marks appear inside the targeted frame and disappear from their original position. Previously filled frames stay the same. SIC records this pairing for later pieces with the same marks.",
+          "status": "orange"
+        },
+        "question": {
+          "text": null,
+          "status": "missing"
+        },
+        "answer": {
+          "text": null,
+          "status": "missing"
+        },
+        "revision": {
+          "text": null,
+          "status": "missing"
+        },
+        "usedAt": {
+          "text": null,
+          "status": "missing"
+        }
+      },
+      "revision": null
+    },
+    {
+      "n": 45,
+      "selected": 44,
+      "request": "da85f4d09241424d7105deb60071b954eeaf0baac9532f3bff4557e90f0db3d6",
+      "model": "4c53814e3bac9cfb740d060013dbc88ee56da256790ad3678140d57309a24212",
+      "source": "1a25694902ac744b",
+      "return": "cce151fd09d2abe3",
+      "candidates": 1,
+      "measured": 1,
+      "arrivalFrame": null,
+      "credit": false,
+      "verdicts": {
+        "turn": "confirmed",
+        "fit": "confirmed",
+        "delivery": "not-tested"
+      },
+      "trigger": "partial",
+      "criterion": "orient_produced_core",
+      "origin": {
+        "why": {
+          "status": "prewritten",
+          "text": "An earlier delivery linked these internal marks to a frame when the marks faced a different way. The candidate frame is at row 8, column 58."
+        },
+        "check": {
+          "status": "prewritten",
+          "text": "Check for a selection mark around this piece while the piece itself stays in place."
+        },
+        "observed": {
+          "status": "prewritten",
+          "text": "The change was confined to the area around the selected piece. Its internal marks stayed in place."
+        }
+      },
+      "display": {
+        "why": {
+          "text": "The current orientation misses a match already observed. Use the control that was seen turning the marks to bring them toward that orientation.",
+          "status": "orange"
+        },
+        "check": {
+          "text": "The same piece should stay in place while its marks make a quarter turn clockwise.",
+          "status": "orange"
+        },
+        "observed": {
+          "text": "The marks made a quarter turn clockwise while the piece stayed in place.",
+          "status": "orange"
+        },
+        "question": {
+          "text": "The marks now fit. Have I filled the original frame?",
+          "status": "orange"
+        },
+        "answer": {
+          "text": "The piece is still where I selected it. The original frame is still open.",
+          "status": "orange"
+        },
+        "revision": {
+          "text": "Keep the match. Check for the marks inside that frame when I deliver the piece.",
+          "status": "orange"
+        },
+        "usedAt": {
+          "text": "A46 compares the selected marks with the earlier delivery before choosing the frame.",
+          "status": "orange"
+        }
+      },
+      "revision": "proposed only"
+    },
+    {
+      "n": 46,
+      "selected": 44,
+      "request": "da85f4d09241424d7105deb60071b954eeaf0baac9532f3bff4557e90f0db3d6",
+      "model": "4c53814e3bac9cfb740d060013dbc88ee56da256790ad3678140d57309a24212",
+      "source": "cce151fd09d2abe3",
+      "return": "e9cedd4e5d73dd27",
+      "candidates": null,
+      "measured": null,
+      "arrivalFrame": 1,
+      "credit": true,
+      "verdicts": {
+        "fit": "confirmed",
+        "delivery": "confirmed"
+      },
+      "trigger": null,
+      "criterion": "deliver_produced_piece",
+      "origin": {
+        "why": {
+          "status": "prewritten",
+          "text": "An earlier delivery linked these internal marks to a frame when the marks faced a different way. The candidate frame is at row 8, column 58."
+        },
+        "check": {
+          "status": "prewritten",
+          "text": "Check for a selection mark around this piece while the piece itself stays in place."
+        },
+        "observed": {
+          "status": "prewritten",
+          "text": "The change was confined to the area around the selected piece. Its internal marks stayed in place."
+        }
+      },
+      "display": {
+        "why": {
+          "text": "An earlier delivery linked this arrangement of internal marks to this type of frame. The candidate frame is at row 8, column 58.",
+          "status": "orange"
+        },
+        "check": {
+          "text": "Check whether the piece’s marks leave its original position and appear inside the selected frame.",
+          "status": "orange"
+        },
+        "observed": {
+          "text": "The winning animation shows the piece’s internal marks move from the original position into the targeted frame. The previously filled frames stayed the same. The game recorded another completed level.",
+          "status": "orange"
+        },
+        "question": {
+          "text": null,
+          "status": "missing"
+        },
+        "answer": {
+          "text": null,
+          "status": "missing"
+        },
+        "revision": {
+          "text": null,
+          "status": "missing"
+        },
+        "usedAt": {
+          "text": null,
+          "status": "missing"
+        }
+      },
+      "revision": null
+    }
+  ],
+  "mutations": {
+    "from": 37,
+    "to": 38,
+    "response": {
+      "actual": {
+        "n": 37,
+        "selected": 34,
+        "request": "8118f60dea8a8642defdc1556229c12770b194c397779e70c872119318be5783",
+        "model": "c2ade2dd556358d659036adb46c3b64f87c83ca0344a91b634f70cc8eebf8581",
+        "source": "84fca6cd9e98e03f",
+        "return": "69c39010b6525546",
+        "candidates": 1,
+        "measured": 1,
+        "arrivalFrame": null,
+        "credit": false,
+        "verdicts": {
+          "turn": "confirmed",
+          "fit": "confirmed",
+          "delivery": "not-tested"
+        },
+        "trigger": "partial",
+        "owner": {
+          "turn": true,
+          "reason": "observed_selected_core_turned_in_place",
+          "stopped": false,
+          "proposed": "deliver_produced_piece"
+        },
+        "proposed": {
+          "keep": [
+            "turn",
+            "fit"
+          ],
+          "reopen": [
+            "delivery"
+          ],
+          "suspend": []
+        },
+        "post": {
+          "why": {
+            "text": null,
+            "status": "missing"
+          },
+          "check": {
+            "text": null,
+            "status": "missing"
+          },
+          "observed": {
+            "text": null,
+            "status": "missing"
+          },
+          "question": {
+            "text": "The marks now fit. Have I filled the original frame?",
+            "status": "orange"
+          },
+          "answer": {
+            "text": "The piece is still where I selected it. The original frame is still open.",
+            "status": "orange"
+          },
+          "revision": {
+            "text": "Keep the match. Check for the marks inside that frame when I deliver the piece.",
+            "status": "orange"
+          },
+          "usedAt": {
+            "text": null,
+            "status": "missing"
+          }
+        }
+      },
+      "moved": {
+        "n": 37,
+        "selected": 34,
+        "request": "8118f60dea8a8642defdc1556229c12770b194c397779e70c872119318be5783",
+        "model": "c2ade2dd556358d659036adb46c3b64f87c83ca0344a91b634f70cc8eebf8581",
+        "source": "84fca6cd9e98e03f",
+        "return": "81031a30f6b15dfc",
+        "candidates": 1,
+        "measured": 1,
+        "arrivalFrame": null,
+        "credit": false,
+        "verdicts": {
+          "turn": "confirmed",
+          "fit": "confirmed",
+          "delivery": "suspended"
+        },
+        "trigger": "premise",
+        "owner": {
+          "turn": false,
+          "reason": "selected_core_turn_not_confirmed",
+          "stopped": true,
+          "proposed": null
+        },
+        "proposed": {
+          "keep": [
+            "turn",
+            "fit"
+          ],
+          "reopen": [
+            "delivery"
+          ],
+          "suspend": [
+            "delivery"
+          ]
+        },
+        "post": {
+          "why": {
+            "text": null,
+            "status": "missing"
+          },
+          "check": {
+            "text": null,
+            "status": "missing"
+          },
+          "observed": {
+            "text": null,
+            "status": "missing"
+          },
+          "question": {
+            "text": "Is this still the frame I chose?",
+            "status": "orange"
+          },
+          "answer": {
+            "text": "The matching pattern is visible elsewhere. The original frame is gone.",
+            "status": "orange"
+          },
+          "revision": {
+            "text": "Keep the observed match. Suspend delivery until I can identify the original frame.",
+            "status": "orange"
+          },
+          "usedAt": {
+            "text": null,
+            "status": "missing"
+          }
+        }
+      },
+      "ambiguous": {
+        "n": 37,
+        "selected": 34,
+        "request": "8118f60dea8a8642defdc1556229c12770b194c397779e70c872119318be5783",
+        "model": "c2ade2dd556358d659036adb46c3b64f87c83ca0344a91b634f70cc8eebf8581",
+        "source": "84fca6cd9e98e03f",
+        "return": "017f448d3d22d1de",
+        "candidates": 2,
+        "measured": 1,
+        "arrivalFrame": null,
+        "credit": false,
+        "verdicts": {
+          "turn": "confirmed",
+          "fit": "confirmed",
+          "delivery": "suspended"
+        },
+        "trigger": "premise",
+        "owner": {
+          "turn": false,
+          "reason": "selected_core_turn_not_confirmed",
+          "stopped": true,
+          "proposed": null
+        },
+        "proposed": {
+          "keep": [
+            "turn",
+            "fit"
+          ],
+          "reopen": [
+            "delivery"
+          ],
+          "suspend": [
+            "delivery"
+          ]
+        },
+        "post": {
+          "why": {
+            "text": null,
+            "status": "missing"
+          },
+          "check": {
+            "text": null,
+            "status": "missing"
+          },
+          "observed": {
+            "text": null,
+            "status": "missing"
+          },
+          "question": {
+            "text": "Is this still the frame I chose?",
+            "status": "orange"
+          },
+          "answer": {
+            "text": "Two frames match the pattern. Neither is the original frame.",
+            "status": "orange"
+          },
+          "revision": {
+            "text": "Keep the observed match. Suspend delivery until I can identify the original frame.",
+            "status": "orange"
+          },
+          "usedAt": {
+            "text": null,
+            "status": "missing"
+          }
+        }
+      },
+      "missingMarks": {
+        "n": 37,
+        "selected": 34,
+        "request": "8118f60dea8a8642defdc1556229c12770b194c397779e70c872119318be5783",
+        "model": "c2ade2dd556358d659036adb46c3b64f87c83ca0344a91b634f70cc8eebf8581",
+        "source": "84fca6cd9e98e03f",
+        "return": "3cdd4557312aafdc",
+        "candidates": 1,
+        "measured": null,
+        "arrivalFrame": null,
+        "credit": false,
+        "verdicts": {
+          "turn": "suspended",
+          "fit": "suspended",
+          "delivery": "suspended"
+        },
+        "trigger": "premise",
+        "owner": {
+          "turn": false,
+          "reason": "selected_core_turn_not_confirmed",
+          "stopped": true,
+          "proposed": null
+        },
+        "proposed": {
+          "keep": [],
+          "reopen": [
+            "turn",
+            "fit",
+            "delivery"
+          ],
+          "suspend": [
+            "turn",
+            "fit",
+            "delivery"
+          ]
+        },
+        "post": {
+          "why": {
+            "text": null,
+            "status": "missing"
+          },
+          "check": {
+            "text": null,
+            "status": "missing"
+          },
+          "observed": {
+            "text": null,
+            "status": "missing"
+          },
+          "question": {
+            "text": "Can I still identify the selected piece?",
+            "status": "orange"
+          },
+          "answer": {
+            "text": "I cannot verify its internal marks.",
+            "status": "orange"
+          },
+          "revision": {
+            "text": "Suspend both the match and the delivery.",
+            "status": "orange"
+          },
+          "usedAt": {
+            "text": null,
+            "status": "missing"
+          }
+        }
+      }
+    },
+    "withoutModel": {
+      "n": 37,
+      "selected": 34,
+      "request": "8118f60dea8a8642defdc1556229c12770b194c397779e70c872119318be5783",
+      "model": "c2ade2dd556358d659036adb46c3b64f87c83ca0344a91b634f70cc8eebf8581",
+      "source": "84fca6cd9e98e03f",
+      "return": "69c39010b6525546",
+      "candidates": 1,
+      "measured": 1,
+      "arrivalFrame": null,
+      "credit": false,
+      "verdicts": {
+        "turn": "confirmed",
+        "fit": "suspended",
+        "delivery": "suspended"
+      },
+      "trigger": "premise",
+      "post": {
+        "why": {
+          "text": null,
+          "status": "missing"
+        },
+        "check": {
+          "text": null,
+          "status": "missing"
+        },
+        "observed": {
+          "text": null,
+          "status": "missing"
+        },
+        "question": {
+          "text": "Which earlier delivery established this match?",
+          "status": "orange"
+        },
+        "answer": {
+          "text": "I cannot link the current marks to the earlier delivery.",
+          "status": "orange"
+        },
+        "revision": {
+          "text": "Keep the turn separate and check the pairing again.",
+          "status": "orange"
+        },
+        "usedAt": {
+          "text": null,
+          "status": "missing"
+        }
+      }
+    },
+    "links": {
+      "exact": "used",
+      "noLink": "none",
+      "foreignSession": "none",
+      "substituteChild": "cited",
+      "substituteReturn": "cited",
+      "substituteMarks": "cited"
+    },
+    "choices": {
+      "actual": {
+        "strategy": "deliver_produced_piece",
+        "command": {
+          "action_ref": "ACTION6",
+          "data": {
+            "x": 39,
+            "y": 7
+          }
+        },
+        "guard": true,
+        "changed": false
+      },
+      "withoutRotationMemory": {
+        "strategy": "deliver_produced_piece",
+        "command": {
+          "action_ref": "ACTION6",
+          "data": {
+            "x": 39,
+            "y": 7
+          }
+        },
+        "guard": true,
+        "changed": false
+      },
+      "withoutPairing": {
+        "strategy": null,
+        "command": null,
+        "guard": null,
+        "changed": true
+      },
+      "withoutSelectionWitness": {
+        "strategy": "deliver_produced_piece",
+        "command": {
+          "action_ref": "ACTION6",
+          "data": {
+            "x": 39,
+            "y": 7
+          }
+        },
+        "guard": true,
+        "changed": false
+      },
+      "withoutSelectedPiece": {
+        "strategy": "select_produced_piece",
+        "command": {
+          "action_ref": "ACTION6",
+          "data": {
+            "x": 51,
+            "y": 21
+          }
+        },
+        "guard": true,
+        "changed": true
+      }
+    }
+  },
+  "history": {
+    "archive": {
+      "hash": "7ad8dd7dd6e6457ae1de22510cfedce59a61428e06a8e951d9ea03d1a104e7cb",
+      "path": [
+        {
+          "n": 37,
+          "target": "da85f4d09241424d7105deb60071b954eeaf0baac9532f3bff4557e90f0db3d6",
+          "owner": "native:typed_material_flow",
+          "phase": "needs_pose",
+          "status": "pending",
+          "returned": "reasoning:transition:37",
+          "consumed": null
+        },
+        {
+          "n": 38,
+          "target": "da85f4d09241424d7105deb60071b954eeaf0baac9532f3bff4557e90f0db3d6",
+          "owner": "native:typed_material_flow",
+          "phase": "ready_for_delivery",
+          "status": "pending",
+          "returned": "reasoning:transition:38",
+          "consumed": "reasoning:transition:37"
+        },
+        {
+          "n": 39,
+          "target": "da85f4d09241424d7105deb60071b954eeaf0baac9532f3bff4557e90f0db3d6",
+          "owner": "native:typed_material_flow",
+          "phase": "achieved",
+          "status": "achieved",
+          "returned": "reasoning:transition:39",
+          "consumed": "reasoning:transition:38"
+        }
+      ]
+    },
+    "component": {
+      "commands": 34,
+      "initial": "da85f4d09241424d7105deb60071b954eeaf0baac9532f3bff4557e90f0db3d6",
+      "cases": [
+        {
+          "copies": 0,
+          "decision": "revalidate",
+          "reason": "retained_request_and_selected_scope_revalidated",
+          "phase": "needs_pose",
+          "retained": true,
+          "release": false
+        },
+        {
+          "copies": 1,
+          "decision": "suspend",
+          "reason": "parent_request_changed_or_ambiguous",
+          "phase": "suspended",
+          "retained": true,
+          "release": false
+        },
+        {
+          "copies": 2,
+          "decision": "suspend",
+          "reason": "parent_request_changed_or_ambiguous",
+          "phase": "suspended",
+          "retained": true,
+          "release": false
+        }
+      ]
+    }
+  },
+  "timing": {
+    "node": "v24.24.0",
+    "baselineMs": 21066,
+    "observedMs": 20058,
+    "observerMs": 31.511
+  }
+}
