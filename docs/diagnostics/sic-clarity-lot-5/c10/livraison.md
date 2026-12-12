@@ -4,4 +4,4 @@
 
 Audit 49002491517 réussi. Au premier essai, LS20 L6 s’est arrêté à 50 001 ms sur 50 000 (49004041562). LS20 seul a été rejoué à plafonds constants, 7 niveaux et 393 actions conformes (16629713176). SS09, 8 niveaux et 739 actions (16629427922).
 
-Suivre 49003837907 et 49003837838. Panne réseau ENETUNREACH avant le rejeu du job 150726613013. Relancer les seuls échecs après clôture du groupe. Après fusion, comparer le paquet de main aux 512 sommes Chromium (5f93069de54f6f5cffb906d690db3b2877cff7e58c4373023e8760a3e41babe9), publier à accès constants et contrôler Why SS09 86/94/102/110/111 et Observed LS20 108/154 en ligne.
+Les 11 contrôles stricts 49003837907 sont réussis. Suivre 49003837838 et relancer les seuls échecs de préparation Python après clôture du groupe. PR #329 intégrée entre-temps, main 180c8213 et site v391 source 3bf3d6e3. Préserver ce changement. Après fusion, vérifier les deux jeux sur le paquet du SHA de main, publier à accès constants puis vérifier les sept lignes en ligne.
