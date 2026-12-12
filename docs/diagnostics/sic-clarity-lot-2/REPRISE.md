@@ -1,5 +1,13 @@
 # Livraison du lot 2 · PR [#324](https://github.com/yannick-fontan-1981/sra-playground/pull/324)
 
+## Site privé v387 · Contrôle des parcours en cours
+
+La [reconstruction du commit intégré](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48914331162) réussit. [Archive 16589342719](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48914331162/artifacts/16589342719). Le build de publication a été produit après fusion par `npm ci` puis `npm run build` sur le même arbre que `main` à `1aca148b794b27b4e699af46651722af6b4e7bb0`. Les 512 fichiers des deux reconstructions et du contrôle en PR coïncident, empreinte du manifeste trié `0431342f7876b980cfad7656c542f34e3409a42ae6dd4c699e9e911569f2ee54`. Les 512 fichiers ont aussi été relus dans l’archive privée de livraison, seul le manifeste d’hébergement est ajouté.
+
+L’exécuteur est revenu en ligne. Publication réussie de la version 387 du [Playground](https://sra-playground.yannick-fontan.chatgpt.site) à partir de la source Sites `171a432c7b0ceeea4a728696880b2c874b87c24d`, même arbre `d552a0a3c686a778c961f94c255c1886c7b619dc`. Accès du propriétaire inchangés, déploiement `appgdep_6b1ca6eb332481918e9fe0bbf12dde87`. SHA-256 de l’archive `664cd7016270a6a08c46bdf7e7bea0db95e9daee4259c8709a627cc2de5133cc`.
+
+Le prochain contrôle lance Chromium sur l’URL publiée en mode SIC ordinaire, de L1 à L6 sur COLM et de L1 à L9 sur BP35. Contrôler les deux triplets, les neuf destinations et les 33 images avec les reçus C13 et le panneau ordinaire de référence. Vérifier à la fin la version, les accès et les deux têtes. La documentation après fusion reste sur la branche de travail.
+
 ## PR fusionnée · Livraison à contrôler
 
 La [PR #324](https://github.com/yannick-fontan-1981/sra-playground/pull/324) est intégrée sur `main` au commit `1aca148b794b27b4e699af46651722af6b4e7bb0`. La branche qualifiée `codex/sic-clarity-lot-2` a porté le SHA `791e5049a46dad4c87213974bbb8f651fd29130e`. L’arbre `d552a0a3c686a778c961f94c255c1886c7b619dc` est identique après fusion, sans fichier modifié. Les preuves antérieures restent lisibles plus bas.
