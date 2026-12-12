@@ -33,14 +33,8 @@ jobs:
           gh api "repos/{owner}/{repo}/actions/artifacts/16589687240/zip" > /tmp/ordinary.zip
           unzip -q /tmp/ordinary.zip '*CGWL-ordinary.json' '*ordinary-summary.json' -d /tmp/ref
           cp "$(find /tmp/ref -name CGWL-ordinary.json | head -1)" /tmp/results/before.json
-          git ls-files | grep -iE '(cgwl.*(json|gz)|lot2.*13.*yml)' | head -40
-          node --input-type=module <<'NODE'
-          import fs from 'node:fs';
-          const a=JSON.parse(fs.readFileSync('/tmp/results/before.json'));
-          console.log(Object.keys(a),a.coverage);
-          for(const k in a) if(Array.isArray(a[k])&&a[k].length>=160) console.log(k,Object.keys(a[k][0]),JSON.stringify(a[k][24]).slice(0,1000));
-          NODE
-          unzip -p /tmp/c13.zip '*CGWL.json.gz' | gzip -dc | head -c 1250 || true
+          unzip -p /tmp/c13.zip field-review-viewer/CGWL.json.gz | gzip -dc > /tmp/viewer.json
+          node "$D/read.mjs"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
