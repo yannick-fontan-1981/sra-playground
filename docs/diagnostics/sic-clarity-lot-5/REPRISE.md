@@ -1,3 +1,13 @@
+# PR 325 · SS07 · les 23 critères partagés sont confirmés en ligne
+
+GitHub main `405f7fb9a28a0383ff344d6c6210d88adfc98b79`, v390 `fb4887dedcbdcac4ee15caa81985ccb423637e5d`, paquet 48993735627, continuité 48993735611 et stricts 48993735614 réussis. Chromium 48931858963 / 16599136936. [SS07](https://sra-playground.yannick-fontan.chatgpt.site/?game=SS07&runThrough=8#playground) sur le site privé, résultat WIN, « Les deux destinations sont occupées », 54 / 59 / 28 / 73 / 69 / 45 / 87 / 134 gestes par niveau. Les 549 lignes et 7 053 boutons de référence retrouvent `614537-aaf9cc53-d179a841`. Les 23 témoins retrouvent `26676-600ab538-d3618de4`. Why 314/235, Check 508/41, Observed 507/42. Aucun absent ni désaccord entre préfixe et couleur. A39 et A547 tout blanc. A289 Why orange, Check et Observed blancs.
+
+Un lien de trame par témoin a été suivi sur le site, 23 sur 23. Pour A39, 49, 68, 71, 74, 89, 92, 95, 106, 109, 121, 125, 137, 145, 156, 171, 220, 231, 282, 289, 305, 541 et 547, la première citation retrouve l’action précédente, l’empreinte et le niveau attendus. Le saut A145→A144 reste dans L4. Les 219 Check ont la même preuve et le même texte que le lot 2.
+
+Étape suivante, terminer les relevés en ligne des 15 autres jeux du lot après SS09, LS20, CASC, DICO, ONDE et SS06. Inclure la récupération de SS08 et contrôler SS01 après SS05. Conserver les sessions longues isolées. [Tableau complet](delivery/LIVRAISON-390.md).
+
+Suivi précédent `a8245fe33f263b87f12d67230f2cfd860a25ad2a` sur `docs/sic-lot-5-livraison-20261212`.
+
 # PR 325 · LS20 · vérification en ligne réussie
 
 Main `405f7fb9a28a0383ff344d6c6210d88adfc98b79`, paquet 48993735627, v390 `fb4887dedcbdcac4ee15caa81985ccb423637e5d`, référence 48931858963 / 16599136936. [LS20](https://sra-playground.yannick-fontan.chatgpt.site/?game=LS20&runThrough=7#playground) en SIC ordinaire, VICTORY depuis L1, 15 / 45 / 41 / 43 / 48 / 94 / 107 gestes. Les 393 lignes et 2 934 références coïncident, contrôles `378441-a40d2ba-d71a49c` et `21762-a9460a59-69edb3f3` pour les 22 témoins. Why 154/239, Check 124/269, Observed 55/338, aucun absent. Les 19 Why et les 10 Check admis sont blancs. A102 et A145 orange/blanc/orange. A108 et A154 blanc/blanc/orange. Quatre sauts vérifiés avec niveau, focus et empreinte, A102→L3 A101, A108→L4 A107, A145→L4 A144 et A154→L5 A153.
