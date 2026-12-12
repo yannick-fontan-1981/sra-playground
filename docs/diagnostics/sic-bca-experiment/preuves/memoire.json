@@ -1,0 +1,136 @@
+[
+  {
+    "mask": "all",
+    "altered": false,
+    "packets": [
+      "e3d6bdf667da14c5b06601939c3255f0ecfd44e2db772b0698cdbce09bca8cd3",
+      "861dc7786ecc9a6588731a8560e3090e393e1fce0c3a4680d724887721f2cef7",
+      "5213ece67b11308e458841d7744caa120c39911e5a7102977d0ce4090056df3f"
+    ],
+    "actions": [
+      [
+        12,
+        36
+      ],
+      [
+        51,
+        36
+      ],
+      [
+        41,
+        54
+      ]
+    ],
+    "first": "d5cf610571f7338e77f70ab0d7243bac60fb50537789c8292794f27efe5ac62d",
+    "second": "499d41db0e0eca108ef6fb312cd6723d2be72c0e16c3dfeccfcacd23f469d2c1",
+    "family": "sic_measure_and_match",
+    "request": "15,14",
+    "alternatives": [
+      {
+        "control": "22,54",
+        "source": "15,14",
+        "gain": 0
+      },
+      {
+        "control": "41,54",
+        "source": "15,14",
+        "gain": 1
+      }
+    ]
+  },
+  {
+    "mask": "all",
+    "altered": true,
+    "packets": [
+      "e3d6bdf667da14c5b06601939c3255f0ecfd44e2db772b0698cdbce09bca8cd3",
+      "68edc29c3c04074b57872ce3ec4347974ec33cc1fbb3358cead97de25c778c59",
+      "5213ece67b11308e458841d7744caa120c39911e5a7102977d0ce4090056df3f"
+    ],
+    "actions": [
+      [
+        12,
+        36
+      ],
+      [
+        51,
+        36
+      ],
+      [
+        22,
+        54
+      ]
+    ],
+    "first": "499d41db0e0eca108ef6fb312cd6723d2be72c0e16c3dfeccfcacd23f469d2c1",
+    "second": "499d41db0e0eca108ef6fb312cd6723d2be72c0e16c3dfeccfcacd23f469d2c1",
+    "family": "sic_measure_and_match",
+    "request": "15,14",
+    "alternatives": [
+      {
+        "control": "22,54",
+        "source": "15,14",
+        "gain": 1
+      },
+      {
+        "control": "41,54",
+        "source": "15,14",
+        "gain": 0
+      }
+    ]
+  },
+  {
+    "mask": "without-value",
+    "altered": false,
+    "packets": [
+      "e3d6bdf667da14c5b06601939c3255f0ecfd44e2db772b0698cdbce09bca8cd3",
+      "861dc7786ecc9a6588731a8560e3090e393e1fce0c3a4680d724887721f2cef7",
+      "5213ece67b11308e458841d7744caa120c39911e5a7102977d0ce4090056df3f"
+    ],
+    "actions": [
+      [
+        12,
+        36
+      ],
+      [
+        51,
+        36
+      ],
+      [
+        23,
+        45
+      ]
+    ],
+    "first": "d5cf610571f7338e77f70ab0d7243bac60fb50537789c8292794f27efe5ac62d",
+    "second": "499d41db0e0eca108ef6fb312cd6723d2be72c0e16c3dfeccfcacd23f469d2c1",
+    "family": "sic_public_input_exploration",
+    "request": null,
+    "alternatives": []
+  },
+  {
+    "mask": "without-value",
+    "altered": true,
+    "packets": [
+      "e3d6bdf667da14c5b06601939c3255f0ecfd44e2db772b0698cdbce09bca8cd3",
+      "68edc29c3c04074b57872ce3ec4347974ec33cc1fbb3358cead97de25c778c59",
+      "5213ece67b11308e458841d7744caa120c39911e5a7102977d0ce4090056df3f"
+    ],
+    "actions": [
+      [
+        12,
+        36
+      ],
+      [
+        51,
+        36
+      ],
+      [
+        23,
+        45
+      ]
+    ],
+    "first": "499d41db0e0eca108ef6fb312cd6723d2be72c0e16c3dfeccfcacd23f469d2c1",
+    "second": "499d41db0e0eca108ef6fb312cd6723d2be72c0e16c3dfeccfcacd23f469d2c1",
+    "family": "sic_public_input_exploration",
+    "request": null,
+    "alternatives": []
+  }
+]

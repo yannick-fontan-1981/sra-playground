@@ -1,0 +1,219 @@
+{
+  "status": "completed",
+  "conclusion": "success",
+  "source": "4f77fab42b9dcc02ee7f7533954dfdd91181dbad",
+  "run": 48905292694,
+  "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48905292694",
+  "artifacts": [
+    {
+      "name": "observed-actor-4f77fab42b9dcc02ee7f7533954dfdd91181dbad-SS08",
+      "id": 16585142566,
+      "digest": "sha256:362e41d805d7710d46c22226f2cc4c796c4cfd184bd8a1f3df7d5ac12223daad",
+      "size_in_bytes": 8824,
+      "expires_at": "2026-12-19T00:26:14Z"
+    },
+    {
+      "name": "observed-actor-4f77fab42b9dcc02ee7f7533954dfdd91181dbad-SS09",
+      "id": 16586022508,
+      "digest": "sha256:11bb2ab50cd2416d03b0bb8a3cc8f60979d6194ab206399865522376f4614a55",
+      "size_in_bytes": 10554,
+      "expires_at": "2026-12-19T00:30:21Z"
+    },
+    {
+      "name": "prismes-browser-4f77fab42b9dcc02ee7f7533954dfdd91181dbad",
+      "id": 16585502376,
+      "digest": "sha256:0e7f64aba825f21929da7cc741b033b5200782998dd19e743e5ae7cd31d9188b",
+      "size_in_bytes": 163797,
+      "expires_at": "2026-12-26T00:25:58Z"
+    },
+    {
+      "name": "prismes-native-4f77fab42b9dcc02ee7f7533954dfdd91181dbad",
+      "id": 16585833408,
+      "digest": "sha256:32c650149f4983bd50ddac4de66ad8b2dc7a83a5d6691126086b7914aeedfc97",
+      "size_in_bytes": 3767,
+      "expires_at": "2026-12-26T00:23:49Z"
+    },
+    {
+      "name": "sic-continuity-4f77fab42b9dcc02ee7f7533954dfdd91181dbad-actor-composition",
+      "id": 16585996952,
+      "digest": "sha256:b01168926a9f6488d5e5e4a1582672f4b1fa0b54d449691df462f0f52d6d5453",
+      "size_in_bytes": 18646,
+      "expires_at": "2026-12-19T00:26:21Z"
+    },
+    {
+      "name": "sic-continuity-4f77fab42b9dcc02ee7f7533954dfdd91181dbad-cargo-transport",
+      "id": 16586811123,
+      "digest": "sha256:66460a3cbc5034c2fde3a695e9fa20cab80050fa681a332f1e40ccf5b8fce295",
+      "size_in_bytes": 22784,
+      "expires_at": "2026-12-19T00:28:12Z"
+    },
+    {
+      "name": "sic-continuity-4f77fab42b9dcc02ee7f7533954dfdd91181dbad-carrier-preparation",
+      "id": 16586859209,
+      "digest": "sha256:d73f5ccd1ddc64d3b89299d2c80f1519f7186f76e5c96ec021be7f5165f22014",
+      "size_in_bytes": 79133,
+      "expires_at": "2026-12-19T00:40:18Z"
+    },
+    {
+      "name": "sic-continuity-4f77fab42b9dcc02ee7f7533954dfdd91181dbad-crossing-rows",
+      "id": 16586262232,
+      "digest": "sha256:c9a8ba87b724c6a3148e57f1e629399bdf31b5f472637c524f823a5989faa3d7",
+      "size_in_bytes": 34359,
+      "expires_at": "2026-12-19T00:30:42Z"
+    },
+    {
+      "name": "sic-continuity-4f77fab42b9dcc02ee7f7533954dfdd91181dbad-destination-set",
+      "id": 16586121914,
+      "digest": "sha256:5aa65504bbbda51f404f081937f2d228617a2a4588e41598edab3b0c6bc1da37",
+      "size_in_bytes": 23041,
+      "expires_at": "2026-12-19T00:26:47Z"
+    },
+    {
+      "name": "sic-continuity-4f77fab42b9dcc02ee7f7533954dfdd91181dbad-grid-navigation",
+      "id": 16586807337,
+      "digest": "sha256:67909a309470b49ff41284323c768b7d51ec9dd3f4d8efc8fe2866578e9218b6",
+      "size_in_bytes": 14970,
+      "expires_at": "2026-12-19T00:32:28Z"
+    },
+    {
+      "name": "sic-continuity-4f77fab42b9dcc02ee7f7533954dfdd91181dbad-guarded-passengers",
+      "id": 16585173229,
+      "digest": "sha256:60f13d2cc434a205a540c8dc4d1554bd6e3be1124ccfcb1cc317bd8b17e94e65",
+      "size_in_bytes": 21268,
+      "expires_at": "2026-12-19T00:30:30Z"
+    },
+    {
+      "name": "sic-continuity-4f77fab42b9dcc02ee7f7533954dfdd91181dbad-l-axe-violet",
+      "id": 16586855465,
+      "digest": "sha256:ca95dbf016150302789f74ea44c9bc77a87d5258f9a708d0986d129c4dba597f",
+      "size_in_bytes": 16284,
+      "expires_at": "2026-12-19T00:25:38Z"
+    },
+    {
+      "name": "sic-continuity-4f77fab42b9dcc02ee7f7533954dfdd91181dbad-la-force-rouge",
+      "id": 16586920285,
+      "digest": "sha256:91c1673dd03a3e072ce074f48b301eb2ce4e9387206d51b8d9e2503342fca230",
+      "size_in_bytes": 16505,
+      "expires_at": "2026-12-19T00:25:57Z"
+    },
+    {
+      "name": "sic-continuity-4f77fab42b9dcc02ee7f7533954dfdd91181dbad-la-ruse-verte",
+      "id": 16585604022,
+      "digest": "sha256:e02c0f3eb8b77908fc2dd2353a9540b32a232caa754f255bbea6bbd462ac4dc9",
+      "size_in_bytes": 14723,
+      "expires_at": "2026-12-19T00:25:38Z"
+    },
+    {
+      "name": "sic-continuity-4f77fab42b9dcc02ee7f7533954dfdd91181dbad-local-carry",
+      "id": 16586346338,
+      "digest": "sha256:5448b1842e21f433f9018910540e9e1b62ec948a77e26c12da16af1182f2ccf7",
+      "size_in_bytes": 12101,
+      "expires_at": "2026-12-19T00:25:26Z"
+    },
+    {
+      "name": "sic-continuity-4f77fab42b9dcc02ee7f7533954dfdd91181dbad-marked-field",
+      "id": 16586111871,
+      "digest": "sha256:d0bcc0323953fc77bb62312faeb6e1a516ed799255906404c7b3c3d54d0410fa",
+      "size_in_bytes": 15142,
+      "expires_at": "2026-12-19T00:28:28Z"
+    },
+    {
+      "name": "sic-continuity-4f77fab42b9dcc02ee7f7533954dfdd91181dbad-matching-edges",
+      "id": 16586706831,
+      "digest": "sha256:c1c000f4c3015aba80b1d89414f0fb1fa80f36d283538f8416cb7303162cb348",
+      "size_in_bytes": 17262,
+      "expires_at": "2026-12-19T00:29:47Z"
+    },
+    {
+      "name": "sic-continuity-4f77fab42b9dcc02ee7f7533954dfdd91181dbad-mirror-isles",
+      "id": 16585848980,
+      "digest": "sha256:a4e5fc1d0afc0d3e0fb9a6fc955d9074a295441fe91fbbe4c24ee671994cbcfa",
+      "size_in_bytes": 26360,
+      "expires_at": "2026-12-19T00:26:07Z"
+    },
+    {
+      "name": "sic-continuity-4f77fab42b9dcc02ee7f7533954dfdd91181dbad-native-sources",
+      "id": 16586632184,
+      "digest": "sha256:3efa4c4b1ba12f857b56dc277e1b0e3f722263a903fd9d4cd024dcdfd59f63bb",
+      "size_in_bytes": 2500,
+      "expires_at": "2026-12-19T00:31:47Z"
+    },
+    {
+      "name": "sic-continuity-4f77fab42b9dcc02ee7f7533954dfdd91181dbad-observed-openings",
+      "id": 16585399735,
+      "digest": "sha256:e57503bd2d64ca446c06f85b3afd7381c01c7d76fb4226719b4c3c451704e230",
+      "size_in_bytes": 15415,
+      "expires_at": "2026-12-19T00:28:25Z"
+    },
+    {
+      "name": "sic-continuity-4f77fab42b9dcc02ee7f7533954dfdd91181dbad-oriented-delivery",
+      "id": 16586561723,
+      "digest": "sha256:9bca9f4c92abf204acbdb5cf76dea2f35cb23f719f21dba4df3504e900ff2744",
+      "size_in_bytes": 40409,
+      "expires_at": "2026-12-19T00:27:41Z"
+    },
+    {
+      "name": "sic-continuity-4f77fab42b9dcc02ee7f7533954dfdd91181dbad-passage-walking",
+      "id": 16585138079,
+      "digest": "sha256:ab17462450163831c3ee3277860700ca3a2048d6de2abc49c96bd2edbe6d378d",
+      "size_in_bytes": 14796,
+      "expires_at": "2026-12-19T00:29:33Z"
+    },
+    {
+      "name": "sic-continuity-4f77fab42b9dcc02ee7f7533954dfdd91181dbad-population-preparation",
+      "id": 16586636736,
+      "digest": "sha256:ec8b9bbea8d86d0bdc913fbcf007a21843ff6eeae60770bfa39fbfeb839d27b0",
+      "size_in_bytes": 22760,
+      "expires_at": "2026-12-19T00:28:39Z"
+    },
+    {
+      "name": "sic-continuity-4f77fab42b9dcc02ee7f7533954dfdd91181dbad-pressure-transfer",
+      "id": 16586901035,
+      "digest": "sha256:66e662041ed24ca20e2652e2858e1ad50acc36e60747fef05226613525108288",
+      "size_in_bytes": 14090,
+      "expires_at": "2026-12-19T00:28:33Z"
+    },
+    {
+      "name": "sic-continuity-4f77fab42b9dcc02ee7f7533954dfdd91181dbad-profile-preparation",
+      "id": 16586776159,
+      "digest": "sha256:233797d09e13954d4e607124bec42315aa8b6f58730f9c57934382cb706c1b68",
+      "size_in_bytes": 9419,
+      "expires_at": "2026-12-19T00:27:42Z"
+    },
+    {
+      "name": "sic-continuity-4f77fab42b9dcc02ee7f7533954dfdd91181dbad-public-panel",
+      "id": 16586168054,
+      "digest": "sha256:428e2b2c78da28522be3aae4628223941f56e5479cbfaee0f6c11da6da33fb9a",
+      "size_in_bytes": 149561,
+      "expires_at": "2026-12-19T00:35:10Z"
+    },
+    {
+      "name": "sic-continuity-4f77fab42b9dcc02ee7f7533954dfdd91181dbad-queue-receipts",
+      "id": 16585867484,
+      "digest": "sha256:2994c8703dffcc7e3144e5987b4e177d893a41fb891f998065c1510ac2086bb0",
+      "size_in_bytes": 10465,
+      "expires_at": "2026-12-19T00:27:58Z"
+    },
+    {
+      "name": "sic-continuity-4f77fab42b9dcc02ee7f7533954dfdd91181dbad-support-selection",
+      "id": 16585588068,
+      "digest": "sha256:d1ade29b5d2efe1ce0da6b98cc2c5e7cbaed540b93b067b1134a4fbb50b8f9b8",
+      "size_in_bytes": 33370,
+      "expires_at": "2026-12-19T00:30:55Z"
+    },
+    {
+      "name": "sic-continuity-4f77fab42b9dcc02ee7f7533954dfdd91181dbad-surface-routes",
+      "id": 16586950743,
+      "digest": "sha256:c1ec5de6260a94c5ec58e2cba4445a664298ece01cc7519a646e475709c253a0",
+      "size_in_bytes": 145333,
+      "expires_at": "2026-12-19T00:32:00Z"
+    },
+    {
+      "name": "sic-continuity-4f77fab42b9dcc02ee7f7533954dfdd91181dbad-workshop-phase",
+      "id": 16586716954,
+      "digest": "sha256:4de8f9a5f7e30a28e30ea5193bdc4df10a1dbac10500401f02ce3b84a0726061",
+      "size_in_bytes": 25290,
+      "expires_at": "2026-12-19T00:31:27Z"
+    }
+  ]
+}

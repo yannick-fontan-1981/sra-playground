@@ -1,0 +1,94 @@
+# BCA · Effet réel d’une attente sur la décision
+
+Branche expérimentale `experiment/sic-bca-prsm-20261211` depuis `e11361eafc109901e2beeaf1a0eb017d51dd500e`. [Pilote documentaire](https://github.com/yannick-fontan-1981/sra-playground/tree/f3ea22ce8a93cece31b43d226680d86434e62d1d/docs/diagnostics/sic-coherences-attendues). Aucun changement du jeu, des seuils, du site, des évaluations G01–G03 ou d’EBG.
+
+## Livraison demandée · 11 décembre 2026, heure de Recife
+
+Après clôture expérimentale, l’auteur demande l’intégration sur main et la publication sur le Site existant. L’[itinéraire BCA-02 à BCA-10](CHANTIER.md) et le prochain essai remplacent le prompt historique. Travail repris à `cd3da8caf98d67dab7eca16b6c36753cf60b137a`. La nouvelle base d’intégration `1aca148b794b27b4e699af46651722af6b4e7bb0` comprend le lot 2. Conserver les accès du Site et les autres jeux.
+
+La série d’explication relie la source, le lecteur et la mesure utilisée au choix avant le clic, puis le retour à la validation ou à la révision. Les noms géométriques sont des aides à la lecture. La comparaison continue à utiliser l’échantillon entier. Avant fusion, contrôler le résultat natif, la continuité et le résumé Chromium complet sur le résultat de l’intégration. Après fusion, comparer les arbres de sources et refaire le contrôle depuis L1 sur le Site publié. Ne déduire aucune admission formelle de la visibilité des phrases.
+
+### Contrôle intermédiaire sur la PR [328](https://github.com/yannick-fontan-1981/sra-playground/pull/328)
+
+La première version `d0ebb4214fac9cb299cd4bfd4b5c47d9ad821463` avec le lot 2 réussit le [contrôle PRSM](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48915228405). Onze tests, TypeScript, jeu manuel et deux sessions SIC Chromium depuis L1. Le contrôle de lecture retrouve les 109 jeux, les 119 familles, les 609 critères, les 113 lectures et les 1 561 gestes des six parcours PRSM. La comparaison locale des 87 champs au programme de décision retrouve 29 raisons, 29 contrôles et 29 constats inclus.
+
+**Correction avant publication.** À A17 et A25, les lecteurs se séparent et la mesure échoue. La phrase « la source ne change pas » prêtait à confusion. Nommer le bord qui rend compte de la mesure selon l’orientation, puis signaler la séparation des commandes. Vérifier également son absence à A18, A20, A24. Cette correction ne modifie ni la perception ni le choix. Refaire les contrôles de la PR sur cette dernière source et vérifier l’arbre correspondant avant la publication.
+
+## Clôture expérimentale historique · 11 décembre 2026, heure de Recife
+
+**Expérience terminée.** La [source moteur vérifiée sur cette branche](https://github.com/yannick-fontan-1981/sra-playground/commit/4f77fab42b9dcc02ee7f7533954dfdd91181dbad) est `4f77fab42b9dcc02ee7f7533954dfdd91181dbad`. Le [run 48905292694](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48905292694) est terminé avec succès. TypeScript, neuf tests BCA, PRSM natif et Chromium, contrats, 26 cohortes de continuité, deux parcours complets SS08 et SS09 et réconciliation finale réussis. [Métadonnées et empreintes des 30 archives](preuves/github.json) relevées sur GitHub, avec dates d’expiration. Les reçus locaux des six sessions et du test apparié sont conservés dans le dépôt.
+
+| Référence vérifiée | SHA |
+| --- | --- |
+| Base main, sans intégration | `e11361eafc109901e2beeaf1a0eb017d51dd500e` |
+| Pilote documentaire BCA-01 | `f3ea22ce8a93cece31b43d226680d86434e62d1d` |
+| G03 conservé | `d464a323f17021ce858ffd580c3ac81c97369859` |
+| EBG conservé | `570782c5565e378f6a0aee64ab37cfde18664612` |
+| Bilan et journal avant clôture | `7fe21c53de0865ac9542c06a625982c9e4954b9d` |
+
+Le [bilan](BILAN.md) et le [journal des 29 décisions](PARCOURS.md) détaillent le passage d’un à six crédits sur PRSM. [L’inventaire des 109 jeux](inventaire/README.md) et les [119 mécanismes](inventaire/AUTOMATISMES.md) constituent le premier inventaire de BCA-02. Il reste à approfondir les attentes implicites, les choix dont la preuve manque et le transfert spontané. La liste des [questions ouvertes](LACUNES.md) donne leurs critères de réfutation. Le travail ultérieur à 4f77fab4 se limite au dossier expérimental. Aucune fusion ni publication du Site.
+
+### Contrôles avant reprise
+
+Vérifier les références distantes et lire `AGENTS.md`. Comparer la tête distante au SHA transmis dans le chat puis exécuter depuis la racine les [contrôles de lecture](README.md). La commande `git diff --exit-code 4f77fab42b9dcc02ee7f7533954dfdd91181dbad HEAD -- src tests scripts .github experiments` doit rester silencieuse sur la tête de clôture. Une variation du nombre de gestes d’un témoin interrompu au temps ne suffit pas à établir une régression. Ne pas attribuer les 113 lectures à autant de décisions causalement démontrées.
+
+### Ancien prompt avant livraison
+
+> Reprends BCA-02 dans yannick-fontan-1981/sra-playground, branche experiment/sic-bca-prsm-20261211. Vérifie la tête transmise, main et les références du tableau. Lis AGENTS.md, puis REPRISE.md, BILAN.md et LACUNES.md dans docs/diagnostics/sic-bca-experiment. Exécute les contrôles de lecture, conserve le moteur 4f77fab4 et réutilise le run 48905292694. L’inventaire des 109 jeux existe déjà. Réalise uniquement l’essai discriminant de fin de bilan sur une interface inédite préparée indépendamment. Gèle les prédictions et les témoins avant de voir la cible. Relève la première liaison proposée, la source mesurée, la mémoire utilisée, les tickets de réponse et le crédit officiel. Compare au retrait de la correspondance. Sépare un échec de perception d’un échec d’exploitation. Aucune adaptation du moteur avant le verdict, aucune campagne complète, fusion ou publication. Pousse le protocole puis le résultat et mets à jour REPRISE.md.
+
+## Journal chronologique
+
+Les actions à faire citées dans les séries anciennes relèvent de leur date. L’état de livraison en tête prévaut.
+
+## Prédictions de développement avant codage
+
+Le contrôle `node docs/diagnostics/prismes-playground/replay.mjs` retrouve le premier écart. Au L1 avant A25, seul le lecteur opposé ouvre les réponses. Au L2 avant A59, seule la répétition les ouvre. Après A123 le choix de vitesse n’utilise pas l’ouverture. La référence native depuis L1 a été relancée séparément. Le pilote, les six tableaux et la solution manuelle sont publics et connus de l’analyste. Aucun transfert aveugle ne peut en être déduit.
+
+- **Rôle de lecture.** Des commandes différenciées par leur bord peuvent viser la même source. Une marque de même apparence sur le bord d’une source propose une liaison. Tester le changement de l’état de cette source et l’apparition d’un motif de mesure. Une absence de validation ne crée aucune mesure. Un autre destinataire observé impose de revoir la liaison. Conserver la source et la valeur séparément.
+- **Choix.** Classer les essais par couverture encore manquante à liaison courante. En cas d’équivalence essayer un représentant sans attribuer la décision à une information absente. Après changement de disposition, réassocier par l’interface et contrôler le premier retour, même à commande répétée.
+- **Réponse.** Si des commandes auparavant semblables se différencient après les mesures et qu’un exemplaire correspond à la valeur d’une source visuellement sollicitée, tester cette correspondance. Vérifier le changement de source sollicitée ou le crédit officiel. Deux sources peuvent avoir la même valeur. Une commande qui reste sans effet, une ouverture ambiguë ou une correspondance absente ne valent pas validation.
+- **Existant à comparer.** Les classifications par changement d’état de public-input-exploration, les expériences préparées, test-observed-compositions et les couvertures de joint-catalogue-views ne suffisent pas à déclencher ces deux décisions sur la référence. Ne pas fournir de rôle au décideur depuis le banc.
+
+Mesurer d’abord le passage réel du L2 puis poursuivre jusqu’à la fin du jeu ou au premier blocage. Même protocole, une session native depuis L1, entrées publiques uniquement. Le candidat devrait privilégier une nouvelle source, puis répondre d’après sa valeur. Retirer uniquement la préférence pour la source absente devrait pouvoir provoquer une relecture. Retirer la liaison valeur–réponse devrait faire perdre la justification du choix. Comparer les tickets et les retours, pas seulement le compteur. Prévoir des interfaces permutées et des contre-exemples. Le résultat reste expérimental.
+
+## Série 1 · Première exécution native
+
+Le témoin relancé depuis L1 termine L1 en 34 actions et consomme le temps actif du L2 en 459 actions supplémentaires. Première exécution de la famille de mesure avec les mêmes plafonds et les seules observations publiques, six crédits en 4, 4, 4, 4, 7, 6 gestes. Ce résultat de développement doit être reproduit avec les prédictions capturées avant la commande et dans Chromium. Vérifier à part les retraits de preuve, le transfert et la continuité avant toute intégration. Aucune publication demandée.
+
+## Série 2 · Inventaire du fonctionnement existant
+
+Moteur expérimental et capture avant action poussés à `ab67241cff6c56694de7fb349784c77b77954845`. [Contrôle natif et Chromium](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48904779940) lancé. Retraits séparés de la priorité de couverture et de la correspondance de valeur en cours depuis L1.
+
+[Carte des mécanismes](MECANISMES.md) sur la base main et [inventaire historique](inventaire/README.md) sur F. Contrôle `python3 -B inventaire/inventaire.py` réussi, 109 jeux, 119 familles de choix, 609 critères, 113 lectures dont 89 citées, 11 implicites, 5 non couvertes localement et 8 inconnues. Les nouvelles mesures de PRSM restent séparées. Prochaine série, tests de transfert et de réfutation puis continuité protégée sur la source retenue.
+
+## Série 3 · Transfert et témoins
+
+[Inventaire poussé](https://github.com/yannick-fontan-1981/sra-playground/commit/d5689b109cfd3d07841b9d6509ee764d03ff3b29). Sur ab67241c, le natif distant termine les six niveaux. Sans priorité de couverture, deux relectures de plus en local, 31 gestes au total. Le retrait de la correspondance laisse d’autres familles agir dès A3.
+
+Neuf tests locaux passent, dont deux sessions avec tickets et changement d’interface, un témoin à froid par session, un cas à deux réponses identiques et un retour qui contredit la liaison. L’adaptateur reconnaît aussi les rangées transposées. Le calcul sur trois sources est vérifié séparément, sans pixels. Lancer sur le même SHA les contrôles de continuité protégés, les neuf tests, le parcours natif et Chromium. Conserver séparément les quatre retraits, y compris l’oubli des mesures et la suppression du rappel inter-niveaux. Aucune campagne complète sur les 109 jeux.
+
+Le [premier Chromium](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48904779940/job/150404751824) confirme WIN en 29 clics, mais A24 affiche une raison indisponible. Ajout d’une explication de secours produite avant l’action et d’un contrôle attendu, sans modifier les critères d’admission des justifications. Revérifier dans le rendu.
+
+## Série 4 · Preuve sur une observation identique
+
+[Source 4f77fab4](https://github.com/yannick-fontan-1981/sra-playground/commit/4f77fab42b9dcc02ee7f7533954dfdd91181dbad). [Natif et neuf tests](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48905292694/job/150406519024) réussis. [Chromium](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48905292694/job/150406518764) confirme WIN, 29 gestes et 29 plans, 65,148 s au chronomètre du bouton. Le résumé d’A24 montre la raison et le contrôle de secours. La continuité se poursuit sur le même run.
+
+Le [test de mémoire](memoire.mjs) remplace uniquement le symbole de la première mesure par celui de la seconde dans un flux de vues stables. Même observation à la troisième décision. La commande proposée passe de la réponse droite à la réponse gauche. Sans correspondance de valeur, le même geste exploratoire revient dans les deux cas. [Reçu](preuves/memoire.json). Expérience de décision avec un historique artificiel et arrêt avant le troisième clic. Aucun crédit de jeu pour ce test.
+
+Les [29 prédictions et retours](preuves/all.json), la [référence locale](preuves/reference.json), [sans classement par couverture](preuves/without-gain.json) et [sans transfert](preuves/without-transfer.json) sont archivés. Ajouter les deux témoins restants à leur arrêt normal, finaliser la relecture de toutes les observations et la revue des 119 automatismes. Ne pas relancer de campagne F.
+
+## Série 5 · Lecture de chaque famille de décision
+
+[119 entrées de code](inventaire/AUTOMATISMES.md) et [table des mécanismes](inventaire/automatismes.csv) reliées aux 211 couples jeu–famille actifs dans F. Contrôles `python3 -B inventaire/catalogue.py` et `python3 -B inventaire/inventaire.py` réussis. Exemples relus sur DICO, R11L, le transport et les symétries. Les deux scripts séparent les fréquences historiques, la revue du code actuel et les interprétations. Le lien au code identifie une branche par famille et ne reconstitue pas chaque décision des 19 768 gestes.
+
+Les contrats TypeScript et les tests de continuité unitaires sont passés sur 4f77fab4. Attendre la réconciliation des cohortes protégées et contrôler les reçus des retraits avant le bilan.
+
+## Série 6 · Témoins terminés
+
+Sur 4f77fab4, les deux retraits les plus sévères s’arrêtent au budget du L3 après deux crédits. Sans rétention des faits, 11, 125 et 388 gestes. Sans comparaison des valeurs, 10, 20 et 421 gestes. Sur l’actif, le retour d’A6 rend exactement l’écran historique d’A123. La suite diffère dès la commande suivante. Les vues précédant A25 et A59 diffèrent respectivement de 35 et 55 pixels de celles précédant les nouveaux A2 et A6, mais les projections retenues concordent.
+
+La relecture avec `node verifier.mjs` doit contrôler les six sessions et les quatre décisions appariées. Régénérer le témoin de mémoire séparément avec `node memoire.mjs`. [Questions non résolues](LACUNES.md). Rédiger le bilan dès que la réconciliation distante est disponible.
+
+## Série 7 · Dossier de lecture
+
+[Journal des 29 décisions](PARCOURS.md), [bilan](BILAN.md) et [commandes de reproduction](README.md). La relecture des 1 561 commandes et des quatre décisions appariées a réussi. Les trois mutations de contrôle ont été rejetées. Le fichier produit lors d’une deuxième exécution de `memoire.mjs` est identique octet par octet. Le candidat, les tests natifs et le banc n’ont pas changé depuis 4f77fab4. Avant clôture, vérifier la conclusion globale et inventorier les empreintes des reçus distants.
