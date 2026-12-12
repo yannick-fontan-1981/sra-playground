@@ -1,0 +1,152 @@
+{
+  "buildFiles": 512,
+  "manifestSha256": "0431342f7876b980cfad7656c542f34e3409a42ae6dd4c699e9e911569f2ee54",
+  "documents": [
+    200,
+    200
+  ],
+  "cdn": [
+    "requestfailed",
+    "requestfailed"
+  ],
+  "independentlyRead": [
+    "/assets/v6-agent-worker-4egi2bdh.js"
+  ],
+  "resources": [
+    {
+      "path": "/assets/common_frontier_policy.drm-Dl1WBFy2.json",
+      "sha256": "a6f6fe587dfe5e6d65b19d44b45120bd807d4bfaa80117821999d5bfd4b8d91f",
+      "responses": 2
+    },
+    {
+      "path": "/assets/game-worker-Lwhx4L5z.js",
+      "sha256": "c061de182b34fa8c7df5ffebd3dc769caf6e125adcd3bb6b72f8c6b79b509042",
+      "responses": 2
+    },
+    {
+      "path": "/assets/index-CpAOIKJr.js",
+      "sha256": "7995ba495b0e2260ac8222cf31c7125383c2644c0318911687e80acb3f61264b",
+      "responses": 2
+    },
+    {
+      "path": "/assets/panel-CFp0-bfM.css",
+      "sha256": "0f1c852b1ea757e2c3541aa1353d1f27256b47e604f0d15eb8065256df8ec403",
+      "responses": 2
+    },
+    {
+      "path": "/assets/panel-Cx9ZdcKM.js",
+      "sha256": "229ad34d0626077ed9ea3c3e34ab0e028c2459a5b54a0fc538a41f8030475c6d",
+      "responses": 2
+    },
+    {
+      "path": "/assets/site-header-MleIjQYK.js",
+      "sha256": "d7f7a8622d0bbf840b33f79ea35646b08c9e86a8f5b2a95b072f7127859c28bb",
+      "responses": 2
+    },
+    {
+      "path": "/assets/strategy-g4UuL-Tb.drm",
+      "sha256": "6e8aee941d56511273be79222b03c88d092cdc3ca1c295c91509b9cc93b15f44",
+      "responses": 2
+    },
+    {
+      "path": "/assets/styles-BveUbdwx.js",
+      "sha256": "785597bca2e7dd97a652a20a197c077079e635a5663433448e0e1d9fd8c98a64",
+      "responses": 2
+    },
+    {
+      "path": "/assets/styles-DTHSFyrN.css",
+      "sha256": "b93a31c131c9bd5faacc941c3da51811ac7ee8defcef0bcff5ab55018227e364",
+      "responses": 2
+    },
+    {
+      "path": "/assets/v6-agent-worker-4egi2bdh.js",
+      "sha256": "88971e0891c40ea90a5660309060269fb08979c2c01844578f168ad0fb8fe366",
+      "responses": 2
+    },
+    {
+      "path": "/game-mosaic.png",
+      "sha256": "4d7ffcee792622cb066f5e1f9f713010487614a84ead6f82d91907e4c7be86c4",
+      "responses": 2
+    },
+    {
+      "path": "/python/custom-games.zip",
+      "sha256": "44d108fe4feed3ce0c9587e90f071876b13730af8136cd54cbfa5c1562d87822",
+      "responses": 2
+    },
+    {
+      "path": "/python/custom_level_navigation.py",
+      "sha256": "8cc1716619aff08915135ebfa093fc305b211e28fabdff2c027d994d84f82c9b",
+      "responses": 2
+    },
+    {
+      "path": "/python/game_bridge.py",
+      "sha256": "cc9df3ea6eae0057898fa01fd949322c6af0b481030f4c271b9a719f0a07983e",
+      "responses": 2
+    },
+    {
+      "path": "/python/official-games.zip",
+      "sha256": "90b5aeaee21ec11285799287445b33d3c19f4ea4894a8a60964117f7757f59ed",
+      "responses": 2
+    },
+    {
+      "path": "/python/official_adapter.py",
+      "sha256": "efead273b89ffe8cf595e41b9f4b25a6106e6cb6e5a7d1013ebc887cfc646837",
+      "responses": 2
+    },
+    {
+      "path": "/vendor/pyodide/annotated_types-0.7.0-py3-none-any.whl",
+      "sha256": "6541523b4b16c1953d2fc9b82fb86c540eea9f78fca329ab371ed13a8b0faa51",
+      "responses": 2
+    },
+    {
+      "path": "/vendor/pyodide/numpy-2.4.6-cp314-cp314-pyemscripten_2026_0_wasm32.whl",
+      "sha256": "a292c1f5d7d8a2208cd5e94fc467604c131cabcd2fc14fed6eefde121e7fabdf",
+      "responses": 2
+    },
+    {
+      "path": "/vendor/pyodide/pydantic-2.12.5-py3-none-any.whl",
+      "sha256": "04854875001e07a8a74d87b7c80296cba168773d8c9804e232d695f82484d7d7",
+      "responses": 2
+    },
+    {
+      "path": "/vendor/pyodide/pydantic_core-2.41.5-cp314-cp314-pyemscripten_2026_0_wasm32.whl",
+      "sha256": "54703fa42a0d4d574283cfb8f08050ba7820c9a42b0a21bc1286407d9a9e54da",
+      "responses": 2
+    },
+    {
+      "path": "/vendor/pyodide/pyodide-lock.json",
+      "sha256": "5dc2fc119108bc148c7457dc86e7675b5c87e1cafd420b9c34c1eaef7b36c010",
+      "responses": 2
+    },
+    {
+      "path": "/vendor/pyodide/pyodide.asm.mjs",
+      "sha256": "f7cdc8ece80678ceb712f8e65ebe6d3a83203a180c399865f49612a051693635",
+      "responses": 2
+    },
+    {
+      "path": "/vendor/pyodide/pyodide.asm.wasm",
+      "sha256": "cc36e3cab04fdfc9a63ff13eb52eae2b911bf46c025cc7b281f394bd3de1d5e6",
+      "responses": 2
+    },
+    {
+      "path": "/vendor/pyodide/pyodide.mjs",
+      "sha256": "6f1d60f7bf529beb300f0f47983c921d3982363640ba20af0e38efdddbc66109",
+      "responses": 2
+    },
+    {
+      "path": "/vendor/pyodide/python_stdlib.zip",
+      "sha256": "fa1957e5777068fc4f7437f96d860ae2fbe9c19732ba06c84e004ec16dd7dd7a",
+      "responses": 2
+    },
+    {
+      "path": "/vendor/pyodide/typing_extensions-4.15.0-py3-none-any.whl",
+      "sha256": "4fec68770a05408e668a4fa53d6bf4f0f684b9dacf820c7c5d6e97d3ad225e29",
+      "responses": 2
+    },
+    {
+      "path": "/vendor/pyodide/typing_inspection-0.4.2-py3-none-any.whl",
+      "sha256": "deb989630985f7a7296b90357a947a804a7612cecbb6439d6e71128e01f61051",
+      "responses": 2
+    }
+  ]
+}

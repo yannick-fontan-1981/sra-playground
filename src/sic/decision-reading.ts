@@ -1,3 +1,7 @@
+import { restoredReading } from './load-join.ts';
+import { priorPreviewForm } from './preview-compatibility.ts';
+import { captureLoad, loadCandidate, type LoadProof } from './load-reading.ts';
+import reviewedLoads from './load-reviews.json' with {type:'json'};
 import { priorTerminalForm } from './transfer-contact.ts';
 import { priorInputForm } from './choice-input-rationale.ts';
 import recoveryReviews from './recovery-budget-reviews.json' with { type: 'json' };
@@ -17,13 +21,15 @@ import { facetGrowthReading } from './facet-growth-reading.ts';
 import { nestedPassageReading } from './nested-passage-reading.ts';
 import spatialReviews from './spatial-reading-reviews.json' with { type: 'json' };
 
-const signed = new Set<string>(certificates);
+const loads = new Set<string>(reviewedLoads);
 const spatial = new Set<string>(spatialReviews);
+const signed = new Set<string>(certificates);
 type Command = { id: number; data?: { x: number; y: number } };
 type Fields = Partial<Record<FieldInput['field'], Clause>>;
 export type DecisionReading = {
   readonly command: Command;
   readonly fields: Fields;
+  readonly load?: LoadProof;
   readonly comparison?: { readonly before: NativeRows; readonly after: NativeRows; readonly spatial?: boolean };
 };
 const fingerprint = (rows: NativeRows) => symbolicDigest(rows).slice(0, 16);
@@ -39,6 +45,11 @@ function intention(choice: CapturedChoiceRationale, command: Command, before: Na
  * A crop around the button cannot establish a change in the tool's outline. */
 export function captureReading(choice: CapturedChoiceRationale | undefined, receipt: DirectionalReturn,
   before?: NativeRows, after?: NativeRows, frames?: readonly NativeRows[]): DecisionReading | undefined {
+  if (choice && before?.length && choice.criterion.startsWith('sequential_carry_detail.')) {
+    const load = captureLoad(choice, receipt, before, after, frames);
+    if (load) return { command: { id: receipt.command }, fields: {}, load };
+    return;
+  }
   if (!choice || !before?.length || !/^(remote|panel|input|prepared|replay|circuit|coverage|exchange|facets|nested-passage)\./.test(choice.criterion)) return;
   const at = choice.capturedAt, click = receipt.clickPosition;
   if (!at || at.sequence + 1 !== receipt.sequence || at.level !== receipt.fromLevel
@@ -123,9 +134,17 @@ function presentCaptured(input: FieldInput, reading?: DecisionReading): Explanat
 // signed check over the original typed choice. No fallback prose can qualify.
 export function ordinaryPresentation(input: FieldInput, reading?: DecisionReading): ExplanationPresentation {
   const first = presentCaptured(input,reading), choice = input.choice;
+  if (reading?.load && choice?.facts.command === 'ACTION' + reading.command.id) {
+    const proposal = loadCandidate(input,reading.load,first);
+    if (proposal && loads.has(proposal.digest)) return {
+      status: 'composed_qualified', text: proposal.text, variant: 'reading-' + proposal.digest
+    };
+  }
   if (first.status === 'composed_qualified' || !choice || input.criteria || !choice.capturedAt ||
     !captureChoiceRationale(choice,choice.capturedAt,choice.continuation)) return first;
-  const prior = priorInputForm(choice) ?? priorTerminalForm(choice);
+  const restored = restoredReading(input);
+  if(restored)return restored;
+  const prior = priorInputForm(choice) ?? priorTerminalForm(choice) ?? priorPreviewForm(choice);
   if (!prior) return first;
   const key = input.field==='reason' ? 'clause' : input.field==='expectation' ? 'expected' : undefined;
   if (key && !same(input.clause,choice[key])) return first;
