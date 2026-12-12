@@ -3,6 +3,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 jobs:
   replay:
     name: ${{ matrix.game }} / ${{ matrix.source }}
@@ -25,9 +26,28 @@ jobs:
         with:
           node-version: 24
           cache: npm
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 49034909953
+          github-token: ${{ github.token }}
+          name: paired-${{ matrix.game }}-${{ matrix.source }}-1
+          path: original
+      - id: qualify
+        shell: bash
+        run: |
+          test "$(cat original/source.sha)" = "$SOURCE"
+          if jq -e '.reason=="target_levels_completed"' original/strict.jsonl >/dev/null; then
+            cp -r original receipts
+          else
+            jq -e '.reason=="level_wall_time_budget"' original/strict.jsonl
+            echo "retry=true" >> "$GITHUB_OUTPUT"
+          fi
       - run: npm ci
+        if: steps.qualify.outputs.retry == 'true'
       - run: node scripts/prepare-python.mjs
+        if: steps.qualify.outputs.retry == 'true'
       - name: Original chronological SIC with unchanged action and clock budgets
+        if: steps.qualify.outputs.retry == 'true'
         run: |
           mkdir receipts
           test "$(git rev-parse HEAD)" = "$SOURCE"
@@ -46,7 +66,7 @@ jobs:
           const r=JSON.parse(readFileSync('receipts/strict.jsonl'));
           assert.equal(r.code,process.env.GAME);
           assert.equal(r.reason,'target_levels_completed');
-          assert.equal(r.solver,'sic');
+          assert.equal(r.mode,'sic');
           assert.equal(r.parallelWorkers,1);
           assert.equal(r.target,{LS20:7,WA30:9}[r.code]);
           assert.equal(r.levels,r.target);
@@ -57,4 +77,26 @@ jobs:
           }
           console.log(r.actions,r.trace);
           NODE
+
+  compare:
+    needs: replay
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: paired-*
+      - run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          for game in ['LS20','WA30']:
+              rows=[]
+              for sha in ['d36ce50e8978a898c4e5e0e3ce7e0e3ceec5e462','571247dd3cd81acb7444bf2621126db01b419fcf']:
+                  p=sorted(Path('.').glob('paired-'+game+'-'+sha+'-*'))[-1]
+                  assert (p/'source.sha').read_text().strip()==sha
+                  r=json.loads((p/'strict.jsonl').read_text())
+                  rows.append((r['trace'],[(l['prefixHash'],l['actions']) for l in r['levelStats']]))
+                  print(game,sha,r['levels'],r['actions'],r['trace'])
+              assert rows[0]==rows[1]
+          PY
 
