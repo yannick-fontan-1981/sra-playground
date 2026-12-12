@@ -1,0 +1,1237 @@
+{
+  "source": "fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5",
+  "run": 48573613590,
+  "composer": "11e9a7be13ab3a55491920873054c519ef4bf556",
+  "status": "The L1 replay matches each proposed sentence, rank vector and reference. Field signatures in this review do not install registry entries.",
+  "comparisons": [
+    {
+      "level": 2,
+      "sequence": 5,
+      "criterion": "prefix_detail.preserve_located_progress",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:5:frame:a28540e53d59db92",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:6:frame:633d69211a812c34",
+      "field": "result",
+      "legacy": "The matching rows advanced and the other rows kept their progress.",
+      "composedV382": [
+        "110 pixels changed.",
+        "The return supported the prediction after Up."
+      ],
+      "proposal": "The row at pixel (14, 16) remained unchanged. Up filled the first symbol in the row at pixel (14, 32).",
+      "previous": [
+        0,
+        0
+      ],
+      "projected": [
+        0,
+        1
+      ],
+      "actual": [
+        0,
+        1
+      ],
+      "exactFieldDigest": "2d4d809e486c750d5f3f2f377c4b5ec578733a65945bcd640aa7650630647316"
+    },
+    {
+      "level": 2,
+      "sequence": 6,
+      "criterion": "prefix_detail.preserve_located_progress",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:6:frame:633d69211a812c34",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:7:frame:59d9c3dc7fff92f4",
+      "field": "result",
+      "legacy": "The matching rows advanced and the other rows kept their progress.",
+      "composedV382": [
+        "106 pixels changed.",
+        "The return supported the prediction after Down."
+      ],
+      "proposal": "The row at pixel (14, 16) remained unchanged. The row at pixel (14, 32) advanced from 1 filled symbol to 2 filled symbols.",
+      "previous": [
+        0,
+        1
+      ],
+      "projected": [
+        0,
+        2
+      ],
+      "actual": [
+        0,
+        2
+      ],
+      "exactFieldDigest": "500642f726d590e738f93b762258c441a44fb03e5ce9773e886c2c0ab97c6b6d"
+    },
+    {
+      "level": 2,
+      "sequence": 7,
+      "criterion": "prefix_detail.preserve_located_progress",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:7:frame:59d9c3dc7fff92f4",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:8:frame:a0c793856f5a1214",
+      "field": "result",
+      "legacy": "The matching rows advanced and the other rows kept their progress.",
+      "composedV382": [
+        "106 pixels changed.",
+        "The return supported the prediction after Up."
+      ],
+      "proposal": "The row at pixel (14, 16) remained unchanged. The row at pixel (14, 32) advanced from 2 filled symbols to 3 filled symbols.",
+      "previous": [
+        0,
+        2
+      ],
+      "projected": [
+        0,
+        3
+      ],
+      "actual": [
+        0,
+        3
+      ],
+      "exactFieldDigest": "0c89bc45ef3f4dc7408a492b59b7ac3755b43f74f3cf39dfbe4cc38a5cbd6a36"
+    },
+    {
+      "level": 2,
+      "sequence": 8,
+      "criterion": "prefix_detail.preserve_located_progress",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:8:frame:a0c793856f5a1214",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:9:frame:f9b13621053084c3",
+      "field": "result",
+      "legacy": "The matching rows advanced and the other rows kept their progress.",
+      "composedV382": [
+        "280 pixels changed.",
+        "The return supported the prediction after Left."
+      ],
+      "proposal": "Left filled the first symbol in the row at pixel (14, 16). Left filled the last symbol in the row at pixel (14, 32).",
+      "previous": [
+        0,
+        3
+      ],
+      "projected": [
+        1,
+        4
+      ],
+      "actual": [
+        1,
+        4
+      ],
+      "exactFieldDigest": "30fd1c14ecc8ce32f0d643c802bcdfd5174b53df3eaaabc7dcf7403440b44718"
+    },
+    {
+      "level": 2,
+      "sequence": 9,
+      "criterion": "prefix_detail.preserve_located_progress",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:9:frame:f9b13621053084c3",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:10:frame:3163272631f93b20",
+      "field": "result",
+      "legacy": "The matching rows advanced and the other rows kept their progress.",
+      "composedV382": [
+        "110 pixels changed.",
+        "The return supported the prediction after Right."
+      ],
+      "proposal": "The row at pixel (14, 16) advanced from 1 filled symbol to 2 filled symbols. The row at pixel (14, 32) remained complete.",
+      "previous": [
+        1,
+        4
+      ],
+      "projected": [
+        2,
+        4
+      ],
+      "actual": [
+        2,
+        4
+      ],
+      "exactFieldDigest": "5a057f93020abe744b5301765053d006e77aeaddb5aea7d82f990892ff36fdea"
+    },
+    {
+      "level": 2,
+      "sequence": 10,
+      "criterion": "prefix_detail.preserve_located_progress",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:10:frame:3163272631f93b20",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:11:frame:c65bfee8ed6d818a",
+      "field": "result",
+      "legacy": "The matching rows advanced and the other rows kept their progress.",
+      "composedV382": [
+        "107 pixels changed.",
+        "The return supported the prediction after Down."
+      ],
+      "proposal": "The row at pixel (14, 16) advanced from 2 filled symbols to 3 filled symbols. The row at pixel (14, 32) remained complete.",
+      "previous": [
+        2,
+        4
+      ],
+      "projected": [
+        3,
+        4
+      ],
+      "actual": [
+        3,
+        4
+      ],
+      "exactFieldDigest": "59795b55ef56da6f9d6213364dc7b3b35cc3037077e47a2baf5cfe5590f52397"
+    },
+    {
+      "level": 2,
+      "sequence": 11,
+      "criterion": "prefix_detail.preserve_located_progress",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:11:frame:c65bfee8ed6d818a",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:12:frame:db960f21e6cac5d4",
+      "field": "result",
+      "legacy": "The winning animation shows all the symbol sequences filled, including the rows finished by the last command. The game recorded another completed level.",
+      "composedV382": [
+        "SIC completed level 2.",
+        null
+      ],
+      "proposal": "Frame 1 showed both rows complete. Right filled the last symbol in the row at pixel (14, 16). The row at pixel (14, 32) remained complete. SIC completed level 2.",
+      "previous": [
+        3,
+        4
+      ],
+      "projected": [
+        4,
+        4
+      ],
+      "actual": [
+        4,
+        4
+      ],
+      "frameIndex": 0,
+      "exactFieldDigest": "ef7f19ad810a74669abc3cebcbef76b41e6f479c15e5db559b1ac309465efccd"
+    },
+    {
+      "level": 3,
+      "sequence": 12,
+      "criterion": "prefix_detail.preserve_located_progress",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:12:frame:db960f21e6cac5d4",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:13:frame:a9a1aaedac488d7b",
+      "field": "result",
+      "legacy": "The matching rows advanced and the other rows kept their progress.",
+      "composedV382": [
+        "106 pixels changed.",
+        "The return supported the prediction after Down."
+      ],
+      "proposal": "The row at pixel (10, 16) remained unchanged. Down filled the first symbol in the row at pixel (10, 32).",
+      "previous": [
+        0,
+        0
+      ],
+      "projected": [
+        0,
+        1
+      ],
+      "actual": [
+        0,
+        1
+      ],
+      "exactFieldDigest": "ece0504983073073d709c349dbf7070a8ac4d87303f78e348acc6a534899a2d8"
+    },
+    {
+      "level": 3,
+      "sequence": 13,
+      "criterion": "prefix_detail.preserve_located_progress",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:13:frame:a9a1aaedac488d7b",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:14:frame:a4c142bba01e9ba0",
+      "field": "result",
+      "legacy": "The matching rows advanced and the other rows kept their progress.",
+      "composedV382": [
+        "106 pixels changed.",
+        "The return supported the prediction after Up."
+      ],
+      "proposal": "The row at pixel (10, 16) remained unchanged. The row at pixel (10, 32) advanced from 1 filled symbol to 2 filled symbols.",
+      "previous": [
+        0,
+        1
+      ],
+      "projected": [
+        0,
+        2
+      ],
+      "actual": [
+        0,
+        2
+      ],
+      "exactFieldDigest": "ccd630d7fc74f627d87731c548d2c194d3fadc436dbecb9b5c98f9751dae15aa"
+    },
+    {
+      "level": 3,
+      "sequence": 14,
+      "criterion": "prefix_detail.preserve_located_progress",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:14:frame:a4c142bba01e9ba0",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:15:frame:5b4142dc8a8f97e1",
+      "field": "result",
+      "legacy": "The matching rows advanced and the other rows kept their progress.",
+      "composedV382": [
+        "107 pixels changed.",
+        "The return supported the prediction after Left."
+      ],
+      "proposal": "The row at pixel (10, 16) remained unchanged. The row at pixel (10, 32) advanced from 2 filled symbols to 3 filled symbols.",
+      "previous": [
+        0,
+        2
+      ],
+      "projected": [
+        0,
+        3
+      ],
+      "actual": [
+        0,
+        3
+      ],
+      "exactFieldDigest": "9f05139cbab38df620c32f3083f75be8d279c2d7d1f3f4ee08e6b98ba77e3734"
+    },
+    {
+      "level": 3,
+      "sequence": 15,
+      "criterion": "prefix_detail.preserve_located_progress",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:15:frame:5b4142dc8a8f97e1",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:16:frame:747918fca3bdaf2d",
+      "field": "result",
+      "legacy": "The matching rows advanced and the other rows kept their progress.",
+      "composedV382": [
+        "209 pixels changed.",
+        "The return supported the prediction after Right."
+      ],
+      "proposal": "Right filled the first symbol in the row at pixel (10, 16). The row at pixel (10, 32) advanced from 3 filled symbols to 4 filled symbols.",
+      "previous": [
+        0,
+        3
+      ],
+      "projected": [
+        1,
+        4
+      ],
+      "actual": [
+        1,
+        4
+      ],
+      "exactFieldDigest": "89b85b8159dcc671519b1291b2b6d1fe7767e0592f127f80a182d8f23d3686d1"
+    },
+    {
+      "level": 3,
+      "sequence": 16,
+      "criterion": "prefix_detail.preserve_located_progress",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:16:frame:747918fca3bdaf2d",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:17:frame:8e15d83be4ca50d1",
+      "field": "result",
+      "legacy": "The matching rows advanced and the other rows kept their progress.",
+      "composedV382": [
+        "299 pixels changed.",
+        "The return supported the prediction after Up."
+      ],
+      "proposal": "The row at pixel (10, 16) advanced from 1 filled symbol to 2 filled symbols. Up filled the last symbol in the row at pixel (10, 32).",
+      "previous": [
+        1,
+        4
+      ],
+      "projected": [
+        2,
+        5
+      ],
+      "actual": [
+        2,
+        5
+      ],
+      "exactFieldDigest": "b82768e9c4e724337ea0e581dc28a531ad39fd7f4b4f218d406cf24f4671f738"
+    },
+    {
+      "level": 3,
+      "sequence": 17,
+      "criterion": "prefix_detail.preserve_located_progress",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:17:frame:8e15d83be4ca50d1",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:18:frame:e4842b6a1d4ff085",
+      "field": "result",
+      "legacy": "The matching rows advanced and the other rows kept their progress.",
+      "composedV382": [
+        "106 pixels changed.",
+        "The return supported the prediction after Down."
+      ],
+      "proposal": "The row at pixel (10, 16) advanced from 2 filled symbols to 3 filled symbols. The row at pixel (10, 32) remained complete.",
+      "previous": [
+        2,
+        5
+      ],
+      "projected": [
+        3,
+        5
+      ],
+      "actual": [
+        3,
+        5
+      ],
+      "exactFieldDigest": "8cf52f4a1e8b768d455160f5f46aab41ba038425df7e6b7ec4c2feff88be5e37"
+    },
+    {
+      "level": 3,
+      "sequence": 18,
+      "criterion": "prefix_detail.preserve_located_progress",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:18:frame:e4842b6a1d4ff085",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:19:frame:2fc0a4b85d515ed2",
+      "field": "result",
+      "legacy": "The winning animation shows all the symbol sequences filled, including the rows finished by the last command. The game recorded another completed level.",
+      "composedV382": [
+        "SIC completed level 3.",
+        null
+      ],
+      "proposal": "Frame 1 showed both rows complete. Left filled the last symbol in the row at pixel (10, 16). The row at pixel (10, 32) remained complete. SIC completed level 3.",
+      "previous": [
+        3,
+        5
+      ],
+      "projected": [
+        4,
+        5
+      ],
+      "actual": [
+        4,
+        5
+      ],
+      "frameIndex": 0,
+      "exactFieldDigest": "32092c496b8072e42917e05eb357d2787dddac7c09f3f39062514d0161f8c54c"
+    },
+    {
+      "level": 4,
+      "sequence": 19,
+      "criterion": "prefix_detail.preserve_located_progress",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:19:frame:2fc0a4b85d515ed2",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:20:frame:6473a8fa08dc6b02",
+      "field": "result",
+      "legacy": "The matching rows advanced and the other rows kept their progress.",
+      "composedV382": [
+        "106 pixels changed.",
+        "The return supported the prediction after Down."
+      ],
+      "proposal": "The row at pixel (10, 8) remained unchanged. Down filled the first symbol in the row at pixel (10, 24). The row at pixel (10, 40) remained unchanged.",
+      "previous": [
+        0,
+        0,
+        0
+      ],
+      "projected": [
+        0,
+        1,
+        0
+      ],
+      "actual": [
+        0,
+        1,
+        0
+      ],
+      "exactFieldDigest": "d7d446419dddb46e821b98667482b8190f48bfdcfeaf98d6516129e67c624aab"
+    },
+    {
+      "level": 4,
+      "sequence": 20,
+      "criterion": "prefix_detail.preserve_located_progress",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:20:frame:6473a8fa08dc6b02",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:21:frame:aa6e3f1aaad9b931",
+      "field": "result",
+      "legacy": "The matching rows advanced and the other rows kept their progress.",
+      "composedV382": [
+        "106 pixels changed.",
+        "The return supported the prediction after Left."
+      ],
+      "proposal": "The row at pixel (10, 8) remained unchanged. The row at pixel (10, 24) advanced from 1 filled symbol to 2 filled symbols. The row at pixel (10, 40) remained unchanged.",
+      "previous": [
+        0,
+        1,
+        0
+      ],
+      "projected": [
+        0,
+        2,
+        0
+      ],
+      "actual": [
+        0,
+        2,
+        0
+      ],
+      "exactFieldDigest": "5dd26bd418ed7e9786a825d75849bb83e9e95cdb8fcf4b764d9b66680e5366ea"
+    },
+    {
+      "level": 4,
+      "sequence": 21,
+      "criterion": "prefix_detail.preserve_located_progress",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:21:frame:aa6e3f1aaad9b931",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:22:frame:a50d904bc35a97ec",
+      "field": "result",
+      "legacy": "The matching rows advanced and the other rows kept their progress.",
+      "composedV382": [
+        "214 pixels changed.",
+        "The return supported the prediction after Up."
+      ],
+      "proposal": "The row at pixel (10, 8) remained unchanged. The row at pixel (10, 24) advanced from 2 filled symbols to 3 filled symbols. Up filled the first symbol in the row at pixel (10, 40).",
+      "previous": [
+        0,
+        2,
+        0
+      ],
+      "projected": [
+        0,
+        3,
+        1
+      ],
+      "actual": [
+        0,
+        3,
+        1
+      ],
+      "exactFieldDigest": "0b5ae682999bbb3cdacab715871eadc5088dfcfa31878d3acad21cd67f03d13e"
+    },
+    {
+      "level": 4,
+      "sequence": 22,
+      "criterion": "prefix_detail.complete_despite_located_reset",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:22:frame:a50d904bc35a97ec",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:23:frame:d9331573881c63d7",
+      "field": "result",
+      "legacy": "The matching rows advanced and one other row restarted.",
+      "composedV382": [
+        "316 pixels changed.",
+        "The return supported the prediction after Right."
+      ],
+      "proposal": "Right filled the first symbol in the row at pixel (10, 8). The row at pixel (10, 24) advanced from 3 filled symbols to 4 filled symbols. The row at pixel (10, 40) reset, so it lost 1 filled symbol.",
+      "previous": [
+        0,
+        3,
+        1
+      ],
+      "projected": [
+        1,
+        4,
+        0
+      ],
+      "actual": [
+        1,
+        4,
+        0
+      ],
+      "exactFieldDigest": "af1ef4a0348ad8cccdce7bb1f56514edd3069a4b317c20ae48c2b572afd31bde"
+    },
+    {
+      "level": 4,
+      "sequence": 23,
+      "criterion": "prefix_detail.preserve_located_progress",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:23:frame:d9331573881c63d7",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:24:frame:9a7ba068ab588acd",
+      "field": "result",
+      "legacy": "The matching rows advanced and the other rows kept their progress.",
+      "composedV382": [
+        "299 pixels changed.",
+        "The return supported the prediction after Left."
+      ],
+      "proposal": "The row at pixel (10, 8) advanced from 1 filled symbol to 2 filled symbols. Left filled the last symbol in the row at pixel (10, 24). The row at pixel (10, 40) remained unchanged.",
+      "previous": [
+        1,
+        4,
+        0
+      ],
+      "projected": [
+        2,
+        5,
+        0
+      ],
+      "actual": [
+        2,
+        5,
+        0
+      ],
+      "exactFieldDigest": "9092db98f2e9ed48cd79f4dbca960642b8b3156e781e45887389127027b91d04"
+    },
+    {
+      "level": 4,
+      "sequence": 24,
+      "criterion": "prefix_detail.preserve_located_progress",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:24:frame:9a7ba068ab588acd",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:25:frame:4834cbebbe88096e",
+      "field": "result",
+      "legacy": "The matching rows advanced and the other rows kept their progress.",
+      "composedV382": [
+        "106 pixels changed.",
+        "The return supported the prediction after Down."
+      ],
+      "proposal": "The row at pixel (10, 8) advanced from 2 filled symbols to 3 filled symbols. The row at pixel (10, 24) remained complete. The row at pixel (10, 40) remained unchanged.",
+      "previous": [
+        2,
+        5,
+        0
+      ],
+      "projected": [
+        3,
+        5,
+        0
+      ],
+      "actual": [
+        3,
+        5,
+        0
+      ],
+      "exactFieldDigest": "847776ddf242c0fa22a41b3725012ecf797704184c8a399db51dec8498f85a00"
+    },
+    {
+      "level": 4,
+      "sequence": 25,
+      "criterion": "prefix_detail.preserve_located_progress",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:25:frame:4834cbebbe88096e",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:26:frame:2ee0a5d54f5aaf36",
+      "field": "result",
+      "legacy": "The matching rows advanced and the other rows kept their progress.",
+      "composedV382": [
+        "299 pixels changed.",
+        "The return supported the prediction after Up."
+      ],
+      "proposal": "Up filled the last symbol in the row at pixel (10, 8). The row at pixel (10, 24) remained complete. Up filled the first symbol in the row at pixel (10, 40).",
+      "previous": [
+        3,
+        5,
+        0
+      ],
+      "projected": [
+        4,
+        5,
+        1
+      ],
+      "actual": [
+        4,
+        5,
+        1
+      ],
+      "exactFieldDigest": "bce346f2bfc1299341f1fb8821efa53a947bd48dfd7a022354e5042c823f2167"
+    },
+    {
+      "level": 4,
+      "sequence": 26,
+      "criterion": "prefix_detail.preserve_located_progress",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:26:frame:2ee0a5d54f5aaf36",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:27:frame:8254dc0a417193cc",
+      "field": "result",
+      "legacy": "The matching rows advanced and the other rows kept their progress.",
+      "composedV382": [
+        "107 pixels changed.",
+        "The return supported the prediction after Down."
+      ],
+      "proposal": "The row at pixel (10, 8) remained complete. The row at pixel (10, 24) remained complete. The row at pixel (10, 40) advanced from 1 filled symbol to 2 filled symbols.",
+      "previous": [
+        4,
+        5,
+        1
+      ],
+      "projected": [
+        4,
+        5,
+        2
+      ],
+      "actual": [
+        4,
+        5,
+        2
+      ],
+      "exactFieldDigest": "7a437b312ec22777f4ff91640b3c3ef7eaddeaea096388781abdb4702da27aa8"
+    },
+    {
+      "level": 4,
+      "sequence": 27,
+      "criterion": "prefix_detail.preserve_located_progress",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:27:frame:8254dc0a417193cc",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:28:frame:fedce31581de9f8f",
+      "field": "result",
+      "legacy": "The winning animation shows all the symbol sequences filled, including the rows finished by the last command. The game recorded another completed level.",
+      "composedV382": [
+        "SIC completed level 4.",
+        null
+      ],
+      "proposal": "Frame 1 showed all 3 rows complete. The row at pixel (10, 8) remained complete. The row at pixel (10, 24) remained complete. Right filled the last symbol in the row at pixel (10, 40). SIC completed level 4.",
+      "previous": [
+        4,
+        5,
+        2
+      ],
+      "projected": [
+        4,
+        5,
+        3
+      ],
+      "actual": [
+        4,
+        5,
+        3
+      ],
+      "frameIndex": 0,
+      "exactFieldDigest": "227ddb5f54729a0becd98c1b3b10f4286c9d99cc414c9446cfdc9df047b98bb6"
+    },
+    {
+      "level": 5,
+      "sequence": 28,
+      "criterion": "prefix_detail.preserve_located_progress",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:28:frame:fedce31581de9f8f",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:29:frame:dd98eb5021a6b432",
+      "field": "result",
+      "legacy": "The matching rows advanced and the other rows kept their progress.",
+      "composedV382": [
+        "110 pixels changed.",
+        "The return supported the prediction after Up."
+      ],
+      "proposal": "The row at pixel (10, 8) remained unchanged. The row at pixel (10, 24) remained unchanged. Up filled the first symbol in the row at pixel (10, 40).",
+      "previous": [
+        0,
+        0,
+        0
+      ],
+      "projected": [
+        0,
+        0,
+        1
+      ],
+      "actual": [
+        0,
+        0,
+        1
+      ],
+      "exactFieldDigest": "a486ae10bc0ff90619a315edabf62708567a9b0237c45578b09898dabc21520d"
+    },
+    {
+      "level": 5,
+      "sequence": 29,
+      "criterion": "prefix_detail.preserve_located_progress",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:29:frame:dd98eb5021a6b432",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:30:frame:1a7393cf17187947",
+      "field": "result",
+      "legacy": "The matching rows advanced and the other rows kept their progress.",
+      "composedV382": [
+        "213 pixels changed.",
+        "The return supported the prediction after Down."
+      ],
+      "proposal": "Down filled the first symbol in the row at pixel (10, 8). The row at pixel (10, 24) remained unchanged. The row at pixel (10, 40) advanced from 1 filled symbol to 2 filled symbols.",
+      "previous": [
+        0,
+        0,
+        1
+      ],
+      "projected": [
+        1,
+        0,
+        2
+      ],
+      "actual": [
+        1,
+        0,
+        2
+      ],
+      "exactFieldDigest": "dc833a8aae7227bee0167ec6b45eff697d6f35e6fd88077eaece0c869bc6b86c"
+    },
+    {
+      "level": 5,
+      "sequence": 30,
+      "criterion": "prefix_detail.complete_despite_located_reset",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:30:frame:1a7393cf17187947",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:31:frame:93f9a3ed61a1e135",
+      "field": "result",
+      "legacy": "The matching rows advanced and one other row restarted.",
+      "composedV382": [
+        "318 pixels changed.",
+        "The return supported the prediction after Left."
+      ],
+      "proposal": "The row at pixel (10, 8) reset, so it lost 1 filled symbol. Left filled the first symbol in the row at pixel (10, 24). The row at pixel (10, 40) advanced from 2 filled symbols to 3 filled symbols.",
+      "previous": [
+        1,
+        0,
+        2
+      ],
+      "projected": [
+        0,
+        1,
+        3
+      ],
+      "actual": [
+        0,
+        1,
+        3
+      ],
+      "exactFieldDigest": "52603b9e4bb03d0c87e70f770e16c45ceaa7fe1395c60b167d7670f793f49642"
+    },
+    {
+      "level": 5,
+      "sequence": 31,
+      "criterion": "prefix_detail.preserve_located_progress",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:31:frame:93f9a3ed61a1e135",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:32:frame:370942a815edb47e",
+      "field": "result",
+      "legacy": "The matching rows advanced and the other rows kept their progress.",
+      "composedV382": [
+        "209 pixels changed.",
+        "The return supported the prediction after Right."
+      ],
+      "proposal": "The row at pixel (10, 8) remained unchanged. The row at pixel (10, 24) advanced from 1 filled symbol to 2 filled symbols. The row at pixel (10, 40) advanced from 3 filled symbols to 4 filled symbols.",
+      "previous": [
+        0,
+        1,
+        3
+      ],
+      "projected": [
+        0,
+        2,
+        4
+      ],
+      "actual": [
+        0,
+        2,
+        4
+      ],
+      "exactFieldDigest": "2a5bd2ab8636f9b8ed01003f3e9ba872f42bfa9893156db137498e178a8fee50"
+    },
+    {
+      "level": 5,
+      "sequence": 32,
+      "criterion": "prefix_detail.preserve_located_progress",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:32:frame:370942a815edb47e",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:33:frame:5f8ae02b9a525b65",
+      "field": "result",
+      "legacy": "The matching rows advanced and the other rows kept their progress.",
+      "composedV382": [
+        "299 pixels changed.",
+        "The return supported the prediction after Up."
+      ],
+      "proposal": "The row at pixel (10, 8) remained unchanged. The row at pixel (10, 24) advanced from 2 filled symbols to 3 filled symbols. Up filled the last symbol in the row at pixel (10, 40).",
+      "previous": [
+        0,
+        2,
+        4
+      ],
+      "projected": [
+        0,
+        3,
+        5
+      ],
+      "actual": [
+        0,
+        3,
+        5
+      ],
+      "exactFieldDigest": "7cb3357619fd6293b6229fa47852d2b7f45197bcbbbda1019a233b95d11c4c5b"
+    },
+    {
+      "level": 5,
+      "sequence": 33,
+      "criterion": "prefix_detail.preserve_located_progress",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:33:frame:5f8ae02b9a525b65",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:34:frame:653fc22bf04692c6",
+      "field": "result",
+      "legacy": "The matching rows advanced and the other rows kept their progress.",
+      "composedV382": [
+        "299 pixels changed.",
+        "The return supported the prediction after Down."
+      ],
+      "proposal": "Down filled the first symbol in the row at pixel (10, 8). Down filled the last symbol in the row at pixel (10, 24). The row at pixel (10, 40) remained complete.",
+      "previous": [
+        0,
+        3,
+        5
+      ],
+      "projected": [
+        1,
+        4,
+        5
+      ],
+      "actual": [
+        1,
+        4,
+        5
+      ],
+      "exactFieldDigest": "d2085792f093297ed6404db84c904f75f9336373810ed3e4b49f3b6a0c0870f1"
+    },
+    {
+      "level": 5,
+      "sequence": 34,
+      "criterion": "prefix_detail.preserve_located_progress",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:34:frame:653fc22bf04692c6",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:35:frame:7b3830e6814bde17",
+      "field": "result",
+      "legacy": "The matching rows advanced and the other rows kept their progress.",
+      "composedV382": [
+        "110 pixels changed.",
+        "The return supported the prediction after Down."
+      ],
+      "proposal": "The row at pixel (10, 8) advanced from 1 filled symbol to 2 filled symbols. The row at pixel (10, 24) remained complete. The row at pixel (10, 40) remained complete.",
+      "previous": [
+        1,
+        4,
+        5
+      ],
+      "projected": [
+        2,
+        4,
+        5
+      ],
+      "actual": [
+        2,
+        4,
+        5
+      ],
+      "exactFieldDigest": "d3d16fc91ac35c6dfc5259cb6fef35d901bb6edc2be25ac9eb6836ce848c11c7"
+    },
+    {
+      "level": 5,
+      "sequence": 35,
+      "criterion": "prefix_detail.preserve_located_progress",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:35:frame:7b3830e6814bde17",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:36:frame:e5d48c540b62e346",
+      "field": "result",
+      "legacy": "The matching rows advanced and the other rows kept their progress.",
+      "composedV382": [
+        "106 pixels changed.",
+        "The return supported the prediction after Down."
+      ],
+      "proposal": "The row at pixel (10, 8) advanced from 2 filled symbols to 3 filled symbols. The row at pixel (10, 24) remained complete. The row at pixel (10, 40) remained complete.",
+      "previous": [
+        2,
+        4,
+        5
+      ],
+      "projected": [
+        3,
+        4,
+        5
+      ],
+      "actual": [
+        3,
+        4,
+        5
+      ],
+      "exactFieldDigest": "e5ba152e1d360a86673e80a110039ef81c51937f5955285c23cfa7857f54770a"
+    },
+    {
+      "level": 5,
+      "sequence": 36,
+      "criterion": "prefix_detail.preserve_located_progress",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:36:frame:e5d48c540b62e346",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:37:frame:ba84ddef0b197bc1",
+      "field": "result",
+      "legacy": "The matching rows advanced and the other rows kept their progress.",
+      "composedV382": [
+        "110 pixels changed.",
+        "The return supported the prediction after Left."
+      ],
+      "proposal": "The row at pixel (10, 8) advanced from 3 filled symbols to 4 filled symbols. The row at pixel (10, 24) remained complete. The row at pixel (10, 40) remained complete.",
+      "previous": [
+        3,
+        4,
+        5
+      ],
+      "projected": [
+        4,
+        4,
+        5
+      ],
+      "actual": [
+        4,
+        4,
+        5
+      ],
+      "exactFieldDigest": "5aa66534dbd4186c6ea070e3729985375f958e9be75560a9a33baef5012365b6"
+    },
+    {
+      "level": 5,
+      "sequence": 37,
+      "criterion": "prefix_detail.preserve_located_progress",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:37:frame:ba84ddef0b197bc1",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:38:frame:01a34464392d018d",
+      "field": "result",
+      "legacy": "The winning animation shows all the symbol sequences filled, including the rows finished by the last command. The game recorded another completed level.",
+      "composedV382": [
+        "SIC completed level 5.",
+        null
+      ],
+      "proposal": "Frame 1 showed all 3 rows complete. Down filled the last symbol in the row at pixel (10, 8). The row at pixel (10, 24) remained complete. The row at pixel (10, 40) remained complete. SIC completed level 5.",
+      "previous": [
+        4,
+        4,
+        5
+      ],
+      "projected": [
+        5,
+        4,
+        5
+      ],
+      "actual": [
+        5,
+        4,
+        5
+      ],
+      "frameIndex": 0,
+      "exactFieldDigest": "6da91455d33412859888d1d127e12cd9e4da008af1f0987f8c94971c663d677c"
+    },
+    {
+      "level": 6,
+      "sequence": 38,
+      "criterion": "prefix_detail.preserve_located_progress",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:38:frame:01a34464392d018d",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:39:frame:18ba97e7a4c8d2e2",
+      "field": "result",
+      "legacy": "The matching rows advanced and the other rows kept their progress.",
+      "composedV382": [
+        "106 pixels changed.",
+        "The return supported the prediction after Down."
+      ],
+      "proposal": "The row at pixel (10, 8) remained unchanged. Down filled the first symbol in the row at pixel (10, 24). The row at pixel (10, 40) remained unchanged.",
+      "previous": [
+        0,
+        0,
+        0
+      ],
+      "projected": [
+        0,
+        1,
+        0
+      ],
+      "actual": [
+        0,
+        1,
+        0
+      ],
+      "exactFieldDigest": "825039654ac95aaa3b0bc568360ee23d7a19d4e67e903b786a01fabfead87dee"
+    },
+    {
+      "level": 6,
+      "sequence": 39,
+      "criterion": "prefix_detail.preserve_located_progress",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:39:frame:18ba97e7a4c8d2e2",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:40:frame:8480718adac963d7",
+      "field": "result",
+      "legacy": "The matching rows advanced and the other rows kept their progress.",
+      "composedV382": [
+        "110 pixels changed.",
+        "The return supported the prediction after Left."
+      ],
+      "proposal": "The row at pixel (10, 8) remained unchanged. The row at pixel (10, 24) advanced from 1 filled symbol to 2 filled symbols. The row at pixel (10, 40) remained unchanged.",
+      "previous": [
+        0,
+        1,
+        0
+      ],
+      "projected": [
+        0,
+        2,
+        0
+      ],
+      "actual": [
+        0,
+        2,
+        0
+      ],
+      "exactFieldDigest": "3c14c61dbd8aac46734f2bcaf63da896eb15492660f74851ecc6e3b0c4efc406"
+    },
+    {
+      "level": 6,
+      "sequence": 40,
+      "criterion": "prefix_detail.preserve_located_progress",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:40:frame:8480718adac963d7",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:41:frame:2bf2c7d22a111e10",
+      "field": "result",
+      "legacy": "The matching rows advanced and the other rows kept their progress.",
+      "composedV382": [
+        "106 pixels changed.",
+        "The return supported the prediction after Down."
+      ],
+      "proposal": "The row at pixel (10, 8) remained unchanged. The row at pixel (10, 24) advanced from 2 filled symbols to 3 filled symbols. The row at pixel (10, 40) remained unchanged.",
+      "previous": [
+        0,
+        2,
+        0
+      ],
+      "projected": [
+        0,
+        3,
+        0
+      ],
+      "actual": [
+        0,
+        3,
+        0
+      ],
+      "exactFieldDigest": "8c44ae48bfca601ca02377fd6422eddc5a10e20252957ff65802aa147600f73a"
+    },
+    {
+      "level": 6,
+      "sequence": 41,
+      "criterion": "prefix_detail.preserve_located_progress",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:41:frame:2bf2c7d22a111e10",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:42:frame:84d44ae539f432c0",
+      "field": "result",
+      "legacy": "The matching rows advanced and the other rows kept their progress.",
+      "composedV382": [
+        "211 pixels changed.",
+        "The return supported the prediction after Up."
+      ],
+      "proposal": "The row at pixel (10, 8) remained unchanged. The row at pixel (10, 24) advanced from 3 filled symbols to 4 filled symbols. Up filled the first symbol in the row at pixel (10, 40).",
+      "previous": [
+        0,
+        3,
+        0
+      ],
+      "projected": [
+        0,
+        4,
+        1
+      ],
+      "actual": [
+        0,
+        4,
+        1
+      ],
+      "exactFieldDigest": "0b038534a39cae66b9c59b301c215c049d786e0e76726747daaeaa09dd6a55c1"
+    },
+    {
+      "level": 6,
+      "sequence": 42,
+      "criterion": "prefix_detail.preserve_located_progress",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:42:frame:84d44ae539f432c0",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:43:frame:9be760fea5473e29",
+      "field": "result",
+      "legacy": "The matching rows advanced and the other rows kept their progress.",
+      "composedV382": [
+        "398 pixels changed.",
+        "The return supported the prediction after Right."
+      ],
+      "proposal": "Right filled the first symbol in the row at pixel (10, 8). Right filled the last symbol in the row at pixel (10, 24). The row at pixel (10, 40) advanced from 1 filled symbol to 2 filled symbols.",
+      "previous": [
+        0,
+        4,
+        1
+      ],
+      "projected": [
+        1,
+        5,
+        2
+      ],
+      "actual": [
+        1,
+        5,
+        2
+      ],
+      "exactFieldDigest": "d5044bb2f6f05b877530ce4740bc38519c40444eabadf96d3ad2a1c7b11b6a84"
+    },
+    {
+      "level": 6,
+      "sequence": 43,
+      "criterion": "prefix_detail.preserve_located_progress",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:43:frame:9be760fea5473e29",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:44:frame:943ae3b7a4d4d1e8",
+      "field": "result",
+      "legacy": "The matching rows advanced and the other rows kept their progress.",
+      "composedV382": [
+        "217 pixels changed.",
+        "The return supported the prediction after Left."
+      ],
+      "proposal": "The row at pixel (10, 8) advanced from 1 filled symbol to 2 filled symbols. The row at pixel (10, 24) remained complete. The row at pixel (10, 40) advanced from 2 filled symbols to 3 filled symbols.",
+      "previous": [
+        1,
+        5,
+        2
+      ],
+      "projected": [
+        2,
+        5,
+        3
+      ],
+      "actual": [
+        2,
+        5,
+        3
+      ],
+      "exactFieldDigest": "85acd277f06819c4872e531fc2760e0fffcf7c5202894996b27a57e2338babbc"
+    },
+    {
+      "level": 6,
+      "sequence": 44,
+      "criterion": "prefix_detail.preserve_located_progress",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:44:frame:943ae3b7a4d4d1e8",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:45:frame:d836710f861233c1",
+      "field": "result",
+      "legacy": "The matching rows advanced and the other rows kept their progress.",
+      "composedV382": [
+        "295 pixels changed.",
+        "The return supported the prediction after Down."
+      ],
+      "proposal": "The row at pixel (10, 8) advanced from 2 filled symbols to 3 filled symbols. The row at pixel (10, 24) remained complete. Down filled the last symbol in the row at pixel (10, 40).",
+      "previous": [
+        2,
+        5,
+        3
+      ],
+      "projected": [
+        3,
+        5,
+        4
+      ],
+      "actual": [
+        3,
+        5,
+        4
+      ],
+      "exactFieldDigest": "65c4f1b3a9989c30b76f5d63b07b255f37bfce8071d110a0bbc33c7c461101aa"
+    },
+    {
+      "level": 6,
+      "sequence": 45,
+      "criterion": "prefix_detail.preserve_located_progress",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:45:frame:d836710f861233c1",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:46:frame:9cd205737c5497da",
+      "field": "result",
+      "legacy": "The matching rows advanced and the other rows kept their progress.",
+      "composedV382": [
+        "106 pixels changed.",
+        "The return supported the prediction after Up."
+      ],
+      "proposal": "The row at pixel (10, 8) advanced from 3 filled symbols to 4 filled symbols. The row at pixel (10, 24) remained complete. The row at pixel (10, 40) remained complete.",
+      "previous": [
+        3,
+        5,
+        4
+      ],
+      "projected": [
+        4,
+        5,
+        4
+      ],
+      "actual": [
+        4,
+        5,
+        4
+      ],
+      "exactFieldDigest": "a8c4a7e93b535ea9994a236548ee07ae6b2e3910ff1de10889c603b1acda3832"
+    },
+    {
+      "level": 6,
+      "sequence": 46,
+      "criterion": "prefix_detail.preserve_located_progress",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:46:frame:9cd205737c5497da",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:47:frame:5d2bcd658aefe557",
+      "field": "result",
+      "legacy": "The winning animation shows all the symbol sequences filled, including the rows finished by the last command. The game recorded another completed level.",
+      "composedV382": [
+        "SIC completed level 6.",
+        null
+      ],
+      "proposal": "Frame 1 showed all 3 rows complete. Left filled the last symbol in the row at pixel (10, 8). The row at pixel (10, 24) remained complete. The row at pixel (10, 40) remained complete. SIC completed level 6.",
+      "previous": [
+        4,
+        5,
+        4
+      ],
+      "projected": [
+        5,
+        5,
+        4
+      ],
+      "actual": [
+        5,
+        5,
+        4
+      ],
+      "frameIndex": 0,
+      "exactFieldDigest": "66288f61649c04ca64c425325b7a242ee521ef71f700808e55c28b074de7a56a"
+    }
+  ],
+  "replay": {
+    "run": 48603060246,
+    "source": "11e9a7be13ab3a55491920873054c519ef4bf556",
+    "auditSha256": "93deed2a8ed22612470032e45115ffd5a2802cb686d1822c6db90b6c73372528"
+  },
+  "artifact": 16418232746
+}

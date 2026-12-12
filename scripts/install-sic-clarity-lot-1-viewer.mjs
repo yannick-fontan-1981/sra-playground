@@ -58,6 +58,11 @@ export function applyExactReview(payload, proof, review) {
         assert.ok(row.evidence?.length && row.decisiveFacts?.length && row.proof?.locations?.detail,
           'An approved phrase needs its recorded source proof');
       }
+      if (row.coordinateGuide !== undefined) {
+        assert.ok(typeof row.coordinateGuide === 'string' && row.coordinateGuide.trim());
+        assert.ok(!action.coordinateGuide || action.coordinateGuide === row.coordinateGuide);
+        action.coordinateGuide = row.coordinateGuide;
+      }
       field.verdict = row.verdict; field.reviewNotes = row.reviewNotes;
       counts[channel][row.verdict]++;
     }

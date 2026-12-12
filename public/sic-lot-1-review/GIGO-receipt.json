@@ -1,0 +1,1557 @@
+{
+  "code": "GIGO",
+  "sourceIdentitySchema": "sic.measured-source-identity.v2",
+  "sourceSha": "1cbf184b1993db969491a811fd242a7ecadd962f",
+  "checkoutDirty": false,
+  "sourceDirty": false,
+  "sourceTreeFingerprint": "855fe290bf8f7c000dcba203c6aec99269c18381f41f0b5f317b794e3a97ee9a",
+  "frozenSourceTreeFingerprint": "855fe290bf8f7c000dcba203c6aec99269c18381f41f0b5f317b794e3a97ee9a",
+  "instrumentationSha": "1cbf184b1993db969491a811fd242a7ecadd962f",
+  "startLevel": 1,
+  "target": 6,
+  "mode": "sic",
+  "parallelWorkers": 1,
+  "wallMs": 43502,
+  "rationaleAudit": {
+    "actions": 70,
+    "unavailable": 0,
+    "missingWhy": 0,
+    "restatedPlan": 0,
+    "missingChoice": 0,
+    "invalidChoice": 0,
+    "untraceableEvidence": 0,
+    "futureEvidence": 0,
+    "foreignEvidence": 0,
+    "unreviewed": 70,
+    "qualified": 0,
+    "gaps": 70,
+    "operations": 70,
+    "recoveryEvents": 0,
+    "recoveryGaps": 0,
+    "timelineActions": 70,
+    "coverageComplete": true,
+    "levelCoverage": [
+      {
+        "level": 1,
+        "actions": 6,
+        "timeline": 6,
+        "completedAt": 6
+      },
+      {
+        "level": 2,
+        "actions": 9,
+        "timeline": 9,
+        "completedAt": 15
+      },
+      {
+        "level": 3,
+        "actions": 9,
+        "timeline": 9,
+        "completedAt": 24
+      },
+      {
+        "level": 4,
+        "actions": 13,
+        "timeline": 13,
+        "completedAt": 37
+      },
+      {
+        "level": 5,
+        "actions": 19,
+        "timeline": 19,
+        "completedAt": 56
+      },
+      {
+        "level": 6,
+        "actions": 14,
+        "timeline": 14,
+        "completedAt": 70
+      }
+    ]
+  },
+  "eventTrace": "341261180f3e789cc60e8361933fdf601134dcba6675248db469e188c00fdbe8",
+  "auditMs": 996,
+  "recoveries": {
+    "reset": 0,
+    "undo": 0
+  },
+  "resumes": 69,
+  "gaps": {
+    "continued": {
+      "count": 0,
+      "median": null
+    },
+    "boundary": {
+      "count": 69,
+      "median": 428
+    }
+  },
+  "series": [],
+  "pathKinds": [],
+  "effects": [
+    [
+      2,
+      null,
+      584,
+      [
+        8,
+        14,
+        51,
+        41
+      ],
+      3,
+      0,
+      "P05",
+      "sic_nested_passage",
+      "Move the selected room and its contents toward a continuous passage",
+      1
+    ],
+    [
+      2,
+      null,
+      584,
+      [
+        8,
+        16,
+        51,
+        43
+      ],
+      3,
+      0,
+      "P07",
+      "sic_nested_passage",
+      "Move the selected room and its contents toward a continuous passage",
+      1
+    ],
+    [
+      4,
+      null,
+      425,
+      [
+        8,
+        18,
+        53,
+        43
+      ],
+      3,
+      0,
+      "P07",
+      "sic_nested_passage",
+      "Move the selected room and its contents toward a continuous passage",
+      2
+    ],
+    [
+      6,
+      {
+        "x": 35,
+        "y": 27
+      },
+      424,
+      [
+        10,
+        18,
+        53,
+        43
+      ],
+      1,
+      0,
+      "P05",
+      "sic_nested_passage",
+      "Change the selected room to move its openings independently",
+      3
+    ],
+    [
+      3,
+      null,
+      92,
+      [
+        32,
+        26,
+        47,
+        39
+      ],
+      3,
+      0,
+      "P07",
+      "sic_nested_passage",
+      "Move the selected room and its contents toward a continuous passage",
+      4
+    ],
+    [
+      1,
+      null,
+      2301,
+      [
+        0,
+        1,
+        63,
+        62
+      ],
+      38,
+      1,
+      "P07",
+      "sic_nested_passage",
+      "Move the selected room and its contents toward a continuous passage",
+      5
+    ],
+    [
+      1,
+      null,
+      548,
+      [
+        19,
+        7,
+        48,
+        52
+      ],
+      3,
+      1,
+      "P05",
+      "sic_nested_passage",
+      "Move the selected room and its contents toward a continuous passage",
+      1
+    ],
+    [
+      1,
+      null,
+      548,
+      [
+        19,
+        5,
+        48,
+        50
+      ],
+      3,
+      1,
+      "P07",
+      "sic_nested_passage",
+      "Move the selected room and its contents toward a continuous passage",
+      1
+    ],
+    [
+      3,
+      null,
+      551,
+      [
+        17,
+        5,
+        48,
+        48
+      ],
+      3,
+      1,
+      "P07",
+      "sic_nested_passage",
+      "Move the selected room and its contents toward a continuous passage",
+      2
+    ],
+    [
+      6,
+      {
+        "x": 22,
+        "y": 10
+      },
+      448,
+      [
+        17,
+        5,
+        46,
+        48
+      ],
+      1,
+      1,
+      "P05",
+      "sic_nested_passage",
+      "Change the selected room to move its openings independently",
+      3
+    ],
+    [
+      2,
+      null,
+      160,
+      [
+        21,
+        9,
+        38,
+        24
+      ],
+      3,
+      1,
+      "P07",
+      "sic_nested_passage",
+      "Move the selected room and its contents toward a continuous passage",
+      4
+    ],
+    [
+      2,
+      null,
+      160,
+      [
+        21,
+        11,
+        38,
+        26
+      ],
+      3,
+      1,
+      "P07",
+      "sic_nested_passage",
+      "Move the selected room and its contents toward a continuous passage",
+      5
+    ],
+    [
+      4,
+      null,
+      111,
+      [
+        21,
+        13,
+        40,
+        26
+      ],
+      3,
+      1,
+      "P07",
+      "sic_nested_passage",
+      "Move the selected room and its contents toward a continuous passage",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 22,
+        "y": 28
+      },
+      244,
+      [
+        21,
+        13,
+        40,
+        40
+      ],
+      1,
+      1,
+      "P05",
+      "sic_nested_passage",
+      "Change the selected room to move its openings independently",
+      5
+    ],
+    [
+      2,
+      null,
+      1979,
+      [
+        8,
+        1,
+        63,
+        62
+      ],
+      53,
+      2,
+      "P07",
+      "sic_nested_passage",
+      "Move the selected room and its contents toward a continuous passage",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 35,
+        "y": 23
+      },
+      221,
+      [
+        16,
+        19,
+        49,
+        37
+      ],
+      1,
+      2,
+      "P05",
+      "sic_nested_passage",
+      "Change the selected room to move its openings independently",
+      1
+    ],
+    [
+      4,
+      null,
+      56,
+      [
+        34,
+        22,
+        45,
+        34
+      ],
+      2,
+      2,
+      "P07",
+      "sic_nested_passage",
+      "Move the selected room and its contents toward a continuous passage",
+      1
+    ],
+    [
+      4,
+      null,
+      56,
+      [
+        35,
+        22,
+        46,
+        34
+      ],
+      2,
+      2,
+      "P07",
+      "sic_nested_passage",
+      "Move the selected room and its contents toward a continuous passage",
+      2
+    ],
+    [
+      4,
+      null,
+      56,
+      [
+        36,
+        22,
+        47,
+        34
+      ],
+      2,
+      2,
+      "P07",
+      "sic_nested_passage",
+      "Move the selected room and its contents toward a continuous passage",
+      3
+    ],
+    [
+      4,
+      null,
+      56,
+      [
+        37,
+        22,
+        48,
+        34
+      ],
+      2,
+      2,
+      "P07",
+      "sic_nested_passage",
+      "Move the selected room and its contents toward a continuous passage",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 20,
+        "y": 25
+      },
+      77,
+      [
+        19,
+        22,
+        48,
+        34
+      ],
+      1,
+      2,
+      "P05",
+      "sic_nested_passage",
+      "Change the selected room to move its openings independently",
+      5
+    ],
+    [
+      2,
+      null,
+      41,
+      [
+        19,
+        24,
+        27,
+        31
+      ],
+      2,
+      2,
+      "P07",
+      "sic_nested_passage",
+      "Move the selected room and its contents toward a continuous passage",
+      5
+    ],
+    [
+      2,
+      null,
+      41,
+      [
+        19,
+        25,
+        27,
+        32
+      ],
+      2,
+      2,
+      "P07",
+      "sic_nested_passage",
+      "Move the selected room and its contents toward a continuous passage",
+      5
+    ],
+    [
+      4,
+      null,
+      1126,
+      [
+        8,
+        14,
+        63,
+        62
+      ],
+      35,
+      3,
+      "P07",
+      "sic_nested_passage",
+      "Move the selected room and its contents toward a continuous passage",
+      5
+    ],
+    [
+      2,
+      null,
+      0,
+      null,
+      2,
+      3,
+      "witnessedPreview",
+      "sic_test_prepared_effects",
+      "Test whether this subject reaches the indicated site using its witnessed action",
+      3
+    ],
+    [
+      2,
+      null,
+      0,
+      null,
+      2,
+      3,
+      "witnessedPreview",
+      "sic_test_prepared_effects",
+      "Test whether this subject reaches the indicated site using its witnessed action",
+      3
+    ],
+    [
+      3,
+      null,
+      371,
+      [
+        11,
+        16,
+        53,
+        40
+      ],
+      2,
+      3,
+      "P05",
+      "sic_nested_passage",
+      "Move the selected room and its contents toward a continuous passage",
+      1
+    ],
+    [
+      3,
+      null,
+      371,
+      [
+        10,
+        16,
+        52,
+        40
+      ],
+      2,
+      3,
+      "P07",
+      "sic_nested_passage",
+      "Move the selected room and its contents toward a continuous passage",
+      1
+    ],
+    [
+      3,
+      null,
+      371,
+      [
+        9,
+        16,
+        51,
+        40
+      ],
+      2,
+      3,
+      "P07",
+      "sic_nested_passage",
+      "Move the selected room and its contents toward a continuous passage",
+      2
+    ],
+    [
+      6,
+      {
+        "x": 32,
+        "y": 20
+      },
+      224,
+      [
+        9,
+        16,
+        50,
+        40
+      ],
+      1,
+      3,
+      "P05",
+      "sic_nested_passage",
+      "Change the selected room to move its openings independently",
+      3
+    ],
+    [
+      3,
+      null,
+      128,
+      [
+        31,
+        20,
+        48,
+        38
+      ],
+      2,
+      3,
+      "P07",
+      "sic_nested_passage",
+      "Move the selected room and its contents toward a continuous passage",
+      4
+    ],
+    [
+      3,
+      null,
+      128,
+      [
+        30,
+        20,
+        47,
+        38
+      ],
+      2,
+      3,
+      "P07",
+      "sic_nested_passage",
+      "Move the selected room and its contents toward a continuous passage",
+      5
+    ],
+    [
+      1,
+      null,
+      107,
+      [
+        30,
+        19,
+        46,
+        38
+      ],
+      2,
+      3,
+      "P07",
+      "sic_nested_passage",
+      "Move the selected room and its contents toward a continuous passage",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 15,
+        "y": 21
+      },
+      128,
+      [
+        15,
+        19,
+        46,
+        37
+      ],
+      1,
+      3,
+      "P05",
+      "sic_nested_passage",
+      "Change the selected room to move its openings independently",
+      5
+    ],
+    [
+      4,
+      null,
+      62,
+      [
+        15,
+        21,
+        26,
+        33
+      ],
+      2,
+      3,
+      "P07",
+      "sic_nested_passage",
+      "Move the selected room and its contents toward a continuous passage",
+      5
+    ],
+    [
+      4,
+      null,
+      62,
+      [
+        16,
+        21,
+        27,
+        33
+      ],
+      2,
+      3,
+      "P07",
+      "sic_nested_passage",
+      "Move the selected room and its contents toward a continuous passage",
+      5
+    ],
+    [
+      2,
+      null,
+      1663,
+      [
+        8,
+        5,
+        63,
+        62
+      ],
+      51,
+      4,
+      "P07",
+      "sic_nested_passage",
+      "Move the selected room and its contents toward a continuous passage",
+      5
+    ],
+    [
+      2,
+      null,
+      522,
+      [
+        14,
+        7,
+        47,
+        49
+      ],
+      2,
+      4,
+      "P05",
+      "sic_nested_passage",
+      "Move the selected room and its contents toward a continuous passage",
+      1
+    ],
+    [
+      2,
+      null,
+      522,
+      [
+        14,
+        8,
+        47,
+        50
+      ],
+      2,
+      4,
+      "P07",
+      "sic_nested_passage",
+      "Move the selected room and its contents toward a continuous passage",
+      1
+    ],
+    [
+      2,
+      null,
+      522,
+      [
+        14,
+        9,
+        47,
+        51
+      ],
+      2,
+      4,
+      "P07",
+      "sic_nested_passage",
+      "Move the selected room and its contents toward a continuous passage",
+      2
+    ],
+    [
+      6,
+      {
+        "x": 22,
+        "y": 16
+      },
+      175,
+      [
+        14,
+        10,
+        47,
+        51
+      ],
+      1,
+      4,
+      "P05",
+      "sic_nested_passage",
+      "Change the selected room to move its openings independently",
+      3
+    ],
+    [
+      4,
+      null,
+      21,
+      [
+        22,
+        16,
+        27,
+        20
+      ],
+      2,
+      4,
+      "P07",
+      "sic_nested_passage",
+      "Move the selected room and its contents toward a continuous passage",
+      4
+    ],
+    [
+      4,
+      null,
+      21,
+      [
+        23,
+        16,
+        28,
+        20
+      ],
+      2,
+      4,
+      "P07",
+      "sic_nested_passage",
+      "Move the selected room and its contents toward a continuous passage",
+      5
+    ],
+    [
+      2,
+      null,
+      24,
+      [
+        24,
+        16,
+        28,
+        21
+      ],
+      2,
+      4,
+      "P07",
+      "sic_nested_passage",
+      "Move the selected room and its contents toward a continuous passage",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 20,
+        "y": 14
+      },
+      65,
+      [
+        20,
+        14,
+        30,
+        24
+      ],
+      1,
+      4,
+      "P05",
+      "sic_nested_passage",
+      "Change the selected room to move its openings independently",
+      5
+    ],
+    [
+      2,
+      null,
+      64,
+      [
+        20,
+        14,
+        30,
+        25
+      ],
+      2,
+      4,
+      "P07",
+      "sic_nested_passage",
+      "Move the selected room and its contents toward a continuous passage",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 33,
+        "y": 14
+      },
+      88,
+      [
+        20,
+        14,
+        41,
+        25
+      ],
+      1,
+      4,
+      "P05",
+      "sic_nested_passage",
+      "Change the selected room to move its openings independently",
+      5
+    ],
+    [
+      3,
+      null,
+      44,
+      [
+        32,
+        14,
+        41,
+        24
+      ],
+      2,
+      4,
+      "P07",
+      "sic_nested_passage",
+      "Move the selected room and its contents toward a continuous passage",
+      5
+    ],
+    [
+      3,
+      null,
+      44,
+      [
+        31,
+        14,
+        40,
+        24
+      ],
+      2,
+      4,
+      "P07",
+      "sic_nested_passage",
+      "Move the selected room and its contents toward a continuous passage",
+      5
+    ],
+    [
+      2,
+      null,
+      36,
+      [
+        31,
+        14,
+        39,
+        25
+      ],
+      2,
+      4,
+      "P07",
+      "sic_nested_passage",
+      "Move the selected room and its contents toward a continuous passage",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 16,
+        "y": 31
+      },
+      131,
+      [
+        16,
+        15,
+        41,
+        47
+      ],
+      1,
+      4,
+      "P05",
+      "sic_nested_passage",
+      "Change the selected room to move its openings independently",
+      5
+    ],
+    [
+      2,
+      null,
+      181,
+      [
+        16,
+        31,
+        41,
+        48
+      ],
+      2,
+      4,
+      "P07",
+      "sic_nested_passage",
+      "Move the selected room and its contents toward a continuous passage",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 16,
+        "y": 12
+      },
+      191,
+      [
+        16,
+        12,
+        43,
+        48
+      ],
+      1,
+      4,
+      "P05",
+      "sic_nested_passage",
+      "Change the selected room to move its openings independently",
+      5
+    ],
+    [
+      2,
+      null,
+      212,
+      [
+        16,
+        12,
+        43,
+        29
+      ],
+      2,
+      4,
+      "P07",
+      "sic_nested_passage",
+      "Move the selected room and its contents toward a continuous passage",
+      5
+    ],
+    [
+      2,
+      null,
+      212,
+      [
+        16,
+        13,
+        43,
+        30
+      ],
+      2,
+      4,
+      "P07",
+      "sic_nested_passage",
+      "Move the selected room and its contents toward a continuous passage",
+      5
+    ],
+    [
+      2,
+      null,
+      1738,
+      [
+        0,
+        5,
+        63,
+        62
+      ],
+      43,
+      5,
+      "P07",
+      "sic_nested_passage",
+      "Move the selected room and its contents toward a continuous passage",
+      5
+    ],
+    [
+      4,
+      null,
+      688,
+      [
+        8,
+        8,
+        54,
+        47
+      ],
+      2,
+      5,
+      "P05",
+      "sic_nested_passage",
+      "Move the selected room and its contents toward a continuous passage",
+      1
+    ],
+    [
+      6,
+      {
+        "x": 37,
+        "y": 14
+      },
+      312,
+      [
+        9,
+        8,
+        54,
+        47
+      ],
+      1,
+      5,
+      "P05",
+      "sic_nested_passage",
+      "Change the selected room to move its openings independently",
+      1
+    ],
+    [
+      2,
+      null,
+      37,
+      [
+        37,
+        14,
+        43,
+        21
+      ],
+      2,
+      5,
+      "P07",
+      "sic_nested_passage",
+      "Move the selected room and its contents toward a continuous passage",
+      2
+    ],
+    [
+      2,
+      null,
+      37,
+      [
+        37,
+        15,
+        43,
+        22
+      ],
+      2,
+      5,
+      "P07",
+      "sic_nested_passage",
+      "Move the selected room and its contents toward a continuous passage",
+      3
+    ],
+    [
+      4,
+      null,
+      28,
+      [
+        37,
+        16,
+        44,
+        22
+      ],
+      2,
+      5,
+      "P07",
+      "sic_nested_passage",
+      "Move the selected room and its contents toward a continuous passage",
+      4
+    ],
+    [
+      6,
+      {
+        "x": 35,
+        "y": 12
+      },
+      85,
+      [
+        35,
+        12,
+        47,
+        24
+      ],
+      1,
+      5,
+      "P05",
+      "sic_nested_passage",
+      "Change the selected room to move its openings independently",
+      5
+    ],
+    [
+      2,
+      null,
+      85,
+      [
+        35,
+        12,
+        47,
+        25
+      ],
+      2,
+      5,
+      "P07",
+      "sic_nested_passage",
+      "Move the selected room and its contents toward a continuous passage",
+      5
+    ],
+    [
+      2,
+      null,
+      85,
+      [
+        35,
+        13,
+        47,
+        26
+      ],
+      2,
+      5,
+      "P07",
+      "sic_nested_passage",
+      "Move the selected room and its contents toward a continuous passage",
+      5
+    ],
+    [
+      4,
+      null,
+      80,
+      [
+        35,
+        14,
+        48,
+        26
+      ],
+      2,
+      5,
+      "P07",
+      "sic_nested_passage",
+      "Move the selected room and its contents toward a continuous passage",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 10,
+        "y": 11
+      },
+      182,
+      [
+        10,
+        11,
+        48,
+        44
+      ],
+      1,
+      5,
+      "P05",
+      "sic_nested_passage",
+      "Change the selected room to move its openings independently",
+      5
+    ],
+    [
+      4,
+      null,
+      239,
+      [
+        10,
+        11,
+        29,
+        44
+      ],
+      2,
+      5,
+      "P07",
+      "sic_nested_passage",
+      "Move the selected room and its contents toward a continuous passage",
+      5
+    ],
+    [
+      4,
+      null,
+      239,
+      [
+        11,
+        11,
+        30,
+        44
+      ],
+      2,
+      5,
+      "P07",
+      "sic_nested_passage",
+      "Move the selected room and its contents toward a continuous passage",
+      5
+    ],
+    [
+      6,
+      {
+        "x": 16,
+        "y": 13
+      },
+      173,
+      [
+        12,
+        11,
+        30,
+        44
+      ],
+      1,
+      5,
+      "P05",
+      "sic_nested_passage",
+      "Change the selected room to move its openings independently",
+      5
+    ],
+    [
+      2,
+      null,
+      176,
+      [
+        3,
+        7,
+        44,
+        62
+      ],
+      51,
+      6,
+      "P07",
+      "sic_nested_passage",
+      "Move the selected room and its contents toward a continuous passage",
+      5
+    ]
+  ],
+  "decisions": {
+    "P05": 21,
+    "P07": 47,
+    "witnessedPreview": 2
+  },
+  "usage": {
+    "sic_nested_passage": 68,
+    "sic_test_prepared_effects": 2
+  },
+  "actions": 70,
+  "levels": 6,
+  "reason": "target_levels_completed",
+  "status": "stopped",
+  "authority": 70,
+  "solverFamilies": 185,
+  "levelStats": [
+    {
+      "level": 1,
+      "won": true,
+      "activeMs": 2278,
+      "budget": {
+        "actions": 11,
+        "activeTimeMs": 11000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=GIGO; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 6,
+      "ms": 2457,
+      "gameMs": 74,
+      "costs": {
+        "init": {
+          "ms": 682,
+          "count": 1
+        },
+        "advance": {
+          "ms": 975,
+          "count": 6
+        },
+        "resume": {
+          "ms": 611,
+          "count": 5
+        }
+      },
+      "graph": "21759378e1e6b9986d48ebbbfdb9a5bd6f3802b6e65c758178e804737b5cba42",
+      "deltas": 1754,
+      "acquiredRecords": 6,
+      "nodes": 481,
+      "traceEvents": 36,
+      "prefixHash": "15b0d65c05018848267cb86c623ca7cd94fb1c1fb6a901a27af99c1b1c5deb7e",
+      "scoredMs": 2348,
+      "settlementMs": 108
+    },
+    {
+      "level": 2,
+      "won": true,
+      "activeMs": 3103,
+      "budget": {
+        "actions": 14,
+        "activeTimeMs": 13000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=GIGO; level=2; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 9,
+      "ms": 3360,
+      "gameMs": 97,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 1265,
+          "count": 9
+        },
+        "resume": {
+          "ms": 1812,
+          "count": 9
+        }
+      },
+      "graph": "41d4ec2e1a051f98690ee18d24f952d837837d7dfb1b3a24bba78852756f4996",
+      "deltas": 3773,
+      "acquiredRecords": 15,
+      "nodes": 581,
+      "traceEvents": 90,
+      "prefixHash": "43072bf3635a00b20a3407954b1ba394ad39ae7e129df32144c7489b40952a7d",
+      "scoredMs": 3225,
+      "settlementMs": 136
+    },
+    {
+      "level": 3,
+      "won": true,
+      "activeMs": 3284,
+      "budget": {
+        "actions": 14,
+        "activeTimeMs": 13000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=GIGO; level=3; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 9,
+      "ms": 3578,
+      "gameMs": 78,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 1467,
+          "count": 9
+        },
+        "resume": {
+          "ms": 1807,
+          "count": 9
+        }
+      },
+      "graph": "2d2c1d4083080163fa75c6ae0401229215ff40e156e0624ab2c4bb5b0fa6e4b9",
+      "deltas": 5796,
+      "acquiredRecords": 24,
+      "nodes": 685,
+      "traceEvents": 128,
+      "prefixHash": "2adc76dff6583f7e77bca98456d6bb577c394e27f7f9647c08fb19da1020b764",
+      "scoredMs": 3450,
+      "settlementMs": 128
+    },
+    {
+      "level": 4,
+      "won": true,
+      "activeMs": 5837,
+      "budget": {
+        "actions": 16,
+        "activeTimeMs": 16000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=GIGO; level=4; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 13,
+      "ms": 6345,
+      "gameMs": 129,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 2859,
+          "count": 13
+        },
+        "resume": {
+          "ms": 2994,
+          "count": 13
+        }
+      },
+      "graph": "88b9455937ba495324672c69e6d9cbc9bbe551f8648fe12630ee836c76d08055",
+      "deltas": 8792,
+      "acquiredRecords": 37,
+      "nodes": 910,
+      "traceEvents": 128,
+      "prefixHash": "16cae2952c38b434d61c2be3ad2486733c8a3224619768aa93409b176d55deaa",
+      "scoredMs": 6114,
+      "settlementMs": 231
+    },
+    {
+      "level": 5,
+      "won": true,
+      "activeMs": 13865,
+      "budget": {
+        "actions": 24,
+        "activeTimeMs": 35000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=GIGO; level=5; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 19,
+      "ms": 14837,
+      "gameMs": 163,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 4979,
+          "count": 19
+        },
+        "resume": {
+          "ms": 8998,
+          "count": 19
+        }
+      },
+      "graph": "e1f386a19d0ccf28fb639e52237ea08701764cc9ba0848576d460f6fd0e59279",
+      "deltas": 13147,
+      "acquiredRecords": 56,
+      "nodes": 1213,
+      "traceEvents": 128,
+      "prefixHash": "094d9f4aff1e40fd8b377dbcee4479003b271fd74b29a04cea8bca98aa159d4e",
+      "scoredMs": 14584,
+      "settlementMs": 254
+    },
+    {
+      "level": 6,
+      "won": true,
+      "activeMs": 11550,
+      "budget": {
+        "actions": 19,
+        "activeTimeMs": 21000,
+        "source": "docs/architecture/sic-v8-validation.md :: GIGO niveau 6, mesurer les murs d'un pixel derrière un marqueur plus large",
+        "timeBasis": "measured"
+      },
+      "actions": 14,
+      "ms": 12354,
+      "gameMs": 170,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 4289,
+          "count": 14
+        },
+        "resume": {
+          "ms": 7337,
+          "count": 14
+        }
+      },
+      "graph": "e94589b18e1c103a3e0027f869135cdd2fa4b5315dbf5fd1ef686210d59a973b",
+      "deltas": 16372,
+      "acquiredRecords": 70,
+      "nodes": 1452,
+      "traceEvents": 128,
+      "prefixHash": "7e2a8b61573d7cab9b0aaa41bf8d2dc815c5ad194f672221f6ba4fd1fb7d58c3",
+      "scoredMs": 12063,
+      "settlementMs": 291
+    }
+  ],
+  "trace": "7e2a8b61573d7cab9b0aaa41bf8d2dc815c5ad194f672221f6ba4fd1fb7d58c3",
+  "detailsPath": "native.jsonl.audit.jsonl",
+  "eventsPath": "native.jsonl.audit-events.jsonl"
+}

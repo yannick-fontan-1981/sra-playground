@@ -1,0 +1,35 @@
+{
+  "schema": "sic.clarity-lot-1-viewer-manifest.v1",
+  "games": [
+    {
+      "code": "SP80",
+      "sourceSha": "9cd99f85155c81c634eeffa58b0069ca8324604b",
+      "routeVerified": true,
+      "levels": 6,
+      "actions": 110,
+      "operations": 110,
+      "recoveries": 0,
+      "fields": 330
+    },
+    {
+      "code": "SS03",
+      "sourceSha": "9cd99f85155c81c634eeffa58b0069ca8324604b",
+      "routeVerified": true,
+      "levels": 8,
+      "actions": 491,
+      "operations": 491,
+      "recoveries": 0,
+      "fields": 1473
+    },
+    {
+      "code": "SS04",
+      "sourceSha": "9cd99f85155c81c634eeffa58b0069ca8324604b",
+      "routeVerified": true,
+      "levels": 8,
+      "actions": 443,
+      "operations": 444,
+      "recoveries": 1,
+      "fields": 1332
+    }
+  ]
+}

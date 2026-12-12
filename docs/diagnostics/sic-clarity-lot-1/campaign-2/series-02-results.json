@@ -1,0 +1,535 @@
+[
+  {
+    "game": "KLOT",
+    "sourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+    "levels": 6,
+    "commands": 100,
+    "recoveries": 0,
+    "fields": 300,
+    "before": [
+      85,
+      89,
+      0
+    ],
+    "after": [
+      85,
+      89,
+      94
+    ],
+    "white": 268,
+    "orange": 32,
+    "triplets": 79,
+    "coverage": {
+      "covered": 41,
+      "total": 41,
+      "score": 5
+    },
+    "axes": [
+      4,
+      3.5,
+      4,
+      4
+    ],
+    "previousGrade": 3.7,
+    "grade": 4.1,
+    "provisional": true,
+    "seal": "b422e714dd2bf3afd08f7c6c278ffb39125de47cad769b4fc492e83da365df1b",
+    "reviewSha256": "d5a78e475841dd980fa28bd3cdb6f0f1426275bac926e6240ec0ddc50059a38d",
+    "proofSha256": "46eefc0c0484be840b1a42fc99f74d56902f6c831f734a1bbcd8ba153bf4a14f",
+    "highlights": "A21 distingue commande prévue et déplacement réel. A62, A80 et A99 montrent les deux cellules engagées et celle qui reste sur le plateau.",
+    "limits": "La teinte est douteuse à A55 et A68. L’animation des six sorties reste à décrire.",
+    "next": "Confronter les couleurs à la palette et lire le masque avant la transition."
+  },
+  {
+    "game": "GORI",
+    "sourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+    "levels": 6,
+    "commands": 46,
+    "recoveries": 0,
+    "fields": 138,
+    "before": [
+      32,
+      43,
+      2
+    ],
+    "after": [
+      32,
+      43,
+      24
+    ],
+    "white": 99,
+    "orange": 39,
+    "triplets": 22,
+    "coverage": {
+      "covered": 27,
+      "total": 27,
+      "score": 5
+    },
+    "axes": [
+      3.5,
+      3.5,
+      3,
+      3.5
+    ],
+    "previousGrade": 3.4,
+    "grade": 3.7,
+    "provisional": true,
+    "seal": "be77ad123c069562ba2b4d28857007d9694f876f081925c100c81522b8a49afb",
+    "reviewSha256": "685aeac05deb2a87a3125b14e0ccd36055bf714e875a072590436a259018995c",
+    "proofSha256": "d4a7775730db93371f3ee0ce85ee13de73324fb7df1e3d6c8ab3bea1862facb2",
+    "highlights": "A29 distingue les pièces immobiles de la jauge dont la variation reste indéterminée. Les autres mesures localisent la jauge.",
+    "limits": "Le nouvel essai d’A30 n’explique pas assez pourquoi la jauge a cessé d’être comparable.",
+    "next": "Identifier le changement de signature qui impose un nouvel étalonnage."
+  },
+  {
+    "game": "REGN",
+    "sourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+    "levels": 6,
+    "commands": 132,
+    "recoveries": 0,
+    "fields": 396,
+    "before": [
+      1,
+      18,
+      2
+    ],
+    "after": [
+      2,
+      19,
+      4
+    ],
+    "white": 25,
+    "orange": 371,
+    "triplets": 0,
+    "coverage": {
+      "covered": 14,
+      "total": 37,
+      "score": 1.9
+    },
+    "axes": [
+      2,
+      2.5,
+      2,
+      2.5
+    ],
+    "previousGrade": 2,
+    "grade": 2.2,
+    "provisional": true,
+    "seal": "b6f01e739a6b354c88a8777c356011b8576abaec74b90137f0a5d0dd42ebbcae",
+    "reviewSha256": "08cbc31016a92dfa97d6f94330f327dac43f98a302fc7e00ffc3e11ba6134fe1",
+    "proofSha256": "e5ccb0e870e6b48dd843c8651693be09b3e3af8f56903dba915a4f562bd77fa6",
+    "highlights": "A92 distingue le déplacement immédiat vers (12, 61) de l’entrée en (15, 38) et du transfert possible en (39, 38). A56 et A57 séparent animation et immobilité.",
+    "limits": "Le retour d’A92 ne signale pas clairement la perte du suivi. La note reste provisoire.",
+    "next": "Conserver le point suivi jusqu’à la première disparition et distinguer perte et transfert."
+  },
+  {
+    "game": "ETAG",
+    "sourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+    "levels": 6,
+    "commands": 274,
+    "recoveries": 0,
+    "fields": 822,
+    "before": [
+      5,
+      226,
+      0
+    ],
+    "after": [
+      5,
+      226,
+      220
+    ],
+    "white": 451,
+    "orange": 371,
+    "triplets": 0,
+    "coverage": {
+      "covered": 91,
+      "total": 91,
+      "score": 5
+    },
+    "axes": [
+      3,
+      3.5,
+      3,
+      3.5
+    ],
+    "previousGrade": 3.1,
+    "grade": 3.6,
+    "provisional": true,
+    "seal": "ba14ce61d9ed7a3711705690624a152bf509d5de5b3b61425df68d3704a3572d",
+    "reviewSha256": "f11697548a3cbd258d547da01709a078973e936bf6889ed65f00390aeb0980f8",
+    "proofSha256": "4b5094cefdbdc7f8c133654b1eb5577c1f0f17dff1a5e76eaf673405a42fa6ef",
+    "highlights": "A130 à A134 situent les cases successives sur la même surface. L’essai du passage vient à A135.",
+    "limits": "Le précédent d’A8 se perd dans la justification. Les transitions de surface restent en orange.",
+    "next": "Montrer le précédent effectivement retenu et distinguer l’entrée de la sortie."
+  },
+  {
+    "game": "EVAS",
+    "sourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+    "levels": 6,
+    "commands": 86,
+    "recoveries": 0,
+    "fields": 258,
+    "before": [
+      16,
+      19,
+      0
+    ],
+    "after": [
+      16,
+      19,
+      5
+    ],
+    "white": 40,
+    "orange": 218,
+    "triplets": 0,
+    "coverage": {
+      "covered": 52,
+      "total": 52,
+      "score": 5
+    },
+    "axes": [
+      3,
+      3.5,
+      2,
+      4
+    ],
+    "previousGrade": 3.1,
+    "grade": 3.5,
+    "provisional": true,
+    "seal": "a4c6f1db0079e3f54c16bf896985ca5662f5d81197f88a9ad0e145d8ff6b311a",
+    "reviewSha256": "3a7500b0f3208c52d425beae29baeecc3033577a31b9f7dcbdc0828252a21705",
+    "proofSha256": "3c3fcbfa2b3edc6ea1620109e902fa7a290a8f1ef55d8752993507a9079ed454",
+    "highlights": "Cinq arrivées montrent les rayures qui se superposent à la sortie. A86 situe le premier retour visible.",
+    "limits": "La liaison entre l’attente, la phase 116 et le trajet n’est pas explicitée.",
+    "next": "Associer la phase mémorisée au temps de transit puis vérifier les rayures."
+  },
+  {
+    "game": "FITE",
+    "sourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+    "levels": 6,
+    "commands": 64,
+    "recoveries": 0,
+    "fields": 192,
+    "before": [
+      12,
+      34,
+      0
+    ],
+    "after": [
+      12,
+      34,
+      25
+    ],
+    "white": 71,
+    "orange": 121,
+    "triplets": 9,
+    "coverage": {
+      "covered": 56,
+      "total": 56,
+      "score": 5
+    },
+    "axes": [
+      3,
+      3.5,
+      2.5,
+      4
+    ],
+    "previousGrade": 3.2,
+    "grade": 3.6,
+    "provisional": true,
+    "seal": "978a44d73cfb85b8ab97ee0071494f8b805eaa8a3cd5e694c895ab5484749dd9",
+    "reviewSha256": "da1ea3733050fa6893a8a745c25aafc290d8521326d1e4d2d0f1fbaac6b4bca9",
+    "proofSha256": "b726133cbf1cfd5a946609646e0e175a1363af387ff38abcc75656e8875b76a6",
+    "highlights": "A34 rend visibles le déplacement de la colonne 5 à la colonne 6 et les quatre manches restantes.",
+    "limits": "Le coût du risque à droite et l’impasse du bas sont difficiles à comparer.",
+    "next": "Nommer la suite qui rend le risque immédiat acceptable."
+  },
+  {
+    "game": "FUIT",
+    "sourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+    "levels": 6,
+    "commands": 190,
+    "recoveries": 0,
+    "fields": 570,
+    "before": [
+      0,
+      0,
+      0
+    ],
+    "after": [
+      16,
+      141,
+      137
+    ],
+    "white": 294,
+    "orange": 276,
+    "triplets": 14,
+    "coverage": {
+      "covered": 44,
+      "total": 55,
+      "score": 4
+    },
+    "axes": [
+      3,
+      3,
+      3,
+      3.5
+    ],
+    "previousGrade": 1.4,
+    "grade": 3.3,
+    "provisional": true,
+    "seal": "70ff3a4d446497e5bb2aadef375d4724dce6c2202a9e09732d951d8f4d87fd38",
+    "reviewSha256": "c344ec70adbba2f65f896d04c28b9da5a9f8c6f47389eb47c7e752dcf651e224",
+    "proofSha256": "bafbc3ac765fa87720941c3053af3e0d30ebc597ee88b56eae61820ea1f03842",
+    "highlights": "A174 sépare l’approche de l’obstacle et son déplacement. A188 montre la prise, A189 le transport et A190 la dernière cible sans retraite.",
+    "limits": "Le début du parcours et le référent de la distance restent flous. A159 ne prédit pas explicitement l’apparence libre.",
+    "next": "Conserver les réponses alternatives de la cible et nommer les deux extrémités de chaque distance."
+  },
+  {
+    "game": "G50T",
+    "sourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+    "levels": 7,
+    "commands": 301,
+    "recoveries": 0,
+    "fields": 903,
+    "before": [
+      7,
+      77,
+      6
+    ],
+    "after": [
+      7,
+      77,
+      35
+    ],
+    "white": 119,
+    "orange": 784,
+    "triplets": 0,
+    "coverage": {
+      "covered": 140,
+      "total": 140,
+      "score": 5
+    },
+    "axes": [
+      2.5,
+      3,
+      2,
+      3.5
+    ],
+    "previousGrade": 3,
+    "grade": 3.2,
+    "provisional": true,
+    "seal": "f75ac5b4c3872088d4812d6a9e1cde4e24bc5c2e88da9b64d9fb4372208b000e",
+    "reviewSha256": "0984326b8bf540dfa039e10c3f5817fd64b54b394bfa11a7d6c9f1a75b8d4c30",
+    "proofSha256": "410b5fd69e037eadf21b558b0a683ef45ec4ae40d5a5d60aab7c15c73f6733d9",
+    "highlights": "29 marches situent le départ et l’arrivée sans masquer d’autre effet conservé.",
+    "limits": "158 autres mouvements omettent un contact, une superposition ou un effet à distance. A301 reste incomplet.",
+    "next": "Vérifier simultanément les pièces enregistrées et les contacts maintenus."
+  },
+  {
+    "game": "GIGO",
+    "sourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+    "levels": 6,
+    "commands": 70,
+    "recoveries": 0,
+    "fields": 210,
+    "before": [
+      7,
+      18,
+      0
+    ],
+    "after": [
+      7,
+      18,
+      2
+    ],
+    "white": 27,
+    "orange": 183,
+    "triplets": 0,
+    "coverage": {
+      "covered": 48,
+      "total": 48,
+      "score": 5
+    },
+    "axes": [
+      3,
+      3,
+      2.5,
+      3.5
+    ],
+    "previousGrade": 3,
+    "grade": 3.4,
+    "provisional": true,
+    "seal": "26950f1216610d826eb2981eaa9c2a937ebebe50a6d8dc43ec80655576058e86",
+    "reviewSha256": "3c425b2dedeadd3cdeb7d980b14f58f3eda4eab89548534811d44c306e3733a5",
+    "proofSha256": "99f8a19a4067307d1890b08b39a27aeefba370576084c3eede7f343d97081450",
+    "highlights": "A25 et A26 séparent l’effet temporaire du retour au même plateau. La position reste distincte du repère.",
+    "limits": "A27 ne relie pas explicitement le déplacement des salles à ces deux essais.",
+    "next": "Lier l’abandon du repère à la sélection de la salle."
+  },
+  {
+    "game": "HOLE",
+    "sourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+    "levels": 6,
+    "commands": 78,
+    "recoveries": 0,
+    "fields": 234,
+    "before": [
+      64,
+      77,
+      0
+    ],
+    "after": [
+      64,
+      77,
+      41
+    ],
+    "white": 182,
+    "orange": 52,
+    "triplets": 39,
+    "coverage": {
+      "covered": 64,
+      "total": 64,
+      "score": 5
+    },
+    "axes": [
+      3.5,
+      4,
+      3,
+      4
+    ],
+    "previousGrade": 3.6,
+    "grade": 3.9,
+    "provisional": true,
+    "seal": "7b80725dc2183abb7b11bace63d12685a2f6af46de20aa244273986026b292fc",
+    "reviewSha256": "2c094f3eb001dc4830eecdaa39ccd9442732e517ff0ecbb511dfc89e5646eb70",
+    "proofSha256": "757a61166717455d04c62c19d0a5c886d6b9164578a63be9403bbf34e40f8d8c",
+    "highlights": "A43 nomme la région magenta qui touche le bord inférieur. Les 41 remplissages localisent un pixel intérieur et vérifient le reste du champ.",
+    "limits": "La sélection de couleur et certains remplissages simultanés restent en orange.",
+    "next": "Suivre la bordure de sélection et les groupes recolorés ensemble."
+  },
+  {
+    "game": "ISOS",
+    "sourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+    "levels": 6,
+    "commands": 33,
+    "recoveries": 0,
+    "fields": 99,
+    "before": [
+      5,
+      1,
+      0
+    ],
+    "after": [
+      5,
+      1,
+      5
+    ],
+    "white": 11,
+    "orange": 88,
+    "triplets": 0,
+    "coverage": {
+      "covered": 29,
+      "total": 29,
+      "score": 5
+    },
+    "axes": [
+      2.5,
+      3,
+      2,
+      3
+    ],
+    "previousGrade": 2.8,
+    "grade": 3.1,
+    "provisional": true,
+    "seal": "a828d555d39d3c16b859269af1f2f8d5b45cd2011cc4701e5b3cac4b826b5aaf",
+    "reviewSha256": "87394fd31f25a86d13f208d3428f4e99fc6b981bbbc09411661d4a1c612bbf24",
+    "proofSha256": "9951e4bee9ff328d5b817cdaafbfcf3bf82a42d0ec17835754595d17767ad89c",
+    "highlights": "À A7 une case nouvellement bleue localise l’ajout sur la première image. Les 228 positions du motif sont vérifiées.",
+    "limits": "La description de la croissance des faces et du choix du côté reste incomplète.",
+    "next": "Relier les points colorés aux faces assemblées et mesurer leur hauteur."
+  },
+  {
+    "game": "KEYD",
+    "sourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+    "levels": 6,
+    "commands": 153,
+    "recoveries": 0,
+    "fields": 459,
+    "before": [
+      2,
+      89,
+      0
+    ],
+    "after": [
+      2,
+      89,
+      118
+    ],
+    "white": 209,
+    "orange": 250,
+    "triplets": 0,
+    "coverage": {
+      "covered": 86,
+      "total": 86,
+      "score": 5
+    },
+    "axes": [
+      3,
+      3,
+      2.5,
+      3
+    ],
+    "previousGrade": 2.7,
+    "grade": 3.3,
+    "provisional": true,
+    "seal": "8f91e866129c0cb281a74662651317f4e258e3898fefb34289d81b78275c705e",
+    "reviewSha256": "6fb1f7162b93c571e3d6c0c69378a34ea75ea8f5ce748a29e53bdd565a365385",
+    "proofSha256": "51d35706b9170bd377c5e0f030167f84501ef771e098025fc3930ce623a5d78e",
+    "highlights": "A132 montre la case d’inventaire vidée au passage et la révision nécessaire. A141 compare 16 commandes obtenues aux 20 prévues.",
+    "limits": "Certains maintiens perdent l’identité de l’objet. A144 reste masqué.",
+    "next": "Identifier le contenu conservé et relier le déplacement à chaque écart de réserve."
+  },
+  {
+    "game": "SB26",
+    "sourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+    "levels": 8,
+    "commands": 124,
+    "recoveries": 0,
+    "fields": 372,
+    "before": [
+      1,
+      106,
+      0
+    ],
+    "after": [
+      1,
+      106,
+      116
+    ],
+    "white": 223,
+    "orange": 149,
+    "triplets": 0,
+    "coverage": {
+      "covered": 49,
+      "total": 49,
+      "score": 5
+    },
+    "axes": [
+      3,
+      3,
+      3,
+      3.5
+    ],
+    "previousGrade": 3,
+    "grade": 3.5,
+    "provisional": true,
+    "seal": "9f8db85a6177feb2541fc392c456c84589bb275f36a6e3fd4865542a8a4c2f7f",
+    "reviewSha256": "79ec60ba6788220c7307897a251b357713539e16ad2f11c85ca5a90777a0baec",
+    "proofSha256": "2a193cbe0e047abffc47ff53345bee3bb9040772e599230c71a6036f917d7f65",
+    "highlights": "A44 montre la sélection. A45 suit le carré creux jusqu’à la troisième case et contrôle le motif attendu.",
+    "limits": "La raison du choix entre exemplaires identiques reste peu lisible. Les validations finales manquent.",
+    "next": "Exposer le critère de choix de l’exemplaire et le contrôle de la série achevée."
+  }
+]

@@ -1,0 +1,135 @@
+[
+  {
+    "game": "RE86",
+    "sequence": 263,
+    "source": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+    "frames": 1,
+    "criterion": "marker_stop.approach_next_contact",
+    "reason": "observed_shape_and_marker_pose",
+    "changed": 82,
+    "uniqueTranslations": [
+      {
+        "ink": 11,
+        "pixels": 72,
+        "size": [
+          19,
+          19
+        ],
+        "origin": [
+          6,
+          39
+        ],
+        "destination": [
+          6,
+          36
+        ],
+        "shift": [
+          0,
+          -3
+        ]
+      },
+      {
+        "ink": 5,
+        "pixels": 288,
+        "size": [
+          17,
+          17
+        ],
+        "origin": [
+          7,
+          40
+        ],
+        "destination": [
+          7,
+          37
+        ],
+        "shift": [
+          0,
+          -3
+        ]
+      }
+    ]
+  },
+  {
+    "game": "BP35",
+    "sequence": 1,
+    "source": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+    "frames": 5,
+    "criterion": "descent_clarity.move.opening",
+    "reason": "lateral_displacement_observed",
+    "changed": 47,
+    "uniqueTranslations": [
+      {
+        "ink": 9,
+        "pixels": 6,
+        "size": [
+          2,
+          4
+        ],
+        "origin": [
+          20,
+          37
+        ],
+        "destination": [
+          26,
+          37
+        ],
+        "shift": [
+          6,
+          0
+        ]
+      },
+      {
+        "ink": 11,
+        "pixels": 2,
+        "size": [
+          1,
+          2
+        ],
+        "origin": [
+          22,
+          38
+        ],
+        "destination": [
+          28,
+          38
+        ],
+        "shift": [
+          6,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "game": "M0R0",
+    "sequence": 48,
+    "source": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+    "frames": 1,
+    "criterion": "coupled_clarity.move_obstacle",
+    "reason": "observed_auxiliary_displacement_while_pair_stationary",
+    "changed": 10,
+    "uniqueTranslations": [
+      {
+        "ink": 11,
+        "pixels": 4,
+        "size": [
+          2,
+          2
+        ],
+        "origin": [
+          31,
+          15
+        ],
+        "destination": [
+          27,
+          15
+        ],
+        "shift": [
+          -4,
+          0
+        ]
+      }
+    ]
+  }
+]

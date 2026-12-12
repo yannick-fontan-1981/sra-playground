@@ -1,0 +1,26 @@
+{
+  "schema": "sic.clarity-lot-1-viewer-install.v1",
+  "game": "G50T",
+  "sourceSha": "1cbf184b1993db969491a811fd242a7ecadd962f",
+  "reviewSha256": "6e3e011efe9e2daf9f79e5046c87d5893277708f93a7830ec0529c56b5bebcd6",
+  "proofSha256": "7d36bdc46a909822f1f9724189c8cbffc46e5f592efe4cd81c041332e410f3ad",
+  "counts": {
+    "reason": {
+      "approved": 7,
+      "rejected": 294,
+      "pending": 0
+    },
+    "expectation": {
+      "approved": 77,
+      "rejected": 224,
+      "pending": 0
+    },
+    "result": {
+      "approved": 6,
+      "rejected": 295,
+      "pending": 0
+    }
+  },
+  "fields": 903,
+  "nativeReplay": false
+}

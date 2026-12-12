@@ -15,19 +15,19 @@
     },
     {
       "path": "src/sic/choice-rationale.ts",
-      "sha256": "b0b4ce681489e0411a8a6399ce00f4bd27b98b923f9959d954e4fa35b0fca293"
+      "sha256": "6bbf178e26669b0b0b636a1de4a3adf465713948f4e5c0c341cc210787d01846"
     },
     {
       "path": "src/sic/reasoning-english.ts",
-      "sha256": "1806d23935e204fe1dae7e3b52aaa3b06aa468e17fd328d4698a5848b8d205e8"
+      "sha256": "84c0cdfaf69fd8a4ef5825d9c2ce7d01536637ecc1417747d99c7446232ac078"
     },
     {
       "path": "src/sic/resolution-reasoning.ts",
-      "sha256": "12ae6e3d15bc8883b8d77308b9082a3003769cd322426659928781c3cd0f5ced"
+      "sha256": "d6a79384e5d63c8c7539aa6fc618b1789981942f75d18f3e5a922095d575c062"
     },
     {
       "path": "src/sic/resolution-language-en.ts",
-      "sha256": "7c3f11fc6340b4729700b28627c19864ca4b33e2e85fcf3ad84d79b69bb5e715"
+      "sha256": "e5c75a27b7ea6cc0a583c07987e83130f9f2312f66b423de47bf22c00baf3b78"
     },
     {
       "path": "src/sic/native-resolution.ts",
@@ -35,7 +35,7 @@
     },
     {
       "path": "src/logos-engine/v6-native-runtime.ts",
-      "sha256": "03a00ed54325a35d6d1fe652c64120bbaed4bf129778a9eb00e467d24f9a18e6"
+      "sha256": "734d06c29df73a03dac4e83be01a7e729135be2c638385f2e4435ed5e69723c9"
     },
     {
       "path": "src/logos-engine/v6-native-types.ts",

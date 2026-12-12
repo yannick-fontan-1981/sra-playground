@@ -146,6 +146,9 @@ export function createSicObservedPrefixQuotas(): NativeFamily<Proposal> {
           resolutionExplanation: {
             choice: prefixQuotaRationale({ before: old, desired, chain, rowMarks: scene.row_marks, columnMarks: scene.column_marks,
               additionObserved: model.addition_observed, cutObserved: model.cut_observed, expected,
+              // desiredLengths accepted a singleton for every chain on these exact marks.
+              // Keep the supporting paths alongside the solved vector; never search again in the renderer.
+              singletonPaths: scene.chains.map((tube: { cells: NativePoint[] }) => tube.cells),
               anchorCell: scene.chains[chain].cells[0] as NativePoint, clickCell: [column, row], completesCounts,
               rowAfter: Number(counts[`row:${row}`] ?? 0), columnAfter: Number(counts[`column:${column}`] ?? 0) }, evidence),
             why: `The row and column marks leave one set of tube lengths. The first tube still out of place has ${lengthBefore} filled cells and needs ${length}. This click ${operation} it to that length using the edit observed earlier.`,

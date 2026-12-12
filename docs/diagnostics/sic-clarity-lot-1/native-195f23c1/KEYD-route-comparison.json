@@ -1,0 +1,150 @@
+{
+  "game": "KEYD",
+  "sourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+  "baselineSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "officialLevels": 6,
+  "actions": 153,
+  "trace": "c62b1a59130ce9841ca5237b33b1925c56e4cfbaf7aee8de293f6e2608542514",
+  "expectedTrace": "c62b1a59130ce9841ca5237b33b1925c56e4cfbaf7aee8de293f6e2608542514",
+  "sameTrace": true,
+  "sameLevelCounts": true,
+  "sameActionCounts": true,
+  "reason": "target_levels_completed",
+  "operationComparison": {
+    "actions": 153,
+    "operations": 153,
+    "recoveries": {
+      "reset": 0,
+      "undo": 0
+    },
+    "eventTrace": "b8b1e835b077884aab82d69b7f13ba251364e4f2d91c92e64e7bb71deece2c3c",
+    "expectedEventTrace": "b8b1e835b077884aab82d69b7f13ba251364e4f2d91c92e64e7bb71deece2c3c",
+    "sameEventTrace": true,
+    "expectedRecoveries": {
+      "reset": 0,
+      "undo": 0
+    },
+    "sameRecoveries": true,
+    "expectedOperations": 153,
+    "stops": [
+      {
+        "sequence": 153,
+        "level": 6,
+        "reason": "target_levels_completed",
+        "location": {
+          "member": "native.jsonl.audit-events.jsonl",
+          "offset": 135598505,
+          "bytes": 89021,
+          "sha256": "21c46f9796b0a66135e1564fe15ca451741a2b0bb7aef15028f0836d5406c33d"
+        }
+      }
+    ],
+    "sameOperations": true,
+    "verified": true
+  },
+  "levels": [
+    {
+      "level": 1,
+      "won": true,
+      "actions": 34,
+      "prefixHash": "6ee4ae61454cadfc972c34a77b81f66985e06bdb52ffe00d9dc045b0351059bb",
+      "expectedActions": 34,
+      "expectedPrefixHash": "6ee4ae61454cadfc972c34a77b81f66985e06bdb52ffe00d9dc045b0351059bb",
+      "sameActionsAndReturns": true,
+      "originalBudgetPreserved": true,
+      "activeMs": 12100,
+      "budget": {
+        "actions": 41,
+        "activeTimeMs": 27000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=KEYD; level=1; won=true",
+        "timeBasis": "measured"
+      }
+    },
+    {
+      "level": 2,
+      "won": true,
+      "actions": 6,
+      "prefixHash": "49731e0d72035fd9ce7d00035b39c1a3d7ae7cfa90e1b0398c8efebf2b96acff",
+      "expectedActions": 6,
+      "expectedPrefixHash": "49731e0d72035fd9ce7d00035b39c1a3d7ae7cfa90e1b0398c8efebf2b96acff",
+      "sameActionsAndReturns": true,
+      "originalBudgetPreserved": true,
+      "activeMs": 3134,
+      "budget": {
+        "actions": 11,
+        "activeTimeMs": 10000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=KEYD; level=2; won=true",
+        "timeBasis": "measured"
+      }
+    },
+    {
+      "level": 3,
+      "won": true,
+      "actions": 30,
+      "prefixHash": "cf23326e5680c2f33afc8c889492ae067829f6e06a294caa7426403c2bc9c009",
+      "expectedActions": 30,
+      "expectedPrefixHash": "cf23326e5680c2f33afc8c889492ae067829f6e06a294caa7426403c2bc9c009",
+      "sameActionsAndReturns": true,
+      "originalBudgetPreserved": true,
+      "activeMs": 13415,
+      "budget": {
+        "actions": 36,
+        "activeTimeMs": 23000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=KEYD; level=3; won=true",
+        "timeBasis": "measured"
+      }
+    },
+    {
+      "level": 4,
+      "won": true,
+      "actions": 26,
+      "prefixHash": "e3b03f074f6552860b357221129f6d6447a12ccecef7241f6f5188d103be6fb9",
+      "expectedActions": 26,
+      "expectedPrefixHash": "e3b03f074f6552860b357221129f6d6447a12ccecef7241f6f5188d103be6fb9",
+      "sameActionsAndReturns": true,
+      "originalBudgetPreserved": true,
+      "activeMs": 12291,
+      "budget": {
+        "actions": 32,
+        "activeTimeMs": 18000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=KEYD; level=4; won=true",
+        "timeBasis": "measured"
+      }
+    },
+    {
+      "level": 5,
+      "won": true,
+      "actions": 26,
+      "prefixHash": "4c5b4f63ffe264660475813478f879323b95a401d6aed3a5e40891154782de24",
+      "expectedActions": 26,
+      "expectedPrefixHash": "4c5b4f63ffe264660475813478f879323b95a401d6aed3a5e40891154782de24",
+      "sameActionsAndReturns": true,
+      "originalBudgetPreserved": true,
+      "activeMs": 14072,
+      "budget": {
+        "actions": 32,
+        "activeTimeMs": 18000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=KEYD; level=5; won=true",
+        "timeBasis": "measured"
+      }
+    },
+    {
+      "level": 6,
+      "won": true,
+      "actions": 31,
+      "prefixHash": "c62b1a59130ce9841ca5237b33b1925c56e4cfbaf7aee8de293f6e2608542514",
+      "expectedActions": 31,
+      "expectedPrefixHash": "c62b1a59130ce9841ca5237b33b1925c56e4cfbaf7aee8de293f6e2608542514",
+      "sameActionsAndReturns": true,
+      "originalBudgetPreserved": true,
+      "activeMs": 15609,
+      "budget": {
+        "actions": 38,
+        "activeTimeMs": 17000,
+        "source": "docs/architecture/sic-v8-validation.md :: KEYD niveau 6, vérifier les objets d'un inventaire opaque",
+        "timeBasis": "measured"
+      }
+    }
+  ],
+  "verified": true
+}

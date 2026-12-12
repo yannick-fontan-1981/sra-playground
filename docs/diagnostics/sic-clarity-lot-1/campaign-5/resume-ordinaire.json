@@ -1,0 +1,401 @@
+{
+  "totals": {
+    "all": {
+      "composed_qualified": 1146,
+      "prewritten": 10515,
+      "absent": 0
+    },
+    "channels": [
+      {
+        "composed_qualified": 269,
+        "prewritten": 3618,
+        "absent": 0
+      },
+      {
+        "composed_qualified": 866,
+        "prewritten": 3021,
+        "absent": 0
+      },
+      {
+        "composed_qualified": 11,
+        "prewritten": 3876,
+        "absent": 0
+      }
+    ],
+    "slice": [
+      {
+        "composed_qualified": 49,
+        "prewritten": 395,
+        "absent": 0
+      },
+      {
+        "composed_qualified": 83,
+        "prewritten": 688,
+        "absent": 0
+      }
+    ],
+    "whiteInReviewOnly": 10084,
+    "identicalUnapproved": 2787,
+    "signable": 2787,
+    "conflicts": 0
+  },
+  "games": [
+    {
+      "game": "KLOT",
+      "ordinary": {
+        "composed_qualified": 155,
+        "prewritten": 145,
+        "absent": 0
+      },
+      "byChannel": [
+        66,
+        89,
+        0
+      ],
+      "whiteInReviewOnly": 145,
+      "identicalUnapproved": 107,
+      "signable": 107,
+      "conflicts": []
+    },
+    {
+      "game": "GORI",
+      "ordinary": {
+        "composed_qualified": 54,
+        "prewritten": 84,
+        "absent": 0
+      },
+      "byChannel": [
+        28,
+        24,
+        2
+      ],
+      "whiteInReviewOnly": 82,
+      "identicalUnapproved": 45,
+      "signable": 45,
+      "conflicts": []
+    },
+    {
+      "game": "REGN",
+      "ordinary": {
+        "composed_qualified": 21,
+        "prewritten": 375,
+        "absent": 0
+      },
+      "byChannel": [
+        1,
+        18,
+        2
+      ],
+      "whiteInReviewOnly": 294,
+      "identicalUnapproved": 4,
+      "signable": 4,
+      "conflicts": []
+    },
+    {
+      "game": "CD82",
+      "ordinary": {
+        "composed_qualified": 140,
+        "prewritten": 193,
+        "absent": 0
+      },
+      "byChannel": [
+        53,
+        87,
+        0
+      ],
+      "whiteInReviewOnly": 193,
+      "identicalUnapproved": 11,
+      "signable": 11,
+      "conflicts": []
+    },
+    {
+      "game": "DC22",
+      "ordinary": {
+        "composed_qualified": 1,
+        "prewritten": 1889,
+        "absent": 0
+      },
+      "byChannel": [
+        1,
+        0,
+        0
+      ],
+      "whiteInReviewOnly": 1798,
+      "identicalUnapproved": 56,
+      "signable": 56,
+      "conflicts": []
+    },
+    {
+      "game": "ETAG",
+      "ordinary": {
+        "composed_qualified": 231,
+        "prewritten": 591,
+        "absent": 0
+      },
+      "byChannel": [
+        5,
+        226,
+        0
+      ],
+      "whiteInReviewOnly": 589,
+      "identicalUnapproved": 459,
+      "signable": 459,
+      "conflicts": []
+    },
+    {
+      "game": "EVAS",
+      "ordinary": {
+        "composed_qualified": 35,
+        "prewritten": 223,
+        "absent": 0
+      },
+      "byChannel": [
+        16,
+        19,
+        0
+      ],
+      "whiteInReviewOnly": 223,
+      "identicalUnapproved": 5,
+      "signable": 5,
+      "conflicts": []
+    },
+    {
+      "game": "FITE",
+      "ordinary": {
+        "composed_qualified": 46,
+        "prewritten": 146,
+        "absent": 0
+      },
+      "byChannel": [
+        12,
+        34,
+        0
+      ],
+      "whiteInReviewOnly": 139,
+      "identicalUnapproved": 25,
+      "signable": 25,
+      "conflicts": []
+    },
+    {
+      "game": "FUIT",
+      "ordinary": {
+        "composed_qualified": 0,
+        "prewritten": 570,
+        "absent": 0
+      },
+      "byChannel": [
+        0,
+        0,
+        0
+      ],
+      "whiteInReviewOnly": 570,
+      "identicalUnapproved": 294,
+      "signable": 294,
+      "conflicts": []
+    },
+    {
+      "game": "G50T",
+      "ordinary": {
+        "composed_qualified": 90,
+        "prewritten": 813,
+        "absent": 0
+      },
+      "byChannel": [
+        7,
+        77,
+        6
+      ],
+      "whiteInReviewOnly": 708,
+      "identicalUnapproved": 29,
+      "signable": 29,
+      "conflicts": []
+    },
+    {
+      "game": "GIGO",
+      "ordinary": {
+        "composed_qualified": 25,
+        "prewritten": 185,
+        "absent": 0
+      },
+      "byChannel": [
+        7,
+        18,
+        0
+      ],
+      "whiteInReviewOnly": 185,
+      "identicalUnapproved": 2,
+      "signable": 2,
+      "conflicts": []
+    },
+    {
+      "game": "HOLE",
+      "ordinary": {
+        "composed_qualified": 141,
+        "prewritten": 93,
+        "absent": 0
+      },
+      "byChannel": [
+        64,
+        77,
+        0
+      ],
+      "whiteInReviewOnly": 93,
+      "identicalUnapproved": 41,
+      "signable": 41,
+      "conflicts": []
+    },
+    {
+      "game": "ISOS",
+      "ordinary": {
+        "composed_qualified": 6,
+        "prewritten": 93,
+        "absent": 0
+      },
+      "byChannel": [
+        5,
+        1,
+        0
+      ],
+      "whiteInReviewOnly": 93,
+      "identicalUnapproved": 5,
+      "signable": 5,
+      "conflicts": []
+    },
+    {
+      "game": "KEYD",
+      "ordinary": {
+        "composed_qualified": 91,
+        "prewritten": 368,
+        "absent": 0
+      },
+      "byChannel": [
+        2,
+        89,
+        0
+      ],
+      "whiteInReviewOnly": 368,
+      "identicalUnapproved": 118,
+      "signable": 118,
+      "conflicts": []
+    },
+    {
+      "game": "SB26",
+      "ordinary": {
+        "composed_qualified": 107,
+        "prewritten": 265,
+        "absent": 0
+      },
+      "byChannel": [
+        1,
+        106,
+        0
+      ],
+      "whiteInReviewOnly": 265,
+      "identicalUnapproved": 116,
+      "signable": 116,
+      "conflicts": []
+    },
+    {
+      "game": "SP80",
+      "ordinary": {
+        "composed_qualified": 0,
+        "prewritten": 330,
+        "absent": 0
+      },
+      "byChannel": [
+        0,
+        0,
+        0
+      ],
+      "whiteInReviewOnly": 330,
+      "identicalUnapproved": 228,
+      "signable": 228,
+      "conflicts": []
+    },
+    {
+      "game": "SS03",
+      "ordinary": {
+        "composed_qualified": 0,
+        "prewritten": 1473,
+        "absent": 0
+      },
+      "byChannel": [
+        0,
+        0,
+        0
+      ],
+      "whiteInReviewOnly": 1370,
+      "identicalUnapproved": 333,
+      "signable": 333,
+      "conflicts": []
+    },
+    {
+      "game": "SS04",
+      "ordinary": {
+        "composed_qualified": 3,
+        "prewritten": 1329,
+        "absent": 0
+      },
+      "byChannel": [
+        1,
+        1,
+        1
+      ],
+      "whiteInReviewOnly": 1305,
+      "identicalUnapproved": 369,
+      "signable": 369,
+      "conflicts": []
+    },
+    {
+      "game": "SWCH",
+      "ordinary": {
+        "composed_qualified": 0,
+        "prewritten": 594,
+        "absent": 0
+      },
+      "byChannel": [
+        0,
+        0,
+        0
+      ],
+      "whiteInReviewOnly": 594,
+      "identicalUnapproved": 214,
+      "signable": 214,
+      "conflicts": []
+    },
+    {
+      "game": "THER",
+      "ordinary": {
+        "composed_qualified": 0,
+        "prewritten": 141,
+        "absent": 0
+      },
+      "byChannel": [
+        0,
+        0,
+        0
+      ],
+      "whiteInReviewOnly": 141,
+      "identicalUnapproved": 75,
+      "signable": 75,
+      "conflicts": []
+    },
+    {
+      "game": "TU93",
+      "ordinary": {
+        "composed_qualified": 0,
+        "prewritten": 615,
+        "absent": 0
+      },
+      "byChannel": [
+        0,
+        0,
+        0
+      ],
+      "whiteInReviewOnly": 599,
+      "identicalUnapproved": 251,
+      "signable": 251,
+      "conflicts": []
+    }
+  ]
+}

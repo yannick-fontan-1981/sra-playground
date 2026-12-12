@@ -1,0 +1,50 @@
+name: SIC lot 2 · Read C9 evidence
+on:
+  push:
+    branches: [codex/sic-clarity-lot-2]
+    paths:
+      - docs/diagnostics/sic-clarity-lot-2/campaign-9/inspect.mjs
+      - .github/workflows/sic-lot2-evidence.yml
+permissions:
+  contents: read
+  actions: read
+env:
+  D: docs/diagnostics/sic-clarity-lot-2/campaign-9
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Verify native receipts and recover the previous comparisons
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          mkdir -p /tmp/read /tmp/review
+          python - <<'PY'
+          import hashlib,json,os,subprocess,zipfile
+          from pathlib import Path
+          root=Path(os.environ['D'])
+          for a in json.loads((root/'../campaign-4/sources.json').read_bytes())['archives']:
+              if not set(a['games']) & {'RE86','CWSE','BP35','SK48','SS07'}: continue
+              with open('/tmp/data.zip','wb') as f:
+                  subprocess.run(['gh','api','repos/{owner}/{repo}/actions/artifacts/%s/zip'%a['artifact']],stdout=f,check=True)
+              assert hashlib.file_digest(open('/tmp/data.zip','rb'),'sha256').hexdigest()==a['sha256']
+              z=zipfile.ZipFile('/tmp/data.zip')
+              for game in a['games']: z.extract(game+'/native.jsonl.audit.jsonl.gz','/tmp/read')
+          PY
+          gh api 'repos/{owner}/{repo}/actions/artifacts/16485065492/zip' > /tmp/viewer.zip
+          unzip -q /tmp/viewer.zip 'reviews-c8.json.gz' 'field-review-viewer.json' -d /tmp/read
+      - name: Read the selected windows
+        run: node "$D/inspect.mjs" /tmp/read /tmp/review
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lot2-evidence-${{ github.sha }}
+          path: /tmp/review
+          retention-days: 30

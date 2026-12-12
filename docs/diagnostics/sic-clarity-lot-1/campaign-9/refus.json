@@ -1,0 +1,655 @@
+{
+  "totals": {
+    "preserved": 11661,
+    "unchanged": 11633,
+    "reworded": 28,
+    "added": 0,
+    "keptWhite": 80,
+    "rejected": 0,
+    "noProposal": 0,
+    "previouslyRefusedNowAccepted": 0
+  },
+  "orangeByCriterion": {},
+  "proposedButRetained": [
+    {
+      "game": "CD82",
+      "action": 6,
+      "field": "reason",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 6,
+      "field": "expectation",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 7,
+      "field": "reason",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la concordance potentielle et son empreinte.",
+      "category": "potential"
+    },
+    {
+      "game": "CD82",
+      "action": 7,
+      "field": "expectation",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 16,
+      "field": "reason",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 16,
+      "field": "expectation",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 19,
+      "field": "reason",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 19,
+      "field": "expectation",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 20,
+      "field": "reason",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la concordance potentielle et son empreinte.",
+      "category": "potential"
+    },
+    {
+      "game": "CD82",
+      "action": 20,
+      "field": "expectation",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 21,
+      "field": "expectation",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 27,
+      "field": "reason",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 27,
+      "field": "expectation",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 30,
+      "field": "reason",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 30,
+      "field": "expectation",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 34,
+      "field": "reason",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 34,
+      "field": "expectation",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 35,
+      "field": "reason",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 35,
+      "field": "expectation",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 36,
+      "field": "reason",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 36,
+      "field": "expectation",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 39,
+      "field": "reason",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 39,
+      "field": "expectation",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 40,
+      "field": "expectation",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 42,
+      "field": "reason",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 42,
+      "field": "expectation",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 48,
+      "field": "reason",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 48,
+      "field": "expectation",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 51,
+      "field": "reason",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 51,
+      "field": "expectation",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 54,
+      "field": "reason",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 54,
+      "field": "expectation",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 55,
+      "field": "reason",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 55,
+      "field": "expectation",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 56,
+      "field": "reason",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 56,
+      "field": "expectation",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 57,
+      "field": "expectation",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 60,
+      "field": "reason",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 60,
+      "field": "expectation",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 61,
+      "field": "reason",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 61,
+      "field": "expectation",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 62,
+      "field": "reason",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 62,
+      "field": "expectation",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 65,
+      "field": "reason",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 65,
+      "field": "expectation",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 66,
+      "field": "reason",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 66,
+      "field": "expectation",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 67,
+      "field": "reason",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 67,
+      "field": "expectation",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 80,
+      "field": "reason",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 80,
+      "field": "expectation",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 83,
+      "field": "reason",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 83,
+      "field": "expectation",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 84,
+      "field": "reason",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la concordance potentielle et son empreinte.",
+      "category": "potential"
+    },
+    {
+      "game": "CD82",
+      "action": 84,
+      "field": "expectation",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 85,
+      "field": "expectation",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 87,
+      "field": "reason",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 87,
+      "field": "expectation",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 88,
+      "field": "reason",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la concordance potentielle et son empreinte.",
+      "category": "potential"
+    },
+    {
+      "game": "CD82",
+      "action": 88,
+      "field": "expectation",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 95,
+      "field": "reason",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 95,
+      "field": "expectation",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 98,
+      "field": "reason",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 98,
+      "field": "expectation",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 101,
+      "field": "reason",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 101,
+      "field": "expectation",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 102,
+      "field": "reason",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 102,
+      "field": "expectation",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 103,
+      "field": "reason",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 103,
+      "field": "expectation",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 104,
+      "field": "expectation",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 106,
+      "field": "reason",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 106,
+      "field": "expectation",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 109,
+      "field": "reason",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 109,
+      "field": "expectation",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 110,
+      "field": "reason",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "CD82",
+      "action": 110,
+      "field": "expectation",
+      "criterion": "surface-copy.stroke-fit-and-control-information.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "KLOT",
+      "action": 17,
+      "field": "expectation",
+      "criterion": "masked-pieces.route-vacancy-and-control-test.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "KLOT",
+      "action": 51,
+      "field": "expectation",
+      "criterion": "masked-pieces.route-vacancy-and-control-test.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    },
+    {
+      "game": "KLOT",
+      "action": 66,
+      "field": "expectation",
+      "criterion": "masked-pieces.route-vacancy-and-control-test.v1",
+      "reason": "Conserver la formulation signée du résumé ordinaire.",
+      "category": "signature"
+    }
+  ]
+}

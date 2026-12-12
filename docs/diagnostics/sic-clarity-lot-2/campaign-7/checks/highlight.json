@@ -1,0 +1,206 @@
+{
+  "source": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+  "game": "RE86",
+  "measurements": [
+    {
+      "action": 1,
+      "command": "ACTION1",
+      "highlightInk": 0,
+      "mode": "acquire",
+      "selected": null,
+      "nativeMatch": null,
+      "guard": "compare_frozen_joint_supports",
+      "before": [
+        37,
+        46
+      ],
+      "after": [
+        37,
+        43
+      ],
+      "pixels": 61,
+      "surroundingInk": 9,
+      "translated": 53,
+      "unmatched": 4,
+      "fixedSameInk": [
+        [
+          41,
+          25
+        ],
+        [
+          49,
+          17
+        ],
+        [
+          49,
+          36
+        ],
+        [
+          54,
+          25
+        ]
+      ],
+      "changes": [
+        [
+          5,
+          9,
+          29
+        ],
+        [
+          9,
+          0,
+          1
+        ],
+        [
+          9,
+          5,
+          29
+        ],
+        [
+          0,
+          9,
+          1
+        ],
+        [
+          15,
+          1,
+          1
+        ]
+      ],
+      "beforeHash": "86e77cb5586f7c72",
+      "afterHash": "963cbb4b93ed4e85"
+    },
+    {
+      "action": 2,
+      "command": "ACTION2",
+      "highlightInk": 0,
+      "mode": "acquire",
+      "selected": null,
+      "nativeMatch": null,
+      "guard": "compare_frozen_joint_supports",
+      "before": [
+        37,
+        43
+      ],
+      "after": [
+        37,
+        46
+      ],
+      "pixels": 60,
+      "surroundingInk": 9,
+      "translated": 53,
+      "unmatched": 4,
+      "fixedSameInk": [
+        [
+          41,
+          25
+        ],
+        [
+          49,
+          17
+        ],
+        [
+          49,
+          36
+        ],
+        [
+          54,
+          25
+        ]
+      ],
+      "changes": [
+        [
+          9,
+          5,
+          29
+        ],
+        [
+          0,
+          9,
+          1
+        ],
+        [
+          5,
+          9,
+          29
+        ],
+        [
+          9,
+          0,
+          1
+        ]
+      ],
+      "beforeHash": "963cbb4b93ed4e85",
+      "afterHash": "4f601efbd51a3b6c"
+    },
+    {
+      "action": 3,
+      "command": "ACTION3",
+      "highlightInk": 0,
+      "mode": "acquire",
+      "selected": null,
+      "nativeMatch": null,
+      "guard": "compare_frozen_joint_supports",
+      "before": [
+        37,
+        46
+      ],
+      "after": [
+        34,
+        46
+      ],
+      "pixels": 61,
+      "surroundingInk": 9,
+      "translated": 53,
+      "unmatched": 4,
+      "fixedSameInk": [
+        [
+          41,
+          25
+        ],
+        [
+          49,
+          17
+        ],
+        [
+          49,
+          36
+        ],
+        [
+          54,
+          25
+        ]
+      ],
+      "changes": [
+        [
+          5,
+          9,
+          29
+        ],
+        [
+          9,
+          5,
+          29
+        ],
+        [
+          9,
+          0,
+          1
+        ],
+        [
+          0,
+          9,
+          1
+        ],
+        [
+          15,
+          1,
+          1
+        ]
+      ],
+      "beforeHash": "4f601efbd51a3b6c",
+      "afterHash": "f1a140180b091241"
+    }
+  ],
+  "admissions": 0
+}

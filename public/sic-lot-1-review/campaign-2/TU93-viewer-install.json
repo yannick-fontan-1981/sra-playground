@@ -1,0 +1,26 @@
+{
+  "schema": "sic.clarity-lot-1-viewer-install.v1",
+  "game": "TU93",
+  "sourceSha": "a20d0eae5d7b6ad74a1a34e2c06bd32942b13164",
+  "reviewSha256": "287244c644364a64f8e4fa9962952bb956a1e6d67162773054d8ff1ddc6d493d",
+  "proofSha256": "ce9797493c8513d69d0a1ccb6264f014adfe9832f071837976a228c133ce6dba",
+  "counts": {
+    "reason": {
+      "approved": 91,
+      "rejected": 114,
+      "pending": 0
+    },
+    "expectation": {
+      "approved": 134,
+      "rejected": 71,
+      "pending": 0
+    },
+    "result": {
+      "approved": 26,
+      "rejected": 179,
+      "pending": 0
+    }
+  },
+  "fields": 615,
+  "nativeReplay": false
+}

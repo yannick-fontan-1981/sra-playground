@@ -1,0 +1,37 @@
+name: Lot 2 · Retained decisions and public returns
+on:
+  push:
+    branches: [codex/sic-clarity-lot-2]
+    paths:
+      - docs/diagnostics/sic-clarity-lot-2/campaign-3/inspect.mjs
+permissions:
+  contents: read
+  actions: read
+env:
+  C: docs/diagnostics/sic-clarity-lot-2/campaign-3
+  P: /tmp/receipts
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Verify retained archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: python "$C/../campaign-2/acquire.py" "$P" "$C/../campaign-2/validated.json"
+      - name: Inspect successive decisions
+        run: |
+          mkdir /tmp/inspection
+          node "$C/inspect.mjs" "$P" /tmp/inspection
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lot2-reading-${{ github.sha }}
+          path: /tmp/inspection/
+          retention-days: 30

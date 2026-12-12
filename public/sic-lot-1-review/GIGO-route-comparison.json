@@ -1,0 +1,150 @@
+{
+  "game": "GIGO",
+  "sourceSha": "1cbf184b1993db969491a811fd242a7ecadd962f",
+  "baselineSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "officialLevels": 6,
+  "actions": 70,
+  "trace": "7e2a8b61573d7cab9b0aaa41bf8d2dc815c5ad194f672221f6ba4fd1fb7d58c3",
+  "expectedTrace": "7e2a8b61573d7cab9b0aaa41bf8d2dc815c5ad194f672221f6ba4fd1fb7d58c3",
+  "sameTrace": true,
+  "sameLevelCounts": true,
+  "sameActionCounts": true,
+  "reason": "target_levels_completed",
+  "operationComparison": {
+    "actions": 70,
+    "operations": 70,
+    "recoveries": {
+      "reset": 0,
+      "undo": 0
+    },
+    "eventTrace": "341261180f3e789cc60e8361933fdf601134dcba6675248db469e188c00fdbe8",
+    "expectedEventTrace": "341261180f3e789cc60e8361933fdf601134dcba6675248db469e188c00fdbe8",
+    "sameEventTrace": true,
+    "expectedRecoveries": {
+      "reset": 0,
+      "undo": 0
+    },
+    "sameRecoveries": true,
+    "expectedOperations": 70,
+    "stops": [
+      {
+        "sequence": 70,
+        "level": 6,
+        "reason": "target_levels_completed",
+        "location": {
+          "member": "native.jsonl.audit-events.jsonl",
+          "offset": 336036337,
+          "bytes": 85679,
+          "sha256": "132dd40116e5b88eae812b1a53deb6d043d6d1f113cad9d972a04b33ecefb6d5"
+        }
+      }
+    ],
+    "sameOperations": true,
+    "verified": true
+  },
+  "levels": [
+    {
+      "level": 1,
+      "won": true,
+      "actions": 6,
+      "prefixHash": "15b0d65c05018848267cb86c623ca7cd94fb1c1fb6a901a27af99c1b1c5deb7e",
+      "expectedActions": 6,
+      "expectedPrefixHash": "15b0d65c05018848267cb86c623ca7cd94fb1c1fb6a901a27af99c1b1c5deb7e",
+      "sameActionsAndReturns": true,
+      "originalBudgetPreserved": true,
+      "activeMs": 2278,
+      "budget": {
+        "actions": 11,
+        "activeTimeMs": 11000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=GIGO; level=1; won=true",
+        "timeBasis": "measured"
+      }
+    },
+    {
+      "level": 2,
+      "won": true,
+      "actions": 9,
+      "prefixHash": "43072bf3635a00b20a3407954b1ba394ad39ae7e129df32144c7489b40952a7d",
+      "expectedActions": 9,
+      "expectedPrefixHash": "43072bf3635a00b20a3407954b1ba394ad39ae7e129df32144c7489b40952a7d",
+      "sameActionsAndReturns": true,
+      "originalBudgetPreserved": true,
+      "activeMs": 3103,
+      "budget": {
+        "actions": 14,
+        "activeTimeMs": 13000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=GIGO; level=2; won=true",
+        "timeBasis": "measured"
+      }
+    },
+    {
+      "level": 3,
+      "won": true,
+      "actions": 9,
+      "prefixHash": "2adc76dff6583f7e77bca98456d6bb577c394e27f7f9647c08fb19da1020b764",
+      "expectedActions": 9,
+      "expectedPrefixHash": "2adc76dff6583f7e77bca98456d6bb577c394e27f7f9647c08fb19da1020b764",
+      "sameActionsAndReturns": true,
+      "originalBudgetPreserved": true,
+      "activeMs": 3284,
+      "budget": {
+        "actions": 14,
+        "activeTimeMs": 13000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=GIGO; level=3; won=true",
+        "timeBasis": "measured"
+      }
+    },
+    {
+      "level": 4,
+      "won": true,
+      "actions": 13,
+      "prefixHash": "16cae2952c38b434d61c2be3ad2486733c8a3224619768aa93409b176d55deaa",
+      "expectedActions": 13,
+      "expectedPrefixHash": "16cae2952c38b434d61c2be3ad2486733c8a3224619768aa93409b176d55deaa",
+      "sameActionsAndReturns": true,
+      "originalBudgetPreserved": true,
+      "activeMs": 5837,
+      "budget": {
+        "actions": 16,
+        "activeTimeMs": 16000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=GIGO; level=4; won=true",
+        "timeBasis": "measured"
+      }
+    },
+    {
+      "level": 5,
+      "won": true,
+      "actions": 19,
+      "prefixHash": "094d9f4aff1e40fd8b377dbcee4479003b271fd74b29a04cea8bca98aa159d4e",
+      "expectedActions": 19,
+      "expectedPrefixHash": "094d9f4aff1e40fd8b377dbcee4479003b271fd74b29a04cea8bca98aa159d4e",
+      "sameActionsAndReturns": true,
+      "originalBudgetPreserved": true,
+      "activeMs": 13865,
+      "budget": {
+        "actions": 24,
+        "activeTimeMs": 35000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=GIGO; level=5; won=true",
+        "timeBasis": "measured"
+      }
+    },
+    {
+      "level": 6,
+      "won": true,
+      "actions": 14,
+      "prefixHash": "7e2a8b61573d7cab9b0aaa41bf8d2dc815c5ad194f672221f6ba4fd1fb7d58c3",
+      "expectedActions": 14,
+      "expectedPrefixHash": "7e2a8b61573d7cab9b0aaa41bf8d2dc815c5ad194f672221f6ba4fd1fb7d58c3",
+      "sameActionsAndReturns": true,
+      "originalBudgetPreserved": true,
+      "activeMs": 11550,
+      "budget": {
+        "actions": 19,
+        "activeTimeMs": 21000,
+        "source": "docs/architecture/sic-v8-validation.md :: GIGO niveau 6, mesurer les murs d'un pixel derrière un marqueur plus large",
+        "timeBasis": "measured"
+      }
+    }
+  ],
+  "verified": true
+}

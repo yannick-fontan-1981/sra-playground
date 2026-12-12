@@ -1,0 +1,1727 @@
+{
+  "schema": "sic.lot-1.campaign-comparison.v2",
+  "games": [
+    {
+      "game": "KLOT",
+      "sourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "levels": 6,
+      "commands": 100,
+      "recoveries": 0,
+      "fields": 300,
+      "before": [
+        85,
+        89,
+        0
+      ],
+      "after": [
+        85,
+        89,
+        94
+      ],
+      "white": 268,
+      "orange": 32,
+      "triplets": 79,
+      "coverage": {
+        "covered": 41,
+        "total": 41,
+        "score": 5
+      },
+      "axes": [
+        4,
+        3.5,
+        4,
+        4
+      ],
+      "previousGrade": 3.7,
+      "grade": 4.1,
+      "provisional": true,
+      "seal": "b422e714dd2bf3afd08f7c6c278ffb39125de47cad769b4fc492e83da365df1b",
+      "reviewSha256": "d5a78e475841dd980fa28bd3cdb6f0f1426275bac926e6240ec0ddc50059a38d",
+      "proofSha256": "46eefc0c0484be840b1a42fc99f74d56902f6c831f734a1bbcd8ba153bf4a14f",
+      "highlights": "A21 distingue commande prévue et déplacement réel. A62, A80 et A99 montrent les deux cellules engagées et celle qui reste sur le plateau.",
+      "limits": "La teinte est douteuse à A55 et A68. L’animation des six sorties reste à décrire.",
+      "next": "Confronter les couleurs à la palette et lire le masque avant la transition."
+    },
+    {
+      "game": "GORI",
+      "sourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "levels": 6,
+      "commands": 46,
+      "recoveries": 0,
+      "fields": 138,
+      "before": [
+        32,
+        43,
+        2
+      ],
+      "after": [
+        32,
+        43,
+        24
+      ],
+      "white": 99,
+      "orange": 39,
+      "triplets": 22,
+      "coverage": {
+        "covered": 27,
+        "total": 27,
+        "score": 5
+      },
+      "axes": [
+        3.5,
+        3.5,
+        3,
+        3.5
+      ],
+      "previousGrade": 3.4,
+      "grade": 3.7,
+      "provisional": true,
+      "seal": "be77ad123c069562ba2b4d28857007d9694f876f081925c100c81522b8a49afb",
+      "reviewSha256": "685aeac05deb2a87a3125b14e0ccd36055bf714e875a072590436a259018995c",
+      "proofSha256": "d4a7775730db93371f3ee0ce85ee13de73324fb7df1e3d6c8ab3bea1862facb2",
+      "highlights": "A29 distingue les pièces immobiles de la jauge dont la variation reste indéterminée. Les autres mesures localisent la jauge.",
+      "limits": "Le nouvel essai d’A30 n’explique pas assez pourquoi la jauge a cessé d’être comparable.",
+      "next": "Identifier le changement de signature qui impose un nouvel étalonnage."
+    },
+    {
+      "game": "REGN",
+      "sourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "levels": 6,
+      "commands": 132,
+      "recoveries": 0,
+      "fields": 396,
+      "before": [
+        1,
+        18,
+        2
+      ],
+      "after": [
+        2,
+        19,
+        4
+      ],
+      "white": 25,
+      "orange": 371,
+      "triplets": 0,
+      "coverage": {
+        "covered": 14,
+        "total": 37,
+        "score": 1.9
+      },
+      "axes": [
+        2,
+        2.5,
+        2,
+        2.5
+      ],
+      "previousGrade": 2,
+      "grade": 2.2,
+      "provisional": true,
+      "seal": "b6f01e739a6b354c88a8777c356011b8576abaec74b90137f0a5d0dd42ebbcae",
+      "reviewSha256": "08cbc31016a92dfa97d6f94330f327dac43f98a302fc7e00ffc3e11ba6134fe1",
+      "proofSha256": "e5ccb0e870e6b48dd843c8651693be09b3e3af8f56903dba915a4f562bd77fa6",
+      "highlights": "A92 distingue le déplacement immédiat vers (12, 61) de l’entrée en (15, 38) et du transfert possible en (39, 38). A56 et A57 séparent animation et immobilité.",
+      "limits": "Le retour d’A92 ne signale pas clairement la perte du suivi. La note reste provisoire.",
+      "next": "Conserver le point suivi jusqu’à la première disparition et distinguer perte et transfert."
+    },
+    {
+      "game": "CD82",
+      "sourceSha": "a20d0eae5d7b6ad74a1a34e2c06bd32942b13164",
+      "levels": 6,
+      "commands": 111,
+      "recoveries": 0,
+      "fields": 333,
+      "before": [
+        58,
+        87,
+        0
+      ],
+      "after": [
+        58,
+        87,
+        6
+      ],
+      "white": 151,
+      "orange": 182,
+      "triplets": 1,
+      "coverage": {
+        "covered": 58,
+        "total": 58,
+        "score": 5
+      },
+      "axes": [
+        3.5,
+        3.5,
+        3,
+        4
+      ],
+      "previousGrade": 3.3,
+      "grade": 3.8,
+      "provisional": true,
+      "seal": "31105753ea4d121dfbc2c929780b44357dca5e70294c180f25bd89fa2e448cc9",
+      "reviewSha256": "873d3abe5f3310b5c5f858155ab2e1f25d4032044b904852d76b5e3a5ffa3ace",
+      "proofSha256": "0f02e7dfa34b126c522935af4d439c5c614e4af7612c11c6fde1997ee50ceb73",
+      "highlights": "Les six fins séparent la surface et le modèle. A21 situe l’égalité des 100 pixels à l’image 9 et les 55 différences résolues.",
+      "limits": "Entre deux traits, le lecteur doit encore repérer seul quelle partie du dessin a changé.",
+      "next": "Localiser le trait et conserver les écarts qui restent à résoudre avant la validation."
+    },
+    {
+      "game": "DC22",
+      "sourceSha": "a20d0eae5d7b6ad74a1a34e2c06bd32942b13164",
+      "levels": 6,
+      "commands": 630,
+      "recoveries": 0,
+      "fields": 1890,
+      "before": [
+        1,
+        0,
+        6
+      ],
+      "after": [
+        23,
+        12,
+        22
+      ],
+      "white": 57,
+      "orange": 1833,
+      "triplets": 12,
+      "coverage": {
+        "covered": 21,
+        "total": 131,
+        "score": 0.8
+      },
+      "axes": [
+        2.5,
+        3,
+        2.5,
+        3
+      ],
+      "previousGrade": 1.7,
+      "grade": 2.4,
+      "provisional": true,
+      "seal": "c06d1a27087bfedc1944f2c1be1e96ce21a4676f6f7ed2d3c4501937b2efbb47",
+      "reviewSha256": "f483ce3d59cd555a95139f378c11be267c785218a532460d434c9444cba2985c",
+      "proofSha256": "fce66e021d2148ba31c9aaac613585ebc3b2d8b1ea8a3026e784c25999da04cf",
+      "highlights": "A518 repart de l’essai de déplacement conjoint. A569 précise pourquoi l’appui doit passer de la ligne 19 à la ligne 15, puis A570 le porte à la ligne 11 pour la traversée.",
+      "limits": "Avant la prise, notamment à A42 et A349, le lecteur doit encore déduire le rôle des points de commande. Onze contrôles de l’attache ne donnent que l’origine.",
+      "next": "Documenter l’effet distinctif des commandes testées et la destination attendue de l’appui dès le premier essai."
+    },
+    {
+      "game": "ETAG",
+      "sourceSha": "1ab0eafe625d44100d8df1280289ba37c0eb6a90",
+      "levels": 6,
+      "commands": 274,
+      "recoveries": 0,
+      "fields": 822,
+      "before": [
+        5,
+        226,
+        0
+      ],
+      "after": [
+        244,
+        226,
+        220
+      ],
+      "white": 690,
+      "orange": 132,
+      "triplets": 205,
+      "coverage": {
+        "covered": 91,
+        "total": 91,
+        "score": 5
+      },
+      "axes": [
+        3.5,
+        4,
+        3.5,
+        4
+      ],
+      "previousGrade": 3.1,
+      "grade": 4,
+      "provisional": true,
+      "seal": "5f124867d8c3170c792dc94192bf1c00825e3cc640688c97c66644a154183bf0",
+      "reviewSha256": "a0c2fa204ad9d2520aa2c197c0be883641f79dfabdb3ad77e3d107dd87c58c6d",
+      "proofSha256": "005381375f73659ac062c6a40f7044ac8de62ae276491f37f44deee153269ea9",
+      "highlights": "A131 compte quatre pas de préparation. A135 est le test. Le précédent du L2 est unique. À A170, la position sur l’autre surface justifie l’hypothèse d’une connexion.",
+      "limits": "Les transitions entre surfaces restent peu décrites. À A196, la phrase ne dit plus explicitement qu’une seule ouverture non testée est accessible.",
+      "next": "Conserver le nombre de passages encore accessibles et rattacher l’arrivée à l’entrée effectivement testée."
+    },
+    {
+      "game": "EVAS",
+      "sourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "levels": 6,
+      "commands": 86,
+      "recoveries": 0,
+      "fields": 258,
+      "before": [
+        16,
+        19,
+        0
+      ],
+      "after": [
+        16,
+        19,
+        5
+      ],
+      "white": 40,
+      "orange": 218,
+      "triplets": 0,
+      "coverage": {
+        "covered": 52,
+        "total": 52,
+        "score": 5
+      },
+      "axes": [
+        3,
+        3.5,
+        2,
+        4
+      ],
+      "previousGrade": 3.1,
+      "grade": 3.5,
+      "provisional": true,
+      "seal": "a4c6f1db0079e3f54c16bf896985ca5662f5d81197f88a9ad0e145d8ff6b311a",
+      "reviewSha256": "3a7500b0f3208c52d425beae29baeecc3033577a31b9f7dcbdc0828252a21705",
+      "proofSha256": "3c3fcbfa2b3edc6ea1620109e902fa7a290a8f1ef55d8752993507a9079ed454",
+      "highlights": "Cinq arrivées montrent les rayures qui se superposent à la sortie. A86 situe le premier retour visible.",
+      "limits": "La liaison entre l’attente, la phase 116 et le trajet n’est pas explicitée.",
+      "next": "Associer la phase mémorisée au temps de transit puis vérifier les rayures."
+    },
+    {
+      "game": "FITE",
+      "sourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "levels": 6,
+      "commands": 64,
+      "recoveries": 0,
+      "fields": 192,
+      "before": [
+        12,
+        34,
+        0
+      ],
+      "after": [
+        12,
+        34,
+        25
+      ],
+      "white": 71,
+      "orange": 121,
+      "triplets": 9,
+      "coverage": {
+        "covered": 56,
+        "total": 56,
+        "score": 5
+      },
+      "axes": [
+        3,
+        3.5,
+        2.5,
+        4
+      ],
+      "previousGrade": 3.2,
+      "grade": 3.6,
+      "provisional": true,
+      "seal": "978a44d73cfb85b8ab97ee0071494f8b805eaa8a3cd5e694c895ab5484749dd9",
+      "reviewSha256": "da1ea3733050fa6893a8a745c25aafc290d8521326d1e4d2d0f1fbaac6b4bca9",
+      "proofSha256": "b726133cbf1cfd5a946609646e0e175a1363af387ff38abcc75656e8875b76a6",
+      "highlights": "A34 rend visibles le déplacement de la colonne 5 à la colonne 6 et les quatre manches restantes.",
+      "limits": "Le coût du risque à droite et l’impasse du bas sont difficiles à comparer.",
+      "next": "Nommer la suite qui rend le risque immédiat acceptable."
+    },
+    {
+      "game": "FUIT",
+      "sourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "levels": 6,
+      "commands": 190,
+      "recoveries": 0,
+      "fields": 570,
+      "before": [
+        0,
+        0,
+        0
+      ],
+      "after": [
+        16,
+        141,
+        137
+      ],
+      "white": 294,
+      "orange": 276,
+      "triplets": 14,
+      "coverage": {
+        "covered": 44,
+        "total": 55,
+        "score": 4
+      },
+      "axes": [
+        3,
+        3,
+        3,
+        3.5
+      ],
+      "previousGrade": 1.4,
+      "grade": 3.3,
+      "provisional": true,
+      "seal": "70ff3a4d446497e5bb2aadef375d4724dce6c2202a9e09732d951d8f4d87fd38",
+      "reviewSha256": "c344ec70adbba2f65f896d04c28b9da5a9f8c6f47389eb47c7e752dcf651e224",
+      "proofSha256": "bafbc3ac765fa87720941c3053af3e0d30ebc597ee88b56eae61820ea1f03842",
+      "highlights": "A174 sépare l’approche de l’obstacle et son déplacement. A188 montre la prise, A189 le transport et A190 la dernière cible sans retraite.",
+      "limits": "Le début du parcours et le référent de la distance restent flous. A159 ne prédit pas explicitement l’apparence libre.",
+      "next": "Conserver les réponses alternatives de la cible et nommer les deux extrémités de chaque distance."
+    },
+    {
+      "game": "G50T",
+      "sourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "levels": 7,
+      "commands": 301,
+      "recoveries": 0,
+      "fields": 903,
+      "before": [
+        7,
+        77,
+        6
+      ],
+      "after": [
+        7,
+        77,
+        35
+      ],
+      "white": 119,
+      "orange": 784,
+      "triplets": 0,
+      "coverage": {
+        "covered": 140,
+        "total": 140,
+        "score": 5
+      },
+      "axes": [
+        2.5,
+        3,
+        2,
+        3.5
+      ],
+      "previousGrade": 3,
+      "grade": 3.2,
+      "provisional": true,
+      "seal": "f75ac5b4c3872088d4812d6a9e1cde4e24bc5c2e88da9b64d9fb4372208b000e",
+      "reviewSha256": "0984326b8bf540dfa039e10c3f5817fd64b54b394bfa11a7d6c9f1a75b8d4c30",
+      "proofSha256": "410b5fd69e037eadf21b558b0a683ef45ec4ae40d5a5d60aab7c15c73f6733d9",
+      "highlights": "29 marches situent le départ et l’arrivée sans masquer d’autre effet conservé.",
+      "limits": "158 autres mouvements omettent un contact, une superposition ou un effet à distance. A301 reste incomplet.",
+      "next": "Vérifier simultanément les pièces enregistrées et les contacts maintenus."
+    },
+    {
+      "game": "GIGO",
+      "sourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "levels": 6,
+      "commands": 70,
+      "recoveries": 0,
+      "fields": 210,
+      "before": [
+        7,
+        18,
+        0
+      ],
+      "after": [
+        7,
+        18,
+        2
+      ],
+      "white": 27,
+      "orange": 183,
+      "triplets": 0,
+      "coverage": {
+        "covered": 48,
+        "total": 48,
+        "score": 5
+      },
+      "axes": [
+        3,
+        3,
+        2.5,
+        3.5
+      ],
+      "previousGrade": 3,
+      "grade": 3.4,
+      "provisional": true,
+      "seal": "26950f1216610d826eb2981eaa9c2a937ebebe50a6d8dc43ec80655576058e86",
+      "reviewSha256": "3c425b2dedeadd3cdeb7d980b14f58f3eda4eab89548534811d44c306e3733a5",
+      "proofSha256": "99f8a19a4067307d1890b08b39a27aeefba370576084c3eede7f343d97081450",
+      "highlights": "A25 et A26 séparent l’effet temporaire du retour au même plateau. La position reste distincte du repère.",
+      "limits": "A27 ne relie pas explicitement le déplacement des salles à ces deux essais.",
+      "next": "Lier l’abandon du repère à la sélection de la salle."
+    },
+    {
+      "game": "HOLE",
+      "sourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "levels": 6,
+      "commands": 78,
+      "recoveries": 0,
+      "fields": 234,
+      "before": [
+        64,
+        77,
+        0
+      ],
+      "after": [
+        64,
+        77,
+        41
+      ],
+      "white": 182,
+      "orange": 52,
+      "triplets": 39,
+      "coverage": {
+        "covered": 64,
+        "total": 64,
+        "score": 5
+      },
+      "axes": [
+        3.5,
+        4,
+        3,
+        4
+      ],
+      "previousGrade": 3.6,
+      "grade": 3.9,
+      "provisional": true,
+      "seal": "7b80725dc2183abb7b11bace63d12685a2f6af46de20aa244273986026b292fc",
+      "reviewSha256": "2c094f3eb001dc4830eecdaa39ccd9442732e517ff0ecbb511dfc89e5646eb70",
+      "proofSha256": "757a61166717455d04c62c19d0a5c886d6b9164578a63be9403bbf34e40f8d8c",
+      "highlights": "A43 nomme la région magenta qui touche le bord inférieur. Les 41 remplissages localisent un pixel intérieur et vérifient le reste du champ.",
+      "limits": "La sélection de couleur et certains remplissages simultanés restent en orange.",
+      "next": "Suivre la bordure de sélection et les groupes recolorés ensemble."
+    },
+    {
+      "game": "ISOS",
+      "sourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "levels": 6,
+      "commands": 33,
+      "recoveries": 0,
+      "fields": 99,
+      "before": [
+        5,
+        1,
+        0
+      ],
+      "after": [
+        5,
+        1,
+        5
+      ],
+      "white": 11,
+      "orange": 88,
+      "triplets": 0,
+      "coverage": {
+        "covered": 29,
+        "total": 29,
+        "score": 5
+      },
+      "axes": [
+        2.5,
+        3,
+        2,
+        3
+      ],
+      "previousGrade": 2.8,
+      "grade": 3.1,
+      "provisional": true,
+      "seal": "a828d555d39d3c16b859269af1f2f8d5b45cd2011cc4701e5b3cac4b826b5aaf",
+      "reviewSha256": "87394fd31f25a86d13f208d3428f4e99fc6b981bbbc09411661d4a1c612bbf24",
+      "proofSha256": "9951e4bee9ff328d5b817cdaafbfcf3bf82a42d0ec17835754595d17767ad89c",
+      "highlights": "À A7 une case nouvellement bleue localise l’ajout sur la première image. Les 228 positions du motif sont vérifiées.",
+      "limits": "La description de la croissance des faces et du choix du côté reste incomplète.",
+      "next": "Relier les points colorés aux faces assemblées et mesurer leur hauteur."
+    },
+    {
+      "game": "KEYD",
+      "sourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "levels": 6,
+      "commands": 153,
+      "recoveries": 0,
+      "fields": 459,
+      "before": [
+        2,
+        89,
+        0
+      ],
+      "after": [
+        2,
+        89,
+        118
+      ],
+      "white": 209,
+      "orange": 250,
+      "triplets": 0,
+      "coverage": {
+        "covered": 86,
+        "total": 86,
+        "score": 5
+      },
+      "axes": [
+        3,
+        3,
+        2.5,
+        3
+      ],
+      "previousGrade": 2.7,
+      "grade": 3.3,
+      "provisional": true,
+      "seal": "8f91e866129c0cb281a74662651317f4e258e3898fefb34289d81b78275c705e",
+      "reviewSha256": "6fb1f7162b93c571e3d6c0c69378a34ea75ea8f5ce748a29e53bdd565a365385",
+      "proofSha256": "51d35706b9170bd377c5e0f030167f84501ef771e098025fc3930ce623a5d78e",
+      "highlights": "A132 montre la case d’inventaire vidée au passage et la révision nécessaire. A141 compare 16 commandes obtenues aux 20 prévues.",
+      "limits": "Certains maintiens perdent l’identité de l’objet. A144 reste masqué.",
+      "next": "Identifier le contenu conservé et relier le déplacement à chaque écart de réserve."
+    },
+    {
+      "game": "SB26",
+      "sourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "levels": 8,
+      "commands": 124,
+      "recoveries": 0,
+      "fields": 372,
+      "before": [
+        1,
+        106,
+        0
+      ],
+      "after": [
+        1,
+        106,
+        116
+      ],
+      "white": 223,
+      "orange": 149,
+      "triplets": 0,
+      "coverage": {
+        "covered": 49,
+        "total": 49,
+        "score": 5
+      },
+      "axes": [
+        3,
+        3,
+        3,
+        3.5
+      ],
+      "previousGrade": 3,
+      "grade": 3.5,
+      "provisional": true,
+      "seal": "9f8db85a6177feb2541fc392c456c84589bb275f36a6e3fd4865542a8a4c2f7f",
+      "reviewSha256": "79ec60ba6788220c7307897a251b357713539e16ad2f11c85ca5a90777a0baec",
+      "proofSha256": "2a193cbe0e047abffc47ff53345bee3bb9040772e599230c71a6036f917d7f65",
+      "highlights": "A44 montre la sélection. A45 suit le carré creux jusqu’à la troisième case et contrôle le motif attendu.",
+      "limits": "La raison du choix entre exemplaires identiques reste peu lisible. Les validations finales manquent.",
+      "next": "Exposer le critère de choix de l’exemplaire et le contrôle de la série achevée."
+    },
+    {
+      "game": "SP80",
+      "sourceSha": "5fc2bedb56e2d42db65f5400a2ba16d5a442765c",
+      "levels": 6,
+      "commands": 110,
+      "recoveries": 0,
+      "fields": 330,
+      "before": [
+        53,
+        84,
+        0
+      ],
+      "after": [
+        53,
+        84,
+        91
+      ],
+      "white": 228,
+      "orange": 102,
+      "triplets": 41,
+      "coverage": {
+        "covered": 41,
+        "total": 41,
+        "score": 5
+      },
+      "axes": [
+        4,
+        4,
+        3.5,
+        4
+      ],
+      "previousGrade": 3.5,
+      "grade": 4.1,
+      "provisional": true,
+      "seal": "ba490ce86ba17abde7b77d099df2baceaf8e416d8cc71873cf4ab8d22b7dc4f3",
+      "reviewSha256": "b57745019b89fee2317c56d402fa8b291d93b38429f73c16489c8cec44bf0e27",
+      "proofSha256": "3f99f6c3ddf8366c868995de58bc2c52caae7dddb194f7071941c44c06b80327",
+      "highlights": "A82 donne la position atteinte, les trois pièces immobiles et les onze gestes prévus. A110 montre les quatre ouvertures remplies à l’image 22.",
+      "limits": "Les superpositions de A35 à A53 empêchent de suivre une seule pièce.",
+      "next": "Distinguer les masques superposés avec une observation indépendante."
+    },
+    {
+      "game": "SS03",
+      "sourceSha": "5fc2bedb56e2d42db65f5400a2ba16d5a442765c",
+      "levels": 8,
+      "commands": 491,
+      "recoveries": 0,
+      "fields": 1473,
+      "before": [
+        130,
+        193,
+        0
+      ],
+      "after": [
+        130,
+        193,
+        10
+      ],
+      "white": 333,
+      "orange": 1140,
+      "triplets": 7,
+      "coverage": {
+        "covered": 65,
+        "total": 77,
+        "score": 4.2
+      },
+      "axes": [
+        3,
+        3.5,
+        2,
+        3.5
+      ],
+      "previousGrade": 3,
+      "grade": 3.2,
+      "provisional": true,
+      "seal": "9e805658a04740f67d598c85beb6f061ad11ea4cff6d46c30a79cea5b57cc73c",
+      "reviewSha256": "4ad040e4fde6b8a592e38c2c4b9ee0b6c7c9a2010b3d7c7704e701251f67109c",
+      "proofSha256": "3b8916d4fbac2df30b0cd35b88f7b03b7b28056912c5d49df80078be35db0ee6",
+      "highlights": "A343 relie la libération du premier appui à l’inversion des passages. A399 et A400 distinguent maintien et déplacement.",
+      "limits": "A483 perd le lien entre le second déplacement et la prévision. Les marches ordinaires restent peu expliquées.",
+      "next": "Suivre séparément chaque corps et la seconde translation."
+    },
+    {
+      "game": "SS04",
+      "sourceSha": "a20d0eae5d7b6ad74a1a34e2c06bd32942b13164",
+      "levels": 8,
+      "commands": 443,
+      "recoveries": 1,
+      "fields": 1332,
+      "before": [
+        30,
+        59,
+        1
+      ],
+      "after": [
+        30,
+        59,
+        283
+      ],
+      "white": 372,
+      "orange": 960,
+      "triplets": 7,
+      "coverage": {
+        "covered": 63,
+        "total": 75,
+        "score": 4.2
+      },
+      "axes": [
+        3.5,
+        3.5,
+        3,
+        4
+      ],
+      "previousGrade": 2.8,
+      "grade": 3.6,
+      "provisional": true,
+      "seal": "ec4e856a38b4223fd4df247c06818f220ecabcbbfc95857f6579dc883532a406",
+      "reviewSha256": "92d8ce71f821ecda4346b4139d0da4da67719f44577cee8a00aa306ec2e4bb16",
+      "proofSha256": "6e9dea5dc5b9da43cd6e99ec46711555b46a4c57cb344c2604a3af6be33037f2",
+      "highlights": "A52 situe les deux pièces dans le même repère. A103 et A361 relient le passage franchi aux appuis maintenus. A130 montre la perte avant le reset. A131 repart du plateau restauré.",
+      "limits": "À A95, A239, A319 et A364, le déplacement seul laisse disparaître une ouverture ou son lien avec le contact. La raison des sondes proches reste peu lisible.",
+      "next": "Associer chaque ouverture mesurée à son contact et conserver séparément les autres appuis."
+    },
+    {
+      "game": "SWCH",
+      "sourceSha": "5fc2bedb56e2d42db65f5400a2ba16d5a442765c",
+      "levels": 6,
+      "commands": 198,
+      "recoveries": 0,
+      "fields": 594,
+      "before": [
+        14,
+        170,
+        0
+      ],
+      "after": [
+        14,
+        170,
+        30
+      ],
+      "white": 214,
+      "orange": 380,
+      "triplets": 0,
+      "coverage": {
+        "covered": 61,
+        "total": 61,
+        "score": 5
+      },
+      "axes": [
+        3.5,
+        3.5,
+        3,
+        3.5
+      ],
+      "previousGrade": 3,
+      "grade": 3.7,
+      "provisional": true,
+      "seal": "e3e090817ef8f2c419b3d379dbd5b006a1750a933e090747509ebcc32f2b23ec",
+      "reviewSha256": "c57c979be6e9137c6330dc00069c71e32d61d1e943b2ba509245604cf72d7516",
+      "proofSha256": "704be0583402a0177ad0f73c1cc215b3ec2523eab2f6b85ff44323e4cb53727b",
+      "highlights": "A160 situe le sol praticable. A162 montre un refus local et A168 distingue le contact de l’apparition de la salle.",
+      "limits": "La consommation d’une place à A28 manque. Le détour reste peu motivé.",
+      "next": "Lier la mesure de la jauge au contact et la déviation au refus."
+    },
+    {
+      "game": "THER",
+      "sourceSha": "5fc2bedb56e2d42db65f5400a2ba16d5a442765c",
+      "levels": 6,
+      "commands": 47,
+      "recoveries": 0,
+      "fields": 141,
+      "before": [
+        0,
+        17,
+        0
+      ],
+      "after": [
+        22,
+        31,
+        22
+      ],
+      "white": 75,
+      "orange": 66,
+      "triplets": 19,
+      "coverage": {
+        "covered": 26,
+        "total": 26,
+        "score": 5
+      },
+      "axes": [
+        3.5,
+        4,
+        3,
+        3.5
+      ],
+      "previousGrade": 2.8,
+      "grade": 3.8,
+      "provisional": true,
+      "seal": "7693ab7d716c48e91fba215dc0ae31b63ddae1a7636753a3c3b456b719811474",
+      "reviewSha256": "45bf3360aaefde5d90e49325a2e725baeae0ba1e6d43d9b0a4ae0d9a3f0f598b",
+      "proofSha256": "414c60f9cd2b648fb779402f56637d44df0a7738e83c63dbabc6bb3fd850d24a",
+      "highlights": "A47 justifie le clic par quatre cases manquantes et la limite suivante. Les sept longueurs et les dix comptes sont ensuite vérifiés.",
+      "limits": "Le premier apprentissage et les quotas unitaires restent insuffisamment décrits.",
+      "next": "Exprimer la valeur exacte d’un quota unitaire et l’essai qui l’a établi."
+    },
+    {
+      "game": "TU93",
+      "sourceSha": "a20d0eae5d7b6ad74a1a34e2c06bd32942b13164",
+      "levels": 9,
+      "commands": 205,
+      "recoveries": 0,
+      "fields": 615,
+      "before": [
+        0,
+        23,
+        0
+      ],
+      "after": [
+        91,
+        134,
+        26
+      ],
+      "white": 251,
+      "orange": 364,
+      "triplets": 21,
+      "coverage": {
+        "covered": 57,
+        "total": 61,
+        "score": 4.7
+      },
+      "axes": [
+        3,
+        3.5,
+        3,
+        3.5
+      ],
+      "previousGrade": 1.7,
+      "grade": 3.5,
+      "provisional": true,
+      "seal": "393b955484e99e0391fde53c35d1a61b017418bf0b4e2046714e7c2abfafec11",
+      "reviewSha256": "287244c644364a64f8e4fa9962952bb956a1e6d67162773054d8ff1ddc6d493d",
+      "proofSha256": "ce9797493c8513d69d0a1ccb6264f014adfe9832f071837976a228c133ce6dba",
+      "highlights": "A161 prépare l’écart. A162 indique où le garde devrait sortir. À A173 la pièce peut franchir le passage. À A175 le contrôle porte sur le retour du garde. A205 compare trois déplacements.",
+      "limits": "A175 situe le retour prévu du garde sans expliquer le choix de la gauche. A190 et A196 n’isolent pas le poursuivant.",
+      "next": "Expliquer la retraite après le franchissement avec le trajet choisi avant le geste et indiquer où vérifier les superpositions."
+    }
+  ],
+  "totals": {
+    "levels": 136,
+    "commands": 3886,
+    "recoveries": 1,
+    "fields": 11661,
+    "white": 3939,
+    "orange": 7722,
+    "triplets": 476,
+    "before": [
+      523,
+      1430,
+      17
+    ],
+    "after": [
+      914,
+      1709,
+      1316
+    ],
+    "previousGrade": 2.85,
+    "grade": 3.47,
+    "replaced": 1969,
+    "coveragePercent": 33.8,
+    "reachedFour": [
+      "KLOT",
+      "ETAG",
+      "SP80"
+    ],
+    "measured": 1498,
+    "decisive": {
+      "covered": 1133,
+      "total": 1305
+    },
+    "imagesPerMode": 7774,
+    "links": 84,
+    "captures": 279,
+    "unavailable": 4
+  },
+  "runs": [
+    {
+      "replay": 48631980656,
+      "replaySource": "5fc2bedb56e2d42db65f5400a2ba16d5a442765c",
+      "viewerRun": 48635180167,
+      "viewerSource": "826161c94537764aa28907109c944b72f5e94940",
+      "viewerCommit": "aeea5b7686cd2781723dfae59f3578f6127be6c5",
+      "games": [
+        "SP80",
+        "SS03",
+        "SS04",
+        "SWCH",
+        "THER",
+        "TU93"
+      ],
+      "captures": 78,
+      "confirmed": true
+    },
+    {
+      "replay": 48634467602,
+      "replaySource": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+      "viewerRun": 48637507760,
+      "viewerSource": "9f10b880091189b36e3ea2a546d3069ea91e9ecc",
+      "viewerCommit": "d0a420c6558e40b53ed812c382260ad7bf266dcf",
+      "games": [
+        "KLOT",
+        "GORI",
+        "REGN",
+        "ETAG",
+        "EVAS",
+        "FITE",
+        "FUIT",
+        "G50T",
+        "GIGO",
+        "HOLE",
+        "ISOS",
+        "KEYD",
+        "SB26"
+      ],
+      "captures": 152,
+      "confirmed": true
+    },
+    {
+      "replay": 48637188301,
+      "replaySource": "a20d0eae5d7b6ad74a1a34e2c06bd32942b13164",
+      "viewerRun": 48640210821,
+      "viewerSource": "96013be6a85e602636cadbd87ab8e651118d3989",
+      "viewerCommit": "2ede2e5a222283ae0e3260b7bc24e33a75c6cd6d",
+      "games": [
+        "SS04",
+        "TU93",
+        "CD82",
+        "DC22"
+      ],
+      "captures": 61,
+      "confirmed": true
+    },
+    {
+      "replay": 48641856266,
+      "replaySource": "1ab0eafe625d44100d8df1280289ba37c0eb6a90",
+      "viewerRun": 48642626881,
+      "viewerSource": "e52876338b479c57ea5c6043e15df6b2644c8687",
+      "viewerCommit": "609734d38b26dbdcd470d89094f761b6a70ca855",
+      "games": [
+        "ETAG"
+      ],
+      "captures": 26,
+      "confirmed": true
+    }
+  ],
+  "viewer": {
+    "SP80": {
+      "order": {
+        "game": "SP80",
+        "nativeSourceSha": "5fc2bedb56e2d42db65f5400a2ba16d5a442765c",
+        "actions": 110,
+        "levels": 6,
+        "approved": 228,
+        "inherited": 102,
+        "operations": 110,
+        "images": 220,
+        "recoveries": [],
+        "sameLevelJoins": 104,
+        "levelChanges": 5
+      },
+      "shots": [
+        1,
+        8,
+        34,
+        35,
+        53,
+        54,
+        75,
+        81,
+        82,
+        83,
+        99,
+        100,
+        109,
+        110
+      ],
+      "unavailable": [],
+      "links": 4,
+      "viewerSha": "826161c94537764aa28907109c944b72f5e94940",
+      "chromium": "141.0.7390.37",
+      "stage": 1
+    },
+    "SS03": {
+      "order": {
+        "game": "SS03",
+        "nativeSourceSha": "5fc2bedb56e2d42db65f5400a2ba16d5a442765c",
+        "actions": 491,
+        "levels": 8,
+        "approved": 333,
+        "inherited": 1140,
+        "operations": 491,
+        "images": 982,
+        "recoveries": [],
+        "sameLevelJoins": 483,
+        "levelChanges": 7
+      },
+      "shots": [
+        1,
+        51,
+        63,
+        64,
+        274,
+        275,
+        320,
+        342,
+        343,
+        344,
+        399,
+        400,
+        483,
+        484,
+        491
+      ],
+      "unavailable": [],
+      "links": 4,
+      "viewerSha": "826161c94537764aa28907109c944b72f5e94940",
+      "chromium": "141.0.7390.37",
+      "stage": 1
+    },
+    "SS04": {
+      "order": {
+        "game": "SS04",
+        "nativeSourceSha": "a20d0eae5d7b6ad74a1a34e2c06bd32942b13164",
+        "actions": 443,
+        "levels": 8,
+        "approved": 372,
+        "inherited": 960,
+        "operations": 444,
+        "images": 888,
+        "recoveries": [
+          {
+            "sequence": 130,
+            "operation": "reset",
+            "operationIndex": 131
+          }
+        ],
+        "sameLevelJoins": 436,
+        "levelChanges": 7
+      },
+      "shots": [
+        1,
+        48,
+        52,
+        95,
+        103,
+        112,
+        129,
+        130,
+        131,
+        132,
+        239,
+        319,
+        361,
+        363,
+        364,
+        438,
+        442,
+        443
+      ],
+      "unavailable": [
+        129,
+        130,
+        131,
+        132
+      ],
+      "links": 4,
+      "viewerSha": "96013be6a85e602636cadbd87ab8e651118d3989",
+      "chromium": "141.0.7390.37",
+      "stage": 3
+    },
+    "SWCH": {
+      "order": {
+        "game": "SWCH",
+        "nativeSourceSha": "5fc2bedb56e2d42db65f5400a2ba16d5a442765c",
+        "actions": 198,
+        "levels": 6,
+        "approved": 214,
+        "inherited": 380,
+        "operations": 198,
+        "images": 396,
+        "recoveries": [],
+        "sameLevelJoins": 192,
+        "levelChanges": 5
+      },
+      "shots": [
+        1,
+        28,
+        48,
+        159,
+        160,
+        161,
+        162,
+        163,
+        167,
+        168,
+        183,
+        198
+      ],
+      "unavailable": [],
+      "links": 4,
+      "viewerSha": "826161c94537764aa28907109c944b72f5e94940",
+      "chromium": "141.0.7390.37",
+      "stage": 1
+    },
+    "THER": {
+      "order": {
+        "game": "THER",
+        "nativeSourceSha": "5fc2bedb56e2d42db65f5400a2ba16d5a442765c",
+        "actions": 47,
+        "levels": 6,
+        "approved": 75,
+        "inherited": 66,
+        "operations": 47,
+        "images": 94,
+        "recoveries": [],
+        "sameLevelJoins": 41,
+        "levelChanges": 5
+      },
+      "shots": [
+        1,
+        11,
+        25,
+        26,
+        32,
+        33,
+        40,
+        45,
+        46,
+        47
+      ],
+      "unavailable": [],
+      "links": 4,
+      "viewerSha": "826161c94537764aa28907109c944b72f5e94940",
+      "chromium": "141.0.7390.37",
+      "stage": 1
+    },
+    "TU93": {
+      "order": {
+        "game": "TU93",
+        "nativeSourceSha": "a20d0eae5d7b6ad74a1a34e2c06bd32942b13164",
+        "actions": 205,
+        "levels": 9,
+        "approved": 251,
+        "inherited": 364,
+        "operations": 205,
+        "images": 410,
+        "recoveries": [],
+        "sameLevelJoins": 196,
+        "levelChanges": 8
+      },
+      "shots": [
+        1,
+        5,
+        12,
+        36,
+        85,
+        156,
+        161,
+        162,
+        163,
+        172,
+        173,
+        174,
+        175,
+        176,
+        178,
+        190,
+        191,
+        193,
+        194,
+        196,
+        204,
+        205
+      ],
+      "unavailable": [],
+      "links": 4,
+      "viewerSha": "96013be6a85e602636cadbd87ab8e651118d3989",
+      "chromium": "141.0.7390.37",
+      "stage": 3
+    },
+    "KLOT": {
+      "order": {
+        "game": "KLOT",
+        "nativeSourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+        "actions": 100,
+        "levels": 6,
+        "approved": 268,
+        "inherited": 32,
+        "operations": 100,
+        "images": 200,
+        "recoveries": [],
+        "sameLevelJoins": 94,
+        "levelChanges": 5
+      },
+      "shots": [
+        1,
+        2,
+        6,
+        7,
+        21,
+        22,
+        23,
+        24,
+        25,
+        55,
+        62,
+        63,
+        68,
+        80,
+        81,
+        99,
+        100
+      ],
+      "unavailable": [],
+      "links": 4,
+      "viewerSha": "9f10b880091189b36e3ea2a546d3069ea91e9ecc",
+      "chromium": "141.0.7390.37",
+      "stage": 2
+    },
+    "GORI": {
+      "order": {
+        "game": "GORI",
+        "nativeSourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+        "actions": 46,
+        "levels": 6,
+        "approved": 99,
+        "inherited": 39,
+        "operations": 46,
+        "images": 92,
+        "recoveries": [],
+        "sameLevelJoins": 40,
+        "levelChanges": 5
+      },
+      "shots": [
+        1,
+        3,
+        12,
+        28,
+        29,
+        30,
+        44,
+        45,
+        46
+      ],
+      "unavailable": [],
+      "links": 4,
+      "viewerSha": "9f10b880091189b36e3ea2a546d3069ea91e9ecc",
+      "chromium": "141.0.7390.37",
+      "stage": 2
+    },
+    "REGN": {
+      "order": {
+        "game": "REGN",
+        "nativeSourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+        "actions": 132,
+        "levels": 6,
+        "approved": 25,
+        "inherited": 371,
+        "operations": 132,
+        "images": 264,
+        "recoveries": [],
+        "sameLevelJoins": 126,
+        "levelChanges": 5
+      },
+      "shots": [
+        1,
+        55,
+        56,
+        57,
+        58,
+        91,
+        92,
+        93,
+        132
+      ],
+      "unavailable": [],
+      "links": 4,
+      "viewerSha": "9f10b880091189b36e3ea2a546d3069ea91e9ecc",
+      "chromium": "141.0.7390.37",
+      "stage": 2
+    },
+    "ETAG": {
+      "order": {
+        "game": "ETAG",
+        "nativeSourceSha": "1ab0eafe625d44100d8df1280289ba37c0eb6a90",
+        "actions": 274,
+        "levels": 6,
+        "approved": 690,
+        "inherited": 132,
+        "operations": 274,
+        "images": 548,
+        "recoveries": [],
+        "sameLevelJoins": 268,
+        "levelChanges": 5
+      },
+      "shots": [
+        1,
+        8,
+        9,
+        13,
+        14,
+        15,
+        24,
+        25,
+        32,
+        41,
+        83,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        170,
+        175,
+        196,
+        201,
+        208,
+        272,
+        273,
+        274
+      ],
+      "unavailable": [],
+      "links": 4,
+      "viewerSha": "e52876338b479c57ea5c6043e15df6b2644c8687",
+      "chromium": "141.0.7390.37",
+      "stage": 4
+    },
+    "EVAS": {
+      "order": {
+        "game": "EVAS",
+        "nativeSourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+        "actions": 86,
+        "levels": 6,
+        "approved": 40,
+        "inherited": 218,
+        "operations": 86,
+        "images": 172,
+        "recoveries": [],
+        "sameLevelJoins": 80,
+        "levelChanges": 5
+      },
+      "shots": [
+        1,
+        3,
+        7,
+        20,
+        63,
+        85,
+        86
+      ],
+      "unavailable": [],
+      "links": 4,
+      "viewerSha": "9f10b880091189b36e3ea2a546d3069ea91e9ecc",
+      "chromium": "141.0.7390.37",
+      "stage": 2
+    },
+    "FITE": {
+      "order": {
+        "game": "FITE",
+        "nativeSourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+        "actions": 64,
+        "levels": 6,
+        "approved": 71,
+        "inherited": 121,
+        "operations": 64,
+        "images": 128,
+        "recoveries": [],
+        "sameLevelJoins": 58,
+        "levelChanges": 5
+      },
+      "shots": [
+        1,
+        5,
+        33,
+        34,
+        35,
+        37,
+        63,
+        64
+      ],
+      "unavailable": [],
+      "links": 4,
+      "viewerSha": "9f10b880091189b36e3ea2a546d3069ea91e9ecc",
+      "chromium": "141.0.7390.37",
+      "stage": 2
+    },
+    "FUIT": {
+      "order": {
+        "game": "FUIT",
+        "nativeSourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+        "actions": 190,
+        "levels": 6,
+        "approved": 294,
+        "inherited": 276,
+        "operations": 190,
+        "images": 380,
+        "recoveries": [],
+        "sameLevelJoins": 184,
+        "levelChanges": 5
+      },
+      "shots": [
+        1,
+        48,
+        49,
+        139,
+        140,
+        157,
+        158,
+        159,
+        160,
+        173,
+        174,
+        175,
+        187,
+        188,
+        189,
+        190
+      ],
+      "unavailable": [],
+      "links": 4,
+      "viewerSha": "9f10b880091189b36e3ea2a546d3069ea91e9ecc",
+      "chromium": "141.0.7390.37",
+      "stage": 2
+    },
+    "G50T": {
+      "order": {
+        "game": "G50T",
+        "nativeSourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+        "actions": 301,
+        "levels": 7,
+        "approved": 119,
+        "inherited": 784,
+        "operations": 301,
+        "images": 602,
+        "recoveries": [],
+        "sameLevelJoins": 294,
+        "levelChanges": 6
+      },
+      "shots": [
+        1,
+        29,
+        30,
+        31,
+        32,
+        61,
+        73,
+        101,
+        159,
+        160,
+        238,
+        267,
+        300,
+        301
+      ],
+      "unavailable": [],
+      "links": 4,
+      "viewerSha": "9f10b880091189b36e3ea2a546d3069ea91e9ecc",
+      "chromium": "141.0.7390.37",
+      "stage": 2
+    },
+    "GIGO": {
+      "order": {
+        "game": "GIGO",
+        "nativeSourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+        "actions": 70,
+        "levels": 6,
+        "approved": 27,
+        "inherited": 183,
+        "operations": 70,
+        "images": 140,
+        "recoveries": [],
+        "sameLevelJoins": 64,
+        "levelChanges": 5
+      },
+      "shots": [
+        1,
+        14,
+        24,
+        25,
+        26,
+        27,
+        28,
+        66,
+        70
+      ],
+      "unavailable": [],
+      "links": 4,
+      "viewerSha": "9f10b880091189b36e3ea2a546d3069ea91e9ecc",
+      "chromium": "141.0.7390.37",
+      "stage": 2
+    },
+    "HOLE": {
+      "order": {
+        "game": "HOLE",
+        "nativeSourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+        "actions": 78,
+        "levels": 6,
+        "approved": 182,
+        "inherited": 52,
+        "operations": 78,
+        "images": 156,
+        "recoveries": [],
+        "sameLevelJoins": 72,
+        "levelChanges": 5
+      },
+      "shots": [
+        1,
+        2,
+        42,
+        43,
+        44,
+        62,
+        77,
+        78
+      ],
+      "unavailable": [],
+      "links": 4,
+      "viewerSha": "9f10b880091189b36e3ea2a546d3069ea91e9ecc",
+      "chromium": "141.0.7390.37",
+      "stage": 2
+    },
+    "ISOS": {
+      "order": {
+        "game": "ISOS",
+        "nativeSourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+        "actions": 33,
+        "levels": 6,
+        "approved": 11,
+        "inherited": 88,
+        "operations": 33,
+        "images": 66,
+        "recoveries": [],
+        "sameLevelJoins": 27,
+        "levelChanges": 5
+      },
+      "shots": [
+        1,
+        6,
+        7,
+        12,
+        17,
+        24,
+        33
+      ],
+      "unavailable": [],
+      "links": 4,
+      "viewerSha": "9f10b880091189b36e3ea2a546d3069ea91e9ecc",
+      "chromium": "141.0.7390.37",
+      "stage": 2
+    },
+    "KEYD": {
+      "order": {
+        "game": "KEYD",
+        "nativeSourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+        "actions": 153,
+        "levels": 6,
+        "approved": 209,
+        "inherited": 250,
+        "operations": 153,
+        "images": 306,
+        "recoveries": [],
+        "sameLevelJoins": 147,
+        "levelChanges": 5
+      },
+      "shots": [
+        1,
+        19,
+        38,
+        51,
+        81,
+        82,
+        105,
+        107,
+        108,
+        117,
+        118,
+        124,
+        126,
+        131,
+        132,
+        133,
+        135,
+        139,
+        141,
+        142,
+        144,
+        153
+      ],
+      "unavailable": [],
+      "links": 4,
+      "viewerSha": "9f10b880091189b36e3ea2a546d3069ea91e9ecc",
+      "chromium": "141.0.7390.37",
+      "stage": 2
+    },
+    "SB26": {
+      "order": {
+        "game": "SB26",
+        "nativeSourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+        "actions": 124,
+        "levels": 8,
+        "approved": 223,
+        "inherited": 149,
+        "operations": 124,
+        "images": 248,
+        "recoveries": [],
+        "sameLevelJoins": 116,
+        "levelChanges": 7
+      },
+      "shots": [
+        1,
+        2,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        86,
+        87,
+        88,
+        89,
+        122,
+        123,
+        124
+      ],
+      "unavailable": [],
+      "links": 4,
+      "viewerSha": "9f10b880091189b36e3ea2a546d3069ea91e9ecc",
+      "chromium": "141.0.7390.37",
+      "stage": 2
+    },
+    "CD82": {
+      "order": {
+        "game": "CD82",
+        "nativeSourceSha": "a20d0eae5d7b6ad74a1a34e2c06bd32942b13164",
+        "actions": 111,
+        "levels": 6,
+        "approved": 151,
+        "inherited": 182,
+        "operations": 111,
+        "images": 222,
+        "recoveries": [],
+        "sameLevelJoins": 105,
+        "levelChanges": 5
+      },
+      "shots": [
+        1,
+        9,
+        20,
+        21,
+        43,
+        70,
+        89,
+        111
+      ],
+      "unavailable": [],
+      "links": 4,
+      "viewerSha": "96013be6a85e602636cadbd87ab8e651118d3989",
+      "chromium": "141.0.7390.37",
+      "stage": 3
+    },
+    "DC22": {
+      "order": {
+        "game": "DC22",
+        "nativeSourceSha": "a20d0eae5d7b6ad74a1a34e2c06bd32942b13164",
+        "actions": 630,
+        "levels": 6,
+        "approved": 57,
+        "inherited": 1833,
+        "operations": 630,
+        "images": 1260,
+        "recoveries": [],
+        "sameLevelJoins": 624,
+        "levelChanges": 5
+      },
+      "shots": [
+        1,
+        42,
+        335,
+        349,
+        515,
+        518,
+        524,
+        536,
+        553,
+        568,
+        569,
+        570,
+        630
+      ],
+      "unavailable": [],
+      "links": 4,
+      "viewerSha": "96013be6a85e602636cadbd87ab8e651118d3989",
+      "chromium": "141.0.7390.37",
+      "stage": 3
+    }
+  }
+}

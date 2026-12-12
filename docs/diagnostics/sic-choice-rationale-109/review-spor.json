@@ -15,19 +15,19 @@
     },
     {
       "path": "src/sic/choice-rationale.ts",
-      "sha256": "b0b4ce681489e0411a8a6399ce00f4bd27b98b923f9959d954e4fa35b0fca293"
+      "sha256": "6bbf178e26669b0b0b636a1de4a3adf465713948f4e5c0c341cc210787d01846"
     },
     {
       "path": "src/sic/reasoning-english.ts",
-      "sha256": "1806d23935e204fe1dae7e3b52aaa3b06aa468e17fd328d4698a5848b8d205e8"
+      "sha256": "84c0cdfaf69fd8a4ef5825d9c2ce7d01536637ecc1417747d99c7446232ac078"
     },
     {
       "path": "src/sic/resolution-reasoning.ts",
-      "sha256": "12ae6e3d15bc8883b8d77308b9082a3003769cd322426659928781c3cd0f5ced"
+      "sha256": "d6a79384e5d63c8c7539aa6fc618b1789981942f75d18f3e5a922095d575c062"
     },
     {
       "path": "src/sic/resolution-language-en.ts",
-      "sha256": "7c3f11fc6340b4729700b28627c19864ca4b33e2e85fcf3ad84d79b69bb5e715"
+      "sha256": "e5c75a27b7ea6cc0a583c07987e83130f9f2312f66b423de47bf22c00baf3b78"
     },
     {
       "path": "src/sic/native-resolution.ts",
@@ -43,11 +43,11 @@
     },
     {
       "path": "src/sic/choice-input-rationale.ts",
-      "sha256": "c0f38d9986523215b037e99ee59e8be45f8ed84db0df5a7efda879b5a4e278e3"
+      "sha256": "02e84d39801d8eed401c9e36394a637d6a37fd5762d002a95bcbc2728900bb3b"
     },
     {
       "path": "src/sic/choice-prepared-rationale.ts",
-      "sha256": "70b8476b4e41ec427169883e97d8c39e121aff78f09147283ccb657195d44d3c"
+      "sha256": "5744ddecdd189571fee6450727074de9621d5b85d21913cc4bdf9f2da1427f27"
     },
     {
       "path": "src/sic/configuration-trial-explanation.ts",
@@ -59,7 +59,7 @@
     },
     {
       "path": "src/sic/public-input-exploration.ts",
-      "sha256": "40f3a3ed33023c7aaf1c0b6f88a2035e8490e22dc5242b5078ff5b67434a6b39"
+      "sha256": "660e5dfa9419694fac87b2f2d799daadfa1cc570e2cccb283e7d246ba3da9fbd"
     },
     {
       "path": "src/sic/input-return.ts",
@@ -67,7 +67,7 @@
     },
     {
       "path": "src/logos-engine/v6-native-runtime.ts",
-      "sha256": "03a00ed54325a35d6d1fe652c64120bbaed4bf129778a9eb00e467d24f9a18e6"
+      "sha256": "734d06c29df73a03dac4e83be01a7e729135be2c638385f2e4435ed5e69723c9"
     }
   ],
   "admissionObstructions": [

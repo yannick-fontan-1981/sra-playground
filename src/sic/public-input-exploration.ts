@@ -1583,7 +1583,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         }));
       const id = `public-input:${need.id}`, actions = steps?.map(step => step.action) ?? [command];
       const comparisonChoice = inputChoice && (selected.id === 'compare_public_input' || selected.id === 'revisit_input_frontier' || selected.id === 'test_repeated_marker' || selected.id === 'test_repeated_target')
-        ? inputChoiceRationale(inputChoice, frontier.depth, lastChange, candidates, proof) : undefined;
+        ? inputChoiceRationale(inputChoice, frontier.depth, lastChange, candidates, proof, 'current', observation.palette, rows) : undefined;
       const inputExplanation = inputChoice &&
         (selected.id === 'compare_public_input' || selected.id === 'revisit_input_frontier')
         ? explainInputChoice(inputChoice, frontier.depth, lastChange, candidates, observation.palette ?? []) : undefined;
@@ -2771,7 +2771,9 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       }
       const repeated = !completion && !reviewEvidence && proposal.repeatedProbe
         ? observeRepeatedClick(proposal.repeatedProbe, rows, afterRows) : undefined;
-      if (!completion) reviewEvidence ??= repeated?.observed ?? observeSharedTrialReturn(before, after, command, rows, afterRows);
+      let framedObservation: Record<string,unknown> | undefined;
+      if (!completion) reviewEvidence ??= repeated?.observed ?? observeSharedTrialReturn(before, after, command, rows, afterRows,
+        facts=>{ framedObservation=facts; });
       const repeatedAnimation = repeated ? observedTrackedRegions(frames ?? [], afterRows, repeated.focus) : undefined;
       const resolutionFinding = !completion ? markerFinding ?? checkPanelToolMove(proposal, rows, afterRows)
         ?? rankedTravel?.resolutionFinding : undefined;
@@ -2820,7 +2822,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         ...(inputObservation.rectangle ? [{ label: 'Rectangle whose width changed', box: inputObservation.rectangle.before }] : []),
       ]) : undefined;
       return completion ? { ...completion, events } : { events, ...(reviewEvidence ? { reviewEvidence } : {}),
-        ...(inputObservation ? { resolutionObservation: inputObservation } : {}),
+        ...(inputObservation ? { resolutionObservation: inputObservation } : framedObservation ? { resolutionObservation:framedObservation } : {}),
         ...(inputImage ? { resolutionAnimation: inputImage } : {}),
         ...(resolutionFinding ? { resolutionFinding } : {}),
         ...(checkedAnimation ? { resolutionAnimation: checkedAnimation } : {}), ...accessAnimation, ...visibleMovement,

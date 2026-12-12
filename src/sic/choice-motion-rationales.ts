@@ -1,3 +1,5 @@
+import { trackedPrediction } from './tracked-choice.ts';
+import { branchStepExplanation, type BranchAlignmentFacts } from './choice-branch-alignment-rationale.ts';
 import { choiceRationale, type ChoiceRationale } from './choice-rationale.ts';
 import { action, check, compareTerms, count, noun, pair, relate, sentences, site, termList, type Clause } from './reasoning-english.ts';
 import { commandTerm, inputChoiceRationale } from './choice-input-rationale.ts';
@@ -206,12 +208,11 @@ export function cavityAccessChoice(facts: CavityAccessChoiceFacts, evidence: rea
 
 export { connectedMaterialChoice } from './choice-connected-material-rationale.ts';
 
-export function branchAlignmentChoice(facts: {
-  variant: 'linear' | 'directed' | 'stacked'; phase: 'learn' | 'select' | 'move' | 'launch';
-  total: number; projected: number | null; final: number | null; remainingPieces: number; moves: number | null;
-  emitting: boolean; deflecting: boolean; measuredControls: number; untestedControls: number; carried: boolean;
-  model: unknown; positions: unknown; placements: unknown; projection: unknown; minimumCost: number | null;
-}, evidence: readonly string[]) {
+export function branchAlignmentChoice(facts: BranchAlignmentFacts, evidence: readonly string[]) {
+  const explained = branchStepExplanation(facts);
+  if (explained) return choiceRationale('branch-alignment.flow-geometry-and-placement-access.v1', explained.clause,
+    facts, evidence, { goal: explained.goal, expected: explained.expected });
+  // Earlier captures have no per-command spatial witness.
   const geometry = facts.emitting || facts.carried
     ? action('supply', { subject: n('bar', 'marked'), object: n('source', 'second'), tense: 'may' })
     : facts.deflecting ? action('redirect', { subject: n('piece', 'selected'), object: n('flow'), destination: { preposition: 'toward', term: n('opening', 'lateral') }, tense: 'may' })
@@ -320,7 +321,8 @@ export function reactiveApproachChoice(facts: {
     action('compare', { subject: n('search'), object: pair(noun('length', { of: n('route') }), n('occurrence', 'earlier')) }),
     action('have', { subject: n('arrangement', 'projected'), object: c('occurrence', facts.visits, 'earlier') }))
     : action('support', { subject: n(facts.verified ? 'pattern' : 'hypothesis', facts.verified ? 'measured' : 'current'), object: n('route', 'shortest') });
-  return choiceRationale('reactive-target.response-hypotheses-and-contact-prerequisites.v1', list(cause,
+  const projection = trackedPrediction(facts);
+  return choiceRationale('reactive-target.response-hypotheses-and-contact-prerequisites.v1', projection?.why ?? list(cause,
     facts.kind !== 'sampled' && facts.routeLength !== null && action('reach', { subject: n('route', 'modeled'), object: facts.kind === 'grip' ? c('sprite', facts.beforePeers, 'remaining') : n(facts.routeGoal === 'probe' ? 'test' : 'contact'),
       extent: c('command', facts.routeLength), tense: 'may' }),
     facts.beforeDistance !== null && facts.afterDistance !== null && facts.beforeDistance !== facts.afterDistance
@@ -331,9 +333,9 @@ export function reactiveApproachChoice(facts: {
       facts.selectionScore === facts.alternateScore ? 'equals' : 'is less than', c('score', facts.alternateScore, 'other')),
     facts.kind === 'sampled' && action('combine', { subject: n('score'), object: pair(noun('length', { of: n('route') }),
       noun('cost', { of: pair(n('hypothesis'), n('test', 'repeated')) })) }),
-    !!facts.milestone && action('prepare', { subject: n('movement', 'selected'), object: n(facts.milestone === 'release' ? 'release' : facts.milestone === 'pickup' ? 'capture' : 'contact', 'next') }),
+    !!facts.milestone && action('prepare', { subject: n('movement', 'selected'), object: n(facts.milestone === 'release' ? 'release' : facts.milestone === 'pickup' ? 'pickup' : 'contact', 'next') }),
     facts.rejected > 0 && action('exclude', { subject: n('search'), object: c('forecast', facts.rejected, 'failed') })), facts,
-    [...evidence, ...(facts.previousEdge ? [facts.previousEdge] : []), ...(facts.revision ? [facts.revision] : [])]);
+    [...evidence, ...(facts.previousEdge ? [facts.previousEdge] : []), ...(facts.revision ? [facts.revision] : [])], projection ? {expected:projection.expected} : {});
 }
 
 export function mergeDemandChoice(facts: {

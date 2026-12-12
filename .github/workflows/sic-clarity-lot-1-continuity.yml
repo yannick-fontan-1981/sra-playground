@@ -1,0 +1,36 @@
+name: SIC clarity lot 1 protected continuity
+on:
+  push:
+    branches: [codex/sic-clarity-lot-1]
+    paths:
+      - docs/diagnostics/sic-clarity-lot-1/continuity-request.json
+permissions:
+  contents: read
+concurrency:
+  group: sic-clarity-lot-1-continuity-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  continuity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install the locked dependencies
+        run: |
+          mkdir -p "$RUNNER_TEMP/sic-lot1-continuity"
+          npm ci > "$RUNNER_TEMP/sic-lot1-continuity/npm-ci.log" 2>&1
+      - name: Verify the pinned inputs and execute the protected contract
+        run: node scripts/report-sic-lot1-continuity.mjs "$RUNNER_TEMP/sic-lot1-continuity"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sic-lot1-continuity-${{ github.sha }}-attempt-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/sic-lot1-continuity/
+          if-no-files-found: error
+          retention-days: 30

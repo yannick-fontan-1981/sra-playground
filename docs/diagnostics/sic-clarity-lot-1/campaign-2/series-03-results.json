@@ -1,0 +1,166 @@
+[
+  {
+    "game": "SS04",
+    "sourceSha": "a20d0eae5d7b6ad74a1a34e2c06bd32942b13164",
+    "levels": 8,
+    "commands": 443,
+    "recoveries": 1,
+    "fields": 1332,
+    "before": [
+      30,
+      59,
+      1
+    ],
+    "after": [
+      30,
+      59,
+      283
+    ],
+    "white": 372,
+    "orange": 960,
+    "triplets": 7,
+    "coverage": {
+      "covered": 63,
+      "total": 75,
+      "score": 4.2
+    },
+    "axes": [
+      3.5,
+      3.5,
+      3,
+      4
+    ],
+    "previousGrade": 2.8,
+    "grade": 3.6,
+    "provisional": true,
+    "seal": "ec4e856a38b4223fd4df247c06818f220ecabcbbfc95857f6579dc883532a406",
+    "reviewSha256": "92d8ce71f821ecda4346b4139d0da4da67719f44577cee8a00aa306ec2e4bb16",
+    "proofSha256": "6e9dea5dc5b9da43cd6e99ec46711555b46a4c57cb344c2604a3af6be33037f2",
+    "highlights": "A52 situe les deux pièces dans le même repère. A103 et A361 relient le passage franchi aux appuis maintenus. A130 montre la perte avant le reset. A131 repart du plateau restauré.",
+    "limits": "À A95, A239, A319 et A364, le déplacement seul laisse disparaître une ouverture ou son lien avec le contact. La raison des sondes proches reste peu lisible.",
+    "next": "Associer chaque ouverture mesurée à son contact et conserver séparément les autres appuis."
+  },
+  {
+    "game": "TU93",
+    "sourceSha": "a20d0eae5d7b6ad74a1a34e2c06bd32942b13164",
+    "levels": 9,
+    "commands": 205,
+    "recoveries": 0,
+    "fields": 615,
+    "before": [
+      0,
+      23,
+      0
+    ],
+    "after": [
+      91,
+      134,
+      26
+    ],
+    "white": 251,
+    "orange": 364,
+    "triplets": 21,
+    "coverage": {
+      "covered": 57,
+      "total": 61,
+      "score": 4.7
+    },
+    "axes": [
+      3,
+      3.5,
+      3,
+      3.5
+    ],
+    "previousGrade": 1.7,
+    "grade": 3.5,
+    "provisional": true,
+    "seal": "393b955484e99e0391fde53c35d1a61b017418bf0b4e2046714e7c2abfafec11",
+    "reviewSha256": "287244c644364a64f8e4fa9962952bb956a1e6d67162773054d8ff1ddc6d493d",
+    "proofSha256": "ce9797493c8513d69d0a1ccb6264f014adfe9832f071837976a228c133ce6dba",
+    "highlights": "A161 prépare l’écart. A162 indique où le garde devrait sortir. À A173 la pièce peut franchir le passage. À A175 le contrôle porte sur le retour du garde. A205 compare trois déplacements.",
+    "limits": "A175 situe le retour prévu du garde sans expliquer le choix de la gauche. A190 et A196 n’isolent pas le poursuivant.",
+    "next": "Expliquer la retraite après le franchissement avec le trajet choisi avant le geste et indiquer où vérifier les superpositions."
+  },
+  {
+    "game": "CD82",
+    "sourceSha": "a20d0eae5d7b6ad74a1a34e2c06bd32942b13164",
+    "levels": 6,
+    "commands": 111,
+    "recoveries": 0,
+    "fields": 333,
+    "before": [
+      58,
+      87,
+      0
+    ],
+    "after": [
+      58,
+      87,
+      6
+    ],
+    "white": 151,
+    "orange": 182,
+    "triplets": 1,
+    "coverage": {
+      "covered": 58,
+      "total": 58,
+      "score": 5
+    },
+    "axes": [
+      3.5,
+      3.5,
+      3,
+      4
+    ],
+    "previousGrade": 3.3,
+    "grade": 3.8,
+    "provisional": true,
+    "seal": "31105753ea4d121dfbc2c929780b44357dca5e70294c180f25bd89fa2e448cc9",
+    "reviewSha256": "873d3abe5f3310b5c5f858155ab2e1f25d4032044b904852d76b5e3a5ffa3ace",
+    "proofSha256": "0f02e7dfa34b126c522935af4d439c5c614e4af7612c11c6fde1997ee50ceb73",
+    "highlights": "Les six fins séparent la surface et le modèle. A21 situe l’égalité des 100 pixels à l’image 9 et les 55 différences résolues.",
+    "limits": "Entre deux traits, le lecteur doit encore repérer seul quelle partie du dessin a changé.",
+    "next": "Localiser le trait et conserver les écarts qui restent à résoudre avant la validation."
+  },
+  {
+    "game": "DC22",
+    "sourceSha": "a20d0eae5d7b6ad74a1a34e2c06bd32942b13164",
+    "levels": 6,
+    "commands": 630,
+    "recoveries": 0,
+    "fields": 1890,
+    "before": [
+      1,
+      0,
+      6
+    ],
+    "after": [
+      23,
+      12,
+      22
+    ],
+    "white": 57,
+    "orange": 1833,
+    "triplets": 12,
+    "coverage": {
+      "covered": 21,
+      "total": 131,
+      "score": 0.8
+    },
+    "axes": [
+      2.5,
+      3,
+      2.5,
+      3
+    ],
+    "previousGrade": 1.7,
+    "grade": 2.4,
+    "provisional": true,
+    "seal": "c06d1a27087bfedc1944f2c1be1e96ce21a4676f6f7ed2d3c4501937b2efbb47",
+    "reviewSha256": "f483ce3d59cd555a95139f378c11be267c785218a532460d434c9444cba2985c",
+    "proofSha256": "fce66e021d2148ba31c9aaac613585ebc3b2d8b1ea8a3026e784c25999da04cf",
+    "highlights": "A518 repart de l’essai de déplacement conjoint. A569 précise pourquoi l’appui doit passer de la ligne 19 à la ligne 15, puis A570 le porte à la ligne 11 pour la traversée.",
+    "limits": "Avant la prise, notamment à A42 et A349, le lecteur doit encore déduire le rôle des points de commande. Onze contrôles de l’attache ne donnent que l’origine.",
+    "next": "Documenter l’effet distinctif des commandes testées et la destination attendue de l’appui dès le premier essai."
+  }
+]

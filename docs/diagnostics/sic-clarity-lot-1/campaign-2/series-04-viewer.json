@@ -1,0 +1,810 @@
+{
+  "schema": "sic.clarity-lot-1-browser-review.v1",
+  "viewerSha": "e52876338b479c57ea5c6043e15df6b2644c8687",
+  "nativeReplay": false,
+  "fields": 78,
+  "images": 52,
+  "actions": [
+    {
+      "game": "ETAG",
+      "sequence": 1,
+      "level": 1,
+      "nativeSourceSha": "1ab0eafe625d44100d8df1280289ba37c0eb6a90",
+      "screenshot": "ETAG-A1.png",
+      "screenshotSha256": "7fd8ff42b1544d6f864c10a793a8459643465ab622cc0cae856ac878a94cbfd7",
+      "crops": [
+        [
+          205,
+          1270,
+          384,
+          384
+        ],
+        [
+          205,
+          1743,
+          384,
+          384
+        ]
+      ],
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "ETAG",
+      "sequence": 8,
+      "level": 2,
+      "nativeSourceSha": "1ab0eafe625d44100d8df1280289ba37c0eb6a90",
+      "screenshot": "ETAG-A8.png",
+      "screenshotSha256": "5616a2c08f689aca8cbc54a1df420d7bdc369f1aef8655bd0062b24966fd4038",
+      "crops": [
+        [
+          205,
+          1297,
+          384,
+          384
+        ],
+        [
+          205,
+          1770,
+          384,
+          384
+        ]
+      ],
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "ETAG",
+      "sequence": 9,
+      "level": 2,
+      "nativeSourceSha": "1ab0eafe625d44100d8df1280289ba37c0eb6a90",
+      "screenshot": "ETAG-A9.png",
+      "screenshotSha256": "f0d54b4c772b37590d5a78e62e6bcbc69e47fd99768b2771736e7b75388985a8",
+      "crops": [
+        [
+          205,
+          1297,
+          384,
+          384
+        ],
+        [
+          205,
+          1770,
+          384,
+          384
+        ]
+      ],
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "approved",
+        "result": "approved"
+      }
+    },
+    {
+      "game": "ETAG",
+      "sequence": 13,
+      "level": 2,
+      "nativeSourceSha": "1ab0eafe625d44100d8df1280289ba37c0eb6a90",
+      "screenshot": "ETAG-A13.png",
+      "screenshotSha256": "1442d51a548a9497ef84bfe219080a83d205d92d99ce4563820c89d5c24415fe",
+      "crops": [
+        [
+          205,
+          1324,
+          384,
+          384
+        ],
+        [
+          205,
+          1797,
+          384,
+          384
+        ]
+      ],
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "ETAG",
+      "sequence": 14,
+      "level": 2,
+      "nativeSourceSha": "1ab0eafe625d44100d8df1280289ba37c0eb6a90",
+      "screenshot": "ETAG-A14.png",
+      "screenshotSha256": "d40da389bfffa8814799233bb17f435e43110fb7708a54768f919ed95de41fa7",
+      "crops": [
+        [
+          205,
+          1324,
+          384,
+          384
+        ],
+        [
+          205,
+          1797,
+          384,
+          384
+        ]
+      ],
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "approved",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "ETAG",
+      "sequence": 15,
+      "level": 2,
+      "nativeSourceSha": "1ab0eafe625d44100d8df1280289ba37c0eb6a90",
+      "screenshot": "ETAG-A15.png",
+      "screenshotSha256": "2fad257da1385c438470bff596c34477f62d138f96081d48d140b8fcfadfe11f",
+      "crops": [
+        [
+          205,
+          1324,
+          384,
+          384
+        ],
+        [
+          205,
+          1797,
+          384,
+          384
+        ]
+      ],
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "approved",
+        "expectation": "approved",
+        "result": "approved"
+      }
+    },
+    {
+      "game": "ETAG",
+      "sequence": 24,
+      "level": 2,
+      "nativeSourceSha": "1ab0eafe625d44100d8df1280289ba37c0eb6a90",
+      "screenshot": "ETAG-A24.png",
+      "screenshotSha256": "60a950d97923ee08720f07b1362516498a6ae36e6d281379b1f366a1f0d0197d",
+      "crops": [
+        [
+          205,
+          1324,
+          384,
+          384
+        ],
+        [
+          205,
+          1797,
+          384,
+          384
+        ]
+      ],
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "approved",
+        "expectation": "approved",
+        "result": "approved"
+      }
+    },
+    {
+      "game": "ETAG",
+      "sequence": 25,
+      "level": 2,
+      "nativeSourceSha": "1ab0eafe625d44100d8df1280289ba37c0eb6a90",
+      "screenshot": "ETAG-A25.png",
+      "screenshotSha256": "8fb2d5b290e4df84b96082c1294651c2f0f3d9f66ebf3d0a36d776f1aa996659",
+      "crops": [
+        [
+          205,
+          1324,
+          384,
+          384
+        ],
+        [
+          205,
+          1797,
+          384,
+          384
+        ]
+      ],
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "approved",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "ETAG",
+      "sequence": 32,
+      "level": 2,
+      "nativeSourceSha": "1ab0eafe625d44100d8df1280289ba37c0eb6a90",
+      "screenshot": "ETAG-A32.png",
+      "screenshotSha256": "5be26672783d136f2c7e7af6053169ecac884190fb4288db95465b9c015257fc",
+      "crops": [
+        [
+          205,
+          1324,
+          384,
+          384
+        ],
+        [
+          205,
+          1797,
+          384,
+          384
+        ]
+      ],
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "approved",
+        "expectation": "approved",
+        "result": "approved"
+      }
+    },
+    {
+      "game": "ETAG",
+      "sequence": 41,
+      "level": 2,
+      "nativeSourceSha": "1ab0eafe625d44100d8df1280289ba37c0eb6a90",
+      "screenshot": "ETAG-A41.png",
+      "screenshotSha256": "6561df684123da7d90b0f79b9d6c8a5f7424facd57f059446c5053dc877c7d9c",
+      "crops": [
+        [
+          205,
+          1324,
+          384,
+          384
+        ],
+        [
+          205,
+          1797,
+          384,
+          384
+        ]
+      ],
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "approved",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "ETAG",
+      "sequence": 83,
+      "level": 4,
+      "nativeSourceSha": "1ab0eafe625d44100d8df1280289ba37c0eb6a90",
+      "screenshot": "ETAG-A83.png",
+      "screenshotSha256": "fe78324fe175ed7147d2d2b8a34a4d5573ccc4f2b8149adc820b4417fdd695d8",
+      "crops": [
+        [
+          205,
+          1324,
+          384,
+          384
+        ],
+        [
+          205,
+          1797,
+          384,
+          384
+        ]
+      ],
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "ETAG",
+      "sequence": 130,
+      "level": 5,
+      "nativeSourceSha": "1ab0eafe625d44100d8df1280289ba37c0eb6a90",
+      "screenshot": "ETAG-A130.png",
+      "screenshotSha256": "d9aed8065de05862290c08b50ffb5191a87d28d02b75d8a5d5e3daeb76685f46",
+      "crops": [
+        [
+          205,
+          1324,
+          384,
+          384
+        ],
+        [
+          205,
+          1797,
+          384,
+          384
+        ]
+      ],
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "approved",
+        "expectation": "approved",
+        "result": "approved"
+      }
+    },
+    {
+      "game": "ETAG",
+      "sequence": 131,
+      "level": 5,
+      "nativeSourceSha": "1ab0eafe625d44100d8df1280289ba37c0eb6a90",
+      "screenshot": "ETAG-A131.png",
+      "screenshotSha256": "49e87e62980b7201da5b9e5c830accfdc9cd4826d46c8d890896d910235fe357",
+      "crops": [
+        [
+          205,
+          1324,
+          384,
+          384
+        ],
+        [
+          205,
+          1797,
+          384,
+          384
+        ]
+      ],
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "approved",
+        "expectation": "approved",
+        "result": "approved"
+      }
+    },
+    {
+      "game": "ETAG",
+      "sequence": 132,
+      "level": 5,
+      "nativeSourceSha": "1ab0eafe625d44100d8df1280289ba37c0eb6a90",
+      "screenshot": "ETAG-A132.png",
+      "screenshotSha256": "1a48148b98a084f9f923e6137c54bf2cdfe0b91f6580ea5f492fe73dab0b511c",
+      "crops": [
+        [
+          205,
+          1324,
+          384,
+          384
+        ],
+        [
+          205,
+          1797,
+          384,
+          384
+        ]
+      ],
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "approved",
+        "expectation": "approved",
+        "result": "approved"
+      }
+    },
+    {
+      "game": "ETAG",
+      "sequence": 133,
+      "level": 5,
+      "nativeSourceSha": "1ab0eafe625d44100d8df1280289ba37c0eb6a90",
+      "screenshot": "ETAG-A133.png",
+      "screenshotSha256": "b46689712b49f4ba76ce72536d0844663f30e54b528dc226146c1a7efecbc2dc",
+      "crops": [
+        [
+          205,
+          1324,
+          384,
+          384
+        ],
+        [
+          205,
+          1797,
+          384,
+          384
+        ]
+      ],
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "approved",
+        "expectation": "approved",
+        "result": "approved"
+      }
+    },
+    {
+      "game": "ETAG",
+      "sequence": 134,
+      "level": 5,
+      "nativeSourceSha": "1ab0eafe625d44100d8df1280289ba37c0eb6a90",
+      "screenshot": "ETAG-A134.png",
+      "screenshotSha256": "5064ceb791334972d2721b71be9111d89b1c57eba0262d73001388db0083a6a1",
+      "crops": [
+        [
+          205,
+          1324,
+          384,
+          384
+        ],
+        [
+          205,
+          1797,
+          384,
+          384
+        ]
+      ],
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "approved",
+        "expectation": "approved",
+        "result": "approved"
+      }
+    },
+    {
+      "game": "ETAG",
+      "sequence": 135,
+      "level": 5,
+      "nativeSourceSha": "1ab0eafe625d44100d8df1280289ba37c0eb6a90",
+      "screenshot": "ETAG-A135.png",
+      "screenshotSha256": "731aa19fa51de3ac954c7c7c586ec90b7755da94ac9bc8ab6b98c99ad8409e7c",
+      "crops": [
+        [
+          205,
+          1324,
+          384,
+          384
+        ],
+        [
+          205,
+          1797,
+          384,
+          384
+        ]
+      ],
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "approved",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "ETAG",
+      "sequence": 136,
+      "level": 5,
+      "nativeSourceSha": "1ab0eafe625d44100d8df1280289ba37c0eb6a90",
+      "screenshot": "ETAG-A136.png",
+      "screenshotSha256": "1b957f717c5c7f498b176880c2dbc3f1f5626fd5be2f2d54101b5ff451eb3fce",
+      "crops": [
+        [
+          205,
+          1324,
+          384,
+          384
+        ],
+        [
+          205,
+          1797,
+          384,
+          384
+        ]
+      ],
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "approved",
+        "expectation": "approved",
+        "result": "approved"
+      }
+    },
+    {
+      "game": "ETAG",
+      "sequence": 170,
+      "level": 5,
+      "nativeSourceSha": "1ab0eafe625d44100d8df1280289ba37c0eb6a90",
+      "screenshot": "ETAG-A170.png",
+      "screenshotSha256": "918449ba57d7feed570b262f115d1e3aae650217a86485a76217f2664dd1002d",
+      "crops": [
+        [
+          205,
+          1324,
+          384,
+          384
+        ],
+        [
+          205,
+          1797,
+          384,
+          384
+        ]
+      ],
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "approved",
+        "expectation": "approved",
+        "result": "approved"
+      }
+    },
+    {
+      "game": "ETAG",
+      "sequence": 175,
+      "level": 5,
+      "nativeSourceSha": "1ab0eafe625d44100d8df1280289ba37c0eb6a90",
+      "screenshot": "ETAG-A175.png",
+      "screenshotSha256": "53cb1ded6d1510c78f05a182caebf574753554ba0eeadbee740dbe4cfa6a91f3",
+      "crops": [
+        [
+          205,
+          1324,
+          384,
+          384
+        ],
+        [
+          205,
+          1797,
+          384,
+          384
+        ]
+      ],
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "approved",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "ETAG",
+      "sequence": 196,
+      "level": 6,
+      "nativeSourceSha": "1ab0eafe625d44100d8df1280289ba37c0eb6a90",
+      "screenshot": "ETAG-A196.png",
+      "screenshotSha256": "f042de585a13f998e77ab483e87b116520ab2d66e809aeed2c96793e057cf30a",
+      "crops": [
+        [
+          205,
+          1297,
+          384,
+          384
+        ],
+        [
+          205,
+          1770,
+          384,
+          384
+        ]
+      ],
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "approved",
+        "result": "approved"
+      }
+    },
+    {
+      "game": "ETAG",
+      "sequence": 201,
+      "level": 6,
+      "nativeSourceSha": "1ab0eafe625d44100d8df1280289ba37c0eb6a90",
+      "screenshot": "ETAG-A201.png",
+      "screenshotSha256": "ea18832b566eae79d4e1d74198d5b8a598a96d540d62267f1898aaa55e60c535",
+      "crops": [
+        [
+          205,
+          1324,
+          384,
+          384
+        ],
+        [
+          205,
+          1797,
+          384,
+          384
+        ]
+      ],
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "ETAG",
+      "sequence": 208,
+      "level": 6,
+      "nativeSourceSha": "1ab0eafe625d44100d8df1280289ba37c0eb6a90",
+      "screenshot": "ETAG-A208.png",
+      "screenshotSha256": "7abf4c866b7b3b2a80e84a38d9bb733ddf4d31db2f8926a7dc1accd427e20dbc",
+      "crops": [
+        [
+          205,
+          1324,
+          384,
+          384
+        ],
+        [
+          205,
+          1797,
+          384,
+          384
+        ]
+      ],
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "rejected",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "ETAG",
+      "sequence": 272,
+      "level": 6,
+      "nativeSourceSha": "1ab0eafe625d44100d8df1280289ba37c0eb6a90",
+      "screenshot": "ETAG-A272.png",
+      "screenshotSha256": "98c0c54f40b50138b2571ca4937061de007609d829b3418bbdcd51a31a64d5cc",
+      "crops": [
+        [
+          205,
+          1324,
+          384,
+          384
+        ],
+        [
+          205,
+          1797,
+          384,
+          384
+        ]
+      ],
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "approved",
+        "expectation": "approved",
+        "result": "approved"
+      }
+    },
+    {
+      "game": "ETAG",
+      "sequence": 273,
+      "level": 6,
+      "nativeSourceSha": "1ab0eafe625d44100d8df1280289ba37c0eb6a90",
+      "screenshot": "ETAG-A273.png",
+      "screenshotSha256": "6108f4971717521c141c76e2d79669ace8a9c86d9e0f3cb725506e2c1b083000",
+      "crops": [
+        [
+          205,
+          1324,
+          384,
+          384
+        ],
+        [
+          205,
+          1797,
+          384,
+          384
+        ]
+      ],
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "approved",
+        "expectation": "rejected",
+        "result": "rejected"
+      }
+    },
+    {
+      "game": "ETAG",
+      "sequence": 274,
+      "level": 6,
+      "nativeSourceSha": "1ab0eafe625d44100d8df1280289ba37c0eb6a90",
+      "screenshot": "ETAG-A274.png",
+      "screenshotSha256": "74b9878ae4ec2487689834a00a975d5c89ad6ee2c78ed976d9b480c62e1d8b1a",
+      "crops": [
+        [
+          205,
+          1324,
+          384,
+          384
+        ],
+        [
+          205,
+          1797,
+          384,
+          384
+        ]
+      ],
+      "normalSummaryAvailable": true,
+      "fields": {
+        "reason": "approved",
+        "expectation": "approved",
+        "result": "rejected"
+      }
+    }
+  ],
+  "links": [
+    {
+      "game": "ETAG",
+      "name": "proof",
+      "file": "ETAG-source-proof.json.gz",
+      "encoding": "gzip",
+      "storedSha256": "005381375f73659ac062c6a40f7044ac8de62ae276491f37f44deee153269ea9",
+      "receivedSha256": "ec120f6b5e38d11eaa3c622734e584202008101a9bce29d0477d69cae9b64a7b"
+    },
+    {
+      "game": "ETAG",
+      "name": "comparisons",
+      "file": "ETAG-editorial.json",
+      "encoding": "identity",
+      "storedSha256": "a0c2fa204ad9d2520aa2c197c0be883641f79dfabdb3ad77e3d107dd87c58c6d",
+      "receivedSha256": "a0c2fa204ad9d2520aa2c197c0be883641f79dfabdb3ad77e3d107dd87c58c6d"
+    },
+    {
+      "game": "ETAG",
+      "name": "receipt",
+      "file": "ETAG-receipt.json",
+      "encoding": "identity",
+      "storedSha256": "e75b18eb447a76aa6d719e3ea3f764c97e8a3dd41de83df5226df6997aa50d32",
+      "receivedSha256": "e75b18eb447a76aa6d719e3ea3f764c97e8a3dd41de83df5226df6997aa50d32"
+    },
+    {
+      "game": "ETAG",
+      "name": "route",
+      "file": "ETAG-route-comparison.json",
+      "encoding": "identity",
+      "storedSha256": "139aebfdc8e45e6c3c38a7d055b40f86a1a6cf1b77fd3aa34f3b382e877d74d8",
+      "receivedSha256": "139aebfdc8e45e6c3c38a7d055b40f86a1a6cf1b77fd3aa34f3b382e877d74d8"
+    }
+  ],
+  "errors": [],
+  "reading": {
+    "approved": 45,
+    "inherited": 33
+  },
+  "chromium": "141.0.7390.37",
+  "requestId": "series-04",
+  "server": "vite-preview",
+  "comparisonOrder": [
+    {
+      "game": "ETAG",
+      "nativeSourceSha": "1ab0eafe625d44100d8df1280289ba37c0eb6a90",
+      "actions": 274,
+      "levels": 6,
+      "approved": 690,
+      "inherited": 132,
+      "operations": 274,
+      "images": 548,
+      "recoveries": [],
+      "sameLevelJoins": 268,
+      "levelChanges": 5
+    }
+  ],
+  "readingOrder": [
+    {
+      "game": "ETAG",
+      "nativeSourceSha": "1ab0eafe625d44100d8df1280289ba37c0eb6a90",
+      "actions": 274,
+      "levels": 6,
+      "approved": 690,
+      "inherited": 132,
+      "operations": 274,
+      "images": 548,
+      "recoveries": [],
+      "sameLevelJoins": 268,
+      "levelChanges": 5
+    }
+  ],
+  "verified": true
+}

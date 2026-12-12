@@ -954,3 +954,6 @@ export function createSicVerifyReactiveMotion(family = verifyReactiveMotionId): 
     },
   };
 }
+
+// Read-only access for auditing a captured forecast. No solver state or search.
+export { layoutFor as readReactionLayout, positions as readReactionPositions, prediction as predictReaction };

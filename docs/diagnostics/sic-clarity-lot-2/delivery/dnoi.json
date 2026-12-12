@@ -1,0 +1,9 @@
+{
+  "archiveSha256": "c68be1cfb7561dbe03c60d3677dd649af6aa28caf04bd3994c10635a5f532d28",
+  "actions": 59,
+  "pairs": 177,
+  "negatives": 767,
+  "changed": 118,
+  "identical": 59,
+  "reviewSha256": "5b7c5e818ada7b1ce83aafd666bc8574f616c60bb2f5a74205ec7fc2f5255502"
+}

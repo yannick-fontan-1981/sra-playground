@@ -1,0 +1,234 @@
+name: SIC lot 2 · Campaign 13 registry and Playground
+on:
+  push:
+    branches: [codex/sic-clarity-lot-2]
+    paths:
+      - docs/diagnostics/sic-clarity-lot-2/delivery/contact.mjs
+      - docs/diagnostics/sic-clarity-lot-2/campaign-13/*.mjs
+      - docs/diagnostics/sic-clarity-lot-2/campaign-13/*.json
+      - docs/diagnostics/sic-clarity-lot-2/campaign-13/checks/*.mjs
+      - docs/diagnostics/sic-clarity-lot-2/campaign-13/supplement/*.mjs
+      - docs/diagnostics/sic-clarity-lot-2/campaign-12/checks/candidate-*.json
+      - docs/diagnostics/sic-clarity-lot-2/campaign-12/*.mjs
+      - docs/diagnostics/sic-clarity-lot-2/campaign-12/*.json
+      - docs/diagnostics/sic-clarity-lot-2/campaign-12/checks/*.mjs
+      - docs/diagnostics/sic-clarity-lot-2/campaign-12/supplement/*.mjs
+      - docs/diagnostics/sic-clarity-lot-2/campaign-11/checks/candidate-*.json
+      - docs/diagnostics/sic-clarity-lot-2/campaign-11/*.mjs
+      - docs/diagnostics/sic-clarity-lot-2/campaign-11/*.json
+      - docs/diagnostics/sic-clarity-lot-2/campaign-11/checks/*.mjs
+      - docs/diagnostics/sic-clarity-lot-2/campaign-11/supplement/*.mjs
+      - docs/diagnostics/sic-clarity-lot-2/campaign-10/checks/candidate-*.json
+      - docs/diagnostics/sic-clarity-lot-2/campaign-4/playground.mjs
+      - docs/diagnostics/sic-clarity-lot-2/campaign-10/*.mjs
+      - docs/diagnostics/sic-clarity-lot-2/campaign-10/*.json
+      - docs/diagnostics/sic-clarity-lot-2/campaign-10/checks/*.mjs
+      - docs/diagnostics/sic-clarity-lot-2/campaign-10/supplement/*.mjs
+      - docs/diagnostics/sic-clarity-lot-2/campaign-9/*.mjs
+      - docs/diagnostics/sic-clarity-lot-2/campaign-9/*.json
+      - docs/diagnostics/sic-clarity-lot-2/campaign-9/checks/*.mjs
+      - scripts/verify-sic-integration-retained.mjs
+      - scripts/sic-choice-rationale-reviewed.json
+      - docs/diagnostics/sic-clarity-lot-2/campaign-3/common-integration/import.test.mjs
+      - docs/diagnostics/sic-clarity-lot-2/campaign-4/common-integration/import.test.mjs
+      - docs/diagnostics/sic-clarity-lot-2/campaign-8/checks/*.mjs
+      - docs/diagnostics/sic-clarity-lot-2/campaign-8/*.mjs
+      - docs/diagnostics/sic-clarity-lot-2/campaign-8/*.json
+      - docs/diagnostics/sic-clarity-lot-2/campaign-7/checks/*.mjs
+      - docs/diagnostics/sic-clarity-lot-2/campaign-7/*.mjs
+      - docs/diagnostics/sic-clarity-lot-2/campaign-7/*.json
+      - .github/workflows/sic-lot2-fourth-release.yml
+      - docs/diagnostics/sic-clarity-lot-2/campaign-6/*.mjs
+      - docs/diagnostics/sic-clarity-lot-2/campaign-6/*.json
+      - docs/diagnostics/sic-clarity-lot-2/campaign-4/admissions.json
+      - docs/diagnostics/sic-clarity-lot-2/campaign-5/*.mjs
+      - docs/diagnostics/sic-clarity-lot-2/campaign-5/*.json
+      - docs/diagnostics/sic-clarity-lot-2/campaign-5/*.py
+      - src/sic/exact-field-reviews.json
+      - docs/diagnostics/sic-clarity-lot-2/campaign-4/compare.mjs
+permissions:
+  contents: read
+  actions: read
+env:
+  D: docs/diagnostics/sic-clarity-lot-2/campaign-5
+  C: docs/diagnostics/sic-clarity-lot-2/campaign-4
+  THIRTEEN: docs/diagnostics/sic-clarity-lot-2/campaign-13
+  TWELVE: docs/diagnostics/sic-clarity-lot-2/campaign-12
+  ELEVEN: docs/diagnostics/sic-clarity-lot-2/campaign-11
+  TEN: docs/diagnostics/sic-clarity-lot-2/campaign-10
+  NINE: docs/diagnostics/sic-clarity-lot-2/campaign-9
+  EIGHT: docs/diagnostics/sic-clarity-lot-2/campaign-8
+  SEVEN: docs/diagnostics/sic-clarity-lot-2/campaign-7
+  SIX: docs/diagnostics/sic-clarity-lot-2/campaign-6
+  P: /tmp/receipts
+  OUT: /tmp/lot2-release
+  PLAYWRIGHT_MODULE: /tmp/pw/node_modules/playwright/index.mjs
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install the existing runtime and Chromium
+        run: |
+          mkdir -p "$OUT"
+          git rev-parse HEAD > "$OUT/source.sha"
+          npm ci > "$OUT/npm.log" 2>&1
+          npm install --prefix /tmp/pw playwright@1.56.1 > "$OUT/playwright.log" 2>&1
+          /tmp/pw/node_modules/.bin/playwright install chromium >> "$OUT/playwright.log" 2>&1 || { tail -20 "$OUT/playwright.log"; exit 1; }
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          path: frozen-source
+          ref: 59d8700bc3d945bf59907c57efd8cf6580f050d9
+          sparse-checkout: src
+      - name: Check retained archives including the continuity witnesses
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          mkdir -p "$P/v382"
+          mv frozen-source /tmp/c3
+          node "$C/plan.mjs" "$C/sources.json" --all > "$P/all.json"
+          gh api "repos/{owner}/{repo}/actions/artifacts/16486034598/zip" > /tmp/viewer-c9.zip
+          echo "d5a3ce20f79d34166c45a974d13987195931e186c3558746a96dac40ac176a50  /tmp/viewer-c9.zip" | sha256sum -c -
+          unzip -q /tmp/viewer-c9.zip field-review-viewer.json browser/viewer.json reviews-c9.json.gz -d /tmp/c9
+          echo "924d378a6bad66c06ddc407e73572605c764670e07ff4a42c8050c78101ccf13  /tmp/c9/reviews-c9.json.gz" | sha256sum -c -
+          node "$TEN/checks/c9-candidates.mjs" /tmp/c9/reviews-c9.json.gz
+          gh api "repos/{owner}/{repo}/actions/artifacts/16488887354/zip" > /tmp/viewer-c10.zip
+          echo "b6695de76b1e1e194d63f5f7f77f3c2181c319bb2e5d12ba53d3d33a99c55cd2  /tmp/viewer-c10.zip" | sha256sum -c -
+          unzip -q /tmp/viewer-c10.zip field-review-viewer.json browser/viewer.json reviews-c10.json.gz -d /tmp/c10
+          echo "0ac9430e1b86ad1fb8275e90dad06e4fc528bf5467b2b645ddc6f89ef5659395  /tmp/c10/reviews-c10.json.gz" | sha256sum -c -
+          node "$ELEVEN/checks/c10-candidates.mjs" /tmp/c10/reviews-c10.json.gz
+          node "$TEN/checks/compare-dom.mjs" /tmp/c9 /tmp/c10 > "$OUT/dom-c10.json"
+          test -s "$OUT/dom-c10.json"
+          # Both archived jobs are bound to the same production SHA.
+          gh api "repos/{owner}/{repo}/actions/artifacts/16525798847/zip" > /tmp/viewer-c11.zip
+          echo "11c97bf131509f7048e579ecdf40450f53abcb63a2ee6eaeec5cf3a85691ddd2  /tmp/viewer-c11.zip" | sha256sum -c -
+          unzip -q /tmp/viewer-c11.zip source.sha field-review-viewer.json browser/viewer.json 'browser/*.png' reviews-c11.json.gz -d /tmp/c11
+          echo "7552f61c95cbe84fdc3e1795196d9acef65bf51a571374cfdca350d8ceb44da7  /tmp/c11/reviews-c11.json.gz" | sha256sum -c -
+          node "$TWELVE/checks/c11-candidates.mjs" /tmp/c11/reviews-c11.json.gz > "$OUT/c11-candidates.json"
+          node "$ELEVEN/checks/compare-dom.mjs" /tmp/c10 /tmp/c11 > "$OUT/dom-c11.json"
+          test -s "$OUT/dom-c11.json"
+          gh api "repos/{owner}/{repo}/actions/artifacts/16526531161/zip" > /tmp/retained-c11.zip
+          echo "8459688c2946c85ec44bcf91492682cd00bb7d387ff8bbdd4c6e4b1f8b14835c  /tmp/retained-c11.zip" | sha256sum -c -
+          unzip -q /tmp/retained-c11.zip source.sha campaign-11.json -d /tmp/retained-c11
+          cmp /tmp/c11/source.sha /tmp/retained-c11/source.sha
+          gh api "repos/{owner}/{repo}/actions/artifacts/16529724470/zip" > /tmp/viewer-c12.zip
+          echo "64d16f06c871fef0dfb2bd5696d4f641bc1cff939aadf5aa524ed5d703dee169  /tmp/viewer-c12.zip" | sha256sum -c -
+          unzip -q /tmp/viewer-c12.zip source.sha field-review-viewer.json browser/viewer.json 'browser/*.png' reviews-c12.json.gz -d /tmp/c12
+          node "$THIRTEEN/checks/c12-candidates.mjs" /tmp/c12/reviews-c12.json.gz > "$OUT/c12-candidates.json"
+          node "$TWELVE/checks/compare-dom.mjs" /tmp/c11 /tmp/c12 > "$OUT/dom-c12.json"
+          test -s "$OUT/dom-c12.json"
+          gh api "repos/{owner}/{repo}/actions/artifacts/16529286668/zip" > /tmp/retained-c12.zip
+          echo "0742f57675369fe438fb23137ca46395c0a03342526185fb33415d43bed25357  /tmp/retained-c12.zip" | sha256sum -c -
+          unzip -q /tmp/retained-c12.zip source.sha campaign-12.json -d /tmp/retained-c12
+          cmp /tmp/c12/source.sha /tmp/retained-c12/source.sha
+          python "$C/../campaign-2/acquire.py" "$P" "$P/all.json" --continuity
+      - name: Verify the exact registry, command stream and all public returns
+        id: registry
+        run: |
+          node --max-old-space-size=6500 "$C/compare.mjs" "$P" "$OUT" "$C/sources.json" "$C/admissions.json" --archive-c4
+          node "$C/account.mjs" "$OUT" --archive-c4
+          node "$D/project.mjs" "$P/fresh" "$OUT"
+          node "$SIX/project.mjs" "$P/fresh" "$OUT"
+          node "$SEVEN/project.mjs" "$P/fresh" "$OUT"
+          node "$EIGHT/project.mjs" "$P/fresh" "$OUT"
+          node "$NINE/project.mjs" "$P/fresh" "$OUT"
+          node "$TEN/project.mjs" "$P/fresh" "$OUT"
+          node "$ELEVEN/project.mjs" "$P/fresh" "$OUT"
+          node "$ELEVEN/supplement/retention.mjs" > "$OUT/retention-c11.json"
+          cmp /tmp/retained-c11/campaign-11.json "$OUT/retention-c11.json"
+          node "$TWELVE/project.mjs" "$P/fresh" "$OUT"
+          node "$TWELVE/supplement/retention.mjs" > "$OUT/retention-c12.json"
+          cmp /tmp/retained-c12/campaign-12.json "$OUT/retention-c12.json"
+          node "$THIRTEEN/project.mjs" "$P/fresh" "$OUT"
+          node "$THIRTEEN/supplement/retention.mjs"
+          # Keep the independently rebuilt C13 parent, then render against the full registry.
+          mv "$OUT/field-reviews.json" "$OUT/lot2-c13-parent.json"
+          cp src/sic/exact-field-reviews.json "$OUT/field-reviews.json"
+          echo 'c9a8c84628be0a713ecfc1f14858a392e160246ab8e360c5efc62b974070ad2f  src/sic/exact-field-reviews.json' | sha256sum -c -
+          cmp "$D/quality-c5.json" "$OUT/quality-c5.json"
+          node "$D/check-releases.mjs" "$P/fresh"
+          node "$D/check-recr.mjs" "$P/fresh/RECR/native.jsonl.audit.jsonl.gz"
+          python "$D/upst-observed.py" "$OUT/field-review-viewer/UPST.json.gz"
+          git diff --exit-code --stat -- "$C/remaining.json" "$C/account.json" "$C/review-index.json"
+      - name: Check SIC continuity and the common counterexamples
+        if: ${{ !cancelled() }}
+        run: |
+          npm run test:sic-continuity -- "$P"/continuity/*.jsonl > "$OUT/continuity.log" 2>&1 || { tail -c 850 "$OUT/continuity.log"; exit 1; }
+          tail -c 520 "$OUT/continuity.log"
+          node "$THIRTEEN/checks/joint.mjs" "$P/fresh" /tmp/joint > "$OUT/joint.log" 2>&1 || { tail -c 1200 "$OUT/joint.log"; exit 1; }
+          node --test --test-concurrency=1 tests/sic-coupled-probe-integration.test.mjs tests/sic-visible-probe-integration.test.mjs "$THIRTEEN"/*.test.mjs "$TWELVE"/*.test.mjs "$ELEVEN"/*.test.mjs "$TEN"/*.test.mjs "$NINE"/*.test.mjs "$C"/../campaign-2/common-integration/import.test.mjs "$EIGHT"/*.test.mjs "$SEVEN"/*.test.mjs "$SIX"/*.test.mjs tests/sic-check-transition-en.test.ts tests/sic-check-carry-en.test.ts "$D"/*.test.mjs "$C"/common-integration/*.test.mjs "$C"/../campaign-3/common-integration/*.test.mjs tests/sic-clarity-transitions.test.ts tests/sic-clarity-interactions.test.ts tests/sic-choice-spatial-rationales.test.ts tests/sic-choice-recalled-rationales.test.ts tests/sic-carry-contact-return.test.ts tests/sic-choice-contact-step-check.test.ts tests/sic-choice-field-carry-step.test.ts tests/sic-choice-prepared-physical-step.test.ts tests/sic-measured-positions.test.ts tests/sic-prepared-physical-return.test.ts tests/sic-scoring-contact.test.ts tests/sic-priority-returns.test.mjs tests/sic-linked-clarity.test.ts tests/sic-compartment-growth-clarity.test.ts tests/sic-shared-relation-clarity.test.ts tests/sic-repeated-linear-clarity.test.ts tests/sic-reflection-clarity.test.ts tests/sic-gravity-clarity.test.ts tests/sic-labeled-rule-clarity.test.ts tests/sic-guarded-carry-clarity.test.ts tests/sic-sequential-carry-clarity.test.ts tests/sic-reception-clarity.test.ts tests/sic-occurrence-clarity.test.ts tests/sic-prefix-clarity.test.ts tests/sic-column-clarity.test.ts tests/sic-queued-clarity.test.ts tests/sic-display-coupling-clarity.test.ts tests/sic-visible-configuration-clarity.test.ts tests/sic-visible-configuration-coverage.test.ts tests/sic-choice-route-rationales.test.ts tests/sic-dnoi-field-candidate.test.ts tests/sic-coupled-clarity.test.ts tests/sic-observed-relay-clarity.test.ts tests/sic-replenishment-clarity.test.ts tests/sic-marker-placement-clarity.test.ts tests/sic-marker-layers.test.ts tests/sic-ordered-contact-clarity.test.ts tests/sic-support-selection-continuity.test.ts tests/sic-revealed-grid-clarity.test.ts tests/sic-navigate-revealed-grid.test.ts tests/sic-actor-composition-clarity-candidate.test.ts > "$OUT/controls.log" 2>&1 || { grep -A22 -E "✖|not ok" "$OUT/controls.log" | tail -160; exit 1; }
+          tail -8 "$OUT/controls.log"
+          node "$C/common-integration/check-framed-centres.mjs" "$P/fresh/CATR/native.jsonl.audit.jsonl.gz"
+          node "$C/common-integration/recheck-interactions.mjs" "$P/fresh" > "$OUT/measurements.log"
+      - name: Run a fresh Solve All on the built Playground
+        if: always() && steps.registry.outcome == 'success'
+        run: |
+          node scripts/prepare-python.mjs > "$OUT/prepare.log" 2>&1
+          npm run typecheck > "$OUT/types.log" 2>&1 || { tail -c 750 "$OUT/types.log"; exit 1; }
+          node_modules/.bin/vite build > "$OUT/build.log" 2>&1 || { tail -c 750 "$OUT/build.log"; exit 1; }
+          node "$C/../campaign-3/live.mjs" "$OUT/live"
+      - name: Check rendered explanations, colors, image pixels and evidence links
+        if: always() && steps.registry.outcome == 'success'
+        run: |
+          node --max-old-space-size=6000 "$C/playground.mjs" "$OUT" "$OUT/browser"
+          node "$NINE/passages.mjs" "$OUT" "$OUT/browser"
+          node "$THIRTEEN/checks/compare-dom.mjs" /tmp/c12 "$OUT" > "$OUT/dom-c13.json"
+          test -s "$OUT/dom-c13.json"
+          cat "$OUT/dom-c13.json"
+          cat "$OUT/dom-c10.json" "$OUT/dom-c11.json" "$OUT/dom-c12.json"
+          cat "$OUT/joint.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lot2-c13-viewer-${{ github.sha }}
+          path: /tmp/lot2-release/
+          retention-days: 30
+
+  contact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Read PR 320's retained SS01, SS05, CASC and SC25 journals
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          mkdir -p "$OUT"
+          gh api "repos/{owner}/{repo}/actions/artifacts/16452227975/zip" > /tmp/contact.zip
+          echo "5ea024a20925d4d532ceed8b5fbb1a103e018be16a8c433f34929336eece0498  /tmp/contact.zip" | sha256sum -c -
+          unzip -q /tmp/contact.zip -d /tmp/combined
+          test -s /tmp/combined/report.json
+          gh api "repos/{owner}/{repo}/actions/artifacts/16564707406/zip" > /tmp/s25.zip
+          echo "b321f41b1bd7e684e713e342aef1d826f019bdd4bd4e8de1b0357caa4a838427  /tmp/s25.zip" | sha256sum -c -
+          unzip -q /tmp/s25.zip -d /tmp/s25
+      - name: Recompute the lot 3 fields and verify the combined registry in Chromium
+        run: |
+          npm ci > "$OUT/npm.log" 2>&1
+          node scripts/prepare-python.mjs > "$OUT/prepare.log" 2>&1
+          node "$THIRTEEN/../delivery/contact.mjs" /tmp/combined /tmp/s25 "$OUT/contact"
+          npm install --prefix /tmp/pw playwright@1.56.1 > "$OUT/playwright.log" 2>&1
+          /tmp/pw/node_modules/.bin/playwright install chromium >> "$OUT/playwright.log" 2>&1
+          node scripts/verify-sic-joint-viewer.mjs "$OUT/contact/projection" "$OUT/viewer" --physical
+          jq -e --arg sha "$GITHUB_SHA" '.git==$sha and .verified and .fields==33 and (.cases|length)==11 and (.errors|length)==0' "$OUT/viewer/viewer.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lot2-merged-contacts-${{ github.sha }}
+          path: /tmp/lot2-release/
+          retention-days: 30

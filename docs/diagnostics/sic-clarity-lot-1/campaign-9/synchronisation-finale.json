@@ -1,0 +1,239 @@
+{
+  "schema": "sic.lot1.c9.remote-final.v1",
+  "status": "final-post-ci",
+  "checkedAt": "2026-12-11 05:33:41 UTC",
+  "source": "245e73aa0567f86fd004b92bc68e7d5eeeff0eb7",
+  "run": 48719996677,
+  "ciStatus": "success",
+  "openingPath": "docs/diagnostics/sic-clarity-lot-1/campaign-9/synchronisation-ouverture.json",
+  "refs": {
+    "codex/sic-clarity-integration-109": "68e774ac756073ea03e71441072f0e1adb42fbdd",
+    "codex/sic-clarity-lot-1": "245e73aa0567f86fd004b92bc68e7d5eeeff0eb7",
+    "codex/sic-clarity-lot-2": "69491465ac3511f0f5d14b43fdd1098a4f01bf69",
+    "codex/sic-clarity-lot-3": "24ee05c75c12c0fdc3f15999854f06bc2d73f3cf",
+    "codex/sic-clarity-lot-4": "d74f659ae1e18bb2f40b314f3fff7dafbfd32ed0",
+    "codex/sic-clarity-lot-5": "fe48882abacf72fed9b34939049522afc14bfc0b",
+    "main": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01"
+  },
+  "mainComparison": {
+    "aheadBy": 106,
+    "behindBy": 0,
+    "mergeBase": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01",
+    "head": "245e73aa0567f86fd004b92bc68e7d5eeeff0eb7",
+    "url": "https://github.com/yannick-fontan-1981/sra-playground/compare/main...codex/sic-clarity-lot-1"
+  },
+  "changes": {
+    "2": {
+      "base": "f37a475fe74f4f3c4b5cb87b691b48bc0b8d566c",
+      "head": "69491465ac3511f0f5d14b43fdd1098a4f01bf69",
+      "commits": 1,
+      "behind": 0,
+      "fileCount": 56,
+      "productionFiles": [
+        "src/sic/check-balance-reading.ts",
+        "src/sic/exact-field-reviews.json",
+        "src/sic/measured-observation.ts",
+        "src/sic/observed-clipped-fit.ts",
+        "src/sic/observed-contact-limit.ts",
+        "src/sic/observed-highlight-appearance.ts",
+        "src/sic/observed-highlight.ts",
+        "src/sic/resolution-explanation-migration.ts"
+      ],
+      "scripts": [],
+      "grammarFiles": [],
+      "catalogueDelta": {
+        "added": 8,
+        "renewed": 4,
+        "removed": 0,
+        "byGame": {
+          "CWSE": 4,
+          "RE86": 4,
+          "SK48": 4
+        },
+        "inLot1": []
+      }
+    },
+    "3": {
+      "base": "2fe4d72bfe53a7ce588adc0c8ec99838b850e572",
+      "head": "24ee05c75c12c0fdc3f15999854f06bc2d73f3cf",
+      "commits": 5,
+      "behind": 0,
+      "fileCount": 18,
+      "productionFiles": [
+        "src/sic/exact-field-reviews.json"
+      ],
+      "scripts": [],
+      "grammarFiles": [],
+      "catalogueDelta": {
+        "added": 249,
+        "renewed": 994,
+        "removed": 0,
+        "byGame": {
+          "SS01": 162,
+          "SS05": 967,
+          "DAME": 2,
+          "LF52": 36,
+          "ELAS": 3,
+          "LKEY": 6,
+          "LIFE": 3,
+          "KA59": 41,
+          "SIGN": 12,
+          "CAVA": 11
+        },
+        "inLot1": []
+      }
+    },
+    "4": {
+      "base": "3e04dc92d18aac5aeafaeeffd1248c388e9f4d0a",
+      "head": "d74f659ae1e18bb2f40b314f3fff7dafbfd32ed0",
+      "commits": 1,
+      "behind": 0,
+      "fileCount": 8,
+      "productionFiles": [],
+      "scripts": [],
+      "grammarFiles": [],
+      "catalogueDelta": {
+        "added": 0,
+        "renewed": 0,
+        "removed": 0,
+        "inLot1": []
+      }
+    },
+    "5": {
+      "base": "07b8514dadc12b6e9d941086caa433799efdafb0",
+      "head": "fe48882abacf72fed9b34939049522afc14bfc0b",
+      "commits": 3,
+      "behind": 0,
+      "fileCount": 10,
+      "productionFiles": [],
+      "scripts": [],
+      "grammarFiles": [],
+      "catalogueDelta": {
+        "added": 0,
+        "renewed": 0,
+        "removed": 0,
+        "inLot1": []
+      }
+    }
+  },
+  "catalogues": {
+    "1": {
+      "blob": "8f7a4e72e6d6deb206d36f8b0cda4262fe6a446d",
+      "size": 17012,
+      "added": 0,
+      "renewed": 0,
+      "removed": 0,
+      "inLot1": 0
+    },
+    "2": {
+      "blob": "fc29d154444f09006983d60318f92b98f0be0b0e",
+      "size": 21478,
+      "added": 4466,
+      "renewed": 957,
+      "removed": 0,
+      "inLot1": 0
+    },
+    "3": {
+      "blob": "eaa0f4210a75c875df7b5488ea25109db7ca5c01",
+      "size": 19357,
+      "added": 2345,
+      "renewed": 17,
+      "removed": 0,
+      "inLot1": 0
+    },
+    "4": {
+      "blob": "8f7a4e72e6d6deb206d36f8b0cda4262fe6a446d",
+      "size": 17012,
+      "added": 0,
+      "renewed": 0,
+      "removed": 0,
+      "inLot1": 0
+    },
+    "5": {
+      "blob": "43925c8e4e0e5a1cce0287955018c5678446e213",
+      "size": 18826,
+      "added": 1814,
+      "renewed": 490,
+      "removed": 0,
+      "inLot1": 0
+    }
+  },
+  "overlap25": {
+    "shared": 219,
+    "conflicts": 219,
+    "games": [
+      "SS07"
+    ]
+  },
+  "findings": [
+    "Main and common integration are unchanged since the opening audit. Main is already an ancestor of the frozen C9 source; no merge is currently needed.",
+    "No catalogue difference touches a lot1 game. The lot1 catalogue remains byte-identical to main and lot4: blob 8f7a4e72e6d6deb206d36f8b0cda4262fe6a446d.",
+    "Lot2 C10 adds four evidence readers (check-balance-reading, observed-clipped-fit, observed-contact-limit, observed-highlight-appearance) and changes measured-observation, observed-highlight and resolution-explanation-migration. These changes remain exclusively on lot2; they are not active in the frozen C9 source.",
+    "Lot3 modifies its catalogue and review/reproducibility documents. All 249 additions and 994 renewals since opening concern games outside lot1; no admission is removed.",
+    "Lot4 and lot5 changes since opening are documentary/validation workflow changes only. Their production catalogues remain unchanged.",
+    "The 219 shared SS07 positions between lot2 and lot5 still have 219 distinct signatures. No reconciliation or automatic migration was performed.",
+    "Fresh GitHub checks after the successful CI run confirm the same main and integration heads. The one new lot3 commit modifies only documentary reports and continuity metadata; all catalogue evidence from the preclose audit is reused."
+  ],
+  "limits": [
+    "This verification is tied to the recorded checkedAt and branch heads. A later main change would require another synchronization check.",
+    "Future integration of neighboring producers remains separate; exact-text and signature checks remain required if main adopts them."
+  ],
+  "remoteMutations": false,
+  "mergedIntoMain": false,
+  "published": false,
+  "ci": {
+    "source": "245e73aa0567f86fd004b92bc68e7d5eeeff0eb7",
+    "run": 48719996677,
+    "status": "completed",
+    "conclusion": "success",
+    "updatedAt": "2026-12-11T05:31:03Z",
+    "jobs": 8,
+    "successfulJobs": 8
+  },
+  "reusedFrom": {
+    "path": "/tmp/c9-remote-preclose.json",
+    "checkedAt": "2026-12-11 05:28:16 UTC",
+    "reason": "All branch heads remain identical except lot3's documentary-only commit; no new production or catalogue change."
+  },
+  "deltaAfterPreclose": {
+    "lot3": {
+      "base": "b9a276aac2aa6e1a1d994b8f630beb51b88bb9ad",
+      "head": "24ee05c75c12c0fdc3f15999854f06bc2d73f3cf",
+      "commits": 1,
+      "files": [
+        "docs/diagnostics/sic-clarity-lot-3/REPRISE.md",
+        "docs/diagnostics/sic-clarity-lot-3/series-22-continuity.json",
+        "docs/diagnostics/sic-clarity-lot-3/series-22-manifest.json",
+        "docs/diagnostics/sic-clarity-lot-3/series-22-rating-review.json"
+      ],
+      "productionFiles": [],
+      "catalogueChanged": false
+    }
+  },
+  "synchronization": {
+    "mainAlreadyAncestor": true,
+    "newMainCommits": 0,
+    "mergeRequired": false,
+    "branchDirection": "main into codex/sic-clarity-lot-1 only",
+    "mergePerformed": false,
+    "localSynchronization": "Completed after fetching the full relevant ancestry of the partial checkout.",
+    "localCheckedAt": "2026-12-11T05:37:06.293728+00:00",
+    "localHead": "245e73aa0567f86fd004b92bc68e7d5eeeff0eb7",
+    "localMain": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01",
+    "localBehind": 0,
+    "localAhead": 106,
+    "mergeResult": "Already up to date.",
+    "historyPreserved": true,
+    "productionChangesAfterFreeze": false
+  },
+  "archiveVerification": {
+    "archives": 8,
+    "comparisonFiles": 42,
+    "registers": 10,
+    "verified": true,
+    "tests": 499,
+    "failed": 0,
+    "skipped": 0,
+    "source": "245e73aa0567f86fd004b92bc68e7d5eeeff0eb7"
+  }
+}

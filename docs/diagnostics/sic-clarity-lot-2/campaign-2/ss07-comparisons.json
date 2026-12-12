@@ -1,0 +1,855 @@
+{
+  "source": "fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5",
+  "run": "48573613590",
+  "artifact": "16420196465",
+  "member": "SS07/native.jsonl.audit.jsonl.gz",
+  "status": "Isolated Check proposals, no approved signatures. Legacy and composed texts reproduced with the native palette.",
+  "palette": [
+    "#ffffff",
+    "#cccccc",
+    "#999999",
+    "#777777",
+    "#333333",
+    "#000000",
+    "#e03bca",
+    "#f5a9c8",
+    "#ef4141",
+    "#2765d3",
+    "#43d9eb",
+    "#ffe14a",
+    "#f59e29",
+    "#8b5a2b",
+    "#50b848",
+    "#9e6bdb"
+  ],
+  "checks": [
+    {
+      "level": 1,
+      "sequence": 5,
+      "criterion": "actors.test_withdrawal_contact",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:54feff5f9890c77b",
+      "legacy": "Check that the orange piece reaches row 7, column 5 and the object stays at row 6, column 4 during the approach.",
+      "composed": null,
+      "experimental": "Check whether the orange piece moves from row 8, column 5 to row 7, column 5. Check whether the object at row 6, column 4 stays in place."
+    },
+    {
+      "level": 1,
+      "sequence": 6,
+      "criterion": "actors.test_withdrawal_contact",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:4ba21a86ba89602a",
+      "legacy": "Check that the orange piece reaches row 7, column 4 and the object stays at row 6, column 4 during the approach.",
+      "composed": null,
+      "experimental": "Check whether the orange piece moves from row 7, column 5 to row 7, column 4. Check whether the object at row 6, column 4 stays in place."
+    },
+    {
+      "level": 1,
+      "sequence": 7,
+      "criterion": "actors.test_withdrawal_contact",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:7:frame:4158e01e6ce777ed",
+      "legacy": "Check the direction of the selected piece and whether the adjacent object takes its previous position.",
+      "composed": null,
+      "experimental": "Check whether the orange piece at row 7, column 4 moves away from the object at row 6, column 4. Check whether the object reaches row 7, column 4."
+    },
+    {
+      "level": 1,
+      "sequence": 8,
+      "criterion": "actors.test_reachable_object_response",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:8:frame:ae27805ea0c3df43",
+      "legacy": "Check that the orange piece reaches row 7, column 4 and the object stays at row 6, column 4 during the approach.",
+      "composed": null,
+      "experimental": "Check whether the orange piece moves from row 8, column 4 to row 7, column 4. Check whether the object at row 6, column 4 stays in place."
+    },
+    {
+      "level": 1,
+      "sequence": 9,
+      "criterion": "actors.test_reachable_object_response",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:9:frame:163f102efd51d690",
+      "legacy": "Compare the position and appearance of the selected piece and the object after the command.",
+      "composed": null,
+      "experimental": "Compare the positions and the appearances of the orange piece at row 7, column 4 and the object at row 6, column 4 after Space."
+    },
+    {
+      "level": 1,
+      "sequence": 10,
+      "criterion": "actors.test_withdrawal_contact",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:10:frame:163f102efd51d690",
+      "legacy": "Look for the selection mark on the green piece while the pieces stay where they are.",
+      "composed": null,
+      "experimental": "Check whether the selection mark moves from the orange piece at row 7, column 4 to the green piece at row 6, column 5. Check whether the orange piece and the green piece stay in place."
+    },
+    {
+      "level": 1,
+      "sequence": 11,
+      "criterion": "actors.test_withdrawal_contact",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:ea9ec1b513cc8f83",
+      "legacy": "Check the direction of the selected piece and whether the adjacent object takes its previous position.",
+      "composed": null,
+      "experimental": "Check whether the green piece at row 6, column 5 moves away from the object at row 6, column 4. Check whether the object reaches row 6, column 5."
+    },
+    {
+      "level": 1,
+      "sequence": 17,
+      "criterion": "actors.follow_required_route",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:17:frame:15de08fbdb35d339",
+      "legacy": "Look for the selection mark on the orange piece while the pieces stay where they are.",
+      "composed": "Check whether the selection mark moves to the orange piece.",
+      "experimental": "Check whether the selection mark moves from the green piece at row 7, column 8 to the orange piece at row 7, column 7. Check whether the green piece and the orange piece stay in place."
+    },
+    {
+      "level": 1,
+      "sequence": 22,
+      "criterion": "actors.prepare_object_placement",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:22:frame:ecf1a4b4ad033093",
+      "legacy": "Check the orange piece at row 6, column 5. Check the weight at row 6, column 6.",
+      "composed": null,
+      "experimental": "Check whether the orange piece moves from row 6, column 4 to row 6, column 5. Check whether the object moves from row 6, column 5 to row 6, column 6."
+    },
+    {
+      "level": 1,
+      "sequence": 23,
+      "criterion": "actors.prepare_object_placement",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:23:frame:ebd6483a8b1fc8ba",
+      "legacy": "Check the orange piece at row 6, column 6. Check the weight at row 6, column 7.",
+      "composed": null,
+      "experimental": "Check whether the orange piece moves from row 6, column 5 to row 6, column 6. Check whether the object moves from row 6, column 6 to row 6, column 7."
+    },
+    {
+      "level": 1,
+      "sequence": 24,
+      "criterion": "actors.prepare_object_placement",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:24:frame:a30f5e3d94c638be",
+      "legacy": "Check the orange piece at row 6, column 7. Check the weight at row 6, column 8.",
+      "composed": null,
+      "experimental": "Check whether the orange piece moves from row 6, column 6 to row 6, column 7. Check whether the object moves from row 6, column 7 to row 6, column 8."
+    },
+    {
+      "level": 1,
+      "sequence": 28,
+      "criterion": "actors.test_control_link",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:28:frame:fe67a6d47a710237",
+      "legacy": "Check the orange piece at row 7, column 10. Check which passages or platforms change while the control is held.",
+      "composed": null,
+      "experimental": "Check whether the orange piece moves from row 6, column 10 to row 7, column 10. Check whether the passages and the temporary supports change when the orange piece occupies the control at row 7, column 10."
+    },
+    {
+      "level": 1,
+      "sequence": 29,
+      "criterion": "actors.follow_required_route",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:29:frame:af76d94315809caf",
+      "legacy": "Look for the selection mark on the green piece while the pieces stay where they are.",
+      "composed": "Check whether the selection mark moves to the green piece.",
+      "experimental": "Check whether the selection mark moves from the orange piece at row 7, column 10 to the green piece at row 7, column 8. Check whether the orange piece and the green piece stay in place."
+    },
+    {
+      "level": 1,
+      "sequence": 43,
+      "criterion": "actors.follow_required_route",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:43:frame:458b87dfc8d0e928",
+      "legacy": "Look for the selection mark on the orange piece while the pieces stay where they are.",
+      "composed": "Check whether the selection mark moves to the orange piece.",
+      "experimental": "Check whether the selection mark moves from the green piece at row 15, column 16 to the orange piece at row 7, column 10. Check whether the green piece and the orange piece stay in place."
+    },
+    {
+      "level": 2,
+      "sequence": 60,
+      "criterion": "actors.follow_required_route",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:60:frame:2564c2c8b34a0e1b",
+      "legacy": "Look for the selection mark on the green piece while the pieces stay where they are.",
+      "composed": "Check whether the selection mark moves to the green piece.",
+      "experimental": "Check whether the selection mark moves from the orange piece at row 14, column 8 to the green piece at row 11, column 13. Check whether the orange piece and the green piece stay in place."
+    },
+    {
+      "level": 3,
+      "sequence": 118,
+      "criterion": "actors.follow_required_route",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:118:frame:fb9062515b3c9e80",
+      "legacy": "Look for the selection mark on the green piece while the pieces stay where they are.",
+      "composed": "Check whether the selection mark moves to the green piece.",
+      "experimental": "Check whether the selection mark moves from the orange piece at row 6, column 6 to the green piece at row 16, column 8. Check whether the orange piece and the green piece stay in place."
+    },
+    {
+      "level": 3,
+      "sequence": 131,
+      "criterion": "actors.follow_required_route",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:131:frame:a55d1b79240c37ad",
+      "legacy": "Look for the selection mark on the orange piece while the pieces stay where they are.",
+      "composed": "Check whether the selection mark moves to the orange piece.",
+      "experimental": "Check whether the selection mark moves from the green piece at row 7, column 15 to the orange piece at row 6, column 6. Check whether the green piece and the orange piece stay in place."
+    },
+    {
+      "level": 4,
+      "sequence": 142,
+      "criterion": "actors.follow_required_route",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:142:frame:640fdc6b540a55aa",
+      "legacy": "Look for the selection mark on the green piece while the pieces stay where they are.",
+      "composed": "Check whether the selection mark moves to the green piece.",
+      "experimental": "Check whether the selection mark moves from the orange piece at row 11, column 4 to the green piece at row 7, column 7. Check whether the orange piece and the green piece stay in place."
+    },
+    {
+      "level": 4,
+      "sequence": 147,
+      "criterion": "actors.follow_required_route",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:147:frame:0f990d6bf94e8177",
+      "legacy": "Look for the selection mark on the orange piece while the pieces stay where they are.",
+      "composed": "Check whether the selection mark moves to the orange piece.",
+      "experimental": "Check whether the selection mark moves from the green piece at row 10, column 9 to the orange piece at row 11, column 4. Check whether the green piece and the orange piece stay in place."
+    },
+    {
+      "level": 4,
+      "sequence": 163,
+      "criterion": "actors.follow_required_route",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:163:frame:42b676ea8391e42b",
+      "legacy": "Look for the selection mark on the green piece while the pieces stay where they are.",
+      "composed": "Check whether the selection mark moves to the green piece.",
+      "experimental": "Check whether the selection mark moves from the orange piece at row 12, column 14 to the green piece at row 10, column 9. Check whether the orange piece and the green piece stay in place."
+    },
+    {
+      "level": 4,
+      "sequence": 172,
+      "criterion": "actors.test_supported_landing",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:172:frame:cb502cdd0bb4f7b6",
+      "legacy": "Check the green piece at row 11, column 12. Check that the object appears at the green piece’s previous square, row 6, column 7.",
+      "composed": "Reach row 11, column 12.",
+      "experimental": "Check whether the green piece moves from row 6, column 7 to row 11, column 12. Check whether the object moves from row 11, column 12 to row 6, column 7."
+    },
+    {
+      "level": 4,
+      "sequence": 175,
+      "criterion": "actors.prepare_object_placement",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:175:frame:0e56875b86b801db",
+      "legacy": "Check the green piece at row 11, column 14. Check the weight at row 11, column 13.",
+      "composed": null,
+      "experimental": "Check whether the green piece moves from row 11, column 13 to row 11, column 14. Check whether the object moves from row 11, column 12 to row 11, column 13."
+    },
+    {
+      "level": 4,
+      "sequence": 176,
+      "criterion": "actors.prepare_object_placement",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:176:frame:20cfa6d86ae23c5e",
+      "legacy": "Check the green piece at row 11, column 15. Check the weight at row 11, column 14.",
+      "composed": null,
+      "experimental": "Check whether the green piece moves from row 11, column 14 to row 11, column 15. Check whether the object moves from row 11, column 13 to row 11, column 14."
+    },
+    {
+      "level": 4,
+      "sequence": 178,
+      "criterion": "actors.prepare_object_placement",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:178:frame:2d7c0f2dacb128f4",
+      "legacy": "Check the green piece at row 11, column 15. Check the weight at row 10, column 15.",
+      "composed": null,
+      "experimental": "Check whether the green piece moves from row 10, column 15 to row 11, column 15. Check whether the object moves from row 9, column 15 to row 10, column 15."
+    },
+    {
+      "level": 4,
+      "sequence": 179,
+      "criterion": "actors.prepare_support_for_access",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:179:frame:8e5323810e3e9785",
+      "legacy": "Look for the selection mark on the orange piece while the pieces stay where they are.",
+      "composed": null,
+      "experimental": "Check whether the selection mark moves from the green piece at row 11, column 15 to the orange piece at row 12, column 14. Check whether the green piece and the orange piece stay in place."
+    },
+    {
+      "level": 4,
+      "sequence": 183,
+      "criterion": "actors.follow_required_route",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:183:frame:c20158e425e4c748",
+      "legacy": "Look for the selection mark on the green piece while the pieces stay where they are.",
+      "composed": "Check whether the selection mark moves to the green piece.",
+      "experimental": "Check whether the selection mark moves from the orange piece at row 10, column 15 to the green piece at row 11, column 15. Check whether the orange piece and the green piece stay in place."
+    },
+    {
+      "level": 4,
+      "sequence": 193,
+      "criterion": "actors.prepare_object_placement",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:193:frame:a67383513cff3b82",
+      "legacy": "Check the green piece at row 11, column 19. Check the weight at row 10, column 19.",
+      "composed": null,
+      "experimental": "Check whether the green piece moves from row 10, column 19 to row 11, column 19. Check whether the object moves from row 9, column 19 to row 10, column 19."
+    },
+    {
+      "level": 4,
+      "sequence": 194,
+      "criterion": "actors.prepare_object_placement",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:194:frame:392ea72c793a709c",
+      "legacy": "Check the green piece at row 12, column 19. Check the weight at row 11, column 19.",
+      "composed": null,
+      "experimental": "Check whether the green piece moves from row 11, column 19 to row 12, column 19. Check whether the object moves from row 10, column 19 to row 11, column 19."
+    },
+    {
+      "level": 4,
+      "sequence": 197,
+      "criterion": "actors.prepare_object_placement",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:197:frame:807cde68d3bd9394",
+      "legacy": "Check the green piece at row 11, column 17. Check the weight at row 11, column 18.",
+      "composed": null,
+      "experimental": "Check whether the green piece moves from row 11, column 18 to row 11, column 17. Check whether the object moves from row 11, column 19 to row 11, column 18."
+    },
+    {
+      "level": 4,
+      "sequence": 198,
+      "criterion": "actors.follow_required_route",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:198:frame:60d41a51e279846a",
+      "legacy": "Look for the selection mark on the orange piece while the pieces stay where they are.",
+      "composed": "Check whether the selection mark moves to the orange piece.",
+      "experimental": "Check whether the selection mark moves from the green piece at row 11, column 17 to the orange piece at row 11, column 15. Check whether the green piece and the orange piece stay in place."
+    },
+    {
+      "level": 4,
+      "sequence": 203,
+      "criterion": "actors.prepare_object_placement",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:203:frame:d223a59cc31ebbed",
+      "legacy": "Check the orange piece at row 11, column 18. Check the weight at row 12, column 18.",
+      "composed": null,
+      "experimental": "Check whether the orange piece moves from row 10, column 18 to row 11, column 18. Check whether the object moves from row 11, column 18 to row 12, column 18."
+    },
+    {
+      "level": 4,
+      "sequence": 209,
+      "criterion": "actors.follow_required_route",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:209:frame:bf74053d99ed74c1",
+      "legacy": "Look for the selection mark on the green piece while the pieces stay where they are.",
+      "composed": "Check whether the selection mark moves to the green piece.",
+      "experimental": "Check whether the selection mark moves from the orange piece at row 15, column 19 to the green piece at row 11, column 17. Check whether the orange piece and the green piece stay in place."
+    },
+    {
+      "level": 5,
+      "sequence": 215,
+      "criterion": "actors.follow_required_route",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:215:frame:71fa8325f2da88a6",
+      "legacy": "Look for the selection mark on the green piece while the pieces stay where they are.",
+      "composed": "Check whether the selection mark moves to the green piece.",
+      "experimental": "Check whether the selection mark moves from the orange piece at row 11, column 5 to the green piece at row 8, column 14. Check whether the orange piece and the green piece stay in place."
+    },
+    {
+      "level": 5,
+      "sequence": 216,
+      "criterion": "actors.test_control_link",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:216:frame:e2337bc58cd3f586",
+      "legacy": "Check the green piece at row 7, column 14. Check which passages or platforms change while the control is held.",
+      "composed": null,
+      "experimental": "Check whether the green piece moves from row 8, column 14 to row 7, column 14. Check whether the passages and the temporary supports change when the green piece occupies the control at row 7, column 14."
+    },
+    {
+      "level": 5,
+      "sequence": 234,
+      "criterion": "actors.follow_required_route",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:234:frame:0234013b7f8d309a",
+      "legacy": "Look for the selection mark on the orange piece while the pieces stay where they are.",
+      "composed": "Check whether the selection mark moves to the orange piece.",
+      "experimental": "Check whether the selection mark moves from the green piece at row 15, column 15 to the orange piece at row 11, column 5. Check whether the green piece and the orange piece stay in place."
+    },
+    {
+      "level": 5,
+      "sequence": 244,
+      "criterion": "actors.prepare_object_placement",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:244:frame:2da443c93341dd4b",
+      "legacy": "Check the orange piece at row 8, column 8. Check the weight at row 9, column 8.",
+      "composed": null,
+      "experimental": "Check whether the orange piece moves from row 7, column 8 to row 8, column 8. Check whether the object moves from row 8, column 8 to row 9, column 8."
+    },
+    {
+      "level": 5,
+      "sequence": 245,
+      "criterion": "actors.prepare_object_placement",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:245:frame:02317fce8163c426",
+      "legacy": "Check the orange piece at row 9, column 8. Check the weight at row 10, column 8.",
+      "composed": null,
+      "experimental": "Check whether the orange piece moves from row 8, column 8 to row 9, column 8. Check whether the object moves from row 9, column 8 to row 10, column 8."
+    },
+    {
+      "level": 5,
+      "sequence": 246,
+      "criterion": "actors.prepare_object_placement",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:246:frame:8326e65a967a9fe5",
+      "legacy": "Check the orange piece at row 10, column 8. Check the weight at row 11, column 8.",
+      "composed": null,
+      "experimental": "Check whether the orange piece moves from row 9, column 8 to row 10, column 8. Check whether the object moves from row 10, column 8 to row 11, column 8."
+    },
+    {
+      "level": 5,
+      "sequence": 257,
+      "criterion": "actors.prepare_object_placement",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:257:frame:04d2092fd4985db2",
+      "legacy": "Check the orange piece at row 8, column 7. Check the weight at row 8, column 8.",
+      "composed": null,
+      "experimental": "Check whether the orange piece moves from row 8, column 6 to row 8, column 7. Check whether the object moves from row 8, column 7 to row 8, column 8."
+    },
+    {
+      "level": 5,
+      "sequence": 266,
+      "criterion": "actors.prepare_object_placement",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:266:frame:43dad78e48a8a7d0",
+      "legacy": "Check the orange piece at row 8, column 8. Check the weight at row 9, column 8.",
+      "composed": null,
+      "experimental": "Check whether the orange piece moves from row 7, column 8 to row 8, column 8. Check whether the object moves from row 8, column 8 to row 9, column 8."
+    },
+    {
+      "level": 5,
+      "sequence": 267,
+      "criterion": "actors.prepare_object_placement",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:267:frame:fe87acf4b91445ec",
+      "legacy": "Check the orange piece at row 9, column 8. Check the weight at row 10, column 8.",
+      "composed": null,
+      "experimental": "Check whether the orange piece moves from row 8, column 8 to row 9, column 8. Check whether the object moves from row 9, column 8 to row 10, column 8."
+    },
+    {
+      "level": 5,
+      "sequence": 268,
+      "criterion": "actors.prepare_object_placement",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:268:frame:f19b1a83a41d2409",
+      "legacy": "Check the orange piece at row 10, column 8. Check the weight at row 11, column 8.",
+      "composed": null,
+      "experimental": "Check whether the orange piece moves from row 9, column 8 to row 10, column 8. Check whether the object moves from row 10, column 8 to row 11, column 8."
+    },
+    {
+      "level": 5,
+      "sequence": 271,
+      "criterion": "actors.prepare_object_placement",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:271:frame:931a19a191dade90",
+      "legacy": "Check the orange piece at row 11, column 8. Check the weight at row 11, column 9.",
+      "composed": null,
+      "experimental": "Check whether the orange piece moves from row 11, column 7 to row 11, column 8. Check whether the object moves from row 11, column 8 to row 11, column 9."
+    },
+    {
+      "level": 6,
+      "sequence": 284,
+      "criterion": "actors.follow_required_route",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:284:frame:412ff0a23db21d1a",
+      "legacy": "Look for the selection mark on the green piece while the pieces stay where they are.",
+      "composed": "Check whether the selection mark moves to the green piece.",
+      "experimental": "Check whether the selection mark moves from the orange piece at row 10, column 3 to the green piece at row 12, column 5. Check whether the orange piece and the green piece stay in place."
+    },
+    {
+      "level": 6,
+      "sequence": 299,
+      "criterion": "actors.prepare_object_placement",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:299:frame:dc673f35900da5fe",
+      "legacy": "Check the green piece at row 15, column 10. Check the weight at row 15, column 9.",
+      "composed": null,
+      "experimental": "Check whether the green piece moves from row 15, column 9 to row 15, column 10. Check whether the object moves from row 15, column 8 to row 15, column 9."
+    },
+    {
+      "level": 6,
+      "sequence": 300,
+      "criterion": "actors.follow_required_route",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:300:frame:9df8fd084bcb8f94",
+      "legacy": "Look for the selection mark on the orange piece while the pieces stay where they are.",
+      "composed": "Check whether the selection mark moves to the orange piece.",
+      "experimental": "Check whether the selection mark moves from the green piece at row 15, column 10 to the orange piece at row 10, column 3. Check whether the green piece and the orange piece stay in place."
+    },
+    {
+      "level": 6,
+      "sequence": 310,
+      "criterion": "actors.prepare_object_placement",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:310:frame:00a47f53e3ba0461",
+      "legacy": "Check the orange piece at row 15, column 9. Check the weight at row 16, column 9.",
+      "composed": null,
+      "experimental": "Check whether the orange piece moves from row 14, column 9 to row 15, column 9. Check whether the object moves from row 15, column 9 to row 16, column 9."
+    },
+    {
+      "level": 6,
+      "sequence": 313,
+      "criterion": "actors.prepare_object_placement",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:313:frame:ef34f1548ea95cff",
+      "legacy": "Check the orange piece at row 16, column 9. Check the weight at row 16, column 10.",
+      "composed": null,
+      "experimental": "Check whether the orange piece moves from row 16, column 8 to row 16, column 9. Check whether the object moves from row 16, column 9 to row 16, column 10."
+    },
+    {
+      "level": 6,
+      "sequence": 322,
+      "criterion": "actors.follow_required_route",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:322:frame:74a48d5557f63faf",
+      "legacy": "Look for the selection mark on the green piece while the pieces stay where they are.",
+      "composed": "Check whether the selection mark moves to the green piece.",
+      "experimental": "Check whether the selection mark moves from the orange piece at row 16, column 17 to the green piece at row 15, column 10. Check whether the orange piece and the green piece stay in place."
+    },
+    {
+      "level": 7,
+      "sequence": 329,
+      "criterion": "actors.test_control_link",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:329:frame:439d2396839401ff",
+      "legacy": "Check the orange piece at row 10, column 6. Check the weight at row 10, column 7.",
+      "composed": null,
+      "experimental": "Check whether the orange piece moves from row 10, column 5 to row 10, column 6. Check whether the object moves from row 10, column 6 to row 10, column 7."
+    },
+    {
+      "level": 7,
+      "sequence": 330,
+      "criterion": "actors.test_control_link",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:330:frame:9ef4cb92eb0e2890",
+      "legacy": "Check the orange piece at row 10, column 7. Check the weight at row 10, column 8.",
+      "composed": null,
+      "experimental": "Check whether the orange piece moves from row 10, column 6 to row 10, column 7. Check whether the object moves from row 10, column 7 to row 10, column 8."
+    },
+    {
+      "level": 7,
+      "sequence": 346,
+      "criterion": "actors.test_control_link",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:346:frame:b0db7668b0466ec9",
+      "legacy": "Check the orange piece at row 5, column 16. Check the weight at row 6, column 16.",
+      "composed": null,
+      "experimental": "Check whether the orange piece moves from row 4, column 16 to row 5, column 16. Check whether the object moves from row 5, column 16 to row 6, column 16."
+    },
+    {
+      "level": 7,
+      "sequence": 347,
+      "criterion": "actors.test_control_link",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:347:frame:e698d89c46a4e175",
+      "legacy": "The orange piece should stay on its present square. Check the reflected piece at row 3, column 13. Check which passages or platforms change while the control is held.",
+      "composed": "Reach row 5, column 16.",
+      "experimental": "Check whether the orange piece stays at row 5, column 16. Check whether the object moves from row 6, column 16 to row 3, column 13. Check whether the passages and the temporary supports change when the object occupies the control at row 3, column 13."
+    },
+    {
+      "level": 7,
+      "sequence": 348,
+      "criterion": "actors.follow_required_route",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:348:frame:637b22c744539de8",
+      "legacy": "Look for the selection mark on the green piece while the pieces stay where they are.",
+      "composed": "Check whether the selection mark moves to the green piece.",
+      "experimental": "Check whether the selection mark moves from the orange piece at row 5, column 16 to the green piece at row 6, column 3. Check whether the orange piece and the green piece stay in place."
+    },
+    {
+      "level": 7,
+      "sequence": 367,
+      "criterion": "actors.test_control_link",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:367:frame:636047cb4d866a87",
+      "legacy": "Check the green piece at row 10, column 16. Check which passages or platforms change while the control is held.",
+      "composed": null,
+      "experimental": "Check whether the green piece moves from row 11, column 16 to row 10, column 16. Check whether the passages and the temporary supports change when the green piece occupies the control at row 10, column 16."
+    },
+    {
+      "level": 7,
+      "sequence": 368,
+      "criterion": "actors.contrast_control_release",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:368:frame:e64ae2318a102178",
+      "legacy": "Check the green piece at row 9, column 16. Check which passages or platforms change while the control is held.",
+      "composed": null,
+      "experimental": "Check whether the green piece moves from row 10, column 16 to row 9, column 16. Check whether the passages and the temporary supports change when the green piece releases the control at row 10, column 16."
+    },
+    {
+      "level": 7,
+      "sequence": 369,
+      "criterion": "actors.follow_required_route",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:369:frame:d66e61201ce4cef7",
+      "legacy": "Look for the selection mark on the orange piece while the pieces stay where they are.",
+      "composed": "Check whether the selection mark moves to the orange piece.",
+      "experimental": "Check whether the selection mark moves from the green piece at row 9, column 16 to the orange piece at row 5, column 16. Check whether the green piece and the orange piece stay in place."
+    },
+    {
+      "level": 7,
+      "sequence": 372,
+      "criterion": "actors.follow_required_route",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:372:frame:e518a6ebf79a01c3",
+      "legacy": "Look for the selection mark on the green piece while the pieces stay where they are.",
+      "composed": "Check whether the selection mark moves to the green piece.",
+      "experimental": "Check whether the selection mark moves from the orange piece at row 3, column 13 to the green piece at row 10, column 15. Check whether the orange piece and the green piece stay in place."
+    },
+    {
+      "level": 7,
+      "sequence": 393,
+      "criterion": "actors.follow_required_route",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:393:frame:3ccfa381d75d7e73",
+      "legacy": "Look for the selection mark on the orange piece while the pieces stay where they are.",
+      "composed": "Check whether the selection mark moves to the orange piece.",
+      "experimental": "Check whether the selection mark moves from the green piece at row 17, column 19 to the orange piece at row 6, column 16. Check whether the green piece and the orange piece stay in place."
+    },
+    {
+      "level": 8,
+      "sequence": 416,
+      "criterion": "actors.prepare_object_placement",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:416:frame:b9bbe69e462eea0c",
+      "legacy": "Look for the selection mark on the green piece while the pieces stay where they are.",
+      "composed": null,
+      "experimental": "Check whether the selection mark moves from the orange piece at row 3, column 8 to the green piece at row 4, column 4. Check whether the orange piece and the green piece stay in place."
+    },
+    {
+      "level": 8,
+      "sequence": 417,
+      "criterion": "actors.prepare_object_placement",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:417:frame:14269142e332f469",
+      "legacy": "Check the green piece at row 4, column 5. Check the weight at row 4, column 4.",
+      "composed": null,
+      "experimental": "Check whether the green piece moves from row 4, column 4 to row 4, column 5. Check whether the object moves from row 4, column 3 to row 4, column 4."
+    },
+    {
+      "level": 8,
+      "sequence": 418,
+      "criterion": "actors.prepare_object_placement",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:418:frame:c38dc034e7bfa147",
+      "legacy": "Check the green piece at row 4, column 6. Check the weight at row 4, column 5.",
+      "composed": null,
+      "experimental": "Check whether the green piece moves from row 4, column 5 to row 4, column 6. Check whether the object moves from row 4, column 4 to row 4, column 5."
+    },
+    {
+      "level": 8,
+      "sequence": 425,
+      "criterion": "actors.prepare_object_placement",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:425:frame:e6468fe5a68c5c58",
+      "legacy": "Check the green piece at row 8, column 5. Check the weight at row 8, column 4.",
+      "composed": null,
+      "experimental": "Check whether the green piece moves from row 8, column 4 to row 8, column 5. Check whether the object moves from row 8, column 3 to row 8, column 4."
+    },
+    {
+      "level": 8,
+      "sequence": 426,
+      "criterion": "actors.prepare_object_placement",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:426:frame:bc0f47936cbf8cd7",
+      "legacy": "Check the green piece at row 8, column 6. Check the weight at row 8, column 5.",
+      "composed": null,
+      "experimental": "Check whether the green piece moves from row 8, column 5 to row 8, column 6. Check whether the object moves from row 8, column 4 to row 8, column 5."
+    },
+    {
+      "level": 8,
+      "sequence": 431,
+      "criterion": "actors.preserve_conditional_access",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:431:frame:f0a93d0474e92bd5",
+      "legacy": "Look for the selection mark on the orange piece while the pieces stay where they are.",
+      "composed": null,
+      "experimental": "Check whether the selection mark moves from the green piece at row 11, column 5 to the orange piece at row 3, column 8. Check whether the green piece and the orange piece stay in place."
+    },
+    {
+      "level": 8,
+      "sequence": 444,
+      "criterion": "actors.test_control_link",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:444:frame:f373572a6f82a675",
+      "legacy": "Check the orange piece at row 9, column 15. Check which passages or platforms change while the control is held.",
+      "composed": null,
+      "experimental": "Check whether the orange piece moves from row 9, column 14 to row 9, column 15. Check whether the passages and the temporary supports change when the orange piece occupies the control at row 9, column 15."
+    },
+    {
+      "level": 8,
+      "sequence": 451,
+      "criterion": "actors.preserve_conditional_access",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:451:frame:99aa9118f28d3413",
+      "legacy": "Check the orange piece at row 6, column 11. Check the weight at row 6, column 10.",
+      "composed": null,
+      "experimental": "Check whether the orange piece moves from row 6, column 12 to row 6, column 11. Check whether the object moves from row 6, column 11 to row 6, column 10. Check whether the control at row 11, column 5 remains held."
+    },
+    {
+      "level": 8,
+      "sequence": 452,
+      "criterion": "actors.preserve_conditional_access",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:452:frame:a135c1c74dce2056",
+      "legacy": "Check the orange piece at row 6, column 10. Check the weight at row 6, column 9.",
+      "composed": null,
+      "experimental": "Check whether the orange piece moves from row 6, column 11 to row 6, column 10. Check whether the object moves from row 6, column 10 to row 6, column 9. Check whether the control at row 11, column 5 remains held."
+    },
+    {
+      "level": 8,
+      "sequence": 453,
+      "criterion": "actors.preserve_conditional_access",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:453:frame:408e47402e2a70f8",
+      "legacy": "Check the orange piece at row 6, column 9. Check the weight at row 6, column 8.",
+      "composed": null,
+      "experimental": "Check whether the orange piece moves from row 6, column 10 to row 6, column 9. Check whether the object moves from row 6, column 9 to row 6, column 8. Check whether the control at row 11, column 5 remains held."
+    },
+    {
+      "level": 8,
+      "sequence": 454,
+      "criterion": "actors.preserve_conditional_access",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:454:frame:c30d53bba04cc4ef",
+      "legacy": "Check the orange piece at row 6, column 8. Check the weight at row 6, column 7.",
+      "composed": null,
+      "experimental": "Check whether the orange piece moves from row 6, column 9 to row 6, column 8. Check whether the object moves from row 6, column 8 to row 6, column 7. Check whether the control at row 11, column 5 remains held."
+    },
+    {
+      "level": 8,
+      "sequence": 459,
+      "criterion": "actors.preserve_conditional_access",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:459:frame:25b3513fb6d31bf0",
+      "legacy": "Check the orange piece at row 6, column 7. Check the weight at row 6, column 8.",
+      "composed": null,
+      "experimental": "Check whether the orange piece moves from row 6, column 6 to row 6, column 7. Check whether the object moves from row 6, column 7 to row 6, column 8. Check whether the control at row 11, column 5 remains held."
+    },
+    {
+      "level": 8,
+      "sequence": 460,
+      "criterion": "actors.preserve_conditional_access",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:460:frame:25d3329691cf8207",
+      "legacy": "Check the orange piece at row 6, column 8. Check the weight at row 6, column 9.",
+      "composed": null,
+      "experimental": "Check whether the orange piece moves from row 6, column 7 to row 6, column 8. Check whether the object moves from row 6, column 8 to row 6, column 9. Check whether the control at row 11, column 5 remains held."
+    },
+    {
+      "level": 8,
+      "sequence": 461,
+      "criterion": "actors.preserve_conditional_access",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:461:frame:7967ad61412545ca",
+      "legacy": "Check the orange piece at row 6, column 9. Check the weight at row 6, column 10.",
+      "composed": null,
+      "experimental": "Check whether the orange piece moves from row 6, column 8 to row 6, column 9. Check whether the object moves from row 6, column 9 to row 6, column 10. Check whether the control at row 11, column 5 remains held."
+    },
+    {
+      "level": 8,
+      "sequence": 462,
+      "criterion": "actors.preserve_conditional_access",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:462:frame:dea552e1b7106560",
+      "legacy": "Check the orange piece at row 6, column 10. Check the weight at row 6, column 11.",
+      "composed": null,
+      "experimental": "Check whether the orange piece moves from row 6, column 9 to row 6, column 10. Check whether the object moves from row 6, column 10 to row 6, column 11. Check whether the control at row 11, column 5 remains held."
+    },
+    {
+      "level": 8,
+      "sequence": 471,
+      "criterion": "actors.preserve_conditional_access",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:471:frame:431239ab4a18cdd9",
+      "legacy": "Check the orange piece at row 4, column 5. Check the weight at row 5, column 5.",
+      "composed": null,
+      "experimental": "Check whether the orange piece moves from row 3, column 5 to row 4, column 5. Check whether the object moves from row 4, column 5 to row 5, column 5. Check whether the control at row 11, column 5 remains held."
+    },
+    {
+      "level": 8,
+      "sequence": 472,
+      "criterion": "actors.preserve_conditional_access",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:472:frame:bbc46a5300e6deb3",
+      "legacy": "Check the orange piece at row 5, column 5. Check the weight at row 6, column 5.",
+      "composed": null,
+      "experimental": "Check whether the orange piece moves from row 4, column 5 to row 5, column 5. Check whether the object moves from row 5, column 5 to row 6, column 5. Check whether the control at row 11, column 5 remains held."
+    },
+    {
+      "level": 8,
+      "sequence": 475,
+      "criterion": "actors.preserve_conditional_access",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:475:frame:1816c23bd169de4b",
+      "legacy": "Check the orange piece at row 6, column 5. Check the weight at row 6, column 6.",
+      "composed": null,
+      "experimental": "Check whether the orange piece moves from row 6, column 4 to row 6, column 5. Check whether the object moves from row 6, column 5 to row 6, column 6. Check whether the control at row 11, column 5 remains held."
+    },
+    {
+      "level": 8,
+      "sequence": 476,
+      "criterion": "actors.preserve_conditional_access",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:476:frame:4dd923416fdb09a9",
+      "legacy": "Check the orange piece at row 6, column 6. Check the weight at row 6, column 7.",
+      "composed": null,
+      "experimental": "Check whether the orange piece moves from row 6, column 5 to row 6, column 6. Check whether the object moves from row 6, column 6 to row 6, column 7. Check whether the control at row 11, column 5 remains held."
+    },
+    {
+      "level": 8,
+      "sequence": 477,
+      "criterion": "actors.preserve_conditional_access",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:477:frame:5328fe4203b8af78",
+      "legacy": "Check the orange piece at row 6, column 7. Check the weight at row 6, column 8.",
+      "composed": null,
+      "experimental": "Check whether the orange piece moves from row 6, column 6 to row 6, column 7. Check whether the object moves from row 6, column 7 to row 6, column 8. Check whether the control at row 11, column 5 remains held."
+    },
+    {
+      "level": 8,
+      "sequence": 478,
+      "criterion": "actors.preserve_conditional_access",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:478:frame:a50d8c1bd2b00c16",
+      "legacy": "Check the orange piece at row 6, column 8. Check the weight at row 6, column 9.",
+      "composed": null,
+      "experimental": "Check whether the orange piece moves from row 6, column 7 to row 6, column 8. Check whether the object moves from row 6, column 8 to row 6, column 9. Check whether the control at row 11, column 5 remains held."
+    },
+    {
+      "level": 8,
+      "sequence": 479,
+      "criterion": "actors.preserve_conditional_access",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:479:frame:13550e4300973ff6",
+      "legacy": "Check the orange piece at row 6, column 9. Check the weight at row 6, column 10.",
+      "composed": null,
+      "experimental": "Check whether the orange piece moves from row 6, column 8 to row 6, column 9. Check whether the object moves from row 6, column 9 to row 6, column 10. Check whether the control at row 11, column 5 remains held."
+    },
+    {
+      "level": 8,
+      "sequence": 487,
+      "criterion": "actors.preserve_conditional_access",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:487:frame:12265974b87a7c18",
+      "legacy": "Check the orange piece at row 8, column 5. Check the weight at row 8, column 6.",
+      "composed": null,
+      "experimental": "Check whether the orange piece moves from row 8, column 4 to row 8, column 5. Check whether the object moves from row 8, column 5 to row 8, column 6. Check whether the control at row 11, column 5 remains held."
+    },
+    {
+      "level": 8,
+      "sequence": 488,
+      "criterion": "actors.preserve_conditional_access",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:488:frame:e619ee6027fb3a86",
+      "legacy": "Check the orange piece at row 8, column 6. Check the weight at row 8, column 7.",
+      "composed": null,
+      "experimental": "Check whether the orange piece moves from row 8, column 5 to row 8, column 6. Check whether the object moves from row 8, column 6 to row 8, column 7. Check whether the control at row 11, column 5 remains held."
+    },
+    {
+      "level": 8,
+      "sequence": 489,
+      "criterion": "actors.preserve_conditional_access",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:489:frame:45b812b748d1be57",
+      "legacy": "Check the orange piece at row 8, column 7. Check the weight at row 8, column 8.",
+      "composed": null,
+      "experimental": "Check whether the orange piece moves from row 8, column 6 to row 8, column 7. Check whether the object moves from row 8, column 7 to row 8, column 8. Check whether the control at row 11, column 5 remains held."
+    },
+    {
+      "level": 8,
+      "sequence": 492,
+      "criterion": "actors.preserve_conditional_access",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:492:frame:4ff805473d8e3106",
+      "legacy": "Check the orange piece at row 8, column 8. Check the weight at row 7, column 8.",
+      "composed": null,
+      "experimental": "Check whether the orange piece moves from row 9, column 8 to row 8, column 8. Check whether the object moves from row 8, column 8 to row 7, column 8. Check whether the control at row 11, column 5 remains held."
+    },
+    {
+      "level": 8,
+      "sequence": 493,
+      "criterion": "actors.preserve_conditional_access",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:493:frame:12f6c71d1639aa4b",
+      "legacy": "Check the orange piece at row 7, column 8. Check the weight at row 6, column 8.",
+      "composed": null,
+      "experimental": "Check whether the orange piece moves from row 8, column 8 to row 7, column 8. Check whether the object moves from row 7, column 8 to row 6, column 8. Check whether the control at row 11, column 5 remains held."
+    },
+    {
+      "level": 8,
+      "sequence": 496,
+      "criterion": "actors.preserve_conditional_access",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:496:frame:584278dad9799fa4",
+      "legacy": "Check the orange piece at row 6, column 8. Check the weight at row 6, column 9.",
+      "composed": null,
+      "experimental": "Check whether the orange piece moves from row 6, column 7 to row 6, column 8. Check whether the object moves from row 6, column 8 to row 6, column 9. Check whether the control at row 11, column 5 remains held."
+    },
+    {
+      "level": 8,
+      "sequence": 497,
+      "criterion": "actors.prepare_support_for_access",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:497:frame:e952c3c0e1f36ae2",
+      "legacy": "Look for the selection mark on the green piece while the pieces stay where they are.",
+      "composed": null,
+      "experimental": "Check whether the selection mark moves from the orange piece at row 6, column 8 to the green piece at row 11, column 5. Check whether the orange piece and the green piece stay in place."
+    },
+    {
+      "level": 8,
+      "sequence": 498,
+      "criterion": "actors.prepare_support_for_access",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:498:frame:464a1985c62952c2",
+      "legacy": "Check the green piece at row 10, column 5. Check for stable footholds at row 6, column 9 and row 6, column 10 and row 6, column 11.",
+      "composed": null,
+      "experimental": "Check whether the green piece moves from row 11, column 5 to row 10, column 5. Check whether the objects at row 6, column 9, row 6, column 10, and row 6, column 11 become footholds after the release of the control at row 11, column 5. Check whether the footholds remain active."
+    },
+    {
+      "level": 8,
+      "sequence": 499,
+      "criterion": "actors.follow_required_route",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:499:frame:3321215b980c43fa",
+      "legacy": "Look for the selection mark on the orange piece while the pieces stay where they are.",
+      "composed": "Check whether the selection mark moves to the orange piece.",
+      "experimental": "Check whether the selection mark moves from the green piece at row 10, column 5 to the orange piece at row 6, column 8. Check whether the green piece and the orange piece stay in place."
+    },
+    {
+      "level": 8,
+      "sequence": 510,
+      "criterion": "actors.follow_required_route",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:510:frame:458da21e5f266af7",
+      "legacy": "Look for the selection mark on the green piece while the pieces stay where they are.",
+      "composed": "Check whether the selection mark moves to the green piece.",
+      "experimental": "Check whether the selection mark moves from the orange piece at row 9, column 15 to the green piece at row 10, column 5. Check whether the orange piece and the green piece stay in place."
+    },
+    {
+      "level": 8,
+      "sequence": 544,
+      "criterion": "actors.follow_required_route",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:544:frame:93b284217e9bf1df",
+      "legacy": "Look for the selection mark on the orange piece while the pieces stay where they are.",
+      "composed": "Check whether the selection mark moves to the orange piece.",
+      "experimental": "Check whether the selection mark moves from the green piece at row 17, column 20 to the orange piece at row 9, column 15. Check whether the green piece and the orange piece stay in place."
+    }
+  ]
+}

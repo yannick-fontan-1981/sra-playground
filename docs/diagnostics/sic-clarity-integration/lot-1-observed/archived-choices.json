@@ -1,0 +1,555 @@
+{
+  "scope": "archived_choices_only",
+  "nativeReplay": false,
+  "proposed": 23,
+  "games": [
+    {
+      "game": "THER",
+      "sourceSha": "7deb0a6a133a1f3c46a687d790820b761a2ea9c2",
+      "proofSha256": "c4b8b05a5a138be4b468de83b94e7b1990918f823b263b96f0b05a39b2dfa3c6",
+      "reviewSha256": "38df1b3d3a089574a0129ffe862209653f9222f0d4ab2ada8a88a8b86a286cac",
+      "outside": [],
+      "rows": [
+        {
+          "sequence": 26,
+          "level": 2,
+          "id": "THER:2:26:reason",
+          "criterion": "quotas.extend_unique_prefix",
+          "prior": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:26:frame:66204e9e37ead2ae",
+          "command": {
+            "id": 6,
+            "data": {
+              "x": 35,
+              "y": 49
+            }
+          },
+          "capturedFactsSha256": "0df7b5da499cd82b16a0ebd9bc454243066edfdf4ff42531a62e4e6a2ec9c846",
+          "evidenceSha256": "cf53b11faae00f608f96c556a81f11bc711f524e24279477535109b21c6fd4de",
+          "legacy": "The row and column marks leave one set of tube lengths. The first tube still out of place has 0 filled cells and needs 4. This click extends it to that length using the edit observed earlier.",
+          "nativeCandidate": "1 compatible arrangement satisfies the counts of the rows and the counts of the columns. The selected tube at row 1, column 1 has 0 filled cells and the selected tube at row 1, column 1 needs 4 filled cells. The observed edit at row 3, column 2 can extend the selected tube at row 1, column 1 to 4 cells.",
+          "proposedFactsSha256": "a08de89272468ac178583ed45768011f544943d24e4e1d6c7c9369688454373c",
+          "clauseSha256": "440810a1fab592f25facc14534e6bb6ce015ae10335523918b4f8aa72b3872f3",
+          "proposed": "The marks allow 1 arrangement. A click at row 3, column 2 can fill 4 missing cells in the empty tube at row 1, column 1.",
+          "proposedSha256": "eab33f8fa927e0377e7bf370c4344b980adab8c93d3df152fde8a923cc935797"
+        },
+        {
+          "sequence": 27,
+          "level": 2,
+          "id": "THER:2:27:reason",
+          "criterion": "quotas.extend_unique_prefix",
+          "prior": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:27:frame:4397d6a93d558db9",
+          "command": {
+            "id": 6,
+            "data": {
+              "x": 35,
+              "y": 35
+            }
+          },
+          "capturedFactsSha256": "1a0e07c76377577ad0ea1cbdf82e4d4b9543f97e8c4ac3dd10851cec3f636a89",
+          "evidenceSha256": "9478bac6d40c33cb237ec73d703579a555bada13ff7cf817052544ddd1827f32",
+          "legacy": "The row and column marks leave one set of tube lengths. The first tube still out of place has 0 filled cells and needs 1. This click extends it to that length using the edit observed earlier.",
+          "nativeCandidate": "1 compatible arrangement satisfies the counts of the rows and the counts of the columns. The selected tube at row 2, column 2 has 0 filled cells and the selected tube at row 2, column 2 needs 1 filled cell. The observed edit at row 2, column 2 can extend the selected tube at row 2, column 2 to 1 cell.",
+          "proposedFactsSha256": "a011942d6f54049596fdecb351b4595873f3cb09b67f92b1c9801d39afb57116",
+          "clauseSha256": "2f57eb772c48caad877542d1e90d6061c75f148a39889cd76b38f9e1b69199d0",
+          "proposed": "The marks allow 1 arrangement. The first tube matches its required length. A click at row 2, column 2 can fill 1 missing cell in the empty tube. The next cell at row 1, column 2 would push its row and its column beyond their required counts.",
+          "proposedSha256": "d680f6ad2ea9128e167b5a793ef7f9e18b097549a14a86c454df5069942d45de"
+        },
+        {
+          "sequence": 28,
+          "level": 2,
+          "id": "THER:2:28:reason",
+          "criterion": "quotas.extend_unique_prefix",
+          "prior": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:920af52314ff1ab8",
+          "command": {
+            "id": 6,
+            "data": {
+              "x": 49,
+              "y": 49
+            }
+          },
+          "capturedFactsSha256": "97529d946846579919890337527094af187a272297e543372753d72247ee7784",
+          "evidenceSha256": "e7f138e3fae74e8fe12e34f7973d89ae07025e597dcc15af7540d54f85598476",
+          "legacy": "The row and column marks leave one set of tube lengths. The first tube still out of place has 0 filled cells and needs 1. This click extends it to that length using the edit observed earlier.",
+          "nativeCandidate": "1 compatible arrangement satisfies the counts of the rows and the counts of the columns. The selected tube at row 3, column 3 has 0 filled cells and the selected tube at row 3, column 3 needs 1 filled cell. The observed edit at row 3, column 3 can extend the selected tube at row 3, column 3 to 1 cell.",
+          "proposedFactsSha256": "1e64e4d94889ca7b742f30c062c80954240bb41b488ec54f5eebf6c41abc944a",
+          "clauseSha256": "3a0955d9a9b8ec142b4d3d79a1f6a081941db4afa9c4e187e372f53174436fba",
+          "proposed": "The marks allow 1 arrangement. 2 of 3 tubes match their required lengths. A click at row 3, column 3 can fill 1 missing cell in the empty tube. The next cell at row 2, column 3 would push its row and its column beyond their required counts.",
+          "proposedSha256": "bc6102d9ac7db2de8a4728ac7f278027327af71963ea0bbe815294ff6fd78b50"
+        },
+        {
+          "sequence": 29,
+          "level": 3,
+          "id": "THER:3:29:reason",
+          "criterion": "quotas.extend_unique_prefix",
+          "prior": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:29:frame:3ff1949fc7a72b77",
+          "command": {
+            "id": 6,
+            "data": {
+              "x": 20,
+              "y": 19
+            }
+          },
+          "capturedFactsSha256": "167026d16a280e15b76ef5b49e76475742f779393e89e33f5d924b5b1671355e",
+          "evidenceSha256": "3b908c4f0f5777db58113851c3e5a3a47593e6e0be996856e2ce70c5e7e543fb",
+          "legacy": "The row and column marks leave one set of tube lengths. The first tube still out of place has 0 filled cells and needs 1. This click extends it to that length using the edit observed earlier.",
+          "nativeCandidate": "1 compatible arrangement satisfies the counts of the rows and the counts of the columns. The selected tube at row 1, column 1 has 0 filled cells and the selected tube at row 1, column 1 needs 1 filled cell. The observed edit at row 1, column 1 can extend the selected tube at row 1, column 1 to 1 cell.",
+          "proposedFactsSha256": "8693b97f73d7529e80216b24a7c9890621deaf1f2cdeec3f9a248a4130a1cc60",
+          "clauseSha256": "383a7492caeefa27a80a6e9722a6b6a32a8a3b19f2e03f8594a1f555737348a5",
+          "proposed": "The marks allow 1 arrangement. A click at row 1, column 1 can fill 1 missing cell in the empty tube.",
+          "proposedSha256": "1043860cf719956d12fa8367a793eabbbc56107f5be04dbd332c4f577de8e3d9"
+        },
+        {
+          "sequence": 30,
+          "level": 3,
+          "id": "THER:3:30:reason",
+          "criterion": "quotas.extend_unique_prefix",
+          "prior": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:30:frame:8bb69985e17a454a",
+          "command": {
+            "id": 6,
+            "data": {
+              "x": 20,
+              "y": 39
+            }
+          },
+          "capturedFactsSha256": "7da571dbc0f6472a1116cd3b9dbb88c33a8e6100fdd7ad0131b225c9e22bfe61",
+          "evidenceSha256": "c66d0928cd47883fc22abe4d8898a1d4bf51df8c205280b084ad65f4c96fa579",
+          "legacy": "The row and column marks leave one set of tube lengths. The first tube still out of place has 0 filled cells and needs 3. This click extends it to that length using the edit observed earlier.",
+          "nativeCandidate": "1 compatible arrangement satisfies the counts of the rows and the counts of the columns. The selected tube at row 2, column 2 has 0 filled cells and the selected tube at row 2, column 2 needs 3 filled cells. The observed edit at row 3, column 1 can extend the selected tube at row 2, column 2 to 3 cells.",
+          "proposedFactsSha256": "05aeb2444974781224fb6ada4786546ca48c4f70751a76b6a35ae8f7c6d85b17",
+          "clauseSha256": "e43c813d0039d987f4183345e4e02662c7fcec6a022083a223aa576304db1e0f",
+          "proposed": "The marks allow 1 arrangement. The first tube matches its required length. A click at row 3, column 1 can fill 3 missing cells in the empty tube at row 2, column 2. The next cell at row 4, column 1 would push its column beyond its required count.",
+          "proposedSha256": "a29727073f7cb5f729ec4bd8f2110a14da481443b0f41f59d9f7e42a80fb481d"
+        },
+        {
+          "sequence": 31,
+          "level": 3,
+          "id": "THER:3:31:reason",
+          "criterion": "quotas.extend_unique_prefix",
+          "prior": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:31:frame:171e5fc698c555eb",
+          "command": {
+            "id": 6,
+            "data": {
+              "x": 30,
+              "y": 49
+            }
+          },
+          "capturedFactsSha256": "4c1112b44351dea879b80cf67acbdbe8a8a11a126664f0c57d998d345b4c7666",
+          "evidenceSha256": "1e879b9f49ed76bac28205c65e7cd49c545c490daf0385354bd8a61ebeda1310",
+          "legacy": "The row and column marks leave one set of tube lengths. The first tube still out of place has 0 filled cells and needs 4. This click extends it to that length using the edit observed earlier.",
+          "nativeCandidate": "1 compatible arrangement satisfies the counts of the rows and the counts of the columns. The selected tube at row 3, column 2 has 0 filled cells and the selected tube at row 3, column 2 needs 4 filled cells. The observed edit at row 4, column 2 can extend the selected tube at row 3, column 2 to 4 cells.",
+          "proposedFactsSha256": "7eeb75877582be3f358d91fb2299e6348d19f9e39bd736830f82cdbc21cfdbe7",
+          "clauseSha256": "09cd9e440958da0d5550f28b13a2e102023f87b74ff1a48fc504ffadaee1399c",
+          "proposed": "The marks allow 1 arrangement. The earlier tubes match their required lengths. A click at row 4, column 2 can fill 4 missing cells in the empty tube at row 3, column 2.",
+          "proposedSha256": "515d2b359e381e1757618d537d72e035a4750ccaa3f1b78682bb7b3cc2d21c7e"
+        },
+        {
+          "sequence": 32,
+          "level": 3,
+          "id": "THER:3:32:reason",
+          "criterion": "quotas.extend_unique_prefix",
+          "prior": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:32:frame:5d075a9b96baf53f",
+          "command": {
+            "id": 6,
+            "data": {
+              "x": 50,
+              "y": 29
+            }
+          },
+          "capturedFactsSha256": "109be5d6dc2b6921c2865dc641d8c6265704e87e3a29f02da69721ecc637157b",
+          "evidenceSha256": "5135a39dac976a343ab3126097e4eb2ecd6338b1ba72e7dbac06ba9a0adc608b",
+          "legacy": "The row and column marks leave one set of tube lengths. The first tube still out of place has 0 filled cells and needs 2. This click extends it to that length using the edit observed earlier.",
+          "nativeCandidate": "1 compatible arrangement satisfies the counts of the rows and the counts of the columns. The selected tube at row 1, column 4 has 0 filled cells and the selected tube at row 1, column 4 needs 2 filled cells. The observed edit at row 2, column 4 can extend the selected tube at row 1, column 4 to 2 cells.",
+          "proposedFactsSha256": "b96b3a181676a05407d0f66ca7603780a9549d2583b4a0209e7f7d7334ad72df",
+          "clauseSha256": "c518ebc691e5a301259074b8b644d90bcfe7fc1c784f8b8730cebb804f3bca75",
+          "proposed": "The marks allow 1 arrangement. 3 of 4 tubes match their required lengths. A click at row 2, column 4 can fill both missing cells in the empty tube at row 1, column 4. The next cell at row 3, column 4 would push its row and its column beyond their required counts.",
+          "proposedSha256": "67333405a0a097403125e3b56e41ab0c27be00a42411857e91c14dfb38d5125c"
+        },
+        {
+          "sequence": 33,
+          "level": 4,
+          "id": "THER:4:33:reason",
+          "criterion": "quotas.extend_unique_prefix",
+          "prior": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:33:frame:9bd62ebde0c0dd4d",
+          "command": {
+            "id": 6,
+            "data": {
+              "x": 30,
+              "y": 29
+            }
+          },
+          "capturedFactsSha256": "9e6cc803ce0bc9b264ac05b7dba7025a4febc68e6c3cde0a3b574cdcfea7965c",
+          "evidenceSha256": "f3144bc820ce6ac31842bcaa28e6bf0441d101a843aa82cdb7d7859fe1d6633f",
+          "legacy": "The row and column marks leave one set of tube lengths. The first tube still out of place has 0 filled cells and needs 3. This click extends it to that length using the edit observed earlier.",
+          "nativeCandidate": "1 compatible arrangement satisfies the counts of the rows and the counts of the columns. The selected tube at row 1, column 1 has 0 filled cells and the selected tube at row 1, column 1 needs 3 filled cells. The observed edit at row 2, column 2 can extend the selected tube at row 1, column 1 to 3 cells.",
+          "proposedFactsSha256": "c2795146e301a5f13aa21c7f419fb0aa1da2f49f55a50bfc0aafa0dd9146363d",
+          "clauseSha256": "a4fbf67c3da511fc9add81438c9574d38a8c1c113d0b8a89e96c439c7792624c",
+          "proposed": "The marks allow 1 arrangement. A click at row 2, column 2 can fill 3 missing cells in the empty tube at row 1, column 1. The next cell at row 1, column 2 would push its column beyond its required count.",
+          "proposedSha256": "43f920f4348dd1799a24de9fe2dc4e8e723a2575733cb73fa433f954e085dd08"
+        },
+        {
+          "sequence": 34,
+          "level": 4,
+          "id": "THER:4:34:reason",
+          "criterion": "quotas.extend_unique_prefix",
+          "prior": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:34:frame:85e5262ea1597183",
+          "command": {
+            "id": 6,
+            "data": {
+              "x": 20,
+              "y": 39
+            }
+          },
+          "capturedFactsSha256": "58bd354cbde83768b48b733ea5c2c68fc4d66dba45c9727c2ac895e41de21b8d",
+          "evidenceSha256": "e94c9b22415a34a20f8bdf983c2bcf511253dc0ad8e82e7156637e587bc836d5",
+          "legacy": "The row and column marks leave one set of tube lengths. The first tube still out of place has 0 filled cells and needs 1. This click extends it to that length using the edit observed earlier.",
+          "nativeCandidate": "1 compatible arrangement satisfies the counts of the rows and the counts of the columns. The selected tube at row 3, column 1 has 0 filled cells and the selected tube at row 3, column 1 needs 1 filled cell. The observed edit at row 3, column 1 can extend the selected tube at row 3, column 1 to 1 cell.",
+          "proposedFactsSha256": "d7aeee856dde72b5300abaeaaf62a332ce6dff69713f682ab8b8e739e87652e4",
+          "clauseSha256": "81f9fb10c6c9c3bb5607aacfc748ad73885ae5f93d881d8b4cf71dee502e4527",
+          "proposed": "The marks allow 1 arrangement. The first tube matches its required length. A click at row 3, column 1 can fill 1 missing cell in the empty tube. The next cell at row 4, column 1 would push its column beyond its required count.",
+          "proposedSha256": "1453e84b3086f7509001d951502480414a0a7ed07f7c5d381cf11f82d04e88b0"
+        },
+        {
+          "sequence": 35,
+          "level": 4,
+          "id": "THER:4:35:reason",
+          "criterion": "quotas.extend_unique_prefix",
+          "prior": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:35:frame:a7ad89c12c33d78e",
+          "command": {
+            "id": 6,
+            "data": {
+              "x": 50,
+              "y": 19
+            }
+          },
+          "capturedFactsSha256": "969294e7ae723814fa0d0bf08cb8726db64510432b7cce9948dbcd35213f89c4",
+          "evidenceSha256": "daca74d74121baab7746c8a9658016a163c4bd6c257b6c8e378b9e571f74723e",
+          "legacy": "The row and column marks leave one set of tube lengths. The first tube still out of place has 0 filled cells and needs 2. This click extends it to that length using the edit observed earlier.",
+          "nativeCandidate": "1 compatible arrangement satisfies the counts of the rows and the counts of the columns. The selected tube at row 1, column 3 has 0 filled cells and the selected tube at row 1, column 3 needs 2 filled cells. The observed edit at row 1, column 4 can extend the selected tube at row 1, column 3 to 2 cells.",
+          "proposedFactsSha256": "a6cfd0d86c196b88482ebfdaf00697c68c8766cc5555575898c45454607bba9f",
+          "clauseSha256": "ac1a0d71613b54be4c69a27730cbf179e1ccdedbe7004d8b61256cdd334c4b68",
+          "proposed": "The marks allow 1 arrangement. The earlier tubes match their required lengths. A click at row 1, column 4 can fill 2 missing cells in the empty tube at row 1, column 3. The next cell at row 2, column 4 would push its row beyond its required count.",
+          "proposedSha256": "f4f98b67e3ff987d71acf78fb9066ecf2749b2e76840368cef7209177103fb44"
+        },
+        {
+          "sequence": 36,
+          "level": 4,
+          "id": "THER:4:36:reason",
+          "criterion": "quotas.extend_unique_prefix",
+          "prior": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:36:frame:bc7b3b6ef84dca45",
+          "command": {
+            "id": 6,
+            "data": {
+              "x": 50,
+              "y": 39
+            }
+          },
+          "capturedFactsSha256": "5c43d63a660fbe47f577698e46d3f00589b9c31a1ffd95a65354317d67d46bfd",
+          "evidenceSha256": "41f0a02ac9d10d2b68ccb3a28d6d647ced86c7378c9036d284f5cfcbb8290e05",
+          "legacy": "The row and column marks leave one set of tube lengths. The first tube still out of place has 0 filled cells and needs 3. This click extends it to that length using the edit observed earlier.",
+          "nativeCandidate": "1 compatible arrangement satisfies the counts of the rows and the counts of the columns. The selected tube at row 4, column 3 has 0 filled cells and the selected tube at row 4, column 3 needs 3 filled cells. The observed edit at row 3, column 4 can extend the selected tube at row 4, column 3 to 3 cells.",
+          "proposedFactsSha256": "888658fb7efae24fe04e11704b90a45b1bd1095b060d01d118cdd7167718836d",
+          "clauseSha256": "47694fdfa2c5a74094ef09a70f373ade60e6c884c44b689b4bb2e10701474f7f",
+          "proposed": "The marks allow 1 arrangement. 4 of 5 tubes match their required lengths. A click at row 3, column 4 can fill all 3 missing cells in the empty tube at row 4, column 3.",
+          "proposedSha256": "e7d66d84436b6516ddcc13d8a1ab469c1086aebca7a46264bddcc3c70d48557c"
+        },
+        {
+          "sequence": 37,
+          "level": 5,
+          "id": "THER:5:37:reason",
+          "criterion": "quotas.extend_unique_prefix",
+          "prior": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:37:frame:a3f82762f01dcadb",
+          "command": {
+            "id": 6,
+            "data": {
+              "x": 19,
+              "y": 26
+            }
+          },
+          "capturedFactsSha256": "d0164cd88242b58ae80e834bd80e7aaf58f27526a430478475688d2bb0bb07cc",
+          "evidenceSha256": "8ef978273122597b47d50685f7ec88335ce69d8a969ee4b4153cce41252e8652",
+          "legacy": "The row and column marks leave one set of tube lengths. The first tube still out of place has 0 filled cells and needs 4. This click extends it to that length using the edit observed earlier.",
+          "nativeCandidate": "1 compatible arrangement satisfies the counts of the rows and the counts of the columns. The selected tube at row 1, column 1 has 0 filled cells and the selected tube at row 1, column 1 needs 4 filled cells. The observed edit at row 2, column 1 can extend the selected tube at row 1, column 1 to 4 cells.",
+          "proposedFactsSha256": "0196dffa8e20d27138906e6092568005f6e7c39da9a677fbefce921885f2de7c",
+          "clauseSha256": "913f20045b072294456aa57b0bf55295800bff0ccc893ef64e11e5383b99b93c",
+          "proposed": "The marks allow 1 arrangement. A click at row 2, column 1 can fill 4 missing cells in the empty tube at row 1, column 1.",
+          "proposedSha256": "97282ad8446d5162e92df682bfd91d02de375904fcd1f3f4f80467b33db571b2"
+        },
+        {
+          "sequence": 38,
+          "level": 5,
+          "id": "THER:5:38:reason",
+          "criterion": "quotas.extend_unique_prefix",
+          "prior": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:38:frame:d78c37aceeab11e3",
+          "command": {
+            "id": 6,
+            "data": {
+              "x": 35,
+              "y": 18
+            }
+          },
+          "capturedFactsSha256": "40090d580dbe8aa2664d54d332a3e0cb23bb70571ca0ea0b626cd8b03676b808",
+          "evidenceSha256": "b7c263273e21312cc1b48704406606ff49efe581f502653b77bcb632f45c5524",
+          "legacy": "The row and column marks leave one set of tube lengths. The first tube still out of place has 0 filled cells and needs 1. This click extends it to that length using the edit observed earlier.",
+          "nativeCandidate": "1 compatible arrangement satisfies the counts of the rows and the counts of the columns. The selected tube at row 1, column 3 has 0 filled cells and the selected tube at row 1, column 3 needs 1 filled cell. The observed edit at row 1, column 3 can extend the selected tube at row 1, column 3 to 1 cell.",
+          "proposedFactsSha256": "96f82473a531e4a30d5368624c4e8a925740f80cf5de7502edcc8cd725777f42",
+          "clauseSha256": "0f67c467afb110dae048086ac88f422c24e4cb32c862564d4d15eea5bad0ab8f",
+          "proposed": "The marks allow 1 arrangement. The earlier tubes match their required lengths. A click at row 1, column 3 can fill 1 missing cell in the empty tube. The next cell at row 1, column 4 would push its row beyond its required count.",
+          "proposedSha256": "9a8ee235a4baed7ac8b9b00e0f60be3e7807eca8ca503dda7b15884375ce74ac"
+        },
+        {
+          "sequence": 39,
+          "level": 5,
+          "id": "THER:5:39:reason",
+          "criterion": "quotas.extend_unique_prefix",
+          "prior": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:39:frame:963e86fa5dbe9110",
+          "command": {
+            "id": 6,
+            "data": {
+              "x": 27,
+              "y": 34
+            }
+          },
+          "capturedFactsSha256": "313e23ff3b3ed4db46d8a7b98af91e40530aec51bf4703b21a522ccfc84312fe",
+          "evidenceSha256": "5e9fab21545121a0e1e2f46ce38d2adc8d44d19e470116db7343143104467709",
+          "legacy": "The row and column marks leave one set of tube lengths. The first tube still out of place has 0 filled cells and needs 3. This click extends it to that length using the edit observed earlier.",
+          "nativeCandidate": "1 compatible arrangement satisfies the counts of the rows and the counts of the columns. The selected tube at row 2, column 3 has 0 filled cells and the selected tube at row 2, column 3 needs 3 filled cells. The observed edit at row 3, column 2 can extend the selected tube at row 2, column 3 to 3 cells.",
+          "proposedFactsSha256": "f28891a33267fa0c9f005dd2d0c5eac0b04127cec9c15c8a7b8ed10825629db1",
+          "clauseSha256": "c8267da0080bf1b9aeea0d17e961b97b575cda8f37067679207d86da9f4daaf6",
+          "proposed": "The marks allow 1 arrangement. The earlier tubes match their required lengths. A click at row 3, column 2 can fill 3 missing cells in the empty tube at row 2, column 3. The next cell at row 3, column 1 would push its column beyond its required count.",
+          "proposedSha256": "52a66fd21109eea932f2a2649bca05d09d0df54b7acc05ef2679769d9033ee58"
+        },
+        {
+          "sequence": 40,
+          "level": 5,
+          "id": "THER:5:40:reason",
+          "criterion": "quotas.extend_unique_prefix",
+          "prior": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:40:frame:1081e2b7f9d79d21",
+          "command": {
+            "id": 6,
+            "data": {
+              "x": 43,
+              "y": 50
+            }
+          },
+          "capturedFactsSha256": "97137f93dd1ec31762fa60ad659a8cacea0b7986f9a8bcb80527b6253822670d",
+          "evidenceSha256": "7387478182f886151d4f6e296c6d2b8c2c03398ca5ceb3dcdbd82b117be6b992",
+          "legacy": "The row and column marks leave one set of tube lengths. The first tube still out of place has 0 filled cells and needs 3. This click extends it to that length using the edit observed earlier.",
+          "nativeCandidate": "1 compatible arrangement satisfies the counts of the rows and the counts of the columns. The selected tube at row 4, column 3 has 0 filled cells and the selected tube at row 4, column 3 needs 3 filled cells. The observed edit at row 5, column 4 can extend the selected tube at row 4, column 3 to 3 cells.",
+          "proposedFactsSha256": "4643ac4fd49497dd085b0262b93f1da5f372cf95d27f3ad3935cee0159fec4ca",
+          "clauseSha256": "556fb263e05f6d93d80caef7739ef4d48e21040e4b713488c01b173a344e0db4",
+          "proposed": "The marks allow 1 arrangement. The earlier tubes match their required lengths. A click at row 5, column 4 can fill 3 missing cells in the empty tube at row 4, column 3. The next cell at row 5, column 3 would push its row and its column beyond their required counts.",
+          "proposedSha256": "a5b406f3a69e04fa54284ce28895e26ca1d2891030b9e82249d01b26d0d40912"
+        },
+        {
+          "sequence": 41,
+          "level": 5,
+          "id": "THER:5:41:reason",
+          "criterion": "quotas.extend_unique_prefix",
+          "prior": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:41:frame:6aa2dbb4ee3ed5ae",
+          "command": {
+            "id": 6,
+            "data": {
+              "x": 51,
+              "y": 42
+            }
+          },
+          "capturedFactsSha256": "e116162c589f2fd4b208ada3c51a620add8a1ac7979b6af8d9a67e9b64ae3761",
+          "evidenceSha256": "eb4a1c8617f81a79713e8a2c1342a77ddf411fa51368d94e628f3e466dead696",
+          "legacy": "The row and column marks leave one set of tube lengths. The first tube still out of place has 0 filled cells and needs 3. This click extends it to that length using the edit observed earlier.",
+          "nativeCandidate": "1 compatible arrangement satisfies the counts of the rows and the counts of the columns. The selected tube at row 3, column 4 has 0 filled cells and the selected tube at row 3, column 4 needs 3 filled cells. The observed edit at row 4, column 5 can extend the selected tube at row 3, column 4 to 3 cells.",
+          "proposedFactsSha256": "3f18deda512000a1662fc61a58d0b0f64eb89c51ab1d156f3c4d473800f64514",
+          "clauseSha256": "3ded0747da5df10344fe744d770973683fed25319f66053f1a231930d1aff5ac",
+          "proposed": "The marks allow 1 arrangement. 5 of 6 tubes match their required lengths. A click at row 4, column 5 can fill all 3 missing cells in the empty tube at row 3, column 4. The next cell at row 5, column 5 would push its row and its column beyond their required counts.",
+          "proposedSha256": "9888228272505d2f4d1169fb4d3f9bdaf1ca4fc3265d9b3e70ea040b5ae2910e"
+        },
+        {
+          "sequence": 42,
+          "level": 6,
+          "id": "THER:6:42:reason",
+          "criterion": "quotas.extend_unique_prefix",
+          "prior": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:42:frame:653011db2f1c3b20",
+          "command": {
+            "id": 6,
+            "data": {
+              "x": 19,
+              "y": 42
+            }
+          },
+          "capturedFactsSha256": "9ad23f9de6ac7c5462ccbf22a2e11e8ad122326770ef34b8b7a883262f2e82d3",
+          "evidenceSha256": "cbb733b6a873612e70106aa5e303fdaa1f4dd89a3e7f97b200a5370a23640fe6",
+          "legacy": "The row and column marks leave one set of tube lengths. The first tube still out of place has 0 filled cells and needs 2. This click extends it to that length using the edit observed earlier.",
+          "nativeCandidate": "1 compatible arrangement satisfies the counts of the rows and the counts of the columns. The selected tube at row 3, column 1 has 0 filled cells and the selected tube at row 3, column 1 needs 2 filled cells. The observed edit at row 4, column 1 can extend the selected tube at row 3, column 1 to 2 cells.",
+          "proposedFactsSha256": "f8c5c1135b45bd431de52fd1cf88002551a69d0fc58316bf727bdf9356c070be",
+          "clauseSha256": "93e78a0c7ee034fef213c0987579fa5f4d86cdf998db0bb8c261cd90e937d5e7",
+          "proposed": "The marks allow 1 arrangement. The first tube matches its required length. A click at row 4, column 1 can fill 2 missing cells in the empty tube at row 3, column 1. The next cell at row 5, column 1 would push its column beyond its required count.",
+          "proposedSha256": "224c01339d568e4f8b8f341c25ac5053a304e9e3c9be6422afc28db5515926ce"
+        },
+        {
+          "sequence": 43,
+          "level": 6,
+          "id": "THER:6:43:reason",
+          "criterion": "quotas.extend_unique_prefix",
+          "prior": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:43:frame:acbd13f54737ad47",
+          "command": {
+            "id": 6,
+            "data": {
+              "x": 27,
+              "y": 42
+            }
+          },
+          "capturedFactsSha256": "ce49bb97088f61dcd2ceb7018e32145902ec9d6a24dfc802f24ef5ecc8a1cd94",
+          "evidenceSha256": "430d07d420ec2dc8dd4199f3350247b6b7a8846177ed4609317d590c3f232ce5",
+          "legacy": "The row and column marks leave one set of tube lengths. The first tube still out of place has 0 filled cells and needs 1. This click extends it to that length using the edit observed earlier.",
+          "nativeCandidate": "1 compatible arrangement satisfies the counts of the rows and the counts of the columns. The selected tube at row 4, column 2 has 0 filled cells and the selected tube at row 4, column 2 needs 1 filled cell. The observed edit at row 4, column 2 can extend the selected tube at row 4, column 2 to 1 cell.",
+          "proposedFactsSha256": "22cf86c57c38b8906eeea9af9d214477fa5455cc42a539da756191bf4a0d2285",
+          "clauseSha256": "19408535469481c0035fe3f7b247165d033ac85631d73a31c7dd5dac5c72c96c",
+          "proposed": "The marks allow 1 arrangement. The earlier tubes match their required lengths. A click at row 4, column 2 can fill 1 missing cell in the empty tube.",
+          "proposedSha256": "3ef20ddb5f29d0136851fda564667f7c91efc05501b7c43c7e66533d8ef1e4ab"
+        },
+        {
+          "sequence": 44,
+          "level": 6,
+          "id": "THER:6:44:reason",
+          "criterion": "quotas.extend_unique_prefix",
+          "prior": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:44:frame:7d12e5d13e882e3f",
+          "command": {
+            "id": 6,
+            "data": {
+              "x": 27,
+              "y": 26
+            }
+          },
+          "capturedFactsSha256": "7d78f5f999d9bc5daa16edc19e12734b02e355176c1bb01f0341372203f55a0a",
+          "evidenceSha256": "e822a71f64d8b96a28f2b4d019ac54b6e71cd44b90ba0a519a58f6a00b951b86",
+          "legacy": "The row and column marks leave one set of tube lengths. The first tube still out of place has 0 filled cells and needs 3. This click extends it to that length using the edit observed earlier.",
+          "nativeCandidate": "1 compatible arrangement satisfies the counts of the rows and the counts of the columns. The selected tube at row 1, column 3 has 0 filled cells and the selected tube at row 1, column 3 needs 3 filled cells. The observed edit at row 2, column 2 can extend the selected tube at row 1, column 3 to 3 cells.",
+          "proposedFactsSha256": "2ada46d64a386515c4b62008e8abc014c0e56abb721e26ea7c908a70a04b400a",
+          "clauseSha256": "a700e59f9c38e8f1897a1afe6319609d2c5c1d6215ee5d97cb197296783c1118",
+          "proposed": "The marks allow 1 arrangement. The earlier tubes match their required lengths. A click at row 2, column 2 can fill 3 missing cells in the empty tube at row 1, column 3. The next cell at row 3, column 2 would push its column beyond its required count.",
+          "proposedSha256": "81a8ee5b168f4e33df18923dc4e5436e52b37d1cde3f83c337dc9ad807efddd0"
+        },
+        {
+          "sequence": 45,
+          "level": 6,
+          "id": "THER:6:45:reason",
+          "criterion": "quotas.extend_unique_prefix",
+          "prior": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:45:frame:4d2086407d6289c5",
+          "command": {
+            "id": 6,
+            "data": {
+              "x": 35,
+              "y": 50
+            }
+          },
+          "capturedFactsSha256": "01f01c55d0b3b15aae6d5399d4ffe9252c6147c959e51dddf7081e467554b29d",
+          "evidenceSha256": "f255c371842934c5ecc5f014b526eb9c783bcb783c868e38b798e857604fa40f",
+          "legacy": "The row and column marks leave one set of tube lengths. The first tube still out of place has 0 filled cells and needs 1. This click extends it to that length using the edit observed earlier.",
+          "nativeCandidate": "1 compatible arrangement satisfies the counts of the rows and the counts of the columns. The selected tube at row 5, column 3 has 0 filled cells and the selected tube at row 5, column 3 needs 1 filled cell. The observed edit at row 5, column 3 can extend the selected tube at row 5, column 3 to 1 cell.",
+          "proposedFactsSha256": "5239414214940ece1ff8b2e1d00f71ae72d4513fcc4b5a648b17f7430a8c7034",
+          "clauseSha256": "e2cc2f67c173f6848e24020eb3e780577b43802139a80cf757f05ff2faea72a2",
+          "proposed": "The marks allow 1 arrangement. The earlier tubes match their required lengths. A click at row 5, column 3 can fill 1 missing cell in the empty tube. The next cell at row 5, column 4 would push its row beyond its required count.",
+          "proposedSha256": "603bd356d7455b8a530cb33fcdb759f9fcab5d143fc0be351cbca25dd2bf8840"
+        },
+        {
+          "sequence": 46,
+          "level": 6,
+          "id": "THER:6:46:reason",
+          "criterion": "quotas.extend_unique_prefix",
+          "prior": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:46:frame:11fa25ee00fde7bc",
+          "command": {
+            "id": 6,
+            "data": {
+              "x": 51,
+              "y": 26
+            }
+          },
+          "capturedFactsSha256": "ee1aecbc5861f4e5d0a79af6d9e739b410d81409cd96b819220fe6d4ca23952d",
+          "evidenceSha256": "bc761b7357d33b5397f85369481a18c244283d364d9a296b6d0dfa9c3d856e56",
+          "legacy": "The row and column marks leave one set of tube lengths. The first tube still out of place has 0 filled cells and needs 3. This click extends it to that length using the edit observed earlier.",
+          "nativeCandidate": "1 compatible arrangement satisfies the counts of the rows and the counts of the columns. The selected tube at row 1, column 4 has 0 filled cells and the selected tube at row 1, column 4 needs 3 filled cells. The observed edit at row 2, column 5 can extend the selected tube at row 1, column 4 to 3 cells.",
+          "proposedFactsSha256": "e4a1dcec8283d9d697e598b93e37e17f4810ef2d2a356c345099692c32788a44",
+          "clauseSha256": "d715517d8189a2b0b4589e1d92138d2bba71f85c347e631e428ee1a051b4896d",
+          "proposed": "The marks allow 1 arrangement. The earlier tubes match their required lengths. A click at row 2, column 5 can fill 3 missing cells in the empty tube at row 1, column 4.",
+          "proposedSha256": "2c4f2b20e0b2f9ef8b41b343e008e00b6b4f5cf8d686b5bc027f17e0dad68baa"
+        },
+        {
+          "sequence": 47,
+          "level": 6,
+          "id": "THER:6:47:reason",
+          "criterion": "quotas.extend_unique_prefix",
+          "prior": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:47:frame:e39f24572c58dbee",
+          "command": {
+            "id": 6,
+            "data": {
+              "x": 51,
+              "y": 42
+            }
+          },
+          "capturedFactsSha256": "67269ad0fc11549507828450ce7f4dce0db8e697c84067b9ac1b687fade7226b",
+          "evidenceSha256": "b2be428e3500e31b6e5672b63f99966e25110239a5906a1559186da12e9a9c71",
+          "legacy": "The row and column marks leave one set of tube lengths. The first tube still out of place has 0 filled cells and needs 4. This click extends it to that length using the edit observed earlier.",
+          "nativeCandidate": "1 compatible arrangement satisfies the counts of the rows and the counts of the columns. The selected tube at row 2, column 4 has 0 filled cells and the selected tube at row 2, column 4 needs 4 filled cells. The observed edit at row 4, column 5 can extend the selected tube at row 2, column 4 to 4 cells.",
+          "proposedFactsSha256": "60b779a106d402f1e339a2f1083132fdd441d94bc24f7524217bc274cf9d70bf",
+          "clauseSha256": "e49fb946fcf8174946f89b605f833c40c701fe9d4cba97d60ef36420ece9ac44",
+          "proposed": "The marks allow 1 arrangement. 6 of 7 tubes match their required lengths. A click at row 4, column 5 can fill all 4 missing cells in the empty tube at row 2, column 4. The next cell at row 3, column 5 would push its row and its column beyond their required counts.",
+          "proposedSha256": "24d0234024ac072248bfaec11e8156de4dc7b9ab5a8ac678bfb1b53f75d85086"
+        }
+      ]
+    },
+    {
+      "game": "TU93",
+      "sourceSha": "7deb0a6a133a1f3c46a687d790820b761a2ea9c2",
+      "proofSha256": "0639cb600fb9dfe70948b37be566908f20449fe30c5e837647256af8f1ca5205",
+      "reviewSha256": "706b313f828f14aa2bb11808c60307757b1311fad5d914efcfccf8b24e14a751",
+      "outside": [
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204
+      ],
+      "rows": [
+        {
+          "sequence": 205,
+          "level": 9,
+          "id": "TU93:9:205:reason",
+          "criterion": "material-route.connected-floor-and-timed-clearance.v1",
+          "prior": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:9:revision:205:frame:56d762e26e9c673b",
+          "command": {
+            "id": 4
+          },
+          "capturedFactsSha256": "94b9632954fe5b463139adc05d1396d88309247400243662d4edf2cc964baa9b",
+          "evidenceSha256": "aa28d0b5862c06f10dad38163e4426f2b7de19721caa2d03faf0bc0368e58f24",
+          "legacy": "The route uses (33, 40) because the tracked patrols and the pursuer are projected clear of that tile when this command runs.",
+          "nativeCandidate": "Right may move the controlled piece at pixel (28, 41) to the selected landing at pixel (34, 41) to test the contact with the target at pixel (34, 41). The route uses the selected landing at pixel (34, 41) because the selected landing at pixel (34, 41) avoids the projected position of the patrol at pixel (22, 17), the projected position of the patrol at pixel (46, 17), and the projected position of the following guard at pixel (34, 47) at pixel (28, 47) after this command. The measured model predicts that the following guard at pixel (34, 47) moves to pixel (28, 47).",
+          "proposedFactsSha256": "079584bb4460240ee8a934dc22552924d2c8a9eade89ec3a6a643eec4c3261b6",
+          "clauseSha256": "c7783c6366b1185682ead0b63a310de3c69b6457398898bffd1336c3d604e5f2",
+          "proposed": "Right can move the controlled piece from pixel (28, 41) onto the target at pixel (34, 41) because SIC predicts that both patrols and the following guard end this step elsewhere.",
+          "proposedSha256": "95b309ffec793a9ed0ba3820df6ae89fcec9dfb5e8d9414aeb41442b1060d88a"
+        }
+      ]
+    }
+  ]
+}

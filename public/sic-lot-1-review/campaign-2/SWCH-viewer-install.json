@@ -1,0 +1,26 @@
+{
+  "schema": "sic.clarity-lot-1-viewer-install.v1",
+  "game": "SWCH",
+  "sourceSha": "5fc2bedb56e2d42db65f5400a2ba16d5a442765c",
+  "reviewSha256": "c57c979be6e9137c6330dc00069c71e32d61d1e943b2ba509245604cf72d7516",
+  "proofSha256": "704be0583402a0177ad0f73c1cc215b3ec2523eab2f6b85ff44323e4cb53727b",
+  "counts": {
+    "reason": {
+      "approved": 14,
+      "rejected": 184,
+      "pending": 0
+    },
+    "expectation": {
+      "approved": 170,
+      "rejected": 28,
+      "pending": 0
+    },
+    "result": {
+      "approved": 30,
+      "rejected": 168,
+      "pending": 0
+    }
+  },
+  "fields": 594,
+  "nativeReplay": false
+}

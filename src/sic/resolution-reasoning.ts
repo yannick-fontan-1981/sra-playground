@@ -1,3 +1,17 @@
+import { measuredObservation } from './measured-observation.ts';
+import { framedTrial } from './clarity-continuity-return.ts';
+import { interactionFinding } from './clarity-interactions.ts';
+import { routeObservation } from './route-observation.ts';
+import { observedDetailConfirmation } from './observed-detail-confirmations.ts';
+import { probeFinding } from './probe-findings.ts';
+import { observedPair, observedRelayPose } from './observed-relay-pose.ts';
+import { transportPhysicalReturn } from './transport-physical-return.ts';
+import { indicatorFinding } from './indicator-finding.ts';
+import { observedReception } from './reception-obligations.ts';
+import { displayPhysicalReturn } from './display-physical-return.ts';
+import { patternFinding } from './pattern-finding.ts';
+import { enhancedPhysicalResult as physicalResult } from './physical-results.ts';
+import { measureChoiceReturn, type ObservedBoards } from './measure-choice-return.ts';
 import { measureChangedRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { transportStepReturn } from './transport-step-return.ts';
 import { completionReading } from './completion-reading.ts';
@@ -37,6 +51,8 @@ export interface ResolutionReasoning {
   readonly why?: Clause;
   readonly expected?: Clause;
   readonly finding?: Clause;
+  readonly observation?: Clause;
+  readonly physicalEvidence?: NonNullable<ReturnType<typeof measureChoiceReturn>>['facts'];
   /** A complete measured account already includes the relevant physical and official return. */
   readonly findingCoversObservation?: true;
   readonly decision?: 'continue' | 'end' | 'revise';
@@ -410,7 +426,7 @@ export function timedSlideRefutation(receipt: DirectionalReturn, choice: NonNull
 }
 
 export function projectResolutionReasoning(receipt: DirectionalReturn, plan: NativeResolution | null, won: boolean,
-  boards?: { readonly before: NativeRows; readonly after: NativeRows; readonly frames?: readonly NativeRows[] }): ResolutionReasoning | undefined {
+  boards?: ObservedBoards & { readonly entry?: NativeRows }): ResolutionReasoning | undefined {
   const legacy = projectLegacyResolutionReasoning(receipt, plan, won, boards);
   const choice = plan?.resolutionEvidence?.choice;
   if (!choice) return legacy;
@@ -422,16 +438,14 @@ export function projectResolutionReasoning(receipt: DirectionalReturn, plan: Nat
   // selector can refine the generic preview before its counts are used.
   const selector = prepared && prepared.schema === 'sic.preview-return.v1' && !prepared.outline && choice.facts.selector
     ? measuredFinding(receipt, plan, won, boards) : undefined;
-  const preparedFinding = prepared
-    ? selector ?? composePreparedReturn(prepared, won ? undefined : receipt)
-    : preparedPhysicalReturn(receipt, choice, won, boards);
   const routeReturn = choice.criterion.startsWith('route_intervention.') && readObservedRouteReturn(receipt.nativeCheck?.observationFacts,
     choice.capturedAt.observationRef, receipt.nativeCheck?.observationRef);
   const routeFinding = routeReturn ? observedRouteReturnClause(routeReturn) : undefined;
   const inputReturn = choice.criterion.startsWith('input.') && readInputReturn(receipt.nativeCheck?.observationFacts,
     choice.capturedAt.observationRef, receipt.nativeCheck?.observationRef ?? '');
   const inputFinding = (inputReturn ? observedInputPatternReturn(inputReturn, choice, receipt, won, boards)
-    ?? composeInputReturn(inputReturn, distinguishesTint(choice.clause)) : undefined)
+    ?? composeInputReturn(inputReturn, distinguishesTint(choice.clause))
+    : framedTrial(choice, receipt.nativeCheck?.observationFacts, receipt.nativeCheck?.observationRef))
     ?? (!won && boards ? directProbeFinding(choice, receipt, boards) : undefined);
   const markedFinding = observedMarkedReturn(choice, receipt, won);
   const carryFinding = observedCarryContact(choice, receipt, won, boards);
@@ -457,16 +471,47 @@ export function projectResolutionReasoning(receipt: DirectionalReturn, plan: Nat
   const fieldFinding = observedFieldReturn(plan, receipt, won, boards) ?? fieldRepairReturn(receipt, choice, won, boards);
   const completion = won && receipt.nativeCheck?.family === plan?.family
     ? completionReading(choice, receipt, completedLevel(receipt.fromLevel), boards) : undefined;
-  const measured = compartment ? composeCompartmentReturn(compartment)
-    : preparedFinding ?? travelReading(choice, receipt, won, boards) ?? transportStepReturn(choice, receipt, won, boards)
-      ?? inputFinding ?? routeFinding ?? markedFinding ?? carryFinding ?? materialFinding ?? codeFinding ?? arrivalFinding ?? crossingFinding ?? poleFinding ?? fieldFinding
-      ?? completion ?? measuredFinding(receipt, plan, won, boards)
+  const physical = plan?.family === receipt.nativeCheck?.family ? measureChoiceReturn(receipt, choice, won, boards) : undefined;
+  // A stationary preview is a statement about the settled board. Keep the
+  // intervening animation separate from the measured position of the piece.
+  const preview = prepared && prepared.schema === 'sic.preview-return.v1' && prepared.status === 'contradicted' &&
+    prepared.actual && prepared.actual.every((n,i)=>n===prepared.from[i]) && !won &&
+    receipt.publicResponse?.transient && boards?.frames?.length &&
+    JSON.stringify(boards.before)===JSON.stringify(boards.after)
+    ? receipt.publicResponse.transient : undefined;
+  const preparedFinding = prepared && preview ? sentences(
+    action('show',{subject:reference('frame',preview.frame),object:noun('change',{article:'a',modifier:'temporary'}),tense:'past'}),
+    action('match',{subject:noun('board',{modifier:'settled'}),object:noun('board',{modifier:'initial'}),tense:'past'}),
+    composePreparedReturn(prepared)) : prepared
+      ? selector ?? composePreparedReturn(prepared, won ? undefined : receipt) : undefined;
+  const observation = measuredObservation(receipt, plan, won, boards);
+  const guard=receipt.nativeCheck ? {reason:receipt.nativeCheck.reason ?? null,matched:receipt.nativeCheck.matched ?? null} : undefined;
+  const detail = (boards && plan?.family === receipt.nativeCheck?.family ? observedPair(choice,receipt,won,boards.frames?.length??0) : undefined) ?? observedDetailConfirmation(choice,guard,won) ?? observedRelayPose(choice,guard,won) ?? observedReception(choice,guard,won)
+    ?? (boards && plan?.family === receipt.nativeCheck?.family ? transportPhysicalReturn(receipt,choice,won,boards) : undefined)
+    ?? (boards && plan?.family === receipt.nativeCheck?.family ? displayPhysicalReturn(receipt,choice,won,boards) : undefined)
+    ?? (boards && !inputFinding && plan?.family === receipt.nativeCheck?.family ? probeFinding(receipt,choice,won,boards) : undefined)
+    ?? routeObservation(receipt,plan,won,boards);
+  // A repair with a captured click and footprint must use the bound reader.
+  // An invalid bound witness must not fall through to the older pattern proof.
+  const boundRepair = choice.criterion === 'field-repair.model-consensus-and-independent-rewrite.v1'
+    && ('click' in choice.facts || 'size' in choice.facts || 'stepEffectKnown' in choice.facts);
+  const pattern = (boards && plan?.family === receipt.nativeCheck?.family ? interactionFinding(receipt, choice, won, boards) : undefined)
+    ?? (boundRepair ? undefined : patternFinding(receipt, plan, won, boards)) ?? indicatorFinding(receipt, plan, won, boards);
+  const measured = pattern ?? (compartment ? composeCompartmentReturn(compartment)
+    : preparedFinding ?? physical?.clause ?? preparedPhysicalReturn(receipt, choice, won, boards)
+      ?? travelReading(choice, receipt, won, boards) ?? transportStepReturn(choice, receipt, won, boards)
+      ?? inputFinding ?? routeFinding ?? markedFinding
+      ?? carryFinding ?? materialFinding ?? codeFinding ?? arrivalFinding ?? crossingFinding ?? poleFinding ?? fieldFinding
+      ?? detail ?? completion ?? measuredFinding(receipt, plan, won, boards)
       ?? (!won && boards && plan?.family === 'sic_cavity_access'
-        ? timedSlideRefutation(receipt, choice, boards.before, boards.after) : undefined);
+        ? timedSlideRefutation(receipt, choice, boards.before, boards.after) : undefined)
+      ?? (boards && plan?.family === receipt.nativeCheck?.family ? physicalResult(receipt, choice, won, boards) : undefined));
   const finding = measured ?? legacy?.finding ?? observedBoardClause(receipt, won);
   return {
     goal: choice.goal ?? legacy?.goal ?? choiceCommandGoal(receipt.command, receipt.clickPosition),
     why: choiceReasonClause(choice), expected: choice.expected ?? legacy?.expected,
+    ...(observation ? {observation} : {}),
+    ...(physical && finding === physical.clause ? { physicalEvidence: physical.facts } : {}),
     finding, evidenceRef: receipt.nativeCheck?.observationRef ?? choice.capturedAt.observationRef,
     ...(measured ? { findingCoversObservation: true as const } : {}),
     ...(legacy?.decision ? { decision: legacy.decision } : {}),

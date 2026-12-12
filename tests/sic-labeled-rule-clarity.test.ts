@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { captureChoiceRationale } from '../src/sic/choice-rationale.ts';
 import { labeledRuleChoiceRationale, type LabeledPredicate, type LabeledRuleChoiceFacts } from '../src/sic/choice-labeled-rule-rationale.ts';
-import { renderSentence } from '../src/sic/reasoning-english.ts';
+import { renderSentence, isReasoningClause, action, count } from '../src/sic/reasoning-english.ts';
 
 const current = 'labeled-clarity:epoch:1:revision:5:frame:abcdef02';
 const palette = ['#FFFFFF', '#CCCCCC', '#999999', '#666666', '#333333', '#000000',
@@ -37,7 +37,7 @@ function conjunctionCase(equal: boolean, yellow: number): LabeledRuleChoiceFacts
     grammar: [atom('equal-ends', 'ENDPOINT_EQUAL', 'EQ', true), atom('one-yellow', 'COUNT:11', 'EQ', 1),
       { node_ref: 'both-conditions', kind: 'AND', child_refs: ['equal-ends', 'one-yellow'], feature_ref: null, comparator: null, value: null }],
     features: [{ feature_ref: 'ENDPOINT_EQUAL', value: equal }, { feature_ref: 'COUNT:11', value: yellow }],
-    queryValues: equal ? [9, 11, 9] : [9, 11, 8],
+    queryValues: [9, ...Array(yellow).fill(11), equal ? 9 : 8],
   };
 }
 
@@ -78,7 +78,7 @@ test('the conjunction retains each condition and its current value, including th
   const choice = labeledRuleChoiceRationale(conjunctionCase(false, 1), [current]);
   assert.ok(choice);
   const why = renderSentence(choice.clause, palette);
-  assert.match(why, /first symbol and the last symbol have the same color and the count of the yellow symbols equals 1 symbol/);
+  assert.match(why, /first symbol and the last symbol have the same color and the sequence contains exactly 1 yellow symbol/);
   assert.match(why, /first symbol and the last symbol have different colors/);
   assert.match(why, /This sequence contains 1 yellow symbol/);
   assert.match(why, /condition does not hold.*orange label/);
@@ -158,4 +158,20 @@ test('consecutive positions describe the true property; one split color is suffi
   assert.equal(witness.result, false);
   assert.equal(witness.features[0]!.value, false);
   assert.deepEqual(split.facts.queryValues, [8, 9, 9, 8, 11]);
+});
+
+test('an exact count must agree with the symbols visible before the choice', () => {
+  const rule = conjunctionCase(true, 1);
+  const asked = { ...rule, grammar: rule.grammar.map(node =>
+    node.feature_ref === 'COUNT:11' ? { ...node, value: 2 } : node),
+    features: rule.features.map(feature => feature.feature_ref === 'COUNT:11' ? { ...feature, value: 2 } : feature) };
+  assert.equal(labeledRuleChoiceRationale(asked, [current]), undefined);
+  const reason = labeledRuleChoiceRationale({ ...asked, queryValues: [9,11,11,9] }, [current]);
+  assert.ok(reason && isReasoningClause(reason.clause));
+  assert.match(renderSentence(reason.clause, palette), /The rule selects.*contains exactly 2 yellow symbols/);
+  const opposite = { ...asked, queryValues: [9,11,11,9], grammar: asked.grammar.map(node =>
+    node.feature_ref === 'COUNT:11' ? { ...node, comparator: 'NE' } : node) };
+  assert.equal(labeledRuleChoiceRationale(opposite, [current]), undefined);
+  for (const n of [-1, 1.5]) assert.equal(isReasoningClause(action('contain', {
+    object: { ...count('symbol', n), quantity: 'exactly' } })), false);
 });

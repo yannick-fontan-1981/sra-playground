@@ -1,0 +1,114 @@
+jeu,action,pistes,statut,relation_examinee,limite
+AMZE,1,C05,citée,La flèche de départ mène au palier dont la flèche suivante prolonge la route en trois sauts.,La première arrivée ne vérifie pas les deux autres.
+AR25,255,C03,citée,Deux axes et les copies réfléchies interviennent dans la couverture projetée de 48 à 60 cases.,Un passage ne départage pas tous les modèles de réflexion possibles.
+AS66,147,C12,citée,Un obstacle avance avant la glissade et les deux ouvertures doivent être occupées au même retour.,Observer le mouvement de la pièce seule ne suffit pas à mesurer la phase.
+BP35,5,C08,citée,Une tuile bloque la colonne. Sa suppression peut libérer la descente.,Une descente réussie ne prouve pas que cette suppression soit nécessaire.
+CASC,74,C06,citée,Deux branches convergent. Occuper la jonction pourrait retarder une arrivée concurrente.,Ce pas place le curseur. Il ne teste pas encore l’exclusion.
+CATL,1,CONSENSUS,citée,Deux règles compatibles avec vingt exemples choisissent la même étiquette violette.,L’acceptation de la réponse laisse les deux règles possibles.
+CATR,114,C11,citée,Une commande devrait rapprocher deux paires adjacentes dans un plan à huit changements.,Le contrôle local ne valide pas les huit changements.
+CAVA,64,C10,implicite,La route pourrait conserver l’accès aux trois marques malgré la disparition possible d’un support quitté.,La position atteinte ne montre pas qu’un retour sur ce support soit interdit.
+CD82,1,C13,citée,"Parmi cinq commandes, la commande retenue distingue quatre prédictions sur le tracé ou le mouvement.",La raison cite aussi l’ajustement et l’ordre. Le gain seul n’est pas isolé.
+CGWL,167,C04,citée,L’objet a suivi le porteur. Un lâcher compatible avec les paires déjà obtenues doit le laisser en place.,La conservation pendant le transport et la stabilité après lâcher diffèrent.
+CLRS,61,C09,citée,Le chevauchement de trois couches rend utile de tester une sélection indépendante.,Un indicateur de sélection ne prouve pas un mouvement indépendant.
+CN04,1,C11,citée,La première commande non mesurée teste quelle pièce répond.,L’ordre des commandes suffit à expliquer ce premier choix.
+COLM,88,C04,implicite,Le groupe doit conserver son ordre lors du décalage qui prépare le placement.,Le choix documente surtout les effacements prévus au pire cas. L’invariant vient de la projection.
+COMB,65,C12,citée,Une carte encore inexplorée permet de tester un cycle de trois valeurs.,Un seul changement de valeur n’établit pas une période.
+CONN,66,C02,citée,"Il manque une pièce à une ligne de quatre à la ligne 3, colonne 6.",Cette fermeture n’établit pas la périodicité d’un motif et ne renseigne pas le clic V8.
+CRAF,106,C01,citée,Un symbole magenta correspond à une demande ouverte et peut la satisfaire directement.,La couleur et la forme n’ont pas été dissociées.
+CWSE,195,C01,citée,Le placement doit faire coïncider position et couleur du récepteur.,Un succès conjoint ne montre pas si les deux attributs sont nécessaires.
+DAME,65,C04,citée,La capture doit préserver la couleur bleue du dernier survivant.,La trajectoire la plus courte pourrait conduire au même choix.
+DC22,1,C13,citée,Deux arrivées accessibles permettent de distinguer la pièce commandée.,Déplacement observé et réemploi ultérieur de l’identité restent distincts.
+DICO,35,C13,citée,Le test d’un groupe de 180 parmi 360 candidats ramène le pire reste à 180 sous l’hypothèse d’un déclencheur unique.,Le groupe ne fournit aucune règle pour réidentifier une source après permutation du câblage.
+DNOI,48,C02 CONSENSUS,citée,"Trois modèles et quinze correspondances indiquent le cyan en (16,14) à la place du rouge.",La réparation est locale au motif. Une zone extérieure évolue aussi.
+ELAS,268,C01,citée,L’exemple et le déplacement mesuré fixent la case de destination de la pièce jaune.,Le choix entre plusieurs exemples incompatibles reste ouvert.
+ESCT,6,C08,inconnue,La projection associe l’ajustement du contour au test d’ouverture du cadre.,Le corpus d’exemples contient ici une autre session locale. L’attribution de cette attente dans le choix F reste ouverte.
+ETAG,131,C10,citée,Les franchissements précédents ont révélé une sortie. L’approche conserve le même contexte.,La conservation est recherchée. Sa nécessité n’a pas été isolée.
+EVAS,64,C12,citée,"Depuis une case hors de la lumière et de la patrouille, vérifier si la même exposition revient.",Un retour seul ne fixe pas la durée de la fenêtre.
+FITE,58,C12,non couverte,Le choix compare l’exposition immédiate de quatre mouvements durant les sept tours restants.,Une baisse immédiate du risque ne teste pas la périodicité des adversaires.
+FOGW,2,C13,citée,"Après une identification ambiguë, essayer la direction inverse pour retrouver une pièce unique.",L’identification obtenue ne démontre pas une comparaison de tous les gains possibles.
+FT09,42,C11,inconnue,La projection attend une modification de cinq cellules et la conservation du reste du champ.,Le détail d’explicabilité local ne peut pas servir de choix natif du run F.
+FUIT,1,C11,citée,La route de dix-sept mouvements suppose une réponse de la cible. La direction du premier retour peut l’infirmer.,La projection rapporte une cible partie à droite et douze autres modèles favorisés. Elle ne mesure pas l’effet de la mise à jour sur le choix suivant.
+G50T,6,C05,citée,Une ligne visible relie le contact à une obstruction distante et suggère de tester le lien.,Le geste est encore à deux pas du contact.
+GABA,447,C04,citée,Trois tuiles alignées avec leurs récepteurs doivent y rester après le détachement.,Le crédit final ne démontre pas le maintien de chaque tuile au-delà du changement de niveau.
+GARE,1,C01,inconnue,La projection rapproche deux bandes parallèles et suggère de tester le support entre elles.,Le critère et les faits du choix sont absents de l’extrait.
+GIGO,57,C04,citée,L’alignement du passage déplace aussi les sept pièces intérieures de la structure.,Le déplacement global ne suffit pas à établir une liaison rigide dans les autres orientations.
+GLOB,12,C11,citée,"Le programme projeté atteint le but si trois marques voisines dévient la pièce, mais échoue dans le modèle sans cet effet.",La comparaison entre modèles n’est pas un retrait expérimental du lien.
+GMAP,1,C05,citée,Le cyan d’une liaison non vérifiée manque aux emplacements visibles. Atteindre la marque peut tester cet accès.,L’approche et l’acquisition de l’accès sont deux événements.
+GORI,30,C13,non couverte,Deux commandes sont inédites dans cette comparaison. Leur ordre classe Gauche en premier.,Le choix ne compare pas ce que les deux essais pourraient apprendre.
+GRAV,71,C04,citée,Le modèle de gravité conserve deux contacts concordants tout en en produisant un autre.,La concordance instantanée ne garantit pas une liaison durable.
+GRIL,40,C11,citée,Un indicateur associé à une arrivée antérieure invite à vérifier la couverture de la marque actuelle.,La couverture observée est aussi compatible avec une arrivée dans une zone plus large.
+HANO,60,C04,citée,Placer une largeur de sept sur une largeur de onze conserve l’ordre des largeurs.,Une pose permise ne teste pas l’interdiction de l’ordre inverse.
+HOLE,52,C01,citée,La région et l’exemple ont deux poches et le pigment actif correspond au rouge attendu.,Le nombre de poches et les autres ressemblances restent confondus.
+HPDL,35,C08,citée,La seule configuration compatible retenue exige un réglage violet du récepteur.,Le geste prépare le dispositif et ne déclenche pas encore les captures.
+ISOS,2,C02,implicite,La face apparue reste moins haute que la référence. Un clic pourrait prolonger les côtés jusqu’à la hauteur attendue.,La croissance locale ne garantit pas qu’elle s’arrête à la référence.
+KA59,205,C12,citée,Deux fronts n’ont pas de cycle mesuré. Un mouvement jugé sûr permet d’observer leur extension.,Une mesure ne détermine pas la période.
+KATA,104,C06,citée,Cinq cellules doivent tenir dans la région restante sans chevauchement.,La sélection seule ne teste pas la possibilité physique de superposition.
+KEYD,1,C01,citée,La forme de l’objet correspond à la marque du passage fermé et motive une approche.,Le contact et le transfert restent à effectuer.
+KLOT,1,C09,inconnue,La projection distingue la sélection d’une pièce et l’effet de la direction suivante.,La variation de pixels ne remplace ni le critère manquant ni la preuve de commande de la pièce.
+LF52,521,C04,implicite,Le mouvement pourrait déplacer quatre rails ensemble et maintenir les appuis du saut futur.,La raison cite le déplacement à droite déjà confirmé. Le déplacement conjoint vient de la projection.
+LIFE,107,C09,citée,Six cadres ont besoin d’une pièce. La marque répétée pourrait la fournir.,L’apparition d’une pièce ne prouve pas qu’elle convienne aux six cadres.
+LKEY,90,C13,citée,Le test du profil cherche à distinguer modification de hauteur et changement d’ordre.,Le geste déplace la sélection. L’outil n’est pas encore éprouvé.
+LOGI,22,C13,non couverte,Le choix classe 63 réglages par activation attendue sous les hypothèses compatibles et par coût de préparation.,"De nombreuses hypothèses interviennent, mais ce critère ne classe pas les réglages selon le nombre de règles éliminées."
+LP85,2,C01,implicite,La cible pourrait exiger le déplacement de la couleur jaune jusqu’à la marque.,Le geste rapproche le jaune sans fournir le test de la destination.
+LS19,332,C04,citée,La route préserve jusqu’à la sortie le motif déjà conforme.,La préservation seule ne prouve pas qu’une variation aurait bloqué l’arrivée.
+LS20,346,C08,citée,Corriger l’orientation en conservant la forme requiert deux contacts et une recharge selon le budget projeté.,Le pas d’approche ne démontre ni l’effet du contact ni le succès du parcours.
+M0R0,210,C08,citée,Une pièce peut maintenir la plaque pendant que l’autre ajuste l’écart pour la rencontre.,Le crédit obtenu avec maintien ne vérifie pas le comportement après retrait.
+MEMO,44,C01 CONSENSUS,citée,Trois règles soutiennent la même figure et une observation antérieure autorise une différence de taille.,La transformation exacte utilisée ne se déduit pas de cet accord.
+MIND,70,C13,citée,"Parmi cinquante-deux essais comparés, le choix limite le pire reste prévu à 155 des 7 776 réponses.",Cette étape inscrit une première tuile. La réponse complète n’est pas soumise ici.
+MOTO,1,C11,inconnue,La projection propose de suivre la trajectoire et le changement de direction près d’un poteau.,Le mouvement transitoire ne donne pas le critère absent du choix.
+ONDE,39,C11,citée,Deux boutons se ressemblent. Vérifier si celui de droite décale les trois profils.,L’ordre fixe suffit à choisir le bouton de droite.
+PIPE,2,C05,citée,Un coude ouvert vers le bas et la gauche doit pivoter pour raccorder le haut et la gauche.,Une orientation correcte ne prouve pas la propagation du flux complet.
+POLA,26,C13,citée,"Faute de route déjà mesurée, une expérience peut séparer plusieurs rotations.",La sélection de la pièce précède la rotation.
+PORT,3,C10,citée,Deux visites restent à confirmer. La route conduit à une ouverture encore non vérifiée.,Une étape du trajet ne prouve ni la visite finale ni sa persistance.
+PRTL,75,C11,citée,L’indicateur d’arrivée doit être revalidé dans le nouvel arrangement.,La concordance de la position ne prouve pas le caractère causal de l’indicateur.
+R11L,1,C11,inconnue,La projection prévoit que la pièce centrale reste à mi-distance des deux repères.,"Le milieu est retrouvé dans le récit, mais le critère et les faits de choix sont inconnus."
+RE86,489,C01,citée,Quatre marques exigent le jaune. Le changement mesuré du vert au cyan prépare la suite.,Le cyan intermédiaire ne démontre pas le jaune final.
+RECR,2,C08,citée,Le renfort violet respecte le quota et conserve une route viable pour les rencontres.,L’insertion du renfort ne garantit pas les rencontres suivantes.
+REGN,2,C13,citée,"Après avoir déplacé un contour rouge avec Gauche, essayer Droite pour comparer les effets.",La fin du niveau ne prouve pas que la distinction soit réutilisée.
+REWI,31,C14,citée,Une seule des 1 749 fenêtres correspond à l’échantillon. Sa sélection peut suffire au passage.,La transition ne permet pas d’isoler les attributs indispensables de la fenêtre.
+RSWP,61,C08,citée,L’activité retenue prépare la matière nécessaire en tenant compte des deux pièces en stock.,Le réglage de la tâche ne prouve pas la disponibilité future du matériau.
+S5I5,2,C10,implicite,Une pression a ajouté trois pixels à la jauge. Répéter pourrait réduire l’écart restant entre huit et vingt-quatre.,Une hausse locale ne garantit pas une progression monotone jusqu’au but.
+SB26,124,C14,citée,Les huit cases correspondent à la référence. Espace teste une validation distincte.,Ce passage après soumission ne montre pas si l’attente seule aurait suffi.
+SC25,107,C01,citée,Le plus petit exemple fournit le motif requis par le transfert.,La concordance du motif ne prouve pas la nécessité du critère de taille.
+SELE,97,C11,citée,La ligne visible suggère qu’une commande sélectionne le relais auquel elle aboutit.,Une réponse unique ne sépare pas la liaison visible d’une association fixe.
+SEQN,38,C10,citée,Ajouter le symbole manquant à une rangée doit préserver les préfixes acquis des autres rangées.,Un geste sans perte ne garantit pas cette indépendance pour les autres commandes.
+SERI,1,C02,citée,Une seule des trois cartes satisfait le motif dont la forme est conservée.,Une carte compatible ne sépare pas toutes les règles qui la désignent.
+SIGN,4,C09,citée,L’acteur occupe une marque non éprouvée. Appuyer pourrait modifier cette marque.,Un changement local ne suffit pas à établir la fonction de la marque.
+SK48,348,C10,citée,Le contact doit prolonger le préfixe ordonné de trois à quatre pièces.,Un passage n’établit pas que les autres ordres échouent.
+SKBN,91,C08,citée,La prochaine poussée exige une position derrière la pièce mobile.,Le déplacement préparatoire n’est pas la poussée.
+SMLP,51,C12,citée,Deux acteurs partagent un récepteur. Le lancement permet de comparer leurs temps d’arrivée.,La simultanéité et sa nécessité pour gagner sont deux questions.
+SNAR,1,C13,citée,Une case du trajet est inconnue. Une des deux impulsions peut lever cette incertitude.,Une révélation n’établit pas que ce test soit le plus informatif.
+SP80,76,C07,implicite,La barre marquée pourrait fournir une seconde source tout en laissant trois pièces accessibles.,Une source physique supplémentaire ne démontre ni que deux mesures soient nécessaires ni qu’elles soient distinguées par provenance.
+SPOR,37,C11,inconnue,La projection compare les changements de deux chambres pendant une même commande.,La session locale documentée à part ne prouve pas le choix F.
+SS01,444,C14,citée,Une arrivée sur la marque correspondante avait terminé un autre niveau et justifie la route projetée.,Le passage n’identifie pas tous les prérequis.
+SS02,463,C08,citée,La poussée future exige que l’acteur atteigne sa position d’appui.,Le pas préparatoire ne donne pas le retour de la poussée.
+SS03,343,C08,citée,La traction mesurée exige un voisin et une case libre. La préparation pourrait ouvrir un passage et en fermer un autre.,L’approche ne teste pas encore la traction.
+SS04,443,C08,citée,Le passage exige selon le modèle que la commande soit maintenue.,La nécessité du maintien n’est pas isolée par le crédit final.
+SS05,356,C08,citée,Un objet peut continuer à tenir la commande après le départ de l’acteur.,Un maintien durant un mouvement ne fixe pas sa durée utile.
+SS06,5,C08,citée,Déposer l’objet sur la commande pourrait libérer les deux acteurs pour traverser.,L’acteur se rapproche de l’interaction. Les deux traversées ne sont pas encore observées.
+SS07,5,C04,citée,Vérifier si le retrait de l’acteur entraîne l’objet après le contact.,Le pas actuel prépare la position de contact.
+SS08,335,C10,citée,"Après maintien du passage, libérer la commande pourrait conserver les appuis déjà chargés.",Le choix expose la question. L’effet immédiat change seulement la pièce sélectionnée.
+SS09,605,C08,citée,Une pièce mobile pourrait maintenir la commande pour rendre les passages utilisables par les deux acteurs.,Un changement du passage ne démontre pas la traversée des deux acteurs.
+STCK,52,C14,implicite,Une séquence dont le pire cas ne laisse aucune des deux couches pourrait suffire au passage.,Le choix minimise les couches restantes. Il n’établit pas à lui seul la condition de victoire.
+SU15,110,C01,citée,La recette mesurée associe deux pièces de couleur et taille compatibles pour préparer la demande.,Une combinaison réussie ne prouve pas l’unicité de cette recette.
+SWCH,152,C13,citée,La route exige la géométrie d’une zone encore inconnue. La commande peut la révéler.,Une révélation utile ne prouve pas une comparaison du gain avec les alternatives.
+SYME,59,C03,implicite,"Les témoins (52,14), (8,42), (52,42) de la cellule (8,14) sont compatibles avec deux réflexions autour de x=30 et y=28.",Le choix cite un consensus sur le cyan. Les quatre coins sont aussi compatibles avec des translations. Ne pas substituer le clic V8.
+TEQU,106,C07,implicite,La largeur et la position permettent au tablier de répartir sa charge sur deux appuis latéraux.,La coopération mécanique ne prouve pas l’obligation de collecter deux informations.
+THER,42,C02,citée,Une seule disposition satisfait les totaux des lignes et colonnes et requiert deux cellules remplies dans le tube choisi.,L’unicité ne vaut que dans les dispositions considérées.
+TICT,58,C02,citée,"Une marque à la ligne 3, colonne 3 doit compléter une ligne de trois.",Une ligne achevée n’autorise pas à remplir tout vide visuel.
+TN36,2,C11,citée,La modification d’une instruction prépare un déplacement mesuré d’une case vers le bas.,L’édition seule ne prouve pas le déplacement de la pièce.
+TR87,151,C01,citée,La règle retenue correspond aux deux exemples observés.,Deux exemples ne séparent pas toutes les transformations possibles.
+TRCP,143,C07,implicite,Deux pigments associés à une recette antérieure produisent le cyan dans le canal ouvert.,Un pigment est déjà cyan. Ce retour ne distingue pas le mélange d’une seule contribution cyan.
+TRIA,97,C11,citée,Les effets mesurés prédisent une route de deux clics vers la destination.,Le premier déplacement ne valide pas la composition complète.
+TU93,177,C12,citée,Le déplacement doit atteindre la case libre avant le mouvement de la patrouille.,L’ordre relatif n’est pas une preuve de périodicité.
+UPST,1,C13,non couverte,"À historique d’essais égal, la taille de 539 contre 538 pixels classe le premier clic.",La taille ne compare pas les hypothèses que le retour pourrait éliminer.
+VALV,1,C11,inconnue,La projection interroge l’effet à distance du plus petit carré encadré.,Les changements de plusieurs jauges ne restituent pas les faits du choix absent.
+VC33,144,C10,citée,Un transfert devrait réduire les écarts à la référence de vingt-quatre à vingt-deux.,Une amélioration locale ne garantit pas la convergence.
+VOIS,126,C08,citée,Le mouvement prévu doit libérer une place pour la pièce restante.,Le premier geste sélectionne seulement la pièce.
+WA30,3,C09,citée,Une bordure a changé au contact. Espace pourrait réaliser l’attache nécessaire au transport.,Une bordure modifiée ne démontre pas le mouvement conjoint.
+WEAV,1,C13,citée,Deux couleurs différentes au croisement permettent de tester quelle contribution persiste.,Le clic ne change pas la case. Le test exige encore la direction suivante.
+ZIPP,78,C14,citée,La route doit visiter les vingt-quatre cellules restantes avant l’extrémité.,Une extension de la trace ne prouve pas que l’arrivée prématurée soit interdite.
+ZIPP,24,C11,citée,L’indicateur d’un niveau antérieur suggère une arrivée exacte sur la marque.,La couverture rapportée laisse possible une règle plus large.
+WA30,548,C11,citée,Un indicateur réemployé prédit une arrivée à la marque après Droite.,"La pièce suivie se déplace ailleurs. L’arrivée exacte est contredite, pas l’existence du mouvement."
+RECR,90,C11,citée,Espace doit tester si la pièce recouvre la marque comme au niveau antérieur.,Le suivi est perdu. La couleur à destination ne remplace pas l’identité de la pièce.
+DICO,71,C13,non couverte,Aucun groupe vérifié ne divise les candidats encore possibles. Le premier candidat dans l’ordre est essayé.,Le succès du dernier geste ne démontre pas que le tri par ordre soit informatif.

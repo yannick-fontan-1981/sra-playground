@@ -1,0 +1,564 @@
+{
+  "SS03": {
+    "reason": [
+      [
+        "6",
+        "L’essai de séparation localise l’objet adjacent dans le quadrillage utilisé au geste suivant."
+      ],
+      [
+        "7,18-21,27,30-32",
+        "La traction libère la case de l’acteur. La position prévue pour la prochaine traction distingue la répétition immédiate d’une reprise après déplacement."
+      ],
+      [
+        "8,35,38",
+        "La pièce qui suit doit prendre le relais sur la marque. Les autres contrôles occupés doivent le rester."
+      ],
+      [
+        "39-44",
+        "Le trajet conserve toutes les marques sans entraîner de pièce à la suite du mouvement."
+      ],
+      [
+        "45-47,74,177,215,271,331",
+        "La dernière approche distingue le maintien des marques, le franchissement et la validation encore attendue."
+      ],
+      [
+        "69,274,425,441,459",
+        "Le sens de la commande et la fermeture permettent de distinguer la traction de la poussée imposée à la file."
+      ],
+      [
+        "161-170",
+        "La position d’approche et le maintien de l’autre contrôle rendent intelligible la double ouverture projetée. La pression reste future même hors du préfixe de marche."
+      ],
+      [
+        "273,307,315-318",
+        "Le geste prépare la pression. La projection conservée distingue la fermeture simple du déplacement forcé et de ses suites éventuelles."
+      ],
+      [
+        "294-298,301-302,413,477-479",
+        "La case d’approche est reliée à la traction prévue. Une seconde traction reste conditionnelle."
+      ]
+    ],
+    "expectation": [
+      [
+        "6",
+        "L’alternative entre suivre et rester porte sur la case qui sera libérée, dans le même quadrillage."
+      ],
+      [
+        "8,35,38",
+        "Contrôler séparément le départ de l’acteur et la prise du relais par la pièce."
+      ],
+      [
+        "45-47",
+        "La position prévue est distincte du maintien de la couverture et de la validation finale."
+      ],
+      [
+        "272",
+        "Les hypothèses concurrentes partagent le déplacement. Vérifier le motif découvert sur la case libérée."
+      ]
+    ],
+    "result": [
+      [
+        "6,8,35,38",
+        "Les motifs et leurs positions confirment la traction, puis le maintien des marques par les pièces."
+      ],
+      [
+        "37",
+        "La barrière change malgré une arrivée correcte. La contradiction native impose de réexaminer la suite."
+      ],
+      [
+        "45-47,74,137,177,215,271,331,491",
+        "Distinguer le maintien vérifié en marche et la fin officielle avec position visible avant changement de scène."
+      ],
+      [
+        "63,69,274,304,319,425,441,459,483",
+        "Le contrôle, les barrières visibles et la nouvelle extrémité occupée de la file sont mesurés séparément. La description ne suppose pas une identité des pièces intermédiaires."
+      ],
+      [
+        "103,171,209,266,308,411",
+        "La pression et les états ouverts ou fermés sont lus sur les motifs attendus, y compris en cas de double ouverture."
+      ],
+      [
+        "272",
+        "Le déplacement découvre une barrière ouverte. Sa dépendance n’est pas encore établie."
+      ],
+      [
+        "305,310,353,412,426,442,460",
+        "La libération du contrôle et la réouverture sont vérifiées séparément de la traction éventuelle."
+      ]
+    ]
+  },
+  "DC22": {
+    "reason": [
+      [
+        "1",
+        "Deux candidats différenciés motivent l’essai directionnel avant attribution du contrôle."
+      ],
+      [
+        "43,96",
+        "L’unique commande du panneau restant à mesurer est repérée par couleur et position."
+      ],
+      [
+        "252",
+        "La commande réutilise la liaison des deux plateformes depuis la position effectivement occupée."
+      ],
+      [
+        "385-386",
+        "La reprise du déplacement connu distingue la position de départ compatible de la continuation sur le même sol."
+      ],
+      [
+        "387-390",
+        "La rangée d’ouvertures est une hypothèse. Le comparateur départage les directions par ordre d’essai puis par nombre de retours."
+      ],
+      [
+        "391",
+        "Deux clics restent à égalité sur les critères enregistrés. Seul leur ordre tranche."
+      ],
+      [
+        "405,492,572,578",
+        "Le contrôle connu est testé depuis une marque précise en regard de la destination concurrente."
+      ],
+      [
+        "406,459",
+        "Le changement consécutif au clic justifie de retester une direction connue dans un niveau précédent."
+      ],
+      [
+        "407-409",
+        "Séparer la sélection hypothétique, l’essai discriminant après silence visuel et le premier test d’une autre commande."
+      ],
+      [
+        "573",
+        "Le déplacement libère la zone masquée afin d’examiner la marque de départ."
+      ]
+    ],
+    "expectation": [
+      [
+        "1,252,385-386",
+        "La vérification distingue les points de départ et d’arrivée des formes pertinentes."
+      ],
+      [
+        "387-390",
+        "Comparer la position d’arrêt au même alignement d’ouvertures pour les quatre directions."
+      ],
+      [
+        "391,409",
+        "Séparer la réponse locale du bouton d’un changement distant."
+      ],
+      [
+        "405,492,572,578",
+        "Confronter le départ au repère concurrent sans présumer la destination."
+      ],
+      [
+        "406,459",
+        "Contrôler la réponse directionnelle dans la configuration modifiée."
+      ],
+      [
+        "407-408",
+        "Le silence visuel reste compatible avec plusieurs hypothèses. La réponse de chaque forme peut les départager."
+      ]
+    ],
+    "result": [
+      [
+        "1,36,41,85,90,92,280",
+        "Le déplacement mesuré distingue le sujet, les positions intermédiaires et le contrôle encore à examiner."
+      ],
+      [
+        "22,66,111,187,372,630",
+        "La position de fin est mesurée et la validation provient du retour officiel."
+      ],
+      [
+        "91,160,252",
+        "Le déplacement entre sites éloignés est confronté au transfert visé."
+      ],
+      [
+        "96",
+        "La pièce demeure sur place pendant le changement de couleur du passage. Son franchissement reste à tester."
+      ],
+      [
+        "188,204,270",
+        "Le déplacement transitoire du motif de l’outil est distingué de la surface finale identique."
+      ],
+      [
+        "335,600,602",
+        "Le point d’arrêt contredit la progression prévue. Aucune cause invisible de blocage n’est affirmée."
+      ],
+      [
+        "385-386",
+        "La position relevée concorde avec le déplacement réutilisé."
+      ],
+      [
+        "387-390",
+        "La silhouette compatible est mesurée hors des ouvertures. Le contrôle direct et le passage éventuel pendant le geste restent indéterminés."
+      ],
+      [
+        "391,409,497",
+        "Le contrôle visé et les changements hors du panneau sont distingués sans attribuer une fonction à partir du seul clic."
+      ],
+      [
+        "405,492,572,578",
+        "La silhouette visible quitte une marque et se retrouve sur l’autre."
+      ],
+      [
+        "406,459",
+        "Le sens et l’amplitude relevés après le clic étayent le retour à une commande directionnelle."
+      ],
+      [
+        "407-408",
+        "Le premier clic ne tranche pas. L’essai de déplacement laisse la forme cliquée en place et déplace la forme initiale."
+      ],
+      [
+        "454,591,593,595,597,599,603,605,607",
+        "Le suivi distingue la présence partielle du motif, le contact validé et une étape intermédiaire."
+      ],
+      [
+        "506,508,510",
+        "Le contour de l’outil est rapproché de la position prévue sans confondre alignement et transport."
+      ]
+    ]
+  },
+  "REGN": {
+    "reason": [
+      [
+        "11,21,80",
+        "La répétition suit un retour sans effet durable déjà observé. La comparaison repart de zéro et départage les deux commandes par leur ordre."
+      ],
+      [
+        "42,43,88",
+        "La séquence précédente définit le périmètre des deux compteurs. Les essais moins documentés justifient le choix."
+      ],
+      [
+        "83",
+        "La comparaison native capturée avant le geste compte zéro essai sur chacune des deux directions. L’ordre de test les départage."
+      ],
+      [
+        "84",
+        "La seconde capture préalable ne conserve qu’une direction à essayer dans cette comparaison."
+      ],
+      [
+        "87",
+        "La séquence observée a ramené une configuration connue. Il reste à tester la mobilité des parties voisines."
+      ],
+      [
+        "25,28,99,100,111,112,115-117,120-123,126-130",
+        "L’ordre distingue la direction de préparation, la distance connue et l’essai encore à faire, y compris quand la même touche sert deux fois."
+      ]
+    ],
+    "expectation": [
+      [
+        "2,4,18,82",
+        "Le point de départ et la couleur de la silhouette déjà mesurée désignent le témoin à surveiller et les réponses concurrentes."
+      ],
+      [
+        "11,21,80,83,84",
+        "Comparer les changements animés, la position finale et les commandes disponibles permet de distinguer une réaction passagère d’un effet durable."
+      ],
+      [
+        "42,43,88",
+        "La comparaison demandée porte sur les formes et les commandes avant le geste et une fois l’animation terminée."
+      ],
+      [
+        "87",
+        "Le coin supérieur du contour localise la partie suivie. Une ressemblance entre plusieurs contours peut empêcher l’identification."
+      ]
+    ],
+    "result": [
+      [
+        "2,9,19,78,104,132",
+        "Deux images successives confirment la couleur couvrant le contour. Les hauteurs mesurables et le succès officiel ne suffisent pas à identifier la règle."
+      ],
+      [
+        "4,18,82",
+        "Le témoin est comparé à sa propre position précédente et un déplacement distinct est localisé sans attribuer les deux à une même cause."
+      ],
+      [
+        "10,11,20,21,79,80,83,107",
+        "La première différence est située dans l’animation. La dernière image et les commandes sont identiques à leur état de départ."
+      ],
+      [
+        "22,24,84,105,106,110,114,124",
+        "Les positions situent les motifs correspondants. Ces déplacements apparents ne prouvent pas quel objet obéit à la commande."
+      ],
+      [
+        "25,28,99,100,111,112,115,116,120,121,126,127,130",
+        "Le repère local et le retour confirmé sur la route connue sont distingués du test qui reste à effectuer."
+      ],
+      [
+        "30,35,46,49,50,52,55,66,73",
+        "La couleur au départ et la transformation du marqueur sont vérifiées séparément. Les silhouettes concurrentes ou mal suivies ne confirment aucune arrivée."
+      ],
+      [
+        "32,89",
+        "La comparaison des images finales et des commandes établit l’absence de changement durable, avec un verdict limité à l’essai."
+      ],
+      [
+        "38,40,59,87",
+        "Le contour local et le nombre de formes semblables séparent le changement de visibilité de l’identité de la partie testée."
+      ],
+      [
+        "42,43,88",
+        "Les motifs concordants ou la plage recolorée permettent de vérifier la réponse après cette séquence sans inférer une commande causale unique."
+      ],
+      [
+        "45,51",
+        "La position projetée du premier sujet est retrouvée. Le second contour ne permet pas de confirmer le maintien prévu."
+      ],
+      [
+        "62,65",
+        "A62 conserve le doute faute de suivi. A65 oppose l’arrivée mesurée à la marque prédite et constate la contradiction."
+      ],
+      [
+        "67,68",
+        "Le bilan des couleurs confirme la préparation. La translation attendue est retrouvée séparément, sans conclure que la première étape était nécessaire."
+      ],
+      [
+        "90",
+        "Le repère de contact est atteint. La traversée et l’arrivée prévue doivent encore être contrôlées séparément."
+      ]
+    ]
+  },
+  "SS04": {
+    "reason": [
+      [
+        "49",
+        "Le chemin suppose que la case libre évite un échange. Le choix reste une projection, que le retour pourra contredire."
+      ],
+      [
+        "50-51",
+        "L’emplacement réellement retrouvé permet de viser le repère. La seconde commande exécute la fin du trajet et non sa première direction."
+      ],
+      [
+        "124,126,128",
+        "L’essai rapproche deux apparences de celles d’un ancien contact terminal. Seule la proximité projetée motive le geste."
+      ]
+    ],
+    "expectation": [
+      [
+        "50-51",
+        "L’étape intermédiaire doit laisser la marque à un pas. Au geste suivant, l’arrivée se vérifie avant la transition."
+      ],
+      [
+        "124,126,128",
+        "La position visée, le contact avec la marque et la fin du niveau sont trois vérifications distinctes."
+      ]
+    ],
+    "result": [
+      [
+        "11",
+        "Le motif retourné et l’objet se retrouvent aux deux emplacements inversés. La case préparatoire reste libre."
+      ],
+      [
+        "48",
+        "La superposition empêche le suivi de la première silhouette. La seconde reste lisible."
+      ],
+      [
+        "50-51",
+        "Une première image montre le recouvrement avant la transition. L’étape qui précède garde la marque visible."
+      ],
+      [
+        "107,109,125,127,129",
+        "La position retrouvée est distincte de la marque restée visible. La réfutation concerne ce seul essai."
+      ],
+      [
+        "108",
+        "Sept silhouettes stables sur neuf laissent plusieurs correspondances ouvertes. Le changement de la marque ne prouve pas l’arrivée."
+      ],
+      [
+        "124,128",
+        "Les deux changements de couleur sont localisés et le niveau reste ouvert. Aucune identité de pièce ne découle des deux pixels."
+      ],
+      [
+        "126",
+        "Le plateau est identique après le geste. Le contact recherché n’est pas vérifié."
+      ]
+    ]
+  },
+  "TU93": {
+    "reason": [
+      [
+        "62-64",
+        "La dernière arête mesurée établit la position. Une commande mesurée ailleurs donne un pas applicable vers la case libre visible."
+      ]
+    ],
+    "result": [
+      [
+        "31",
+        "La silhouette identifiée recouvre la marque à la position attendue."
+      ],
+      [
+        "32,34-35,65-67",
+        "Seule la bordure change. Les deux emplacements testés ne révèlent aucun déplacement."
+      ],
+      [
+        "33,68",
+        "Les translations hors des deux cases sont distinguées des silhouettes testées, y compris le mouvement transversal simultané."
+      ],
+      [
+        "142-143,161",
+        "Les positions sont vérifiées séparément. La marque du garde peut changer sans translation. La poursuite reste à éprouver."
+      ],
+      [
+        "177",
+        "L’ordre des images sépare l’arrivée de la pièce, le premier déplacement des patrouilles, leurs positions prévues et le maintien du poursuivant."
+      ]
+    ]
+  },
+  "ETAG": {
+    "result": [
+      [
+        "83,129",
+        "La position centrale et le simple recouvrement du repère sont différenciés. Le suivi de l’autre silhouette reste incertain."
+      ]
+    ]
+  },
+  "FITE": {
+    "result": [
+      [
+        "17",
+        "Les deux translations incompatibles ne suffisent pas pour identifier la pièce contrôlée."
+      ],
+      [
+        "18,28,32",
+        "Une séquence de positions adjacentes établit le remplissage de l’ouverture. La transition n’établit pas la condition de victoire."
+      ],
+      [
+        "38,47,57,64",
+        "Le premier trajet visible se termine avant le changement du dernier marqueur. À A64, la pièce est aussi visible sur la case au changement du compteur."
+      ]
+    ]
+  },
+  "GORI": {
+    "result": [
+      [
+        "21",
+        "Le recouvrement partiel au bord est vérifié sur les pixels de la cible. Son état final ne valide pas le contact attendu."
+      ],
+      [
+        "43",
+        "Deux motifs semblables se succèdent sans liaison visible. La transition est établie indépendamment de leur identité."
+      ]
+    ]
+  },
+  "G50T": {
+    "reason": [
+      [
+        "3,9",
+        "La commande est encore à mesurer dans cette position. La case recherchée est un objectif, jamais un mouvement déjà connu."
+      ],
+      [
+        "8,11",
+        "Le test relie le contact à la zone distante. Son retour puis sa restauration permettent de proposer un essai d’enregistrement."
+      ],
+      [
+        "22,24,26",
+        "Distinguer la pièce qui tient le contact selon la projection de celle qui progresse vers le récepteur."
+      ],
+      [
+        "29,32,61,73,95,126,138,165,213,220,270",
+        "Distinguer le seul contact considéré du seul contact atteignable. Séparer le pas immédiat, les superpositions possibles et le sol requis plus tard, avec l’alternative mesurée lorsqu’elle existe."
+      ],
+      [
+        "158-159",
+        "La liaison visible motive le test du déplacement distant. L’approche précède le verdict."
+      ],
+      [
+        "262-266",
+        "Décompter les gestes jusqu’à l’entrée et conserver le signal comme prévision avant la commande."
+      ]
+    ],
+    "expectation": [
+      [
+        "1-5,9",
+        "Comparer au départ et à la case recherchée. L’immobilité comme une autre arrivée restent possibles."
+      ],
+      [
+        "11,266",
+        "Le retour au départ ne garantit pas la relecture. Le passage demande un signal et une arrivée vérifiés séparément."
+      ]
+    ],
+    "result": [
+      [
+        "1-11",
+        "Les positions et la zone distante sont comparées dans les deux images. Un essai immobile ne donne aucune distance."
+      ],
+      [
+        "12-26",
+        "Le contour contrôlé et la figure attendue sont vérifiés séparément, sans compter deux silhouettes lorsqu’elles se recouvrent."
+      ],
+      [
+        "27,59,124,156,207,257,301",
+        "La fin du niveau précède toute possibilité de vérifier les deux positions sur l’image finale."
+      ],
+      [
+        "72,94,167,183,269,284",
+        "Le retour au départ et la restauration locale sont vérifiés séparément de la réutilisation future du trajet."
+      ],
+      [
+        "136,182,266,283,298",
+        "Les images intermédiaires établissent la variation brève. La dernière image est utilisée pour l’arrivée."
+      ],
+      [
+        "30,68-69,71,80,93,102,105,115,158-159,164-166,168,174,184,190,192,211,217,238,261-264,268,272,287",
+        "Les empreintes et le changement de la zone reliée sont mesurés séparément. Les superpositions ou la persistance après départ sont signalées quand elles importent."
+      ]
+    ]
+  },
+  "EVAS": {
+    "reason": [
+      [
+        "10-17,23,27-33,39-42,46-49,53-59,66-67,71-72,76-82",
+        "L’attente précédente prolonge bien le même échantillon, sans période confirmée. Le prochain délai sert à tester le moment de passage."
+      ]
+    ]
+  },
+  "SP80": {
+    "reason": [
+      [
+        "69-74,101-109",
+        "Situer la pièce venant d’être sélectionnée ou déplacée, le dernier virage et l’effet qui ne sera éprouvé qu’au lancement."
+      ]
+    ]
+  },
+  "CD82": {
+    "reason": [
+      [
+        "9,14,76",
+        "Le déplacement antérieur sans peinture réduit les hypothèses encore possibles et leur accord justifie la nouvelle commande."
+      ]
+    ]
+  },
+  "SB26": {
+    "reason": [
+      [
+        "2,4,6,8,11,13,15,17,19,21,23,26,28,30,32,34,36,38,41,43,47,49,51,53,56,60,62,64,68,70,75,77,81,83,87,89,92,96,100,102,104,106,109,111,113,117,119,121",
+        "La sélection est acquise. La place demandée reste vide et exige un clic distinct."
+      ]
+    ]
+  },
+  "THER": {
+    "reason": [
+      [
+        "10-25",
+        "La comparaison reprend sur le plateau modifié. La taille ou l’ordre des essais départage réellement les deux possibilités."
+      ]
+    ],
+    "expectation": [
+      [
+        "10-25",
+        "Aligner les repères avec le choix et séparer l’animation des modifications durables et des commandes encore disponibles."
+      ]
+    ]
+  },
+  "FUIT": {
+    "reason": [
+      [
+        "159",
+        "La position de lâcher, l’obstacle à reprendre et le trajet ultérieur sont tous exprimés dans le même repère que le retour."
+      ]
+    ],
+    "expectation": [
+      [
+        "159",
+        "La position de lâcher, l’obstacle à reprendre et le trajet ultérieur sont tous exprimés dans le même repère que le retour."
+      ]
+    ]
+  }
+}

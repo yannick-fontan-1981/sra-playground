@@ -1,0 +1,178 @@
+name: SIC lot 1 ordinary Resolution Summary
+on:
+  push:
+    branches: [codex/sic-clarity-lot-1]
+    paths: [docs/diagnostics/sic-clarity-lot-1/ordinary-request.json, docs/diagnostics/sic-clarity-lot-1/ordinary-bindings.json]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  plan:
+    if: ${{ !contains(github.event.head_commit.message, '[bindings]') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      groups: ${{ steps.split.outputs.groups }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /docs/diagnostics/sic-clarity-lot-1/ordinary-request.json
+            /docs/diagnostics/sic-clarity-lot-1/campaign-10/counts.json
+            /docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/
+            /public/sic-lot-1-review/campaign-2/*-receipt.json
+            /scripts/verify-sic-lot1-ordinary.mjs
+            /src/sic-lot-1-projection.ts
+            /package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - id: split
+        name: Compare F routes, effects, budgets and assign serial games by measured time
+        run: |
+          groups=$(node scripts/verify-sic-lot1-ordinary.mjs plan)
+          echo "groups=$groups" | tee -a "$GITHUB_OUTPUT"
+  continuity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      D: docs/diagnostics/sic-clarity-lot-1/campaign-2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Check retained protected continuity and physical effects on this source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/report"
+          source=$(jq -er '.continuity.sourceSha' "$D/verification.json")
+          aid=$(jq -er '.continuity.id' "$D/verification.json")
+          digest=$(jq -er '.continuity.digest' "$D/verification.json")
+          [[ "$aid" =~ ^[0-9]+$ && "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$aid/zip" > "$RUNNER_TEMP/check.zip"
+          echo "${digest#sha256:}  $RUNNER_TEMP/check.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/check.zip" -d "$RUNNER_TEMP/check"
+          jq -e --arg s "$source" '.sourceSha==$s and .exitCode==0 and .games==27 and .longest<=16' "$RUNNER_TEMP/check/summary.json"
+          for item in summary tickets; do
+            want=$(jq -er --arg key "${item}Sha256" '.continuity[$key]' "$D/verification.json")
+            echo "$want  $RUNNER_TEMP/check/$item.json" | sha256sum -c -
+          done
+          cp "$RUNNER_TEMP/check/summary.json" "$RUNNER_TEMP/report/continuity-summary.json"
+          mapfile -t files < <(find "$RUNNER_TEMP/check" -path '*/witnesses/sic-continuity-*/*.jsonl' | sort)
+          test "${#files[@]}" -eq 26
+          npm run test:sic-continuity -- "${files[@]}" > "$RUNNER_TEMP/report/continuity.log"
+          node scripts/verify-sic-lot1-witnesses.mjs "${files[@]}" | tee "$RUNNER_TEMP/report/cross-checks.log"
+          echo "Checked 26 files and the exact protected cohort on $GITHUB_SHA"
+      - name: Build and test the combined source
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/report"
+          npm ci > "$RUNNER_TEMP/report/npm.log" 2>&1
+          out="$RUNNER_TEMP/report"
+          if [[ -f scripts/audit-sic-lot1-circuit.mjs ]]; then
+            node scripts/audit-sic-lot1-circuit.mjs "$out/circuit.json"
+            node --test tests/sic-lot1-circuit.test.mjs
+            CIRCUITS="$out/circuit.json" COMPARISONS="$out/candidates.json" node scripts/sign-sic-lot1-ordinary.mjs
+            cp src/sic/decision-reading-reviews.json "$out/"
+          fi
+          npm run build > "$RUNNER_TEMP/report/build.log" 2>&1 || { tail -40 "$RUNNER_TEMP/report/build.log" | cut -c1-260; exit 1; }
+          node scripts/verify-sic-integration-retained.mjs | tee "$out/retained.json"
+          git diff --exit-code --stat -- src/sic/choice-rationale-reviewed.json scripts/sic-choice-rationale-reviewed.json
+          node --expose-gc scripts/audit-sic-lot1-unresolved.mjs "$out/unresolved.json" --details > "$out/unresolved.jsonl"
+          cmp "$out/unresolved.json" docs/diagnostics/sic-clarity-lot-1/ordinary-unresolved.json
+          sha256sum dist/index.html dist/assets/*js > "$RUNNER_TEMP/report/bundle.sha256"
+          git diff --exit-code --stat -- src/sic/decision-reading-reviews.json src/sic/exact-field-reviews.json
+          sha256sum src/sic/decision-reading-reviews.json
+          mapfile -t suite < <(jq -r '.unitTests[]' "$D/series.json")
+          suite+=(tests/sic-{measurement-context,path-detail,observation-limit}-reading.test.mjs tests/sic-lot1-tenth.test.mjs)
+          shopt -s nullglob
+          suite+=(tests/sic-{choice-rationale-review,explanation-editorial-review,spor-g-context-admission,esct-g-escort-admission}.test.mjs)
+          suite+=(tests/sic-*ordinary*.test.* tests/sic-*lot1*production*.test.* tests/sic-lot1-grip.test.* tests/sic-lot1-circuit.test.*)
+          node --test --test-concurrency=1 "${suite[@]}" > "$RUNNER_TEMP/report/tests.log" 2>&1 || { tail -90 "$RUNNER_TEMP/report/tests.log" | cut -c1-240; exit 1; }
+          tail -10 "$RUNNER_TEMP/report/tests.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ordinary-controls-${{ github.sha }}
+          path: ${{ runner.temp }}/report/
+          retention-days: 90
+  browser:
+    name: SIC on Chromium from L1 (${{ matrix.games }})
+    needs: plan
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.groups) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Build the production bundle and run ordinary sessions
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/browser-runtime/node_modules/playwright/index.mjs
+          GAMES: ${{ matrix.games }}
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/browser"
+          mkdir -p "$dir"
+          npm ci > "$dir/install.log" 2>&1
+          npm install --prefix "$RUNNER_TEMP/browser-runtime" --no-save --package-lock=false playwright@1.56.1 > "$dir/playwright.log" 2>&1
+          "$RUNNER_TEMP/browser-runtime/node_modules/.bin/playwright" install chromium >> "$dir/playwright.log" 2>&1
+          npm run build > "$dir/build.log" 2>&1 || { tail -32 "$dir/build.log" | cut -c1-260; exit 1; }
+          sha256sum dist/index.html dist/assets/*js > "$dir/bundle.sha256"
+          node scripts/verify-sic-lot1-ordinary.mjs browser "$dir" "$GAMES"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ordinary-chromium-${{ matrix.group }}-${{ github.sha }}
+          path: ${{ runner.temp }}/browser/
+          retention-days: 90
+  aggregate:
+    needs: [browser, continuity]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /docs/diagnostics/sic-clarity-lot-1/ordinary-request.json
+            /docs/diagnostics/sic-clarity-lot-1/campaign-10/counts.json
+            /scripts/verify-sic-lot1-ordinary.mjs
+            /src/sic-lot-1-projection.ts
+            /package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ordinary-chromium-*-${{ github.sha }}
+          path: ${{ runner.temp }}/reports
+      - name: Verify one SHA and account for every operation and channel
+        run: |
+          mkdir "$RUNNER_TEMP/stats"
+          cp "$RUNNER_TEMP"/reports/*/*-stats.json "$RUNNER_TEMP/stats/"
+          node scripts/verify-sic-lot1-ordinary.mjs audit "$RUNNER_TEMP/stats"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ordinary-aggregate-${{ github.sha }}
+          path: ${{ runner.temp }}/stats/ordinary.json
+          retention-days: 90

@@ -1,3 +1,5 @@
+import { contactSelectionWhy } from './contact-selection.ts';
+import { surfaceCrossingReason } from './choice-surface-crossing.ts';
 import { framedStepChoice } from './framed-step-clarity.ts';
 import { choiceRationale } from './choice-rationale.ts';
 import { action, check, compareTerms, count, input, noun, pair, reference, relate, sentences, site, type Clause } from './reasoning-english.ts';
@@ -503,7 +505,7 @@ export function surfaceChoiceRationale(facts: SurfaceChoiceFacts, evidence: read
           action('compare', { object: pair(noun('position', { of: noun('piece') }), noun('cell', { modifier: 'reachable', plural: true })), destination: { preposition: 'after', term: noun('crossing') } }));
       const terminal = facts.goal && !facts.probe && facts.remaining === 1 && expectedAddress && mapGoal && mapGoal.every((v, i) => v === expectedAddress.cell[i]);
       if (terminal) selected.push(action('test', { subject: direction, object: noun('contact', { with: destination }), purpose: check(action('complete', { subject: noun('contact'), object: noun('level') })) }));
-      return choiceRationale(criterion, sentences(...selected), { ...facts }, evidence, { expected: terminal ? sentences(expected, check(action('be', { subject: noun('level'), state: 'complete' }))) : expected,
+      return choiceRationale(criterion, surfaceCrossingReason(facts, evidence) ?? sentences(...selected), { ...facts }, evidence, { expected: terminal ? sentences(expected, check(action('be', { subject: noun('level'), state: 'complete' }))) : expected,
         goal: check(action('reach', { subject: piece, object: facts.goal ? destination : opening ?? noun('crossing', { modifier: 'next' }) })) });
     }
   }
@@ -539,7 +541,7 @@ export function contactChoiceRationale(facts: ContactChoiceFacts, evidence: read
         purpose: action('measure', { object: noun('extension', { modifier: 'periodic' }) }) }));
   } else if (facts.selecting) {
     criterion = 'contacts.select_next_contributor';
-    clause = relate('so', action('require', { subject: noun('leg', { modifier: 'next' }), object: noun('movement', { of: noun('piece', { modifier: 'unselected' }) }) }),
+    clause = contactSelectionWhy(facts, evidence) ?? relate('so', action('require', { subject: noun('leg', { modifier: 'next' }), object: noun('movement', { of: noun('piece', { modifier: 'unselected' }) }) }),
       action('transfer', { subject: noun('selection'), object: noun('control', { modifier: 'directional', plural: true }), destination: { preposition: 'to', term: noun('piece', { modifier: 'unselected' }) }, tense: 'may' }));
   } else if (facts.automatic) {
     criterion = 'contacts.use_measured_extension_window';
