@@ -1,0 +1,981 @@
+[
+ {
+  "game": "SS11",
+  "mode": "dialogue",
+  "chromium": "141.0.7390.37",
+  "budget": {
+   "targetLevels": 8,
+   "levelActionCaps": [
+    600,
+    600,
+    600,
+    600,
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  "source": "3afcb44669c400545fa3089e8a96a1c84aaa62169c88824d924089f7cbeb5758",
+  "trace": "19b509c5d7cc32e8d75fe4d20ea87fc6d87be381cdedf12d32fa7679aefe098f",
+  "observations": "0822930bc6ca1cd4ff99e130b2f36455f81cf7e2bb2b411795e113a48744b0a9",
+  "actions": 80,
+  "credits": 0,
+  "prefixes": 20,
+  "closures": [
+   1,
+   2,
+   3,
+   4,
+   10,
+   11,
+   12,
+   13,
+   16,
+   17,
+   25,
+   27,
+   35,
+   43,
+   51,
+   53,
+   61,
+   62,
+   70,
+   71
+  ],
+  "errors": [],
+  "executionMs": 20260,
+  "prepared": [
+   {
+    "n": 18,
+    "ms": 243,
+    "fields": [
+     "Prewritten explanation · What would I try from row 15, column 13?",
+     "Prewritten explanation · The plan includes 8 commands. The intended test is Left from row 15, column 13."
+    ],
+    "selected": [
+     "Prewritten explanation · The click confirmed which piece receives the controls. Continue the intended test with that piece. The measured route next reaches row 15, column 7 on the way to row 15, column 14. It has 8 commands remaining.",
+     "Prewritten explanation · Check the purple piece at row 15, column 7 before continuing to the interaction."
+    ]
+   },
+   {
+    "n": 36,
+    "ms": 205,
+    "fields": [
+     "Prewritten explanation · I have taken this route before. What would I try from row 15, column 13?",
+     "Prewritten explanation · The plan ends with Right. I tried Left at A25 as a contact test. At A27, Right already took this piece onto the mark from the same view under a different goal.",
+     "Prewritten explanation · Check what a contact test could reveal beyond that earlier entry."
+    ],
+    "selected": [
+     "Prewritten explanation · The measured route next reaches row 15, column 7 on the way to row 15, column 14. It has 8 commands remaining.",
+     "Prewritten explanation · Check the purple piece at row 15, column 7 before continuing to the interaction."
+    ]
+   },
+   {
+    "n": 54,
+    "ms": 259,
+    "fields": [
+     "Prewritten explanation · I have taken this route before. What would I try from row 15, column 13?",
+     "Prewritten explanation · I tried Left at A25 and Right at A43. The plan now ends with Space, a command I have not tried from that view.",
+     "Prewritten explanation · Keep the approach. Wait for the final command before judging the test."
+    ],
+    "selected": [
+     "Prewritten explanation · The measured route next reaches row 15, column 7 on the way to row 15, column 14. It has 8 commands remaining.",
+     "Prewritten explanation · Check the purple piece at row 15, column 7 before continuing to the interaction."
+    ]
+   }
+  ],
+  "approachPlans": 21,
+  "voiceCoverage": {
+   "question": "Question · 11 prewritten · 69 absent",
+   "answer": "Answer · 11 prewritten · 69 absent",
+   "revision": "Proposed revision · 7 prewritten · 73 absent",
+   "usedAt": "Used at · 1 prewritten · 79 absent"
+  },
+  "coverage": [
+   [
+    "Why",
+    "0",
+    "80",
+    "0"
+   ],
+   [
+    "Check",
+    "0",
+    "80",
+    "0"
+   ],
+   [
+    "Observed",
+    "0",
+    "80",
+    "0"
+   ]
+  ],
+  "frozenChecked": 160,
+  "openMs": 112,
+  "fields": "03fed6f73dc65e4b7b5d36649a2cf7202ef3e2cf8f078f039739e1b67ba5e8e3",
+  "originalChecked": 240,
+  "voice": {
+   "question": 11,
+   "answer": 11,
+   "revision": 7,
+   "usedAt": 1
+  },
+  "keyboard": [
+   [
+    17,
+    "Used at A18",
+    18
+   ],
+   [
+    18,
+    "Evidence · A17",
+    17
+   ]
+  ]
+ },
+ {
+  "game": "SS11",
+  "mode": "plain",
+  "chromium": "141.0.7390.37",
+  "budget": {
+   "targetLevels": 8,
+   "levelActionCaps": [
+    600,
+    600,
+    600,
+    600,
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  "source": "3afcb44669c400545fa3089e8a96a1c84aaa62169c88824d924089f7cbeb5758",
+  "trace": "19b509c5d7cc32e8d75fe4d20ea87fc6d87be381cdedf12d32fa7679aefe098f",
+  "observations": "0822930bc6ca1cd4ff99e130b2f36455f81cf7e2bb2b411795e113a48744b0a9",
+  "actions": 80,
+  "credits": 0,
+  "prefixes": 20,
+  "closures": [
+   1,
+   2,
+   3,
+   4,
+   10,
+   11,
+   12,
+   13,
+   16,
+   17,
+   25,
+   27,
+   35,
+   43,
+   51,
+   53,
+   61,
+   62,
+   70,
+   71
+  ],
+  "errors": [],
+  "executionMs": 19707,
+  "prepared": [
+   {
+    "n": 18,
+    "ms": 247,
+    "fields": [],
+    "selected": []
+   },
+   {
+    "n": 36,
+    "ms": 187,
+    "fields": [],
+    "selected": []
+   },
+   {
+    "n": 54,
+    "ms": 258,
+    "fields": [],
+    "selected": []
+   }
+  ],
+  "approachPlans": 21,
+  "voiceCoverage": {},
+  "coverage": [
+   [
+    "Why",
+    "0",
+    "80",
+    "0"
+   ],
+   [
+    "Check",
+    "0",
+    "80",
+    "0"
+   ],
+   [
+    "Observed",
+    "0",
+    "80",
+    "0"
+   ]
+  ],
+  "frozenChecked": 160,
+  "openMs": 104,
+  "fields": "03fed6f73dc65e4b7b5d36649a2cf7202ef3e2cf8f078f039739e1b67ba5e8e3",
+  "originalChecked": 240,
+  "voice": {},
+  "keyboard": []
+ },
+ {
+  "game": "SS11",
+  "mode": "closed",
+  "chromium": "141.0.7390.37",
+  "budget": {
+   "targetLevels": 8,
+   "levelActionCaps": [
+    600,
+    600,
+    600,
+    600,
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  "source": "3afcb44669c400545fa3089e8a96a1c84aaa62169c88824d924089f7cbeb5758",
+  "trace": "19b509c5d7cc32e8d75fe4d20ea87fc6d87be381cdedf12d32fa7679aefe098f",
+  "observations": "0822930bc6ca1cd4ff99e130b2f36455f81cf7e2bb2b411795e113a48744b0a9",
+  "actions": 80,
+  "credits": 0,
+  "prefixes": 20,
+  "closures": [
+   1,
+   2,
+   3,
+   4,
+   10,
+   11,
+   12,
+   13,
+   16,
+   17,
+   25,
+   27,
+   35,
+   43,
+   51,
+   53,
+   61,
+   62,
+   70,
+   71
+  ],
+  "errors": [],
+  "executionMs": 17783,
+  "prepared": [
+   {
+    "n": 18,
+    "ms": 134,
+    "fields": [],
+    "selected": []
+   },
+   {
+    "n": 36,
+    "ms": 147,
+    "fields": [],
+    "selected": []
+   },
+   {
+    "n": 54,
+    "ms": 231,
+    "fields": [],
+    "selected": []
+   }
+  ]
+ },
+ {
+  "game": "PRSM",
+  "mode": "dialogue",
+  "chromium": "141.0.7390.37",
+  "budget": {
+   "targetLevels": 6,
+   "levelActionCaps": [
+    600,
+    600,
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  "source": "3afcb44669c400545fa3089e8a96a1c84aaa62169c88824d924089f7cbeb5758",
+  "trace": "3499172a6e282f93aea43b886b86c0c9866f2b64cf4c709abefc922baae39345",
+  "observations": "b96cc584a03bf1390a037fb8bcc38bbc673c7b6f0033adfb105cbcbe95a59afd",
+  "actions": 29,
+  "credits": 6,
+  "prefixes": 29,
+  "closures": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29
+  ],
+  "errors": [],
+  "executionMs": 75542,
+  "prepared": [
+   {
+    "n": 17,
+    "ms": 560,
+    "fields": [
+     "Prewritten explanation · Why try this shape first when both readers point to one source?",
+     "Prewritten explanation · At action 13 it separated the connections. I still need a separate sign that the source gave a reading."
+    ],
+    "selected": [
+     "Prewritten explanation · Both readers point to the left source. The shape of the left reader matches a reader that previously separated their connections. Try it first.",
+     "Prewritten explanation · Watch the left source at row 15, column 16. Its top edge should change while the display shows a symbol. Check whether the readers then point to different sources."
+    ]
+   }
+  ],
+  "voiceCoverage": {
+   "question": "Question · 12 prewritten · 17 absent",
+   "answer": "Answer · 12 prewritten · 17 absent",
+   "revision": "Proposed revision · 3 prewritten · 26 absent",
+   "usedAt": "Used at · 4 prewritten · 25 absent"
+  },
+  "coverage": [
+   [
+    "Why",
+    "0",
+    "29",
+    "0"
+   ],
+   [
+    "Check",
+    "0",
+    "29",
+    "0"
+   ],
+   [
+    "Observed",
+    "0",
+    "29",
+    "0"
+   ]
+  ],
+  "frozenChecked": 58,
+  "openMs": 348,
+  "fields": "128fd03af94c93f2910d92e6bbc11a658fbf2aa858881ebdd72dbb8899814876",
+  "originalChecked": 87,
+  "voice": {
+   "question": 13,
+   "answer": 13,
+   "usedAt": 4,
+   "revision": 3
+  },
+  "keyboard": []
+ },
+ {
+  "game": "PRSM",
+  "mode": "plain",
+  "chromium": "141.0.7390.37",
+  "budget": {
+   "targetLevels": 6,
+   "levelActionCaps": [
+    600,
+    600,
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  "source": "3afcb44669c400545fa3089e8a96a1c84aaa62169c88824d924089f7cbeb5758",
+  "trace": "3499172a6e282f93aea43b886b86c0c9866f2b64cf4c709abefc922baae39345",
+  "observations": "b96cc584a03bf1390a037fb8bcc38bbc673c7b6f0033adfb105cbcbe95a59afd",
+  "actions": 29,
+  "credits": 6,
+  "prefixes": 29,
+  "closures": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29
+  ],
+  "errors": [],
+  "executionMs": 75023,
+  "prepared": [
+   {
+    "n": 17,
+    "ms": 439,
+    "fields": [],
+    "selected": []
+   }
+  ],
+  "voiceCoverage": {},
+  "coverage": [
+   [
+    "Why",
+    "0",
+    "29",
+    "0"
+   ],
+   [
+    "Check",
+    "0",
+    "29",
+    "0"
+   ],
+   [
+    "Observed",
+    "0",
+    "29",
+    "0"
+   ]
+  ],
+  "frozenChecked": 58,
+  "openMs": 322,
+  "fields": "128fd03af94c93f2910d92e6bbc11a658fbf2aa858881ebdd72dbb8899814876",
+  "originalChecked": 87,
+  "voice": {},
+  "keyboard": []
+ },
+ {
+  "game": "PRSM",
+  "mode": "closed",
+  "chromium": "141.0.7390.37",
+  "budget": {
+   "targetLevels": 6,
+   "levelActionCaps": [
+    600,
+    600,
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  "source": "3afcb44669c400545fa3089e8a96a1c84aaa62169c88824d924089f7cbeb5758",
+  "trace": "3499172a6e282f93aea43b886b86c0c9866f2b64cf4c709abefc922baae39345",
+  "observations": "b96cc584a03bf1390a037fb8bcc38bbc673c7b6f0033adfb105cbcbe95a59afd",
+  "actions": 29,
+  "credits": 6,
+  "prefixes": 29,
+  "closures": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29
+  ],
+  "errors": [],
+  "executionMs": 74693,
+  "prepared": [
+   {
+    "n": 17,
+    "ms": 385,
+    "fields": [],
+    "selected": []
+   }
+  ]
+ },
+ {
+  "game": "LIFE",
+  "mode": "dialogue",
+  "chromium": "141.0.7390.37",
+  "budget": {
+   "targetLevels": 6,
+   "levelActionCaps": [
+    600,
+    600,
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  "source": "3afcb44669c400545fa3089e8a96a1c84aaa62169c88824d924089f7cbeb5758",
+  "trajectory": "a95a75d767fde4337cf208a25fbe1cf30741394e1bf8362ff3966b09e229771b",
+  "observations": "60becc01a5ed3f5ac5fd58969c85b54d451fed2ee899c2fd25880b1ba1ca4d36",
+  "actions": 46,
+  "credits": 3,
+  "prefixes": 46,
+  "starts": 46,
+  "recoveries": [],
+  "levels": [
+   14,
+   28,
+   46
+  ],
+  "closures": "9c37061b2c5af308f919432feb8885a4851d98aafcfa81bbc82a18ed02191098",
+  "errors": [],
+  "executionMs": 39738,
+  "coverage": [
+   [
+    "Why",
+    "5",
+    "41",
+    "0"
+   ],
+   [
+    "Check",
+    "9",
+    "37",
+    "0"
+   ],
+   [
+    "Observed",
+    "0",
+    "46",
+    "0"
+   ]
+  ],
+  "counts": [
+   "Question · 2 prewritten · 44 absent",
+   "Answer · 2 prewritten · 44 absent",
+   "Proposed revision · 2 prewritten · 44 absent",
+   "Used at · 2 prewritten · 44 absent"
+  ],
+  "keyboard": [
+   [
+    37,
+    38
+   ],
+   [
+    38,
+    37
+   ],
+   [
+    45,
+    46
+   ],
+   [
+    46,
+    45
+   ]
+  ],
+  "openMs": 986,
+  "fields": "d09f4c7a05d1bc74b8f9a313ebdb4b1b025dc9dff4aeb6cc58bcf7600613de79",
+  "voice": "2a8a4616af3b77b49dec50f7a08563ed4a99f21d84b4fdec56888998a7a73ea0",
+  "sameFieldsAsIsolatedProjection": true
+ },
+ {
+  "game": "LIFE",
+  "mode": "plain",
+  "chromium": "141.0.7390.37",
+  "budget": {
+   "targetLevels": 6,
+   "levelActionCaps": [
+    600,
+    600,
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  "source": "3afcb44669c400545fa3089e8a96a1c84aaa62169c88824d924089f7cbeb5758",
+  "trajectory": "a95a75d767fde4337cf208a25fbe1cf30741394e1bf8362ff3966b09e229771b",
+  "observations": "60becc01a5ed3f5ac5fd58969c85b54d451fed2ee899c2fd25880b1ba1ca4d36",
+  "actions": 46,
+  "credits": 3,
+  "prefixes": 46,
+  "starts": 46,
+  "recoveries": [],
+  "levels": [
+   14,
+   28,
+   46
+  ],
+  "closures": "9c37061b2c5af308f919432feb8885a4851d98aafcfa81bbc82a18ed02191098",
+  "errors": [],
+  "executionMs": 38796,
+  "coverage": [
+   [
+    "Why",
+    "5",
+    "41",
+    "0"
+   ],
+   [
+    "Check",
+    "9",
+    "37",
+    "0"
+   ],
+   [
+    "Observed",
+    "0",
+    "46",
+    "0"
+   ]
+  ],
+  "counts": [],
+  "keyboard": [],
+  "openMs": 969,
+  "fields": "d09f4c7a05d1bc74b8f9a313ebdb4b1b025dc9dff4aeb6cc58bcf7600613de79",
+  "sameFieldsAsIsolatedProjection": true
+ },
+ {
+  "game": "LIFE",
+  "mode": "closed",
+  "chromium": "141.0.7390.37",
+  "budget": {
+   "targetLevels": 6,
+   "levelActionCaps": [
+    600,
+    600,
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  "source": "3afcb44669c400545fa3089e8a96a1c84aaa62169c88824d924089f7cbeb5758",
+  "trajectory": "a95a75d767fde4337cf208a25fbe1cf30741394e1bf8362ff3966b09e229771b",
+  "observations": "60becc01a5ed3f5ac5fd58969c85b54d451fed2ee899c2fd25880b1ba1ca4d36",
+  "actions": 46,
+  "credits": 3,
+  "prefixes": 46,
+  "starts": 46,
+  "recoveries": [],
+  "levels": [
+   14,
+   28,
+   46
+  ],
+  "closures": "9c37061b2c5af308f919432feb8885a4851d98aafcfa81bbc82a18ed02191098",
+  "errors": [],
+  "executionMs": 38621
+ },
+ {
+  "game": "SS10",
+  "mode": "dialogue",
+  "chromium": "141.0.7390.37",
+  "budget": {
+   "targetLevels": 8,
+   "levelActionCaps": [
+    600,
+    600,
+    600,
+    600,
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  "source": "3afcb44669c400545fa3089e8a96a1c84aaa62169c88824d924089f7cbeb5758",
+  "trajectory": "72b4dfc41500b8d5c4ce0661f21841f0df968875b89127e66d74b3e20e2e97a0",
+  "observations": "ea53a5932b19a44b894e5f05085c28a59264b0732a6cc2dd68a856233ba22a98",
+  "actions": 307,
+  "credits": 5,
+  "prefixes": 115,
+  "starts": 115,
+  "recoveries": [
+   {
+    "after": 254,
+    "kind": "reset_level",
+    "level": 4,
+    "credits": 3,
+    "from": "56369dbd8e147421d1c9eea0d644aac480e1c16270c64ad2d5bf9c97665272d1",
+    "to": "b62de472aadd3ab1d7383f9e1f5f69a8542685a96fa64e12bd196c129dc30630",
+    "frames": "6f17754725bdd772e5464a16d7da65df7672da46751aec14d04db55fb2aa91cf"
+   }
+  ],
+  "levels": [
+   73,
+   187,
+   249,
+   289,
+   307
+  ],
+  "closures": "f30c382381039bc5d088a411b2874060adcf9e7aaf57333ab5ecffb5ef523cd6",
+  "errors": [],
+  "executionMs": 82551,
+  "T254": {
+   "status": "contradicted",
+   "voice": [
+    [
+     "question",
+     "prewritten",
+     "Prewritten explanation · What would I try from row 8, column 7?",
+     "rgb(232, 149, 56)"
+    ],
+    [
+     "answer",
+     "prewritten",
+     "Prewritten explanation · The plan includes 2 commands. The intended test is Down from row 8, column 7.",
+     "rgb(232, 149, 56)"
+    ],
+    [
+     "question",
+     "prewritten",
+     "Prewritten explanation · What did the failed check rule out?",
+     "rgb(232, 149, 56)"
+    ],
+    [
+     "answer",
+     "prewritten",
+     "Prewritten explanation · The board changed. The expected effect remains unconfirmed.",
+     "rgb(232, 149, 56)"
+    ]
+   ],
+   "recovery": [
+    "reset:254:1"
+   ]
+  },
+  "coverage": [
+   [
+    "Why",
+    "0",
+    "308",
+    "0"
+   ],
+   [
+    "Check",
+    "1",
+    "246",
+    "61"
+   ],
+   [
+    "Observed",
+    "1",
+    "307",
+    "0"
+   ]
+  ],
+  "counts": [
+   "Question · 62 prewritten · 245 absent",
+   "Answer · 62 prewritten · 245 absent",
+   "Proposed revision · 0 prewritten · 307 absent",
+   "Used at · 2 prewritten · 305 absent"
+  ],
+  "keyboard": [
+   [
+    244,
+    245
+   ],
+   [
+    245,
+    244
+   ],
+   [
+    295,
+    296
+   ],
+   [
+    296,
+    295
+   ]
+  ],
+  "openMs": 65,
+  "fields": "2e2092eab5f959c8515b4aaae39b1dafe0698aa764cecf48bb5de730833c9196",
+  "voice": "d513e058c50ecf8527138ab89f052776613fa9a0726b814f07033f25555c55e6",
+  "sameFieldsAsIsolatedProjection": true
+ },
+ {
+  "game": "SS10",
+  "mode": "plain",
+  "chromium": "141.0.7390.37",
+  "budget": {
+   "targetLevels": 8,
+   "levelActionCaps": [
+    600,
+    600,
+    600,
+    600,
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  "source": "3afcb44669c400545fa3089e8a96a1c84aaa62169c88824d924089f7cbeb5758",
+  "trajectory": "72b4dfc41500b8d5c4ce0661f21841f0df968875b89127e66d74b3e20e2e97a0",
+  "observations": "ea53a5932b19a44b894e5f05085c28a59264b0732a6cc2dd68a856233ba22a98",
+  "actions": 307,
+  "credits": 5,
+  "prefixes": 115,
+  "starts": 115,
+  "recoveries": [
+   {
+    "after": 254,
+    "kind": "reset_level",
+    "level": 4,
+    "credits": 3,
+    "from": "56369dbd8e147421d1c9eea0d644aac480e1c16270c64ad2d5bf9c97665272d1",
+    "to": "b62de472aadd3ab1d7383f9e1f5f69a8542685a96fa64e12bd196c129dc30630",
+    "frames": "6f17754725bdd772e5464a16d7da65df7672da46751aec14d04db55fb2aa91cf"
+   }
+  ],
+  "levels": [
+   73,
+   187,
+   249,
+   289,
+   307
+  ],
+  "closures": "f30c382381039bc5d088a411b2874060adcf9e7aaf57333ab5ecffb5ef523cd6",
+  "errors": [],
+  "executionMs": 74357,
+  "T254": {
+   "status": "contradicted",
+   "voice": [],
+   "recovery": [
+    "reset:254:1"
+   ]
+  },
+  "coverage": [
+   [
+    "Why",
+    "0",
+    "308",
+    "0"
+   ],
+   [
+    "Check",
+    "1",
+    "246",
+    "61"
+   ],
+   [
+    "Observed",
+    "1",
+    "307",
+    "0"
+   ]
+  ],
+  "counts": [],
+  "keyboard": [],
+  "openMs": 59,
+  "fields": "2e2092eab5f959c8515b4aaae39b1dafe0698aa764cecf48bb5de730833c9196",
+  "sameFieldsAsIsolatedProjection": true
+ },
+ {
+  "game": "SS10",
+  "mode": "closed",
+  "chromium": "141.0.7390.37",
+  "budget": {
+   "targetLevels": 8,
+   "levelActionCaps": [
+    600,
+    600,
+    600,
+    600,
+    600,
+    600,
+    600,
+    600
+   ]
+  },
+  "source": "3afcb44669c400545fa3089e8a96a1c84aaa62169c88824d924089f7cbeb5758",
+  "trajectory": "72b4dfc41500b8d5c4ce0661f21841f0df968875b89127e66d74b3e20e2e97a0",
+  "observations": "ea53a5932b19a44b894e5f05085c28a59264b0732a6cc2dd68a856233ba22a98",
+  "actions": 307,
+  "credits": 5,
+  "prefixes": 115,
+  "starts": 115,
+  "recoveries": [
+   {
+    "after": 254,
+    "kind": "reset_level",
+    "level": 4,
+    "credits": 3,
+    "from": "56369dbd8e147421d1c9eea0d644aac480e1c16270c64ad2d5bf9c97665272d1",
+    "to": "b62de472aadd3ab1d7383f9e1f5f69a8542685a96fa64e12bd196c129dc30630",
+    "frames": "6f17754725bdd772e5464a16d7da65df7672da46751aec14d04db55fb2aa91cf"
+   }
+  ],
+  "levels": [
+   73,
+   187,
+   249,
+   289,
+   307
+  ],
+  "closures": "f30c382381039bc5d088a411b2874060adcf9e7aaf57333ab5ecffb5ef523cd6",
+  "errors": [],
+  "executionMs": 72621
+ }
+]

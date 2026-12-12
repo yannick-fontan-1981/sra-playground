@@ -1,0 +1,4465 @@
+{
+ "observe": {
+  "commands": "b1749443ebaab685c7b2f32aac0671850c0ac1fb69f5020a38de69aecc223cb6",
+  "tickets": "8e9b53eb2c3c042d46e60d760b55403a121e41516136e3b109abeed594e8ead5",
+  "fields": "65f39d088c9083c7c4feb2945b084e7972beefc076b8d667db78c978b733209a",
+  "gate": "9,9",
+  "signal": [
+   [
+    [
+     7,
+     7,
+     7
+    ],
+    [
+     14,
+     5,
+     14
+    ],
+    [
+     7,
+     14,
+     7
+    ]
+   ],
+   [
+    [
+     7,
+     3,
+     7
+    ],
+    [
+     14,
+     3,
+     14
+    ],
+    [
+     7,
+     14,
+     7
+    ]
+   ],
+   [
+    [
+     7,
+     7,
+     7
+    ],
+    [
+     14,
+     5,
+     14
+    ],
+    [
+     7,
+     14,
+     7
+    ]
+   ]
+  ],
+  "probes": [
+   {
+    "n": 17,
+    "first": {
+     "kind": "test_observed_object_interaction",
+     "target": "13,14",
+     "stance": "12,14",
+     "score": 58,
+     "length": 9,
+     "terminal": "ACTION3"
+    },
+    "alternative": {
+     "kind": "test_observed_object_interaction",
+     "target": "6,12",
+     "stance": "6,13",
+     "score": 43,
+     "length": 4,
+     "terminal": "ACTION1"
+    }
+   },
+   {
+    "n": 28,
+    "first": {
+     "kind": "test_observed_object_interaction",
+     "target": "5,14",
+     "stance": "6,14",
+     "score": 58,
+     "length": 8,
+     "terminal": "ACTION3"
+    },
+    "alternative": {
+     "kind": "test_observed_object_interaction",
+     "target": "6,12",
+     "stance": "6,13",
+     "score": 37,
+     "length": 9,
+     "terminal": "ACTION1"
+    }
+   },
+   {
+    "n": 36,
+    "first": {
+     "kind": "test_observed_object_interaction",
+     "target": "13,14",
+     "stance": "12,14",
+     "score": 58,
+     "length": 8,
+     "terminal": "ACTION4"
+    },
+    "alternative": {
+     "kind": "test_observed_object_interaction",
+     "target": "6,12",
+     "stance": "6,13",
+     "score": 43,
+     "length": 3,
+     "terminal": "ACTION1"
+    }
+   },
+   {
+    "n": 44,
+    "first": {
+     "kind": "test_observed_object_interaction",
+     "target": "5,14",
+     "stance": "6,14",
+     "score": 58,
+     "length": 8,
+     "terminal": "ACTION4"
+    },
+    "alternative": {
+     "kind": "test_observed_object_interaction",
+     "target": "6,12",
+     "stance": "6,13",
+     "score": 37,
+     "length": 9,
+     "terminal": "ACTION1"
+    }
+   },
+   {
+    "n": 54,
+    "first": {
+     "kind": "test_observed_object_interaction",
+     "target": "13,14",
+     "stance": "12,14",
+     "score": 58,
+     "length": 8,
+     "terminal": "ACTION5"
+    },
+    "alternative": {
+     "kind": "test_observed_object_interaction",
+     "target": "6,12",
+     "stance": "6,13",
+     "score": 43,
+     "length": 3,
+     "terminal": "ACTION1"
+    }
+   },
+   {
+    "n": 62,
+    "first": {
+     "kind": "bring_actor_to_unoccupied_destination",
+     "target": "13,14",
+     "stance": "12,14",
+     "score": 999,
+     "length": 1,
+     "terminal": "ACTION4"
+    }
+   },
+   {
+    "n": 71,
+    "first": {
+     "kind": "bring_actor_to_unoccupied_destination",
+     "target": "5,14",
+     "stance": "6,14",
+     "score": 999,
+     "length": 1,
+     "terminal": "ACTION3"
+    }
+   },
+   {
+    "n": 72,
+    "first": {
+     "kind": "test_observed_object_interaction",
+     "target": "13,14",
+     "stance": "13,13",
+     "score": 56,
+     "length": 10,
+     "terminal": "ACTION1"
+    },
+    "alternative": {
+     "kind": "test_observed_object_interaction",
+     "target": "6,12",
+     "stance": "6,13",
+     "score": 43,
+     "length": 3,
+     "terminal": "ACTION1"
+    }
+   }
+  ],
+  "matches": [
+   [
+    27,
+    [
+     27,
+     43,
+     62
+    ]
+   ],
+   [
+    35,
+    [
+     35,
+     53,
+     71
+    ]
+   ],
+   [
+    43,
+    [
+     27,
+     43,
+     62
+    ]
+   ],
+   [
+    51,
+    [
+     51
+    ]
+   ],
+   [
+    52,
+    [
+     52
+    ]
+   ],
+   [
+    53,
+    [
+     35,
+     53,
+     71
+    ]
+   ],
+   [
+    61,
+    [
+     61
+    ]
+   ],
+   [
+    62,
+    [
+     27,
+     43,
+     62
+    ]
+   ],
+   [
+    70,
+    [
+     70
+    ]
+   ]
+  ],
+  "table": [
+   {
+    "at": 1,
+    "goal": "calibrate_actor_action",
+    "actor": 8,
+    "from": [
+     7,
+     6
+    ],
+    "to": [
+     7,
+     5
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Up",
+    "plan": 1,
+    "left": 0,
+    "terminal": "ACTION1",
+    "score": 550,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "calibrate_actor_action",
+     "score": 550,
+     "commands": 1,
+     "actor": 8
+    }
+   },
+   {
+    "at": 2,
+    "goal": "calibrate_actor_action",
+    "actor": 8,
+    "from": [
+     7,
+     5
+    ],
+    "to": [
+     7,
+     6
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Down",
+    "plan": 1,
+    "left": 0,
+    "terminal": "ACTION2",
+    "score": 520,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "calibrate_actor_action",
+     "score": 520,
+     "commands": 1,
+     "actor": 8
+    }
+   },
+   {
+    "at": 3,
+    "goal": "calibrate_actor_action",
+    "actor": 8,
+    "from": [
+     7,
+     6
+    ],
+    "to": [
+     7,
+     6
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 1,
+    "left": 0,
+    "terminal": "ACTION3",
+    "score": 520,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "calibrate_actor_action",
+     "score": 520,
+     "commands": 1,
+     "actor": 8
+    }
+   },
+   {
+    "at": 4,
+    "goal": "bring_actor_to_unoccupied_destination",
+    "actor": 8,
+    "from": [
+     7,
+     6
+    ],
+    "to": [
+     7,
+     6
+    ],
+    "other": [
+     "9,12"
+    ],
+    "ok": true,
+    "command": "Click",
+    "plan": 7,
+    "left": 6,
+    "target": "5,14",
+    "terminal": "ACTION3",
+    "score": 970,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "test_reachable_object_composition",
+     "score": 33,
+     "commands": 4,
+     "actor": 15,
+     "target": "6,12"
+    }
+   },
+   {
+    "at": 5,
+    "goal": "bring_actor_to_unoccupied_destination",
+    "actor": 15,
+    "from": [
+     9,
+     12
+    ],
+    "to": [
+     9,
+     13
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Down",
+    "plan": 6,
+    "left": 5,
+    "target": "5,14",
+    "terminal": "ACTION3",
+    "score": 994,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "test_reachable_object_composition",
+     "score": 33,
+     "commands": 3,
+     "actor": 15,
+     "target": "6,12"
+    }
+   },
+   {
+    "at": 6,
+    "goal": "bring_actor_to_unoccupied_destination",
+    "actor": 15,
+    "from": [
+     9,
+     13
+    ],
+    "to": [
+     9,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Down",
+    "plan": 6,
+    "left": 4,
+    "target": "5,14",
+    "terminal": "ACTION3",
+    "score": 994,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "test_reachable_object_composition",
+     "score": 33,
+     "commands": 3,
+     "actor": 15,
+     "target": "6,12"
+    }
+   },
+   {
+    "at": 7,
+    "goal": "bring_actor_to_unoccupied_destination",
+    "actor": 15,
+    "from": [
+     9,
+     14
+    ],
+    "to": [
+     8,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 6,
+    "left": 3,
+    "target": "5,14",
+    "terminal": "ACTION3",
+    "score": 994,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "test_reachable_object_composition",
+     "score": 33,
+     "commands": 3,
+     "actor": 15,
+     "target": "6,12"
+    }
+   },
+   {
+    "at": 8,
+    "goal": "bring_actor_to_unoccupied_destination",
+    "actor": 15,
+    "from": [
+     8,
+     14
+    ],
+    "to": [
+     7,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 6,
+    "left": 2,
+    "target": "5,14",
+    "terminal": "ACTION3",
+    "score": 994,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "test_reachable_object_composition",
+     "score": 33,
+     "commands": 3,
+     "actor": 15,
+     "target": "6,12"
+    }
+   },
+   {
+    "at": 9,
+    "goal": "bring_actor_to_unoccupied_destination",
+    "actor": 15,
+    "from": [
+     7,
+     14
+    ],
+    "to": [
+     6,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 6,
+    "left": 1,
+    "target": "5,14",
+    "terminal": "ACTION3",
+    "score": 994,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "test_reachable_object_composition",
+     "score": 33,
+     "commands": 3,
+     "actor": 15,
+     "target": "6,12"
+    }
+   },
+   {
+    "at": 10,
+    "goal": "bring_actor_to_unoccupied_destination",
+    "actor": 15,
+    "from": [
+     6,
+     14
+    ],
+    "to": [
+     5,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 6,
+    "left": 0,
+    "target": "5,14",
+    "terminal": "ACTION3",
+    "score": 994,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "test_reachable_object_composition",
+     "score": 33,
+     "commands": 3,
+     "actor": 15,
+     "target": "6,12"
+    }
+   },
+   {
+    "at": 11,
+    "goal": "verify_transfer_of_control",
+    "actor": 15,
+    "from": [
+     5,
+     14
+    ],
+    "to": [
+     5,
+     14
+    ],
+    "other": [
+     "7,6"
+    ],
+    "ok": true,
+    "command": "Click",
+    "plan": 1,
+    "left": 0,
+    "terminal": "ACTION6",
+    "score": 1020,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "verify_transfer_of_control",
+     "score": 1020,
+     "commands": 1,
+     "actor": 8
+    }
+   },
+   {
+    "at": 12,
+    "goal": "calibrate_actor_action",
+    "actor": 8,
+    "from": [
+     7,
+     6
+    ],
+    "to": [
+     8,
+     6
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 1,
+    "left": 0,
+    "terminal": "ACTION4",
+    "score": 520,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "calibrate_actor_action",
+     "score": 520,
+     "commands": 1,
+     "actor": 8
+    }
+   },
+   {
+    "at": 13,
+    "goal": "test_reachable_pressure_composition",
+    "actor": 8,
+    "from": [
+     8,
+     6
+    ],
+    "to": [
+     9,
+     6
+    ],
+    "other": [
+     "9,9"
+    ],
+    "ok": true,
+    "command": "Right",
+    "plan": 1,
+    "left": 0,
+    "target": "9,6",
+    "terminal": "ACTION4",
+    "score": 59,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "test_reachable_pressure_composition",
+     "score": 59,
+     "commands": 1,
+     "actor": 8,
+     "target": "9,6"
+    }
+   },
+   {
+    "at": 14,
+    "goal": "test_complete_destination_arrangement",
+    "actor": 8,
+    "from": [
+     9,
+     6
+    ],
+    "to": [
+     9,
+     7
+    ],
+    "other": [
+     "9,9"
+    ],
+    "ok": true,
+    "command": "Down",
+    "plan": 12,
+    "left": 11,
+    "target": "13,14",
+    "terminal": "ACTION4",
+    "score": 948,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "test_reachable_object_composition",
+     "score": 27,
+     "commands": 9,
+     "actor": 8,
+     "target": "6,12"
+    }
+   },
+   {
+    "at": 15,
+    "goal": "test_complete_destination_arrangement",
+    "actor": 8,
+    "from": [
+     9,
+     7
+    ],
+    "to": [
+     9,
+     8
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Down",
+    "plan": 12,
+    "left": 10,
+    "target": "13,14",
+    "terminal": "ACTION4",
+    "score": 948,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "test_reachable_object_composition",
+     "score": 27,
+     "commands": 9,
+     "actor": 8,
+     "target": "6,12"
+    }
+   },
+   {
+    "at": 16,
+    "goal": "test_complete_destination_arrangement",
+    "actor": 8,
+    "from": [
+     9,
+     8
+    ],
+    "to": [
+     9,
+     8
+    ],
+    "other": [],
+    "ok": false,
+    "command": "Down",
+    "plan": 12,
+    "left": 9,
+    "target": "13,14",
+    "terminal": "ACTION4",
+    "score": 948,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "test_reachable_object_composition",
+     "score": 27,
+     "commands": 9,
+     "actor": 8,
+     "target": "6,12"
+    }
+   },
+   {
+    "at": 17,
+    "goal": "test_observed_object_interaction",
+    "actor": 8,
+    "from": [
+     9,
+     8
+    ],
+    "to": [
+     9,
+     8
+    ],
+    "other": [
+     "5,14"
+    ],
+    "ok": true,
+    "command": "Click",
+    "plan": 9,
+    "left": 8,
+    "target": "13,14",
+    "terminal": "ACTION3",
+    "score": 58,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "calibrate_actor_action",
+     "score": 0,
+     "commands": 1,
+     "actor": 8
+    }
+   },
+   {
+    "at": 18,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     5,
+     14
+    ],
+    "to": [
+     6,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 8,
+    "left": 7,
+    "target": "13,14",
+    "terminal": "ACTION3",
+    "score": 58,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "test_observed_object_interaction",
+     "score": 58,
+     "commands": 8,
+     "actor": 15,
+     "target": "13,14"
+    }
+   },
+   {
+    "at": 19,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     6,
+     14
+    ],
+    "to": [
+     7,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 8,
+    "left": 6,
+    "target": "13,14",
+    "terminal": "ACTION3",
+    "score": 58,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "test_observed_object_interaction",
+     "score": 58,
+     "commands": 8,
+     "actor": 15,
+     "target": "13,14"
+    }
+   },
+   {
+    "at": 20,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     7,
+     14
+    ],
+    "to": [
+     8,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 8,
+    "left": 5,
+    "target": "13,14",
+    "terminal": "ACTION3",
+    "score": 58,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "test_observed_object_interaction",
+     "score": 58,
+     "commands": 8,
+     "actor": 15,
+     "target": "13,14"
+    }
+   },
+   {
+    "at": 21,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     8,
+     14
+    ],
+    "to": [
+     9,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 8,
+    "left": 4,
+    "target": "13,14",
+    "terminal": "ACTION3",
+    "score": 58,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "test_observed_object_interaction",
+     "score": 58,
+     "commands": 8,
+     "actor": 15,
+     "target": "13,14"
+    }
+   },
+   {
+    "at": 22,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     9,
+     14
+    ],
+    "to": [
+     10,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 8,
+    "left": 3,
+    "target": "13,14",
+    "terminal": "ACTION3",
+    "score": 58,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "test_observed_object_interaction",
+     "score": 58,
+     "commands": 8,
+     "actor": 15,
+     "target": "13,14"
+    }
+   },
+   {
+    "at": 23,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     10,
+     14
+    ],
+    "to": [
+     11,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 8,
+    "left": 2,
+    "target": "13,14",
+    "terminal": "ACTION3",
+    "score": 58,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "test_observed_object_interaction",
+     "score": 58,
+     "commands": 8,
+     "actor": 15,
+     "target": "13,14"
+    }
+   },
+   {
+    "at": 24,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     11,
+     14
+    ],
+    "to": [
+     12,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 8,
+    "left": 1,
+    "target": "13,14",
+    "terminal": "ACTION3",
+    "score": 58,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "test_observed_object_interaction",
+     "score": 58,
+     "commands": 8,
+     "actor": 15,
+     "target": "13,14"
+    }
+   },
+   {
+    "at": 25,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     12,
+     14
+    ],
+    "to": [
+     11,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 8,
+    "left": 0,
+    "target": "13,14",
+    "terminal": "ACTION3",
+    "score": 58,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "test_observed_object_interaction",
+     "score": 58,
+     "commands": 8,
+     "actor": 15,
+     "target": "13,14"
+    }
+   },
+   {
+    "at": 26,
+    "goal": "bring_actor_to_unoccupied_destination",
+    "actor": 15,
+    "from": [
+     11,
+     14
+    ],
+    "to": [
+     12,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 2,
+    "left": 1,
+    "target": "13,14",
+    "terminal": "ACTION4",
+    "score": 998,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "test_reachable_object_composition",
+     "score": 29,
+     "commands": 7,
+     "actor": 15,
+     "target": "6,12"
+    }
+   },
+   {
+    "at": 27,
+    "goal": "bring_actor_to_unoccupied_destination",
+    "actor": 15,
+    "from": [
+     12,
+     14
+    ],
+    "to": [
+     13,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 2,
+    "left": 0,
+    "target": "13,14",
+    "terminal": "ACTION4",
+    "score": 998,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "test_reachable_object_composition",
+     "score": 29,
+     "commands": 7,
+     "actor": 15,
+     "target": "6,12"
+    }
+   },
+   {
+    "at": 28,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     13,
+     14
+    ],
+    "to": [
+     12,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 8,
+    "left": 7,
+    "target": "5,14",
+    "terminal": "ACTION3",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 29,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     12,
+     14
+    ],
+    "to": [
+     11,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 8,
+    "left": 6,
+    "target": "5,14",
+    "terminal": "ACTION3",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 30,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     11,
+     14
+    ],
+    "to": [
+     10,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 8,
+    "left": 5,
+    "target": "5,14",
+    "terminal": "ACTION3",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 31,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     10,
+     14
+    ],
+    "to": [
+     9,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 8,
+    "left": 4,
+    "target": "5,14",
+    "terminal": "ACTION3",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 32,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     9,
+     14
+    ],
+    "to": [
+     8,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 8,
+    "left": 3,
+    "target": "5,14",
+    "terminal": "ACTION3",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 33,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     8,
+     14
+    ],
+    "to": [
+     7,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 8,
+    "left": 2,
+    "target": "5,14",
+    "terminal": "ACTION3",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 34,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     7,
+     14
+    ],
+    "to": [
+     6,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 8,
+    "left": 1,
+    "target": "5,14",
+    "terminal": "ACTION3",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 35,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     6,
+     14
+    ],
+    "to": [
+     5,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 8,
+    "left": 0,
+    "target": "5,14",
+    "terminal": "ACTION3",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 36,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     5,
+     14
+    ],
+    "to": [
+     6,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 8,
+    "left": 7,
+    "target": "13,14",
+    "terminal": "ACTION4",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 37,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     6,
+     14
+    ],
+    "to": [
+     7,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 8,
+    "left": 6,
+    "target": "13,14",
+    "terminal": "ACTION4",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 38,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     7,
+     14
+    ],
+    "to": [
+     8,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 8,
+    "left": 5,
+    "target": "13,14",
+    "terminal": "ACTION4",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 39,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     8,
+     14
+    ],
+    "to": [
+     9,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 8,
+    "left": 4,
+    "target": "13,14",
+    "terminal": "ACTION4",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 40,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     9,
+     14
+    ],
+    "to": [
+     10,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 8,
+    "left": 3,
+    "target": "13,14",
+    "terminal": "ACTION4",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 41,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     10,
+     14
+    ],
+    "to": [
+     11,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 8,
+    "left": 2,
+    "target": "13,14",
+    "terminal": "ACTION4",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 42,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     11,
+     14
+    ],
+    "to": [
+     12,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 8,
+    "left": 1,
+    "target": "13,14",
+    "terminal": "ACTION4",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 43,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     12,
+     14
+    ],
+    "to": [
+     13,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 8,
+    "left": 0,
+    "target": "13,14",
+    "terminal": "ACTION4",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 44,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     13,
+     14
+    ],
+    "to": [
+     12,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 8,
+    "left": 7,
+    "target": "5,14",
+    "terminal": "ACTION4",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 45,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     12,
+     14
+    ],
+    "to": [
+     11,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 8,
+    "left": 6,
+    "target": "5,14",
+    "terminal": "ACTION4",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 46,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     11,
+     14
+    ],
+    "to": [
+     10,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 8,
+    "left": 5,
+    "target": "5,14",
+    "terminal": "ACTION4",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 47,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     10,
+     14
+    ],
+    "to": [
+     9,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 8,
+    "left": 4,
+    "target": "5,14",
+    "terminal": "ACTION4",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 48,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     9,
+     14
+    ],
+    "to": [
+     8,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 8,
+    "left": 3,
+    "target": "5,14",
+    "terminal": "ACTION4",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 49,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     8,
+     14
+    ],
+    "to": [
+     7,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 8,
+    "left": 2,
+    "target": "5,14",
+    "terminal": "ACTION4",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 50,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     7,
+     14
+    ],
+    "to": [
+     6,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 8,
+    "left": 1,
+    "target": "5,14",
+    "terminal": "ACTION4",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 51,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     6,
+     14
+    ],
+    "to": [
+     7,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 8,
+    "left": 0,
+    "target": "5,14",
+    "terminal": "ACTION4",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 52,
+    "goal": "bring_actor_to_unoccupied_destination",
+    "actor": 15,
+    "from": [
+     7,
+     14
+    ],
+    "to": [
+     6,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 2,
+    "left": 1,
+    "target": "5,14",
+    "terminal": "ACTION3",
+    "score": 998,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "test_reachable_object_composition",
+     "score": 33,
+     "commands": 3,
+     "actor": 15,
+     "target": "6,12"
+    }
+   },
+   {
+    "at": 53,
+    "goal": "bring_actor_to_unoccupied_destination",
+    "actor": 15,
+    "from": [
+     6,
+     14
+    ],
+    "to": [
+     5,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 2,
+    "left": 0,
+    "target": "5,14",
+    "terminal": "ACTION3",
+    "score": 998,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "test_reachable_object_composition",
+     "score": 33,
+     "commands": 3,
+     "actor": 15,
+     "target": "6,12"
+    }
+   },
+   {
+    "at": 54,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     5,
+     14
+    ],
+    "to": [
+     6,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 8,
+    "left": 7,
+    "target": "13,14",
+    "terminal": "ACTION5",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 55,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     6,
+     14
+    ],
+    "to": [
+     7,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 8,
+    "left": 6,
+    "target": "13,14",
+    "terminal": "ACTION5",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 56,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     7,
+     14
+    ],
+    "to": [
+     8,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 8,
+    "left": 5,
+    "target": "13,14",
+    "terminal": "ACTION5",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 57,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     8,
+     14
+    ],
+    "to": [
+     9,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 8,
+    "left": 4,
+    "target": "13,14",
+    "terminal": "ACTION5",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 58,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     9,
+     14
+    ],
+    "to": [
+     10,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 8,
+    "left": 3,
+    "target": "13,14",
+    "terminal": "ACTION5",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 59,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     10,
+     14
+    ],
+    "to": [
+     11,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 8,
+    "left": 2,
+    "target": "13,14",
+    "terminal": "ACTION5",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 60,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     11,
+     14
+    ],
+    "to": [
+     12,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 8,
+    "left": 1,
+    "target": "13,14",
+    "terminal": "ACTION5",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 61,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     12,
+     14
+    ],
+    "to": [
+     12,
+     14
+    ],
+    "other": [],
+    "ok": false,
+    "command": "Space",
+    "plan": 8,
+    "left": 0,
+    "target": "13,14",
+    "terminal": "ACTION5",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 62,
+    "goal": "bring_actor_to_unoccupied_destination",
+    "actor": 15,
+    "from": [
+     12,
+     14
+    ],
+    "to": [
+     13,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 1,
+    "left": 0,
+    "target": "13,14",
+    "terminal": "ACTION4",
+    "score": 999,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "test_reachable_object_composition",
+     "score": 28,
+     "commands": 8,
+     "actor": 15,
+     "target": "6,12"
+    }
+   },
+   {
+    "at": 63,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     13,
+     14
+    ],
+    "to": [
+     12,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 8,
+    "left": 7,
+    "target": "5,14",
+    "terminal": "ACTION5",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 64,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     12,
+     14
+    ],
+    "to": [
+     11,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 8,
+    "left": 6,
+    "target": "5,14",
+    "terminal": "ACTION5",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 65,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     11,
+     14
+    ],
+    "to": [
+     10,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 8,
+    "left": 5,
+    "target": "5,14",
+    "terminal": "ACTION5",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 66,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     10,
+     14
+    ],
+    "to": [
+     9,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 8,
+    "left": 4,
+    "target": "5,14",
+    "terminal": "ACTION5",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 67,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     9,
+     14
+    ],
+    "to": [
+     8,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 8,
+    "left": 3,
+    "target": "5,14",
+    "terminal": "ACTION5",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 68,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     8,
+     14
+    ],
+    "to": [
+     7,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 8,
+    "left": 2,
+    "target": "5,14",
+    "terminal": "ACTION5",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 69,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     7,
+     14
+    ],
+    "to": [
+     6,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 8,
+    "left": 1,
+    "target": "5,14",
+    "terminal": "ACTION5",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 70,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     6,
+     14
+    ],
+    "to": [
+     6,
+     14
+    ],
+    "other": [],
+    "ok": false,
+    "command": "Space",
+    "plan": 8,
+    "left": 0,
+    "target": "5,14",
+    "terminal": "ACTION5",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 71,
+    "goal": "bring_actor_to_unoccupied_destination",
+    "actor": 15,
+    "from": [
+     6,
+     14
+    ],
+    "to": [
+     5,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 1,
+    "left": 0,
+    "target": "5,14",
+    "terminal": "ACTION3",
+    "score": 999,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "test_reachable_object_composition",
+     "score": 34,
+     "commands": 2,
+     "actor": 15,
+     "target": "6,12"
+    }
+   },
+   {
+    "at": 72,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     5,
+     14
+    ],
+    "to": [
+     5,
+     13
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Up",
+    "plan": 10,
+    "left": 9,
+    "target": "13,14",
+    "terminal": "ACTION1",
+    "score": 56,
+    "excluded": []
+   },
+   {
+    "at": 73,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     5,
+     13
+    ],
+    "to": [
+     6,
+     13
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 10,
+    "left": 8,
+    "target": "13,14",
+    "terminal": "ACTION1",
+    "score": 56,
+    "excluded": []
+   },
+   {
+    "at": 74,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     6,
+     13
+    ],
+    "to": [
+     7,
+     13
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 10,
+    "left": 7,
+    "target": "13,14",
+    "terminal": "ACTION1",
+    "score": 56,
+    "excluded": []
+   },
+   {
+    "at": 75,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     7,
+     13
+    ],
+    "to": [
+     8,
+     13
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 10,
+    "left": 6,
+    "target": "13,14",
+    "terminal": "ACTION1",
+    "score": 56,
+    "excluded": []
+   },
+   {
+    "at": 76,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     8,
+     13
+    ],
+    "to": [
+     9,
+     13
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 10,
+    "left": 5,
+    "target": "13,14",
+    "terminal": "ACTION1",
+    "score": 56,
+    "excluded": []
+   },
+   {
+    "at": 77,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     9,
+     13
+    ],
+    "to": [
+     10,
+     13
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 10,
+    "left": 4,
+    "target": "13,14",
+    "terminal": "ACTION1",
+    "score": 56,
+    "excluded": []
+   },
+   {
+    "at": 78,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     10,
+     13
+    ],
+    "to": [
+     11,
+     13
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 10,
+    "left": 3,
+    "target": "13,14",
+    "terminal": "ACTION1",
+    "score": 56,
+    "excluded": []
+   },
+   {
+    "at": 79,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     11,
+     13
+    ],
+    "to": [
+     12,
+     13
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 10,
+    "left": 2,
+    "target": "13,14",
+    "terminal": "ACTION1",
+    "score": 56,
+    "excluded": []
+   },
+   {
+    "at": 80,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     12,
+     13
+    ],
+    "to": [
+     13,
+     13
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 10,
+    "left": 1,
+    "target": "13,14",
+    "terminal": "ACTION1",
+    "score": 56,
+    "excluded": []
+   }
+  ]
+ },
+ "active": {
+  "commands": "acb558c6ff261da5a5a0bac4859f25ac15c45272235320ae431db8f511424256",
+  "tickets": "1e862c3dd1e003d80f3301ec7d99e614fe9c33b9e221c5bf43d726dcd394c36f",
+  "fields": "362b085cb72bfbe0261a51d8fee5e1a5a0677e720c6b66d1717ed02adfcc2907",
+  "gate": "9,9",
+  "signal": [
+   [
+    [
+     7,
+     7,
+     7
+    ],
+    [
+     14,
+     5,
+     14
+    ],
+    [
+     7,
+     14,
+     7
+    ]
+   ],
+   [
+    [
+     7,
+     3,
+     7
+    ],
+    [
+     14,
+     3,
+     14
+    ],
+    [
+     7,
+     14,
+     7
+    ]
+   ],
+   [
+    [
+     7,
+     7,
+     7
+    ],
+    [
+     14,
+     5,
+     14
+    ],
+    [
+     7,
+     14,
+     7
+    ]
+   ]
+  ],
+  "probes": [
+   {
+    "n": 17,
+    "first": {
+     "kind": "test_observed_object_interaction",
+     "target": "13,14",
+     "stance": "12,14",
+     "score": 58,
+     "length": 9,
+     "terminal": "ACTION3"
+    },
+    "alternative": {
+     "kind": "test_observed_object_interaction",
+     "target": "6,12",
+     "stance": "6,13",
+     "score": 43,
+     "length": 4,
+     "terminal": "ACTION1"
+    }
+   },
+   {
+    "n": 28,
+    "first": {
+     "kind": "test_observed_object_interaction",
+     "target": "5,14",
+     "stance": "6,14",
+     "score": 58,
+     "length": 8,
+     "terminal": "ACTION3"
+    },
+    "alternative": {
+     "kind": "test_observed_object_interaction",
+     "target": "6,12",
+     "stance": "6,13",
+     "score": 37,
+     "length": 9,
+     "terminal": "ACTION1"
+    }
+   },
+   {
+    "n": 36,
+    "first": {
+     "kind": "test_observed_object_interaction",
+     "target": "13,14",
+     "stance": "12,14",
+     "score": 58,
+     "length": 8,
+     "terminal": "ACTION4"
+    },
+    "alternative": {
+     "kind": "test_observed_object_interaction",
+     "target": "6,12",
+     "stance": "6,13",
+     "score": 43,
+     "length": 3,
+     "terminal": "ACTION1"
+    }
+   },
+   {
+    "n": 44,
+    "first": {
+     "kind": "bring_actor_to_unoccupied_destination",
+     "target": "13,14",
+     "stance": "12,14",
+     "score": 999,
+     "length": 1,
+     "terminal": "ACTION4"
+    }
+   },
+   {
+    "n": 55,
+    "first": {
+     "kind": "test_observed_object_interaction",
+     "target": "13,14",
+     "stance": "12,14",
+     "score": 58,
+     "length": 8,
+     "terminal": "ACTION4"
+    },
+    "alternative": {
+     "kind": "test_observed_object_interaction",
+     "target": "6,12",
+     "stance": "6,13",
+     "score": 43,
+     "length": 3,
+     "terminal": "ACTION1"
+    }
+   },
+   {
+    "n": 71,
+    "first": {
+     "kind": "bring_actor_to_unoccupied_destination",
+     "target": "5,14",
+     "stance": "6,14",
+     "score": 999,
+     "length": 1,
+     "terminal": "ACTION3"
+    }
+   },
+   {
+    "n": 72,
+    "first": {
+     "kind": "test_observed_object_interaction",
+     "target": "13,14",
+     "stance": "13,13",
+     "score": 56,
+     "length": 10,
+     "terminal": "ACTION1"
+    },
+    "alternative": {
+     "kind": "test_observed_object_interaction",
+     "target": "6,12",
+     "stance": "6,13",
+     "score": 43,
+     "length": 3,
+     "terminal": "ACTION1"
+    }
+   }
+  ],
+  "matches": [
+   [
+    27,
+    [
+     27,
+     44,
+     62
+    ]
+   ],
+   [
+    35,
+    [
+     35,
+     54,
+     71
+    ]
+   ],
+   [
+    43,
+    [
+     43
+    ]
+   ],
+   [
+    51,
+    [
+     34,
+     51,
+     69
+    ]
+   ],
+   [
+    52,
+    [
+     52
+    ]
+   ],
+   [
+    53,
+    [
+     53
+    ]
+   ],
+   [
+    61,
+    [
+     24,
+     42,
+     61
+    ]
+   ],
+   [
+    62,
+    [
+     27,
+     44,
+     62
+    ]
+   ],
+   [
+    70,
+    [
+     70
+    ]
+   ]
+  ],
+  "table": [
+   {
+    "at": 1,
+    "goal": "calibrate_actor_action",
+    "actor": 8,
+    "from": [
+     7,
+     6
+    ],
+    "to": [
+     7,
+     5
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Up",
+    "plan": 1,
+    "left": 0,
+    "terminal": "ACTION1",
+    "score": 550,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "calibrate_actor_action",
+     "score": 550,
+     "commands": 1,
+     "actor": 8
+    }
+   },
+   {
+    "at": 2,
+    "goal": "calibrate_actor_action",
+    "actor": 8,
+    "from": [
+     7,
+     5
+    ],
+    "to": [
+     7,
+     6
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Down",
+    "plan": 1,
+    "left": 0,
+    "terminal": "ACTION2",
+    "score": 520,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "calibrate_actor_action",
+     "score": 520,
+     "commands": 1,
+     "actor": 8
+    }
+   },
+   {
+    "at": 3,
+    "goal": "calibrate_actor_action",
+    "actor": 8,
+    "from": [
+     7,
+     6
+    ],
+    "to": [
+     7,
+     6
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 1,
+    "left": 0,
+    "terminal": "ACTION3",
+    "score": 520,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "calibrate_actor_action",
+     "score": 520,
+     "commands": 1,
+     "actor": 8
+    }
+   },
+   {
+    "at": 4,
+    "goal": "bring_actor_to_unoccupied_destination",
+    "actor": 8,
+    "from": [
+     7,
+     6
+    ],
+    "to": [
+     7,
+     6
+    ],
+    "other": [
+     "9,12"
+    ],
+    "ok": true,
+    "command": "Click",
+    "plan": 7,
+    "left": 6,
+    "target": "5,14",
+    "terminal": "ACTION3",
+    "score": 970,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "test_reachable_object_composition",
+     "score": 33,
+     "commands": 4,
+     "actor": 15,
+     "target": "6,12"
+    }
+   },
+   {
+    "at": 5,
+    "goal": "bring_actor_to_unoccupied_destination",
+    "actor": 15,
+    "from": [
+     9,
+     12
+    ],
+    "to": [
+     9,
+     13
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Down",
+    "plan": 6,
+    "left": 5,
+    "target": "5,14",
+    "terminal": "ACTION3",
+    "score": 994,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "test_reachable_object_composition",
+     "score": 33,
+     "commands": 3,
+     "actor": 15,
+     "target": "6,12"
+    }
+   },
+   {
+    "at": 6,
+    "goal": "bring_actor_to_unoccupied_destination",
+    "actor": 15,
+    "from": [
+     9,
+     13
+    ],
+    "to": [
+     9,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Down",
+    "plan": 6,
+    "left": 4,
+    "target": "5,14",
+    "terminal": "ACTION3",
+    "score": 994,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "test_reachable_object_composition",
+     "score": 33,
+     "commands": 3,
+     "actor": 15,
+     "target": "6,12"
+    }
+   },
+   {
+    "at": 7,
+    "goal": "bring_actor_to_unoccupied_destination",
+    "actor": 15,
+    "from": [
+     9,
+     14
+    ],
+    "to": [
+     8,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 6,
+    "left": 3,
+    "target": "5,14",
+    "terminal": "ACTION3",
+    "score": 994,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "test_reachable_object_composition",
+     "score": 33,
+     "commands": 3,
+     "actor": 15,
+     "target": "6,12"
+    }
+   },
+   {
+    "at": 8,
+    "goal": "bring_actor_to_unoccupied_destination",
+    "actor": 15,
+    "from": [
+     8,
+     14
+    ],
+    "to": [
+     7,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 6,
+    "left": 2,
+    "target": "5,14",
+    "terminal": "ACTION3",
+    "score": 994,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "test_reachable_object_composition",
+     "score": 33,
+     "commands": 3,
+     "actor": 15,
+     "target": "6,12"
+    }
+   },
+   {
+    "at": 9,
+    "goal": "bring_actor_to_unoccupied_destination",
+    "actor": 15,
+    "from": [
+     7,
+     14
+    ],
+    "to": [
+     6,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 6,
+    "left": 1,
+    "target": "5,14",
+    "terminal": "ACTION3",
+    "score": 994,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "test_reachable_object_composition",
+     "score": 33,
+     "commands": 3,
+     "actor": 15,
+     "target": "6,12"
+    }
+   },
+   {
+    "at": 10,
+    "goal": "bring_actor_to_unoccupied_destination",
+    "actor": 15,
+    "from": [
+     6,
+     14
+    ],
+    "to": [
+     5,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 6,
+    "left": 0,
+    "target": "5,14",
+    "terminal": "ACTION3",
+    "score": 994,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "test_reachable_object_composition",
+     "score": 33,
+     "commands": 3,
+     "actor": 15,
+     "target": "6,12"
+    }
+   },
+   {
+    "at": 11,
+    "goal": "verify_transfer_of_control",
+    "actor": 15,
+    "from": [
+     5,
+     14
+    ],
+    "to": [
+     5,
+     14
+    ],
+    "other": [
+     "7,6"
+    ],
+    "ok": true,
+    "command": "Click",
+    "plan": 1,
+    "left": 0,
+    "terminal": "ACTION6",
+    "score": 1020,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "verify_transfer_of_control",
+     "score": 1020,
+     "commands": 1,
+     "actor": 8
+    }
+   },
+   {
+    "at": 12,
+    "goal": "calibrate_actor_action",
+    "actor": 8,
+    "from": [
+     7,
+     6
+    ],
+    "to": [
+     8,
+     6
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 1,
+    "left": 0,
+    "terminal": "ACTION4",
+    "score": 520,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "calibrate_actor_action",
+     "score": 520,
+     "commands": 1,
+     "actor": 8
+    }
+   },
+   {
+    "at": 13,
+    "goal": "test_reachable_pressure_composition",
+    "actor": 8,
+    "from": [
+     8,
+     6
+    ],
+    "to": [
+     9,
+     6
+    ],
+    "other": [
+     "9,9"
+    ],
+    "ok": true,
+    "command": "Right",
+    "plan": 1,
+    "left": 0,
+    "target": "9,6",
+    "terminal": "ACTION4",
+    "score": 59,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "test_reachable_pressure_composition",
+     "score": 59,
+     "commands": 1,
+     "actor": 8,
+     "target": "9,6"
+    }
+   },
+   {
+    "at": 14,
+    "goal": "test_complete_destination_arrangement",
+    "actor": 8,
+    "from": [
+     9,
+     6
+    ],
+    "to": [
+     9,
+     7
+    ],
+    "other": [
+     "9,9"
+    ],
+    "ok": true,
+    "command": "Down",
+    "plan": 12,
+    "left": 11,
+    "target": "13,14",
+    "terminal": "ACTION4",
+    "score": 948,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "test_reachable_object_composition",
+     "score": 27,
+     "commands": 9,
+     "actor": 8,
+     "target": "6,12"
+    }
+   },
+   {
+    "at": 15,
+    "goal": "test_complete_destination_arrangement",
+    "actor": 8,
+    "from": [
+     9,
+     7
+    ],
+    "to": [
+     9,
+     8
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Down",
+    "plan": 12,
+    "left": 10,
+    "target": "13,14",
+    "terminal": "ACTION4",
+    "score": 948,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "test_reachable_object_composition",
+     "score": 27,
+     "commands": 9,
+     "actor": 8,
+     "target": "6,12"
+    }
+   },
+   {
+    "at": 16,
+    "goal": "test_complete_destination_arrangement",
+    "actor": 8,
+    "from": [
+     9,
+     8
+    ],
+    "to": [
+     9,
+     8
+    ],
+    "other": [],
+    "ok": false,
+    "command": "Down",
+    "plan": 12,
+    "left": 9,
+    "target": "13,14",
+    "terminal": "ACTION4",
+    "score": 948,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "test_reachable_object_composition",
+     "score": 27,
+     "commands": 9,
+     "actor": 8,
+     "target": "6,12"
+    }
+   },
+   {
+    "at": 17,
+    "goal": "test_observed_object_interaction",
+    "actor": 8,
+    "from": [
+     9,
+     8
+    ],
+    "to": [
+     9,
+     8
+    ],
+    "other": [
+     "5,14"
+    ],
+    "ok": true,
+    "command": "Click",
+    "plan": 9,
+    "left": 8,
+    "target": "13,14",
+    "terminal": "ACTION3",
+    "score": 58,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "calibrate_actor_action",
+     "score": 0,
+     "commands": 1,
+     "actor": 8
+    }
+   },
+   {
+    "at": 18,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     5,
+     14
+    ],
+    "to": [
+     6,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 8,
+    "left": 7,
+    "target": "13,14",
+    "terminal": "ACTION3",
+    "score": 58,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "test_observed_object_interaction",
+     "score": 58,
+     "commands": 8,
+     "actor": 15,
+     "target": "13,14"
+    }
+   },
+   {
+    "at": 19,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     6,
+     14
+    ],
+    "to": [
+     7,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 8,
+    "left": 6,
+    "target": "13,14",
+    "terminal": "ACTION3",
+    "score": 58,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "test_observed_object_interaction",
+     "score": 58,
+     "commands": 8,
+     "actor": 15,
+     "target": "13,14"
+    }
+   },
+   {
+    "at": 20,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     7,
+     14
+    ],
+    "to": [
+     8,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 8,
+    "left": 5,
+    "target": "13,14",
+    "terminal": "ACTION3",
+    "score": 58,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "test_observed_object_interaction",
+     "score": 58,
+     "commands": 8,
+     "actor": 15,
+     "target": "13,14"
+    }
+   },
+   {
+    "at": 21,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     8,
+     14
+    ],
+    "to": [
+     9,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 8,
+    "left": 4,
+    "target": "13,14",
+    "terminal": "ACTION3",
+    "score": 58,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "test_observed_object_interaction",
+     "score": 58,
+     "commands": 8,
+     "actor": 15,
+     "target": "13,14"
+    }
+   },
+   {
+    "at": 22,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     9,
+     14
+    ],
+    "to": [
+     10,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 8,
+    "left": 3,
+    "target": "13,14",
+    "terminal": "ACTION3",
+    "score": 58,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "test_observed_object_interaction",
+     "score": 58,
+     "commands": 8,
+     "actor": 15,
+     "target": "13,14"
+    }
+   },
+   {
+    "at": 23,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     10,
+     14
+    ],
+    "to": [
+     11,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 8,
+    "left": 2,
+    "target": "13,14",
+    "terminal": "ACTION3",
+    "score": 58,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "test_observed_object_interaction",
+     "score": 58,
+     "commands": 8,
+     "actor": 15,
+     "target": "13,14"
+    }
+   },
+   {
+    "at": 24,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     11,
+     14
+    ],
+    "to": [
+     12,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 8,
+    "left": 1,
+    "target": "13,14",
+    "terminal": "ACTION3",
+    "score": 58,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "test_observed_object_interaction",
+     "score": 58,
+     "commands": 8,
+     "actor": 15,
+     "target": "13,14"
+    }
+   },
+   {
+    "at": 25,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     12,
+     14
+    ],
+    "to": [
+     11,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 8,
+    "left": 0,
+    "target": "13,14",
+    "terminal": "ACTION3",
+    "score": 58,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "test_observed_object_interaction",
+     "score": 58,
+     "commands": 8,
+     "actor": 15,
+     "target": "13,14"
+    }
+   },
+   {
+    "at": 26,
+    "goal": "bring_actor_to_unoccupied_destination",
+    "actor": 15,
+    "from": [
+     11,
+     14
+    ],
+    "to": [
+     12,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 2,
+    "left": 1,
+    "target": "13,14",
+    "terminal": "ACTION4",
+    "score": 998,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "test_reachable_object_composition",
+     "score": 29,
+     "commands": 7,
+     "actor": 15,
+     "target": "6,12"
+    }
+   },
+   {
+    "at": 27,
+    "goal": "bring_actor_to_unoccupied_destination",
+    "actor": 15,
+    "from": [
+     12,
+     14
+    ],
+    "to": [
+     13,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 2,
+    "left": 0,
+    "target": "13,14",
+    "terminal": "ACTION4",
+    "score": 998,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "test_reachable_object_composition",
+     "score": 29,
+     "commands": 7,
+     "actor": 15,
+     "target": "6,12"
+    }
+   },
+   {
+    "at": 28,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     13,
+     14
+    ],
+    "to": [
+     12,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 8,
+    "left": 7,
+    "target": "5,14",
+    "terminal": "ACTION3",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 29,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     12,
+     14
+    ],
+    "to": [
+     11,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 8,
+    "left": 6,
+    "target": "5,14",
+    "terminal": "ACTION3",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 30,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     11,
+     14
+    ],
+    "to": [
+     10,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 8,
+    "left": 5,
+    "target": "5,14",
+    "terminal": "ACTION3",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 31,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     10,
+     14
+    ],
+    "to": [
+     9,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 8,
+    "left": 4,
+    "target": "5,14",
+    "terminal": "ACTION3",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 32,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     9,
+     14
+    ],
+    "to": [
+     8,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 8,
+    "left": 3,
+    "target": "5,14",
+    "terminal": "ACTION3",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 33,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     8,
+     14
+    ],
+    "to": [
+     7,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 8,
+    "left": 2,
+    "target": "5,14",
+    "terminal": "ACTION3",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 34,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     7,
+     14
+    ],
+    "to": [
+     6,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 8,
+    "left": 1,
+    "target": "5,14",
+    "terminal": "ACTION3",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 35,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     6,
+     14
+    ],
+    "to": [
+     5,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 8,
+    "left": 0,
+    "target": "5,14",
+    "terminal": "ACTION3",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 36,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     5,
+     14
+    ],
+    "to": [
+     6,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 8,
+    "left": 7,
+    "target": "13,14",
+    "terminal": "ACTION5",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 37,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     6,
+     14
+    ],
+    "to": [
+     7,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 8,
+    "left": 6,
+    "target": "13,14",
+    "terminal": "ACTION5",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 38,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     7,
+     14
+    ],
+    "to": [
+     8,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 8,
+    "left": 5,
+    "target": "13,14",
+    "terminal": "ACTION5",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 39,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     8,
+     14
+    ],
+    "to": [
+     9,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 8,
+    "left": 4,
+    "target": "13,14",
+    "terminal": "ACTION5",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 40,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     9,
+     14
+    ],
+    "to": [
+     10,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 8,
+    "left": 3,
+    "target": "13,14",
+    "terminal": "ACTION5",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 41,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     10,
+     14
+    ],
+    "to": [
+     11,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 8,
+    "left": 2,
+    "target": "13,14",
+    "terminal": "ACTION5",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 42,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     11,
+     14
+    ],
+    "to": [
+     12,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 8,
+    "left": 1,
+    "target": "13,14",
+    "terminal": "ACTION5",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 43,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     12,
+     14
+    ],
+    "to": [
+     12,
+     14
+    ],
+    "other": [],
+    "ok": false,
+    "command": "Space",
+    "plan": 8,
+    "left": 0,
+    "target": "13,14",
+    "terminal": "ACTION5",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 44,
+    "goal": "bring_actor_to_unoccupied_destination",
+    "actor": 15,
+    "from": [
+     12,
+     14
+    ],
+    "to": [
+     13,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 1,
+    "left": 0,
+    "target": "13,14",
+    "terminal": "ACTION4",
+    "score": 999,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "test_reachable_object_composition",
+     "score": 28,
+     "commands": 8,
+     "actor": 15,
+     "target": "6,12"
+    }
+   },
+   {
+    "at": 45,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     13,
+     14
+    ],
+    "to": [
+     12,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 8,
+    "left": 7,
+    "target": "5,14",
+    "terminal": "ACTION4",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 46,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     12,
+     14
+    ],
+    "to": [
+     11,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 8,
+    "left": 6,
+    "target": "5,14",
+    "terminal": "ACTION4",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 47,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     11,
+     14
+    ],
+    "to": [
+     10,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 8,
+    "left": 5,
+    "target": "5,14",
+    "terminal": "ACTION4",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 48,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     10,
+     14
+    ],
+    "to": [
+     9,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 8,
+    "left": 4,
+    "target": "5,14",
+    "terminal": "ACTION4",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 49,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     9,
+     14
+    ],
+    "to": [
+     8,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 8,
+    "left": 3,
+    "target": "5,14",
+    "terminal": "ACTION4",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 50,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     8,
+     14
+    ],
+    "to": [
+     7,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 8,
+    "left": 2,
+    "target": "5,14",
+    "terminal": "ACTION4",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 51,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     7,
+     14
+    ],
+    "to": [
+     6,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 8,
+    "left": 1,
+    "target": "5,14",
+    "terminal": "ACTION4",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 52,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     6,
+     14
+    ],
+    "to": [
+     7,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 8,
+    "left": 0,
+    "target": "5,14",
+    "terminal": "ACTION4",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 53,
+    "goal": "bring_actor_to_unoccupied_destination",
+    "actor": 15,
+    "from": [
+     7,
+     14
+    ],
+    "to": [
+     6,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 2,
+    "left": 1,
+    "target": "5,14",
+    "terminal": "ACTION3",
+    "score": 998,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "test_reachable_object_composition",
+     "score": 33,
+     "commands": 3,
+     "actor": 15,
+     "target": "6,12"
+    }
+   },
+   {
+    "at": 54,
+    "goal": "bring_actor_to_unoccupied_destination",
+    "actor": 15,
+    "from": [
+     6,
+     14
+    ],
+    "to": [
+     5,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 2,
+    "left": 0,
+    "target": "5,14",
+    "terminal": "ACTION3",
+    "score": 998,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "test_reachable_object_composition",
+     "score": 33,
+     "commands": 3,
+     "actor": 15,
+     "target": "6,12"
+    }
+   },
+   {
+    "at": 55,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     5,
+     14
+    ],
+    "to": [
+     6,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 8,
+    "left": 7,
+    "target": "13,14",
+    "terminal": "ACTION4",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 56,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     6,
+     14
+    ],
+    "to": [
+     7,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 8,
+    "left": 6,
+    "target": "13,14",
+    "terminal": "ACTION4",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 57,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     7,
+     14
+    ],
+    "to": [
+     8,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 8,
+    "left": 5,
+    "target": "13,14",
+    "terminal": "ACTION4",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 58,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     8,
+     14
+    ],
+    "to": [
+     9,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 8,
+    "left": 4,
+    "target": "13,14",
+    "terminal": "ACTION4",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 59,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     9,
+     14
+    ],
+    "to": [
+     10,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 8,
+    "left": 3,
+    "target": "13,14",
+    "terminal": "ACTION4",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 60,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     10,
+     14
+    ],
+    "to": [
+     11,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 8,
+    "left": 2,
+    "target": "13,14",
+    "terminal": "ACTION4",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 61,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     11,
+     14
+    ],
+    "to": [
+     12,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 8,
+    "left": 1,
+    "target": "13,14",
+    "terminal": "ACTION4",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 62,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     12,
+     14
+    ],
+    "to": [
+     13,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 8,
+    "left": 0,
+    "target": "13,14",
+    "terminal": "ACTION4",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 63,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     13,
+     14
+    ],
+    "to": [
+     12,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 8,
+    "left": 7,
+    "target": "5,14",
+    "terminal": "ACTION5",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 64,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     12,
+     14
+    ],
+    "to": [
+     11,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 8,
+    "left": 6,
+    "target": "5,14",
+    "terminal": "ACTION5",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 65,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     11,
+     14
+    ],
+    "to": [
+     10,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 8,
+    "left": 5,
+    "target": "5,14",
+    "terminal": "ACTION5",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 66,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     10,
+     14
+    ],
+    "to": [
+     9,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 8,
+    "left": 4,
+    "target": "5,14",
+    "terminal": "ACTION5",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 67,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     9,
+     14
+    ],
+    "to": [
+     8,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 8,
+    "left": 3,
+    "target": "5,14",
+    "terminal": "ACTION5",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 68,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     8,
+     14
+    ],
+    "to": [
+     7,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 8,
+    "left": 2,
+    "target": "5,14",
+    "terminal": "ACTION5",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 69,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     7,
+     14
+    ],
+    "to": [
+     6,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 8,
+    "left": 1,
+    "target": "5,14",
+    "terminal": "ACTION5",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 70,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     6,
+     14
+    ],
+    "to": [
+     6,
+     14
+    ],
+    "other": [],
+    "ok": false,
+    "command": "Space",
+    "plan": 8,
+    "left": 0,
+    "target": "5,14",
+    "terminal": "ACTION5",
+    "score": 58,
+    "excluded": []
+   },
+   {
+    "at": 71,
+    "goal": "bring_actor_to_unoccupied_destination",
+    "actor": 15,
+    "from": [
+     6,
+     14
+    ],
+    "to": [
+     5,
+     14
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Left",
+    "plan": 1,
+    "left": 0,
+    "target": "5,14",
+    "terminal": "ACTION3",
+    "score": 999,
+    "excluded": [],
+    "firstAlternative": {
+     "kind": "test_reachable_object_composition",
+     "score": 34,
+     "commands": 2,
+     "actor": 15,
+     "target": "6,12"
+    }
+   },
+   {
+    "at": 72,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     5,
+     14
+    ],
+    "to": [
+     5,
+     13
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Up",
+    "plan": 10,
+    "left": 9,
+    "target": "13,14",
+    "terminal": "ACTION1",
+    "score": 56,
+    "excluded": []
+   },
+   {
+    "at": 73,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     5,
+     13
+    ],
+    "to": [
+     6,
+     13
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 10,
+    "left": 8,
+    "target": "13,14",
+    "terminal": "ACTION1",
+    "score": 56,
+    "excluded": []
+   },
+   {
+    "at": 74,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     6,
+     13
+    ],
+    "to": [
+     7,
+     13
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 10,
+    "left": 7,
+    "target": "13,14",
+    "terminal": "ACTION1",
+    "score": 56,
+    "excluded": []
+   },
+   {
+    "at": 75,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     7,
+     13
+    ],
+    "to": [
+     8,
+     13
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 10,
+    "left": 6,
+    "target": "13,14",
+    "terminal": "ACTION1",
+    "score": 56,
+    "excluded": []
+   },
+   {
+    "at": 76,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     8,
+     13
+    ],
+    "to": [
+     9,
+     13
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 10,
+    "left": 5,
+    "target": "13,14",
+    "terminal": "ACTION1",
+    "score": 56,
+    "excluded": []
+   },
+   {
+    "at": 77,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     9,
+     13
+    ],
+    "to": [
+     10,
+     13
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 10,
+    "left": 4,
+    "target": "13,14",
+    "terminal": "ACTION1",
+    "score": 56,
+    "excluded": []
+   },
+   {
+    "at": 78,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     10,
+     13
+    ],
+    "to": [
+     11,
+     13
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 10,
+    "left": 3,
+    "target": "13,14",
+    "terminal": "ACTION1",
+    "score": 56,
+    "excluded": []
+   },
+   {
+    "at": 79,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     11,
+     13
+    ],
+    "to": [
+     12,
+     13
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 10,
+    "left": 2,
+    "target": "13,14",
+    "terminal": "ACTION1",
+    "score": 56,
+    "excluded": []
+   },
+   {
+    "at": 80,
+    "goal": "test_observed_object_interaction",
+    "actor": 15,
+    "from": [
+     12,
+     13
+    ],
+    "to": [
+     13,
+     13
+    ],
+    "other": [],
+    "ok": true,
+    "command": "Right",
+    "plan": 10,
+    "left": 1,
+    "target": "13,14",
+    "terminal": "ACTION1",
+    "score": 56,
+    "excluded": []
+   }
+  ]
+ }
+}

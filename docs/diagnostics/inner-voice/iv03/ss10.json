@@ -1,0 +1,1048 @@
+{
+  "source": "a8e59cd72aac0dfb507f1daad1e03ce847501caa",
+  "node": "v24.24.0",
+  "archive": "600fe9f7fa1bc3d08fa46abfa9bd993ae13c419f60733383f3be646dfa48546f",
+  "judgements": "50863afea0e415393ee6a10a63f0f7b92fb2fe98802ace1b710712ae2e1c42c5",
+  "modes": {
+    "off": {
+      "actions": 307,
+      "credits": 5,
+      "resets": 1,
+      "prefixes": 115,
+      "trajectory": "72b4dfc41500b8d5c4ce0661f21841f0df968875b89127e66d74b3e20e2e97a0",
+      "tickets": "14809184cde5185b7061c48e284c134bd6fb6d5298a349f5fb9954bd53f39dfe",
+      "summary": "fe23d30960ffc4d6597bafc86988a1479128c0ab6dd8661abe44a5865c770279",
+      "edits": [],
+      "observerMs": 0,
+      "elapsedMs": 78466.901,
+      "commandAfterHandoff": [
+        "ACTION2",
+        null
+      ],
+      "decisionAfterHandoff": "test_bound_spatial_experiment",
+      "citationsAtNextStep": true,
+      "primaryAccessAtNextStep": true,
+      "firstOutcome": "The expected positions are visible. Continue preparing the experiment. The green piece moved from row 10, column 6 to row 11, column 6.",
+      "handoffs": [
+        295
+      ],
+      "transfers": [
+        301
+      ],
+      "tail": [
+        "ACTION2",
+        "ACTION4",
+        "ACTION6",
+        "ACTION3",
+        "ACTION3",
+        "ACTION5",
+        "ACTION1",
+        "ACTION3",
+        "ACTION3",
+        "ACTION6",
+        "ACTION4",
+        "ACTION5"
+      ]
+    },
+    "on": {
+      "actions": 307,
+      "credits": 5,
+      "resets": 1,
+      "prefixes": 115,
+      "trajectory": "72b4dfc41500b8d5c4ce0661f21841f0df968875b89127e66d74b3e20e2e97a0",
+      "tickets": "14809184cde5185b7061c48e284c134bd6fb6d5298a349f5fb9954bd53f39dfe",
+      "summary": "fe23d30960ffc4d6597bafc86988a1479128c0ab6dd8661abe44a5865c770279",
+      "edits": [],
+      "observerMs": 13.666,
+      "elapsedMs": 85691.309,
+      "commandAfterHandoff": [
+        "ACTION2",
+        null
+      ],
+      "decisionAfterHandoff": "test_bound_spatial_experiment",
+      "citationsAtNextStep": true,
+      "primaryAccessAtNextStep": true,
+      "firstOutcome": "The expected positions are visible. Continue preparing the experiment. The green piece moved from row 10, column 6 to row 11, column 6.",
+      "handoffs": [
+        295
+      ],
+      "transfers": [
+        301
+      ],
+      "tail": [
+        "ACTION2",
+        "ACTION4",
+        "ACTION6",
+        "ACTION3",
+        "ACTION3",
+        "ACTION5",
+        "ACTION1",
+        "ACTION3",
+        "ACTION3",
+        "ACTION6",
+        "ACTION4",
+        "ACTION5"
+      ]
+    },
+    "remove": {
+      "actions": 348,
+      "credits": 5,
+      "resets": 1,
+      "prefixes": 140,
+      "trajectory": "586c3acb0c8c2c774a5ab4c0dbd9bc81818ea5e7ab15731ea9d5bebf05d3cc08",
+      "tickets": "328e8441b77161291158ec39ddd08370b1af4175d1a5973aa4093b039f16b268",
+      "summary": "7d5f7a7798ad447e7de1210c167b0220ae6347360e7fdf6e2fa9082b7b8fac3d",
+      "edits": [
+        {
+          "after": 295,
+          "restored": false
+        }
+      ],
+      "observerMs": 18.331,
+      "elapsedMs": 133988.638,
+      "commandAfterHandoff": [
+        "ACTION6",
+        {
+          "x": 45,
+          "y": 33
+        }
+      ],
+      "decisionAfterHandoff": "approach_a_visible_transfer_alignment",
+      "citationsAtNextStep": true,
+      "primaryAccessAtNextStep": false,
+      "firstOutcome": "The selection mark is on the red piece at row 11, column 15. It left the green piece. The pieces stayed on their squares.",
+      "handoffs": [
+        295,
+        332
+      ],
+      "transfers": [
+        329,
+        333,
+        342
+      ],
+      "tail": [
+        "ACTION6",
+        "ACTION1",
+        "ACTION3",
+        "ACTION3",
+        "ACTION3",
+        "ACTION2",
+        "ACTION5",
+        "ACTION6",
+        "ACTION4",
+        "ACTION5",
+        "ACTION6",
+        "ACTION5",
+        "ACTION6",
+        "ACTION1",
+        "ACTION4",
+        "ACTION2",
+        "ACTION5",
+        "ACTION6",
+        "ACTION5",
+        "ACTION6",
+        "ACTION3",
+        "ACTION2",
+        "ACTION2",
+        "ACTION4",
+        "ACTION1",
+        "ACTION5",
+        "ACTION6",
+        "ACTION5",
+        "ACTION6",
+        "ACTION4",
+        "ACTION1",
+        "ACTION3",
+        "ACTION4",
+        "ACTION5",
+        "ACTION3",
+        "ACTION2",
+        "ACTION3",
+        "ACTION5",
+        "ACTION2",
+        "ACTION4",
+        "ACTION6",
+        "ACTION2",
+        "ACTION4",
+        "ACTION2",
+        "ACTION3",
+        "ACTION3",
+        "ACTION5",
+        "ACTION1",
+        "ACTION3",
+        "ACTION3",
+        "ACTION6",
+        "ACTION4",
+        "ACTION5"
+      ]
+    },
+    "restore": {
+      "actions": 307,
+      "credits": 5,
+      "resets": 1,
+      "prefixes": 115,
+      "trajectory": "72b4dfc41500b8d5c4ce0661f21841f0df968875b89127e66d74b3e20e2e97a0",
+      "tickets": "14809184cde5185b7061c48e284c134bd6fb6d5298a349f5fb9954bd53f39dfe",
+      "summary": "fe23d30960ffc4d6597bafc86988a1479128c0ab6dd8661abe44a5865c770279",
+      "edits": [
+        {
+          "after": 295,
+          "restored": true
+        }
+      ],
+      "observerMs": 10.621,
+      "elapsedMs": 114110.564,
+      "commandAfterHandoff": [
+        "ACTION2",
+        null
+      ],
+      "decisionAfterHandoff": "test_bound_spatial_experiment",
+      "citationsAtNextStep": true,
+      "primaryAccessAtNextStep": true,
+      "firstOutcome": "The expected positions are visible. Continue preparing the experiment. The green piece moved from row 10, column 6 to row 11, column 6.",
+      "handoffs": [
+        295
+      ],
+      "transfers": [
+        301
+      ],
+      "tail": [
+        "ACTION2",
+        "ACTION4",
+        "ACTION6",
+        "ACTION3",
+        "ACTION3",
+        "ACTION5",
+        "ACTION1",
+        "ACTION3",
+        "ACTION3",
+        "ACTION6",
+        "ACTION4",
+        "ACTION5"
+      ]
+    }
+  },
+  "firstChanged": 296,
+  "use": {
+    "from": 295,
+    "to": 296,
+    "property": "verified-access",
+    "grade": "used",
+    "negativeLinksRejected": 4
+  },
+  "probes": [
+    {
+      "at": 198,
+      "test": "pendingCrossing",
+      "control": {
+        "strategy": "test_the_reserved_crossing",
+        "goal": null,
+        "prefix": [
+          [
+            "ACTION4",
+            {}
+          ],
+          [
+            "ACTION4",
+            {}
+          ]
+        ]
+      },
+      "without": {
+        "strategy": "reserve_a_resource_for_reachable_access",
+        "goal": null,
+        "prefix": [
+          [
+            "ACTION4",
+            {}
+          ],
+          [
+            "ACTION4",
+            {}
+          ],
+          [
+            "ACTION2",
+            {}
+          ],
+          [
+            "ACTION2",
+            {}
+          ]
+        ]
+      },
+      "changed": false
+    },
+    {
+      "at": 239,
+      "test": "pendingCrossing",
+      "control": {
+        "strategy": "test_the_reserved_crossing",
+        "goal": null,
+        "prefix": [
+          [
+            "ACTION2",
+            {}
+          ],
+          [
+            "ACTION2",
+            {}
+          ]
+        ]
+      },
+      "without": {
+        "strategy": "test_complete_destination_arrangement",
+        "goal": null,
+        "prefix": [
+          [
+            "ACTION2",
+            {}
+          ],
+          [
+            "ACTION2",
+            {}
+          ],
+          [
+            "ACTION4",
+            {}
+          ],
+          [
+            "ACTION2",
+            {}
+          ]
+        ]
+      },
+      "changed": false
+    },
+    {
+      "at": 263,
+      "test": "triggerEvidence",
+      "control": {
+        "strategy": "test_bound_spatial_experiment",
+        "goal": "gain_access",
+        "prefix": [
+          [
+            "ACTION4",
+            {}
+          ],
+          [
+            "ACTION4",
+            {}
+          ],
+          [
+            "ACTION1",
+            {}
+          ],
+          [
+            "ACTION1",
+            {}
+          ],
+          [
+            "ACTION4",
+            {}
+          ]
+        ]
+      },
+      "without": {
+        "strategy": "test_bound_spatial_experiment",
+        "goal": "gain_access",
+        "prefix": [
+          [
+            "ACTION4",
+            {}
+          ],
+          [
+            "ACTION4",
+            {}
+          ],
+          [
+            "ACTION1",
+            {}
+          ],
+          [
+            "ACTION1",
+            {}
+          ],
+          [
+            "ACTION4",
+            {}
+          ]
+        ]
+      },
+      "changed": false
+    },
+    {
+      "at": 273,
+      "test": "triggerEvidence",
+      "control": {
+        "strategy": "test_bound_spatial_experiment",
+        "goal": "gain_access",
+        "prefix": [
+          [
+            "ACTION4",
+            {}
+          ],
+          [
+            "ACTION4",
+            {}
+          ],
+          [
+            "ACTION1",
+            {}
+          ]
+        ]
+      },
+      "without": {
+        "strategy": "test_bound_spatial_experiment",
+        "goal": "gain_access",
+        "prefix": [
+          [
+            "ACTION4",
+            {}
+          ],
+          [
+            "ACTION4",
+            {}
+          ],
+          [
+            "ACTION1",
+            {}
+          ]
+        ]
+      },
+      "changed": false
+    },
+    {
+      "at": 295,
+      "test": "access",
+      "control": {
+        "strategy": "test_bound_spatial_experiment",
+        "goal": "occupy_destinations",
+        "prefix": [
+          [
+            "ACTION2",
+            {}
+          ],
+          [
+            "ACTION4",
+            {}
+          ]
+        ]
+      },
+      "without": {
+        "strategy": "approach_a_visible_transfer_alignment",
+        "goal": null,
+        "prefix": [
+          [
+            "ACTION6",
+            {
+              "x": 45,
+              "y": 33
+            }
+          ]
+        ]
+      },
+      "changed": true,
+      "withoutWeightedAccess": {
+        "strategy": "test_bound_spatial_experiment",
+        "goal": "occupy_destinations",
+        "prefix": [
+          [
+            "ACTION2",
+            {}
+          ],
+          [
+            "ACTION4",
+            {}
+          ]
+        ]
+      }
+    },
+    {
+      "at": 301,
+      "test": "triggerEvidence",
+      "control": {
+        "strategy": "test_bound_spatial_experiment",
+        "goal": "occupy_destinations",
+        "prefix": [
+          [
+            "ACTION1",
+            {}
+          ],
+          [
+            "ACTION3",
+            {}
+          ],
+          [
+            "ACTION3",
+            {}
+          ]
+        ]
+      },
+      "without": {
+        "strategy": "test_bound_spatial_experiment",
+        "goal": "occupy_destinations",
+        "prefix": [
+          [
+            "ACTION1",
+            {}
+          ],
+          [
+            "ACTION3",
+            {}
+          ],
+          [
+            "ACTION3",
+            {}
+          ]
+        ]
+      },
+      "changed": false
+    }
+  ],
+  "captures": [
+    {
+      "at": 198,
+      "forecast": "build",
+      "origin": null,
+      "verifiedAccess": false,
+      "why": "The measured route next reaches row 6, column 8. It has 1 command remaining.",
+      "check": "Check the red piece at row 6, column 8 before continuing to the interaction.",
+      "observed": "The movable object changed into a foothold on the reserved surface cell. The red piece moved from row 6, column 7 to row 6, column 8. The pattern at row 6, column 8 changed. The patterned object’s new position remains unverified.",
+      "summaryWhy": "At level 1, action 43, a matching movable object changed into a foothold on the blue surface. Reserve this movable object to access the upper-right platform. The projected foothold connects the actor's bank to a new walkable region on the route toward the marked destinations. The rest of that route still has 2 projected surface cells to bridge."
+    },
+    {
+      "at": 199,
+      "forecast": "prepare",
+      "origin": null,
+      "verifiedAccess": false,
+      "why": "The measured route next reaches row 6, column 9 on the way to row 6, column 10. It has 2 commands remaining.",
+      "check": "Check the red piece at row 6, column 9 before continuing to the interaction.",
+      "observed": "The red piece moved from row 6, column 8 to row 6, column 9.",
+      "summaryWhy": "The reserved foothold has formed. Follow the route to check that the actor can actually reach the other side."
+    },
+    {
+      "at": 200,
+      "forecast": "reach",
+      "origin": null,
+      "verifiedAccess": false,
+      "why": "The measured route next reaches row 6, column 10 on the way to row 6, column 10. It has 1 command remaining.",
+      "check": "Check the red piece at row 6, column 10 before continuing to the interaction.",
+      "observed": "The actor used the foothold and reached the platform. The access gain is now observed. The red piece moved from row 6, column 9 to row 6, column 10.",
+      "summaryWhy": "The reserved foothold has formed. Follow the route to check that the actor can actually reach the other side."
+    },
+    {
+      "at": 295,
+      "forecast": "check_holding",
+      "origin": 273,
+      "verifiedAccess": false,
+      "why": "Leave the reflector holding the mark so both pieces can use the passage if it stays open.",
+      "check": "Check the passage before and after the piece leaves the mark, and see whether the reflector still holds it.",
+      "observed": "End the holding test and prepare the transfers. The green piece moved from row 10, column 7 to row 10, column 6."
+    },
+    {
+      "at": 296,
+      "forecast": "move_actor",
+      "origin": 295,
+      "verifiedAccess": true,
+      "why": "The opening was verified with the marked square held. Use the measured route through it to reach the destinations.",
+      "check": "Check the move to row 11, column 6 and compare the positions of the tracked pieces.",
+      "observed": "The expected positions are visible. Continue preparing the experiment. The green piece moved from row 10, column 6 to row 11, column 6."
+    },
+    {
+      "at": 301,
+      "forecast": "check_transfer",
+      "origin": 295,
+      "verifiedAccess": true,
+      "why": "The measured transfer command has a visible landing outline in this arrangement. Check that the transfer still works here.",
+      "check": "Compare each projected landing with the returned positions and check that the reflector remains on the mark.",
+      "observed": "The transfer matched the visible landing outline. Recheck the board before the next command. The green piece moved from row 11, column 7 to row 6, column 12. The red piece stayed at row 11, column 13."
+    },
+    {
+      "at": 307,
+      "forecast": "check_destinations",
+      "origin": 295,
+      "verifiedAccess": true,
+      "why": "The measured transfer command has a visible landing outline in this arrangement. Check that the transfer still works here.",
+      "check": "Compare each projected landing with the returned positions and check that the reflector remains on the mark.",
+      "observed": "The game recorded the level as complete. Stop testing this arrangement. Before the level changed, a shape moved from column 33, row 30 to column 21, row 18. The exact winning condition remains open. The game recorded another completed level."
+    }
+  ],
+  "faults": {
+    "absent": {
+      "trigger": "premise",
+      "verdicts": {
+        "effect": "confirmed",
+        "independent": "suspended",
+        "end": "not-tested"
+      }
+    },
+    "ambiguous": {
+      "trigger": "premise",
+      "verdicts": {
+        "effect": "confirmed",
+        "independent": "suspended",
+        "end": "not-tested"
+      }
+    },
+    "differentSource": {
+      "trigger": "premise",
+      "verdicts": {
+        "effect": "confirmed",
+        "independent": "suspended",
+        "end": "not-tested"
+      }
+    },
+    "sameCell": {
+      "trigger": "premise",
+      "verdicts": {
+        "effect": "confirmed",
+        "independent": "suspended",
+        "end": "not-tested"
+      }
+    },
+    "differentTrial": {
+      "trigger": "premise",
+      "verdicts": {
+        "effect": "suspended",
+        "independent": "suspended",
+        "end": "not-tested"
+      }
+    },
+    "commonIdentity": {
+      "trigger": "premise",
+      "verdicts": {
+        "effect": "suspended",
+        "independent": "suspended",
+        "end": "suspended"
+      }
+    }
+  },
+  "dialogue": [
+    {
+      "at": 198,
+      "view": "on request",
+      "trigger": null,
+      "source": {
+        "plan": 198,
+        "step": 0,
+        "returned": "199:frame:bcf89324786c7c80"
+      },
+      "verdicts": {
+        "means": "confirmed",
+        "use": "not-tested",
+        "end": "not-tested"
+      },
+      "fields": {
+        "why": {
+          "text": "The measured route next reaches row 6, column 8. It has 1 command remaining.",
+          "status": "orange"
+        },
+        "check": {
+          "text": "Check the red piece at row 6, column 8 before continuing to the interaction.",
+          "status": "orange"
+        },
+        "observed": {
+          "text": "The movable object changed into a foothold on the reserved surface cell. The red piece moved from row 6, column 7 to row 6, column 8. The pattern at row 6, column 8 changed. The patterned object’s new position remains unverified.",
+          "status": "orange"
+        },
+        "question": {
+          "text": "Have I reached the platform yet?",
+          "status": "orange"
+        },
+        "answer": {
+          "text": "The foothold has formed. I still need to walk across and check the landing.",
+          "status": "orange"
+        },
+        "revision": {
+          "text": null,
+          "status": "missing"
+        },
+        "usedAt": {
+          "text": null,
+          "status": "missing"
+        }
+      }
+    },
+    {
+      "at": 199,
+      "view": "on request",
+      "trigger": null,
+      "source": {
+        "plan": 199,
+        "step": 0,
+        "returned": "200:frame:5631814c6d7d9919"
+      },
+      "verdicts": {
+        "means": "not-tested",
+        "use": "not-tested",
+        "end": "not-tested"
+      },
+      "fields": {
+        "why": {
+          "text": "The measured route next reaches row 6, column 9 on the way to row 6, column 10. It has 2 commands remaining.",
+          "status": "orange"
+        },
+        "check": {
+          "text": "Check the red piece at row 6, column 9 before continuing to the interaction.",
+          "status": "orange"
+        },
+        "observed": {
+          "text": "The red piece moved from row 6, column 8 to row 6, column 9.",
+          "status": "orange"
+        },
+        "question": {
+          "text": null,
+          "status": "missing"
+        },
+        "answer": {
+          "text": null,
+          "status": "missing"
+        },
+        "revision": {
+          "text": null,
+          "status": "missing"
+        },
+        "usedAt": {
+          "text": null,
+          "status": "missing"
+        }
+      }
+    },
+    {
+      "at": 200,
+      "view": "on request",
+      "trigger": null,
+      "source": {
+        "plan": 199,
+        "step": 1,
+        "returned": "201:frame:64c2f1a4c3300153"
+      },
+      "verdicts": {
+        "means": "not-tested",
+        "use": "confirmed",
+        "end": "not-tested"
+      },
+      "fields": {
+        "why": {
+          "text": "The measured route next reaches row 6, column 10 on the way to row 6, column 10. It has 1 command remaining.",
+          "status": "orange"
+        },
+        "check": {
+          "text": "Check the red piece at row 6, column 10 before continuing to the interaction.",
+          "status": "orange"
+        },
+        "observed": {
+          "text": "The actor used the foothold and reached the platform. The access gain is now observed. The red piece moved from row 6, column 9 to row 6, column 10.",
+          "status": "orange"
+        },
+        "question": {
+          "text": "What did the crossing establish?",
+          "status": "orange"
+        },
+        "answer": {
+          "text": "The piece reached the other side. The game has yet to credit the level.",
+          "status": "orange"
+        },
+        "revision": {
+          "text": null,
+          "status": "missing"
+        },
+        "usedAt": {
+          "text": null,
+          "status": "missing"
+        }
+      }
+    },
+    {
+      "at": 295,
+      "view": "on request",
+      "trigger": null,
+      "source": {
+        "plan": 292,
+        "step": 4,
+        "returned": "297:frame:df01e26cd8c7e09c"
+      },
+      "verdicts": {
+        "effect": "confirmed",
+        "independent": "confirmed",
+        "end": "not-tested"
+      },
+      "fields": {
+        "why": {
+          "text": "Leave the reflector holding the mark so both pieces can use the passage if it stays open.",
+          "status": "orange"
+        },
+        "check": {
+          "text": "Check the passage before and after the piece leaves the mark, and see whether the reflector still holds it.",
+          "status": "orange"
+        },
+        "observed": {
+          "text": "End the holding test and prepare the transfers. The green piece moved from row 10, column 7 to row 10, column 6.",
+          "status": "orange"
+        },
+        "question": {
+          "text": "Does a piece still need to stand on the mark?",
+          "status": "orange"
+        },
+        "answer": {
+          "text": "The reflector held the mark alone and the passage stayed open. I still need to reach the destinations.",
+          "status": "orange"
+        },
+        "revision": {
+          "text": null,
+          "status": "missing"
+        },
+        "usedAt": {
+          "text": "T296 used the verified opening to plan the route to the destinations.",
+          "status": "orange"
+        }
+      }
+    },
+    {
+      "at": 296,
+      "view": "on request",
+      "trigger": null,
+      "source": {
+        "plan": 297,
+        "step": 0,
+        "returned": "298:frame:140a3edb1bcab5f6"
+      },
+      "verdicts": {
+        "effect": "confirmed",
+        "end": "not-tested"
+      },
+      "fields": {
+        "why": {
+          "text": "The opening was verified with the marked square held. Use the measured route through it to reach the destinations.",
+          "status": "orange"
+        },
+        "check": {
+          "text": "Check the move to row 11, column 6 and compare the positions of the tracked pieces.",
+          "status": "orange"
+        },
+        "observed": {
+          "text": "The expected positions are visible. Continue preparing the experiment. The green piece moved from row 10, column 6 to row 11, column 6.",
+          "status": "orange"
+        },
+        "question": {
+          "text": null,
+          "status": "missing"
+        },
+        "answer": {
+          "text": null,
+          "status": "missing"
+        },
+        "revision": {
+          "text": null,
+          "status": "missing"
+        },
+        "usedAt": {
+          "text": null,
+          "status": "missing"
+        }
+      }
+    },
+    {
+      "at": 301,
+      "view": "on request",
+      "trigger": null,
+      "source": {
+        "plan": 302,
+        "step": 0,
+        "returned": "303:frame:67efc2f953c0a96d"
+      },
+      "verdicts": {
+        "effect": "confirmed",
+        "end": "not-tested"
+      },
+      "fields": {
+        "why": {
+          "text": "The measured transfer command has a visible landing outline in this arrangement. Check that the transfer still works here.",
+          "status": "orange"
+        },
+        "check": {
+          "text": "Compare each projected landing with the returned positions and check that the reflector remains on the mark.",
+          "status": "orange"
+        },
+        "observed": {
+          "text": "The transfer matched the visible landing outline. Recheck the board before the next command. The green piece moved from row 11, column 7 to row 6, column 12. The red piece stayed at row 11, column 13.",
+          "status": "orange"
+        },
+        "question": {
+          "text": "Did this transfer complete the level?",
+          "status": "orange"
+        },
+        "answer": {
+          "text": "The piece landed on the outline. This sequence ended, but the destination test is still open.",
+          "status": "orange"
+        },
+        "revision": {
+          "text": null,
+          "status": "missing"
+        },
+        "usedAt": {
+          "text": null,
+          "status": "missing"
+        }
+      }
+    },
+    {
+      "at": 307,
+      "view": "on request",
+      "trigger": null,
+      "source": {
+        "plan": 308,
+        "step": 0,
+        "returned": "309:frame:af8a40958cd1875b"
+      },
+      "verdicts": {
+        "effect": "confirmed",
+        "end": "confirmed"
+      },
+      "fields": {
+        "why": {
+          "text": "The measured transfer command has a visible landing outline in this arrangement. Check that the transfer still works here.",
+          "status": "orange"
+        },
+        "check": {
+          "text": "Compare each projected landing with the returned positions and check that the reflector remains on the mark.",
+          "status": "orange"
+        },
+        "observed": {
+          "text": "The game recorded the level as complete. Stop testing this arrangement. Before the level changed, a shape moved from column 33, row 30 to column 21, row 18. The exact winning condition remains open. The game recorded another completed level.",
+          "status": "orange"
+        },
+        "question": {
+          "text": "What tells me to stop?",
+          "status": "orange"
+        },
+        "answer": {
+          "text": "The game credited the level. That settles this attempt even though the exact winning condition is still unknown.",
+          "status": "orange"
+        },
+        "revision": {
+          "text": null,
+          "status": "missing"
+        },
+        "usedAt": {
+          "text": null,
+          "status": "missing"
+        }
+      }
+    },
+    {
+      "at": 295,
+      "view": "synthetic withdrawal of the handoff witness",
+      "trigger": "premise",
+      "verdicts": {
+        "effect": "confirmed",
+        "independent": "suspended",
+        "end": "not-tested"
+      },
+      "fields": {
+        "why": {
+          "text": "Leave the reflector holding the mark so both pieces can use the passage if it stays open.",
+          "status": "orange"
+        },
+        "check": {
+          "text": "Check the passage before and after the piece leaves the mark, and see whether the reflector still holds it.",
+          "status": "orange"
+        },
+        "observed": {
+          "text": "The access test succeeded.",
+          "status": "orange"
+        },
+        "question": {
+          "text": "Can I say what kept the passage open?",
+          "status": "orange"
+        },
+        "answer": {
+          "text": "The result confirms access. I lack a reliable observation of the reflector holding the mark on its own.",
+          "status": "orange"
+        },
+        "revision": {
+          "text": "Proposed revision. Keep the access result and check the holder before relying on it.",
+          "status": "orange"
+        },
+        "usedAt": {
+          "text": null,
+          "status": "missing"
+        }
+      }
+    },
+    {
+      "at": 295,
+      "view": "experimental restoration after access withdrawal",
+      "timing": "before next proposal",
+      "fields": {
+        "why": {
+          "text": "Leave the reflector holding the mark so both pieces can use the passage if it stays open.",
+          "status": "orange"
+        },
+        "check": {
+          "text": "Check the passage before and after the piece leaves the mark, and see whether the reflector still holds it.",
+          "status": "orange"
+        },
+        "observed": {
+          "text": "End the holding test and prepare the transfers. The green piece moved from row 10, column 7 to row 10, column 6.",
+          "status": "orange"
+        },
+        "question": {
+          "text": "The access record is missing. Can I restore it?",
+          "status": "orange"
+        },
+        "answer": {
+          "text": "The last test confirmed the opening. The reflector held the mark alone when the piece left.",
+          "status": "orange"
+        },
+        "revision": {
+          "text": "I restored the opening record from that return. The destination test remains open.",
+          "status": "orange"
+        },
+        "usedAt": {
+          "text": "T296 used the restored record to plan the next move.",
+          "status": "orange"
+        }
+      }
+    }
+  ],
+  "historicalL2": {
+    "source": "57beb2ef6f7e6681fa7518f52acf1625befbd6669a2384da28a8441f548f6ac2",
+    "supportPairs": [
+      {
+        "step": 17,
+        "first": 31,
+        "built": {
+          "means": "confirmed",
+          "use": "not-tested",
+          "end": "not-tested"
+        },
+        "stepped": {
+          "means": "not-tested",
+          "use": "confirmed",
+          "end": "not-tested"
+        },
+        "failedAlternatives": 3
+      },
+      {
+        "step": 31,
+        "first": 32,
+        "built": {
+          "means": "confirmed",
+          "use": "not-tested",
+          "end": "not-tested"
+        },
+        "stepped": {
+          "means": "not-tested",
+          "use": "confirmed",
+          "end": "not-tested"
+        },
+        "failedAlternatives": 3
+      }
+    ],
+    "entry": 2,
+    "actions": 35,
+    "discarded": 18,
+    "recomputed": 18
+  }
+}

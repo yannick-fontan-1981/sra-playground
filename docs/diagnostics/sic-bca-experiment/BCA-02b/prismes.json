@@ -1,0 +1,1178 @@
+{
+  "archiveSHA256": "47e62431d9e4db0055e868466533bd510453b64c0f59fd45aa03e60886ec72b6",
+  "archivedSource": "381182515ce8194b44c19bbd6f0840ea7a8f1c6c",
+  "sourceDigest": "3afcb44669c400545fa3089e8a96a1c84aaa62169c88824d924089f7cbeb5758",
+  "verifiedTickets": 29,
+  "historical": {
+    "broad": {
+      "yes": [
+        5,
+        9,
+        13,
+        17,
+        25
+      ],
+      "no": [
+        20
+      ],
+      "unknown": []
+    },
+    "conditional": {
+      "yes": [
+        5,
+        9,
+        13,
+        17,
+        25
+      ],
+      "no": [],
+      "unknown": []
+    },
+    "measures": [
+      {
+        "n": 1,
+        "beforeFrame": "55052d3bfbf70ec6",
+        "afterFrame": "bb9f8c9aa1783d44",
+        "forecast": {
+          "before": [
+            [
+              "15,14"
+            ],
+            [
+              "15,14"
+            ]
+          ],
+          "signature": "1110111/1100011/1010101/0010100/0001000/0001000/0001000",
+          "source": "15,14",
+          "control": "12,36",
+          "known": [],
+          "splitEvidence": null,
+          "broad": false,
+          "conditional": false
+        },
+        "nativeRecall": null,
+        "primaryEvidence": [],
+        "revisionEvidence": null,
+        "observed": {
+          "after": [
+            [
+              "15,14"
+            ],
+            [
+              "48,14"
+            ]
+          ],
+          "split": "yes",
+          "indicators": [
+            [
+              2,
+              2
+            ],
+            [
+              14,
+              2
+            ]
+          ],
+          "sample": "3c71da107f6557c23d9985847840b18c658c0aa8c7ce87c8fe7ddda323d20a65",
+          "measurement": "confirmed",
+          "value": "cross"
+        },
+        "saved": [
+          {
+            "source": "15,14",
+            "from": "sra-v6-c44091cb-fdee-4904-91a5-25e30f0403f3:epoch:1:revision:2:frame:bb9f8c9aa1783d44",
+            "sample": "3c71da107f6557c23d9985847840b18c658c0aa8c7ce87c8fe7ddda323d20a65"
+          }
+        ],
+        "nativeRecallAfter": "sra-v6-c44091cb-fdee-4904-91a5-25e30f0403f3:epoch:1:revision:2:frame:bb9f8c9aa1783d44"
+      },
+      {
+        "n": 2,
+        "beforeFrame": "bb9f8c9aa1783d44",
+        "afterFrame": "0790d2777543c7f8",
+        "forecast": {
+          "before": [
+            [
+              "15,14"
+            ],
+            [
+              "48,14"
+            ]
+          ],
+          "signature": "0011100/0100010/1001001/1010101/1001001/0100010/0011100",
+          "source": "48,14",
+          "control": "51,36",
+          "known": [
+            "15,14"
+          ],
+          "splitEvidence": null,
+          "broad": false,
+          "conditional": false
+        },
+        "nativeRecall": null,
+        "primaryEvidence": [
+          "sra-v6-c44091cb-fdee-4904-91a5-25e30f0403f3:epoch:1:revision:2:frame:bb9f8c9aa1783d44"
+        ],
+        "revisionEvidence": null,
+        "observed": {
+          "after": [
+            [
+              "15,14"
+            ],
+            [
+              "15,14",
+              "48,14"
+            ]
+          ],
+          "split": "not-applicable",
+          "indicators": [
+            [
+              14,
+              2
+            ],
+            [
+              11,
+              14
+            ]
+          ],
+          "sample": "dfcab505614a54dcd0dee872d53901b10a412607fdb545b5b7ac445f35502ea3",
+          "measurement": "confirmed",
+          "value": "ring"
+        },
+        "saved": [
+          {
+            "source": "15,14",
+            "from": "sra-v6-c44091cb-fdee-4904-91a5-25e30f0403f3:epoch:1:revision:2:frame:bb9f8c9aa1783d44",
+            "sample": "3c71da107f6557c23d9985847840b18c658c0aa8c7ce87c8fe7ddda323d20a65"
+          },
+          {
+            "source": "48,14",
+            "from": "sra-v6-c44091cb-fdee-4904-91a5-25e30f0403f3:epoch:1:revision:3:frame:0790d2777543c7f8",
+            "sample": "dfcab505614a54dcd0dee872d53901b10a412607fdb545b5b7ac445f35502ea3"
+          }
+        ],
+        "nativeRecallAfter": "sra-v6-c44091cb-fdee-4904-91a5-25e30f0403f3:epoch:1:revision:2:frame:bb9f8c9aa1783d44"
+      },
+      {
+        "n": 5,
+        "beforeFrame": "9073226a6e82edff",
+        "afterFrame": "7efdd5612f486ed3",
+        "forecast": {
+          "before": [
+            [
+              "48,14"
+            ],
+            [
+              "48,14"
+            ]
+          ],
+          "signature": "1110111/1100011/1010101/0010100/0001000/0001000/0001000",
+          "source": "48,14",
+          "control": "12,36",
+          "known": [],
+          "splitEvidence": "sra-v6-c44091cb-fdee-4904-91a5-25e30f0403f3:epoch:1:revision:2:frame:bb9f8c9aa1783d44",
+          "broad": true,
+          "conditional": true
+        },
+        "nativeRecall": "sra-v6-c44091cb-fdee-4904-91a5-25e30f0403f3:epoch:1:revision:2:frame:bb9f8c9aa1783d44",
+        "primaryEvidence": [
+          "sra-v6-c44091cb-fdee-4904-91a5-25e30f0403f3:epoch:1:revision:2:frame:bb9f8c9aa1783d44"
+        ],
+        "revisionEvidence": null,
+        "observed": {
+          "after": [
+            [
+              "15,14"
+            ],
+            [
+              "48,14"
+            ]
+          ],
+          "split": "yes",
+          "indicators": [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              14
+            ]
+          ],
+          "sample": "3c71da107f6557c23d9985847840b18c658c0aa8c7ce87c8fe7ddda323d20a65",
+          "measurement": "confirmed",
+          "value": "cross"
+        },
+        "saved": [
+          {
+            "source": "48,14",
+            "from": "sra-v6-c44091cb-fdee-4904-91a5-25e30f0403f3:epoch:2:revision:6:frame:7efdd5612f486ed3",
+            "sample": "3c71da107f6557c23d9985847840b18c658c0aa8c7ce87c8fe7ddda323d20a65"
+          }
+        ],
+        "nativeRecallAfter": "sra-v6-c44091cb-fdee-4904-91a5-25e30f0403f3:epoch:2:revision:6:frame:7efdd5612f486ed3"
+      },
+      {
+        "n": 6,
+        "beforeFrame": "7efdd5612f486ed3",
+        "afterFrame": "40dc2317f242eee2",
+        "forecast": {
+          "before": [
+            [
+              "15,14"
+            ],
+            [
+              "48,14"
+            ]
+          ],
+          "signature": "1110111/1100011/1010101/0010100/0001000/0001000/0001000",
+          "source": "15,14",
+          "control": "12,36",
+          "known": [
+            "48,14"
+          ],
+          "splitEvidence": null,
+          "broad": false,
+          "conditional": false
+        },
+        "nativeRecall": null,
+        "primaryEvidence": [
+          "sra-v6-c44091cb-fdee-4904-91a5-25e30f0403f3:epoch:2:revision:6:frame:7efdd5612f486ed3"
+        ],
+        "revisionEvidence": null,
+        "observed": {
+          "after": [
+            [
+              "15,14"
+            ],
+            [
+              "15,14",
+              "48,14"
+            ]
+          ],
+          "split": "not-applicable",
+          "indicators": [
+            [
+              2,
+              14
+            ],
+            [
+              11,
+              14
+            ]
+          ],
+          "sample": "dfcab505614a54dcd0dee872d53901b10a412607fdb545b5b7ac445f35502ea3",
+          "measurement": "confirmed",
+          "value": "ring"
+        },
+        "saved": [
+          {
+            "source": "48,14",
+            "from": "sra-v6-c44091cb-fdee-4904-91a5-25e30f0403f3:epoch:2:revision:6:frame:7efdd5612f486ed3",
+            "sample": "3c71da107f6557c23d9985847840b18c658c0aa8c7ce87c8fe7ddda323d20a65"
+          },
+          {
+            "source": "15,14",
+            "from": "sra-v6-c44091cb-fdee-4904-91a5-25e30f0403f3:epoch:2:revision:7:frame:40dc2317f242eee2",
+            "sample": "dfcab505614a54dcd0dee872d53901b10a412607fdb545b5b7ac445f35502ea3"
+          }
+        ],
+        "nativeRecallAfter": "sra-v6-c44091cb-fdee-4904-91a5-25e30f0403f3:epoch:2:revision:6:frame:7efdd5612f486ed3"
+      },
+      {
+        "n": 9,
+        "beforeFrame": "bc67c07e6c7ed69b",
+        "afterFrame": "ce499ce68eacd313",
+        "forecast": {
+          "before": [
+            [
+              "48,14"
+            ],
+            [
+              "48,14"
+            ]
+          ],
+          "signature": "1110111/1100011/1010101/0010100/0001000/0001000/0001000",
+          "source": "48,14",
+          "control": "51,36",
+          "known": [],
+          "splitEvidence": "sra-v6-c44091cb-fdee-4904-91a5-25e30f0403f3:epoch:2:revision:6:frame:7efdd5612f486ed3",
+          "broad": true,
+          "conditional": true
+        },
+        "nativeRecall": "sra-v6-c44091cb-fdee-4904-91a5-25e30f0403f3:epoch:2:revision:6:frame:7efdd5612f486ed3",
+        "primaryEvidence": [
+          "sra-v6-c44091cb-fdee-4904-91a5-25e30f0403f3:epoch:2:revision:6:frame:7efdd5612f486ed3"
+        ],
+        "revisionEvidence": null,
+        "observed": {
+          "after": [
+            [
+              "48,14"
+            ],
+            [
+              "15,14"
+            ]
+          ],
+          "split": "yes",
+          "indicators": [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              14
+            ]
+          ],
+          "sample": "3c71da107f6557c23d9985847840b18c658c0aa8c7ce87c8fe7ddda323d20a65",
+          "measurement": "confirmed",
+          "value": "cross"
+        },
+        "saved": [
+          {
+            "source": "48,14",
+            "from": "sra-v6-c44091cb-fdee-4904-91a5-25e30f0403f3:epoch:3:revision:10:frame:ce499ce68eacd313",
+            "sample": "3c71da107f6557c23d9985847840b18c658c0aa8c7ce87c8fe7ddda323d20a65"
+          }
+        ],
+        "nativeRecallAfter": "sra-v6-c44091cb-fdee-4904-91a5-25e30f0403f3:epoch:3:revision:10:frame:ce499ce68eacd313"
+      },
+      {
+        "n": 10,
+        "beforeFrame": "ce499ce68eacd313",
+        "afterFrame": "4e7f85e8b6868cc3",
+        "forecast": {
+          "before": [
+            [
+              "48,14"
+            ],
+            [
+              "15,14"
+            ]
+          ],
+          "signature": "1110111/1100011/1010101/0010100/0001000/0001000/0001000",
+          "source": "15,14",
+          "control": "51,36",
+          "known": [
+            "48,14"
+          ],
+          "splitEvidence": null,
+          "broad": false,
+          "conditional": false
+        },
+        "nativeRecall": null,
+        "primaryEvidence": [
+          "sra-v6-c44091cb-fdee-4904-91a5-25e30f0403f3:epoch:3:revision:10:frame:ce499ce68eacd313"
+        ],
+        "revisionEvidence": null,
+        "observed": {
+          "after": [
+            [
+              "48,14"
+            ],
+            [
+              "15,14"
+            ]
+          ],
+          "split": "not-applicable",
+          "indicators": [
+            [
+              2,
+              14
+            ],
+            [
+              11,
+              14
+            ]
+          ],
+          "sample": "3c71da107f6557c23d9985847840b18c658c0aa8c7ce87c8fe7ddda323d20a65",
+          "measurement": "confirmed",
+          "value": "cross"
+        },
+        "saved": [
+          {
+            "source": "48,14",
+            "from": "sra-v6-c44091cb-fdee-4904-91a5-25e30f0403f3:epoch:3:revision:10:frame:ce499ce68eacd313",
+            "sample": "3c71da107f6557c23d9985847840b18c658c0aa8c7ce87c8fe7ddda323d20a65"
+          },
+          {
+            "source": "15,14",
+            "from": "sra-v6-c44091cb-fdee-4904-91a5-25e30f0403f3:epoch:3:revision:11:frame:4e7f85e8b6868cc3",
+            "sample": "3c71da107f6557c23d9985847840b18c658c0aa8c7ce87c8fe7ddda323d20a65"
+          }
+        ],
+        "nativeRecallAfter": "sra-v6-c44091cb-fdee-4904-91a5-25e30f0403f3:epoch:3:revision:10:frame:ce499ce68eacd313"
+      },
+      {
+        "n": 13,
+        "beforeFrame": "17cbd45258600c12",
+        "afterFrame": "086d69680110270d",
+        "forecast": {
+          "before": [
+            [
+              "15,14"
+            ],
+            [
+              "15,14"
+            ]
+          ],
+          "signature": "1110111/1100011/1010101/0010100/0001000/0001000/0001000",
+          "source": "15,14",
+          "control": "51,36",
+          "known": [],
+          "splitEvidence": "sra-v6-c44091cb-fdee-4904-91a5-25e30f0403f3:epoch:3:revision:10:frame:ce499ce68eacd313",
+          "broad": true,
+          "conditional": true
+        },
+        "nativeRecall": "sra-v6-c44091cb-fdee-4904-91a5-25e30f0403f3:epoch:3:revision:10:frame:ce499ce68eacd313",
+        "primaryEvidence": [
+          "sra-v6-c44091cb-fdee-4904-91a5-25e30f0403f3:epoch:3:revision:10:frame:ce499ce68eacd313"
+        ],
+        "revisionEvidence": null,
+        "observed": {
+          "after": [
+            [
+              "48,14"
+            ],
+            [
+              "15,14"
+            ]
+          ],
+          "split": "yes",
+          "indicators": [
+            [
+              2,
+              2
+            ],
+            [
+              14,
+              2
+            ]
+          ],
+          "sample": "a788da03835142ff6c45b57458d15621ca25dc6ad6af0afcfb77536df55709d0",
+          "measurement": "confirmed",
+          "value": "four blocks"
+        },
+        "saved": [
+          {
+            "source": "15,14",
+            "from": "sra-v6-c44091cb-fdee-4904-91a5-25e30f0403f3:epoch:4:revision:14:frame:086d69680110270d",
+            "sample": "a788da03835142ff6c45b57458d15621ca25dc6ad6af0afcfb77536df55709d0"
+          }
+        ],
+        "nativeRecallAfter": "sra-v6-c44091cb-fdee-4904-91a5-25e30f0403f3:epoch:4:revision:14:frame:086d69680110270d"
+      },
+      {
+        "n": 14,
+        "beforeFrame": "086d69680110270d",
+        "afterFrame": "036f6d0f869f1180",
+        "forecast": {
+          "before": [
+            [
+              "48,14"
+            ],
+            [
+              "15,14"
+            ]
+          ],
+          "signature": "0011100/0100010/1001001/1010101/1001001/0100010/0011100",
+          "source": "48,14",
+          "control": "12,36",
+          "known": [
+            "15,14"
+          ],
+          "splitEvidence": null,
+          "broad": false,
+          "conditional": false
+        },
+        "nativeRecall": null,
+        "primaryEvidence": [
+          "sra-v6-c44091cb-fdee-4904-91a5-25e30f0403f3:epoch:4:revision:14:frame:086d69680110270d"
+        ],
+        "revisionEvidence": null,
+        "observed": {
+          "after": [
+            [
+              "48,14"
+            ],
+            [
+              "15,14"
+            ]
+          ],
+          "split": "not-applicable",
+          "indicators": [
+            [
+              14,
+              2
+            ],
+            [
+              11,
+              14
+            ]
+          ],
+          "sample": "95f9ab0dd5d788dba271e075f410f7b5488f2749bb841cefe18cb05e99116503",
+          "measurement": "confirmed",
+          "value": "diamond"
+        },
+        "saved": [
+          {
+            "source": "15,14",
+            "from": "sra-v6-c44091cb-fdee-4904-91a5-25e30f0403f3:epoch:4:revision:14:frame:086d69680110270d",
+            "sample": "a788da03835142ff6c45b57458d15621ca25dc6ad6af0afcfb77536df55709d0"
+          },
+          {
+            "source": "48,14",
+            "from": "sra-v6-c44091cb-fdee-4904-91a5-25e30f0403f3:epoch:4:revision:15:frame:036f6d0f869f1180",
+            "sample": "95f9ab0dd5d788dba271e075f410f7b5488f2749bb841cefe18cb05e99116503"
+          }
+        ],
+        "nativeRecallAfter": "sra-v6-c44091cb-fdee-4904-91a5-25e30f0403f3:epoch:4:revision:14:frame:086d69680110270d"
+      },
+      {
+        "n": 17,
+        "beforeFrame": "540a6e6b9389a0bb",
+        "afterFrame": "bbdc8337a37d9db6",
+        "forecast": {
+          "before": [
+            [
+              "15,14"
+            ],
+            [
+              "15,14"
+            ]
+          ],
+          "signature": "1110111/1100011/1010101/0010100/0001000/0001000/0001000",
+          "source": "15,14",
+          "control": "12,36",
+          "known": [],
+          "splitEvidence": "sra-v6-c44091cb-fdee-4904-91a5-25e30f0403f3:epoch:4:revision:14:frame:086d69680110270d",
+          "broad": true,
+          "conditional": true
+        },
+        "nativeRecall": "sra-v6-c44091cb-fdee-4904-91a5-25e30f0403f3:epoch:4:revision:14:frame:086d69680110270d",
+        "primaryEvidence": [
+          "sra-v6-c44091cb-fdee-4904-91a5-25e30f0403f3:epoch:4:revision:14:frame:086d69680110270d"
+        ],
+        "revisionEvidence": null,
+        "observed": {
+          "after": [
+            [
+              "15,14"
+            ],
+            [
+              "48,14"
+            ]
+          ],
+          "split": "yes",
+          "indicators": [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "sample": "190ce127747fdd85de8f8aa57f6ceb8b4c5ef30f1a7532055db1ee53362ec154",
+          "measurement": "contradicted",
+          "value": null
+        },
+        "saved": [],
+        "nativeRecallAfter": null
+      },
+      {
+        "n": 18,
+        "beforeFrame": "bbdc8337a37d9db6",
+        "afterFrame": "bbdc8337a37d9db6",
+        "forecast": {
+          "before": [
+            [
+              "15,14"
+            ],
+            [
+              "48,14"
+            ]
+          ],
+          "signature": "1110111/1100011/1010101/0010100/0001000/0001000/0001000",
+          "source": "15,14",
+          "control": "12,36",
+          "known": [],
+          "splitEvidence": null,
+          "broad": false,
+          "conditional": false
+        },
+        "nativeRecall": null,
+        "primaryEvidence": [],
+        "revisionEvidence": null,
+        "observed": {
+          "after": [
+            [
+              "15,14"
+            ],
+            [
+              "48,14"
+            ]
+          ],
+          "split": "not-applicable",
+          "indicators": [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "sample": "190ce127747fdd85de8f8aa57f6ceb8b4c5ef30f1a7532055db1ee53362ec154",
+          "measurement": "contradicted",
+          "value": null
+        },
+        "saved": [],
+        "nativeRecallAfter": null
+      },
+      {
+        "n": 19,
+        "beforeFrame": "bbdc8337a37d9db6",
+        "afterFrame": "fe69a752b7b07ba2",
+        "forecast": {
+          "before": [
+            [
+              "15,14"
+            ],
+            [
+              "48,14"
+            ]
+          ],
+          "signature": "0011100/0100010/1001001/1010101/1001001/0100010/0011100",
+          "source": "48,14",
+          "control": "51,36",
+          "known": [],
+          "splitEvidence": null,
+          "broad": false,
+          "conditional": false
+        },
+        "nativeRecall": null,
+        "primaryEvidence": [],
+        "revisionEvidence": "sra-v6-c44091cb-fdee-4904-91a5-25e30f0403f3:epoch:5:revision:19:frame:bbdc8337a37d9db6",
+        "observed": {
+          "after": [
+            [
+              "15,14"
+            ],
+            [
+              "15,14"
+            ]
+          ],
+          "split": "not-applicable",
+          "indicators": [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              14
+            ]
+          ],
+          "sample": "95f9ab0dd5d788dba271e075f410f7b5488f2749bb841cefe18cb05e99116503",
+          "measurement": "confirmed",
+          "value": "diamond"
+        },
+        "saved": [
+          {
+            "source": "48,14",
+            "from": "sra-v6-c44091cb-fdee-4904-91a5-25e30f0403f3:epoch:5:revision:20:frame:fe69a752b7b07ba2",
+            "sample": "95f9ab0dd5d788dba271e075f410f7b5488f2749bb841cefe18cb05e99116503"
+          }
+        ],
+        "nativeRecallAfter": null
+      },
+      {
+        "n": 20,
+        "beforeFrame": "fe69a752b7b07ba2",
+        "afterFrame": "82cad764bf2cf74c",
+        "forecast": {
+          "before": [
+            [
+              "15,14"
+            ],
+            [
+              "15,14"
+            ]
+          ],
+          "signature": "1110111/1100011/1010101/0010100/0001000/0001000/0001000",
+          "source": "15,14",
+          "control": "12,36",
+          "known": [
+            "48,14"
+          ],
+          "splitEvidence": "sra-v6-c44091cb-fdee-4904-91a5-25e30f0403f3:epoch:5:revision:18:frame:bbdc8337a37d9db6",
+          "broad": true,
+          "conditional": false
+        },
+        "nativeRecall": null,
+        "primaryEvidence": [
+          "sra-v6-c44091cb-fdee-4904-91a5-25e30f0403f3:epoch:5:revision:20:frame:fe69a752b7b07ba2"
+        ],
+        "revisionEvidence": null,
+        "observed": {
+          "after": [
+            [
+              "15,14"
+            ],
+            [
+              "15,14"
+            ]
+          ],
+          "split": "no",
+          "indicators": [
+            [
+              2,
+              14
+            ],
+            [
+              2,
+              14
+            ]
+          ],
+          "sample": "190ce127747fdd85de8f8aa57f6ceb8b4c5ef30f1a7532055db1ee53362ec154",
+          "measurement": "contradicted",
+          "value": null
+        },
+        "saved": [
+          {
+            "source": "48,14",
+            "from": "sra-v6-c44091cb-fdee-4904-91a5-25e30f0403f3:epoch:5:revision:20:frame:fe69a752b7b07ba2",
+            "sample": "95f9ab0dd5d788dba271e075f410f7b5488f2749bb841cefe18cb05e99116503"
+          }
+        ],
+        "nativeRecallAfter": null
+      },
+      {
+        "n": 21,
+        "beforeFrame": "82cad764bf2cf74c",
+        "afterFrame": "4daf1fcf5e540660",
+        "forecast": {
+          "before": [
+            [
+              "15,14"
+            ],
+            [
+              "15,14"
+            ]
+          ],
+          "signature": "0011100/0100010/1001001/1010101/1001001/0100010/0011100",
+          "source": "15,14",
+          "control": "51,36",
+          "known": [
+            "48,14"
+          ],
+          "splitEvidence": null,
+          "broad": false,
+          "conditional": false
+        },
+        "nativeRecall": null,
+        "primaryEvidence": [
+          "sra-v6-c44091cb-fdee-4904-91a5-25e30f0403f3:epoch:5:revision:20:frame:fe69a752b7b07ba2"
+        ],
+        "revisionEvidence": "sra-v6-c44091cb-fdee-4904-91a5-25e30f0403f3:epoch:5:revision:21:frame:82cad764bf2cf74c",
+        "observed": {
+          "after": [
+            [
+              "15,14"
+            ],
+            [
+              "15,14",
+              "48,14"
+            ]
+          ],
+          "split": "unknown",
+          "indicators": [
+            [
+              2,
+              14
+            ],
+            [
+              11,
+              14
+            ]
+          ],
+          "sample": "95f9ab0dd5d788dba271e075f410f7b5488f2749bb841cefe18cb05e99116503",
+          "measurement": "confirmed",
+          "value": "diamond"
+        },
+        "saved": [
+          {
+            "source": "48,14",
+            "from": "sra-v6-c44091cb-fdee-4904-91a5-25e30f0403f3:epoch:5:revision:20:frame:fe69a752b7b07ba2",
+            "sample": "95f9ab0dd5d788dba271e075f410f7b5488f2749bb841cefe18cb05e99116503"
+          },
+          {
+            "source": "15,14",
+            "from": "sra-v6-c44091cb-fdee-4904-91a5-25e30f0403f3:epoch:5:revision:22:frame:4daf1fcf5e540660",
+            "sample": "95f9ab0dd5d788dba271e075f410f7b5488f2749bb841cefe18cb05e99116503"
+          }
+        ],
+        "nativeRecallAfter": null
+      },
+      {
+        "n": 24,
+        "beforeFrame": "556d30bb6677ec9f",
+        "afterFrame": "5f7687003ea13cf6",
+        "forecast": {
+          "before": [
+            [
+              "48,14"
+            ],
+            [
+              "48,14"
+            ]
+          ],
+          "signature": "0011100/0100010/1001001/1010101/1001001/0100010/0011100",
+          "source": "48,14",
+          "control": "12,36",
+          "known": [],
+          "splitEvidence": null,
+          "broad": false,
+          "conditional": false
+        },
+        "nativeRecall": null,
+        "primaryEvidence": [],
+        "revisionEvidence": null,
+        "observed": {
+          "after": [
+            [
+              "48,14"
+            ],
+            [
+              "48,14"
+            ]
+          ],
+          "split": "no",
+          "indicators": [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "sample": "b9e4de6d308bd17c785988a9e877e1498904a82f3037d1c96bac49f4bd6beb74",
+          "measurement": "contradicted",
+          "value": null
+        },
+        "saved": [],
+        "nativeRecallAfter": null
+      },
+      {
+        "n": 25,
+        "beforeFrame": "5f7687003ea13cf6",
+        "afterFrame": "aa0ad2c7155d6508",
+        "forecast": {
+          "before": [
+            [
+              "48,14"
+            ],
+            [
+              "48,14"
+            ]
+          ],
+          "signature": "1110111/1100011/1010101/0010100/0001000/0001000/0001000",
+          "source": "48,14",
+          "control": "51,36",
+          "known": [],
+          "splitEvidence": "sra-v6-c44091cb-fdee-4904-91a5-25e30f0403f3:epoch:5:revision:18:frame:bbdc8337a37d9db6",
+          "broad": true,
+          "conditional": true
+        },
+        "nativeRecall": null,
+        "primaryEvidence": [],
+        "revisionEvidence": "sra-v6-c44091cb-fdee-4904-91a5-25e30f0403f3:epoch:6:revision:25:frame:5f7687003ea13cf6",
+        "observed": {
+          "after": [
+            [
+              "15,14"
+            ],
+            [
+              "48,14"
+            ]
+          ],
+          "split": "yes",
+          "indicators": [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "sample": "b9e4de6d308bd17c785988a9e877e1498904a82f3037d1c96bac49f4bd6beb74",
+          "measurement": "contradicted",
+          "value": null
+        },
+        "saved": [],
+        "nativeRecallAfter": null
+      },
+      {
+        "n": 26,
+        "beforeFrame": "aa0ad2c7155d6508",
+        "afterFrame": "78ffd2a8dc0fe170",
+        "forecast": {
+          "before": [
+            [
+              "15,14"
+            ],
+            [
+              "48,14"
+            ]
+          ],
+          "signature": "0011100/0100010/1001001/1010101/1001001/0100010/0011100",
+          "source": "15,14",
+          "control": "12,36",
+          "known": [],
+          "splitEvidence": null,
+          "broad": false,
+          "conditional": false
+        },
+        "nativeRecall": null,
+        "primaryEvidence": [],
+        "revisionEvidence": null,
+        "observed": {
+          "after": [
+            [
+              "48,14"
+            ],
+            [
+              "48,14"
+            ]
+          ],
+          "split": "not-applicable",
+          "indicators": [
+            [
+              2,
+              2
+            ],
+            [
+              14,
+              2
+            ]
+          ],
+          "sample": "a788da03835142ff6c45b57458d15621ca25dc6ad6af0afcfb77536df55709d0",
+          "measurement": "confirmed",
+          "value": "four blocks"
+        },
+        "saved": [
+          {
+            "source": "15,14",
+            "from": "sra-v6-c44091cb-fdee-4904-91a5-25e30f0403f3:epoch:6:revision:27:frame:78ffd2a8dc0fe170",
+            "sample": "a788da03835142ff6c45b57458d15621ca25dc6ad6af0afcfb77536df55709d0"
+          }
+        ],
+        "nativeRecallAfter": null
+      },
+      {
+        "n": 27,
+        "beforeFrame": "78ffd2a8dc0fe170",
+        "afterFrame": "bfa456e90a988ea0",
+        "forecast": {
+          "before": [
+            [
+              "48,14"
+            ],
+            [
+              "48,14"
+            ]
+          ],
+          "signature": "0011100/0100010/1001001/1010101/1001001/0100010/0011100",
+          "source": "48,14",
+          "control": "12,36",
+          "known": [
+            "15,14"
+          ],
+          "splitEvidence": null,
+          "broad": false,
+          "conditional": false
+        },
+        "nativeRecall": null,
+        "primaryEvidence": [
+          "sra-v6-c44091cb-fdee-4904-91a5-25e30f0403f3:epoch:6:revision:27:frame:78ffd2a8dc0fe170"
+        ],
+        "revisionEvidence": null,
+        "observed": {
+          "after": [
+            [
+              "15,14"
+            ],
+            [
+              "15,14",
+              "48,14"
+            ]
+          ],
+          "split": "unknown",
+          "indicators": [
+            [
+              14,
+              2
+            ],
+            [
+              11,
+              14
+            ]
+          ],
+          "sample": "a788da03835142ff6c45b57458d15621ca25dc6ad6af0afcfb77536df55709d0",
+          "measurement": "confirmed",
+          "value": "four blocks"
+        },
+        "saved": [
+          {
+            "source": "15,14",
+            "from": "sra-v6-c44091cb-fdee-4904-91a5-25e30f0403f3:epoch:6:revision:27:frame:78ffd2a8dc0fe170",
+            "sample": "a788da03835142ff6c45b57458d15621ca25dc6ad6af0afcfb77536df55709d0"
+          },
+          {
+            "source": "48,14",
+            "from": "sra-v6-c44091cb-fdee-4904-91a5-25e30f0403f3:epoch:6:revision:28:frame:bfa456e90a988ea0",
+            "sample": "a788da03835142ff6c45b57458d15621ca25dc6ad6af0afcfb77536df55709d0"
+          }
+        ],
+        "nativeRecallAfter": null
+      }
+    ]
+  },
+  "fixedPrefix": {
+    "unchanged": [
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "deletedAgain": [
+      18,
+      20
+    ],
+    "at": 24,
+    "prefix": 23,
+    "observation": "sra-v6-c44091cb-fdee-4904-91a5-25e30f0403f3:epoch:6:revision:24:frame:556d30bb6677ec9f",
+    "without": {
+      "control": "12,36",
+      "guard": {
+        "admitted": true,
+        "reason": "linked_interface_bound"
+      },
+      "source": "48,14",
+      "alternatives": [
+        {
+          "control": "12,36",
+          "source": "48,14",
+          "gain": 1
+        },
+        {
+          "control": "51,36",
+          "source": "48,14",
+          "gain": 1
+        }
+      ],
+      "recall": null
+    },
+    "with": {
+      "control": "51,36",
+      "guard": {
+        "admitted": true,
+        "reason": "linked_interface_bound"
+      },
+      "source": "48,14",
+      "alternatives": [
+        {
+          "control": "51,36",
+          "source": "48,14",
+          "gain": 1
+        },
+        {
+          "control": "12,36",
+          "source": "48,14",
+          "gain": 1
+        }
+      ],
+      "recall": {
+        "signature": "1110111/1100011/1010101/0010100/0001000/0001000/0001000",
+        "before": "sra-v6-c44091cb-fdee-4904-91a5-25e30f0403f3:epoch:5:revision:17:frame:540a6e6b9389a0bb",
+        "after": "sra-v6-c44091cb-fdee-4904-91a5-25e30f0403f3:epoch:5:revision:18:frame:bbdc8337a37d9db6"
+      }
+    },
+    "olderWitnessAlsoSufficient": {
+      "control": "51,36",
+      "guard": {
+        "admitted": true,
+        "reason": "linked_interface_bound"
+      },
+      "source": "48,14",
+      "alternatives": [
+        {
+          "control": "51,36",
+          "source": "48,14",
+          "gain": 1
+        },
+        {
+          "control": "12,36",
+          "source": "48,14",
+          "gain": 1
+        }
+      ],
+      "recall": {
+        "signature": "1110111/1100011/1010101/0010100/0001000/0001000/0001000",
+        "before": "sra-v6-c44091cb-fdee-4904-91a5-25e30f0403f3:epoch:4:revision:13:frame:17cbd45258600c12",
+        "after": "sra-v6-c44091cb-fdee-4904-91a5-25e30f0403f3:epoch:4:revision:14:frame:086d69680110270d"
+      }
+    },
+    "forecast": {
+      "before": [
+        [
+          "48,14"
+        ],
+        [
+          "48,14"
+        ]
+      ],
+      "signature": "1110111/1100011/1010101/0010100/0001000/0001000/0001000",
+      "source": "48,14",
+      "control": "51,36",
+      "known": [],
+      "splitEvidence": "sra-v6-c44091cb-fdee-4904-91a5-25e30f0403f3:epoch:5:revision:18:frame:bbdc8337a37d9db6",
+      "broad": true,
+      "conditional": true
+    },
+    "observed": {
+      "after": [
+        [
+          "15,14"
+        ],
+        [
+          "48,14"
+        ]
+      ],
+      "split": "yes",
+      "measurement": "contradicted",
+      "value": null,
+      "frame": "aa0ad2c7155d6508",
+      "facts": []
+    },
+    "cost": {
+      "until": "first unambiguous split",
+      "withProof": 1,
+      "withoutProof": 2,
+      "sameBackendOutputExcept": "stepIndex",
+      "withIndex": 24,
+      "withoutIndex": 25,
+      "commonOutputSHA256": "6c05b766e2c054d6b9380b6c7a19cb7f3f48e07279173770a4c69bee16e2f8dd"
+    }
+  }
+}

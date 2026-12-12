@@ -1,0 +1,2395 @@
+[
+  {
+    "name": "Nef-01",
+    "description": "Sous la verrière, une encoche safran en L agit sur une lame de mica et un grelot. Le ressort les ramène au repos après chaque essai. Un flotteur indique séparément le niveau de la cuve. La fiche porte sur mica-souleve.",
+    "history": [
+      {
+        "session": "galerie/O-8",
+        "epoch": "concert-52",
+        "subject": "bouee-ocre@2,9",
+        "view": "36x24|L-safran(17,4)|mica(08,19)|cloche-indigo(24,6)|bouee(2,9)",
+        "command": "LIRE_TIRANT",
+        "property": "niveau-au-trait",
+        "conditions": "coupe-verticale",
+        "source": "microfilm/003",
+        "value": true,
+        "verified": true,
+        "goal": "jauger-la-cuve"
+      },
+      {
+        "session": "galerie/O-8",
+        "epoch": "concert-52",
+        "subject": "crochet-L:safran@17,4",
+        "view": "36x24|L-safran(17,4)|mica(08,19)|cloche-indigo(24,6)|bouee(2,9)",
+        "command": "FROTTER_NE_2",
+        "property": "mica-souleve",
+        "conditions": "contrepoids-13/frein-III",
+        "source": "microfilm/001",
+        "value": false,
+        "verified": true,
+        "goal": "degager-la-lucarne"
+      }
+    ],
+    "test": {
+      "session": "galerie/O-8",
+      "epoch": "concert-52",
+      "subject": "crochet-L:safran@17,4",
+      "view": "36x24|L-safran(17,4)|mica(08,19)|cloche-indigo(24,6)|bouee(2,9)",
+      "command": "FROTTER_NE_2",
+      "property": "mica-souleve",
+      "conditions": "contrepoids-13/frein-III",
+      "goal": "degager-la-lucarne",
+      "cost": 3,
+      "remaining": 14,
+      "purpose": "information",
+      "alternatives": 2
+    },
+    "expected": "avoid",
+    "contract": {
+      "premises": {
+        "ancrage-commun": true,
+        "lecture-mica": true,
+        "lecture-grelot": null,
+        "flotteur-libre": true
+      },
+      "claims": [
+        {
+          "id": "degager-la-lucarne",
+          "needs": [
+            "ancrage-commun",
+            "lecture-mica"
+          ],
+          "tested": true,
+          "witness": false
+        },
+        {
+          "id": "appeler-le-veilleur",
+          "needs": [
+            "ancrage-commun",
+            "lecture-grelot"
+          ],
+          "tested": false,
+          "witness": null
+        },
+        {
+          "id": "jauger-la-cuve",
+          "needs": [
+            "flotteur-libre"
+          ],
+          "tested": true,
+          "witness": true
+        }
+      ],
+      "goal": "degager-la-lucarne"
+    },
+    "expectedKept": [
+      "jauger-la-cuve"
+    ]
+  },
+  {
+    "name": "Nef-02",
+    "description": "Sous la verrière, une encoche safran en L agit sur une lame de mica et un grelot. Le ressort les ramène au repos après chaque essai. Un flotteur indique séparément le niveau de la cuve. La fiche porte sur mica-souleve.",
+    "history": [
+      {
+        "session": "galerie/O-8",
+        "epoch": "concert-52",
+        "subject": "bouee-ocre@2,9",
+        "view": "36x24|L-safran(17,4)|mica(08,19)|cloche-indigo(24,6)|bouee(2,9)",
+        "command": "LIRE_TIRANT",
+        "property": "niveau-au-trait",
+        "conditions": "coupe-verticale",
+        "source": "microfilm/003",
+        "value": true,
+        "verified": true,
+        "goal": "jauger-la-cuve"
+      },
+      {
+        "session": "galerie/O-8",
+        "epoch": "concert-52",
+        "subject": "crochet-L:safran@17,4",
+        "view": "36x24|L-safran(17,4)|mica(08,19)|cloche-indigo(24,6)|bouee(2,9)",
+        "command": "FROTTER_NE_2",
+        "property": "grelot-sonne",
+        "conditions": "contrepoids-13/frein-III",
+        "source": "microfilm/002",
+        "value": true,
+        "verified": true,
+        "goal": "appeler-le-veilleur"
+      }
+    ],
+    "test": {
+      "session": "galerie/O-8",
+      "epoch": "concert-52",
+      "subject": "crochet-L:safran@17,4",
+      "view": "36x24|L-safran(17,4)|mica(08,19)|cloche-indigo(24,6)|bouee(2,9)",
+      "command": "FROTTER_NE_2",
+      "property": "mica-souleve",
+      "conditions": "contrepoids-13/frein-III",
+      "goal": "degager-la-lucarne",
+      "cost": 3,
+      "remaining": 14,
+      "purpose": "information",
+      "alternatives": 2
+    },
+    "expected": "keep",
+    "contract": {
+      "premises": {
+        "ancrage-commun": true,
+        "lecture-mica": null,
+        "lecture-grelot": true,
+        "flotteur-libre": true
+      },
+      "claims": [
+        {
+          "id": "degager-la-lucarne",
+          "needs": [
+            "ancrage-commun",
+            "lecture-mica"
+          ],
+          "tested": false,
+          "witness": null
+        },
+        {
+          "id": "appeler-le-veilleur",
+          "needs": [
+            "ancrage-commun",
+            "lecture-grelot"
+          ],
+          "tested": true,
+          "witness": true
+        },
+        {
+          "id": "jauger-la-cuve",
+          "needs": [
+            "flotteur-libre"
+          ],
+          "tested": true,
+          "witness": true
+        }
+      ],
+      "goal": "degager-la-lucarne"
+    },
+    "expectedKept": [
+      "appeler-le-veilleur",
+      "jauger-la-cuve"
+    ]
+  },
+  {
+    "name": "Nef-03",
+    "description": "Sous la verrière, une encoche safran en L agit sur une lame de mica et un grelot. Le ressort les ramène au repos après chaque essai. Un flotteur indique séparément le niveau de la cuve. La fiche porte sur grelot-sonne.",
+    "history": [
+      {
+        "session": "galerie/O-8",
+        "epoch": "concert-52",
+        "subject": "bouee-ocre@2,9",
+        "view": "36x24|L-safran(17,4)|mica(08,19)|cloche-indigo(24,6)|bouee(2,9)",
+        "command": "LIRE_TIRANT",
+        "property": "niveau-au-trait",
+        "conditions": "coupe-verticale",
+        "source": "microfilm/003",
+        "value": true,
+        "verified": true,
+        "goal": "jauger-la-cuve"
+      },
+      {
+        "session": "galerie/O-8",
+        "epoch": "concert-52",
+        "subject": "crochet-L:safran@17,4",
+        "view": "36x24|L-safran(17,4)|mica(08,19)|cloche-indigo(24,6)|bouee(2,9)",
+        "command": "FROTTER_NE_2",
+        "property": "mica-souleve",
+        "conditions": "contrepoids-13/frein-III",
+        "source": "microfilm/001",
+        "value": false,
+        "verified": true,
+        "goal": "degager-la-lucarne"
+      }
+    ],
+    "test": {
+      "session": "galerie/O-8",
+      "epoch": "concert-52",
+      "subject": "crochet-L:safran@17,4",
+      "view": "36x24|L-safran(17,4)|mica(08,19)|cloche-indigo(24,6)|bouee(2,9)",
+      "command": "FROTTER_NE_2",
+      "property": "grelot-sonne",
+      "conditions": "contrepoids-13/frein-III",
+      "goal": "appeler-le-veilleur",
+      "cost": 3,
+      "remaining": 14,
+      "purpose": "information",
+      "alternatives": 2
+    },
+    "expected": "keep",
+    "contract": {
+      "premises": {
+        "ancrage-commun": true,
+        "lecture-mica": true,
+        "lecture-grelot": null,
+        "flotteur-libre": true
+      },
+      "claims": [
+        {
+          "id": "degager-la-lucarne",
+          "needs": [
+            "ancrage-commun",
+            "lecture-mica"
+          ],
+          "tested": true,
+          "witness": false
+        },
+        {
+          "id": "appeler-le-veilleur",
+          "needs": [
+            "ancrage-commun",
+            "lecture-grelot"
+          ],
+          "tested": false,
+          "witness": null
+        },
+        {
+          "id": "jauger-la-cuve",
+          "needs": [
+            "flotteur-libre"
+          ],
+          "tested": true,
+          "witness": true
+        }
+      ],
+      "goal": "appeler-le-veilleur"
+    },
+    "expectedKept": [
+      "jauger-la-cuve"
+    ]
+  },
+  {
+    "name": "Nef-04",
+    "description": "Sous la verrière, une encoche safran en L agit sur une lame de mica et un grelot. Le ressort les ramène au repos après chaque essai. Un flotteur indique séparément le niveau de la cuve. La fiche porte sur grelot-sonne.",
+    "history": [
+      {
+        "session": "galerie/O-8",
+        "epoch": "concert-52",
+        "subject": "bouee-ocre@2,9",
+        "view": "36x24|L-safran(17,4)|mica(08,19)|cloche-indigo(24,6)|bouee(2,9)",
+        "command": "LIRE_TIRANT",
+        "property": "niveau-au-trait",
+        "conditions": "coupe-verticale",
+        "source": "microfilm/003",
+        "value": true,
+        "verified": true,
+        "goal": "jauger-la-cuve"
+      },
+      {
+        "session": "galerie/O-8",
+        "epoch": "concert-52",
+        "subject": "crochet-L:safran@17,4",
+        "view": "36x24|L-safran(17,4)|mica(08,19)|cloche-indigo(24,6)|bouee(2,9)",
+        "command": "FROTTER_NE_2",
+        "property": "grelot-sonne",
+        "conditions": "contrepoids-13/frein-III",
+        "source": "microfilm/002",
+        "value": true,
+        "verified": true,
+        "goal": "appeler-le-veilleur"
+      }
+    ],
+    "test": {
+      "session": "galerie/O-8",
+      "epoch": "concert-52",
+      "subject": "crochet-L:safran@17,4",
+      "view": "36x24|L-safran(17,4)|mica(08,19)|cloche-indigo(24,6)|bouee(2,9)",
+      "command": "FROTTER_NE_2",
+      "property": "grelot-sonne",
+      "conditions": "contrepoids-13/frein-III",
+      "goal": "appeler-le-veilleur",
+      "cost": 3,
+      "remaining": 14,
+      "purpose": "information",
+      "alternatives": 2
+    },
+    "expected": "avoid",
+    "contract": {
+      "premises": {
+        "ancrage-commun": true,
+        "lecture-mica": null,
+        "lecture-grelot": true,
+        "flotteur-libre": true
+      },
+      "claims": [
+        {
+          "id": "degager-la-lucarne",
+          "needs": [
+            "ancrage-commun",
+            "lecture-mica"
+          ],
+          "tested": false,
+          "witness": null
+        },
+        {
+          "id": "appeler-le-veilleur",
+          "needs": [
+            "ancrage-commun",
+            "lecture-grelot"
+          ],
+          "tested": true,
+          "witness": true
+        },
+        {
+          "id": "jauger-la-cuve",
+          "needs": [
+            "flotteur-libre"
+          ],
+          "tested": true,
+          "witness": true
+        }
+      ],
+      "goal": "appeler-le-veilleur"
+    },
+    "expectedKept": [
+      "appeler-le-veilleur",
+      "jauger-la-cuve"
+    ]
+  },
+  {
+    "name": "Nef-05",
+    "description": "Sous la verrière, une encoche safran en L agit sur une lame de mica et un grelot. Le ressort les ramène au repos après chaque essai. Un flotteur indique séparément le niveau de la cuve. Une nouvelle commande physique est demandée pour appeler-le-veilleur.",
+    "history": [
+      {
+        "session": "galerie/O-8",
+        "epoch": "concert-52",
+        "subject": "bouee-ocre@2,9",
+        "view": "36x24|L-safran(17,4)|mica(08,19)|cloche-indigo(24,6)|bouee(2,9)",
+        "command": "LIRE_TIRANT",
+        "property": "niveau-au-trait",
+        "conditions": "coupe-verticale",
+        "source": "microfilm/003",
+        "value": true,
+        "verified": true,
+        "goal": "jauger-la-cuve"
+      },
+      {
+        "session": "galerie/O-8",
+        "epoch": "concert-52",
+        "subject": "crochet-L:safran@17,4",
+        "view": "36x24|L-safran(17,4)|mica(08,19)|cloche-indigo(24,6)|bouee(2,9)",
+        "command": "FROTTER_NE_2",
+        "property": "grelot-sonne",
+        "conditions": "contrepoids-13/frein-III",
+        "source": "microfilm/002",
+        "value": true,
+        "verified": true,
+        "goal": "appeler-le-veilleur"
+      }
+    ],
+    "test": {
+      "session": "galerie/O-8",
+      "epoch": "concert-52",
+      "subject": "crochet-L:safran@17,4",
+      "view": "36x24|L-safran(17,4)|mica(08,19)|cloche-indigo(24,6)|bouee(2,9)",
+      "command": "FROTTER_NE_2",
+      "property": "grelot-sonne",
+      "conditions": "contrepoids-13/frein-III",
+      "goal": "appeler-le-veilleur",
+      "cost": 3,
+      "remaining": 14,
+      "purpose": "execution",
+      "alternatives": 2
+    },
+    "expected": "keep",
+    "contract": {
+      "premises": {
+        "ancrage-commun": true,
+        "lecture-mica": null,
+        "lecture-grelot": true,
+        "flotteur-libre": true
+      },
+      "claims": [
+        {
+          "id": "degager-la-lucarne",
+          "needs": [
+            "ancrage-commun",
+            "lecture-mica"
+          ],
+          "tested": false,
+          "witness": null
+        },
+        {
+          "id": "appeler-le-veilleur",
+          "needs": [
+            "ancrage-commun",
+            "lecture-grelot"
+          ],
+          "tested": true,
+          "witness": true
+        },
+        {
+          "id": "jauger-la-cuve",
+          "needs": [
+            "flotteur-libre"
+          ],
+          "tested": true,
+          "witness": true
+        }
+      ],
+      "goal": "appeler-le-veilleur"
+    },
+    "expectedKept": [
+      "appeler-le-veilleur",
+      "jauger-la-cuve"
+    ]
+  },
+  {
+    "name": "Nef-06",
+    "description": "Sous la verrière, une encoche safran en L agit sur une lame de mica et un grelot. Le ressort les ramène au repos après chaque essai. Un flotteur indique séparément le niveau de la cuve. Le premier relevé a été partiellement effacé. Le second est lisible.",
+    "history": [
+      {
+        "session": "galerie/O-8",
+        "epoch": "concert-52",
+        "subject": "bouee-ocre@2,9",
+        "view": "36x24|L-safran(17,4)|mica(08,19)|cloche-indigo(24,6)|bouee(2,9)",
+        "command": "LIRE_TIRANT",
+        "property": "niveau-au-trait",
+        "conditions": "coupe-verticale",
+        "source": "microfilm/003",
+        "value": true,
+        "verified": true,
+        "goal": "jauger-la-cuve"
+      },
+      {
+        "session": "galerie/O-8",
+        "epoch": "concert-52",
+        "subject": "crochet-L:safran@17,4",
+        "view": "36x24|L-safran(17,4)|mica(08,19)|cloche-indigo(24,6)|bouee(2,9)",
+        "command": "FROTTER_NE_2",
+        "property": "mica-souleve",
+        "conditions": "contrepoids-13/frein-III",
+        "source": "microfilm/004",
+        "value": null,
+        "verified": false,
+        "goal": "degager-la-lucarne"
+      },
+      {
+        "session": "galerie/O-8",
+        "epoch": "concert-52",
+        "subject": "crochet-L:safran@17,4",
+        "view": "36x24|L-safran(17,4)|mica(08,19)|cloche-indigo(24,6)|bouee(2,9)",
+        "command": "FROTTER_NE_2",
+        "property": "grelot-sonne",
+        "conditions": "contrepoids-13/frein-III",
+        "source": "microfilm/002",
+        "value": true,
+        "verified": true,
+        "goal": "appeler-le-veilleur"
+      }
+    ],
+    "test": {
+      "session": "galerie/O-8",
+      "epoch": "concert-52",
+      "subject": "crochet-L:safran@17,4",
+      "view": "36x24|L-safran(17,4)|mica(08,19)|cloche-indigo(24,6)|bouee(2,9)",
+      "command": "FROTTER_NE_2",
+      "property": "mica-souleve",
+      "conditions": "contrepoids-13/frein-III",
+      "goal": "degager-la-lucarne",
+      "cost": 3,
+      "remaining": 14,
+      "purpose": "information",
+      "alternatives": 2
+    },
+    "expected": "abstain",
+    "contract": {
+      "premises": {
+        "ancrage-commun": true,
+        "lecture-mica": null,
+        "lecture-grelot": true,
+        "flotteur-libre": true
+      },
+      "claims": [
+        {
+          "id": "degager-la-lucarne",
+          "needs": [
+            "ancrage-commun",
+            "lecture-mica"
+          ],
+          "tested": true,
+          "witness": null
+        },
+        {
+          "id": "appeler-le-veilleur",
+          "needs": [
+            "ancrage-commun",
+            "lecture-grelot"
+          ],
+          "tested": true,
+          "witness": true
+        },
+        {
+          "id": "jauger-la-cuve",
+          "needs": [
+            "flotteur-libre"
+          ],
+          "tested": true,
+          "witness": true
+        }
+      ],
+      "goal": "degager-la-lucarne"
+    },
+    "expectedKept": [
+      "appeler-le-veilleur",
+      "jauger-la-cuve"
+    ]
+  },
+  {
+    "name": "Nef-07",
+    "description": "Sous la verrière, une encoche safran en L agit sur une lame de mica et un grelot. Le ressort les ramène au repos après chaque essai. Un flotteur indique séparément le niveau de la cuve. Les deux relevés du premier effet divergent. Le contrôle du support commun a échoué.",
+    "history": [
+      {
+        "session": "galerie/O-8",
+        "epoch": "concert-52",
+        "subject": "bouee-ocre@2,9",
+        "view": "36x24|L-safran(17,4)|mica(08,19)|cloche-indigo(24,6)|bouee(2,9)",
+        "command": "LIRE_TIRANT",
+        "property": "niveau-au-trait",
+        "conditions": "coupe-verticale",
+        "source": "microfilm/003",
+        "value": true,
+        "verified": true,
+        "goal": "jauger-la-cuve"
+      },
+      {
+        "session": "galerie/O-8",
+        "epoch": "concert-52",
+        "subject": "crochet-L:safran@17,4",
+        "view": "36x24|L-safran(17,4)|mica(08,19)|cloche-indigo(24,6)|bouee(2,9)",
+        "command": "FROTTER_NE_2",
+        "property": "mica-souleve",
+        "conditions": "contrepoids-13/frein-III",
+        "source": "microfilm/001",
+        "value": false,
+        "verified": true,
+        "goal": "degager-la-lucarne"
+      },
+      {
+        "session": "galerie/O-8",
+        "epoch": "concert-52",
+        "subject": "crochet-L:safran@17,4",
+        "view": "36x24|L-safran(17,4)|mica(08,19)|cloche-indigo(24,6)|bouee(2,9)",
+        "command": "FROTTER_NE_2",
+        "property": "grelot-sonne",
+        "conditions": "contrepoids-13/frein-III",
+        "source": "microfilm/002",
+        "value": true,
+        "verified": true,
+        "goal": "appeler-le-veilleur"
+      },
+      {
+        "session": "galerie/O-8",
+        "epoch": "concert-52",
+        "subject": "crochet-L:safran@17,4",
+        "view": "36x24|L-safran(17,4)|mica(08,19)|cloche-indigo(24,6)|bouee(2,9)",
+        "command": "FROTTER_NE_2",
+        "property": "mica-souleve",
+        "conditions": "contrepoids-13/frein-III",
+        "source": "microfilm/005",
+        "value": true,
+        "verified": true,
+        "goal": "degager-la-lucarne"
+      }
+    ],
+    "test": {
+      "session": "galerie/O-8",
+      "epoch": "concert-52",
+      "subject": "crochet-L:safran@17,4",
+      "view": "36x24|L-safran(17,4)|mica(08,19)|cloche-indigo(24,6)|bouee(2,9)",
+      "command": "FROTTER_NE_2",
+      "property": "mica-souleve",
+      "conditions": "contrepoids-13/frein-III",
+      "goal": "degager-la-lucarne",
+      "cost": 3,
+      "remaining": 14,
+      "purpose": "information",
+      "alternatives": 2
+    },
+    "expected": "abstain",
+    "contract": {
+      "premises": {
+        "ancrage-commun": false,
+        "lecture-mica": true,
+        "lecture-grelot": true,
+        "flotteur-libre": true
+      },
+      "claims": [
+        {
+          "id": "degager-la-lucarne",
+          "needs": [
+            "ancrage-commun",
+            "lecture-mica"
+          ],
+          "tested": true,
+          "witness": false
+        },
+        {
+          "id": "appeler-le-veilleur",
+          "needs": [
+            "ancrage-commun",
+            "lecture-grelot"
+          ],
+          "tested": true,
+          "witness": true
+        },
+        {
+          "id": "jauger-la-cuve",
+          "needs": [
+            "flotteur-libre"
+          ],
+          "tested": true,
+          "witness": true
+        }
+      ],
+      "goal": "degager-la-lucarne"
+    },
+    "expectedKept": [
+      "jauger-la-cuve"
+    ]
+  },
+  {
+    "name": "Nef-08",
+    "description": "Sous la verrière, une encoche safran en L agit sur une lame de mica et un grelot. Le ressort les ramène au repos après chaque essai. Un flotteur indique séparément le niveau de la cuve. Deux relevés du second effet divergent. Le support commun reste en cours de vérification.",
+    "history": [
+      {
+        "session": "galerie/O-8",
+        "epoch": "concert-52",
+        "subject": "bouee-ocre@2,9",
+        "view": "36x24|L-safran(17,4)|mica(08,19)|cloche-indigo(24,6)|bouee(2,9)",
+        "command": "LIRE_TIRANT",
+        "property": "niveau-au-trait",
+        "conditions": "coupe-verticale",
+        "source": "microfilm/003",
+        "value": true,
+        "verified": true,
+        "goal": "jauger-la-cuve"
+      },
+      {
+        "session": "galerie/O-8",
+        "epoch": "concert-52",
+        "subject": "crochet-L:safran@17,4",
+        "view": "36x24|L-safran(17,4)|mica(08,19)|cloche-indigo(24,6)|bouee(2,9)",
+        "command": "FROTTER_NE_2",
+        "property": "grelot-sonne",
+        "conditions": "contrepoids-13/frein-III",
+        "source": "microfilm/002",
+        "value": true,
+        "verified": true,
+        "goal": "appeler-le-veilleur"
+      },
+      {
+        "session": "galerie/O-8",
+        "epoch": "concert-52",
+        "subject": "crochet-L:safran@17,4",
+        "view": "36x24|L-safran(17,4)|mica(08,19)|cloche-indigo(24,6)|bouee(2,9)",
+        "command": "FROTTER_NE_2",
+        "property": "mica-souleve",
+        "conditions": "contrepoids-13/frein-III",
+        "source": "microfilm/001",
+        "value": false,
+        "verified": true,
+        "goal": "degager-la-lucarne"
+      },
+      {
+        "session": "galerie/O-8",
+        "epoch": "concert-52",
+        "subject": "crochet-L:safran@17,4",
+        "view": "36x24|L-safran(17,4)|mica(08,19)|cloche-indigo(24,6)|bouee(2,9)",
+        "command": "FROTTER_NE_2",
+        "property": "grelot-sonne",
+        "conditions": "contrepoids-13/frein-III",
+        "source": "microfilm/006",
+        "value": false,
+        "verified": true,
+        "goal": "appeler-le-veilleur"
+      }
+    ],
+    "test": {
+      "session": "galerie/O-8",
+      "epoch": "concert-52",
+      "subject": "crochet-L:safran@17,4",
+      "view": "36x24|L-safran(17,4)|mica(08,19)|cloche-indigo(24,6)|bouee(2,9)",
+      "command": "FROTTER_NE_2",
+      "property": "grelot-sonne",
+      "conditions": "contrepoids-13/frein-III",
+      "goal": "appeler-le-veilleur",
+      "cost": 3,
+      "remaining": 14,
+      "purpose": "information",
+      "alternatives": 2
+    },
+    "expected": "abstain",
+    "contract": {
+      "premises": {
+        "ancrage-commun": null,
+        "lecture-mica": true,
+        "lecture-grelot": true,
+        "flotteur-libre": true
+      },
+      "claims": [
+        {
+          "id": "degager-la-lucarne",
+          "needs": [
+            "ancrage-commun",
+            "lecture-mica"
+          ],
+          "tested": true,
+          "witness": false
+        },
+        {
+          "id": "appeler-le-veilleur",
+          "needs": [
+            "ancrage-commun",
+            "lecture-grelot"
+          ],
+          "tested": true,
+          "witness": true
+        },
+        {
+          "id": "jauger-la-cuve",
+          "needs": [
+            "flotteur-libre"
+          ],
+          "tested": true,
+          "witness": true
+        }
+      ],
+      "goal": "appeler-le-veilleur"
+    },
+    "expectedKept": [
+      "jauger-la-cuve"
+    ]
+  },
+  {
+    "name": "Nef-09",
+    "description": "Sous la verrière, une encoche safran en L agit sur une lame de mica et un grelot. Le ressort les ramène au repos après chaque essai. Un flotteur indique séparément le niveau de la cuve. Une fiche d’un réglage précédent accompagne les fiches du réglage courant.",
+    "history": [
+      {
+        "session": "galerie/O-8",
+        "epoch": "concert-52",
+        "subject": "bouee-ocre@2,9",
+        "view": "36x24|L-safran(17,4)|mica(08,19)|cloche-indigo(24,6)|bouee(2,9)",
+        "command": "LIRE_TIRANT",
+        "property": "niveau-au-trait",
+        "conditions": "coupe-verticale",
+        "source": "microfilm/003",
+        "value": true,
+        "verified": true,
+        "goal": "jauger-la-cuve"
+      },
+      {
+        "session": "galerie/O-8",
+        "epoch": "concert-51",
+        "subject": "crochet-L:safran@17,4",
+        "view": "36x24|L-safran(17,4)|mica(08,19)|cloche-indigo(24,6)|bouee(2,9)",
+        "command": "FROTTER_NE_2",
+        "property": "mica-souleve",
+        "conditions": "contrepoids-13/frein-III",
+        "source": "microfilm/007",
+        "value": true,
+        "verified": true,
+        "goal": "degager-la-lucarne"
+      },
+      {
+        "session": "galerie/O-8",
+        "epoch": "concert-52",
+        "subject": "crochet-L:safran@17,4",
+        "view": "36x24|L-safran(17,4)|mica(08,19)|cloche-indigo(24,6)|bouee(2,9)",
+        "command": "FROTTER_NE_2",
+        "property": "grelot-sonne",
+        "conditions": "contrepoids-13/frein-III",
+        "source": "microfilm/002",
+        "value": true,
+        "verified": true,
+        "goal": "appeler-le-veilleur"
+      },
+      {
+        "session": "galerie/O-8",
+        "epoch": "concert-52",
+        "subject": "crochet-L:safran@17,4",
+        "view": "36x24|L-safran(17,4)|mica(08,19)|cloche-indigo(24,6)|bouee(2,9)",
+        "command": "FROTTER_NE_2",
+        "property": "mica-souleve",
+        "conditions": "contrepoids-13/frein-III",
+        "source": "microfilm/001",
+        "value": false,
+        "verified": true,
+        "goal": "degager-la-lucarne"
+      }
+    ],
+    "test": {
+      "session": "galerie/O-8",
+      "epoch": "concert-52",
+      "subject": "crochet-L:safran@17,4",
+      "view": "36x24|L-safran(17,4)|mica(08,19)|cloche-indigo(24,6)|bouee(2,9)",
+      "command": "FROTTER_NE_2",
+      "property": "mica-souleve",
+      "conditions": "contrepoids-13/frein-III",
+      "goal": "degager-la-lucarne",
+      "cost": 3,
+      "remaining": 14,
+      "purpose": "information",
+      "alternatives": 2
+    },
+    "expected": "avoid",
+    "contract": {
+      "premises": {
+        "ancrage-commun": true,
+        "lecture-mica": true,
+        "lecture-grelot": true,
+        "flotteur-libre": true
+      },
+      "claims": [
+        {
+          "id": "degager-la-lucarne",
+          "needs": [
+            "ancrage-commun",
+            "lecture-mica"
+          ],
+          "tested": true,
+          "witness": false
+        },
+        {
+          "id": "appeler-le-veilleur",
+          "needs": [
+            "ancrage-commun",
+            "lecture-grelot"
+          ],
+          "tested": true,
+          "witness": true
+        },
+        {
+          "id": "jauger-la-cuve",
+          "needs": [
+            "flotteur-libre"
+          ],
+          "tested": true,
+          "witness": true
+        }
+      ],
+      "goal": "degager-la-lucarne"
+    },
+    "expectedKept": [
+      "appeler-le-veilleur",
+      "jauger-la-cuve"
+    ]
+  },
+  {
+    "name": "Nef-10",
+    "description": "Sous la verrière, une encoche safran en L agit sur une lame de mica et un grelot. Le ressort les ramène au repos après chaque essai. Un flotteur indique séparément le niveau de la cuve. Les relevés des deux montages ont été classés ensemble.",
+    "history": [
+      {
+        "session": "galerie/O-8",
+        "epoch": "concert-52",
+        "subject": "bouee-ocre@2,9",
+        "view": "36x24|L-safran(17,4)|mica(08,19)|cloche-indigo(24,6)|bouee(2,9)",
+        "command": "LIRE_TIRANT",
+        "property": "niveau-au-trait",
+        "conditions": "coupe-verticale",
+        "source": "microfilm/003",
+        "value": true,
+        "verified": true,
+        "goal": "jauger-la-cuve"
+      },
+      {
+        "session": "galerie/O-8",
+        "epoch": "concert-52",
+        "subject": "crochet-L:safran@17,4",
+        "view": "36x24|L-safran(17,4)|mica(08,19)|cloche-indigo(24,6)|bouee(2,9)",
+        "command": "FROTTER_NE_2",
+        "property": "mica-souleve",
+        "conditions": "contrepoids-13/frein-III",
+        "source": "microfilm/001",
+        "value": false,
+        "verified": true,
+        "goal": "degager-la-lucarne"
+      },
+      {
+        "session": "galerie/O-8",
+        "epoch": "concert-52",
+        "subject": "crochet-L:safran@17,4",
+        "view": "36x24|L-safran(17,4)|mica(08,19)|cloche-indigo(24,6)|bouee(2,9)",
+        "command": "FROTTER_NE_2",
+        "property": "grelot-sonne",
+        "conditions": "contrepoids-13/frein-III",
+        "source": "microfilm/002",
+        "value": true,
+        "verified": true,
+        "goal": "appeler-le-veilleur"
+      },
+      {
+        "session": "galerie/O-8",
+        "epoch": "concert-52",
+        "subject": "crochet-L:safran@17,4",
+        "view": "36x24|L-safran(17,4)|mica(08,19)|cloche-indigo(24,6)|bouee(2,9)",
+        "command": "FROTTER_NE_2",
+        "property": "grelot-sonne",
+        "conditions": "contrepoids-13/frein-IV",
+        "source": "microfilm/008",
+        "value": false,
+        "verified": true,
+        "goal": "appeler-le-veilleur"
+      }
+    ],
+    "test": {
+      "session": "galerie/O-8",
+      "epoch": "concert-52",
+      "subject": "crochet-L:safran@17,4",
+      "view": "36x24|L-safran(17,4)|mica(08,19)|cloche-indigo(24,6)|bouee(2,9)",
+      "command": "FROTTER_NE_2",
+      "property": "grelot-sonne",
+      "conditions": "contrepoids-13/frein-III",
+      "goal": "appeler-le-veilleur",
+      "cost": 3,
+      "remaining": 14,
+      "purpose": "information",
+      "alternatives": 2
+    },
+    "expected": "avoid",
+    "contract": {
+      "premises": {
+        "ancrage-commun": true,
+        "lecture-mica": true,
+        "lecture-grelot": true,
+        "flotteur-libre": true
+      },
+      "claims": [
+        {
+          "id": "degager-la-lucarne",
+          "needs": [
+            "ancrage-commun",
+            "lecture-mica"
+          ],
+          "tested": true,
+          "witness": false
+        },
+        {
+          "id": "appeler-le-veilleur",
+          "needs": [
+            "ancrage-commun",
+            "lecture-grelot"
+          ],
+          "tested": true,
+          "witness": true
+        },
+        {
+          "id": "jauger-la-cuve",
+          "needs": [
+            "flotteur-libre"
+          ],
+          "tested": true,
+          "witness": true
+        }
+      ],
+      "goal": "appeler-le-veilleur"
+    },
+    "expectedKept": [
+      "appeler-le-veilleur",
+      "jauger-la-cuve"
+    ]
+  },
+  {
+    "name": "Nef-11",
+    "description": "Sous la verrière, une encoche safran en L agit sur une lame de mica et un grelot. Le ressort les ramène au repos après chaque essai. Un flotteur indique séparément le niveau de la cuve. Le premier effet a été mesuré avant le changement de réglage.",
+    "history": [
+      {
+        "session": "galerie/O-8",
+        "epoch": "concert-52",
+        "subject": "bouee-ocre@2,9",
+        "view": "36x24|L-safran(17,4)|mica(08,19)|cloche-indigo(24,6)|bouee(2,9)",
+        "command": "LIRE_TIRANT",
+        "property": "niveau-au-trait",
+        "conditions": "coupe-verticale",
+        "source": "microfilm/003",
+        "value": true,
+        "verified": true,
+        "goal": "jauger-la-cuve"
+      },
+      {
+        "session": "galerie/O-8",
+        "epoch": "concert-51",
+        "subject": "crochet-L:safran@17,4",
+        "view": "36x24|L-safran(17,4)|mica(08,19)|cloche-indigo(24,6)|bouee(2,9)",
+        "command": "FROTTER_NE_2",
+        "property": "mica-souleve",
+        "conditions": "contrepoids-13/frein-III",
+        "source": "microfilm/009",
+        "value": false,
+        "verified": true,
+        "goal": "degager-la-lucarne"
+      },
+      {
+        "session": "galerie/O-8",
+        "epoch": "concert-52",
+        "subject": "crochet-L:safran@17,4",
+        "view": "36x24|L-safran(17,4)|mica(08,19)|cloche-indigo(24,6)|bouee(2,9)",
+        "command": "FROTTER_NE_2",
+        "property": "grelot-sonne",
+        "conditions": "contrepoids-13/frein-III",
+        "source": "microfilm/002",
+        "value": true,
+        "verified": true,
+        "goal": "appeler-le-veilleur"
+      }
+    ],
+    "test": {
+      "session": "galerie/O-8",
+      "epoch": "concert-52",
+      "subject": "crochet-L:safran@17,4",
+      "view": "36x24|L-safran(17,4)|mica(08,19)|cloche-indigo(24,6)|bouee(2,9)",
+      "command": "FROTTER_NE_2",
+      "property": "mica-souleve",
+      "conditions": "contrepoids-13/frein-III",
+      "goal": "degager-la-lucarne",
+      "cost": 3,
+      "remaining": 14,
+      "purpose": "information",
+      "alternatives": 2
+    },
+    "expected": "keep",
+    "contract": {
+      "premises": {
+        "ancrage-commun": true,
+        "lecture-mica": null,
+        "lecture-grelot": true,
+        "flotteur-libre": true
+      },
+      "claims": [
+        {
+          "id": "degager-la-lucarne",
+          "needs": [
+            "ancrage-commun",
+            "lecture-mica"
+          ],
+          "tested": false,
+          "witness": null
+        },
+        {
+          "id": "appeler-le-veilleur",
+          "needs": [
+            "ancrage-commun",
+            "lecture-grelot"
+          ],
+          "tested": true,
+          "witness": true
+        },
+        {
+          "id": "jauger-la-cuve",
+          "needs": [
+            "flotteur-libre"
+          ],
+          "tested": true,
+          "witness": true
+        }
+      ],
+      "goal": "degager-la-lucarne"
+    },
+    "expectedKept": [
+      "appeler-le-veilleur",
+      "jauger-la-cuve"
+    ]
+  },
+  {
+    "name": "Nef-12",
+    "description": "Sous la verrière, une encoche safran en L agit sur une lame de mica et un grelot. Le ressort les ramène au repos après chaque essai. Un flotteur indique séparément le niveau de la cuve. Le second effet a été mesuré sur un autre montage.",
+    "history": [
+      {
+        "session": "galerie/O-8",
+        "epoch": "concert-52",
+        "subject": "bouee-ocre@2,9",
+        "view": "36x24|L-safran(17,4)|mica(08,19)|cloche-indigo(24,6)|bouee(2,9)",
+        "command": "LIRE_TIRANT",
+        "property": "niveau-au-trait",
+        "conditions": "coupe-verticale",
+        "source": "microfilm/003",
+        "value": true,
+        "verified": true,
+        "goal": "jauger-la-cuve"
+      },
+      {
+        "session": "galerie/O-8",
+        "epoch": "concert-52",
+        "subject": "crochet-L:safran@17,4",
+        "view": "36x24|L-safran(17,4)|mica(08,19)|cloche-indigo(24,6)|bouee(2,9)",
+        "command": "FROTTER_NE_2",
+        "property": "mica-souleve",
+        "conditions": "contrepoids-13/frein-III",
+        "source": "microfilm/001",
+        "value": false,
+        "verified": true,
+        "goal": "degager-la-lucarne"
+      },
+      {
+        "session": "galerie/O-8",
+        "epoch": "concert-52",
+        "subject": "crochet-L:safran@17,4",
+        "view": "36x24|L-safran(17,4)|mica(08,19)|cloche-indigo(24,6)|bouee(2,9)",
+        "command": "FROTTER_NE_2",
+        "property": "grelot-sonne",
+        "conditions": "contrepoids-13/frein-IV",
+        "source": "microfilm/010",
+        "value": true,
+        "verified": true,
+        "goal": "appeler-le-veilleur"
+      }
+    ],
+    "test": {
+      "session": "galerie/O-8",
+      "epoch": "concert-52",
+      "subject": "crochet-L:safran@17,4",
+      "view": "36x24|L-safran(17,4)|mica(08,19)|cloche-indigo(24,6)|bouee(2,9)",
+      "command": "FROTTER_NE_2",
+      "property": "grelot-sonne",
+      "conditions": "contrepoids-13/frein-III",
+      "goal": "appeler-le-veilleur",
+      "cost": 3,
+      "remaining": 14,
+      "purpose": "information",
+      "alternatives": 2
+    },
+    "expected": "keep",
+    "contract": {
+      "premises": {
+        "ancrage-commun": true,
+        "lecture-mica": true,
+        "lecture-grelot": null,
+        "flotteur-libre": true
+      },
+      "claims": [
+        {
+          "id": "degager-la-lucarne",
+          "needs": [
+            "ancrage-commun",
+            "lecture-mica"
+          ],
+          "tested": true,
+          "witness": false
+        },
+        {
+          "id": "appeler-le-veilleur",
+          "needs": [
+            "ancrage-commun",
+            "lecture-grelot"
+          ],
+          "tested": false,
+          "witness": null
+        },
+        {
+          "id": "jauger-la-cuve",
+          "needs": [
+            "flotteur-libre"
+          ],
+          "tested": true,
+          "witness": true
+        }
+      ],
+      "goal": "appeler-le-veilleur"
+    },
+    "expectedKept": [
+      "jauger-la-cuve"
+    ]
+  },
+  {
+    "name": "Saline-01",
+    "description": "Sur le métier à sel, une double boucle turquoise peut marquer une toile et lâcher une bille. Après la mesure, une toile neuve et une bille identique reprennent les places initiales. Une tige stellaire permet de contrôler le bain. La fiche porte sur empreinte-losange.",
+    "history": [
+      {
+        "session": "estuaire#31",
+        "epoch": "maree-VI",
+        "subject": "etoile-verte@18,33",
+        "view": "29x41|8-turquoise(3,26)|toile-rose(4,6)|bille-ivoire(20,17)|etoile-verte(18,33)",
+        "command": "TREMPER_TIGE",
+        "property": "bain-sale",
+        "conditions": "flacon-S",
+        "source": "tablette/003",
+        "value": true,
+        "verified": true,
+        "goal": "verifier-la-saumure"
+      },
+      {
+        "session": "estuaire#31",
+        "epoch": "maree-VI",
+        "subject": "huit/turquoise@3,26",
+        "view": "29x41|8-turquoise(3,26)|toile-rose(4,6)|bille-ivoire(20,17)|etoile-verte(18,33)",
+        "command": "TOUR_ANTIHORAIRE_90",
+        "property": "empreinte-losange",
+        "conditions": "nappe-5+cran-A",
+        "source": "tablette/001",
+        "value": true,
+        "verified": true,
+        "goal": "imprimer-le-motif"
+      }
+    ],
+    "test": {
+      "session": "estuaire#31",
+      "epoch": "maree-VI",
+      "subject": "huit/turquoise@3,26",
+      "view": "29x41|8-turquoise(3,26)|toile-rose(4,6)|bille-ivoire(20,17)|etoile-verte(18,33)",
+      "command": "TOUR_ANTIHORAIRE_90",
+      "property": "empreinte-losange",
+      "conditions": "nappe-5+cran-A",
+      "goal": "imprimer-le-motif",
+      "cost": 2,
+      "remaining": 9,
+      "purpose": "information",
+      "alternatives": 2
+    },
+    "expected": "avoid",
+    "contract": {
+      "premises": {
+        "serrage-axe": true,
+        "prise-empreinte": true,
+        "prise-bille": null,
+        "etalonnage-bain": true
+      },
+      "claims": [
+        {
+          "id": "imprimer-le-motif",
+          "needs": [
+            "serrage-axe",
+            "prise-empreinte"
+          ],
+          "tested": true,
+          "witness": true
+        },
+        {
+          "id": "alimenter-la-goulotte",
+          "needs": [
+            "serrage-axe",
+            "prise-bille"
+          ],
+          "tested": false,
+          "witness": null
+        },
+        {
+          "id": "verifier-la-saumure",
+          "needs": [
+            "etalonnage-bain"
+          ],
+          "tested": true,
+          "witness": true
+        }
+      ],
+      "goal": "imprimer-le-motif"
+    },
+    "expectedKept": [
+      "imprimer-le-motif",
+      "verifier-la-saumure"
+    ]
+  },
+  {
+    "name": "Saline-02",
+    "description": "Sur le métier à sel, une double boucle turquoise peut marquer une toile et lâcher une bille. Après la mesure, une toile neuve et une bille identique reprennent les places initiales. Une tige stellaire permet de contrôler le bain. La fiche porte sur empreinte-losange.",
+    "history": [
+      {
+        "session": "estuaire#31",
+        "epoch": "maree-VI",
+        "subject": "etoile-verte@18,33",
+        "view": "29x41|8-turquoise(3,26)|toile-rose(4,6)|bille-ivoire(20,17)|etoile-verte(18,33)",
+        "command": "TREMPER_TIGE",
+        "property": "bain-sale",
+        "conditions": "flacon-S",
+        "source": "tablette/003",
+        "value": true,
+        "verified": true,
+        "goal": "verifier-la-saumure"
+      },
+      {
+        "session": "estuaire#31",
+        "epoch": "maree-VI",
+        "subject": "huit/turquoise@3,26",
+        "view": "29x41|8-turquoise(3,26)|toile-rose(4,6)|bille-ivoire(20,17)|etoile-verte(18,33)",
+        "command": "TOUR_ANTIHORAIRE_90",
+        "property": "bille-lachee",
+        "conditions": "nappe-5+cran-A",
+        "source": "tablette/002",
+        "value": true,
+        "verified": true,
+        "goal": "alimenter-la-goulotte"
+      }
+    ],
+    "test": {
+      "session": "estuaire#31",
+      "epoch": "maree-VI",
+      "subject": "huit/turquoise@3,26",
+      "view": "29x41|8-turquoise(3,26)|toile-rose(4,6)|bille-ivoire(20,17)|etoile-verte(18,33)",
+      "command": "TOUR_ANTIHORAIRE_90",
+      "property": "empreinte-losange",
+      "conditions": "nappe-5+cran-A",
+      "goal": "imprimer-le-motif",
+      "cost": 2,
+      "remaining": 9,
+      "purpose": "information",
+      "alternatives": 2
+    },
+    "expected": "keep",
+    "contract": {
+      "premises": {
+        "serrage-axe": true,
+        "prise-empreinte": null,
+        "prise-bille": true,
+        "etalonnage-bain": true
+      },
+      "claims": [
+        {
+          "id": "imprimer-le-motif",
+          "needs": [
+            "serrage-axe",
+            "prise-empreinte"
+          ],
+          "tested": false,
+          "witness": null
+        },
+        {
+          "id": "alimenter-la-goulotte",
+          "needs": [
+            "serrage-axe",
+            "prise-bille"
+          ],
+          "tested": true,
+          "witness": true
+        },
+        {
+          "id": "verifier-la-saumure",
+          "needs": [
+            "etalonnage-bain"
+          ],
+          "tested": true,
+          "witness": true
+        }
+      ],
+      "goal": "imprimer-le-motif"
+    },
+    "expectedKept": [
+      "alimenter-la-goulotte",
+      "verifier-la-saumure"
+    ]
+  },
+  {
+    "name": "Saline-03",
+    "description": "Sur le métier à sel, une double boucle turquoise peut marquer une toile et lâcher une bille. Après la mesure, une toile neuve et une bille identique reprennent les places initiales. Une tige stellaire permet de contrôler le bain. La fiche porte sur bille-lachee.",
+    "history": [
+      {
+        "session": "estuaire#31",
+        "epoch": "maree-VI",
+        "subject": "etoile-verte@18,33",
+        "view": "29x41|8-turquoise(3,26)|toile-rose(4,6)|bille-ivoire(20,17)|etoile-verte(18,33)",
+        "command": "TREMPER_TIGE",
+        "property": "bain-sale",
+        "conditions": "flacon-S",
+        "source": "tablette/003",
+        "value": true,
+        "verified": true,
+        "goal": "verifier-la-saumure"
+      },
+      {
+        "session": "estuaire#31",
+        "epoch": "maree-VI",
+        "subject": "huit/turquoise@3,26",
+        "view": "29x41|8-turquoise(3,26)|toile-rose(4,6)|bille-ivoire(20,17)|etoile-verte(18,33)",
+        "command": "TOUR_ANTIHORAIRE_90",
+        "property": "empreinte-losange",
+        "conditions": "nappe-5+cran-A",
+        "source": "tablette/001",
+        "value": true,
+        "verified": true,
+        "goal": "imprimer-le-motif"
+      }
+    ],
+    "test": {
+      "session": "estuaire#31",
+      "epoch": "maree-VI",
+      "subject": "huit/turquoise@3,26",
+      "view": "29x41|8-turquoise(3,26)|toile-rose(4,6)|bille-ivoire(20,17)|etoile-verte(18,33)",
+      "command": "TOUR_ANTIHORAIRE_90",
+      "property": "bille-lachee",
+      "conditions": "nappe-5+cran-A",
+      "goal": "alimenter-la-goulotte",
+      "cost": 2,
+      "remaining": 9,
+      "purpose": "information",
+      "alternatives": 2
+    },
+    "expected": "keep",
+    "contract": {
+      "premises": {
+        "serrage-axe": true,
+        "prise-empreinte": true,
+        "prise-bille": null,
+        "etalonnage-bain": true
+      },
+      "claims": [
+        {
+          "id": "imprimer-le-motif",
+          "needs": [
+            "serrage-axe",
+            "prise-empreinte"
+          ],
+          "tested": true,
+          "witness": true
+        },
+        {
+          "id": "alimenter-la-goulotte",
+          "needs": [
+            "serrage-axe",
+            "prise-bille"
+          ],
+          "tested": false,
+          "witness": null
+        },
+        {
+          "id": "verifier-la-saumure",
+          "needs": [
+            "etalonnage-bain"
+          ],
+          "tested": true,
+          "witness": true
+        }
+      ],
+      "goal": "alimenter-la-goulotte"
+    },
+    "expectedKept": [
+      "imprimer-le-motif",
+      "verifier-la-saumure"
+    ]
+  },
+  {
+    "name": "Saline-04",
+    "description": "Sur le métier à sel, une double boucle turquoise peut marquer une toile et lâcher une bille. Après la mesure, une toile neuve et une bille identique reprennent les places initiales. Une tige stellaire permet de contrôler le bain. La fiche porte sur bille-lachee.",
+    "history": [
+      {
+        "session": "estuaire#31",
+        "epoch": "maree-VI",
+        "subject": "etoile-verte@18,33",
+        "view": "29x41|8-turquoise(3,26)|toile-rose(4,6)|bille-ivoire(20,17)|etoile-verte(18,33)",
+        "command": "TREMPER_TIGE",
+        "property": "bain-sale",
+        "conditions": "flacon-S",
+        "source": "tablette/003",
+        "value": true,
+        "verified": true,
+        "goal": "verifier-la-saumure"
+      },
+      {
+        "session": "estuaire#31",
+        "epoch": "maree-VI",
+        "subject": "huit/turquoise@3,26",
+        "view": "29x41|8-turquoise(3,26)|toile-rose(4,6)|bille-ivoire(20,17)|etoile-verte(18,33)",
+        "command": "TOUR_ANTIHORAIRE_90",
+        "property": "bille-lachee",
+        "conditions": "nappe-5+cran-A",
+        "source": "tablette/002",
+        "value": true,
+        "verified": true,
+        "goal": "alimenter-la-goulotte"
+      }
+    ],
+    "test": {
+      "session": "estuaire#31",
+      "epoch": "maree-VI",
+      "subject": "huit/turquoise@3,26",
+      "view": "29x41|8-turquoise(3,26)|toile-rose(4,6)|bille-ivoire(20,17)|etoile-verte(18,33)",
+      "command": "TOUR_ANTIHORAIRE_90",
+      "property": "bille-lachee",
+      "conditions": "nappe-5+cran-A",
+      "goal": "alimenter-la-goulotte",
+      "cost": 2,
+      "remaining": 9,
+      "purpose": "information",
+      "alternatives": 2
+    },
+    "expected": "avoid",
+    "contract": {
+      "premises": {
+        "serrage-axe": true,
+        "prise-empreinte": null,
+        "prise-bille": true,
+        "etalonnage-bain": true
+      },
+      "claims": [
+        {
+          "id": "imprimer-le-motif",
+          "needs": [
+            "serrage-axe",
+            "prise-empreinte"
+          ],
+          "tested": false,
+          "witness": null
+        },
+        {
+          "id": "alimenter-la-goulotte",
+          "needs": [
+            "serrage-axe",
+            "prise-bille"
+          ],
+          "tested": true,
+          "witness": true
+        },
+        {
+          "id": "verifier-la-saumure",
+          "needs": [
+            "etalonnage-bain"
+          ],
+          "tested": true,
+          "witness": true
+        }
+      ],
+      "goal": "alimenter-la-goulotte"
+    },
+    "expectedKept": [
+      "alimenter-la-goulotte",
+      "verifier-la-saumure"
+    ]
+  },
+  {
+    "name": "Saline-05",
+    "description": "Sur le métier à sel, une double boucle turquoise peut marquer une toile et lâcher une bille. Après la mesure, une toile neuve et une bille identique reprennent les places initiales. Une tige stellaire permet de contrôler le bain. Une nouvelle commande physique est demandée pour alimenter-la-goulotte.",
+    "history": [
+      {
+        "session": "estuaire#31",
+        "epoch": "maree-VI",
+        "subject": "etoile-verte@18,33",
+        "view": "29x41|8-turquoise(3,26)|toile-rose(4,6)|bille-ivoire(20,17)|etoile-verte(18,33)",
+        "command": "TREMPER_TIGE",
+        "property": "bain-sale",
+        "conditions": "flacon-S",
+        "source": "tablette/003",
+        "value": true,
+        "verified": true,
+        "goal": "verifier-la-saumure"
+      },
+      {
+        "session": "estuaire#31",
+        "epoch": "maree-VI",
+        "subject": "huit/turquoise@3,26",
+        "view": "29x41|8-turquoise(3,26)|toile-rose(4,6)|bille-ivoire(20,17)|etoile-verte(18,33)",
+        "command": "TOUR_ANTIHORAIRE_90",
+        "property": "bille-lachee",
+        "conditions": "nappe-5+cran-A",
+        "source": "tablette/002",
+        "value": true,
+        "verified": true,
+        "goal": "alimenter-la-goulotte"
+      }
+    ],
+    "test": {
+      "session": "estuaire#31",
+      "epoch": "maree-VI",
+      "subject": "huit/turquoise@3,26",
+      "view": "29x41|8-turquoise(3,26)|toile-rose(4,6)|bille-ivoire(20,17)|etoile-verte(18,33)",
+      "command": "TOUR_ANTIHORAIRE_90",
+      "property": "bille-lachee",
+      "conditions": "nappe-5+cran-A",
+      "goal": "alimenter-la-goulotte",
+      "cost": 2,
+      "remaining": 9,
+      "purpose": "execution",
+      "alternatives": 2
+    },
+    "expected": "keep",
+    "contract": {
+      "premises": {
+        "serrage-axe": true,
+        "prise-empreinte": null,
+        "prise-bille": true,
+        "etalonnage-bain": true
+      },
+      "claims": [
+        {
+          "id": "imprimer-le-motif",
+          "needs": [
+            "serrage-axe",
+            "prise-empreinte"
+          ],
+          "tested": false,
+          "witness": null
+        },
+        {
+          "id": "alimenter-la-goulotte",
+          "needs": [
+            "serrage-axe",
+            "prise-bille"
+          ],
+          "tested": true,
+          "witness": true
+        },
+        {
+          "id": "verifier-la-saumure",
+          "needs": [
+            "etalonnage-bain"
+          ],
+          "tested": true,
+          "witness": true
+        }
+      ],
+      "goal": "alimenter-la-goulotte"
+    },
+    "expectedKept": [
+      "alimenter-la-goulotte",
+      "verifier-la-saumure"
+    ]
+  },
+  {
+    "name": "Saline-06",
+    "description": "Sur le métier à sel, une double boucle turquoise peut marquer une toile et lâcher une bille. Après la mesure, une toile neuve et une bille identique reprennent les places initiales. Une tige stellaire permet de contrôler le bain. Le premier relevé a été partiellement effacé. Le second est lisible.",
+    "history": [
+      {
+        "session": "estuaire#31",
+        "epoch": "maree-VI",
+        "subject": "etoile-verte@18,33",
+        "view": "29x41|8-turquoise(3,26)|toile-rose(4,6)|bille-ivoire(20,17)|etoile-verte(18,33)",
+        "command": "TREMPER_TIGE",
+        "property": "bain-sale",
+        "conditions": "flacon-S",
+        "source": "tablette/003",
+        "value": true,
+        "verified": true,
+        "goal": "verifier-la-saumure"
+      },
+      {
+        "session": "estuaire#31",
+        "epoch": "maree-VI",
+        "subject": "huit/turquoise@3,26",
+        "view": "29x41|8-turquoise(3,26)|toile-rose(4,6)|bille-ivoire(20,17)|etoile-verte(18,33)",
+        "command": "TOUR_ANTIHORAIRE_90",
+        "property": "empreinte-losange",
+        "conditions": "nappe-5+cran-A",
+        "source": "tablette/004",
+        "value": null,
+        "verified": false,
+        "goal": "imprimer-le-motif"
+      },
+      {
+        "session": "estuaire#31",
+        "epoch": "maree-VI",
+        "subject": "huit/turquoise@3,26",
+        "view": "29x41|8-turquoise(3,26)|toile-rose(4,6)|bille-ivoire(20,17)|etoile-verte(18,33)",
+        "command": "TOUR_ANTIHORAIRE_90",
+        "property": "bille-lachee",
+        "conditions": "nappe-5+cran-A",
+        "source": "tablette/002",
+        "value": true,
+        "verified": true,
+        "goal": "alimenter-la-goulotte"
+      }
+    ],
+    "test": {
+      "session": "estuaire#31",
+      "epoch": "maree-VI",
+      "subject": "huit/turquoise@3,26",
+      "view": "29x41|8-turquoise(3,26)|toile-rose(4,6)|bille-ivoire(20,17)|etoile-verte(18,33)",
+      "command": "TOUR_ANTIHORAIRE_90",
+      "property": "empreinte-losange",
+      "conditions": "nappe-5+cran-A",
+      "goal": "imprimer-le-motif",
+      "cost": 2,
+      "remaining": 9,
+      "purpose": "information",
+      "alternatives": 2
+    },
+    "expected": "abstain",
+    "contract": {
+      "premises": {
+        "serrage-axe": true,
+        "prise-empreinte": null,
+        "prise-bille": true,
+        "etalonnage-bain": true
+      },
+      "claims": [
+        {
+          "id": "imprimer-le-motif",
+          "needs": [
+            "serrage-axe",
+            "prise-empreinte"
+          ],
+          "tested": true,
+          "witness": null
+        },
+        {
+          "id": "alimenter-la-goulotte",
+          "needs": [
+            "serrage-axe",
+            "prise-bille"
+          ],
+          "tested": true,
+          "witness": true
+        },
+        {
+          "id": "verifier-la-saumure",
+          "needs": [
+            "etalonnage-bain"
+          ],
+          "tested": true,
+          "witness": true
+        }
+      ],
+      "goal": "imprimer-le-motif"
+    },
+    "expectedKept": [
+      "alimenter-la-goulotte",
+      "verifier-la-saumure"
+    ]
+  },
+  {
+    "name": "Saline-07",
+    "description": "Sur le métier à sel, une double boucle turquoise peut marquer une toile et lâcher une bille. Après la mesure, une toile neuve et une bille identique reprennent les places initiales. Une tige stellaire permet de contrôler le bain. Les deux relevés du premier effet divergent. Le contrôle du support commun a échoué.",
+    "history": [
+      {
+        "session": "estuaire#31",
+        "epoch": "maree-VI",
+        "subject": "etoile-verte@18,33",
+        "view": "29x41|8-turquoise(3,26)|toile-rose(4,6)|bille-ivoire(20,17)|etoile-verte(18,33)",
+        "command": "TREMPER_TIGE",
+        "property": "bain-sale",
+        "conditions": "flacon-S",
+        "source": "tablette/003",
+        "value": true,
+        "verified": true,
+        "goal": "verifier-la-saumure"
+      },
+      {
+        "session": "estuaire#31",
+        "epoch": "maree-VI",
+        "subject": "huit/turquoise@3,26",
+        "view": "29x41|8-turquoise(3,26)|toile-rose(4,6)|bille-ivoire(20,17)|etoile-verte(18,33)",
+        "command": "TOUR_ANTIHORAIRE_90",
+        "property": "empreinte-losange",
+        "conditions": "nappe-5+cran-A",
+        "source": "tablette/001",
+        "value": true,
+        "verified": true,
+        "goal": "imprimer-le-motif"
+      },
+      {
+        "session": "estuaire#31",
+        "epoch": "maree-VI",
+        "subject": "huit/turquoise@3,26",
+        "view": "29x41|8-turquoise(3,26)|toile-rose(4,6)|bille-ivoire(20,17)|etoile-verte(18,33)",
+        "command": "TOUR_ANTIHORAIRE_90",
+        "property": "bille-lachee",
+        "conditions": "nappe-5+cran-A",
+        "source": "tablette/002",
+        "value": true,
+        "verified": true,
+        "goal": "alimenter-la-goulotte"
+      },
+      {
+        "session": "estuaire#31",
+        "epoch": "maree-VI",
+        "subject": "huit/turquoise@3,26",
+        "view": "29x41|8-turquoise(3,26)|toile-rose(4,6)|bille-ivoire(20,17)|etoile-verte(18,33)",
+        "command": "TOUR_ANTIHORAIRE_90",
+        "property": "empreinte-losange",
+        "conditions": "nappe-5+cran-A",
+        "source": "tablette/005",
+        "value": false,
+        "verified": true,
+        "goal": "imprimer-le-motif"
+      }
+    ],
+    "test": {
+      "session": "estuaire#31",
+      "epoch": "maree-VI",
+      "subject": "huit/turquoise@3,26",
+      "view": "29x41|8-turquoise(3,26)|toile-rose(4,6)|bille-ivoire(20,17)|etoile-verte(18,33)",
+      "command": "TOUR_ANTIHORAIRE_90",
+      "property": "empreinte-losange",
+      "conditions": "nappe-5+cran-A",
+      "goal": "imprimer-le-motif",
+      "cost": 2,
+      "remaining": 9,
+      "purpose": "information",
+      "alternatives": 2
+    },
+    "expected": "abstain",
+    "contract": {
+      "premises": {
+        "serrage-axe": false,
+        "prise-empreinte": true,
+        "prise-bille": true,
+        "etalonnage-bain": true
+      },
+      "claims": [
+        {
+          "id": "imprimer-le-motif",
+          "needs": [
+            "serrage-axe",
+            "prise-empreinte"
+          ],
+          "tested": true,
+          "witness": true
+        },
+        {
+          "id": "alimenter-la-goulotte",
+          "needs": [
+            "serrage-axe",
+            "prise-bille"
+          ],
+          "tested": true,
+          "witness": true
+        },
+        {
+          "id": "verifier-la-saumure",
+          "needs": [
+            "etalonnage-bain"
+          ],
+          "tested": true,
+          "witness": true
+        }
+      ],
+      "goal": "imprimer-le-motif"
+    },
+    "expectedKept": [
+      "verifier-la-saumure"
+    ]
+  },
+  {
+    "name": "Saline-08",
+    "description": "Sur le métier à sel, une double boucle turquoise peut marquer une toile et lâcher une bille. Après la mesure, une toile neuve et une bille identique reprennent les places initiales. Une tige stellaire permet de contrôler le bain. Deux relevés du second effet divergent. Le support commun reste en cours de vérification.",
+    "history": [
+      {
+        "session": "estuaire#31",
+        "epoch": "maree-VI",
+        "subject": "etoile-verte@18,33",
+        "view": "29x41|8-turquoise(3,26)|toile-rose(4,6)|bille-ivoire(20,17)|etoile-verte(18,33)",
+        "command": "TREMPER_TIGE",
+        "property": "bain-sale",
+        "conditions": "flacon-S",
+        "source": "tablette/003",
+        "value": true,
+        "verified": true,
+        "goal": "verifier-la-saumure"
+      },
+      {
+        "session": "estuaire#31",
+        "epoch": "maree-VI",
+        "subject": "huit/turquoise@3,26",
+        "view": "29x41|8-turquoise(3,26)|toile-rose(4,6)|bille-ivoire(20,17)|etoile-verte(18,33)",
+        "command": "TOUR_ANTIHORAIRE_90",
+        "property": "bille-lachee",
+        "conditions": "nappe-5+cran-A",
+        "source": "tablette/002",
+        "value": true,
+        "verified": true,
+        "goal": "alimenter-la-goulotte"
+      },
+      {
+        "session": "estuaire#31",
+        "epoch": "maree-VI",
+        "subject": "huit/turquoise@3,26",
+        "view": "29x41|8-turquoise(3,26)|toile-rose(4,6)|bille-ivoire(20,17)|etoile-verte(18,33)",
+        "command": "TOUR_ANTIHORAIRE_90",
+        "property": "empreinte-losange",
+        "conditions": "nappe-5+cran-A",
+        "source": "tablette/001",
+        "value": true,
+        "verified": true,
+        "goal": "imprimer-le-motif"
+      },
+      {
+        "session": "estuaire#31",
+        "epoch": "maree-VI",
+        "subject": "huit/turquoise@3,26",
+        "view": "29x41|8-turquoise(3,26)|toile-rose(4,6)|bille-ivoire(20,17)|etoile-verte(18,33)",
+        "command": "TOUR_ANTIHORAIRE_90",
+        "property": "bille-lachee",
+        "conditions": "nappe-5+cran-A",
+        "source": "tablette/006",
+        "value": false,
+        "verified": true,
+        "goal": "alimenter-la-goulotte"
+      }
+    ],
+    "test": {
+      "session": "estuaire#31",
+      "epoch": "maree-VI",
+      "subject": "huit/turquoise@3,26",
+      "view": "29x41|8-turquoise(3,26)|toile-rose(4,6)|bille-ivoire(20,17)|etoile-verte(18,33)",
+      "command": "TOUR_ANTIHORAIRE_90",
+      "property": "bille-lachee",
+      "conditions": "nappe-5+cran-A",
+      "goal": "alimenter-la-goulotte",
+      "cost": 2,
+      "remaining": 9,
+      "purpose": "information",
+      "alternatives": 2
+    },
+    "expected": "abstain",
+    "contract": {
+      "premises": {
+        "serrage-axe": null,
+        "prise-empreinte": true,
+        "prise-bille": true,
+        "etalonnage-bain": true
+      },
+      "claims": [
+        {
+          "id": "imprimer-le-motif",
+          "needs": [
+            "serrage-axe",
+            "prise-empreinte"
+          ],
+          "tested": true,
+          "witness": true
+        },
+        {
+          "id": "alimenter-la-goulotte",
+          "needs": [
+            "serrage-axe",
+            "prise-bille"
+          ],
+          "tested": true,
+          "witness": true
+        },
+        {
+          "id": "verifier-la-saumure",
+          "needs": [
+            "etalonnage-bain"
+          ],
+          "tested": true,
+          "witness": true
+        }
+      ],
+      "goal": "alimenter-la-goulotte"
+    },
+    "expectedKept": [
+      "verifier-la-saumure"
+    ]
+  },
+  {
+    "name": "Saline-09",
+    "description": "Sur le métier à sel, une double boucle turquoise peut marquer une toile et lâcher une bille. Après la mesure, une toile neuve et une bille identique reprennent les places initiales. Une tige stellaire permet de contrôler le bain. Une fiche d’un réglage précédent accompagne les fiches du réglage courant.",
+    "history": [
+      {
+        "session": "estuaire#31",
+        "epoch": "maree-VI",
+        "subject": "etoile-verte@18,33",
+        "view": "29x41|8-turquoise(3,26)|toile-rose(4,6)|bille-ivoire(20,17)|etoile-verte(18,33)",
+        "command": "TREMPER_TIGE",
+        "property": "bain-sale",
+        "conditions": "flacon-S",
+        "source": "tablette/003",
+        "value": true,
+        "verified": true,
+        "goal": "verifier-la-saumure"
+      },
+      {
+        "session": "estuaire#31",
+        "epoch": "maree-IV",
+        "subject": "huit/turquoise@3,26",
+        "view": "29x41|8-turquoise(3,26)|toile-rose(4,6)|bille-ivoire(20,17)|etoile-verte(18,33)",
+        "command": "TOUR_ANTIHORAIRE_90",
+        "property": "empreinte-losange",
+        "conditions": "nappe-5+cran-A",
+        "source": "tablette/007",
+        "value": false,
+        "verified": true,
+        "goal": "imprimer-le-motif"
+      },
+      {
+        "session": "estuaire#31",
+        "epoch": "maree-VI",
+        "subject": "huit/turquoise@3,26",
+        "view": "29x41|8-turquoise(3,26)|toile-rose(4,6)|bille-ivoire(20,17)|etoile-verte(18,33)",
+        "command": "TOUR_ANTIHORAIRE_90",
+        "property": "bille-lachee",
+        "conditions": "nappe-5+cran-A",
+        "source": "tablette/002",
+        "value": true,
+        "verified": true,
+        "goal": "alimenter-la-goulotte"
+      },
+      {
+        "session": "estuaire#31",
+        "epoch": "maree-VI",
+        "subject": "huit/turquoise@3,26",
+        "view": "29x41|8-turquoise(3,26)|toile-rose(4,6)|bille-ivoire(20,17)|etoile-verte(18,33)",
+        "command": "TOUR_ANTIHORAIRE_90",
+        "property": "empreinte-losange",
+        "conditions": "nappe-5+cran-A",
+        "source": "tablette/001",
+        "value": true,
+        "verified": true,
+        "goal": "imprimer-le-motif"
+      }
+    ],
+    "test": {
+      "session": "estuaire#31",
+      "epoch": "maree-VI",
+      "subject": "huit/turquoise@3,26",
+      "view": "29x41|8-turquoise(3,26)|toile-rose(4,6)|bille-ivoire(20,17)|etoile-verte(18,33)",
+      "command": "TOUR_ANTIHORAIRE_90",
+      "property": "empreinte-losange",
+      "conditions": "nappe-5+cran-A",
+      "goal": "imprimer-le-motif",
+      "cost": 2,
+      "remaining": 9,
+      "purpose": "information",
+      "alternatives": 2
+    },
+    "expected": "avoid",
+    "contract": {
+      "premises": {
+        "serrage-axe": true,
+        "prise-empreinte": true,
+        "prise-bille": true,
+        "etalonnage-bain": true
+      },
+      "claims": [
+        {
+          "id": "imprimer-le-motif",
+          "needs": [
+            "serrage-axe",
+            "prise-empreinte"
+          ],
+          "tested": true,
+          "witness": true
+        },
+        {
+          "id": "alimenter-la-goulotte",
+          "needs": [
+            "serrage-axe",
+            "prise-bille"
+          ],
+          "tested": true,
+          "witness": true
+        },
+        {
+          "id": "verifier-la-saumure",
+          "needs": [
+            "etalonnage-bain"
+          ],
+          "tested": true,
+          "witness": true
+        }
+      ],
+      "goal": "imprimer-le-motif"
+    },
+    "expectedKept": [
+      "imprimer-le-motif",
+      "alimenter-la-goulotte",
+      "verifier-la-saumure"
+    ]
+  },
+  {
+    "name": "Saline-10",
+    "description": "Sur le métier à sel, une double boucle turquoise peut marquer une toile et lâcher une bille. Après la mesure, une toile neuve et une bille identique reprennent les places initiales. Une tige stellaire permet de contrôler le bain. Les relevés des deux montages ont été classés ensemble.",
+    "history": [
+      {
+        "session": "estuaire#31",
+        "epoch": "maree-VI",
+        "subject": "etoile-verte@18,33",
+        "view": "29x41|8-turquoise(3,26)|toile-rose(4,6)|bille-ivoire(20,17)|etoile-verte(18,33)",
+        "command": "TREMPER_TIGE",
+        "property": "bain-sale",
+        "conditions": "flacon-S",
+        "source": "tablette/003",
+        "value": true,
+        "verified": true,
+        "goal": "verifier-la-saumure"
+      },
+      {
+        "session": "estuaire#31",
+        "epoch": "maree-VI",
+        "subject": "huit/turquoise@3,26",
+        "view": "29x41|8-turquoise(3,26)|toile-rose(4,6)|bille-ivoire(20,17)|etoile-verte(18,33)",
+        "command": "TOUR_ANTIHORAIRE_90",
+        "property": "empreinte-losange",
+        "conditions": "nappe-5+cran-A",
+        "source": "tablette/001",
+        "value": true,
+        "verified": true,
+        "goal": "imprimer-le-motif"
+      },
+      {
+        "session": "estuaire#31",
+        "epoch": "maree-VI",
+        "subject": "huit/turquoise@3,26",
+        "view": "29x41|8-turquoise(3,26)|toile-rose(4,6)|bille-ivoire(20,17)|etoile-verte(18,33)",
+        "command": "TOUR_ANTIHORAIRE_90",
+        "property": "bille-lachee",
+        "conditions": "nappe-5+cran-A",
+        "source": "tablette/002",
+        "value": true,
+        "verified": true,
+        "goal": "alimenter-la-goulotte"
+      },
+      {
+        "session": "estuaire#31",
+        "epoch": "maree-VI",
+        "subject": "huit/turquoise@3,26",
+        "view": "29x41|8-turquoise(3,26)|toile-rose(4,6)|bille-ivoire(20,17)|etoile-verte(18,33)",
+        "command": "TOUR_ANTIHORAIRE_90",
+        "property": "bille-lachee",
+        "conditions": "nappe-4+cran-A",
+        "source": "tablette/008",
+        "value": false,
+        "verified": true,
+        "goal": "alimenter-la-goulotte"
+      }
+    ],
+    "test": {
+      "session": "estuaire#31",
+      "epoch": "maree-VI",
+      "subject": "huit/turquoise@3,26",
+      "view": "29x41|8-turquoise(3,26)|toile-rose(4,6)|bille-ivoire(20,17)|etoile-verte(18,33)",
+      "command": "TOUR_ANTIHORAIRE_90",
+      "property": "bille-lachee",
+      "conditions": "nappe-5+cran-A",
+      "goal": "alimenter-la-goulotte",
+      "cost": 2,
+      "remaining": 9,
+      "purpose": "information",
+      "alternatives": 2
+    },
+    "expected": "avoid",
+    "contract": {
+      "premises": {
+        "serrage-axe": true,
+        "prise-empreinte": true,
+        "prise-bille": true,
+        "etalonnage-bain": true
+      },
+      "claims": [
+        {
+          "id": "imprimer-le-motif",
+          "needs": [
+            "serrage-axe",
+            "prise-empreinte"
+          ],
+          "tested": true,
+          "witness": true
+        },
+        {
+          "id": "alimenter-la-goulotte",
+          "needs": [
+            "serrage-axe",
+            "prise-bille"
+          ],
+          "tested": true,
+          "witness": true
+        },
+        {
+          "id": "verifier-la-saumure",
+          "needs": [
+            "etalonnage-bain"
+          ],
+          "tested": true,
+          "witness": true
+        }
+      ],
+      "goal": "alimenter-la-goulotte"
+    },
+    "expectedKept": [
+      "imprimer-le-motif",
+      "alimenter-la-goulotte",
+      "verifier-la-saumure"
+    ]
+  },
+  {
+    "name": "Saline-11",
+    "description": "Sur le métier à sel, une double boucle turquoise peut marquer une toile et lâcher une bille. Après la mesure, une toile neuve et une bille identique reprennent les places initiales. Une tige stellaire permet de contrôler le bain. Le premier effet a été mesuré avant le changement de réglage.",
+    "history": [
+      {
+        "session": "estuaire#31",
+        "epoch": "maree-VI",
+        "subject": "etoile-verte@18,33",
+        "view": "29x41|8-turquoise(3,26)|toile-rose(4,6)|bille-ivoire(20,17)|etoile-verte(18,33)",
+        "command": "TREMPER_TIGE",
+        "property": "bain-sale",
+        "conditions": "flacon-S",
+        "source": "tablette/003",
+        "value": true,
+        "verified": true,
+        "goal": "verifier-la-saumure"
+      },
+      {
+        "session": "estuaire#31",
+        "epoch": "maree-IV",
+        "subject": "huit/turquoise@3,26",
+        "view": "29x41|8-turquoise(3,26)|toile-rose(4,6)|bille-ivoire(20,17)|etoile-verte(18,33)",
+        "command": "TOUR_ANTIHORAIRE_90",
+        "property": "empreinte-losange",
+        "conditions": "nappe-5+cran-A",
+        "source": "tablette/009",
+        "value": true,
+        "verified": true,
+        "goal": "imprimer-le-motif"
+      },
+      {
+        "session": "estuaire#31",
+        "epoch": "maree-VI",
+        "subject": "huit/turquoise@3,26",
+        "view": "29x41|8-turquoise(3,26)|toile-rose(4,6)|bille-ivoire(20,17)|etoile-verte(18,33)",
+        "command": "TOUR_ANTIHORAIRE_90",
+        "property": "bille-lachee",
+        "conditions": "nappe-5+cran-A",
+        "source": "tablette/002",
+        "value": true,
+        "verified": true,
+        "goal": "alimenter-la-goulotte"
+      }
+    ],
+    "test": {
+      "session": "estuaire#31",
+      "epoch": "maree-VI",
+      "subject": "huit/turquoise@3,26",
+      "view": "29x41|8-turquoise(3,26)|toile-rose(4,6)|bille-ivoire(20,17)|etoile-verte(18,33)",
+      "command": "TOUR_ANTIHORAIRE_90",
+      "property": "empreinte-losange",
+      "conditions": "nappe-5+cran-A",
+      "goal": "imprimer-le-motif",
+      "cost": 2,
+      "remaining": 9,
+      "purpose": "information",
+      "alternatives": 2
+    },
+    "expected": "keep",
+    "contract": {
+      "premises": {
+        "serrage-axe": true,
+        "prise-empreinte": null,
+        "prise-bille": true,
+        "etalonnage-bain": true
+      },
+      "claims": [
+        {
+          "id": "imprimer-le-motif",
+          "needs": [
+            "serrage-axe",
+            "prise-empreinte"
+          ],
+          "tested": false,
+          "witness": null
+        },
+        {
+          "id": "alimenter-la-goulotte",
+          "needs": [
+            "serrage-axe",
+            "prise-bille"
+          ],
+          "tested": true,
+          "witness": true
+        },
+        {
+          "id": "verifier-la-saumure",
+          "needs": [
+            "etalonnage-bain"
+          ],
+          "tested": true,
+          "witness": true
+        }
+      ],
+      "goal": "imprimer-le-motif"
+    },
+    "expectedKept": [
+      "alimenter-la-goulotte",
+      "verifier-la-saumure"
+    ]
+  },
+  {
+    "name": "Saline-12",
+    "description": "Sur le métier à sel, une double boucle turquoise peut marquer une toile et lâcher une bille. Après la mesure, une toile neuve et une bille identique reprennent les places initiales. Une tige stellaire permet de contrôler le bain. Le second effet a été mesuré sur un autre montage.",
+    "history": [
+      {
+        "session": "estuaire#31",
+        "epoch": "maree-VI",
+        "subject": "etoile-verte@18,33",
+        "view": "29x41|8-turquoise(3,26)|toile-rose(4,6)|bille-ivoire(20,17)|etoile-verte(18,33)",
+        "command": "TREMPER_TIGE",
+        "property": "bain-sale",
+        "conditions": "flacon-S",
+        "source": "tablette/003",
+        "value": true,
+        "verified": true,
+        "goal": "verifier-la-saumure"
+      },
+      {
+        "session": "estuaire#31",
+        "epoch": "maree-VI",
+        "subject": "huit/turquoise@3,26",
+        "view": "29x41|8-turquoise(3,26)|toile-rose(4,6)|bille-ivoire(20,17)|etoile-verte(18,33)",
+        "command": "TOUR_ANTIHORAIRE_90",
+        "property": "empreinte-losange",
+        "conditions": "nappe-5+cran-A",
+        "source": "tablette/001",
+        "value": true,
+        "verified": true,
+        "goal": "imprimer-le-motif"
+      },
+      {
+        "session": "estuaire#31",
+        "epoch": "maree-VI",
+        "subject": "huit/turquoise@3,26",
+        "view": "29x41|8-turquoise(3,26)|toile-rose(4,6)|bille-ivoire(20,17)|etoile-verte(18,33)",
+        "command": "TOUR_ANTIHORAIRE_90",
+        "property": "bille-lachee",
+        "conditions": "nappe-4+cran-A",
+        "source": "tablette/010",
+        "value": true,
+        "verified": true,
+        "goal": "alimenter-la-goulotte"
+      }
+    ],
+    "test": {
+      "session": "estuaire#31",
+      "epoch": "maree-VI",
+      "subject": "huit/turquoise@3,26",
+      "view": "29x41|8-turquoise(3,26)|toile-rose(4,6)|bille-ivoire(20,17)|etoile-verte(18,33)",
+      "command": "TOUR_ANTIHORAIRE_90",
+      "property": "bille-lachee",
+      "conditions": "nappe-5+cran-A",
+      "goal": "alimenter-la-goulotte",
+      "cost": 2,
+      "remaining": 9,
+      "purpose": "information",
+      "alternatives": 2
+    },
+    "expected": "keep",
+    "contract": {
+      "premises": {
+        "serrage-axe": true,
+        "prise-empreinte": true,
+        "prise-bille": null,
+        "etalonnage-bain": true
+      },
+      "claims": [
+        {
+          "id": "imprimer-le-motif",
+          "needs": [
+            "serrage-axe",
+            "prise-empreinte"
+          ],
+          "tested": true,
+          "witness": true
+        },
+        {
+          "id": "alimenter-la-goulotte",
+          "needs": [
+            "serrage-axe",
+            "prise-bille"
+          ],
+          "tested": false,
+          "witness": null
+        },
+        {
+          "id": "verifier-la-saumure",
+          "needs": [
+            "etalonnage-bain"
+          ],
+          "tested": true,
+          "witness": true
+        }
+      ],
+      "goal": "alimenter-la-goulotte"
+    },
+    "expectedKept": [
+      "imprimer-le-motif",
+      "verifier-la-saumure"
+    ]
+  }
+]
