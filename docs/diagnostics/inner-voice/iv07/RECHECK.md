@@ -1,0 +1,5 @@
+# Qualification des 23 sessions
+
+Le [run 48994788610](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48994788610) à 5db16da8 a produit 22 sessions complètes, archive 16625422372. Le seul échec technique est le témoin once. Après le retrait, la famille sic_test_prepared_effects prend la main à A140–141 et le collecteur spécialisé interdisait cette relève. Sur copie, conserver la famille réellement choisie, son ticket, son explication projetée et son retour, sans inventer un acteur ni lui appliquer les contrôles du spécialiste initial. Rejoué à froid localement, once coûte 240 commandes, 94 séries, sans crédit. Pas de changement de la règle expérimentale ni des gardes.
+
+La [synthèse](comparison.json) conserve les mesures des 22 sessions GitHub et celle de once local. [Le comparateur](compare.mjs) confronte les nouveaux reçus à ces parcours hors durées, y compris les textes, les séries, les changements de famille, le retrait des preuves et la trajectoire du [rejeu manuel](manual.md). Le prochain run reprend les 23 sessions à froid sur un seul SHA. Le nouveau contrôle ne réemploie pas les 72 cas comme réserve.

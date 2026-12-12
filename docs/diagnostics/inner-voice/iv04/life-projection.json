@@ -1,0 +1,55 @@
+{
+ "game": "life",
+ "actions": 46,
+ "coverage": [
+  [
+   "Why",
+   "5",
+   "41",
+   "0"
+  ],
+  [
+   "Check",
+   "9",
+   "37",
+   "0"
+  ],
+  [
+   "Observed",
+   "0",
+   "46",
+   "0"
+  ]
+ ],
+ "counts": [
+  "Question · 2 prewritten · 44 absent",
+  "Answer · 2 prewritten · 44 absent",
+  "Proposed revision · 2 prewritten · 44 absent",
+  "Used at · 2 prewritten · 44 absent"
+ ],
+ "fields": "d09f4c7a05d1bc74b8f9a313ebdb4b1b025dc9dff4aeb6cc58bcf7600613de79",
+ "voice": "2a8a4616af3b77b49dec50f7a08563ed4a99f21d84b4fdec56888998a7a73ea0",
+ "keyboard": [
+  [
+   37,
+   38
+  ],
+  [
+   38,
+   37
+  ],
+  [
+   45,
+   46
+  ],
+  [
+   46,
+   45
+  ]
+ ],
+ "pauses": [
+  "No action issued · Conclusion suspended\n\nQuestion · Prewritten explanation · Is this still the frame I chose?\n\nAnswer · Prewritten explanation · The matching pattern is visible elsewhere. The original frame is gone.\n\nProposed revision · Prewritten explanation · Suspend delivery until I can identify the original frame.",
+  "No action issued · Conclusion suspended\n\nQuestion · Prewritten explanation · Is this still the frame I chose?\n\nAnswer · Prewritten explanation · Several frames match the pattern. None is the original frame.\n\nProposed revision · Prewritten explanation · Suspend delivery until I can identify the original frame."
+ ],
+ "chromium": "141.0.7390.37"
+}

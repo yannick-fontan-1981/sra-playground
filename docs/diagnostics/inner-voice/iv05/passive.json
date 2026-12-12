@@ -1,0 +1,734 @@
+{
+ "facts": [
+  {
+   "n": 16,
+   "remaining": 585,
+   "kind": "test_complete_destination_arrangement",
+   "offer": {
+    "action": {
+     "action_ref": "ACTION4",
+     "data": {}
+    },
+    "actor": 8,
+    "from": "12,14",
+    "to": "13,14",
+    "roster": [
+     {
+      "ink": 8,
+      "cell": "12,14"
+     },
+     {
+      "ink": 15,
+      "cell": "5,14"
+     }
+    ]
+   },
+   "target": "13,14",
+   "alternativeCount": 6,
+   "forecast": null,
+   "from": [
+    9,
+    8
+   ],
+   "to": [
+    9,
+    8
+   ],
+   "otherChanges": []
+  },
+  {
+   "n": 17,
+   "remaining": 584,
+   "kind": "test_observed_object_interaction",
+   "offer": {
+    "action": {
+     "action_ref": "ACTION3",
+     "data": {}
+    },
+    "actor": 15,
+    "from": "12,14",
+    "contact": "13,14",
+    "tile": "11,11,11,11,3,11,11,11,11",
+    "probeLanding": {
+     "cell": "11,14",
+     "glyph": "3,3,3,3,3,3,3,3,3"
+    }
+   },
+   "target": "13,14",
+   "contact": {
+    "at": [
+     13,
+     14
+    ],
+    "stance": [
+     12,
+     14
+    ],
+    "rowLength": 1,
+    "observedCapacity": 0,
+    "unknownCommand": false,
+    "withdrawal": false
+   },
+   "alternativeCount": 2,
+   "forecast": null,
+   "from": [
+    9,
+    8
+   ],
+   "to": [
+    9,
+    8
+   ],
+   "otherChanges": [
+    "5,14"
+   ]
+  },
+  {
+   "n": 18,
+   "remaining": 583,
+   "kind": "test_observed_object_interaction",
+   "offer": {
+    "action": {
+     "action_ref": "ACTION3",
+     "data": {}
+    },
+    "actor": 15,
+    "contact": "13,14",
+    "from": "12,14",
+    "probeLanding": {
+     "cell": "11,14",
+     "glyph": "3,3,3,3,3,3,3,3,3"
+    },
+    "tile": "11,11,11,11,3,11,11,11,11"
+   },
+   "target": "13,14",
+   "contact": {
+    "at": [
+     13,
+     14
+    ],
+    "stance": [
+     12,
+     14
+    ],
+    "rowLength": 1,
+    "observedCapacity": 0,
+    "unknownCommand": false,
+    "withdrawal": false
+   },
+   "alternativeCount": 2,
+   "forecast": {
+    "at": 18,
+    "terminal": "Left",
+    "stance": [
+     12,
+     14
+    ],
+    "target": [
+     13,
+     14
+    ],
+    "testedAsContact": [],
+    "samePhysicalInput": [],
+    "underPlan": "first",
+    "physicalNovelty": "first"
+   },
+   "from": [
+    5,
+    14
+   ],
+   "to": [
+    6,
+    14
+   ],
+   "otherChanges": []
+  },
+  {
+   "n": 25,
+   "remaining": 576,
+   "kind": "test_observed_object_interaction",
+   "offer": {
+    "action": {
+     "action_ref": "ACTION3",
+     "data": {}
+    },
+    "actor": 15,
+    "contact": "13,14",
+    "from": "12,14",
+    "probeLanding": {
+     "cell": "11,14",
+     "glyph": "3,3,3,3,3,3,3,3,3"
+    },
+    "tile": "11,11,11,11,3,11,11,11,11"
+   },
+   "target": "13,14",
+   "contact": {
+    "at": [
+     13,
+     14
+    ],
+    "stance": [
+     12,
+     14
+    ],
+    "rowLength": 1,
+    "observedCapacity": 0,
+    "unknownCommand": false,
+    "withdrawal": false
+   },
+   "alternativeCount": 2,
+   "forecast": null,
+   "from": [
+    12,
+    14
+   ],
+   "to": [
+    11,
+    14
+   ],
+   "otherChanges": []
+  },
+  {
+   "n": 27,
+   "remaining": 574,
+   "kind": "bring_actor_to_unoccupied_destination",
+   "offer": {
+    "action": {
+     "action_ref": "ACTION4",
+     "data": {}
+    },
+    "from": "12,14",
+    "to": "13,14",
+    "actor": 15,
+    "tile": "11,11,11,11,3,11,11,11,11"
+   },
+   "alternativeCount": 7,
+   "forecast": null,
+   "from": [
+    12,
+    14
+   ],
+   "to": [
+    13,
+    14
+   ],
+   "otherChanges": []
+  },
+  {
+   "n": 35,
+   "remaining": 566,
+   "kind": "test_observed_object_interaction",
+   "offer": {
+    "action": {
+     "action_ref": "ACTION3",
+     "data": {}
+    },
+    "actor": 15,
+    "from": "6,14",
+    "contact": "5,14",
+    "tile": "11,11,11,11,3,11,11,11,11",
+    "probeLanding": {
+     "cell": "4,14",
+     "glyph": "3,3,3,3,3,3,3,3,3"
+    }
+   },
+   "target": "5,14",
+   "contact": {
+    "at": [
+     5,
+     14
+    ],
+    "stance": [
+     6,
+     14
+    ],
+    "rowLength": 1,
+    "observedCapacity": 0,
+    "unknownCommand": false,
+    "withdrawal": false
+   },
+   "alternativeCount": 1,
+   "forecast": null,
+   "from": [
+    6,
+    14
+   ],
+   "to": [
+    5,
+    14
+   ],
+   "otherChanges": []
+  },
+  {
+   "n": 36,
+   "remaining": 565,
+   "kind": "test_observed_object_interaction",
+   "offer": {
+    "action": {
+     "action_ref": "ACTION4",
+     "data": {}
+    },
+    "actor": 15,
+    "from": "12,14",
+    "contact": "13,14",
+    "tile": "11,11,11,11,3,11,11,11,11",
+    "probeLanding": {
+     "cell": "14,14",
+     "glyph": "3,3,3,3,3,3,3,3,3"
+    }
+   },
+   "target": "13,14",
+   "contact": {
+    "at": [
+     13,
+     14
+    ],
+    "stance": [
+     12,
+     14
+    ],
+    "rowLength": 1,
+    "observedCapacity": 0,
+    "unknownCommand": false,
+    "withdrawal": false
+   },
+   "alternativeCount": 1,
+   "forecast": {
+    "at": 36,
+    "terminal": "Right",
+    "stance": [
+     12,
+     14
+    ],
+    "target": [
+     13,
+     14
+    ],
+    "testedAsContact": [
+     25
+    ],
+    "samePhysicalInput": [
+     27
+    ],
+    "underPlan": "new",
+    "physicalNovelty": "unknown"
+   },
+   "from": [
+    5,
+    14
+   ],
+   "to": [
+    6,
+    14
+   ],
+   "otherChanges": []
+  },
+  {
+   "n": 43,
+   "remaining": 558,
+   "kind": "test_observed_object_interaction",
+   "offer": {
+    "action": {
+     "action_ref": "ACTION4",
+     "data": {}
+    },
+    "actor": 15,
+    "from": "12,14",
+    "contact": "13,14",
+    "tile": "11,11,11,11,3,11,11,11,11",
+    "probeLanding": {
+     "cell": "14,14",
+     "glyph": "3,3,3,3,3,3,3,3,3"
+    }
+   },
+   "target": "13,14",
+   "contact": {
+    "at": [
+     13,
+     14
+    ],
+    "stance": [
+     12,
+     14
+    ],
+    "rowLength": 1,
+    "observedCapacity": 0,
+    "unknownCommand": false,
+    "withdrawal": false
+   },
+   "alternativeCount": 1,
+   "forecast": null,
+   "from": [
+    12,
+    14
+   ],
+   "to": [
+    13,
+    14
+   ],
+   "otherChanges": []
+  },
+  {
+   "n": 44,
+   "remaining": 557,
+   "kind": "test_observed_object_interaction",
+   "offer": {
+    "action": {
+     "action_ref": "ACTION4",
+     "data": {}
+    },
+    "actor": 15,
+    "from": "6,14",
+    "contact": "5,14",
+    "tile": "11,11,11,11,3,11,11,11,11",
+    "probeLanding": {
+     "cell": "7,14",
+     "glyph": "3,3,3,3,3,3,3,3,3"
+    }
+   },
+   "target": "5,14",
+   "contact": {
+    "at": [
+     5,
+     14
+    ],
+    "stance": [
+     6,
+     14
+    ],
+    "rowLength": 1,
+    "observedCapacity": 0,
+    "unknownCommand": false,
+    "withdrawal": false
+   },
+   "alternativeCount": 1,
+   "forecast": {
+    "at": 44,
+    "terminal": "Right",
+    "stance": [
+     6,
+     14
+    ],
+    "target": [
+     5,
+     14
+    ],
+    "testedAsContact": [
+     35
+    ],
+    "samePhysicalInput": [],
+    "underPlan": "new",
+    "physicalNovelty": "new"
+   },
+   "from": [
+    13,
+    14
+   ],
+   "to": [
+    12,
+    14
+   ],
+   "otherChanges": []
+  },
+  {
+   "n": 51,
+   "remaining": 550,
+   "kind": "test_observed_object_interaction",
+   "offer": {
+    "action": {
+     "action_ref": "ACTION4",
+     "data": {}
+    },
+    "actor": 15,
+    "from": "6,14",
+    "contact": "5,14",
+    "tile": "11,11,11,11,3,11,11,11,11",
+    "probeLanding": {
+     "cell": "7,14",
+     "glyph": "3,3,3,3,3,3,3,3,3"
+    }
+   },
+   "target": "5,14",
+   "contact": {
+    "at": [
+     5,
+     14
+    ],
+    "stance": [
+     6,
+     14
+    ],
+    "rowLength": 1,
+    "observedCapacity": 0,
+    "unknownCommand": false,
+    "withdrawal": false
+   },
+   "alternativeCount": 1,
+   "forecast": null,
+   "from": [
+    6,
+    14
+   ],
+   "to": [
+    7,
+    14
+   ],
+   "otherChanges": []
+  },
+  {
+   "n": 53,
+   "remaining": 548,
+   "kind": "bring_actor_to_unoccupied_destination",
+   "offer": {
+    "action": {
+     "action_ref": "ACTION3",
+     "data": {}
+    },
+    "from": "6,14",
+    "to": "5,14",
+    "actor": 15,
+    "tile": "11,11,11,11,3,11,11,11,11"
+   },
+   "alternativeCount": 7,
+   "forecast": null,
+   "from": [
+    6,
+    14
+   ],
+   "to": [
+    5,
+    14
+   ],
+   "otherChanges": []
+  },
+  {
+   "n": 54,
+   "remaining": 547,
+   "kind": "test_observed_object_interaction",
+   "offer": {
+    "action": {
+     "action_ref": "ACTION5",
+     "data": {}
+    },
+    "actor": 15,
+    "from": "12,14",
+    "contact": "13,14",
+    "tile": "11,11,11,11,3,11,11,11,11"
+   },
+   "target": "13,14",
+   "contact": {
+    "at": [
+     13,
+     14
+    ],
+    "stance": [
+     12,
+     14
+    ],
+    "rowLength": 1,
+    "observedCapacity": 0,
+    "unknownCommand": true,
+    "withdrawal": false
+   },
+   "alternativeCount": 1,
+   "forecast": {
+    "at": 54,
+    "terminal": "Space",
+    "stance": [
+     12,
+     14
+    ],
+    "target": [
+     13,
+     14
+    ],
+    "testedAsContact": [
+     25,
+     43
+    ],
+    "samePhysicalInput": [],
+    "underPlan": "new",
+    "physicalNovelty": "new"
+   },
+   "from": [
+    5,
+    14
+   ],
+   "to": [
+    6,
+    14
+   ],
+   "otherChanges": []
+  },
+  {
+   "n": 61,
+   "remaining": 540,
+   "kind": "test_observed_object_interaction",
+   "offer": {
+    "action": {
+     "action_ref": "ACTION5",
+     "data": {}
+    },
+    "actor": 15,
+    "from": "12,14",
+    "contact": "13,14",
+    "tile": "11,11,11,11,3,11,11,11,11"
+   },
+   "target": "13,14",
+   "contact": {
+    "at": [
+     13,
+     14
+    ],
+    "stance": [
+     12,
+     14
+    ],
+    "rowLength": 1,
+    "observedCapacity": 0,
+    "unknownCommand": true,
+    "withdrawal": false
+   },
+   "alternativeCount": 1,
+   "forecast": null,
+   "from": [
+    12,
+    14
+   ],
+   "to": [
+    12,
+    14
+   ],
+   "otherChanges": []
+  },
+  {
+   "n": 62,
+   "remaining": 539,
+   "kind": "bring_actor_to_unoccupied_destination",
+   "offer": {
+    "action": {
+     "action_ref": "ACTION4",
+     "data": {}
+    },
+    "from": "12,14",
+    "to": "13,14",
+    "actor": 15,
+    "tile": "11,11,11,11,3,11,11,11,11"
+   },
+   "alternativeCount": 22,
+   "forecast": null,
+   "from": [
+    12,
+    14
+   ],
+   "to": [
+    13,
+    14
+   ],
+   "otherChanges": []
+  },
+  {
+   "n": 63,
+   "remaining": 538,
+   "kind": "test_observed_object_interaction",
+   "offer": {
+    "action": {
+     "action_ref": "ACTION5",
+     "data": {}
+    },
+    "actor": 15,
+    "from": "6,14",
+    "contact": "5,14",
+    "tile": "11,11,11,11,3,11,11,11,11"
+   },
+   "target": "5,14",
+   "contact": {
+    "at": [
+     5,
+     14
+    ],
+    "stance": [
+     6,
+     14
+    ],
+    "rowLength": 1,
+    "observedCapacity": 0,
+    "unknownCommand": true,
+    "withdrawal": false
+   },
+   "alternativeCount": 1,
+   "forecast": {
+    "at": 63,
+    "terminal": "Space",
+    "stance": [
+     6,
+     14
+    ],
+    "target": [
+     5,
+     14
+    ],
+    "testedAsContact": [
+     35,
+     51
+    ],
+    "samePhysicalInput": [],
+    "underPlan": "new",
+    "physicalNovelty": "new"
+   },
+   "from": [
+    13,
+    14
+   ],
+   "to": [
+    12,
+    14
+   ],
+   "otherChanges": []
+  },
+  {
+   "n": 70,
+   "remaining": 531,
+   "kind": "test_observed_object_interaction",
+   "offer": {
+    "action": {
+     "action_ref": "ACTION5",
+     "data": {}
+    },
+    "actor": 15,
+    "from": "6,14",
+    "contact": "5,14",
+    "tile": "11,11,11,11,3,11,11,11,11"
+   },
+   "target": "5,14",
+   "contact": {
+    "at": [
+     5,
+     14
+    ],
+    "stance": [
+     6,
+     14
+    ],
+    "rowLength": 1,
+    "observedCapacity": 0,
+    "unknownCommand": true,
+    "withdrawal": false
+   },
+   "alternativeCount": 1,
+   "forecast": null,
+   "from": [
+    6,
+    14
+   ],
+   "to": [
+    6,
+    14
+   ],
+   "otherChanges": []
+  }
+ ],
+ "trace": "345e88e6dbee2d355cea714e500161299d0dbb571ee74642d5245ab09153ef4b",
+ "wall": 10793.343243,
+ "observer": 9.7608180000002
+}

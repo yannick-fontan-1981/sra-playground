@@ -1,0 +1,5 @@
+# IV-07 · Correction d'exécution du gel e74803e5
+
+Le [premier lancement](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48994426780) s'arrête à l'import. Le checkout partiel ne contenait pas experiments/sinking-star-ss11/src/core.ts. Inclure experiments et public. En local, la première offre de positionnement a rencontré une absence de justification typée avant l'émission de son ticket. Le collecteur attend choice.facts. Dans la seule copie en mémoire, admettre la nouvelle catégorie de trajet dans la branche existante qui explique le parent de placement conjoint. Conserver son nom propre, les faits réels et la prédiction native du pas. Ce parent ne justifie pas à lui seul la priorité expérimentale, dont la preuve figure dans le registre du banc.
+
+Relancer les vingt processus sous les mêmes prédictions et plafonds. Aucun changement du modèle, du classement, des offres, de leurs coûts, des gardes, du comparateur de transfert ni du produit. Le contrôle séparé PRSM, LIFE et SS10 et l'ouverture des deux mondes restent à e74803e5. Ne pas rouvrir la réserve pour une nouvelle qualification.

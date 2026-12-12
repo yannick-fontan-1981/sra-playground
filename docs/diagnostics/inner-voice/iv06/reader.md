@@ -1,0 +1,7 @@
+# SS11 · Lecture des deux parcours
+
+Ouvrir [IV-06.html](IV-06.html) hors ligne. Le lecteur présente 16 gestes sélectionnés par parcours. A36 compare la commande finale de chaque offre et le coût conditionnel des suites. Les totaux inconnus restent ouverts. L’onglet *After return* reproduit la première formulation. *Series closure* restitue la formulation enrichie et indique quand elle a changé. *Later use* dévoile les premiers usages vérifiés de l’extrait. Les boutons renvoient à la preuve et à sa première lecture.
+
+Les lignes du contrôleur sont reconstruites à partir des décisions enregistrées. Un événement de comparaison remplace le dialogue ordinaire au moment de la proposition, même si la phase du dialogue antérieur est absente ou postérieure au geste. La révision à A53 dans la session combinée porte sur l’offre. Le premier Up a dépassé la case prévue. Le second Up n’a pas été envoyé et le contact reste sans réponse. Le lecteur respecte les sept champs des reçus et sépare cette annotation du texte du moteur.
+
+Depuis le dossier du lecteur, vérifier l’extrait embarqué avec `node reader.mjs`, puis l’interface avec `python3 -B reader-test.py` et Playwright. Pour confronter les deux sessions intégrales, utiliser `node reader.mjs "$OUT"` où le dossier contient `observe.json` et `full.json`. Ajouter `--write` uniquement pour régénérer le lecteur. Le contrôle Chromium valide le rendu, la chronologie et les renvois au clavier. Il ne mesure pas la compréhension humaine.
