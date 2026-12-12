@@ -91,7 +91,7 @@ export function measuredFinding(receipt: DirectionalReturn, plan: NativeResoluti
   if (!previous || !next || Number(previous[1]) + 1 !== Number(next[1])
     || (check.boardFingerprint && check.boardFingerprint !== next[2])) return;
   try {
-    if (!won && boards && /^(?:lattice|highlighted-route|indicated-jump|layered-fit|orientation)\./.test(choice.criterion)) {
+    if (!won && boards && /^(?:slots|material-assembly|lattice|highlighted-route|indicated-jump|layered-fit|orientation)\./.test(choice.criterion)) {
       const step = observedRouteStep(choice, receipt, boards);
       if (step && isReasoningClause(step)) return step;
     }

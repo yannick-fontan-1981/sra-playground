@@ -2,7 +2,7 @@ import type { NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts
 import { sha256Bytes } from '../logos-engine/v6-hash.ts';
 import type { CapturedChoiceRationale } from './choice-rationale.ts';
 import type { DirectionalReturn } from './directional-return.ts';
-import { action, count, noun, relate, sentences, site, termList, type Clause } from './reasoning-english.ts';
+import { action, color, count, noun, relate, sentences, site, termList, type Clause } from './reasoning-english.ts';
 
 type Boards = { before: NativeRows; after: NativeRows };
 type Box = readonly [number,number,number,number];
@@ -97,8 +97,11 @@ function indicated(f:CapturedChoiceRationale['facts'],click:NativePoint,{before,
   const mask=(rows:NativeRows)=>{
     const center=rows[y]?.[x];
     if(center===undefined)return [];
-    const result:NativePoint[]=[];
-    for(let i=1-r;i<r;i++)for(let j=1-r;j<r;j++)if(rows[y+i]?.[x+j]===center)result.push([j,i]);
+    const result:NativePoint[]=[[0,0]];
+    for(const [u,v] of result)for(const [a,b] of [[u+1,v],[u-1,v],[u,v+1],[u,v-1]] as const){
+      if(Math.abs(a)>=r||Math.abs(b)>=r||rows[y+b]?.[x+a]!==center||result.some(p=>p[0]===a&&p[1]===b))continue;
+      result.push([a,b]);
+    }
     return result;
   };
   const points=mask(after);
@@ -119,11 +122,16 @@ function indicated(f:CapturedChoiceRationale['facts'],click:NativePoint,{before,
 // a layered arrangement or a rotation task. No identity is inferred from ink alone.
 function centerSelection(f:CapturedChoiceRationale['facts'],click:NativePoint,{before,after}:Boards) {
   let center:NativePoint|undefined;
-  if(f.stage==='select'&&Array.isArray(f.outline)&&f.outline.every(point)&&f.outline.some(p=>same(click,p))){
+  if(f.stage==='select'&&Array.isArray(f.outline)&&f.outline.length&&f.outline.every(point)){
     const xy=f.outline as NativePoint[];
+    if(!xy.some(p=>Math.abs(click[0]-p[0])+Math.abs(click[1]-p[1])<=1))return;
     const middle=(i:0|1)=>Math.floor((Math.min(...xy.map(p=>p[i]))+Math.max(...xy.map(p=>p[i])))/2);
     center=[middle(0),middle(1)];
-    if(!xy.some(p=>same(p,center)))return;
+    if(!xy.some(p=>same(p,center)) || before[center[1]]?.[center[0]]===after[center[1]]?.[center[0]]){
+      const change=xy.filter(([x,y])=>before[y]?.[x]!==after[y]?.[x]);
+      if(change.length!==1||!change[0])return;
+      center=change[0];
+    }
   } else {
     const bodies=(f.scene as {bodies?:{point:NativePoint;selected:boolean}[]})?.bodies;
     const predicted=(f.expected as {bodies?:{point:NativePoint;selected:boolean}[]})?.bodies;
@@ -149,14 +157,18 @@ export function observedRouteStep(choice: CapturedChoiceRationale, receipt: Dire
     return landings(facts,receipt.clickPosition,boards);
   if(criterion==='indicated-jump.arrow-chain-and-observation.v1'&&check.reason==='compare_observed_indicator_position')
     return indicated(facts,receipt.clickPosition,boards);
-  if(check.matched&&(criterion.startsWith('layered-fit.')||criterion==='orientation.select_across_axis.v1'))
+  if(check.matched&&criterion==='slots.route'&&check.reason==='slot_permutation_confirmed'&&same(receipt.clickPosition,facts.control))
+    return slotReading(facts,boards);
+  if(check.matched&&criterion.startsWith('material-assembly.')&&check.reason==='observed_selected_core_turned_in_place')
+    return coreReading(facts,receipt.clickPosition,boards);
+  if(check.matched&&(criterion.startsWith('layered-fit.')&&check.reason==='selection_marker_confirmed'||criterion==='orientation.select_across_axis.v1'))
     return centerSelection(facts,receipt.clickPosition,boards);
 }
 
 /** Distinguish a selected landing from the disappearance it is expected to cause. */
 export function routePurpose(choice: CapturedChoiceRationale): Clause|undefined {
   const f=choice.facts;
-  if(choice.criterion==='invited-capture.bound-preserve_complete_reduction.v1'&&f.selection===false&&f.planned
+  if(choice.criterion==='invited-capture.bound-preserve_complete_reduction.v1'&&f.selection===false&&f.planned&&f.routeMethod==='capture_depth'&&!f.goal&&choice.continuation?.matched===true
     &&point(f.focus)&&point(f.target)&&point(f.victim)&&!f.arrival&&valid(f.population)&&f.population>1){
     const board=f.board as {origin:NativePoint;pitch:number}|undefined;
     if(!board||!point(board.origin)||!valid(board.pitch)||board.pitch<3||!(board.pitch%2)
@@ -165,7 +177,7 @@ export function routePurpose(choice: CapturedChoiceRationale): Clause|undefined 
     return sentences(action('move',{subject:noun('piece',{modifier:'selected',location:at(f.focus)}),tense:'can',
       destination:{preposition:'to',term:noun('landing',{location:at(f.target)})}}),
       relate('and',action('remove',{subject:noun('jump'),object:noun('piece',{location:at(f.victim)}),tense:'should'}),
-      action('preserve',{object:noun('route',{of:noun('capture')}),purpose:action('leave',{object:count('piece',1)})})));
+      action('keep',{object:noun('route',{article:'a'}),destination:{preposition:'to',term:count('piece',1,undefined,'remaining')}})));
   }
   if(choice.criterion==='highlighted-route.jump-coverage-and-stateful-landings.v1'&&f.kind==='plain'&&!f.mark&&!f.changesPhase
     &&!f.requiredMarks&&!f.atExit&&valid(f.routeLength)&&f.routeLength>1&&Array.isArray(f.candidateDistances)
@@ -177,4 +189,42 @@ export function routePurpose(choice: CapturedChoiceRationale): Clause|undefined 
     return sentences(action('keep',{subject:move,object:noun('route',{article:'a',modifier:'shortest'}),destination:{preposition:'to',term:noun('exit')}}),
       action('remain',{subject:count('jump',f.routeLength-1),tense:'would',destination:{preposition:'after',term:noun('jump',{article:'this'})}}));
   }
+}
+
+// A local color comparison is weaker than a permutation. Report only the
+// measured slot and the count checked against *every* retained target.
+function slotReading(f: CapturedChoiceRationale['facts'],{before,after}:Boards){
+  type Sample={point:NativePoint;before:number;predicted:number;wanted:number};
+  const p=f.projection as {focus:Sample;marks:Sample[]}|undefined;
+  if(!p?.focus||!f.projected||!Array.isArray(p.marks)||!p.marks.length||p.marks.length!==f.targetCount)return;
+  const measured=(s:Sample)=>point(s.point)&&valid(s.before)&&valid(s.predicted)&&
+    before[s.point[1]]?.[s.point[0]]===s.before&&after[s.point[1]]?.[s.point[0]]===s.predicted;
+  if(!measured(p.focus)||p.focus.before===p.focus.predicted||!p.marks.every(s=>valid(s.wanted)&&measured(s))||
+    new Set(p.marks.map(s=>s.point.join(','))).size!==p.marks.length)return;
+  const n=p.marks.filter(s=>s.wanted===s.predicted).length;
+  if(n!==f.matchesAfter||p.marks.filter(s=>s.wanted===s.before).length!==f.matchesBefore)return;
+  return sentences(action('change',{subject:noun('slot',{location:pixel(p.focus.point)}),tense:'past',
+    origin:color(p.focus.before),destination:{preposition:'to',term:color(p.focus.predicted)}}),
+    action('match',{subject:count('slot',n,p.marks.length,'marked'),object:noun('color',{modifier:'required',plural:true})}));
+}
+
+function coreReading(f: CapturedChoiceRationale['facts'],click:NativePoint,{before,after}:Boards){
+  const p=f.inspection as {child:NativePoint;click:NativePoint;frame:NativePoint}|undefined;
+  if(f.strategy!=='orient_produced_core'||!p||!same(click,p.click)||!point(p.child)||!point(p.frame)||!Array.isArray(f.marks)
+    ||f.marks.length<2||!valid(f.targetColor))return;
+  const [x,y]=p.child;
+  if(before[y]?.[x]!==f.targetColor||after[y]?.[x]!==f.targetColor)return;
+  const rotations=[0,1,2,3].filter(n=>f.marks instanceof Array&&f.marks.every((m:unknown)=>{
+    if(!Array.isArray(m)||m.length!==3||!m.every(Number.isSafeInteger)||!valid(m[0]))return false;
+    const [ink,dx,dy]=m;
+    if(before[y+dy]?.[x+dx]!==ink)return false;
+    let a=dx,b=dy;
+    for(let i=0;i<n;i++)[a,b]=[-b,a];
+    return after[y+b]?.[x+a]===ink;
+  }));
+  if(rotations.length!==1||!(rotations[0]===1||rotations[0]===3))return;
+  const turn=rotations[0]===1?'clockwise':'counterclockwise';
+  return sentences(action('rotate',{subject:noun('mark',{modifier:'internal',plural:true,of:noun('piece',{location:pixel(p.child)})}),
+      tense:'past',manner:turn,destination:{preposition:'by',term:noun('turn',{article:'a',modifier:'quarter'})}}),
+    action('compare',{object:noun('orientation',{modifier:'new'}),destination:{preposition:'with',term:noun('frame',{location:pixel(p.frame)})}}));
 }

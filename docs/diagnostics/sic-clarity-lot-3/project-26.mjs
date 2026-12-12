@@ -44,9 +44,9 @@ for(const game of Object.keys(basis)){
     const changed=old.candidate[k]!==v.text && (k!=='Observed'||options.length===1||!old.candidate[k]?.startsWith(v.text));
     const row=[game,n,k,white,v.signature,v.text,old.candidate[k],old.legacy[k],old.criterion,r.level,old.decisionRef,reasoning?.evidenceRef,old.proof.beforeSha256,old.proof.afterSha256];
     rows.push(row);
-    if(k==='Observed' && [1,2,3,7,9,12,15,21,28,31,45,56,73,90,116,142].includes(n)&&['CAVA','AMZE','CLRS','LIFE','SIGN','DAME','LKEY','LP85'].includes(game)) console.log('FACT26',game,n,r.receipt.nativeCheck?.reason,JSON.stringify(step.choice?.facts)?.slice(0,900));
+    if(k==='Observed' && [1,35,45].includes(n)&&['CAVA','AMZE','CLRS','LIFE','SIGN','DAME','LKEY','LP85'].includes(game)) console.log('FACT26',game,n,r.receipt.nativeCheck?.reason,JSON.stringify(step.choice?.facts)?.slice(0,900));
     if(changed||lost){changes.push(row);console.log('DELTA26 '+JSON.stringify(row));}
-    else if(!white&&v.signature&&['SIGN','POLA','LKEY','LP85','DAME','LIFE','STCK','PRTL','CAVA','CLRS','ELAS','SMLP'].includes(game)&&!v.text.includes('pixels changed'))console.log('OPTION26 '+JSON.stringify(row));
+    else if(!white&&v.signature&&['SIGN','POLA','LKEY','LP85','DAME','LIFE','STCK','PRTL','CAVA','CLRS','ELAS','SMLP','AMZE','SU15'].includes(game)&&!v.text.includes('pixels changed'))console.log('OPTION26 '+JSON.stringify(row));
    }
  }
  unlinkSync(path);

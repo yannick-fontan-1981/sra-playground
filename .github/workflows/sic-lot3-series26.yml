@@ -13,6 +13,12 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts
+            tests
+            src
+            docs/diagnostics/sic-clarity-lot-3
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -32,6 +38,12 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts
+            tests
+            src
+            docs/diagnostics/sic-clarity-lot-3
       - uses: actions/setup-node@v4
         with:
           node-version: 24
