@@ -2,7 +2,9 @@
 
 **Question directrice.** Le SRA peut-il relire ce qu’il s’était engagé à vérifier, découvrir qu’il a tiré une conclusion trop large et corriger son prochain choix ?
 
-[Essai et résultats](BILAN.md) · [Relecture interactive](Inner-Voice.html) · [12 cohérences du raisonnement](COHERENCES.md) · [Resolution Summary](RESOLUTION-SUMMARY.md) · [Transformation](TRANSFORMATION.md) · [Témoins SS10 et SS11](SS10-SS11.md) · [Bilan IV-03](iv03/README.md) · [Relecture IV-03](iv03/IV-03.html) · [Reprise IV-04](REPRISE.md)
+[Essai et résultats](BILAN.md) · [Relecture interactive](Inner-Voice.html) · [12 cohérences du raisonnement](COHERENCES.md) · [Resolution Summary](RESOLUTION-SUMMARY.md) · [Transformation](TRANSFORMATION.md) · [Témoins SS10 et SS11](SS10-SS11.md) · [Bilan IV-03](iv03/README.md) · [Relecture IV-03](iv03/IV-03.html) · [Bilan IV-04](iv04/README.md) · [Reprise IV-05](REPRISE.md)
+
+**IV-04.** Dans le panneau ordinaire de la branche, la voix distingue le pas immédiat, le test prévu et la preuve acquise. [Avant A36](iv04/SS11-A36-before.png), elle signale une entrée réussie à A27 sous un autre but. [À A54](iv04/SS11-A54.png), elle identifie Space avant d'entreprendre le trajet. Son autorité reste limitée à l'observation. Les bilans antérieurs ci-dessous conservent leur contexte d'origine.
 
 **IV-03.** Les mêmes opérations de contrôle ont été éprouvées sur Prismes, LIFE, SS10 et SS11. Les 462 gestes comparés restent identiques en observation. Le SRA connaît la commande terminale avant chaque approche de SS11. Une expérience exploite un mouvement sous un autre objectif et avance un test de 18 gestes, sans crédit au L1 en 80 gestes. Sur Prismes, le moteur complet confirme le gain d’un geste en laboratoire. La publication et le transfert à des jeux inédits restent ouverts.
 

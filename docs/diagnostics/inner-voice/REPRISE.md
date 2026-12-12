@@ -1,26 +1,16 @@
-# Reprendre Inner Voice · IV-04
+# Reprendre Inner Voice · IV-05
 
-[Dépôt et branche](https://github.com/yannick-fontan-1981/sra-playground/tree/docs/inner-voice-20261211/docs/diagnostics/inner-voice) · [Bilan IV-03](iv03/README.md) · [Prompt à copier](PROMPT-IV-04.md) · [Reprise antérieure](https://github.com/yannick-fontan-1981/sra-playground/blob/a8e59cd72aac0dfb507f1daad1e03ce847501caa/docs/diagnostics/inner-voice/REPRISE.md)
+[Bilan IV-04](iv04/README.md) · [Prompt à copier](PROMPT-IV-05.md) · [Lecture comparative](iv04/lecture.md) · [Reprise IV-03 conservée](https://github.com/yannick-fontan-1981/sra-playground/blob/e6fd3546a27fd6a8ce19526489102b744fdb489c/docs/diagnostics/inner-voice/REPRISE.md)
 
-## Source et portée
+## État de la branche
 
-Branche `docs/inner-voice-20261211`. Base expérimentale `a8e59cd72aac0dfb507f1daad1e03ce847501caa`. Le moteur de la branche correspond à la base de développement IV-02. L’arbre `src` est `41a71bfb00c4d218c3ac9ca35a3ddab698ceb30a`. Le dernier main relevé, `0831c47de2efed3467355569a24bf52a3ac141e9`, contient le lot 4. Son arbre `src` est `53708da3965314c9ab0c16b50d8565cbefa92768`, avec 81 chemins différents. Les fichiers du runtime V6, de la mesure, de l’assemblage et de la composition d’acteurs coïncident. La projection du résumé et les admissions ont évolué. Avant d’attribuer des résultats à une autre base, vérifier les références, les voies et les textes sur cette base.
+Dépôt `yannick-fontan-1981/sra-playground`, branche `docs/inner-voice-20261211`. Dernier code IV-04 qualifié `27ad31e175ffcbb276251b1712baeb32b729190f` suivi des preuves et du bilan. Arbre src `bbe7be7d65454b114fba840fb458d01710b99ed1`. Vérifier les références distantes avant toute modification. Le dernier main observé est `0831c47de2efed3467355569a24bf52a3ac141e9`. Aucune intégration ni publication pour cette étape.
 
-| Dépôt GitHub | Contenu vérifié |
-| --- | --- |
-| `1c03e593` | Contrôleur et contrôles négatifs |
-| `b67ccc4a` | Adaptateur et collecte SS10 |
-| `d807d1d9` | LIFE et témoins V6 |
-| `64dd7fa1` | SS11, chronologie et intervention |
-| `6a0f30fc` | SS10, réparation et archive SS11 L2 |
-| `cd8f7318` | Prismes, sept sessions du moteur complet |
-| `bfaa77fb5af112e25f7089b271d05132657c07c2` | Relecture et préparation de la transformation |
-
-Le tout reste sous `docs/diagnostics/inner-voice/`. Aucune intégration sur main et aucune publication de ce chantier. La v388 mentionnée dans les documents historiques situe une expérience BCA antérieure. Elle ne renseigne pas sur la version actuelle. Préserver la cible et les variantes indépendantes de BCA hors des exemples d’Inner Voice. Les branches G et EBG restent séparées.
+Les admissions, les stratégies SIC, le runtime et le moteur ont été gardés sur la base IV-03. Les travaux parallèles de main n'ont pas été importés. Les résultats de cette branche ne qualifient pas la projection d'un autre commit. Le [run de qualification](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48934152205) et le [run avec continuité](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48933414067) ont des sources différentes, détaillées dans le bilan. Réutiliser les certificats versionnés avant de recalculer.
 
 ## Contrôles depuis la racine, Node 24
 
-Conserver les trois contrôles originaux et leurs preuves. Les cinq commandes suivantes relisent les contrôles et les projections IV-03. Le contrôle Chromium utilise Playwright Python et, si nécessaire, la variable CHROMIUM_PATH avec le chemin de l’exécutable.
+Conserver les trois contrôles de reprise, les vérifications IV-03 et les vérifications IV-04. Le contrôle Chromium du lecteur historique utilise Playwright Python et, si nécessaire, la variable CHROMIUM_PATH.
 
 ```bash
 D=docs/diagnostics/inner-voice
@@ -33,6 +23,9 @@ node "$D/iv03/ss10.mjs"
 node "$D/iv03/transversal.mjs"
 node "$D/iv03/lecture.mjs"
 python3 -B "$D/iv03/test-lecture.py"
+node --test --test-concurrency=1 tests/inner-voice-*.test.ts tests/sic-resolution-summary.test.ts
+python3 -B "$D/iv04/receipts.py"
+python3 -B "$D/iv04/continuity.py"
 ```
 
 Pour reproduire les comparaisons natives, lancer en série dans des processus distincts. Le contrôle LIFE utilise également Python 3. Les durées murales restent indicatives. Réutiliser les reçus avant tout nouveau calcul. Ne pas réécrire les preuves de la base antérieure lors d’une qualification de main.
@@ -47,4 +40,4 @@ node "$D/ss10.mjs" --native
 
 ## Prochaine étape
 
-Suivre [PROMPT-IV-04](PROMPT-IV-04.md). Priorité au résumé ordinaire de SS11 avant A36 et A54. L’explication du geste immédiat ne nomme pas encore l’essai final déjà décidé. Préserver les commandes en observation et séparer les conclusions des expériences d’intervention. Ne donner aucune autorité supplémentaire à la voix lors du branchement du panneau.
+Suivre [PROMPT-IV-05](PROMPT-IV-05.md). Priorité à la différence entre répétition physique et nouvelle information sous un autre but. Geler la règle de révision et ses conditions d'abstention avant l'intervention. Ne conférer aucun veto de production. Maintenir la séparation entre essais construits et réserve inédite, indépendante de la BCA.

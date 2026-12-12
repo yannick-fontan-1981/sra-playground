@@ -1,4 +1,4 @@
-"""Check real local Playground sessions. See browser.md for the validation protocol."""
+"""Check real local Playground sessions. See README.md for the validation protocol."""
 import argparse
 from collections import Counter
 import functools

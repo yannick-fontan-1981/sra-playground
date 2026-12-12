@@ -1,6 +1,6 @@
 # Inner voice dans le Resolution Summary
 
-[IV-03](iv03/README.md) relie les sept champs dans un [lecteur expérimental](iv03/IV-03.html). Le panneau ordinaire est le périmètre d’[IV-04](PROMPT-IV-04.md).
+[IV-03](iv03/README.md) relie les sept champs dans un [lecteur expérimental](iv03/IV-03.html). [IV-04](iv04/README.md) les relie dans le panneau ordinaire sur la branche. La consultation de la preuve renvoie à l'action antérieure. Seul le consommateur confirmé crée le lien inverse. Le [protocole de lecture](iv04/lecture.md) reste à réaliser auprès de nouveaux lecteurs.
 
 **Contrat proposé.** Le lecteur doit pouvoir retrouver le moment où SIC a douté, l’observation qui a tranché et la première décision qui s’en est servie. Sur une ligne ordinaire sans doute pertinent, garder la lecture actuelle.
 
