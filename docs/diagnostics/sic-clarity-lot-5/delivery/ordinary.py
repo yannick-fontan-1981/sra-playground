@@ -109,7 +109,7 @@ def compare(root, out):
         assert registry[g][name][n-1] == prior and successors[prior] == active
         assert len(start) == len(finish) == 16
         reviewed[g, n, name] = ('exact-' + active, english)
-    assert len(reviewed) == len(successors) == 427
+    assert len(reviewed) == len(successors) == 449
     deltas, variants, exceptions, failures = [], [], [], []
     rows = []
     for summary in current["rows"]:

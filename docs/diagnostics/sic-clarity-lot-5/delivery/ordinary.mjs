@@ -262,9 +262,11 @@ async function run() {
   const base=live?'https://sra-playground.yannick-fontan.chatgpt.site':'http://127.0.0.1:5198';
   let browser;
   try {
-    browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_EXECUTABLE||undefined});
+    // Use the host's configured outbound proxy for the authenticated request.
+    const proxy=live && process.env.HTTPS_PROXY ? {server:process.env.HTTPS_PROXY} : undefined;
+    browser=await chromium.launch({headless:true,proxy,executablePath:process.env.CHROMIUM_EXECUTABLE||undefined});
     for (const game of scope) {
-      const context=await browser.newContext({viewport:{width:1440,height:1100},serviceWorkers:'block'});
+      const context=await browser.newContext({proxy,viewport:{width:1440,height:1100},serviceWorkers:'block'});
       const r={game,sha,chromium:browser.version(),errors:[],rows:[],links:[],targets:[],proofs:[],verified:false};
       if(live) await context.route('**/*',async route=>{
         const req=route.request();

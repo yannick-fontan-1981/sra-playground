@@ -1,12 +1,33 @@
-# Suivi de livraison · Lot 5 · PR 325
+# Suivi de livraison · Troisième contrôle · PR 325
 
-### Qualification de la source combinée
+Branche `codex/sic-clarity-lot-5`, tête vérifiée `d4f3d6b469d2098228b60f97eb5bb8e0861c1876`, arbre `9bf78abb92555933629af9819a08e2cfa29d4608`. Main `0831c47de2efed3467355569a24bf52a3ac141e9`. Site v389. La branche documentaire intègre ce gel et conserve les SHA antérieurs dans son historique.
 
-La branche de suivi `docs/sic-lot-5-livraison-20261212` préserve le SHA testé pendant les contrôles. Aucun des fichiers de suivi n'entre dans le build. Tête poussée et relue de `codex/sic-clarity-lot-5` à `e17d08b34dd3ec9e19a9b2a9fb508eda4fca6c61`, arbre `cf3f456ebe7f4c3001678cb40eb3bc79d4efde98`. Main `0831c47de2efed3467355569a24bf52a3ac141e9`, PR fusionnable. Accès et site v389 inchangés.
+Le contrôle local des 837 décisions retrouve les 2 329 approbations S25 de SS01/SS05, les 333 gestes ciblés et leurs 999 champs. Les contrôles ciblés GLOB, REGN, CATR et DC22 48930568974 ont réussi sur e17d08b3. Seules 22 clés de seconde lecture sur SS01 ont changé dans le code livré entre e17d08b3 et d4f3d6b4. La comparaison KATA 16597464547 et VALV 16597539223 confirme respectivement 432 et 171 champs blancs en partie ordinaire. Le changement de tête a annulé les contrôles de PR non terminés de e17d08b3.
 
-Sur cette tête, contrôler [les parcours ordinaires](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48930568995), [les 15 groupes natifs](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48930568923), [le paquet](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48930568921), [GLOB et les consommateurs](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48930568974), [le lot 3](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48930573041), [les rejeux stricts](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48930573028) et [la continuité](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48930573050). Le dernier contrôle de continuité du premier essai a été annulé au changement de tête. Ne pas le compter comme réussi.
+Exécutions de référence pour la décision de fusion sur d4f3d6b4
 
-[Reconstruction KATA](delivery/verify-packing.mjs) sur l'archive 16597257789, 246 signatures vérifiées sur deux plafonds. [Contrôle VALV](delivery/verify-isolation.mjs) sur 16596489337 et 16596714640, 171 blancs dans trois sessions et 756 contre-exemples rejetés. Site v389 exclu de ces constats. Étape suivante après contrôles réussis, vérifier le SHA intégré à main, figer la provenance du build puis publier en accès inchangé.
+| Vérification | Run |
+| --- | --- |
+| 24 parcours Chromium depuis L1 | [48931858963](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48931858963) |
+| 15 groupes natifs, plafonds et mesures | [48931859054](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48931859054) |
+| Paquet privé et registres | [48931858943](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48931858943) |
+| Relecture du lot 3 | [48931865402](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48931865402) |
+| Rejeux stricts | [48931865384](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48931865384) |
+| Continuité SIC | [48931865412](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48931865412) |
+
+Après validation, relire les deux têtes, fusionner la PR avec garde sur le SHA, vérifier l'égalité des arbres. Poursuivre avec le paquet GitHub issu de la fusion, le contrôle des accès existants et les parcours en ligne depuis L1.
+
+# Livraison du lot 5 · PR 325 · Réconciliation complète de SS01 avant fusion
+
+Branche `codex/sic-clarity-lot-5`, tête poussée et relue `e17d08b34dd3ec9e19a9b2a9fb508eda4fca6c61`. Main `0831c47de2efed3467355569a24bf52a3ac141e9`. Site v389 inchangé. Le suivi parallèle `docs/sic-lot-5-livraison-20261212` est à `ec6f6e4fe6d4b489aa8dcd4ecaa875e2cd0d1053`. Le suivi de production reprendra sur cette branche après la fusion.
+
+Le contrôle 48930573041 du lot 3 a rejeté cette tête en comparant une phrase candidate de SS01 A3 à S25. La nouvelle proposition constate dix pixels modifiés sans en déduire un mouvement, là où S25 proposait une translation de motif. Les deux candidates restent en réserve. La relecture locale des deux journaux retrouve 2 329 approbations, 182 réserves et les 333 cibles de contrôle.
+
+- Archive 16597054487 du commit de test `9b4b83149e5f086ef7ccc928326b9d7ff6005264`, même arbre `cf3f456ebe7f4c3001678cb40eb3bc79d4efde98`. Comparaison des 837 gestes avec S25, puis des variantes avec le groupe SS01 16597699071. Les 18 décisions distinctes conservent les deux empreintes publiques, les liens, le critère et les textes hérités. [Les 52 écarts de champ](../sic-clarity-lot-3/series-25-lot5-bindings.json) se répartissent entre 25 réserves et 27 compositions déjà approuvées. Les cinq clés A37/A69 étaient réconciliées. Les 22 restantes couvrent 16 formulations identiques et six précisions sur le nombre de pièces correspondantes. Les votes, l'archive S25 et le registre d'origine ne changent pas. Le contrôle compare la provenance des deux clés avant de confronter à nouveau les 837 gestes et le rendu.
+- Run natif 48930568923, rendu 48930568995 et paquet 48930568921 (16598176286, 512 sommes vérifiées). SS07 retrouve 1 329 blancs avec les 1 647 champs du lot 2. SS06, SS08 et SS09 retrouvent 390, 409 et 530 blancs. Les 50 nouvelles admissions de SS09 concordent. Chromium confirme KATA 432 blancs, 123 secondes signatures exactes et une reformulation (16597464547), VALV 171 blancs (16597539223). Contrôles transversaux engagés 48930568974, 48930573028 et 48930573050. Utiliser les résultats de la dernière tête pour décider la fusion.
+- [Miniatures du parcours ordinaire](delivery/verify-frame-crops.py). Au premier gel, les 98 miniatures différentes de C9 correspondent aux 49 premières régions résiduelles. Les 46 translations LS20 ont été vérifiées séparément sur les deux plateaux. La file de 96 retours détaillés explique les recadrages. Le premier relevé donne `875811c36f97faa6546217c3ff67baaf494c067c2b7bc2df8433d8d7dc1da6f4`. Le refaire sur la qualification.
+
+Étape suivante sur le SHA déclenché par ce commit, vérifier les contrôles de PR, les plafonds des 32 jeux, les 449 doubles signatures, les 27 champs d'isolation et les 24 parcours Chromium. Contrôler séparément les champs de récupération. Si tout passe, fusionner, refaire le paquet depuis le commit de main et publier à la même adresse et avec les mêmes accès. [Comparaison des relevés en ligne](delivery/compare-live.py). Aucun changement de méthode de notation.
 
 # SIC · Lot 5 · Deuxième qualification avant livraison · 12 décembre 2026
 
