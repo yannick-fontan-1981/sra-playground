@@ -1,3 +1,13 @@
+# PR 325 · Départs depuis L1 et rapprochement du panneau en ligne
+
+Site v390 `fb4887dedcbdcac4ee15caa81985ccb423637e5d` et GitHub main `405f7fb9a28a0383ff344d6c6210d88adfc98b79` inchangés, compilation 48993735627 et contrôles 48931858963 / 48931859054. Le navigateur du programme local n’étant pas installé, le contrôle en ligne passe par Chrome connecté au site privé. Les cinq parcours ordinaires SS09, LS20, SS07, SS01 et SS05 sont lancés depuis L1. Le dernier pointage intermédiaire relève respectivement 188, 218, 221, 101 et 122 commandes en mode SIC. Rejeux sur main 48993735614 et continuité 48993735611 en cours.
+
+[Références des 24 jeux](delivery/qualification-390.json) calculées sur 16599136936. Pour chaque geste, comparer le numéro, le niveau, la commande affichée, les triplets de légende, texte et couleur et les couples de libellé de lien et de clé de trame, dans l’ordre du panneau complet. Les contrôles rapides utilisent la longueur UTF-16 du tableau JSON compact, FNV-1a sur ses unités UTF-16 puis DJB2 XOR. L’empreinte SHA-256 porte sur les octets UTF-8. Les compteurs du panneau incluent les récupérations. C9 les décompte séparément.
+
+Suite du contrôle, couvrir aussi les compteurs des 19 autres jeux du lot par le parcours ordinaire en ligne et vérifier les liens prioritaires dans les cinq sessions. Consigner le résultat des répétitions sur main et distinguer le périmètre réellement vu du périmètre déjà validé sur la compilation identique.
+
+Suivi précédent `d78b7b0921c3a9cfb4e8e8dd56feac5a4576dc8a` sur `docs/sic-lot-5-livraison-20261212`.
+
 # PR 325 · Version 390 publiée · contrôle des parcours en ligne
 
 Déploiement `appgdep_6b1d6e10ad5c8191bf0cdcf1bda88a8f` réussi. Sites confirme la v390, version `appgprj_6adbc388d79081918581b93b919d7258~appgver_c8d57c9a9da881919dbefc5dff47fc83`, source poussée `fb4887dedcbdcac4ee15caa81985ccb423637e5d`, main `405f7fb9a28a0383ff344d6c6210d88adfc98b79` et arbre `9bf78abb92555933629af9819a08e2cfa29d4608`. Même URL https://sra-playground.yannick-fontan.chatgpt.site et même politique d’accès que v389. L’empreinte de contenu enregistrée par Sites est `sha256:c62bd6d150719d7bf44615145b59bc5690a86b6fc453b888cf8dea5739945a86`. L’empreinte du fichier tar local est indiquée séparément ci-dessous.
