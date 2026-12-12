@@ -26,7 +26,7 @@ jobs:
           node-version: 24
       - id: plan
         run: |
-          node "$D/ordinary.mjs" plan 10 > /tmp/plan
+          echo '[{"group":1,"games":"SS09"},{"group":2,"games":"LS20"},{"group":3,"games":"SS01"},{"group":4,"games":"SS05"},{"group":5,"games":"SS07"}]' > /tmp/plan
           echo "groups=$(cat /tmp/plan)" >> "$GITHUB_OUTPUT"
   replay:
     name: Ordinary Chromium / ${{ matrix.games }}
@@ -61,6 +61,15 @@ jobs:
           npm install --prefix /tmp/pw --no-save --package-lock=false playwright@1.56.1 > /tmp/pw.log
           /tmp/pw/node_modules/.bin/playwright install chromium >> /tmp/pw.log
           node "$D/ordinary.mjs" run /tmp/results "$GAMES"
+      - name: Compare every ordinary field with the archived reader and the approved differences
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          name="$GAMES"
+          if [[ "$name" = LS20 ]]; then name=LS20,LS19,TR87; fi
+          gh run download 48931859054 -n "reader-$name-1" -D /tmp/before
+          test "$(cat /tmp/before/source.sha)" = d4f3d6b469d2098228b60f97eb5bb8e0861c1876
+          python3 "$D/../c10/compare.py" "$GAMES" /tmp/results /tmp/before
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -69,27 +78,8 @@ jobs:
           retention-days: 30
           if-no-files-found: error
           overwrite: true
-  reference:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - name: Pin archived C9 text, colors, observations and pixels outside the browser
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-        run: python3 "$D/ordinary.py" extract /tmp/c9
-      - uses: actions/upload-artifact@v4
-        with:
-          name: lot5-c9-${{ github.sha }}
-          path: /tmp/c9/reference.json
-          retention-days: 30
-          overwrite: true
   combine:
-    if: ${{ !cancelled() }}
-    needs: [replay, reference]
+    needs: replay
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -103,20 +93,12 @@ jobs:
           pattern: lot5-ordinary-${{ github.sha }}-*
           path: /tmp/results
           merge-multiple: true
-      - name: Count ordinary commands separately from resets
-        run: node "$D/ordinary.mjs" collect /tmp/results
-      - uses: actions/download-artifact@v4
-        if: ${{ !cancelled() }}
-        with:
-          name: lot5-c9-${{ github.sha }}
-          path: /tmp/c9
-      - name: Reconcile all C9 fields and the shared witnesses
-        if: ${{ !cancelled() }}
-        run: python3 "$D/ordinary.py" compare /tmp/c9 /tmp/results
+      - name: Verify all five bundles and exclude recoveries
+        run: |
+          test "$(sha256sum /tmp/results/build-*.sha256 | cut -d' ' -f1 | sort -u | wc -l)" -eq 1
+          node "$D/ordinary.mjs" collect /tmp/results SS09,LS20,SS01,SS05,SS07
       - uses: actions/upload-artifact@v4
-        if: always()
         with:
-          name: lot5-ordinary-totals-${{ github.sha }}
-          path: /tmp/results/
+          name: lot5-c10-totals-${{ github.sha }}
+          path: /tmp/results
           retention-days: 30
-          overwrite: true

@@ -4,9 +4,9 @@ Branche codex/sic-clarity-lot-5 synchronisée avec main 405f7fb9a28a0383ff344d6c
 
 C9 réutilisée, 6 488 blancs, 5 179 orange hors récupérations. Rejeu 48931859054 (SS09 16599350684, LS20 16599181421), Chromium 48931858963 / 16599136936, build 48993735627, stricts 48993735614, continuité 48993735611. Cibles Why SS09 86/94/102/110/111 et Observed LS20 108/154. Témoins SS01, SS05 et SS07.
 
-Extraction 49001385980 réussie, les sept champs sont préécrits. Les retours mesurés et les prédictions sont distincts. Aucun changement de parcours.
+Extraction 49001385980, sept replis orange confirmés. Projection f386c3f0b3d94932d7564132be0b047978c43e1a, run 49002014317 réussi, typecheck et gardes sans preuve ou avec retour erroné inclus. [15 candidatures et signatures](c10/fields.json), cinq Why SS09 et dix Observed LS20, dont huit supplémentaires de même structure. C9 antérieure strictement retrouvée sur les deux archives. [Vérification](c10/compare.py) du rendu et des témoins.
 
-Point précédent 1caabf2b110b45a8d90d49dd0fb74e3211b8ee3a. Opération suivante — Reprojeter les deux archives et tester les gardes avant toute admission. Restaurer le contrôle natif ciblé pour la qualification.
+Point précédent f386c3f0b3d94932d7564132be0b047978c43e1a. Opération suivante — Qualifier depuis L1 et en Chromium ordinaire SS09, LS20 et les seuls témoins SS01, SS05, SS07. Vérifier la continuité et le paquet. Attendre les résultats avant fusion.
 
 # Livraison du lot 5 · PR 325 · Réconciliation complète de SS01 avant fusion
 
