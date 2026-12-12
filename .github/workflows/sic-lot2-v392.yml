@@ -1,0 +1,80 @@
+name: SIC lot 2 · Verify the deployed C14 package
+on:
+  push:
+    branches: [codex/sic-clarity-lot-2]
+    paths: [docs/diagnostics/sic-clarity-lot-2/delivery/site-392/responses.json]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      D: docs/diagnostics/sic-clarity-lot-2/delivery
+      SIC_REPLAY_REFERENCES: docs/architecture/sic-replay-reference-levels-20261126.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Check the integrated package against the authenticated HTTP observations
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -eo pipefail
+          mkdir -p /tmp/receipt
+          cp "$D/site-392/responses.json" /tmp/receipt/
+          for spec in 16635368526:37ed216029b1c34292601c11dd572aa099f2a35d7a3f6fb211358f0bb931bbe5 16539490157:4e790c51279b39d21496fdf700db785de55e9d3541b0e5701d41c9e6a5a24a02 16636106339:7ae2b2fb04f0f0093b1c52c18b787d06aff4df1fc771e2d53cf025b6168086fb; do
+            archive="/tmp/${spec%:*}.zip"
+            gh api "repos/{owner}/{repo}/actions/artifacts/${spec%:*}/zip" > "$archive"
+            echo "${spec#*:}  $archive" | sha256sum -c -
+          done
+          unzip -q /tmp/16539490157.zip browser/viewer.json field-review-viewer.json -d /tmp/c13
+          unzip -q /tmp/16636106339.zip 'CGWL*' 'UPST*' -d /tmp/qualified
+          unzip -q /tmp/16635368526.zip dist.tar files.sha256 source.txt -d /tmp/receipt
+          npm ci >/tmp/install.log
+          tar xf /tmp/receipt/dist.tar
+          rm /tmp/receipt/dist.tar
+          sha256sum -c --quiet /tmp/receipt/files.sha256
+          python - <<'PY'
+          import json,hashlib,pathlib
+          d=pathlib.Path('/tmp/receipt')
+          r=json.loads((d/'responses.json').read_text())
+          assert (d/'source.txt').read_text().splitlines()==[r['gitHub'],r['tree']]
+          assert r['matchesDocument'] and r['differences']==[]
+          assert hashlib.sha256((d/'files.sha256').read_bytes()).hexdigest()==r['manifest']
+          files={s.split('  dist/')[1]:s[:64] for s in (d/'files.sha256').read_text().splitlines()}
+          assert len(files)==512
+          app={k:v for k,v in files.items() if k.startswith(('assets/','python/','vendor/'))}
+          assert len(app)==40 and app=={k:v for k,v in r['files'].items() if k!='index.html'}
+          PY
+      - name: Replay the exact integrated files in ordinary Chromium from the first level
+        env:
+          PLAYWRIGHT_MODULE: /tmp/pw/node_modules/playwright/index.mjs
+          C13_DIR: /tmp/c13
+        run: |
+          npm install --prefix /tmp/pw --no-save --package-lock=false playwright@1.56.1 >/tmp/pw.log
+          /tmp/pw/node_modules/.bin/playwright install chromium >>/tmp/pw.log
+          node "$D/ordinary.mjs" run /tmp/receipt CGWL,UPST
+          python - <<'PY'
+          import json,pathlib
+          d=pathlib.Path('/tmp/receipt')
+          for g in ('CGWL','UPST'):
+            a,b=(json.loads((base/(g+'-ordinary.json')).read_text()) for base in (pathlib.Path('/tmp/qualified'),d))
+            assert b['verified'] and b['site']==False
+            for k in ('rows','counts','entryScripts','transport'):
+              assert a.get(k)==b.get(k), (g,k)
+            print(g,len(b['rows']),b['counts'])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lot2-C14-post-publication-392
+          path: /tmp/receipt/
+          retention-days: 30
+          overwrite: true

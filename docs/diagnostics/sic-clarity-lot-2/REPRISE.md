@@ -1,6 +1,8 @@
-# C14 · Fusion effectuée · Reconstruction pour publication
+# C14 · Site privé v392 mis en ligne
 
-PR [#333](https://github.com/yannick-fontan-1981/sra-playground/pull/333) fusionnée au commit `a22b9f0d2ca7e84a5db92985772c2870cb44f06c`. Zéro différence de fichiers avec la tête qualifiée `bdfae73ab332371d27bad1bd07a42b97ff8cc111`. Publication uniquement depuis le run après fusion [49019507518](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49019507518), si l’empreinte Git et les fichiers de dist concordent. Contrôles de main 49019507644 et 49019507436. Production observée avant publication v391. Vérifier à nouveau le site immédiatement avant diffusion. Ce reçu reste sur la branche du lot. Le site doit conserver l’arbre intégré, y compris le lot 5.
+Fusion `a22b9f0d2ca7e84a5db92985772c2870cb44f06c`, source Sites `b851339fed51b759bf68bcca80f0289c1e2dfdf7`, arbre commun `6b7f0c2e39a42d4c67610430359a8517d85fe433`. Run intégré 49019507518, archive 16635368526. Les 512 contenus concordent. Le GET authentifié de la page CGWL retourne 200. Les deux documents d’entrée correspondent au build après identification du script annexe de l'hébergeur, les 40 ressources applicatives concordent octet par octet. [Empreintes HTTP](delivery/site-392/responses.json).
+
+Le navigateur géré n'est pas disponible pour le domaine privé. Rejouer CGWL et UPST en Chromium CI sur l'archive réellement livrée, vérifiée contre les réponses du site. Conserver la distinction entre les réponses de production et les captures du paquet déployé.
 
 # C14 · Revalidation après #332 · PR #333
 
