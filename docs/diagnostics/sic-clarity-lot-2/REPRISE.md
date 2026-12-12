@@ -1,3 +1,14 @@
+# C14 · Revalidation après #332 · PR #333
+
+Qualification finale sur `bdfae73ab332371d27bad1bd07a42b97ff8cc111`, arbre `6b7f0c2e39a42d4c67610430359a8517d85fe433`, avec `a89ff0b3177bc2a110f6f2897311c7a4fb417103`. Comparaison intégrale des lignes des 22 jeux avec le premier passage. Les 3 888 actions, les 11 664 champs et les cinq captures de CGWL sont inchangés. Bilan 10 420 composés et 1 244 orange, dont 398 Why, 109 Check et 737 Observed. Aucun champ absent. Détail dans [le relevé final](campaign-14/qualification.json).
+
+- Rendu et rejeux des 22 jeux 49016180769, archive 16636106339. 143/143. Durée murale de 1 522,776 s du plan à la fin de l'agrégat. Pic de 6 groupes. Natif cumulé 1 366,603 s, décompté 1 311,479 s. Chromium cumulé 2 115,409 s, pic de 4.
+- Conservation 49016180763, archive 16634537584. Build comparatif 16634014232. Contrôle ciblé 49016180750, archive 16634838052.
+- Rejeux stricts de PR 49016186927, archive 16635558082. Dix jeux, 69 niveaux, 3 308 actions. Temps mural 1 344,068 s, pic de 5, cumul 1 475,922 s.
+- Le générateur historique C13 a aussi été déclenché par le changement de main. Son témoin de contact réussit. Le job 150766731623 du run 49016180744 s’arrête sur COLM A39 Why. Il tente de recréer directement la signature native C13 sur un producteur différent. Le registre conserve `cbdab7ac0e790ff45d566c95b45662f69f95f9b5967393fcc0b9c5d9fb6c7a6d`. Le certificat complémentaire `ed582fae17ef40c22c4fb2df6baddd43f725d7e31562b1032de423fe100bfc73` est vérifié dans [join.mjs](campaign-14/join.mjs), avec comparaison des choix, des faits, des preuves et du texte identique. Les deux passages ordinaires l'admettent. Garder l'archive historique de référence 16539490157 et la validation C13 48911794714. Aucune assertion historique modifiée.
+
+Continuité de la PR 49016186979, 30 jobs réussis. Vérifier les têtes, intégrer puis reconstruire après fusion.
+
 # C14 · Synchronisation du lot 5 avant fusion de #333
 
 Main `a89ff0b3177bc2a110f6f2897311c7a4fb417103` vient d’intégrer #332. Les 15 nouvelles signatures sont des ajouts sur cases vides, 5 Why SS09 et 10 Observed LS20. Toutes les autres cases sont identiques. La projection historique valide les 15 signatures et l'empreinte de leur relevé avant de reconstruire le parent. Le rendu garde l'intégralité des nouvelles décisions. SS07 inchangé.
