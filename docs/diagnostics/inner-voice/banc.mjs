@@ -6,7 +6,7 @@ import {createPrismesBackend} from '../../../src/runtime/prismes-backend.ts';
 import {measureNativeObservation,publicFrameHash} from '../../../src/logos-engine/v6-native-observer.ts';
 import {observeLinks,portSignature,fieldState} from '../../../src/sic/linked-displays.ts';
 import {createMeasureAndMatch} from '../../../src/sic/measure-and-match.ts';
-import {ask,assess,review} from './revision.mjs';
+import {ask,assess,review,scopeReview} from './revision.mjs';
 
 const original=JSON.parse(await readFile(new URL('../sic-bca-experiment/preuves/all.json',import.meta.url),'utf8'));
 const digest=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
@@ -23,6 +23,18 @@ function side(id,bank) {
 }
 function phrase(turn,row) {
   if(!turn) return null;
+  if(turn.question==='already-apart') return {
+    question:'Did I test the switch again?',
+    answer:'The readers were already pointing to different sources before this click.',
+    revision:'I kept the earlier evidence. I can test the switch when both readers point to one source.'};
+  if(turn.question==='narrower-rule') return {
+    question:'Does this reader always split the connections?',
+    answer:'No. Both readers still point to one source. I had already recorded a reading this time.',
+    revision:'I can still use this shape to break a tie when both readers point to one source and I have no readings yet.'};
+  if(turn.question==='tested') return {
+    question:'Did the connections split this time?',
+    answer:'No. Both readers still point to one source.',
+    revision:'I withdrew the preference for this shape.'};
   if(turn.question==='two-effects') return {
     question:'What did I learn from action '+turn.from+' that I can test again?',
     answer:'A reader with this shape separated the connections. I need to check the split and the reading separately.'};
@@ -41,8 +53,11 @@ function phrase(turn,row) {
       'Keep the shape as a possible switch. Leave the '+row.target+' source unread.'};
 }
 
-export async function run(mode) {
-  assert.ok(['base','observe','active','without-proof','silent'].includes(mode));
+export async function run(mode, capture=false) {
+  const scoped=['no-explanation-link','broad','initial','initial-without-proof','initial-silent'].includes(mode);
+  assert.ok(scoped || ['base','observe','active','without-proof','silent'].includes(mode));
+  const mute=mode.endsWith('silent'), mask=mode.endsWith('without-proof');
+  let tracked=null;
   const family=createMeasureAndMatch(), game=createPrismesBackend(), rows=[], costs=[];
   let frame=await game.dispatch({type:'load',code:'PRSM'}), obs=await observe(frame,1);
   let stop='win';
@@ -59,11 +74,26 @@ export async function run(mode) {
     assert.equal(q.control,[cmd.data.x,cmd.data.y].join(','));
     const before=obs.observation_ref;
     const scene=observeLinks(frame.frame,m);
-    const turn=mode==='base'?null:ask(q,rows,obs.level_epoch,reason.primaryEvidence);
+    // Remove only the explanatory link in the reviewer. SIC still has every fact.
+    const cited=mode==='no-explanation-link' && q.prior
+      ?reason.primaryEvidence.filter(r=>r!==q.prior.after):reason.primaryEvidence;
+    const turn=mode==='base'?null:ask(q,rows,obs.level_epoch,cited);
     const signature=q.kind==='measure'?portSignature(frame.frame,m,q.control):null;
-    const row={n,epoch:obs.level_epoch,before,kind:q.kind,control:q.control,source:q.source,
+    const row={n,remaining,epoch:obs.level_epoch,before,kind:q.kind,control:q.control,source:q.source,
       target:side(q.source,m.fields),signature,turn,why:reason.why,check:reason.expected};
-    if(mode!=='silent') row.pre=phrase(turn,row);
+    const existing=structuredClone(family.state().changedLink);
+    if(capture) row.image=frame.frame.map(line=>line.map(v=>v.toString(16)).join('')).join('');
+    if(!mute) row.pre=phrase(turn,row);
+    if(scoped && tracked && turn?.recalled?.after===tracked.after) {
+      // Same input, same facts and budget. The alternate command is never issued.
+      const twin=createMeasureAndMatch();
+      const copy=structuredClone(family.state());
+      delete copy.changedLink;
+      twin.restore(copy);
+      const alternative=await twin.propose(obs,frame.frame,[],remaining);
+      assert.ok(alternative?.trial);
+      row.withdrawal={before,remaining,from:turn.from,control:alternative.trial.control,why:alternative.steps[0].resolutionExplanation.why};
+    }
     // Only now can the game reveal a result.
     const next=await game.dispatch({type:'action',actionId:6,data:cmd.data}), a=await observe(next,n+1);
     const after=a.observation_ref, sameScope=a.level_epoch===obs.level_epoch && a.levels_completed===obs.levels_completed;
@@ -71,28 +101,39 @@ export async function run(mode) {
     const {status,value}=checked.resolutionObservation;
     const second=sameScope?observeLinks(next.frame,m):null;
     const separation=assess(scene,second);
-    const identity=!!signature && signature===turn?.recalled?.signature &&
+    const identity=!!signature && signature===existing?.signature &&
       portSignature(next.frame,m,q.control)===signature &&
       m.ports.filter(c=>portSignature(frame.frame,m,key(c))===signature).length===1 &&
       m.ports.filter(c=>portSignature(next.frame,m,key(c))===signature).length===1 &&
       !fieldState(frame.frame,m).includes(-1) && !fieldState(next.frame,m).includes(-1);
-    const decision=mode==='base'?null:review({recalled:turn?.recalled,before,after,sameScope,identity,
-      primary:status,secondary:mode==='without-proof'?'unknown':separation});
+    const decision=mode==='base' || signature!==turn?.recalled?.signature?null:review({recalled:turn?.recalled,before,after,sameScope,identity,
+      primary:status,secondary:mask?'unknown':separation});
     await family.record(obs,a,cmd,frame.frame,next.frame,p,0,next.frames);
     const ordinary=structuredClone(family.state());
-    const applied=!!decision && (mode==='active'||mode==='silent');
-    if(applied) {
-      family.restore({...ordinary,changedLink:decision.proposal});
+    const scope=scoped?scopeReview({tracked,existing,ordinary:ordinary.changedLink,identity,sameScope,
+      primary:status,secondary:separation,known:q.known.length,initialOnly:mode!=='broad'}):null;
+    const applied=!!decision && (scoped || mode==='active'||mode==='silent');
+    if(applied || scope?.retain) {
+      family.restore({...ordinary,changedLink:applied?decision.proposal:tracked});
       assert.deepEqual(family.state().local,ordinary.local);
     }
+    if(scope?.retain===false && ordinary.changedLink) {
+      const {changedLink,...other}=ordinary;
+      family.restore(other);
+      assert.deepEqual(family.state().local,ordinary.local);
+    }
+    if(scoped && applied) tracked=decision.proposal;
+    if(tracked && family.state().changedLink?.after!==tracked.after) tracked=null;
+    if(scope) row.scope=scope;
     Object.assign(row,{after,status,value,separation,observed:checked.observed,decision,applied,
       role:family.state().changedLink?.after??null,memory:digest(family.state())});
-    if(mode!=='silent') row.post=phrase(decision,row);
+    if(!mute) row.post=phrase(decision??scope,row);
     assert.deepEqual(p.steps[0].resolutionExplanation,reason);
     rows.push(row); costs[k]=(costs[k]??0)+1;
     frame=next; obs=a;
   }
-  return {mode,stop,completed:frame.levelsCompleted,costs,rows};
+  const final=capture?frame.frame.map(line=>line.map(v=>v.toString(16)).join('')).join(''):undefined;
+  return {mode,stop,completed:frame.levelsCompleted,costs,rows,final,palette:capture?frame.palette:undefined};
 }
 
 export function verifyReference({rows,stop}) {
@@ -111,19 +152,26 @@ export function trajectory(session) {
   return session.rows.map(({before,control,after,source,value,status,memory,why,check,observed})=>
     ({before,control,after,source,value,status,memory,why,check,observed}));
 }
-export async function compare() {
-  const base=await run('base'); verifyReference(base);
+export async function compare(capture=false) {
+  const base=await run('base',capture); verifyReference(base);
   const observer=await run('observe'), active=await run('active');
   const withdrawn=await run('without-proof'), silent=await run('silent');
   for(const x of [observer,withdrawn]) assert.deepEqual(trajectory(x),trajectory(base));
   assert.deepEqual(trajectory(silent),trajectory(active));
-  const report=[base,observer,active,withdrawn,silent].map(s=>({
+  const broad=await run('broad'), initial=await run('initial',capture);
+  const masked=await run('initial-without-proof'), muted=await run('initial-silent');
+  assert.deepEqual(trajectory(masked),trajectory(base));
+  assert.deepEqual(trajectory(muted),trajectory(initial));
+  const unlinked=await run('no-explanation-link');
+  assert.deepEqual(trajectory(unlinked),trajectory(base));
+  const report=[base,observer,active,withdrawn,silent,broad,initial,masked,muted,unlinked].map(s=>({
     mode:s.mode,stop:s.stop,levels:s.completed,actions:s.rows.length,costs:s.costs,
     proposed:s.rows.filter(r=>r.decision).map(r=>r.n),applied:s.rows.filter(r=>r.applied).map(r=>r.n),
+    scope:s.rows.filter(r=>r.scope).map(r=>[r.n,r.scope.question,r.scope.retain]),
     recalled:s.rows.filter(r=>r.turn?.recalled).map(r=>[r.turn.from,r.n]),
     memoryChange:s.rows.find((r,i)=>r.memory!==base.rows[i]?.memory)?.n??null,
     firstChoiceChange:s.rows.find((r,i)=>r.control!==base.rows[i]?.control)?.n??null,
     trace:digest(trajectory(s))
   }));
-  return {report,base,observer,active,withdrawn,silent};
+  return {report,base,observer,active,withdrawn,silent,broad,initial,masked,muted,unlinked};
 }

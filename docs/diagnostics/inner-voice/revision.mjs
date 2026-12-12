@@ -1,7 +1,8 @@
 // CR01. A candidate in this lab can preserve one recalled role only.
 // Nothing here selects a game action, interprets English or invents a value.
 export function review(check) {
-  if (!check || !check.recalled || !check.before || !check.after ||
+  if (!check || !check.recalled?.before || !check.recalled.after || !check.recalled.signature ||
+      check.recalled.before===check.recalled.after || !check.before || !check.after ||
       check.before === check.after || !check.sameScope || !check.identity ||
       check.primary !== 'contradicted' || check.secondary !== 'confirmed') return null;
   const {recalled, before, after} = check;
@@ -61,5 +62,24 @@ export function ask(q,history,epoch,primaryEvidence) {
      q.alternatives.some(a=>a.control!==q.control && a.source===last.source && a.gain===0)) {
     return {rule:'CR03',question:'repeat',from:last.n,repeat:q.control===last.control};
   }
+  return null;
+}
+
+// IV-02. Was the prior rule actually under test? Retain the contrary
+// observation about the broader claim even when the narrower one survives.
+export function scopeReview({tracked,existing,ordinary,identity,sameScope,primary,secondary,known,initialOnly}) {
+  if(!tracked || !existing || existing.before!==tracked.before || existing.after!==tracked.after ||
+     existing.signature!==tracked.signature || !identity || !sameScope) return null;
+  // A separate, definite failure of the switch must retire the narrow preference,
+  // even if the primary reading succeeded. Never discard a replacement role.
+  if(secondary==='contradicted' && (!initialOnly || known===0)) {
+    if(ordinary && (ordinary.before!==tracked.before || ordinary.after!==tracked.after ||
+       ordinary.signature!==tracked.signature)) return null;
+    return {rule:'CR01',question:'tested',broad:'contradicted',retain:false};
+  }
+  if(ordinary || primary!=='contradicted') return null;
+  if(secondary==='not-tested') return {rule:'CR01',question:'already-apart',retain:true};
+  if(secondary==='contradicted' && initialOnly && known>0)
+    return {rule:'CR01',question:'narrower-rule',broad:'contradicted',retain:true};
   return null;
 }
