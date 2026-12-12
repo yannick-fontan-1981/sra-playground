@@ -11,6 +11,7 @@ env:
   D: docs/diagnostics/inner-voice
 jobs:
   resume:
+    if: contains(github.event.head_commit.message, '[resume]')
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -42,3 +43,72 @@ jobs:
           python3 -B "$D/iv04/receipts.py"
           python3 -B "$D/iv04/continuity.py"
           npm run typecheck
+  browser:
+    if: contains(github.event.head_commit.message, '[browser]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {game: SS11, mode: all}
+          - {game: PRSM, mode: all}
+          - {game: LIFE, mode: all}
+          - {game: SS10, mode: dialogue}
+          - {game: SS10, mode: plain}
+          - {game: SS10, mode: closed}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: |
+          npm ci
+          python3 -m pip install playwright==1.56.0
+          python3 -m playwright install chromium --only-shell
+          if [[ "${{ matrix.game }}" == LIFE ]]; then
+            node scripts/prepare-python.mjs || node scripts/prepare-python.mjs
+          fi
+          npx vite build > /tmp/build.log
+      - name: Play through the ordinary panel
+        run: |
+          game=${{ matrix.game }}
+          mode=${{ matrix.mode }}
+          if [[ $game == SS10 ]]; then
+            python3 -B "$D/iv05/browser-full.py" dist receipts --game "$game" --mode "$mode"
+          elif [[ $game == LIFE ]]; then
+            python3 -B "$D/iv05/browser-full.py" dist receipts --game "$game"
+          else
+            python3 -B "$D/iv04/browser.py" dist receipts --game "$game"
+          fi
+          cat receipts/browser.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-${{ matrix.game }}-${{ matrix.mode }}
+          path: receipts/
+          retention-days: 10
+  life:
+    if: contains(github.event.head_commit.message, '[browser]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: |
+          python3 -m pip install numpy 'pydantic>=2,<3' playwright==1.56.0
+          python3 -m playwright install chromium --only-shell
+          npm ci
+          node "$D/iv03/life.mjs"
+          mkdir receipts
+          node "$D/iv04/native.mjs" life --levels "$PWD/receipts/levels.json"
+          cp "$D/iv04/life.json" receipts/
+          node "$D/iv04/browser-build.mjs" "$RUNNER_TEMP/app"
+          python3 -B "$D/iv04/projection.py" "$RUNNER_TEMP/app" receipts life
+          cat receipts/projection.json
