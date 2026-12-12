@@ -1,3 +1,9 @@
+# BCA-02 · Série 5 · Verdict de la paire réservée
+
+Les quatre sessions ont été exécutées en série sur [ae1fd08d](https://github.com/yannick-fontan-1981/sra-playground/commit/ae1fd08df2c904bace8bb70458d3fd74af8d66d7), sans modification. [Reçus et compteurs V8](BCA-02/recus/index.json) et [relecture des tickets](BCA-02/relecture.mjs). Les 220 commandes et retours sont réconciliés avec la cible. Quatre sessions distinctes, toutes de 55 clics. A gagne, B perd, avec et sans correspondance. Même soumission à gauche en (16,29) sur les mêmes observations publiques. Le contrat d’un transfert spontané échoue.
+
+Dès A1 le détecteur spécialisé ne trouve aucune cavité admissible, en deçà des sept requises. Aucune lecture de liaison, aucune comparaison ni acceptation de valeur dans cette famille. D’autres programmes lisent réellement la goutte et le soleil. Au clic 55 SIC veut préparer un autre essai. Le retrait est inerte en amont et ne tranche pas l’utilité de la comparaison sur des faits fournis. La cible est désormais connue. Prochaine opération, joindre le détail des concurrents, des retours, de la distinction perceptive à A28 et des perspectives avec A17. Aucune adaptation.
+
 # BCA-02 · Série 4 · Cible ouverte et vérifiée
 
 Le [sceau](https://github.com/yannick-fontan-1981/sra-playground/commit/9369a48b30731a5ad564cbc6d989fb78a64c65cd) a été vérifié sur la branche avant la lecture de la [cible originale](BCA-02/reserve/README.md). Les quatre empreintes concordent. `node docs/diagnostics/sic-bca-experiment/BCA-02/reserve/controle.mjs` vérifie 90 112 transitions, 11 états par variante, ordre inverse, relectures et inaccessibilité de la réponse si l’une ou l’autre lecture est supprimée. Le minimum est de six clics. La goutte à droite se lit par l’œil de gauche. Sa mesure verticale en A et horizontale en B disparaît avant la demande. Le soleil a une mesure horizontale dans les deux cas. Les solutions opposées se réfutent mutuellement.

@@ -1,0 +1,2752 @@
+{
+  "meta": {
+    "head": "ae1fd08df2c904bace8bb70458d3fd74af8d66d7",
+    "seal": "9f21ab8929917cb715c473e94b81ecf8d03c1fcbbbbfb37cafa56643ba414ef1",
+    "gel": "c95fabb9f23339e3cd88734365ec1cc18baf4aedec37c4bb2311fad0c08b60ee",
+    "runner": "1c1b89cbc90597ffcd968235a81592a3d2d1f7a434a12ff2520d9c4a6e6aced0",
+    "session": "4eaa63488f2575b3500aaf66567cbfca18f6f2ecb7d4fdefcd9e715c9a75fb91",
+    "node": "v24.24.0"
+  },
+  "runs": [
+    {
+      "label": "A-all",
+      "sha256": "e1dc29fd2f8d10fd6619e3e73e49a2f4f25289cdbcee851625a50f22ed603688",
+      "raw": "0ca2f17a30354dc03842d2388e95d22bad03c34e00e67e178c4c4cdb08fce0c4",
+      "status": 0,
+      "signal": null,
+      "coverage": {
+        "measure-and-match": [
+          {
+            "name": "point",
+            "ranges": [
+              {
+                "startOffset": 1126,
+                "endOffset": 1166,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "keyOf",
+            "ranges": [
+              {
+                "startOffset": 1199,
+                "endOffset": 1247,
+                "count": 55
+              }
+            ]
+          },
+          {
+            "name": "keyFor",
+            "ranges": [
+              {
+                "startOffset": 1262,
+                "endOffset": 1345,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "changed",
+            "ranges": [
+              {
+                "startOffset": 1361,
+                "endOffset": 1429,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "singleClick",
+            "ranges": [
+              {
+                "startOffset": 1449,
+                "endOffset": 1548,
+                "count": 149
+              }
+            ]
+          },
+          {
+            "name": "evaluate",
+            "ranges": [
+              {
+                "startOffset": 1551,
+                "endOffset": 3319,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "createMeasureAndMatch",
+            "ranges": [
+              {
+                "startOffset": 3328,
+                "endOffset": 11665,
+                "count": 1
+              }
+            ]
+          },
+          {
+            "name": "layout",
+            "ranges": [
+              {
+                "startOffset": 3486,
+                "endOffset": 3615,
+                "count": 94
+              },
+              {
+                "startOffset": 3546,
+                "endOffset": 3583,
+                "count": 55
+              }
+            ]
+          },
+          {
+            "name": "plan",
+            "ranges": [
+              {
+                "startOffset": 3618,
+                "endOffset": 5037,
+                "count": 94
+              },
+              {
+                "startOffset": 3719,
+                "endOffset": 3731,
+                "count": 0
+              },
+              {
+                "startOffset": 3759,
+                "endOffset": 3766,
+                "count": 0
+              },
+              {
+                "startOffset": 3782,
+                "endOffset": 3794,
+                "count": 0
+              },
+              {
+                "startOffset": 3823,
+                "endOffset": 3831,
+                "count": 0
+              },
+              {
+                "startOffset": 3857,
+                "endOffset": 3873,
+                "count": 0
+              },
+              {
+                "startOffset": 3887,
+                "endOffset": 3986,
+                "count": 0
+              },
+              {
+                "startOffset": 4049,
+                "endOffset": 4056,
+                "count": 0
+              },
+              {
+                "startOffset": 4065,
+                "endOffset": 4069,
+                "count": 0
+              },
+              {
+                "startOffset": 4112,
+                "endOffset": 4140,
+                "count": 0
+              },
+              {
+                "startOffset": 4310,
+                "endOffset": 4326,
+                "count": 0
+              },
+              {
+                "startOffset": 4327,
+                "endOffset": 4351,
+                "count": 0
+              },
+              {
+                "startOffset": 4352,
+                "endOffset": 4401,
+                "count": 0
+              },
+              {
+                "startOffset": 4408,
+                "endOffset": 4483,
+                "count": 0
+              },
+              {
+                "startOffset": 4521,
+                "endOffset": 4569,
+                "count": 0
+              },
+              {
+                "startOffset": 4593,
+                "endOffset": 4662,
+                "count": 0
+              },
+              {
+                "startOffset": 4844,
+                "endOffset": 4897,
+                "count": 0
+              },
+              {
+                "startOffset": 4990,
+                "endOffset": 5032,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "learn",
+            "ranges": [
+              {
+                "startOffset": 5041,
+                "endOffset": 6543,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "propose",
+            "ranges": [
+              {
+                "startOffset": 6581,
+                "endOffset": 9718,
+                "count": 39
+              },
+              {
+                "startOffset": 6655,
+                "endOffset": 6667,
+                "count": 0
+              },
+              {
+                "startOffset": 6729,
+                "endOffset": 6958,
+                "count": 0
+              },
+              {
+                "startOffset": 6972,
+                "endOffset": 7186,
+                "count": 0
+              },
+              {
+                "startOffset": 7197,
+                "endOffset": 7219,
+                "count": 0
+              },
+              {
+                "startOffset": 7569,
+                "endOffset": 7782,
+                "count": 0
+              },
+              {
+                "startOffset": 7878,
+                "endOffset": 8065,
+                "count": 0
+              },
+              {
+                "startOffset": 8127,
+                "endOffset": 8134,
+                "count": 0
+              },
+              {
+                "startOffset": 8143,
+                "endOffset": 8147,
+                "count": 0
+              },
+              {
+                "startOffset": 8153,
+                "endOffset": 8159,
+                "count": 0
+              },
+              {
+                "startOffset": 8184,
+                "endOffset": 8425,
+                "count": 0
+              },
+              {
+                "startOffset": 8634,
+                "endOffset": 8973,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "before",
+            "ranges": [
+              {
+                "startOffset": 9724,
+                "endOffset": 10025,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "after",
+            "ranges": [
+              {
+                "startOffset": 10031,
+                "endOffset": 10459,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "record",
+            "ranges": [
+              {
+                "startOffset": 10465,
+                "endOffset": 10761,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "observePublicOutcome",
+            "ranges": [
+              {
+                "startOffset": 10767,
+                "endOffset": 11564,
+                "count": 55
+              },
+              {
+                "startOffset": 10864,
+                "endOffset": 10871,
+                "count": 0
+              },
+              {
+                "startOffset": 10921,
+                "endOffset": 10950,
+                "count": 0
+              },
+              {
+                "startOffset": 10952,
+                "endOffset": 11032,
+                "count": 0
+              },
+              {
+                "startOffset": 11060,
+                "endOffset": 11558,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "state",
+            "ranges": [
+              {
+                "startOffset": 11576,
+                "endOffset": 11585,
+                "count": 223
+              }
+            ]
+          },
+          {
+            "name": "restore",
+            "ranges": [
+              {
+                "startOffset": 11591,
+                "endOffset": 11658,
+                "count": 110
+              }
+            ]
+          }
+        ],
+        "linked-displays": [
+          {
+            "name": "centre",
+            "ranges": [
+              {
+                "startOffset": 417,
+                "endOffset": 451,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "edge",
+            "ranges": [
+              {
+                "startOffset": 466,
+                "endOffset": 625,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "dominant",
+            "ranges": [
+              {
+                "startOffset": 627,
+                "endOffset": 932,
+                "count": 55
+              },
+              {
+                "startOffset": 758,
+                "endOffset": 808,
+                "count": 225280
+              },
+              {
+                "startOffset": 802,
+                "endOffset": 805,
+                "count": 669
+              },
+              {
+                "startOffset": 925,
+                "endOffset": 929,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "sample",
+            "ranges": [
+              {
+                "startOffset": 933,
+                "endOffset": 1076,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "wells",
+            "ranges": [
+              {
+                "startOffset": 1077,
+                "endOffset": 2137,
+                "count": 55
+              },
+              {
+                "startOffset": 1267,
+                "endOffset": 2024,
+                "count": 225280
+              },
+              {
+                "startOffset": 1288,
+                "endOffset": 1339,
+                "count": 127535
+              },
+              {
+                "startOffset": 1341,
+                "endOffset": 1350,
+                "count": 225225
+              },
+              {
+                "startOffset": 1350,
+                "endOffset": 1458,
+                "count": 55
+              },
+              {
+                "startOffset": 1458,
+                "endOffset": 1791,
+                "count": 97800
+              },
+              {
+                "startOffset": 1609,
+                "endOffset": 1613,
+                "count": 94280
+              },
+              {
+                "startOffset": 1613,
+                "endOffset": 1616,
+                "count": 3520
+              },
+              {
+                "startOffset": 1626,
+                "endOffset": 1630,
+                "count": 94280
+              },
+              {
+                "startOffset": 1630,
+                "endOffset": 1633,
+                "count": 3520
+              },
+              {
+                "startOffset": 1651,
+                "endOffset": 1785,
+                "count": 391200
+              },
+              {
+                "startOffset": 1668,
+                "endOffset": 1678,
+                "count": 382730
+              },
+              {
+                "startOffset": 1679,
+                "endOffset": 1689,
+                "count": 379610
+              },
+              {
+                "startOffset": 1690,
+                "endOffset": 1733,
+                "count": 124605
+              },
+              {
+                "startOffset": 1735,
+                "endOffset": 1744,
+                "count": 293455
+              },
+              {
+                "startOffset": 1744,
+                "endOffset": 1785,
+                "count": 97745
+              },
+              {
+                "startOffset": 1791,
+                "endOffset": 1837,
+                "count": 55
+              },
+              {
+                "startOffset": 1837,
+                "endOffset": 1842,
+                "count": 0
+              },
+              {
+                "startOffset": 1843,
+                "endOffset": 1856,
+                "count": 0
+              },
+              {
+                "startOffset": 1857,
+                "endOffset": 1876,
+                "count": 0
+              },
+              {
+                "startOffset": 1877,
+                "endOffset": 1884,
+                "count": 0
+              },
+              {
+                "startOffset": 1885,
+                "endOffset": 1892,
+                "count": 0
+              },
+              {
+                "startOffset": 1893,
+                "endOffset": 1922,
+                "count": 0
+              },
+              {
+                "startOffset": 1923,
+                "endOffset": 1945,
+                "count": 0
+              },
+              {
+                "startOffset": 1946,
+                "endOffset": 1979,
+                "count": 0
+              },
+              {
+                "startOffset": 1987,
+                "endOffset": 2020,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "locateDisplays",
+            "ranges": [
+              {
+                "startOffset": 2305,
+                "endOffset": 3362,
+                "count": 55
+              },
+              {
+                "startOffset": 2403,
+                "endOffset": 2415,
+                "count": 0
+              },
+              {
+                "startOffset": 2477,
+                "endOffset": 2489,
+                "count": 0
+              },
+              {
+                "startOffset": 2548,
+                "endOffset": 2566,
+                "count": 0
+              },
+              {
+                "startOffset": 2580,
+                "endOffset": 3361,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "swapped",
+            "ranges": [
+              {
+                "startOffset": 2798,
+                "endOffset": 2840,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "rotate",
+            "ranges": [
+              {
+                "startOffset": 3085,
+                "endOffset": 3126,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "layouts",
+            "ranges": [
+              {
+                "startOffset": 3364,
+                "endOffset": 5134,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "fieldState",
+            "ranges": [
+              {
+                "startOffset": 5160,
+                "endOffset": 5255,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "reading",
+            "ranges": [
+              {
+                "startOffset": 5264,
+                "endOffset": 5397,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "observeLinks",
+            "ranges": [
+              {
+                "startOffset": 5405,
+                "endOffset": 6292,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "portSignature",
+            "ranges": [
+              {
+                "startOffset": 6381,
+                "endOffset": 6809,
+                "count": 0
+              }
+            ]
+          }
+        ],
+        "expected-coherence": [
+          {
+            "name": "missingSources",
+            "ranges": [
+              {
+                "startOffset": 770,
+                "endOffset": 907,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "compareExpectations",
+            "ranges": [
+              {
+                "startOffset": 916,
+                "endOffset": 3303,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "acceptMeasurement",
+            "ranges": [
+              {
+                "startOffset": 3465,
+                "endOffset": 4076,
+                "count": 0
+              }
+            ]
+          }
+        ]
+      },
+      "end": {
+        "type": "end",
+        "status": "stopped",
+        "reason": "target_levels_completed",
+        "message": "The game reports WIN.",
+        "state": "WIN",
+        "credit": 1,
+        "sent": 55,
+        "acquired": 55,
+        "actions": 55,
+        "activeSeconds": 37.22422081099998,
+        "wallMs": 38983.650879999994,
+        "finalHash": "ee877e20b87b4a61759c8c3eef1f7cb58f27500b8fee537585bfa5e3493eff0d",
+        "error": false
+      }
+    },
+    {
+      "label": "B-all",
+      "sha256": "d22f4bb6e522174f3a8465b892cec65929e43df56ffebbda705d9a1091fb0090",
+      "raw": "ce57d481b53ce38cac2e5ddcde5ef3cc679267f2bef1671f382f70e0ee92abf5",
+      "status": 0,
+      "signal": null,
+      "coverage": {
+        "measure-and-match": [
+          {
+            "name": "point",
+            "ranges": [
+              {
+                "startOffset": 1126,
+                "endOffset": 1166,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "keyOf",
+            "ranges": [
+              {
+                "startOffset": 1199,
+                "endOffset": 1247,
+                "count": 55
+              }
+            ]
+          },
+          {
+            "name": "keyFor",
+            "ranges": [
+              {
+                "startOffset": 1262,
+                "endOffset": 1345,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "changed",
+            "ranges": [
+              {
+                "startOffset": 1361,
+                "endOffset": 1429,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "singleClick",
+            "ranges": [
+              {
+                "startOffset": 1449,
+                "endOffset": 1548,
+                "count": 149
+              }
+            ]
+          },
+          {
+            "name": "evaluate",
+            "ranges": [
+              {
+                "startOffset": 1551,
+                "endOffset": 3319,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "createMeasureAndMatch",
+            "ranges": [
+              {
+                "startOffset": 3328,
+                "endOffset": 11665,
+                "count": 1
+              }
+            ]
+          },
+          {
+            "name": "layout",
+            "ranges": [
+              {
+                "startOffset": 3486,
+                "endOffset": 3615,
+                "count": 94
+              },
+              {
+                "startOffset": 3546,
+                "endOffset": 3583,
+                "count": 55
+              }
+            ]
+          },
+          {
+            "name": "plan",
+            "ranges": [
+              {
+                "startOffset": 3618,
+                "endOffset": 5037,
+                "count": 94
+              },
+              {
+                "startOffset": 3719,
+                "endOffset": 3731,
+                "count": 0
+              },
+              {
+                "startOffset": 3759,
+                "endOffset": 3766,
+                "count": 0
+              },
+              {
+                "startOffset": 3782,
+                "endOffset": 3794,
+                "count": 0
+              },
+              {
+                "startOffset": 3823,
+                "endOffset": 3831,
+                "count": 0
+              },
+              {
+                "startOffset": 3857,
+                "endOffset": 3873,
+                "count": 0
+              },
+              {
+                "startOffset": 3887,
+                "endOffset": 3986,
+                "count": 0
+              },
+              {
+                "startOffset": 4049,
+                "endOffset": 4056,
+                "count": 0
+              },
+              {
+                "startOffset": 4065,
+                "endOffset": 4069,
+                "count": 0
+              },
+              {
+                "startOffset": 4112,
+                "endOffset": 4140,
+                "count": 0
+              },
+              {
+                "startOffset": 4310,
+                "endOffset": 4326,
+                "count": 0
+              },
+              {
+                "startOffset": 4327,
+                "endOffset": 4351,
+                "count": 0
+              },
+              {
+                "startOffset": 4352,
+                "endOffset": 4401,
+                "count": 0
+              },
+              {
+                "startOffset": 4408,
+                "endOffset": 4483,
+                "count": 0
+              },
+              {
+                "startOffset": 4521,
+                "endOffset": 4569,
+                "count": 0
+              },
+              {
+                "startOffset": 4593,
+                "endOffset": 4662,
+                "count": 0
+              },
+              {
+                "startOffset": 4844,
+                "endOffset": 4897,
+                "count": 0
+              },
+              {
+                "startOffset": 4990,
+                "endOffset": 5032,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "learn",
+            "ranges": [
+              {
+                "startOffset": 5041,
+                "endOffset": 6543,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "propose",
+            "ranges": [
+              {
+                "startOffset": 6581,
+                "endOffset": 9718,
+                "count": 39
+              },
+              {
+                "startOffset": 6655,
+                "endOffset": 6667,
+                "count": 0
+              },
+              {
+                "startOffset": 6729,
+                "endOffset": 6958,
+                "count": 0
+              },
+              {
+                "startOffset": 6972,
+                "endOffset": 7186,
+                "count": 0
+              },
+              {
+                "startOffset": 7197,
+                "endOffset": 7219,
+                "count": 0
+              },
+              {
+                "startOffset": 7569,
+                "endOffset": 7782,
+                "count": 0
+              },
+              {
+                "startOffset": 7878,
+                "endOffset": 8065,
+                "count": 0
+              },
+              {
+                "startOffset": 8127,
+                "endOffset": 8134,
+                "count": 0
+              },
+              {
+                "startOffset": 8143,
+                "endOffset": 8147,
+                "count": 0
+              },
+              {
+                "startOffset": 8153,
+                "endOffset": 8159,
+                "count": 0
+              },
+              {
+                "startOffset": 8184,
+                "endOffset": 8425,
+                "count": 0
+              },
+              {
+                "startOffset": 8634,
+                "endOffset": 8973,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "before",
+            "ranges": [
+              {
+                "startOffset": 9724,
+                "endOffset": 10025,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "after",
+            "ranges": [
+              {
+                "startOffset": 10031,
+                "endOffset": 10459,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "record",
+            "ranges": [
+              {
+                "startOffset": 10465,
+                "endOffset": 10761,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "observePublicOutcome",
+            "ranges": [
+              {
+                "startOffset": 10767,
+                "endOffset": 11564,
+                "count": 55
+              },
+              {
+                "startOffset": 10864,
+                "endOffset": 10871,
+                "count": 0
+              },
+              {
+                "startOffset": 10921,
+                "endOffset": 10950,
+                "count": 0
+              },
+              {
+                "startOffset": 10952,
+                "endOffset": 11032,
+                "count": 0
+              },
+              {
+                "startOffset": 11060,
+                "endOffset": 11558,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "state",
+            "ranges": [
+              {
+                "startOffset": 11576,
+                "endOffset": 11585,
+                "count": 223
+              }
+            ]
+          },
+          {
+            "name": "restore",
+            "ranges": [
+              {
+                "startOffset": 11591,
+                "endOffset": 11658,
+                "count": 110
+              }
+            ]
+          }
+        ],
+        "linked-displays": [
+          {
+            "name": "centre",
+            "ranges": [
+              {
+                "startOffset": 417,
+                "endOffset": 451,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "edge",
+            "ranges": [
+              {
+                "startOffset": 466,
+                "endOffset": 625,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "dominant",
+            "ranges": [
+              {
+                "startOffset": 627,
+                "endOffset": 932,
+                "count": 55
+              },
+              {
+                "startOffset": 758,
+                "endOffset": 808,
+                "count": 225280
+              },
+              {
+                "startOffset": 802,
+                "endOffset": 805,
+                "count": 669
+              },
+              {
+                "startOffset": 925,
+                "endOffset": 929,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "sample",
+            "ranges": [
+              {
+                "startOffset": 933,
+                "endOffset": 1076,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "wells",
+            "ranges": [
+              {
+                "startOffset": 1077,
+                "endOffset": 2137,
+                "count": 55
+              },
+              {
+                "startOffset": 1267,
+                "endOffset": 2024,
+                "count": 225280
+              },
+              {
+                "startOffset": 1288,
+                "endOffset": 1339,
+                "count": 127535
+              },
+              {
+                "startOffset": 1341,
+                "endOffset": 1350,
+                "count": 225225
+              },
+              {
+                "startOffset": 1350,
+                "endOffset": 1458,
+                "count": 55
+              },
+              {
+                "startOffset": 1458,
+                "endOffset": 1791,
+                "count": 97800
+              },
+              {
+                "startOffset": 1609,
+                "endOffset": 1613,
+                "count": 94280
+              },
+              {
+                "startOffset": 1613,
+                "endOffset": 1616,
+                "count": 3520
+              },
+              {
+                "startOffset": 1626,
+                "endOffset": 1630,
+                "count": 94280
+              },
+              {
+                "startOffset": 1630,
+                "endOffset": 1633,
+                "count": 3520
+              },
+              {
+                "startOffset": 1651,
+                "endOffset": 1785,
+                "count": 391200
+              },
+              {
+                "startOffset": 1668,
+                "endOffset": 1678,
+                "count": 382730
+              },
+              {
+                "startOffset": 1679,
+                "endOffset": 1689,
+                "count": 379610
+              },
+              {
+                "startOffset": 1690,
+                "endOffset": 1733,
+                "count": 124605
+              },
+              {
+                "startOffset": 1735,
+                "endOffset": 1744,
+                "count": 293455
+              },
+              {
+                "startOffset": 1744,
+                "endOffset": 1785,
+                "count": 97745
+              },
+              {
+                "startOffset": 1791,
+                "endOffset": 1837,
+                "count": 55
+              },
+              {
+                "startOffset": 1837,
+                "endOffset": 1842,
+                "count": 0
+              },
+              {
+                "startOffset": 1843,
+                "endOffset": 1856,
+                "count": 0
+              },
+              {
+                "startOffset": 1857,
+                "endOffset": 1876,
+                "count": 0
+              },
+              {
+                "startOffset": 1877,
+                "endOffset": 1884,
+                "count": 0
+              },
+              {
+                "startOffset": 1885,
+                "endOffset": 1892,
+                "count": 0
+              },
+              {
+                "startOffset": 1893,
+                "endOffset": 1922,
+                "count": 0
+              },
+              {
+                "startOffset": 1923,
+                "endOffset": 1945,
+                "count": 0
+              },
+              {
+                "startOffset": 1946,
+                "endOffset": 1979,
+                "count": 0
+              },
+              {
+                "startOffset": 1987,
+                "endOffset": 2020,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "locateDisplays",
+            "ranges": [
+              {
+                "startOffset": 2305,
+                "endOffset": 3362,
+                "count": 55
+              },
+              {
+                "startOffset": 2403,
+                "endOffset": 2415,
+                "count": 0
+              },
+              {
+                "startOffset": 2477,
+                "endOffset": 2489,
+                "count": 0
+              },
+              {
+                "startOffset": 2548,
+                "endOffset": 2566,
+                "count": 0
+              },
+              {
+                "startOffset": 2580,
+                "endOffset": 3361,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "swapped",
+            "ranges": [
+              {
+                "startOffset": 2798,
+                "endOffset": 2840,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "rotate",
+            "ranges": [
+              {
+                "startOffset": 3085,
+                "endOffset": 3126,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "layouts",
+            "ranges": [
+              {
+                "startOffset": 3364,
+                "endOffset": 5134,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "fieldState",
+            "ranges": [
+              {
+                "startOffset": 5160,
+                "endOffset": 5255,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "reading",
+            "ranges": [
+              {
+                "startOffset": 5264,
+                "endOffset": 5397,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "observeLinks",
+            "ranges": [
+              {
+                "startOffset": 5405,
+                "endOffset": 6292,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "portSignature",
+            "ranges": [
+              {
+                "startOffset": 6381,
+                "endOffset": 6809,
+                "count": 0
+              }
+            ]
+          }
+        ],
+        "expected-coherence": [
+          {
+            "name": "missingSources",
+            "ranges": [
+              {
+                "startOffset": 770,
+                "endOffset": 907,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "compareExpectations",
+            "ranges": [
+              {
+                "startOffset": 916,
+                "endOffset": 3303,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "acceptMeasurement",
+            "ranges": [
+              {
+                "startOffset": 3465,
+                "endOffset": 4076,
+                "count": 0
+              }
+            ]
+          }
+        ]
+      },
+      "end": {
+        "type": "end",
+        "status": "stopped",
+        "reason": "sic_observed_game_over",
+        "message": "The game reports GAME_OVER.",
+        "state": "GAME_OVER",
+        "credit": 0,
+        "sent": 55,
+        "acquired": 55,
+        "actions": 55,
+        "activeSeconds": 35.39762514500002,
+        "wallMs": 36962.137876,
+        "finalHash": "14a234590a74b05aba6434970c8dccda5ccb62ccdc60e813a9ab3c13196c089c",
+        "error": false
+      }
+    },
+    {
+      "label": "A-without-value",
+      "sha256": "47720abc6ede48f5a01d05adf118b5d7a7918cf6a98c0aa0d5e0ecc684448acf",
+      "raw": "4de5d148bb16736b4bc980e2eb361a16c995461cb61ea3d0b8b4d44baf41dd84",
+      "status": 0,
+      "signal": null,
+      "coverage": {
+        "measure-and-match": [
+          {
+            "name": "point",
+            "ranges": [
+              {
+                "startOffset": 1126,
+                "endOffset": 1166,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "keyOf",
+            "ranges": [
+              {
+                "startOffset": 1199,
+                "endOffset": 1247,
+                "count": 55
+              }
+            ]
+          },
+          {
+            "name": "keyFor",
+            "ranges": [
+              {
+                "startOffset": 1262,
+                "endOffset": 1345,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "changed",
+            "ranges": [
+              {
+                "startOffset": 1361,
+                "endOffset": 1429,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "singleClick",
+            "ranges": [
+              {
+                "startOffset": 1449,
+                "endOffset": 1548,
+                "count": 149
+              }
+            ]
+          },
+          {
+            "name": "evaluate",
+            "ranges": [
+              {
+                "startOffset": 1551,
+                "endOffset": 3319,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "createMeasureAndMatch",
+            "ranges": [
+              {
+                "startOffset": 3328,
+                "endOffset": 11665,
+                "count": 1
+              }
+            ]
+          },
+          {
+            "name": "layout",
+            "ranges": [
+              {
+                "startOffset": 3486,
+                "endOffset": 3615,
+                "count": 94
+              },
+              {
+                "startOffset": 3546,
+                "endOffset": 3583,
+                "count": 55
+              }
+            ]
+          },
+          {
+            "name": "plan",
+            "ranges": [
+              {
+                "startOffset": 3618,
+                "endOffset": 5037,
+                "count": 94
+              },
+              {
+                "startOffset": 3719,
+                "endOffset": 3731,
+                "count": 0
+              },
+              {
+                "startOffset": 3759,
+                "endOffset": 3766,
+                "count": 0
+              },
+              {
+                "startOffset": 3782,
+                "endOffset": 3794,
+                "count": 0
+              },
+              {
+                "startOffset": 3823,
+                "endOffset": 3831,
+                "count": 0
+              },
+              {
+                "startOffset": 3857,
+                "endOffset": 3873,
+                "count": 0
+              },
+              {
+                "startOffset": 3887,
+                "endOffset": 3986,
+                "count": 0
+              },
+              {
+                "startOffset": 4049,
+                "endOffset": 4056,
+                "count": 0
+              },
+              {
+                "startOffset": 4065,
+                "endOffset": 4069,
+                "count": 0
+              },
+              {
+                "startOffset": 4112,
+                "endOffset": 4140,
+                "count": 0
+              },
+              {
+                "startOffset": 4310,
+                "endOffset": 4326,
+                "count": 0
+              },
+              {
+                "startOffset": 4327,
+                "endOffset": 4351,
+                "count": 0
+              },
+              {
+                "startOffset": 4352,
+                "endOffset": 4401,
+                "count": 0
+              },
+              {
+                "startOffset": 4408,
+                "endOffset": 4483,
+                "count": 0
+              },
+              {
+                "startOffset": 4521,
+                "endOffset": 4569,
+                "count": 0
+              },
+              {
+                "startOffset": 4593,
+                "endOffset": 4662,
+                "count": 0
+              },
+              {
+                "startOffset": 4844,
+                "endOffset": 4897,
+                "count": 0
+              },
+              {
+                "startOffset": 4990,
+                "endOffset": 5032,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "learn",
+            "ranges": [
+              {
+                "startOffset": 5041,
+                "endOffset": 6543,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "propose",
+            "ranges": [
+              {
+                "startOffset": 6581,
+                "endOffset": 9718,
+                "count": 39
+              },
+              {
+                "startOffset": 6655,
+                "endOffset": 6667,
+                "count": 0
+              },
+              {
+                "startOffset": 6729,
+                "endOffset": 6958,
+                "count": 0
+              },
+              {
+                "startOffset": 6972,
+                "endOffset": 7186,
+                "count": 0
+              },
+              {
+                "startOffset": 7197,
+                "endOffset": 7219,
+                "count": 0
+              },
+              {
+                "startOffset": 7569,
+                "endOffset": 7782,
+                "count": 0
+              },
+              {
+                "startOffset": 7878,
+                "endOffset": 8065,
+                "count": 0
+              },
+              {
+                "startOffset": 8127,
+                "endOffset": 8134,
+                "count": 0
+              },
+              {
+                "startOffset": 8143,
+                "endOffset": 8147,
+                "count": 0
+              },
+              {
+                "startOffset": 8153,
+                "endOffset": 8159,
+                "count": 0
+              },
+              {
+                "startOffset": 8184,
+                "endOffset": 8425,
+                "count": 0
+              },
+              {
+                "startOffset": 8634,
+                "endOffset": 8973,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "before",
+            "ranges": [
+              {
+                "startOffset": 9724,
+                "endOffset": 10025,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "after",
+            "ranges": [
+              {
+                "startOffset": 10031,
+                "endOffset": 10459,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "record",
+            "ranges": [
+              {
+                "startOffset": 10465,
+                "endOffset": 10761,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "observePublicOutcome",
+            "ranges": [
+              {
+                "startOffset": 10767,
+                "endOffset": 11564,
+                "count": 55
+              },
+              {
+                "startOffset": 10864,
+                "endOffset": 10871,
+                "count": 0
+              },
+              {
+                "startOffset": 10921,
+                "endOffset": 10950,
+                "count": 0
+              },
+              {
+                "startOffset": 10952,
+                "endOffset": 11032,
+                "count": 0
+              },
+              {
+                "startOffset": 11060,
+                "endOffset": 11558,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "state",
+            "ranges": [
+              {
+                "startOffset": 11576,
+                "endOffset": 11585,
+                "count": 223
+              }
+            ]
+          },
+          {
+            "name": "restore",
+            "ranges": [
+              {
+                "startOffset": 11591,
+                "endOffset": 11658,
+                "count": 110
+              }
+            ]
+          }
+        ],
+        "linked-displays": [
+          {
+            "name": "centre",
+            "ranges": [
+              {
+                "startOffset": 417,
+                "endOffset": 451,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "edge",
+            "ranges": [
+              {
+                "startOffset": 466,
+                "endOffset": 625,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "dominant",
+            "ranges": [
+              {
+                "startOffset": 627,
+                "endOffset": 932,
+                "count": 55
+              },
+              {
+                "startOffset": 758,
+                "endOffset": 808,
+                "count": 225280
+              },
+              {
+                "startOffset": 802,
+                "endOffset": 805,
+                "count": 669
+              },
+              {
+                "startOffset": 925,
+                "endOffset": 929,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "sample",
+            "ranges": [
+              {
+                "startOffset": 933,
+                "endOffset": 1076,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "wells",
+            "ranges": [
+              {
+                "startOffset": 1077,
+                "endOffset": 2137,
+                "count": 55
+              },
+              {
+                "startOffset": 1267,
+                "endOffset": 2024,
+                "count": 225280
+              },
+              {
+                "startOffset": 1288,
+                "endOffset": 1339,
+                "count": 127535
+              },
+              {
+                "startOffset": 1341,
+                "endOffset": 1350,
+                "count": 225225
+              },
+              {
+                "startOffset": 1350,
+                "endOffset": 1458,
+                "count": 55
+              },
+              {
+                "startOffset": 1458,
+                "endOffset": 1791,
+                "count": 97800
+              },
+              {
+                "startOffset": 1609,
+                "endOffset": 1613,
+                "count": 94280
+              },
+              {
+                "startOffset": 1613,
+                "endOffset": 1616,
+                "count": 3520
+              },
+              {
+                "startOffset": 1626,
+                "endOffset": 1630,
+                "count": 94280
+              },
+              {
+                "startOffset": 1630,
+                "endOffset": 1633,
+                "count": 3520
+              },
+              {
+                "startOffset": 1651,
+                "endOffset": 1785,
+                "count": 391200
+              },
+              {
+                "startOffset": 1668,
+                "endOffset": 1678,
+                "count": 382730
+              },
+              {
+                "startOffset": 1679,
+                "endOffset": 1689,
+                "count": 379610
+              },
+              {
+                "startOffset": 1690,
+                "endOffset": 1733,
+                "count": 124605
+              },
+              {
+                "startOffset": 1735,
+                "endOffset": 1744,
+                "count": 293455
+              },
+              {
+                "startOffset": 1744,
+                "endOffset": 1785,
+                "count": 97745
+              },
+              {
+                "startOffset": 1791,
+                "endOffset": 1837,
+                "count": 55
+              },
+              {
+                "startOffset": 1837,
+                "endOffset": 1842,
+                "count": 0
+              },
+              {
+                "startOffset": 1843,
+                "endOffset": 1856,
+                "count": 0
+              },
+              {
+                "startOffset": 1857,
+                "endOffset": 1876,
+                "count": 0
+              },
+              {
+                "startOffset": 1877,
+                "endOffset": 1884,
+                "count": 0
+              },
+              {
+                "startOffset": 1885,
+                "endOffset": 1892,
+                "count": 0
+              },
+              {
+                "startOffset": 1893,
+                "endOffset": 1922,
+                "count": 0
+              },
+              {
+                "startOffset": 1923,
+                "endOffset": 1945,
+                "count": 0
+              },
+              {
+                "startOffset": 1946,
+                "endOffset": 1979,
+                "count": 0
+              },
+              {
+                "startOffset": 1987,
+                "endOffset": 2020,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "locateDisplays",
+            "ranges": [
+              {
+                "startOffset": 2305,
+                "endOffset": 3362,
+                "count": 55
+              },
+              {
+                "startOffset": 2403,
+                "endOffset": 2415,
+                "count": 0
+              },
+              {
+                "startOffset": 2477,
+                "endOffset": 2489,
+                "count": 0
+              },
+              {
+                "startOffset": 2548,
+                "endOffset": 2566,
+                "count": 0
+              },
+              {
+                "startOffset": 2580,
+                "endOffset": 3361,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "swapped",
+            "ranges": [
+              {
+                "startOffset": 2798,
+                "endOffset": 2840,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "rotate",
+            "ranges": [
+              {
+                "startOffset": 3085,
+                "endOffset": 3126,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "layouts",
+            "ranges": [
+              {
+                "startOffset": 3364,
+                "endOffset": 5134,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "fieldState",
+            "ranges": [
+              {
+                "startOffset": 5160,
+                "endOffset": 5255,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "reading",
+            "ranges": [
+              {
+                "startOffset": 5264,
+                "endOffset": 5397,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "observeLinks",
+            "ranges": [
+              {
+                "startOffset": 5405,
+                "endOffset": 6292,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "portSignature",
+            "ranges": [
+              {
+                "startOffset": 6381,
+                "endOffset": 6809,
+                "count": 0
+              }
+            ]
+          }
+        ],
+        "expected-coherence": [
+          {
+            "name": "missingSources",
+            "ranges": [
+              {
+                "startOffset": 770,
+                "endOffset": 907,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "compareExpectations",
+            "ranges": [
+              {
+                "startOffset": 916,
+                "endOffset": 3303,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "acceptMeasurement",
+            "ranges": [
+              {
+                "startOffset": 3465,
+                "endOffset": 4076,
+                "count": 0
+              }
+            ]
+          }
+        ]
+      },
+      "end": {
+        "type": "end",
+        "status": "stopped",
+        "reason": "target_levels_completed",
+        "message": "The game reports WIN.",
+        "state": "WIN",
+        "credit": 1,
+        "sent": 55,
+        "acquired": 55,
+        "actions": 55,
+        "activeSeconds": 34.63959526800002,
+        "wallMs": 36238.168402999996,
+        "finalHash": "ee877e20b87b4a61759c8c3eef1f7cb58f27500b8fee537585bfa5e3493eff0d",
+        "error": false
+      }
+    },
+    {
+      "label": "B-without-value",
+      "sha256": "615faac51e2d80d956e421b3923c622757dba1ea0cba8fc6213071dbb7b6ba27",
+      "raw": "cdca4ffc778e4e1986b987a047301031097f7f0d4ae8bc8e96e5e771beb28d7d",
+      "status": 0,
+      "signal": null,
+      "coverage": {
+        "measure-and-match": [
+          {
+            "name": "point",
+            "ranges": [
+              {
+                "startOffset": 1126,
+                "endOffset": 1166,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "keyOf",
+            "ranges": [
+              {
+                "startOffset": 1199,
+                "endOffset": 1247,
+                "count": 55
+              }
+            ]
+          },
+          {
+            "name": "keyFor",
+            "ranges": [
+              {
+                "startOffset": 1262,
+                "endOffset": 1345,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "changed",
+            "ranges": [
+              {
+                "startOffset": 1361,
+                "endOffset": 1429,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "singleClick",
+            "ranges": [
+              {
+                "startOffset": 1449,
+                "endOffset": 1548,
+                "count": 149
+              }
+            ]
+          },
+          {
+            "name": "evaluate",
+            "ranges": [
+              {
+                "startOffset": 1551,
+                "endOffset": 3319,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "createMeasureAndMatch",
+            "ranges": [
+              {
+                "startOffset": 3328,
+                "endOffset": 11665,
+                "count": 1
+              }
+            ]
+          },
+          {
+            "name": "layout",
+            "ranges": [
+              {
+                "startOffset": 3486,
+                "endOffset": 3615,
+                "count": 94
+              },
+              {
+                "startOffset": 3546,
+                "endOffset": 3583,
+                "count": 55
+              }
+            ]
+          },
+          {
+            "name": "plan",
+            "ranges": [
+              {
+                "startOffset": 3618,
+                "endOffset": 5037,
+                "count": 94
+              },
+              {
+                "startOffset": 3719,
+                "endOffset": 3731,
+                "count": 0
+              },
+              {
+                "startOffset": 3759,
+                "endOffset": 3766,
+                "count": 0
+              },
+              {
+                "startOffset": 3782,
+                "endOffset": 3794,
+                "count": 0
+              },
+              {
+                "startOffset": 3823,
+                "endOffset": 3831,
+                "count": 0
+              },
+              {
+                "startOffset": 3857,
+                "endOffset": 3873,
+                "count": 0
+              },
+              {
+                "startOffset": 3887,
+                "endOffset": 3986,
+                "count": 0
+              },
+              {
+                "startOffset": 4049,
+                "endOffset": 4056,
+                "count": 0
+              },
+              {
+                "startOffset": 4065,
+                "endOffset": 4069,
+                "count": 0
+              },
+              {
+                "startOffset": 4112,
+                "endOffset": 4140,
+                "count": 0
+              },
+              {
+                "startOffset": 4310,
+                "endOffset": 4326,
+                "count": 0
+              },
+              {
+                "startOffset": 4327,
+                "endOffset": 4351,
+                "count": 0
+              },
+              {
+                "startOffset": 4352,
+                "endOffset": 4401,
+                "count": 0
+              },
+              {
+                "startOffset": 4408,
+                "endOffset": 4483,
+                "count": 0
+              },
+              {
+                "startOffset": 4521,
+                "endOffset": 4569,
+                "count": 0
+              },
+              {
+                "startOffset": 4593,
+                "endOffset": 4662,
+                "count": 0
+              },
+              {
+                "startOffset": 4844,
+                "endOffset": 4897,
+                "count": 0
+              },
+              {
+                "startOffset": 4990,
+                "endOffset": 5032,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "learn",
+            "ranges": [
+              {
+                "startOffset": 5041,
+                "endOffset": 6543,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "propose",
+            "ranges": [
+              {
+                "startOffset": 6581,
+                "endOffset": 9718,
+                "count": 39
+              },
+              {
+                "startOffset": 6655,
+                "endOffset": 6667,
+                "count": 0
+              },
+              {
+                "startOffset": 6729,
+                "endOffset": 6958,
+                "count": 0
+              },
+              {
+                "startOffset": 6972,
+                "endOffset": 7186,
+                "count": 0
+              },
+              {
+                "startOffset": 7197,
+                "endOffset": 7219,
+                "count": 0
+              },
+              {
+                "startOffset": 7569,
+                "endOffset": 7782,
+                "count": 0
+              },
+              {
+                "startOffset": 7878,
+                "endOffset": 8065,
+                "count": 0
+              },
+              {
+                "startOffset": 8127,
+                "endOffset": 8134,
+                "count": 0
+              },
+              {
+                "startOffset": 8143,
+                "endOffset": 8147,
+                "count": 0
+              },
+              {
+                "startOffset": 8153,
+                "endOffset": 8159,
+                "count": 0
+              },
+              {
+                "startOffset": 8184,
+                "endOffset": 8425,
+                "count": 0
+              },
+              {
+                "startOffset": 8634,
+                "endOffset": 8973,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "before",
+            "ranges": [
+              {
+                "startOffset": 9724,
+                "endOffset": 10025,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "after",
+            "ranges": [
+              {
+                "startOffset": 10031,
+                "endOffset": 10459,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "record",
+            "ranges": [
+              {
+                "startOffset": 10465,
+                "endOffset": 10761,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "observePublicOutcome",
+            "ranges": [
+              {
+                "startOffset": 10767,
+                "endOffset": 11564,
+                "count": 55
+              },
+              {
+                "startOffset": 10864,
+                "endOffset": 10871,
+                "count": 0
+              },
+              {
+                "startOffset": 10921,
+                "endOffset": 10950,
+                "count": 0
+              },
+              {
+                "startOffset": 10952,
+                "endOffset": 11032,
+                "count": 0
+              },
+              {
+                "startOffset": 11060,
+                "endOffset": 11558,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "state",
+            "ranges": [
+              {
+                "startOffset": 11576,
+                "endOffset": 11585,
+                "count": 223
+              }
+            ]
+          },
+          {
+            "name": "restore",
+            "ranges": [
+              {
+                "startOffset": 11591,
+                "endOffset": 11658,
+                "count": 110
+              }
+            ]
+          }
+        ],
+        "linked-displays": [
+          {
+            "name": "centre",
+            "ranges": [
+              {
+                "startOffset": 417,
+                "endOffset": 451,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "edge",
+            "ranges": [
+              {
+                "startOffset": 466,
+                "endOffset": 625,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "dominant",
+            "ranges": [
+              {
+                "startOffset": 627,
+                "endOffset": 932,
+                "count": 55
+              },
+              {
+                "startOffset": 758,
+                "endOffset": 808,
+                "count": 225280
+              },
+              {
+                "startOffset": 802,
+                "endOffset": 805,
+                "count": 669
+              },
+              {
+                "startOffset": 925,
+                "endOffset": 929,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "sample",
+            "ranges": [
+              {
+                "startOffset": 933,
+                "endOffset": 1076,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "wells",
+            "ranges": [
+              {
+                "startOffset": 1077,
+                "endOffset": 2137,
+                "count": 55
+              },
+              {
+                "startOffset": 1267,
+                "endOffset": 2024,
+                "count": 225280
+              },
+              {
+                "startOffset": 1288,
+                "endOffset": 1339,
+                "count": 127535
+              },
+              {
+                "startOffset": 1341,
+                "endOffset": 1350,
+                "count": 225225
+              },
+              {
+                "startOffset": 1350,
+                "endOffset": 1458,
+                "count": 55
+              },
+              {
+                "startOffset": 1458,
+                "endOffset": 1791,
+                "count": 97800
+              },
+              {
+                "startOffset": 1609,
+                "endOffset": 1613,
+                "count": 94280
+              },
+              {
+                "startOffset": 1613,
+                "endOffset": 1616,
+                "count": 3520
+              },
+              {
+                "startOffset": 1626,
+                "endOffset": 1630,
+                "count": 94280
+              },
+              {
+                "startOffset": 1630,
+                "endOffset": 1633,
+                "count": 3520
+              },
+              {
+                "startOffset": 1651,
+                "endOffset": 1785,
+                "count": 391200
+              },
+              {
+                "startOffset": 1668,
+                "endOffset": 1678,
+                "count": 382730
+              },
+              {
+                "startOffset": 1679,
+                "endOffset": 1689,
+                "count": 379610
+              },
+              {
+                "startOffset": 1690,
+                "endOffset": 1733,
+                "count": 124605
+              },
+              {
+                "startOffset": 1735,
+                "endOffset": 1744,
+                "count": 293455
+              },
+              {
+                "startOffset": 1744,
+                "endOffset": 1785,
+                "count": 97745
+              },
+              {
+                "startOffset": 1791,
+                "endOffset": 1837,
+                "count": 55
+              },
+              {
+                "startOffset": 1837,
+                "endOffset": 1842,
+                "count": 0
+              },
+              {
+                "startOffset": 1843,
+                "endOffset": 1856,
+                "count": 0
+              },
+              {
+                "startOffset": 1857,
+                "endOffset": 1876,
+                "count": 0
+              },
+              {
+                "startOffset": 1877,
+                "endOffset": 1884,
+                "count": 0
+              },
+              {
+                "startOffset": 1885,
+                "endOffset": 1892,
+                "count": 0
+              },
+              {
+                "startOffset": 1893,
+                "endOffset": 1922,
+                "count": 0
+              },
+              {
+                "startOffset": 1923,
+                "endOffset": 1945,
+                "count": 0
+              },
+              {
+                "startOffset": 1946,
+                "endOffset": 1979,
+                "count": 0
+              },
+              {
+                "startOffset": 1987,
+                "endOffset": 2020,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "locateDisplays",
+            "ranges": [
+              {
+                "startOffset": 2305,
+                "endOffset": 3362,
+                "count": 55
+              },
+              {
+                "startOffset": 2403,
+                "endOffset": 2415,
+                "count": 0
+              },
+              {
+                "startOffset": 2477,
+                "endOffset": 2489,
+                "count": 0
+              },
+              {
+                "startOffset": 2548,
+                "endOffset": 2566,
+                "count": 0
+              },
+              {
+                "startOffset": 2580,
+                "endOffset": 3361,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "swapped",
+            "ranges": [
+              {
+                "startOffset": 2798,
+                "endOffset": 2840,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "rotate",
+            "ranges": [
+              {
+                "startOffset": 3085,
+                "endOffset": 3126,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "layouts",
+            "ranges": [
+              {
+                "startOffset": 3364,
+                "endOffset": 5134,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "fieldState",
+            "ranges": [
+              {
+                "startOffset": 5160,
+                "endOffset": 5255,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "reading",
+            "ranges": [
+              {
+                "startOffset": 5264,
+                "endOffset": 5397,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "observeLinks",
+            "ranges": [
+              {
+                "startOffset": 5405,
+                "endOffset": 6292,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "portSignature",
+            "ranges": [
+              {
+                "startOffset": 6381,
+                "endOffset": 6809,
+                "count": 0
+              }
+            ]
+          }
+        ],
+        "expected-coherence": [
+          {
+            "name": "missingSources",
+            "ranges": [
+              {
+                "startOffset": 770,
+                "endOffset": 907,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "compareExpectations",
+            "ranges": [
+              {
+                "startOffset": 916,
+                "endOffset": 3303,
+                "count": 0
+              }
+            ]
+          },
+          {
+            "name": "acceptMeasurement",
+            "ranges": [
+              {
+                "startOffset": 3465,
+                "endOffset": 4076,
+                "count": 0
+              }
+            ]
+          }
+        ]
+      },
+      "end": {
+        "type": "end",
+        "status": "stopped",
+        "reason": "sic_observed_game_over",
+        "message": "The game reports GAME_OVER.",
+        "state": "GAME_OVER",
+        "credit": 0,
+        "sent": 55,
+        "acquired": 55,
+        "actions": 55,
+        "activeSeconds": 34.22259063000001,
+        "wallMs": 35792.613138,
+        "finalHash": "14a234590a74b05aba6434970c8dccda5ccb62ccdc60e813a9ab3c13196c089c",
+        "error": false
+      }
+    }
+  ]
+}
