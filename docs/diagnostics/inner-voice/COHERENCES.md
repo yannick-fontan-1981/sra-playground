@@ -1,5 +1,7 @@
 # Cohérences du raisonnement
 
+[IV-03](iv03/README.md) éprouve CR01, CR03 à CR06 et CR09 à CR11 selon les témoins. CR02 vérifie des provenances ciblées. CR07 compare la nouveauté d’un test sans optimisation générale de l’information. CR08 reste ouvert. CR12 prépare une candidate inactive. Les exemples du catalogue ci-dessous conservent leur statut historique.
+
 La BCA demande ce que le monde devrait faire après un geste. Inner Voice demande ce que ce retour autorise le solveur à conclure, à conserver et à changer dans son plan. Par exemple, une commande peut ouvrir un accès sans fournir la valeur cherchée. Quelle partie du plan faut-il alors revoir ?
 
 Les douze questions sont des **propositions** pour le *Resolution Summary*. [Le prototype](BILAN.md) éprouve CR01, formule CR02 et CR03 et vérifie certains aspects de CR11. Chaque entrée indique quand intervenir, quelle comparaison faire et quand laisser le plan se poursuivre. Les preuves concernent le moteur de départ à [e2b16336](https://github.com/yannick-fontan-1981/sra-playground/commit/e2b163365c6dbd3c8e41c51d9d56ef4502ce8864).

@@ -2,9 +2,11 @@
 
 **Question directrice.** Le SRA peut-il relire ce qu’il s’était engagé à vérifier, découvrir qu’il a tiré une conclusion trop large et corriger son prochain choix ?
 
-[Essai et résultats](BILAN.md) · [Relecture interactive](Inner-Voice.html) · [12 cohérences du raisonnement](COHERENCES.md) · [Resolution Summary](RESOLUTION-SUMMARY.md) · [Transformation](TRANSFORMATION.md) · [Témoins SS10 et SS11](SS10-SS11.md) · [Reprise IV-03](REPRISE.md)
+[Essai et résultats](BILAN.md) · [Relecture interactive](Inner-Voice.html) · [12 cohérences du raisonnement](COHERENCES.md) · [Resolution Summary](RESOLUTION-SUMMARY.md) · [Transformation](TRANSFORMATION.md) · [Témoins SS10 et SS11](SS10-SS11.md) · [Bilan IV-03](iv03/README.md) · [Relecture IV-03](iv03/IV-03.html) · [Reprise IV-04](REPRISE.md)
 
-Une première expérience sur Prismes donne **28 gestes contre 29** avec la même famille de décision isolée. Le changement se joue à A24. Le lecteur droit est préféré parce que le SRA a séparé deux conclusions sept gestes auparavant et conservé la portée de l’une d’elles. On peut retirer cette preuve et retrouver le choix de gauche. L’intégration dans SIC, la généralisation et l’apprentissage autonome restent à établir.
+**IV-03.** Les mêmes opérations de contrôle ont été éprouvées sur Prismes, LIFE, SS10 et SS11. Les 462 gestes comparés restent identiques en observation. Le SRA connaît la commande terminale avant chaque approche de SS11. Une expérience exploite un mouvement sous un autre objectif et avance un test de 18 gestes, sans crédit au L1 en 80 gestes. Sur Prismes, le moteur complet confirme le gain d’un geste en laboratoire. La publication et le transfert à des jeux inédits restent ouverts.
+
+**IV-01 et IV-02.** Une première expérience sur Prismes donne **28 gestes contre 29** avec la même famille de décision isolée. Le changement se joue à A24. Le lecteur droit est préféré parce que le SRA a séparé deux conclusions sept gestes auparavant et conservé la portée de l’une d’elles. On peut retirer cette preuve et retrouver le choix de gauche. La relecture initiale ci-dessous illustre cette famille isolée.
 
 ## Une explication adressée au lecteur et au solveur
 
@@ -53,7 +55,7 @@ Le lien avec A24 n’apparaît qu’en relecture, après la décision consommatr
 
 ### 4. Rendre la métacognition transversale
 
-Chaque stratégie possède ses savoirs sur les objets. La partie commune doit pouvoir raisonner sur les **buts, conditions, propositions, preuves et conséquences** sans connaître la forme des lecteurs ou des pièces. Le premier rapprochement proposé est celui de Prismes et [LIFE](../../migration/lot1-retained-material-parent.md). Dans Prismes, établir l’accès ne livre pas la valeur. Dans LIFE, obtenir la bonne orientation ne satisfait pas encore la demande de livraison.
+Chaque stratégie possède ses savoirs sur les objets. La partie commune doit pouvoir raisonner sur les **buts, conditions, propositions, preuves et conséquences** sans connaître la forme des lecteurs ou des pièces. Le premier rapprochement étudié est celui de Prismes et [LIFE](../../migration/lot1-retained-material-parent.md). Dans Prismes, établir l’accès ne livre pas la valeur. Dans LIFE, obtenir la bonne orientation ne satisfait pas encore la demande de livraison.
 
 [SS10 et SS11](SS10-SS11.md) complètent cette comparaison dès IV-03. Sur SS10, un réflecteur peut maintenir le passage ouvert alors que les destinations restent à atteindre. Sur SS11, sept déplacements identiques aboutissent à trois commandes différentes. Il faut retrouver ce qui était déjà prévu avant chaque trajet pour juger de sa pertinence. Ces témoins de développement restent séparés des 109 jeux du corpus et de la réserve indépendante.
 
@@ -75,11 +77,11 @@ La question devient « Quelle habitude m’a conduit à cette erreur et dans que
 | --- | --- | --- |
 | IV-01 · Révision | **Mesurée** sur Prismes. Dissocier deux effets à A17. | Le [test initial](PROTOCOLE.md) localise le changement de mémoire et sa disparition à A18. Aucun geste gagné. |
 | IV-02 · Portée | **Mesurée** sur la même famille. Interroger les contre-exemples à A18 et A20. | [Retrait du rôle à A24](BILAN.md) sur une image commune, retour à 29 gestes sans preuve. |
-| IV-03 · Dialogue commun | Relier les explications de Prismes, LIFE, SS10 et SS11 aux contrôles communs, en observation. | Même opération sur plusieurs mécanismes, bilan sur les quatre jeux, contre-exemples, silence justifié et gestes inchangés. |
+| IV-03 · Dialogue commun | **[Mesuré](iv03/README.md)** sur quatre mécanismes, en observation et avec interventions isolées. | Même opération sur plusieurs mécanismes, bilan sur les quatre jeux, contre-exemples, silence justifié et gestes inchangés. |
 | IV-04 · Lecture ordinaire | Intégrer les répliques au *Resolution Summary*, y compris les suspensions sans geste. | Vérifier dans Chromium les liens, le temps des phrases et les admissions. Mesurer ce qu’un nouveau lecteur sait expliquer. |
 | IV-05 · Autorégulation native | Comparer l’intervention et ses retraits avec le moteur complet, puis sur deux transferts réservés. | Identifier la première décision différente, son coût, ses effets et le rôle effectif du spécialiste. |
 | IV-06 · Couverture | Rattacher les douze contrôles à l’inventaire des 109 jeux et approfondir les lacunes par lots. | Pour chaque jeu, renseigner les occasions, les preuves, les interventions, les faux positifs et les inconnues. Conserver les échecs. |
 | IV-07 · Transformation | Faire produire une règle révisable à partir d’un épisode et de son explication. | Test à froid sur cas inédits, retrait de l’épisode formateur et de la règle, maintien des acquis et retour arrière vérifié. |
 | IV-08 · Généralisation | Comparer la supervision commune aux stratégies locales. | Décider par famille de l’activation, du secours ou du maintien de l’existant après transfert et contrôles de régression. |
 
-**Premier objectif de la reprise** · [IV-03](REPRISE.md). Le protocole indépendant de provenance de la BCA garde sa réserve. Son résultat pourra éclairer la conception d’Inner Voice sans faire servir sa cible au développement de ce chantier.
+**Premier objectif de la reprise** · [IV-04](PROMPT-IV-04.md). Le protocole indépendant de provenance de la BCA garde sa réserve. Son résultat pourra éclairer la conception d’Inner Voice sans faire servir sa cible au développement de ce chantier.

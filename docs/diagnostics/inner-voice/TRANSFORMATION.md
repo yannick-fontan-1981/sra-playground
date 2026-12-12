@@ -1,5 +1,7 @@
 # Comment le SRA pourrait apprendre à réviser ses méthodes
 
+[IV-03](iv03/transversal.json) rassemble les contre-exemples et prépare une règle écrite à la main. Elle reste désactivée. Les retours de développement servent uniquement à vérifier le protocole.
+
 **Protocole proposé.** L’expérience décisive commence après avoir effacé la mémoire de la partie. Sur une nouvelle tâche, le SRA applique-t-il une meilleure règle de révision qu’il a lui-même extraite d’une explication antérieure ?
 
 | Ce qui change | Exemple | Preuve à chercher |
