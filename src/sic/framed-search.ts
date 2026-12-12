@@ -6,6 +6,7 @@ import { observedTrackedRegions } from './completion-evidence.ts';
 import { publicActionLabels } from './public-command-label.ts';
 import { sicNeedId } from './need-identity.ts';
 import { chooseInteraction, interactionModule } from './observed-interaction-card.ts';
+import { measureFramedSearchReturn } from './framed-search-explanation.ts';
 import { stableViewChoice } from './choice-view-rationales.ts';
 
 export const framedSearchId = 'sic_framed_search';
@@ -177,7 +178,10 @@ export function createSicFollowStableReference(): NativeFamily<Proposal> {
       if (window) {
         state = updated;
         const observed = 'The click on the measured match did not advance the game in this view.';
-        return { events: [], reviewEvidence: observed, resolutionFinding: { verdict: 'refuted', observed } };
+        const resolutionObservation = measureFramedSearchReturn({ before, after, command: _command, first, second,
+          image: local.image, reference: local.reference, selected: window });
+        return { events: [], reviewEvidence: observed, resolutionFinding: { verdict: 'refuted', observed },
+          ...(resolutionObservation ? { resolutionObservation } : {}) };
       }
       if (!changed || !preserved) {
         state = updated;

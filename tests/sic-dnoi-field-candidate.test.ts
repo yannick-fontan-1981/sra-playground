@@ -23,11 +23,11 @@ function rendered(sequence: number, mutate?: (facts: FieldRepairFacts) => void) 
 
 test('F A1 choice locates the current color, predicted color and actual source; Check is independent', () => {
   const row = rendered(1);
-  assert.match(row.why, /cell at pixel \(24, 4\) is yellow/);
-  assert.match(row.why, /5 retained models agree on red/);
-  assert.match(row.why, /corresponding cell at pixel \(36, 4\) is red/);
-  assert.match(row.why, /2 eligible repairs have equal support/);
-  assert.match(row.why, /column-then-row order.*first among 2 tied repairs/);
+  assert.match(row.why, /^All 5 supported patterns predict red for the yellow cell at pixel \(24, 4\)\./);
+  assert.match(row.why, /The unchanged cell at pixel \(36, 4\) shows red\./);
+  assert.deepEqual(row.source.facts.candidates, [{point:[23,3],support:1},{point:[47,9],support:1}]);
+  assert.match(row.why, /Column-then-row order ranks this cell first among 2 tied repairs\./);
+  assert.match(row.why, /Check whether this click restores the correspondence in place\./);
   assert.match(row.check, /cell at pixel \(24, 4\) changes in place from yellow to red/);
   assert.match(row.check, /rest of the pattern stays unchanged/);
   assert.equal(row.source.facts.effectSupportScope.independentReturns, 0);
@@ -35,10 +35,18 @@ test('F A1 choice locates the current color, predicted color and actual source; 
 
 test('F A12 keeps the already observed rewrite separate from generalized reuse and excludes edited sources', () => {
   const row = rendered(12);
-  assert.match(row.why, /pixel \(9, 11\).*orange/);
-  assert.match(row.why, /pixel \(9, 23\).*orange/);
-  assert.match(row.why, /1 independent return supported.*from yellow/);
-  assert.match(row.why, /next prediction uses.*unchanged.*without the edited cells/);
+  assert.match(row.why, /^All 4 supported patterns predict orange for the yellow cell at pixel \(45, 23\)/);
+  assert.match(row.why, /15 orange matching cells include the unchanged cells at pixel \(9, 11\) and pixel \(9, 23\)/);
+  assert.match(row.why, /1 earlier click changed a yellow cell in place/);
+  assert.equal(row.source.facts.unchangedSources, true);
+  assert.equal(row.source.facts.continuation, true);
+  assert.equal(row.source.facts.effectKnown, false);
+  assert.deepEqual(row.source.facts.effectSupportScope, {initialColor:11,independentReturns:1,matchingTargetReturns:1,requiredIndependentReturns:2});
+  const sources = row.source.facts.sources as FieldRepairFacts['sources'];
+  const rewrites = row.source.facts.priorRewrites as FieldRepairFacts['priorRewrites'];
+  assert.ok(sources.every(s=>s.value===12 && !rewrites.some(r=>r.address===s.point.join(','))));
+  assert.match(row.why, /Check whether this click restores the correspondence in place/);
+  assert.doesNotMatch(rendered(12, f=>{f.unchangedSources=false;}).why, /include the unchanged cells/);
   assert.doesNotMatch(row.why, /Use the observed cell rewrite/);
   assert.match(row.check, /yellow to orange/);
 });
@@ -62,7 +70,7 @@ test('F L6 entry A48 remains a new local test with no returned support', () => {
 
 test('a mismatching source color is not presented as a supporting red source', () => {
   const row = rendered(1, facts => { (facts.sources as { point: number[]; value: number }[])[0]!.value = 9; });
-  assert.doesNotMatch(row.why, /corresponding cell at pixel \(36, 4\) is red/);
+  assert.doesNotMatch(row.why, /pixel \(36, 4\).*red/);
   assert.match(row.check, /yellow to red/);
 });
 

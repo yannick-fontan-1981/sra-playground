@@ -1,0 +1,1519 @@
+{
+  "code": "86ccbcaecc033e0f0b6e39c5392a7e007c2fc254",
+  "scale": 5,
+  "weights": [
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2
+  ],
+  "ratings": [
+    {
+      "game": "SS07",
+      "reassessed": true,
+      "before": {
+        "score": 4.6,
+        "axes": {
+          "clarity": 4.2,
+          "fidelity": 4.6,
+          "continuity": 4.5,
+          "evidence": 4.8,
+          "decisiveCoverage": 5
+        },
+        "reviewSha": "24dac89a1085a61895925e26fd35749ae5360801",
+        "campaign": 12,
+        "extent": "partial",
+        "actions": [
+          114,
+          115,
+          116,
+          161,
+          162,
+          163,
+          173,
+          174,
+          175,
+          179,
+          180,
+          181,
+          182,
+          183,
+          203,
+          204,
+          205,
+          248,
+          249,
+          250,
+          271,
+          272,
+          273,
+          286,
+          287,
+          288,
+          292,
+          293,
+          294,
+          330,
+          331,
+          332,
+          391,
+          392,
+          393
+        ],
+        "sampleSha256": "172e0fdee19c03d1f0b686b4f9a4cb2143ac8c3ea535bc5c95a4727a76df2d5f",
+        "decisive": {
+          "complete": 72,
+          "total": 72
+        }
+      },
+      "after": {
+        "score": 4.7,
+        "axes": {
+          "clarity": 4.3,
+          "fidelity": 4.7,
+          "continuity": 4.5,
+          "evidence": 4.8,
+          "decisiveCoverage": 5
+        },
+        "reviewSha": "86ccbcaecc033e0f0b6e39c5392a7e007c2fc254",
+        "campaign": 13,
+        "extent": "partial",
+        "actions": [
+          21,
+          22,
+          23,
+          25,
+          26,
+          27,
+          55,
+          56,
+          57,
+          174,
+          175,
+          176,
+          180,
+          181,
+          182,
+          192,
+          193,
+          194,
+          204,
+          205,
+          206,
+          314,
+          315,
+          316,
+          328,
+          329,
+          330
+        ],
+        "sampleSha256": "cc01c222766f960033cfd3329bab227855f4f37f193609470bceae34309dba8e",
+        "decisive": {
+          "complete": 72,
+          "total": 72
+        }
+      },
+      "nativeSource": "bfd8373355acf35ddb00ad0db7a2c67112d58462",
+      "decisiveWhite": 44
+    },
+    {
+      "game": "M0R0",
+      "reassessed": true,
+      "before": {
+        "score": 4.5,
+        "axes": {
+          "clarity": 4,
+          "fidelity": 4.4,
+          "continuity": 4.3,
+          "evidence": 4.6,
+          "decisiveCoverage": 5
+        },
+        "reviewSha": "4643d86e60c396292e43e0591322fcd16f484c39",
+        "campaign": 11,
+        "extent": "partial",
+        "actions": [
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          163,
+          164,
+          165,
+          166,
+          167,
+          168
+        ],
+        "sampleSha256": "35a44651950c2f427d5fda345037c37f393b6dc4aa478b9f06aeb45591bdb313",
+        "decisive": {
+          "complete": 86,
+          "total": 86
+        }
+      },
+      "after": {
+        "score": 4.6,
+        "axes": {
+          "clarity": 4.2,
+          "fidelity": 4.6,
+          "continuity": 4.5,
+          "evidence": 4.7,
+          "decisiveCoverage": 5
+        },
+        "reviewSha": "86ccbcaecc033e0f0b6e39c5392a7e007c2fc254",
+        "campaign": 13,
+        "extent": "partial",
+        "actions": [
+          43,
+          44,
+          45,
+          46,
+          72,
+          73,
+          95,
+          96,
+          109,
+          110,
+          111,
+          112,
+          170,
+          171,
+          172,
+          180,
+          181,
+          185,
+          186,
+          189,
+          190,
+          199,
+          200
+        ],
+        "sampleSha256": "bb08c13dcca7e7f11628780d44ae2f69be18167299e64de3fed9d06c430e1f66",
+        "decisive": {
+          "complete": 86,
+          "total": 86
+        }
+      },
+      "nativeSource": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "decisiveWhite": 35
+    },
+    {
+      "game": "BP35",
+      "reassessed": true,
+      "before": {
+        "score": 4.6,
+        "axes": {
+          "clarity": 4.2,
+          "fidelity": 4.6,
+          "continuity": 4.3,
+          "evidence": 4.7,
+          "decisiveCoverage": 5
+        },
+        "reviewSha": "24dac89a1085a61895925e26fd35749ae5360801",
+        "campaign": 12,
+        "extent": "partial",
+        "actions": [
+          360,
+          361,
+          362
+        ],
+        "sampleSha256": "9042bebc2d4b3086509c67da43b8fd4cb32ac1e95e00efc30393da6d06c553e7",
+        "decisive": {
+          "complete": 85,
+          "total": 85
+        }
+      },
+      "after": {
+        "score": 4.6,
+        "axes": {
+          "clarity": 4.3,
+          "fidelity": 4.6,
+          "continuity": 4.4,
+          "evidence": 4.7,
+          "decisiveCoverage": 5
+        },
+        "reviewSha": "86ccbcaecc033e0f0b6e39c5392a7e007c2fc254",
+        "campaign": 13,
+        "extent": "partial",
+        "actions": [
+          67,
+          68,
+          69,
+          84,
+          85,
+          86,
+          87,
+          91,
+          92,
+          93,
+          109,
+          110,
+          111,
+          153,
+          154,
+          155,
+          194,
+          195,
+          196,
+          197,
+          198,
+          202,
+          203,
+          204,
+          206,
+          207,
+          208,
+          211,
+          212,
+          213,
+          223,
+          224,
+          225,
+          310,
+          311,
+          312,
+          350,
+          351,
+          352,
+          353
+        ],
+        "sampleSha256": "435bf679e998a9b04e9dd61385c9a0a20e76281f61b44ccc1cb4fe2d6b3dcbe1",
+        "decisive": {
+          "complete": 85,
+          "total": 85
+        }
+      },
+      "nativeSource": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "decisiveWhite": 41
+    },
+    {
+      "game": "RE86",
+      "reassessed": false,
+      "before": {
+        "score": 4.8,
+        "axes": {
+          "clarity": 4.5,
+          "fidelity": 4.8,
+          "continuity": 4.8,
+          "evidence": 4.9,
+          "decisiveCoverage": 5
+        },
+        "reviewSha": "69491465ac3511f0f5d14b43fdd1098a4f01bf69",
+        "campaign": 10,
+        "extent": "partial",
+        "actions": [
+          14,
+          15,
+          16,
+          17,
+          18,
+          24,
+          25,
+          26,
+          77,
+          78,
+          79,
+          138,
+          139,
+          140,
+          163,
+          164,
+          165,
+          355,
+          356,
+          357
+        ],
+        "sampleSha256": "ade7d9faef90c6ceeefda2a8ced18c529859d2bf87db62a6bde6b755103edf65",
+        "decisive": {
+          "complete": 74,
+          "total": 74
+        }
+      },
+      "after": {
+        "score": 4.8,
+        "axes": {
+          "clarity": 4.5,
+          "fidelity": 4.8,
+          "continuity": 4.8,
+          "evidence": 4.9,
+          "decisiveCoverage": 5
+        },
+        "reviewSha": "69491465ac3511f0f5d14b43fdd1098a4f01bf69",
+        "campaign": 10,
+        "extent": "partial",
+        "actions": [
+          14,
+          15,
+          16,
+          17,
+          18,
+          24,
+          25,
+          26,
+          77,
+          78,
+          79,
+          138,
+          139,
+          140,
+          163,
+          164,
+          165,
+          355,
+          356,
+          357
+        ],
+        "sampleSha256": "ade7d9faef90c6ceeefda2a8ced18c529859d2bf87db62a6bde6b755103edf65",
+        "decisive": {
+          "complete": 74,
+          "total": 74
+        }
+      },
+      "nativeSource": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "decisiveWhite": 28
+    },
+    {
+      "game": "SK48",
+      "reassessed": false,
+      "before": {
+        "score": 4.6,
+        "axes": {
+          "clarity": 4.2,
+          "fidelity": 4.7,
+          "continuity": 4.4,
+          "evidence": 4.7,
+          "decisiveCoverage": 5
+        },
+        "reviewSha": "69491465ac3511f0f5d14b43fdd1098a4f01bf69",
+        "campaign": 10,
+        "extent": "partial",
+        "actions": [
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99
+        ],
+        "sampleSha256": "7ccf86e2187cc9653b96b69e39628273e4ae70eec583fc0f108a37279ed6aa52",
+        "decisive": {
+          "complete": 173,
+          "total": 173
+        }
+      },
+      "after": {
+        "score": 4.6,
+        "axes": {
+          "clarity": 4.2,
+          "fidelity": 4.7,
+          "continuity": 4.4,
+          "evidence": 4.7,
+          "decisiveCoverage": 5
+        },
+        "reviewSha": "69491465ac3511f0f5d14b43fdd1098a4f01bf69",
+        "campaign": 10,
+        "extent": "partial",
+        "actions": [
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99
+        ],
+        "sampleSha256": "7ccf86e2187cc9653b96b69e39628273e4ae70eec583fc0f108a37279ed6aa52",
+        "decisive": {
+          "complete": 173,
+          "total": 173
+        }
+      },
+      "nativeSource": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "decisiveWhite": 120
+    },
+    {
+      "game": "CGWL",
+      "reassessed": true,
+      "before": {
+        "score": 4.6,
+        "axes": {
+          "clarity": 4.3,
+          "fidelity": 4.6,
+          "continuity": 4.5,
+          "evidence": 4.7,
+          "decisiveCoverage": 5
+        },
+        "reviewSha": "4643d86e60c396292e43e0591322fcd16f484c39",
+        "campaign": 11,
+        "extent": "partial",
+        "actions": [
+          23,
+          31,
+          32,
+          33,
+          76,
+          77,
+          93,
+          94,
+          103,
+          104,
+          125,
+          126,
+          127,
+          128
+        ],
+        "sampleSha256": "146d3a3e01f5684264cdf0d513f5f1441f7e0474437fe6f7a9cb4d6953522ce0",
+        "decisive": {
+          "complete": 52,
+          "total": 52
+        }
+      },
+      "after": {
+        "score": 4.7,
+        "axes": {
+          "clarity": 4.4,
+          "fidelity": 4.7,
+          "continuity": 4.6,
+          "evidence": 4.8,
+          "decisiveCoverage": 5
+        },
+        "reviewSha": "86ccbcaecc033e0f0b6e39c5392a7e007c2fc254",
+        "campaign": 13,
+        "extent": "partial",
+        "actions": [
+          16,
+          17,
+          18,
+          19,
+          20,
+          22,
+          23,
+          24,
+          25,
+          33,
+          34,
+          47,
+          48
+        ],
+        "sampleSha256": "1cd230900ec59f40601103e9a404adcebb1b4d181494a7f46450526857503d51",
+        "decisive": {
+          "complete": 52,
+          "total": 52
+        }
+      },
+      "nativeSource": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "decisiveWhite": 35
+    },
+    {
+      "game": "AR25",
+      "reassessed": false,
+      "before": {
+        "score": 4.6,
+        "axes": {
+          "clarity": 3.8,
+          "fidelity": 4.8,
+          "continuity": 4.5,
+          "evidence": 4.7,
+          "decisiveCoverage": 5
+        },
+        "reviewSha": "0681ed52370085531e6fdb374808fb13a671be38",
+        "campaign": 5,
+        "extent": "partial",
+        "actions": [
+          4,
+          18,
+          64,
+          149,
+          209,
+          210,
+          255
+        ],
+        "sampleSha256": "056fb9162ae51156452d53467df0b554b3f00abe683e0c54b64b46bd68633cfa",
+        "decisive": {
+          "complete": 40,
+          "total": 40
+        }
+      },
+      "after": {
+        "score": 4.6,
+        "axes": {
+          "clarity": 3.8,
+          "fidelity": 4.8,
+          "continuity": 4.5,
+          "evidence": 4.7,
+          "decisiveCoverage": 5
+        },
+        "reviewSha": "0681ed52370085531e6fdb374808fb13a671be38",
+        "campaign": 5,
+        "extent": "partial",
+        "actions": [
+          4,
+          18,
+          64,
+          149,
+          209,
+          210,
+          255
+        ],
+        "sampleSha256": "056fb9162ae51156452d53467df0b554b3f00abe683e0c54b64b46bd68633cfa",
+        "decisive": {
+          "complete": 40,
+          "total": 40
+        }
+      },
+      "nativeSource": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "decisiveWhite": 27
+    },
+    {
+      "game": "DNOI",
+      "reassessed": false,
+      "before": {
+        "score": 4.3,
+        "axes": {
+          "clarity": 3.6,
+          "fidelity": 4.5,
+          "continuity": 4,
+          "evidence": 4.2,
+          "decisiveCoverage": 5
+        },
+        "reviewSha": "0681ed52370085531e6fdb374808fb13a671be38",
+        "campaign": 5,
+        "extent": "partial",
+        "actions": [
+          1,
+          2,
+          3,
+          41,
+          42,
+          43,
+          59
+        ],
+        "sampleSha256": "d649817cb1b13736bacafae340cefe0afd736b46205312f3952fadc790697ddc",
+        "decisive": {
+          "complete": 24,
+          "total": 24
+        }
+      },
+      "after": {
+        "score": 4.3,
+        "axes": {
+          "clarity": 3.6,
+          "fidelity": 4.5,
+          "continuity": 4,
+          "evidence": 4.2,
+          "decisiveCoverage": 5
+        },
+        "reviewSha": "0681ed52370085531e6fdb374808fb13a671be38",
+        "campaign": 5,
+        "extent": "partial",
+        "actions": [
+          1,
+          2,
+          3,
+          41,
+          42,
+          43,
+          59
+        ],
+        "sampleSha256": "d649817cb1b13736bacafae340cefe0afd736b46205312f3952fadc790697ddc",
+        "decisive": {
+          "complete": 24,
+          "total": 24
+        }
+      },
+      "nativeSource": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "decisiveWhite": 24
+    },
+    {
+      "game": "SNAR",
+      "reassessed": false,
+      "before": {
+        "score": 4.6,
+        "axes": {
+          "clarity": 3.8,
+          "fidelity": 4.8,
+          "continuity": 4.7,
+          "evidence": 4.8,
+          "decisiveCoverage": 5
+        },
+        "reviewSha": "0681ed52370085531e6fdb374808fb13a671be38",
+        "campaign": 5,
+        "extent": "partial",
+        "actions": [
+          101,
+          102,
+          103,
+          104,
+          105,
+          110,
+          111,
+          144,
+          145,
+          146,
+          147,
+          163
+        ],
+        "sampleSha256": "db22954bc63ef38fe6ba5488b88ec12e22b68c5e9e655adfc6f9c18304b3c221",
+        "decisive": {
+          "complete": 62,
+          "total": 62
+        }
+      },
+      "after": {
+        "score": 4.6,
+        "axes": {
+          "clarity": 3.8,
+          "fidelity": 4.8,
+          "continuity": 4.7,
+          "evidence": 4.8,
+          "decisiveCoverage": 5
+        },
+        "reviewSha": "0681ed52370085531e6fdb374808fb13a671be38",
+        "campaign": 5,
+        "extent": "partial",
+        "actions": [
+          101,
+          102,
+          103,
+          104,
+          105,
+          110,
+          111,
+          144,
+          145,
+          146,
+          147,
+          163
+        ],
+        "sampleSha256": "db22954bc63ef38fe6ba5488b88ec12e22b68c5e9e655adfc6f9c18304b3c221",
+        "decisive": {
+          "complete": 62,
+          "total": 62
+        }
+      },
+      "nativeSource": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "decisiveWhite": 62
+    },
+    {
+      "game": "COMB",
+      "reassessed": true,
+      "before": {
+        "score": 4.2,
+        "axes": {
+          "clarity": 3.6,
+          "fidelity": 4.3,
+          "continuity": 4,
+          "evidence": 3.9,
+          "decisiveCoverage": 5
+        },
+        "reviewSha": "0681ed52370085531e6fdb374808fb13a671be38",
+        "campaign": 5,
+        "extent": "partial",
+        "actions": [
+          1,
+          2,
+          3,
+          8,
+          14,
+          15,
+          89,
+          90
+        ],
+        "sampleSha256": "08de2566c060e8612f6260017e9dabff91f19b3c49cadcc341f0a4d2f4b614c1",
+        "decisive": {
+          "complete": 34,
+          "total": 34
+        }
+      },
+      "after": {
+        "score": 4.4,
+        "axes": {
+          "clarity": 4,
+          "fidelity": 4.4,
+          "continuity": 4.1,
+          "evidence": 4.4,
+          "decisiveCoverage": 5
+        },
+        "reviewSha": "86ccbcaecc033e0f0b6e39c5392a7e007c2fc254",
+        "campaign": 13,
+        "extent": "partial",
+        "actions": [
+          1,
+          2
+        ],
+        "sampleSha256": "585bbae52c9a585e78843329523a173d0e45b0a9b40652afa3b2031003004a0d",
+        "decisive": {
+          "complete": 34,
+          "total": 34
+        }
+      },
+      "nativeSource": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "decisiveWhite": 33
+    },
+    {
+      "game": "CWSE",
+      "reassessed": true,
+      "before": {
+        "score": 4.6,
+        "axes": {
+          "clarity": 4.4,
+          "fidelity": 4.7,
+          "continuity": 4.4,
+          "evidence": 4.7,
+          "decisiveCoverage": 5
+        },
+        "reviewSha": "24dac89a1085a61895925e26fd35749ae5360801",
+        "campaign": 12,
+        "extent": "partial",
+        "actions": [
+          9,
+          10,
+          11
+        ],
+        "sampleSha256": "ca25ead986ca94594372789c50d7c6529f15b48e79658c929836e4e1fb4b36b9",
+        "decisive": {
+          "complete": 77,
+          "total": 77
+        }
+      },
+      "after": {
+        "score": 4.7,
+        "axes": {
+          "clarity": 4.4,
+          "fidelity": 4.7,
+          "continuity": 4.6,
+          "evidence": 4.8,
+          "decisiveCoverage": 5
+        },
+        "reviewSha": "86ccbcaecc033e0f0b6e39c5392a7e007c2fc254",
+        "campaign": 13,
+        "extent": "partial",
+        "actions": [
+          1,
+          2,
+          3,
+          4,
+          49,
+          50,
+          51
+        ],
+        "sampleSha256": "51a4d9335d777722348d8165a67fbf73544523ae7ff270d563ae82326b4ce2b5",
+        "decisive": {
+          "complete": 77,
+          "total": 77
+        }
+      },
+      "nativeSource": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "decisiveWhite": 66
+    },
+    {
+      "game": "CATL",
+      "reassessed": false,
+      "before": {
+        "score": 4.4,
+        "axes": {
+          "clarity": 3.6,
+          "fidelity": 4.5,
+          "continuity": 4.3,
+          "evidence": 4.5,
+          "decisiveCoverage": 5
+        },
+        "reviewSha": "0681ed52370085531e6fdb374808fb13a671be38",
+        "campaign": 5,
+        "extent": "partial",
+        "actions": [
+          1,
+          2,
+          8,
+          41,
+          48
+        ],
+        "sampleSha256": "f82ecbf392105e3f91310ab2e87f4a5c7786c470c7f708cfa51adbf103c00f75",
+        "decisive": {
+          "complete": 25,
+          "total": 25
+        }
+      },
+      "after": {
+        "score": 4.4,
+        "axes": {
+          "clarity": 3.6,
+          "fidelity": 4.5,
+          "continuity": 4.3,
+          "evidence": 4.5,
+          "decisiveCoverage": 5
+        },
+        "reviewSha": "0681ed52370085531e6fdb374808fb13a671be38",
+        "campaign": 5,
+        "extent": "partial",
+        "actions": [
+          1,
+          2,
+          8,
+          41,
+          48
+        ],
+        "sampleSha256": "f82ecbf392105e3f91310ab2e87f4a5c7786c470c7f708cfa51adbf103c00f75",
+        "decisive": {
+          "complete": 25,
+          "total": 25
+        }
+      },
+      "nativeSource": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "decisiveWhite": 25
+    },
+    {
+      "game": "UPST",
+      "reassessed": true,
+      "before": {
+        "score": 4,
+        "axes": {
+          "clarity": 3.5,
+          "fidelity": 4.1,
+          "continuity": 3.6,
+          "evidence": 3.7,
+          "decisiveCoverage": 5
+        },
+        "reviewSha": "0681ed52370085531e6fdb374808fb13a671be38",
+        "campaign": 5,
+        "extent": "partial",
+        "actions": [
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          27,
+          28,
+          48,
+          70,
+          72
+        ],
+        "sampleSha256": "525344e2299460a43f70890f42521a805553763da5ec40088d9c3b0ec95502a3",
+        "decisive": {
+          "complete": 29,
+          "total": 29
+        }
+      },
+      "after": {
+        "score": 4.5,
+        "axes": {
+          "clarity": 4.2,
+          "fidelity": 4.6,
+          "continuity": 4.2,
+          "evidence": 4.7,
+          "decisiveCoverage": 5
+        },
+        "reviewSha": "86ccbcaecc033e0f0b6e39c5392a7e007c2fc254",
+        "campaign": 13,
+        "extent": "partial",
+        "actions": [
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          41,
+          42,
+          43
+        ],
+        "sampleSha256": "b27187f9204d74b540ab5f4f1ed64bd2768ef2223779a2e34a8ba68a32efc889",
+        "decisive": {
+          "complete": 29,
+          "total": 29
+        }
+      },
+      "nativeSource": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "decisiveWhite": 27
+    },
+    {
+      "game": "CATR",
+      "reassessed": false,
+      "before": {
+        "score": 4.4,
+        "axes": {
+          "clarity": 4.1,
+          "fidelity": 4.5,
+          "continuity": 4.1,
+          "evidence": 4.5,
+          "decisiveCoverage": 5
+        },
+        "reviewSha": "24dac89a1085a61895925e26fd35749ae5360801",
+        "campaign": 12,
+        "extent": "partial",
+        "actions": [
+          109,
+          110,
+          111
+        ],
+        "sampleSha256": "acf0bf3e697343c0d7ab6e3b913954eb0760ec0deae22665fd85a0e8b87b15ce",
+        "decisive": {
+          "complete": 37,
+          "total": 37
+        }
+      },
+      "after": {
+        "score": 4.4,
+        "axes": {
+          "clarity": 4.1,
+          "fidelity": 4.5,
+          "continuity": 4.1,
+          "evidence": 4.5,
+          "decisiveCoverage": 5
+        },
+        "reviewSha": "24dac89a1085a61895925e26fd35749ae5360801",
+        "campaign": 12,
+        "extent": "partial",
+        "actions": [
+          109,
+          110,
+          111
+        ],
+        "sampleSha256": "acf0bf3e697343c0d7ab6e3b913954eb0760ec0deae22665fd85a0e8b87b15ce",
+        "decisive": {
+          "complete": 37,
+          "total": 37
+        }
+      },
+      "nativeSource": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "decisiveWhite": 24
+    },
+    {
+      "game": "COLM",
+      "reassessed": true,
+      "before": {
+        "score": 4.5,
+        "axes": {
+          "clarity": 4.2,
+          "fidelity": 4.6,
+          "continuity": 4.1,
+          "evidence": 4.6,
+          "decisiveCoverage": 5
+        },
+        "reviewSha": "24dac89a1085a61895925e26fd35749ae5360801",
+        "campaign": 12,
+        "extent": "partial",
+        "actions": [
+          38,
+          39,
+          40
+        ],
+        "sampleSha256": "52e5cbb67d58f5579f2286c3e2039b4efacf871782e3c8739ed1291ec5f410d2",
+        "decisive": {
+          "complete": 36,
+          "total": 36
+        }
+      },
+      "after": {
+        "score": 4.5,
+        "axes": {
+          "clarity": 4.3,
+          "fidelity": 4.6,
+          "continuity": 4.2,
+          "evidence": 4.6,
+          "decisiveCoverage": 5
+        },
+        "reviewSha": "86ccbcaecc033e0f0b6e39c5392a7e007c2fc254",
+        "campaign": 13,
+        "extent": "partial",
+        "actions": [
+          55,
+          56,
+          57,
+          58,
+          59
+        ],
+        "sampleSha256": "28e2caac56703cc0401ad16aa2749233bf3086ff2c66f0a6a5c44172f3421fb7",
+        "decisive": {
+          "complete": 36,
+          "total": 36
+        }
+      },
+      "nativeSource": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "decisiveWhite": 18
+    },
+    {
+      "game": "SELE",
+      "reassessed": false,
+      "before": {
+        "score": 4.2,
+        "axes": {
+          "clarity": 4,
+          "fidelity": 4,
+          "continuity": 4,
+          "evidence": 4,
+          "decisiveCoverage": 5
+        },
+        "reviewSha": "0681ed52370085531e6fdb374808fb13a671be38",
+        "campaign": 5,
+        "extent": "partial",
+        "actions": [
+          1,
+          2,
+          20,
+          24,
+          44,
+          45,
+          46,
+          82
+        ],
+        "sampleSha256": "03e752c4c5702ce53ad06d1a67a5142425230492305a19280d0c2a1ea744c230",
+        "decisive": {
+          "complete": 35,
+          "total": 35
+        }
+      },
+      "after": {
+        "score": 4.2,
+        "axes": {
+          "clarity": 4,
+          "fidelity": 4,
+          "continuity": 4,
+          "evidence": 4,
+          "decisiveCoverage": 5
+        },
+        "reviewSha": "0681ed52370085531e6fdb374808fb13a671be38",
+        "campaign": 5,
+        "extent": "partial",
+        "actions": [
+          1,
+          2,
+          20,
+          24,
+          44,
+          45,
+          46,
+          82
+        ],
+        "sampleSha256": "03e752c4c5702ce53ad06d1a67a5142425230492305a19280d0c2a1ea744c230",
+        "decisive": {
+          "complete": 35,
+          "total": 35
+        }
+      },
+      "nativeSource": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "decisiveWhite": 30
+    },
+    {
+      "game": "CONN",
+      "reassessed": false,
+      "before": {
+        "score": 4.1,
+        "axes": {
+          "clarity": 4,
+          "fidelity": 4,
+          "continuity": 3.5,
+          "evidence": 4,
+          "decisiveCoverage": 5
+        },
+        "reviewSha": "0681ed52370085531e6fdb374808fb13a671be38",
+        "campaign": 5,
+        "extent": "partial",
+        "actions": [
+          2,
+          34,
+          35,
+          40,
+          41,
+          42,
+          43,
+          44
+        ],
+        "sampleSha256": "ab567c605fc60d0a3e2745078a8147dfd035d11f12a33bb243e1eb5c76c138fd",
+        "decisive": {
+          "complete": 20,
+          "total": 20
+        }
+      },
+      "after": {
+        "score": 4.1,
+        "axes": {
+          "clarity": 4,
+          "fidelity": 4,
+          "continuity": 3.5,
+          "evidence": 4,
+          "decisiveCoverage": 5
+        },
+        "reviewSha": "0681ed52370085531e6fdb374808fb13a671be38",
+        "campaign": 5,
+        "extent": "partial",
+        "actions": [
+          2,
+          34,
+          35,
+          40,
+          41,
+          42,
+          43,
+          44
+        ],
+        "sampleSha256": "ab567c605fc60d0a3e2745078a8147dfd035d11f12a33bb243e1eb5c76c138fd",
+        "decisive": {
+          "complete": 20,
+          "total": 20
+        }
+      },
+      "nativeSource": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "decisiveWhite": 12
+    },
+    {
+      "game": "RECR",
+      "reassessed": false,
+      "before": {
+        "score": 4.6,
+        "axes": {
+          "clarity": 4.3,
+          "fidelity": 4.6,
+          "continuity": 4.3,
+          "evidence": 4.6,
+          "decisiveCoverage": 5
+        },
+        "reviewSha": "24dac89a1085a61895925e26fd35749ae5360801",
+        "campaign": 12,
+        "extent": "partial",
+        "actions": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50
+        ],
+        "sampleSha256": "a8628f85ff420184b3ae61f8ec88c9297f1b3efa341e0fdf3053fb951b9298eb",
+        "decisive": {
+          "complete": 37,
+          "total": 37
+        }
+      },
+      "after": {
+        "score": 4.6,
+        "axes": {
+          "clarity": 4.3,
+          "fidelity": 4.6,
+          "continuity": 4.3,
+          "evidence": 4.6,
+          "decisiveCoverage": 5
+        },
+        "reviewSha": "24dac89a1085a61895925e26fd35749ae5360801",
+        "campaign": 12,
+        "extent": "partial",
+        "actions": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50
+        ],
+        "sampleSha256": "a8628f85ff420184b3ae61f8ec88c9297f1b3efa341e0fdf3053fb951b9298eb",
+        "decisive": {
+          "complete": 37,
+          "total": 37
+        }
+      },
+      "nativeSource": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "decisiveWhite": 29
+    },
+    {
+      "game": "MEMO",
+      "reassessed": false,
+      "before": {
+        "score": 4.5,
+        "axes": {
+          "clarity": 4,
+          "fidelity": 4.5,
+          "continuity": 4.5,
+          "evidence": 4.5,
+          "decisiveCoverage": 5
+        },
+        "reviewSha": "0681ed52370085531e6fdb374808fb13a671be38",
+        "campaign": 5,
+        "extent": "partial",
+        "actions": [
+          7,
+          31,
+          32,
+          33,
+          34
+        ],
+        "sampleSha256": "fbda7264d74c41363574a431203abd9cf7bd0417f18c0a556565927169168c8f",
+        "decisive": {
+          "complete": 23,
+          "total": 23
+        }
+      },
+      "after": {
+        "score": 4.5,
+        "axes": {
+          "clarity": 4,
+          "fidelity": 4.5,
+          "continuity": 4.5,
+          "evidence": 4.5,
+          "decisiveCoverage": 5
+        },
+        "reviewSha": "0681ed52370085531e6fdb374808fb13a671be38",
+        "campaign": 5,
+        "extent": "partial",
+        "actions": [
+          7,
+          31,
+          32,
+          33,
+          34
+        ],
+        "sampleSha256": "fbda7264d74c41363574a431203abd9cf7bd0417f18c0a556565927169168c8f",
+        "decisive": {
+          "complete": 23,
+          "total": 23
+        }
+      },
+      "nativeSource": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "decisiveWhite": 23
+    },
+    {
+      "game": "LOGI",
+      "reassessed": false,
+      "before": {
+        "score": 4.4,
+        "axes": {
+          "clarity": 3.9,
+          "fidelity": 4.5,
+          "continuity": 4.3,
+          "evidence": 4.5,
+          "decisiveCoverage": 5
+        },
+        "reviewSha": "aef7f570d551eafd49ea096ce5afdb9737707901",
+        "campaign": 6,
+        "extent": "partial",
+        "actions": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ],
+        "sampleSha256": "dbae4665545a6470468480844fcb09fa8b383141d327535f2b4e5a5fd515bc98",
+        "decisive": {
+          "complete": 20,
+          "total": 20
+        }
+      },
+      "after": {
+        "score": 4.4,
+        "axes": {
+          "clarity": 3.9,
+          "fidelity": 4.5,
+          "continuity": 4.3,
+          "evidence": 4.5,
+          "decisiveCoverage": 5
+        },
+        "reviewSha": "aef7f570d551eafd49ea096ce5afdb9737707901",
+        "campaign": 6,
+        "extent": "partial",
+        "actions": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ],
+        "sampleSha256": "dbae4665545a6470468480844fcb09fa8b383141d327535f2b4e5a5fd515bc98",
+        "decisive": {
+          "complete": 20,
+          "total": 20
+        }
+      },
+      "nativeSource": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "decisiveWhite": 20
+    },
+    {
+      "game": "SEQN",
+      "reassessed": false,
+      "before": {
+        "score": 4.6,
+        "axes": {
+          "clarity": 4,
+          "fidelity": 4.5,
+          "continuity": 5,
+          "evidence": 4.5,
+          "decisiveCoverage": 5
+        },
+        "reviewSha": "0681ed52370085531e6fdb374808fb13a671be38",
+        "campaign": 5,
+        "extent": "partial",
+        "actions": [
+          3,
+          4,
+          5,
+          21,
+          22,
+          23
+        ],
+        "sampleSha256": "281301523a2871c313d12acf432e66335f05ec12b5119fa436913d97691a078b",
+        "decisive": {
+          "complete": 23,
+          "total": 23
+        }
+      },
+      "after": {
+        "score": 4.6,
+        "axes": {
+          "clarity": 4,
+          "fidelity": 4.5,
+          "continuity": 5,
+          "evidence": 4.5,
+          "decisiveCoverage": 5
+        },
+        "reviewSha": "0681ed52370085531e6fdb374808fb13a671be38",
+        "campaign": 5,
+        "extent": "partial",
+        "actions": [
+          3,
+          4,
+          5,
+          21,
+          22,
+          23
+        ],
+        "sampleSha256": "281301523a2871c313d12acf432e66335f05ec12b5119fa436913d97691a078b",
+        "decisive": {
+          "complete": 23,
+          "total": 23
+        }
+      },
+      "nativeSource": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "decisiveWhite": 23
+    },
+    {
+      "game": "R11L",
+      "reassessed": false,
+      "before": {
+        "score": 4.5,
+        "axes": {
+          "clarity": 3.5,
+          "fidelity": 4.5,
+          "continuity": 5,
+          "evidence": 4.5,
+          "decisiveCoverage": 5
+        },
+        "reviewSha": "0681ed52370085531e6fdb374808fb13a671be38",
+        "campaign": 5,
+        "extent": "partial",
+        "actions": [
+          4,
+          5,
+          42,
+          43,
+          44,
+          52,
+          55
+        ],
+        "sampleSha256": "07a7d9a1a8428990439bab5dd6961b4af10830d143698248ab446d5ef54fe3af",
+        "decisive": {
+          "complete": 56,
+          "total": 56
+        }
+      },
+      "after": {
+        "score": 4.5,
+        "axes": {
+          "clarity": 3.5,
+          "fidelity": 4.5,
+          "continuity": 5,
+          "evidence": 4.5,
+          "decisiveCoverage": 5
+        },
+        "reviewSha": "0681ed52370085531e6fdb374808fb13a671be38",
+        "campaign": 5,
+        "extent": "partial",
+        "actions": [
+          4,
+          5,
+          42,
+          43,
+          44,
+          52,
+          55
+        ],
+        "sampleSha256": "07a7d9a1a8428990439bab5dd6961b4af10830d143698248ab446d5ef54fe3af",
+        "decisive": {
+          "complete": 56,
+          "total": 56
+        }
+      },
+      "nativeSource": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "decisiveWhite": 56
+    }
+  ]
+}

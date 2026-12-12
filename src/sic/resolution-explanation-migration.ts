@@ -1,7 +1,30 @@
+import { outlineReading } from './outline-reading.ts';
+import { routeReading } from './object-route-reading.ts';
+import { transferReading } from './transfer-probe-reading.ts';
+import { pairReading } from './gravity-pair-reading.ts';
+import { passageReading } from './passage-count-reading.ts';
+import { squareReading } from './repeated-square-reading.ts';
+import { supportReading } from './support-transfer-reading.ts';
+import { isolatedReading } from './isolated-readings.ts';
+import { previewReading } from './witness-preview-reading.ts';
+import { probeReading } from './probe-reading.ts';
+import { conciseProjection } from './concise-projection-en.ts';
+import { checkBalanceReading } from './check-balance-reading.ts';
+import { matchesExplanationFacts, explanationClauseShape, explanationClauseShapeSha256 } from './explanation-match.ts';
+export { validExplanationMatch, matchesExplanationFacts, explanationClauseShape, explanationClauseShapeSha256 } from './explanation-match.ts';
 import { sha256Bytes } from '../logos-engine/v6-hash.ts';
 import { captureChoiceRationale, choiceReasonClause, type CapturedChoiceRationale } from './choice-rationale.ts';
 import { resolutionSentence } from './resolution-language-en.ts';
-import type { Clause } from './reasoning-english.ts';
+import { action, site, type Clause } from './reasoning-english.ts';
+import type { ResolutionStep } from './resolution-summary.ts';
+import { actorPrediction } from './check-actor-en.ts';
+import { carryCheck } from './check-carry-en.ts';
+import { carryReason } from './reason-carry-en.ts';
+import { transitionCheck, transitionReason } from './check-transition-en.ts';
+import { conciseChoice } from './concise-choice-en.ts';
+import type { OperandPlan } from './operand-composition.ts';
+import operandRevalidations from './operand-key-revalidations.json' with { type: 'json' };
+import repairRevalidations from './field-repair-revalidations.json' with { type: 'json' };
 import reviewedRevalidations from './exact-field-revalidations.json' with { type: 'json' };
 import fieldSignatures from './exact-field-reviews.json' with { type: 'json' };
 import reviews from './choice-rationale-reviewed.json' with { type: 'json' };
@@ -33,74 +56,7 @@ interface ReviewedVariant extends ReviewedText {
 }
 export type BrowserReviewCriteria = Readonly<Record<string, { readonly variants: readonly ReviewedVariant[] }>>;
 const browserCriteria = reviews.criteria as unknown as BrowserReviewCriteria;
-const own = (object: unknown, key: string): boolean => object !== null
-  && typeof object === 'object' && Object.hasOwn(object, key);
 const equal = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
-
-/** Same closed fact predicates as the offline admission gate. No text matching. */
-export function validExplanationMatch(match: Match, depth = 0): boolean {
-  if (!match || typeof match !== 'object' || Array.isArray(match) || depth > 20) return false;
-  const keys = Object.keys(match);
-  if (!keys.length) return true;
-  if (keys.length === 1 && (keys[0] === 'all' || keys[0] === 'any')) {
-    const parts = match[keys[0]];
-    return Array.isArray(parts) && parts.every(part => validExplanationMatch(part, depth + 1));
-  }
-  if (keys.length === 1 && keys[0] === 'not') return validExplanationMatch(match.not as Match, depth + 1);
-  if (keys.length !== 2 || typeof match.path !== 'string'
-    || !/^[a-zA-Z_][a-zA-Z0-9_]*(?:\.[a-zA-Z0-9_]+)*$/.test(match.path)
-    || match.path.split('.').some(key => ['__proto__', 'prototype', 'constructor'].includes(key))) return false;
-  const op = keys.find(key => key !== 'path')!;
-  if (op === 'exists') return typeof match.exists === 'boolean';
-  if (op === 'in') return Array.isArray(match.in) && match.in.length > 0;
-  if (['gt', 'gte', 'lt', 'lte'].includes(op)) return typeof match[op] === 'number' && Number.isFinite(match[op]);
-  return ['eq', 'ne'].includes(op) && match[op] !== undefined;
-}
-export function matchesExplanationFacts(facts: unknown, match: Match, depth = 0): boolean {
-  if (!validExplanationMatch(match, depth)) return false;
-  if (!match || typeof match !== 'object' || Array.isArray(match) || depth > 20) return false;
-  const keys = Object.keys(match);
-  if (!keys.length) return true;
-  const single = keys.length === 1 && keys[0];
-  if (single === 'all' || single === 'any') {
-    const parts = match[single];
-    if (!Array.isArray(parts)) return false;
-    return single === 'all' ? parts.every(part => matchesExplanationFacts(facts, part, depth + 1))
-      : parts.some(part => matchesExplanationFacts(facts, part, depth + 1));
-  }
-  if (single === 'not') {
-    const part = match.not;
-    if (!part || typeof part !== 'object' || Array.isArray(part)) return false;
-    return !matchesExplanationFacts(facts, part as Match, depth + 1);
-  }
-  if (keys.length !== 2 || typeof match.path !== 'string'
-    || !/^[a-zA-Z_][a-zA-Z0-9_]*(?:\.[a-zA-Z0-9_]+)*$/.test(match.path)
-    || match.path.split('.').some(key => ['__proto__', 'prototype', 'constructor'].includes(key))) return false;
-  let value = facts;
-  for (const key of match.path.split('.')) { value = own(value, key) ? (value as Record<string, unknown>)[key] : undefined; }
-  if (own(match, 'exists')) return typeof match.exists === 'boolean' && (value !== null && value !== undefined) === match.exists;
-  if (own(match, 'eq')) return match.eq !== undefined && equal(value, match.eq);
-  if (own(match, 'ne')) return match.ne !== undefined && !equal(value, match.ne);
-  if (own(match, 'in')) return Array.isArray(match.in) && match.in.some(candidate => equal(value, candidate));
-  if (typeof value !== 'number' || !Number.isFinite(value)) return false;
-  const op = keys.find(key => key !== 'path')!;
-  const operand = match[op];
-  if (typeof operand !== 'number' || !Number.isFinite(operand)) return false;
-  return op === 'gt' ? value > operand : op === 'gte' ? value >= operand : op === 'lt' ? value < operand
-    : op === 'lte' ? value <= operand : false;
-}
-
-export function explanationClauseShape(clause: unknown): unknown {
-  if (typeof clause === 'number') return '<bound-number>';
-  if (clause === null || typeof clause !== 'object') return clause;
-  if (Array.isArray(clause)) return clause.map(explanationClauseShape);
-  const record = clause as Record<string, unknown>;
-  return Object.fromEntries(Object.keys(record).sort().filter(key => record[key] !== undefined)
-    .map(key => [key, key === 'evidenceActionRef' && typeof record[key] === 'string'
-      ? '<bound-evidence-ref>' : explanationClauseShape(record[key])]));
-}
-export const explanationClauseShapeSha256 = (clause: unknown): string => sha256Bytes(new TextEncoder()
-  .encode(JSON.stringify(explanationClauseShape(clause)) ?? '<missing-clause>'));
 
 /** A factual branch and clause shape establish eligibility, not a human reading
  * of every possible binding. Only the separately attested wording can be white.
@@ -146,6 +102,7 @@ export interface FieldInput {
   readonly criteria?: BrowserReviewCriteria;
   readonly gameCode?: string;
   readonly returnedRef?: string;
+  readonly projectedPaths?: ResolutionStep['projectedPaths'];
 }
 
 export type ExactFieldSignatures = Readonly<Record<string, Partial<Record<ExplanationField, readonly (string | null)[]>>>>;
@@ -179,16 +136,100 @@ export function exactFieldDigest(input: FieldInput): string | undefined {
   return sha256Bytes(new TextEncoder().encode(encoded));
 }
 
+/**
+ * An alternative reading of a captured plan, including cases in which the
+ * native choice has no Check clause. This is independent of the original
+ * certificate: no field changes wording until its new digest is approved.
+ * Neither a return nor inherited prose is an input to the English producers.
+ */
+export function planReading(input: FieldInput): { text: string; signature: string } | undefined {
+  const {gameCode, choice, field, clause, palette = [], knownEvidence, projectedPaths} = input;
+  if (field === 'result' || !gameCode || !knownEvidence || !choice?.capturedAt
+    || !validChoiceEvidence(choice, knownEvidence)) return;
+  const { observationRef, level, sequence } = choice.capturedAt;
+  const scope = /^(.+):epoch:(\d+):revision:(\d+):frame:[0-9a-f]{16}$/.exec(observationRef);
+  if (!scope || Number(scope[2]) !== level || !Number.isSafeInteger(sequence) || sequence < 0) return;
+  const support = supportReading(choice,field,palette);
+  // With no explicit Check the native summary may inherit a reach clause
+  // for the stationary actor. Verify that exact anchor before explaining
+  // the separate landing. Other readers keep the original clause contract.
+  const to = choice.facts.to;
+  const inherited = field === 'expectation' && support && choice.criterion === 'actors.test_supported_landing'
+    && !choice.expected && Array.isArray(to) ? action('reach',{object:site(to[0]+1,to[1]+1)}) : undefined;
+  if (!equal(clause, field === 'reason' ? choiceReasonClause(choice) : choice.expected ?? inherited)) return;
+  if (field === 'reason' && choice.goal && equal(explanationClauseShape(choice.clause), explanationClauseShape(choice.goal))) return;
+  let text = squareReading(choice,field,palette) ?? support ?? passageReading(choice,field,palette) ?? pairReading(choice,field,palette) ?? isolatedReading(choice,field,palette)
+    ?? probeReading(choice, field) ?? previewReading(choice, field) ?? actorPrediction(choice, palette, field) ?? conciseChoice(choice, palette, field)
+    ?? checkBalanceReading(choice, palette, field) ?? conciseProjection(choice, palette, field)
+    ?? (field === 'expectation' ? carryCheck(choice, palette) ?? transitionCheck(choice, palette)
+      : carryReason(choice, palette) ?? transitionReason(choice, palette))
+    ?? outlineReading(choice,field,palette)
+    ?? routeReading(choice,field,palette)
+    ?? transferReading(choice,field,palette);
+  let path;
+  if (!text && field === 'expectation' && projectedPaths) {
+    text = transitionCheck(choice, palette, projectedPaths);
+    path = projectedPaths;
+  }
+  if (!text || text === input.legacy?.trim()) return;
+  const session = scope[1] + ':epoch:';
+  const encoded = JSON.stringify(['exact-plan.v1', gameCode, field, choice, clause, path, text, input.legacy ?? null],
+    (_key, value: unknown) => typeof value === 'string' && value.startsWith(session) ? value.slice(scope[1]!.length) : value);
+  return { text, signature: sha256Bytes(new TextEncoder().encode(encoded)) };
+}
+
+// Operand keys serialize the first reference of every preserved site inside
+// a JSON string. Check these references against the actual decision before
+// stripping their session prefix, just as for the outer evidence array.
+// The binding, order, epoch, revision, frame and all other facts stay signed.
+function portableOperand(input: FieldInput, choice: CapturedChoiceRationale): FieldInput | undefined {
+  const o = choice.facts?.operand as OperandPlan | undefined;
+  if (choice.criterion !== 'composition.reuse_operand_at_new_site' || typeof choice.capturedAt.observationRef !== 'string' || !o?.key || !Array.isArray(o.keptRefs)
+    || !o.keptRefs.length || !Array.isArray(choice.evidence)) return;
+  const prefix = choice.capturedAt.observationRef.split(':epoch:')[0];
+  if (!prefix || !o.keptRefs.every(pair => Array.isArray(pair) && pair.length === 2 && pair.every(ref =>
+    typeof ref === 'string' && ref.startsWith(prefix + ':epoch:') && choice.evidence.includes(ref)
+    && input.knownEvidence?.has(ref)))) return;
+  let key: unknown;
+  try { key = JSON.parse(o.key); } catch { return; }
+  if (!Array.isArray(key) || key.length !== 5 || JSON.stringify(key) !== o.key || key[0] !== o.role
+    || !equal(key[2], o.target) || key[3] !== o.steps?.[0]?.input
+    || !equal(key[4], o.keptRefs.map(pair => pair[0]))) return;
+  key[4] = o.keptRefs.map(pair => pair[0]!.slice(prefix.length));
+  const operand = { ...o, key: JSON.stringify(key) };
+  return { ...input, choice: { ...choice, facts: { ...choice.facts, operand } } };
+}
+
 export function exactFieldPresentation(input: FieldInput, registry: ExactFieldSignatures): ExplanationPresentation | undefined {
   const { gameCode, field, choice } = input;
   if (!gameCode || !choice?.capturedAt || !Object.hasOwn(registry, gameCode)) return;
   const token = registry[gameCode]?.[field]?.[choice.capturedAt.sequence];
   if (!token) return;
+  const portable = (operandRevalidations as Readonly<Record<string, string>>)[token];
+  if (portable) {
+    const bound = portableOperand(input, choice);
+    if (!bound) return;
+    const plan = field === 'result' ? undefined : planReading(bound);
+    const digest = field === 'result' ? exactFieldDigest(bound) : plan?.signature;
+    if (digest !== portable) return;
+    const text = plan?.text ?? resolutionSentence(input.clause, input.palette, choice);
+    if (!text || text === input.legacy) return;
+    return { status: 'composed_qualified', text, variant: 'exact-' + token };
+  }
   const digest = exactFieldDigest(input);
   // An already admitted field can have a second independently reviewed
   // certificate. Both full digests are bound. Removing or replacing the
   // original registry entry also invalidates its revalidation.
-  if (!digest || (token !== digest && (reviewedRevalidations as Readonly<Record<string, string>>)[token] !== digest)) return;
+  // The bound repair reader adds the click, footprint and ordered prefix.
+  // Require both the original certificate and its reviewed successor.
+  const boundRepair = choice.criterion === 'field-repair.model-consensus-and-independent-rewrite.v1'
+    && (repairRevalidations as Readonly<Record<string, string>>)[token] === digest;
+  if (!digest || (token !== digest && !boundRepair && (reviewedRevalidations as Readonly<Record<string, string>>)[token] !== digest)) {
+    const planned = planReading(input);
+    if (!planned || planned.signature !== token) return;
+    return { status: 'composed_qualified', text: planned.text, variant: 'exact-' + token };
+  }
+
   return { status: 'composed_qualified', text: resolutionSentence(input.clause, input.palette, choice)!,
     variant: 'exact-' + digest };
 }

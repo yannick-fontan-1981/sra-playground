@@ -1,3 +1,4 @@
+import { capturePassages } from './passage-proof.ts';
 import { captureReading, type DecisionReading } from './decision-reading.ts';
 import type { NativeBox, NativeProjectedMove, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { cropReturn, describeMeasuredPatch, encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
@@ -33,6 +34,7 @@ export interface ResolutionStep {
   readonly reasoning?: ResolutionReasoning;
   readonly boardFinding?: Clause;
   readonly controlHoldingClaim?: NonNullable<NativeResolution['outcome']>['controlHoldingClaim'];
+  readonly passageProof?: ReturnType<typeof capturePassages>;
   readonly controlSprites?: readonly (readonly [string, NativeRows])[];
   readonly experimentReturn?: NonNullable<NativeResolution['outcome']>['experimentReturn'];
   readonly experiment?: Omit<NonNullable<ResolutionEvidence['experiment']>, 'transferred'> & {
@@ -399,7 +401,7 @@ export function recropDifference(receipt: DirectionalReturn, reasoning: Resoluti
 }
 
 function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | null, won: boolean,
-  before?: NativeRows, after?: NativeRows, frames?: readonly NativeRows[],
+  before?: NativeRows, after?: NativeRows, frames?: readonly NativeRows[], entry?: NativeRows,
   previous?: { readonly board: NativeRows; readonly returnedRef: string; readonly decisionRef: string }) {
   const { nativeCheck: check, explorationTrial: trial, decision } = receipt;
   const transfer = plan?.orderedTransfer;
@@ -411,7 +413,7 @@ function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | nu
   const checkResult = recordedExplorationOutcome(result);
   const contradicted = check?.experimentVerdict === 'refuted' || check?.matched === false && check.experimentVerdict !== 'undecided';
   const evidence = plan?.resolutionEvidence;
-  const reasoning = projectResolutionReasoning(receipt, plan, won, before && after ? { before, after, frames, previous } : undefined);
+  const reasoning = projectResolutionReasoning(receipt, plan, won, before && after ? { before, after, frames, entry, previous } : undefined);
   const boardFinding = observedBoardClause(receipt, won);
   const title = transfer ? `Transfer the exposed member from support ${transfer.from} to support ${transfer.to}`
     : won && trial?.pressure?.kind === 'exit' ? 'Reach the destinations through the open door'
@@ -683,7 +685,11 @@ export class ResolutionHistory {
     if (observationRef?.startsWith(`${receipt.sessionId}:epoch:`)) {
       this.returnedObservations.set(observationRef, { level: receipt.fromLevel, action: receipt.sequence });
     }
-    const { priority, step, why, checked, contradicted, measured } = summarizeReturn(receipt, plan, level.completedAt === receipt.sequence, before, after, frames, previous);
+    // A missing first board cannot be replaced by the first later capture.
+    const initial = level.entryAction === level.actionsByNumber.keys().next().value &&
+      level.entryAction !== undefined && level.entryAction < receipt.sequence ? level.entryBoard : undefined;
+    const { priority, step, why, checked, contradicted, measured } = summarizeReturn(receipt, plan,
+      level.completedAt === receipt.sequence, before, after, frames, initial, previous);
     const evidence = plan?.resolutionEvidence;
     const choiceRef = evidence?.choice?.capturedAt.observationRef;
     level.lastReceipt = choiceRef && observationRef && before?.length
@@ -694,6 +700,7 @@ export class ResolutionHistory {
       ? [{ label: 'Observed board', box: [0, 0, before[0].length - 1, before.length - 1] as const }] : undefined;
     const decisionBoard = (evidence?.choice || step.completed || evidence?.retainDecisionBoard) && before && decisionFocus
       && (evidence?.choice || !isCompletionProof(step.proof?.label)) ? captureDecisionBoard(before, decisionFocus) : undefined;
+    const passageProof = capturePassages(step, receipt, before, after);
     const focusByName = (name: string) => focus?.find(region => region.label === name)?.box;
     const square = step.controlHoldingClaim && focusByName('Marked square');
     const passage = step.controlHoldingClaim && focusByName('Passage');
@@ -718,7 +725,7 @@ export class ResolutionHistory {
       ? { family, fingerprint, position: receipt.clickPosition.join(',') } : undefined;
     const reading = captureReading(step.choice, receipt, before, after, frames);
     level.actionsByNumber.set(receipt.sequence, { priority, step: { ...step, ...(reading && { reading }), ...(decisionBoard ? { decisionBoard } : {}),
-      ...(controlSprites ? { controlSprites } : {}) },
+      ...(passageProof ? { passageProof } : {}), ...(controlSprites ? { controlSprites } : {}) },
       captured: true, measured, decided, returnIdentity, unchangedClick });
   }
 

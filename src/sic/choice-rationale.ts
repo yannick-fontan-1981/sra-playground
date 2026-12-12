@@ -1,3 +1,4 @@
+import { continuityReason } from './clarity-continuity.ts';
 import { action, count, input, isReasoningClause, noun, reference, sentences, type Clause } from './reasoning-english.ts';
 
 /** A certificate emitted by the branch which selected the command. It is not
@@ -102,13 +103,14 @@ export function captureChoiceRationale(value: unknown, at: CapturedChoiceRationa
  * command's return cannot rewrite the reason why it was selected. */
 export function choiceReasonClause(choice: CapturedChoiceRationale): Clause {
   const prior = choice.continuation;
-  if (!prior) return choice.clause;
+  const reason = continuityReason(choice) ?? choice.clause;
+  if (!prior) return reason;
   if (prior.matched === true && prior.reason === 'local_carry_witnessed' && prior.guard === 'local_carry_premises_witnessed'
     && prior.observationRef === choice.capturedAt.observationRef && prior.action === choice.capturedAt.sequence
     && choice.criterion.startsWith('carry.') && choice.capturedAt.stepIndex > 0) {
     const subject = reference('action', prior.action);
     const { previousCarry, previousHolds } = choice.facts;
-    const link = (clause: Clause) => sentences(clause, choice.clause);
+    const link = (clause: Clause) => sentences(clause, reason);
     if (previousCarry === 'held' && typeof previousHolds === 'number' && Number.isSafeInteger(previousHolds) && previousHolds > 0)
       return link(action('keep', { subject, object: previousHolds === 1 ? noun('mark') : count('mark', previousHolds),
         state: 'occupied', tense: 'past' }));
@@ -126,7 +128,7 @@ export function choiceReasonClause(choice: CapturedChoiceRationale): Clause {
   const allowed = prior.matched === true
     ? action('support', { subject: returned, object: noun('prediction'), tense: 'past' })
     : action('contradict', { subject: returned, object: noun('prediction'), tense: 'past', negative: true });
-  return sentences(allowed, choice.clause);
+  return sentences(allowed, reason);
 }
 
 export function choiceCommandGoal(command: number, point?: readonly [number, number]): Clause {

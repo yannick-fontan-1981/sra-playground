@@ -136,10 +136,30 @@ export function panelChoice(facts:PanelChoiceFacts,evidence:readonly string[]) {
       requires(noun('direction',{of:control}),noun('test',{})));break;
     case 'recheck_prior_level_direction': cause=sentences(action('change',{subject:control,object:noun('board'),tense:'past',destination:{preposition:'at',term:noun('level',{modifier:'earlier'})}}),
       requires(noun('effect',{of:control}),noun('confirmation'),action('use',{object:noun('arrangement',{modifier:'current'})})));break;
-    case 'test_panel_control': cause=sentences(action('have',{subject:noun('control',{modifier:'visible',location:where(target)}),object:noun('effect',{modifier:'unmeasured'})}),
-      action('rank',{subject:control,state:'first',instrument:noun('order',{of:noun('control',{modifier:'untested',plural:true})})}));break;
-    case 'compare_non_point_control': cause=sentences(action('have',{subject:noun('panel'),object:noun('click',{modifier:'tested'})}),
-      requires(noun('effect',{of:control}),noun('measurement'),action('compare',{object:pair(noun('click'),noun('movement'))})));break;
+    case 'test_panel_control': {
+      const location=control.kind==='input'&&control.point?site(control.point[0]+1,control.point[1]+1,'pixel'):where(target);
+      const key=noun('control',{location});
+      cause=sentences(action('be',{subject:noun('effect',{of:key}),state:'unknown',
+        destination:{preposition:'in',term:noun('arrangement',{article:'this'})}}),
+        action('rank',{subject:noun('testOrder'),object:noun('control',{article:'this'}),state:'first',
+          destination:{preposition:'among',term:noun('control',{modifier:'untested',plural:true})}}));
+      expected=sentences(check(action('change',{subject:noun('panel'),destination:{preposition:'around',term:location??key}})),
+        check(action('change',{subject:noun('board'),manner:'elsewhere'})));
+      break;
+    }
+    case 'compare_non_point_control': {
+      const tested=facts.source.attempted;
+      const recent=Array.isArray(tested)?tested.at(-1):undefined;
+      const prior=typeof recent==='string'?commandTerm(recent):undefined;
+      cause=sentences(action('test',{subject:prior?.kind==='input'&&prior.point?prior:noun('click',{modifier:'earlier'}),
+        object:noun('control',{article:'a',of:noun('panel')}),tense:'past'}),
+        check(relate('or',action('move',{subject:control,object:noun('piece',{article:'a'})}),
+          action('change',{subject:control,object:noun('control',{article:'a'}),
+            destination:{preposition:'in',term:noun('arrangement',{article:'this'})}}))));
+      expected=sentences(action('compare',{object:pair(noun('position',{plural:true,of:noun('piece',{plural:true})}),noun('control',{plural:true})),
+        destination:{preposition:'after',term:control}}),check(action('stay',{subject:noun('board'),state:'unchanged'})));
+      break;
+    }
   }
   return choiceRationale('panel.'+phase,cause,facts,evidence,
     {...(expected ? { expected } : {}), goal:action(phase.startsWith('reach_')?'reach':phase==='uncover_source'?'reveal':'test',{object:phase.startsWith('reach_')?destination:phase==='uncover_source'?noun('pattern'):noun('effect',{of:control})})});

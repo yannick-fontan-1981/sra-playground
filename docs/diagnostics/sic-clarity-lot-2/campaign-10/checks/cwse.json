@@ -1,0 +1,722 @@
+{
+  "corpusHash": "924d378a6bad66c06ddc407e73572605c764670e07ff4a42c8050c78101ccf13",
+  "source": "f37a475fe74f4f3c4b5cb87b691b48bc0b8d566c",
+  "nativeReceipts": {
+    "CWSE": 16460240699,
+    "BP35": 16460795533,
+    "SS07": 16461656309
+  },
+  "counts": {
+    "reviewedActions": 15,
+    "checkReplacements": 4,
+    "previousWords": 408,
+    "newWords": 289
+  },
+  "rows": [
+    {
+      "game": "CWSE",
+      "sequence": 50,
+      "level": 4,
+      "sourceSha": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:50:frame:b4c5f537380fbde8",
+        "sequence": 49,
+        "level": 4,
+        "stepIndex": 0
+      },
+      "fields": {
+        "reason": {
+          "legacy": "This route is projected to match all 6 receivers in position and color. The model projects a piece reaching row 4, column 6. The planned route projects the match at row 4, column 8 after 2 commands. 12 other first commands miss at least one intended match when the later commands stay the same.",
+          "previous": "This route is projected to match all 6 receivers in position and color. The model projects a piece reaching row 4, column 6. The planned route projects the match at row 4, column 8 after 2 commands. 12 other first commands miss at least one intended match when the later commands stay the same.",
+          "previousSignature": null,
+          "proposal": "This route is projected to match all 6 receivers in position and color. The model projects a piece reaching row 4, column 6. The planned route projects the match at row 4, column 8 after 2 commands. 12 other first commands miss at least one intended match when the later commands stay the same.",
+          "decision": "preserve",
+          "previousHash": "5d30797aa52f90b087e565dd26ca5ebbade6d7bfcfd3b69c7a894089f407bd42",
+          "proposalHash": "5d30797aa52f90b087e565dd26ca5ebbade6d7bfcfd3b69c7a894089f407bd42",
+          "previousWords": 54,
+          "newWords": 54
+        },
+        "expectation": {
+          "legacy": "The cursor should stay in place. The beam should point right. The model projects a piece reaching row 4, column 6. The model projects a change of color at row 4, column 5 and row 4, column 7. The model expects 0 of the 6 receivers to match.",
+          "previous": "Check whether the cursor at row 4, column 2 stays in place. Check whether the beam has the rightward orientation. Check whether the purple piece at row 4, column 4 becomes green. Check whether the purple piece at row 4, column 4 reaches row 4, column 5. Check whether the red piece at row 4, column 5 becomes cyan. Check whether the red piece at row 4, column 5 reaches row 4, column 6. Check whether the red piece at row 4, column 7 becomes cyan. Check whether the red piece at row 4, column 7 stays in place. Check whether 0 of 6 receivers contain the matching pieces.",
+          "previousSignature": "exact-eacfb6731552a4d89e16f3bb4335d7a036c01b7dc92639819761de88fd3737f1",
+          "proposal": "Check whether the cursor at row 4, column 2 stays in place. Check whether the beam has the rightward orientation. Check whether the purple piece at row 4, column 4 becomes green. Check whether the purple piece at row 4, column 4 reaches row 4, column 5. Check whether the red piece at row 4, column 5 becomes cyan. Check whether the red piece at row 4, column 5 reaches row 4, column 6. Check whether the red piece at row 4, column 7 becomes cyan. Check whether the red piece at row 4, column 7 stays in place. Check whether 0 of 6 receivers contain the matching pieces.",
+          "decision": "preserve",
+          "previousHash": "964ded1a5fd3f50ec933bb20bcca15efa271867d22c1841f28c5ff428e673d7b",
+          "proposalHash": "964ded1a5fd3f50ec933bb20bcca15efa271867d22c1841f28c5ff428e673d7b",
+          "previousWords": 109,
+          "newWords": 109
+        },
+        "result": {
+          "legacy": "The cursor stayed in place. The beam points right. A piece occupies row 4, column 6. The visible color changed at row 4, column 5 and row 4, column 7. 0 of the 6 receivers match in position and color.",
+          "previous": "The cursor stayed in place. The beam points right. A piece occupies row 4, column 6. The visible color changed at row 4, column 5 and row 4, column 7. 0 of the 6 receivers match in position and color.",
+          "previousSignature": null,
+          "proposal": "The cursor stayed in place. The beam points right. A piece occupies row 4, column 6. The visible color changed at row 4, column 5 and row 4, column 7. 0 of the 6 receivers match in position and color.",
+          "decision": "preserve",
+          "previousHash": "bb0b811694e847d01218e922be206531a6fc579214a430e41653b2c60efc9a1c",
+          "proposalHash": "bb0b811694e847d01218e922be206531a6fc579214a430e41653b2c60efc9a1c",
+          "previousWords": 40,
+          "newWords": 40
+        }
+      }
+    },
+    {
+      "game": "CWSE",
+      "sequence": 51,
+      "level": 4,
+      "sourceSha": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:51:frame:6b86d41be25afce6",
+        "sequence": 50,
+        "level": 4,
+        "stepIndex": 0
+      },
+      "fields": {
+        "reason": {
+          "legacy": "The last return matched the projection, so SIC keeps this route. The model projects a match in position and color at row 4, column 8. The next projected match is at row 4, column 9 on the next command.",
+          "previous": "0 of 6 receivers contain the matching pieces. Action 50 confirmed the projected arrangement so SIC keeps the selected route. The receiver at row 4, column 8 should contain the matching piece. The retained route should produce a match at row 4, column 9 after 1 additional command. The green piece at row 4, column 5 should reach row 4, column 6. The receiver at row 4, column 7 requires the purple piece. The cyan piece at row 4, column 6 should reach row 4, column 7. The receiver at row 4, column 8 requires the cyan piece. The cyan piece at row 4, column 7 should reach row 4, column 8. The cyan piece at row 8, column 9 should reach row 8, column 10. The remaining route would not fill all 6 receivers without Left.",
+          "previousSignature": "exact-33a42702effdd1817b4facd251fa2fc3a396976f64a7d035381c1f4e0c9d4c61",
+          "proposal": "0 of 6 receivers contain the matching pieces. Action 50 confirmed the projected arrangement so SIC keeps the selected route. The receiver at row 4, column 8 should contain the matching piece. The retained route should produce a match at row 4, column 9 after 1 additional command. The green piece at row 4, column 5 should reach row 4, column 6. The receiver at row 4, column 7 requires the purple piece. The cyan piece at row 4, column 6 should reach row 4, column 7. The receiver at row 4, column 8 requires the cyan piece. The cyan piece at row 4, column 7 should reach row 4, column 8. The cyan piece at row 8, column 9 should reach row 8, column 10. The remaining route would not fill all 6 receivers without Left.",
+          "decision": "preserve",
+          "previousHash": "732d227556b0723333035953b5d983112ab142f26642cbc4fec873d05c421f2d",
+          "proposalHash": "732d227556b0723333035953b5d983112ab142f26642cbc4fec873d05c421f2d",
+          "previousWords": 137,
+          "newWords": 137
+        },
+        "expectation": {
+          "legacy": "The cursor should stay in place. The model projects pieces reaching row 4, column 8 and row 8, column 10. The model projects a change of color at row 4, column 6. The model expects 1 of the 6 receivers to match.",
+          "previous": "Check whether the cursor at row 4, column 2 stays in place. Check whether the beam has the rightward orientation. Check whether the green piece at row 4, column 5 reaches row 4, column 6. Check whether the cyan piece at row 4, column 6 reaches row 4, column 7. Check whether the cyan piece at row 4, column 7 reaches row 4, column 8. Check whether the cyan piece at row 8, column 9 reaches row 8, column 10. Check whether 1 of 6 receivers contains the matching piece.",
+          "previousSignature": "exact-cc6e24e2a80b283a3a18a3c6cb42291953c453de29c9f0f18f4a39876f9304a8",
+          "proposal": "Check the cursor still at row 4, column 2, with the beam pointing right. Expected piece colors: green at row 4, column 6; cyan at row 4, column 7 (receiver needs purple); cyan at row 4, column 8 (gains a match); cyan at row 8, column 10. No piece should remain at row 4, column 5 and row 8, column 9. Expect 1 of 6 receivers matched.",
+          "decision": "replace_after_reading",
+          "previousHash": "6fad73e4e623a985b8fe202cc9787dde51102dda27a5c38aa4166b43d00da64f",
+          "proposalHash": "34731cdd4a64acd7d177ffee13b1dc5a85af649beff2b6589ad3176d1a60c03e",
+          "previousWords": 90,
+          "newWords": 67
+        },
+        "result": {
+          "legacy": "The cursor stayed in place. Pieces occupy row 4, column 8 and row 8, column 10. The visible color changed at row 4, column 6. New match at row 4, column 8. 1 of the 6 receivers match in position and color.",
+          "previous": "The cursor stayed at row 4, column 2. The beam pointed right. The color at row 4, column 6 changed from cyan to green. A cyan piece occupied row 4, column 8, so the piece matches the receiver. A cyan piece occupied row 8, column 10. 1 of 6 receivers holds a matching piece.",
+          "previousSignature": "exact-4a5ce2086a4ceb58395877885ba770ccc23f45dab808af1df3687326c0cf72f7",
+          "proposal": "The cursor stayed at row 4, column 2. The beam pointed right. The color at row 4, column 6 changed from cyan to green. A cyan piece occupied row 4, column 8, so the piece matches the receiver. A cyan piece occupied row 8, column 10. 1 of 6 receivers holds a matching piece.",
+          "decision": "preserve",
+          "previousHash": "87c0697504aa938b6075824430e6b08761f426428c10cc483d08fb5026f8ced0",
+          "proposalHash": "87c0697504aa938b6075824430e6b08761f426428c10cc483d08fb5026f8ced0",
+          "previousWords": 54,
+          "newWords": 54
+        }
+      }
+    },
+    {
+      "game": "CWSE",
+      "sequence": 52,
+      "level": 4,
+      "sourceSha": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:52:frame:083f8113eb76ea7b",
+        "sequence": 51,
+        "level": 4,
+        "stepIndex": 0
+      },
+      "fields": {
+        "reason": {
+          "legacy": "The last return matched the projection, so SIC keeps this route. The model projects a match in position and color at row 4, column 9. The next projected match is at row 4, column 7 on the next command.",
+          "previous": "1 of 6 receivers contains the matching piece. Action 51 confirmed the projected arrangement so SIC keeps the selected route. The receiver at row 4, column 9 should contain the matching piece. The retained route should produce a match at row 4, column 7 after 1 additional command. The cursor at row 4, column 2 should reach row 4, column 3. The receiver at row 4, column 7 requires the purple piece. The green piece at row 4, column 6 should reach row 4, column 7. The receiver at row 4, column 8 requires the cyan piece. The cyan piece at row 4, column 7 should reach row 4, column 8. The receiver at row 4, column 9 requires the cyan piece. The cyan piece at row 4, column 8 should reach row 4, column 9. The receiver at row 8, column 11 requires the red piece. The cyan piece at row 8, column 10 should reach row 8, column 11. The remaining route would not fill all 6 receivers without Right.",
+          "previousSignature": "exact-1598d03b574d3fe08c9220377e89efed9036aa5c1b56b9f9126c5fd0e8d62f59",
+          "proposal": "1 of 6 receivers contains the matching piece. Action 51 confirmed the projected arrangement so SIC keeps the selected route. The receiver at row 4, column 9 should contain the matching piece. The retained route should produce a match at row 4, column 7 after 1 additional command. The cursor at row 4, column 2 should reach row 4, column 3. The receiver at row 4, column 7 requires the purple piece. The green piece at row 4, column 6 should reach row 4, column 7. The receiver at row 4, column 8 requires the cyan piece. The cyan piece at row 4, column 7 should reach row 4, column 8. The receiver at row 4, column 9 requires the cyan piece. The cyan piece at row 4, column 8 should reach row 4, column 9. The receiver at row 8, column 11 requires the red piece. The cyan piece at row 8, column 10 should reach row 8, column 11. The remaining route would not fill all 6 receivers without Right.",
+          "decision": "preserve",
+          "previousHash": "b45178d0baa75e087f2eb34469eae822de5268d20ee712cbb6b624065bb1517a",
+          "proposalHash": "b45178d0baa75e087f2eb34469eae822de5268d20ee712cbb6b624065bb1517a",
+          "previousWords": 172,
+          "newWords": 172
+        },
+        "expectation": {
+          "legacy": "The cursor should reach row 4, column 3. The model projects pieces reaching row 4, column 9 and row 8, column 11. The model projects a change of color at row 4, column 7. The model expects 2 of the 6 receivers to match.",
+          "previous": "Check whether the cursor at row 4, column 2 reaches row 4, column 3. Check whether the beam has the rightward orientation. Check whether the green piece at row 4, column 6 reaches row 4, column 7. Check whether the cyan piece at row 4, column 7 reaches row 4, column 8. Check whether the cyan piece at row 4, column 8 reaches row 4, column 9. Check whether the cyan piece at row 8, column 10 reaches row 8, column 11. Check whether 2 of 6 receivers contain the matching pieces.",
+          "previousSignature": "exact-3c86a860ab5521d418609e5b46d88108c65efafa6940d6eae4890903efe35f1e",
+          "proposal": "Check the cursor at row 4, column 3, with the beam pointing right. Expected piece colors: green at row 4, column 7 (receiver needs purple); cyan at row 4, column 8 (keeps its match); cyan at row 4, column 9 (gains a match); cyan at row 8, column 11 (receiver needs red). No piece should remain at row 4, column 6 and row 8, column 10. Expect 2 of 6 receivers matched.",
+          "decision": "replace_after_reading",
+          "previousHash": "9ff087cba64f22f9f49693b553710de99d4abc14490f39d1315035b4cb4d8fc9",
+          "proposalHash": "4f66af05bb509f064f982bd69515decc8a2e05e190f2b45e7541f60967674db3",
+          "previousWords": 92,
+          "newWords": 72
+        },
+        "result": {
+          "legacy": "The cursor reached row 4, column 3. Pieces occupy row 4, column 9 and row 8, column 11. The visible color changed at row 4, column 7. New match at row 4, column 9. 2 of the 6 receivers match in position and color.",
+          "previous": "The cursor moved from row 4, column 2 to row 4, column 3. The beam pointed right. The color at row 4, column 7 changed from cyan to green. The receiver at row 4, column 8 kept its match. A cyan piece occupied row 4, column 9, so the piece matches the receiver. A cyan piece occupied row 8, column 11. 2 of 6 receivers hold matching pieces.",
+          "previousSignature": "exact-bb2011e5aa8a352edf70e6e49b0fab878760f6261ea793129aaf047ab305d0cb",
+          "proposal": "The cursor moved from row 4, column 2 to row 4, column 3. The beam pointed right. The color at row 4, column 7 changed from cyan to green. The receiver at row 4, column 8 kept its match. A cyan piece occupied row 4, column 9, so the piece matches the receiver. A cyan piece occupied row 8, column 11. 2 of 6 receivers hold matching pieces.",
+          "decision": "preserve",
+          "previousHash": "dc7b0da0a50f3d0253cc073934c731842449dff951ac6af36a793ea056a5198d",
+          "proposalHash": "dc7b0da0a50f3d0253cc073934c731842449dff951ac6af36a793ea056a5198d",
+          "previousWords": 68,
+          "newWords": 68
+        }
+      }
+    },
+    {
+      "game": "CWSE",
+      "sequence": 53,
+      "level": 4,
+      "sourceSha": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:53:frame:4facbd5f1601c44b",
+        "sequence": 52,
+        "level": 4,
+        "stepIndex": 0
+      },
+      "fields": {
+        "reason": {
+          "legacy": "The last return matched the projection, so SIC keeps this route. The model projects a match in position and color at row 4, column 7. The next projected match is at row 8, column 11 in 8 more commands.",
+          "previous": "2 of 6 receivers contain the matching pieces. Action 52 confirmed the projected arrangement so SIC keeps the selected route. The receiver at row 4, column 7 should contain the matching piece. The retained route should produce a match at row 8, column 11 after 8 additional commands. The cursor at row 4, column 3 should reach row 5, column 3. The receiver at row 4, column 7 requires the purple piece. The projected exposure should change the color of the green piece at row 4, column 7 from green to purple. The remaining route would not fill all 6 receivers without Down.",
+          "previousSignature": "exact-64003e5cde178938c8c986c9aff9c9df73c148d86d561d88af4d38f002c8de17",
+          "proposal": "2 of 6 receivers contain the matching pieces. Action 52 confirmed the projected arrangement so SIC keeps the selected route. The receiver at row 4, column 7 should contain the matching piece. The retained route should produce a match at row 8, column 11 after 8 additional commands. The cursor at row 4, column 3 should reach row 5, column 3. The receiver at row 4, column 7 requires the purple piece. The projected exposure should change the color of the green piece at row 4, column 7 from green to purple. The remaining route would not fill all 6 receivers without Down.",
+          "decision": "preserve",
+          "previousHash": "79719408582a866fc89b0a8e33b638d51f3ca1a65402a6ecb077e8c4f2c2b0b8",
+          "proposalHash": "79719408582a866fc89b0a8e33b638d51f3ca1a65402a6ecb077e8c4f2c2b0b8",
+          "previousWords": 103,
+          "newWords": 103
+        },
+        "expectation": {
+          "legacy": "The cursor should reach row 5, column 3. The model projects a change of color at row 4, column 7. The model expects 3 of the 6 receivers to match.",
+          "previous": "Check whether the cursor at row 4, column 3 reaches row 5, column 3. Check whether the beam has the rightward orientation. Check whether the green piece at row 4, column 7 becomes purple. Check whether the green piece at row 4, column 7 stays in place. Check whether 3 of 6 receivers contain the matching pieces.",
+          "previousSignature": "exact-aa592e638a83d69e28230244917b32548689049aafaf4b504f1c5ee0d9c53e1e",
+          "proposal": "Check whether the cursor at row 4, column 3 reaches row 5, column 3. Check whether the beam has the rightward orientation. Check whether the green piece at row 4, column 7 becomes purple. Check whether the green piece at row 4, column 7 stays in place. Check whether 3 of 6 receivers contain the matching pieces.",
+          "decision": "preserve",
+          "previousHash": "d221a2e910a0819d0a6ba4eb4c196c54ff8b3c30dca0326f6e81679b944e8cc3",
+          "proposalHash": "d221a2e910a0819d0a6ba4eb4c196c54ff8b3c30dca0326f6e81679b944e8cc3",
+          "previousWords": 57,
+          "newWords": 57
+        },
+        "result": {
+          "legacy": "The cursor reached row 5, column 3. The visible color changed at row 4, column 7. New match at row 4, column 7. 3 of the 6 receivers match in position and color.",
+          "previous": "The cursor moved from row 4, column 3 to row 5, column 3. The green piece at row 4, column 7 became purple, so this piece matches the receiver. 3 of 6 receivers hold matching pieces.",
+          "previousSignature": "exact-f5fa26ff0732d58e5bfb164f1ce71b6296e97c91deb238a420898044d8a4e2d6",
+          "proposal": "The cursor moved from row 4, column 3 to row 5, column 3. The green piece at row 4, column 7 became purple, so this piece matches the receiver. 3 of 6 receivers hold matching pieces.",
+          "decision": "preserve",
+          "previousHash": "866757f7a96dbb57ed654a0b0204eb87d143cce1843eff466bd6c21e320e54f1",
+          "proposalHash": "866757f7a96dbb57ed654a0b0204eb87d143cce1843eff466bd6c21e320e54f1",
+          "previousWords": 36,
+          "newWords": 36
+        }
+      }
+    },
+    {
+      "game": "CWSE",
+      "sequence": 112,
+      "level": 5,
+      "sourceSha": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:112:frame:0dd3f080da33d574",
+        "sequence": 111,
+        "level": 5,
+        "stepIndex": 0
+      },
+      "fields": {
+        "reason": {
+          "legacy": "The last return matched the projection, so SIC keeps this route. Move the cursor toward row 8, column 14. The next projected match is at row 8, column 10 on the next command.",
+          "previous": "4 of 8 receivers contain the matching pieces. Action 111 confirmed the projected arrangement so SIC keeps the selected route. The retained route should produce a match at row 8, column 10 after 1 additional command. The cursor at row 7, column 14 should reach row 8, column 14. The remaining route would not fill all 8 receivers without Down.",
+          "previousSignature": "exact-5f4375650c38ed1e55c9fffd3c3008a4989daf1c56ebd38af583aa31083d716b",
+          "proposal": "4 of 8 receivers contain the matching pieces. Action 111 confirmed the projected arrangement so SIC keeps the selected route. The retained route should produce a match at row 8, column 10 after 1 additional command. The cursor at row 7, column 14 should reach row 8, column 14. The remaining route would not fill all 8 receivers without Down.",
+          "decision": "preserve",
+          "previousHash": "636e1c0afc0f1271c6be275a45c38159cbae8bbfe9cbbecd54c312db0445fed2",
+          "proposalHash": "636e1c0afc0f1271c6be275a45c38159cbae8bbfe9cbbecd54c312db0445fed2",
+          "previousWords": 60,
+          "newWords": 60
+        },
+        "expectation": {
+          "legacy": "The cursor should reach row 8, column 14. The model expects 4 of the 8 receivers to match.",
+          "previous": "Check whether the cursor at row 7, column 14 reaches row 8, column 14. Check whether the beam has the upward orientation. Check whether 4 of 8 receivers contain the matching pieces.",
+          "previousSignature": "exact-1a2fc4bb211906c2de07385ad21663fdec607932d2eec5910f9b4a200c806a81",
+          "proposal": "Check whether the cursor at row 7, column 14 reaches row 8, column 14. Check whether the beam has the upward orientation. Check whether 4 of 8 receivers contain the matching pieces.",
+          "decision": "preserve",
+          "previousHash": "834c393f5b7cce884b7f62cc705c6c1635e4e9178daccd3dda7695def44e8588",
+          "proposalHash": "834c393f5b7cce884b7f62cc705c6c1635e4e9178daccd3dda7695def44e8588",
+          "previousWords": 32,
+          "newWords": 32
+        },
+        "result": {
+          "legacy": "The cursor reached row 8, column 14. 4 of the 8 receivers match in position and color.",
+          "previous": "The cursor moved from row 7, column 14 to row 8, column 14. The positions and the colors of the pieces remained unchanged. 4 of 8 receivers hold matching pieces.",
+          "previousSignature": "exact-31db8af1015b7698d428d18b554b7a506d208f5585747e6cd3932ac0cc91e0bc",
+          "proposal": "The cursor moved from row 7, column 14 to row 8, column 14. The positions and the colors of the pieces remained unchanged. 4 of 8 receivers hold matching pieces.",
+          "decision": "preserve",
+          "previousHash": "ab96972e7349cae52a0421e09e5bdde693eb1969ba66f2d9f9a9a2e90cddc6a3",
+          "proposalHash": "ab96972e7349cae52a0421e09e5bdde693eb1969ba66f2d9f9a9a2e90cddc6a3",
+          "previousWords": 30,
+          "newWords": 30
+        }
+      }
+    },
+    {
+      "game": "CWSE",
+      "sequence": 113,
+      "level": 5,
+      "sourceSha": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:113:frame:e49196bf592b8ac1",
+        "sequence": 112,
+        "level": 5,
+        "stepIndex": 0
+      },
+      "fields": {
+        "reason": {
+          "legacy": "The last return matched the projection, so SIC keeps this route. This step gives up the match at row 4, column 13. The forecast route restores a piece of the required color to every receiver by its end. The next projected matches are at row 4, column 7 and row 8, column 9 on the next command.",
+          "previous": "Action 112 confirmed the projected arrangement so SIC keeps the selected route. Left should change the piece at row 4, column 13 from green to purple. This change would remove the match temporarily. Left should produce a match at row 8, column 10. 4 of 8 receivers should contain the matching pieces. The selected route should produce a match at row 4, column 7 and a match at row 8, column 9 after 1 additional command. The selected route should fill all 8 receivers. The remaining route would not fill all 8 receivers without Left.",
+          "previousSignature": "exact-4ac65207b799861b028fa5c3a545dcb2211475fbb6c3ef9070e7ae4b1ea094d3",
+          "proposal": "Action 112 confirmed the projected arrangement so SIC keeps the selected route. Left should change the piece at row 4, column 13 from green to purple. This change would remove the match temporarily. Left should produce a match at row 8, column 10. 4 of 8 receivers should contain the matching pieces. The selected route should produce a match at row 4, column 7 and a match at row 8, column 9 after 1 additional command. The selected route should fill all 8 receivers. The remaining route would not fill all 8 receivers without Left.",
+          "decision": "preserve",
+          "previousHash": "b9f20ddb40d3d69dca4f885ceb6e7abdeed101cc19ded9d98e617cd9aed4826f",
+          "proposalHash": "b9f20ddb40d3d69dca4f885ceb6e7abdeed101cc19ded9d98e617cd9aed4826f",
+          "previousWords": 95,
+          "newWords": 95
+        },
+        "expectation": {
+          "legacy": "The cursor should reach row 8, column 13. The model projects a piece reaching row 8, column 11. The model projects a color change in 3 occupied squares. The model expects 4 of the 8 receivers to match.",
+          "previous": "Check whether the cursor at row 8, column 14 reaches row 8, column 13. Check whether the beam has the upward orientation. Check whether the green piece at row 4, column 13 becomes purple. Check whether the green piece at row 4, column 13 stays in place. Check whether the red piece at row 8, column 10 becomes cyan. Check whether the red piece at row 8, column 10 stays in place. Check whether the red piece at row 8, column 12 becomes cyan. Check whether the red piece at row 8, column 12 reaches row 8, column 11. Check whether the purple piece at row 8, column 13 reaches row 8, column 12. Check whether 4 of 8 receivers contain the matching pieces.",
+          "previousSignature": "exact-899b847855d92d1b970adbaa8cd2a45801329787298481e7ccbef92d108b5497",
+          "proposal": "Check the cursor at row 8, column 13, with the beam pointing up. Expected piece colors: purple at row 4, column 13 (loses its green match); cyan at row 8, column 10 (gains a match); cyan at row 8, column 11 (receiver needs purple); purple at row 8, column 12. No piece should remain at row 8, column 13. The other 3 matches should remain. Expect 4 of 8 receivers matched.",
+          "decision": "replace_after_reading",
+          "previousHash": "44af391dd4faef0b870a941cc79740747b2b911d3bd041802743b46e4e226749",
+          "proposalHash": "d3f1520a6d41d01ae00279e2bcc64af2603d987a227acd19ad9722e29ca34563",
+          "previousWords": 124,
+          "newWords": 71
+        },
+        "result": {
+          "legacy": "The cursor reached row 8, column 13. A piece occupies row 8, column 11. The visible color changed in 3 occupied squares. New match at row 8, column 10. The receiver at row 4, column 13 lost its match. 4 of the 8 receivers match in position and color.",
+          "previous": "The cursor moved from row 8, column 14 to row 8, column 13. The beam pointed up. The color at row 4, column 13 changed from green to purple, so the receiver lost its match. The color at row 8, column 10 changed from red to cyan, so the piece matches the receiver. A cyan piece occupied row 8, column 11. The color at row 8, column 12 changed from red to purple. 4 of 8 receivers hold matching pieces.",
+          "previousSignature": "exact-4837232725e157a3d0299b566464c987710cb69870a2b76eb4af74a167a19066",
+          "proposal": "The cursor moved from row 8, column 14 to row 8, column 13. The beam pointed up. The color at row 4, column 13 changed from green to purple, so the receiver lost its match. The color at row 8, column 10 changed from red to cyan, so the piece matches the receiver. A cyan piece occupied row 8, column 11. The color at row 8, column 12 changed from red to purple. 4 of 8 receivers hold matching pieces.",
+          "decision": "preserve",
+          "previousHash": "fed2af980cdc831924b3d67bd87653228ffd607734564e0d3f7a931c22bd83d6",
+          "proposalHash": "fed2af980cdc831924b3d67bd87653228ffd607734564e0d3f7a931c22bd83d6",
+          "previousWords": 80,
+          "newWords": 80
+        }
+      }
+    },
+    {
+      "game": "CWSE",
+      "sequence": 114,
+      "level": 5,
+      "sourceSha": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:114:frame:8bb93ae672a8857d",
+        "sequence": 113,
+        "level": 5,
+        "stepIndex": 0
+      },
+      "fields": {
+        "reason": {
+          "legacy": "The last return matched the projection, so SIC keeps this route. The model projects a match in position and color at row 4, column 7 and row 8, column 9. The next projected match is at row 8, column 11 on the next command.",
+          "previous": "Action 113 confirmed the projected arrangement so SIC keeps the selected route. Click at pixel (50, 56) should produce a match at row 4, column 7 and a match at row 8, column 9. 6 of 8 receivers should contain the matching pieces. The selected route should produce a match at row 8, column 11 after 1 additional command. The selected route should fill all 8 receivers. The remaining route would not fill all 8 receivers without Click at pixel (50, 56).",
+          "previousSignature": "exact-cf3ef44cfb666e842ddcc8a0fa2e3a6e6d8b47997e67b4dbec0ac6457f409ed1",
+          "proposal": "Action 113 confirmed the projected arrangement so SIC keeps the selected route. Click at pixel (50, 56) should produce a match at row 4, column 7 and a match at row 8, column 9. 6 of 8 receivers should contain the matching pieces. The selected route should produce a match at row 8, column 11 after 1 additional command. The selected route should fill all 8 receivers. The remaining route would not fill all 8 receivers without Click at pixel (50, 56).",
+          "decision": "preserve",
+          "previousHash": "99452bd963742a86af49a516936750c54b07355ca4134e3544a182eb34897bc9",
+          "proposalHash": "99452bd963742a86af49a516936750c54b07355ca4134e3544a182eb34897bc9",
+          "previousWords": 82,
+          "newWords": 82
+        },
+        "expectation": {
+          "legacy": "The cursor should stay in place. The beam should point left. The model projects pieces reaching row 4, column 7 and row 8, column 9. The model projects a change of color at row 8, column 11. The model expects 6 of the 8 receivers to match.",
+          "previous": "Check whether the cursor at row 8, column 13 stays in place. Check whether the beam has the leftward orientation. Check whether the cyan piece at row 4, column 8 reaches row 4, column 7. Check whether the cyan piece at row 8, column 10 reaches row 8, column 9. Check whether the cyan piece at row 8, column 11 reaches row 8, column 10. Check whether the purple piece at row 8, column 12 becomes green. Check whether the purple piece at row 8, column 12 reaches row 8, column 11. Check whether 6 of 8 receivers contain the matching pieces.",
+          "previousSignature": "exact-bc21c3fa1569bc1ea6b3c48e2768805d0b65444ed892173e6567c2d6e4b05509",
+          "proposal": "Check the cursor still at row 8, column 13, with the beam pointing left. Expected piece colors: cyan at row 4, column 7 (gains a match); cyan at row 8, column 9 (gains a match); cyan at row 8, column 10 (keeps its match); green at row 8, column 11 (receiver needs purple). No piece should remain at row 4, column 8 and row 8, column 12. The other 3 matches should remain. Expect 6 of 8 receivers matched.",
+          "decision": "replace_after_reading",
+          "previousHash": "932978cf7cc2434206e0f1215af90d63860c00aeddce03a591a53774f702ca7a",
+          "proposalHash": "902b05efb69c23793d6ffb5deeff9476917c9c7653c8af3c03879804beb6770a",
+          "previousWords": 102,
+          "newWords": 79
+        },
+        "result": {
+          "legacy": "The cursor stayed in place. The beam points left. Pieces occupy row 4, column 7 and row 8, column 9. The visible color changed at row 8, column 11. New matches at row 4, column 7 and row 8, column 9. 6 of the 8 receivers match in position and color.",
+          "previous": "The cursor stayed at row 8, column 13. The beam pointed left. A cyan piece occupied row 4, column 7, so the piece matches the receiver. A cyan piece occupied row 8, column 9, so the piece matches the receiver. The receiver at row 8, column 10 kept its match. The color at row 8, column 11 changed from cyan to green. 6 of 8 receivers hold matching pieces.",
+          "previousSignature": "exact-941747be8d1d36c979afd3fd4ea87468b883327db06298ea9cb7581e33fc8ade",
+          "proposal": "The cursor stayed at row 8, column 13. The beam pointed left. A cyan piece occupied row 4, column 7, so the piece matches the receiver. A cyan piece occupied row 8, column 9, so the piece matches the receiver. The receiver at row 8, column 10 kept its match. The color at row 8, column 11 changed from cyan to green. 6 of 8 receivers hold matching pieces.",
+          "decision": "preserve",
+          "previousHash": "7d51bf81f60007c260e362ad3be793ab9be41475ccddfbfe1592adabd58dd97c",
+          "proposalHash": "7d51bf81f60007c260e362ad3be793ab9be41475ccddfbfe1592adabd58dd97c",
+          "previousWords": 69,
+          "newWords": 69
+        }
+      }
+    },
+    {
+      "game": "CWSE",
+      "sequence": 115,
+      "level": 5,
+      "sourceSha": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:115:frame:ec414f02388776b7",
+        "sequence": 114,
+        "level": 5,
+        "stepIndex": 0
+      },
+      "fields": {
+        "reason": {
+          "legacy": "The last return matched the projection, so SIC keeps this route. The model projects a match in position and color at row 8, column 11. The next projected match is at row 4, column 13 on the next command.",
+          "previous": "6 of 8 receivers contain the matching pieces. Action 114 confirmed the projected arrangement so SIC keeps the selected route. The receiver at row 8, column 11 should contain the matching piece. The retained route should produce a match at row 4, column 13 after 1 additional command. The beam should have the upward orientation. The receiver at row 8, column 11 requires the purple piece. The projected exposure should change the color of the green piece at row 8, column 11 from green to purple. The remaining route would not fill all 8 receivers without Click at pixel (56, 50).",
+          "previousSignature": "exact-33d1d32630e51fc2492a4f75da8389a30e09ccd68581eb9af0a7b19f12908cea",
+          "proposal": "6 of 8 receivers contain the matching pieces. Action 114 confirmed the projected arrangement so SIC keeps the selected route. The receiver at row 8, column 11 should contain the matching piece. The retained route should produce a match at row 4, column 13 after 1 additional command. The beam should have the upward orientation. The receiver at row 8, column 11 requires the purple piece. The projected exposure should change the color of the green piece at row 8, column 11 from green to purple. The remaining route would not fill all 8 receivers without Click at pixel (56, 50).",
+          "decision": "preserve",
+          "previousHash": "ede97f5bd52b17c30cad9739b5ded0495c8c84c395b45b42dde0718b2561740b",
+          "proposalHash": "ede97f5bd52b17c30cad9739b5ded0495c8c84c395b45b42dde0718b2561740b",
+          "previousWords": 101,
+          "newWords": 101
+        },
+        "expectation": {
+          "legacy": "The cursor should stay in place. The beam should point up. The model projects a change of color at row 8, column 11. The model expects 7 of the 8 receivers to match.",
+          "previous": "Check whether the cursor at row 8, column 13 stays in place. Check whether the beam has the upward orientation. Check whether the green piece at row 8, column 11 becomes purple. Check whether the green piece at row 8, column 11 stays in place. Check whether 7 of 8 receivers contain the matching pieces.",
+          "previousSignature": "exact-036fede7e709d081541884fbd2213c251341244a9c64bea03e06faf9c5ff5ddd",
+          "proposal": "Check whether the cursor at row 8, column 13 stays in place. Check whether the beam has the upward orientation. Check whether the green piece at row 8, column 11 becomes purple. Check whether the green piece at row 8, column 11 stays in place. Check whether 7 of 8 receivers contain the matching pieces.",
+          "decision": "preserve",
+          "previousHash": "6cecfa85c975dbda4b1501d38566e0029f45c5f53b04109d518eaa1564dbb92e",
+          "proposalHash": "6cecfa85c975dbda4b1501d38566e0029f45c5f53b04109d518eaa1564dbb92e",
+          "previousWords": 55,
+          "newWords": 55
+        },
+        "result": {
+          "legacy": "The cursor stayed in place. The beam points up. The visible color changed at row 8, column 11. New match at row 8, column 11. 7 of the 8 receivers match in position and color.",
+          "previous": "The cursor stayed at row 8, column 13. The beam pointed up. The green piece at row 8, column 11 became purple, so this piece matches the receiver. 7 of 8 receivers hold matching pieces.",
+          "previousSignature": "exact-03539ecf0c103b85c4ebdc70b76763863b326dfe03b286995878cd431532da35",
+          "proposal": "The cursor stayed at row 8, column 13. The beam pointed up. The green piece at row 8, column 11 became purple, so this piece matches the receiver. 7 of 8 receivers hold matching pieces.",
+          "decision": "preserve",
+          "previousHash": "06ab09aa98d6040ee5158d66da47121d85e42831258e811fe9b5671a5b46c542",
+          "proposalHash": "06ab09aa98d6040ee5158d66da47121d85e42831258e811fe9b5671a5b46c542",
+          "previousWords": 35,
+          "newWords": 35
+        }
+      }
+    },
+    {
+      "game": "BP35",
+      "sequence": 5,
+      "level": 1,
+      "sourceSha": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:f263b3bc61b76674",
+        "sequence": 4,
+        "level": 1,
+        "stepIndex": 0
+      },
+      "fields": {
+        "reason": {
+          "legacy": "The tile at board position (45, 33) is the visible obstacle in the column the route needs. Removing it may let the piece travel farther along that column.",
+          "previous": "The tile at pixel (46, 34) blocks the required column. The removal may open the passage at pixel (46, 34). The projected column at pixel (46, 34) has 4 clear cells. The selected option at pixel (46, 34) ranks first before the other option at pixel (40, 34) because 1 command is less than 2 commands.",
+          "previousSignature": "exact-b380e1d1a2bf22f99f5563bc39b5758ad84d80cbd6c90913271bbd847949d260",
+          "proposal": "The tile at pixel (46, 34) blocks the required column. The removal may open the passage at pixel (46, 34). The projected column at pixel (46, 34) has 4 clear cells. The selected option at pixel (46, 34) ranks first before the other option at pixel (40, 34) because 1 command is less than 2 commands.",
+          "decision": "preserve",
+          "previousHash": "726b03da3966a4eb4cd8a600d9b26baf414c1a224948fafc9ad03cdec5b41e15",
+          "proposalHash": "726b03da3966a4eb4cd8a600d9b26baf414c1a224948fafc9ad03cdec5b41e15",
+          "previousWords": 56,
+          "newWords": 56
+        },
+        "expectation": {
+          "legacy": "Check whether the tile clears and the piece travels through the opening.",
+          "previous": "Check whether the tile at pixel (46, 34) opens. Check whether the piece crosses the opening at pixel (46, 34). Identify the stop of the piece in the returned view. Compare the returned terrain with the earlier terrain.",
+          "previousSignature": "exact-0b0e075bb84786da4cb8a380e007a853a902fa7fbc4b2dbdfeb839e40569b447",
+          "proposal": "Check whether the tile at pixel (46, 34) opens. Check whether the piece crosses the opening at pixel (46, 34). Identify the stop of the piece in the returned view. Compare the returned terrain with the earlier terrain.",
+          "decision": "preserve",
+          "previousHash": "147438e10d8e7f90c8b9139bc8b4a5d2e394145ae8c1373f68e36e220e607103",
+          "proposalHash": "147438e10d8e7f90c8b9139bc8b4a5d2e394145ae8c1373f68e36e220e607103",
+          "previousWords": 38,
+          "newWords": 38
+        },
+        "result": {
+          "legacy": "The piece is now at board position (45, 39) and the terrain around it changed.",
+          "previous": "The tile at pixel (46, 34) opened. The piece crossed the opening and reached pixel (46, 16). The pattern of the adjacent blocks shifted from pixel (40, 34) and pixel (52, 34) to pixel (40, 58) and pixel (52, 58), while the center of the piece returned to pixel (46, 40).",
+          "previousSignature": "exact-417e724cb5a95036ee8ec6b12fc3dca9fcb7945765ff6e8fa4a9a9e0445008b3",
+          "proposal": "The tile at pixel (46, 34) opened. The piece crossed the opening and reached pixel (46, 16). The pattern of the adjacent blocks shifted from pixel (40, 34) and pixel (52, 34) to pixel (40, 58) and pixel (52, 58), while the center of the piece returned to pixel (46, 40).",
+          "decision": "preserve",
+          "previousHash": "ab7a88e40145248c57f269ca25caef69c0972f405759052e0ca847ffc43c132e",
+          "proposalHash": "ab7a88e40145248c57f269ca25caef69c0972f405759052e0ca847ffc43c132e",
+          "previousWords": 51,
+          "newWords": 51
+        }
+      }
+    },
+    {
+      "game": "BP35",
+      "sequence": 6,
+      "level": 1,
+      "sourceSha": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:90df06f8d8fbc2dd",
+        "sequence": 5,
+        "level": 1,
+        "stepIndex": 0
+      },
+      "fields": {
+        "reason": {
+          "legacy": "The measured corridor reaches the block at board position (27, 39). Move along it to get in position to test removal.",
+          "previous": "The visible corridor connects the piece to the visible block at pixel (28, 40). Left can approach the visible block at pixel (28, 40) to test the removal of the visible block at pixel (28, 40).",
+          "previousSignature": "exact-dd692f60d2effdd1e5a5692754bdfedce47be662fb03f8c5699d414d684909c7",
+          "proposal": "The visible corridor connects the piece to the visible block at pixel (28, 40). Left can approach the visible block at pixel (28, 40) to test the removal of the visible block at pixel (28, 40).",
+          "decision": "preserve",
+          "previousHash": "b4938655572c7264b1009c51c312ce746bfd16e74638ae6c56612f40026e9ca8",
+          "proposalHash": "b4938655572c7264b1009c51c312ce746bfd16e74638ae6c56612f40026e9ca8",
+          "previousWords": 36,
+          "newWords": 36
+        },
+        "expectation": {
+          "legacy": "Check that the piece reaches board position (39, 39).",
+          "previous": "Check whether the piece reaches pixel (40, 40).",
+          "previousSignature": "exact-186d067b5671087565e825d63a72969ccbac360fc783165cf43353f8ab71701a",
+          "proposal": "Check whether the piece reaches pixel (40, 40).",
+          "decision": "preserve",
+          "previousHash": "1b8ba8f9331d43fb431654930b9b019d2435d1e1ec1d43cea122dfccf7ec0396",
+          "proposalHash": "1b8ba8f9331d43fb431654930b9b019d2435d1e1ec1d43cea122dfccf7ec0396",
+          "previousWords": 8,
+          "newWords": 8
+        },
+        "result": {
+          "legacy": "The piece reached the projected column at board position (39, 39) in the returned view.",
+          "previous": "The piece moved from pixel (46, 40) to pixel (40, 40) over 5 frames. Its pattern matched a reflection of the earlier pattern.",
+          "previousSignature": "exact-c0a943e34903f9caf849160051036f64850cca1e56dc51278ea3d75ae6c3c44c",
+          "proposal": "The piece moved from pixel (46, 40) to pixel (40, 40) over 5 frames. Its pattern matched a reflection of the earlier pattern.",
+          "decision": "preserve",
+          "previousHash": "55027604f5a19fd1203747ea1dfb44bb748a95218391a975f9047eff2fc6d81a",
+          "proposalHash": "55027604f5a19fd1203747ea1dfb44bb748a95218391a975f9047eff2fc6d81a",
+          "previousWords": 23,
+          "newWords": 23
+        }
+      }
+    },
+    {
+      "game": "BP35",
+      "sequence": 28,
+      "level": 2,
+      "sourceSha": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:cbfd74afd3a3b155",
+        "sequence": 27,
+        "level": 2,
+        "stepIndex": 0
+      },
+      "fields": {
+        "reason": {
+          "legacy": "The measured corridor reaches the block at board position (27, 39). Move along it to get in position to test removal.",
+          "previous": "The visible corridor connects the piece to the visible block at pixel (28, 40). Left can approach the visible block at pixel (28, 40) to test the removal of the visible block at pixel (28, 40).",
+          "previousSignature": "exact-0d44b2f3e498eea0b62513e3677ea6cd75ff2aa323536b67dbb302a9ca6544b0",
+          "proposal": "The visible corridor connects the piece to the visible block at pixel (28, 40). Left can approach the visible block at pixel (28, 40) to test the removal of the visible block at pixel (28, 40).",
+          "decision": "preserve",
+          "previousHash": "b4938655572c7264b1009c51c312ce746bfd16e74638ae6c56612f40026e9ca8",
+          "proposalHash": "b4938655572c7264b1009c51c312ce746bfd16e74638ae6c56612f40026e9ca8",
+          "previousWords": 36,
+          "newWords": 36
+        },
+        "expectation": {
+          "legacy": "Check that the piece reaches board position (33, 39).",
+          "previous": "Check whether the piece reaches pixel (34, 40).",
+          "previousSignature": "exact-347db3c878cc8f1d195542e94d804ad361a1210ebbe3aa9e12f60b60d4b2e7a3",
+          "proposal": "Check whether the piece reaches pixel (34, 40).",
+          "decision": "preserve",
+          "previousHash": "769b0f26329825628a2a05f00371e96f3ab746cba44ea04615574c0bba6ac126",
+          "proposalHash": "769b0f26329825628a2a05f00371e96f3ab746cba44ea04615574c0bba6ac126",
+          "previousWords": 8,
+          "newWords": 8
+        },
+        "result": {
+          "legacy": "The piece reached the projected column at board position (33, 39) in the returned view.",
+          "previous": "The piece moved from pixel (40, 40) to pixel (34, 40) over 5 frames. Its pattern matched a reflection of the earlier pattern.",
+          "previousSignature": "exact-2b3fbf9f36659a97bb7af1fa2435ae8b8c4d00d212312242fe777ceb054b083f",
+          "proposal": "The piece moved from pixel (40, 40) to pixel (34, 40) over 5 frames. Its pattern matched a reflection of the earlier pattern.",
+          "decision": "preserve",
+          "previousHash": "533a4580aa1f2f6da40e03607e790481f4253e52e23b9f3b2c1d950f93159f3b",
+          "proposalHash": "533a4580aa1f2f6da40e03607e790481f4253e52e23b9f3b2c1d950f93159f3b",
+          "previousWords": 23,
+          "newWords": 23
+        }
+      }
+    },
+    {
+      "game": "BP35",
+      "sequence": 47,
+      "level": 2,
+      "sourceSha": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:47:frame:36bd95a92cf8bdb7",
+        "sequence": 46,
+        "level": 2,
+        "stepIndex": 0
+      },
+      "fields": {
+        "reason": {
+          "legacy": "The measured corridor reaches the block at board position (33, 39). Move along it to get in position to test removal.",
+          "previous": "The visible corridor connects the piece to the visible block at pixel (34, 40). Right can approach the visible block at pixel (34, 40) to test the removal of the visible block at pixel (34, 40).",
+          "previousSignature": "exact-9f25ca07b193a7c5da25e0de736bce92e081771e245a4560c82770e240b6b0ca",
+          "proposal": "The visible corridor connects the piece to the visible block at pixel (34, 40). Right can approach the visible block at pixel (34, 40) to test the removal of the visible block at pixel (34, 40).",
+          "decision": "preserve",
+          "previousHash": "fe4c39f26ee95f971b2b84f57392f89cc949875d82fd1c76409998b8959cc05b",
+          "proposalHash": "fe4c39f26ee95f971b2b84f57392f89cc949875d82fd1c76409998b8959cc05b",
+          "previousWords": 36,
+          "newWords": 36
+        },
+        "expectation": {
+          "legacy": "Check that the piece reaches board position (27, 39).",
+          "previous": "Check whether the piece reaches pixel (28, 40).",
+          "previousSignature": "exact-4ca7d07ce5dbdcc66d9418488a886c0d27ccfa8ded5fb3d573b2cbaf6c25d58e",
+          "proposal": "Check whether the piece reaches pixel (28, 40).",
+          "decision": "preserve",
+          "previousHash": "ef7ce8aa67a255e278887bc36efbbd7e4cf76b44239c93240ff3fda125a6e90d",
+          "proposalHash": "ef7ce8aa67a255e278887bc36efbbd7e4cf76b44239c93240ff3fda125a6e90d",
+          "previousWords": 8,
+          "newWords": 8
+        },
+        "result": {
+          "legacy": "The piece reached the projected column at board position (27, 39) in the returned view.",
+          "previous": "The piece moved from pixel (22, 40) to pixel (28, 40) over 5 frames. Its pattern matched a reflection of the earlier pattern.",
+          "previousSignature": "exact-9ff151aeafd294b6dc67cdd827c26bf18d39c998f449aaa852a300ee417bc734",
+          "proposal": "The piece moved from pixel (22, 40) to pixel (28, 40) over 5 frames. Its pattern matched a reflection of the earlier pattern.",
+          "decision": "preserve",
+          "previousHash": "cf473173d74f951051c8ad491b12fc95d78334797a003ef3680215d423c4f1f5",
+          "proposalHash": "cf473173d74f951051c8ad491b12fc95d78334797a003ef3680215d423c4f1f5",
+          "previousWords": 23,
+          "newWords": 23
+        }
+      }
+    },
+    {
+      "game": "SS07",
+      "sequence": 347,
+      "level": 7,
+      "sourceSha": "bfd8373355acf35ddb00ad0db7a2c67112d58462",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:347:frame:e698d89c46a4e175",
+        "sequence": 346,
+        "level": 7,
+        "stepIndex": 14
+      },
+      "fields": {
+        "reason": {
+          "legacy": "Holding the control at row 3, column 13 lets SIC compare the passages before and after this test.",
+          "previous": "The return of action 346 supported the prediction. The control at row 3, column 13 and 3 passages share the same color. Space may move the load at row 6, column 16 onto the control at row 3, column 13. Check whether the passages change.",
+          "previousSignature": "exact-8d687d4b2469c72b395b453f0e55949550a2a2f2846728fedafc7cc03f8918fe",
+          "proposal": "The return of action 346 supported the prediction. The control at row 3, column 13 and 3 passages share the same color. Space may move the load at row 6, column 16 onto the control at row 3, column 13. Check whether the passages change.",
+          "decision": "preserve",
+          "previousHash": "fa9490c5d5728faf1fb86527cca26af50151cf63d3a05377001de09e6205205f",
+          "proposalHash": "fa9490c5d5728faf1fb86527cca26af50151cf63d3a05377001de09e6205205f",
+          "previousWords": 45,
+          "newWords": 45
+        },
+        "expectation": {
+          "legacy": "The orange piece should stay on its present square. Check the reflected piece at row 3, column 13. Check which passages or platforms change while the control is held.",
+          "previous": "Check whether the orange piece stays at row 5, column 16. Check whether the object moves from row 6, column 16 to row 3, column 13. Check whether the passages and the temporary supports change when the object occupies the control at row 3, column 13.",
+          "previousSignature": "exact-021afa68921d3d55f26294da185efb275b91d9d6be65b2534fcefc1ce7965ea3",
+          "proposal": "Check whether the orange piece stays at row 5, column 16. Check whether the object moves from row 6, column 16 to row 3, column 13. Check whether the passages and the temporary supports change when the object occupies the control at row 3, column 13.",
+          "decision": "preserve",
+          "previousHash": "714561af63e89dbdda42713b66ba5153d02192720f0342b6f90eb1e6dc40039f",
+          "proposalHash": "714561af63e89dbdda42713b66ba5153d02192720f0342b6f90eb1e6dc40039f",
+          "previousWords": 46,
+          "newWords": 46
+        },
+        "result": {
+          "legacy": "The orange piece stayed at row 5, column 16. The green piece stayed at row 6, column 3. The pattern at row 6, column 16 changed. The patterned object’s new position remains unverified. The passage at row 16, column 12 opened. The passage at row 10, column 15 opened. The passage at row 6, column 9 opened.",
+          "previous": "The orange piece stayed at row 5, column 16 and the green piece stayed at row 6, column 3. The patterns at row 6, column 16 and row 3, column 13 changed. The transfer of the object remains unconfirmed. The passages at row 6, column 9, row 10, column 15, and row 16, column 12 opened. The passage at row 16, column 13 stayed closed.",
+          "previousSignature": "exact-2dfaaee9ae2deba2e816d0eaa550c9ffa25a4d133d2d130acf30459ac3dc16d1",
+          "proposal": "The orange piece stayed at row 5, column 16 and the green piece stayed at row 6, column 3. The patterns at row 6, column 16 and row 3, column 13 changed. The transfer of the object remains unconfirmed. The passages at row 6, column 9, row 10, column 15, and row 16, column 12 opened. The passage at row 16, column 13 stayed closed.",
+          "decision": "preserve",
+          "previousHash": "b6bd252bfcb4ef390d71fc8dd02e5dff1fd88e4b9e3da1b66cbbb8e45db8e2aa",
+          "proposalHash": "b6bd252bfcb4ef390d71fc8dd02e5dff1fd88e4b9e3da1b66cbbb8e45db8e2aa",
+          "previousWords": 65,
+          "newWords": 65
+        }
+      }
+    },
+    {
+      "game": "SS07",
+      "sequence": 367,
+      "level": 7,
+      "sourceSha": "bfd8373355acf35ddb00ad0db7a2c67112d58462",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:367:frame:636047cb4d866a87",
+        "sequence": 366,
+        "level": 7,
+        "stepIndex": 2
+      },
+      "fields": {
+        "reason": {
+          "legacy": "Holding the control at row 10, column 16 lets SIC compare the passages before and after this test.",
+          "previous": "The return of action 366 supported the prediction. The marked control at row 10, column 16 and the passage at row 16, column 13 share the color. Check whether the occupancy of the marked control at row 10, column 16 changes the passage at row 16, column 13. The selected plan ranks first among 4 eligible options with the retained priority.",
+          "previousSignature": "exact-10e51765ed0d08c638d2bea3fb711cd02118efb8b3b504b89fc1a19ab46f852f",
+          "proposal": "The return of action 366 supported the prediction. The marked control at row 10, column 16 and the passage at row 16, column 13 share the color. Check whether the occupancy of the marked control at row 10, column 16 changes the passage at row 16, column 13. The selected plan ranks first among 4 eligible options with the retained priority.",
+          "decision": "preserve",
+          "previousHash": "79d3cc7356544a4399748d8d7a702dcfc6f2375e622deab975af78e328b2e03f",
+          "proposalHash": "79d3cc7356544a4399748d8d7a702dcfc6f2375e622deab975af78e328b2e03f",
+          "previousWords": 61,
+          "newWords": 61
+        },
+        "expectation": {
+          "legacy": "Check the green piece at row 10, column 16. Check which passages or platforms change while the control is held.",
+          "previous": "Check whether the green piece moves from row 11, column 16 to row 10, column 16. Check whether the passages and the temporary supports change when the green piece occupies the control at row 10, column 16.",
+          "previousSignature": "exact-a1cb4d392a909807bc51ac3c542760155832b71a2a198ce272466ad8e1cc865b",
+          "proposal": "Check whether the green piece moves from row 11, column 16 to row 10, column 16. Check whether the passages and the temporary supports change when the green piece occupies the control at row 10, column 16.",
+          "decision": "preserve",
+          "previousHash": "07841e400178734c7c6e3b2f2078c1a6038f95ccd4c0cc75b0e1b29968185238",
+          "proposalHash": "07841e400178734c7c6e3b2f2078c1a6038f95ccd4c0cc75b0e1b29968185238",
+          "previousWords": 37,
+          "newWords": 37
+        },
+        "result": {
+          "legacy": "The orange piece stayed at row 5, column 16. The green piece moved from row 11, column 16 to row 10, column 16.",
+          "previous": "Up moved the green piece from row 11, column 16 onto the control at row 10, column 16 while the orange piece stayed at row 5, column 16. The passage at row 16, column 13 opened. 3 other passages stayed open.",
+          "previousSignature": "exact-165738f2887bff5186ee865935fea397eaa211b27571dd22bdee4aa1cd542763",
+          "proposal": "Up moved the green piece from row 11, column 16 onto the control at row 10, column 16 while the orange piece stayed at row 5, column 16. The passage at row 16, column 13 opened. 3 other passages stayed open.",
+          "decision": "preserve",
+          "previousHash": "d8e1aec22d73fd493ab213c5be1564bfad90ff352f3057753d4f703630a0d07b",
+          "proposalHash": "d8e1aec22d73fd493ab213c5be1564bfad90ff352f3057753d4f703630a0d07b",
+          "previousWords": 41,
+          "newWords": 41
+        }
+      }
+    },
+    {
+      "game": "SS07",
+      "sequence": 368,
+      "level": 7,
+      "sourceSha": "bfd8373355acf35ddb00ad0db7a2c67112d58462",
+      "capturedAt": {
+        "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:368:frame:e64ae2318a102178",
+        "sequence": 367,
+        "level": 7,
+        "stepIndex": 0
+      },
+      "fields": {
+        "reason": {
+          "legacy": "Holding the control at row 10, column 16 lets SIC compare the passages before and after this test.",
+          "previous": "The marked control at row 10, column 16 and the passages share the color. Check whether the release of the marked control at row 10, column 16 changes the passages. The selected plan ranks first among 3 eligible options with the retained priority.",
+          "previousSignature": "exact-dbd00ab5fbba428273107e998490b7d383d4b382e357644917566f2bd2bab705",
+          "proposal": "The marked control at row 10, column 16 and the passages share the color. Check whether the release of the marked control at row 10, column 16 changes the passages. The selected plan ranks first among 3 eligible options with the retained priority.",
+          "decision": "preserve",
+          "previousHash": "336391a03bff7c081e7e8f6786de55ed8f9a8bb40588fe3f9d91fb7ea4bb96c9",
+          "proposalHash": "336391a03bff7c081e7e8f6786de55ed8f9a8bb40588fe3f9d91fb7ea4bb96c9",
+          "previousWords": 43,
+          "newWords": 43
+        },
+        "expectation": {
+          "legacy": "Check the green piece at row 9, column 16. Check which passages or platforms change while the control is held.",
+          "previous": "Check whether the green piece moves from row 10, column 16 to row 9, column 16. Check whether the passages and the temporary supports change when the green piece releases the control at row 10, column 16.",
+          "previousSignature": "exact-a59beb83c96aa5a722f40e0b07a95817abb166b3e61d227e2c0ea6cc48d2803c",
+          "proposal": "Check whether the green piece moves from row 10, column 16 to row 9, column 16. Check whether the passages and the temporary supports change when the green piece releases the control at row 10, column 16.",
+          "decision": "preserve",
+          "previousHash": "e533a0fe4eae10198a83c0655d160dccb4728c1deef607894d44aff15a527adc",
+          "proposalHash": "e533a0fe4eae10198a83c0655d160dccb4728c1deef607894d44aff15a527adc",
+          "previousWords": 37,
+          "newWords": 37
+        },
+        "result": {
+          "legacy": "The orange piece stayed at row 5, column 16. The green piece moved from row 10, column 16 to row 9, column 16.",
+          "previous": "Up moved the green piece from row 10, column 16 to row 9, column 16 while the orange piece stayed at row 5, column 16. 3 visible passages stayed open. The passage at row 13, column 10 stayed closed.",
+          "previousSignature": "exact-0c2d65f8fcc0308efa5504ec687795ce9d05a4b100b58d5e7eead085a4d5e306",
+          "proposal": "Up moved the green piece from row 10, column 16 to row 9, column 16 while the orange piece stayed at row 5, column 16. 3 visible passages stayed open. The passage at row 13, column 10 stayed closed.",
+          "decision": "preserve",
+          "previousHash": "177642dbc053ec138b7556cfb6aadbdf29a5b9e21e38c01fcb7c4f2cd7da1b12",
+          "proposalHash": "177642dbc053ec138b7556cfb6aadbdf29a5b9e21e38c01fcb7c4f2cd7da1b12",
+          "previousWords": 39,
+          "newWords": 39
+        }
+      }
+    }
+  ]
+}

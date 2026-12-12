@@ -1,0 +1,505 @@
+{
+  "schema": "sic.lot2.campaign5.post-main.v1",
+  "branch": "codex/sic-clarity-lot-2",
+  "initial": "7314a0106521b9ca9aa370afbf7dc1a4b63babda",
+  "tested": "0681ed52370085531e6fdb374808fb13a671be38",
+  "before": "2e191ddfa839d757d4df14aa15dd9ed9f695b6c0",
+  "main": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01",
+  "mergeBase": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01",
+  "aheadBeforeReceipt": 51,
+  "behind": 0,
+  "afterSync": "2e191ddfa839d757d4df14aa15dd9ed9f695b6c0",
+  "afterSyncCode": "0681ed52370085531e6fdb374808fb13a671be38",
+  "unchangedSinceChecks": true,
+  "registryBlobs": {
+    "base": "fc903fd65068884fd9d77a5a47bd4457f7a9763f",
+    "main": "8f7a4e72e6d6deb206d36f8b0cda4262fe6a446d",
+    "after": "024d57cf1769fba7284576ea96f502bf46480794"
+  },
+  "registryCompare": {
+    "lost": 0,
+    "additions": [
+      [
+        "SS07",
+        126,
+        "result"
+      ],
+      [
+        "SS07",
+        138,
+        "result"
+      ],
+      [
+        "RECR",
+        31,
+        "result"
+      ],
+      [
+        "RECR",
+        62,
+        "result"
+      ],
+      [
+        "RECR",
+        123,
+        "result"
+      ],
+      [
+        "UPST",
+        15,
+        "result"
+      ],
+      [
+        "UPST",
+        18,
+        "result"
+      ],
+      [
+        "M0R0",
+        134,
+        "reason"
+      ],
+      [
+        "M0R0",
+        152,
+        "reason"
+      ],
+      [
+        "M0R0",
+        160,
+        "reason"
+      ]
+    ],
+    "otherLotsDiff": 0,
+    "otherSignatures": 11336,
+    "missingSlotsFromMain": 0
+  },
+  "nativeManifest": "../campaign-4/sources.json",
+  "nativeReplays": 0,
+  "live": {
+    "end": {
+      "game": "R11L",
+      "plan": "sic",
+      "actions": "97",
+      "levels": "6",
+      "message": "The game reports WIN."
+    },
+    "actions": [
+      3,
+      15,
+      35,
+      42,
+      43,
+      44,
+      52,
+      71,
+      97
+    ]
+  },
+  "retained": {
+    "run": 48675892782,
+    "artifact": 16470091302,
+    "importAndGuardTests": 6,
+    "games": {
+      "FT09": {
+        "actions": 75,
+        "fields": 225,
+        "white": {
+          "reason": 75,
+          "expectation": 75,
+          "result": 75
+        },
+        "orange": 0
+      },
+      "SPOR": {
+        "actions": 121,
+        "fields": 363,
+        "white": {
+          "reason": 89,
+          "expectation": 102,
+          "result": 113
+        },
+        "orange": 59
+      },
+      "ESCT": {
+        "actions": 118,
+        "fields": 354,
+        "white": {
+          "reason": 39,
+          "expectation": 101,
+          "result": 89
+        },
+        "orange": 125
+      }
+    },
+    "resets": {
+      "resets": 5,
+      "fields": 15,
+      "white": 11
+    },
+    "refreshed": false
+  },
+  "run": 48675892661,
+  "artifacts": [
+    {
+      "id": 16470177874,
+      "digest": "sha256:46ccdc7f31bfcb4765a61ff7d26ae4ad9d656036dc6dba96f41b677084476cfb"
+    },
+    {
+      "id": 16467819885,
+      "digest": "sha256:c62b65a004821d94761f9e2509bca5b5bca9272f5ddafe575394946d47889c27"
+    }
+  ],
+  "tests": 482,
+  "continuity": {
+    "games": 27,
+    "levels": 175,
+    "commands": 8551,
+    "continued": 4945,
+    "logSha256": "94be234ee2760ab0f5a91d84e61a6c353d82b25ccf549b667a972e59da884fcc"
+  },
+  "contact": {
+    "verified": true,
+    "fields": 33,
+    "images": 33,
+    "links": 73,
+    "colors": {
+      "prewritten": 2,
+      "composed_qualified": 31
+    },
+    "errors": [],
+    "registry": "00cdaec5702ab9c5b15c58e68eacbce8c137ec1dd35e785cfe977b3461be1a73",
+    "git": "0681ed52370085531e6fdb374808fb13a671be38",
+    "cases": [
+      [
+        "SS01",
+        37,
+        3,
+        4
+      ],
+      [
+        "SS01",
+        41,
+        3,
+        10
+      ],
+      [
+        "SS01",
+        56,
+        3,
+        13
+      ],
+      [
+        "SS01",
+        376,
+        3,
+        5
+      ],
+      [
+        "SS01",
+        434,
+        3,
+        2
+      ],
+      [
+        "SS01",
+        438,
+        3,
+        4
+      ],
+      [
+        "SS01",
+        439,
+        3,
+        4
+      ],
+      [
+        "SS01",
+        440,
+        3,
+        4
+      ],
+      [
+        "SS05",
+        90,
+        3,
+        9
+      ],
+      [
+        "SS05",
+        139,
+        3,
+        10
+      ],
+      [
+        "SS05",
+        140,
+        3,
+        8
+      ]
+    ]
+  },
+  "contactProjection": {
+    "SS01": {
+      "actions": 444,
+      "additional": {
+        "reason": 6,
+        "expectation": 8,
+        "result": 8
+      },
+      "matched": {
+        "reason": 6,
+        "expectation": 8,
+        "result": 8
+      },
+      "qualified": {
+        "reason": 6,
+        "expectation": 8,
+        "result": 8
+      }
+    },
+    "SS05": {
+      "actions": 393,
+      "additional": {
+        "reason": 3,
+        "expectation": 3,
+        "result": 3
+      },
+      "matched": {
+        "reason": 3,
+        "expectation": 3,
+        "result": 3
+      },
+      "qualified": {
+        "reason": 3,
+        "expectation": 3,
+        "result": 3
+      }
+    },
+    "CASC": {
+      "actions": 95,
+      "additional": {
+        "reason": 93,
+        "expectation": 93,
+        "result": 92
+      },
+      "matched": {
+        "reason": 93,
+        "expectation": 93,
+        "result": 92
+      },
+      "qualified": {
+        "reason": 93,
+        "expectation": 93,
+        "result": 92
+      }
+    },
+    "SC25": {
+      "actions": 153,
+      "additional": {
+        "reason": 151,
+        "expectation": 151,
+        "result": 0
+      },
+      "matched": {
+        "reason": 151,
+        "expectation": 151,
+        "result": 0
+      },
+      "qualified": {
+        "reason": 151,
+        "expectation": 151,
+        "result": 0
+      }
+    }
+  },
+  "browser": {
+    "registry": "00cdaec5702ab9c5b15c58e68eacbce8c137ec1dd35e785cfe977b3461be1a73",
+    "cases": 3888,
+    "colors": {
+      "composed_qualified": 9859,
+      "prewritten": 1805
+    },
+    "images": 11656,
+    "links": 544,
+    "fields": 11664,
+    "jumps": 726,
+    "captures": 62,
+    "destinations": 33095,
+    "games": [
+      [
+        "BP35",
+        397,
+        947,
+        1191,
+        20
+      ],
+      [
+        "SEQN",
+        46,
+        138,
+        138,
+        19
+      ],
+      [
+        "MEMO",
+        60,
+        180,
+        180,
+        15
+      ],
+      [
+        "SS07",
+        549,
+        1219,
+        1647,
+        161
+      ],
+      [
+        "RE86",
+        561,
+        1380,
+        1683,
+        22
+      ],
+      [
+        "COLM",
+        103,
+        225,
+        309,
+        14
+      ],
+      [
+        "R11L",
+        97,
+        291,
+        291,
+        23
+      ],
+      [
+        "LOGI",
+        30,
+        90,
+        90,
+        14
+      ],
+      [
+        "SELE",
+        117,
+        335,
+        351,
+        22
+      ],
+      [
+        "CWSE",
+        195,
+        554,
+        585,
+        25
+      ],
+      [
+        "M0R0",
+        210,
+        423,
+        630,
+        20
+      ],
+      [
+        "COMB",
+        90,
+        266,
+        266,
+        9
+      ],
+      [
+        "RECR",
+        134,
+        340,
+        402,
+        12
+      ],
+      [
+        "CGWL",
+        167,
+        331,
+        501,
+        13
+      ],
+      [
+        "DNOI",
+        59,
+        177,
+        177,
+        21
+      ],
+      [
+        "SK48",
+        348,
+        912,
+        1040,
+        17
+      ],
+      [
+        "SNAR",
+        163,
+        489,
+        489,
+        36
+      ],
+      [
+        "UPST",
+        72,
+        197,
+        216,
+        25
+      ],
+      [
+        "AR25",
+        255,
+        718,
+        765,
+        14
+      ],
+      [
+        "CATL",
+        48,
+        144,
+        144,
+        6
+      ],
+      [
+        "CATR",
+        121,
+        332,
+        363,
+        24
+      ],
+      [
+        "CONN",
+        66,
+        171,
+        198,
+        12
+      ]
+    ]
+  },
+  "dom": {
+    "from": "7a8d6011c4ca997840d8dec5ebd368573063087d",
+    "to": "0681ed52370085531e6fdb374808fb13a671be38",
+    "retainedWhite": 9849,
+    "retainedOrange": 1805,
+    "newWhite": 10,
+    "verified": true,
+    "sha256": "725d5e605fd2a3cad79cadfbf96b9ee643bb30d38958feb6fd8a6713b91a38b8"
+  },
+  "quality": {
+    "white": 9859,
+    "orange": 1805,
+    "triplets": 2463,
+    "moments": 1120,
+    "complete": 1095,
+    "cases": 231,
+    "sha256": "c3bdb2c2dfd24feba365da012e08dc4f1ecb9fbbe7a20d6d1f992f8af2514f1f"
+  },
+  "sampleArchiveSha256": "741a8c75ea7422f273d7c894ccce0c99884b681a185bb18b7a33328fcb278559"
+}

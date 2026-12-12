@@ -2366,8 +2366,14 @@ function retainResolutionReturn({ sessionId, sequence, action, before, next, dec
     const plan = decision?.level === before.level && decision.phase === 'authorised_not_executed' ? readNativeResolution(decision) : null;
     const outcome = acquired ? readNativeResolution(acquired)?.outcome : null;
     const gate = plan?.explorationTrial?.pressure?.gate;
+    // When a click leaves the 96-action queue, keep the same bounded evidence
+    // as the detailed view. The largest change may be far from the click.
+    const click = plan && action.id === 6 && before.level === next.level && before.state === next.state
+      && plan.subjects.some(subject => subject.label === 'Clicked area')
+      ? captureDecisionSprites(plan, before.frame, next.frame) : undefined;
     const receipt = observeDirectionalReturn({ sessionId, sequence, command: action.id, fromLevel: before.level, toLevel: next.level,
       ...(action.id === 6 ? { clickPosition: [action.data.x, action.data.y] } : {}),
+      ...(click ? { decision: click } : {}),
       frameCount: Math.max(1, next.frames.length),
       explorationTrial: plan?.explorationTrial, explorationStep: plan?.nextIndex ?? undefined,
       completionEvidence: measureCompletionBars(before.frame, next.frames, next.levelsCompleted > before.levelsCompleted),

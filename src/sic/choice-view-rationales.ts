@@ -1,5 +1,5 @@
 import { choiceRationale } from './choice-rationale.ts';
-import { action, check, compareTerms, count, input, noun, pair, relate, sentences, site, type Clause } from './reasoning-english.ts';
+import { action, check, compareTerms, count, input, noun, pair, relate, sentences, site, such, type Clause } from './reasoning-english.ts';
 type Box=readonly [number,number,number,number];
 const at=(box:Box)=>site(box[0]+1,box[1]+1,'pixel');
 const command=(ref:string)=>input(Number(ref.replace(/^ACTION/,'')));
@@ -11,6 +11,22 @@ export interface StableViewFacts {
 export function stableViewChoice(f:StableViewFacts,evidence:readonly string[]){
   const clauses:Clause[]=[];
   const sample=noun('sample',{of:pair(count('pixel',f.width,undefined,'horizontal'),count('pixel',f.height,undefined,'vertical'))});
+  if (f.window && f.command === 'ACTION6' && f.checked.length === 1
+    && f.checked[0]?.matches === 1 && f.checked[0].ref === evidence[0]
+    && f.window[2]-f.window[0]+1 === f.width && f.window[3]-f.window[1]+1 === f.height) {
+    const start = at(f.window), source = site(f.reference[0]+2, f.reference[1]+2, 'pixel');
+    const click = noun('click', { location: site(f.window[0]+Math.floor(f.width/2)+1, f.window[1]+Math.floor(f.height/2)+1, 'pixel') });
+    const why = sentences(
+      action('compare', { subject: such('SIC'), tense: 'past', object: count('window', f.examined),
+        destination: { preposition: 'with', term: noun('sample', { location: source,
+          of: pair(count('pixel', f.width, undefined, 'horizontal'), count('pixel', f.height, undefined, 'vertical')) }) } }),
+      action('be', { subject: noun('window', { location: start }), object: noun('match', { modifier: 'unique' }) }),
+      action('use', { subject: such('SIC'), object: click,
+        purpose: check(action('complete', { subject: noun('match', { article: 'this', modifier: 'exact' }), object: noun('level') })) }));
+    return choiceRationale('view.submit_only_exact_window', why, { ...f }, evidence, {
+      expected: check(action('advance', { subject: noun('counter', { of: noun('level') }), destination: { preposition: 'after', term: click } })),
+    });
+  }
   if(f.window){
     clauses.push(action('match',{subject:count('window',1,f.examined),object:sample}));
     clauses.push(check(action('satisfy',{subject:noun('selection',{of:noun('match',{modifier:'unique',location:at(f.window)})}),object:noun('condition',{of:noun('level')})})));
