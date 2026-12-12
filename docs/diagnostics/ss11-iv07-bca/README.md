@@ -28,3 +28,26 @@ Le contrôle exige le crédit à A82 dans les deux bras, l’égalité de leurs 
 Les **322 commandes et leurs empreintes de transition** sont identiques. Les 82 premières commandes correspondent aussi au rejeu IV‑07 qualifié. Dans le bras BCA, la règle a examiné 112 décisions après le premier crédit. Aucun essai n’a réuni les conditions d’admission. Le raccordement a donc été évalué sur le parcours continu, et le gain potentiel d’un essai exécuté par cette règle reste à mesurer.
 
 Un contrôle local de la règle a vérifié l’activation après crédit, l’abstention en cas de cibles concurrentes, le refus d’un doublon après exécution et la réadmission après changement du rayon observé.
+
+## Fusion des branches et intégration native dans PRSM
+
+La branche contient les deux fusions Git, BCA‑02d réversibilité à `b2a842022` et Inner Voice à `b9c8d95c`. Les conflits dans les trois fichiers du banc SS11 ont été résolus en gardant le rejeu continu. Dans le moteur de PRSM, le comparateur BCA établit séparément les retours de mesure et de séparation. Inner Voice peut préserver une séparation attestée malgré l’échec d’une mesure. Le moteur ne réemploie cette préférence au niveau suivant qu’après un contraste attesté et seulement à égalité des lecteurs avant la première mesure.
+
+| Variante native | Rappel du rôle BCA | Révision Inner Voice | Crédits | Gestes |
+| --- | --- | --- | ---: | ---: |
+| Référence | Retiré | Retirée | 6 | 33 |
+| BCA | Actif | Retirée | 6 | 29 |
+| Inner Voice | Retiré | Active | 6 | 33 |
+| BCA + Inner Voice | Actif | Active | 6 | 28 |
+
+Les bras BCA et combiné ont les mêmes 23 premiers gestes et retours. Au geste 24, sur la même grille, le premier clique à gauche et le second à droite. La décision combinée cite la séparation et son contre-exemple. La référence conserve le comparateur natif pour mesurer et répondre. Le retrait porte sur le rappel de rôle qui fait l’objet du raccord.
+
+Lancer les quatre bras `reference`, `bca`, `inner`, `combined` dans des processus distincts avec Node 24.
+
+```text
+node docs/diagnostics/ss11-iv07-bca/prsm-native.mjs <bras> <dossier-de-sortie>
+node docs/diagnostics/ss11-iv07-bca/prsm-native.mjs compare <dossier-de-sortie>
+python -B docs/diagnostics/ss11-iv07-bca/prsm-browser.py dist <dossier-de-sortie>/prsm-combined.json
+```
+
+Le dernier contrôle utilise Playwright et Chromium, avec `CHROMIUM_PATH` facultatif. Il compare les commandes et les retours observés dans l’interface SIC au parcours mesuré par le banc natif.
