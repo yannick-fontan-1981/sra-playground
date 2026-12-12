@@ -1,3 +1,13 @@
+# BCA-02 · Clôture scientifique · 12 décembre 2026
+
+**Transfert spontané absent sur Les deux conduites.** [Verdict et quatre vues](BCA-02/README.md) · [Journal](BCA-02/journal.md) · [Point A17](BCA-02/A17.md) · [Prompt proposé pour BCA-02b](BCA-02/PROMPT-BCA-02b.md).
+
+Branche `experiment/sic-bca-02-transfert-20261212` depuis `e25949f24133052bc1c7e2c659191b28da39748e`. Gel `720ba3a1`, banc `a745939e`, sceau `9369a48b`, cible et exécution `ae1fd08d`, [reçus 9f409d7c](https://github.com/yannick-fontan-1981/sra-playground/commit/9f409d7c2998ece96056a7ac9f000bbdb057ad13). Série 6, relecture croisée réussie des quatre parties, des comptages V8 et des 220 tickets. A1 rapproche le turquoise de deux segments du cadre droit. A28 distingue les positions des disques. A55 utilise la proposition de gauche pour préparer un autre test. Seule A gagne. La cible révélée a désormais le statut de matériel de développement.
+
+La référence testée reste `e2b163365c6dbd3c8e41c51d9d56ef4502ce8864`, livraison historique v388. Pendant l’étape, [main a intégré le lot 4 par la PR 323](https://github.com/yannick-fontan-1981/sra-playground/pull/323) à `0831c47de2efed3467355569a24bf52a3ac141e9`. Le [Site](https://sra-playground.yannick-fontan.chatgpt.site) indique une publication réussie v389, source `094653f54428c25ce0a52314a46d3d1c19ff869c`. Constat de métadonnées, sans requalification de cette version. Aucun changement BCA-02 hors de ce dossier, aucune fusion ou publication par ce chantier. Les passages ci-dessous conservent les états historiques.
+
+Pour reprendre, suivre les commandes de [reproduction du bilan](BCA-02/README.md#provenance-et-reproduction). Vérifier les quatre archives existantes. Ne jamais réutiliser cette cible comme épreuve inédite.
+
 # BCA-02 · Série 5 · Verdict de la paire réservée
 
 Les quatre sessions ont été exécutées en série sur [ae1fd08d](https://github.com/yannick-fontan-1981/sra-playground/commit/ae1fd08df2c904bace8bb70458d3fd74af8d66d7), sans modification. [Reçus et compteurs V8](BCA-02/recus/index.json) et [relecture des tickets](BCA-02/relecture.mjs). Les 220 commandes et retours sont réconciliés avec la cible. Quatre sessions distinctes, toutes de 55 clics. A gagne, B perd, avec et sans correspondance. Même soumission à gauche en (16,29) sur les mêmes observations publiques. Le contrat d’un transfert spontané échoue.
