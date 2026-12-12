@@ -3,8 +3,13 @@ on:
   push:
     branches: [codex/sic-clarity-lot-2]
     paths:
+      - '.github/workflows/sic-lot2-c14.yml'
+      - 'docs/diagnostics/sic-clarity-lot-2/campaign-14/*.mjs'
+      - 'docs/diagnostics/sic-clarity-lot-2/campaign-14/verdicts.json'
       - 'src/sic/load-reading.ts'
       - 'src/sic/load-reviews.json'
+      - 'src/sic/load-join*.ts'
+      - 'src/sic/load-join-reviews.json'
       - 'src/sic/decision-reading.ts'
       - 'src/sic/preview-compatibility.ts'
 permissions:
@@ -39,6 +44,24 @@ jobs:
           gh api "repos/{owner}/{repo}/actions/artifacts/16460431831/zip" > /tmp/public.zip
           echo '9a8f67d26771c76d6088a6568d5889988235a3b840dd546303ad91779d224a43  /tmp/public.zip' | sha256sum -c -
           unzip -p /tmp/public.zip 'CGWL/native.jsonl.audit.jsonl.gz' > /tmp/actions.gz
+          unzip -q /tmp/c13.zip 'field-review-viewer/*.json.gz' -d /tmp
+          mkdir /tmp/replay
+          while read -r id sha; do
+            gh api "repos/{owner}/{repo}/actions/artifacts/$id/zip" > "/tmp/$id.zip"
+            echo "$sha  /tmp/$id.zip" | sha256sum -c -
+            unzip -oq "/tmp/$id.zip" -d /tmp/replay
+          done <<'ARTIFACTS'
+          16631095057 225e9a3816584bd78c59ddd7f94871a450fd0154428c003eaa37d084f641ec6a
+          16630971169 6141d9c87eb532b5142a603f6de8b7d015b0a7ad21667601a169386def8d5008
+          16630656565 d91a1edc399a0ae4862cb455c45801489725b7ce5110c4a6827d3815b04119f4
+          16630360220 863bd05ca1860479591345b5ce1e50d3853d5779c298b5f862e4bfe8a385b66f
+          16630213064 c16e328076f618f7cf7af2eb2749c5295bd390f6a153114ce945ba4fba1ef7ca
+          16629756427 2e86cdb58acd0c92ec2a2efcd56d8c14ca8e27429de6404f00a5b71a47cf05fa
+          16629582844 8f1d011370b710ec159a54482d23c7d1eafe17c06c58709b6bd5291d101d2280
+          16629519812 d5d1dbca04e095a9d8a36ff60512b36717f7db0c67145cf9eb6156affd6984ab
+          16629089599 c72b54acfb07eae88e66c9046f3dd2e00c1f73174b3131afb61dfe803ab9ac23
+          16631492994 0eb0fe392629170ee715e717ab0b77b79105d38fe17b8c365cbf9dfad2a513a9
+          ARTIFACTS
       - name: Read the public boards and decisions
         run: |
           test "$(git rev-parse HEAD:src/sic/exact-field-reviews.json)" = 9cf709abaf29702f51e1c85fc20977f2b7fd3a7e
@@ -48,6 +71,7 @@ jobs:
           test "$(git rev-parse HEAD:src/sic/choice-rationale-reviewed.json)" = 8c92978c36e471ad7cb8d97183d55a7b8bf97b0b
           test "$(git rev-parse HEAD:docs/diagnostics/sic-clarity-lot-2/campaign-12/checks/overlap.json)" = 204d1bf16fa50cfba5e8f59818ac62ff861ab9b3
           node "$D/read.mjs"
+          node "$D/join.mjs" /tmp/replay /tmp/field-review-viewer
           node "$D/../campaign-13/supplement/retention.mjs"
       - uses: actions/upload-artifact@v4
         if: always()

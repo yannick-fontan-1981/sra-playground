@@ -1792,6 +1792,556 @@
     "choices": "d29761cf91fd312952afcafd2d2f124103b48944058cb60e1e930c784e3066c8"
   },
   {
+    "game": "CONN",
+    "sequence": 1,
+    "field": "reason",
+    "level": 1,
+    "signature": "06ec7718615ffcf9671f526afe6275835a6f84fc6be77a12175b35677f78174e",
+    "choices": "c29fb779da3c867693fe83e3ce4b17450a477609e9684ff802c2b892ec93163a"
+  },
+  {
+    "game": "CONN",
+    "sequence": 1,
+    "field": "expectation",
+    "level": 1,
+    "signature": "113ea089b1825fee4e03a06abe497a19426b0c30ea33d2ac50a575554fdb3b9b",
+    "choices": "c29fb779da3c867693fe83e3ce4b17450a477609e9684ff802c2b892ec93163a"
+  },
+  {
+    "game": "CONN",
+    "sequence": 1,
+    "field": "result",
+    "level": 1,
+    "signature": "8790624caa69a072d2e787b2cd301a7914c9e72f127319594ad3cb6d3c2d1f8d",
+    "choices": "c29fb779da3c867693fe83e3ce4b17450a477609e9684ff802c2b892ec93163a"
+  },
+  {
+    "game": "CONN",
+    "sequence": 2,
+    "field": "reason",
+    "level": 1,
+    "signature": "97a793189ce58fcaf71fd688cb01eab8662e8e712f360e3692d9d934eea839e7",
+    "choices": "ac3cea840e7505d88596818a2af68424fa81d389e0dec3f4166a8455956f5ad1"
+  },
+  {
+    "game": "CONN",
+    "sequence": 2,
+    "field": "expectation",
+    "level": 1,
+    "signature": "a82c2c34024d5e3dd36ec346d9a516d6f3923e8e82574d4e62647bc73adf46c0",
+    "choices": "ac3cea840e7505d88596818a2af68424fa81d389e0dec3f4166a8455956f5ad1"
+  },
+  {
+    "game": "CONN",
+    "sequence": 3,
+    "field": "reason",
+    "level": 1,
+    "signature": "2ae4cee8ac8b4a73444e87654482645491acd4e4cc1f260138dc87948a33f948",
+    "choices": "6cc11376bcfff36611fad7544851a431769ee99b8657f117e18fc19900941681"
+  },
+  {
+    "game": "CONN",
+    "sequence": 3,
+    "field": "expectation",
+    "level": 1,
+    "signature": "9379302339f13e79ffe6f1bd480b9461be946fec5e477788c7e26f00336a86b6",
+    "choices": "6cc11376bcfff36611fad7544851a431769ee99b8657f117e18fc19900941681"
+  },
+  {
+    "game": "CONN",
+    "sequence": 4,
+    "field": "reason",
+    "level": 1,
+    "signature": "277afc298535ce8dc28a1be956058880b2f6a3fd153612131959902755063a76",
+    "choices": "d3e4a9495aa49994f90b1659be84f89ffce5e653a1712143134c3b1515d664cf"
+  },
+  {
+    "game": "CONN",
+    "sequence": 4,
+    "field": "expectation",
+    "level": 1,
+    "signature": "140225e80df1f43cbc8839a5e5db3db96426fe9023a1a64936cb5d66a7844ba5",
+    "choices": "d3e4a9495aa49994f90b1659be84f89ffce5e653a1712143134c3b1515d664cf"
+  },
+  {
+    "game": "CONN",
+    "sequence": 5,
+    "field": "reason",
+    "level": 1,
+    "signature": "2809900800a87b4eba00a6d4400da2d2a53cb75f77b5d834f7db399206f8bdd8",
+    "choices": "393db385179109c8ccd38b6515efb3607c8bda9d0c53368500492a28f85dcea9"
+  },
+  {
+    "game": "CONN",
+    "sequence": 5,
+    "field": "expectation",
+    "level": 1,
+    "signature": "a4c50649c14f0f02e54cbfe4e2a03722729b8c389c28cfc5d89765fbe88c6037",
+    "choices": "393db385179109c8ccd38b6515efb3607c8bda9d0c53368500492a28f85dcea9"
+  },
+  {
+    "game": "CONN",
+    "sequence": 6,
+    "field": "reason",
+    "level": 1,
+    "signature": "d4f1a109091462a54f1c00659a5767da5189ae3c3ce8e051f73844f3fdafb67d",
+    "choices": "784c1062a54d91aaa738fb5653ffa2c6f940106e137f598028df94cb3e62e137"
+  },
+  {
+    "game": "CONN",
+    "sequence": 6,
+    "field": "expectation",
+    "level": 1,
+    "signature": "c6381765b05758770337fc7ef1148d3333964820cb69c587cd8f64efe018f6c5",
+    "choices": "784c1062a54d91aaa738fb5653ffa2c6f940106e137f598028df94cb3e62e137"
+  },
+  {
+    "game": "CONN",
+    "sequence": 6,
+    "field": "result",
+    "level": 1,
+    "signature": "53adbcc1886a6e78309927aad77f49d1e3da066ee4025af95527ea4ab4ab214f",
+    "choices": "784c1062a54d91aaa738fb5653ffa2c6f940106e137f598028df94cb3e62e137"
+  },
+  {
+    "game": "CONN",
+    "sequence": 7,
+    "field": "reason",
+    "level": 1,
+    "signature": "0c7ca51ed57f203ff333e7838bc5db220d087c710273dd3f6fac6806300fb668",
+    "choices": "44b0c259eedf2d4fe212fe16fb1c1c9e1cd593f96b415668dc37e3ebe9bcbd9b"
+  },
+  {
+    "game": "CONN",
+    "sequence": 7,
+    "field": "expectation",
+    "level": 1,
+    "signature": "651635160f7ecb8849700930df9cb50335de2517e05e2a6483bbfb3b4f1aea20",
+    "choices": "44b0c259eedf2d4fe212fe16fb1c1c9e1cd593f96b415668dc37e3ebe9bcbd9b"
+  },
+  {
+    "game": "CONN",
+    "sequence": 7,
+    "field": "result",
+    "level": 1,
+    "signature": "88493207d5c093e45c19622b65fe40640023cd3387cd4047222500774a41716a",
+    "choices": "44b0c259eedf2d4fe212fe16fb1c1c9e1cd593f96b415668dc37e3ebe9bcbd9b"
+  },
+  {
+    "game": "CONN",
+    "sequence": 8,
+    "field": "reason",
+    "level": 1,
+    "signature": "ed174038a45adc723494853f36b10bf819efeaa3555db8eaa89de38873ade1ad",
+    "choices": "4695df5e262edf980c6780b1cfe117a398a856f1048bf3a78f22a071fab6700e"
+  },
+  {
+    "game": "CONN",
+    "sequence": 8,
+    "field": "expectation",
+    "level": 1,
+    "signature": "78c4e3190e554c34d2ffd710e36a6ef9fa1847e40ff2f0767d5edf740545f553",
+    "choices": "4695df5e262edf980c6780b1cfe117a398a856f1048bf3a78f22a071fab6700e"
+  },
+  {
+    "game": "CONN",
+    "sequence": 9,
+    "field": "reason",
+    "level": 1,
+    "signature": "ce9eff97d8f88edbedb5878ec6a978649d3254eeba23f8fb879c333559b5c10d",
+    "choices": "e1b1508e4b09bbb115850c5d9d5d0be65c116ddaa7570bb813fc90e38a198dc2"
+  },
+  {
+    "game": "CONN",
+    "sequence": 9,
+    "field": "expectation",
+    "level": 1,
+    "signature": "c73575b1c8fc7b1920a91c1625994c23e6851c0bc76b0be7594f5cb417a2560c",
+    "choices": "e1b1508e4b09bbb115850c5d9d5d0be65c116ddaa7570bb813fc90e38a198dc2"
+  },
+  {
+    "game": "CONN",
+    "sequence": 10,
+    "field": "reason",
+    "level": 1,
+    "signature": "0147880a12a15fee9257784079e5647fbd0949ec1a94adf0627b87f4fdc1498f",
+    "choices": "453881df2827caabd52300fda19b9e617f8f414006cf1d6f72ffb75c01058f89"
+  },
+  {
+    "game": "CONN",
+    "sequence": 10,
+    "field": "expectation",
+    "level": 1,
+    "signature": "4dd9b041cfe78fe76e92634a1ea1bf52778336fc8258e13416a852002b918b3d",
+    "choices": "453881df2827caabd52300fda19b9e617f8f414006cf1d6f72ffb75c01058f89"
+  },
+  {
+    "game": "CONN",
+    "sequence": 11,
+    "field": "reason",
+    "level": 1,
+    "signature": "c9f4981d00c199829bd5e81574345517ce4cb3ed88f6290d92b88805d8009b51",
+    "choices": "23ce7a32abf0798d57cf8179d09c8fd0956fb75319b61f19280cfbd5853bf2bf"
+  },
+  {
+    "game": "CONN",
+    "sequence": 11,
+    "field": "expectation",
+    "level": 1,
+    "signature": "61573fa04469e318070b5f50974130592d69d8097fdbe74f73a5bed6ca935ded",
+    "choices": "23ce7a32abf0798d57cf8179d09c8fd0956fb75319b61f19280cfbd5853bf2bf"
+  },
+  {
+    "game": "CONN",
+    "sequence": 12,
+    "field": "reason",
+    "level": 1,
+    "signature": "2e5589e00a847a2af0c97a16a624d620e85c1a605387141e9bcd7bd107e7c5ca",
+    "choices": "751c2ece74905a236fba05212428804617d46a5960c4f4d06ada2baa6507dd28"
+  },
+  {
+    "game": "CONN",
+    "sequence": 12,
+    "field": "expectation",
+    "level": 1,
+    "signature": "331f3aab6d1507c9591f733b9a56846044a2f366b5785305d0de8f4f4d8c0db3",
+    "choices": "751c2ece74905a236fba05212428804617d46a5960c4f4d06ada2baa6507dd28"
+  },
+  {
+    "game": "CONN",
+    "sequence": 12,
+    "field": "result",
+    "level": 1,
+    "signature": "12efaa9010f5db56f6d47028608b767b65026eeecb2d1868fe38b273a029fcd1",
+    "choices": "751c2ece74905a236fba05212428804617d46a5960c4f4d06ada2baa6507dd28"
+  },
+  {
+    "game": "CONN",
+    "sequence": 14,
+    "field": "reason",
+    "level": 1,
+    "signature": "da7be9f6bc6c62eaac65d519cabe8fdb94c2ee43c74c66279a635775e24b8791",
+    "choices": "464945a88c7d135fa3f225d6ea30dc6c0f49a2a8a182a4bccec8e4209a3bc401"
+  },
+  {
+    "game": "CONN",
+    "sequence": 14,
+    "field": "expectation",
+    "level": 1,
+    "signature": "a9f3b3ac3d36bf07d239c20bcd0fd9f56e39384b9d95103bd1890b3775dd3296",
+    "choices": "464945a88c7d135fa3f225d6ea30dc6c0f49a2a8a182a4bccec8e4209a3bc401"
+  },
+  {
+    "game": "CONN",
+    "sequence": 14,
+    "field": "result",
+    "level": 1,
+    "signature": "d4e17e7fa599b98ea751bd225fdd1ff93e0491db164ca6752c1dd9c7166662bd",
+    "choices": "464945a88c7d135fa3f225d6ea30dc6c0f49a2a8a182a4bccec8e4209a3bc401"
+  },
+  {
+    "game": "CONN",
+    "sequence": 16,
+    "field": "reason",
+    "level": 1,
+    "signature": "cca8acb2f80fa248b89e3e132b3ffdfbd93cb2f89b27e452fd7a0beb26df9fd2",
+    "choices": "33ff73c6ddd4ecaee16f85954b9c7b418b1e74c69f1aaa7fa2d1b122cc1aa3ca"
+  },
+  {
+    "game": "CONN",
+    "sequence": 16,
+    "field": "expectation",
+    "level": 1,
+    "signature": "39b5274f935f674c79e186d2504d97dcaf1e4f0551abd11c02165ad8d48fc5e4",
+    "choices": "33ff73c6ddd4ecaee16f85954b9c7b418b1e74c69f1aaa7fa2d1b122cc1aa3ca"
+  },
+  {
+    "game": "CONN",
+    "sequence": 17,
+    "field": "reason",
+    "level": 1,
+    "signature": "7fa9c0066993de616ce9c88444e0c349f354ecffc51cbb6477dab59aa41c753f",
+    "choices": "8e9220a6b8cd2fc736e99c135b65bddf805e96e59b213e64448c3cfc47f0236a"
+  },
+  {
+    "game": "CONN",
+    "sequence": 17,
+    "field": "expectation",
+    "level": 1,
+    "signature": "5e5592b63b1ec1f6dcc7085df4056ea9e4ac1d82e0c9a13847b1720b67240864",
+    "choices": "8e9220a6b8cd2fc736e99c135b65bddf805e96e59b213e64448c3cfc47f0236a"
+  },
+  {
+    "game": "CONN",
+    "sequence": 18,
+    "field": "reason",
+    "level": 1,
+    "signature": "fc83c0c0fb061badd720788936f8a4d1de1c781cdeb0acd2f194023e0bb6181c",
+    "choices": "81f9103fea6c1090a13eb82316d7a73311deb3088527b108026d1ecca0ef1f17"
+  },
+  {
+    "game": "CONN",
+    "sequence": 18,
+    "field": "expectation",
+    "level": 1,
+    "signature": "cf597eaf73d30663101b3c93bac73ec43898c945b138f240a46280cc99a6f2a4",
+    "choices": "81f9103fea6c1090a13eb82316d7a73311deb3088527b108026d1ecca0ef1f17"
+  },
+  {
+    "game": "CONN",
+    "sequence": 19,
+    "field": "reason",
+    "level": 1,
+    "signature": "61348774a8ed48b30a762b007e89bb611a8a7de2084d76e189920c46a7ebcffe",
+    "choices": "38663d4fafba90baf28869b7358a9f3ff3cb7b3115f3f2fa9b816968985df3c9"
+  },
+  {
+    "game": "CONN",
+    "sequence": 19,
+    "field": "expectation",
+    "level": 1,
+    "signature": "2901bb5a224df5e134013b47c4c1c6de72070cbcf654704aa55aad038f75e0e8",
+    "choices": "38663d4fafba90baf28869b7358a9f3ff3cb7b3115f3f2fa9b816968985df3c9"
+  },
+  {
+    "game": "CONN",
+    "sequence": 20,
+    "field": "reason",
+    "level": 1,
+    "signature": "3ffce734215a6ca6d153f53c6ce3c13a5d1557bc3ed195b5d766e82dc3957773",
+    "choices": "b1a1eee7a2a65cf90772d63bfe81cb0d94bb15cfb9b4abc50bc15880f29efe76"
+  },
+  {
+    "game": "CONN",
+    "sequence": 20,
+    "field": "expectation",
+    "level": 1,
+    "signature": "befeff351814e95384bf92e7d7bc57a1fd2a070a94293b24433c502e9d25f71e",
+    "choices": "b1a1eee7a2a65cf90772d63bfe81cb0d94bb15cfb9b4abc50bc15880f29efe76"
+  },
+  {
+    "game": "CONN",
+    "sequence": 21,
+    "field": "reason",
+    "level": 1,
+    "signature": "efb88a1bd19a6bccbac9b0b03b54c0bfb1f7e499690be8e621eeeee80bcaab2e",
+    "choices": "1cf85c42b899f4e7d564c2d167cc6780b8909500dfc5cc4fddd3658a136db704"
+  },
+  {
+    "game": "CONN",
+    "sequence": 21,
+    "field": "expectation",
+    "level": 1,
+    "signature": "a4c257a7f9bfb136d4f789b94da85a2afb3e43813b4b6c68acc23d5aeefcc4b3",
+    "choices": "1cf85c42b899f4e7d564c2d167cc6780b8909500dfc5cc4fddd3658a136db704"
+  },
+  {
+    "game": "CONN",
+    "sequence": 21,
+    "field": "result",
+    "level": 1,
+    "signature": "d6c681afc8bb14f46a33f626a1f9a500d3730db6d01710a8e78b14f83413c432",
+    "choices": "1cf85c42b899f4e7d564c2d167cc6780b8909500dfc5cc4fddd3658a136db704"
+  },
+  {
+    "game": "CONN",
+    "sequence": 23,
+    "field": "reason",
+    "level": 1,
+    "signature": "f4736537150396b28dc46cfdc5a1735d06aa024af0661b9bb715613c4a7f9704",
+    "choices": "0d4c3136c7cdec8c5a0d882b4ea55ee3b5a557d507b07d329c75ef18be058569"
+  },
+  {
+    "game": "CONN",
+    "sequence": 23,
+    "field": "expectation",
+    "level": 1,
+    "signature": "d5006fadbf654b05e5008f99248b79af2e7a05f14cc0df85800425e834323be8",
+    "choices": "0d4c3136c7cdec8c5a0d882b4ea55ee3b5a557d507b07d329c75ef18be058569"
+  },
+  {
+    "game": "CONN",
+    "sequence": 25,
+    "field": "reason",
+    "level": 1,
+    "signature": "f433e1d26b198367ac51f734d0ffe25358644897ea95784bb95c2d9d41b66312",
+    "choices": "15cb2eaf52003c7481b0c3f2f8b170dcd5f83fabf36c868c9ecc5b4bdef6f4e8"
+  },
+  {
+    "game": "CONN",
+    "sequence": 25,
+    "field": "expectation",
+    "level": 1,
+    "signature": "eb8e36cb49e964e6dcfc6172f29be05fc15cfe2a91001709c8a672b0b4eb9fd3",
+    "choices": "15cb2eaf52003c7481b0c3f2f8b170dcd5f83fabf36c868c9ecc5b4bdef6f4e8"
+  },
+  {
+    "game": "CONN",
+    "sequence": 27,
+    "field": "reason",
+    "level": 1,
+    "signature": "dc6eaa49488661b681086f1723b4c8d2176fc85207c020052d214a62e0f40885",
+    "choices": "10ab508eebba05e2389cfddf98cbc4e0d1863ff51e75732760f1091f8978b48c"
+  },
+  {
+    "game": "CONN",
+    "sequence": 27,
+    "field": "expectation",
+    "level": 1,
+    "signature": "9f2d9148b2113aeb991dd01106137a927c1515fe72127da16e7bc90dae815d7d",
+    "choices": "10ab508eebba05e2389cfddf98cbc4e0d1863ff51e75732760f1091f8978b48c"
+  },
+  {
+    "game": "CONN",
+    "sequence": 28,
+    "field": "reason",
+    "level": 1,
+    "signature": "56460996040772a9d8e0c6b7f72fd8c71979ceec0330e3c2402ec1ebfd135128",
+    "choices": "69c100158e0a3be002975ddedbef143ceae2dd8f61420bcdbf4d883d26482fee"
+  },
+  {
+    "game": "CONN",
+    "sequence": 28,
+    "field": "expectation",
+    "level": 1,
+    "signature": "035d589da1fd2c4120b65a267ee880fc8d0ed85bdd7e2a60ab439f999de0b58b",
+    "choices": "69c100158e0a3be002975ddedbef143ceae2dd8f61420bcdbf4d883d26482fee"
+  },
+  {
+    "game": "CONN",
+    "sequence": 29,
+    "field": "reason",
+    "level": 1,
+    "signature": "93b93d939698df40870ecde9fe42b104d278217c3d6095f6de693a2862bb4274",
+    "choices": "6289c6baf7634cbeebe51d6d4b925135614f7ecce272e6d3a835decf9623cf00"
+  },
+  {
+    "game": "CONN",
+    "sequence": 29,
+    "field": "expectation",
+    "level": 1,
+    "signature": "bfbd0feaa05e18ca7895a6940d759de721566fdb114b1f28b74e7724f45f3ebb",
+    "choices": "6289c6baf7634cbeebe51d6d4b925135614f7ecce272e6d3a835decf9623cf00"
+  },
+  {
+    "game": "CONN",
+    "sequence": 30,
+    "field": "reason",
+    "level": 2,
+    "signature": "35ece7f1fd0617f7f4d8375f3154d6a0d28da79f4d0c6ebb7a973f4d9158ef45",
+    "choices": "9b933b18833e5c6711ce27e7fafd07677a6c0b2d3dbd9e9bc0703c1ff4676288"
+  },
+  {
+    "game": "CONN",
+    "sequence": 30,
+    "field": "expectation",
+    "level": 2,
+    "signature": "b92372653b986051257f3613b097890dc989b7993dd509442fc01333a3b893e3",
+    "choices": "9b933b18833e5c6711ce27e7fafd07677a6c0b2d3dbd9e9bc0703c1ff4676288"
+  },
+  {
+    "game": "CONN",
+    "sequence": 30,
+    "field": "result",
+    "level": 2,
+    "signature": "b0f286d84247957dcfc3ddf445ebc14d876445700d34bf51f3c6b1cf5b6cc8af",
+    "choices": "9b933b18833e5c6711ce27e7fafd07677a6c0b2d3dbd9e9bc0703c1ff4676288"
+  },
+  {
+    "game": "CONN",
+    "sequence": 31,
+    "field": "reason",
+    "level": 2,
+    "signature": "5342d11d7477868b15bd3c083a23959989358cf1c66beb569b4d330561c1aa38",
+    "choices": "0ff777f7487a0b02f320fe51a3ad692052706126500563f81e103fc08e06f702"
+  },
+  {
+    "game": "CONN",
+    "sequence": 31,
+    "field": "expectation",
+    "level": 2,
+    "signature": "7bce6734d0d1a02ef8351dbd095f1649e79cc558e10164b40b873e8957276a86",
+    "choices": "0ff777f7487a0b02f320fe51a3ad692052706126500563f81e103fc08e06f702"
+  },
+  {
+    "game": "CONN",
+    "sequence": 32,
+    "field": "reason",
+    "level": 2,
+    "signature": "9a982fbfb41377fd2c62a8cca62bf42ee150757a8d786a285e4e649ae25a0a96",
+    "choices": "9cf2ac16f07b6bb6b017aa8634a365d8498e0bb9b03c4d1b1f013b09b3df74d7"
+  },
+  {
+    "game": "CONN",
+    "sequence": 32,
+    "field": "expectation",
+    "level": 2,
+    "signature": "7009fb016349032db7207b282e46729459bbb8a69ce9bf5dc85e1e0a9eb005c7",
+    "choices": "9cf2ac16f07b6bb6b017aa8634a365d8498e0bb9b03c4d1b1f013b09b3df74d7"
+  },
+  {
+    "game": "CONN",
+    "sequence": 33,
+    "field": "reason",
+    "level": 2,
+    "signature": "e6cea6fac5117d076fd76b20ced01a35705a8f8e8fce7074c33ee6758f180ddd",
+    "choices": "79d5e90aa417ffc7f0895dc2ee8ba23b9b8db5f4860b9e5a8d357109465c6c55"
+  },
+  {
+    "game": "CONN",
+    "sequence": 33,
+    "field": "expectation",
+    "level": 2,
+    "signature": "4b9472f0da861548abc27f2ed944b52ded90dd0963576f6a3344eea0ab87eee3",
+    "choices": "79d5e90aa417ffc7f0895dc2ee8ba23b9b8db5f4860b9e5a8d357109465c6c55"
+  },
+  {
+    "game": "CONN",
+    "sequence": 34,
+    "field": "reason",
+    "level": 2,
+    "signature": "376bb59a4431d93904553e187075e5fac5a6a422dca632808b629e09f8f2df2e",
+    "choices": "e30d9cb063f638344e2a7e11636cfd284c4fb1a74e64cf827ea9768c09ece1a7"
+  },
+  {
+    "game": "CONN",
+    "sequence": 34,
+    "field": "expectation",
+    "level": 2,
+    "signature": "8281cde6bcce9b205139e5333bee5813b2da7eb570db5bd40341286348251b9f",
+    "choices": "e30d9cb063f638344e2a7e11636cfd284c4fb1a74e64cf827ea9768c09ece1a7"
+  },
+  {
+    "game": "CWSE",
+    "sequence": 10,
+    "field": "reason",
+    "level": 3,
+    "signature": "258d9c7f11dc2734278abe6093b3ba9e300b6407c64c65a05b989e43a37ff0e0",
+    "choices": "1fc068463b346a416b861e6a0db03816f4bdcdb637d5d6ad4650e84d63ccab45",
+    "previous": "In level 2, clicking the mark at pixel (62, 56) brought a piece onto it. SIC clicks the matching mark at (56, 50) to test whether it still predicts where the piece will land.",
+    "text": "Click at pixel (62, 56) produced an arrival at pixel (62, 56). The matching indicator predicted an arrival in an earlier level. The current indicator marks pixel (56, 50), so test Click at pixel (56, 50) to check whether the piece at pixel (50, 56) covers the current mark."
+  },
+  {
+    "game": "CWSE",
+    "sequence": 10,
+    "field": "expectation",
+    "level": 3,
+    "signature": "0b22c9168ae5324110652af3ec5d0cfa24d335bbee8116acb62540cfdf0c0fc7",
+    "choices": "1fc068463b346a416b861e6a0db03816f4bdcdb637d5d6ad4650e84d63ccab45",
+    "previous": "Watch the piece centered at pixel (50, 56). Does it leave that spot and cover the mark at (56, 50) when the board settles?",
+    "text": "Check whether the piece at pixel (50, 56) covers pixel (56, 50) while the count of the matching pieces stays unchanged."
+  },
+  {
+    "game": "CWSE",
+    "sequence": 10,
+    "field": "result",
+    "level": 3,
+    "signature": "895d76d91de3877c655bb783fffc0f721f26ab061200a0c143f894e9f5022a18",
+    "choices": "1fc068463b346a416b861e6a0db03816f4bdcdb637d5d6ad4650e84d63ccab45",
+    "previous": "The piece from (50, 56) now covers (56, 50), and the mark is visible at the old position. The mark correctly predicted the landing in this layout too.",
+    "text": "The tracked piece at pixel (50, 56) moved to pixel (56, 50). It covered the indicated position at pixel (56, 50). Both boards showed 1 matching piece."
+  },
+  {
     "game": "RECR",
     "sequence": 5,
     "field": "reason",

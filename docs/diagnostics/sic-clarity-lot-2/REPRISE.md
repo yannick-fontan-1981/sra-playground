@@ -1,8 +1,10 @@
-# C14 · Conservation sur la base synchronisée
+# Campagne 14 · Qualification après PR #329
 
-La branche est synchronisée sur main 405f7fb9a28a0383ff344d6c6210d88adfc98b79 (arbre 9bf78abb92555933629af9819a08e2cfa29d4608 commun avec la v390). Le rendu du run 49004061618 sur 7be4e9013a6320e220bd84cef7ef8d0226ddcae7 compte, sur les 19 jeux disponibles, 605 pertes antérieures à C14. Attendre le complément du groupe 6 (49006644833). BP35 et SS07 sont intacts. CGWL se situe à 388 composés et 113 orange sur main. Le lecteur rétablit neuf champs de transfert et compose 51 champs supplémentaires, dont 24 observations et 27 raisons. A25 a aussi deux reformulations indépendantes.
+Branche codex/sic-clarity-lot-2, main 180c8213941a24358a4680f39386bac57af3c449, fusion de préparation 02533c01ac92ac3e66135582f3ed218d34899beb. Site v391, source 3bf3d6e326da4ec4cb256c1235f300987287807e. L'apport PRSM ne change ni le moteur ni les lecteurs SIC de la v390.
 
-Le contrôle local de join.mjs passe sur les 596 différences hors CGWL (530 formulations identiques et 66 changements du producteur de main). Registres originaux non modifiés. CGWL validé sur le rejeu natif local depuis L1 et les preuves 16460431831. Détails dans campaign-14. Aucune PR C14 avant la fin du rapprochement.
+Base sans C14 sur l’arbre SIC de 405f7fb9, Chromium depuis L1, runs 49004061618 et 49006644833. Ces diagnostics échouent intentionnellement sur la comparaison stricte avec C13. Les 22 rendus ont 673 pertes, dont 244 Why, 236 Check et 193 Observed. Base 9 696 composés, 1 968 orange. Le transfert sur une marque de CGWL (A32, 126 et 127) retrouve ses neuf textes avec la projection typée. Les 664 autres rapprochements conservent le registre historique et exigent ensuite le certificat complet de la nouvelle projection. 595 textes identiques et 69 reformulés sur main. Voir campaign-14/synchronization.json, join.mjs et les archives vérifiées par le workflow C14. Les témoins UPST A26 et A43 restent dans la comparaison globale.
+
+Campagne propre : 53 décisions éditoriales dans campaign-14/verdicts.json. 27 Why et 24 Observed gagnés, deux textes blancs corrigés à A25. Essai Chromium 49004477752, archive 16631007472, 6 niveaux de CGWL, 167 gestes, 448 composés, 53 orange. 15 images et 29 liens contrôlés. Les 40 tests locaux, 219 positions SS07, les mutations des 53 propositions et la vérification des 664 certificats sont passés. Total attendu 10 420 composés, 1 244 orange. Contrôler le run ordinaire, la continuité et le rendu de la PR avant toute fusion.
 
 # Livraison du lot 2 · PR [#324](https://github.com/yannick-fontan-1981/sra-playground/pull/324) · v387 vérifiée
 

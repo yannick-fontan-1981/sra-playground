@@ -36,6 +36,13 @@ function restore(registry, changes) {
 }
 
 export function exactParentRegistries(installed) {
+  // The viewer keeps the full lot 5 registry. Only historical comparisons
+  // use the pinned pre-lot-5 projection, whose digest is checked again below.
+  if (hash(installed) === '8a905b4278568cf419dc3281e37a1b39c22e1691ce1678723c7cf79324f6e4be') {
+    const patch = readFileSync(new URL('./sic-lot5-parent-delta.json',import.meta.url));
+    assert.equal(digest(patch),'00c86f7c9d7c6216228c0075bb55ed0f723898986863ebfe34180fba2c18f568');
+    installed = restore(installed,JSON.parse(patch));
+  }
   assert.equal(hash(installed), joint, 'Expected the pinned joint registry');
   const {lot2, lot3} = parents;
   for (const game of Object.keys(lot2.previous)) assert.ok(!Object.hasOwn(lot3.previous, game), game);
