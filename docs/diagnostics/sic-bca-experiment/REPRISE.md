@@ -1,3 +1,7 @@
+# BCA-02d · Série 1 · Départ et critères du 12 décembre 2026
+
+Branche `experiment/sic-bca-02d-acces-20261212` depuis [c9db72b1](https://github.com/yannick-fontan-1981/sra-playground/commit/c9db72b10abd18c2640c11734213450bd06efbea). [Protocole avant code](BCA-02d/PROTOCOLE.md). Reprise de BCA-02, 02b et 02c réussie sous Node 24.24.0, dont 220 tickets, planche, archives, relevé de livraison et mutations, neuf tests ciblés et six reçus de 02c. Comparaisons GitHub de chemins depuis e2b16336 et fdc25ec6 conformes. Main observé 0831c47d. Étape suivante, retrouver les commandes à partir des seules vues et comparer les propositions aux envois historiques.
+
 # BCA-02c · Clôture hors ligne · 12 décembre 2026
 
 **La seconde visite peut être nécessaire pour ouvrir sans que sa valeur soit nécessaire pour répondre.** [Bilan et reproduction](BCA-02c/README.md) · [Contrat sans autorité de commande](BCA-02c/CONTRAT.md) · [Prompt BCA-02d](BCA-02c/PROMPT-BCA-02d.md).
