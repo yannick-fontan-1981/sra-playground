@@ -1,3 +1,7 @@
+# BCA-02c · Série 1 · Reprise et gel
+
+Branche `experiment/sic-bca-02c-suffisance-20261212` issue de [fdc25ec6](https://github.com/yannick-fontan-1981/sra-playground/commit/fdc25ec6f96c3d9a4b3fbbe34c8172148b4c0081). [Protocole avant code](BCA-02c/PROTOCOLE.md). Reprise vérifiée. Deux lectures inertes, quatre marques admises localement et quatre réponses justifiées perdues reproduites. Étudier ensuite les premières propositions de lecture sur les copies de Prismes et le coût de leur révision. Moteur et archives inchangés.
+
 # BCA-02b · Clôture de développement · 12 décembre 2026
 
 **Le sujet d’une mesure disparue peut orienter la réponse hors ligne.** [Bilan et reproduction](BCA-02b/README.md) · [Cas A17 et A24](BCA-02b/prismes.md) · [Préfixes inversés et faux déclenchements](BCA-02b/prefixes.json) · [Prochain prompt BCA-02c](BCA-02b/PROMPT-BCA-02c.md).
