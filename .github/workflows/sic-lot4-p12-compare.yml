@@ -1,0 +1,47 @@
+name: SIC lot 4 P12 · isolate first browser divergence
+on:
+  push:
+    branches: [codex/sic-clarity-lot-4]
+    paths: ['docs/diagnostics/sic-clarity-lot-4/pass-12/compare.mjs']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      D: docs/diagnostics/sic-clarity-lot-4/pass-12
+      PLAYWRIGHT_MODULE: /tmp/pw/node_modules/playwright/index.mjs
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49002348362
+          name: lot4-P12-native-77d69e3c10ee1d36467f4a74c242f23a71ba8915
+          path: /tmp/original
+      - run: |
+          mkdir /tmp/debug
+          npm ci >/tmp/npm.log
+          node scripts/prepare-python.mjs >/tmp/python.log
+          node "$D/compare.mjs" prepare
+          node_modules/.bin/vite build >/tmp/vite.log
+          git restore src/sic/resolution-explanation-migration.ts
+          git diff --exit-code --stat
+          npm install --prefix /tmp/pw --no-save --package-lock=false playwright@1.56.1 >/tmp/pw.log
+          /tmp/pw/node_modules/.bin/playwright install chromium >> /tmp/pw.log
+          node /tmp/inspect.mjs run /tmp/debug GRIL
+          node "$D/compare.mjs" compare
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lot4-P12-diagnostic-${{ github.sha }}
+          path: /tmp/debug
+          retention-days: 30
