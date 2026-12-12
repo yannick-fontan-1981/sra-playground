@@ -1,3 +1,7 @@
+# BCA-02d · Série 5 · Coût sur copies du jeu
+
+Après `6adb1acd`, [interventions locales](BCA-02d/copies.md). Sur les deux historiques, l’essai A9 atteint la grille des choix 43 gestes plus tôt. Après A52, essayer le futur point d’exploration dépose une réponse et perd en B. Les quatre préfixes permutés confirment l’accès après complément uniquement. Reçu copies reproduit à l’octet. Étape suivante, changer la règle d’accès et la possibilité de revenir sans changer le préfixe.
+
 # BCA-02d · Série 4 · Contrastes visuels
 
 Après `afb5478e`, [48 reprises et modifications ciblées](BCA-02d/robustesse.md). Les neuf contrôles suivent les rotations, réflexions et changements de palette. Deux retours identiques suspendent le choix. Une seule variation d’encre dans le verrou provoque un essai. Le retour inerte le suspend sans retirer les valeurs. Reçu robustesse reproduit à l’octet. Étape suivante, coût des interventions locales dans le jeu.
