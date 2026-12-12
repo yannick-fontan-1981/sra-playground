@@ -1,3 +1,9 @@
+# C14 · PR #333 · Avant intégration
+
+Source qualifiée du lot 2 `012b9c07083e827aef140d3cff0d22d441ae111d`, main inclus `180c8213941a24358a4680f39386bac57af3c449`. [Bilan et protocole](campaign-14/BILAN.md) · [Table des 22 jeux](campaign-14/counts.json). Archives GitHub Actions 16633661184 et 16633082297. Le panel intégral et les dix rejeux stricts sont passés. La continuité 49009190918 doit réussir avec les mêmes seuils après reprise des téléchargements interrompus. Ne pas changer la source de la PR durant cette validation.
+
+Au total, 10 420 champs composés, 1 244 préécrits dont 398 Why, 109 Check et 737 Observed. CGWL a 448 composés, 53 orange et une note réévaluée de 4,7/5. Les autres notes sont reconduites. La baisse de 724 par rapport au main synchronisé inclut 673 restaurations et 51 nouveautés. Site antérieur v391, source `3bf3d6e326da4ec4cb256c1235f300987287807e`. Refaire le build après fusion. Ne pas publier le build de vérification.
+
 # Campagne 14 · Qualification après PR #329
 
 Branche codex/sic-clarity-lot-2, main 180c8213941a24358a4680f39386bac57af3c449, fusion de préparation 02533c01ac92ac3e66135582f3ed218d34899beb. Site v391, source 3bf3d6e326da4ec4cb256c1235f300987287807e. L'apport PRSM ne change ni le moteur ni les lecteurs SIC de la v390.
