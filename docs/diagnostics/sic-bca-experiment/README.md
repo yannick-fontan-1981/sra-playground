@@ -1,5 +1,7 @@
 # Bibliothèque de cohérences attendues · Expérience PRSM
 
+[Site vérifié · version 388](LIVRAISON.md) · [Plan BCA-02 à BCA-10](CHANTIER.md) · [Prompt de reprise](PROMPT-BCA-02.md)
+
 Le moteur de référence obtient un crédit. La version expérimentale termine les six niveaux en **4, 4, 4, 4, 7 et 6 gestes**. Les deux partent du premier niveau sans parcours fourni. [Bilan scientifique](BILAN.md) · [Journal des 29 décisions](PARCOURS.md) · [Reprise](REPRISE.md).
 
 ## Explorer ce qui existe

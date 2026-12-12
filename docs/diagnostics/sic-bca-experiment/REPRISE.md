@@ -1,4 +1,17 @@
-# BCA · Effet réel d’une attente sur la décision
+# BCA · Livraison de Prismes vérifiée
+
+**Version 388 publiée et contrôlée le 11 décembre 2026 à Recife.** [Jouer](https://sra-playground.yannick-fontan.chatgpt.site/?game=PRSM#playground) · [Rapport et captures](LIVRAISON.md) · [Prompt BCA-02](PROMPT-BCA-02.md) · [Étapes prévues](CHANTIER.md).
+
+Depuis L1, SRA Agent, SIC et Solve All, le jeu rapporte WIN en 29 clics, 4 + 4 + 4 + 4 + 7 + 6. Chromium mesure 81,872 secondes du clic au verdict. Les 87 champs visibles du résumé ordinaire sont classés préécrits. Les textes lus sur le Site concordent avec leurs 29 homologues locaux. Aucun changement de seuil, de qualification historique ou d’accès au Site.
+
+- Suivi de livraison et reçus sur `docs/sic-bca-livraison-20261211`. La branche contient le commit intégré et des ajouts limités à ce dossier. Vérifier la tête reçue par le prompt et main avant toute reprise.
+- Source poussée sur `experiment/sic-bca-prsm-20261211` à `2223efa916ab7c36fc0578a453d536589408455b`, intégrée par la [PR 328](https://github.com/yannick-fontan-1981/sra-playground/pull/328) à `e2b163365c6dbd3c8e41c51d9d56ef4502ce8864`. Les 43 jobs de la PR ont réussi. Les runs du [banc Prismes](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48918011006), de [continuité](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48918011015) et des [rejeux stricts](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48918011045) concernent l’arbre identique à main.
+- Version 388, source Site `52c2469ba97db1009e7bd29a2b7e1c8fec26b207`. Arbre Git commun `5217a7afa5b641c025d8a1c57a3184a2ae981ec9`. Huit fichiers déployés comparés aux octets construits et vérifiés.
+- Prochaine décision scientifique, **un essai indépendant** sur la provenance. Le premier inventaire de F est disponible. L’épreuve en aveugle reste à faire. Le cas A17 suggère aussi une révision plus fine des faits, à examiner après le verdict sur la cible inédite.
+
+Depuis la racine, exécuter les contrôles du [README](README.md) et les deux vérifications de la [livraison](LIVRAISON.md). Les instructions suivantes sont historiques et les restrictions de publication antérieures ont été remplacées par la demande de livraison. Le [nouveau prompt](PROMPT-BCA-02.md) prévaut.
+
+## Journal avant publication
 
 Branche expérimentale `experiment/sic-bca-prsm-20261211` depuis `e11361eafc109901e2beeaf1a0eb017d51dd500e`. [Pilote documentaire](https://github.com/yannick-fontan-1981/sra-playground/tree/f3ea22ce8a93cece31b43d226680d86434e62d1d/docs/diagnostics/sic-coherences-attendues). Aucun changement du jeu, des seuils, du site, des évaluations G01–G03 ou d’EBG.
 

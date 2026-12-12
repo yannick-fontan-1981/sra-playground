@@ -12,7 +12,7 @@ import {createMeasureAndMatch} from '../../../src/sic/measure-and-match.ts';
 const read=async f=>JSON.parse(await readFile(f,'utf8'));
 const receipt=name=>new URL('./preuves/'+name+'.json',import.meta.url);
 const [native,ui,original]=await Promise.all([
-  read(process.argv[2]??receipt('integration')),read(process.argv[3]??receipt('local')),read(receipt('all'))
+  read(process.argv[2]??receipt('integration')),read(process.argv[3]??receipt('site')),read(receipt('all'))
 ]);
 assert.equal(ui.verified,true);
 assert.deepEqual([ui.before.game,ui.before.mode,ui.before.level,ui.before.clicks,ui.before.completed],

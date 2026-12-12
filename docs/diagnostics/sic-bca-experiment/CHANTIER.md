@@ -58,7 +58,7 @@ Pour chaque relation, décrire les rôles observables et leur identité, les pre
 
 ## Verbaliser le raisonnement sans le réécrire après coup
 
-Les exemples suivants donnent les exigences de lecture. Les phrases affichées et leur qualification doivent être vérifiées dans le résumé ordinaire de la version livrée.
+Les exemples suivants ont été contrôlés dans le résumé ordinaire de la [version 388](LIVRAISON.md). Les champs restent préécrits. La suite devra mesurer l’admission éditoriale séparément.
 
 | Moment | Information à montrer | Contrôle de fidélité |
 | --- | --- | --- |

@@ -11,7 +11,7 @@ const dir=mkdtempSync(join(tmpdir(),'bca-test-'));
 try {
   const [a,b]=['native','site'].map(s=>join(dir,s+'.json'));
   const check=(label,mutate,pass=false)=>{
-    const native=read('integration'),ui=read('local');
+    const native=read('integration'),ui=read('site');
     mutate(native,ui);
     writeFileSync(a,JSON.stringify(native));
     writeFileSync(b,JSON.stringify(ui));
