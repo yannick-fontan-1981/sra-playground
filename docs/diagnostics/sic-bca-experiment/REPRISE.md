@@ -1,3 +1,7 @@
+# BCA-02c · Série 7 · Risque de changement de demande
+
+Après [55ed4e4c](https://github.com/yannick-fontan-1981/sra-playground/commit/55ed4e4c0cba229ab7507f53d48a6e702a3c411d), [128 paires à demande révisable](BCA-02c/demande.md). Une seule lecture ciblée produit 128 réponses si la demande tient, aucune si elle change. Deux lectures permettent les deux suites. La preuve change dans 128 paires, le point dans 64. Sur les 96 refus tardifs de la série 5 après ouverture précoce, emprunter la valeur du voisin donnerait 32 succès fortuits, 32 erreurs et 32 refus. Les six reçus sont reproduits par `bash docs/diagnostics/sic-bca-experiment/BCA-02c/verifier.sh`. Étape suivante, clore le bilan et décrire le prochain essai sans autorité de commande.
+
 # BCA-02c · Série 6 · Un échantillon identique peut encore tromper
 
 [Huit préfixes, six interprétations](BCA-02c/barres.md) après [cdc13539](https://github.com/yannick-fontan-1981/sra-playground/commit/cdc135392972ad6cdaf7b8a2e3da1792c20692e9). Deux gestes pour relire après une autre acquisition. Le conflit déjà traité par BCA-02b supprime huit erreurs et huit réussites fortuites. Seize erreurs subsistent. Le premier contrôle immédiat ne départage rien. `bash docs/diagnostics/sic-bca-experiment/BCA-02c/verifier.sh` reproduit les cinq reçus. Le journal des conduites inclut désormais l’empreinte du motif observé au retour. Étape suivante, synthèse, contrat de l’observateur et prompt.
