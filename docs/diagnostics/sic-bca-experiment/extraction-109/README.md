@@ -20,6 +20,8 @@ Avec les 113 lectures et les dix compléments, 261 situations sont examinées, r
 
 À la racine, lancer `python -B docs/diagnostics/sic-bca-experiment/extraction-109/extraire.py` pour recouper les preuves avec les trois archives de F. L’option `--ecrire` recalcule les trois tables dérivées. Les annotations restent des sources de travail révisables.
 
+[Mesures des deux transferts et protocole de reproduction](mesures.md)
+
 ## Deux transferts à éprouver
 
 - **SS11.** SS09 A739 associe un alignement, un réflecteur et une arrivée hors axe. AR25 A209 invite à contrôler le déplacement transféré. PIPE A1 concerne la relation entre deux ouvertures. SS07 A549 exige une occupation conjointe. À partir de la permutation apprise au L1, examiner deux effets différents sur un même réflecteur, la déviation de la visée et le transfert à distance égale. Une arrivée inattendue ou un motif déplacé autrement suspend la projection. Ne pas extrapoler un échange à toute silhouette.

@@ -2,7 +2,7 @@
 
 **Proposition de chantier commun du 12 décembre 2026** · [Suivi des seize niveaux](niveaux.csv) · [Historique des essais](essais.csv)
 
-**Premier objectif.** Partir de SS11 L1, conserver son crédit en 82 gestes sur le banc IV‑07 et identifier au L2 la première décision où une attente apprise peut utilement changer la suite. Faire ensuite la preuve du bénéfice par retrait de cette attente. La cible de jeu est le deuxième crédit dans la même session. SS10 sert en parallèle à apprendre et contrôler la composition d’effets, puis à mesurer la progression au-delà de L5.
+**Pilotage actuel · lot 03.** [Extraire les attentes relationnelles des 109 jeux](../sic-bca-experiment/extraction-109/README.md), confronter leurs prédictions au moteur avec Inner Voice, puis chercher les conditions nécessaires par retrait. Le résumé et le dialogue doivent reprendre les faits acquis et les réfutations. [Mesures depuis L1](../sic-bca-experiment/extraction-109/mesures.md) · SS10 atteint six crédits en 380 gestes et SS11 quatre en 140. Les prochaines questions portent sur SS10 L7 et SS11 L5. Les sections historiques ci-dessous décrivent les jalons initiaux.
 
 **Ambition.** Construire une capacité d’autoévaluation que l’on puisse interroger. Que cherchait l’agent ? Que croyait-il possible à cet instant ? Pourquoi a-t-il changé d’avis ? Que faudrait-il observer pour lever le doute ? Le mot « conscient » désigne ici l’accès de l’agent à ses propres buts, incertitudes et révisions. Le protocole ne mesure aucune expérience subjective.
 

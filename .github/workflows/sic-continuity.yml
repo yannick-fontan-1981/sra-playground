@@ -27,6 +27,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run typecheck
+      - run: node docs/diagnostics/sic-bca-experiment/extraction-109/transferts.mjs
       - run: node --test tests/sic-continuity-contract.test.mjs tests/sic-continuity-evidence.test.mjs tests/sic-verified-walking-series.test.ts tests/sic-spatial-series.test.ts tests/v6-branch-routing-kernel.test.ts
       - run: node --test tests/sic-cursor-role-memory.test.ts tests/sic-observed-actor-composition.test.ts tests/sic-contact-transfer.test.ts tests/sic-contact-frontier.test.ts
       - run: node --test tests/sic-mechanism-evidence.test.ts tests/sic-resolution-summary.test.ts tests/experiment-grammar.test.ts
@@ -76,8 +77,8 @@ jobs:
           - { name: local-carry, cohort: SS05, end: 8, cap: 155 }
           - { name: actor-composition, cohort: SS06, end: 8, cap: 125 }
           - { name: destination-set, cohort: SS07, end: 8, cap: 180 }
-          - { name: pressure-transfer, cohort: SS10, end: 5, cap: 150 }
-          - { name: exchange-access, cohort: SS11, end: 3, cap: 240 }
+          - { name: pressure-transfer, cohort: SS10, end: 6, cap: 150 }
+          - { name: exchange-access, cohort: SS11, end: 4, cap: 240 }
           - { name: marked-field, cohort: 'source:SIGN', end: 6, cap: 98 }
           - { name: cargo-transport, cohort: 'source:GABA', end: 6, cap: 128 }
           - { name: profile-preparation, cohort: 'source:LKEY', end: 6, cap: 36 }
@@ -240,8 +241,8 @@ jobs:
             ['la-force-rouge', 'SS02', 8, 160], ['la-ruse-verte', 'SS03', 8, 240],
             ['l-axe-violet', 'SS04', 8, 150], ['local-carry', 'SS05', 8, 155],
             ['actor-composition', 'SS06', 8, 125], ['destination-set', 'SS07', 8, 180],
-            ['pressure-transfer', 'SS10', 5, 150],
-            ['exchange-access', 'SS11', 3, 240],
+            ['pressure-transfer', 'SS10', 6, 150],
+            ['exchange-access', 'SS11', 4, 240],
             ['marked-field', 'source:SIGN', 6, 98], ['cargo-transport', 'source:GABA', 6, 128],
             ['profile-preparation', 'source:LKEY', 6, 36],
             ['queue-receipts', 'source:COLM', 6, 69],
