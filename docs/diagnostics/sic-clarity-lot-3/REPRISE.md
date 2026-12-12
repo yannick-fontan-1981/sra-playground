@@ -5,6 +5,8 @@ Branche `codex/sic-clarity-lot-3` à `e11361ea`. Dernier main observé `405f7fb9
 
 Rapprochement GitHub 49001346747 réussi. [Cartographie par famille](series-26-families.json). Première lecture des trois champs sur les reçus S25 à `a436f86a`, run 49001779428. Projection réussie, deux erreurs de typage à corriger dans la passe suivante, aucun nouveau blanc à ce stade. Les retours à plusieurs clauses doivent être comparés intégralement.
 
+La [relecture](series-26-review.json) porte sur les reçus stricts de S25 avec les producteurs `678125b2` (49003827513, projection 150726578960, 14 tests ciblés). TypeScript à relancer sur la copie complète après une extraction partielle qui omettait des imports de production. La passe précédente 49002424900 reste verte. Les [votes](votes-26.json) distinguent 843 nouveaux textes, 600 candidats existants et 21 renouvellements. Qualification en cours. Ne pas intégrer avant le rapprochement des 9 groupes et des 24 contrôles Chromium.
+
 ## Série 25 · Qualifiée · 21 jeux
 
 Branche `codex/sic-clarity-lot-3`, reprise à `a892ea9f7bde40ee8f3b8d13615660591a5d0441`, production qualifiée `086fb05d8d0edc80edbd45ade523a50928c49cff`. La [base](series-25-baseline.json) et les archives de S24 ont été relues avant les rejeux. Le [manifeste](series-25-manifest.json) contient les sources, les empreintes et les identifiants à réutiliser. Dernier `main` synchronisé `7a2ff5950a1dcd0eb5a18fb483719ae0952e9fb6` avec les apports de la PR 321 et de la PR 326. La [relecture des 19 jeux intégrés](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48878044304) reprend le code commun à `7c2d701f31a36be5a2ae26c659b527cc5245bbd3`.
