@@ -1,3 +1,9 @@
+# Campagne 14 · CGWL
+
+Base synchronisée `938ae96b662f36159e040c21e5e247f74c5689dd` avec main `405f7fb9a28a0383ff344d6c6210d88adfc98b79`, après le lot 5. Source Sites v390 `fb4887dedcbdcac4ee15caa81985ccb423637e5d`. L'écart de la branche avant C14 se limite à 25 fichiers de livraison, dont les preuves de la v387. Aucun gain attribué à la synchronisation avant comparaison du rendu.
+
+A25 est un Observed décisif orange. Aucun des trois candidats C13 pour ce geste. Le coin de la région fusionnée diffère du coin du motif porté. Reprendre l'archive 16539490157 et le rendu ordinaire 16589687240 avant de choisir une famille de retours. Témoins UPST A26 et A43 inchangés.
+
 # Livraison du lot 2 · PR [#324](https://github.com/yannick-fontan-1981/sra-playground/pull/324) · v387 vérifiée
 
 La [PR #324](https://github.com/yannick-fontan-1981/sra-playground/pull/324) est intégrée sur `main` au commit `1aca148b794b27b4e699af46651722af6b4e7bb0`. La branche qualifiée `codex/sic-clarity-lot-2` a porté le SHA `791e5049a46dad4c87213974bbb8f651fd29130e`. L’arbre `d552a0a3c686a778c961f94c255c1886c7b619dc` est identique après fusion, sans fichier modifié. Les preuves antérieures restent lisibles plus bas.

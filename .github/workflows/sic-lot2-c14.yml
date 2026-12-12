@@ -1,0 +1,49 @@
+name: SIC lot 2 · C14 targeted evidence
+on:
+  push:
+    branches: [codex/sic-clarity-lot-2]
+    paths:
+      - '.github/workflows/sic-lot2-c14.yml'
+      - 'docs/diagnostics/sic-clarity-lot-2/campaign-14/**'
+permissions:
+  contents: read
+  actions: read
+env:
+  GH_REPO: ${{ github.repository }}
+  D: docs/diagnostics/sic-clarity-lot-2/campaign-14
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Load signed C13 proof and compare ordinary results
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/results
+          git rev-parse HEAD HEAD^{tree}
+          gh api "repos/{owner}/{repo}/actions/artifacts/16539490157/zip" > /tmp/c13.zip
+          echo '4e790c51279b39d21496fdf700db785de55e9d3541b0e5701d41c9e6a5a24a02  /tmp/c13.zip' | sha256sum -c -
+          unzip -Z1 /tmp/c13.zip | grep -iE 'cgwl|viewer.json$' | head -15
+          gh api "repos/{owner}/{repo}/actions/artifacts/16589687240/zip" > /tmp/ordinary.zip
+          unzip -q /tmp/ordinary.zip '*CGWL-ordinary.json' '*ordinary-summary.json' -d /tmp/ref
+          cp "$(find /tmp/ref -name CGWL-ordinary.json | head -1)" /tmp/results/before.json
+          git ls-files | grep -iE '(cgwl.*(json|gz)|lot2.*13.*yml)' | head -40
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const a=JSON.parse(fs.readFileSync('/tmp/results/before.json'));
+          console.log(Object.keys(a),a.coverage);
+          for(const k in a) if(Array.isArray(a[k])&&a[k].length>=160) console.log(k,Object.keys(a[k][0]),JSON.stringify(a[k][24]).slice(0,1000));
+          NODE
+          unzip -p /tmp/c13.zip '*CGWL.json.gz' | gzip -dc | head -c 1250 || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c14-${{ github.sha }}
+          path: /tmp/results/
+          retention-days: 30
