@@ -1,0 +1,1486 @@
+[
+ {
+  "game": "LIFE",
+  "mode": "active",
+  "caps": [
+   80,
+   80,
+   80
+  ],
+  "actions": 46,
+  "closures": 46,
+  "credits": 3,
+  "levels": [
+   14,
+   14,
+   18
+  ],
+  "trajectory": "a95a75d767fde4337cf208a25fbe1cf30741394e1bf8362ff3966b09e229771b",
+  "tickets": "7a4b6dac322a876dc37657381044e4445a22b3c4b44e05b771365044f2cc246d",
+  "summary": "828a37dfb1fd0ac6de4b54fde0032c9bf4128bedef3c3bdf95ee18c147294374",
+  "firstChanged": null,
+  "solverEdits": 0,
+  "labReads": [
+   [
+    37,
+    38
+   ],
+   [
+    45,
+    46
+   ]
+  ],
+  "nativeReads": [
+   {
+    "from": 37,
+    "to": 38,
+    "status": "used"
+   },
+   {
+    "from": 45,
+    "to": 46,
+    "status": "used"
+   }
+  ],
+  "checked": 6,
+  "quiet": 4,
+  "questions": [
+   {
+    "at": 37,
+    "question": {
+     "text": "The marks now fit. Have I filled the original frame?",
+     "status": "orange"
+    },
+    "answer": {
+     "text": "The piece is still where I selected it. The original frame is still open.",
+     "status": "orange"
+    },
+    "revision": {
+     "text": "Keep the match. Check for the marks inside that frame when I deliver the piece.",
+     "status": "orange"
+    }
+   },
+   {
+    "at": 45,
+    "question": {
+     "text": "The marks now fit. Have I filled the original frame?",
+     "status": "orange"
+    },
+    "answer": {
+     "text": "The piece is still where I selected it. The original frame is still open.",
+     "status": "orange"
+    },
+    "revision": {
+     "text": "Keep the match. Check for the marks inside that frame when I deliver the piece.",
+     "status": "orange"
+    }
+   }
+  ],
+  "records": [
+   {
+    "at": 35,
+    "selected": 34,
+    "credit": false,
+    "status": "recorded in lab",
+    "keep": [
+     "turn"
+    ],
+    "drop": [
+     "fit"
+    ],
+    "pause": [],
+    "global": []
+   },
+   {
+    "at": 36,
+    "selected": 34,
+    "credit": false,
+    "status": "recorded in lab",
+    "keep": [
+     "turn"
+    ],
+    "drop": [
+     "fit"
+    ],
+    "pause": [],
+    "global": []
+   },
+   {
+    "at": 37,
+    "selected": 34,
+    "credit": false,
+    "status": "recorded in lab",
+    "keep": [
+     "turn",
+     "fit"
+    ],
+    "drop": [],
+    "pause": [],
+    "global": []
+   },
+   {
+    "at": 38,
+    "selected": 34,
+    "credit": false,
+    "status": "recorded in lab",
+    "keep": [
+     "fit",
+     "delivery"
+    ],
+    "drop": [],
+    "pause": [],
+    "global": [
+     "fit",
+     "delivery"
+    ]
+   },
+   {
+    "at": 45,
+    "selected": 44,
+    "credit": false,
+    "status": "recorded in lab",
+    "keep": [
+     "turn",
+     "fit"
+    ],
+    "drop": [],
+    "pause": [],
+    "global": []
+   },
+   {
+    "at": 46,
+    "selected": 44,
+    "credit": true,
+    "status": "recorded in lab",
+    "keep": [
+     "fit",
+     "delivery"
+    ],
+    "drop": [],
+    "pause": [],
+    "global": [
+     "fit",
+     "delivery"
+    ]
+   }
+  ],
+  "withdrawal": null,
+  "ablations": {
+   "piece": {
+    "turn": "suspended",
+    "fit": "suspended",
+    "delivery": "suspended"
+   },
+   "model": {
+    "turn": "confirmed",
+    "fit": "suspended",
+    "delivery": "suspended"
+   },
+   "request": {
+    "turn": "confirmed",
+    "fit": "confirmed",
+    "delivery": "suspended"
+   }
+  },
+  "directMs": 44.445,
+  "wallMs": 19166
+ },
+ {
+  "game": "LIFE",
+  "mode": "base",
+  "caps": [
+   80,
+   80,
+   80
+  ],
+  "actions": 46,
+  "closures": 46,
+  "credits": 3,
+  "levels": [
+   14,
+   14,
+   18
+  ],
+  "trajectory": "a95a75d767fde4337cf208a25fbe1cf30741394e1bf8362ff3966b09e229771b",
+  "tickets": "7a4b6dac322a876dc37657381044e4445a22b3c4b44e05b771365044f2cc246d",
+  "summary": "828a37dfb1fd0ac6de4b54fde0032c9bf4128bedef3c3bdf95ee18c147294374",
+  "firstChanged": null,
+  "solverEdits": 0,
+  "labReads": [],
+  "nativeReads": [],
+  "checked": 0,
+  "quiet": 0,
+  "questions": [],
+  "records": [],
+  "withdrawal": null,
+  "ablations": null,
+  "directMs": 0,
+  "wallMs": 19303
+ },
+ {
+  "game": "LIFE",
+  "mode": "mute",
+  "caps": [
+   80,
+   80,
+   80
+  ],
+  "actions": 46,
+  "closures": 46,
+  "credits": 3,
+  "levels": [
+   14,
+   14,
+   18
+  ],
+  "trajectory": "a95a75d767fde4337cf208a25fbe1cf30741394e1bf8362ff3966b09e229771b",
+  "tickets": "7a4b6dac322a876dc37657381044e4445a22b3c4b44e05b771365044f2cc246d",
+  "summary": "828a37dfb1fd0ac6de4b54fde0032c9bf4128bedef3c3bdf95ee18c147294374",
+  "firstChanged": null,
+  "solverEdits": 0,
+  "labReads": [
+   [
+    37,
+    38
+   ],
+   [
+    45,
+    46
+   ]
+  ],
+  "nativeReads": [
+   {
+    "from": 37,
+    "to": 38,
+    "status": "used"
+   },
+   {
+    "from": 45,
+    "to": 46,
+    "status": "used"
+   }
+  ],
+  "checked": 6,
+  "quiet": 4,
+  "questions": [],
+  "records": [
+   {
+    "at": 35,
+    "selected": 34,
+    "credit": false,
+    "status": "recorded in lab",
+    "keep": [
+     "turn"
+    ],
+    "drop": [
+     "fit"
+    ],
+    "pause": [],
+    "global": []
+   },
+   {
+    "at": 36,
+    "selected": 34,
+    "credit": false,
+    "status": "recorded in lab",
+    "keep": [
+     "turn"
+    ],
+    "drop": [
+     "fit"
+    ],
+    "pause": [],
+    "global": []
+   },
+   {
+    "at": 37,
+    "selected": 34,
+    "credit": false,
+    "status": "recorded in lab",
+    "keep": [
+     "turn",
+     "fit"
+    ],
+    "drop": [],
+    "pause": [],
+    "global": []
+   },
+   {
+    "at": 38,
+    "selected": 34,
+    "credit": false,
+    "status": "recorded in lab",
+    "keep": [
+     "fit",
+     "delivery"
+    ],
+    "drop": [],
+    "pause": [],
+    "global": [
+     "fit",
+     "delivery"
+    ]
+   },
+   {
+    "at": 45,
+    "selected": 44,
+    "credit": false,
+    "status": "recorded in lab",
+    "keep": [
+     "turn",
+     "fit"
+    ],
+    "drop": [],
+    "pause": [],
+    "global": []
+   },
+   {
+    "at": 46,
+    "selected": 44,
+    "credit": true,
+    "status": "recorded in lab",
+    "keep": [
+     "fit",
+     "delivery"
+    ],
+    "drop": [],
+    "pause": [],
+    "global": [
+     "fit",
+     "delivery"
+    ]
+   }
+  ],
+  "withdrawal": null,
+  "ablations": {
+   "piece": {
+    "turn": "suspended",
+    "fit": "suspended",
+    "delivery": "suspended"
+   },
+   "model": {
+    "turn": "confirmed",
+    "fit": "suspended",
+    "delivery": "suspended"
+   },
+   "request": {
+    "turn": "confirmed",
+    "fit": "confirmed",
+    "delivery": "suspended"
+   }
+  },
+  "directMs": 34.837,
+  "wallMs": 15233
+ },
+ {
+  "game": "LIFE",
+  "mode": "observe",
+  "caps": [
+   80,
+   80,
+   80
+  ],
+  "actions": 46,
+  "closures": 46,
+  "credits": 3,
+  "levels": [
+   14,
+   14,
+   18
+  ],
+  "trajectory": "a95a75d767fde4337cf208a25fbe1cf30741394e1bf8362ff3966b09e229771b",
+  "tickets": "7a4b6dac322a876dc37657381044e4445a22b3c4b44e05b771365044f2cc246d",
+  "summary": "828a37dfb1fd0ac6de4b54fde0032c9bf4128bedef3c3bdf95ee18c147294374",
+  "firstChanged": null,
+  "solverEdits": 0,
+  "labReads": [],
+  "nativeReads": [
+   {
+    "from": 37,
+    "to": 38,
+    "status": "used"
+   },
+   {
+    "from": 45,
+    "to": 46,
+    "status": "used"
+   }
+  ],
+  "checked": 6,
+  "quiet": 4,
+  "questions": [
+   {
+    "at": 37,
+    "question": {
+     "text": "The marks now fit. Have I filled the original frame?",
+     "status": "orange"
+    },
+    "answer": {
+     "text": "The piece is still where I selected it. The original frame is still open.",
+     "status": "orange"
+    },
+    "revision": {
+     "text": "Keep the match. Check for the marks inside that frame when I deliver the piece.",
+     "status": "orange"
+    }
+   },
+   {
+    "at": 45,
+    "question": {
+     "text": "The marks now fit. Have I filled the original frame?",
+     "status": "orange"
+    },
+    "answer": {
+     "text": "The piece is still where I selected it. The original frame is still open.",
+     "status": "orange"
+    },
+    "revision": {
+     "text": "Keep the match. Check for the marks inside that frame when I deliver the piece.",
+     "status": "orange"
+    }
+   }
+  ],
+  "records": [
+   {
+    "at": 35,
+    "selected": 34,
+    "credit": false,
+    "status": "proposed",
+    "keep": [
+     "turn"
+    ],
+    "drop": [
+     "fit"
+    ],
+    "pause": [],
+    "global": []
+   },
+   {
+    "at": 36,
+    "selected": 34,
+    "credit": false,
+    "status": "proposed",
+    "keep": [
+     "turn"
+    ],
+    "drop": [
+     "fit"
+    ],
+    "pause": [],
+    "global": []
+   },
+   {
+    "at": 37,
+    "selected": 34,
+    "credit": false,
+    "status": "proposed",
+    "keep": [
+     "turn",
+     "fit"
+    ],
+    "drop": [],
+    "pause": [],
+    "global": []
+   },
+   {
+    "at": 38,
+    "selected": 34,
+    "credit": false,
+    "status": "proposed",
+    "keep": [
+     "fit",
+     "delivery"
+    ],
+    "drop": [],
+    "pause": [],
+    "global": [
+     "fit",
+     "delivery"
+    ]
+   },
+   {
+    "at": 45,
+    "selected": 44,
+    "credit": false,
+    "status": "proposed",
+    "keep": [
+     "turn",
+     "fit"
+    ],
+    "drop": [],
+    "pause": [],
+    "global": []
+   },
+   {
+    "at": 46,
+    "selected": 44,
+    "credit": true,
+    "status": "proposed",
+    "keep": [
+     "fit",
+     "delivery"
+    ],
+    "drop": [],
+    "pause": [],
+    "global": [
+     "fit",
+     "delivery"
+    ]
+   }
+  ],
+  "withdrawal": null,
+  "ablations": {
+   "piece": {
+    "turn": "suspended",
+    "fit": "suspended",
+    "delivery": "suspended"
+   },
+   "model": {
+    "turn": "confirmed",
+    "fit": "suspended",
+    "delivery": "suspended"
+   },
+   "request": {
+    "turn": "confirmed",
+    "fit": "confirmed",
+    "delivery": "suspended"
+   }
+  },
+  "directMs": 34.95,
+  "wallMs": 15949
+ },
+ {
+  "game": "LIFE",
+  "mode": "restore",
+  "caps": [
+   80,
+   80,
+   80
+  ],
+  "actions": 46,
+  "closures": 46,
+  "credits": 3,
+  "levels": [
+   14,
+   14,
+   18
+  ],
+  "trajectory": "a95a75d767fde4337cf208a25fbe1cf30741394e1bf8362ff3966b09e229771b",
+  "tickets": "7a4b6dac322a876dc37657381044e4445a22b3c4b44e05b771365044f2cc246d",
+  "summary": "828a37dfb1fd0ac6de4b54fde0032c9bf4128bedef3c3bdf95ee18c147294374",
+  "firstChanged": null,
+  "solverEdits": 0,
+  "labReads": [
+   [
+    37,
+    38
+   ],
+   [
+    45,
+    46
+   ]
+  ],
+  "nativeReads": [
+   {
+    "from": 37,
+    "to": 38,
+    "status": "used"
+   },
+   {
+    "from": 45,
+    "to": 46,
+    "status": "used"
+   }
+  ],
+  "checked": 6,
+  "quiet": 4,
+  "questions": [
+   {
+    "at": 37,
+    "question": {
+     "text": "The marks now fit. Have I filled the original frame?",
+     "status": "orange"
+    },
+    "answer": {
+     "text": "The piece is still where I selected it. The original frame is still open.",
+     "status": "orange"
+    },
+    "revision": {
+     "text": "Keep the match. Check for the marks inside that frame when I deliver the piece.",
+     "status": "orange"
+    }
+   },
+   {
+    "at": 45,
+    "question": {
+     "text": "The marks now fit. Have I filled the original frame?",
+     "status": "orange"
+    },
+    "answer": {
+     "text": "The piece is still where I selected it. The original frame is still open.",
+     "status": "orange"
+    },
+    "revision": {
+     "text": "Keep the match. Check for the marks inside that frame when I deliver the piece.",
+     "status": "orange"
+    }
+   }
+  ],
+  "records": [
+   {
+    "at": 35,
+    "selected": 34,
+    "credit": false,
+    "status": "recorded in lab",
+    "keep": [
+     "turn"
+    ],
+    "drop": [
+     "fit"
+    ],
+    "pause": [],
+    "global": []
+   },
+   {
+    "at": 36,
+    "selected": 34,
+    "credit": false,
+    "status": "recorded in lab",
+    "keep": [
+     "turn"
+    ],
+    "drop": [
+     "fit"
+    ],
+    "pause": [],
+    "global": []
+   },
+   {
+    "at": 37,
+    "selected": 34,
+    "credit": false,
+    "status": "recorded in lab",
+    "keep": [
+     "turn",
+     "fit"
+    ],
+    "drop": [],
+    "pause": [],
+    "global": []
+   },
+   {
+    "at": 38,
+    "selected": 34,
+    "credit": false,
+    "status": "recorded in lab",
+    "keep": [
+     "fit",
+     "delivery"
+    ],
+    "drop": [],
+    "pause": [],
+    "global": [
+     "fit",
+     "delivery"
+    ]
+   },
+   {
+    "at": 45,
+    "selected": 44,
+    "credit": false,
+    "status": "recorded in lab",
+    "keep": [
+     "turn",
+     "fit"
+    ],
+    "drop": [],
+    "pause": [],
+    "global": []
+   },
+   {
+    "at": 46,
+    "selected": 44,
+    "credit": true,
+    "status": "recorded in lab",
+    "keep": [
+     "fit",
+     "delivery"
+    ],
+    "drop": [],
+    "pause": [],
+    "global": [
+     "fit",
+     "delivery"
+    ]
+   }
+  ],
+  "withdrawal": {
+   "at": 37,
+   "masked": {
+    "keep": [
+     "turn"
+    ],
+    "drop": [],
+    "pause": [
+     "fit",
+     "delivery"
+    ],
+    "global": []
+   },
+   "restored": true
+  },
+  "ablations": {
+   "piece": {
+    "turn": "suspended",
+    "fit": "suspended",
+    "delivery": "suspended"
+   },
+   "model": {
+    "turn": "confirmed",
+    "fit": "suspended",
+    "delivery": "suspended"
+   },
+   "request": {
+    "turn": "confirmed",
+    "fit": "confirmed",
+    "delivery": "suspended"
+   }
+  },
+  "directMs": 39.96,
+  "wallMs": 14435
+ },
+ {
+  "game": "LIFE",
+  "mode": "withdraw",
+  "caps": [
+   80,
+   80,
+   80
+  ],
+  "actions": 46,
+  "closures": 46,
+  "credits": 3,
+  "levels": [
+   14,
+   14,
+   18
+  ],
+  "trajectory": "a95a75d767fde4337cf208a25fbe1cf30741394e1bf8362ff3966b09e229771b",
+  "tickets": "7a4b6dac322a876dc37657381044e4445a22b3c4b44e05b771365044f2cc246d",
+  "summary": "828a37dfb1fd0ac6de4b54fde0032c9bf4128bedef3c3bdf95ee18c147294374",
+  "firstChanged": null,
+  "solverEdits": 0,
+  "labReads": [
+   [
+    45,
+    46
+   ]
+  ],
+  "nativeReads": [
+   {
+    "from": 37,
+    "to": 38,
+    "status": "used"
+   },
+   {
+    "from": 45,
+    "to": 46,
+    "status": "used"
+   }
+  ],
+  "checked": 6,
+  "quiet": 4,
+  "questions": [
+   {
+    "at": 37,
+    "question": {
+     "text": "Which earlier delivery established this match?",
+     "status": "orange"
+    },
+    "answer": {
+     "text": "I cannot link the current marks to the earlier delivery.",
+     "status": "orange"
+    },
+    "revision": {
+     "text": "Keep the turn separate and check the pairing again.",
+     "status": "orange"
+    }
+   },
+   {
+    "at": 45,
+    "question": {
+     "text": "The marks now fit. Have I filled the original frame?",
+     "status": "orange"
+    },
+    "answer": {
+     "text": "The piece is still where I selected it. The original frame is still open.",
+     "status": "orange"
+    },
+    "revision": {
+     "text": "Keep the match. Check for the marks inside that frame when I deliver the piece.",
+     "status": "orange"
+    }
+   }
+  ],
+  "records": [
+   {
+    "at": 35,
+    "selected": 34,
+    "credit": false,
+    "status": "recorded in lab",
+    "keep": [
+     "turn"
+    ],
+    "drop": [
+     "fit"
+    ],
+    "pause": [],
+    "global": []
+   },
+   {
+    "at": 36,
+    "selected": 34,
+    "credit": false,
+    "status": "recorded in lab",
+    "keep": [
+     "turn"
+    ],
+    "drop": [
+     "fit"
+    ],
+    "pause": [],
+    "global": []
+   },
+   {
+    "at": 37,
+    "selected": 34,
+    "credit": false,
+    "status": "recorded in lab",
+    "keep": [
+     "turn"
+    ],
+    "drop": [],
+    "pause": [
+     "fit",
+     "delivery"
+    ],
+    "global": []
+   },
+   {
+    "at": 38,
+    "selected": 34,
+    "credit": false,
+    "status": "recorded in lab",
+    "keep": [
+     "fit",
+     "delivery"
+    ],
+    "drop": [],
+    "pause": [],
+    "global": [
+     "fit",
+     "delivery"
+    ]
+   },
+   {
+    "at": 45,
+    "selected": 44,
+    "credit": false,
+    "status": "recorded in lab",
+    "keep": [
+     "turn",
+     "fit"
+    ],
+    "drop": [],
+    "pause": [],
+    "global": []
+   },
+   {
+    "at": 46,
+    "selected": 44,
+    "credit": true,
+    "status": "recorded in lab",
+    "keep": [
+     "fit",
+     "delivery"
+    ],
+    "drop": [],
+    "pause": [],
+    "global": [
+     "fit",
+     "delivery"
+    ]
+   }
+  ],
+  "withdrawal": {
+   "at": 37,
+   "masked": {
+    "keep": [
+     "turn"
+    ],
+    "drop": [],
+    "pause": [
+     "fit",
+     "delivery"
+    ],
+    "global": []
+   },
+   "restored": false
+  },
+  "ablations": {
+   "piece": {
+    "turn": "suspended",
+    "fit": "suspended",
+    "delivery": "suspended"
+   },
+   "model": {
+    "turn": "confirmed",
+    "fit": "suspended",
+    "delivery": "suspended"
+   },
+   "request": {
+    "turn": "confirmed",
+    "fit": "confirmed",
+    "delivery": "suspended"
+   }
+  },
+  "directMs": 46.042,
+  "wallMs": 19274
+ },
+ {
+  "game": "SS10",
+  "mode": "active",
+  "actions": 307,
+  "credits": 5,
+  "resets": 1,
+  "prefixes": 115,
+  "trajectory": "72b4dfc41500b8d5c4ce0661f21841f0df968875b89127e66d74b3e20e2e97a0",
+  "tickets": "14809184cde5185b7061c48e284c134bd6fb6d5298a349f5fb9954bd53f39dfe",
+  "summary": "fe23d30960ffc4d6597bafc86988a1479128c0ab6dd8661abe44a5865c770279",
+  "edits": [
+   {
+    "after": 295,
+    "restored": true
+   }
+  ],
+  "handoffs": [
+   295
+  ],
+  "commandAfterHandoff": [
+   "ACTION2",
+   null
+  ],
+  "primaryAccessAtNextStep": true,
+  "citationsAtNextStep": true,
+  "caps": [
+   150,
+   150,
+   150,
+   150,
+   150
+  ],
+  "levels": [
+   73,
+   114,
+   62,
+   40,
+   18
+  ],
+  "closures": 115,
+  "firstChanged": null,
+  "prefixThroughHandoff": "1974308c57a766424f9eb5f08ccd44397ebc6a24efee4b3439f135ead59918fa",
+  "checked": 63,
+  "boundaries": 31,
+  "quiet": 31,
+  "repairDecisions": 1,
+  "withdrawal": null,
+  "decision": {
+   "allow": true,
+   "keep": [
+    "effect",
+    "independent"
+   ],
+   "drop": [],
+   "pause": [],
+   "global": []
+  },
+  "ablations": {
+   "identity": {
+    "effect": "suspended",
+    "independent": "suspended",
+    "end": "suspended"
+   },
+   "trial": {
+    "effect": "suspended",
+    "independent": "suspended",
+    "end": "untested"
+   },
+   "holder": {
+    "effect": "confirmed",
+    "independent": "suspended",
+    "end": "untested"
+   }
+  },
+  "notice": {
+   "why": {
+    "text": null,
+    "status": "missing"
+   },
+   "check": {
+    "text": null,
+    "status": "missing"
+   },
+   "observed": {
+    "text": null,
+    "status": "missing"
+   },
+   "question": {
+    "text": "The access record is missing. Can I restore it?",
+    "status": "orange"
+   },
+   "answer": {
+    "text": "The opening was verified. The reflector held the mark alone when the piece left.",
+    "status": "orange"
+   },
+   "revision": {
+    "text": "I restored the opening record from that return. The destination test remains open.",
+    "status": "orange"
+   },
+   "usedAt": {
+    "text": "T296 used the restored opening to plan the route to the destinations.",
+    "status": "orange"
+   }
+  },
+  "directMs": 11.455,
+  "wallMs": 59985.146
+ },
+ {
+  "game": "SS10",
+  "mode": "base",
+  "actions": 307,
+  "credits": 5,
+  "resets": 1,
+  "prefixes": 115,
+  "trajectory": "72b4dfc41500b8d5c4ce0661f21841f0df968875b89127e66d74b3e20e2e97a0",
+  "tickets": "14809184cde5185b7061c48e284c134bd6fb6d5298a349f5fb9954bd53f39dfe",
+  "summary": "fe23d30960ffc4d6597bafc86988a1479128c0ab6dd8661abe44a5865c770279",
+  "edits": [],
+  "handoffs": [
+   295
+  ],
+  "commandAfterHandoff": [
+   "ACTION2",
+   null
+  ],
+  "primaryAccessAtNextStep": true,
+  "citationsAtNextStep": true,
+  "caps": [
+   150,
+   150,
+   150,
+   150,
+   150
+  ],
+  "levels": [
+   73,
+   114,
+   62,
+   40,
+   18
+  ],
+  "closures": 115,
+  "firstChanged": null,
+  "prefixThroughHandoff": "1974308c57a766424f9eb5f08ccd44397ebc6a24efee4b3439f135ead59918fa",
+  "checked": 0,
+  "boundaries": 0,
+  "quiet": 0,
+  "repairDecisions": 0,
+  "withdrawal": null,
+  "decision": null,
+  "ablations": null,
+  "notice": null,
+  "directMs": 0,
+  "wallMs": 60766.055
+ },
+ {
+  "game": "SS10",
+  "mode": "mute",
+  "actions": 307,
+  "credits": 5,
+  "resets": 1,
+  "prefixes": 115,
+  "trajectory": "72b4dfc41500b8d5c4ce0661f21841f0df968875b89127e66d74b3e20e2e97a0",
+  "tickets": "14809184cde5185b7061c48e284c134bd6fb6d5298a349f5fb9954bd53f39dfe",
+  "summary": "fe23d30960ffc4d6597bafc86988a1479128c0ab6dd8661abe44a5865c770279",
+  "edits": [
+   {
+    "after": 295,
+    "restored": true
+   }
+  ],
+  "handoffs": [
+   295
+  ],
+  "commandAfterHandoff": [
+   "ACTION2",
+   null
+  ],
+  "primaryAccessAtNextStep": true,
+  "citationsAtNextStep": true,
+  "caps": [
+   150,
+   150,
+   150,
+   150,
+   150
+  ],
+  "levels": [
+   73,
+   114,
+   62,
+   40,
+   18
+  ],
+  "closures": 115,
+  "firstChanged": null,
+  "prefixThroughHandoff": "1974308c57a766424f9eb5f08ccd44397ebc6a24efee4b3439f135ead59918fa",
+  "checked": 63,
+  "boundaries": 31,
+  "quiet": 31,
+  "repairDecisions": 1,
+  "withdrawal": null,
+  "decision": {
+   "allow": true,
+   "keep": [
+    "effect",
+    "independent"
+   ],
+   "drop": [],
+   "pause": [],
+   "global": []
+  },
+  "ablations": {
+   "identity": {
+    "effect": "suspended",
+    "independent": "suspended",
+    "end": "suspended"
+   },
+   "trial": {
+    "effect": "suspended",
+    "independent": "suspended",
+    "end": "untested"
+   },
+   "holder": {
+    "effect": "confirmed",
+    "independent": "suspended",
+    "end": "untested"
+   }
+  },
+  "notice": null,
+  "directMs": 11.703,
+  "wallMs": 59940.454
+ },
+ {
+  "game": "SS10",
+  "mode": "observe",
+  "actions": 307,
+  "credits": 5,
+  "resets": 1,
+  "prefixes": 115,
+  "trajectory": "72b4dfc41500b8d5c4ce0661f21841f0df968875b89127e66d74b3e20e2e97a0",
+  "tickets": "14809184cde5185b7061c48e284c134bd6fb6d5298a349f5fb9954bd53f39dfe",
+  "summary": "fe23d30960ffc4d6597bafc86988a1479128c0ab6dd8661abe44a5865c770279",
+  "edits": [],
+  "handoffs": [
+   295
+  ],
+  "commandAfterHandoff": [
+   "ACTION2",
+   null
+  ],
+  "primaryAccessAtNextStep": true,
+  "citationsAtNextStep": true,
+  "caps": [
+   150,
+   150,
+   150,
+   150,
+   150
+  ],
+  "levels": [
+   73,
+   114,
+   62,
+   40,
+   18
+  ],
+  "closures": 115,
+  "firstChanged": null,
+  "prefixThroughHandoff": "1974308c57a766424f9eb5f08ccd44397ebc6a24efee4b3439f135ead59918fa",
+  "checked": 63,
+  "boundaries": 31,
+  "quiet": 31,
+  "repairDecisions": 0,
+  "withdrawal": null,
+  "decision": null,
+  "ablations": {
+   "identity": {
+    "effect": "suspended",
+    "independent": "suspended",
+    "end": "suspended"
+   },
+   "trial": {
+    "effect": "suspended",
+    "independent": "suspended",
+    "end": "untested"
+   },
+   "holder": {
+    "effect": "confirmed",
+    "independent": "suspended",
+    "end": "untested"
+   }
+  },
+  "notice": null,
+  "directMs": 11.312,
+  "wallMs": 63422.992
+ },
+ {
+  "game": "SS10",
+  "mode": "restore",
+  "actions": 307,
+  "credits": 5,
+  "resets": 1,
+  "prefixes": 115,
+  "trajectory": "72b4dfc41500b8d5c4ce0661f21841f0df968875b89127e66d74b3e20e2e97a0",
+  "tickets": "14809184cde5185b7061c48e284c134bd6fb6d5298a349f5fb9954bd53f39dfe",
+  "summary": "fe23d30960ffc4d6597bafc86988a1479128c0ab6dd8661abe44a5865c770279",
+  "edits": [
+   {
+    "after": 295,
+    "restored": true
+   }
+  ],
+  "handoffs": [
+   295
+  ],
+  "commandAfterHandoff": [
+   "ACTION2",
+   null
+  ],
+  "primaryAccessAtNextStep": true,
+  "citationsAtNextStep": true,
+  "caps": [
+   150,
+   150,
+   150,
+   150,
+   150
+  ],
+  "levels": [
+   73,
+   114,
+   62,
+   40,
+   18
+  ],
+  "closures": 115,
+  "firstChanged": null,
+  "prefixThroughHandoff": "1974308c57a766424f9eb5f08ccd44397ebc6a24efee4b3439f135ead59918fa",
+  "checked": 63,
+  "boundaries": 31,
+  "quiet": 31,
+  "repairDecisions": 1,
+  "withdrawal": {
+   "allow": false,
+   "keep": [
+    "effect"
+   ],
+   "drop": [],
+   "pause": [
+    "independent"
+   ],
+   "global": []
+  },
+  "decision": {
+   "allow": true,
+   "keep": [
+    "effect",
+    "independent"
+   ],
+   "drop": [],
+   "pause": [],
+   "global": []
+  },
+  "ablations": {
+   "identity": {
+    "effect": "suspended",
+    "independent": "suspended",
+    "end": "suspended"
+   },
+   "trial": {
+    "effect": "suspended",
+    "independent": "suspended",
+    "end": "untested"
+   },
+   "holder": {
+    "effect": "confirmed",
+    "independent": "suspended",
+    "end": "untested"
+   }
+  },
+  "notice": {
+   "why": {
+    "text": null,
+    "status": "missing"
+   },
+   "check": {
+    "text": null,
+    "status": "missing"
+   },
+   "observed": {
+    "text": null,
+    "status": "missing"
+   },
+   "question": {
+    "text": "The access record is missing. Can I restore it?",
+    "status": "orange"
+   },
+   "answer": {
+    "text": "The opening was verified. The reflector held the mark alone when the piece left.",
+    "status": "orange"
+   },
+   "revision": {
+    "text": "I restored the opening record from that return. The destination test remains open.",
+    "status": "orange"
+   },
+   "usedAt": {
+    "text": "T296 used the restored opening to plan the route to the destinations.",
+    "status": "orange"
+   }
+  },
+  "directMs": 12.635,
+  "wallMs": 62118.941
+ },
+ {
+  "game": "SS10",
+  "mode": "withdraw",
+  "actions": 348,
+  "credits": 5,
+  "resets": 1,
+  "prefixes": 140,
+  "trajectory": "586c3acb0c8c2c774a5ab4c0dbd9bc81818ea5e7ab15731ea9d5bebf05d3cc08",
+  "tickets": "328e8441b77161291158ec39ddd08370b1af4175d1a5973aa4093b039f16b268",
+  "summary": "7d5f7a7798ad447e7de1210c167b0220ae6347360e7fdf6e2fa9082b7b8fac3d",
+  "edits": [
+   {
+    "after": 295,
+    "restored": false
+   }
+  ],
+  "handoffs": [
+   295,
+   332
+  ],
+  "commandAfterHandoff": [
+   "ACTION6",
+   {
+    "x": 45,
+    "y": 33
+   }
+  ],
+  "primaryAccessAtNextStep": false,
+  "citationsAtNextStep": true,
+  "caps": [
+   150,
+   150,
+   150,
+   150,
+   150
+  ],
+  "levels": [
+   73,
+   114,
+   62,
+   40,
+   59
+  ],
+  "closures": 140,
+  "firstChanged": 296,
+  "prefixThroughHandoff": "1974308c57a766424f9eb5f08ccd44397ebc6a24efee4b3439f135ead59918fa",
+  "checked": 71,
+  "boundaries": 34,
+  "quiet": 34,
+  "repairDecisions": 1,
+  "withdrawal": {
+   "allow": false,
+   "keep": [
+    "effect"
+   ],
+   "drop": [],
+   "pause": [
+    "independent"
+   ],
+   "global": []
+  },
+  "decision": {
+   "allow": false,
+   "keep": [
+    "effect"
+   ],
+   "drop": [],
+   "pause": [
+    "independent"
+   ],
+   "global": []
+  },
+  "ablations": {
+   "identity": {
+    "effect": "suspended",
+    "independent": "suspended",
+    "end": "suspended"
+   },
+   "trial": {
+    "effect": "suspended",
+    "independent": "suspended",
+    "end": "untested"
+   },
+   "holder": {
+    "effect": "confirmed",
+    "independent": "suspended",
+    "end": "untested"
+   }
+  },
+  "notice": {
+   "why": {
+    "text": null,
+    "status": "missing"
+   },
+   "check": {
+    "text": null,
+    "status": "missing"
+   },
+   "observed": {
+    "text": null,
+    "status": "missing"
+   },
+   "question": {
+    "text": "The access record is missing. Can I restore it?",
+    "status": "orange"
+   },
+   "answer": {
+    "text": "The access test succeeded. I cannot verify what kept the passage open.",
+    "status": "orange"
+   },
+   "revision": {
+    "text": "Keep the access result separate. Leave the missing record unresolved.",
+    "status": "orange"
+   },
+   "usedAt": {
+    "text": null,
+    "status": "missing"
+   }
+  },
+  "directMs": 14.363,
+  "wallMs": 78721.331
+ }
+]

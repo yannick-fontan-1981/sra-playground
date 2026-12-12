@@ -234,3 +234,33 @@ jobs:
           name: actor-${{ matrix.mode }}
           path: receipts/
           retention-days: 10
+  recheck:
+    if: contains(github.event.head_commit.message, '[recheck]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            docs/diagnostics/inner-voice
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 48982834922
+          github-token: ${{ github.token }}
+          pattern: browser-*
+          path: histories/
+      - run: |
+          python3 -m pip install playwright==1.56.0
+          python3 -B "$D/iv05/browser-check.py" histories
+          python3 -B "$D/iv05/browser-check.py" "$D/iv05/browser-reports.json"
+          python3 -B - <<'PY'
+          from pathlib import Path
+          import json
+          got=[r for path in Path('histories').rglob('browser.json') for r in json.loads(path.read_text())]
+          reports=json.loads(Path('docs/diagnostics/inner-voice/iv05/browser-reports.json').read_text())
+          assert len(got)==len(reports)==12 and all(r in got for r in reports)
+          PY

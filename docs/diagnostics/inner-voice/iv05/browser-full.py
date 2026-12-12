@@ -180,12 +180,15 @@ def check(run, ref, projection):
     assert len({t['source'] for t in steps}) == 1
     assert len(obs['recoveries']) == ref.get('resets', 0)
     assert obs['trajectory'] == ref['trajectory'], (game, obs['trajectory'], ref['trajectory'])
-    splits = [step['n'] for step in steps if step['credits'] > (steps[step['n']-2]['credits'] if step['n'] > 1 else 0)]
+    splits = [step['n'] for i, step in enumerate(steps) if step["credits"] > (steps[i-1]['credits'] if i else 0)]
     assert [n - prev for prev, n in zip([0] + splits, splits)] == ref['byLevel']
     if game == 'LIFE':
         assert obs['levels'] == [level['hash'] for level in ref['series']]
     else:
-        assert obs['recoveries'][0]['kind'] == 'reset_level' and obs['recoveries'][0]['level'] == 4
+        reset = obs['recoveries'][0]
+        assert (reset['kind'], reset['level'], reset['after']) == ('reset_level', 4, 254)
+        assert reset['from'] == steps[253]['after']
+        assert reset['to'] == steps[254]['before'] == steps[249]['before']
     report = dict(game=game, mode=mode, chromium=run['chromium'], budget=obs['starts'][0],
                   source=steps[0]['source'], trajectory=obs['trajectory'], observations=digest(obs),
                   actions=final['actions'], credits=final['credits'], prefixes=final['closed'],
@@ -208,7 +211,7 @@ def check(run, ref, projection):
     recovery = [e for row in rows for e in row['recovery']]
     if game == 'SS10':
         report['T254'] = dict(status=rows[253].get('status'), voice=rows[253]['voice'], recovery=recovery)
-        assert recovery == [f"reset:{obs['recoveries'][0]['after']}:1"], recovery
+        assert recovery == ['reset:254:1'] and rows[253].get('status') == 'contradicted', report
     report.update(coverage=run['coverage'], counts=run['counts'], keyboard=run['keyboard'],
                   openMs=run['openMs'], fields=digest([r['fields'] for r in rows]))
     if mode == 'dialogue':
