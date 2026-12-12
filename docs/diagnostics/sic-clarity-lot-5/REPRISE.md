@@ -1,3 +1,15 @@
+# PR 325 · Qualification de la tête et des images avant fusion
+
+Le 12 décembre 2026. Branche codex/sic-clarity-lot-5 `d4f3d6b469d2098228b60f97eb5bb8e0861c1876`, arbre `9bf78abb92555933629af9819a08e2cfa29d4608`. Main `0831c47de2efed3467355569a24bf52a3ac141e9` inclus, 111 commits d’avance et aucun de retard. La fusion de test `0e6d0f7066bff0c781c8a0593dc8be464ed9dca5` n’a aucun écart de fichier. Site v389 `094653f54428c25ce0a52314a46d3d1c19ff869c`, accès inchangés.
+
+- 48931859054, 15 groupes et contrôle réussis. Rejeu SIC depuis L1, 32 jeux, 213 niveaux, 7 517 gestes et quatre réinitialisations séparées. 949 tests, typage, préfixes et effets conservés. Marge minimale 3 713 ms sur LS20 L6 et un geste sur SS06 L2. Rejeux en 605,5 s, 13 groupes au pic et 2 778,757 s cumulées, 35 min 09 s jusqu’au dernier contrôle. Les 11 jobs stricts de 48931865384 et les 30 de continuité de 48931865412 passent. Le ciblage 48931865402 confirme 333 gestes, 999 champs et 2 623 liens de SS01/05. Continuité redondante ignorée dans ce seul workflow. Références 48820070411, 48820070406, 48820070436 et 48820057859 vérifiées.
+- Paquet 48931858943, archive 16598741275. Les 512 empreintes concordent avec les dix groupes Chromium 48931858963. Les 449 réassociations, les 27 champs d’isolation et les 2 803 admissions, dont les 219 Check de SS07, sont conservés. Archive 16599136936 face à C9 16597998740, 24 jeux, 159 gestes ciblés et 1 285 sauts réussis. Sur le lot seul, 21 jeux, 134 niveaux, 3 889 gestes, 6 488 blancs, 5 179 orange et aucun absent. Aucun changement de couleur. 123 textes blancs diffèrent à couleur constante. Les 247 positions C9, dont les 105 admissions, sont toutes conformes. Trois récupérations du lot ajoutent séparément 6 blancs et 3 orange.
+- Les 100 miniatures différentes sont reconstruites sur les archives natives 16599181421 et 16598816464 de cette tête, empreinte des 50 paires `413053fb43135b125efe53fb603cd639bc6ea0dbeb18b55b78ab09990abc27bd`. Aux 49 régions résiduelles s’ajoute SS01 A69, translation seule de (26,38) à (26,35), aucun pixel résiduel et deux vues de la zone réunissant départ et arrivée (3 × 6). Aucun écart de référence de preuve.
+
+Étape suivante, contrôler la source de livraison et les deux références, fusionner sous garde du SHA, puis vérifier le paquet recompilé depuis main avant de publier à accès constants. Aucun changement de barème.
+
+Suivi précédent `fe251b4519dff656249a5295bd6d92b669467d11` sur `docs/sic-lot-5-livraison-20261212`.
+
 # Suivi de livraison · Troisième contrôle · PR 325
 
 Branche `codex/sic-clarity-lot-5`, tête vérifiée `d4f3d6b469d2098228b60f97eb5bb8e0861c1876`, arbre `9bf78abb92555933629af9819a08e2cfa29d4608`. Main `0831c47de2efed3467355569a24bf52a3ac141e9`. Site v389. La branche documentaire intègre ce gel et conserve les SHA antérieurs dans son historique.
