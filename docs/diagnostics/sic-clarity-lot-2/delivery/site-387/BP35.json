@@ -1,0 +1,487 @@
+{
+  "game": "BP35",
+  "sha": "1aca148b794b27b4e699af46651722af6b4e7bb0",
+  "site": true,
+  "chromium": "141.0.7390.37",
+  "c13Compared": true,
+  "errors": [],
+  "delta": [],
+  "links": [
+    {
+      "from": 311,
+      "label": "Action 310",
+      "target": 310,
+      "targetLevel": 9,
+      "observation": ":epoch:9:revision:311:frame:535fce6ae634d8ab",
+      "focus": true,
+      "verified": true
+    },
+    {
+      "from": 311,
+      "label": "Action 309",
+      "target": 309,
+      "targetLevel": 9,
+      "observation": ":epoch:9:revision:310:frame:24861a44099ab3dd",
+      "focus": true,
+      "verified": true
+    },
+    {
+      "from": 311,
+      "label": "Action 308",
+      "target": 308,
+      "targetLevel": 9,
+      "observation": ":epoch:9:revision:309:frame:9fd5ed14a4ba91d3",
+      "focus": true,
+      "verified": true
+    },
+    {
+      "from": 311,
+      "label": "Action 307",
+      "target": 307,
+      "targetLevel": 9,
+      "observation": ":epoch:9:revision:308:frame:e7b9d20e26e60da4",
+      "focus": true,
+      "verified": true
+    },
+    {
+      "from": 311,
+      "label": "Action 306",
+      "target": 306,
+      "targetLevel": 9,
+      "observation": ":epoch:9:revision:307:frame:2b6448ff2ed72102",
+      "focus": true,
+      "verified": true
+    },
+    {
+      "from": 311,
+      "label": "Action 305",
+      "target": 305,
+      "targetLevel": 9,
+      "observation": ":epoch:9:revision:306:frame:16a455637cc40d49",
+      "focus": true,
+      "verified": true
+    },
+    {
+      "from": 311,
+      "label": "Level 8, action 272",
+      "target": 272,
+      "targetLevel": 8,
+      "observation": ":epoch:8:revision:273:frame:d9be7b3af38badc6",
+      "focus": true,
+      "verified": true
+    },
+    {
+      "from": 311,
+      "label": "Level 8, action 237",
+      "target": 237,
+      "targetLevel": 8,
+      "observation": ":epoch:8:revision:238:frame:f848be56e4718832",
+      "focus": true,
+      "verified": true
+    }
+  ],
+  "proofs": [
+    {
+      "sequence": 311,
+      "level": 9,
+      "titles": [
+        "Board used to choose this move",
+        "Alternatives and evidence"
+      ],
+      "canvases": [
+        {
+          "width": 64,
+          "height": 64,
+          "rgba": "ff6349239d91aa8f79118d6945dca1ace3f3be61251bddc3a2b37739915cf844",
+          "visible": true,
+          "label": "Board before the command"
+        },
+        {
+          "width": 7,
+          "height": 7,
+          "rgba": "9dbf6371e9c8f9c3c0dd38793b45d81ed9cd50e16d87fd7474b7c28a64b2fa2e",
+          "visible": true,
+          "label": "Clicked area before action 311"
+        },
+        {
+          "width": 7,
+          "height": 7,
+          "rgba": "cf0b28beec39655e0b95b81fa03bddc55d82604a8a764657c504d18f387cae1c",
+          "visible": true,
+          "label": "Clicked area after action 311"
+        }
+      ],
+      "capture": "BP35-A311.png"
+    },
+    {
+      "sequence": 310,
+      "level": 9,
+      "titles": [
+        "Board used to choose this move",
+        "Alternatives and evidence"
+      ],
+      "canvases": [
+        {
+          "width": 64,
+          "height": 64,
+          "rgba": "8f1965385ea878f17c549e4922287626999df083f0604de2d5002df24e030fec",
+          "visible": true,
+          "label": "Board before the command"
+        },
+        {
+          "width": 1,
+          "height": 1,
+          "rgba": "ad95131bc0b799c0b1af477fb14fcf26a6a9f76079e48bf090acb7e8367bfd0e",
+          "visible": true,
+          "label": "Changed area before action 310"
+        },
+        {
+          "width": 1,
+          "height": 1,
+          "rgba": "169b3d529e8b6a5b36df6461e86736758da64481dd1cfb0880b0c1c9e13a0272",
+          "visible": true,
+          "label": "Changed area after action 310"
+        }
+      ],
+      "capture": "BP35-A310.png"
+    },
+    {
+      "sequence": 309,
+      "level": 9,
+      "titles": [
+        "Board used to choose this move",
+        "Alternatives and evidence"
+      ],
+      "canvases": [
+        {
+          "width": 64,
+          "height": 64,
+          "rgba": "6415aa4078f9108d9b2fe2f91051ac6bb21b7cd8d6a6c605ddd5889a5173548f",
+          "visible": true,
+          "label": "Board before the command"
+        },
+        {
+          "width": 7,
+          "height": 7,
+          "rgba": "fd2169b81189ed10167c2569821691ebc15ec710702514a72eaf612edc93b4c2",
+          "visible": true,
+          "label": "Clicked area before action 309"
+        },
+        {
+          "width": 7,
+          "height": 7,
+          "rgba": "d513e7911ac730380bbec50da83f3209eb5faf2b26d0c0a85bc556019522ebee",
+          "visible": true,
+          "label": "Clicked area after action 309"
+        }
+      ],
+      "capture": "BP35-A309.png"
+    },
+    {
+      "sequence": 308,
+      "level": 9,
+      "titles": [
+        "Board used to choose this move",
+        "Alternatives and evidence"
+      ],
+      "canvases": [
+        {
+          "width": 64,
+          "height": 64,
+          "rgba": "2865c01ef0d934603ef8b063097f5cabbb6e3631e73f26a6aa8c7c279449cee7",
+          "visible": true,
+          "label": "Board before the command"
+        },
+        {
+          "width": 1,
+          "height": 1,
+          "rgba": "ad95131bc0b799c0b1af477fb14fcf26a6a9f76079e48bf090acb7e8367bfd0e",
+          "visible": true,
+          "label": "Changed area before action 308"
+        },
+        {
+          "width": 1,
+          "height": 1,
+          "rgba": "169b3d529e8b6a5b36df6461e86736758da64481dd1cfb0880b0c1c9e13a0272",
+          "visible": true,
+          "label": "Changed area after action 308"
+        }
+      ],
+      "capture": "BP35-A308.png"
+    },
+    {
+      "sequence": 307,
+      "level": 9,
+      "titles": [
+        "Board used to choose this move",
+        "Alternatives and evidence"
+      ],
+      "canvases": [
+        {
+          "width": 64,
+          "height": 64,
+          "rgba": "f81986a2af9bbd0c39509b79a218867375003b060608459e7f98a24ef72bba91",
+          "visible": true,
+          "label": "Board before the command"
+        },
+        {
+          "width": 7,
+          "height": 7,
+          "rgba": "fd2169b81189ed10167c2569821691ebc15ec710702514a72eaf612edc93b4c2",
+          "visible": true,
+          "label": "Clicked area before action 307"
+        },
+        {
+          "width": 7,
+          "height": 7,
+          "rgba": "d513e7911ac730380bbec50da83f3209eb5faf2b26d0c0a85bc556019522ebee",
+          "visible": true,
+          "label": "Clicked area after action 307"
+        }
+      ],
+      "capture": "BP35-A307.png"
+    },
+    {
+      "sequence": 306,
+      "level": 9,
+      "titles": [
+        "Board used to choose this move",
+        "Alternatives and evidence"
+      ],
+      "canvases": [
+        {
+          "width": 64,
+          "height": 64,
+          "rgba": "8eac352a5acf5c9a775af95c70656ba8a13b7e7546f539197ccdb65ae0a1e911",
+          "visible": true,
+          "label": "Board before the command"
+        },
+        {
+          "width": 5,
+          "height": 5,
+          "rgba": "432312fb9991121aa9efa74edb157e22755c973f7312ed0266bcd8b2cd4750f9",
+          "visible": true,
+          "label": "Changed area before action 306"
+        },
+        {
+          "width": 5,
+          "height": 5,
+          "rgba": "0db88828993f674c8e70e39fd55253e1e6361d8bc81a813a80ae71bde1d19537",
+          "visible": true,
+          "label": "Changed area after action 306"
+        }
+      ],
+      "capture": "BP35-A306.png"
+    },
+    {
+      "sequence": 305,
+      "level": 9,
+      "titles": [
+        "Board used to choose this move",
+        "Alternatives and evidence"
+      ],
+      "canvases": [
+        {
+          "width": 64,
+          "height": 64,
+          "rgba": "42b502b77513da3e26015098d232d2c072e6f32263fdd42e4b31f4c7442e3ad1",
+          "visible": true,
+          "label": "Board before the command"
+        },
+        {
+          "width": 7,
+          "height": 7,
+          "rgba": "fd2169b81189ed10167c2569821691ebc15ec710702514a72eaf612edc93b4c2",
+          "visible": true,
+          "label": "Clicked area before action 305"
+        },
+        {
+          "width": 7,
+          "height": 7,
+          "rgba": "d513e7911ac730380bbec50da83f3209eb5faf2b26d0c0a85bc556019522ebee",
+          "visible": true,
+          "label": "Clicked area after action 305"
+        }
+      ],
+      "capture": "BP35-A305.png"
+    },
+    {
+      "sequence": 272,
+      "level": 8,
+      "titles": [
+        "Board used to choose this move",
+        "Alternatives and evidence"
+      ],
+      "canvases": [
+        {
+          "width": 64,
+          "height": 64,
+          "rgba": "dd8064583b402fb8c7d0ba533c91ada9b1258dc021bc90a19bfe5c46db848ead",
+          "visible": true,
+          "label": "Board before the command"
+        },
+        {
+          "width": 7,
+          "height": 7,
+          "rgba": "9dbf6371e9c8f9c3c0dd38793b45d81ed9cd50e16d87fd7474b7c28a64b2fa2e",
+          "visible": true,
+          "label": "Clicked area before action 272"
+        },
+        {
+          "width": 7,
+          "height": 7,
+          "rgba": "164107202dafd87b5cc6937b40500c207f77bd720e2806c24de20d8b0f467f63",
+          "visible": true,
+          "label": "Clicked area after action 272"
+        }
+      ],
+      "capture": "BP35-A272.png"
+    },
+    {
+      "sequence": 237,
+      "level": 8,
+      "titles": [
+        "Board used to choose this move",
+        "Alternatives and evidence"
+      ],
+      "canvases": [
+        {
+          "width": 64,
+          "height": 64,
+          "rgba": "41d02b93543b13cae16e29847e9b9afd70c971d15b64bdd3789c9578cb34f1a4",
+          "visible": true,
+          "label": "Board before the command"
+        },
+        {
+          "width": 7,
+          "height": 7,
+          "rgba": "fd2169b81189ed10167c2569821691ebc15ec710702514a72eaf612edc93b4c2",
+          "visible": true,
+          "label": "Clicked area before action 237"
+        },
+        {
+          "width": 7,
+          "height": 7,
+          "rgba": "d79bd14079e7b510b8b423b027adf64d1564274b098ab897e432a5170470d632",
+          "visible": true,
+          "label": "Clicked area after action 237"
+        }
+      ],
+      "capture": "BP35-A237.png"
+    }
+  ],
+  "verified": true,
+  "start": 1797040733901,
+  "url": "https://sra-playground.yannick-fontan.chatgpt.site/?game=BP35&runThrough=9#playground",
+  "entryScripts": [
+    "/assets/index-CpAOIKJr.js"
+  ],
+  "replayEnd": 1797041171495,
+  "plan": "sic",
+  "solved": 9,
+  "actions": 397,
+  "message": "The game reports WIN.",
+  "verdict": "VICTORY",
+  "levels": [
+    "Level 1 · completed",
+    "Level 2 · completed",
+    "Level 3 · completed",
+    "Level 4 · completed",
+    "Level 5 · completed",
+    "Level 6 · completed",
+    "Level 7 · completed",
+    "Level 8 · completed",
+    "Level 9 · completed"
+  ],
+  "coverage": {
+    "reason": [
+      352,
+      45,
+      0
+    ],
+    "expectation": [
+      345,
+      52,
+      0
+    ],
+    "result": [
+      308,
+      89,
+      0
+    ]
+  },
+  "counts": {
+    "reason": [
+      352,
+      45,
+      0
+    ],
+    "expectation": [
+      345,
+      52,
+      0
+    ],
+    "result": [
+      308,
+      89,
+      0
+    ]
+  },
+  "actionCounts": [
+    16,
+    47,
+    34,
+    19,
+    32,
+    42,
+    46,
+    51,
+    110
+  ],
+  "target": {
+    "sequence": 311,
+    "level": 9,
+    "fields": [
+      {
+        "field": "reason",
+        "text": "The route now calls for a downward fall. SIC clicks the tile at row 5, column 1 because a similar tile reversed the fall earlier. The support at row 8, column 8 may keep the piece in place.",
+        "status": "composed_qualified",
+        "color": "rgb(227, 225, 223)",
+        "variant": "exact-558753927fce3414dd9cf6955c3cc9e72fa867b7319eb9c16684e3a5d047a94b"
+      },
+      {
+        "field": "expectation",
+        "text": "Watch the piece at row 7, column 8 and the support just below it. Do they stay together as the view changes? If the clicked tile at row 5, column 1 stays in view, does it open?",
+        "status": "composed_qualified",
+        "color": "rgb(227, 225, 223)",
+        "variant": "exact-93288da1eff90c23eaef98e1b3c35fee136de981cf60aa44ab2bbd3fdb5669cd"
+      },
+      {
+        "field": "result",
+        "text": "The tile at row 5, column 1 opened. The piece stayed at row 5, column 8. The view shifted 2 rows down.",
+        "status": "composed_qualified",
+        "color": "rgb(227, 225, 223)",
+        "variant": "exact-1332cbda66565a3035b1637de28eec3aca25e87ce3a81ca6b5f51d22ec1410f0"
+      }
+    ]
+  },
+  "composed": 1005,
+  "orange": 186,
+  "absent": 0,
+  "lost": 0,
+  "gained": 0,
+  "end": 1797041211178,
+  "trace": "2bb8a8821410f494a366540b02717f15aa4324f6038e8440742ed5a748419735",
+  "rawSha256": "730084e42a3f6084e80f35cc03089ee8ef0b66779bf8453137e432f34e71be41",
+  "imageHashes": {
+    "BP35-A311.png": "baf389e316bdafbe96dd531d3630510c0d3f6602e49875095e99f3bb9e1df4e1",
+    "BP35-A310.png": "3e99b65b7a35de29d2c46b0f5bfb46afe7c7d8627a41b9813a22e52dfa823f6f",
+    "BP35-A309.png": "8dd025c2a3a0b6385ced7f5e60178a35d6c4d5440d03fd1b792c264a2fc0cb7f",
+    "BP35-A308.png": "bec8ae4489609136c4a301d60b382d395ecc27c42660342986c217f571ebaaaf",
+    "BP35-A307.png": "2eda5c5acadf39a7539a72b06bb780dff655e1814ce934448104fa8e55e45d74",
+    "BP35-A306.png": "36bf2a5098097ad5655af63fc2d45e4c2148dd8987b272736a46aa06c1a0600d",
+    "BP35-A305.png": "5562de6ecdb8f39b89af78fd94da8b5f1dc5e7b597954d116647506c82dfb1bb",
+    "BP35-A272.png": "4c224c24d1a4ef94f1794bcfd06cbd6215c49d7fc738d448901f14a22f2e784d",
+    "BP35-A237.png": "2e4ae126f77f5428e3292748fc106b3ada4004278f5b6cc3041db807be2671f6"
+  }
+}

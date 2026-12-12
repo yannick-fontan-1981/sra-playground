@@ -1,28 +1,26 @@
-# Livraison du lot 2 · PR [#324](https://github.com/yannick-fontan-1981/sra-playground/pull/324)
+# Livraison du lot 2 · PR [#324](https://github.com/yannick-fontan-1981/sra-playground/pull/324) · v387 vérifiée
 
-## Reprise BP35 · Chargement du navigateur
-
-Une tentative de réouverture a perdu la connexion lors de la lecture du paquet typing_extensions avant la première commande. Aucun verdict de jeu sur cette tentative. Réessayer les lectures HTTP GET transitoires du même domaine avant la partie, sans modifier les paramètres du joueur. La publication 387 et le reçu COLM sont intacts.
-
-## v387 · COLM vérifié, BP35 à reprendre sur le site
-
-COLM confirmé sous Chromium, mêmes 309 champs, A55 et six images vérifiés sur le second parcours. BP35 a atteint WIN, VICTORY et 9 niveaux en 397 gestes. Le panneau donne Why 352/45, Check 345/52 et Observed 308/89, sans champ vide. Le processus de rendu du navigateur a quitté au changement de niveau après les 190 premières lignes du contrôle détaillé. Le contrôle doit donc être repris depuis L1 avec davantage de mémoire disponible, en ouvrant les liens de A311 avant de feuilleter les 397 lignes. Aucune nouvelle publication à effectuer. Les deux workflows de main après fusion sont au vert.
-
-## Vérification sur le domaine publié
-
-Premier passage sur COLM depuis L1. Le jeu indique WIN avec 6 niveaux et 103 actions. Les 309 textes, les couleurs, les trois champs de A56, le lien A55 et les six images sont identiques au reçu de référence. Le contrôle global a néanmoins refusé la redirection d’un script annexe de l’hébergeur sous `/cdn-cgi/`. Même redirection au chargement de BP35, interrompu avant de décompter un résultat. Reprendre les deux parcours avec le routage privé limité aux ressources de l’application et laisser au navigateur les requêtes propres au CDN. Conserver toutes les assertions sur les jeux, les textes, les liens, les erreurs de page et les empreintes. Aucun changement du site. Les 11 jobs de 48914026551 sont réussis.
-
-## Site privé v387 · Contrôle des parcours en cours
+La [PR #324](https://github.com/yannick-fontan-1981/sra-playground/pull/324) est intégrée sur `main` au commit `1aca148b794b27b4e699af46651722af6b4e7bb0`. La branche qualifiée `codex/sic-clarity-lot-2` a porté le SHA `791e5049a46dad4c87213974bbb8f651fd29130e`. L’arbre `d552a0a3c686a778c961f94c255c1886c7b619dc` est identique après fusion, sans fichier modifié. Les preuves antérieures restent lisibles plus bas.
 
 La [reconstruction du commit intégré](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48914331162) réussit. [Archive 16589342719](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48914331162/artifacts/16589342719). Le build de publication a été produit après fusion par `npm ci` puis `npm run build` sur le même arbre que `main` à `1aca148b794b27b4e699af46651722af6b4e7bb0`. Les 512 fichiers des deux reconstructions et du contrôle en PR coïncident, empreinte du manifeste trié `0431342f7876b980cfad7656c542f34e3409a42ae6dd4c699e9e911569f2ee54`. Les 512 fichiers ont aussi été relus dans l’archive privée de livraison, seul le manifeste d’hébergement est ajouté.
 
 L’exécuteur est revenu en ligne. Publication réussie de la version 387 du [Playground](https://sra-playground.yannick-fontan.chatgpt.site) à partir de la source Sites `171a432c7b0ceeea4a728696880b2c874b87c24d`, même arbre `d552a0a3c686a778c961f94c255c1886c7b619dc`. Accès du propriétaire inchangés, déploiement `appgdep_6b1ca6eb332481918e9fe0bbf12dde87`. SHA-256 de l’archive `664cd7016270a6a08c46bdf7e7bea0db95e9daee4259c8709a627cc2de5133cc`.
 
-Le prochain contrôle lance Chromium sur l’URL publiée en mode SIC ordinaire, de L1 à L6 sur COLM et de L1 à L9 sur BP35. Contrôler les deux triplets, les neuf destinations et les 33 images avec les reçus C13 et le panneau ordinaire de référence. Vérifier à la fin la version, les accès et les deux têtes. La documentation après fusion reste sur la branche de travail.
+Après fusion, les [30 contrôles de continuité](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48914026482) et les [11 jobs de rejeu strict](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48914026551) de main ont réussi. Le code déployé est sur main. Les reçus après fusion sont conservés sur la branche du lot.
 
-## PR fusionnée · Livraison à contrôler
+## Contrôle direct du domaine publié
 
-La [PR #324](https://github.com/yannick-fontan-1981/sra-playground/pull/324) est intégrée sur `main` au commit `1aca148b794b27b4e699af46651722af6b4e7bb0`. La branche qualifiée `codex/sic-clarity-lot-2` a porté le SHA `791e5049a46dad4c87213974bbb8f651fd29130e`. L’arbre `d552a0a3c686a778c961f94c255c1886c7b619dc` est identique après fusion, sans fichier modifié. Les preuves antérieures restent lisibles plus bas.
+[Protocole, 11 captures et reçus](delivery/site-387/README.md) · [Comptage des 22 jeux](delivery/site-387/counts.json) · [Réponses du serveur](delivery/site-387/responses.json)
+
+Chromium 141.0.7390.37 a ouvert le Playground privé en mode SIC ordinaire depuis L1, sans mode campagne. Les deux parties indiquent WIN et VICTORY. Les 1 500 champs, leurs couleurs, les commandes et leurs retours correspondent au contrôle du build qualifié. Les six champs témoins sont composés. Chacun des neuf liens ouvre et sélectionne la bonne action, y compris les deux retours au niveau 8. Les 33 images de plateau et de preuve sont identiques au pixel près.
+
+- [COLM L4 A56](delivery/site-387/COLM-A56.png) · [reçu](delivery/site-387/COLM.json). Six niveaux, 103 actions, 266 champs composés et 43 orange. Haut avait laissé les deux carrés immobiles. SIC essaie Bas et compare les coins aux pixels (4, 29) et (19, 29). Les deux carrés restent en place. A55 montre le test précédent.
+
+- [BP35 L9 A311](delivery/site-387/BP35-A311.png) · [reçu](delivery/site-387/BP35.json). Neuf niveaux, 397 actions, 1 005 champs composés et 186 orange. La trajectoire demande une chute vers le bas. SIC clique la tuile ligne 5, colonne 1 et vérifie la pièce et son appui. La tuile s’ouvre, la pièce reste à la ligne 5, colonne 8 et la vue descend de deux lignes. Le [cadrage de A272](delivery/site-387/BP35-A272.png) est celui du clic au niveau 8.
+
+Le premier essai du navigateur a refusé une redirection auxiliaire de l’hébergeur. Au second, le navigateur a géré lui-même les requêtes du CDN, sans en-tête privé de l’application. La requête auxiliaire du CDN a échoué dans les deux contextes. Les 27 ressources applicatives reçues dans chaque parcours ont toutes répondu 200 et correspondent aux empreintes publiées. Aucune erreur de page ni aucun écart de jeu ou de rendu. Aucun changement apporté aux accès. Après la fermeture du navigateur lors de la première lecture de BP35 et une coupure réseau au redémarrage, le nouveau parcours complet a réussi. Le contrôle a ouvert les liens avant de parcourir les 397 lignes. Les deux parcours publiés validés totalisent 522,058 s de chargement et de jeu, avec un seul navigateur à la fois. L’intervalle entre le départ de COLM et la fin du contrôle BP35 est de 1 130,321 s, reprises et lecture comprises.
+
+## Qualification des 22 jeux
 
 Les cinq workflows ont réussi avant la fusion.
 
@@ -61,13 +59,15 @@ Relevé du panneau ordinaire du code qualifié. Why 3 463 composés et 425 orang
 |R11L|4,5|291|0|
 |Total||10 369|1 295|
 
-Les témoins du build qualifié montrent trois champs composés chacun et neuf liens ouvrant 11 actions avec 33 images contrôlées au pixel. [COLM](https://sra-playground.yannick-fontan.chatgpt.site/?game=COLM&runThrough=6#playground) L4 A56 vers A55, 17 / 17 / 20 / 23 / 10 / 16 gestes. [BP35](https://sra-playground.yannick-fontan.chatgpt.site/?game=BP35&runThrough=9#playground) L9 A311 vers A310 à A305 puis L8 A272 et A237, 16 / 47 / 34 / 19 / 32 / 42 / 46 / 51 / 110 gestes. Vérifier de nouveau sur le site publié.
+Les témoins du build qualifié montrent trois champs composés chacun et neuf liens vers neuf actions antérieures, soit 11 actions avec les deux sources avec 33 images contrôlées au pixel. [COLM](https://sra-playground.yannick-fontan.chatgpt.site/?game=COLM&runThrough=6#playground) L4 A56 vers A55, 17 / 17 / 20 / 23 / 10 / 16 gestes. [BP35](https://sra-playground.yannick-fontan.chatgpt.site/?game=BP35&runThrough=9#playground) L9 A311 vers A310 à A305 puis L8 A272 et A237, 16 / 47 / 34 / 19 / 32 / 42 / 46 / 51 / 110 gestes.
 
-### Avant déploiement
+## Reprise après livraison
 
-Un nouveau [workflow de reconstruction](../../../../.github/workflows/sic-lot2-integrated.yml) extrait le SHA intégré, reconstruit les fichiers et compare leurs 512 empreintes au manifeste qualifié. Les exécutions post-fusion de main sont [48914026482](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48914026482) et [48914026551](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48914026551). Le dernier site constaté est v386, source `be78ed74f181f6800e68a27e92f0f312c7121a83`, antérieur à la fusion. La première session d’exécution s’est déconnectée pendant la fin des contrôles, erreur 502. Vérifier à nouveau main et le site avant la publication privée. Ne pas utiliser le build de PR. Si main ou la source du site ont avancé, vérifier les différences et préserver toute nouvelle intégration.
+La livraison est terminée. C14 reste distincte. Reprendre la liste des 318 décisions en fin de document, en commençant par CGWL A25 puis UPST A22 et A48. Conserver les 1 295 champs préécrits en orange tant qu’une composition fondée sur les faits n’a pas été relue. Avant un nouveau chantier, vérifier les têtes et les admissions ajoutées depuis cette version.
 
-Après publication, contrôler avec `C13_DIR` pointant sur le dossier extrait de 16539490157 et le script [ordinary.mjs](delivery/ordinary.mjs), arguments `run OUT COLM,BP35 --site --auth-stdin`. Utiliser l’accès du propriétaire en entrée masquée, sans modifier le partage. Vérifier le module et les deux reçus, les liens réels, le SHA source Sites et le numéro de version. Reporter le résultat ici, puis seulement passer à C14.
+Pour reproduire le contrôle du site, utiliser le script [ordinary.mjs](delivery/ordinary.mjs) et les arguments `run OUT COLM,BP35 --site --auth-stdin` avec `C13_DIR` pointant sur l’extraction de 16539490157. Utiliser l’accès propriétaire en entrée masquée. L’exécuteur initial a subi une déconnexion 502 avant publication. La reprise sur le nouvel exécuteur a confirmé les SHA, l’état du site v386 et les empreintes avant la reconstruction et le déploiement de v387.
+
+## Historique de l’intégration avant livraison
 
 ## Correction après la première qualification combinée
 

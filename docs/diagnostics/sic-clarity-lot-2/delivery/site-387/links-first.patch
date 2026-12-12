@@ -1,0 +1,26 @@
+--- a/docs/diagnostics/sic-clarity-lot-2/delivery/ordinary.mjs
++++ b/docs/diagnostics/sic-clarity-lot-2/delivery/ordinary.mjs
+@@ -371,7 +371,14 @@
+   await pane.locator('.sic-resolution-controls').first().locator('select').nth(1).selectOption('full');
+   report.counts=Object.fromEntries(channels.map(k=>[k,[0,0,0]]));
+   report.actionCounts=[];
++  // Exercise the requested links before scanning all pages.
++  const audit=await page.context().newCDPSession(page);
++  await audit.send('HeapProfiler.collectGarbage');
++  await triplet(page,report);
++  write(game+'-linked',{target:report.target,links:report.links,proofs:report.proofs});
++  console.log(game,'links checked',report.links.length);
+   for (const {level,actions,budget} of f.levelStats) {
++    await audit.send('HeapProfiler.collectGarbage');
+     await selector.selectOption(String(level));
+     const offset=report.rows.length;
+     for (;;) {
+@@ -432,7 +439,7 @@
+     assert.deepEqual(report.delta.map(x=>[x.at,x.level,x.before.text,x.after.text]),
+       reviewed.map(x=>[game+'/'+x.sequence+'/'+x.field,x.level,x.previous,x.text]),game+' reviewed texts');
+   }
+-  await triplet(page,report);
++
+   assert.equal(report.absent,0,game+' missing fields');
+   assert.equal(report.lost,0,game+' C13 fields no longer composed, see delta');
+   assert.deepEqual(report.errors,[]);
