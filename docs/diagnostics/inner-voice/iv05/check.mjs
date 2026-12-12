@@ -51,3 +51,19 @@ for(const game of ['LIFE','SS10']){
   }
 }
 console.log('PRSM 10, LIFE 6, SS10 6 · independent sessions, costs, ablations, timelines and training checks OK');
+
+// Same test, budget, view, and number of prior trials. The property actually
+// observed in the earlier trial is deliberately different in each twin.
+const reserved=await readFile(new URL('cases.json',import.meta.url),'utf8').then(JSON.parse);
+const {compareTest}=await import('./control.mjs');
+for(const family of ['Nef','Saline']){
+  const [a,b,c,d,e]=reserved.filter(row=>row.name.startsWith(family+'-'));
+  for(const [first,second] of [[a,b],[d,c]]){
+    assert.deepEqual(first.test,second.test);
+    assert.equal(first.history.length,second.history.length);
+    assert.equal(compareTest(first.test,first.history).decision,'avoid');
+    assert.equal(compareTest(first.test,second.history).decision,'keep');
+  }
+  assert.equal(d.test.command,e.test.command);
+  assert.equal(compareTest(e.test,e.history).reason,'required-effect');
+}

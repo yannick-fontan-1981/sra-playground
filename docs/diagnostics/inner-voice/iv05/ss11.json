@@ -155,7 +155,7 @@
     61,
     70
    ],
-   "wall": 35345.11786,
+   "wall": 42799.08058,
    "observerMs": 0,
    "probeMs": 0,
    "trace": "460f338808b171e303cf89c712b223740580364f4211986e632220f964480139",
@@ -441,9 +441,9 @@
     61,
     70
    ],
-   "wall": 37066.355183,
-   "observerMs": 39.88854600001878,
-   "probeMs": 543.6795139999886,
+   "wall": 31870.334547,
+   "observerMs": 36.0310720000175,
+   "probeMs": 446.8004289999867,
    "trace": "460f338808b171e303cf89c712b223740580364f4211986e632220f964480139",
    "source": "3afcb44669c400545fa3089e8a96a1c84aaa62169c88824d924089f7cbeb5758",
    "questions": [
@@ -752,9 +752,9 @@
     43,
     70
    ],
-   "wall": 44953.524524,
-   "observerMs": 49.075294000052054,
-   "probeMs": 750.1570370000113,
+   "wall": 36014.222753999995,
+   "observerMs": 38.900469000015164,
+   "probeMs": 526.5196570000194,
    "trace": "953502978506b2b00e5dbe2273d99550cb8ecfa5de2273b1cd1016c1efbc6e6c",
    "source": "3afcb44669c400545fa3089e8a96a1c84aaa62169c88824d924089f7cbeb5758",
    "questions": [
@@ -1074,9 +1074,9 @@
     61,
     70
    ],
-   "wall": 43306.471119,
-   "observerMs": 49.078139999965515,
-   "probeMs": 641.4969300000207,
+   "wall": 38573.739804000004,
+   "observerMs": 42.19693399994412,
+   "probeMs": 534.7308809999968,
    "trace": "460f338808b171e303cf89c712b223740580364f4211986e632220f964480139",
    "source": "3afcb44669c400545fa3089e8a96a1c84aaa62169c88824d924089f7cbeb5758",
    "questions": [
@@ -1385,9 +1385,9 @@
     43,
     70
    ],
-   "wall": 44810.888353,
-   "observerMs": 51.295512999887706,
-   "probeMs": 703.6451920000072,
+   "wall": 48681.872843,
+   "observerMs": 55.870371999982126,
+   "probeMs": 723.0222050000175,
    "trace": "953502978506b2b00e5dbe2273d99550cb8ecfa5de2273b1cd1016c1efbc6e6c",
    "source": "3afcb44669c400545fa3089e8a96a1c84aaa62169c88824d924089f7cbeb5758",
    "questions": [
@@ -1707,9 +1707,9 @@
     43,
     70
    ],
-   "wall": 34894.737598,
-   "observerMs": 39.66822799997317,
-   "probeMs": 477.327874000006,
+   "wall": 35780.663292,
+   "observerMs": 38.06263399995851,
+   "probeMs": 536.713379999981,
    "trace": "953502978506b2b00e5dbe2273d99550cb8ecfa5de2273b1cd1016c1efbc6e6c",
    "source": "3afcb44669c400545fa3089e8a96a1c84aaa62169c88824d924089f7cbeb5758",
    "questions": [],
@@ -2015,9 +2015,9 @@
     43,
     74
    ],
-   "wall": 46535.969361999996,
-   "observerMs": 49.32564499998307,
-   "probeMs": 694.6830909999953,
+   "wall": 46832.607203,
+   "observerMs": 49.37241300002643,
+   "probeMs": 731.2907009999944,
    "trace": "cd4cb15301d28c18060bc61cc46bebad2a4e5f53c4f681fc8213982d3edc1a0b",
    "source": "3afcb44669c400545fa3089e8a96a1c84aaa62169c88824d924089f7cbeb5758",
    "questions": [
@@ -2202,6 +2202,628 @@
     ],
     "remaining": 565
    }
+  },
+  {
+   "mode": "withoutEntry",
+   "at80": {
+    "count": 80,
+    "credits": 0,
+    "closed": 20,
+    "unique": 48,
+    "commands": "b1749443ebaab685c7b2f32aac0671850c0ac1fb69f5020a38de69aecc223cb6",
+    "tickets": "8e9b53eb2c3c042d46e60d760b55403a121e41516136e3b109abeed594e8ead5",
+    "fields": "65f39d088c9083c7c4feb2945b084e7972beefc076b8d667db78c978b733209a",
+    "retrospective": "c902be9fb0b26df626bf1cf73ed6621422b41ac9cae184fa611ed50c5f814818",
+    "contradictions": [
+     16,
+     61,
+     70
+    ],
+    "information": {
+     "contacts": 6,
+     "novel": [
+      25,
+      35,
+      51,
+      61,
+      70
+     ],
+     "entries": [
+      35
+     ],
+     "excludedEntries": [
+      25,
+      51,
+      61,
+      70
+     ],
+     "externalSignals": []
+    },
+    "silent": 73
+   },
+   "at160": {
+    "count": 160,
+    "credits": 0,
+    "closed": 45,
+    "unique": 121,
+    "commands": "1910733bd136217a1876bdbde279f6fe3ebc8346de731c92ccf15ef6a575c89d",
+    "tickets": "310da15b4d7b4ab2314441d35c81e33cd712b22acdced6599402ce2f0540b523",
+    "fields": "c2a5a955d2a1a6064f6ea2416b13b4b3bd99a09187b33109e39ac1a36bed1106",
+    "retrospective": "e1b472816308c5814f0d5ec436e3ab63ad8f3a3bd9c68c0d9713da0a85078e64",
+    "contradictions": [
+     16,
+     61,
+     70,
+     93,
+     102,
+     114,
+     125
+    ],
+    "information": {
+     "contacts": 18,
+     "novel": [
+      25,
+      35,
+      51,
+      61,
+      70,
+      81,
+      93,
+      97,
+      102,
+      105,
+      109,
+      114,
+      119,
+      124,
+      131,
+      139,
+      150
+     ],
+     "entries": [
+      35,
+      97,
+      109,
+      119,
+      139
+     ],
+     "excludedEntries": [
+      25,
+      51,
+      61,
+      70,
+      81,
+      93,
+      102,
+      105,
+      114,
+      124,
+      131,
+      150
+     ],
+     "externalSignals": []
+    },
+    "silent": 149
+   },
+   "final": {
+    "count": 240,
+    "credits": 0,
+    "closed": 55,
+    "unique": 157,
+    "commands": "8d78f1bd496f653c1141cad287b6b1982571a3171abd4c8006affa8bc70e14d0",
+    "tickets": "3f55d01968c89c4c04e9fc2be577f860fb6db1424902f44019ca9acfdec7afe3",
+    "fields": "09dc8851899f31e8dcad3049555603aea992c16d0c08a18e2c8adecf37d1662d",
+    "retrospective": "09dc8851899f31e8dcad3049555603aea992c16d0c08a18e2c8adecf37d1662d",
+    "contradictions": [
+     16,
+     61,
+     70,
+     93,
+     102,
+     114,
+     125,
+     164,
+     180,
+     229
+    ],
+    "information": {
+     "contacts": 24,
+     "novel": [
+      25,
+      35,
+      51,
+      61,
+      70,
+      81,
+      93,
+      97,
+      102,
+      105,
+      109,
+      114,
+      119,
+      124,
+      131,
+      139,
+      150,
+      164,
+      180,
+      191,
+      205,
+      217,
+      229
+     ],
+     "entries": [
+      35,
+      97,
+      109,
+      119,
+      139,
+      205,
+      217
+     ],
+     "excludedEntries": [
+      25,
+      51,
+      61,
+      70,
+      81,
+      93,
+      102,
+      105,
+      114,
+      124,
+      131,
+      150,
+      164,
+      180,
+      191,
+      229
+     ],
+     "externalSignals": []
+    },
+    "silent": 225
+   },
+   "revisions": [
+    {
+     "at": 72,
+     "count": "80",
+     "key": "observed",
+     "then": "A patch of 10 connected pixels changed between row 42, column 18 and row 47, column 20.",
+     "later": "The purple piece moved from row 15, column 6 to row 14, column 6."
+    },
+    {
+     "at": 73,
+     "count": "80",
+     "key": "observed",
+     "then": "A patch of 10 connected pixels changed between row 42, column 18 and row 44, column 23.",
+     "later": "The purple piece moved from row 14, column 6 to row 14, column 7."
+    },
+    {
+     "at": 74,
+     "count": "80",
+     "key": "observed",
+     "then": "A visible shape moved from (20, 41) to (23, 41) in board pixels.",
+     "later": "The purple piece moved from row 14, column 7 to row 14, column 8."
+    },
+    {
+     "at": 75,
+     "count": "80",
+     "key": "observed",
+     "then": "A visible shape moved from (23, 41) to (26, 41) in board pixels.",
+     "later": "The purple piece moved from row 14, column 8 to row 14, column 9."
+    },
+    {
+     "at": 76,
+     "count": "80",
+     "key": "observed",
+     "then": "A visible shape moved from (26, 41) to (29, 41) in board pixels.",
+     "later": "The purple piece moved from row 14, column 9 to row 14, column 10."
+    },
+    {
+     "at": 77,
+     "count": "80",
+     "key": "observed",
+     "then": "A visible shape moved from (29, 41) to (32, 41) in board pixels.",
+     "later": "The purple piece moved from row 14, column 10 to row 14, column 11."
+    },
+    {
+     "at": 78,
+     "count": "80",
+     "key": "observed",
+     "then": "A visible shape moved from (32, 41) to (35, 41) in board pixels.",
+     "later": "The purple piece moved from row 14, column 11 to row 14, column 12."
+    },
+    {
+     "at": 79,
+     "count": "80",
+     "key": "observed",
+     "then": "A visible shape moved from (35, 41) to (38, 41) in board pixels.",
+     "later": "The purple piece moved from row 14, column 12 to row 14, column 13."
+    },
+    {
+     "at": 80,
+     "count": "80",
+     "key": "observed",
+     "then": "A visible shape moved from (38, 41) to (41, 41) in board pixels.",
+     "later": "The purple piece moved from row 14, column 13 to row 14, column 14."
+    },
+    {
+     "at": 158,
+     "count": "160",
+     "key": "observed",
+     "then": "A patch of 10 connected pixels changed between row 42, column 18 and row 47, column 20.",
+     "later": "The purple piece moved from row 15, column 6 to row 14, column 6."
+    },
+    {
+     "at": 159,
+     "count": "160",
+     "key": "observed",
+     "then": "A visible shape moved from (17, 41) to (17, 38) in board pixels.",
+     "later": "The purple piece moved from row 14, column 6 to row 13, column 6."
+    },
+    {
+     "at": 160,
+     "count": "160",
+     "key": "observed",
+     "then": "A visible shape moved from (17, 38) to (17, 35) in board pixels.",
+     "later": "The purple piece moved from row 13, column 6 to row 12, column 6."
+    }
+   ],
+   "firstCredit": null,
+   "landmarks": [
+    61,
+    70
+   ],
+   "wall": 44120.250494,
+   "observerMs": 48.25304200003575,
+   "probeMs": 676.2816139999941,
+   "trace": "460f338808b171e303cf89c712b223740580364f4211986e632220f964480139",
+   "source": "3afcb44669c400545fa3089e8a96a1c84aaa62169c88824d924089f7cbeb5758",
+   "questions": [
+    16,
+    36,
+    44,
+    54,
+    61,
+    63,
+    70,
+    93,
+    102,
+    114,
+    125,
+    164,
+    180,
+    229,
+    231
+   ],
+   "firstPlan": null,
+   "firstCommand": null,
+   "changed": [],
+   "transitionDifferences": 0,
+   "lastTransitionDifference": null,
+   "firstDelay": null,
+   "event": {
+    "applied": false,
+    "at": 36,
+    "source": 27,
+    "comparison": [
+     "keep",
+     "avoid"
+    ],
+    "remaining": 565
+   }
+  },
+  {
+   "mode": "withoutExternal",
+   "at80": {
+    "count": 80,
+    "credits": 0,
+    "closed": 20,
+    "unique": 48,
+    "commands": "b1749443ebaab685c7b2f32aac0671850c0ac1fb69f5020a38de69aecc223cb6",
+    "tickets": "8e9b53eb2c3c042d46e60d760b55403a121e41516136e3b109abeed594e8ead5",
+    "fields": "65f39d088c9083c7c4feb2945b084e7972beefc076b8d667db78c978b733209a",
+    "retrospective": "c902be9fb0b26df626bf1cf73ed6621422b41ac9cae184fa611ed50c5f814818",
+    "contradictions": [
+     16,
+     61,
+     70
+    ],
+    "information": {
+     "contacts": 6,
+     "novel": [
+      25,
+      35,
+      51,
+      61,
+      70
+     ],
+     "entries": [
+      35
+     ],
+     "excludedEntries": [
+      25,
+      51,
+      61,
+      70
+     ],
+     "externalSignals": []
+    },
+    "silent": 73
+   },
+   "at160": {
+    "count": 160,
+    "credits": 0,
+    "closed": 45,
+    "unique": 121,
+    "commands": "1910733bd136217a1876bdbde279f6fe3ebc8346de731c92ccf15ef6a575c89d",
+    "tickets": "310da15b4d7b4ab2314441d35c81e33cd712b22acdced6599402ce2f0540b523",
+    "fields": "c2a5a955d2a1a6064f6ea2416b13b4b3bd99a09187b33109e39ac1a36bed1106",
+    "retrospective": "e1b472816308c5814f0d5ec436e3ab63ad8f3a3bd9c68c0d9713da0a85078e64",
+    "contradictions": [
+     16,
+     61,
+     70,
+     93,
+     102,
+     114,
+     125
+    ],
+    "information": {
+     "contacts": 18,
+     "novel": [
+      25,
+      35,
+      51,
+      61,
+      70,
+      81,
+      93,
+      97,
+      102,
+      105,
+      109,
+      114,
+      119,
+      124,
+      131,
+      139,
+      150
+     ],
+     "entries": [
+      35,
+      97,
+      109,
+      119,
+      139
+     ],
+     "excludedEntries": [
+      25,
+      51,
+      61,
+      70,
+      81,
+      93,
+      102,
+      105,
+      114,
+      124,
+      131,
+      150
+     ],
+     "externalSignals": []
+    },
+    "silent": 149
+   },
+   "final": {
+    "count": 240,
+    "credits": 0,
+    "closed": 55,
+    "unique": 157,
+    "commands": "8d78f1bd496f653c1141cad287b6b1982571a3171abd4c8006affa8bc70e14d0",
+    "tickets": "3f55d01968c89c4c04e9fc2be577f860fb6db1424902f44019ca9acfdec7afe3",
+    "fields": "09dc8851899f31e8dcad3049555603aea992c16d0c08a18e2c8adecf37d1662d",
+    "retrospective": "09dc8851899f31e8dcad3049555603aea992c16d0c08a18e2c8adecf37d1662d",
+    "contradictions": [
+     16,
+     61,
+     70,
+     93,
+     102,
+     114,
+     125,
+     164,
+     180,
+     229
+    ],
+    "information": {
+     "contacts": 24,
+     "novel": [
+      25,
+      35,
+      51,
+      61,
+      70,
+      81,
+      93,
+      97,
+      102,
+      105,
+      109,
+      114,
+      119,
+      124,
+      131,
+      139,
+      150,
+      164,
+      180,
+      191,
+      205,
+      217,
+      229
+     ],
+     "entries": [
+      35,
+      97,
+      109,
+      119,
+      139,
+      205,
+      217
+     ],
+     "excludedEntries": [
+      25,
+      51,
+      61,
+      70,
+      81,
+      93,
+      102,
+      105,
+      114,
+      124,
+      131,
+      150,
+      164,
+      180,
+      191,
+      229
+     ],
+     "externalSignals": []
+    },
+    "silent": 225
+   },
+   "revisions": [
+    {
+     "at": 72,
+     "count": "80",
+     "key": "observed",
+     "then": "A patch of 10 connected pixels changed between row 42, column 18 and row 47, column 20.",
+     "later": "The purple piece moved from row 15, column 6 to row 14, column 6."
+    },
+    {
+     "at": 73,
+     "count": "80",
+     "key": "observed",
+     "then": "A patch of 10 connected pixels changed between row 42, column 18 and row 44, column 23.",
+     "later": "The purple piece moved from row 14, column 6 to row 14, column 7."
+    },
+    {
+     "at": 74,
+     "count": "80",
+     "key": "observed",
+     "then": "A visible shape moved from (20, 41) to (23, 41) in board pixels.",
+     "later": "The purple piece moved from row 14, column 7 to row 14, column 8."
+    },
+    {
+     "at": 75,
+     "count": "80",
+     "key": "observed",
+     "then": "A visible shape moved from (23, 41) to (26, 41) in board pixels.",
+     "later": "The purple piece moved from row 14, column 8 to row 14, column 9."
+    },
+    {
+     "at": 76,
+     "count": "80",
+     "key": "observed",
+     "then": "A visible shape moved from (26, 41) to (29, 41) in board pixels.",
+     "later": "The purple piece moved from row 14, column 9 to row 14, column 10."
+    },
+    {
+     "at": 77,
+     "count": "80",
+     "key": "observed",
+     "then": "A visible shape moved from (29, 41) to (32, 41) in board pixels.",
+     "later": "The purple piece moved from row 14, column 10 to row 14, column 11."
+    },
+    {
+     "at": 78,
+     "count": "80",
+     "key": "observed",
+     "then": "A visible shape moved from (32, 41) to (35, 41) in board pixels.",
+     "later": "The purple piece moved from row 14, column 11 to row 14, column 12."
+    },
+    {
+     "at": 79,
+     "count": "80",
+     "key": "observed",
+     "then": "A visible shape moved from (35, 41) to (38, 41) in board pixels.",
+     "later": "The purple piece moved from row 14, column 12 to row 14, column 13."
+    },
+    {
+     "at": 80,
+     "count": "80",
+     "key": "observed",
+     "then": "A visible shape moved from (38, 41) to (41, 41) in board pixels.",
+     "later": "The purple piece moved from row 14, column 13 to row 14, column 14."
+    },
+    {
+     "at": 158,
+     "count": "160",
+     "key": "observed",
+     "then": "A patch of 10 connected pixels changed between row 42, column 18 and row 47, column 20.",
+     "later": "The purple piece moved from row 15, column 6 to row 14, column 6."
+    },
+    {
+     "at": 159,
+     "count": "160",
+     "key": "observed",
+     "then": "A visible shape moved from (17, 41) to (17, 38) in board pixels.",
+     "later": "The purple piece moved from row 14, column 6 to row 13, column 6."
+    },
+    {
+     "at": 160,
+     "count": "160",
+     "key": "observed",
+     "then": "A visible shape moved from (17, 38) to (17, 35) in board pixels.",
+     "later": "The purple piece moved from row 13, column 6 to row 12, column 6."
+    }
+   ],
+   "firstCredit": null,
+   "landmarks": [
+    61,
+    70
+   ],
+   "wall": 30392.638866999998,
+   "observerMs": 33.76078699996992,
+   "probeMs": 474.4916139999925,
+   "trace": "460f338808b171e303cf89c712b223740580364f4211986e632220f964480139",
+   "source": "3afcb44669c400545fa3089e8a96a1c84aaa62169c88824d924089f7cbeb5758",
+   "questions": [
+    16,
+    36,
+    44,
+    54,
+    61,
+    63,
+    70,
+    93,
+    102,
+    114,
+    125,
+    164,
+    180,
+    229,
+    231
+   ],
+   "firstPlan": null,
+   "firstCommand": null,
+   "changed": [],
+   "transitionDifferences": 0,
+   "lastTransitionDifference": null,
+   "firstDelay": null,
+   "event": {
+    "applied": false,
+    "at": 36,
+    "source": 27,
+    "comparison": [
+     "avoid",
+     "keep"
+    ],
+    "remaining": 565
+   }
   }
  ],
  "observation": {
@@ -2235,7 +2857,7 @@
    ],
    "rationale": {
     "test": {
-     "session": "sra-v6-921d1a78-508f-4020-b989-5f2ef1286ea1",
+     "session": "sra-v6-73b4bb69-6f68-4684-a50e-585ea95fe456",
      "epoch": "1",
      "subject": "15",
      "view": "15b6378929145be59440c8b970636e1275f959a368737d6ab939c97efc7c46e7",
@@ -3775,7 +4397,7 @@
    ],
    "rationale": {
     "test": {
-     "session": "sra-v6-810fcdef-5e99-435a-be57-c1cd75e84c2c",
+     "session": "sra-v6-0889e208-f683-4cd2-96fe-0e4823c1c66c",
      "epoch": "1",
      "subject": "15",
      "view": "15b6378929145be59440c8b970636e1275f959a368737d6ab939c97efc7c46e7",

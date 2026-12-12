@@ -283,11 +283,35 @@ jobs:
           node-version: 24
       - uses: actions/download-artifact@v4
         with:
-          run-id: 48984430187
+          run-id: 48984930512
           github-token: ${{ github.token }}
           pattern: actor-*
           merge-multiple: true
           path: receipts/
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 48983393746
+          github-token: ${{ github.token }}
+          pattern: protected-*
+          merge-multiple: true
+          path: protected/
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 48983393746
+          github-token: ${{ github.token }}
+          name: comparison-prsm
+          path: prism/
+      - name: Compare archived summaries with native artifacts
+        run: |
+          python3 -B - <<'PY'
+          import json
+          from pathlib import Path
+          load=lambda path: json.loads(Path(path).read_text())
+          lab=Path('docs/diagnostics/inner-voice/iv05')
+          assert load('prism/prsm.json') == load(lab/'prsm.json')
+          runs=[load(p) for p in Path('protected').glob('*.json')]
+          assert len(runs)==12 and all(r in runs for r in load(lab/'protected.json'))
+          PY
       - run: |
           python3 -m pip install playwright==1.56.0
           python3 -m playwright install chromium --only-shell
