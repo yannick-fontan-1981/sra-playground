@@ -1,30 +1,10 @@
 {
+  "baselineSha": "d36ce50e8978a898c4e5e0e3ce7e0e3ceec5e462",
   "schema": "sic.choice-rationale-request.v1",
+  "candidate": "SS11 observed exchange and joint access",
+  "purpose": "Compare unchanged 109 game limits from L1 on both sources. Report mechanical and editorial results separately.",
   "phases": [
+    "before",
     "after"
-  ],
-  "baselineSha": "0fd59fb43e7c613a619e1eee74c2c8197c44210c",
-  "baselineCampaignSha": "47ce366164c7403af5b11d258c1974cd810c4d8f",
-  "baselineRunId": 48222169718,
-  "retainedBaseline": {
-    "campaignSha": "22bab7af50e113e74ad49e4402d999a7665ef226",
-    "runId": 48218391927,
-    "attempt": 1
-  },
-  "purpose": "Freeze the merged five-lot English and evidence readers and check all 109 games from L1 under the unchanged catalogue and limits. Compare every chronological receipt with the baseline used for candidate F. Retain missing editorial qualifications and exact prewritten fallback as separate from the mechanical result.",
-  "candidate": "Five-lot integration",
-  "previousCandidate": {
-    "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
-    "runId": 48395000648,
-    "reportAttempts": [
-      1
-    ]
-  },
-  "integratedParents": [
-    "d81f95b78713a319b0a7c66c5e824867dd405361",
-    "e0069cdb01bdfbedd999ff8f7d8d0f9e23201cb7",
-    "c15e93ea3915c0fa5de68956bdf2ff49d611ba7f",
-    "380188801e0527709e74cc6c558049deff42d0ec",
-    "c1c976eda146b3fc4b3c3f4b1f26e56594c28038"
   ]
 }
