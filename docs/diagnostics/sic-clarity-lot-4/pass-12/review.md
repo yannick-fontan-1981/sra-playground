@@ -27,3 +27,9 @@ Le diagnostic compte 7/49/12 jetons historiques sans correspondance active. Les 
 ## Contrôle
 
 Le second rejeu reconstruit les empreintes sur une autre session. Il teste négativement les preuves manquantes, la modification d'un fait ou du texte hérité et le retour absent. Dans Chromium le lecteur vérifie couleur calculée, balise, texte complet, empreinte, action et niveau. Les liens sont suivis sur les décisions témoins. Les archives restent côté Node. Aucune donnée de validation ne peuple la session du jeu.
+
+## Écart de contexte dans le navigateur
+
+Le [premier build ordinaire](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49002348362/artifacts/16629121138) rend 93/185 champs de GRIL et 146/146 de SERI. Le premier refus imprévu est GRIL A43 Why. Le [diagnostic isolé](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49003400414/artifacts/16628774675) compare les 185 charges de GRIL, du choix aux textes affichables. Le seul écart des 92 refus est le nombre de commandes disponibles dans le contexte de la décision conjointe. À A43, le mode strict en observe 36 et le navigateur ordinaire 597. Le mode strict conserve ses plafonds historiques. Le compteur de l'interface reste inchangé.
+
+Les signatures complémentaires proviennent des choix réellement capturés dans Chromium. Le registre lie chaque empreinte stricte à une seule seconde empreinte complète. La production ne modifie ni ne neutralise le nombre restant. [Le test indépendant](verify-ordinary.mjs) reconstruit chaque seconde empreinte dans une copie du choix strict avec le seul écart mesuré, vérifie les phrases anglaises, refuse un compteur voisin et exige les preuves. [Le contrôle ordinaire](check-dom.mjs) compare de nouveau les vrais textes et signatures du DOM sans instrumentation de production.

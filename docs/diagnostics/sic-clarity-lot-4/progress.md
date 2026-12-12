@@ -10,6 +10,8 @@ SERI · Les 33 nouveaux Why et cinq Check modifiés ont été revus contre la co
 
 [77d69e3c](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49002348362) · Les contrôles natifs et négatifs passent, 113 tests croisés réussis. Chromium lit 93/129 sur GRIL et 146/16 sur SERI. Échec de la concordance à GRIL A43 Why. [Diagnostic isolé](pass-12/compare.mjs) sur copie jetable pour comparer les entrées du lecteur, sans injecter de journal. Cette copie ne sert ni de build de qualification ni de livraison.
 
+[Diagnostic 49003400414](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49003400414) · GRIL A43–74, la seule variation porte sur facts.context.remaining. 92 nouvelles empreintes de navigateur liées aux empreintes strictes. [Vérification indépendante](pass-12/verify-ordinary.mjs) et nouveau rejeu Chromium ordinaire. Les contrôles de continuité et de budgets s'exécutent sur la PR #330.
+
 # SIC · lot 4 · livraison v389
 
 [PR 323 fusionnée](https://github.com/yannick-fontan-1981/sra-playground/pull/323) et [site privé publié](https://sra-playground.yannick-fontan.chatgpt.site). La branche `codex/sic-clarity-lot-4` a livré les 21 jeux. [Main intégré](https://github.com/yannick-fontan-1981/sra-playground/commit/0831c47de2efed3467355569a24bf52a3ac141e9) `0831c47de2efed3467355569a24bf52a3ac141e9`. Commit local et distant Sites `094653f54428c25ce0a52314a46d3d1c19ff869c`. Arbre partagé `53bd9a3992537a4d307cbd331a1f27c966c7f5d1`. Accès privé inchangé, révision 3.

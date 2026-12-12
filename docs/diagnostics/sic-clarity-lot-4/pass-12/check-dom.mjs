@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import reviews from '../../../../src/sic/exact-field-lot4-reviews.json' with { type: 'json' };
+import ordinary from '../../../../src/sic/exact-field-lot4-ordinary.json' with { type: 'json' };
 const json=file=>JSON.parse(readFileSync(file,'utf8'));
 for(const [game,expected] of Object.entries(reviews)) {
   const browser=json('/tmp/p12/'+game+'-ordinary.json');
@@ -23,7 +24,7 @@ for(const [game,expected] of Object.entries(reviews)) {
       assert.equal(signed.visible,'composed_qualified',at);
       assert.ok(span.composed && span.text!==data.legacy,at);
       assert.equal(span.text,signed.text,at);
-      assert.equal(span.variant,'exact-'+stamp,at);
+      assert.equal(span.variant,'exact-'+(ordinary[stamp]??stamp),at);
       checked[k]++;
     }
   }

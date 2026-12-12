@@ -27,6 +27,7 @@ import { portableIsolation } from './portable-isolation.ts';
 import isolationRevalidations from './isolation-key-revalidations.json' with { type: 'json' };
 import operandRevalidations from './operand-key-revalidations.json' with { type: 'json' };
 import repairRevalidations from './field-repair-revalidations.json' with { type: 'json' };
+import lot4Revalidations from './exact-field-lot4-ordinary.json' with { type: 'json' };
 import lot5Revalidations from './exact-field-lot5-revalidations.json' with { type: 'json' };
 import reviewedRevalidations from './exact-field-revalidations.json' with { type: 'json' };
 import currentFieldSignatures from './exact-field-lot4-reviews.json' with { type: 'json' };
@@ -236,6 +237,7 @@ export function exactFieldPresentation(input: FieldInput, registry: ExactFieldSi
   const boundRepair = choice.criterion === 'field-repair.model-consensus-and-independent-rewrite.v1'
     && (repairRevalidations as Readonly<Record<string, string>>)[token] === digest;
   if (!digest || (token !== digest && !boundRepair
+      && (lot4Revalidations as Readonly<Record<string, string>>)[token] !== digest
       && (lot5Revalidations as Readonly<Record<string, string>>)[token] !== digest
       && (reviewedRevalidations as Readonly<Record<string, string>>)[token] !== digest)) {
     const planned = planReading(input);
