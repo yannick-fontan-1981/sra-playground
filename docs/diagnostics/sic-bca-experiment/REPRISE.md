@@ -1,3 +1,7 @@
+# BCA-02d · Série 7 · Valeur du contrôle avant dépôt
+
+Après `632e4bc1`, [32 préfixes et six règles stipulées](BCA-02d/engagement.md). La relecture après une acquisition distincte supprime 32 erreurs et 32 succès. Les 32 erreurs sous exclusion avec valeur stable subsistent. Le conseil prudent suspend les soumissions, copie conditionnelle conservée. Reçu engagement reproduit à l’octet. Suite, distinguer les décisions garanties de celles simplement possibles dans le budget.
+
 # BCA-02d · Série 6 · Prix d’une récupération
 
 Après `b5be7b5b`, [32 conditions à règles stipulées](BCA-02d/cout.md). Ouvrir coûte un geste si la question tient, cinq si elle change et qu’une récupération fonctionne. Compléter d’abord en coûte trois. Une sortie semblable au retour soumet 32 erreurs dans le piège. Le pupitre retrouvé n’atteste pas la disponibilité d’un lecteur. Reçu cout régénéré et comparé. Étape suivante, relecture, risque de dépôt et retraits à preuve égale.
