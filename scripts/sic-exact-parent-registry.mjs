@@ -36,6 +36,20 @@ function restore(registry, changes) {
 }
 
 export function exactParentRegistries(installed) {
+  // PR #332 added 15 certificates to empty slots. Verify every slot before
+  // projecting the preceding registry for historical comparisons only.
+  if (hash(installed) === 'f54615fa4bd2e000d04045d937d91662ff21f719938072541103ef2ac975ab96') {
+    const entries = readFileSync(new URL('../docs/diagnostics/sic-clarity-lot-5/c10/fields.json', import.meta.url));
+    assert.equal(digest(entries), 'fa39913a689cdf01b4979705d643a8b0847fce344e1f65c3b2885eb8e64e6574');
+    installed = structuredClone(installed);
+    const additions = JSON.parse(entries);
+    assert.equal(additions.length, 15);
+    for (const {game, field, n, signature} of additions) {
+      assert.equal(installed[game][field][n - 1], signature);
+      installed[game][field][n - 1] = null;
+    }
+    assert.equal(hash(installed), '8a905b4278568cf419dc3281e37a1b39c22e1691ce1678723c7cf79324f6e4be');
+  }
   // The viewer keeps the full lot 5 registry. Only historical comparisons
   // use the pinned pre-lot-5 projection, whose digest is checked again below.
   if (hash(installed) === '8a905b4278568cf419dc3281e37a1b39c22e1691ce1678723c7cf79324f6e4be') {

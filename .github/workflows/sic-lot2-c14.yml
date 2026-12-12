@@ -64,7 +64,7 @@ jobs:
           ARTIFACTS
       - name: Read the public boards and decisions
         run: |
-          test "$(git rev-parse HEAD:src/sic/exact-field-reviews.json)" = 9cf709abaf29702f51e1c85fc20977f2b7fd3a7e
+          test "$(git rev-parse HEAD:src/sic/exact-field-reviews.json)" = 45fca62461b02d47f64291d714598f4edecdcbd9
           test "$(git rev-parse HEAD:src/sic/decision-reading-reviews.json)" = 93b9cf129f93348c50f5310637dc304b16721fb3
           test "$(git rev-parse HEAD:src/sic/exact-field-lot5-revalidations.json)" = ee28d5c8e45115357c5042e7f60e2c730a26ea18
           test "$(git rev-parse HEAD:src/sic/exact-field-revalidations.json)" = 2057a9cdbe4f793178e8155bb5f3453adc675c83

@@ -1,3 +1,9 @@
+# C14 · Synchronisation du lot 5 avant fusion de #333
+
+Main `a89ff0b3177bc2a110f6f2897311c7a4fb417103` vient d’intégrer #332. Les 15 nouvelles signatures sont des ajouts sur cases vides, 5 Why SS09 et 10 Observed LS20. Toutes les autres cases sont identiques. La projection historique valide les 15 signatures et l'empreinte de leur relevé avant de reconstruire le parent. Le rendu garde l'intégralité des nouvelles décisions. SS07 inchangé.
+
+La première qualification de #333 est passée sur les cinq runs cités dans [le bilan](campaign-14/BILAN.md) y compris la continuité 49009190918, 30 jobs réussis. Le contrôle obligatoire de la nouvelle combinaison reste à effectuer. Neuf téléchargements de dépendances avaient échoué avant le jeu. Seules les erreurs réseau transitoires de la préparation font désormais l'objet de deux nouvelles tentatives au maximum. Aucun budget de jeu ou contrôle de contenu modifié. Vérifier sur ce nouveau SHA les trois contrôles du lot, la continuité et les rejeux stricts avant fusion.
+
 # C14 · PR #333 · Avant intégration
 
 Source qualifiée du lot 2 `012b9c07083e827aef140d3cff0d22d441ae111d`, main inclus `180c8213941a24358a4680f39386bac57af3c449`. [Bilan et protocole](campaign-14/BILAN.md) · [Table des 22 jeux](campaign-14/counts.json). Archives GitHub Actions 16633661184 et 16633082297. Le panel intégral et les dix rejeux stricts sont passés. La continuité 49009190918 doit réussir avec les mêmes seuils après reprise des téléchargements interrompus. Ne pas changer la source de la PR durant cette validation.
