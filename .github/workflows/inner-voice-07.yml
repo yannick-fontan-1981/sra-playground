@@ -1,0 +1,53 @@
+name: Inner Voice IV-07 SS11
+on:
+  push:
+    branches: [docs/inner-voice-20261211]
+    paths:
+      - 'docs/diagnostics/inner-voice/iv07/PROTOCOL.md'
+permissions:
+  contents: read
+jobs:
+  actor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [base, observe, IC, ICM, shadow, prediction, memory, narrow, full, position, glyph, outside, opening, release, parent, material, permeable, restore, mute, rollback]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            src
+            scripts
+            reference/v6
+            docs/diagnostics/inner-voice
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: |
+          npm ci
+          node --max-old-space-size=4800 docs/diagnostics/inner-voice/iv07/actor.mjs "${{ matrix.mode }}" receipts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actor-${{ matrix.mode }}
+          path: receipts
+          retention-days: 10
+  collect:
+    runs-on: ubuntu-24.04
+    if: always()
+    needs: actor
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: actor-*
+          merge-multiple: true
+          path: receipts
+      - run: ls -lh receipts && sha256sum receipts/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: iv07-results
+          path: receipts
+          retention-days: 10

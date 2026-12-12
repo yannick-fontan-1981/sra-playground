@@ -44,7 +44,7 @@ export function setup(mode){
       previous=null;
     }
     const role=induce(learned.proof,mode);
-    if(trialCount>=32||!role||mode==='memory')return;
+    if(events.length>=32||trialCount>=32||!role||mode==='memory')return;
     const signature=JSON.stringify([current,hypo]);
     if(signatures.has(signature))return;
     const native=[p,...pool,...api.original];
