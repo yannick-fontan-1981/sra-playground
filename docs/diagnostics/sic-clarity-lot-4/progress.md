@@ -1,3 +1,11 @@
+# SIC · lot 4 · P12 livrée sur la v395
+
+[PR #330](https://github.com/yannick-fontan-1981/sra-playground/pull/330) fusionnée sur main `d36ce50e8978a898c4e5e0e3ce7e0e3ceec5e462`. Branche qualifiée `367b3205d3baaa64fd227c25272276c52d6f851f`. Source du site `54e969a0722452aee7cc918ad81ec84a23ecf216`. Arbre commun `8f08dcb0b87b8068cb8b82263afb49071b1e960f`. Accès privé inchangé.
+
+**331 champs orange remplacés sur 384**. GRIL 185 blancs / 37 orange. SERI 146 / 16. Lot 4 par report des 19 autres jeux · 2 070 / 9 576. [Bilan, preuves, notes et limites](pass-12/delivery.md) · [Relecture](pass-12/review.md) · [Comptages](pass-12/ordinary.json) · [Contrôle HTTP](pass-12/live.json). La lecture Chromium porte sur le build vérifié. Le domaine privé a refusé les requêtes automatisées paramétrées.
+
+Proposition de reprise · HANO uniquement. Vérifier la première divergence entre preuve, empreinte du choix et texte visible, sans ouvrir un troisième chantier. La branche porte ce dernier compte rendu après la fusion. Synchroniser à nouveau avec main.
+
 # SIC · lot 4 · P12 · GRIL et SERI
 
 Synchronisation de `80a428a08cab41b47b8974761b4aec9cdeeded55` avec `405f7fb9a28a0383ff344d6c6210d88adfc98b79` après contrôle des 18 fichiers du lot depuis 0831c47d. Site observé v390, source fb4887dedcbdcac4ee15caa81985ccb423637e5d. Référence ordinaire v389 · GRIL 222 orange et SERI 162 orange. Requalifier les candidats actuels et leurs preuves indépendamment du registre de P11. Contrôler A48 et A62 avant les 33 motifs modifiés de SERI.
