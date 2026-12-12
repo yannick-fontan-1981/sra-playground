@@ -1,3 +1,7 @@
+# BCA-02c · Série 5 · Quand compléter les connaissances
+
+[768 configurations](BCA-02c/ouverture.md) après [6ea24555](https://github.com/yannick-fontan-1981/sra-playground/commit/6ea24555c71cf0696e0c5a1d4068f5bc2199a9ad). Sous reproduction directe, 288 réponses ciblées après une visite sur 384 banques ouvertes, 96 refus utiles. Après deux visites, 768 réponses contre 512 strictes. L’indice précoce fait gagner 96 décisions sur le verrou précoce et change l’ordre sans gain de réponse sur le verrou tardif. Reçu vérifié avec `node ouverture.mjs | cmp - ouverture.json`. Étape suivante, tenter de réfuter la valeur du motif demandé même quand il réapparaît à l’identique.
+
 # BCA-02c · Série 4 · Protéger la preuve utilisée
 
 Après [42054013](https://github.com/yannick-fontan-1981/sra-playground/commit/42054013f0b5ac16370c91a2b266b6669946659d), [huit reprises et révisions](BCA-02c/revisions.json). Les quatre mesures absentes de la banque et les quatre marques encadrées restent distinctes pour le correcteur. Dans les huit cas, seule l’autre preuve justifie la réponse. Vingt paires à valeurs égales refusent le sujet sans preuve exploitable et répondent pour l’autre. Une liaison démentie après une première attribution ne détruit pas ce premier témoin. Une valeur incompatible le retire. Une nouvelle copie d’emblème après tentative ambiguë était prise à tort pour une demande précoce. Le contrôle la met à part. Sorties de `revisions.mjs` et `conduites.mjs` identiques aux reçus dans BCA-02c. Étape suivante, mesurer le rôle du moment de la demande et de l’ouverture.

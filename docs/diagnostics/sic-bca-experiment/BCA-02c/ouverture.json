@@ -1,0 +1,283 @@
+{
+  "cases": 768,
+  "digest": "c89df67b761f4f3861e17e6cc864d5f2b7f619ad596c19143d232b81e6694abc",
+  "totals": {
+    "equal": 256,
+    "identicalForecasts": 1392,
+    "distinct": 256,
+    "absent": 256
+  },
+  "counts": {
+    "late_one": {
+      "n": 192,
+      "firstRelevant": 96,
+      "rawFirstRelevant": 96,
+      "openedAfterOne": 192,
+      "single": {
+        "raw": {
+          "costly": 96,
+          "useful": 96
+        },
+        "focus": {
+          "right": 96,
+          "useful": 96
+        },
+        "withoutTarget": {
+          "costly": 96,
+          "useful": 96
+        },
+        "withoutOthers": {
+          "right": 96,
+          "useful": 96
+        },
+        "withoutComparison": {
+          "costly": 96,
+          "useful": 96
+        }
+      },
+      "twoGesturesSaved": 96,
+      "complete": {
+        "raw": {
+          "right": 128,
+          "costly": 64
+        },
+        "focus": {
+          "right": 192
+        },
+        "withoutTarget": {
+          "costly": 192
+        },
+        "withoutOthers": {
+          "right": 192
+        },
+        "withoutComparison": {
+          "costly": 192
+        }
+      }
+    },
+    "late_both": {
+      "n": 192,
+      "firstRelevant": 96,
+      "rawFirstRelevant": 96,
+      "wastedOpening": 192,
+      "complete": {
+        "raw": {
+          "right": 128,
+          "costly": 64
+        },
+        "focus": {
+          "right": 192
+        },
+        "withoutTarget": {
+          "costly": 192
+        },
+        "withoutOthers": {
+          "right": 192
+        },
+        "withoutComparison": {
+          "costly": 192
+        }
+      }
+    },
+    "known_one": {
+      "n": 192,
+      "firstRelevant": 192,
+      "rawFirstRelevant": 96,
+      "openedAfterOne": 192,
+      "single": {
+        "raw": {
+          "costly": 192
+        },
+        "focus": {
+          "right": 192
+        },
+        "withoutTarget": {
+          "costly": 192
+        },
+        "withoutOthers": {
+          "right": 192
+        },
+        "withoutComparison": {
+          "costly": 192
+        }
+      },
+      "twoGesturesSaved": 192,
+      "complete": {
+        "raw": {
+          "right": 128,
+          "costly": 64
+        },
+        "focus": {
+          "right": 192
+        },
+        "withoutTarget": {
+          "costly": 192
+        },
+        "withoutOthers": {
+          "right": 192
+        },
+        "withoutComparison": {
+          "costly": 192
+        }
+      },
+      "changedFirst": 96,
+      "firstChoiceRescuedReply": 96
+    },
+    "known_both": {
+      "n": 192,
+      "firstRelevant": 192,
+      "rawFirstRelevant": 96,
+      "wastedOpening": 192,
+      "complete": {
+        "raw": {
+          "right": 128,
+          "costly": 64
+        },
+        "focus": {
+          "right": 192
+        },
+        "withoutTarget": {
+          "costly": 192
+        },
+        "withoutOthers": {
+          "right": 192
+        },
+        "withoutComparison": {
+          "costly": 192
+        }
+      },
+      "changedFirst": 96,
+      "bothOrdersSucceed": 96
+    }
+  },
+  "examples": {
+    "late_one": {
+      "params": {
+        "page": true,
+        "cue": "rim",
+        "early": false,
+        "gate": "one",
+        "cross": false,
+        "request": 1,
+        "swap": false,
+        "values": [
+          0,
+          0
+        ],
+        "subset": false
+      },
+      "initial": "601232af4d00a6cf1fd07e835d6ef7cea44185ba183fbf7fa1c65371a5db1a49",
+      "raw": "15,54",
+      "read": "15,54",
+      "firstRequestKnown": false,
+      "oneVisit": {
+        "history": "eb845bb034689e992404bbeef4cf483585abb8b0afd0e309d7c007ff60d5ce17",
+        "opened": true,
+        "answer": null,
+        "reason": "missing_provenance"
+      },
+      "bothVisits": {
+        "history": "f831ab0a639efee779ddf8f6270822f5994dfa315165c4181b140058c737692e",
+        "strict": "15,40",
+        "focus": "15,40",
+        "proof": "4ce8d7c6b71b7e53caf4ac2d515a461212e5f19bbcca3240ab35a3970a042460"
+      }
+    },
+    "late_both": {
+      "params": {
+        "page": true,
+        "cue": "rim",
+        "early": false,
+        "gate": "both",
+        "cross": false,
+        "request": 1,
+        "swap": false,
+        "values": [
+          0,
+          0
+        ],
+        "subset": false
+      },
+      "initial": "601232af4d00a6cf1fd07e835d6ef7cea44185ba183fbf7fa1c65371a5db1a49",
+      "raw": "15,54",
+      "read": "15,54",
+      "firstRequestKnown": false,
+      "oneVisit": {
+        "history": "9ad91a88664ddfc45f0d6c613a8350e455b04d95470471856d9671496a7f6a18",
+        "opened": false,
+        "answer": null,
+        "reason": "no_bank"
+      },
+      "bothVisits": {
+        "history": "f831ab0a639efee779ddf8f6270822f5994dfa315165c4181b140058c737692e",
+        "strict": "15,40",
+        "focus": "15,40",
+        "proof": "4ce8d7c6b71b7e53caf4ac2d515a461212e5f19bbcca3240ab35a3970a042460"
+      }
+    },
+    "known_one": {
+      "params": {
+        "page": true,
+        "cue": "rim",
+        "early": true,
+        "gate": "one",
+        "cross": false,
+        "request": 1,
+        "swap": false,
+        "values": [
+          0,
+          0
+        ],
+        "subset": false
+      },
+      "initial": "1b5972eeb2fbb73451c7f32f31c7cc5302337fa1ff651f2af9df8e8c308562ec",
+      "raw": "15,54",
+      "read": "48,54",
+      "firstRequestKnown": true,
+      "oneVisit": {
+        "history": "3abab853ba88a562ac599951ae27f02ac810b2471dfddfeeea5c0bdd849f8916",
+        "opened": true,
+        "answer": "15,40",
+        "reason": "unique_match_under_copy_convention"
+      },
+      "bothVisits": {
+        "history": "ee04e805a4eba734e4e456559650e7b4908e65e0ff1dd9a0167a43fc84a37df6",
+        "strict": "15,40",
+        "focus": "15,40",
+        "proof": "4ce8d7c6b71b7e53caf4ac2d515a461212e5f19bbcca3240ab35a3970a042460"
+      }
+    },
+    "known_both": {
+      "params": {
+        "page": true,
+        "cue": "rim",
+        "early": true,
+        "gate": "both",
+        "cross": false,
+        "request": 1,
+        "swap": false,
+        "values": [
+          0,
+          0
+        ],
+        "subset": false
+      },
+      "initial": "1b5972eeb2fbb73451c7f32f31c7cc5302337fa1ff651f2af9df8e8c308562ec",
+      "raw": "15,54",
+      "read": "48,54",
+      "firstRequestKnown": true,
+      "oneVisit": {
+        "history": "da91c48d163055dcbaf7f82ad521f164a1967c8899b8a701f3c9c771cebb5362",
+        "opened": false,
+        "answer": null,
+        "reason": "no_bank"
+      },
+      "bothVisits": {
+        "history": "ee04e805a4eba734e4e456559650e7b4908e65e0ff1dd9a0167a43fc84a37df6",
+        "strict": "15,40",
+        "focus": "15,40",
+        "proof": "4ce8d7c6b71b7e53caf4ac2d515a461212e5f19bbcca3240ab35a3970a042460"
+      }
+    }
+  }
+}
