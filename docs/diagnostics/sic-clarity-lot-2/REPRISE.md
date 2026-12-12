@@ -1,5 +1,54 @@
 # Livraison du lot 2 · PR [#324](https://github.com/yannick-fontan-1981/sra-playground/pull/324)
 
+## PR fusionnée · Livraison à contrôler
+
+La [PR #324](https://github.com/yannick-fontan-1981/sra-playground/pull/324) est intégrée sur `main` au commit `1aca148b794b27b4e699af46651722af6b4e7bb0`. La branche qualifiée `codex/sic-clarity-lot-2` a porté le SHA `791e5049a46dad4c87213974bbb8f651fd29130e`. L’arbre `d552a0a3c686a778c961f94c255c1886c7b619dc` est identique après fusion, sans fichier modifié. Les preuves antérieures restent lisibles plus bas.
+
+Les cinq workflows ont réussi avant la fusion.
+
+- [Registres et conservation](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48911794769), reçus 16588993393 et manifestes 16588848809. 24 827 signatures, dont 14 458 hors lot préservées. Le build de contrôle sert à la comparaison uniquement.
+- [Rendu C13 et contact](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48911794714), archives 16589431808 et 16588149091. 644 tests de la suite de rendu réussis. Le contrôle des témoins SS01 et SS05 examine 33 champs et images et 73 liens. Les 219 positions SS07 partagées avec le lot 5 ont été vérifiées indépendamment.
+- [Continuité](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48911799904) 30 jobs et [rejeux stricts de PR](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48911799897) 11 jobs.
+- [22 jeux en Chromium ordinaire et en natif](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48911794720) 12 jobs. [Archive des reçus et captures](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48911794720/artifacts/16589687240) de SHA-256 `e30aef5c12549b4faf438bf6f38ae7a2ab20234b2df1c28377db45087bfb4106`. Chronologie dans [delivery/jobs.json](delivery/jobs.json).
+
+L1 jusqu’au dernier niveau, 143 niveaux gagnés en 3 888 gestes, sans Undo ni Reset. Temps mural de la campagne ordinaire du premier journal à la fin de l’agrégat 976,062 s, pic de 10 groupes. Les relectures natives totalisent 1 204,629 s, dont 1 154,096 s décomptées. Le temps décompté de RE86 L7 est de 24,873 s sur 29. CWSE L6 demande 79 gestes sur 80. Chromium cumule 1 937,742 s de jeu et 492,106 s de temps mural avec au plus neuf navigateurs en jeu ou en lecture.
+
+Relevé du panneau ordinaire du code qualifié. Why 3 463 composés et 425 orange. Check 3 779 et 109. Observed 3 127 et 761. Les 11 664 champs sont renseignés. Aucune perte ni admission supplémentaire, les 110 nouvelles signatures de C13 correspondent aussi à leurs textes. Les 118 seules différences de formulation proviennent de DNOI. Les notes restent celles de C13, sans nouvelle évaluation.
+
+|Jeu|C13 /5|Composés|Orange|
+|---|---:|---:|---:|
+|SS07|4,7|1329|318|
+|M0R0|4,6|494|136|
+|BP35|4,6|1005|186|
+|RE86|4,8|1450|233|
+|SK48|4,6|928|116|
+|CGWL|4,7|397|104|
+|AR25|4,6|718|47|
+|DNOI|4,3|177|0|
+|SNAR|4,6|489|0|
+|COMB|4,4|268|2|
+|CWSE|4,7|571|14|
+|CATL|4,4|144|0|
+|UPST|4,5|207|9|
+|CATR|4,4|343|20|
+|COLM|4,5|266|43|
+|SELE|4,2|335|16|
+|CONN|4,1|171|27|
+|RECR|4,6|378|24|
+|MEMO|4,5|180|0|
+|LOGI|4,4|90|0|
+|SEQN|4,6|138|0|
+|R11L|4,5|291|0|
+|Total||10 369|1 295|
+
+Les témoins du build qualifié montrent trois champs composés chacun et neuf liens ouvrant 11 actions avec 33 images contrôlées au pixel. [COLM](https://sra-playground.yannick-fontan.chatgpt.site/?game=COLM&runThrough=6#playground) L4 A56 vers A55, 17 / 17 / 20 / 23 / 10 / 16 gestes. [BP35](https://sra-playground.yannick-fontan.chatgpt.site/?game=BP35&runThrough=9#playground) L9 A311 vers A310 à A305 puis L8 A272 et A237, 16 / 47 / 34 / 19 / 32 / 42 / 46 / 51 / 110 gestes. Vérifier de nouveau sur le site publié.
+
+### Avant déploiement
+
+Un nouveau [workflow de reconstruction](../../../../.github/workflows/sic-lot2-integrated.yml) extrait le SHA intégré, reconstruit les fichiers et compare leurs 512 empreintes au manifeste qualifié. Les exécutions post-fusion de main sont [48914026482](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48914026482) et [48914026551](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48914026551). Le dernier site constaté est v386, source `be78ed74f181f6800e68a27e92f0f312c7121a83`, antérieur à la fusion. La première session d’exécution s’est déconnectée pendant la fin des contrôles, erreur 502. Vérifier à nouveau main et le site avant la publication privée. Ne pas utiliser le build de PR. Si main ou la source du site ont avancé, vérifier les différences et préserver toute nouvelle intégration.
+
+Après publication, contrôler avec `C13_DIR` pointant sur le dossier extrait de 16539490157 et le script [ordinary.mjs](delivery/ordinary.mjs), arguments `run OUT COLM,BP35 --site --auth-stdin`. Utiliser l’accès du propriétaire en entrée masquée, sans modifier le partage. Vérifier le module et les deux reçus, les liens réels, le SHA source Sites et le numéro de version. Reporter le résultat ici, puis seulement passer à C14.
+
 ## Correction après la première qualification combinée
 
 Source `105fbf2eb56b989b6a86c1898673a20bb8bdc202`, arbre `42f3b865100c0e79be9ce9565ce2c2f08ee14880`. Retained 48909518830, archive 16587786802, et contact du run 48909518769, archive 16588612232, sont passés. Le contact compte 33 champs, 33 images et 73 liens. Le contrôle strict de PR 48909523858 passe. Continuité 48909523861 réussie, 30 jobs dont l’agrégat.

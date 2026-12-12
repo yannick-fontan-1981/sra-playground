@@ -1,0 +1,96 @@
+name: SIC lot 2 · Rebuild the merged revision
+on:
+  push:
+    branches: [codex/sic-clarity-lot-2]
+    paths: ['.github/workflows/sic-lot2-integrated.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  integrated:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 1aca148b794b27b4e699af46651722af6b4e7bb0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Rebuild the merged source from a clean checkout
+        run: |
+          set -eo pipefail
+          test "$(git rev-parse HEAD)" = 1aca148b794b27b4e699af46651722af6b4e7bb0
+          test "$(git rev-parse HEAD^{tree})" = d552a0a3c686a778c961f94c255c1886c7b619dc
+          mkdir -p /tmp/integrated
+          git rev-parse HEAD HEAD^{tree} | tee /tmp/integrated/source.txt
+          npm ci > /tmp/install.log
+          npm run build > /tmp/integrated/build.log 2>&1 || { tail -c 1200 /tmp/integrated/build.log; exit 1; }
+          git diff --exit-code --stat
+          find dist -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum > /tmp/integrated/files.sha256
+          wc -l /tmp/integrated/files.sha256
+          sha256sum /tmp/integrated/files.sha256
+          echo '0431342f7876b980cfad7656c542f34e3409a42ae6dd4c699e9e911569f2ee54  /tmp/integrated/files.sha256' | sha256sum -c -
+          git show HEAD:.openai/hosting.json > /tmp/integrated/hosting.json
+          tar -cf /tmp/integrated/dist.tar dist
+      - name: Reconcile the 22 ordinary runs against the identical build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh api "repos/{owner}/{repo}/actions/artifacts/16589687240/zip" > /tmp/checked.zip
+          echo 'e30aef5c12549b4faf438bf6f38ae7a2ab20234b2df1c28377db45087bfb4106  /tmp/checked.zip' | sha256sum -c -
+          unzip -q /tmp/checked.zip '*.json' -d /tmp/checked
+          python3 - <<'PY' | tee /tmp/integrated/checks.txt
+          from pathlib import Path
+          from hashlib import sha256
+          import json
+          d=Path('/tmp/checked')
+          def read(p):
+              return json.loads(p.read_bytes())
+          summary=read(d/'ordinary-summary.json')
+          strict=read(d/'strict-summary.json')
+          assert summary['sha']==strict['sha']=='791e5049a46dad4c87213974bbb8f651fd29130e'
+          assert summary['c13Compared'] and not summary['site']
+          assert all(Path('dist'+s).is_file() for s in summary['entryScripts'])
+          root=Path('docs/diagnostics/sic-clarity-lot-2')
+          scores={x['game']:x for x in read(root/'campaign-13/quality-c13.json')}
+          added={(x['game'],x['sequence'],x['channel']):x for x in read(root/'campaign-13/verdicts.json')}
+          reviews={(x['sequence'],x['field']):x for x in read(root/'delivery/dnoi-review.json') if x['previous']!=x['text']}
+          seen=set()
+          changes=set()
+          assert len(scores)==len(summary['rows'])==22
+          assert set(scores)==set(x['game'] for x in summary['rows'])
+          for row in summary['rows']:
+              g=row['game']
+              r=read(d/(g+'-ordinary.json'))
+              assert r['verified'] and not r['errors'] and r['plan']=='sic' and r['sha']==summary['sha']
+              assert r['entryScripts']==summary['entryScripts']
+              assert (r['composed'],r['orange'])==(scores[g]['white'],scores[g]['orange'])
+              assert r['actionCounts']==[l['actions'] for x in strict['results'] if x['code']==g for l in x['levels']]
+              for action in r['rows']:
+                  for field in action['fields']:
+                      k=(g,action['sequence'],field['field'])
+                      if k in added:
+                          assert field['composed'] and sha256(field['text'].encode()).hexdigest()==added[k]['composedHash']
+                          seen.add(k)
+                      assert field['orange']==field['text'].startswith('Prewritten explanation · ')
+              for diff in r['delta']:
+                  _,n,k=diff['at'].split('/')
+                  assert g=='DNOI'
+                  rev=reviews[int(n),k]
+                  assert [diff['before']['text'],diff['after']['text']]==[rev['previous'],rev['text']]
+                  changes.add((int(n),k))
+              print(g,r['solved'],r['actions'],r['composed'],r['orange'],r['actionCounts'])
+          assert len(seen)==len(added)==110 and len(changes)==len(reviews)==118
+          print(summary['totals'],summary['timing'],strict['totals'],len(seen))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sic-lot2-main-1aca148b794b27b4e699af46651722af6b4e7bb0
+          path: /tmp/integrated/
+          retention-days: 30
+          if-no-files-found: error
