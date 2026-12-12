@@ -279,7 +279,7 @@ export function gaugeChoiceRationale(facts: GaugeChoiceFacts, evidence: readonly
       why.push(action('produce', { subject: button, object: rotation, tense: 'can',
         ...(pivot ? { destination: { preposition: 'around', term: arm?.center ?? at(pivot) } } : {}) }));
       const parent = span === 2 ? foldedParent(facts, before) : undefined;
-      if (parent) why.push(action('point', { subject: noun('turn', { article: 'a', modifier: 'quarter' }), object: bar,
+      if (parent) why.push(action('point', { subject: noun('turn', { article: 'a', modifier: 'quarter' }), object: noun('bar',{ink:facts.colors[facts.selectedBody]}),
         destination: { preposition: 'toward', term: parent }, tense: 'would' }));
     } else if (operation) why.push(action(operation === 'turn' ? 'rotate' : operation === 'extend' ? 'extend' : 'shorten', {
       subject: button, object: bars.length === 1 ? bars[0]! : termList(...bars), tense: 'can',
@@ -293,9 +293,11 @@ export function gaugeChoiceRationale(facts: GaugeChoiceFacts, evidence: readonly
     else if (facts.receivers?.length) why.push(action('preserve', { subject: noun('movement', { modifier: 'projected' }), object: noun('clearance', { of: count('bar', facts.receivers.length) }) }));
     const dependency = facts.markerDependency;
     if (dependency) {
+      const startOfGoal = why.length;
       const mark = markerAt(facts, dependency.before);
       why.push(action('require', { subject: noun('alignment'), object: mark, purpose: action('reach', { object: targetAt(dependency.target) }) }));
-      if (!same(dependency.before, dependency.after)) why.push(action('move', { subject: noun('press', { modifier: 'current' }), object: mark,
+      if (!same(dependency.before, dependency.after)) why.push(action('move', { subject: noun('press', { modifier: 'current' }),
+        object: noun('mark', { article: 'this' }),
         destination: { preposition: 'to', term: at(dependency.after) }, tense: dependency.conditional ? 'may' : 'can' }));
       if (dependency.operation === 'turn') {
         // A retained route can include a prefix that has already run. A turn
@@ -308,9 +310,14 @@ export function gaugeChoiceRationale(facts: GaugeChoiceFacts, evidence: readonly
         why.push(arm ? action('move', { subject, object: arm.bar, destination: { preposition: 'to', term: at(arm.next) }, tense: 'can' })
           : action('change', { subject, object: extendsBar ? noun('direction', { of: noun('extension', { modifier: 'next' }) }) : noun('orientation', { of: bar }) }));
       }
-      const omitted = action('issue', { subject: such('SIC'), object: noun('press', { modifier: 'current' }), negative: true });
-      if (dependency.omission === 'misaligned') why.push(relate('if', action('leave', { subject: noun('route', { modifier: 'retained' }), object: mark,
-        location: at(dependency.without), tense: 'would' }), omitted));
+      const omitted = dependency.operation === 'turn'
+        ? action('skip', { subject: such('SIC'), object: noun('press', { article: 'this' }) })
+        : action('issue', { subject: such('SIC'), object: noun('press', { modifier: 'current' }), negative: true });
+      // The alignment clause identifies this mark by its measured position.
+      // The counterfactual has only one location, the projected end of the route.
+      if (dependency.omission === 'misaligned') why.push(relate('if', action('leave', { subject: noun('route', { modifier: 'retained' }),
+        object: noun('mark', { article: 'this', ink: facts.markerInk }), location: at(dependency.without),
+        tense: dependency.conditional ? 'may' : 'would' }), omitted));
       else {
         const obstruction = dependency.omission === 'divider' ? noun('separator') : dependency.omission === 'length' ? noun('limit', { of: noun('length') })
           : dependency.omission === 'field' ? noun('border', { of: noun('field') }) : dependency.omission === 'overlap' ? noun('overlap', { of: noun('bar', { plural: true }) })
@@ -318,10 +325,18 @@ export function gaugeChoiceRationale(facts: GaugeChoiceFacts, evidence: readonly
         why.push(relate('if', action('block', { subject: obstruction, object: noun('route', { modifier: 'modeled' }), tense: dependency.conditional ? 'may' : 'would',
           destination: { preposition: 'after', term: count('press', dependency.blockedAfter ?? 0) } }), omitted));
       }
+      // Explain the imminent orientation constraint before the distant
+      // alignment goal. Keep the mark and its predicted location together.
+      if (dependency.operation==='turn' && dependency.omission!=='misaligned') {
+        const goalSize = same(dependency.before,dependency.after) ? 1 : 2;
+        why.push(...why.splice(startOfGoal,goalSize));
+      }
     } else if (!facts.reopensTarget && !facts.restoresTarget && !facts.receivers?.length) why.push(action('give', { subject: noun('movement', { modifier: 'projected' }),
       object: noun('clearance'), destination: { preposition: 'to', term: noun('route', { of: noun('bar', { modifier: 'marked', plural: true }) }) } }));
     if (facts.kind === 'route') why.push(action('avoid', { subject: noun('route', { modifier: 'shortest' }), object: noun('separator') }));
-    why.push(action('require', { subject: noun('route', { modifier: facts.retained ? 'retained' : 'selected' }), object: count('press', facts.remaining, undefined, 'remaining') }));
+    why.push(dependency && facts.retained ?
+      action('remain',{subject:count('press',facts.remaining),destination:{preposition:'on',term:noun('route',{modifier:'retained'})}})
+      : action('require', { subject: noun('route', { modifier: facts.retained ? 'retained' : 'selected' }), object: count('press', facts.remaining, undefined, 'remaining') }));
     if (facts.kind === 'clearance' && !facts.retained) why.push(
       action('rank', { subject: noun('search'), object: noun('route', { plural: true }), destination: { preposition: 'by', term: noun('count', { of: noun('press', { plural: true }) }) } }),
       action('find', { subject: noun('search'), object: noun('route', { modifier: 'complete' }), state: 'first', tense: 'past' }));

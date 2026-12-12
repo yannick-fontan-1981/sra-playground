@@ -184,11 +184,15 @@ export function createSicCatalogueComparison(family = catalogueComparisonId): Na
     const need = { ...objective, id: sicNeedId(objective), status: 'assigned', evidence };
     const id = `catalogue-comparison:${need.id}`;
     const active = local.subjects.find(subject => subject.palette === slotted.palette)!;
+    const exclusion = choice.kind === 'submit' && local.exclusions?.find(e =>
+      e.palette===choice.palette && e.remaining===choice.card);
+    const proof = exclusion ? [...new Set([...evidence,exclusion.before,exclusion.after])] : evidence;
     return { status: 'proposed', kind: family, joint: local, slotted, choice, needId: need.id, actions,
       attempt: key([frameHash, action]), binding: { observation_ref: ref, level_epoch: epoch },
       steps: [{ action, expected_after: null, ...(binding ? { point_binding: binding } : {}),
-        resolutionExplanation: { ...jointCatalogueExplanation(local, choice, evidence),
-          choice: jointCatalogueRationale(local, slotted, choice, rows, { available, remaining }, evidence) } }],
+        resolutionExplanation: { ...jointCatalogueExplanation(local, choice, proof),
+          ...(exclusion ? { primaryEvidence:exclusion.after } : {}),
+          choice: jointCatalogueRationale(local, slotted, choice, rows, { available, remaining }, proof) } }],
       sicSituationCard: { strategy, need: 'Identify each shape from the available catalogue views',
         mode: choice.kind === 'submit' ? 'solving' : 'exploration', situation: reason, agenda: [], evidence,
         field: slotted.field, choice: choice.box, cards: active.options.map(option => slotted.cards[option.card]!.bbox),

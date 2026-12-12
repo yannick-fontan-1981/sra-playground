@@ -171,8 +171,8 @@ test('approaching an overlap, testing it and finishing a separated route remain 
   assert.match(why(fixture(80)), /search did not find a route without overlap of the solid material.*Up approaches the temporary overlap/);
   assert.match(why(fixture(83)), /Right tests the temporary overlap/);
   assert.doesNotMatch(why(fixture(83)), /cannot|impossible|last move/);
-  assert.match(why(fixture(93)), /search found a shortest route without overlap of the solid material/);
-  assert.match(why(fixture(93)), /This move is the last move of the route/);
+  assert.match(why(fixture(93)), /^A shortest route requires 1 remaining move without overlap of the solid material of the pieces\./);
+  assert.match(why(fixture(93)), /leftmost column must meet at row 4, column 16\.$/);
   assert.match(expected(fixture(83)), /meet at row 4, column 5. Check that this point moves to row 4, column 6 and the other pieces keep their positions/);
 });
 
@@ -206,8 +206,8 @@ test('unknown connectors need marker discovery, whereas a known displaced piece 
 
 test('continuation Checks use the current step pose and never replace the winning physical observation', () => {
   const first = fixture(235), final = fixture(240);
-  assert.match(why(first), /This move is among 6 remaining moves/);
-  assert.match(why(final), /This move is the last move of the route/);
+  assert.match(why(first), /^A shortest route requires 6 remaining moves without overlap of the solid material/);
+  assert.match(why(final), /^A shortest route requires 1 remaining move without overlap.*leftmost column must meet at row 10, column 5\.$/);
   assert.match(expected(final), /meet at row 10, column 4. Check that this point moves to row 10, column 5/);
   assert.doesNotMatch(expected(final), /meet at row 13, column 2/);
   assert.doesNotMatch(why(final), /completed|8 pairs|winning/);

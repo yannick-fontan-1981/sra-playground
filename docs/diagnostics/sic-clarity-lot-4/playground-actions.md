@@ -1,4 +1,9 @@
-# Actions à ouvrir dans Playground — lot 4
+# Repères de lecture du lot 4
+
+[Ouvrir les 219 repères de la deuxième passe](playground-pass-2.md) · [Bilan](second-pass.md) · [Index vérifiable](pass-2-index.json)
+
+## Première passe · 444 repères historiques
+
 
 Lancer SIC depuis le niveau 1 pour retrouver ses observations antérieures. Dans **Resolution Summary**, A désigne le rang global depuis L1 et le rang local repart à 1 à chaque niveau. Les chiffres de chaque ligne proviennent de la source individuelle de la revue. Les matrices montrent les propositions éditoriales. Le site public et le registre commun sont inchangés.
 

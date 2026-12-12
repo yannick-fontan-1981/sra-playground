@@ -42,8 +42,8 @@ function followMotion(source: NativeBox | null, target: NativeBox | null): Claus
     target
       ? action('compare', { object: noun('endpoint', { article: 'its' }),
         destination: { preposition: 'with', term: piece(target, 'stationary') } })
-      : action('compare', { object: noun('position', { modifier: 'initial', of: noun('piece', { modifier: 'moving' }) }),
-        destination: { preposition: 'with', term: noun('position', { modifier: 'final', of: noun('piece', { modifier: 'moving' }) }) } }),
+      : action('compare', { object: noun('position', { article: 'its', modifier: 'initial' }),
+        destination: { preposition: 'with', term: noun('position', { article: 'its', modifier: 'final' }) } }),
   );
 }
 

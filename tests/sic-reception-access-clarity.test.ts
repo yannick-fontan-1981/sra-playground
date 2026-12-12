@@ -16,27 +16,27 @@ const compose = (entry: any, changes = {}) => {
 test('the actual contact chain names the enclosed mark separately from the later landing support', () => {
   for (const sequence of [44, 45, 46]) {
     const entry = row(sequence), result = compose(entry), [x, y] = entry.rawChoice.facts.target;
-    assert.match(result.why, new RegExp(`enclosed mark at pixel \\(${x}, ${y}\\)`));
+    assert.match(result.why, new RegExp(`enclosed mark at pixel \\(${x+1}, ${y+1}\\)`));
     assert.match(result.why, /candidate support/);
-    assert.doesNotMatch(result.why, new RegExp(`support at pixel \\(${x}, ${y}\\)`));
+    assert.doesNotMatch(result.why, new RegExp(`support at pixel \\(${x+1}, ${y+1}\\)`));
     const [nx, ny] = entry.rawChoice.facts.to;
-    assert.ok(result.check.includes(`to pixel (${nx}, ${ny})`));
+    assert.ok(result.check.includes(`to pixel (${nx+1}, ${ny+1})`));
     if (sequence > 44) assert.match(result.check, /mark.*moves or a candidate support changes to the blue color/);
   }
   const route = compose(row(47));
-  assert.match(route.why, /blue support at pixel \(50, 10\).*matched.*check whether.*receives/i);
+  assert.match(route.why, /blue support at pixel \(51, 11\).*matched.*check whether.*receives/i);
   assert.doesNotMatch(route.why, /received/);
 });
 
 test('the actual waiting and holding commands preserve distinct purposes and checks', () => {
   const waiting = compose(row(58)), moving = compose(row(58), { to: [46, 38] });
-  assert.match(waiting.why, /stays at pixel \(46, 42\) to change the timing of the arrival/);
-  assert.match(waiting.check, /stays at pixel \(46, 42\)/);
+  assert.match(waiting.why, /stays at pixel \(47, 43\) to change the timing of the arrival/);
+  assert.match(waiting.check, /stays at pixel \(47, 43\)/);
   assert.doesNotMatch(moving.why, /stays|timing/);
-  assert.match(moving.check, /from pixel \(46, 42\) to pixel \(46, 38\)/);
+  assert.match(moving.check, /from pixel \(47, 43\) to pixel \(47, 39\)/);
   const hold = compose(row(70));
-  assert.match(hold.why, /occupies the blue support at pixel \(50, 10\)/);
-  assert.match(hold.check, /moving piece approaches the blue support at pixel \(50, 10\)/);
+  assert.match(hold.why, /occupies the blue support at pixel \(51, 11\)/);
+  assert.match(hold.check, /moving piece approaches the blue support at pixel \(51, 11\)/);
   assert.doesNotMatch(hold.check, /request changes/);
   assert.doesNotMatch(hold.why + hold.check, /received|arrived|completed/);
   const oldTiming = compose(row(70), { timing: { tick: 16, activation: 3, excluded: [{ tick: 5, site: [46, 34] }] } });
@@ -60,7 +60,7 @@ test('the retained public restored-start fixture keeps actions and binds only th
   assert.notDeepEqual(revised.actions, original.actions, 'excluding the selected next crossing must alter the route');
   assert.deepEqual(choice.facts.timing.excluded, [{ tick: 1, site: [38, 42], evidence: fixture.observation.observation_ref }]);
   assert.ok(choice.evidence.includes(fixture.observation.observation_ref));
-  assert.match(renderSentence(choice.clause, fixture.observation.palette), /avoids the timing of the earlier crossing at pixel \(38, 42\)/);
+  assert.match(renderSentence(choice.clause, fixture.observation.palette), /avoids the timing of the earlier crossing at pixel \(39, 43\)/);
   changed.activation.failures.at(-1).activation = 99;
   const foreignActivation = await propose(changed);
   assert.deepEqual(foreignActivation.actions, original.actions);

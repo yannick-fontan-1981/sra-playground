@@ -277,6 +277,7 @@ function observePaletteExchange(before: NativeRows, frames: readonly NativeRows[
     const bounds = encloseReturnRegions(regions[0]!, regions.slice(1));
     const [from, to] = distinctColors(entry.from, entry.to, palette);
     return { resolutionCompletion: { frameIndex: index - 1, bounds, effectOnly: true as const },
+      exchange: [entry, opposite].map(({ from, to, points }) => ({ from, to, size: points.length })),
       reviewEvidence: `Two groups of pixels swapped colors before the level advanced. ${entry.points.length} ${from} pixels became ${to}, and ${opposite.points.length} ${to} pixels became ${from}. The exact winning condition remains open.` };
   }
   return undefined;

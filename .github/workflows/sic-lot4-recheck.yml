@@ -1,0 +1,65 @@
+name: SIC lot 4 • reconcile archived continuity on the reviewed renderer
+on:
+  push:
+    branches: [codex/sic-clarity-lot-4]
+    paths: ['docs/diagnostics/sic-clarity-lot-4/pass-3/continuity-recheck.json']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recheck:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 16
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Compare source and identify the original replay
+        id: replay
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict'
+          import {execFileSync} from 'node:child_process'
+          import {readFileSync,appendFileSync} from 'node:fs'
+          const {run,sha,renderer}=JSON.parse(readFileSync('docs/diagnostics/sic-clarity-lot-4/pass-3/continuity-recheck.json'))
+          assert.ok(/^[a-f0-9]{40}$/.test(sha) && Number.isSafeInteger(run))
+          const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim()
+          assert.equal(git('rev-parse','HEAD'),process.env.GITHUB_SHA)
+          git('merge-base','--is-ancestor',sha,'HEAD')
+          assert.equal(git('diff','--name-only',sha,'HEAD','--','src','tests','package.json','package-lock.json'),renderer)
+          assert.equal(renderer,'src/sic/choice-gauge-rationale.ts')
+          appendFileSync(process.env.GITHUB_OUTPUT,'run='+run+'\nsha='+sha+'\n')
+          NODE
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ steps.replay.outputs.run }}
+          pattern: sic-continuity-${{ steps.replay.outputs.sha }}-*
+          path: continuity
+          merge-multiple: true
+      - name: Check original SHA and hashes for all 26 cohorts
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict'
+          import {createHash} from 'node:crypto'
+          import {readFileSync,readdirSync} from 'node:fs'
+          const {run,sha}=JSON.parse(readFileSync('docs/diagnostics/sic-clarity-lot-4/pass-3/continuity-recheck.json'))
+          const files=readdirSync('continuity')
+          const manifests=files.filter(f=>f.endsWith('.manifest.json'))
+          assert.equal(manifests.length,26)
+          assert.equal(files.length,52)
+          for (const f of manifests) {
+            const m=JSON.parse(readFileSync('continuity/'+f))
+            assert.equal(m.sha,sha)
+            assert.equal(m.runId,String(run))
+            assert.equal(m.file,f.replace('.manifest.json','.jsonl'))
+            assert.equal(m.sha256,createHash('sha256').update(readFileSync('continuity/'+m.file)).digest('hex'))
+            assert.ok(!m.codes.includes('S5I5'))
+          }
+          NODE
+      - run: npm run test:sic-continuity -- continuity/*.jsonl

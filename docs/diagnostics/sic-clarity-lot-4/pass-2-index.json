@@ -1,0 +1,2459 @@
+{
+  "schema": "sic.clarity-lot-4.pass2.v1",
+  "branch": "codex/sic-clarity-lot-4",
+  "baseline": "8ba33093ab9a5df17b87dfc1e78ff1cf37d76a65",
+  "nativeBaseline": "fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5",
+  "baselineRun": 48573613590,
+  "projectionRun": 48607263988,
+  "fields": [
+    "Why",
+    "Check",
+    "Observed"
+  ],
+  "published": [
+    2126,
+    2578,
+    23
+  ],
+  "proposed": [
+    2236,
+    2752,
+    2044
+  ],
+  "games": {
+    "GRIL": {
+      "actions": 74,
+      "levels": 6,
+      "priorScore": 3.3,
+      "published": [
+        31,
+        48,
+        0
+      ],
+      "score": 4.2,
+      "proposed": [
+        55,
+        60,
+        57
+      ],
+      "status": "targeted-replay",
+      "review": "series-18/README.md",
+      "playground": [
+        [
+          5,
+          29,
+          3
+        ],
+        [
+          5,
+          32,
+          6
+        ],
+        [
+          5,
+          35,
+          9
+        ],
+        [
+          6,
+          40,
+          1
+        ],
+        [
+          6,
+          41,
+          2
+        ],
+        [
+          6,
+          42,
+          3
+        ],
+        [
+          6,
+          43,
+          4
+        ],
+        [
+          6,
+          57,
+          18
+        ],
+        [
+          6,
+          58,
+          19
+        ],
+        [
+          6,
+          60,
+          21
+        ],
+        [
+          6,
+          61,
+          22
+        ],
+        [
+          6,
+          63,
+          24
+        ],
+        [
+          6,
+          64,
+          25
+        ],
+        [
+          6,
+          65,
+          26
+        ],
+        [
+          6,
+          72,
+          33
+        ]
+      ],
+      "admittedByThisPass": false,
+      "matrixSha256": "a1a1ae1db720b03b26b72e8cc94670e7b25dfd92c1a2885e1c5f14b03a82fed4",
+      "source": "19e5f6027a9b03c64af0a0fa9bb3dd959be4add1",
+      "run": 48613939492,
+      "axes": [
+        3.5,
+        4,
+        4,
+        4.5,
+        5
+      ],
+      "matrix": "series-18/GRIL-review.json.gz",
+      "orange": 50,
+      "primary": [
+        [
+          40,
+          29
+        ],
+        [
+          41,
+          32
+        ],
+        [
+          42,
+          35
+        ],
+        [
+          72,
+          61
+        ]
+      ],
+      "native": {
+        "sourceSha": "19e5f6027a9b03c64af0a0fa9bb3dd959be4add1",
+        "sourceDirty": false,
+        "startLevel": 1,
+        "workers": 1,
+        "actions": 74,
+        "levels": 6,
+        "trace": "dcd42dfed5d6c41635dfc75f4d738474033d15c316844fec2afd4ef1a3350256",
+        "sameTrace": true,
+        "proofCountsChanged": 0,
+        "samePhysicalEffects": true,
+        "sameBudgets": true,
+        "sameLevelPrefixes": true,
+        "validationPassed": true,
+        "prefixes": [
+          "49a513dfb37eaa93918ae558e9f58e8805c02ba465d111877b1c5b9d49e4290e",
+          "6ddf5b81c59b00bcc79da29779fa6b006a1d6e7fbf0716b27173ffae46152a60",
+          "abc84989719856b7e0d1bb671577f69fc1c74432cef9845adfcc9ae892d15738",
+          "70988d27983832f13fc1e87434cfbf26ef167971447d800e0a5098931686b81d",
+          "53c7fb2dcd63ee2d51a0b88ec9c8cdda8866c968d746ac86a479f394ec14aad8",
+          "dcd42dfed5d6c41635dfc75f4d738474033d15c316844fec2afd4ef1a3350256"
+        ],
+        "perLevel": [
+          5,
+          5,
+          8,
+          8,
+          13,
+          35
+        ]
+      }
+    },
+    "GARE": {
+      "actions": 56,
+      "levels": 6,
+      "priorScore": 3.6,
+      "published": [
+        0,
+        0,
+        0
+      ],
+      "score": 4.2,
+      "proposed": [
+        38,
+        39,
+        40
+      ],
+      "status": "targeted-replay",
+      "review": "series-19/GARE.md",
+      "playground": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          2
+        ],
+        [
+          1,
+          3,
+          3
+        ],
+        [
+          1,
+          4,
+          4
+        ],
+        [
+          1,
+          5,
+          5
+        ],
+        [
+          1,
+          6,
+          6
+        ],
+        [
+          1,
+          7,
+          7
+        ],
+        [
+          2,
+          8,
+          1
+        ],
+        [
+          2,
+          9,
+          2
+        ],
+        [
+          2,
+          10,
+          3
+        ],
+        [
+          2,
+          11,
+          4
+        ],
+        [
+          2,
+          12,
+          5
+        ],
+        [
+          2,
+          13,
+          6
+        ],
+        [
+          2,
+          14,
+          7
+        ],
+        [
+          2,
+          15,
+          8
+        ],
+        [
+          2,
+          16,
+          9
+        ],
+        [
+          5,
+          39,
+          5
+        ],
+        [
+          5,
+          40,
+          6
+        ],
+        [
+          5,
+          41,
+          7
+        ],
+        [
+          5,
+          42,
+          8
+        ],
+        [
+          5,
+          43,
+          9
+        ],
+        [
+          5,
+          44,
+          10
+        ],
+        [
+          5,
+          45,
+          11
+        ],
+        [
+          5,
+          46,
+          12
+        ],
+        [
+          5,
+          47,
+          13
+        ],
+        [
+          5,
+          48,
+          14
+        ],
+        [
+          5,
+          49,
+          15
+        ],
+        [
+          5,
+          50,
+          16
+        ],
+        [
+          6,
+          52,
+          2
+        ],
+        [
+          6,
+          53,
+          3
+        ],
+        [
+          6,
+          54,
+          4
+        ]
+      ],
+      "admittedByThisPass": false,
+      "matrixSha256": "33bca45877265002bd2f0718215a6bf99eef9c4c78297dbd66e6e0e6abdc322d",
+      "source": "a6c98319b45392a6d1a211f9e7feab9b589e70af",
+      "run": 48609286466,
+      "axes": [
+        3.5,
+        4,
+        4,
+        4.5,
+        5
+      ],
+      "matrix": "series-19/GARE-review.json.gz",
+      "orange": 51,
+      "native": {
+        "sourceSha": "a6c98319b45392a6d1a211f9e7feab9b589e70af",
+        "sourceDirty": false,
+        "startLevel": 1,
+        "workers": 1,
+        "actions": 56,
+        "levels": 6,
+        "trace": "ed547a8b2551602137ca68a2415a851f6c5866d8a0c26626e94729d71ab00d7d",
+        "sameTrace": true,
+        "proofCountsChanged": 25,
+        "samePhysicalEffects": true,
+        "sameBudgets": true,
+        "sameLevelPrefixes": true,
+        "validationPassed": true,
+        "prefixes": [
+          "c552c7455c13620e07510ea9b520e28aee3e34823a6eeef2376655b72897ba09",
+          "cbf5e59a0e7da0267b2ce19bfbd9cf51aed6d61d71d01529f55f6b3c138a16b5",
+          "8a654395ddd0f33239bc9ed3a9074da6fb4545b819e3f8ec3c59da92d5cfb277",
+          "b62fbacbe5f3e2c9ac292121bec103c045ca02d69cdccbc0a9e0a64c260c4439",
+          "1702f3d7cc85f353ba05208843723eca6dff35824cef26715710d8fbf2085501",
+          "ed547a8b2551602137ca68a2415a851f6c5866d8a0c26626e94729d71ab00d7d"
+        ],
+        "perLevel": [
+          7,
+          9,
+          2,
+          16,
+          16,
+          6
+        ]
+      }
+    },
+    "PIPE": {
+      "actions": 84,
+      "levels": 6,
+      "priorScore": 3.3,
+      "published": [
+        12,
+        83,
+        0
+      ],
+      "score": 4.1,
+      "proposed": [
+        12,
+        83,
+        83
+      ],
+      "status": "targeted-replay",
+      "review": "series-20/README.md",
+      "playground": [
+        [
+          3,
+          13,
+          1
+        ],
+        [
+          3,
+          14,
+          2
+        ],
+        [
+          3,
+          15,
+          3
+        ],
+        [
+          5,
+          42,
+          1
+        ],
+        [
+          5,
+          49,
+          8
+        ],
+        [
+          5,
+          50,
+          9
+        ],
+        [
+          5,
+          51,
+          10
+        ],
+        [
+          5,
+          52,
+          11
+        ],
+        [
+          6,
+          61,
+          1
+        ],
+        [
+          6,
+          84,
+          24
+        ]
+      ],
+      "admittedByThisPass": false,
+      "matrixSha256": "90043acd73c15d725e7034705da076acc78735a5c4890b530b4eafa18ef15114",
+      "source": "a6c98319b45392a6d1a211f9e7feab9b589e70af",
+      "run": 48609286466,
+      "axes": [
+        3.5,
+        4.5,
+        3.8,
+        3.7,
+        5
+      ],
+      "matrix": "series-20/PIPE-review.json.gz",
+      "orange": 74,
+      "primary": [
+        [
+          49,
+          42
+        ],
+        [
+          50,
+          42
+        ],
+        [
+          51,
+          42
+        ],
+        [
+          84,
+          61
+        ]
+      ],
+      "native": {
+        "sourceSha": "a6c98319b45392a6d1a211f9e7feab9b589e70af",
+        "sourceDirty": false,
+        "startLevel": 1,
+        "workers": 1,
+        "actions": 84,
+        "levels": 6,
+        "trace": "daf90fdb077f94f49d6845e5789191a2d28fb188c1e829d8aeb99cb69ab4c6d9",
+        "sameTrace": true,
+        "proofCountsChanged": 43,
+        "samePhysicalEffects": true,
+        "sameBudgets": true,
+        "sameLevelPrefixes": true,
+        "validationPassed": true,
+        "prefixes": [
+          "9537f4eff9c22c027b3376d3a93cf17b4eb40cbbcb908ddecf23691b0d277c0a",
+          "8ddd521805b5e8b11a4d3019fba05c2b042c918fb9de213022149cffcf238420",
+          "98db10b2b1d229624dc8fb871355d2b4e5b20aa482e9df9a6a868df8ffbfdf93",
+          "f9fb4cceadbcee9c4319fa851699f515632b75dfaf99bc7e5c22f8ef8cd52299",
+          "ef7d73a271a90abe507c0e288ed33e6b157cd32530dc845e36eba5fb990b6b6a",
+          "daf90fdb077f94f49d6845e5789191a2d28fb188c1e829d8aeb99cb69ab4c6d9"
+        ],
+        "perLevel": [
+          4,
+          8,
+          15,
+          14,
+          19,
+          24
+        ]
+      }
+    },
+    "AS66": {
+      "actions": 161,
+      "levels": 9,
+      "priorScore": 1.5,
+      "published": [
+        0,
+        0,
+        0
+      ],
+      "score": null,
+      "proposed": [
+        0,
+        0,
+        0
+      ],
+      "status": "shared-review",
+      "review": "series-21/README.md",
+      "playground": [
+        [
+          6,
+          91,
+          12
+        ],
+        [
+          6,
+          95,
+          16
+        ],
+        [
+          6,
+          99,
+          20
+        ],
+        [
+          6,
+          103,
+          24
+        ],
+        [
+          6,
+          110,
+          31
+        ],
+        [
+          7,
+          126,
+          10
+        ],
+        [
+          7,
+          127,
+          11
+        ]
+      ],
+      "admittedByThisPass": false,
+      "orange": 483,
+      "historical": {
+        "perLevel": [
+          4,
+          9,
+          16,
+          31,
+          19,
+          37,
+          13,
+          17,
+          15
+        ],
+        "projectionGzipSha256": "5c2187f2c9184902cee53c078a8d4effabbd6b2ebf7a86f1670bd646be44d0ab"
+      }
+    },
+    "CN04": {
+      "actions": 240,
+      "levels": 6,
+      "priorScore": 3.7,
+      "published": [
+        215,
+        222,
+        0
+      ],
+      "score": 4.2,
+      "proposed": [
+        215,
+        222,
+        186
+      ],
+      "status": "targeted-replay",
+      "review": "series-27/README.md",
+      "playground": [
+        [
+          3,
+          92,
+          31
+        ],
+        [
+          3,
+          93,
+          32
+        ],
+        [
+          5,
+          153,
+          17
+        ],
+        [
+          5,
+          168,
+          32
+        ],
+        [
+          5,
+          169,
+          33
+        ],
+        [
+          5,
+          170,
+          34
+        ]
+      ],
+      "admittedByThisPass": false,
+      "matrixSha256": "da3a028f329fed2cc6cad79ca25c12aa0d3290fe835a238d114bf84c59b9d63f",
+      "source": "394c46804431890a7263112d01886a81541f632c",
+      "run": 48615742940,
+      "axes": [
+        3.8,
+        4.4,
+        3.9,
+        4.1,
+        5
+      ],
+      "matrix": "series-27/CN04-review.json.gz",
+      "orange": 97,
+      "native": {
+        "sourceSha": "394c46804431890a7263112d01886a81541f632c",
+        "sourceDirty": false,
+        "startLevel": 1,
+        "workers": 1,
+        "actions": 240,
+        "levels": 6,
+        "trace": "9e71d73eb2dbe22346cc0c9e2837c16d83a75ffabffff44046682f5f2bac8965",
+        "sameTrace": true,
+        "proofCountsChanged": 0,
+        "samePhysicalEffects": true,
+        "sameBudgets": true,
+        "sameLevelPrefixes": true,
+        "validationPassed": true,
+        "prefixes": [
+          "2ca5cca4d493d40e38003380887a1cb178c887d645fdde548434b2a37b708205",
+          "519ef9d4bfa5b6a4ed35dc1da90987543cb80315601f53e70a1f862e78240dcd",
+          "75544b9500b73025160cbae35e1fa42e4be301d4aa6b94b165e233bc86e360bc",
+          "53d3e9a4b008c1b7b4bf58818d07046a7868316f08e8cc84e8d5d18d74e0d801",
+          "5b825d9793a7d32646aee38390b3da8628ea3bae4122c0481c2092e1aa4cbab7",
+          "9e71d73eb2dbe22346cc0c9e2837c16d83a75ffabffff44046682f5f2bac8965"
+        ],
+        "perLevel": [
+          18,
+          43,
+          32,
+          43,
+          55,
+          49
+        ]
+      }
+    },
+    "CRAF": {
+      "actions": 106,
+      "levels": 6,
+      "priorScore": 4.2,
+      "published": [
+        106,
+        106,
+        0
+      ],
+      "score": 4.4,
+      "proposed": [
+        106,
+        106,
+        93
+      ],
+      "status": "targeted-replay",
+      "review": "series-26/CRAF.md",
+      "playground": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          2
+        ],
+        [
+          1,
+          5,
+          5
+        ],
+        [
+          1,
+          9,
+          9
+        ],
+        [
+          3,
+          32,
+          12
+        ],
+        [
+          4,
+          48,
+          12
+        ],
+        [
+          6,
+          91,
+          12
+        ],
+        [
+          6,
+          94,
+          15
+        ],
+        [
+          6,
+          99,
+          20
+        ],
+        [
+          6,
+          104,
+          25
+        ],
+        [
+          6,
+          106,
+          27
+        ]
+      ],
+      "admittedByThisPass": false,
+      "matrixSha256": "087d79bf541081b8201ea48a45f3d8bb5b39ad8e2da56ba8b394f8f32dc3b129",
+      "source": "911c85c96c4fe568056ef66713838afdac33c09f",
+      "run": 48615840036,
+      "axes": [
+        4,
+        4.5,
+        4,
+        4.5,
+        5
+      ],
+      "matrix": "series-26/CRAF-review.json.gz",
+      "orange": 13,
+      "native": {
+        "sourceSha": "911c85c96c4fe568056ef66713838afdac33c09f",
+        "sourceDirty": false,
+        "startLevel": 1,
+        "workers": 1,
+        "actions": 106,
+        "levels": 6,
+        "trace": "35ede3d950cc656d021d22f93eee9d75aafd29b6cbff327f1c993883bea7da58",
+        "sameTrace": true,
+        "proofCountsChanged": 0,
+        "samePhysicalEffects": true,
+        "sameBudgets": true,
+        "sameLevelPrefixes": true,
+        "validationPassed": true,
+        "prefixes": [
+          "7c16581499aadaa9539c60d2d6a687e5fd72adc937576a4011ef7380c991a331",
+          "a703cec0517ee2962ded618b6f7d9df8215f73fc617d58d5eb549478592e3a68",
+          "ef28b1a8cb65763bda159d74ffed05741cdc95251c9c9b8aa80813508c56a10c",
+          "8a8648f4279395cb97b26684582a7c278dfa1e7e3c28a39aea3d70a07dfe2eb4",
+          "5adef232b5500e842b1ac15433d1ee35a2c63abd9046b2d52ec17c8c44f6b63a",
+          "35ede3d950cc656d021d22f93eee9d75aafd29b6cbff327f1c993883bea7da58"
+        ],
+        "perLevel": [
+          9,
+          11,
+          16,
+          19,
+          24,
+          27
+        ]
+      }
+    },
+    "FOGW": {
+      "actions": 173,
+      "levels": 6,
+      "priorScore": 4.2,
+      "published": [
+        167,
+        167,
+        0
+      ],
+      "score": 4.5,
+      "proposed": [
+        167,
+        167,
+        99
+      ],
+      "status": "targeted-replay",
+      "review": "series-28/README.md",
+      "playground": [
+        [
+          5,
+          73,
+          1
+        ],
+        [
+          5,
+          86,
+          14
+        ],
+        [
+          5,
+          93,
+          21
+        ],
+        [
+          6,
+          135,
+          25
+        ],
+        [
+          6,
+          136,
+          26
+        ],
+        [
+          6,
+          137,
+          27
+        ],
+        [
+          6,
+          138,
+          28
+        ],
+        [
+          6,
+          156,
+          46
+        ]
+      ],
+      "admittedByThisPass": false,
+      "matrixSha256": "969044eec4c8caddcdbfdd67f226ab23207892de08682097bc1ba780f82f8535",
+      "source": "a4fe005cc9dfaeca49ffedc8244864c6906a3d1d",
+      "run": 48615648677,
+      "axes": [
+        4,
+        4.5,
+        4.5,
+        4.5,
+        5
+      ],
+      "matrix": "series-28/FOGW-review.json.gz",
+      "orange": 86,
+      "native": {
+        "sourceSha": "a4fe005cc9dfaeca49ffedc8244864c6906a3d1d",
+        "sourceDirty": false,
+        "startLevel": 1,
+        "workers": 1,
+        "actions": 173,
+        "levels": 6,
+        "trace": "3cf90da4101acf07b405e5550bbbb21497aac5aff132425eb53e75212c23c7dd",
+        "sameTrace": true,
+        "proofCountsChanged": 0,
+        "samePhysicalEffects": true,
+        "sameBudgets": true,
+        "sameLevelPrefixes": true,
+        "validationPassed": true,
+        "prefixes": [
+          "4711a8652d6ce194b1d75befd4d2a1bd814000e0ffabe9a2540c9452257e9e8e",
+          "0b4cd3d841df73d9d44fac47c9e7a51311a20b97ec899ab7e6e33429b93cb252",
+          "7581127c309cd03620edeaf6004f0106fd68ea319398957629fb85ae500e8bca",
+          "7dce5e06da4c83c4a1bc6e42e68510366ab5865c1999f8fdd69baf4caded36b8",
+          "ec9177c0506dbd824d256cceb693a145f8eba292b4684efe704009839c0d0c11",
+          "3cf90da4101acf07b405e5550bbbb21497aac5aff132425eb53e75212c23c7dd"
+        ],
+        "perLevel": [
+          18,
+          7,
+          18,
+          29,
+          38,
+          63
+        ]
+      }
+    },
+    "GABA": {
+      "actions": 447,
+      "levels": 6,
+      "priorScore": 3.9,
+      "published": [
+        219,
+        447,
+        2
+      ],
+      "score": 4.2,
+      "proposed": [
+        219,
+        447,
+        310
+      ],
+      "status": "targeted-replay",
+      "review": "series-25/GABA.md",
+      "playground": [
+        [
+          6,
+          356,
+          11
+        ],
+        [
+          6,
+          357,
+          12
+        ],
+        [
+          6,
+          358,
+          13
+        ]
+      ],
+      "admittedByThisPass": false,
+      "matrixSha256": "26fed7fa11c29df96fe9653ab192d744423a7e89b4a39072fe1cfa3436a3317b",
+      "source": "c0b8c90f9e15e70577770b6514ec1b2f13724ac3",
+      "run": 48615755273,
+      "axes": [
+        3.5,
+        4,
+        4,
+        4.5,
+        5
+      ],
+      "matrix": "series-25/GABA-review.json.gz",
+      "orange": 365,
+      "native": {
+        "sourceSha": "c0b8c90f9e15e70577770b6514ec1b2f13724ac3",
+        "sourceDirty": false,
+        "startLevel": 1,
+        "workers": 1,
+        "actions": 447,
+        "levels": 6,
+        "trace": "6e150708fd23daf07480d4e310a4fe9855659861132d179b26a9a9822cc412cc",
+        "sameTrace": true,
+        "proofCountsChanged": 0,
+        "samePhysicalEffects": true,
+        "sameBudgets": true,
+        "sameLevelPrefixes": true,
+        "validationPassed": true,
+        "prefixes": [
+          "0d8e377ccf65a5dba2b576f1d917a66478ccc0d59a03c6be1ae81550d1ea9a7d",
+          "d8e84441f18b906b07106f0e72ad42f49a461e36cdb53e6e462dc31bbec2baa6",
+          "a0627f59c092de0e16b6e6e10bb8de142ed57cf265c8da6d49bfc4375225e16c",
+          "7caac7d46109ffbf5b01b2c8379443abafeb7a7133588dee28aba778cac70377",
+          "865b551d1c70fe9086b7762930e160f85039918bd397876d352d576127adaba2",
+          "6e150708fd23daf07480d4e310a4fe9855659861132d179b26a9a9822cc412cc"
+        ],
+        "perLevel": [
+          47,
+          37,
+          67,
+          88,
+          106,
+          102
+        ]
+      }
+    },
+    "HANO": {
+      "actions": 60,
+      "levels": 4,
+      "priorScore": 4,
+      "published": [
+        60,
+        60,
+        0
+      ],
+      "score": 4.6,
+      "proposed": [
+        60,
+        60,
+        60
+      ],
+      "status": "targeted-replay",
+      "review": "series-26/HANO.md",
+      "playground": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          2
+        ],
+        [
+          1,
+          6,
+          6
+        ],
+        [
+          2,
+          8,
+          2
+        ],
+        [
+          2,
+          13,
+          7
+        ],
+        [
+          2,
+          14,
+          8
+        ],
+        [
+          2,
+          15,
+          9
+        ],
+        [
+          2,
+          16,
+          10
+        ],
+        [
+          3,
+          17,
+          1
+        ],
+        [
+          4,
+          37,
+          7
+        ],
+        [
+          4,
+          38,
+          8
+        ],
+        [
+          4,
+          39,
+          9
+        ],
+        [
+          4,
+          40,
+          10
+        ],
+        [
+          4,
+          41,
+          11
+        ],
+        [
+          4,
+          42,
+          12
+        ],
+        [
+          4,
+          60,
+          30
+        ]
+      ],
+      "admittedByThisPass": false,
+      "matrixSha256": "a53f669941b885e3d1a635c013f5359ccfd94b6071f9d4e8216adf7da4168daa",
+      "source": "911c85c96c4fe568056ef66713838afdac33c09f",
+      "run": 48615840036,
+      "axes": [
+        4,
+        5,
+        4.5,
+        4.5,
+        5
+      ],
+      "matrix": "series-26/HANO-review.json.gz",
+      "orange": 0,
+      "native": {
+        "sourceSha": "911c85c96c4fe568056ef66713838afdac33c09f",
+        "sourceDirty": false,
+        "startLevel": 1,
+        "workers": 1,
+        "actions": 60,
+        "levels": 4,
+        "trace": "3a543fb12eab86430572d635d4ae17daa7d702b6137b58dfaea981b5946707fb",
+        "sameTrace": true,
+        "proofCountsChanged": 0,
+        "samePhysicalEffects": true,
+        "sameBudgets": true,
+        "sameLevelPrefixes": true,
+        "validationPassed": true,
+        "prefixes": [
+          "408b29ae198b9fb6c4cd85cff5958c67637634e7ace5c7207b1e5c7f7aac367e",
+          "14e4dc41fe2cad4a38b0ee5d0f32c36949dd63a15e0cf28ef0ddf670d849d904",
+          "7b9c9242417542ccf31f0b2b634d568c73ea216890bf7958f7cdbaa184f20368",
+          "3a543fb12eab86430572d635d4ae17daa7d702b6137b58dfaea981b5946707fb"
+        ],
+        "perLevel": [
+          6,
+          10,
+          14,
+          30
+        ]
+      }
+    },
+    "HPDL": {
+      "actions": 54,
+      "levels": 6,
+      "priorScore": 3.8,
+      "published": [
+        35,
+        38,
+        0
+      ],
+      "score": 4.3,
+      "proposed": [
+        45,
+        54,
+        48
+      ],
+      "status": "targeted-replay",
+      "review": "series-28/README.md",
+      "playground": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          5,
+          26,
+          3
+        ],
+        [
+          6,
+          44,
+          10
+        ],
+        [
+          6,
+          45,
+          11
+        ],
+        [
+          6,
+          54,
+          20
+        ]
+      ],
+      "admittedByThisPass": false,
+      "matrixSha256": "ecfbe9b468e16d2df4865ef4c8d0628f7d94e057dbb5d57e11ed2cdb7dc71c65",
+      "source": "f494cb81e4d463d36b1357f2b18e9c17fb0a2838",
+      "run": 48617003732,
+      "axes": [
+        3.5,
+        4.5,
+        4,
+        4.5,
+        5
+      ],
+      "matrix": "series-28/HPDL-review.json.gz",
+      "orange": 15,
+      "native": {
+        "sourceSha": "f494cb81e4d463d36b1357f2b18e9c17fb0a2838",
+        "sourceDirty": false,
+        "startLevel": 1,
+        "workers": 1,
+        "actions": 54,
+        "levels": 6,
+        "trace": "08163cf885f8d1190aff44dc452a0371fe491974fd30a56fba9abae96c1b2e65",
+        "sameTrace": true,
+        "proofCountsChanged": 0,
+        "samePhysicalEffects": true,
+        "sameBudgets": true,
+        "sameLevelPrefixes": true,
+        "validationPassed": true,
+        "prefixes": [
+          "f7846b0ca5124e398aaf804a8cfd7ae2087694da1576a9cc12f7c5f9248db9cf",
+          "b011368dd62e32a83aece3e61e84372b45fd851bd60e9aaae257dd432d4a3c81",
+          "955e21e228f495a249ec2318679ecdf840529aeeccb4ddab9118986759f4d6c1",
+          "a1c15b30143163d05365c169bd4122c4290c398dcc06a1302f53492f887f26df",
+          "a0602bcceebc7de12ea90d0f8392f241b9a7afc4568af2e8fbd2f6e4884d436e",
+          "08163cf885f8d1190aff44dc452a0371fe491974fd30a56fba9abae96c1b2e65"
+        ],
+        "perLevel": [
+          3,
+          6,
+          7,
+          7,
+          11,
+          20
+        ]
+      }
+    },
+    "LS19": {
+      "actions": 332,
+      "levels": 8,
+      "priorScore": 1.9,
+      "published": [
+        0,
+        0,
+        0
+      ],
+      "score": null,
+      "proposed": [
+        0,
+        0,
+        0
+      ],
+      "status": "shared-review",
+      "review": "series-21/README.md",
+      "playground": [
+        [
+          3,
+          66,
+          30
+        ],
+        [
+          3,
+          71,
+          35
+        ],
+        [
+          6,
+          174,
+          1
+        ],
+        [
+          6,
+          175,
+          2
+        ],
+        [
+          6,
+          204,
+          31
+        ],
+        [
+          7,
+          225,
+          5
+        ],
+        [
+          7,
+          227,
+          7
+        ],
+        [
+          8,
+          317,
+          39
+        ],
+        [
+          8,
+          320,
+          42
+        ]
+      ],
+      "admittedByThisPass": false,
+      "orange": 996,
+      "historical": {
+        "perLevel": [
+          5,
+          31,
+          42,
+          65,
+          30,
+          47,
+          58,
+          54
+        ],
+        "projectionGzipSha256": "e322ab9fc87e8495c3f030c480039012d8ed55ed2407ad62399a0b795888e433"
+      }
+    },
+    "MIND": {
+      "actions": 93,
+      "levels": 6,
+      "priorScore": 4.2,
+      "published": [
+        93,
+        93,
+        0
+      ],
+      "score": 4.5,
+      "proposed": [
+        93,
+        93,
+        93
+      ],
+      "status": "targeted-replay",
+      "review": "series-26/MIND.md",
+      "playground": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          4,
+          4
+        ],
+        [
+          1,
+          5,
+          5
+        ],
+        [
+          1,
+          8,
+          8
+        ],
+        [
+          2,
+          9,
+          1
+        ],
+        [
+          2,
+          10,
+          2
+        ],
+        [
+          2,
+          11,
+          3
+        ],
+        [
+          2,
+          12,
+          4
+        ],
+        [
+          2,
+          13,
+          5
+        ],
+        [
+          4,
+          32,
+          1
+        ],
+        [
+          4,
+          33,
+          2
+        ],
+        [
+          4,
+          34,
+          3
+        ],
+        [
+          4,
+          35,
+          4
+        ],
+        [
+          4,
+          36,
+          5
+        ],
+        [
+          4,
+          37,
+          6
+        ],
+        [
+          6,
+          72,
+          3
+        ],
+        [
+          6,
+          75,
+          6
+        ],
+        [
+          6,
+          81,
+          12
+        ],
+        [
+          6,
+          87,
+          18
+        ],
+        [
+          6,
+          93,
+          24
+        ]
+      ],
+      "admittedByThisPass": false,
+      "matrixSha256": "81a17c9a34f00f961f31a4dfc4dea0510e67daa1678b92ba6781b994fc33419b",
+      "source": "911c85c96c4fe568056ef66713838afdac33c09f",
+      "run": 48615840036,
+      "axes": [
+        4,
+        4.5,
+        4.5,
+        4.5,
+        5
+      ],
+      "matrix": "series-26/MIND-review.json.gz",
+      "orange": 0,
+      "native": {
+        "sourceSha": "911c85c96c4fe568056ef66713838afdac33c09f",
+        "sourceDirty": false,
+        "startLevel": 1,
+        "workers": 1,
+        "actions": 93,
+        "levels": 6,
+        "trace": "7a9cac0f1e17d2904152b04479b45764a0834dff75c3426db1e90333f2785001",
+        "sameTrace": true,
+        "proofCountsChanged": 0,
+        "samePhysicalEffects": true,
+        "sameBudgets": true,
+        "sameLevelPrefixes": true,
+        "validationPassed": true,
+        "prefixes": [
+          "d2af6be8e55804dace772b7227f902dc86056bea5dedae2a4b1532f3c0c87a50",
+          "9f38a5c35f0a01e49e2ba5e2d938847a32885c6318e0ecc8a1aa5b6f5dce854e",
+          "87c9e8ea28823f9739418f2da13069e3bf4d7328efbb01da1b368d85dd55962f",
+          "a274d547bfcbce2b2f800fd747dfa6e290203a4a76354e31b4050f3ce089efdf",
+          "92f4417e31aab2a43dd3f53313cd204c6a36b2f19d5f231a9643c8b80bb47a26",
+          "7a9cac0f1e17d2904152b04479b45764a0834dff75c3426db1e90333f2785001"
+        ],
+        "perLevel": [
+          8,
+          8,
+          15,
+          20,
+          18,
+          24
+        ]
+      }
+    },
+    "PORT": {
+      "actions": 116,
+      "levels": 6,
+      "priorScore": 4,
+      "published": [
+        110,
+        116,
+        0
+      ],
+      "score": 4.6,
+      "proposed": [
+        110,
+        116,
+        110
+      ],
+      "status": "targeted-replay",
+      "review": "series-23/README.md",
+      "playground": [
+        [
+          2,
+          26,
+          10
+        ],
+        [
+          2,
+          27,
+          11
+        ],
+        [
+          4,
+          67,
+          7
+        ],
+        [
+          4,
+          68,
+          8
+        ],
+        [
+          4,
+          71,
+          11
+        ],
+        [
+          6,
+          101,
+          3
+        ],
+        [
+          6,
+          102,
+          4
+        ],
+        [
+          6,
+          103,
+          5
+        ],
+        [
+          6,
+          104,
+          6
+        ],
+        [
+          6,
+          105,
+          7
+        ],
+        [
+          6,
+          107,
+          9
+        ],
+        [
+          6,
+          116,
+          18
+        ]
+      ],
+      "admittedByThisPass": false,
+      "matrixSha256": "dc93df2444607a90d7774c7fbc1fb9d11a9eecf1e7afe9b17bae37eab69eb092",
+      "source": "a2a658318d7faf214026ee4540935494294e2b5f",
+      "run": 48612507907,
+      "axes": [
+        4.5,
+        4.5,
+        4.5,
+        4.5,
+        5
+      ],
+      "matrix": "series-23/PORT-review.json.gz",
+      "orange": 12,
+      "native": {
+        "sourceSha": "a2a658318d7faf214026ee4540935494294e2b5f",
+        "sourceDirty": false,
+        "startLevel": 1,
+        "workers": 1,
+        "actions": 116,
+        "levels": 6,
+        "trace": "6ac0996092896e035f77015d8a6f76a5aaba6857ca936c6af7832723877834e1",
+        "sameTrace": true,
+        "proofCountsChanged": 0,
+        "samePhysicalEffects": true,
+        "sameBudgets": true,
+        "sameLevelPrefixes": true,
+        "validationPassed": true,
+        "prefixes": [
+          "e98e2dedd56d2d3ccd3342bdfb540d587d480b26de079f771e319927b6347d0f",
+          "a239c076afa87ac90d72495f49ef5b1dfc7940dc9fe41c06ed47caf77527eb30",
+          "7e97f58690f565a8855015ed27c827650482f4451a384aecaeba030d68082111",
+          "f344e23b021c3f61d6c675ddde407141e2f7ef317cd1f93fe70fd73045414875",
+          "95080a9cfa4725b41e802d91c0de44446e849cd2e09d4b4413945a85fbc1927e",
+          "6ac0996092896e035f77015d8a6f76a5aaba6857ca936c6af7832723877834e1"
+        ],
+        "perLevel": [
+          16,
+          18,
+          26,
+          19,
+          19,
+          18
+        ]
+      }
+    },
+    "S5I5": {
+      "actions": 252,
+      "levels": 8,
+      "priorScore": 4.1,
+      "published": [
+        252,
+        252,
+        3
+      ],
+      "score": 4.4,
+      "proposed": [
+        252,
+        252,
+        205
+      ],
+      "status": "targeted-replay",
+      "review": "series-27/README.md",
+      "playground": [
+        [
+          2,
+          17,
+          4
+        ],
+        [
+          4,
+          108,
+          20
+        ],
+        [
+          7,
+          173,
+          2
+        ],
+        [
+          7,
+          194,
+          23
+        ],
+        [
+          7,
+          195,
+          24
+        ],
+        [
+          7,
+          196,
+          25
+        ],
+        [
+          7,
+          214,
+          43
+        ],
+        [
+          8,
+          218,
+          2
+        ],
+        [
+          8,
+          219,
+          3
+        ]
+      ],
+      "admittedByThisPass": false,
+      "matrixSha256": "d617b7f97c0ee1d2a05178c84073bd44b11fd0824184885ae1eb9a6898ca6ae5",
+      "source": "f5674073006f70b17bd1479e19c3f0e792cac9dd",
+      "run": 48616184057,
+      "axes": [
+        4.1,
+        4.5,
+        4.2,
+        4.4,
+        5
+      ],
+      "matrix": "series-27/S5I5-review.json.gz",
+      "orange": 47,
+      "native": {
+        "sourceSha": "f5674073006f70b17bd1479e19c3f0e792cac9dd",
+        "sourceDirty": false,
+        "startLevel": 1,
+        "workers": 1,
+        "actions": 252,
+        "levels": 8,
+        "trace": "c722a6f5f89b9ae5ad6dcf31ae248dd7bf78f2e9ef515f37ff7709999d74db37",
+        "sameTrace": true,
+        "proofCountsChanged": 0,
+        "samePhysicalEffects": true,
+        "sameBudgets": true,
+        "sameLevelPrefixes": true,
+        "validationPassed": true,
+        "prefixes": [
+          "bc37bd77e2785e79ed09898b6cbd5ed4d1ca8af1c4ef012b778864a6ded27e85",
+          "72f263562720f010b6d92a84a082190fa9022851a76a0ac05cf2019f8fc753f6",
+          "a6010a708cdf84ce6d48763b0a4794da843ce790f9c43494f09838cabe6f8353",
+          "0751ad81d69b8883187f4e582420af16ce5921421a670e859d524615da8656ec",
+          "1f465776d7f30821752d18bacda8980a1c6b1870a4586918dd1ae07240c50250",
+          "ad4b5d82d846d1921737515849c9fa6a25afe621fd560025ccf612f1fdf9cf6f",
+          "61e5d6c45346872cd67dfdba5dc7782a48ff949b0a55668341a05cc56f55db50",
+          "c722a6f5f89b9ae5ad6dcf31ae248dd7bf78f2e9ef515f37ff7709999d74db37"
+        ],
+        "perLevel": [
+          13,
+          38,
+          37,
+          30,
+          28,
+          25,
+          45,
+          36
+        ]
+      }
+    },
+    "SC25": {
+      "actions": 153,
+      "levels": 6,
+      "priorScore": 4,
+      "published": [
+        151,
+        151,
+        0
+      ],
+      "score": 4.2,
+      "proposed": [
+        151,
+        151,
+        89
+      ],
+      "status": "targeted-replay",
+      "review": "series-27/README.md",
+      "playground": [
+        [
+          5,
+          64,
+          3
+        ],
+        [
+          5,
+          65,
+          4
+        ],
+        [
+          5,
+          71,
+          10
+        ],
+        [
+          5,
+          72,
+          11
+        ],
+        [
+          5,
+          73,
+          12
+        ],
+        [
+          5,
+          74,
+          13
+        ],
+        [
+          5,
+          75,
+          14
+        ],
+        [
+          5,
+          76,
+          15
+        ],
+        [
+          5,
+          77,
+          16
+        ],
+        [
+          5,
+          96,
+          35
+        ],
+        [
+          6,
+          122,
+          16
+        ],
+        [
+          6,
+          139,
+          33
+        ],
+        [
+          6,
+          152,
+          46
+        ],
+        [
+          6,
+          153,
+          47
+        ]
+      ],
+      "admittedByThisPass": false,
+      "matrixSha256": "5e370d385356bb90729b81f560369366ab73adf8b1a812287a02d20a54ae2728",
+      "source": "f5674073006f70b17bd1479e19c3f0e792cac9dd",
+      "run": 48616184057,
+      "axes": [
+        3.9,
+        4.1,
+        3.9,
+        4.2,
+        4.7
+      ],
+      "matrix": "series-27/SC25-review.json.gz",
+      "orange": 68,
+      "native": {
+        "sourceSha": "f5674073006f70b17bd1479e19c3f0e792cac9dd",
+        "sourceDirty": false,
+        "startLevel": 1,
+        "workers": 1,
+        "actions": 153,
+        "levels": 6,
+        "trace": "6743f1973788f1eede609cadb43601837687215dfa6f384f2158dfe5aa7d05fd",
+        "sameTrace": true,
+        "proofCountsChanged": 0,
+        "samePhysicalEffects": true,
+        "sameBudgets": true,
+        "sameLevelPrefixes": true,
+        "validationPassed": true,
+        "prefixes": [
+          "899f9857e7f597a81d5e01597818e973f420a9b178315717b582e35b4bfde1b9",
+          "7f88d1436f776cceedfc5491cbe6a47103a22334dce04533fb11da5ee7d66735",
+          "c567bb842d2c8cc5d9c0fe7aed26548db15038f4318f928ee8a6743cadc52830",
+          "560ca3a17f27aa6a3f5aa695e90dc98b3543c0cfeec5efda50096f0947ee4de2",
+          "1b88de8cea871a0787acb9a146c3b17fcb87b333c11b2d766cb7c59cd9b08417",
+          "6743f1973788f1eede609cadb43601837687215dfa6f384f2158dfe5aa7d05fd"
+        ],
+        "perLevel": [
+          17,
+          5,
+          12,
+          27,
+          45,
+          47
+        ]
+      }
+    },
+    "SERI": {
+      "actions": 54,
+      "levels": 6,
+      "priorScore": 3.4,
+      "published": [
+        7,
+        49,
+        12
+      ],
+      "score": 4,
+      "proposed": [
+        7,
+        49,
+        33
+      ],
+      "status": "targeted-replay",
+      "review": "series-23/README.md",
+      "playground": [
+        [
+          5,
+          18,
+          2
+        ],
+        [
+          6,
+          29,
+          9
+        ],
+        [
+          6,
+          54,
+          34
+        ]
+      ],
+      "admittedByThisPass": false,
+      "matrixSha256": "d78455a9d69843452c2a23385a5290bae239da6aa0278b805489779044993972",
+      "source": "a2a658318d7faf214026ee4540935494294e2b5f",
+      "run": 48612507907,
+      "axes": [
+        3.5,
+        4,
+        3.5,
+        4,
+        5
+      ],
+      "matrix": "series-23/SERI-review.json.gz",
+      "orange": 73,
+      "native": {
+        "sourceSha": "a2a658318d7faf214026ee4540935494294e2b5f",
+        "sourceDirty": false,
+        "startLevel": 1,
+        "workers": 1,
+        "actions": 54,
+        "levels": 6,
+        "trace": "3e865b1df0dff88893c6d06110b7e75feddb88fda39f83a40e9955c1e5210529",
+        "sameTrace": true,
+        "proofCountsChanged": 0,
+        "samePhysicalEffects": true,
+        "sameBudgets": true,
+        "sameLevelPrefixes": true,
+        "validationPassed": true,
+        "prefixes": [
+          "e327a63ace9a61f555be390a32afada20bce326a81e975542d70fc383278e13a",
+          "f43af08f6dd5bb8e2baa18dc5dd249bbe4aceb88864d304a722b35c0335aa2ff",
+          "cbe6f4b21d5ed1679807629cc5dd9d19c350d53cfec6d1269a047775ef417a7c",
+          "a58316949bc07b7ba831f456eb9b3fdf2a5c39afaf944fe61cb7fdf49e866302",
+          "2cea533e9779d07a0d14e30da3c8b1e5ca0600cbd7d97689959acfc4bfe7271b",
+          "3e865b1df0dff88893c6d06110b7e75feddb88fda39f83a40e9955c1e5210529"
+        ],
+        "perLevel": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          34
+        ]
+      }
+    },
+    "SKBN": {
+      "actions": 109,
+      "levels": 6,
+      "priorScore": 1.8,
+      "published": [
+        0,
+        0,
+        0
+      ],
+      "score": 3.9,
+      "proposed": [
+        39,
+        107,
+        101
+      ],
+      "status": "targeted-replay",
+      "review": "series-21/SKBN.md",
+      "playground": [
+        [
+          2,
+          23,
+          1
+        ],
+        [
+          2,
+          24,
+          2
+        ],
+        [
+          2,
+          25,
+          3
+        ],
+        [
+          2,
+          26,
+          4
+        ],
+        [
+          2,
+          27,
+          5
+        ],
+        [
+          2,
+          28,
+          6
+        ],
+        [
+          2,
+          32,
+          10
+        ],
+        [
+          5,
+          90,
+          21
+        ]
+      ],
+      "admittedByThisPass": false,
+      "matrixSha256": "5d2a89f3c50bfeab686358c277925d572d811308be844b46294d423d5f91ec3e",
+      "source": "4eb95e1c48093f22d1d696b58a31f6e85808a5b2",
+      "run": 48609588446,
+      "axes": [
+        3.5,
+        4,
+        3.5,
+        4,
+        4.4
+      ],
+      "matrix": "series-21/SKBN-review.json.gz",
+      "orange": 80,
+      "native": {
+        "sourceSha": "4eb95e1c48093f22d1d696b58a31f6e85808a5b2",
+        "sourceDirty": false,
+        "startLevel": 1,
+        "workers": 1,
+        "actions": 109,
+        "levels": 6,
+        "trace": "565301a06ad3bcdbbb7e80fb789ae1ef23e34a95d9bb18d62b199f9d33145bf8",
+        "sameTrace": true,
+        "proofCountsChanged": 0,
+        "samePhysicalEffects": true,
+        "sameBudgets": true,
+        "sameLevelPrefixes": true,
+        "validationPassed": true,
+        "prefixes": [
+          "a1324d7a36761a108de431167b117c4134826347377f447efcdbfef65dafedc0",
+          "e4b51bf1015203ad7b96f6fb37c6ed1165781e66b99c6645f99c786742b81edb",
+          "c70fc485545d7b3168f1f4bd5f6926921c955326077140e9c43f7cf4ae45aef4",
+          "d5166573bd7b0e8f1f0d47ab374c0c28c1446dd7566a857b4e2c4e64cf5c5841",
+          "4e51f662d7d9f51b678203d462c73569d57b11a7968a876997f0942c3d59c548",
+          "565301a06ad3bcdbbb7e80fb789ae1ef23e34a95d9bb18d62b199f9d33145bf8"
+        ],
+        "perLevel": [
+          22,
+          10,
+          19,
+          18,
+          21,
+          19
+        ]
+      }
+    },
+    "SS02": {
+      "actions": 546,
+      "levels": 8,
+      "priorScore": 1.9,
+      "published": [
+        0,
+        0,
+        0
+      ],
+      "score": null,
+      "proposed": [
+        0,
+        0,
+        0
+      ],
+      "status": "shared-review",
+      "review": "series-21/README.md",
+      "playground": [
+        [
+          5,
+          226,
+          40
+        ],
+        [
+          5,
+          227,
+          41
+        ],
+        [
+          5,
+          242,
+          56
+        ],
+        [
+          5,
+          243,
+          57
+        ],
+        [
+          5,
+          252,
+          66
+        ],
+        [
+          8,
+          525,
+          63
+        ],
+        [
+          8,
+          526,
+          64
+        ]
+      ],
+      "admittedByThisPass": false,
+      "orange": 1638,
+      "historical": {
+        "perLevel": [
+          40,
+          27,
+          39,
+          80,
+          126,
+          96,
+          54,
+          84
+        ],
+        "projectionGzipSha256": "01c019738010a67b8cf76d80ecc2fa21b3b595801069d98646856310aade85af"
+      }
+    },
+    "TICT": {
+      "actions": 58,
+      "levels": 6,
+      "priorScore": 3.5,
+      "published": [
+        51,
+        54,
+        0
+      ],
+      "score": 4.3,
+      "proposed": [
+        51,
+        54,
+        49
+      ],
+      "status": "targeted-replay",
+      "review": "series-23/README.md",
+      "playground": [
+        [
+          3,
+          19,
+          4
+        ],
+        [
+          5,
+          34,
+          2
+        ],
+        [
+          5,
+          40,
+          8
+        ],
+        [
+          6,
+          48,
+          4
+        ],
+        [
+          6,
+          49,
+          5
+        ],
+        [
+          6,
+          58,
+          14
+        ]
+      ],
+      "admittedByThisPass": false,
+      "matrixSha256": "ecd9f97cb2c19741531cf0f54970263737412d2a0931dda2e57338e58371fbf8",
+      "source": "c0b8c90f9e15e70577770b6514ec1b2f13724ac3",
+      "run": 48615755273,
+      "axes": [
+        4,
+        4,
+        4,
+        4.5,
+        5
+      ],
+      "matrix": "series-23/TICT-review.json.gz",
+      "orange": 20,
+      "native": {
+        "sourceSha": "c0b8c90f9e15e70577770b6514ec1b2f13724ac3",
+        "sourceDirty": false,
+        "startLevel": 1,
+        "workers": 1,
+        "actions": 58,
+        "levels": 6,
+        "trace": "9dd90aac62f0b1f1797982f78c6bd955b2a4553cdd5c7ad766c6a8993762f3ff",
+        "sameTrace": true,
+        "proofCountsChanged": 0,
+        "samePhysicalEffects": true,
+        "sameBudgets": true,
+        "sameLevelPrefixes": true,
+        "validationPassed": true,
+        "prefixes": [
+          "fdd12e1cb499184936f154ba6885433e3b1255752669a2bbe35c2898196236c3",
+          "0082f86a55b93bfd9b31430c6206f3be27736576047e578e23bbea4e2da5926f",
+          "d48107e9e776e2897a1faed875bf1504d64bc274e5521bd933c788624a50a642",
+          "de8b58a05aa1ea30e02e5c11a005effc4b9a0ade0952ac05f8d08f3dd33f41bb",
+          "34c6d0a00666496befcbe20eb2bfd94d956592ea1c0253599d6162c957e32e24",
+          "9dd90aac62f0b1f1797982f78c6bd955b2a4553cdd5c7ad766c6a8993762f3ff"
+        ],
+        "perLevel": [
+          3,
+          12,
+          7,
+          10,
+          12,
+          14
+        ]
+      }
+    },
+    "WA30": {
+      "actions": 613,
+      "levels": 9,
+      "priorScore": 3.9,
+      "published": [
+        517,
+        592,
+        6
+      ],
+      "score": 4.1,
+      "proposed": [
+        516,
+        592,
+        288
+      ],
+      "status": "partial-revision",
+      "review": "series-22/WA30.md",
+      "playground": [
+        [
+          2,
+          81,
+          55
+        ],
+        [
+          7,
+          379,
+          9
+        ],
+        [
+          7,
+          380,
+          10
+        ],
+        [
+          7,
+          381,
+          11
+        ],
+        [
+          7,
+          403,
+          33
+        ],
+        [
+          8,
+          451,
+          39
+        ],
+        [
+          8,
+          452,
+          40
+        ],
+        [
+          8,
+          487,
+          75
+        ],
+        [
+          8,
+          512,
+          100
+        ],
+        [
+          8,
+          513,
+          101
+        ],
+        [
+          9,
+          557,
+          10
+        ],
+        [
+          9,
+          558,
+          11
+        ],
+        [
+          9,
+          559,
+          12
+        ],
+        [
+          9,
+          612,
+          65
+        ],
+        [
+          9,
+          613,
+          66
+        ]
+      ],
+      "admittedByThisPass": false,
+      "matrixSha256": "ef3a67c1b77a4d7ee8da3efb67bc179de61c2123a44388ac14a88b433b9f7fb0",
+      "source": "254fc266a0649b377b1923d4ddffbc91e3cc049a",
+      "run": 48610143593,
+      "axes": [
+        3.5,
+        4,
+        4,
+        4,
+        5
+      ],
+      "matrix": "series-22/WA30-review.json.gz",
+      "orange": 443,
+      "revisedFields": 334,
+      "native": {
+        "sourceSha": "254fc266a0649b377b1923d4ddffbc91e3cc049a",
+        "sourceDirty": false,
+        "startLevel": 1,
+        "workers": 1,
+        "actions": 613,
+        "levels": 9,
+        "trace": "b66300dd5d4096e5a33d3facc34ff9f5ff21fcd6d2238d60f5f69b93a8c9add9",
+        "sameTrace": true,
+        "proofCountsChanged": 0,
+        "samePhysicalEffects": true,
+        "sameBudgets": true,
+        "sameLevelPrefixes": true,
+        "validationPassed": true,
+        "prefixes": [
+          "b8590d9cd1f336a57ab225ee2221c5dad1bb5bc156b281cd9fce79e6b4889dd0",
+          "8719651603c98bc70a2b99158bc36466a6fa7dcebbf5b2c85f7a8f13e4d2680e",
+          "1edf2d53da640199b3f81fa992c683adf76bde5c48dd1f1789c41c94cf9ccd20",
+          "28496b886b71f98917c9d5fc36cc7aa70065aaf39e3e794c0acff950611acd8f",
+          "9accdb2af15f5800704fda20e8ab8e61df1a8a6181e8130f6d97424a64c85f79",
+          "73ffd1e2c54aa69168c2146652a2ad1d8a8a34a80ac8ef01a98aff8f13c12f6f",
+          "9eaad4abd00b3cac9da6b297f2872829cdf8d1425a6bc5154f40c7bb186e5240",
+          "f7087cebfb21f5416cf68869f13a27cf4c92462870f06ecf7677cbef1d5ed8e0",
+          "b66300dd5d4096e5a33d3facc34ff9f5ff21fcd6d2238d60f5f69b93a8c9add9"
+        ],
+        "perLevel": [
+          26,
+          59,
+          76,
+          48,
+          113,
+          48,
+          42,
+          135,
+          66
+        ]
+      }
+    },
+    "ZIPP": {
+      "actions": 101,
+      "levels": 6,
+      "priorScore": 4,
+      "published": [
+        100,
+        100,
+        0
+      ],
+      "score": 4.5,
+      "proposed": [
+        100,
+        100,
+        100
+      ],
+      "status": "targeted-replay",
+      "review": "series-28/README.md",
+      "playground": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          5,
+          69,
+          16
+        ],
+        [
+          6,
+          83,
+          6
+        ],
+        [
+          6,
+          101,
+          24
+        ]
+      ],
+      "admittedByThisPass": false,
+      "matrixSha256": "d043bcd5aa3def7c419a12c4831a523a6d0e51493fcbc102a331cbeb3eaf21c1",
+      "source": "a4fe005cc9dfaeca49ffedc8244864c6906a3d1d",
+      "run": 48615648677,
+      "axes": [
+        4,
+        4.5,
+        4.5,
+        4.5,
+        5
+      ],
+      "matrix": "series-28/ZIPP-review.json.gz",
+      "orange": 3,
+      "native": {
+        "sourceSha": "a4fe005cc9dfaeca49ffedc8244864c6906a3d1d",
+        "sourceDirty": false,
+        "startLevel": 1,
+        "workers": 1,
+        "actions": 101,
+        "levels": 6,
+        "trace": "8f725af33c34c91c07b8e5142e80682200e882c2c0d2ddc8e3f9bc782c4d5d94",
+        "sameTrace": true,
+        "proofCountsChanged": 0,
+        "samePhysicalEffects": true,
+        "sameBudgets": true,
+        "sameLevelPrefixes": true,
+        "validationPassed": true,
+        "prefixes": [
+          "7c92860e00cbd14f4a72df8223947e8fb000259a4aa84526f9908bade20d2dd0",
+          "f33dc900368a10c8bf6b9b83b09e72d3feaa4702a603044870b5b687726020d2",
+          "0fc3b2b3d1632a2c5fb318ea61f0eb7f0aa0a99d0a3e2efaa1f907300503e8d3",
+          "877e7379de7f487efe4d5044d37a3dd759724860ae2d3b894765798bcf208245",
+          "f5361df934aec663ecaa506a7dcd5e46aa1a29e59822e5243abb3454f32b3872",
+          "8f725af33c34c91c07b8e5142e80682200e882c2c0d2ddc8e3f9bc782c4d5d94"
+        ],
+        "perLevel": [
+          8,
+          15,
+          15,
+          15,
+          24,
+          24
+        ]
+      }
+    }
+  },
+  "orange": 4614,
+  "controls": {
+    "SK48": {
+      "sourceSha": "4eb95e1c48093f22d1d696b58a31f6e85808a5b2",
+      "sourceDirty": false,
+      "startLevel": 1,
+      "workers": 1,
+      "actions": 348,
+      "levels": 8,
+      "trace": "8a2de5509a5edd2f058a373dfd64b55a0e6434524d53d36e4c5cdcfd385ddf21",
+      "sameTrace": true,
+      "proofCountsChanged": 0,
+      "samePhysicalEffects": true,
+      "sameBudgets": true,
+      "sameLevelPrefixes": true,
+      "validationPassed": true,
+      "prefixes": [
+        "99b977093936446832060fad6f5abf416beaa1a2f13630c98f9a6e21046daa5a",
+        "404b3f1730634410b8a631da175e41bd38619bac90b921a8583a8f7120be5e36",
+        "f76d73bd1618161a8d12090d9936094b21f8a4ac99bf031d3475ec8fb306d5f4",
+        "eee8504bf37c74a2a48b821e563db0149642881daedeeafd133fe3fc321be530",
+        "f42ef3dc8d25b076f9bde36fe8fb4b1294cef88d129d0d580ba107ff34632b6e",
+        "ed5c8d90ccd4abfc5d16affe6d7a7c4c4debbf698481dfb3b46af9a1db28a471",
+        "3b1cb31ced37489aab3bc7ee66ea91002b5470d5abf486add29caee2c8ebd97e",
+        "8a2de5509a5edd2f058a373dfd64b55a0e6434524d53d36e4c5cdcfd385ddf21"
+      ],
+      "perLevel": [
+        19,
+        39,
+        33,
+        33,
+        33,
+        69,
+        80,
+        42
+      ]
+    }
+  }
+}

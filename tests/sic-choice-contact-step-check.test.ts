@@ -67,3 +67,41 @@ test('a selection swaps roles without moving pieces, while a relay push preserve
   assert.equal(show({ ...relay, step: { ...relay.step, peerTo: 10 } }), undefined);
   assert.equal(show({ ...relay, step: { ...relay.step, peerFrom: 8, peerTo: 8 } }), undefined);
 });
+
+import { firstContactFinding, firstContactTest } from '../src/sic/first-contact-test.ts';
+import { geometricComponents } from '../src/logos-engine/v6-native-observer.ts';
+import { symbolicDigest } from '../src/logos-engine/v6-hash.ts';
+import { poseFamilyKey } from '../src/sic/pose-families.ts';
+import type { FrontierContact } from '../src/sic/contact-frontier.ts';
+import type { DirectionalReturn } from '../src/sic/directional-return.ts';
+import type { CapturedChoiceRationale } from '../src/sic/choice-rationale.ts';
+
+test('a first unmeasured contact can confirm the actor and leave the object unlocated', () => {
+  const picture = (center: number) => Array.from({length:5},(_,y)=>Array.from({length:15},(_,x)=>{
+    const u=x%5;
+    if (!y || y===4 || !u || u===4) return 0;
+    if (x>=center && x<center+5) return u===2 && y===2 ? 3 : 2;
+    if (x>=5 && x<10) return u===2 && y===3 ? 5 : 4;
+    return 1;
+  }));
+  const a=picture(0), b=picture(5);
+  const key = (color:number) => {
+    const p=geometricComponents(a).find(p=>p.color===color)!;
+    return symbolicDigest(poseFamilyKey({...p,palette_value:p.color})).slice(0,24);
+  };
+  const step = {from:0,to:1,placed:2,role:key(4),op:'ACTION4'};
+  const c = { width:3, pitch:[10,10], origin:[4,4], actor:key(2), acquired:false, priorContact:null,
+    project:{steps:[step],purpose:'test_contact',site:1},
+    decisionPremises:[{...push.premise,actor:0,object:1,objectDestination:2,destinationOnFloor:true}] } as unknown as FrontierContact;
+  const test=firstContactTest(c,a)!;
+  assert.ok(test);
+  const choice={facts:{width:3,purpose:'test_contact',firstContact:test.proof}} as unknown as CapturedChoiceRationale;
+  const r={command:4,nativeCheck:{reason:'measure_prepared_return'}} as DirectionalReturn;
+  assert.match(resolutionSentence(firstContactFinding(choice,r,a,b))!,/reached row 1, column 2.*9 pixels stayed unchanged at row 1, column 3.*destination of the object remains unknown/);
+  assert.equal(firstContactFinding(choice,{...r,command:2},a,b),undefined);
+  assert.equal(firstContactTest({...c,actor:step.role},a),undefined);
+  b[1]![11]=4;
+  assert.equal(firstContactFinding(choice,r,a,b),undefined);
+  a[1]![11]=5;
+  assert.equal(firstContactTest(c,a),undefined);
+});

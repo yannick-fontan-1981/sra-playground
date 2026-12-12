@@ -9,7 +9,7 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: sic-clarity-lot-4
+  group: sic-clarity-lot-4-${{ github.sha }}
   cancel-in-progress: false
 jobs:
   evidence:

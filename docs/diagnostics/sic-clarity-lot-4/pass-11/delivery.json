@@ -1,0 +1,31 @@
+{
+  "source": "d284fbc4e2f8748348d2272333c93e65fa5bab11",
+  "integrity": 48815079257,
+  "branch": "8332b7ca125b47fe8326b97f5714dc3537c8dc6a",
+  "main": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01",
+  "siteBefore": {
+    "version": 382,
+    "source": "3112a97183db247187a8cf1dbb65662104ef13fd",
+    "matchingGitHubTree": "8ba33093ab9a5df17b87dfc1e78ff1cf37d76a65"
+  },
+  "fingerprints": [
+    "src/sic/reasoning-english.ts",
+    "src/sic/test-prepared-effects.ts",
+    "src/sic/resolution-reasoning.ts",
+    "src/sic/choice-input-rationale.ts",
+    "src/sic/input-return.ts",
+    "src/sic/prepared-return.ts",
+    "src/sic/choice-prepared-rationale.ts",
+    "src/sic/public-input-exploration.ts"
+  ],
+  "fields": 942,
+  "resetFields": 15,
+  "combinedWith": "a892ea9f7bde40ee8f3b8d13615660591a5d0441",
+  "qualifiedLot4": "b42bed089986aa8dce8de93d372d5d1921c8e292",
+  "siteBeforeMerge": {
+    "version": 383,
+    "source": "2479a83d248be1dd76cfdb5ea41ec118a3efef4d",
+    "matchingGitHubTree": "a892ea9f7bde40ee8f3b8d13615660591a5d0441"
+  },
+  "integration": "ffcac89e62ced8568899c50eda501659ce521da4"
+}
