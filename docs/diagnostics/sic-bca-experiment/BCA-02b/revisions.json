@@ -1,0 +1,66 @@
+[
+  {
+    "page": true,
+    "cue": "rim",
+    "linkReversal": true,
+    "commandReused": "15,54",
+    "brokenLink": "suspended",
+    "conflict": "conflict",
+    "preserved": 1,
+    "missingOther": "abstain",
+    "incompatibleConvention": {
+      "selected": "15,40",
+      "expected": "48,40",
+      "falseReply": true,
+      "repeatedAfterNoChange": true
+    }
+  },
+  {
+    "page": true,
+    "cue": "inset",
+    "linkReversal": true,
+    "commandReused": "15,54",
+    "brokenLink": "suspended",
+    "conflict": "conflict",
+    "preserved": 1,
+    "missingOther": "abstain",
+    "incompatibleConvention": {
+      "selected": "15,40",
+      "expected": "48,40",
+      "falseReply": true,
+      "repeatedAfterNoChange": true
+    }
+  },
+  {
+    "page": false,
+    "cue": "rim",
+    "linkReversal": true,
+    "commandReused": "15,54",
+    "brokenLink": "suspended",
+    "conflict": "conflict",
+    "preserved": 1,
+    "missingOther": "abstain",
+    "incompatibleConvention": {
+      "selected": "15,40",
+      "expected": "48,40",
+      "falseReply": true,
+      "repeatedAfterNoChange": true
+    }
+  },
+  {
+    "page": false,
+    "cue": "inset",
+    "linkReversal": true,
+    "commandReused": "15,54",
+    "brokenLink": "suspended",
+    "conflict": "conflict",
+    "preserved": 1,
+    "missingOther": "abstain",
+    "incompatibleConvention": {
+      "selected": "15,40",
+      "expected": "48,40",
+      "falseReply": true,
+      "repeatedAfterNoChange": true
+    }
+  }
+]

@@ -1,3 +1,11 @@
+# BCA-02b · Série 3 · Réfutations sur scènes de développement
+
+[Observateur e6444804](https://github.com/yannick-fontan-1981/sra-playground/commit/e64448045f5d717060ad2bc41a96845ae6851300) inchangé. [Permutations](BCA-02b/permutations.json), [révisions](BCA-02b/revisions.json), [couverture des points](BCA-02b/surface.json). Dans BCA-02b, comparer la sortie de chaque .mjs avec le .json du même nom, sous Node 24.
+
+Sur 128 cas à valeurs distinctes, 128 choix justes contre 64 pour chacun des trois raccourcis. Les 128 égalités ne tranchent rien. 256 rotations avec permutation de palette et 1 792 scènes altérées contrôlées. 256 liaisons démenties par l’autre sujet. Les 256 marques sans valeur soutiennent la liaison sans produire de mesure. Un conflit retire la valeur concernée, la seconde demeure. Les 7 grilles distinctes des archives montrent 384 points de lecture manqués sur 2 280, sans faux positif sur les autres points.
+
+Limites explicites. Le comparateur exige encore une couverture totale, la convention contraire (« exclure ») trompe les quatre montages et un clic sans effet à l’intérieur du choix est reproposé. Prochaine opération, contrôle indépendant de Prismes puis bilan des risques avant tout moteur.
+
 # BCA-02b · Série 2 · Des pixels aux choix hors ligne
 
 [Critères figés à f2085c08](https://github.com/yannick-fontan-1981/sra-playground/commit/f2085c08e2eb55864d63fb6ca9bf863174a9c10f). [Indices](BCA-02b/indices.mjs), [observateur](BCA-02b/observateur.mjs), [flux public](BCA-02b/flux.mjs), [journal](BCA-02b/archives.json), [dépouillement indépendant des prédictions](BCA-02b/verdict.json). Depuis le sous-dossier BCA-02b, `node archives.mjs --check` puis `node depouiller.mjs | cmp - verdict.json`. Node 24.24.0.

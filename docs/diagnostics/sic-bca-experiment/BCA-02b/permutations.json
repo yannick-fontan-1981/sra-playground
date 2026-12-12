@@ -1,0 +1,126 @@
+{
+  "valid": 256,
+  "readings": 512,
+  "correctSubject": 512,
+  "secondChoice": 256,
+  "decisions": {
+    "equal": {
+      "cases": 128,
+      "observer": 128,
+      "first": 128,
+      "last": 128,
+      "sameSide": 128,
+      "constantLeft": 64
+    },
+    "distinct": {
+      "cases": 128,
+      "observer": 128,
+      "first": 64,
+      "last": 64,
+      "sameSide": 64,
+      "constantLeft": 64
+    }
+  },
+  "strata": {
+    "rim/local/direct": {
+      "cases": 32,
+      "correct": 32
+    },
+    "rim/local/crossed": {
+      "cases": 32,
+      "correct": 32
+    },
+    "rim/page/direct": {
+      "cases": 32,
+      "correct": 32
+    },
+    "rim/page/crossed": {
+      "cases": 32,
+      "correct": 32
+    },
+    "inset/local/direct": {
+      "cases": 32,
+      "correct": 32
+    },
+    "inset/local/crossed": {
+      "cases": 32,
+      "correct": 32
+    },
+    "inset/page/direct": {
+      "cases": 32,
+      "correct": 32
+    },
+    "inset/page/crossed": {
+      "cases": 32,
+      "correct": 32
+    }
+  },
+  "faults": {
+    "ambiguous": {
+      "cases": 256,
+      "firstPredictions": 0,
+      "refutedLinks": 0,
+      "firstWrites": 0,
+      "secondWrites": 256,
+      "replies": 0,
+      "abstentions": 256
+    },
+    "wrong": {
+      "cases": 256,
+      "firstPredictions": 256,
+      "refutedLinks": 256,
+      "firstWrites": 0,
+      "secondWrites": 256,
+      "replies": 0,
+      "abstentions": 256
+    },
+    "mark": {
+      "cases": 256,
+      "firstPredictions": 256,
+      "refutedLinks": 0,
+      "firstWrites": 0,
+      "secondWrites": 256,
+      "replies": 0,
+      "abstentions": 256
+    },
+    "noSubject": {
+      "cases": 256,
+      "firstPredictions": 256,
+      "refutedLinks": 0,
+      "firstWrites": 0,
+      "secondWrites": 256,
+      "replies": 0,
+      "abstentions": 256
+    },
+    "twoRequests": {
+      "cases": 256,
+      "firstPredictions": 256,
+      "refutedLinks": 0,
+      "firstWrites": 256,
+      "secondWrites": 256,
+      "replies": 0,
+      "abstentions": 256
+    },
+    "twins": {
+      "cases": 256,
+      "firstPredictions": 256,
+      "refutedLinks": 0,
+      "firstWrites": 256,
+      "secondWrites": 256,
+      "replies": 0,
+      "abstentions": 256
+    },
+    "unrelated": {
+      "cases": 256,
+      "firstPredictions": 256,
+      "refutedLinks": 0,
+      "firstWrites": 256,
+      "secondWrites": 256,
+      "replies": 0,
+      "abstentions": 256
+    }
+  },
+  "suffixChecks": 192,
+  "lateSwitches": 64,
+  "permuted": 256
+}
