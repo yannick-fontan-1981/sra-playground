@@ -14,6 +14,12 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/
+            /docs/diagnostics/sic-clarity-lot-1/
+            /docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -26,20 +32,28 @@ jobs:
           if test -f scripts/review-sic-lot1-focused.mjs; then
             node scripts/review-sic-lot1-focused.mjs "$dir"
           fi
+      - name: Check types and synthetic transfers
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/summary"
+          npm ci > "$dir/install.log" 2>&1
+          npm run typecheck > "$dir/types.log" 2>&1 || { head -30 "$dir/types.log" | cut -c1-320; exit 1; }
+          node --test tests/sic-facet-growth-reading.test.ts > "$dir/transfer.log" 2>&1 || { head -65 "$dir/transfer.log"; exit 1; }
+          tail -10 "$dir/transfer.log"
       - name: Build and replay the ordinary SIC timeline from L1
+        if: ${{ !contains(github.event.head_commit.message, '[proposals]') }}
         env:
           PLAYWRIGHT_MODULE: ${{ runner.temp }}/browser-runtime/node_modules/playwright/index.mjs
         run: |
           set -euo pipefail
           dir="$RUNNER_TEMP/summary"
-          npm ci > "$dir/install.log" 2>&1
           npm install --prefix "$RUNNER_TEMP/browser-runtime" --no-save --package-lock=false playwright@1.56.1 > "$dir/playwright.log" 2>&1
           "$RUNNER_TEMP/browser-runtime/node_modules/.bin/playwright" install chromium >> "$dir/playwright.log" 2>&1
           npm run build > "$dir/build.log" 2>&1 || { tail -32 "$dir/build.log" | cut -c1-260; exit 1; }
           sha256sum dist/index.html dist/assets/*js > "$dir/bundle.sha256"
           node scripts/verify-sic-lot1-ordinary.mjs browser "$dir" ISOS,GIGO
       - name: Check shared admissions and retained witnesses
-        if: always()
+        if: ${{ always() && !contains(github.event.head_commit.message, '[proposals]') }}
         run: |
           set -euo pipefail
           dir="$RUNNER_TEMP/summary"

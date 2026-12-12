@@ -13,27 +13,33 @@ import { isReasoningClause, renderSentence, type Clause } from './reasoning-engl
 import { exactFieldDigest, explanationPresentation, type FieldInput, type ExplanationPresentation } from './resolution-explanation-migration.ts';
 import certificates from './decision-reading-reviews.json' with { type: 'json' };
 
+import { facetGrowthReading } from './facet-growth-reading.ts';
+import { nestedPassageReading } from './nested-passage-reading.ts';
+import spatialReviews from './spatial-reading-reviews.json' with { type: 'json' };
+
 const signed = new Set<string>(certificates);
+const spatial = new Set<string>(spatialReviews);
 type Command = { id: number; data?: { x: number; y: number } };
 type Fields = Partial<Record<FieldInput['field'], Clause>>;
 export type DecisionReading = {
   readonly command: Command;
   readonly fields: Fields;
-  readonly comparison?: { readonly before: NativeRows; readonly after: NativeRows };
+  readonly comparison?: { readonly before: NativeRows; readonly after: NativeRows; readonly spatial?: boolean };
 };
 const fingerprint = (rows: NativeRows) => symbolicDigest(rows).slice(0, 16);
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 
 // No return, verdict or later action can enter either intent channel.
 function intention(choice: CapturedChoiceRationale, command: Command, before: NativeRows) {
-  return gripReading(choice, command, before) ?? circuitReading(choice, command, before) ?? remoteIntent(choice, command, { frame: before });
+  return facetGrowthReading(choice, command, before) ?? nestedPassageReading(choice, command, before)
+    ?? gripReading(choice, command, before) ?? circuitReading(choice, command, before) ?? remoteIntent(choice, command, { frame: before });
 }
 
 /** Collect clauses while the uncropped public observations are still available.
  * A crop around the button cannot establish a change in the tool's outline. */
 export function captureReading(choice: CapturedChoiceRationale | undefined, receipt: DirectionalReturn,
   before?: NativeRows, after?: NativeRows, frames?: readonly NativeRows[]): DecisionReading | undefined {
-  if (!choice || !before?.length || !/^(remote|panel|input|prepared|replay|circuit|coverage|exchange)\./.test(choice.criterion)) return;
+  if (!choice || !before?.length || !/^(remote|panel|input|prepared|replay|circuit|coverage|exchange|facets|nested-passage)\./.test(choice.criterion)) return;
   const at = choice.capturedAt, click = receipt.clickPosition;
   if (!at || at.sequence + 1 !== receipt.sequence || at.level !== receipt.fromLevel
     || !at.observationRef.startsWith(receipt.sessionId + ':epoch:' + at.level + ':revision:')
@@ -50,8 +56,11 @@ export function captureReading(choice: CapturedChoiceRationale | undefined, rece
     && returned === receipt.sessionId + ':epoch:' + at.level + ':revision:' +
       (Number(at.observationRef.split(':revision:').at(-1)?.split(':')[0]) + 1) + ':frame:' + fingerprint(after)) {
     const grip = gripReading(choice, command, before, after)?.result;
+    const geometry = facetGrowthReading(choice, command, before, after)?.result
+      ?? nestedPassageReading(choice, command, before, after)?.result;
     if (grip) comparison = { before, after };
-    fields.result = grip ?? observedRelations(choice, command,
+    else if (geometry) comparison = { before, after, spatial: true };
+    fields.result = grip ?? geometry ?? observedRelations(choice, command,
       { frame: before, frames: [], level: at.level, levelsCompleted: boundary.completed, state: boundary.fromState },
       { frame: after, frames, level: at.level, levelsCompleted: boundary.total, state: boundary.state }, receipt, false) ?? circuitReading(choice, command, before, after)?.result;
   }
@@ -106,7 +115,7 @@ function presentCaptured(input: FieldInput, reading?: DecisionReading): Explanat
   if (digest && signed.has(digest)) return { status: 'composed_qualified', text: renderSentence(input.clause!, input.palette ?? []),
     variant: 'exact-' + digest };
   const candidate = readingCandidate(input, reading);
-  return candidate && signed.has(candidate.digest)
+  return candidate && (signed.has(candidate.digest) || spatial.has(candidate.digest))
     ? { status: 'composed_qualified', text: candidate.text, variant: 'reading-' + candidate.digest } : first;
 }
 
