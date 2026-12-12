@@ -26,7 +26,7 @@ for(const name of ['A-all','B-all','A-without-value','B-without-value']) {
       plans[key]=entry;
       const fk=id(send.predictions);
       forecasts[fk]=send.predictions;
-      events.push({plan:key,xy,kind:send.kind,rivals:fk,effect:result.effect,
+      events.push({plan:key,xy,kind:send.kind,strict:send.strict,rivals:fk,effect:result.effect,
         request:result.request,after:result.outcome.after,seal:digest});
       pending=null;
     }
@@ -47,7 +47,12 @@ for(const name of ['A-all','B-all','A-without-value','B-without-value']) {
   assert.ok(at(53).conditionalCopy);
   assert.deepEqual(events[50].xy,events[51].xy);
   const missed=events.flatMap((e,i)=>e.effect!=='inert'&&e.kind==='unknown'?[i+1]:[]);
-  const history={plans,forecasts,events,missed};
+  const narrowMisses=events.flatMap((e,i)=>e.effect!=='inert'&&e.strict==='unknown'?[i+1]:[]);
+  assert.deepEqual(narrowMisses,[21,52,55]);
+  assert.deepEqual(missed,[]);
+  assert.deepEqual(events.slice(50).map(e=>e.kind),['back','open','unknown','unknown','deposit']);
+  assert.equal(events.filter(e=>e.effect==='inert'&&e.kind!=='unknown').length,0);
+  const history={plans,forecasts,events,missed,narrowMisses};
   const key=id(history);
   if(histories[key]) assert.deepEqual(histories[key],history);
   histories[key]=history;

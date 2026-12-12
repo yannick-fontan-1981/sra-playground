@@ -22,6 +22,32 @@ function residual(view,board,sources) {
   }));
 }
 
+// Predict the contact envelope separately from the choice of a centre.
+// A relief can overlap an edge while having exactly its transverse span.
+function reach(v,box) {
+  const [l,t,r,b]=box;
+  const parts=v.objects.map(p=>p.bbox).filter(q=>{
+    const [x,y,u,w]=q;
+    return !apart(box,q) && !inside(box,q) && (
+      (x===l && u===r && w-y<b-t) || (y===t && w===b && u-x<r-l));
+  });
+  return [box,...parts];
+}
+export function surfaces(v,phase,candidates,bank) {
+  const regions=candidates.map(c=>({kind:phase==='receipt'?'back':phase==='bank'?'exit':'open',
+    control:c.control,strict:c.box,wide:reach(v,c.box)}));
+  for(const choice of bank?.choices??[]) {
+    const boxes=v.boxes.map(p=>p.bbox).filter(b=>inside(b,choice.bbox) &&
+      bank.choices.every(c=>c===choice || apart(b,c.bbox)));
+    const outer=unique(boxes.filter(b=>!boxes.some(q=>q!==b&&inside(q,b))));
+    regions.push({kind:'deposit',control:choice.control,strict:choice.bbox,wide:reach(v,outer??choice.bbox)});
+  }
+  return regions;
+}
+export function touched(regions,xy,broad=true) {
+  return unique(regions.filter(r=>(broad?r.wide:[r.strict]).some(box=>hit(box,xy))));
+}
+
 const hold=why=>({kind:'hold',control:null,cost:0,why});
 const tryAt=(kind,p,why)=>({kind,control:p.control,cost:1,why});
 function decide(snapshot,omit='') {
@@ -79,7 +105,8 @@ export function veille(initial) {
     });
     if(b) lastBoard={boxes,frame:plan.frame};
     const contrast=b?probe(rows,plan,trace):null;
-    const snapshot={plan,phase,scope,visited,candidates,probe:contrast};
+    const regions=surfaces(v,phase,candidates,plan.bank);
+    const snapshot={plan,phase,scope,visited,candidates,probe:contrast,regions};
     const action=decide(snapshot);
     current={...snapshot,action,withoutContrast:decide(snapshot,'contrast'),
       assumingStableRequest:decide(snapshot,'requestRisk'),
@@ -96,13 +123,13 @@ export function veille(initial) {
   }
   function sent(xy) {
     if(pending) throw Error('Missing return');
-    const {phase,candidates,plan}=current;
+    const {phase,candidates,plan,regions}=current;
     const forecast=core.sent(xy);
-    const target=unique(candidates.filter(c=>hit(c.box,xy)));
-    const option=plan.bank?.choices.find(c=>hit(c.bbox,xy));
-    const kind=forecast.prediction.links.length?'read':
-      phase==='bank'?(option?'deposit':target?'exit':'unknown'):
-      !target?'unknown':phase==='board'?'open':'back';
+    const region=touched(regions,xy);
+    const target=candidates.find(c=>c.control===region?.control);
+    const reading=forecast.prediction.links.length>0;
+    const strict=reading?'read':touched(regions,xy,false)?.kind??'unknown';
+    const kind=reading?'read':region?.kind??'unknown';
     const predictions={
       read:['matching_subject_and_sample','other_or_missing_subject','inert'],
       back:['same_board','other_view','inert'],
@@ -111,7 +138,7 @@ export function veille(initial) {
       deposit:['credit','terminal_error','inert'],
       unknown:phase==='bank'?['inert','terminal_submission','other_view']:['inert','other_view']
     };
-    const report={xy:[...xy],prior:plan.frame,kind,predictions:predictions[kind],
+    const report={xy:[...xy],prior:plan.frame,kind,strict,predictions:predictions[kind],
       deadline:'next_grid',forecast};
     pending={target,report};
     return structuredClone(report);

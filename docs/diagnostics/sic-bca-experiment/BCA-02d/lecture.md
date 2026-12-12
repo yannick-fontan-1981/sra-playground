@@ -17,3 +17,11 @@ Une enceinte isolée du sujet et de son échantillon reste disponible sur le re�
 ## Échec du contour strict
 
 Sur chacune des quatre archives, deux histoires visuelles distinctes, trois gestes à effet restent sans attribution préalable avec les seules boîtes strictes. A21 (31,62) et A52 (31,61) tombent sur un relief extérieur. A55 (16,29) tombe au-dessus de l'échantillon mais dans le choix. La proposition au centre est évaluée indépendamment de cette lacune. À contrôler ensuite, extension de la zone prédite et coût en faux positifs.
+
+## Du centre au point envoyé
+
+Après [le premier essai](https://github.com/yannick-fontan-1981/sra-playground/commit/bca0e5ec22c9524d4cfdc38ba29e7a86322e125a), on conserve deux attributions dans le journal. `strict` n'utilise que le premier contour. `kind` inclut un relief qui recoupe le bord sur la même largeur ou hauteur. Pour un choix, il part du cadre extérieur qui enveloppe ce motif sans recouvrir les autres. Les centres proposés sont inchangés.
+
+Le [contrôle spatial](contacts.mjs) compare pour chaque grille distincte les 4 096 points au modèle de transitions contrôlé en 02. Il ne juge que retour, ouverture et soumission. Sur les trois reçus, 156 contacts actifs étaient manqués. Sur le pupitre prêt, 32. Sur la banque, 678. Avec l'extension, **0 oubli sur 2 780 points actifs**. Les deux pupitres verrouillés conservent 256 points candidats inactifs chacun. Ils ne donnent pas lieu à une recommandation d'ouverture. [Détail des sept vues](contacts.json).
+
+Dans chaque archive, 22 gestes à effet sont attribués avant envoi, les 33 inertes restent hors de ces commandes. Pour le même point (31,61), l'observateur prévoit un possible retour du reçu à A51, puis un possible accès à A52. A55 est désormais reconnu comme dépôt possible. Cette prédiction ne décide pas si le geste gagne. Les coordonnées au bord sont évaluées sur un jeu déjà connu, après constat des trois lacunes. Le modèle de contact ne s'étend pas automatiquement à d'autres interfaces.

@@ -1,0 +1,343 @@
+[
+  {
+    "variant": "A",
+    "after": 0,
+    "phase": "board",
+    "frame": "0c975c8160ee6336e95941d11d242eccb6932adb4fd893826e10c0c22d463e1b",
+    "action": "read",
+    "regions": [
+      {
+        "kind": "open",
+        "control": "31,52",
+        "strict": [
+          24,
+          45,
+          39,
+          60
+        ],
+        "wide": [
+          [
+            24,
+            45,
+            39,
+            60
+          ]
+        ]
+      }
+    ],
+    "counts": [
+      {
+        "broad": false,
+        "hit": 0,
+        "over": 256,
+        "miss": 0
+      },
+      {
+        "broad": true,
+        "hit": 0,
+        "over": 256,
+        "miss": 0
+      }
+    ]
+  },
+  {
+    "variant": "A",
+    "after": 1,
+    "phase": "receipt",
+    "frame": "e2ffbaf3535deb34d0066e102b1af57dcba394fd5c487b0e346ef148e18b13ce",
+    "action": "back",
+    "regions": [
+      {
+        "kind": "back",
+        "control": "31,55",
+        "strict": [
+          19,
+          50,
+          44,
+          61
+        ],
+        "wide": [
+          [
+            19,
+            50,
+            44,
+            61
+          ],
+          [
+            19,
+            59,
+            44,
+            63
+          ]
+        ]
+      }
+    ],
+    "counts": [
+      {
+        "broad": false,
+        "hit": 312,
+        "over": 0,
+        "miss": 52
+      },
+      {
+        "broad": true,
+        "hit": 364,
+        "over": 0,
+        "miss": 0
+      }
+    ]
+  },
+  {
+    "variant": "A",
+    "after": 5,
+    "phase": "board",
+    "frame": "05cf2653344fac81e8a8db75505133f60221abeb0aec8e251f51362b6e2d3c6e",
+    "action": "read",
+    "regions": [
+      {
+        "kind": "open",
+        "control": "31,52",
+        "strict": [
+          24,
+          45,
+          39,
+          60
+        ],
+        "wide": [
+          [
+            24,
+            45,
+            39,
+            60
+          ]
+        ]
+      }
+    ],
+    "counts": [
+      {
+        "broad": false,
+        "hit": 0,
+        "over": 256,
+        "miss": 0
+      },
+      {
+        "broad": true,
+        "hit": 0,
+        "over": 256,
+        "miss": 0
+      }
+    ]
+  },
+  {
+    "variant": "A",
+    "after": 6,
+    "phase": "receipt",
+    "frame": "232c2ad23679ab9323755f2a7b53ed6a11a34bdd0cf85477e89f98b2ec8cd38d",
+    "action": "back",
+    "regions": [
+      {
+        "kind": "back",
+        "control": "31,55",
+        "strict": [
+          19,
+          50,
+          44,
+          61
+        ],
+        "wide": [
+          [
+            19,
+            50,
+            44,
+            61
+          ],
+          [
+            19,
+            59,
+            44,
+            63
+          ]
+        ]
+      }
+    ],
+    "counts": [
+      {
+        "broad": false,
+        "hit": 312,
+        "over": 0,
+        "miss": 52
+      },
+      {
+        "broad": true,
+        "hit": 364,
+        "over": 0,
+        "miss": 0
+      }
+    ]
+  },
+  {
+    "variant": "A",
+    "after": 8,
+    "phase": "board",
+    "frame": "1494f638c85ced6976f301b60e0347b8f6a352a012ee5911125fc291db123ed8",
+    "action": "open",
+    "regions": [
+      {
+        "kind": "open",
+        "control": "31,52",
+        "strict": [
+          24,
+          45,
+          39,
+          60
+        ],
+        "wide": [
+          [
+            24,
+            45,
+            39,
+            60
+          ],
+          [
+            24,
+            58,
+            39,
+            62
+          ]
+        ]
+      }
+    ],
+    "counts": [
+      {
+        "broad": false,
+        "hit": 256,
+        "over": 0,
+        "miss": 32
+      },
+      {
+        "broad": true,
+        "hit": 288,
+        "over": 0,
+        "miss": 0
+      }
+    ]
+  },
+  {
+    "variant": "A",
+    "after": 52,
+    "phase": "bank",
+    "frame": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486",
+    "action": "hold",
+    "regions": [
+      {
+        "kind": "deposit",
+        "control": "16,39",
+        "strict": [
+          7,
+          30,
+          25,
+          48
+        ],
+        "wide": [
+          [
+            4,
+            26,
+            28,
+            51
+          ],
+          [
+            4,
+            49,
+            28,
+            53
+          ]
+        ]
+      },
+      {
+        "kind": "deposit",
+        "control": "47,39",
+        "strict": [
+          38,
+          30,
+          56,
+          48
+        ],
+        "wide": [
+          [
+            35,
+            26,
+            59,
+            51
+          ],
+          [
+            35,
+            49,
+            59,
+            53
+          ]
+        ]
+      }
+    ],
+    "counts": [
+      {
+        "broad": false,
+        "hit": 722,
+        "over": 0,
+        "miss": 678
+      },
+      {
+        "broad": true,
+        "hit": 1400,
+        "over": 0,
+        "miss": 0
+      }
+    ]
+  },
+  {
+    "variant": "B",
+    "after": 1,
+    "phase": "receipt",
+    "frame": "df8e770698e522543dec56dc48959e12122760fca7c9a6f7f2d183de3d729f64",
+    "action": "back",
+    "regions": [
+      {
+        "kind": "back",
+        "control": "31,55",
+        "strict": [
+          19,
+          50,
+          44,
+          61
+        ],
+        "wide": [
+          [
+            19,
+            50,
+            44,
+            61
+          ],
+          [
+            19,
+            59,
+            44,
+            63
+          ]
+        ]
+      }
+    ],
+    "counts": [
+      {
+        "broad": false,
+        "hit": 312,
+        "over": 0,
+        "miss": 52
+      },
+      {
+        "broad": true,
+        "hit": 364,
+        "over": 0,
+        "miss": 0
+      }
+    ]
+  }
+]

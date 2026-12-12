@@ -1,3 +1,7 @@
+# BCA-02d · Série 3 · Relief et dépôt
+
+Après `bca0e5ec`, [contrôle de sept grilles](BCA-02d/lecture.md#du-centre-au-point-envoyé). Le contour strict manque 866 points actifs de retour, d’ouverture ou de soumission. Le cadre avec relief les récupère, sans résoudre la question des 512 points candidats inertes des pupitres verrouillés. A21, A52 et A55 sont désormais attribués avant leur retour. Reçus archives et contacts régénérés et comparés. Ensuite, confronter les conseils aux copies du jeu et faire varier la présentation.
+
 # BCA-02d · Série 2 · Candidats de navigation
 
 Après `2bad834f`, [lecture des quatre archives](BCA-02d/lecture.md). Les 220 propositions, gestes et conséquences sont rapprochés. À A2 le retour est proposé, à A9 le changement d’un rectangle isolé fait passer de l’attente à l’essai d’ouverture. Le contour strict laisse A21, A52 et A55 sans attribution. Reçu reproduit par `node archives.mjs | cmp - archives.json` dans BCA-02d. Prochaine série, tester les bords et les interventions locales sur copies.
