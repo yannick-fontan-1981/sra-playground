@@ -1,0 +1,37 @@
+name: SIC lot 1 · C11 verified static output
+on:
+  push:
+    branches: [codex/sic-clarity-lot-1-c11-build]
+permissions:
+  contents: read
+jobs:
+  static:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 1e98e07d643287863ee7743ad6dd42fdd2696c3c
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Build the exact qualified source
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^{tree})" = "219e2d66f5c960e94b7b917933379e7cfdd9983b"
+          npm ci > /tmp/install.log
+          npm run build > /tmp/build.log 2>&1 || { tail -30 /tmp/build.log | cut -c1-200; exit 1; }
+          git diff --exit-code --stat
+          mkdir -p /tmp/bundle
+          git rev-parse HEAD > /tmp/bundle/source.sha
+          git rev-parse HEAD^{tree} > /tmp/bundle/tree.sha
+          find dist -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum > /tmp/bundle/files.sha256
+          sha256sum dist/index.html dist/assets/*js
+          tar cf /tmp/bundle/dist.tar dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sic-c11-build
+          path: /tmp/bundle
+          retention-days: 7
