@@ -112,3 +112,25 @@ jobs:
           node "$D/iv04/browser-build.mjs" "$RUNNER_TEMP/app"
           python3 -B "$D/iv04/projection.py" "$RUNNER_TEMP/app" receipts life
           cat receipts/projection.json
+  observe:
+    if: contains(github.event.head_commit.message, '[observe]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [SS11, PRSM]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: |
+          node "$D/iv05/control.test.mjs"
+          if [[ "${{ matrix.target }}" == SS11 ]]; then
+            node "$D/iv05/observe.mjs"
+          else
+            node "$D/iv05/prsm.mjs" --one observe receipts
+          fi
