@@ -1,3 +1,11 @@
+# PR 325 · Dix-neuf jeux relevés sur la v390 avant les deux derniers parcours
+
+Main `405f7fb9a28a0383ff344d6c6210d88adfc98b79`, v390 `fb4887dedcbdcac4ee15caa81985ccb423637e5d`, compilation 48993735627 et références 48931858963 / 16599136936. Dix-neuf jeux du lot et trois témoins confirmés sur le domaine. Les six relevés supplémentaires sont MOTO 171/0, TEQU 318/0, TRIA 344/13, VOIS 464/124, VALV 171/0 et VC33 436/140. Bilan hors récupérations des dix-neuf jeux, 3 539 gestes, 5 579 blancs, 5 038 orange, aucun absent. Attendre la fin de « Resolution summary updates pending » même après la victoire, notamment pour VALV.
+
+Derniers contrôles, terminer RSWP et TRCP en sessions isolées depuis L1. Rapprocher chaque canal du relevé avec 16599136936, conserver les 36 liens suivis et le détail des cinq chronologies. Vérifier main, l’identité du déploiement et les accès puis clore la livraison sans engager C10.
+
+Suivi précédent `588838d7aba9628042070a7537c10201a25c24d3` sur `docs/sic-lot-5-livraison-20261212`.
+
 # PR 325 · Treize jeux et les trois témoins revérifiés sur le domaine privé
 
 Main `405f7fb9a28a0383ff344d6c6210d88adfc98b79`, v390 `fb4887dedcbdcac4ee15caa81985ccb423637e5d`, 48993735627, 48993735611 et 48993735614 réussis. Référence de comparaison 48931858963 / 16599136936. Aux sept jeux précédents s’ajoutent KATA (432/0), REWI (39/54), TR87 (497/100), GRAV (157/83), GLOB (197/40) et GMAP (205/2). Chaque parcours ordinaire part de L1 et se termine par WIN. KATA A104 cite les huit partitions et le coût de 41 commandes. Le panneau « candidate F » affiche une note historique, distincte de la note C9. Sur les treize jeux, 2 812 gestes, 3 675 blancs et 4 761 orange, hors les trois récupérations.
