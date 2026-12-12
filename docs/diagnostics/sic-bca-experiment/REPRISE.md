@@ -1,3 +1,7 @@
+# BCA-02d · Série 9 · Contrat et intégrité
+
+Après `4a32b823`, [contrat révisé](BCA-02d/CONTRAT.md). Vérification de l’ordre des appels, de l’isolation des copies et des 110 raisons préalables sur les deux historiques distincts. `bash docs/diagnostics/sic-bca-experiment/BCA-02d/verifier.sh` a reproduit les sept reçus à l’octet. Pas de preuve de non-interférence native. Suite, clôture documentaire et prochain prompt.
+
 # BCA-02d · Série 8 · Échéance et hypothèses
 
 Après `939a0eb7`, [calcul des délais](BCA-02d/delais.md). Sur les 32 configurations, la demande stable seule laisse une ouverture bloquée possible, coût maximal quatre contre trois. Le pari à un geste devient le choix le moins coûteux dans le pire cas en supposant aussi l’accès précoce. Le constat de récupération demande le nouveau témoin et sa correspondance après réouverture. Reçu delais vérifié. Étape suivante, vérifier le protocole d’échange et la portée des échecs puis clore.
