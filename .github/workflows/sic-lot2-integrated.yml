@@ -1,0 +1,39 @@
+name: SIC lot 2 · Integrated C14 site build
+on:
+  push:
+    branches: [main]
+    paths: ['src/sic/load-reviews.json']
+permissions:
+  contents: read
+jobs:
+  integrated:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Rebuild the integrated source
+        run: |
+          set -eo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -p /tmp/integrated
+          git rev-parse HEAD HEAD^{tree} | tee /tmp/integrated/source.txt
+          npm ci > /tmp/install.log
+          npm run build > /tmp/integrated/build.log 2>&1 || { tail -c 1200 /tmp/integrated/build.log; exit 1; }
+          git diff --exit-code --stat
+          find dist -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum > /tmp/integrated/files.sha256
+          wc -l /tmp/integrated/files.sha256
+          sha256sum /tmp/integrated/files.sha256
+          git show HEAD:.openai/hosting.json > /tmp/integrated/hosting.json
+          tar -cf /tmp/integrated/dist.tar dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sic-lot2-main-${{ github.sha }}
+          path: /tmp/integrated/
+          retention-days: 30
+          if-no-files-found: error

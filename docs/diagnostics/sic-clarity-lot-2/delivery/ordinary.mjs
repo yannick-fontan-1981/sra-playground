@@ -260,6 +260,50 @@ function previous() {
   return index;
 }
 
+// Supplement the pinned C13 triplets with independent C14 board and navigation checks.
+async function transportProof(page,report) {
+  if(report.game!=='CGWL')return;
+  const pane=page.locator('#sic-summary-pane'), levels=pane.locator('select.sic-resolution-level');
+  const row=n=>pane.locator('[data-sic-resolution-action="'+n+'"]');
+  const jump=async n=>{
+    await levels.selectOption(String(report.rows[n-1].level));
+    await pane.locator('.sic-resolution-jump input').fill(String(n));
+    await pane.locator('.sic-resolution-jump button').click();
+    await row(n).waitFor({state:'visible'});
+    assert.ok(await row(n).evaluate(el=>el===document.activeElement));
+    return row(n);
+  };
+  report.transport=[];
+  for(const n of [21,25,26,29,55]){
+    const source=await jump(n);
+    const panels=source.locator(':scope > details[data-sic-phase]').filter({has:page.locator('canvas')});
+    for(const d of await panels.all()){
+      if(!await d.evaluate(e=>e.open))await d.locator(':scope > summary').first().click();
+    }
+    const images=await panels.locator('canvas').evaluateAll(nodes=>Promise.all(nodes.map(async c=>{
+      const data=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
+      return {width:c.width,height:c.height,visible:c.checkVisibility(),nonuniform:new Set(new Uint32Array(data.buffer)).size>1,
+        digest:Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),b=>b.toString(16).padStart(2,'0')).join('')};
+    })));
+    assert.ok(images.some(i=>i.visible&&i.nonuniform),'board '+n);
+    const filename='CGWL-A'+n+'.png';
+    await source.screenshot({path:join(out,filename),timeout:30000});
+    const links=await source.locator('button[title]').evaluateAll(nodes=>nodes.map(el=>({label:el.textContent.trim(),
+      ref:el.title.slice(el.title.lastIndexOf(':epoch:'))})).filter(x=>/^Action [0-9]+$/.test(x.label)&&x.ref.includes(':frame:')));
+    const receipt={action:n,images,filename,links};
+    report.transport.push(receipt);
+    for(const link of links){
+      const from=await jump(n), target=Number(link.label.split(' ')[1]);
+      await from.getByRole('button',{name:link.label,exact:true}).first().click();
+      await row(target).waitFor({state:'visible'});
+      assert.ok(await row(target).evaluate(el=>el===document.activeElement));
+      link.focus=true;
+    }
+  }
+  assert.ok(report.rows[25].fields[2].orange);
+  console.log('CGWL_PROOF',JSON.stringify(report.transport.map(r=>[r.action,r.images.length,r.links.length])));
+}
+
 async function triplet(page,report) {
   const game=report.game, item=evidence[game];
   if (!item) return;
@@ -429,10 +473,28 @@ async function inspect(page,base,report,prior) {
     // Only reviewed wording changes may differ from the C13 ordinary texts.
     const reviewed=json(fileURLToPath(new URL('./dnoi-review.json',import.meta.url)))
       .filter(x=>game==='DNOI' && x.previous!==x.text);
+    const joint=json(fileURLToPath(new URL('../campaign-14/synchronization.json',import.meta.url)))
+      .filter(v=>v.game===game);
+    for(const x of joint){
+      const span=report.rows[x.sequence-1].fields[channels.indexOf(x.field)];
+      assert.equal(span.status,'composed_qualified');
+      assert.equal(span.variant,'exact-'+x.signature);
+      if(x.text) reviewed.push(x);
+    }
+    if (game==='CGWL') {
+      const accepted=json(fileURLToPath(new URL('../campaign-14/verdicts.json',import.meta.url)));
+      for(const x of accepted) {
+        const span=report.rows[x.sequence-1].fields[channels.indexOf(x.field)];
+        assert.equal(span.status,'composed_qualified');
+        assert.equal(span.variant,'reading-'+x.digest);
+        reviewed.push(x);
+      }
+    }
     assert.deepEqual(report.delta.map(x=>[x.at,x.level,x.before.text,x.after.text]),
       reviewed.map(x=>[game+'/'+x.sequence+'/'+x.field,x.level,x.previous,x.text]),game+' reviewed texts');
   }
   await triplet(page,report);
+  await transportProof(page,report);
   assert.equal(report.absent,0,game+' missing fields');
   assert.equal(report.lost,0,game+' C13 fields no longer composed, see delta');
   assert.deepEqual(report.errors,[]);
