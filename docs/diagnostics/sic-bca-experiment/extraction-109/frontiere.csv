@@ -1,0 +1,911 @@
+jeu,niveau,geste,cumul,commande,parametres,reprises,rang_plan,strategie,sujets,premiere_preuve,retour,concordance,raison
+SS10,1,1,1,ACTION1,{},0,0,,,,051f4df006b0cc26,,actor_pattern_at_target_cell
+SS10,1,2,2,ACTION1,{},0,0,,,,966094dad30bd51a,True,actor_reached_projected_cell
+SS10,1,3,3,ACTION1,{},0,1,,,,064b73929c01f2b7,True,actor_reached_projected_cell
+SS10,1,4,4,ACTION1,{},0,2,,,,0cbde4a5057fe749,True,actor_reached_projected_cell
+SS10,1,5,5,ACTION4,{},0,3,,,,3a7b44993ee25b9b,True,actor_reached_projected_cell
+SS10,1,6,6,ACTION4,{},0,4,,,,1e4a537491dd7862,True,actor_reached_projected_cell
+SS10,1,7,7,ACTION4,{},0,5,,,,32895961d1979f79,,actor_observed_on_trial_cell
+SS10,1,8,8,ACTION1,{},0,0,,,,c1562eb82ba1acc3,,mark_entered_without_other_cell_changes
+SS10,1,9,9,ACTION2,{},0,0,,,,419903ed49d5decb,True,actor_reached_projected_cell
+SS10,1,10,10,ACTION4,{},0,1,,,,0ac944859d172a33,True,actor_reached_projected_cell
+SS10,1,11,11,ACTION4,{},0,2,,,,d9e3e609f8182291,,target_displaced_by_contact
+SS10,1,12,12,ACTION2,{},0,0,,,,49000a6b113821fe,,trial_cell_not_occupied_by_actor
+SS10,1,13,13,ACTION1,{},0,0,,,,a5397fd9c6c60588,,trial_cell_not_occupied_by_actor
+SS10,1,14,14,ACTION6,"{""x"":12,""y"":45}",0,0,,,,387277036ef0831d,,control_highlight_transferred
+SS10,1,15,15,ACTION4,{},0,0,,,,32d3edcbc539244c,,crate_followed_retreating_actor
+SS10,1,16,16,ACTION6,"{""x"":27,""y"":24}",0,0,,,,252b50b738f73a0b,,control_highlight_transferred
+SS10,1,17,17,ACTION4,{},0,0,,,,62d433756ee0d776,,target_displaced_by_contact
+SS10,1,18,18,ACTION6,"{""x"":15,""y"":45}",0,0,,,,65d17795acebcb4c,,control_highlight_transferred
+SS10,1,19,19,ACTION4,{},0,0,,,,1fc482936fe8169f,,crate_followed_retreating_actor
+SS10,1,20,20,ACTION4,{},0,0,,,,f93d2cfb7833aa2b,,crate_followed_retreating_actor
+SS10,1,21,21,ACTION4,{},0,0,,,,10393b1ede0de46c,,crate_followed_retreating_actor
+SS10,1,22,22,ACTION1,{},0,0,,,,84cd8f406940cc86,True,actor_reached_projected_cell
+SS10,1,23,23,ACTION3,{},0,1,,,,1026dd700a7adc1a,True,actor_reached_projected_cell
+SS10,1,24,24,ACTION3,{},0,2,,,,c15a38bd255d3ca7,True,actor_reached_projected_cell
+SS10,1,25,25,ACTION3,{},0,3,,,,fb65b25764d186d3,True,actor_reached_projected_cell
+SS10,1,26,26,ACTION3,{},0,4,,,,18885472d6d15672,True,actor_reached_projected_cell
+SS10,1,27,27,ACTION3,{},0,5,,,,2f9df26bfae0eb1c,True,actor_reached_projected_cell
+SS10,1,28,28,ACTION3,{},0,6,,,,faa45297bc8bbcab,True,actor_reached_projected_cell
+SS10,1,29,29,ACTION1,{},0,7,,,,b471b8b59a6884a8,,crate_followed_retreating_actor
+SS10,1,30,30,ACTION6,"{""x"":30,""y"":24}",0,0,,,,929182bce056b045,,control_highlight_transferred
+SS10,1,31,31,ACTION3,{},0,0,,,,a7acf7ae6d701d6a,True,actor_reached_projected_cell
+SS10,1,32,32,ACTION3,{},0,1,,,,13457a1df2065499,True,actor_reached_projected_cell
+SS10,1,33,33,ACTION3,{},0,2,,,,ab15078e0bd1efbd,True,actor_reached_projected_cell
+SS10,1,34,34,ACTION3,{},0,3,,,,115de88217586850,True,actor_reached_projected_cell
+SS10,1,35,35,ACTION2,{},0,4,,,,7b09cc97ad4cebc0,True,actor_reached_projected_cell
+SS10,1,36,36,ACTION2,{},0,5,,,,c977c461b913037d,True,actor_reached_projected_cell
+SS10,1,37,37,ACTION2,{},0,6,,,,5a4e50e750801eb8,True,actor_reached_projected_cell
+SS10,1,38,38,ACTION2,{},0,7,,,,ad9805e53cf0d2c5,True,actor_reached_projected_cell
+SS10,1,39,39,ACTION2,{},0,8,,,,b174225f8d78ebab,True,actor_reached_projected_cell
+SS10,1,40,40,ACTION2,{},0,9,,,,0d9b90dd0669c522,True,actor_reached_projected_cell
+SS10,1,41,41,ACTION2,{},0,10,,,,4737c00ba926e0b8,True,actor_reached_projected_cell
+SS10,1,42,42,ACTION4,{},0,11,,,,ef1e8e48a821cae0,,crate_displaced_by_contact
+SS10,1,43,43,ACTION4,{},0,0,,,,50fe70d27ae3db00,,crate_formed_crossing_foothold
+SS10,1,44,44,ACTION6,"{""x"":6,""y"":39}",0,0,,,,852fd9c2d1bbbc0a,,control_highlight_transferred
+SS10,1,45,45,ACTION4,{},0,0,,,,ab662aee645253f6,True,actor_reached_projected_cell
+SS10,1,46,46,ACTION2,{},0,1,,,,5fd979815317b792,True,actor_reached_projected_cell
+SS10,1,47,47,ACTION4,{},0,2,,,,c0c79cce0334084c,,crate_followed_retreating_actor
+SS10,1,48,48,ACTION4,{},0,0,,,,b5d6b4d82bc67fe3,,crate_followed_retreating_actor
+SS10,1,49,49,ACTION4,{},0,0,,,,2980a2b4650a5cb7,,crate_followed_retreating_actor
+SS10,1,50,50,ACTION4,{},0,0,,,,9b0df57a2d82b393,,crate_followed_retreating_actor
+SS10,1,51,51,ACTION4,{},0,0,,,,0558765a5ceaa30f,,crate_followed_retreating_actor
+SS10,1,52,52,ACTION6,"{""x"":24,""y"":45}",0,0,,,,d9be338cce0626f2,,control_highlight_transferred
+SS10,1,53,53,ACTION3,{},0,0,,,,ff18fc525980330f,True,actor_reached_projected_cell
+SS10,1,54,54,ACTION3,{},0,1,,,,000c4f0d4772e2b8,True,actor_reached_projected_cell
+SS10,1,55,55,ACTION1,{},0,2,,,,fe7e1f881a7fc9ac,True,actor_reached_projected_cell
+SS10,1,56,56,ACTION1,{},0,3,,,,4c8e77ec44212943,True,actor_reached_projected_cell
+SS10,1,57,57,ACTION4,{},0,4,,,,88a1e378ed3b7d57,True,actor_reached_projected_cell
+SS10,1,58,58,ACTION2,{},0,5,,,,af561362fec46baa,,crate_displaced_by_contact
+SS10,1,59,59,ACTION3,{},0,0,,,,960e7aa9d844ff2c,True,actor_reached_projected_cell
+SS10,1,60,60,ACTION2,{},0,1,,,,ebcd60d7fcdda1e1,True,actor_reached_projected_cell
+SS10,1,61,61,ACTION4,{},0,2,,,,c765fedacb89ac72,,crate_displaced_by_contact
+SS10,1,62,62,ACTION4,{},0,0,,,,d264735c76a94527,,crate_displaced_by_contact
+SS10,1,63,63,ACTION4,{},0,0,,,,72baeb55affde5f8,,crate_formed_crossing_foothold
+SS10,1,64,64,ACTION4,{},0,0,,,,e486a65f5aeea898,True,actor_reached_projected_cell
+SS10,1,65,65,ACTION4,{},0,1,,,,3874cda76fe59927,,actor_observed_on_trial_cell
+SS10,1,66,66,ACTION5,{},0,0,,,,c60ba2f7d7e80b67,,aligned_actor_reached_goal
+SS10,1,67,67,ACTION4,{},0,0,,,,edf62393025b3e31,,actor_observed_on_trial_cell
+SS10,1,68,68,ACTION6,"{""x"":24,""y"":42}",0,0,,,,1a3d2fc0667935d7,,control_highlight_transferred
+SS10,1,69,69,ACTION2,{},0,0,,,,de6c4c9487c30837,True,actor_reached_projected_cell
+SS10,1,70,70,ACTION4,{},0,1,,,,3046b6605b47db72,True,actor_reached_projected_cell
+SS10,1,71,71,ACTION4,{},0,2,,,,fa311050167d4a61,True,actor_reached_projected_cell
+SS10,1,72,72,ACTION4,{},0,3,,,,62de522dfc583be8,True,actor_reached_projected_cell
+SS10,1,73,73,ACTION5,{},0,4,,,,97b6b03984aedadd,,official_boundary
+SS10,2,1,74,ACTION6,"{""x"":18,""y"":24}",0,0,,,,24aae998450b0c40,,control_highlight_transferred
+SS10,2,2,75,ACTION3,{},0,0,,,,47c7ddb8593e8722,True,actor_reached_projected_cell
+SS10,2,3,76,ACTION2,{},0,1,,,,30b3da6bb459713a,,crate_followed_retreating_actor
+SS10,2,4,77,ACTION2,{},0,0,,,,f2955cf551e77edd,,crate_followed_retreating_actor
+SS10,2,5,78,ACTION2,{},0,0,,,,2d24670d47a8ba22,,crate_followed_retreating_actor
+SS10,2,6,79,ACTION2,{},0,0,,,,d18dbdd07f32f818,,crate_followed_retreating_actor
+SS10,2,7,80,ACTION2,{},0,0,,,,c9c6fc917f116a11,,crate_followed_retreating_actor
+SS10,2,8,81,ACTION6,"{""x"":18,""y"":36}",0,0,,,,cbb2ae74590f42d7,,control_highlight_transferred
+SS10,2,9,82,ACTION3,{},0,0,,,,4a29ef2d47cc6758,,crate_displaced_by_contact
+SS10,2,10,83,ACTION1,{},0,0,,,,b2d55c5d7700563a,True,actor_reached_projected_cell
+SS10,2,11,84,ACTION3,{},0,1,,,,e58ec14d6bfb1e59,True,actor_reached_projected_cell
+SS10,2,12,85,ACTION2,{},0,2,,,,689f06b102b9b488,True,pressure_placement_1_1_closed_hypothesis
+SS10,2,13,86,ACTION6,"{""x"":15,""y"":39}",0,0,,,,67101ed950088679,,control_highlight_transferred
+SS10,2,14,87,ACTION1,{},0,0,,,,0203c0326fc10e8f,True,actor_reached_projected_cell
+SS10,2,15,88,ACTION1,{},0,1,,,,568354d7203ccc7f,True,actor_reached_projected_cell
+SS10,2,16,89,ACTION1,{},0,2,,,,74838c9b154397cc,True,actor_reached_projected_cell
+SS10,2,17,90,ACTION4,{},0,3,,,,a339457b46130c62,True,actor_reached_projected_cell
+SS10,2,18,91,ACTION4,{},0,4,,,,d7d56604eb04a321,True,actor_reached_projected_cell
+SS10,2,19,92,ACTION4,{},0,5,,,,72a1733238a95a8d,True,actor_reached_projected_cell
+SS10,2,20,93,ACTION4,{},0,6,,,,3e0fdcb9fdff0d86,True,actor_reached_projected_cell
+SS10,2,21,94,ACTION1,{},0,7,,,,2628e8126de201e3,True,actor_reached_projected_cell
+SS10,2,22,95,ACTION1,{},0,8,,,,4e10bf82fb9f37e5,True,actor_reached_projected_cell
+SS10,2,23,96,ACTION4,{},0,9,,,,c851d2dca707b563,True,actor_reached_projected_cell
+SS10,2,24,97,ACTION4,{},0,10,,,,d61a88d479360aba,True,actor_reached_projected_cell
+SS10,2,25,98,ACTION4,{},0,11,,,,00071aa5445ecb64,True,actor_reached_projected_cell
+SS10,2,26,99,ACTION2,{},0,12,,,,9d67a7a2ae5659b5,,crate_followed_retreating_actor
+SS10,2,27,100,ACTION2,{},0,0,,,,bd94b67ecf72764e,,crate_followed_retreating_actor
+SS10,2,28,101,ACTION2,{},0,0,,,,dcde062d9b17b5c5,,crate_followed_retreating_actor
+SS10,2,29,102,ACTION2,{},0,0,,,,7463452f9a169ed8,,crate_followed_retreating_actor
+SS10,2,30,103,ACTION2,{},0,0,,,,f2ceb1a483201c84,,crate_followed_retreating_actor
+SS10,2,31,104,ACTION6,"{""x"":12,""y"":36}",0,0,,,,02d89d3f6487bbef,,control_highlight_transferred
+SS10,2,32,105,ACTION1,{},0,0,,,,0bbbc468bceeb7ff,True,actor_reached_projected_cell
+SS10,2,33,106,ACTION1,{},0,1,,,,0f096d86ea98d050,True,actor_reached_projected_cell
+SS10,2,34,107,ACTION4,{},0,2,,,,8125f9b4f0047609,True,actor_reached_projected_cell
+SS10,2,35,108,ACTION4,{},0,3,,,,fc99e848808d9ac4,True,actor_reached_projected_cell
+SS10,2,36,109,ACTION4,{},0,4,,,,70da7531daee7fbc,True,actor_reached_projected_cell
+SS10,2,37,110,ACTION4,{},0,5,,,,ceb9b05f195493c5,True,actor_reached_projected_cell
+SS10,2,38,111,ACTION4,{},0,6,,,,dbd8ca79ed9c9486,True,actor_reached_projected_cell
+SS10,2,39,112,ACTION2,{},0,7,,,,192c703ea80c318c,True,actor_reached_projected_cell
+SS10,2,40,113,ACTION2,{},0,8,,,,a1ea4fde597f0d0d,True,actor_reached_projected_cell
+SS10,2,41,114,ACTION4,{},0,9,,,,7f553ad314a955ac,True,actor_reached_projected_cell
+SS10,2,42,115,ACTION4,{},0,10,,,,6848fd336d8c6c3c,True,actor_reached_projected_cell
+SS10,2,43,116,ACTION4,{},0,11,,,,8d8aea80715e5e09,,crate_displaced_by_contact
+SS10,2,44,117,ACTION1,{},0,0,,,,2d331c54b0ed97f5,True,actor_reached_projected_cell
+SS10,2,45,118,ACTION4,{},0,1,,,,1a5cbec0c048569a,True,actor_reached_projected_cell
+SS10,2,46,119,ACTION2,{},0,2,,,,f854757928b8bcbb,True,pressure_placement_2_2_open_supported
+SS10,2,47,120,ACTION6,"{""x"":36,""y"":39}",0,0,,,,26fe8919f3509565,,control_highlight_transferred
+SS10,2,48,121,ACTION1,{},0,0,,,,a89bab3c721332f2,True,actor_reached_projected_cell
+SS10,2,49,122,ACTION1,{},0,1,,,,f8b9b17aced06ff4,True,actor_reached_projected_cell
+SS10,2,50,123,ACTION1,{},0,2,,,,8f120d7d38b25d34,True,actor_reached_projected_cell
+SS10,2,51,124,ACTION3,{},0,3,,,,757905eae962d53b,True,actor_reached_projected_cell
+SS10,2,52,125,ACTION3,{},0,4,,,,9cdc63c55bfc8c4c,True,actor_reached_projected_cell
+SS10,2,53,126,ACTION3,{},0,5,,,,b0eec4ef061c47de,True,actor_reached_projected_cell
+SS10,2,54,127,ACTION3,{},0,6,,,,16f4bd1f6c24402b,True,actor_reached_projected_cell
+SS10,2,55,128,ACTION3,{},0,7,,,,fc0b7844b59211b2,True,actor_reached_projected_cell
+SS10,2,56,129,ACTION2,{},0,8,,,,6876b1a29c862195,True,actor_reached_projected_cell
+SS10,2,57,130,ACTION2,{},0,9,,,,4f8971efdaf5ae5c,True,actor_reached_projected_cell
+SS10,2,58,131,ACTION3,{},0,10,,,,9a4b8a4e6950b18f,True,actor_reached_projected_cell
+SS10,2,59,132,ACTION3,{},0,11,,,,7d76dc998bc7854b,True,actor_reached_projected_cell
+SS10,2,60,133,ACTION3,{},0,12,,,,8835cfe3037feeaf,True,actor_reached_projected_cell
+SS10,2,61,134,ACTION1,{},0,13,,,,be65126e43607556,True,pressure_contrast_1_1_closed_verified
+SS10,2,62,135,ACTION4,{},0,0,,,,3e1c32e38b0bb7d1,True,actor_reached_projected_cell
+SS10,2,63,136,ACTION2,{},0,1,,,,527d40018fe2a0a1,True,actor_reached_projected_cell
+SS10,2,64,137,ACTION4,{},0,2,,,,1a93dfd91af7812a,,crate_followed_retreating_actor
+SS10,2,65,138,ACTION6,"{""x"":39,""y"":36}",0,0,,,,b105bde6af9c00e7,,control_highlight_transferred
+SS10,2,66,139,ACTION1,{},0,0,,,,e763518b9df4fb35,True,actor_reached_projected_cell
+SS10,2,67,140,ACTION1,{},0,1,,,,05a54a6f3ca60724,True,actor_reached_projected_cell
+SS10,2,68,141,ACTION3,{},0,2,,,,f20161218b89a0fe,True,actor_reached_projected_cell
+SS10,2,69,142,ACTION3,{},0,3,,,,428937df3e9ff0c7,True,actor_reached_projected_cell
+SS10,2,70,143,ACTION3,{},0,4,,,,ccf274ac3ac42f02,True,actor_reached_projected_cell
+SS10,2,71,144,ACTION3,{},0,5,,,,cd12f89eda5fb68d,True,actor_reached_projected_cell
+SS10,2,72,145,ACTION3,{},0,6,,,,7525d4c5658eb03a,True,actor_reached_projected_cell
+SS10,2,73,146,ACTION3,{},0,7,,,,8ad58019e6ac3764,True,actor_reached_projected_cell
+SS10,2,74,147,ACTION2,{},0,8,,,,103ab936e80b2c37,True,actor_reached_projected_cell
+SS10,2,75,148,ACTION3,{},0,9,,,,547aee41d9d52514,True,actor_reached_projected_cell
+SS10,2,76,149,ACTION3,{},0,10,,,,24f61ebd88de2829,True,actor_reached_projected_cell
+SS10,2,77,150,ACTION2,{},0,11,,,,65eaff878f11bc58,,crate_displaced_by_contact
+SS10,2,78,151,ACTION1,{},0,0,,,,1b549abe9bc29af9,True,actor_reached_projected_cell
+SS10,2,79,152,ACTION4,{},0,1,,,,f50becfe03bb8db4,True,actor_reached_projected_cell
+SS10,2,80,153,ACTION4,{},0,2,,,,5ee5ebaaaa702fdf,True,actor_reached_projected_cell
+SS10,2,81,154,ACTION2,{},0,3,,,,bbd3fd5250f7a3d7,True,actor_reached_projected_cell
+SS10,2,82,155,ACTION2,{},0,4,,,,184d6f791d9773b3,True,actor_reached_projected_cell
+SS10,2,83,156,ACTION3,{},0,5,,,,d3ef5e335eebdd5d,True,actor_reached_projected_cell
+SS10,2,84,157,ACTION3,{},0,6,,,,44b996371cd8ed51,True,pressure_placement_2_2_open_verified
+SS10,2,85,158,ACTION6,"{""x"":18,""y"":36}",0,0,,,,a15990bc2b1e8751,,control_highlight_transferred
+SS10,2,86,159,ACTION1,{},0,0,,,,04ee19cf1a729722,True,actor_reached_projected_cell
+SS10,2,87,160,ACTION1,{},0,1,,,,b3b0cb8acc4fd0b4,True,actor_reached_projected_cell
+SS10,2,88,161,ACTION4,{},0,2,,,,ca9d2728437f84d6,True,actor_reached_projected_cell
+SS10,2,89,162,ACTION4,{},0,3,,,,9c192e31aa7bc71f,True,actor_reached_projected_cell
+SS10,2,90,163,ACTION4,{},0,4,,,,529c41a7eb511e75,True,actor_reached_projected_cell
+SS10,2,91,164,ACTION4,{},0,5,,,,c534c0f61178cca1,True,actor_reached_projected_cell
+SS10,2,92,165,ACTION4,{},0,6,,,,eb78ff9e8219e507,True,actor_reached_projected_cell
+SS10,2,93,166,ACTION4,{},0,7,,,,8666da3d6c1dd9e9,True,actor_reached_projected_cell
+SS10,2,94,167,ACTION4,{},0,8,,,,eaa5fbf3f2ef1dfa,True,actor_reached_projected_cell
+SS10,2,95,168,ACTION4,{},0,9,,,,beb2aa22e646076c,True,actor_reached_projected_cell
+SS10,2,96,169,ACTION4,{},0,10,,,,8f6455ca672eb6ff,True,actor_reached_projected_cell
+SS10,2,97,170,ACTION1,{},0,11,,,,2bfdc0de5ebf49b9,True,actor_reached_projected_cell
+SS10,2,98,171,ACTION4,{},0,12,,,,99ab306242a3cf12,,actor_observed_on_trial_cell
+SS10,2,99,172,ACTION6,"{""x"":15,""y"":39}",0,0,,,,d120c678735c0e0a,,control_highlight_transferred
+SS10,2,100,173,ACTION1,{},0,0,,,,e50cf46cfc2e508b,True,actor_reached_projected_cell
+SS10,2,101,174,ACTION1,{},0,1,,,,8812b6b54a7627d9,True,actor_reached_projected_cell
+SS10,2,102,175,ACTION1,{},0,2,,,,54df03678f2fb795,True,actor_reached_projected_cell
+SS10,2,103,176,ACTION4,{},0,3,,,,054766ca185bebad,True,actor_reached_projected_cell
+SS10,2,104,177,ACTION4,{},0,4,,,,62a798fa0c8b86e6,True,actor_reached_projected_cell
+SS10,2,105,178,ACTION4,{},0,5,,,,99fbfecaee447717,True,actor_reached_projected_cell
+SS10,2,106,179,ACTION4,{},0,6,,,,bc733629f2cb36cf,True,actor_reached_projected_cell
+SS10,2,107,180,ACTION4,{},0,7,,,,dab70967a2a7939f,True,actor_reached_projected_cell
+SS10,2,108,181,ACTION4,{},0,8,,,,228820a16ed1a84d,True,actor_reached_projected_cell
+SS10,2,109,182,ACTION4,{},0,9,,,,c7dcc0ce504160c5,True,actor_reached_projected_cell
+SS10,2,110,183,ACTION4,{},0,10,,,,1eb9b94d24694351,True,actor_reached_projected_cell
+SS10,2,111,184,ACTION4,{},0,11,,,,205482156666e4d9,True,actor_reached_projected_cell
+SS10,2,112,185,ACTION4,{},0,12,,,,fdc4e063dda2539f,True,actor_reached_projected_cell
+SS10,2,113,186,ACTION2,{},0,13,,,,5ad93b8ada58d964,True,actor_reached_projected_cell
+SS10,2,114,187,ACTION4,{},0,14,,,,af1ecd112ba1854e,,official_boundary
+SS10,3,1,188,ACTION1,{},0,0,reserve_a_resource_for_reachable_access,8,af1ecd112ba1854e,92a4bcc2ae7004d0,True,actor_outcome_observed
+SS10,3,2,189,ACTION1,{},0,1,reserve_a_resource_for_reachable_access,8,af1ecd112ba1854e,2ad5b9742804fadf,True,actor_outcome_observed
+SS10,3,3,190,ACTION3,{},0,2,reserve_a_resource_for_reachable_access,8,af1ecd112ba1854e,e14d3230a48560ce,True,actor_outcome_observed
+SS10,3,4,191,ACTION3,{},0,3,reserve_a_resource_for_reachable_access,8,af1ecd112ba1854e,d02b4e695089cde9,True,actor_outcome_observed
+SS10,3,5,192,ACTION1,{},0,4,reserve_a_resource_for_reachable_access,8,af1ecd112ba1854e,2f8d3c0edf2bc304,True,actor_outcome_observed
+SS10,3,6,193,ACTION3,{},0,5,reserve_a_resource_for_reachable_access,8,af1ecd112ba1854e,dd609a260d782be2,True,actor_outcome_observed
+SS10,3,7,194,ACTION1,{},0,6,reserve_a_resource_for_reachable_access,8,af1ecd112ba1854e,bd638eff610f6c24,True,actor_outcome_observed
+SS10,3,8,195,ACTION4,{},0,7,reserve_a_resource_for_reachable_access,8,af1ecd112ba1854e,f342b024c1068005,True,actor_outcome_observed
+SS10,3,9,196,ACTION4,{},0,0,reserve_a_resource_for_reachable_access,8,f342b024c1068005,4f39941fe5c3590e,True,actor_outcome_observed
+SS10,3,10,197,ACTION4,{},0,0,reserve_a_resource_for_reachable_access,8,4f39941fe5c3590e,375321c771236019,True,actor_outcome_observed
+SS10,3,11,198,ACTION4,{},0,0,build_the_reserved_crossing,8,375321c771236019,bcf89324786c7c80,True,reserved_support_formed
+SS10,3,12,199,ACTION4,{},0,0,test_the_reserved_crossing,8,bcf89324786c7c80,5631814c6d7d9919,True,actor_outcome_observed
+SS10,3,13,200,ACTION4,{},0,1,test_the_reserved_crossing,8,bcf89324786c7c80,64c2f1a4c3300153,True,reserved_access_reached
+SS10,3,14,201,ACTION2,{},0,0,reserve_a_resource_for_reachable_access,8,64c2f1a4c3300153,f64abfb49a7cc6b1,True,actor_outcome_observed
+SS10,3,15,202,ACTION2,{},0,1,reserve_a_resource_for_reachable_access,8,64c2f1a4c3300153,20e0d4017fb5140f,True,actor_outcome_observed
+SS10,3,16,203,ACTION2,{},0,0,reserve_a_resource_for_reachable_access,8,20e0d4017fb5140f,f888296168aff3c8,True,actor_outcome_observed
+SS10,3,17,204,ACTION6,"{""x"":18,""y"":21}",0,0,reserve_a_resource_for_reachable_access,14,f888296168aff3c8,10bb4cdef4a302ae,True,actor_outcome_observed
+SS10,3,18,205,ACTION1,{},0,0,reserve_a_resource_for_reachable_access,14,10bb4cdef4a302ae,51792b06615338d6,True,actor_outcome_observed
+SS10,3,19,206,ACTION4,{},0,1,reserve_a_resource_for_reachable_access,14,10bb4cdef4a302ae,4de54e672ca83897,True,actor_outcome_observed
+SS10,3,20,207,ACTION4,{},0,2,reserve_a_resource_for_reachable_access,14,10bb4cdef4a302ae,5d85c1ca7cc3b5f4,True,actor_outcome_observed
+SS10,3,21,208,ACTION4,{},0,3,reserve_a_resource_for_reachable_access,14,10bb4cdef4a302ae,2acd75042d21a34b,True,actor_outcome_observed
+SS10,3,22,209,ACTION4,{},0,4,reserve_a_resource_for_reachable_access,14,10bb4cdef4a302ae,7de6484ff2d4f228,True,actor_outcome_observed
+SS10,3,23,210,ACTION4,{},0,5,reserve_a_resource_for_reachable_access,14,10bb4cdef4a302ae,fda4b1f2b7d46546,True,actor_outcome_observed
+SS10,3,24,211,ACTION2,{},0,6,reserve_a_resource_for_reachable_access,14,10bb4cdef4a302ae,be49e00f4851dfde,True,actor_outcome_observed
+SS10,3,25,212,ACTION2,{},0,7,reserve_a_resource_for_reachable_access,14,10bb4cdef4a302ae,095400ff37e7b282,True,actor_outcome_observed
+SS10,3,26,213,ACTION2,{},0,8,reserve_a_resource_for_reachable_access,14,10bb4cdef4a302ae,e17738e638e515b6,True,actor_outcome_observed
+SS10,3,27,214,ACTION2,{},0,9,reserve_a_resource_for_reachable_access,14,10bb4cdef4a302ae,6fd7805270802fa6,True,actor_outcome_observed
+SS10,3,28,215,ACTION4,{},0,10,reserve_a_resource_for_reachable_access,14,10bb4cdef4a302ae,53f553667b4ad492,True,actor_outcome_observed
+SS10,3,29,216,ACTION4,{},0,0,reserve_a_resource_for_reachable_access,14,53f553667b4ad492,be7b9d76203f330f,True,actor_outcome_observed
+SS10,3,30,217,ACTION6,"{""x"":30,""y"":27}",0,0,reserve_a_resource_for_reachable_access,8,be7b9d76203f330f,a49c5a44b25c2105,True,actor_outcome_observed
+SS10,3,31,218,ACTION4,{},0,0,build_the_reserved_crossing,8,a49c5a44b25c2105,49258ea31cff011b,True,actor_outcome_observed
+SS10,3,32,219,ACTION4,{},0,1,build_the_reserved_crossing,8,a49c5a44b25c2105,6b75b213482208e1,True,actor_outcome_observed
+SS10,3,33,220,ACTION2,{},0,2,build_the_reserved_crossing,8,a49c5a44b25c2105,e0edaeaf2b4b9b88,True,reserved_support_formed
+SS10,3,34,221,ACTION6,"{""x"":39,""y"":30}",0,0,reserve_a_resource_for_reachable_access,14,e0edaeaf2b4b9b88,11d87a51066faa58,True,actor_outcome_observed
+SS10,3,35,222,ACTION1,{},0,0,reserve_a_resource_for_reachable_access,14,11d87a51066faa58,58f2a9e8c40df4f0,True,actor_outcome_observed
+SS10,3,36,223,ACTION1,{},0,1,reserve_a_resource_for_reachable_access,14,11d87a51066faa58,225133396a999c03,True,actor_outcome_observed
+SS10,3,37,224,ACTION1,{},0,2,reserve_a_resource_for_reachable_access,14,11d87a51066faa58,916aff833c6af7db,True,actor_outcome_observed
+SS10,3,38,225,ACTION2,{},0,3,reserve_a_resource_for_reachable_access,14,11d87a51066faa58,16bb73e0eb13547f,True,actor_outcome_observed
+SS10,3,39,226,ACTION2,{},0,0,reserve_a_resource_for_reachable_access,14,16bb73e0eb13547f,c7c61c5fad9fe0fe,True,actor_outcome_observed
+SS10,3,40,227,ACTION2,{},0,0,reserve_a_resource_for_reachable_access,14,c7c61c5fad9fe0fe,e8169d6d8a421857,True,actor_outcome_observed
+SS10,3,41,228,ACTION6,"{""x"":36,""y"":30}",0,0,reserve_a_resource_for_reachable_access,8,e8169d6d8a421857,41865a7ceb637b39,True,actor_outcome_observed
+SS10,3,42,229,ACTION1,{},0,0,reserve_a_resource_for_reachable_access,8,41865a7ceb637b39,7cc74f72a5fa51d8,True,actor_outcome_observed
+SS10,3,43,230,ACTION1,{},0,1,reserve_a_resource_for_reachable_access,8,41865a7ceb637b39,217289c35423ef29,True,actor_outcome_observed
+SS10,3,44,231,ACTION4,{},0,2,reserve_a_resource_for_reachable_access,8,41865a7ceb637b39,57df2383347e5801,True,actor_outcome_observed
+SS10,3,45,232,ACTION4,{},0,3,reserve_a_resource_for_reachable_access,8,41865a7ceb637b39,456fcc254b936006,True,actor_outcome_observed
+SS10,3,46,233,ACTION2,{},0,4,reserve_a_resource_for_reachable_access,8,41865a7ceb637b39,15d4f1374716c85e,True,actor_outcome_observed
+SS10,3,47,234,ACTION3,{},0,5,reserve_a_resource_for_reachable_access,8,41865a7ceb637b39,72bfa32ee31c2b2b,True,actor_outcome_observed
+SS10,3,48,235,ACTION1,{},0,0,reserve_a_resource_for_reachable_access,8,72bfa32ee31c2b2b,a4e259fd8cf2e70b,True,actor_outcome_observed
+SS10,3,49,236,ACTION3,{},0,1,reserve_a_resource_for_reachable_access,8,72bfa32ee31c2b2b,e15e45da13ecacc0,True,actor_outcome_observed
+SS10,3,50,237,ACTION2,{},0,2,reserve_a_resource_for_reachable_access,8,72bfa32ee31c2b2b,d7262ebe86c2e1a4,True,actor_outcome_observed
+SS10,3,51,238,ACTION2,{},0,0,reserve_a_resource_for_reachable_access,8,d7262ebe86c2e1a4,254cfaac54001e76,True,actor_outcome_observed
+SS10,3,52,239,ACTION2,{},0,0,build_the_reserved_crossing,8,254cfaac54001e76,290b4af40428570b,True,reserved_support_formed
+SS10,3,53,240,ACTION2,{},0,0,test_the_reserved_crossing,8,290b4af40428570b,334e7b5082857676,True,actor_outcome_observed
+SS10,3,54,241,ACTION2,{},0,1,test_the_reserved_crossing,8,290b4af40428570b,053d9164e1c4c991,True,reserved_access_reached
+SS10,3,55,242,ACTION4,{},0,0,test_complete_destination_arrangement,"destination@11,13 destination@12,13",053d9164e1c4c991,0e268c3b2af211bf,True,actor_outcome_observed
+SS10,3,56,243,ACTION2,{},0,1,test_complete_destination_arrangement,"destination@11,13 destination@12,13",053d9164e1c4c991,f2081e74e3ced9f9,True,actor_outcome_observed
+SS10,3,57,244,ACTION6,"{""x"":39,""y"":30}",0,0,test_complete_destination_arrangement,"destination@11,13 destination@12,13",f2081e74e3ced9f9,a5d6ee6c9e6f8ab5,True,actor_outcome_observed
+SS10,3,58,245,ACTION3,{},0,0,test_complete_destination_arrangement,"destination@11,13 destination@12,13",a5d6ee6c9e6f8ab5,1b1253f93d78976a,True,actor_outcome_observed
+SS10,3,59,246,ACTION2,{},0,1,test_complete_destination_arrangement,"destination@11,13 destination@12,13",a5d6ee6c9e6f8ab5,a8d682354cf3bcbb,True,actor_outcome_observed
+SS10,3,60,247,ACTION2,{},0,2,test_complete_destination_arrangement,"destination@11,13 destination@12,13",a5d6ee6c9e6f8ab5,82fc2e2de8a975d7,True,actor_outcome_observed
+SS10,3,61,248,ACTION2,{},0,3,test_complete_destination_arrangement,"destination@11,13 destination@12,13",a5d6ee6c9e6f8ab5,4a8f8b0949983a34,True,actor_outcome_observed
+SS10,3,62,249,ACTION2,{},0,4,test_complete_destination_arrangement,"destination@11,13 destination@12,13",a5d6ee6c9e6f8ab5,b62de472aadd3ab1,True,official_boundary
+SS10,4,1,250,ACTION1,{},0,0,calibrate_actor_action,8,b62de472aadd3ab1,6818f808c73210f9,True,actor_outcome_observed
+SS10,4,2,251,ACTION2,{},0,0,calibrate_actor_action,8,6818f808c73210f9,1b4aa1bcb18096f3,True,actor_outcome_observed
+SS10,4,3,252,ACTION3,{},0,0,calibrate_actor_action,8,1b4aa1bcb18096f3,47272f624f33417c,True,actor_outcome_observed
+SS10,4,4,253,ACTION4,{},0,0,calibrate_actor_action,8,47272f624f33417c,c7c2b16eae3d9aef,True,actor_outcome_observed
+SS10,4,5,254,ACTION4,{},0,0,test_observed_object_interaction,"8 object@6,6",c7c2b16eae3d9aef,56369dbd8e147421,False,actor_outcome_contradicted
+SS10,4,6,255,ACTION6,"{""x"":18,""y"":30}",1,0,test_bound_spatial_experiment,14,b62de472aadd3ab1,44b657378dc5f6f2,True,verified_preparation
+SS10,4,7,256,ACTION4,{},1,0,test_bound_spatial_experiment,14,44b657378dc5f6f2,37f7f174ce8ead77,True,verified_preparation
+SS10,4,8,257,ACTION4,{},1,1,test_bound_spatial_experiment,14,44b657378dc5f6f2,a895903273096beb,True,verified_preparation
+SS10,4,9,258,ACTION1,{},1,2,test_bound_spatial_experiment,14,44b657378dc5f6f2,ed3744f720badf82,True,verified_preparation
+SS10,4,10,259,ACTION5,{},1,0,test_bound_spatial_experiment,14,ed3744f720badf82,5ab1193cd8d64776,True,measured_target_effect
+SS10,4,11,260,ACTION1,{},1,0,test_bound_spatial_experiment,14,5ab1193cd8d64776,711c74f68c760a8d,True,verified_preparation
+SS10,4,12,261,ACTION3,{},1,1,test_bound_spatial_experiment,14,5ab1193cd8d64776,4f13690f784d8402,True,verified_preparation
+SS10,4,13,262,ACTION1,{},1,2,test_bound_spatial_experiment,14,5ab1193cd8d64776,8a4298f8c46c7b17,True,verified_preparation
+SS10,4,14,263,ACTION5,{},1,0,test_bound_spatial_experiment,14,8a4298f8c46c7b17,32a4b263e27f63b3,True,verified_preparation
+SS10,4,15,264,ACTION4,{},1,0,test_bound_spatial_experiment,14,32a4b263e27f63b3,78da9c97e1c55536,True,verified_preparation
+SS10,4,16,265,ACTION4,{},1,1,test_bound_spatial_experiment,14,32a4b263e27f63b3,6742b56be0862dad,True,verified_preparation
+SS10,4,17,266,ACTION1,{},1,2,test_bound_spatial_experiment,14,32a4b263e27f63b3,eadb26ae413181bc,True,verified_preparation
+SS10,4,18,267,ACTION1,{},1,3,test_bound_spatial_experiment,14,32a4b263e27f63b3,016ceab7acf1214f,True,verified_preparation
+SS10,4,19,268,ACTION4,{},1,4,test_bound_spatial_experiment,14,32a4b263e27f63b3,9aaa224feb734cd6,True,verified_preparation
+SS10,4,20,269,ACTION6,"{""x"":15,""y"":24}",1,0,test_bound_spatial_experiment,8,9aaa224feb734cd6,49f2d20c79906abf,True,verified_preparation
+SS10,4,21,270,ACTION1,{},1,0,test_bound_spatial_experiment,8,49f2d20c79906abf,639f9d4142c3cf1c,True,verified_preparation
+SS10,4,22,271,ACTION4,{},1,1,test_bound_spatial_experiment,8,49f2d20c79906abf,65a8a8486342f07e,True,verified_preparation
+SS10,4,23,272,ACTION4,{},1,2,test_bound_spatial_experiment,8,49f2d20c79906abf,a9cd1b21cdc18464,True,verified_preparation
+SS10,4,24,273,ACTION5,{},1,0,test_bound_spatial_experiment,8,a9cd1b21cdc18464,e5218e5855e3a23c,True,verified_preparation
+SS10,4,25,274,ACTION4,{},1,0,test_bound_spatial_experiment,8,e5218e5855e3a23c,047185602da5458c,True,verified_preparation
+SS10,4,26,275,ACTION4,{},1,1,test_bound_spatial_experiment,8,e5218e5855e3a23c,b40aa7e4e908112c,True,verified_preparation
+SS10,4,27,276,ACTION1,{},1,2,test_bound_spatial_experiment,8,e5218e5855e3a23c,c2100c4f570dc7b2,True,measured_target_effect
+SS10,4,28,277,ACTION4,{},1,0,test_bound_spatial_experiment,8,c2100c4f570dc7b2,d46bd94ef2916851,True,verified_preparation
+SS10,4,29,278,ACTION2,{},1,1,test_bound_spatial_experiment,8,c2100c4f570dc7b2,6a873dbfcbfe59ee,True,verified_preparation
+SS10,4,30,279,ACTION4,{},1,2,test_bound_spatial_experiment,8,c2100c4f570dc7b2,f5120ebf10ebce2a,True,verified_preparation
+SS10,4,31,280,ACTION4,{},1,3,test_bound_spatial_experiment,8,c2100c4f570dc7b2,a628357b6c0dbda1,True,verified_preparation
+SS10,4,32,281,ACTION2,{},1,4,test_bound_spatial_experiment,8,c2100c4f570dc7b2,76a401133c55cf26,True,verified_preparation
+SS10,4,33,282,ACTION2,{},1,5,test_bound_spatial_experiment,8,c2100c4f570dc7b2,78bc5ba41933213f,True,verified_preparation
+SS10,4,34,283,ACTION6,"{""x"":39,""y"":24}",1,0,test_bound_spatial_experiment,14,78bc5ba41933213f,01d3c191e7684aea,True,verified_preparation
+SS10,4,35,284,ACTION2,{},1,0,test_bound_spatial_experiment,14,01d3c191e7684aea,e7ec6c7ef7a18d09,True,verified_preparation
+SS10,4,36,285,ACTION2,{},1,1,test_bound_spatial_experiment,14,01d3c191e7684aea,eff05de925206363,True,verified_preparation
+SS10,4,37,286,ACTION4,{},1,2,test_bound_spatial_experiment,14,01d3c191e7684aea,7125f5e7c17ffaa1,True,verified_preparation
+SS10,4,38,287,ACTION4,{},1,3,test_bound_spatial_experiment,14,01d3c191e7684aea,4f880477b4654cc9,True,verified_preparation
+SS10,4,39,288,ACTION1,{},1,4,test_bound_spatial_experiment,14,01d3c191e7684aea,8f9ff605ece4a01f,True,verified_preparation
+SS10,4,40,289,ACTION1,{},1,5,test_bound_spatial_experiment,14,01d3c191e7684aea,3b8c98aaae57c2b4,True,official_progress
+SS10,5,1,290,ACTION6,"{""x"":24,""y"":27}",1,0,test_bound_spatial_experiment,14,3b8c98aaae57c2b4,02d09c513b89d5fc,True,verified_preparation
+SS10,5,2,291,ACTION2,{},1,0,test_bound_spatial_experiment,14,02d09c513b89d5fc,f01f04b8fa325c8b,True,verified_preparation
+SS10,5,3,292,ACTION2,{},1,1,test_bound_spatial_experiment,14,02d09c513b89d5fc,285a6876f2bd310c,True,verified_preparation
+SS10,5,4,293,ACTION3,{},1,2,test_bound_spatial_experiment,14,02d09c513b89d5fc,8d117270e8b49453,True,verified_preparation
+SS10,5,5,294,ACTION1,{},1,3,test_bound_spatial_experiment,14,02d09c513b89d5fc,498290f95db208d8,True,verified_preparation
+SS10,5,6,295,ACTION3,{},1,4,test_bound_spatial_experiment,14,02d09c513b89d5fc,df01e26cd8c7e09c,True,measured_target_effect
+SS10,5,7,296,ACTION2,{},1,0,test_bound_spatial_experiment,14,df01e26cd8c7e09c,140a3edb1bcab5f6,True,verified_preparation
+SS10,5,8,297,ACTION4,{},1,1,test_bound_spatial_experiment,14,df01e26cd8c7e09c,6cff7f6764d31ddf,True,verified_preparation
+SS10,5,9,298,ACTION6,"{""x"":45,""y"":33}",1,0,test_bound_spatial_experiment,8,6cff7f6764d31ddf,add09661cec1fdc9,True,verified_preparation
+SS10,5,10,299,ACTION3,{},1,0,test_bound_spatial_experiment,8,add09661cec1fdc9,682cfd4611a2b7de,True,verified_preparation
+SS10,5,11,300,ACTION3,{},1,1,test_bound_spatial_experiment,8,add09661cec1fdc9,16254d99ac22f702,True,verified_preparation
+SS10,5,12,301,ACTION5,{},1,0,test_bound_spatial_experiment,8,16254d99ac22f702,67efc2f953c0a96d,True,verified_transfer_preparation
+SS10,5,13,302,ACTION1,{},1,0,test_bound_spatial_experiment,8,67efc2f953c0a96d,f8c18a69880a76cc,True,verified_preparation
+SS10,5,14,303,ACTION3,{},1,1,test_bound_spatial_experiment,8,67efc2f953c0a96d,89e66552e49c4419,True,verified_preparation
+SS10,5,15,304,ACTION3,{},1,2,test_bound_spatial_experiment,8,67efc2f953c0a96d,408aaa1e2fd5f032,True,verified_preparation
+SS10,5,16,305,ACTION6,"{""x"":36,""y"":18}",1,0,test_bound_spatial_experiment,14,408aaa1e2fd5f032,1bc62653212db6c9,True,verified_preparation
+SS10,5,17,306,ACTION4,{},1,0,test_bound_spatial_experiment,14,1bc62653212db6c9,94a8f7628dc3ee20,True,verified_preparation
+SS10,5,18,307,ACTION5,{},1,0,test_bound_spatial_experiment,14,94a8f7628dc3ee20,af8a40958cd1875b,True,official_progress
+SS10,6,1,308,ACTION1,{},1,0,compose_group_destination_after_access,"destination@11,3 destination@12,3",af8a40958cd1875b,3069653d7bb6eb7c,True,actor_outcome_observed
+SS10,6,2,309,ACTION6,"{""x"":12,""y"":33}",1,0,select_actor_for_relay_plan,"destination@11,3 destination@12,3",3069653d7bb6eb7c,21b8bc8cce7dc304,True,actor_outcome_observed
+SS10,6,3,310,ACTION2,{},1,0,compose_group_destination_after_access,"destination@11,3 destination@12,3",21b8bc8cce7dc304,a8080263b4e573bf,True,actor_outcome_observed
+SS10,6,4,311,ACTION2,{},1,1,compose_group_destination_after_access,"destination@11,3 destination@12,3",21b8bc8cce7dc304,cc6cbe65ee65acc8,True,actor_outcome_observed
+SS10,6,5,312,ACTION6,"{""x"":9,""y"":36}",1,0,select_actor_for_relay_plan,"destination@11,3 destination@12,3",cc6cbe65ee65acc8,193163ee7209514a,True,actor_outcome_observed
+SS10,6,6,313,ACTION4,{},1,0,compose_group_destination_after_access,"destination@11,3 destination@12,3",193163ee7209514a,d931af6a13b923cb,True,actor_outcome_observed
+SS10,6,7,314,ACTION4,{},1,1,compose_group_destination_after_access,"destination@11,3 destination@12,3",193163ee7209514a,ecd9881c3a3b1f27,True,actor_outcome_observed
+SS10,6,8,315,ACTION4,{},1,2,compose_group_destination_after_access,"destination@11,3 destination@12,3",193163ee7209514a,83f6686ce23c0589,True,actor_outcome_observed
+SS10,6,9,316,ACTION4,{},1,3,compose_group_destination_after_access,"destination@11,3 destination@12,3",193163ee7209514a,419b284d0b6012a4,True,actor_outcome_observed
+SS10,6,10,317,ACTION4,{},1,4,compose_group_destination_after_access,"destination@11,3 destination@12,3",193163ee7209514a,083a5a012929a664,True,actor_outcome_observed
+SS10,6,11,318,ACTION3,{},1,5,compose_group_destination_after_access,"destination@11,3 destination@12,3",193163ee7209514a,354ee6fd709d010e,True,actor_outcome_observed
+SS10,6,12,319,ACTION3,{},1,6,compose_group_destination_after_access,"destination@11,3 destination@12,3",193163ee7209514a,64408fa1af12bbcb,True,actor_outcome_observed
+SS10,6,13,320,ACTION3,{},1,7,compose_group_destination_after_access,"destination@11,3 destination@12,3",193163ee7209514a,5c4846ecc00e7129,True,actor_outcome_observed
+SS10,6,14,321,ACTION6,"{""x"":12,""y"":39}",1,0,select_actor_for_relay_plan,"destination@11,3 destination@12,3",5c4846ecc00e7129,e1fd5a65743d3ed5,True,actor_outcome_observed
+SS10,6,15,322,ACTION4,{},1,0,compose_group_destination_after_access,"destination@11,3 destination@12,3",e1fd5a65743d3ed5,9616f9c53305480b,True,actor_outcome_observed
+SS10,6,16,323,ACTION4,{},1,1,compose_group_destination_after_access,"destination@11,3 destination@12,3",e1fd5a65743d3ed5,022209270b73f72a,True,actor_outcome_observed
+SS10,6,17,324,ACTION1,{},1,2,compose_group_destination_after_access,"destination@11,3 destination@12,3",e1fd5a65743d3ed5,41f2ce912247c104,True,actor_outcome_observed
+SS10,6,18,325,ACTION1,{},1,3,compose_group_destination_after_access,"destination@11,3 destination@12,3",e1fd5a65743d3ed5,6b3dbbbbd1ad8d70,True,actor_outcome_observed
+SS10,6,19,326,ACTION2,{},1,4,compose_group_destination_after_access,"destination@11,3 destination@12,3",e1fd5a65743d3ed5,287c6a840140d30f,True,actor_outcome_observed
+SS10,6,20,327,ACTION2,{},1,5,compose_group_destination_after_access,"destination@11,3 destination@12,3",e1fd5a65743d3ed5,2b3b8bce531b60fb,True,actor_outcome_observed
+SS10,6,21,328,ACTION6,"{""x"":15,""y"":36}",1,0,select_actor_for_relay_plan,"destination@11,3 destination@12,3",2b3b8bce531b60fb,3dc0318fd2f9df6a,True,actor_outcome_observed
+SS10,6,22,329,ACTION4,{},1,0,compose_group_destination_after_access,"destination@11,3 destination@12,3",3dc0318fd2f9df6a,ac07999d5fd809f6,True,actor_outcome_observed
+SS10,6,23,330,ACTION4,{},1,1,compose_group_destination_after_access,"destination@11,3 destination@12,3",3dc0318fd2f9df6a,d05b04f2c6b7182e,True,actor_outcome_observed
+SS10,6,24,331,ACTION4,{},1,2,compose_group_destination_after_access,"destination@11,3 destination@12,3",3dc0318fd2f9df6a,adf0c29127eb2cce,True,actor_outcome_observed
+SS10,6,25,332,ACTION4,{},1,3,compose_group_destination_after_access,"destination@11,3 destination@12,3",3dc0318fd2f9df6a,3a62ebdff3a9b331,True,actor_outcome_observed
+SS10,6,26,333,ACTION5,{},1,4,compose_group_destination_after_access,"destination@11,3 destination@12,3",3dc0318fd2f9df6a,9c1a859170c7221b,True,actor_outcome_observed
+SS10,6,27,334,ACTION4,{},1,0,compose_group_destination_after_access,"destination@11,3 destination@12,3",9c1a859170c7221b,bac93187e7491c50,True,actor_outcome_observed
+SS10,6,28,335,ACTION4,{},1,1,compose_group_destination_after_access,"destination@11,3 destination@12,3",9c1a859170c7221b,40e9b63f1df6df55,True,actor_outcome_observed
+SS10,6,29,336,ACTION6,"{""x"":18,""y"":39}",1,0,select_actor_for_relay_plan,"destination@11,3 destination@12,3",40e9b63f1df6df55,fe4254cf5cbb48ed,True,actor_outcome_observed
+SS10,6,30,337,ACTION4,{},1,0,compose_group_destination_after_access,"destination@11,3 destination@12,3",fe4254cf5cbb48ed,a642099a9e969c7f,True,actor_outcome_observed
+SS10,6,31,338,ACTION4,{},1,1,compose_group_destination_after_access,"destination@11,3 destination@12,3",fe4254cf5cbb48ed,18a436b9e377d8dd,True,actor_outcome_observed
+SS10,6,32,339,ACTION1,{},1,2,compose_group_destination_after_access,"destination@11,3 destination@12,3",fe4254cf5cbb48ed,3c2ddcd1a2bfe0c1,True,actor_outcome_observed
+SS10,6,33,340,ACTION1,{},1,3,compose_group_destination_after_access,"destination@11,3 destination@12,3",fe4254cf5cbb48ed,73c5c732cc99cd37,True,actor_outcome_observed
+SS10,6,34,341,ACTION1,{},1,4,compose_group_destination_after_access,"destination@11,3 destination@12,3",fe4254cf5cbb48ed,37d12f686dd28015,True,actor_outcome_observed
+SS10,6,35,342,ACTION6,"{""x"":33,""y"":36}",1,0,select_actor_for_relay_plan,"destination@11,3 destination@12,3",37d12f686dd28015,f43299f3b8f4dbc7,True,actor_outcome_observed
+SS10,6,36,343,ACTION2,{},1,0,compose_group_destination_after_access,"destination@11,3 destination@12,3",f43299f3b8f4dbc7,c011b423525818da,True,actor_outcome_observed
+SS10,6,37,344,ACTION4,{},1,1,compose_group_destination_after_access,"destination@11,3 destination@12,3",f43299f3b8f4dbc7,b5d7e1226a826916,True,actor_outcome_observed
+SS10,6,38,345,ACTION1,{},1,2,compose_group_destination_after_access,"destination@11,3 destination@12,3",f43299f3b8f4dbc7,be16ddce55a85120,True,actor_outcome_observed
+SS10,6,39,346,ACTION1,{},1,3,compose_group_destination_after_access,"destination@11,3 destination@12,3",f43299f3b8f4dbc7,e7f959e26774a22f,True,actor_outcome_observed
+SS10,6,40,347,ACTION1,{},1,4,compose_group_destination_after_access,"destination@11,3 destination@12,3",f43299f3b8f4dbc7,f024ab3bd3b933b9,True,actor_outcome_observed
+SS10,6,41,348,ACTION5,{},1,5,compose_group_destination_after_access,"destination@11,3 destination@12,3",f43299f3b8f4dbc7,16c21649d3113316,True,actor_outcome_observed
+SS10,6,42,349,ACTION1,{},1,0,compose_group_destination_after_access,"destination@11,3 destination@12,3",16c21649d3113316,2b482bdfdfae9c1d,True,actor_outcome_observed
+SS10,6,43,350,ACTION4,{},1,1,compose_group_destination_after_access,"destination@11,3 destination@12,3",16c21649d3113316,c32df546f9a50eca,True,actor_outcome_observed
+SS10,6,44,351,ACTION1,{},1,2,compose_group_destination_after_access,"destination@11,3 destination@12,3",16c21649d3113316,c3c88a635d46402c,True,actor_outcome_observed
+SS10,6,45,352,ACTION3,{},1,3,compose_group_destination_after_access,"destination@11,3 destination@12,3",16c21649d3113316,29639db3a5e706cc,True,actor_outcome_observed
+SS10,6,46,353,ACTION3,{},1,4,compose_group_destination_after_access,"destination@11,3 destination@12,3",16c21649d3113316,aaff261bbd476aa4,True,actor_outcome_observed
+SS10,6,47,354,ACTION1,{},1,5,compose_group_destination_after_access,"destination@11,3 destination@12,3",16c21649d3113316,13ad74d0c1f88ff9,True,actor_outcome_observed
+SS10,6,48,355,ACTION6,"{""x"":24,""y"":30}",1,0,select_actor_for_relay_plan,"destination@11,3 destination@12,3",13ad74d0c1f88ff9,cd2ecee7022ca713,True,actor_outcome_observed
+SS10,6,49,356,ACTION2,{},1,0,compose_group_destination_after_access,"destination@11,3 destination@12,3",cd2ecee7022ca713,b0ba53199d5b5170,True,actor_outcome_observed
+SS10,6,50,357,ACTION2,{},1,1,compose_group_destination_after_access,"destination@11,3 destination@12,3",cd2ecee7022ca713,940bddc3b6f37951,True,actor_outcome_observed
+SS10,6,51,358,ACTION4,{},1,2,compose_group_destination_after_access,"destination@11,3 destination@12,3",cd2ecee7022ca713,98757fc1eecc9b68,True,actor_outcome_observed
+SS10,6,52,359,ACTION4,{},1,3,compose_group_destination_after_access,"destination@11,3 destination@12,3",cd2ecee7022ca713,1b7c20da9113bda2,True,actor_outcome_observed
+SS10,6,53,360,ACTION4,{},1,4,compose_group_destination_after_access,"destination@11,3 destination@12,3",cd2ecee7022ca713,b4bb1bc01c2588f9,True,actor_outcome_observed
+SS10,6,54,361,ACTION4,{},1,5,compose_group_destination_after_access,"destination@11,3 destination@12,3",cd2ecee7022ca713,2dbba603d3302094,True,actor_outcome_observed
+SS10,6,55,362,ACTION1,{},1,6,compose_group_destination_after_access,"destination@11,3 destination@12,3",cd2ecee7022ca713,d9dca2eac4021408,True,actor_outcome_observed
+SS10,6,56,363,ACTION1,{},1,7,compose_group_destination_after_access,"destination@11,3 destination@12,3",cd2ecee7022ca713,ff25ae170251845a,True,actor_outcome_observed
+SS10,6,57,364,ACTION1,{},1,8,compose_group_destination_after_access,"destination@11,3 destination@12,3",cd2ecee7022ca713,a18701a8b578f0ed,True,actor_outcome_observed
+SS10,6,58,365,ACTION1,{},1,9,compose_group_destination_after_access,"destination@11,3 destination@12,3",cd2ecee7022ca713,bea9e0056c07f2ee,True,actor_outcome_observed
+SS10,6,59,366,ACTION4,{},1,10,compose_group_destination_after_access,"destination@11,3 destination@12,3",cd2ecee7022ca713,95024a51cbde8248,True,actor_outcome_observed
+SS10,6,60,367,ACTION3,{},1,11,compose_group_destination_after_access,"destination@11,3 destination@12,3",cd2ecee7022ca713,28b13216e395bbed,True,actor_outcome_observed
+SS10,6,61,368,ACTION1,{},1,12,compose_group_destination_after_access,"destination@11,3 destination@12,3",cd2ecee7022ca713,c1b7c82ffe90934e,True,actor_outcome_observed
+SS10,6,62,369,ACTION6,"{""x"":33,""y"":21}",1,0,select_actor_for_relay_plan,"destination@11,3 destination@12,3",c1b7c82ffe90934e,995b3e263c0e9f20,True,actor_outcome_observed
+SS10,6,63,370,ACTION2,{},1,0,compose_group_destination_after_access,"destination@11,3 destination@12,3",995b3e263c0e9f20,4a425468931efb82,True,actor_outcome_observed
+SS10,6,64,371,ACTION3,{},1,1,compose_group_destination_after_access,"destination@11,3 destination@12,3",995b3e263c0e9f20,9d0afb8ba8e25094,True,actor_outcome_observed
+SS10,6,65,372,ACTION5,{},1,2,compose_group_destination_after_access,"destination@11,3 destination@12,3",995b3e263c0e9f20,04694f9da4759603,True,actor_outcome_observed
+SS10,6,66,373,ACTION1,{},1,0,compose_group_destination_after_access,"destination@11,3 destination@12,3",04694f9da4759603,e5e8de48be6dcfaf,True,actor_outcome_observed
+SS10,6,67,374,ACTION6,"{""x"":36,""y"":21}",1,0,select_actor_for_relay_plan,"destination@11,3 destination@12,3",e5e8de48be6dcfaf,bd05b97d2cea3951,True,actor_outcome_observed
+SS10,6,68,375,ACTION3,{},1,0,compose_group_destination_after_access,"destination@11,3 destination@12,3",bd05b97d2cea3951,eae77d9fbeba4fb5,True,actor_outcome_observed
+SS10,6,69,376,ACTION2,{},1,1,compose_group_destination_after_access,"destination@11,3 destination@12,3",bd05b97d2cea3951,2e986b1a492498ba,True,actor_outcome_observed
+SS10,6,70,377,ACTION3,{},1,2,compose_group_destination_after_access,"destination@11,3 destination@12,3",bd05b97d2cea3951,dcb1f7249d854fa8,True,actor_outcome_observed
+SS10,6,71,378,ACTION5,{},1,3,compose_group_destination_after_access,"destination@11,3 destination@12,3",bd05b97d2cea3951,0159999393d81abc,True,actor_outcome_observed
+SS10,6,72,379,ACTION3,{},1,0,compose_group_destination_after_access,"destination@11,3 destination@12,3",0159999393d81abc,0c8caf61dde98336,True,actor_outcome_observed
+SS10,6,73,380,ACTION1,{},1,1,compose_group_destination_after_access,"destination@11,3 destination@12,3",0159999393d81abc,d48c20eb8f7c23be,True,official_boundary
+SS10,7,1,381,ACTION5,{},1,0,test_observed_object_interaction,"14 object@9,6",d48c20eb8f7c23be,d48c20eb8f7c23be,False,actor_outcome_contradicted
+SS10,7,2,382,ACTION5,{},1,0,test_observed_object_interaction,"14 object@11,6",d48c20eb8f7c23be,d48c20eb8f7c23be,False,actor_outcome_contradicted
+SS10,7,3,383,ACTION5,{},1,0,test_observed_object_interaction,"14 object@10,7",d48c20eb8f7c23be,d48c20eb8f7c23be,False,actor_outcome_contradicted
+SS10,7,4,384,ACTION6,"{""x"":33,""y"":21}",1,0,compare_element_responses,14,d48c20eb8f7c23be,85c3c09d74c2f995,True,element_responses_measured
+SS10,7,5,385,ACTION6,"{""x"":33,""y"":21}",1,0,compare_element_responses,14,85c3c09d74c2f995,85c3c09d74c2f995,True,element_responses_measured
+SS10,7,6,386,ACTION5,{},1,0,compare_element_responses,14,85c3c09d74c2f995,85c3c09d74c2f995,True,element_responses_measured
+SS10,7,7,387,ACTION1,{},1,0,compare_element_responses,14,85c3c09d74c2f995,61aa768bb7e802e9,True,element_responses_measured
+SS10,7,8,388,ACTION6,"{""x"":33,""y"":21}",1,0,compare_element_responses,14,61aa768bb7e802e9,61aa768bb7e802e9,True,element_responses_measured
+SS10,7,9,389,ACTION5,{},1,0,compare_element_responses,14,61aa768bb7e802e9,61aa768bb7e802e9,True,element_responses_measured
+SS10,7,10,390,ACTION1,{},1,0,compare_element_responses,14,61aa768bb7e802e9,61aa768bb7e802e9,True,element_responses_measured
+SS10,7,11,391,ACTION2,{},1,0,compare_element_responses,14,61aa768bb7e802e9,b7cb9aaffa127e88,True,element_responses_measured
+SS10,7,12,392,ACTION6,"{""x"":33,""y"":24}",1,0,compare_element_responses,14,b7cb9aaffa127e88,b7cb9aaffa127e88,True,element_responses_measured
+SS10,7,13,393,ACTION5,{},1,0,compare_element_responses,14,b7cb9aaffa127e88,b7cb9aaffa127e88,True,element_responses_measured
+SS10,7,14,394,ACTION1,{},1,0,compare_element_responses,14,b7cb9aaffa127e88,d0d96892a868d4ae,True,element_responses_measured
+SS10,7,15,395,ACTION6,"{""x"":33,""y"":24}",1,0,compare_element_responses,14,d0d96892a868d4ae,d0d96892a868d4ae,True,element_responses_measured
+SS10,7,16,396,ACTION5,{},1,0,compare_element_responses,14,d0d96892a868d4ae,d0d96892a868d4ae,True,element_responses_measured
+SS10,7,17,397,ACTION1,{},1,0,compare_element_responses,14,d0d96892a868d4ae,d0d96892a868d4ae,True,element_responses_measured
+SS10,7,18,398,ACTION2,{},1,0,compare_element_responses,14,d0d96892a868d4ae,c1620705f7bf68d0,True,element_responses_measured
+SS10,7,19,399,ACTION6,"{""x"":33,""y"":27}",1,0,compare_element_responses,14,c1620705f7bf68d0,c1620705f7bf68d0,True,element_responses_measured
+SS10,7,20,400,ACTION5,{},1,0,compare_element_responses,14,c1620705f7bf68d0,c1620705f7bf68d0,True,element_responses_measured
+SS10,7,21,401,ACTION1,{},1,0,compare_element_responses,14,c1620705f7bf68d0,b1b0c10caa3da052,True,element_responses_measured
+SS10,7,22,402,ACTION6,"{""x"":33,""y"":27}",1,0,compare_element_responses,14,b1b0c10caa3da052,b1b0c10caa3da052,True,element_responses_measured
+SS10,7,23,403,ACTION5,{},1,0,compare_element_responses,14,b1b0c10caa3da052,b1b0c10caa3da052,True,element_responses_measured
+SS10,7,24,404,ACTION1,{},1,0,compare_element_responses,14,b1b0c10caa3da052,b1b0c10caa3da052,True,element_responses_measured
+SS10,7,25,405,ACTION2,{},1,0,compare_element_responses,14,b1b0c10caa3da052,c1620705f7bf68d0,True,element_responses_measured
+SS10,7,26,406,ACTION1,{},1,0,restore_reference_for_element_tests,14,c1620705f7bf68d0,b1b0c10caa3da052,True,return_step_verified
+SS10,7,27,407,ACTION3,{},1,0,compare_element_responses,14,b1b0c10caa3da052,f20736d088467b38,True,element_responses_measured
+SS10,7,28,408,ACTION6,"{""x"":33,""y"":27}",1,0,compare_element_responses,14,f20736d088467b38,f20736d088467b38,True,element_responses_measured
+SS10,7,29,409,ACTION5,{},1,0,compare_element_responses,14,f20736d088467b38,f20736d088467b38,True,element_responses_measured
+SS10,7,30,410,ACTION1,{},1,0,compare_element_responses,14,f20736d088467b38,b1b0c10caa3da052,True,element_responses_measured
+SS10,7,31,411,ACTION3,{},1,0,restore_reference_for_element_tests,14,b1b0c10caa3da052,f20736d088467b38,True,return_step_verified
+SS10,7,32,412,ACTION2,{},1,0,compare_element_responses,14,f20736d088467b38,c1620705f7bf68d0,True,element_responses_measured
+SS10,7,33,413,ACTION1,{},1,0,restore_reference_for_element_tests,14,c1620705f7bf68d0,b1b0c10caa3da052,True,return_step_verified
+SS10,7,34,414,ACTION5,{},1,0,test_observed_object_interaction,"14 object@11,8",b1b0c10caa3da052,b1b0c10caa3da052,False,actor_outcome_contradicted
+SS10,7,35,415,ACTION1,{},1,0,test_observed_object_interaction,"14 object@10,7",b1b0c10caa3da052,b1b0c10caa3da052,False,actor_outcome_contradicted
+SS10,7,36,416,ACTION5,{},1,0,test_observed_object_interaction,"14 object@10,7",b1b0c10caa3da052,b1b0c10caa3da052,False,actor_outcome_contradicted
+SS10,7,37,417,ACTION1,{},1,0,test_reachable_object_composition,14,b1b0c10caa3da052,b1b0c10caa3da052,False,actor_outcome_contradicted
+SS10,7,38,418,ACTION1,{},1,0,compose_object_with_stationary_mark,14,b1b0c10caa3da052,b1b0c10caa3da052,False,actor_outcome_contradicted
+SS10,7,39,419,ACTION5,{},1,0,calibrate_actor_action,14,b1b0c10caa3da052,b1b0c10caa3da052,False,actor_outcome_contradicted
+SS10,7,40,420,ACTION3,{},1,0,restore_reference_for_element_tests,14,b1b0c10caa3da052,f20736d088467b38,True,return_step_verified
+SS10,7,41,421,ACTION3,{},1,0,compare_element_responses,14,f20736d088467b38,f20736d088467b38,True,element_responses_measured
+SS10,7,42,422,ACTION4,{},1,0,compare_element_responses,14,f20736d088467b38,a88de05451352195,True,element_responses_measured
+SS10,7,43,423,ACTION6,"{""x"":36,""y"":27}",1,0,compare_element_responses,14,a88de05451352195,a88de05451352195,True,element_responses_measured
+SS10,7,44,424,ACTION5,{},1,0,compare_element_responses,14,a88de05451352195,a88de05451352195,True,element_responses_measured
+SS10,7,45,425,ACTION1,{},1,0,compare_element_responses,14,a88de05451352195,909a3edb7cc4adbc,True,element_responses_measured
+SS10,7,46,426,ACTION6,"{""x"":36,""y"":24}",1,0,compare_element_responses,14,909a3edb7cc4adbc,909a3edb7cc4adbc,True,element_responses_measured
+SS10,7,47,427,ACTION5,{},1,0,compare_element_responses,14,909a3edb7cc4adbc,909a3edb7cc4adbc,True,element_responses_measured
+SS10,7,48,428,ACTION1,{},1,0,compare_element_responses,14,909a3edb7cc4adbc,a0fa8ee2f262c23f,True,element_responses_measured
+SS10,7,49,429,ACTION6,"{""x"":36,""y"":21}",1,0,compare_element_responses,14,a0fa8ee2f262c23f,a0fa8ee2f262c23f,True,element_responses_measured
+SS10,7,50,430,ACTION5,{},1,0,compare_element_responses,14,a0fa8ee2f262c23f,a0fa8ee2f262c23f,True,element_responses_measured
+SS10,7,51,431,ACTION1,{},1,0,compare_element_responses,14,a0fa8ee2f262c23f,947a9fc6ca081efe,True,element_responses_measured
+SS10,7,52,432,ACTION6,"{""x"":36,""y"":18}",1,0,compare_element_responses,14,947a9fc6ca081efe,947a9fc6ca081efe,True,element_responses_measured
+SS10,7,53,433,ACTION5,{},1,0,compare_element_responses,14,947a9fc6ca081efe,947a9fc6ca081efe,True,element_responses_measured
+SS10,7,54,434,ACTION1,{},1,0,compare_element_responses,14,947a9fc6ca081efe,6d286967f8c7f026,True,element_responses_measured
+SS10,7,55,435,ACTION6,"{""x"":36,""y"":15}",1,0,compare_element_responses,14,6d286967f8c7f026,6d286967f8c7f026,True,element_responses_measured
+SS10,7,56,436,ACTION5,{},1,0,compare_element_responses,14,6d286967f8c7f026,6d286967f8c7f026,True,element_responses_measured
+SS10,7,57,437,ACTION1,{},1,0,compare_element_responses,14,6d286967f8c7f026,1476389d9da859bf,True,element_responses_measured
+SS10,7,58,438,ACTION6,"{""x"":36,""y"":12}",1,0,compare_element_responses,14,1476389d9da859bf,1476389d9da859bf,True,element_responses_measured
+SS10,7,59,439,ACTION5,{},1,0,compare_element_responses,14,1476389d9da859bf,1476389d9da859bf,True,element_responses_measured
+SS10,7,60,440,ACTION1,{},1,0,compare_element_responses,14,1476389d9da859bf,1476389d9da859bf,True,element_responses_measured
+SS10,7,61,441,ACTION2,{},1,0,compare_element_responses,14,1476389d9da859bf,40ca8b2c6e3dae60,True,element_responses_measured
+SS10,7,62,442,ACTION6,"{""x"":36,""y"":15}",1,0,compare_element_responses,14,40ca8b2c6e3dae60,40ca8b2c6e3dae60,True,element_responses_measured
+SS10,7,63,443,ACTION5,{},1,0,compare_element_responses,14,40ca8b2c6e3dae60,40ca8b2c6e3dae60,True,element_responses_measured
+SS10,7,64,444,ACTION1,{},1,0,compare_element_responses,14,40ca8b2c6e3dae60,1476389d9da859bf,True,element_responses_measured
+SS10,7,65,445,ACTION2,{},1,0,restore_reference_for_element_tests,14,1476389d9da859bf,40ca8b2c6e3dae60,True,return_step_verified
+SS10,7,66,446,ACTION2,{},1,0,compare_element_responses,14,40ca8b2c6e3dae60,3b77e5497cbe169d,True,element_responses_measured
+SS10,7,67,447,ACTION6,"{""x"":36,""y"":18}",1,0,compare_element_responses,14,3b77e5497cbe169d,3b77e5497cbe169d,True,element_responses_measured
+SS10,7,68,448,ACTION5,{},1,0,compare_element_responses,14,3b77e5497cbe169d,3b77e5497cbe169d,True,element_responses_measured
+SS10,7,69,449,ACTION1,{},1,0,compare_element_responses,14,3b77e5497cbe169d,6d286967f8c7f026,True,element_responses_measured
+SS10,7,70,450,ACTION1,{},1,0,restore_reference_for_element_tests,14,6d286967f8c7f026,1476389d9da859bf,True,return_step_verified
+SS10,7,71,451,ACTION2,{},1,0,restore_reference_for_element_tests,14,1476389d9da859bf,40ca8b2c6e3dae60,True,return_step_verified
+SS10,7,72,452,ACTION5,{},1,0,test_observed_object_interaction,"14 object@11,3",40ca8b2c6e3dae60,40ca8b2c6e3dae60,False,actor_outcome_contradicted
+SS10,7,73,453,ACTION5,{},1,0,test_observed_object_interaction,"14 object@12,4",40ca8b2c6e3dae60,40ca8b2c6e3dae60,False,actor_outcome_contradicted
+SS10,7,74,454,ACTION5,{},1,0,test_observed_object_interaction,"14 object@11,5",40ca8b2c6e3dae60,40ca8b2c6e3dae60,False,actor_outcome_contradicted
+SS10,7,75,455,ACTION5,{},1,0,test_observed_object_interaction,"14 object@10,4",40ca8b2c6e3dae60,40ca8b2c6e3dae60,False,actor_outcome_contradicted
+SS10,7,76,456,ACTION5,{},1,0,calibrate_actor_action,14,40ca8b2c6e3dae60,40ca8b2c6e3dae60,False,actor_outcome_contradicted
+SS10,7,77,457,ACTION2,{},1,0,restore_reference_for_element_tests,14,40ca8b2c6e3dae60,3b77e5497cbe169d,True,return_step_verified
+SS10,7,78,458,ACTION2,{},1,0,compare_element_responses,14,3b77e5497cbe169d,56b09fcd4867f570,True,element_responses_measured
+SS10,7,79,459,ACTION6,"{""x"":36,""y"":21}",1,0,compare_element_responses,14,56b09fcd4867f570,56b09fcd4867f570,True,element_responses_measured
+SS10,7,80,460,ACTION5,{},1,0,compare_element_responses,14,56b09fcd4867f570,56b09fcd4867f570,True,element_responses_measured
+SS10,7,81,461,ACTION1,{},1,0,compare_element_responses,14,56b09fcd4867f570,947a9fc6ca081efe,True,element_responses_measured
+SS10,7,82,462,ACTION1,{},1,0,restore_reference_for_element_tests,14,947a9fc6ca081efe,6d286967f8c7f026,True,return_step_verified
+SS10,7,83,463,ACTION1,{},1,0,restore_reference_for_element_tests,14,6d286967f8c7f026,1476389d9da859bf,True,return_step_verified
+SS10,7,84,464,ACTION5,{},1,0,test_observed_object_interaction,"14 object@12,3",1476389d9da859bf,1476389d9da859bf,False,actor_outcome_contradicted
+SS10,7,85,465,ACTION5,{},1,0,test_observed_object_interaction,"14 object@11,4",1476389d9da859bf,1476389d9da859bf,False,actor_outcome_contradicted
+SS10,7,86,466,ACTION5,{},1,0,test_observed_object_interaction,"14 object@10,3",1476389d9da859bf,1476389d9da859bf,False,actor_outcome_contradicted
+SS10,7,87,467,ACTION5,{},1,0,calibrate_actor_action,14,1476389d9da859bf,1476389d9da859bf,False,actor_outcome_contradicted
+SS10,7,88,468,ACTION2,{},1,0,restore_reference_for_element_tests,14,1476389d9da859bf,40ca8b2c6e3dae60,True,return_step_verified
+SS10,7,89,469,ACTION2,{},1,0,restore_reference_for_element_tests,14,40ca8b2c6e3dae60,3b77e5497cbe169d,True,return_step_verified
+SS10,7,90,470,ACTION5,{},1,0,test_observed_object_interaction,"14 object@11,4",3b77e5497cbe169d,3b77e5497cbe169d,False,actor_outcome_contradicted
+SS10,7,91,471,ACTION5,{},1,0,test_observed_object_interaction,"14 object@10,5",3b77e5497cbe169d,3b77e5497cbe169d,False,actor_outcome_contradicted
+SS10,7,92,472,ACTION5,{},1,0,test_observed_object_interaction,"14 object@12,5",3b77e5497cbe169d,3b77e5497cbe169d,False,actor_outcome_contradicted
+SS10,7,93,473,ACTION5,{},1,0,test_observed_object_interaction,"14 object@11,6",3b77e5497cbe169d,3b77e5497cbe169d,False,actor_outcome_contradicted
+SS10,7,94,474,ACTION5,{},1,0,calibrate_actor_action,14,3b77e5497cbe169d,3b77e5497cbe169d,False,actor_outcome_contradicted
+SS10,7,95,475,ACTION2,{},1,0,restore_reference_for_element_tests,14,3b77e5497cbe169d,56b09fcd4867f570,True,return_step_verified
+SS10,7,96,476,ACTION2,{},1,0,compare_element_responses,14,56b09fcd4867f570,45263755df8eb7ab,True,element_responses_measured
+SS10,7,97,477,ACTION6,"{""x"":36,""y"":24}",1,0,compare_element_responses,14,45263755df8eb7ab,45263755df8eb7ab,True,element_responses_measured
+SS10,7,98,478,ACTION5,{},1,0,compare_element_responses,14,45263755df8eb7ab,45263755df8eb7ab,True,element_responses_measured
+SS10,7,99,479,ACTION1,{},1,0,compare_element_responses,14,45263755df8eb7ab,a0fa8ee2f262c23f,True,element_responses_measured
+SS10,7,100,480,ACTION1,{},1,0,restore_reference_for_element_tests,14,a0fa8ee2f262c23f,947a9fc6ca081efe,True,return_step_verified
+SS10,7,101,481,ACTION1,{},1,0,restore_reference_for_element_tests,14,947a9fc6ca081efe,6d286967f8c7f026,True,return_step_verified
+SS10,7,102,482,ACTION1,{},1,0,restore_reference_for_element_tests,14,6d286967f8c7f026,1476389d9da859bf,True,return_step_verified
+SS10,7,103,483,ACTION2,{},1,0,restore_reference_for_element_tests,14,1476389d9da859bf,40ca8b2c6e3dae60,True,return_step_verified
+SS10,7,104,484,ACTION2,{},1,0,restore_reference_for_element_tests,14,40ca8b2c6e3dae60,3b77e5497cbe169d,True,return_step_verified
+SS10,7,105,485,ACTION2,{},1,0,restore_reference_for_element_tests,14,3b77e5497cbe169d,56b09fcd4867f570,True,return_step_verified
+SS10,7,106,486,ACTION5,{},1,0,test_observed_object_interaction,"14 object@11,5",56b09fcd4867f570,56b09fcd4867f570,False,actor_outcome_contradicted
+SS10,7,107,487,ACTION3,{},1,0,test_observed_object_interaction,"14 object@12,6",56b09fcd4867f570,abff2b66b194a0f1,True,actor_outcome_observed
+SS10,7,108,488,ACTION6,"{""x"":33,""y"":21}",1,0,compare_element_responses,14,abff2b66b194a0f1,abff2b66b194a0f1,True,element_responses_measured
+SS10,7,109,489,ACTION5,{},1,0,compare_element_responses,14,abff2b66b194a0f1,abff2b66b194a0f1,True,element_responses_measured
+SS10,7,110,490,ACTION1,{},1,0,compare_element_responses,14,abff2b66b194a0f1,8f4e28de6034ea6b,True,element_responses_measured
+SS10,7,111,491,ACTION6,"{""x"":33,""y"":18}",1,0,compare_element_responses,14,8f4e28de6034ea6b,8f4e28de6034ea6b,True,element_responses_measured
+SS10,7,112,492,ACTION5,{},1,0,compare_element_responses,14,8f4e28de6034ea6b,8f4e28de6034ea6b,True,element_responses_measured
+SS10,7,113,493,ACTION1,{},1,0,compare_element_responses,14,8f4e28de6034ea6b,8f4e28de6034ea6b,True,element_responses_measured
+SS10,7,114,494,ACTION2,{},1,0,compare_element_responses,14,8f4e28de6034ea6b,b4a528469a9f23a2,True,element_responses_measured
+SS10,7,115,495,ACTION6,"{""x"":33,""y"":18}",1,0,compare_element_responses,14,b4a528469a9f23a2,b4a528469a9f23a2,True,element_responses_measured
+SS10,7,116,496,ACTION5,{},1,0,compare_element_responses,14,b4a528469a9f23a2,b4a528469a9f23a2,True,element_responses_measured
+SS10,7,117,497,ACTION1,{},1,0,compare_element_responses,14,b4a528469a9f23a2,8f4e28de6034ea6b,True,element_responses_measured
+SS10,7,118,498,ACTION2,{},1,0,restore_reference_for_element_tests,14,8f4e28de6034ea6b,b4a528469a9f23a2,True,return_step_verified
+SS10,7,119,499,ACTION2,{},1,0,compare_element_responses,14,b4a528469a9f23a2,b4a528469a9f23a2,True,element_responses_measured
+SS10,7,120,500,ACTION3,{},1,0,compare_element_responses,14,b4a528469a9f23a2,4ebad0e0e2ab9fbb,True,element_responses_measured
+SS10,7,121,501,ACTION6,"{""x"":33,""y"":18}",1,0,compare_element_responses,14,4ebad0e0e2ab9fbb,4ebad0e0e2ab9fbb,True,element_responses_measured
+SS10,7,122,502,ACTION5,{},1,0,compare_element_responses,14,4ebad0e0e2ab9fbb,4ebad0e0e2ab9fbb,True,element_responses_measured
+SS10,7,123,503,ACTION1,{},1,0,compare_element_responses,14,4ebad0e0e2ab9fbb,8f4e28de6034ea6b,True,element_responses_measured
+SS10,7,124,504,ACTION2,{},1,0,restore_reference_for_element_tests,14,8f4e28de6034ea6b,b4a528469a9f23a2,True,return_step_verified
+SS10,7,125,505,ACTION5,{},1,0,test_observed_object_interaction,"14 object@11,5",b4a528469a9f23a2,b4a528469a9f23a2,False,actor_outcome_contradicted
+SS10,7,126,506,ACTION5,{},1,0,test_observed_object_interaction,"14 object@10,4",b4a528469a9f23a2,b4a528469a9f23a2,False,actor_outcome_contradicted
+SS10,7,127,507,ACTION5,{},1,0,test_observed_object_interaction,"14 object@10,6",b4a528469a9f23a2,b4a528469a9f23a2,False,actor_outcome_contradicted
+SS10,7,128,508,ACTION5,{},1,0,calibrate_actor_action,14,b4a528469a9f23a2,b4a528469a9f23a2,False,actor_outcome_contradicted
+SS10,7,129,509,ACTION3,{},1,0,restore_reference_for_element_tests,14,b4a528469a9f23a2,4ebad0e0e2ab9fbb,True,return_step_verified
+SS10,7,130,510,ACTION2,{},1,0,compare_element_responses,14,4ebad0e0e2ab9fbb,b4a528469a9f23a2,True,element_responses_measured
+SS10,7,131,511,ACTION3,{},1,0,restore_reference_for_element_tests,14,b4a528469a9f23a2,4ebad0e0e2ab9fbb,True,return_step_verified
+SS10,7,132,512,ACTION3,{},1,0,compare_element_responses,14,4ebad0e0e2ab9fbb,4ebad0e0e2ab9fbb,True,element_responses_measured
+SS10,7,133,513,ACTION4,{},1,0,compare_element_responses,14,4ebad0e0e2ab9fbb,e35b4c20f01a7a98,True,element_responses_measured
+SS10,7,134,514,ACTION6,"{""x"":36,""y"":18}",1,0,compare_element_responses,14,e35b4c20f01a7a98,e35b4c20f01a7a98,True,element_responses_measured
+SS10,7,135,515,ACTION5,{},1,0,compare_element_responses,14,e35b4c20f01a7a98,e35b4c20f01a7a98,True,element_responses_measured
+SS10,7,136,516,ACTION1,{},1,0,compare_element_responses,14,e35b4c20f01a7a98,f1971ce3c23eb374,True,element_responses_measured
+SS10,7,137,517,ACTION6,"{""x"":36,""y"":15}",1,0,compare_element_responses,14,f1971ce3c23eb374,f1971ce3c23eb374,True,element_responses_measured
+SS10,7,138,518,ACTION5,{},1,0,compare_element_responses,14,f1971ce3c23eb374,f1971ce3c23eb374,True,element_responses_measured
+SS10,7,139,519,ACTION1,{},1,0,compare_element_responses,14,f1971ce3c23eb374,cc6e41b6732f01ea,True,element_responses_measured
+SS10,7,140,520,ACTION6,"{""x"":36,""y"":12}",1,0,compare_element_responses,14,cc6e41b6732f01ea,cc6e41b6732f01ea,True,element_responses_measured
+SS10,7,141,521,ACTION5,{},1,0,compare_element_responses,14,cc6e41b6732f01ea,cc6e41b6732f01ea,True,element_responses_measured
+SS10,7,142,522,ACTION1,{},1,0,compare_element_responses,14,cc6e41b6732f01ea,cc6e41b6732f01ea,True,element_responses_measured
+SS10,7,143,523,ACTION2,{},1,0,compare_element_responses,14,cc6e41b6732f01ea,cb7cc572596825e2,True,element_responses_measured
+SS10,7,144,524,ACTION6,"{""x"":36,""y"":15}",1,0,compare_element_responses,14,cb7cc572596825e2,cb7cc572596825e2,True,element_responses_measured
+SS10,7,145,525,ACTION5,{},1,0,compare_element_responses,14,cb7cc572596825e2,cb7cc572596825e2,True,element_responses_measured
+SS10,7,146,526,ACTION1,{},1,0,compare_element_responses,14,cb7cc572596825e2,cc6e41b6732f01ea,True,element_responses_measured
+SS10,7,147,527,ACTION2,{},1,0,restore_reference_for_element_tests,14,cc6e41b6732f01ea,cb7cc572596825e2,True,return_step_verified
+SS10,7,148,528,ACTION2,{},1,0,compare_element_responses,14,cb7cc572596825e2,172b0c02c705ed79,True,element_responses_measured
+SS10,7,149,529,ACTION6,"{""x"":36,""y"":18}",1,0,compare_element_responses,14,172b0c02c705ed79,172b0c02c705ed79,True,element_responses_measured
+SS10,7,150,530,ACTION4,{},1,0,,,,ee0863dc94f37f03,,measure_prepared_return
+SS11,1,1,1,ACTION1,{},0,0,calibrate_actor_action,8,846a64c7027d7796,078701596064f62e,True,actor_outcome_observed
+SS11,1,2,2,ACTION2,{},0,0,calibrate_actor_action,8,078701596064f62e,52420b49d3b1cc93,True,actor_outcome_observed
+SS11,1,3,3,ACTION3,{},0,0,calibrate_actor_action,8,52420b49d3b1cc93,651a15dc3f9a3494,True,actor_outcome_observed
+SS11,1,4,4,ACTION6,"{""x"":30,""y"":39}",0,0,bring_actor_to_unoccupied_destination,15,651a15dc3f9a3494,1ff4e0fc6fb55ff7,True,actor_outcome_observed
+SS11,1,5,5,ACTION2,{},0,0,bring_actor_to_unoccupied_destination,15,1ff4e0fc6fb55ff7,b585f5c23d907775,True,actor_outcome_observed
+SS11,1,6,6,ACTION2,{},0,1,bring_actor_to_unoccupied_destination,15,1ff4e0fc6fb55ff7,3080271707d83499,True,actor_outcome_observed
+SS11,1,7,7,ACTION3,{},0,2,bring_actor_to_unoccupied_destination,15,1ff4e0fc6fb55ff7,328e0a343d5f57e6,True,actor_outcome_observed
+SS11,1,8,8,ACTION3,{},0,3,bring_actor_to_unoccupied_destination,15,1ff4e0fc6fb55ff7,3e7a0dbd02358369,True,actor_outcome_observed
+SS11,1,9,9,ACTION3,{},0,4,bring_actor_to_unoccupied_destination,15,1ff4e0fc6fb55ff7,d1ee40eb9d42289b,True,actor_outcome_observed
+SS11,1,10,10,ACTION3,{},0,5,bring_actor_to_unoccupied_destination,15,1ff4e0fc6fb55ff7,26b0261c529f4fdf,True,actor_outcome_observed
+SS11,1,11,11,ACTION6,"{""x"":24,""y"":21}",0,0,verify_transfer_of_control,8,26b0261c529f4fdf,8e8655adf72d1902,True,actor_outcome_observed
+SS11,1,12,12,ACTION4,{},0,0,calibrate_actor_action,8,8e8655adf72d1902,2c172e8052413d95,True,actor_outcome_observed
+SS11,1,13,13,ACTION4,{},0,0,test_reachable_pressure_composition,8,2c172e8052413d95,15a4cfc759a821b2,True,actor_outcome_observed
+SS11,1,14,14,ACTION2,{},0,0,test_complete_destination_arrangement,"destination@5,14 destination@13,14",15a4cfc759a821b2,791524bf4b1a088f,True,actor_outcome_observed
+SS11,1,15,15,ACTION2,{},0,1,test_complete_destination_arrangement,"destination@5,14 destination@13,14",15a4cfc759a821b2,762abb68200a9cb5,True,actor_outcome_observed
+SS11,1,16,16,ACTION2,{},0,2,test_complete_destination_arrangement,"destination@5,14 destination@13,14",15a4cfc759a821b2,762abb68200a9cb5,False,actor_outcome_contradicted
+SS11,1,17,17,ACTION6,"{""x"":18,""y"":45}",0,0,test_observed_object_interaction,"15 object@13,14",762abb68200a9cb5,16a6e51151061084,True,actor_outcome_observed
+SS11,1,18,18,ACTION4,{},0,0,test_observed_object_interaction,"15 object@13,14",16a6e51151061084,9f8d2a9ff7b04419,True,actor_outcome_observed
+SS11,1,19,19,ACTION4,{},0,1,test_observed_object_interaction,"15 object@13,14",16a6e51151061084,08ea293a897dd8b1,True,actor_outcome_observed
+SS11,1,20,20,ACTION4,{},0,2,test_observed_object_interaction,"15 object@13,14",16a6e51151061084,706cd9373ce26481,True,actor_outcome_observed
+SS11,1,21,21,ACTION4,{},0,3,test_observed_object_interaction,"15 object@13,14",16a6e51151061084,21add914dc11c705,True,actor_outcome_observed
+SS11,1,22,22,ACTION4,{},0,4,test_observed_object_interaction,"15 object@13,14",16a6e51151061084,d9da5df1df0251fa,True,actor_outcome_observed
+SS11,1,23,23,ACTION4,{},0,5,test_observed_object_interaction,"15 object@13,14",16a6e51151061084,c2c60adf48703faf,True,actor_outcome_observed
+SS11,1,24,24,ACTION4,{},0,6,test_observed_object_interaction,"15 object@13,14",16a6e51151061084,15b6378929145be5,True,actor_outcome_observed
+SS11,1,25,25,ACTION3,{},0,7,test_observed_object_interaction,"15 object@13,14",16a6e51151061084,287f6027d2d287b9,True,actor_outcome_observed
+SS11,1,26,26,ACTION4,{},0,0,bring_actor_to_unoccupied_destination,15,287f6027d2d287b9,15b6378929145be5,True,actor_outcome_observed
+SS11,1,27,27,ACTION4,{},0,1,bring_actor_to_unoccupied_destination,15,287f6027d2d287b9,871b04a0144d5447,True,actor_outcome_observed
+SS11,1,28,28,ACTION1,{},0,0,test_observed_object_interaction,"15 object@6,12",871b04a0144d5447,542e1586d2237bfd,True,actor_outcome_observed
+SS11,1,29,29,ACTION3,{},0,1,test_observed_object_interaction,"15 object@6,12",871b04a0144d5447,729644fdc29a83fc,True,actor_outcome_observed
+SS11,1,30,30,ACTION3,{},0,2,test_observed_object_interaction,"15 object@6,12",871b04a0144d5447,6206a224b747129f,True,actor_outcome_observed
+SS11,1,31,31,ACTION3,{},0,3,test_observed_object_interaction,"15 object@6,12",871b04a0144d5447,6f337d086b316775,True,actor_outcome_observed
+SS11,1,32,32,ACTION3,{},0,4,test_observed_object_interaction,"15 object@6,12",871b04a0144d5447,45e717e996a9bc55,True,actor_outcome_observed
+SS11,1,33,33,ACTION3,{},0,5,test_observed_object_interaction,"15 object@6,12",871b04a0144d5447,d8eabf1fe7bca9b1,True,actor_outcome_observed
+SS11,1,34,34,ACTION3,{},0,6,test_observed_object_interaction,"15 object@6,12",871b04a0144d5447,329ae289f861e6e6,True,actor_outcome_observed
+SS11,1,35,35,ACTION3,{},0,7,test_observed_object_interaction,"15 object@6,12",871b04a0144d5447,936505ff0832c322,True,actor_outcome_observed
+SS11,1,36,36,ACTION1,{},0,8,test_observed_object_interaction,"15 object@6,12",871b04a0144d5447,e5716e4daf2cf2e2,True,actor_outcome_observed
+SS11,1,37,37,ACTION4,{},0,0,test_complete_destination_arrangement,"destination@5,14 destination@13,14",e5716e4daf2cf2e2,a2759d6faf5b7658,True,actor_outcome_observed
+SS11,1,38,38,ACTION2,{},0,1,test_complete_destination_arrangement,"destination@5,14 destination@13,14",e5716e4daf2cf2e2,5a76c08ad77170c5,True,actor_outcome_observed
+SS11,1,39,39,ACTION4,{},0,2,test_complete_destination_arrangement,"destination@5,14 destination@13,14",e5716e4daf2cf2e2,eed87df64f0727b3,True,actor_outcome_observed
+SS11,1,40,40,ACTION4,{},0,3,test_complete_destination_arrangement,"destination@5,14 destination@13,14",e5716e4daf2cf2e2,c431588fb00da3f1,True,actor_outcome_observed
+SS11,1,41,41,ACTION3,{},0,4,test_complete_destination_arrangement,"destination@5,14 destination@13,14",e5716e4daf2cf2e2,aace6369cc4270e9,True,actor_outcome_observed
+SS11,1,42,42,ACTION1,{},0,0,test_complete_destination_arrangement,"destination@5,14 destination@13,14",aace6369cc4270e9,24d458ae343337b1,True,actor_outcome_observed
+SS11,1,43,43,ACTION4,{},0,1,test_complete_destination_arrangement,"destination@5,14 destination@13,14",aace6369cc4270e9,97d578ebb36f81e1,True,actor_outcome_observed
+SS11,1,44,44,ACTION4,{},0,2,test_complete_destination_arrangement,"destination@5,14 destination@13,14",aace6369cc4270e9,231d3e9885ad9733,True,actor_outcome_observed
+SS11,1,45,45,ACTION4,{},0,3,test_complete_destination_arrangement,"destination@5,14 destination@13,14",aace6369cc4270e9,1b18946abea5525b,True,actor_outcome_observed
+SS11,1,46,46,ACTION6,"{""x"":30,""y"":27}",0,0,test_complete_destination_arrangement,"destination@5,14 destination@13,14",1b18946abea5525b,afce2bce9882cbdf,True,actor_outcome_observed
+SS11,1,47,47,ACTION1,{},0,0,test_complete_destination_arrangement,"destination@5,14 destination@13,14",afce2bce9882cbdf,62a91a525141616a,True,actor_outcome_observed
+SS11,1,48,48,ACTION1,{},0,1,test_complete_destination_arrangement,"destination@5,14 destination@13,14",afce2bce9882cbdf,5c08cef8ba7beb58,True,actor_outcome_observed
+SS11,1,49,49,ACTION6,"{""x"":30,""y"":39}",0,0,test_complete_destination_arrangement,"destination@5,14 destination@13,14",5c08cef8ba7beb58,209e79c53657bafd,True,actor_outcome_observed
+SS11,1,50,50,ACTION1,{},0,0,test_complete_destination_arrangement,"destination@5,14 destination@13,14",209e79c53657bafd,ff0e3d7bc8324200,True,actor_outcome_observed
+SS11,1,51,51,ACTION6,"{""x"":30,""y"":39}",0,0,test_complete_destination_arrangement,"destination@5,14 destination@13,14",ff0e3d7bc8324200,7ade139cbb63695d,True,actor_outcome_observed
+SS11,1,52,52,ACTION2,{},0,0,test_complete_destination_arrangement,"destination@5,14 destination@13,14",7ade139cbb63695d,dd6982acb231d986,True,actor_outcome_observed
+SS11,1,53,53,ACTION3,{},0,0,test_complete_destination_arrangement,"destination@5,14 destination@13,14",dd6982acb231d986,228c579ccf92bf1c,True,actor_outcome_observed
+SS11,1,54,54,ACTION2,{},0,1,test_complete_destination_arrangement,"destination@5,14 destination@13,14",dd6982acb231d986,ef7dd1748094ceaa,True,actor_outcome_observed
+SS11,1,55,55,ACTION3,{},0,2,test_complete_destination_arrangement,"destination@5,14 destination@13,14",dd6982acb231d986,23737e1bd7fe4a85,True,actor_outcome_observed
+SS11,1,56,56,ACTION3,{},0,3,test_complete_destination_arrangement,"destination@5,14 destination@13,14",dd6982acb231d986,806aa9bce72529cd,True,actor_outcome_observed
+SS11,1,57,57,ACTION3,{},0,4,test_complete_destination_arrangement,"destination@5,14 destination@13,14",dd6982acb231d986,26912feb2a77088b,True,actor_outcome_observed
+SS11,1,58,58,ACTION6,"{""x"":30,""y"":21}",0,0,test_complete_destination_arrangement,"destination@5,14 destination@13,14",26912feb2a77088b,6ead28a95c38290a,True,actor_outcome_observed
+SS11,1,59,59,ACTION2,{},0,0,test_complete_destination_arrangement,"destination@5,14 destination@13,14",6ead28a95c38290a,9652a53063ab5c8a,True,actor_outcome_observed
+SS11,1,60,60,ACTION4,{},0,0,test_complete_destination_arrangement,"destination@5,14 destination@13,14",9652a53063ab5c8a,fd35507674790eac,True,actor_outcome_observed
+SS11,1,61,61,ACTION4,{},0,1,test_complete_destination_arrangement,"destination@5,14 destination@13,14",9652a53063ab5c8a,d0693cf56c60702a,True,actor_outcome_observed
+SS11,1,62,62,ACTION4,{},0,2,test_complete_destination_arrangement,"destination@5,14 destination@13,14",9652a53063ab5c8a,41a4dca11d535144,True,actor_outcome_observed
+SS11,1,63,63,ACTION4,{},0,3,test_complete_destination_arrangement,"destination@5,14 destination@13,14",9652a53063ab5c8a,cf27ccaa9a05e54d,True,official_boundary
+SS11,2,1,64,ACTION1,{},0,0,test_complete_destination_arrangement,"destination@15,5 destination@17,5",cf27ccaa9a05e54d,8df450278154753e,True,actor_outcome_observed
+SS11,2,2,65,ACTION1,{},0,1,test_complete_destination_arrangement,"destination@15,5 destination@17,5",cf27ccaa9a05e54d,c378ec6a7bdff7af,True,actor_outcome_observed
+SS11,2,3,66,ACTION1,{},0,2,test_complete_destination_arrangement,"destination@15,5 destination@17,5",cf27ccaa9a05e54d,fc0db84e6982afb6,True,actor_outcome_observed
+SS11,2,4,67,ACTION1,{},0,3,test_complete_destination_arrangement,"destination@15,5 destination@17,5",cf27ccaa9a05e54d,d114ce5d01cde63a,True,actor_outcome_observed
+SS11,2,5,68,ACTION6,"{""x"":12,""y"":36}",0,0,test_complete_destination_arrangement,"destination@15,5 destination@17,5",d114ce5d01cde63a,94c4ed0efc2bcc22,True,actor_outcome_observed
+SS11,2,6,69,ACTION1,{},0,0,test_complete_destination_arrangement,"destination@15,5 destination@17,5",94c4ed0efc2bcc22,f2d7a5646a0a38b8,True,actor_outcome_observed
+SS11,2,7,70,ACTION4,{},0,0,test_complete_destination_arrangement,"destination@15,5 destination@17,5",f2d7a5646a0a38b8,eec435bbfbc28bfb,True,actor_outcome_observed
+SS11,2,8,71,ACTION4,{},0,0,test_complete_destination_arrangement,"destination@15,5 destination@17,5",eec435bbfbc28bfb,4c340475cfe7399d,True,actor_outcome_observed
+SS11,2,9,72,ACTION1,{},0,0,test_complete_destination_arrangement,"destination@15,5 destination@17,5",4c340475cfe7399d,da7eb02a6e27fcf9,True,actor_outcome_observed
+SS11,2,10,73,ACTION4,{},0,0,test_complete_destination_arrangement,"destination@15,5 destination@17,5",da7eb02a6e27fcf9,653c61817f6d8a41,True,actor_outcome_observed
+SS11,2,11,74,ACTION4,{},0,0,test_complete_destination_arrangement,"destination@15,5 destination@17,5",653c61817f6d8a41,9a7e48cd783ac564,True,actor_outcome_observed
+SS11,2,12,75,ACTION6,"{""x"":24,""y"":27}",0,0,test_complete_destination_arrangement,"destination@15,5 destination@17,5",9a7e48cd783ac564,549ae1d8a04bac0f,True,actor_outcome_observed
+SS11,2,13,76,ACTION1,{},0,0,test_complete_destination_arrangement,"destination@15,5 destination@17,5",549ae1d8a04bac0f,421c8fcda1e3d8ef,True,actor_outcome_observed
+SS11,2,14,77,ACTION1,{},0,1,test_complete_destination_arrangement,"destination@15,5 destination@17,5",549ae1d8a04bac0f,fba8f02908bb4d7c,True,actor_outcome_observed
+SS11,2,15,78,ACTION4,{},0,2,test_complete_destination_arrangement,"destination@15,5 destination@17,5",549ae1d8a04bac0f,c8f36f88dd18f628,True,actor_outcome_observed
+SS11,2,16,79,ACTION4,{},0,0,test_complete_destination_arrangement,"destination@15,5 destination@17,5",c8f36f88dd18f628,f3ac6168a16122ea,True,actor_outcome_observed
+SS11,2,17,80,ACTION4,{},0,0,test_complete_destination_arrangement,"destination@15,5 destination@17,5",f3ac6168a16122ea,da316e6e4479ca90,True,actor_outcome_observed
+SS11,2,18,81,ACTION4,{},0,0,test_complete_destination_arrangement,"destination@15,5 destination@17,5",da316e6e4479ca90,4a81713bfef48013,True,actor_outcome_observed
+SS11,2,19,82,ACTION4,{},0,0,test_complete_destination_arrangement,"destination@15,5 destination@17,5",4a81713bfef48013,cfa0bc66ec0d7e0b,True,actor_outcome_observed
+SS11,2,20,83,ACTION4,{},0,0,test_complete_destination_arrangement,"destination@15,5 destination@17,5",cfa0bc66ec0d7e0b,8a835fa6e4cf83eb,True,actor_outcome_observed
+SS11,2,21,84,ACTION4,{},0,1,test_complete_destination_arrangement,"destination@15,5 destination@17,5",cfa0bc66ec0d7e0b,a7f8e0758b8b0d98,True,actor_outcome_observed
+SS11,2,22,85,ACTION1,{},0,2,test_complete_destination_arrangement,"destination@15,5 destination@17,5",cfa0bc66ec0d7e0b,8913d0e56f8797c5,True,actor_outcome_observed
+SS11,2,23,86,ACTION4,{},0,3,test_complete_destination_arrangement,"destination@15,5 destination@17,5",cfa0bc66ec0d7e0b,3abdcf7f72c650e2,True,actor_outcome_observed
+SS11,2,24,87,ACTION4,{},0,4,test_complete_destination_arrangement,"destination@15,5 destination@17,5",cfa0bc66ec0d7e0b,7d561f8215607e70,True,actor_outcome_observed
+SS11,2,25,88,ACTION4,{},0,5,test_complete_destination_arrangement,"destination@15,5 destination@17,5",cfa0bc66ec0d7e0b,5d238c69dd0e2979,True,actor_outcome_observed
+SS11,2,26,89,ACTION6,"{""x"":48,""y"":27}",0,0,test_complete_destination_arrangement,"destination@15,5 destination@17,5",5d238c69dd0e2979,c6600295ba0915f8,True,actor_outcome_observed
+SS11,2,27,90,ACTION1,{},0,0,test_complete_destination_arrangement,"destination@15,5 destination@17,5",c6600295ba0915f8,1927afab92aa349e,True,actor_outcome_observed
+SS11,2,28,91,ACTION1,{},0,1,test_complete_destination_arrangement,"destination@15,5 destination@17,5",c6600295ba0915f8,1f0b22bf7b0224b1,True,actor_outcome_observed
+SS11,2,29,92,ACTION1,{},0,2,test_complete_destination_arrangement,"destination@15,5 destination@17,5",c6600295ba0915f8,7f6fde6adab470b2,True,official_boundary
+SS11,3,1,93,ACTION1,{},0,0,test_complete_destination_arrangement,"destination@12,5 destination@13,14",7f6fde6adab470b2,85db8bba53361e51,True,actor_outcome_observed
+SS11,3,2,94,ACTION6,"{""x"":18,""y"":30}",0,0,test_complete_destination_arrangement,"destination@12,5 destination@13,14",85db8bba53361e51,4e8f0440a85b4a37,True,actor_outcome_observed
+SS11,3,3,95,ACTION1,{},0,0,test_complete_destination_arrangement,"destination@12,5 destination@13,14",4e8f0440a85b4a37,a200ff88e777ddf3,True,actor_outcome_observed
+SS11,3,4,96,ACTION1,{},0,1,test_complete_destination_arrangement,"destination@12,5 destination@13,14",4e8f0440a85b4a37,475dc8f99db50bcf,True,actor_outcome_observed
+SS11,3,5,97,ACTION4,{},0,0,test_complete_destination_arrangement,"destination@12,5 destination@13,14",475dc8f99db50bcf,314865b4c88bda0d,True,actor_outcome_observed
+SS11,3,6,98,ACTION2,{},0,0,test_complete_destination_arrangement,"destination@12,5 destination@13,14",314865b4c88bda0d,38e803dde3c6a97c,True,actor_outcome_observed
+SS11,3,7,99,ACTION4,{},0,0,test_complete_destination_arrangement,"destination@12,5 destination@13,14",38e803dde3c6a97c,c1c9963ff08035f7,True,actor_outcome_observed
+SS11,3,8,100,ACTION3,{},0,1,test_complete_destination_arrangement,"destination@12,5 destination@13,14",38e803dde3c6a97c,cb6a42ed7452bf94,True,actor_outcome_observed
+SS11,3,9,101,ACTION1,{},0,0,test_complete_destination_arrangement,"destination@12,5 destination@13,14",cb6a42ed7452bf94,af63e899758c6d1b,True,actor_outcome_observed
+SS11,3,10,102,ACTION4,{},0,0,test_complete_destination_arrangement,"destination@12,5 destination@13,14",af63e899758c6d1b,4bf8cc4a678d966c,True,actor_outcome_observed
+SS11,3,11,103,ACTION1,{},0,0,test_complete_destination_arrangement,"destination@12,5 destination@13,14",4bf8cc4a678d966c,20a25408d39d31ad,True,actor_outcome_observed
+SS11,3,12,104,ACTION4,{},0,1,test_complete_destination_arrangement,"destination@12,5 destination@13,14",4bf8cc4a678d966c,36a4120a07dd6d6d,True,actor_outcome_observed
+SS11,3,13,105,ACTION1,{},0,2,test_complete_destination_arrangement,"destination@12,5 destination@13,14",4bf8cc4a678d966c,61766bfd9f493c4a,True,actor_outcome_observed
+SS11,3,14,106,ACTION2,{},0,3,test_complete_destination_arrangement,"destination@12,5 destination@13,14",4bf8cc4a678d966c,94899bf6c412ce89,True,actor_outcome_observed
+SS11,3,15,107,ACTION4,{},0,0,test_complete_destination_arrangement,"destination@12,5 destination@13,14",94899bf6c412ce89,e87be9eac2ea902e,True,actor_outcome_observed
+SS11,3,16,108,ACTION2,{},0,1,test_complete_destination_arrangement,"destination@12,5 destination@13,14",94899bf6c412ce89,476eb87468e7fdae,True,actor_outcome_observed
+SS11,3,17,109,ACTION2,{},0,2,test_complete_destination_arrangement,"destination@12,5 destination@13,14",94899bf6c412ce89,9df5f2338f11977f,True,official_boundary
+SS11,4,1,110,ACTION1,{},0,0,compose_group_destination_after_access,"destination@6,6 destination@6,7",9df5f2338f11977f,14bce4faa8947a12,True,actor_outcome_observed
+SS11,4,2,111,ACTION4,{},0,1,compose_group_destination_after_access,"destination@6,6 destination@6,7",9df5f2338f11977f,9f2abe4920305def,True,actor_outcome_observed
+SS11,4,3,112,ACTION4,{},0,2,compose_group_destination_after_access,"destination@6,6 destination@6,7",9df5f2338f11977f,58dfab92c31dfeab,True,actor_outcome_observed
+SS11,4,4,113,ACTION4,{},0,3,compose_group_destination_after_access,"destination@6,6 destination@6,7",9df5f2338f11977f,72f4ab964deaf5e5,True,actor_outcome_observed
+SS11,4,5,114,ACTION2,{},0,4,compose_group_destination_after_access,"destination@6,6 destination@6,7",9df5f2338f11977f,1aaf39b03a0b2717,True,actor_outcome_observed
+SS11,4,6,115,ACTION4,{},0,5,compose_group_destination_after_access,"destination@6,6 destination@6,7",9df5f2338f11977f,81ae4e951744ba0f,True,actor_outcome_observed
+SS11,4,7,116,ACTION4,{},0,6,compose_group_destination_after_access,"destination@6,6 destination@6,7",9df5f2338f11977f,47254e16bdbf9da7,True,actor_outcome_observed
+SS11,4,8,117,ACTION4,{},0,7,compose_group_destination_after_access,"destination@6,6 destination@6,7",9df5f2338f11977f,431ad707803cc8ff,True,actor_outcome_observed
+SS11,4,9,118,ACTION1,{},0,8,compose_group_destination_after_access,"destination@6,6 destination@6,7",9df5f2338f11977f,a308ccce941853a0,True,actor_outcome_observed
+SS11,4,10,119,ACTION4,{},0,9,compose_group_destination_after_access,"destination@6,6 destination@6,7",9df5f2338f11977f,18557c49e7cd56b8,True,actor_outcome_observed
+SS11,4,11,120,ACTION5,{},0,10,compose_group_destination_after_access,"destination@6,6 destination@6,7",9df5f2338f11977f,cf8a64f4a6101977,True,actor_outcome_observed
+SS11,4,12,121,ACTION3,{},0,0,compose_group_destination_after_access,"destination@6,6 destination@6,7",cf8a64f4a6101977,ed16e3b51cfaa768,True,actor_outcome_observed
+SS11,4,13,122,ACTION3,{},0,1,compose_group_destination_after_access,"destination@6,6 destination@6,7",cf8a64f4a6101977,23a3befea7a1fcbf,True,actor_outcome_observed
+SS11,4,14,123,ACTION3,{},0,2,compose_group_destination_after_access,"destination@6,6 destination@6,7",cf8a64f4a6101977,d4a6ec31dfad772c,True,actor_outcome_observed
+SS11,4,15,124,ACTION3,{},0,3,compose_group_destination_after_access,"destination@6,6 destination@6,7",cf8a64f4a6101977,477ea39ca1485e15,True,actor_outcome_observed
+SS11,4,16,125,ACTION6,"{""x"":9,""y"":36}",0,0,select_actor_for_relay_plan,"destination@6,6 destination@6,7",477ea39ca1485e15,9f05480168610b1b,True,actor_outcome_observed
+SS11,4,17,126,ACTION4,{},0,0,compose_group_destination_after_access,"destination@6,6 destination@6,7",9f05480168610b1b,5a7cb7ca3cd312b9,True,actor_outcome_observed
+SS11,4,18,127,ACTION4,{},0,1,compose_group_destination_after_access,"destination@6,6 destination@6,7",9f05480168610b1b,8148c6a3e9b8f804,True,actor_outcome_observed
+SS11,4,19,128,ACTION4,{},0,2,compose_group_destination_after_access,"destination@6,6 destination@6,7",9f05480168610b1b,4fdfca8b205e7620,True,actor_outcome_observed
+SS11,4,20,129,ACTION4,{},0,3,compose_group_destination_after_access,"destination@6,6 destination@6,7",9f05480168610b1b,409282479d474e91,True,actor_outcome_observed
+SS11,4,21,130,ACTION5,{},0,4,compose_group_destination_after_access,"destination@6,6 destination@6,7",9f05480168610b1b,1566d3ddc086dce6,True,actor_outcome_observed
+SS11,4,22,131,ACTION4,{},0,0,compose_group_destination_after_access,"destination@6,6 destination@6,7",1566d3ddc086dce6,aa6d1474b841a07c,True,actor_outcome_observed
+SS11,4,23,132,ACTION5,{},0,1,compose_group_destination_after_access,"destination@6,6 destination@6,7",1566d3ddc086dce6,329081cdda9e955d,True,actor_outcome_observed
+SS11,4,24,133,ACTION6,"{""x"":24,""y"":39}",0,0,select_actor_for_relay_plan,"destination@6,6 destination@6,7",329081cdda9e955d,af87ec2439863c90,True,actor_outcome_observed
+SS11,4,25,134,ACTION4,{},0,0,compose_group_destination_after_access,"destination@6,6 destination@6,7",af87ec2439863c90,42df071936da6dad,True,actor_outcome_observed
+SS11,4,26,135,ACTION4,{},0,1,compose_group_destination_after_access,"destination@6,6 destination@6,7",af87ec2439863c90,a34afaf2cfd0c7f6,True,actor_outcome_observed
+SS11,4,27,136,ACTION4,{},0,2,compose_group_destination_after_access,"destination@6,6 destination@6,7",af87ec2439863c90,51b8933dc3b4b23a,True,actor_outcome_observed
+SS11,4,28,137,ACTION5,{},0,3,compose_group_destination_after_access,"destination@6,6 destination@6,7",af87ec2439863c90,0ae6d22cd704d22d,True,actor_outcome_observed
+SS11,4,29,138,ACTION1,{},0,0,compose_group_destination_after_access,"destination@6,6 destination@6,7",0ae6d22cd704d22d,9d4b74caba80fc03,True,actor_outcome_observed
+SS11,4,30,139,ACTION1,{},0,1,compose_group_destination_after_access,"destination@6,6 destination@6,7",0ae6d22cd704d22d,308ae2c809ef9503,True,actor_outcome_observed
+SS11,4,31,140,ACTION5,{},0,2,compose_group_destination_after_access,"destination@6,6 destination@6,7",0ae6d22cd704d22d,01033a7389b14c59,True,official_boundary
+SS11,5,1,141,ACTION6,"{""x"":15,""y"":21}",0,0,test_observed_object_interaction,"15 object@3,6",01033a7389b14c59,7b25435e7402ad31,True,actor_outcome_observed
+SS11,5,2,142,ACTION5,{},0,0,test_observed_object_interaction,"15 object@3,6",7b25435e7402ad31,2ca1459de7b8aa3d,True,actor_outcome_observed
+SS11,5,3,143,ACTION5,{},0,0,test_observed_object_interaction,"15 object@10,11",2ca1459de7b8aa3d,7b25435e7402ad31,True,actor_outcome_observed
+SS11,5,4,144,ACTION5,{},0,0,compare_element_responses,15,7b25435e7402ad31,2ca1459de7b8aa3d,True,element_responses_measured
+SS11,5,5,145,ACTION5,{},0,0,restore_reference_for_element_tests,15,2ca1459de7b8aa3d,7b25435e7402ad31,True,return_step_verified
+SS11,5,6,146,ACTION1,{},0,0,test_observed_object_interaction,"15 object@4,7",7b25435e7402ad31,f1e863fd65543ae3,True,actor_outcome_observed
+SS11,5,7,147,ACTION3,{},0,0,test_observed_object_interaction,"15 object@5,5",f1e863fd65543ae3,cd02246770453038,True,actor_outcome_observed
+SS11,5,8,148,ACTION5,{},0,0,test_observed_object_interaction,"15 object@3,6",cd02246770453038,4a3e3ebb0bb4d3da,True,actor_outcome_observed
+SS11,5,9,149,ACTION4,{},0,0,test_observed_object_interaction,"15 object@4,6",4a3e3ebb0bb4d3da,0ee03f89a1c49766,True,actor_outcome_observed
+SS11,5,10,150,ACTION1,{},0,1,test_observed_object_interaction,"15 object@4,6",4a3e3ebb0bb4d3da,4b40f38e073242f3,True,actor_outcome_observed
+SS11,5,11,151,ACTION1,{},0,0,test_observed_object_interaction,"15 object@4,2",4b40f38e073242f3,ba6425782d4504d3,True,actor_outcome_observed
+SS11,5,12,152,ACTION5,{},0,1,test_observed_object_interaction,"15 object@4,2",4b40f38e073242f3,d1e513bfcd5c8039,True,actor_outcome_observed
+SS11,5,13,153,ACTION2,{},0,0,test_observed_object_interaction,"15 object@4,2",d1e513bfcd5c8039,2a2c81974b63c943,True,actor_outcome_observed
+SS11,5,14,154,ACTION6,"{""x"":12,""y"":15}",0,0,test_observed_object_interaction,"8 object@3,2",2a2c81974b63c943,9461dc07b431feba,True,actor_outcome_observed
+SS11,5,15,155,ACTION1,{},0,0,test_observed_object_interaction,"8 object@3,2",9461dc07b431feba,13a530f1061eaeeb,True,actor_outcome_observed
+SS11,5,16,156,ACTION5,{},0,1,test_observed_object_interaction,"8 object@3,2",9461dc07b431feba,0082ee864a1e0f96,True,actor_outcome_observed
+SS11,5,17,157,ACTION2,{},0,0,test_observed_object_interaction,"8 object@3,2",0082ee864a1e0f96,da90304b54fe3963,True,actor_outcome_observed
+SS11,5,18,158,ACTION2,{},0,0,test_observed_object_interaction,"8 object@3,6",da90304b54fe3963,97bb06e68d6bdb39,True,actor_outcome_observed
+SS11,5,19,159,ACTION5,{},0,1,test_observed_object_interaction,"8 object@3,6",da90304b54fe3963,64a8fee88c137e40,True,actor_outcome_observed
+SS11,5,20,160,ACTION1,{},0,0,test_observed_object_interaction,"8 object@3,6",64a8fee88c137e40,5cbed0ad5c4edb49,True,actor_outcome_observed
+SS11,5,21,161,ACTION1,{},0,0,test_observed_object_interaction,"8 object@5,3",5cbed0ad5c4edb49,13a530f1061eaeeb,True,actor_outcome_observed
+SS11,5,22,162,ACTION4,{},0,1,test_observed_object_interaction,"8 object@5,3",5cbed0ad5c4edb49,7e50f6574575329b,True,actor_outcome_observed
+SS11,5,23,163,ACTION3,{},0,2,test_observed_object_interaction,"8 object@5,3",5cbed0ad5c4edb49,51f3d3e5bff86608,True,actor_outcome_observed
+SS11,5,24,164,ACTION4,{},0,0,test_observed_object_interaction,"8 object@5,3",51f3d3e5bff86608,7e50f6574575329b,True,actor_outcome_observed
+SS11,5,25,165,ACTION5,{},0,1,test_observed_object_interaction,"8 object@5,3",51f3d3e5bff86608,aa45faeaecba3236,True,actor_outcome_observed
+SS11,5,26,166,ACTION6,"{""x"":15,""y"":15}",0,0,test_observed_object_interaction,"15 object@4,6",aa45faeaecba3236,e38155bd225dff9d,True,actor_outcome_observed
+SS11,5,27,167,ACTION2,{},0,0,test_observed_object_interaction,"15 object@4,6",e38155bd225dff9d,6d080f103a239d8b,False,actor_outcome_contradicted
+SS11,5,28,168,ACTION5,{},0,0,verify_visible_transport_destination,15,6d080f103a239d8b,772fbde79d7a653e,True,actor_outcome_observed
+SS11,5,29,169,ACTION6,"{""x"":15,""y"":12}",0,0,test_reachable_object_contact,8,772fbde79d7a653e,1c18a0cb5e664483,True,actor_outcome_observed
+SS11,5,30,170,ACTION3,{},0,0,test_reachable_object_contact,8,1c18a0cb5e664483,816e3d554a67c71d,True,actor_outcome_observed
+SS11,5,31,171,ACTION2,{},0,1,test_reachable_object_contact,8,1c18a0cb5e664483,4a0525a0a5b54509,True,actor_outcome_observed
+SS11,5,32,172,ACTION4,{},0,2,test_reachable_object_contact,8,1c18a0cb5e664483,91719bc587eda72e,True,actor_outcome_observed
+SS11,5,33,173,ACTION6,"{""x"":30,""y"":36}",0,0,release_tested_relay_control,15,91719bc587eda72e,280cf850827cb3c4,True,actor_outcome_observed
+SS11,5,34,174,ACTION1,{},0,0,release_tested_relay_control,15,280cf850827cb3c4,aec2bfefef366495,True,actor_outcome_observed
+SS11,5,35,175,ACTION2,{},0,0,measure_effect_of_independent_control,15,aec2bfefef366495,280cf850827cb3c4,True,actor_outcome_observed
+SS11,5,36,176,ACTION1,{},0,0,release_tested_relay_control,15,280cf850827cb3c4,aec2bfefef366495,True,actor_outcome_observed
+SS11,5,37,177,ACTION6,"{""x"":15,""y"":15}",0,0,measure_effect_of_independent_control,8,aec2bfefef366495,bab1eacb628541a7,True,actor_outcome_observed
+SS11,5,38,178,ACTION2,{},0,0,measure_effect_of_independent_control,8,bab1eacb628541a7,15321a99eb1fdf8f,True,actor_outcome_observed
+SS11,5,39,179,ACTION2,{},0,1,measure_effect_of_independent_control,8,bab1eacb628541a7,701aace75d094da2,True,actor_outcome_observed
+SS11,5,40,180,ACTION1,{},0,0,release_tested_relay_control,8,701aace75d094da2,59f61976b38cd947,True,actor_outcome_observed
+SS11,5,41,181,ACTION2,{},0,0,test_observed_object_interaction,"8 object@5,6",59f61976b38cd947,701aace75d094da2,True,actor_outcome_observed
+SS11,5,42,182,ACTION5,{},0,1,test_observed_object_interaction,"8 object@5,6",59f61976b38cd947,933c9f51561b60a3,True,actor_outcome_observed
+SS11,5,43,183,ACTION6,"{""x"":15,""y"":21}",1,0,test_observed_object_interaction,"15 object@3,6",01033a7389b14c59,7b25435e7402ad31,True,actor_outcome_observed
+SS11,5,44,184,ACTION5,{},1,0,test_observed_object_interaction,"15 object@3,6",7b25435e7402ad31,2ca1459de7b8aa3d,True,actor_outcome_observed
+SS11,5,45,185,ACTION5,{},1,0,test_observed_object_interaction,"15 object@10,11",2ca1459de7b8aa3d,7b25435e7402ad31,True,actor_outcome_observed
+SS11,5,46,186,ACTION5,{},1,0,compare_element_responses,15,7b25435e7402ad31,2ca1459de7b8aa3d,True,element_responses_measured
+SS11,5,47,187,ACTION5,{},1,0,restore_reference_for_element_tests,15,2ca1459de7b8aa3d,7b25435e7402ad31,True,return_step_verified
+SS11,5,48,188,ACTION1,{},1,0,test_observed_object_interaction,"15 object@4,7",7b25435e7402ad31,f1e863fd65543ae3,True,actor_outcome_observed
+SS11,5,49,189,ACTION3,{},1,0,test_observed_object_interaction,"15 object@5,5",f1e863fd65543ae3,cd02246770453038,True,actor_outcome_observed
+SS11,5,50,190,ACTION5,{},1,0,test_observed_object_interaction,"15 object@3,6",cd02246770453038,4a3e3ebb0bb4d3da,True,actor_outcome_observed
+SS11,5,51,191,ACTION4,{},1,0,test_observed_object_interaction,"15 object@4,6",4a3e3ebb0bb4d3da,0ee03f89a1c49766,True,actor_outcome_observed
+SS11,5,52,192,ACTION1,{},1,1,test_observed_object_interaction,"15 object@4,6",4a3e3ebb0bb4d3da,4b40f38e073242f3,True,actor_outcome_observed
+SS11,5,53,193,ACTION1,{},1,0,test_observed_object_interaction,"15 object@4,2",4b40f38e073242f3,ba6425782d4504d3,True,actor_outcome_observed
+SS11,5,54,194,ACTION5,{},1,1,test_observed_object_interaction,"15 object@4,2",4b40f38e073242f3,d1e513bfcd5c8039,True,actor_outcome_observed
+SS11,5,55,195,ACTION2,{},1,0,test_observed_object_interaction,"15 object@4,2",d1e513bfcd5c8039,2a2c81974b63c943,True,actor_outcome_observed
+SS11,5,56,196,ACTION6,"{""x"":12,""y"":15}",1,0,test_observed_object_interaction,"8 object@3,2",2a2c81974b63c943,9461dc07b431feba,True,actor_outcome_observed
+SS11,5,57,197,ACTION1,{},1,0,test_observed_object_interaction,"8 object@3,2",9461dc07b431feba,13a530f1061eaeeb,True,actor_outcome_observed
+SS11,5,58,198,ACTION5,{},1,1,test_observed_object_interaction,"8 object@3,2",9461dc07b431feba,0082ee864a1e0f96,True,actor_outcome_observed
+SS11,5,59,199,ACTION2,{},1,0,test_observed_object_interaction,"8 object@3,2",0082ee864a1e0f96,da90304b54fe3963,True,actor_outcome_observed
+SS11,5,60,200,ACTION2,{},1,0,test_observed_object_interaction,"8 object@3,6",da90304b54fe3963,97bb06e68d6bdb39,True,actor_outcome_observed
+SS11,5,61,201,ACTION5,{},1,1,test_observed_object_interaction,"8 object@3,6",da90304b54fe3963,64a8fee88c137e40,True,actor_outcome_observed
+SS11,5,62,202,ACTION1,{},1,0,test_observed_object_interaction,"8 object@3,6",64a8fee88c137e40,5cbed0ad5c4edb49,True,actor_outcome_observed
+SS11,5,63,203,ACTION1,{},1,0,test_observed_object_interaction,"8 object@5,3",5cbed0ad5c4edb49,13a530f1061eaeeb,True,actor_outcome_observed
+SS11,5,64,204,ACTION4,{},1,1,test_observed_object_interaction,"8 object@5,3",5cbed0ad5c4edb49,7e50f6574575329b,True,actor_outcome_observed
+SS11,5,65,205,ACTION3,{},1,2,test_observed_object_interaction,"8 object@5,3",5cbed0ad5c4edb49,51f3d3e5bff86608,True,actor_outcome_observed
+SS11,5,66,206,ACTION4,{},1,0,test_observed_object_interaction,"8 object@5,3",51f3d3e5bff86608,7e50f6574575329b,True,actor_outcome_observed
+SS11,5,67,207,ACTION5,{},1,1,test_observed_object_interaction,"8 object@5,3",51f3d3e5bff86608,aa45faeaecba3236,True,actor_outcome_observed
+SS11,5,68,208,ACTION6,"{""x"":15,""y"":15}",1,0,test_observed_object_interaction,"15 object@4,6",aa45faeaecba3236,e38155bd225dff9d,True,actor_outcome_observed
+SS11,5,69,209,ACTION2,{},1,0,test_observed_object_interaction,"15 object@4,6",e38155bd225dff9d,6d080f103a239d8b,False,actor_outcome_contradicted
+SS11,5,70,210,ACTION5,{},1,0,verify_visible_transport_destination,15,6d080f103a239d8b,772fbde79d7a653e,True,actor_outcome_observed
+SS11,5,71,211,ACTION6,"{""x"":15,""y"":12}",1,0,test_reachable_object_contact,8,772fbde79d7a653e,1c18a0cb5e664483,True,actor_outcome_observed
+SS11,5,72,212,ACTION3,{},1,0,test_reachable_object_contact,8,1c18a0cb5e664483,816e3d554a67c71d,True,actor_outcome_observed
+SS11,5,73,213,ACTION2,{},1,1,test_reachable_object_contact,8,1c18a0cb5e664483,4a0525a0a5b54509,True,actor_outcome_observed
+SS11,5,74,214,ACTION4,{},1,2,test_reachable_object_contact,8,1c18a0cb5e664483,91719bc587eda72e,True,actor_outcome_observed
+SS11,5,75,215,ACTION6,"{""x"":30,""y"":36}",1,0,release_tested_relay_control,15,91719bc587eda72e,280cf850827cb3c4,True,actor_outcome_observed
+SS11,5,76,216,ACTION1,{},1,0,release_tested_relay_control,15,280cf850827cb3c4,aec2bfefef366495,True,actor_outcome_observed
+SS11,5,77,217,ACTION2,{},1,0,measure_effect_of_independent_control,15,aec2bfefef366495,280cf850827cb3c4,True,actor_outcome_observed
+SS11,5,78,218,ACTION1,{},1,0,release_tested_relay_control,15,280cf850827cb3c4,aec2bfefef366495,True,actor_outcome_observed
+SS11,5,79,219,ACTION6,"{""x"":15,""y"":15}",1,0,measure_effect_of_independent_control,8,aec2bfefef366495,bab1eacb628541a7,True,actor_outcome_observed
+SS11,5,80,220,ACTION2,{},1,0,measure_effect_of_independent_control,8,bab1eacb628541a7,15321a99eb1fdf8f,True,actor_outcome_observed
+SS11,5,81,221,ACTION2,{},1,1,measure_effect_of_independent_control,8,bab1eacb628541a7,701aace75d094da2,True,actor_outcome_observed
+SS11,5,82,222,ACTION1,{},1,0,release_tested_relay_control,8,701aace75d094da2,59f61976b38cd947,True,actor_outcome_observed
+SS11,5,83,223,ACTION2,{},1,0,test_observed_object_interaction,"8 object@5,6",59f61976b38cd947,701aace75d094da2,True,actor_outcome_observed
+SS11,5,84,224,ACTION1,{},1,0,release_tested_relay_control,8,701aace75d094da2,59f61976b38cd947,True,actor_outcome_observed
+SS11,5,85,225,ACTION2,{},1,0,test_observed_object_interaction,"8 object@5,6",59f61976b38cd947,701aace75d094da2,True,actor_outcome_observed
+SS11,5,86,226,ACTION1,{},1,0,release_tested_relay_control,8,701aace75d094da2,59f61976b38cd947,True,actor_outcome_observed
+SS11,5,87,227,ACTION2,{},1,0,test_observed_object_interaction,"8 object@5,6",59f61976b38cd947,701aace75d094da2,True,actor_outcome_observed
+SS11,5,88,228,ACTION6,"{""x"":30,""y"":33}",1,0,test_reachable_pressure_composition,15,701aace75d094da2,d37a248cae467c48,True,actor_outcome_observed
+SS11,5,89,229,ACTION2,{},1,0,test_reachable_pressure_composition,15,d37a248cae467c48,47c77571afba2597,True,actor_outcome_observed
+SS11,5,90,230,ACTION1,{},1,0,release_tested_relay_control,15,47c77571afba2597,be0ae50eae6e392f,False,actor_outcome_contradicted
+SS11,5,91,231,ACTION1,{},1,0,release_tested_relay_control,15,be0ae50eae6e392f,fb24cd7a60ba5306,True,actor_outcome_observed
+SS11,5,92,232,ACTION6,"{""x"":30,""y"":36}",1,0,release_tested_relay_control,8,fb24cd7a60ba5306,b55523b5c66bf87c,True,actor_outcome_observed
+SS11,5,93,233,ACTION1,{},1,0,release_tested_relay_control,8,b55523b5c66bf87c,935443d7d6cd60ac,True,actor_outcome_observed
+SS11,5,94,234,ACTION6,"{""x"":15,""y"":18}",1,0,test_observed_object_interaction,"15 object@5,6",935443d7d6cd60ac,c217be4f9a368111,True,actor_outcome_observed
+SS11,5,95,235,ACTION2,{},1,0,test_observed_object_interaction,"15 object@5,6",c217be4f9a368111,40314206f12f33a6,True,actor_outcome_observed
+SS11,5,96,236,ACTION5,{},1,1,test_observed_object_interaction,"15 object@5,6",c217be4f9a368111,c6c68ef09246d1cc,True,actor_outcome_observed
+SS11,5,97,237,ACTION6,"{""x"":15,""y"":21}",2,0,test_observed_object_interaction,"15 object@3,6",01033a7389b14c59,7b25435e7402ad31,True,actor_outcome_observed
+SS11,5,98,238,ACTION5,{},2,0,test_observed_object_interaction,"15 object@3,6",7b25435e7402ad31,2ca1459de7b8aa3d,True,actor_outcome_observed
+SS11,5,99,239,ACTION5,{},2,0,test_observed_object_interaction,"15 object@10,11",2ca1459de7b8aa3d,7b25435e7402ad31,True,actor_outcome_observed
+SS11,5,100,240,ACTION5,{},2,0,compare_element_responses,15,7b25435e7402ad31,2ca1459de7b8aa3d,True,element_responses_measured
+SS11,5,101,241,ACTION5,{},2,0,restore_reference_for_element_tests,15,2ca1459de7b8aa3d,7b25435e7402ad31,True,return_step_verified
+SS11,5,102,242,ACTION1,{},2,0,test_observed_object_interaction,"15 object@4,7",7b25435e7402ad31,f1e863fd65543ae3,True,actor_outcome_observed
+SS11,5,103,243,ACTION3,{},2,0,test_observed_object_interaction,"15 object@5,5",f1e863fd65543ae3,cd02246770453038,True,actor_outcome_observed
+SS11,5,104,244,ACTION5,{},2,0,test_observed_object_interaction,"15 object@3,6",cd02246770453038,4a3e3ebb0bb4d3da,True,actor_outcome_observed
+SS11,5,105,245,ACTION4,{},2,0,test_observed_object_interaction,"15 object@4,6",4a3e3ebb0bb4d3da,0ee03f89a1c49766,True,actor_outcome_observed
+SS11,5,106,246,ACTION1,{},2,1,test_observed_object_interaction,"15 object@4,6",4a3e3ebb0bb4d3da,4b40f38e073242f3,True,actor_outcome_observed
+SS11,5,107,247,ACTION1,{},2,0,test_observed_object_interaction,"15 object@4,2",4b40f38e073242f3,ba6425782d4504d3,True,actor_outcome_observed
+SS11,5,108,248,ACTION5,{},2,1,test_observed_object_interaction,"15 object@4,2",4b40f38e073242f3,d1e513bfcd5c8039,True,actor_outcome_observed
+SS11,5,109,249,ACTION2,{},2,0,test_observed_object_interaction,"15 object@4,2",d1e513bfcd5c8039,2a2c81974b63c943,True,actor_outcome_observed
+SS11,5,110,250,ACTION6,"{""x"":12,""y"":15}",2,0,test_observed_object_interaction,"8 object@3,2",2a2c81974b63c943,9461dc07b431feba,True,actor_outcome_observed
+SS11,5,111,251,ACTION1,{},2,0,test_observed_object_interaction,"8 object@3,2",9461dc07b431feba,13a530f1061eaeeb,True,actor_outcome_observed
+SS11,5,112,252,ACTION5,{},2,1,test_observed_object_interaction,"8 object@3,2",9461dc07b431feba,0082ee864a1e0f96,True,actor_outcome_observed
+SS11,5,113,253,ACTION2,{},2,0,test_observed_object_interaction,"8 object@3,2",0082ee864a1e0f96,da90304b54fe3963,True,actor_outcome_observed
+SS11,5,114,254,ACTION2,{},2,0,test_observed_object_interaction,"8 object@3,6",da90304b54fe3963,97bb06e68d6bdb39,True,actor_outcome_observed
+SS11,5,115,255,ACTION5,{},2,1,test_observed_object_interaction,"8 object@3,6",da90304b54fe3963,64a8fee88c137e40,True,actor_outcome_observed
+SS11,5,116,256,ACTION1,{},2,0,test_observed_object_interaction,"8 object@3,6",64a8fee88c137e40,5cbed0ad5c4edb49,True,actor_outcome_observed
+SS11,5,117,257,ACTION1,{},2,0,test_observed_object_interaction,"8 object@5,3",5cbed0ad5c4edb49,13a530f1061eaeeb,True,actor_outcome_observed
+SS11,5,118,258,ACTION4,{},2,1,test_observed_object_interaction,"8 object@5,3",5cbed0ad5c4edb49,7e50f6574575329b,True,actor_outcome_observed
+SS11,5,119,259,ACTION3,{},2,2,test_observed_object_interaction,"8 object@5,3",5cbed0ad5c4edb49,51f3d3e5bff86608,True,actor_outcome_observed
+SS11,5,120,260,ACTION4,{},2,0,test_observed_object_interaction,"8 object@5,3",51f3d3e5bff86608,7e50f6574575329b,True,actor_outcome_observed
+SS11,5,121,261,ACTION5,{},2,1,test_observed_object_interaction,"8 object@5,3",51f3d3e5bff86608,aa45faeaecba3236,True,actor_outcome_observed
+SS11,5,122,262,ACTION6,"{""x"":15,""y"":15}",2,0,test_observed_object_interaction,"15 object@4,6",aa45faeaecba3236,e38155bd225dff9d,True,actor_outcome_observed
+SS11,5,123,263,ACTION2,{},2,0,test_observed_object_interaction,"15 object@4,6",e38155bd225dff9d,6d080f103a239d8b,False,actor_outcome_contradicted
+SS11,5,124,264,ACTION5,{},2,0,verify_visible_transport_destination,15,6d080f103a239d8b,772fbde79d7a653e,True,actor_outcome_observed
+SS11,5,125,265,ACTION6,"{""x"":15,""y"":12}",2,0,test_reachable_object_contact,8,772fbde79d7a653e,1c18a0cb5e664483,True,actor_outcome_observed
+SS11,5,126,266,ACTION3,{},2,0,test_reachable_object_contact,8,1c18a0cb5e664483,816e3d554a67c71d,True,actor_outcome_observed
+SS11,5,127,267,ACTION2,{},2,1,test_reachable_object_contact,8,1c18a0cb5e664483,4a0525a0a5b54509,True,actor_outcome_observed
+SS11,5,128,268,ACTION4,{},2,2,test_reachable_object_contact,8,1c18a0cb5e664483,91719bc587eda72e,True,actor_outcome_observed
+SS11,5,129,269,ACTION6,"{""x"":30,""y"":36}",2,0,release_tested_relay_control,15,91719bc587eda72e,280cf850827cb3c4,True,actor_outcome_observed
+SS11,5,130,270,ACTION1,{},2,0,release_tested_relay_control,15,280cf850827cb3c4,aec2bfefef366495,True,actor_outcome_observed
+SS11,5,131,271,ACTION2,{},2,0,measure_effect_of_independent_control,15,aec2bfefef366495,280cf850827cb3c4,True,actor_outcome_observed
+SS11,5,132,272,ACTION1,{},2,0,release_tested_relay_control,15,280cf850827cb3c4,aec2bfefef366495,True,actor_outcome_observed
+SS11,5,133,273,ACTION6,"{""x"":15,""y"":15}",2,0,measure_effect_of_independent_control,8,aec2bfefef366495,bab1eacb628541a7,True,actor_outcome_observed
+SS11,5,134,274,ACTION2,{},2,0,measure_effect_of_independent_control,8,bab1eacb628541a7,15321a99eb1fdf8f,True,actor_outcome_observed
+SS11,5,135,275,ACTION2,{},2,1,measure_effect_of_independent_control,8,bab1eacb628541a7,701aace75d094da2,True,actor_outcome_observed
+SS11,5,136,276,ACTION1,{},2,0,release_tested_relay_control,8,701aace75d094da2,59f61976b38cd947,True,actor_outcome_observed
+SS11,5,137,277,ACTION2,{},2,0,test_observed_object_interaction,"8 object@5,6",59f61976b38cd947,701aace75d094da2,True,actor_outcome_observed
+SS11,5,138,278,ACTION1,{},2,0,release_tested_relay_control,8,701aace75d094da2,59f61976b38cd947,True,actor_outcome_observed
+SS11,5,139,279,ACTION2,{},2,0,test_observed_object_interaction,"8 object@5,6",59f61976b38cd947,701aace75d094da2,True,actor_outcome_observed
+SS11,5,140,280,ACTION1,{},2,0,release_tested_relay_control,8,701aace75d094da2,59f61976b38cd947,True,actor_outcome_observed
+SS11,5,141,281,ACTION2,{},2,0,test_observed_object_interaction,"8 object@5,6",59f61976b38cd947,701aace75d094da2,True,actor_outcome_observed
+SS11,5,142,282,ACTION6,"{""x"":30,""y"":33}",2,0,test_reachable_pressure_composition,15,701aace75d094da2,d37a248cae467c48,True,actor_outcome_observed
+SS11,5,143,283,ACTION2,{},2,0,test_reachable_pressure_composition,15,d37a248cae467c48,47c77571afba2597,True,actor_outcome_observed
+SS11,5,144,284,ACTION1,{},2,0,release_tested_relay_control,15,47c77571afba2597,be0ae50eae6e392f,False,actor_outcome_contradicted
+SS11,5,145,285,ACTION1,{},2,0,release_tested_relay_control,15,be0ae50eae6e392f,fb24cd7a60ba5306,True,actor_outcome_observed
+SS11,5,146,286,ACTION6,"{""x"":30,""y"":36}",2,0,release_tested_relay_control,8,fb24cd7a60ba5306,b55523b5c66bf87c,True,actor_outcome_observed
+SS11,5,147,287,ACTION1,{},2,0,release_tested_relay_control,8,b55523b5c66bf87c,935443d7d6cd60ac,True,actor_outcome_observed
+SS11,5,148,288,ACTION6,"{""x"":15,""y"":18}",2,0,test_observed_object_interaction,"15 object@5,6",935443d7d6cd60ac,c217be4f9a368111,True,actor_outcome_observed
+SS11,5,149,289,ACTION2,{},2,0,test_observed_object_interaction,"15 object@5,6",c217be4f9a368111,40314206f12f33a6,True,actor_outcome_observed
+SS11,5,150,290,ACTION1,{},2,0,release_tested_relay_control,15,40314206f12f33a6,c217be4f9a368111,True,actor_outcome_observed
+SS11,5,151,291,ACTION2,{},2,0,test_observed_object_interaction,"15 object@5,6",c217be4f9a368111,40314206f12f33a6,True,actor_outcome_observed
+SS11,5,152,292,ACTION1,{},2,0,release_tested_relay_control,15,40314206f12f33a6,c217be4f9a368111,True,actor_outcome_observed
+SS11,5,153,293,ACTION2,{},2,0,test_observed_object_interaction,"15 object@5,6",c217be4f9a368111,40314206f12f33a6,True,actor_outcome_observed
+SS11,5,154,294,ACTION1,{},2,0,release_tested_relay_control,15,40314206f12f33a6,c217be4f9a368111,True,actor_outcome_observed
+SS11,5,155,295,ACTION5,{},2,0,calibrate_actor_action,15,c217be4f9a368111,51d96495d88e31ed,True,actor_outcome_observed
+SS11,5,156,296,ACTION6,"{""x"":15,""y"":21}",3,0,test_observed_object_interaction,"15 object@3,6",01033a7389b14c59,7b25435e7402ad31,True,actor_outcome_observed
+SS11,5,157,297,ACTION5,{},3,0,test_observed_object_interaction,"15 object@3,6",7b25435e7402ad31,2ca1459de7b8aa3d,True,actor_outcome_observed
+SS11,5,158,298,ACTION5,{},3,0,test_observed_object_interaction,"15 object@10,11",2ca1459de7b8aa3d,7b25435e7402ad31,True,actor_outcome_observed
+SS11,5,159,299,ACTION5,{},3,0,compare_element_responses,15,7b25435e7402ad31,2ca1459de7b8aa3d,True,element_responses_measured
+SS11,5,160,300,ACTION5,{},3,0,restore_reference_for_element_tests,15,2ca1459de7b8aa3d,7b25435e7402ad31,True,return_step_verified
+SS11,5,161,301,ACTION1,{},3,0,test_observed_object_interaction,"15 object@4,7",7b25435e7402ad31,f1e863fd65543ae3,True,actor_outcome_observed
+SS11,5,162,302,ACTION3,{},3,0,test_observed_object_interaction,"15 object@5,5",f1e863fd65543ae3,cd02246770453038,True,actor_outcome_observed
+SS11,5,163,303,ACTION5,{},3,0,test_observed_object_interaction,"15 object@3,6",cd02246770453038,4a3e3ebb0bb4d3da,True,actor_outcome_observed
+SS11,5,164,304,ACTION4,{},3,0,test_observed_object_interaction,"15 object@4,6",4a3e3ebb0bb4d3da,0ee03f89a1c49766,True,actor_outcome_observed
+SS11,5,165,305,ACTION1,{},3,1,test_observed_object_interaction,"15 object@4,6",4a3e3ebb0bb4d3da,4b40f38e073242f3,True,actor_outcome_observed
+SS11,5,166,306,ACTION1,{},3,0,test_observed_object_interaction,"15 object@4,2",4b40f38e073242f3,ba6425782d4504d3,True,actor_outcome_observed
+SS11,5,167,307,ACTION5,{},3,1,test_observed_object_interaction,"15 object@4,2",4b40f38e073242f3,d1e513bfcd5c8039,True,actor_outcome_observed
+SS11,5,168,308,ACTION2,{},3,0,test_observed_object_interaction,"15 object@4,2",d1e513bfcd5c8039,2a2c81974b63c943,True,actor_outcome_observed
+SS11,5,169,309,ACTION6,"{""x"":12,""y"":15}",3,0,test_observed_object_interaction,"8 object@3,2",2a2c81974b63c943,9461dc07b431feba,True,actor_outcome_observed
+SS11,5,170,310,ACTION1,{},3,0,test_observed_object_interaction,"8 object@3,2",9461dc07b431feba,13a530f1061eaeeb,True,actor_outcome_observed
+SS11,5,171,311,ACTION5,{},3,1,test_observed_object_interaction,"8 object@3,2",9461dc07b431feba,0082ee864a1e0f96,True,actor_outcome_observed
+SS11,5,172,312,ACTION2,{},3,0,test_observed_object_interaction,"8 object@3,2",0082ee864a1e0f96,da90304b54fe3963,True,actor_outcome_observed
+SS11,5,173,313,ACTION2,{},3,0,test_observed_object_interaction,"8 object@3,6",da90304b54fe3963,97bb06e68d6bdb39,True,actor_outcome_observed
+SS11,5,174,314,ACTION5,{},3,1,test_observed_object_interaction,"8 object@3,6",da90304b54fe3963,64a8fee88c137e40,True,actor_outcome_observed
+SS11,5,175,315,ACTION1,{},3,0,test_observed_object_interaction,"8 object@3,6",64a8fee88c137e40,5cbed0ad5c4edb49,True,actor_outcome_observed
+SS11,5,176,316,ACTION1,{},3,0,test_observed_object_interaction,"8 object@5,3",5cbed0ad5c4edb49,13a530f1061eaeeb,True,actor_outcome_observed
+SS11,5,177,317,ACTION4,{},3,1,test_observed_object_interaction,"8 object@5,3",5cbed0ad5c4edb49,7e50f6574575329b,True,actor_outcome_observed
+SS11,5,178,318,ACTION3,{},3,2,test_observed_object_interaction,"8 object@5,3",5cbed0ad5c4edb49,51f3d3e5bff86608,True,actor_outcome_observed
+SS11,5,179,319,ACTION4,{},3,0,test_observed_object_interaction,"8 object@5,3",51f3d3e5bff86608,7e50f6574575329b,True,actor_outcome_observed
+SS11,5,180,320,ACTION5,{},3,1,test_observed_object_interaction,"8 object@5,3",51f3d3e5bff86608,aa45faeaecba3236,True,actor_outcome_observed
+SS11,5,181,321,ACTION6,"{""x"":15,""y"":15}",3,0,test_observed_object_interaction,"15 object@4,6",aa45faeaecba3236,e38155bd225dff9d,True,actor_outcome_observed
+SS11,5,182,322,ACTION2,{},3,0,test_observed_object_interaction,"15 object@4,6",e38155bd225dff9d,6d080f103a239d8b,False,actor_outcome_contradicted
+SS11,5,183,323,ACTION5,{},3,0,verify_visible_transport_destination,15,6d080f103a239d8b,772fbde79d7a653e,True,actor_outcome_observed
+SS11,5,184,324,ACTION6,"{""x"":15,""y"":12}",3,0,test_reachable_object_contact,8,772fbde79d7a653e,1c18a0cb5e664483,True,actor_outcome_observed
+SS11,5,185,325,ACTION3,{},3,0,test_reachable_object_contact,8,1c18a0cb5e664483,816e3d554a67c71d,True,actor_outcome_observed
+SS11,5,186,326,ACTION2,{},3,1,test_reachable_object_contact,8,1c18a0cb5e664483,4a0525a0a5b54509,True,actor_outcome_observed
+SS11,5,187,327,ACTION4,{},3,2,test_reachable_object_contact,8,1c18a0cb5e664483,91719bc587eda72e,True,actor_outcome_observed
+SS11,5,188,328,ACTION6,"{""x"":30,""y"":36}",3,0,release_tested_relay_control,15,91719bc587eda72e,280cf850827cb3c4,True,actor_outcome_observed
+SS11,5,189,329,ACTION1,{},3,0,release_tested_relay_control,15,280cf850827cb3c4,aec2bfefef366495,True,actor_outcome_observed
+SS11,5,190,330,ACTION2,{},3,0,measure_effect_of_independent_control,15,aec2bfefef366495,280cf850827cb3c4,True,actor_outcome_observed
+SS11,5,191,331,ACTION1,{},3,0,release_tested_relay_control,15,280cf850827cb3c4,aec2bfefef366495,True,actor_outcome_observed
+SS11,5,192,332,ACTION6,"{""x"":15,""y"":15}",3,0,measure_effect_of_independent_control,8,aec2bfefef366495,bab1eacb628541a7,True,actor_outcome_observed
+SS11,5,193,333,ACTION2,{},3,0,measure_effect_of_independent_control,8,bab1eacb628541a7,15321a99eb1fdf8f,True,actor_outcome_observed
+SS11,5,194,334,ACTION2,{},3,1,measure_effect_of_independent_control,8,bab1eacb628541a7,701aace75d094da2,True,actor_outcome_observed
+SS11,5,195,335,ACTION1,{},3,0,release_tested_relay_control,8,701aace75d094da2,59f61976b38cd947,True,actor_outcome_observed
+SS11,5,196,336,ACTION2,{},3,0,test_observed_object_interaction,"8 object@5,6",59f61976b38cd947,701aace75d094da2,True,actor_outcome_observed
+SS11,5,197,337,ACTION1,{},3,0,release_tested_relay_control,8,701aace75d094da2,59f61976b38cd947,True,actor_outcome_observed
+SS11,5,198,338,ACTION2,{},3,0,test_observed_object_interaction,"8 object@5,6",59f61976b38cd947,701aace75d094da2,True,actor_outcome_observed
+SS11,5,199,339,ACTION1,{},3,0,release_tested_relay_control,8,701aace75d094da2,59f61976b38cd947,True,actor_outcome_observed
+SS11,5,200,340,ACTION2,{},3,0,test_observed_object_interaction,"8 object@5,6",59f61976b38cd947,701aace75d094da2,True,actor_outcome_observed
+SS11,5,201,341,ACTION6,"{""x"":30,""y"":33}",3,0,test_reachable_pressure_composition,15,701aace75d094da2,d37a248cae467c48,True,actor_outcome_observed
+SS11,5,202,342,ACTION2,{},3,0,test_reachable_pressure_composition,15,d37a248cae467c48,47c77571afba2597,True,actor_outcome_observed
+SS11,5,203,343,ACTION1,{},3,0,release_tested_relay_control,15,47c77571afba2597,be0ae50eae6e392f,False,actor_outcome_contradicted
+SS11,5,204,344,ACTION1,{},3,0,release_tested_relay_control,15,be0ae50eae6e392f,fb24cd7a60ba5306,True,actor_outcome_observed
+SS11,5,205,345,ACTION6,"{""x"":30,""y"":36}",3,0,release_tested_relay_control,8,fb24cd7a60ba5306,b55523b5c66bf87c,True,actor_outcome_observed
+SS11,5,206,346,ACTION1,{},3,0,release_tested_relay_control,8,b55523b5c66bf87c,935443d7d6cd60ac,True,actor_outcome_observed
+SS11,5,207,347,ACTION6,"{""x"":15,""y"":18}",3,0,test_observed_object_interaction,"15 object@5,6",935443d7d6cd60ac,c217be4f9a368111,True,actor_outcome_observed
+SS11,5,208,348,ACTION2,{},3,0,test_observed_object_interaction,"15 object@5,6",c217be4f9a368111,40314206f12f33a6,True,actor_outcome_observed
+SS11,5,209,349,ACTION1,{},3,0,release_tested_relay_control,15,40314206f12f33a6,c217be4f9a368111,True,actor_outcome_observed
+SS11,5,210,350,ACTION2,{},3,0,test_observed_object_interaction,"15 object@5,6",c217be4f9a368111,40314206f12f33a6,True,actor_outcome_observed
+SS11,5,211,351,ACTION1,{},3,0,release_tested_relay_control,15,40314206f12f33a6,c217be4f9a368111,True,actor_outcome_observed
+SS11,5,212,352,ACTION2,{},3,0,test_observed_object_interaction,"15 object@5,6",c217be4f9a368111,40314206f12f33a6,True,actor_outcome_observed
+SS11,5,213,353,ACTION1,{},3,0,release_tested_relay_control,15,40314206f12f33a6,c217be4f9a368111,True,actor_outcome_observed
+SS11,5,214,354,ACTION2,{},3,0,test_observed_object_interaction,"15 object@5,6",c217be4f9a368111,40314206f12f33a6,True,actor_outcome_observed
+SS11,5,215,355,ACTION1,{},3,0,release_tested_relay_control,15,40314206f12f33a6,c217be4f9a368111,True,actor_outcome_observed
+SS11,5,216,356,ACTION2,{},3,0,test_observed_object_interaction,"15 object@5,6",c217be4f9a368111,40314206f12f33a6,True,actor_outcome_observed
+SS11,5,217,357,ACTION1,{},3,0,release_tested_relay_control,15,40314206f12f33a6,c217be4f9a368111,True,actor_outcome_observed
+SS11,5,218,358,ACTION2,{},3,0,test_observed_object_interaction,"15 object@5,6",c217be4f9a368111,40314206f12f33a6,True,actor_outcome_observed
+SS11,5,219,359,ACTION1,{},3,0,release_tested_relay_control,15,40314206f12f33a6,c217be4f9a368111,True,actor_outcome_observed
+SS11,5,220,360,ACTION2,{},3,0,test_observed_object_interaction,"15 object@5,6",c217be4f9a368111,40314206f12f33a6,True,actor_outcome_observed
+SS11,5,221,361,ACTION1,{},3,0,release_tested_relay_control,15,40314206f12f33a6,c217be4f9a368111,True,actor_outcome_observed
+SS11,5,222,362,ACTION2,{},3,0,test_observed_object_interaction,"15 object@5,6",c217be4f9a368111,40314206f12f33a6,True,actor_outcome_observed
+SS11,5,223,363,ACTION1,{},3,0,release_tested_relay_control,15,40314206f12f33a6,c217be4f9a368111,True,actor_outcome_observed
+SS11,5,224,364,ACTION2,{},3,0,test_observed_object_interaction,"15 object@5,6",c217be4f9a368111,40314206f12f33a6,True,actor_outcome_observed
+SS11,5,225,365,ACTION1,{},3,0,release_tested_relay_control,15,40314206f12f33a6,c217be4f9a368111,True,actor_outcome_observed
+SS11,5,226,366,ACTION2,{},3,0,test_observed_object_interaction,"15 object@5,6",c217be4f9a368111,40314206f12f33a6,True,actor_outcome_observed
+SS11,5,227,367,ACTION1,{},3,0,release_tested_relay_control,15,40314206f12f33a6,c217be4f9a368111,True,actor_outcome_observed
+SS11,5,228,368,ACTION2,{},3,0,test_observed_object_interaction,"15 object@5,6",c217be4f9a368111,40314206f12f33a6,True,actor_outcome_observed
+SS11,5,229,369,ACTION1,{},3,0,release_tested_relay_control,15,40314206f12f33a6,c217be4f9a368111,True,actor_outcome_observed
+SS11,5,230,370,ACTION2,{},3,0,test_observed_object_interaction,"15 object@5,6",c217be4f9a368111,40314206f12f33a6,True,actor_outcome_observed
+SS11,5,231,371,ACTION1,{},3,0,release_tested_relay_control,15,40314206f12f33a6,c217be4f9a368111,True,actor_outcome_observed
+SS11,5,232,372,ACTION2,{},3,0,test_observed_object_interaction,"15 object@5,6",c217be4f9a368111,40314206f12f33a6,True,actor_outcome_observed
+SS11,5,233,373,ACTION1,{},3,0,release_tested_relay_control,15,40314206f12f33a6,c217be4f9a368111,True,actor_outcome_observed
+SS11,5,234,374,ACTION2,{},3,0,test_observed_object_interaction,"15 object@5,6",c217be4f9a368111,40314206f12f33a6,True,actor_outcome_observed
+SS11,5,235,375,ACTION1,{},3,0,release_tested_relay_control,15,40314206f12f33a6,c217be4f9a368111,True,actor_outcome_observed
+SS11,5,236,376,ACTION2,{},3,0,test_observed_object_interaction,"15 object@5,6",c217be4f9a368111,40314206f12f33a6,True,actor_outcome_observed
+SS11,5,237,377,ACTION1,{},3,0,release_tested_relay_control,15,40314206f12f33a6,c217be4f9a368111,True,actor_outcome_observed
+SS11,5,238,378,ACTION2,{},3,0,test_observed_object_interaction,"15 object@5,6",c217be4f9a368111,40314206f12f33a6,True,actor_outcome_observed
+SS11,5,239,379,ACTION1,{},3,0,release_tested_relay_control,15,40314206f12f33a6,c217be4f9a368111,True,actor_outcome_observed
+SS11,5,240,380,ACTION2,{},3,0,test_observed_object_interaction,"15 object@5,6",c217be4f9a368111,40314206f12f33a6,True,actor_outcome_observed

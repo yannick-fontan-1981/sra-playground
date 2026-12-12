@@ -1,5 +1,7 @@
 # Lot 03 · Franchissement et réflexion
 
+[Prolongement sur SS10 L7 et SS11 L5 et contrôle des quatre bras PRSM](frontieres.md)
+
 Témoin d5c5554bd et moteur 8a51c7d43, SIC natif, un départ au L1 par essai, historique continu. [Journal par niveau](../../sic-raisonnement-symbolique/essais.csv) · [Campagne indépendante des 109 jeux](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49038951275). SS10 et SS11 sont hors de cette campagne.
 
 | Jeu | Témoin | Essais de développement | Nouveau crédit | Premier choix différent |
