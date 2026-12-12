@@ -1,3 +1,7 @@
+# BCA-02c · Série 2 · Le coût d’un essai sur Prismes
+
+[Protocole gelé à ba200ce5](https://github.com/yannick-fontan-1981/sra-playground/commit/ba200ce5375c2a9e9f2f67694102bbaa75e1858f). [Coût et jumeaux des panneaux](BCA-02c/panneaux.md). Les deux propositions initiales sont inertes. Après chaque suspension, le prochain centre l’est aussi, jusqu’à quatre essais par préfixe. Le clic historique rétablit la même sortie, compteur excepté. Le refus prudent manque aussi une lecture dans chacun des deux jumeaux actifs. Reproduction réussie par `node panneaux.mjs | cmp - panneaux.json` dans BCA-02c. Étape suivante, éprouver ce refus sur les conduites et dissocier accès, mémoire et réponse.
+
 # BCA-02c · Série 1 · Reprise et gel
 
 Branche `experiment/sic-bca-02c-suffisance-20261212` issue de [fdc25ec6](https://github.com/yannick-fontan-1981/sra-playground/commit/fdc25ec6f96c3d9a4b3fbbe34c8172148b4c0081). [Protocole avant code](BCA-02c/PROTOCOLE.md). Reprise vérifiée. Deux lectures inertes, quatre marques admises localement et quatre réponses justifiées perdues reproduites. Étudier ensuite les premières propositions de lecture sur les copies de Prismes et le coût de leur révision. Moteur et archives inchangés.

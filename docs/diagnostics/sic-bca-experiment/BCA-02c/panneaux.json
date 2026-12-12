@@ -1,0 +1,311 @@
+{
+  "pairs": [
+    {
+      "n": 6,
+      "history": "3e1c5d51a57a64d6797951685aa94b3335ae6b72824cd0f8aa3e128732e88eee",
+      "plan": {
+        "frame": "7efdd5612f486ed30935cf2a09355ce15e6830ffe08e55051197cda8deba2e96",
+        "raw": {
+          "kind": "measure",
+          "source": "8641013a017bc2ac142521bdcd2f8c3c1a111653a25aa5ae04247ed23aa44e5d",
+          "control": "15,14",
+          "known": [],
+          "alternatives": [
+            {
+              "control": "15,14",
+              "source": "8641013a017bc2ac142521bdcd2f8c3c1a111653a25aa5ae04247ed23aa44e5d",
+              "gain": 1
+            },
+            {
+              "control": "48,14",
+              "source": "6cdfde56eed42f225f27c3e14f85cc73d8ee30dd57dc898da1839cb9d2570b5a",
+              "gain": 1
+            },
+            {
+              "control": "22,54",
+              "source": "6cdfde56eed42f225f27c3e14f85cc73d8ee30dd57dc898da1839cb9d2570b5a",
+              "gain": 1
+            },
+            {
+              "control": "41,54",
+              "source": "6cdfde56eed42f225f27c3e14f85cc73d8ee30dd57dc898da1839cb9d2570b5a",
+              "gain": 1
+            }
+          ],
+          "expected": "the linked source changes and a value is visible",
+          "rival": "a repeated or unavailable measurement"
+        },
+        "external": 3,
+        "conservative": null,
+        "why": "Le panneau en (15,14) partage une couleur avec le signe en (32,36). 3 pixels du panneau ont changé après le clic en (12,36). Un affichage seul reste plausible.",
+        "check": "Au prochain retour, chercher une nouvelle copie du sujet avec un motif. Si la grille reste identique, suspendre ce centre sur cette vue."
+      },
+      "prediction": {
+        "reply": null,
+        "xy": [
+          15,
+          14
+        ],
+        "prior": "7efdd5612f486ed30935cf2a09355ce15e6830ffe08e55051197cda8deba2e96",
+        "links": [
+          {
+            "control": "15,14",
+            "source": "8641013a017bc2ac142521bdcd2f8c3c1a111653a25aa5ae04247ed23aa44e5d"
+          }
+        ],
+        "link": {
+          "control": "15,14",
+          "source": "8641013a017bc2ac142521bdcd2f8c3c1a111653a25aa5ae04247ed23aa44e5d"
+        },
+        "hypotheses": [
+          "navigation_without_binding",
+          "new_subject_copy_with_sample"
+        ],
+        "deadline": "next_observation"
+      },
+      "arms": [
+        {
+          "tested": 1,
+          "following": "48,14",
+          "extraClicks": 1,
+          "sameOutputExceptStepIndex": true
+        },
+        {
+          "tested": 2,
+          "following": "22,54",
+          "extraClicks": 2,
+          "sameOutputExceptStepIndex": true
+        },
+        {
+          "tested": 4,
+          "following": null,
+          "extraClicks": 4,
+          "sameOutputExceptStepIndex": true,
+          "sequence": [
+            {
+              "control": "15,14",
+              "changed": false,
+              "link": "unreadable",
+              "reading": "unreadable",
+              "credit": 0,
+              "following": "48,14"
+            },
+            {
+              "control": "48,14",
+              "changed": false,
+              "link": "unreadable",
+              "reading": "unreadable",
+              "credit": 0,
+              "following": "22,54"
+            },
+            {
+              "control": "22,54",
+              "changed": false,
+              "link": "unreadable",
+              "reading": "unreadable",
+              "credit": 0,
+              "following": "41,54"
+            },
+            {
+              "control": "41,54",
+              "changed": false,
+              "link": "unreadable",
+              "reading": "unreadable",
+              "credit": 0,
+              "following": null
+            }
+          ]
+        }
+      ],
+      "twins": [
+        {
+          "diagonal": 0,
+          "after": "d48860709f808425ce44805891d77c8fdc829178950d60d08366fba9b043fd9d",
+          "link": "supported",
+          "provisionalValue": "6487c4d6ffdddca8299e235388a730342d9aa98672a6e023cbf3470dde84f5fe"
+        },
+        {
+          "diagonal": 1,
+          "after": "3df61e90ff9c6513d767025e3ad9d1e81debd78ee86889373355905f13c957c0",
+          "link": "supported",
+          "provisionalValue": "011c011540d3bc7a0f2804bc1ae7d432f369560ad8a979b6f4dc6355d82a3413"
+        }
+      ],
+      "historical": {
+        "control": "12,36",
+        "before": "7efdd5612f486ed3",
+        "after": "40dc2317f242eee2",
+        "splitPredictionFrom": null,
+        "nativeRecallFrom": null,
+        "split": "not-applicable",
+        "reading": "confirmed",
+        "value": "ring",
+        "retainedFrom": [
+          5,
+          6
+        ],
+        "credit": 0
+      }
+    },
+    {
+      "n": 20,
+      "history": "e402d9e6041a73995d9b2754282412eede0c6759159fa9906a34824c16ea1137",
+      "plan": {
+        "frame": "fe69a752b7b07ba2d298fbd20e5432a96686688533270abd8ae72c9979c503fb",
+        "raw": {
+          "kind": "measure",
+          "source": "9b2531ea5d6c17c9a15b7e46ebc242fcbb5854234694865202e33bbe736657c0",
+          "control": "15,14",
+          "known": [],
+          "alternatives": [
+            {
+              "control": "15,14",
+              "source": "9b2531ea5d6c17c9a15b7e46ebc242fcbb5854234694865202e33bbe736657c0",
+              "gain": 1
+            },
+            {
+              "control": "48,14",
+              "source": "6cdfde56eed42f225f27c3e14f85cc73d8ee30dd57dc898da1839cb9d2570b5a",
+              "gain": 1
+            },
+            {
+              "control": "22,54",
+              "source": "6cdfde56eed42f225f27c3e14f85cc73d8ee30dd57dc898da1839cb9d2570b5a",
+              "gain": 1
+            },
+            {
+              "control": "41,54",
+              "source": "6cdfde56eed42f225f27c3e14f85cc73d8ee30dd57dc898da1839cb9d2570b5a",
+              "gain": 1
+            }
+          ],
+          "expected": "the linked source changes and a value is visible",
+          "rival": "a repeated or unavailable measurement"
+        },
+        "external": 3,
+        "conservative": null,
+        "why": "Le panneau en (15,14) partage une couleur avec le signe en (32,36). 3 pixels du panneau ont changé après le clic en (51,36). Un affichage seul reste plausible.",
+        "check": "Au prochain retour, chercher une nouvelle copie du sujet avec un motif. Si la grille reste identique, suspendre ce centre sur cette vue."
+      },
+      "prediction": {
+        "reply": null,
+        "xy": [
+          15,
+          14
+        ],
+        "prior": "fe69a752b7b07ba2d298fbd20e5432a96686688533270abd8ae72c9979c503fb",
+        "links": [
+          {
+            "control": "15,14",
+            "source": "9b2531ea5d6c17c9a15b7e46ebc242fcbb5854234694865202e33bbe736657c0"
+          }
+        ],
+        "link": {
+          "control": "15,14",
+          "source": "9b2531ea5d6c17c9a15b7e46ebc242fcbb5854234694865202e33bbe736657c0"
+        },
+        "hypotheses": [
+          "navigation_without_binding",
+          "new_subject_copy_with_sample"
+        ],
+        "deadline": "next_observation"
+      },
+      "arms": [
+        {
+          "tested": 1,
+          "following": "48,14",
+          "extraClicks": 1,
+          "sameOutputExceptStepIndex": true
+        },
+        {
+          "tested": 2,
+          "following": "22,54",
+          "extraClicks": 2,
+          "sameOutputExceptStepIndex": true
+        },
+        {
+          "tested": 4,
+          "following": null,
+          "extraClicks": 4,
+          "sameOutputExceptStepIndex": true,
+          "sequence": [
+            {
+              "control": "15,14",
+              "changed": false,
+              "link": "unreadable",
+              "reading": "unreadable",
+              "credit": 0,
+              "following": "48,14"
+            },
+            {
+              "control": "48,14",
+              "changed": false,
+              "link": "unreadable",
+              "reading": "unreadable",
+              "credit": 0,
+              "following": "22,54"
+            },
+            {
+              "control": "22,54",
+              "changed": false,
+              "link": "unreadable",
+              "reading": "unreadable",
+              "credit": 0,
+              "following": "41,54"
+            },
+            {
+              "control": "41,54",
+              "changed": false,
+              "link": "unreadable",
+              "reading": "unreadable",
+              "credit": 0,
+              "following": null
+            }
+          ]
+        }
+      ],
+      "twins": [
+        {
+          "diagonal": 0,
+          "after": "09cea12aeae169ac0f607adc7a07690fc934f2d2f85b7e7cfc78b99395babbee",
+          "link": "supported",
+          "provisionalValue": "6487c4d6ffdddca8299e235388a730342d9aa98672a6e023cbf3470dde84f5fe"
+        },
+        {
+          "diagonal": 1,
+          "after": "8bfa7e28711366a21a95dc7854b051b96b290adea2fd85fbfb81fc38bc1d78fa",
+          "link": "supported",
+          "provisionalValue": "011c011540d3bc7a0f2804bc1ae7d432f369560ad8a979b6f4dc6355d82a3413"
+        }
+      ],
+      "historical": {
+        "control": "12,36",
+        "before": "fe69a752b7b07ba2",
+        "after": "82cad764bf2cf74c",
+        "splitPredictionFrom": 17,
+        "nativeRecallFrom": null,
+        "split": "no",
+        "reading": "contradicted",
+        "value": null,
+        "retainedFrom": [
+          19
+        ],
+        "credit": 0
+      }
+    }
+  ],
+  "recallControl": {
+    "at": 24,
+    "cost": {
+      "until": "first unambiguous split",
+      "withProof": 1,
+      "withoutProof": 2,
+      "sameBackendOutputExcept": "stepIndex",
+      "withIndex": 24,
+      "withoutIndex": 25,
+      "commonOutputSHA256": "6c05b766e2c054d6b9380b6c7a19cb7f3f48e07279173770a4c69bee16e2f8dd"
+    },
+    "split": "yes",
+    "measurement": "contradicted"
+  }
+}
