@@ -227,6 +227,24 @@ export function readFieldReviews() {
       {digest:hash(row.text)});
   }
 
+  // S26 is a delta. A rejected or absent candidate cannot activate an older address.
+  const panel26=join(three,'series-26-review.json');
+  if (existsSync(panel26)) {
+    const review=read(panel26);
+    assert.equal(review.schema,'sic.lot3.exact-delta.v1');
+    const used=new Set();
+    for(const row of review.decisions) {
+      const key=names.find(k=>display[k]===row.channel);
+      assert.ok(key);
+      const id=address(row.game,row.action,channels[key]);
+      assert.ok(!used.has(id),id);
+      used.add(id);
+      assert.equal(records.has(id),row.renewed,id);
+      put(3,panel26,row.game,row,review.source,key,true,row.legacy,row.text,{digest:hash(row.text)});
+      assert.ok(records.has(id),id);
+    }
+  }
+
   // Same independent decisions as sic-clarity-lot-4/check-review.py.
   const four=folder(4);
   const positive4=new Set(['pass','white','eligible_white','eligible_white_after_integration','candidate_white']);

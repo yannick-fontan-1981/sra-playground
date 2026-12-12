@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {join} from 'node:path';
+const [dir,i,n]=process.argv.slice(2),path=join(dir,'field-review-viewer.json');
+const doc=JSON.parse(readFileSync(path));
+const ids=doc.cases.map(x=>x.game+'-'+x.sequence);
+assert.equal(new Set(ids).size,ids.length);
+assert.equal(ids.length,Object.values(JSON.parse(readFileSync(join(dir,'measurements.json')))).reduce((t,g)=>t+g.targets,0));
+assert.ok(Number(i)>=0&&Number(i)<Number(n)&&Number(n)<=ids.length);
+const slice=(_,k)=>k%Number(n)===Number(i);
+doc.cases=doc.cases.filter(slice);
+writeFileSync(join(dir,'expected-slice.json'),JSON.stringify(ids.filter(slice)));
+writeFileSync(path,JSON.stringify(doc));
