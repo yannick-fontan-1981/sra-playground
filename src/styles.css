@@ -732,6 +732,7 @@ button:disabled{opacity:.32}
 }
 
 /* The experimental board owns its manual controls, including the win screen. */
+.player.prismes #fullscreen-button{display:none}
 .player.prismes:not(.is-agent-mode) .minimal-play-area{grid-template-columns:1fr}
 .player.prismes:not(.is-agent-mode) .minimal-control-column{display:none}
 .player.prismes .canvas-stage #game-canvas{cursor:pointer}

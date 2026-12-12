@@ -116,6 +116,7 @@ try {
       assert.equal(await p.locator('#game-select').inputValue(),'PRSM');
       await frame(p);
       await p.locator('#'+mode+'-tab').click();
+      assert.equal(await p.locator('#fullscreen-button').isVisible(),false);
       r.initial=await frame(p);
       assert.equal(r.initial,expected(game().observe()));
       assert.equal(new URL(p.url()).searchParams.get('level'),'1');
