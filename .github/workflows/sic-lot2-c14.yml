@@ -12,8 +12,10 @@ env:
   GH_REPO: ${{ github.repository }}
   D: docs/diagnostics/sic-clarity-lot-2/campaign-14
 jobs:
-  evidence:
+  plan:
     runs-on: ubuntu-24.04
+    outputs:
+      groups: ${{ steps.plan.outputs.groups }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -21,49 +23,69 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - name: Load signed C13 proof and compare ordinary results
+      - id: plan
+        run: |
+          node "$D/../delivery/ordinary.mjs" plan 10 > /tmp/plan
+          echo "groups=$(cat /tmp/plan)" >> "$GITHUB_OUTPUT"
+  replay:
+    name: Strict and Chromium / ${{ matrix.games }}
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.groups) }}
+    env:
+      GAMES: ${{ matrix.games }}
+      GROUP: ${{ matrix.group }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Build the combined source and bind the original viewer
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
           mkdir -p /tmp/results
-          git rev-parse HEAD HEAD^{tree}
+          git rev-parse HEAD > "/tmp/results/strict-$GROUP.jsonl.sha"
           gh api "repos/{owner}/{repo}/actions/artifacts/16539490157/zip" > /tmp/c13.zip
           echo '4e790c51279b39d21496fdf700db785de55e9d3541b0e5701d41c9e6a5a24a02  /tmp/c13.zip' | sha256sum -c -
-          unzip -Z1 /tmp/c13.zip | grep -iE 'cgwl|viewer.json$' | head -15
-          gh api "repos/{owner}/{repo}/actions/artifacts/16589687240/zip" > /tmp/ordinary.zip
-          unzip -q /tmp/ordinary.zip '*CGWL-ordinary.json' '*ordinary-summary.json' -d /tmp/ref
-          cp "$(find /tmp/ref -name CGWL-ordinary.json | head -1)" /tmp/results/before.json
-          unzip -p /tmp/c13.zip field-review-viewer/CGWL.json.gz | gzip -dc > /tmp/viewer.json
-          gh api "repos/{owner}/{repo}/actions/artifacts/16460431831/zip" > /tmp/public.zip
-          echo '9a8f67d26771c76d6088a6568d5889988235a3b840dd546303ad91779d224a43  /tmp/public.zip' | sha256sum -c -
-          unzip -p /tmp/public.zip 'CGWL/native.jsonl.audit.jsonl.gz' > /tmp/actions.gz
-      - name: Read the public boards and decisions
-        run: |
-          cp "$D"/{decision-reading,load-reading}.ts src/sic/
-          echo '[]' > src/sic/load-reviews.json
-          node "$D/read.mjs"
-          cp /tmp/results/reviews.json "$D/verdicts.json"
-          node -e 'console.log(JSON.stringify(require("/tmp/results/reviews.json").map(x=>x.digest)))' > src/sic/load-reviews.json
-          cp "$D/ordinary.mjs" "$D/../delivery/ordinary.mjs"
           unzip -q /tmp/c13.zip browser/viewer.json field-review-viewer.json -d /tmp/c13
-          npm ci > /tmp/install.log
+          node "$D/inspect.mjs"
+          npm ci > /tmp/npm.log
           node scripts/prepare-python.mjs > /tmp/python.log
-          node_modules/.bin/tsc --noEmit
-          node_modules/.bin/vite build > /tmp/build.log
-      - name: Preview CGWL from L1 using only a temporary registry
+          node_modules/.bin/vite build > /tmp/vite.log
+          git diff --stat
+      - name: Verify the ordinary Summary from L1 without campaign mode
         env:
           PLAYWRIGHT_MODULE: /tmp/pw/node_modules/playwright/index.mjs
           C13_DIR: /tmp/c13
         run: |
           npm install --prefix /tmp/pw --no-save --package-lock=false playwright@1.56.1 > /tmp/pw.log
           /tmp/pw/node_modules/.bin/playwright install chromium >> /tmp/pw.log
-          node "$D/../delivery/ordinary.mjs" run /tmp/results CGWL || {
-            node -e 'const r=require("/tmp/results/CGWL-ordinary.json");console.log(r.failure?.slice(0,700),r.counts,r.rows?.[24]?.fields?.map(x=>x.variant),r.transport?.map(x=>x.links.length))'
-            exit 1
+          node "$D/../delivery/ordinary.mjs" run /tmp/results "$GAMES"
+      - if: always()
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          for(const game of process.env.GAMES.split(',')){
+            const file='/tmp/results/'+game+'.miss';
+            if(!fs.existsSync(file))continue;
+            const rows=fs.readFileSync(file,'utf8').trim().split('\n').map(JSON.parse);
+            console.log('MISSES',game,rows.length);
+            for(const {k,n,field,choice,token,digest,raw,plan} of rows.slice(0,65))
+              console.log('SHORT',JSON.stringify([n,field,choice.criterion,token,digest,raw,plan]));
+            if(game==='CGWL')for(const n of [...new Set(rows.map(x=>x.n))]) console.log('ONE',JSON.stringify(rows.find(x=>x.n===n)).slice(0,6000));
           }
+          NODE
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: c14-${{ github.sha }}
+          name: before-${{ matrix.group }}
           path: /tmp/results/
-          retention-days: 30
