@@ -1,3 +1,9 @@
+# BCA-02 · Série 1 · Protocole figé
+
+Branche `experiment/sic-bca-02-transfert-20261212` créée depuis `e25949f24133052bc1c7e2c659191b28da39748e`. Le [protocole](BCA-02/PROTOCOLE.md) et les [empreintes](BCA-02/gel.json) sont arrêtés avant toute cible. Références confirmées, main à `e2b16336`, pilote à `f3ea22ce`, généralisation à `d464a323`, G02 à `f8ce67db`, EBG à `570782c5`, PRSM à `2223efa9`. Aucun écart hors dossier BCA entre le suivi et main.
+
+Les contrôles du README et de la livraison ont réussi sous Node 24.24.0. Archives F, 109 jeux, 119 familles, 609 critères et 113 lectures. Catalogue général et DICO C13, six parcours PRSM totalisant 1 561 gestes, quatre décisions appariées, journal de 29 tickets, mémoire identique octet par octet, neuf tests. Reçu v388, 29 Why, 29 Check, 29 Observed, 87 préécrits. Les quatre altérations de livraison sont refusées. Aucun nouveau déploiement. Prochaine opération après vérification du push, confier la cible à un évaluateur indépendant et déposer ses empreintes avant ouverture.
+
 # BCA · Livraison de Prismes vérifiée
 
 **Version 388 publiée et contrôlée le 11 décembre 2026 à Recife.** [Jouer](https://sra-playground.yannick-fontan.chatgpt.site/?game=PRSM#playground) · [Rapport et captures](LIVRAISON.md) · [Prompt BCA-02](PROMPT-BCA-02.md) · [Étapes prévues](CHANTIER.md).
