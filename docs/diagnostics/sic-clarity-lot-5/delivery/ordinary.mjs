@@ -34,6 +34,7 @@ const focus={
   SS07:file('docs/diagnostics/sic-clarity-lot-2/delivery/ss07.json').changedCriteria,
   KATA:[104], VALV:[2,10], LS20:[15,102,145]
 };
+for (const {game,n} of file(D+'c10/fields.json')) (focus[game]??=[]).push(n);
 for (const {game,action} of changes) (focus[game]??=[]).push(action);
 for (const game of games) focus[game]=[...new Set(focus[game]||[1])].sort((a,b)=>a-b);
 const screenshots={KATA:[104],VALV:[2],SS09:[94,110,529,540],LS20:[102,108,145,154],SS07:[39,289,547],SS01:[37,376],SS05:[139,140]};
