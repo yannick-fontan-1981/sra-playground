@@ -2,6 +2,32 @@
 
 Branche expérimentale `experiment/sic-bca-prsm-20261211` depuis `e11361eafc109901e2beeaf1a0eb017d51dd500e`. [Pilote documentaire](https://github.com/yannick-fontan-1981/sra-playground/tree/f3ea22ce8a93cece31b43d226680d86434e62d1d/docs/diagnostics/sic-coherences-attendues). Aucun changement du jeu, des seuils, du site, des évaluations G01–G03 ou d’EBG.
 
+## État final · 11 décembre 2026, heure de Recife
+
+**Expérience terminée.** La [source moteur vérifiée sur cette branche](https://github.com/yannick-fontan-1981/sra-playground/commit/4f77fab42b9dcc02ee7f7533954dfdd91181dbad) est `4f77fab42b9dcc02ee7f7533954dfdd91181dbad`. Le [run 48905292694](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48905292694) est terminé avec succès. TypeScript, neuf tests BCA, PRSM natif et Chromium, contrats, 26 cohortes de continuité, deux parcours complets SS08 et SS09 et réconciliation finale réussis. [Métadonnées et empreintes des 30 archives](preuves/github.json) relevées sur GitHub, avec dates d’expiration. Les reçus locaux des six sessions et du test apparié sont conservés dans le dépôt.
+
+| Référence vérifiée | SHA |
+| --- | --- |
+| Base main, sans intégration | `e11361eafc109901e2beeaf1a0eb017d51dd500e` |
+| Pilote documentaire BCA-01 | `f3ea22ce8a93cece31b43d226680d86434e62d1d` |
+| G03 conservé | `d464a323f17021ce858ffd580c3ac81c97369859` |
+| EBG conservé | `570782c5565e378f6a0aee64ab37cfde18664612` |
+| Bilan et journal avant clôture | `7fe21c53de0865ac9542c06a625982c9e4954b9d` |
+
+Le [bilan](BILAN.md) et le [journal des 29 décisions](PARCOURS.md) détaillent le passage d’un à six crédits sur PRSM. [L’inventaire des 109 jeux](inventaire/README.md) et les [119 mécanismes](inventaire/AUTOMATISMES.md) constituent le premier inventaire de BCA-02. Il reste à approfondir les attentes implicites, les choix dont la preuve manque et le transfert spontané. La liste des [questions ouvertes](LACUNES.md) donne leurs critères de réfutation. Le travail ultérieur à 4f77fab4 se limite au dossier expérimental. Aucune fusion ni publication du Site.
+
+### Contrôles avant reprise
+
+Vérifier les références distantes et lire `AGENTS.md`. Comparer la tête distante au SHA transmis dans le chat puis exécuter depuis la racine les [contrôles de lecture](README.md). La commande `git diff --exit-code 4f77fab42b9dcc02ee7f7533954dfdd91181dbad HEAD -- src tests scripts .github experiments` doit rester silencieuse sur la tête de clôture. Une variation du nombre de gestes d’un témoin interrompu au temps ne suffit pas à établir une régression. Ne pas attribuer les 113 lectures à autant de décisions causalement démontrées.
+
+### Prochain prompt de reprise
+
+> Reprends BCA-02 dans yannick-fontan-1981/sra-playground, branche experiment/sic-bca-prsm-20261211. Vérifie la tête transmise, main et les références du tableau. Lis AGENTS.md, puis REPRISE.md, BILAN.md et LACUNES.md dans docs/diagnostics/sic-bca-experiment. Exécute les contrôles de lecture, conserve le moteur 4f77fab4 et réutilise le run 48905292694. L’inventaire des 109 jeux existe déjà. Réalise uniquement l’essai discriminant de fin de bilan sur une interface inédite préparée indépendamment. Gèle les prédictions et les témoins avant de voir la cible. Relève la première liaison proposée, la source mesurée, la mémoire utilisée, les tickets de réponse et le crédit officiel. Compare au retrait de la correspondance. Sépare un échec de perception d’un échec d’exploitation. Aucune adaptation du moteur avant le verdict, aucune campagne complète, fusion ou publication. Pousse le protocole puis le résultat et mets à jour REPRISE.md.
+
+## Journal chronologique
+
+Les actions à faire citées dans les séries anciennes relèvent de leur date. L’état final ci-dessus prévaut.
+
 ## Prédictions de développement avant codage
 
 Le contrôle `node docs/diagnostics/prismes-playground/replay.mjs` retrouve le premier écart. Au L1 avant A25, seul le lecteur opposé ouvre les réponses. Au L2 avant A59, seule la répétition les ouvre. Après A123 le choix de vitesse n’utilise pas l’ouverture. La référence native depuis L1 a été relancée séparément. Le pilote, les six tableaux et la solution manuelle sont publics et connus de l’analyste. Aucun transfert aveugle ne peut en être déduit.
