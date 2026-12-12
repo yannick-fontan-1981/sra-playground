@@ -1,3 +1,7 @@
+# BCA-02b · Série 7 · Coût d’une exigence de couverture
+
+[Contrôle de nécessité](BCA-02b/revisions.mjs) et [résultats](BCA-02b/revisions.json). Dans les quatre montages, enlever seulement la valeur du sujet non demandé du tableau de réponses suffit à bloquer une décision pourtant correcte. Le test sans le garde rend bien le bon centre. Cette perte de quatre décisions est distincte de la détection des quatre marques encadrées. Ne pas généraliser l’exigence de représentation complète des mesures. Le contrôle ciblé `bash docs/diagnostics/sic-bca-experiment/BCA-02b/verifier.sh` reproduit tous les reçus en 17 secondes environ. Prochaine opération, bilan de clôture et prompt BCA-02c.
+
 # BCA-02b · Série 6 · Une marque encadrée peut tromper la lecture
 
 [Cas contrôlés](BCA-02b/revisions.json) depuis [b10ce72d](https://github.com/yannick-fontan-1981/sra-playground/commit/b10ce72d2d3ae4dc48d12b574bcadc2aabb4c3cc). Une barre de progression sans cadre n’était jamais retenue. Entourée d’un cadre, elle produit quatre fausses acceptations locales dans les quatre montages. Si l’autre sujet était demandé, une réponse correcte dissimulait cette fausse couverture. Le journal distingue maintenant l’attribution locale, provisoire, de sa correspondance à l’ouverture. Aucun des quatre faux échantillons ne peut alors servir à compléter la couverture. Ce garde suppose que les mesures réapparaissent telles quelles parmi les choix, hypothèse à éprouver.

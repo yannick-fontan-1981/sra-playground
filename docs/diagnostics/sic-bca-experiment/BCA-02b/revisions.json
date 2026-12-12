@@ -17,6 +17,11 @@
       ],
       "reply": null
     },
+    "absentUnrequestedValue": {
+      "withoutCheck": "48,40",
+      "withCheck": null,
+      "expected": "48,40"
+    },
     "incompatibleConvention": {
       "selected": "15,40",
       "expected": "48,40",
@@ -42,6 +47,11 @@
         1
       ],
       "reply": null
+    },
+    "absentUnrequestedValue": {
+      "withoutCheck": "48,40",
+      "withCheck": null,
+      "expected": "48,40"
     },
     "incompatibleConvention": {
       "selected": "15,40",
@@ -69,6 +79,11 @@
       ],
       "reply": null
     },
+    "absentUnrequestedValue": {
+      "withoutCheck": "48,40",
+      "withCheck": null,
+      "expected": "48,40"
+    },
     "incompatibleConvention": {
       "selected": "15,40",
       "expected": "48,40",
@@ -94,6 +109,11 @@
         1
       ],
       "reply": null
+    },
+    "absentUnrequestedValue": {
+      "withoutCheck": "48,40",
+      "withCheck": null,
+      "expected": "48,40"
     },
     "incompatibleConvention": {
       "selected": "15,40",

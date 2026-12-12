@@ -1,6 +1,7 @@
 // Single-premise interventions and counterexamples on known development material.
 import assert from 'node:assert/strict';
 import {observe} from './observateur.mjs';
+import {compareExpectations} from '../../../../src/sic/expected-coherence.ts';
 import {build} from './scenes.mjs';
 
 function step(o,xy,rows) {
@@ -94,6 +95,26 @@ for(const page of [true,false]) for(const cue of ['rim','inset']) {
   assert.deepEqual(assessment.support.map(s=>s.matches.length),[0,1]);
   assert.equal(assessment.decision,null);
 
+  // Cost of the coverage check. Replace just the unrequested value with a
+  // distractor. The requested subject still has its own unique correct answer.
+  const subset=fixture({request:1});
+  const distractors=fixture({fault:'unrelated'}).final;
+  const subsetObserver=observe(subset.initial);
+  learn(subsetObserver);
+  const [left]=subset.choices;
+  for(let y=left[1]-6;y<=left[1]+6;y++)
+    for(let x=left[0]-6;x<=left[0]+6;x++) subset.final[y][x]=distractors[y][x];
+  passive(subsetObserver,subset.final);
+  const limited=subsetObserver.consider();
+  assert.deepEqual(limited.support.map(s=>s.matches.length),[0,1]);
+  assert.equal(limited.decision,null);
+  function bypass(plan) {
+    return compareExpectations({...plan.bank,links:[],sources:plan.facts.map(f=>f.source)},
+      plan.facts,new Set()).control;
+  }
+  assert.equal(bypass(limited),String(subset.answer));
+  assert.equal(bypass(assessment),String(marked.answer));
+
   // Two capabilities not demonstrated by the balanced positive fixtures.
   // (1) A visible answer for a single measured subject still fails full coverage.
   const incomplete=observe(g.initial);
@@ -125,6 +146,7 @@ for(const page of [true,false]) for(const cue of ['rim','inset']) {
     brokenLink:retry.outcome.link,conflict:c.outcome.measurement,
     preserved:c.outcome.facts.length,missingOther:'abstain',nextAfterInert:inert.consider().decision.control,
     framedMark:{localFalsePositive:true,matches:assessment.support.map(s=>s.matches.length),reply:null},
+    absentUnrequestedValue:{withoutCheck:bypass(limited),withCheck:null,expected:String(subset.answer)},
     incompatibleConvention:{selected,expected:reject,falseReply:true,repeatedAfterNoChange:false,otherDemandPreserved:true}});
 }
 function at(s) {return s.split(',').map(Number);}
