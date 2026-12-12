@@ -1,0 +1,44 @@
+name: Inner Voice IV-05
+on:
+  push:
+    branches: [docs/inner-voice-20261211]
+    paths:
+      - '.github/workflows/inner-voice-05.yml'
+      - 'docs/diagnostics/inner-voice/iv05/run.txt'
+permissions:
+  contents: read
+env:
+  D: docs/diagnostics/inner-voice
+jobs:
+  resume:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check source, admissions and engine
+        run: |
+          main=0831c47de2efed3467355569a24bf52a3ac141e9
+          git diff --exit-code 27ad31e175ffcbb276251b1712baeb32b729190f HEAD -- src tests scripts
+          git diff --stat "$main" HEAD -- src
+          for rev in HEAD "$main"; do
+            git ls-tree "$rev" src/logos-engine src/runtime src/sic/*review*.json src/sic/*revalidation*.json
+          done
+      - name: Reproduce all restart checks
+        run: |
+          npm ci
+          python3 -m pip install playwright==1.56.0
+          python3 -m playwright install chromium --only-shell
+          for f in test lecture temoins iv03/common.test iv03/prsm-test iv03/ss10 iv03/transversal iv03/lecture; do
+            node "$D/$f.mjs"
+          done
+          python3 -B "$D/iv03/test-lecture.py"
+          node --test --test-concurrency=1 tests/inner-voice-*.test.ts tests/sic-resolution-summary.test.ts
+          python3 -B "$D/iv04/receipts.py"
+          python3 -B "$D/iv04/continuity.py"
+          npm run typecheck
