@@ -1,3 +1,13 @@
+# Suivi de livraison · Lot 5 · PR 325
+
+### Qualification de la source combinée
+
+La branche de suivi `docs/sic-lot-5-livraison-20261212` préserve le SHA testé pendant les contrôles. Aucun des fichiers de suivi n'entre dans le build. Tête poussée et relue de `codex/sic-clarity-lot-5` à `e17d08b34dd3ec9e19a9b2a9fb508eda4fca6c61`, arbre `cf3f456ebe7f4c3001678cb40eb3bc79d4efde98`. Main `0831c47de2efed3467355569a24bf52a3ac141e9`, PR fusionnable. Accès et site v389 inchangés.
+
+Sur cette tête, contrôler [les parcours ordinaires](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48930568995), [les 15 groupes natifs](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48930568923), [le paquet](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48930568921), [GLOB et les consommateurs](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48930568974), [le lot 3](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48930573041), [les rejeux stricts](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48930573028) et [la continuité](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48930573050). Le dernier contrôle de continuité du premier essai a été annulé au changement de tête. Ne pas le compter comme réussi.
+
+[Reconstruction KATA](delivery/verify-packing.mjs) sur l'archive 16597257789, 246 signatures vérifiées sur deux plafonds. [Contrôle VALV](delivery/verify-isolation.mjs) sur 16596489337 et 16596714640, 171 blancs dans trois sessions et 756 contre-exemples rejetés. Site v389 exclu de ces constats. Étape suivante après contrôles réussis, vérifier le SHA intégré à main, figer la provenance du build puis publier en accès inchangé.
+
 # SIC · Lot 5 · Deuxième qualification avant livraison · 12 décembre 2026
 
 Branche `codex/sic-clarity-lot-5` poussée à `345bfa20bdeeebed3e577ebd0576f29e75b527e7`, arbre `755cc9bdbcdf0e1e9c4d8d9a655c753cb9824a2b`. Les deux parents sont conservés. PR 325 ouverte et fusionnable, main `0831c47de2efed3467355569a24bf52a3ac141e9`, site v389. La tête de ce deuxième gel sera le SHA de chaque exécution déclenchée par ce commit.
