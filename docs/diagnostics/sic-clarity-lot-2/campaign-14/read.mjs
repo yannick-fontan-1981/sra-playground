@@ -1,13 +1,31 @@
 import {createGunzip} from 'node:zlib';
 import {createInterface} from 'node:readline';
 import fs from 'node:fs';
-import {geometricComponents} from '../../../../src/logos-engine/v6-native-observer.ts';
+import assert from 'node:assert/strict';
+import {captureLoad,loadCandidate} from '../../../../src/sic/load-reading.ts';
 const before=JSON.parse(fs.readFileSync('/tmp/results/before.json'));
+const reviews=[];
 for await(const line of createInterface({input:fs.createReadStream('/tmp/actions.gz').pipe(createGunzip())})){
  const row=JSON.parse(line), n=row.sequence;
  if(row.kind!=='action'||n<16||n>64||n===32)continue;
- const {summary:s,publicBefore:b,publicAfter:a,receipt:r}=row,c=s.choice,f=c.facts;
- const comps=m=>geometricComponents(m).filter(x=>x.bbox[2]-x.bbox[0]<32&&x.bbox[3]-x.bbox[1]<38).map(x=>[x.color,...x.bbox,x.mask?.length]).slice(0,15);
- console.log('POS',n,JSON.stringify([f.phase,r.nativeCheck?.reason,r.nativeCheck?.matched,r.frameCount,r.toLevel,r.fromLevel,comps(b.frame),comps(a.frame),s.result?.slice?.(0,140)]));
- if(n===25)console.log('DEPOSIT',JSON.stringify([r.nativeCheck,Object.keys(s),r.publicBoundary]).slice(0,1300));
+ const {summary:s,publicBefore:b,publicAfter:a,receipt:r}=row,c=s.choice;
+ const old=before.rows[n-1], proof=captureLoad(c,r,b.frame,a.frame,a.frames);
+ if(!proof){console.log('MISSING',n);continue;}
+ const knownEvidence=new Set([...c.evidence,row.decisionRef,r.nativeCheck.observationRef]);
+ for(const [i,span] of old.fields.entries()){
+   const field=span.field;
+   const input={gameCode:row.game,choice:c,knownEvidence,field,legacy:[s.rationale,s.expected,s.result][i],palette:b.palette,
+     clause:[c.clause,c.expected,s.reasoning.finding][i],returnedRef:r.nativeCheck.observationRef};
+   const prior={status:span.status,text:span.text.replace(/^Prewritten explanation · /,''),variant:span.variant};
+   if(span.orange)assert.equal(input.legacy,prior.text);
+   const p=loadCandidate(input,proof,prior);
+   if(!p){
+     if(span.orange)console.log('SKIP',n,field,!!proof.after,c.evidence.includes(row.decisionRef));
+     continue;
+   }
+   const decision={sequence:n,level:old.level,field,previous:span.text,...p};
+   reviews.push(decision);
+   console.log('REVIEW',JSON.stringify(decision));
+ }
 }
+fs.writeFileSync('/tmp/results/reviews.json',JSON.stringify(reviews,null,2)+'\n');

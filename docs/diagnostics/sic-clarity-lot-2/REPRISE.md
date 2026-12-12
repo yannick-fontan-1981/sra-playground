@@ -1,8 +1,6 @@
-# Campagne 14 · CGWL
+# Campagne 14 · Candidats à relire avant toute admission
 
-Base synchronisée `938ae96b662f36159e040c21e5e247f74c5689dd` avec main `405f7fb9a28a0383ff344d6c6210d88adfc98b79`, après le lot 5. Source Sites v390 `fb4887dedcbdcac4ee15caa81985ccb423637e5d`. L'écart de la branche avant C14 se limite à 25 fichiers de livraison, dont les preuves de la v387. Aucun gain attribué à la synchronisation avant comparaison du rendu.
-
-A25 est un Observed décisif orange. Aucun des trois candidats C13 pour ce geste. Le coin de la région fusionnée diffère du coin du motif porté. Run initial 49001323491, 134 Why, 167 Check et 96 Observed composés. Décisions C13 extraites par 49002096155. Contrôler les masques publics de 16460431831 pour la remise et les déplacements. Conserver la comparaison de l'archive 16539490157 et le rendu ordinaire 16589687240 avant de choisir une famille de retours. Témoins UPST A26 et A43 inchangés.
+Base synchronisée `938ae96b662f36159e040c21e5e247f74c5689dd` sur main `405f7fb9a28a0383ff344d6c6210d88adfc98b79`. Reçus 49001323491 et 49002096155, puis contrôle des retours publics 49002282820 (archive native 16460431831). A25, le rectangle (43,25) comprend aussi le cadre. Après Space, le motif de 7 × 4 est isolé à (50,27). Deux familles à contrôler, remise et déplacements de collecte. Aucun changement des règles de jeu.
 
 # Livraison du lot 2 · PR [#324](https://github.com/yannick-fontan-1981/sra-playground/pull/324) · v387 vérifiée
 

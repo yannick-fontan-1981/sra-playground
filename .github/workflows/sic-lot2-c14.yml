@@ -38,7 +38,12 @@ jobs:
           echo '9a8f67d26771c76d6088a6568d5889988235a3b840dd546303ad91779d224a43  /tmp/public.zip' | sha256sum -c -
           unzip -p /tmp/public.zip 'CGWL/native.jsonl.audit.jsonl.gz' > /tmp/actions.gz
       - name: Read the public boards and decisions
-        run: node "$D/read.mjs"
+        run: |
+          cp "$D/load-reading.ts" src/sic/load-reading.ts
+          node "$D/read.mjs"
+          npm ci > /tmp/install.log
+          node_modules/.bin/tsc --noEmit | head -20
+          git grep -n "ordinaryPresentation(" -- src | cut -c1-155 | head -12
       - uses: actions/upload-artifact@v4
         if: always()
         with:
