@@ -1,0 +1,1931 @@
+{
+ "mode": "observe",
+ "actions": 29,
+ "trace": "3499172a6e282f93aea43b886b86c0c9866f2b64cf4c709abefc922baae39345",
+ "summary": "695b409fed4b3af460a510ada1fcc0d706e8201e8d26bb0f9be89d05f4c85d0a",
+ "credits": 6,
+ "costs": [
+  4,
+  4,
+  4,
+  4,
+  7,
+  6
+ ],
+ "time": {
+  "elapsed": 29636.959692,
+  "monitoring": 14.323611999992409,
+  "probes": 5.559841000002962,
+  "forecastMs": 14.751234999999724
+ },
+ "exact": [
+  1,
+  5,
+  9,
+  13,
+  17,
+  18,
+  19,
+  20,
+  24,
+  25,
+  26
+ ],
+ "kind": [
+  2,
+  3,
+  6,
+  7,
+  10,
+  11,
+  14,
+  15,
+  21,
+  22,
+  27,
+  28
+ ],
+ "boundaries": [
+  4,
+  8,
+  12,
+  16,
+  23,
+  29
+ ],
+ "samples": [
+  {
+   "n": 2,
+   "forecast": {
+    "bound": "session:epoch:1:revision:2:frame:bb9f8c9aa1783d44",
+    "budget": 599,
+    "tests": [
+     {
+      "control": "51,36",
+      "source": "48,14",
+      "paths": {
+       "confirmed": {
+        "keep": "individual values",
+        "obligation": "match request",
+        "first": {
+         "kind": "reply"
+        },
+        "condition": "response bank opens with one match",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "contradicted/[{\"control\":\"12,36\",\"source\":\"15,14\"},{\"control\":\"51,36\",\"source\":\"15,14\"}]": {
+        "keep": [
+         "failed reading",
+         "coupled"
+        ],
+        "obligation": "test access",
+        "first": {
+         "kind": "reconfigure",
+         "source": "15,14",
+         "control": "12,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "contradicted/[{\"control\":\"12,36\",\"source\":\"15,14\"},{\"control\":\"51,36\",\"source\":\"48,14\"}]": {
+        "keep": [
+         "failed reading",
+         "separate"
+        ],
+        "obligation": "test access",
+        "first": {
+         "kind": "reconfigure",
+         "source": "15,14",
+         "control": "12,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "contradicted/[{\"control\":\"12,36\",\"source\":\"48,14\"},{\"control\":\"51,36\",\"source\":\"15,14\"}]": {
+        "keep": [
+         "failed reading",
+         "separate"
+        ],
+        "obligation": "read missing source",
+        "first": {
+         "kind": "measure",
+         "source": "48,14",
+         "control": "12,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "contradicted/[{\"control\":\"12,36\",\"source\":\"48,14\"},{\"control\":\"51,36\",\"source\":\"48,14\"}]": {
+        "keep": [
+         "failed reading",
+         "coupled"
+        ],
+        "obligation": "read missing source",
+        "first": {
+         "kind": "measure",
+         "source": "48,14",
+         "control": "12,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       }
+      }
+     }
+    ]
+   },
+   "branch": {
+    "keep": "individual values",
+    "obligation": "match request",
+    "first": {
+     "kind": "reply"
+    },
+    "condition": "response bank opens with one match",
+    "withinBudget": true,
+    "cost": {
+     "prepare": 0,
+     "test": 1,
+     "resume": 1,
+     "restore": 0,
+     "total": 2
+    }
+   },
+   "choice": {
+    "kind": "measure",
+    "source": "48,14",
+    "control": "51,36"
+   }
+  },
+  {
+   "n": 6,
+   "forecast": {
+    "bound": "session:epoch:2:revision:6:frame:7efdd5612f486ed3",
+    "budget": 599,
+    "tests": [
+     {
+      "control": "12,36",
+      "source": "15,14",
+      "paths": {
+       "confirmed": {
+        "keep": "individual values",
+        "obligation": "match request",
+        "first": {
+         "kind": "reply"
+        },
+        "condition": "response bank opens with one match",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "contradicted/[{\"control\":\"12,36\",\"source\":\"15,14\"},{\"control\":\"51,36\",\"source\":\"15,14\"}]": {
+        "keep": [
+         "failed reading",
+         "coupled"
+        ],
+        "obligation": "read missing source",
+        "first": {
+         "kind": "measure",
+         "source": "15,14",
+         "control": "12,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "contradicted/[{\"control\":\"12,36\",\"source\":\"15,14\"},{\"control\":\"51,36\",\"source\":\"48,14\"}]": {
+        "keep": [
+         "failed reading",
+         "separate"
+        ],
+        "obligation": "test access",
+        "first": {
+         "kind": "reconfigure",
+         "source": "48,14",
+         "control": "51,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "contradicted/[{\"control\":\"12,36\",\"source\":\"48,14\"},{\"control\":\"51,36\",\"source\":\"15,14\"}]": {
+        "keep": [
+         "failed reading",
+         "separate"
+        ],
+        "obligation": "read missing source",
+        "first": {
+         "kind": "measure",
+         "source": "15,14",
+         "control": "51,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "contradicted/[{\"control\":\"12,36\",\"source\":\"48,14\"},{\"control\":\"51,36\",\"source\":\"48,14\"}]": {
+        "keep": [
+         "failed reading",
+         "coupled"
+        ],
+        "obligation": "test access",
+        "first": {
+         "kind": "reconfigure",
+         "source": "48,14",
+         "control": "12,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       }
+      }
+     }
+    ]
+   },
+   "branch": {
+    "keep": "individual values",
+    "obligation": "match request",
+    "first": {
+     "kind": "reply"
+    },
+    "condition": "response bank opens with one match",
+    "withinBudget": true,
+    "cost": {
+     "prepare": 0,
+     "test": 1,
+     "resume": 1,
+     "restore": 0,
+     "total": 2
+    }
+   },
+   "choice": {
+    "kind": "measure",
+    "source": "15,14",
+    "control": "12,36"
+   }
+  },
+  {
+   "n": 17,
+   "forecast": {
+    "bound": "session:epoch:5:revision:17:frame:540a6e6b9389a0bb",
+    "budget": 600,
+    "tests": [
+     {
+      "control": "12,36",
+      "source": "15,14",
+      "paths": {
+       "confirmed/[{\"control\":\"12,36\",\"source\":\"15,14\"},{\"control\":\"51,36\",\"source\":\"15,14\"}]": {
+        "keep": [
+         "source value",
+         "coupled"
+        ],
+        "obligation": "test access",
+        "first": {
+         "kind": "reconfigure",
+         "source": "15,14",
+         "control": "12,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "confirmed/[{\"control\":\"12,36\",\"source\":\"15,14\"},{\"control\":\"51,36\",\"source\":\"48,14\"}]": {
+        "keep": [
+         "source value",
+         "separate"
+        ],
+        "obligation": "read missing source",
+        "first": {
+         "kind": "measure",
+         "source": "48,14",
+         "control": "51,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "confirmed/[{\"control\":\"12,36\",\"source\":\"48,14\"},{\"control\":\"51,36\",\"source\":\"15,14\"}]": {
+        "keep": [
+         "source value",
+         "separate"
+        ],
+        "obligation": "read missing source",
+        "first": {
+         "kind": "measure",
+         "source": "48,14",
+         "control": "12,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "confirmed/[{\"control\":\"12,36\",\"source\":\"48,14\"},{\"control\":\"51,36\",\"source\":\"48,14\"}]": {
+        "keep": [
+         "source value",
+         "coupled"
+        ],
+        "obligation": "read missing source",
+        "first": {
+         "kind": "measure",
+         "source": "48,14",
+         "control": "12,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "contradicted/[{\"control\":\"12,36\",\"source\":\"15,14\"},{\"control\":\"51,36\",\"source\":\"15,14\"}]": {
+        "keep": [
+         "failed reading",
+         "coupled"
+        ],
+        "obligation": "read missing source",
+        "first": {
+         "kind": "measure",
+         "source": "15,14",
+         "control": "51,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "contradicted/[{\"control\":\"12,36\",\"source\":\"15,14\"},{\"control\":\"51,36\",\"source\":\"48,14\"}]": {
+        "keep": [
+         "failed reading",
+         "separate"
+        ],
+        "obligation": "read missing source",
+        "first": {
+         "kind": "measure",
+         "source": "15,14",
+         "control": "12,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "contradicted/[{\"control\":\"12,36\",\"source\":\"48,14\"},{\"control\":\"51,36\",\"source\":\"15,14\"}]": {
+        "keep": [
+         "failed reading",
+         "separate"
+        ],
+        "obligation": "read missing source",
+        "first": {
+         "kind": "measure",
+         "source": "48,14",
+         "control": "12,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "contradicted/[{\"control\":\"12,36\",\"source\":\"48,14\"},{\"control\":\"51,36\",\"source\":\"48,14\"}]": {
+        "keep": [
+         "failed reading",
+         "coupled"
+        ],
+        "obligation": "read missing source",
+        "first": {
+         "kind": "measure",
+         "source": "48,14",
+         "control": "12,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       }
+      }
+     },
+     {
+      "control": "51,36",
+      "source": "15,14",
+      "paths": {
+       "confirmed/[{\"control\":\"12,36\",\"source\":\"15,14\"},{\"control\":\"51,36\",\"source\":\"15,14\"}]": {
+        "keep": [
+         "source value",
+         "coupled"
+        ],
+        "obligation": "test access",
+        "first": {
+         "kind": "reconfigure",
+         "source": "15,14",
+         "control": "12,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "confirmed/[{\"control\":\"12,36\",\"source\":\"15,14\"},{\"control\":\"51,36\",\"source\":\"48,14\"}]": {
+        "keep": [
+         "source value",
+         "separate"
+        ],
+        "obligation": "read missing source",
+        "first": {
+         "kind": "measure",
+         "source": "48,14",
+         "control": "51,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "confirmed/[{\"control\":\"12,36\",\"source\":\"48,14\"},{\"control\":\"51,36\",\"source\":\"15,14\"}]": {
+        "keep": [
+         "source value",
+         "separate"
+        ],
+        "obligation": "read missing source",
+        "first": {
+         "kind": "measure",
+         "source": "48,14",
+         "control": "12,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "confirmed/[{\"control\":\"12,36\",\"source\":\"48,14\"},{\"control\":\"51,36\",\"source\":\"48,14\"}]": {
+        "keep": [
+         "source value",
+         "coupled"
+        ],
+        "obligation": "read missing source",
+        "first": {
+         "kind": "measure",
+         "source": "48,14",
+         "control": "12,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "contradicted/[{\"control\":\"12,36\",\"source\":\"15,14\"},{\"control\":\"51,36\",\"source\":\"15,14\"}]": {
+        "keep": [
+         "failed reading",
+         "coupled"
+        ],
+        "obligation": "read missing source",
+        "first": {
+         "kind": "measure",
+         "source": "15,14",
+         "control": "12,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "contradicted/[{\"control\":\"12,36\",\"source\":\"15,14\"},{\"control\":\"51,36\",\"source\":\"48,14\"}]": {
+        "keep": [
+         "failed reading",
+         "separate"
+        ],
+        "obligation": "read missing source",
+        "first": {
+         "kind": "measure",
+         "source": "15,14",
+         "control": "12,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "contradicted/[{\"control\":\"12,36\",\"source\":\"48,14\"},{\"control\":\"51,36\",\"source\":\"15,14\"}]": {
+        "keep": [
+         "failed reading",
+         "separate"
+        ],
+        "obligation": "read missing source",
+        "first": {
+         "kind": "measure",
+         "source": "48,14",
+         "control": "12,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "contradicted/[{\"control\":\"12,36\",\"source\":\"48,14\"},{\"control\":\"51,36\",\"source\":\"48,14\"}]": {
+        "keep": [
+         "failed reading",
+         "coupled"
+        ],
+        "obligation": "read missing source",
+        "first": {
+         "kind": "measure",
+         "source": "48,14",
+         "control": "12,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       }
+      }
+     }
+    ]
+   },
+   "branch": {
+    "keep": [
+     "failed reading",
+     "separate"
+    ],
+    "obligation": "read missing source",
+    "first": {
+     "kind": "measure",
+     "source": "15,14",
+     "control": "12,36"
+    },
+    "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+    "withinBudget": true,
+    "cost": {
+     "prepare": 0,
+     "test": 1,
+     "resume": 1,
+     "restore": 0,
+     "total": 2
+    }
+   },
+   "choice": {
+    "kind": "measure",
+    "source": "15,14",
+    "control": "12,36"
+   }
+  },
+  {
+   "n": 18,
+   "forecast": {
+    "bound": "session:epoch:5:revision:18:frame:bbdc8337a37d9db6",
+    "budget": 599,
+    "tests": [
+     {
+      "control": "12,36",
+      "source": "15,14",
+      "paths": {
+       "confirmed/[{\"control\":\"12,36\",\"source\":\"15,14\"},{\"control\":\"51,36\",\"source\":\"15,14\"}]": {
+        "keep": [
+         "source value",
+         "coupled"
+        ],
+        "obligation": "test access",
+        "first": {
+         "kind": "reconfigure",
+         "source": "15,14",
+         "control": "12,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "confirmed/[{\"control\":\"12,36\",\"source\":\"15,14\"},{\"control\":\"51,36\",\"source\":\"48,14\"}]": {
+        "keep": [
+         "source value",
+         "separate"
+        ],
+        "obligation": "read missing source",
+        "first": {
+         "kind": "measure",
+         "source": "48,14",
+         "control": "51,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "confirmed/[{\"control\":\"12,36\",\"source\":\"48,14\"},{\"control\":\"51,36\",\"source\":\"15,14\"}]": {
+        "keep": [
+         "source value",
+         "separate"
+        ],
+        "obligation": "read missing source",
+        "first": {
+         "kind": "measure",
+         "source": "48,14",
+         "control": "12,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "confirmed/[{\"control\":\"12,36\",\"source\":\"48,14\"},{\"control\":\"51,36\",\"source\":\"48,14\"}]": {
+        "keep": [
+         "source value",
+         "coupled"
+        ],
+        "obligation": "read missing source",
+        "first": {
+         "kind": "measure",
+         "source": "48,14",
+         "control": "12,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "contradicted/[{\"control\":\"12,36\",\"source\":\"15,14\"},{\"control\":\"51,36\",\"source\":\"15,14\"}]": {
+        "keep": [
+         "failed reading",
+         "coupled"
+        ],
+        "obligation": "read missing source",
+        "first": {
+         "kind": "measure",
+         "source": "15,14",
+         "control": "51,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "contradicted/[{\"control\":\"12,36\",\"source\":\"15,14\"},{\"control\":\"51,36\",\"source\":\"48,14\"}]": {
+        "keep": [
+         "failed reading",
+         "separate"
+        ],
+        "obligation": "read missing source",
+        "first": {
+         "kind": "measure",
+         "source": "48,14",
+         "control": "51,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "contradicted/[{\"control\":\"12,36\",\"source\":\"48,14\"},{\"control\":\"51,36\",\"source\":\"15,14\"}]": {
+        "keep": [
+         "failed reading",
+         "separate"
+        ],
+        "obligation": "read missing source",
+        "first": {
+         "kind": "measure",
+         "source": "48,14",
+         "control": "12,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "contradicted/[{\"control\":\"12,36\",\"source\":\"48,14\"},{\"control\":\"51,36\",\"source\":\"48,14\"}]": {
+        "keep": [
+         "failed reading",
+         "coupled"
+        ],
+        "obligation": "read missing source",
+        "first": {
+         "kind": "measure",
+         "source": "48,14",
+         "control": "12,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       }
+      }
+     },
+     {
+      "control": "51,36",
+      "source": "48,14",
+      "paths": {
+       "confirmed/[{\"control\":\"12,36\",\"source\":\"15,14\"},{\"control\":\"51,36\",\"source\":\"15,14\"}]": {
+        "keep": [
+         "source value",
+         "coupled"
+        ],
+        "obligation": "read missing source",
+        "first": {
+         "kind": "measure",
+         "source": "15,14",
+         "control": "12,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "confirmed/[{\"control\":\"12,36\",\"source\":\"15,14\"},{\"control\":\"51,36\",\"source\":\"48,14\"}]": {
+        "keep": [
+         "source value",
+         "separate"
+        ],
+        "obligation": "read missing source",
+        "first": {
+         "kind": "measure",
+         "source": "15,14",
+         "control": "12,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "confirmed/[{\"control\":\"12,36\",\"source\":\"48,14\"},{\"control\":\"51,36\",\"source\":\"15,14\"}]": {
+        "keep": [
+         "source value",
+         "separate"
+        ],
+        "obligation": "read missing source",
+        "first": {
+         "kind": "measure",
+         "source": "15,14",
+         "control": "51,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "confirmed/[{\"control\":\"12,36\",\"source\":\"48,14\"},{\"control\":\"51,36\",\"source\":\"48,14\"}]": {
+        "keep": [
+         "source value",
+         "coupled"
+        ],
+        "obligation": "test access",
+        "first": {
+         "kind": "reconfigure",
+         "source": "48,14",
+         "control": "12,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "contradicted/[{\"control\":\"12,36\",\"source\":\"15,14\"},{\"control\":\"51,36\",\"source\":\"15,14\"}]": {
+        "keep": [
+         "failed reading",
+         "coupled"
+        ],
+        "obligation": "read missing source",
+        "first": {
+         "kind": "measure",
+         "source": "15,14",
+         "control": "51,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "contradicted/[{\"control\":\"12,36\",\"source\":\"15,14\"},{\"control\":\"51,36\",\"source\":\"48,14\"}]": {
+        "keep": [
+         "failed reading",
+         "separate"
+        ],
+        "obligation": "read missing source",
+        "first": {
+         "kind": "measure",
+         "source": "15,14",
+         "control": "12,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "contradicted/[{\"control\":\"12,36\",\"source\":\"48,14\"},{\"control\":\"51,36\",\"source\":\"15,14\"}]": {
+        "keep": [
+         "failed reading",
+         "separate"
+        ],
+        "obligation": "read missing source",
+        "first": {
+         "kind": "measure",
+         "source": "48,14",
+         "control": "12,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "contradicted/[{\"control\":\"12,36\",\"source\":\"48,14\"},{\"control\":\"51,36\",\"source\":\"48,14\"}]": {
+        "keep": [
+         "failed reading",
+         "coupled"
+        ],
+        "obligation": "read missing source",
+        "first": {
+         "kind": "measure",
+         "source": "48,14",
+         "control": "12,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       }
+      }
+     }
+    ]
+   },
+   "branch": {
+    "keep": [
+     "failed reading",
+     "separate"
+    ],
+    "obligation": "read missing source",
+    "first": {
+     "kind": "measure",
+     "source": "48,14",
+     "control": "51,36"
+    },
+    "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+    "withinBudget": true,
+    "cost": {
+     "prepare": 0,
+     "test": 1,
+     "resume": 1,
+     "restore": 0,
+     "total": 2
+    }
+   },
+   "choice": {
+    "kind": "measure",
+    "source": "15,14",
+    "control": "12,36"
+   }
+  },
+  {
+   "n": 19,
+   "forecast": {
+    "bound": "session:epoch:5:revision:19:frame:bbdc8337a37d9db6",
+    "budget": 598,
+    "tests": [
+     {
+      "control": "51,36",
+      "source": "48,14",
+      "paths": {
+       "confirmed/[{\"control\":\"12,36\",\"source\":\"15,14\"},{\"control\":\"51,36\",\"source\":\"15,14\"}]": {
+        "keep": [
+         "source value",
+         "coupled"
+        ],
+        "obligation": "read missing source",
+        "first": {
+         "kind": "measure",
+         "source": "15,14",
+         "control": "12,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "confirmed/[{\"control\":\"12,36\",\"source\":\"15,14\"},{\"control\":\"51,36\",\"source\":\"48,14\"}]": {
+        "keep": [
+         "source value",
+         "separate"
+        ],
+        "obligation": "read missing source",
+        "first": {
+         "kind": "measure",
+         "source": "15,14",
+         "control": "12,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "confirmed/[{\"control\":\"12,36\",\"source\":\"48,14\"},{\"control\":\"51,36\",\"source\":\"15,14\"}]": {
+        "keep": [
+         "source value",
+         "separate"
+        ],
+        "obligation": "read missing source",
+        "first": {
+         "kind": "measure",
+         "source": "15,14",
+         "control": "51,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "confirmed/[{\"control\":\"12,36\",\"source\":\"48,14\"},{\"control\":\"51,36\",\"source\":\"48,14\"}]": {
+        "keep": [
+         "source value",
+         "coupled"
+        ],
+        "obligation": "test access",
+        "first": {
+         "kind": "reconfigure",
+         "source": "48,14",
+         "control": "12,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "contradicted/[{\"control\":\"12,36\",\"source\":\"15,14\"},{\"control\":\"51,36\",\"source\":\"15,14\"}]": {
+        "keep": [
+         "failed reading",
+         "coupled"
+        ],
+        "obligation": "read missing source",
+        "first": {
+         "kind": "measure",
+         "source": "15,14",
+         "control": "51,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "contradicted/[{\"control\":\"12,36\",\"source\":\"15,14\"},{\"control\":\"51,36\",\"source\":\"48,14\"}]": {
+        "keep": [
+         "failed reading",
+         "separate"
+        ],
+        "obligation": "suspend",
+        "first": null,
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 0,
+         "restore": 0,
+         "total": 1
+        }
+       },
+       "contradicted/[{\"control\":\"12,36\",\"source\":\"48,14\"},{\"control\":\"51,36\",\"source\":\"15,14\"}]": {
+        "keep": [
+         "failed reading",
+         "separate"
+        ],
+        "obligation": "read missing source",
+        "first": {
+         "kind": "measure",
+         "source": "48,14",
+         "control": "12,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "contradicted/[{\"control\":\"12,36\",\"source\":\"48,14\"},{\"control\":\"51,36\",\"source\":\"48,14\"}]": {
+        "keep": [
+         "failed reading",
+         "coupled"
+        ],
+        "obligation": "read missing source",
+        "first": {
+         "kind": "measure",
+         "source": "48,14",
+         "control": "12,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       }
+      }
+     }
+    ]
+   },
+   "branch": {
+    "keep": [
+     "source value",
+     "coupled"
+    ],
+    "obligation": "read missing source",
+    "first": {
+     "kind": "measure",
+     "source": "15,14",
+     "control": "12,36"
+    },
+    "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+    "withinBudget": true,
+    "cost": {
+     "prepare": 0,
+     "test": 1,
+     "resume": 1,
+     "restore": 0,
+     "total": 2
+    }
+   },
+   "choice": {
+    "kind": "measure",
+    "source": "48,14",
+    "control": "51,36"
+   }
+  },
+  {
+   "n": 20,
+   "forecast": {
+    "bound": "session:epoch:5:revision:20:frame:fe69a752b7b07ba2",
+    "budget": 597,
+    "tests": [
+     {
+      "control": "12,36",
+      "source": "15,14",
+      "paths": {
+       "confirmed": {
+        "keep": "individual values",
+        "obligation": "match request",
+        "first": {
+         "kind": "reply"
+        },
+        "condition": "response bank opens with one match",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "contradicted/[{\"control\":\"12,36\",\"source\":\"15,14\"},{\"control\":\"51,36\",\"source\":\"15,14\"}]": {
+        "keep": [
+         "failed reading",
+         "coupled"
+        ],
+        "obligation": "read missing source",
+        "first": {
+         "kind": "measure",
+         "source": "15,14",
+         "control": "51,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "contradicted/[{\"control\":\"12,36\",\"source\":\"15,14\"},{\"control\":\"51,36\",\"source\":\"48,14\"}]": {
+        "keep": [
+         "failed reading",
+         "separate"
+        ],
+        "obligation": "read missing source",
+        "first": {
+         "kind": "measure",
+         "source": "15,14",
+         "control": "12,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "contradicted/[{\"control\":\"12,36\",\"source\":\"48,14\"},{\"control\":\"51,36\",\"source\":\"15,14\"}]": {
+        "keep": [
+         "failed reading",
+         "separate"
+        ],
+        "obligation": "read missing source",
+        "first": {
+         "kind": "measure",
+         "source": "15,14",
+         "control": "51,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "contradicted/[{\"control\":\"12,36\",\"source\":\"48,14\"},{\"control\":\"51,36\",\"source\":\"48,14\"}]": {
+        "keep": [
+         "failed reading",
+         "coupled"
+        ],
+        "obligation": "test access",
+        "first": {
+         "kind": "reconfigure",
+         "source": "48,14",
+         "control": "12,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       }
+      }
+     },
+     {
+      "control": "51,36",
+      "source": "15,14",
+      "paths": {
+       "confirmed": {
+        "keep": "individual values",
+        "obligation": "match request",
+        "first": {
+         "kind": "reply"
+        },
+        "condition": "response bank opens with one match",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "contradicted/[{\"control\":\"12,36\",\"source\":\"15,14\"},{\"control\":\"51,36\",\"source\":\"15,14\"}]": {
+        "keep": [
+         "failed reading",
+         "coupled"
+        ],
+        "obligation": "read missing source",
+        "first": {
+         "kind": "measure",
+         "source": "15,14",
+         "control": "12,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "contradicted/[{\"control\":\"12,36\",\"source\":\"15,14\"},{\"control\":\"51,36\",\"source\":\"48,14\"}]": {
+        "keep": [
+         "failed reading",
+         "separate"
+        ],
+        "obligation": "read missing source",
+        "first": {
+         "kind": "measure",
+         "source": "15,14",
+         "control": "12,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "contradicted/[{\"control\":\"12,36\",\"source\":\"48,14\"},{\"control\":\"51,36\",\"source\":\"15,14\"}]": {
+        "keep": [
+         "failed reading",
+         "separate"
+        ],
+        "obligation": "read missing source",
+        "first": {
+         "kind": "measure",
+         "source": "15,14",
+         "control": "51,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "contradicted/[{\"control\":\"12,36\",\"source\":\"48,14\"},{\"control\":\"51,36\",\"source\":\"48,14\"}]": {
+        "keep": [
+         "failed reading",
+         "coupled"
+        ],
+        "obligation": "test access",
+        "first": {
+         "kind": "reconfigure",
+         "source": "48,14",
+         "control": "12,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       }
+      }
+     }
+    ]
+   },
+   "branch": {
+    "keep": [
+     "failed reading",
+     "coupled"
+    ],
+    "obligation": "read missing source",
+    "first": {
+     "kind": "measure",
+     "source": "15,14",
+     "control": "51,36"
+    },
+    "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+    "withinBudget": true,
+    "cost": {
+     "prepare": 0,
+     "test": 1,
+     "resume": 1,
+     "restore": 0,
+     "total": 2
+    }
+   },
+   "choice": {
+    "kind": "measure",
+    "source": "15,14",
+    "control": "12,36"
+   }
+  },
+  {
+   "n": 24,
+   "forecast": {
+    "bound": "session:epoch:6:revision:24:frame:556d30bb6677ec9f",
+    "budget": 600,
+    "tests": [
+     {
+      "control": "12,36",
+      "source": "48,14",
+      "paths": {
+       "confirmed/[{\"control\":\"12,36\",\"source\":\"15,14\"},{\"control\":\"51,36\",\"source\":\"15,14\"}]": {
+        "keep": [
+         "source value",
+         "coupled"
+        ],
+        "obligation": "read missing source",
+        "first": {
+         "kind": "measure",
+         "source": "15,14",
+         "control": "12,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "confirmed/[{\"control\":\"12,36\",\"source\":\"15,14\"},{\"control\":\"51,36\",\"source\":\"48,14\"}]": {
+        "keep": [
+         "source value",
+         "separate"
+        ],
+        "obligation": "read missing source",
+        "first": {
+         "kind": "measure",
+         "source": "15,14",
+         "control": "12,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "confirmed/[{\"control\":\"12,36\",\"source\":\"48,14\"},{\"control\":\"51,36\",\"source\":\"15,14\"}]": {
+        "keep": [
+         "source value",
+         "separate"
+        ],
+        "obligation": "read missing source",
+        "first": {
+         "kind": "measure",
+         "source": "15,14",
+         "control": "51,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "confirmed/[{\"control\":\"12,36\",\"source\":\"48,14\"},{\"control\":\"51,36\",\"source\":\"48,14\"}]": {
+        "keep": [
+         "source value",
+         "coupled"
+        ],
+        "obligation": "test access",
+        "first": {
+         "kind": "reconfigure",
+         "source": "48,14",
+         "control": "12,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "contradicted/[{\"control\":\"12,36\",\"source\":\"15,14\"},{\"control\":\"51,36\",\"source\":\"15,14\"}]": {
+        "keep": [
+         "failed reading",
+         "coupled"
+        ],
+        "obligation": "read missing source",
+        "first": {
+         "kind": "measure",
+         "source": "15,14",
+         "control": "12,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "contradicted/[{\"control\":\"12,36\",\"source\":\"15,14\"},{\"control\":\"51,36\",\"source\":\"48,14\"}]": {
+        "keep": [
+         "failed reading",
+         "separate"
+        ],
+        "obligation": "read missing source",
+        "first": {
+         "kind": "measure",
+         "source": "15,14",
+         "control": "12,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "contradicted/[{\"control\":\"12,36\",\"source\":\"48,14\"},{\"control\":\"51,36\",\"source\":\"15,14\"}]": {
+        "keep": [
+         "failed reading",
+         "separate"
+        ],
+        "obligation": "read missing source",
+        "first": {
+         "kind": "measure",
+         "source": "48,14",
+         "control": "12,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "contradicted/[{\"control\":\"12,36\",\"source\":\"48,14\"},{\"control\":\"51,36\",\"source\":\"48,14\"}]": {
+        "keep": [
+         "failed reading",
+         "coupled"
+        ],
+        "obligation": "read missing source",
+        "first": {
+         "kind": "measure",
+         "source": "48,14",
+         "control": "51,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       }
+      }
+     },
+     {
+      "control": "51,36",
+      "source": "48,14",
+      "paths": {
+       "confirmed/[{\"control\":\"12,36\",\"source\":\"15,14\"},{\"control\":\"51,36\",\"source\":\"15,14\"}]": {
+        "keep": [
+         "source value",
+         "coupled"
+        ],
+        "obligation": "read missing source",
+        "first": {
+         "kind": "measure",
+         "source": "15,14",
+         "control": "12,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "confirmed/[{\"control\":\"12,36\",\"source\":\"15,14\"},{\"control\":\"51,36\",\"source\":\"48,14\"}]": {
+        "keep": [
+         "source value",
+         "separate"
+        ],
+        "obligation": "read missing source",
+        "first": {
+         "kind": "measure",
+         "source": "15,14",
+         "control": "12,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "confirmed/[{\"control\":\"12,36\",\"source\":\"48,14\"},{\"control\":\"51,36\",\"source\":\"15,14\"}]": {
+        "keep": [
+         "source value",
+         "separate"
+        ],
+        "obligation": "read missing source",
+        "first": {
+         "kind": "measure",
+         "source": "15,14",
+         "control": "51,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "confirmed/[{\"control\":\"12,36\",\"source\":\"48,14\"},{\"control\":\"51,36\",\"source\":\"48,14\"}]": {
+        "keep": [
+         "source value",
+         "coupled"
+        ],
+        "obligation": "test access",
+        "first": {
+         "kind": "reconfigure",
+         "source": "48,14",
+         "control": "12,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "contradicted/[{\"control\":\"12,36\",\"source\":\"15,14\"},{\"control\":\"51,36\",\"source\":\"15,14\"}]": {
+        "keep": [
+         "failed reading",
+         "coupled"
+        ],
+        "obligation": "read missing source",
+        "first": {
+         "kind": "measure",
+         "source": "15,14",
+         "control": "12,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "contradicted/[{\"control\":\"12,36\",\"source\":\"15,14\"},{\"control\":\"51,36\",\"source\":\"48,14\"}]": {
+        "keep": [
+         "failed reading",
+         "separate"
+        ],
+        "obligation": "read missing source",
+        "first": {
+         "kind": "measure",
+         "source": "15,14",
+         "control": "12,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "contradicted/[{\"control\":\"12,36\",\"source\":\"48,14\"},{\"control\":\"51,36\",\"source\":\"15,14\"}]": {
+        "keep": [
+         "failed reading",
+         "separate"
+        ],
+        "obligation": "read missing source",
+        "first": {
+         "kind": "measure",
+         "source": "48,14",
+         "control": "12,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       },
+       "contradicted/[{\"control\":\"12,36\",\"source\":\"48,14\"},{\"control\":\"51,36\",\"source\":\"48,14\"}]": {
+        "keep": [
+         "failed reading",
+         "coupled"
+        ],
+        "obligation": "read missing source",
+        "first": {
+         "kind": "measure",
+         "source": "48,14",
+         "control": "12,36"
+        },
+        "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+        "withinBudget": true,
+        "cost": {
+         "prepare": 0,
+         "test": 1,
+         "resume": 1,
+         "restore": 0,
+         "total": 2
+        }
+       }
+      }
+     }
+    ]
+   },
+   "branch": {
+    "keep": [
+     "failed reading",
+     "coupled"
+    ],
+    "obligation": "read missing source",
+    "first": {
+     "kind": "measure",
+     "source": "48,14",
+     "control": "51,36"
+    },
+    "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+    "withinBudget": true,
+    "cost": {
+     "prepare": 0,
+     "test": 1,
+     "resume": 1,
+     "restore": 0,
+     "total": 2
+    }
+   },
+   "choice": {
+    "kind": "measure",
+    "source": "48,14",
+    "control": "12,36"
+   }
+  }
+ ]
+}
