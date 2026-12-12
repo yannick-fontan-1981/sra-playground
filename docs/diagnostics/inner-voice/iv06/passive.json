@@ -1,0 +1,1693 @@
+{
+ "mode": "observe",
+ "horizons": [
+  {
+   "n": 80,
+   "credits": 0,
+   "closed": 20,
+   "returns": 80,
+   "commands": "b1749443ebaab685c7b2f32aac0671850c0ac1fb69f5020a38de69aecc223cb6",
+   "tickets": "8e9b53eb2c3c042d46e60d760b55403a121e41516136e3b109abeed594e8ead5",
+   "fields": "65f39d088c9083c7c4feb2945b084e7972beefc076b8d667db78c978b733209a",
+   "initial": "2328949214c0021e2b253ebb50dd604fd8dfabe2affe9f6f92928c7d974c7072",
+   "enriched": "c902be9fb0b26df626bf1cf73ed6621422b41ac9cae184fa611ed50c5f814818",
+   "different": 48,
+   "contradictions": [
+    16,
+    61,
+    70
+   ],
+   "contacts": 6,
+   "fresh": 5,
+   "entries": [
+    35
+   ],
+   "external": [],
+   "objections": [
+    16,
+    36,
+    44,
+    52,
+    54,
+    61,
+    62,
+    63,
+    70,
+    71
+   ]
+  },
+  {
+   "n": 160,
+   "credits": 0,
+   "closed": 45,
+   "returns": 160,
+   "commands": "1910733bd136217a1876bdbde279f6fe3ebc8346de731c92ccf15ef6a575c89d",
+   "tickets": "310da15b4d7b4ab2314441d35c81e33cd712b22acdced6599402ce2f0540b523",
+   "fields": "c2a5a955d2a1a6064f6ea2416b13b4b3bd99a09187b33109e39ac1a36bed1106",
+   "initial": "7443e5166bfaa5292d21dd3065ab484cfbadd938bfc8644ee847c0ba077b4ec3",
+   "enriched": "e1b472816308c5814f0d5ec436e3ab63ad8f3a3bd9c68c0d9713da0a85078e64",
+   "different": 121,
+   "contradictions": [
+    16,
+    61,
+    70,
+    93,
+    102,
+    114,
+    125
+   ],
+   "contacts": 18,
+   "fresh": 17,
+   "entries": [
+    35,
+    97,
+    109,
+    119,
+    139
+   ],
+   "external": [],
+   "objections": [
+    16,
+    36,
+    44,
+    52,
+    54,
+    61,
+    62,
+    63,
+    70,
+    71,
+    82,
+    93,
+    102,
+    114,
+    125
+   ]
+  },
+  {
+   "n": 240,
+   "credits": 0,
+   "closed": 55,
+   "returns": 240,
+   "commands": "8d78f1bd496f653c1141cad287b6b1982571a3171abd4c8006affa8bc70e14d0",
+   "tickets": "3f55d01968c89c4c04e9fc2be577f860fb6db1424902f44019ca9acfdec7afe3",
+   "fields": "09dc8851899f31e8dcad3049555603aea992c16d0c08a18e2c8adecf37d1662d",
+   "initial": "14409478d4c8a08d9efff318062e62b24d9cb26ba94449866ec8f8c8ccb9a7b1",
+   "enriched": "09dc8851899f31e8dcad3049555603aea992c16d0c08a18e2c8adecf37d1662d",
+   "different": 157,
+   "contradictions": [
+    16,
+    61,
+    70,
+    93,
+    102,
+    114,
+    125,
+    164,
+    180,
+    229
+   ],
+   "contacts": 24,
+   "fresh": 23,
+   "entries": [
+    35,
+    97,
+    109,
+    119,
+    139,
+    205,
+    217
+   ],
+   "external": [],
+   "objections": [
+    16,
+    36,
+    44,
+    52,
+    54,
+    61,
+    62,
+    63,
+    70,
+    71,
+    82,
+    93,
+    102,
+    114,
+    125,
+    164,
+    180,
+    181,
+    192,
+    229,
+    231
+   ]
+  }
+ ],
+ "events": [
+  {
+   "at": 36,
+   "remaining": 565,
+   "view": "16a6e51151061084e72c40bd0d864b2c71268db941031c1bcbca02ebf2493e8c",
+   "original": {
+    "goal": "test_observed_object_interaction",
+    "subject": 15,
+    "terminal": "ACTION4",
+    "stance": "12,14",
+    "target": "13,14",
+    "length": 8,
+    "test": "5cb380ce5205f047"
+   },
+   "forecast": {
+    "entry": {
+     "keep": "entry and unchanged surround",
+     "obligation": "compare a new test at the other witnessed stance",
+     "first": {
+      "goal": "test_observed_object_interaction",
+      "target": "5,14",
+      "stance": "6,14"
+     },
+     "condition": "same approach still admissible, no priority change",
+     "cost": {
+      "prepare": 7,
+      "test": 1,
+      "resume": 8,
+      "restore": 0,
+      "total": 16
+     },
+     "feasible": true
+    },
+    "stationary": {
+     "keep": "non-entry for this command",
+     "obligation": "restore placement if required",
+     "first": {
+      "goal": "bring_actor_to_unoccupied_destination",
+      "target": "13,14",
+      "terminal": "ACTION4"
+     },
+     "condition": "same pose and local entry witnessed",
+     "cost": {
+      "prepare": 7,
+      "test": 1,
+      "resume": 0,
+      "restore": 1,
+      "total": 9
+     },
+     "feasible": true
+    },
+    "retreat": {
+     "keep": "new position only",
+     "obligation": "recompute placement",
+     "first": {
+      "goal": "bring_actor_to_unoccupied_destination",
+      "target": "13,14",
+      "terminal": "ACTION4"
+     },
+     "condition": "reversible step and same entry still accessible",
+     "cost": {
+      "prepare": 7,
+      "test": 1,
+      "resume": 1,
+      "restore": 1,
+      "total": 10
+     },
+     "feasible": true
+    },
+    "external": {
+     "keep": "changed cells",
+     "obligation": "test persistence",
+     "first": "recompute on new image",
+     "condition": "no previous path guaranteed",
+     "cost": {
+      "prepare": 7,
+      "test": 1,
+      "resume": null,
+      "restore": null,
+      "total": null
+     },
+     "feasible": null
+    },
+    "lost": {
+     "keep": "attempt only",
+     "obligation": "suspend",
+     "first": "re-identify",
+     "condition": "unique track missing",
+     "cost": {
+      "prepare": 7,
+      "test": 1,
+      "resume": null,
+      "restore": null,
+      "total": null
+     },
+     "feasible": null
+    }
+   },
+   "rule": "information",
+   "sources": [
+    27
+   ],
+   "alternative": {
+    "goal": "test_observed_object_interaction",
+    "subject": 15,
+    "terminal": "ACTION5",
+    "stance": "12,14",
+    "target": "13,14",
+    "length": 8,
+    "test": "159c0adecb7755fd"
+   },
+   "rival": {
+    "entry": {
+     "keep": "entry and unchanged surround",
+     "obligation": "compare next contact",
+     "first": null,
+     "condition": "if still admissible from the new position",
+     "cost": {
+      "prepare": 7,
+      "test": 1,
+      "resume": null,
+      "restore": 0,
+      "total": null
+     },
+     "feasible": null
+    },
+    "stationary": {
+     "keep": "non-entry for this command",
+     "obligation": "compare a new test at the other witnessed stance",
+     "first": {
+      "goal": "test_observed_object_interaction",
+      "target": "5,14",
+      "stance": "6,14"
+     },
+     "condition": "unchanged stance, available test and optional placement",
+     "cost": {
+      "prepare": 7,
+      "test": 1,
+      "resume": 7,
+      "restore": 0,
+      "total": 15
+     },
+     "feasible": true
+    },
+    "retreat": {
+     "keep": "new position only",
+     "obligation": "recompute placement",
+     "first": {
+      "goal": "bring_actor_to_unoccupied_destination",
+      "target": "13,14",
+      "terminal": "ACTION4"
+     },
+     "condition": "reversible step and same entry still accessible",
+     "cost": {
+      "prepare": 7,
+      "test": 1,
+      "resume": 1,
+      "restore": 1,
+      "total": 10
+     },
+     "feasible": true
+    },
+    "external": {
+     "keep": "changed cells",
+     "obligation": "test persistence",
+     "first": "recompute on new image",
+     "condition": "no previous path guaranteed",
+     "cost": {
+      "prepare": 7,
+      "test": 1,
+      "resume": null,
+      "restore": null,
+      "total": null
+     },
+     "feasible": null
+    },
+    "lost": {
+     "keep": "attempt only",
+     "obligation": "suspend",
+     "first": "re-identify",
+     "condition": "unique track missing",
+     "cost": {
+      "prepare": 7,
+      "test": 1,
+      "resume": null,
+      "restore": null,
+      "total": null
+     },
+     "feasible": null
+    }
+   },
+   "comparison": {
+    "ordinary": 8,
+    "stationary": 9,
+    "novel": true
+   },
+   "taken": {
+    "goal": "test_observed_object_interaction",
+    "subject": 15,
+    "terminal": "ACTION4",
+    "stance": "12,14",
+    "target": "13,14",
+    "length": 8,
+    "test": "5cb380ce5205f047"
+   },
+   "observedAt": 43,
+   "outcome": "entry",
+   "next": {
+    "goal": "test_observed_object_interaction",
+    "subject": 15,
+    "terminal": "ACTION4",
+    "stance": "6,14",
+    "target": "5,14",
+    "length": 8,
+    "test": "cc9b7b256813e6cd"
+   }
+  },
+  {
+   "at": 52,
+   "remaining": 549,
+   "view": "08ea293a897dd8b159ca2a5fcbc3fcff0eaf8a901610fcf065e578f62941f0af",
+   "original": {
+    "goal": "bring_actor_to_unoccupied_destination",
+    "subject": 15,
+    "terminal": "ACTION3",
+    "stance": "6,14",
+    "target": "5,14",
+    "length": 2,
+    "test": null
+   },
+   "forecast": {
+    "entry": {
+     "keep": "entry and unchanged surround",
+     "obligation": "compare next contact",
+     "first": {
+      "goal": "test_observed_object_interaction",
+      "subject": 15,
+      "terminal": "ACTION5",
+      "stance": "6,14",
+      "target": "5,14",
+      "length": 2,
+      "test": "452d13e2da49ab5a"
+     },
+     "condition": "if still admissible from the new position",
+     "cost": {
+      "prepare": 1,
+      "test": 1,
+      "resume": 2,
+      "restore": 0,
+      "total": 4
+     },
+     "feasible": true
+    },
+    "stationary": {
+     "keep": "non-entry for this command",
+     "obligation": "restore placement if required",
+     "first": {
+      "goal": "bring_actor_to_unoccupied_destination",
+      "target": "5,14",
+      "terminal": "ACTION3"
+     },
+     "condition": "same pose and local entry witnessed",
+     "cost": {
+      "prepare": 1,
+      "test": 1,
+      "resume": 0,
+      "restore": 1,
+      "total": 3
+     },
+     "feasible": true
+    },
+    "retreat": {
+     "keep": "new position only",
+     "obligation": "recompute placement",
+     "first": {
+      "goal": "bring_actor_to_unoccupied_destination",
+      "target": "5,14",
+      "terminal": "ACTION3"
+     },
+     "condition": "reversible step and same entry still accessible",
+     "cost": {
+      "prepare": 1,
+      "test": 1,
+      "resume": 1,
+      "restore": 1,
+      "total": 4
+     },
+     "feasible": true
+    },
+    "external": {
+     "keep": "changed cells",
+     "obligation": "test persistence",
+     "first": "recompute on new image",
+     "condition": "no previous path guaranteed",
+     "cost": {
+      "prepare": 1,
+      "test": 1,
+      "resume": null,
+      "restore": null,
+      "total": null
+     },
+     "feasible": null
+    },
+    "lost": {
+     "keep": "attempt only",
+     "obligation": "suspend",
+     "first": "re-identify",
+     "condition": "unique track missing",
+     "cost": {
+      "prepare": 1,
+      "test": 1,
+      "resume": null,
+      "restore": null,
+      "total": null
+     },
+     "feasible": null
+    }
+   },
+   "rule": "resume",
+   "sources": [
+    35,
+    51,
+    35,
+    36
+   ],
+   "alternative": {
+    "goal": "test_observed_object_interaction",
+    "subject": 15,
+    "terminal": "ACTION5",
+    "stance": "6,14",
+    "target": "5,14",
+    "length": 2,
+    "test": "452d13e2da49ab5a"
+   },
+   "rival": {
+    "entry": {
+     "keep": "entry and unchanged surround",
+     "obligation": "compare next contact",
+     "first": null,
+     "condition": "if still admissible from the new position",
+     "cost": {
+      "prepare": 1,
+      "test": 1,
+      "resume": null,
+      "restore": 0,
+      "total": null
+     },
+     "feasible": null
+    },
+    "stationary": {
+     "keep": "non-entry for this command",
+     "obligation": "restore placement if required",
+     "first": {
+      "goal": "bring_actor_to_unoccupied_destination",
+      "target": "5,14",
+      "terminal": "ACTION3"
+     },
+     "condition": "same pose and local entry witnessed",
+     "cost": {
+      "prepare": 1,
+      "test": 1,
+      "resume": 0,
+      "restore": 1,
+      "total": 3
+     },
+     "feasible": true
+    },
+    "retreat": {
+     "keep": "new position only",
+     "obligation": "recompute placement",
+     "first": {
+      "goal": "bring_actor_to_unoccupied_destination",
+      "target": "5,14",
+      "terminal": "ACTION3"
+     },
+     "condition": "reversible step and same entry still accessible",
+     "cost": {
+      "prepare": 1,
+      "test": 1,
+      "resume": 1,
+      "restore": 1,
+      "total": 4
+     },
+     "feasible": true
+    },
+    "external": {
+     "keep": "changed cells",
+     "obligation": "test persistence",
+     "first": "recompute on new image",
+     "condition": "no previous path guaranteed",
+     "cost": {
+      "prepare": 1,
+      "test": 1,
+      "resume": null,
+      "restore": null,
+      "total": null
+     },
+     "feasible": null
+    },
+    "lost": {
+     "keep": "attempt only",
+     "obligation": "suspend",
+     "first": "re-identify",
+     "condition": "unique track missing",
+     "cost": {
+      "prepare": 1,
+      "test": 1,
+      "resume": null,
+      "restore": null,
+      "total": null
+     },
+     "feasible": null
+    }
+   },
+   "comparison": {
+    "viaMark": 5,
+    "direct": 3,
+    "restoreIfStationary": 1,
+    "saved": 2
+   },
+   "taken": {
+    "goal": "bring_actor_to_unoccupied_destination",
+    "subject": 15,
+    "terminal": "ACTION3",
+    "stance": "6,14",
+    "target": "5,14",
+    "length": 2,
+    "test": null
+   },
+   "observedAt": 53,
+   "outcome": "entry",
+   "next": {
+    "goal": "test_observed_object_interaction",
+    "subject": 15,
+    "terminal": "ACTION5",
+    "stance": "12,14",
+    "target": "13,14",
+    "length": 8,
+    "test": "159c0adecb7755fd"
+   }
+  },
+  {
+   "at": 62,
+   "remaining": 539,
+   "view": "15b6378929145be59440c8b970636e1275f959a368737d6ab939c97efc7c46e7",
+   "original": {
+    "goal": "bring_actor_to_unoccupied_destination",
+    "subject": 15,
+    "terminal": "ACTION4",
+    "stance": "12,14",
+    "target": "13,14",
+    "length": 1,
+    "test": null
+   },
+   "forecast": {
+    "entry": {
+     "keep": "entry and unchanged surround",
+     "obligation": "compare next contact",
+     "first": {
+      "goal": "test_observed_object_interaction",
+      "subject": 15,
+      "terminal": "ACTION1",
+      "stance": "13,13",
+      "target": "13,14",
+      "length": 3,
+      "test": "33f8a9696c2ca854"
+     },
+     "condition": "if still admissible from the new position",
+     "cost": {
+      "prepare": 0,
+      "test": 1,
+      "resume": 3,
+      "restore": 0,
+      "total": 4
+     },
+     "feasible": true
+    },
+    "stationary": {
+     "keep": "non-entry for this command",
+     "obligation": "restore placement if required",
+     "first": {
+      "goal": "bring_actor_to_unoccupied_destination",
+      "target": "13,14",
+      "terminal": "ACTION4"
+     },
+     "condition": "same pose and local entry witnessed",
+     "cost": {
+      "prepare": 0,
+      "test": 1,
+      "resume": 0,
+      "restore": 1,
+      "total": 2
+     },
+     "feasible": true
+    },
+    "retreat": {
+     "keep": "new position only",
+     "obligation": "recompute placement",
+     "first": {
+      "goal": "bring_actor_to_unoccupied_destination",
+      "target": "13,14",
+      "terminal": "ACTION4"
+     },
+     "condition": "reversible step and same entry still accessible",
+     "cost": {
+      "prepare": 0,
+      "test": 1,
+      "resume": 1,
+      "restore": 1,
+      "total": 3
+     },
+     "feasible": true
+    },
+    "external": {
+     "keep": "changed cells",
+     "obligation": "test persistence",
+     "first": "recompute on new image",
+     "condition": "no previous path guaranteed",
+     "cost": {
+      "prepare": 0,
+      "test": 1,
+      "resume": null,
+      "restore": null,
+      "total": null
+     },
+     "feasible": null
+    },
+    "lost": {
+     "keep": "attempt only",
+     "obligation": "suspend",
+     "first": "re-identify",
+     "condition": "unique track missing",
+     "cost": {
+      "prepare": 0,
+      "test": 1,
+      "resume": null,
+      "restore": null,
+      "total": null
+     },
+     "feasible": null
+    }
+   },
+   "rule": "resume",
+   "sources": [
+    43,
+    61,
+    53,
+    44
+   ],
+   "alternative": {
+    "goal": "test_observed_object_interaction",
+    "subject": 15,
+    "terminal": "ACTION5",
+    "stance": "6,14",
+    "target": "5,14",
+    "length": 7,
+    "test": "452d13e2da49ab5a"
+   },
+   "rival": {
+    "entry": {
+     "keep": "entry and unchanged surround",
+     "obligation": "compare next contact",
+     "first": null,
+     "condition": "if still admissible from the new position",
+     "cost": {
+      "prepare": 6,
+      "test": 1,
+      "resume": null,
+      "restore": 0,
+      "total": null
+     },
+     "feasible": null
+    },
+    "stationary": {
+     "keep": "non-entry for this command",
+     "obligation": "restore placement if required",
+     "first": {
+      "goal": "bring_actor_to_unoccupied_destination",
+      "target": "5,14",
+      "terminal": "ACTION3"
+     },
+     "condition": "same pose and local entry witnessed",
+     "cost": {
+      "prepare": 6,
+      "test": 1,
+      "resume": 0,
+      "restore": 1,
+      "total": 8
+     },
+     "feasible": true
+    },
+    "retreat": {
+     "keep": "new position only",
+     "obligation": "recompute placement",
+     "first": {
+      "goal": "bring_actor_to_unoccupied_destination",
+      "target": "5,14",
+      "terminal": "ACTION3"
+     },
+     "condition": "reversible step and same entry still accessible",
+     "cost": {
+      "prepare": 6,
+      "test": 1,
+      "resume": 1,
+      "restore": 1,
+      "total": 9
+     },
+     "feasible": true
+    },
+    "external": {
+     "keep": "changed cells",
+     "obligation": "test persistence",
+     "first": "recompute on new image",
+     "condition": "no previous path guaranteed",
+     "cost": {
+      "prepare": 6,
+      "test": 1,
+      "resume": null,
+      "restore": null,
+      "total": null
+     },
+     "feasible": null
+    },
+    "lost": {
+     "keep": "attempt only",
+     "obligation": "suspend",
+     "first": "re-identify",
+     "condition": "unique track missing",
+     "cost": {
+      "prepare": 6,
+      "test": 1,
+      "resume": null,
+      "restore": null,
+      "total": null
+     },
+     "feasible": null
+    }
+   },
+   "comparison": {
+    "viaMark": 10,
+    "direct": 8,
+    "restoreIfStationary": 1,
+    "saved": 2
+   },
+   "taken": {
+    "goal": "bring_actor_to_unoccupied_destination",
+    "subject": 15,
+    "terminal": "ACTION4",
+    "stance": "12,14",
+    "target": "13,14",
+    "length": 1,
+    "test": null
+   },
+   "observedAt": 62,
+   "outcome": "entry",
+   "next": {
+    "goal": "test_observed_object_interaction",
+    "subject": 15,
+    "terminal": "ACTION5",
+    "stance": "6,14",
+    "target": "5,14",
+    "length": 8,
+    "test": "452d13e2da49ab5a"
+   }
+  },
+  {
+   "at": 71,
+   "remaining": 530,
+   "view": "6e5541e3d5e6b10e5c7142fa39f994e0f9adcb2045379b75bddd18a73efd50f5",
+   "original": {
+    "goal": "bring_actor_to_unoccupied_destination",
+    "subject": 15,
+    "terminal": "ACTION3",
+    "stance": "6,14",
+    "target": "5,14",
+    "length": 1,
+    "test": null
+   },
+   "forecast": {
+    "entry": {
+     "keep": "entry and unchanged surround",
+     "obligation": "compare next contact",
+     "first": {
+      "goal": "test_observed_object_interaction",
+      "subject": 15,
+      "terminal": "ACTION1",
+      "stance": "5,13",
+      "target": "5,14",
+      "length": 3,
+      "test": "e1ae7fbae63bc458"
+     },
+     "condition": "if still admissible from the new position",
+     "cost": {
+      "prepare": 0,
+      "test": 1,
+      "resume": 3,
+      "restore": 0,
+      "total": 4
+     },
+     "feasible": true
+    },
+    "stationary": {
+     "keep": "non-entry for this command",
+     "obligation": "restore placement if required",
+     "first": {
+      "goal": "bring_actor_to_unoccupied_destination",
+      "target": "5,14",
+      "terminal": "ACTION3"
+     },
+     "condition": "same pose and local entry witnessed",
+     "cost": {
+      "prepare": 0,
+      "test": 1,
+      "resume": 0,
+      "restore": 1,
+      "total": 2
+     },
+     "feasible": true
+    },
+    "retreat": {
+     "keep": "new position only",
+     "obligation": "recompute placement",
+     "first": {
+      "goal": "bring_actor_to_unoccupied_destination",
+      "target": "5,14",
+      "terminal": "ACTION3"
+     },
+     "condition": "reversible step and same entry still accessible",
+     "cost": {
+      "prepare": 0,
+      "test": 1,
+      "resume": 1,
+      "restore": 1,
+      "total": 3
+     },
+     "feasible": true
+    },
+    "external": {
+     "keep": "changed cells",
+     "obligation": "test persistence",
+     "first": "recompute on new image",
+     "condition": "no previous path guaranteed",
+     "cost": {
+      "prepare": 0,
+      "test": 1,
+      "resume": null,
+      "restore": null,
+      "total": null
+     },
+     "feasible": null
+    },
+    "lost": {
+     "keep": "attempt only",
+     "obligation": "suspend",
+     "first": "re-identify",
+     "condition": "unique track missing",
+     "cost": {
+      "prepare": 0,
+      "test": 1,
+      "resume": null,
+      "restore": null,
+      "total": null
+     },
+     "feasible": null
+    }
+   },
+   "rule": "parent",
+   "sources": [
+    13,
+    14,
+    16,
+    53,
+    62
+   ],
+   "alternative": {
+    "goal": "test_observed_object_interaction",
+    "subject": 15,
+    "terminal": "ACTION1",
+    "stance": "6,13",
+    "target": "6,12",
+    "length": 2,
+    "test": "258023da037b3bdd"
+   },
+   "rival": {
+    "entry": {
+     "keep": "entry and unchanged surround",
+     "obligation": "compare next contact",
+     "first": null,
+     "condition": "if still admissible from the new position",
+     "cost": {
+      "prepare": 1,
+      "test": 1,
+      "resume": null,
+      "restore": 0,
+      "total": null
+     },
+     "feasible": null
+    },
+    "stationary": {
+     "keep": "non-entry for this command",
+     "obligation": "restore placement if required",
+     "first": null,
+     "condition": "same pose and local entry witnessed",
+     "cost": {
+      "prepare": 1,
+      "test": 1,
+      "resume": 0,
+      "restore": null,
+      "total": null
+     },
+     "feasible": null
+    },
+    "retreat": {
+     "keep": "new position only",
+     "obligation": "recompute placement",
+     "first": null,
+     "condition": "reversible step and same entry still accessible",
+     "cost": {
+      "prepare": 1,
+      "test": 1,
+      "resume": 1,
+      "restore": null,
+      "total": null
+     },
+     "feasible": null
+    },
+    "external": {
+     "keep": "changed cells",
+     "obligation": "test persistence",
+     "first": "recompute on new image",
+     "condition": "no previous path guaranteed",
+     "cost": {
+      "prepare": 1,
+      "test": 1,
+      "resume": null,
+      "restore": null,
+      "total": null
+     },
+     "feasible": null
+    },
+    "lost": {
+     "keep": "attempt only",
+     "obligation": "suspend",
+     "first": "re-identify",
+     "condition": "unique track missing",
+     "cost": {
+      "prepare": 1,
+      "test": 1,
+      "resume": null,
+      "restore": null,
+      "total": null
+     },
+     "feasible": null
+    }
+   },
+   "comparison": {
+    "jointStillOpen": true,
+    "approach": 1,
+    "conditionalRetrace": 1,
+    "maximumIfStationary": 3,
+    "afterMutation": null
+   },
+   "taken": {
+    "goal": "bring_actor_to_unoccupied_destination",
+    "subject": 15,
+    "terminal": "ACTION3",
+    "stance": "6,14",
+    "target": "5,14",
+    "length": 1,
+    "test": null
+   },
+   "observedAt": 71,
+   "outcome": "entry",
+   "next": {
+    "goal": "test_observed_object_interaction",
+    "subject": 15,
+    "terminal": "ACTION1",
+    "stance": "13,13",
+    "target": "13,14",
+    "length": 10,
+    "test": "33f8a9696c2ca854"
+   }
+  },
+  {
+   "at": 82,
+   "remaining": 519,
+   "view": "5955b3ecb433a2e809e66158d201d4934620c5c8364f528658d31ad44a9392c5",
+   "original": {
+    "goal": "bring_actor_to_unoccupied_destination",
+    "subject": 15,
+    "terminal": "ACTION2",
+    "stance": "13,13",
+    "target": "13,14",
+    "length": 2,
+    "test": null
+   },
+   "forecast": {
+    "entry": {
+     "keep": "entry and unchanged surround",
+     "obligation": "compare next contact",
+     "first": {
+      "goal": "test_observed_object_interaction",
+      "subject": 15,
+      "terminal": "ACTION5",
+      "stance": "13,13",
+      "target": "13,14",
+      "length": 2,
+      "test": "515b2a6b24d9ddf4"
+     },
+     "condition": "if still admissible from the new position",
+     "cost": {
+      "prepare": 1,
+      "test": 1,
+      "resume": 2,
+      "restore": 0,
+      "total": 4
+     },
+     "feasible": true
+    },
+    "stationary": {
+     "keep": "non-entry for this command",
+     "obligation": "restore placement if required",
+     "first": null,
+     "condition": "same pose and local entry witnessed",
+     "cost": {
+      "prepare": 1,
+      "test": 1,
+      "resume": 0,
+      "restore": null,
+      "total": null
+     },
+     "feasible": null
+    },
+    "retreat": {
+     "keep": "new position only",
+     "obligation": "recompute placement",
+     "first": null,
+     "condition": "reversible step and same entry still accessible",
+     "cost": {
+      "prepare": 1,
+      "test": 1,
+      "resume": 1,
+      "restore": null,
+      "total": null
+     },
+     "feasible": null
+    },
+    "external": {
+     "keep": "changed cells",
+     "obligation": "test persistence",
+     "first": "recompute on new image",
+     "condition": "no previous path guaranteed",
+     "cost": {
+      "prepare": 1,
+      "test": 1,
+      "resume": null,
+      "restore": null,
+      "total": null
+     },
+     "feasible": null
+    },
+    "lost": {
+     "keep": "attempt only",
+     "obligation": "suspend",
+     "first": "re-identify",
+     "condition": "unique track missing",
+     "cost": {
+      "prepare": 1,
+      "test": 1,
+      "resume": null,
+      "restore": null,
+      "total": null
+     },
+     "feasible": null
+    }
+   },
+   "rule": "parent",
+   "sources": [
+    13,
+    14,
+    16,
+    71,
+    62
+   ],
+   "alternative": {
+    "goal": "test_observed_object_interaction",
+    "subject": 15,
+    "terminal": "ACTION3",
+    "stance": "7,12",
+    "target": "6,12",
+    "length": 7,
+    "test": "39b9d07e8d88f034"
+   },
+   "rival": {
+    "entry": {
+     "keep": "entry and unchanged surround",
+     "obligation": "compare next contact",
+     "first": null,
+     "condition": "if still admissible from the new position",
+     "cost": {
+      "prepare": 6,
+      "test": 1,
+      "resume": null,
+      "restore": 0,
+      "total": null
+     },
+     "feasible": null
+    },
+    "stationary": {
+     "keep": "non-entry for this command",
+     "obligation": "restore placement if required",
+     "first": null,
+     "condition": "same pose and local entry witnessed",
+     "cost": {
+      "prepare": 6,
+      "test": 1,
+      "resume": 0,
+      "restore": null,
+      "total": null
+     },
+     "feasible": null
+    },
+    "retreat": {
+     "keep": "new position only",
+     "obligation": "recompute placement",
+     "first": null,
+     "condition": "reversible step and same entry still accessible",
+     "cost": {
+      "prepare": 6,
+      "test": 1,
+      "resume": 1,
+      "restore": null,
+      "total": null
+     },
+     "feasible": null
+    },
+    "external": {
+     "keep": "changed cells",
+     "obligation": "test persistence",
+     "first": "recompute on new image",
+     "condition": "no previous path guaranteed",
+     "cost": {
+      "prepare": 6,
+      "test": 1,
+      "resume": null,
+      "restore": null,
+      "total": null
+     },
+     "feasible": null
+    },
+    "lost": {
+     "keep": "attempt only",
+     "obligation": "suspend",
+     "first": "re-identify",
+     "condition": "unique track missing",
+     "cost": {
+      "prepare": 6,
+      "test": 1,
+      "resume": null,
+      "restore": null,
+      "total": null
+     },
+     "feasible": null
+    }
+   },
+   "comparison": {
+    "jointStillOpen": true,
+    "approach": 6,
+    "conditionalRetrace": 6,
+    "maximumIfStationary": 13,
+    "afterMutation": null
+   },
+   "taken": {
+    "goal": "bring_actor_to_unoccupied_destination",
+    "subject": 15,
+    "terminal": "ACTION2",
+    "stance": "13,13",
+    "target": "13,14",
+    "length": 2,
+    "test": null
+   },
+   "observedAt": 83,
+   "outcome": "entry",
+   "next": {
+    "goal": "test_observed_object_interaction",
+    "subject": 15,
+    "terminal": "ACTION5",
+    "stance": "5,13",
+    "target": "5,14",
+    "length": 10,
+    "test": "7a5b7ec0125de8b1"
+   }
+  },
+  {
+   "at": 181,
+   "remaining": 420,
+   "view": "836381752b535566c2b3f08e1c0b1902674f3bcfce8dd65deff69372eaaefe5b",
+   "original": {
+    "goal": "bring_actor_to_unoccupied_destination",
+    "subject": 15,
+    "terminal": "ACTION2",
+    "stance": "13,13",
+    "target": "13,14",
+    "length": 1,
+    "test": null
+   },
+   "forecast": {
+    "entry": {
+     "keep": "entry and unchanged surround",
+     "obligation": "compare next contact",
+     "first": {
+      "goal": "test_observed_object_interaction",
+      "subject": 15,
+      "terminal": "ACTION3",
+      "stance": "14,14",
+      "target": "13,14",
+      "length": 3,
+      "test": "404a7f836bc0bf6c"
+     },
+     "condition": "if still admissible from the new position",
+     "cost": {
+      "prepare": 0,
+      "test": 1,
+      "resume": 3,
+      "restore": 0,
+      "total": 4
+     },
+     "feasible": true
+    },
+    "stationary": {
+     "keep": "non-entry for this command",
+     "obligation": "restore placement if required",
+     "first": {
+      "goal": "bring_actor_to_unoccupied_destination",
+      "target": "13,14",
+      "terminal": "ACTION2"
+     },
+     "condition": "same pose and local entry witnessed",
+     "cost": {
+      "prepare": 0,
+      "test": 1,
+      "resume": 0,
+      "restore": 1,
+      "total": 2
+     },
+     "feasible": true
+    },
+    "retreat": {
+     "keep": "new position only",
+     "obligation": "recompute placement",
+     "first": {
+      "goal": "bring_actor_to_unoccupied_destination",
+      "target": "13,14",
+      "terminal": "ACTION2"
+     },
+     "condition": "reversible step and same entry still accessible",
+     "cost": {
+      "prepare": 0,
+      "test": 1,
+      "resume": 1,
+      "restore": 1,
+      "total": 3
+     },
+     "feasible": true
+    },
+    "external": {
+     "keep": "changed cells",
+     "obligation": "test persistence",
+     "first": "recompute on new image",
+     "condition": "no previous path guaranteed",
+     "cost": {
+      "prepare": 0,
+      "test": 1,
+      "resume": null,
+      "restore": null,
+      "total": null
+     },
+     "feasible": null
+    },
+    "lost": {
+     "keep": "attempt only",
+     "obligation": "suspend",
+     "first": "re-identify",
+     "condition": "unique track missing",
+     "cost": {
+      "prepare": 0,
+      "test": 1,
+      "resume": null,
+      "restore": null,
+      "total": null
+     },
+     "feasible": null
+    }
+   },
+   "rule": "resume",
+   "sources": [
+    83,
+    180,
+    143,
+    84
+   ],
+   "alternative": {
+    "goal": "test_observed_object_interaction",
+    "subject": 15,
+    "terminal": "ACTION1",
+    "stance": "5,13",
+    "target": "5,14",
+    "length": 9,
+    "test": "e1ae7fbae63bc458"
+   },
+   "rival": {
+    "entry": {
+     "keep": "entry and unchanged surround",
+     "obligation": "compare next contact",
+     "first": null,
+     "condition": "if still admissible from the new position",
+     "cost": {
+      "prepare": 8,
+      "test": 1,
+      "resume": null,
+      "restore": 0,
+      "total": null
+     },
+     "feasible": null
+    },
+    "stationary": {
+     "keep": "non-entry for this command",
+     "obligation": "restore placement if required",
+     "first": {
+      "goal": "bring_actor_to_unoccupied_destination",
+      "target": "5,14",
+      "terminal": "ACTION2"
+     },
+     "condition": "same pose and local entry witnessed",
+     "cost": {
+      "prepare": 8,
+      "test": 1,
+      "resume": 0,
+      "restore": 1,
+      "total": 10
+     },
+     "feasible": true
+    },
+    "retreat": {
+     "keep": "new position only",
+     "obligation": "recompute placement",
+     "first": {
+      "goal": "bring_actor_to_unoccupied_destination",
+      "target": "5,14",
+      "terminal": "ACTION2"
+     },
+     "condition": "reversible step and same entry still accessible",
+     "cost": {
+      "prepare": 8,
+      "test": 1,
+      "resume": 1,
+      "restore": 1,
+      "total": 11
+     },
+     "feasible": true
+    },
+    "external": {
+     "keep": "changed cells",
+     "obligation": "test persistence",
+     "first": "recompute on new image",
+     "condition": "no previous path guaranteed",
+     "cost": {
+      "prepare": 8,
+      "test": 1,
+      "resume": null,
+      "restore": null,
+      "total": null
+     },
+     "feasible": null
+    },
+    "lost": {
+     "keep": "attempt only",
+     "obligation": "suspend",
+     "first": "re-identify",
+     "condition": "unique track missing",
+     "cost": {
+      "prepare": 8,
+      "test": 1,
+      "resume": null,
+      "restore": null,
+      "total": null
+     },
+     "feasible": null
+    }
+   },
+   "comparison": {
+    "viaMark": 12,
+    "direct": 10,
+    "restoreIfStationary": 1,
+    "saved": 2
+   },
+   "taken": {
+    "goal": "bring_actor_to_unoccupied_destination",
+    "subject": 15,
+    "terminal": "ACTION2",
+    "stance": "13,13",
+    "target": "13,14",
+    "length": 1,
+    "test": null
+   },
+   "observedAt": 181,
+   "outcome": "entry",
+   "next": {
+    "goal": "test_observed_object_interaction",
+    "subject": 15,
+    "terminal": "ACTION1",
+    "stance": "5,13",
+    "target": "5,14",
+    "length": 10,
+    "test": "e1ae7fbae63bc458"
+   }
+  },
+  {
+   "at": 192,
+   "remaining": 409,
+   "view": "fc5a45232b2227d807312a99f1b4952fd89e2f7eeec89da4ded5afb0fd41203e",
+   "original": {
+    "goal": "bring_actor_to_unoccupied_destination",
+    "subject": 15,
+    "terminal": "ACTION2",
+    "stance": "5,13",
+    "target": "5,14",
+    "length": 2,
+    "test": null
+   },
+   "forecast": {
+    "entry": {
+     "keep": "entry and unchanged surround",
+     "obligation": "compare next contact",
+     "first": {
+      "goal": "test_observed_object_interaction",
+      "subject": 15,
+      "terminal": "ACTION4",
+      "stance": "4,14",
+      "target": "5,14",
+      "length": 4,
+      "test": "a39709a32fa019ff"
+     },
+     "condition": "if still admissible from the new position",
+     "cost": {
+      "prepare": 1,
+      "test": 1,
+      "resume": 4,
+      "restore": 0,
+      "total": 6
+     },
+     "feasible": true
+    },
+    "stationary": {
+     "keep": "non-entry for this command",
+     "obligation": "restore placement if required",
+     "first": {
+      "goal": "bring_actor_to_unoccupied_destination",
+      "target": "5,14",
+      "terminal": "ACTION2"
+     },
+     "condition": "same pose and local entry witnessed",
+     "cost": {
+      "prepare": 1,
+      "test": 1,
+      "resume": 0,
+      "restore": 1,
+      "total": 3
+     },
+     "feasible": true
+    },
+    "retreat": {
+     "keep": "new position only",
+     "obligation": "recompute placement",
+     "first": {
+      "goal": "bring_actor_to_unoccupied_destination",
+      "target": "5,14",
+      "terminal": "ACTION2"
+     },
+     "condition": "reversible step and same entry still accessible",
+     "cost": {
+      "prepare": 1,
+      "test": 1,
+      "resume": 1,
+      "restore": 1,
+      "total": 4
+     },
+     "feasible": true
+    },
+    "external": {
+     "keep": "changed cells",
+     "obligation": "test persistence",
+     "first": "recompute on new image",
+     "condition": "no previous path guaranteed",
+     "cost": {
+      "prepare": 1,
+      "test": 1,
+      "resume": null,
+      "restore": null,
+      "total": null
+     },
+     "feasible": null
+    },
+    "lost": {
+     "keep": "attempt only",
+     "obligation": "suspend",
+     "first": "re-identify",
+     "condition": "unique track missing",
+     "cost": {
+      "prepare": 1,
+      "test": 1,
+      "resume": null,
+      "restore": null,
+      "total": null
+     },
+     "feasible": null
+    }
+   },
+   "rule": "resume",
+   "sources": [
+    143,
+    191,
+    116,
+    171
+   ],
+   "alternative": {
+    "goal": "test_observed_object_interaction",
+    "subject": 15,
+    "terminal": "ACTION5",
+    "stance": "4,14",
+    "target": "5,14",
+    "length": 4,
+    "test": "76c9d726e1ec582e"
+   },
+   "rival": {
+    "entry": {
+     "keep": "entry and unchanged surround",
+     "obligation": "compare next contact",
+     "first": null,
+     "condition": "if still admissible from the new position",
+     "cost": {
+      "prepare": 3,
+      "test": 1,
+      "resume": null,
+      "restore": 0,
+      "total": null
+     },
+     "feasible": null
+    },
+    "stationary": {
+     "keep": "non-entry for this command",
+     "obligation": "restore placement if required",
+     "first": {
+      "goal": "bring_actor_to_unoccupied_destination",
+      "target": "5,14",
+      "terminal": "ACTION4"
+     },
+     "condition": "same pose and local entry witnessed",
+     "cost": {
+      "prepare": 3,
+      "test": 1,
+      "resume": 0,
+      "restore": 1,
+      "total": 5
+     },
+     "feasible": true
+    },
+    "retreat": {
+     "keep": "new position only",
+     "obligation": "recompute placement",
+     "first": {
+      "goal": "bring_actor_to_unoccupied_destination",
+      "target": "5,14",
+      "terminal": "ACTION4"
+     },
+     "condition": "reversible step and same entry still accessible",
+     "cost": {
+      "prepare": 3,
+      "test": 1,
+      "resume": 1,
+      "restore": 1,
+      "total": 6
+     },
+     "feasible": true
+    },
+    "external": {
+     "keep": "changed cells",
+     "obligation": "test persistence",
+     "first": "recompute on new image",
+     "condition": "no previous path guaranteed",
+     "cost": {
+      "prepare": 3,
+      "test": 1,
+      "resume": null,
+      "restore": null,
+      "total": null
+     },
+     "feasible": null
+    },
+    "lost": {
+     "keep": "attempt only",
+     "obligation": "suspend",
+     "first": "re-identify",
+     "condition": "unique track missing",
+     "cost": {
+      "prepare": 3,
+      "test": 1,
+      "resume": null,
+      "restore": null,
+      "total": null
+     },
+     "feasible": null
+    }
+   },
+   "comparison": {
+    "viaMark": 7,
+    "direct": 5,
+    "restoreIfStationary": 1,
+    "saved": 2
+   },
+   "taken": {
+    "goal": "bring_actor_to_unoccupied_destination",
+    "subject": 15,
+    "terminal": "ACTION2",
+    "stance": "5,13",
+    "target": "5,14",
+    "length": 2,
+    "test": null
+   },
+   "observedAt": 193,
+   "outcome": "entry",
+   "next": {
+    "goal": "test_observed_object_interaction",
+    "subject": 15,
+    "terminal": "ACTION3",
+    "stance": "14,14",
+    "target": "13,14",
+    "length": 12,
+    "test": "404a7f836bc0bf6c"
+   }
+  }
+ ],
+ "elapsed": 77.71876799998381,
+ "monitor": 29.169777000065096,
+ "wall": 42438.310503,
+ "projectionMs": 457.69831000000613
+}
