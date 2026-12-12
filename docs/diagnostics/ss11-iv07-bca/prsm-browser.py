@@ -42,6 +42,9 @@ with http.server.ThreadingHTTPServer(
         assert len(observed["starts"]) == 1
         steps = observed["steps"]
         assert steps[-1]["state"] == "WIN"
+        victory = page.locator("#win-overlay #win-title")
+        victory.wait_for(state="visible")
+        assert victory.inner_text() == "VICTORY"
         assert [
             (step["action"], step["before"], step["after"], step["credits"]) for step in steps
         ] == [

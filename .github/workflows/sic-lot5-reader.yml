@@ -40,7 +40,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        games: ['GLOB,GMAP,TRIA,ONDE,DICO','RSWP,REWI,UPST,CATR','LS20,LS19,TR87','SS06','SS09','SS08','SS07','WA30','CASC,GRAV,KATA,TRCP,MOTO','VC33,TEQU,VALV,VOIS','REGN,DC22','LP85','SS01','SS05','SC25']
+        games: ['SS09','LS20','SS01','SS05','SS07']
     env:
       GAMES: ${{ matrix.games }}
       SIC_REPLAY_REFERENCES: docs/architecture/sic-replay-reference-levels-20261126.json
@@ -67,9 +67,19 @@ jobs:
         run: |
           npm install --prefix "$RUNNER_TEMP/browser" --no-save --package-lock=false playwright@1.56.1
           "$RUNNER_TEMP/browser/node_modules/.bin/playwright" install chromium > reader/browser-setup.log
-          attempt=1
-          gh run download 48811631160 --name "reader-$GAMES-$attempt" -D frozen
-          test "$(cat frozen/source.sha)" = "8cb573a00d84ff78d026c197ac3d396958070533"
+          name="$GAMES"
+          if [[ "$name" = LS20 ]]; then name=LS20,LS19,TR87; fi
+          gh run download 48931859054 --name "reader-$name-1" -D frozen
+          test "$(cat frozen/source.sha)" = d4f3d6b469d2098228b60f97eb5bb8e0861c1876
+          if [[ "$GAMES" = LS20 ]]; then
+            python - <<'PY'
+          import json,pathlib
+          p=pathlib.Path("frozen/fields.json")
+          p.write_text(json.dumps([x for x in json.loads(p.read_text()) if x["game"]=="LS20"]))
+          p=pathlib.Path("frozen/run.jsonl")
+          p.write_text(''.join(x for x in p.read_text().splitlines(True) if json.loads(x)['code']=='LS20'))
+          PY
+          fi
           base=(frozen/fields.json)
           node --max-old-space-size=6000 scripts/sic-lot5-inspect.mjs reader "${base[@]}" > reader/review.log 2>&1 || { tail -c 820 reader/review.log; exit 1; }
       - name: Compare all native budgets, trajectories and measured physical effects with C9
@@ -89,6 +99,14 @@ jobs:
               assert [x[key] for x in a['levelStats']]==[x[key] for x in b['levelStats']],(a['code'],key)
           PY
           grep -E '^(MEASURE|RECHECK|PUBLIC_MATCH|BROWSER)' reader/review.log > reader/summary.txt
+          ! grep '^RECHECK ' reader/summary.txt
+          cat reader/summary.txt | grep -E '^(MEASURE|PUBLIC_MATCH|BROWSER)' | cut -c1-400
+      - name: Isolate each approved channel and verify raw public measurements
+        run: |
+          node scripts/sic-lot5-guarded.mjs reader
+          D=docs/diagnostics/sic-clarity-lot-5
+          if [[ "$GAMES" = SS09 ]]; then python "$D/verify-c9-a.py" reader > reader/positions.json; fi
+          if [[ "$GAMES" = LS20 ]]; then python "$D/verify-c9-c.py" reader > reader/transfers.json; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:

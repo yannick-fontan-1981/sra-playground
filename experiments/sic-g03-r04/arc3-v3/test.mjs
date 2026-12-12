@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import {inflateSync} from 'node:zlib';
 import {toV6PublicObservation,validateV6PublicObservation} from '../../../src/runtime/v6-agent-protocol.ts';
-import {game,fresh,transition} from './engine.mjs';
+import {game,fresh,observe,transition} from './engine.mjs';
 import {region} from './board.mjs';
 
 const colors='FFFFFF CCCCCC 999999 666666 333333 000000 E53AA3 FF7BCC F93C31 1E93FF 88D8F1 FFDC00 FF851B 921231 4FCC30 A356D6'
@@ -93,7 +93,7 @@ const stable=(a)=>{
   assert.deepEqual(after.frame,before.frame);
   assert.equal(after.stepIndex,before.stepIndex+1);
 };
-assert.equal(region(32,14,fresh()),'zoom');
+assert.equal(region(32,14,fresh()),null);
 stable(act(32,14));
 stable(act(2,25)); stable(pick(0)); stable(act(5,54));
 const slow=play(probe(0));
@@ -157,6 +157,7 @@ assert.ok(s.round.won);
 lights(s);
 assert.equal(tested,7*6*49);
 console.log('PRSM_LIGHTS',tested);
-assert.equal(region(5,54,s),'zoom');
+assert.equal(region(5,54,s),null);
+assert.deepEqual(transition(s,act(5,54)).observation.frame,observe(s).frame);
 assert.equal(next(s,act(32,53)).level,0);
 console.log({sha256:digest(page),totals,canonicalFrames,receipts,frames,clickable});

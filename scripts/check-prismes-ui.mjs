@@ -13,7 +13,7 @@ const expected = o => digest(o.frame.flat().map(i=>o.palette[i].slice(1).toLower
 async function frame(page) {
   await page.locator('#game-canvas[aria-busy="false"]').waitFor();
   assert.equal(await page.locator('#game-availability').innerText(),'Ready');
-  assert.equal(await page.locator('#canvas-stage .game-overlay:visible').count(),0);
+  assert.equal(await page.locator('#canvas-stage .game-overlay:not(#win-overlay):visible').count(),0);
   return digest(await page.locator('#game-canvas').evaluate(c=>{
     if(c.width!==64 || c.height!==64) throw Error('Board dimensions');
     const p=c.getContext('2d').getImageData(0,0,64,64).data;
@@ -27,15 +27,12 @@ async function frame(page) {
 }
 async function manual(p,r) {
   const ref=game(), board=p.locator('#game-canvas');
-  const scale=async ()=>{
-    const b=await board.boundingBox();
-    await p.mouse.click(b.x+32.5*b.width/64,b.y+14.5*b.height/64);
-    assert.equal(await frame(p),expected(ref.observe()));
-    return (await board.boundingBox()).width;
-  };
+  const victory=p.locator('#win-overlay');
   await board.scrollIntoViewIfNeeded();
-  assert.equal(await scale(),64);
-  assert.ok((await scale())>64);
+  const opening=await board.boundingBox();
+  await p.mouse.click(opening.x+32.5*opening.width/64,opening.y+14.5*opening.height/64);
+  assert.equal(await frame(p),expected(ref.observe()));
+  assert.equal((await board.boundingBox()).width,opening.width);
   r.clicks=[]; r.counts=[];
   for(const [reads,answers] of [['01','10'],['00','01'],['11','11'],['10','10'],['011','00'],['100','11']]){
     const points=[...Array.from(reads,c=>[+c?51:12,36]),...Array.from(answers,c=>[+c?41:22,54])];
@@ -48,8 +45,10 @@ async function manual(p,r) {
       r.clicks.push({x,y,actual,expected:expected(o)});
       assert.equal(actual,expected(o));
       assert.equal(new URL(p.url()).searchParams.get('level'),String(o.level));
+      assert.equal(await victory.isVisible(),o.state==='WIN');
     }
     r.counts.push(points.length);
+    if (ref.observe().state==='WIN') break;
     // Separate from the 26 puzzle gestures. Include the former A70 target.
     const original=await frame(p), level=p.url();
     for (const x of [12,20,28,36,44,52]){
@@ -60,10 +59,11 @@ async function manual(p,r) {
     }
   }
   assert.equal(ref.observe().state,'WIN');
-  await board.screenshot({path:dir+'manual-trophy.png'});
-  const b=await board.boundingBox();
-  await p.mouse.click(b.x+32.5*b.width/64,b.y+53.5*b.height/64);
-  await frame(p);
+  assert.equal(await victory.locator('#win-title').innerText(),'VICTORY');
+  await victory.screenshot({path:dir+'manual-victory.png'});
+  await victory.getByRole('button',{name:'Restart from level 1'}).click();
+  assert.equal(await frame(p),expected(game().observe()));
+  assert.equal(await victory.isVisible(),false);
   assert.equal(new URL(p.url()).searchParams.get('level'),'1');
   await p.selectOption('#game-select','PRSM');
   assert.equal(await frame(p),expected(game().observe()));
@@ -116,6 +116,7 @@ try {
       assert.equal(await p.locator('#game-select').inputValue(),'PRSM');
       await frame(p);
       await p.locator('#'+mode+'-tab').click();
+      assert.equal(await p.locator('#fullscreen-button').isVisible(),false);
       r.initial=await frame(p);
       assert.equal(r.initial,expected(game().observe()));
       assert.equal(new URL(p.url()).searchParams.get('level'),'1');
