@@ -37,6 +37,8 @@ for await(const line of createInterface({input:fs.createReadStream('/tmp/actions
    assert.equal(loadCandidate(input,other,prior),undefined);
    if(field==='result'){
      assert.equal(loadCandidate({...input,returnedRef:row.decisionRef},proof,prior),undefined);
+     const ended=captureLoad(c,{...r,publicBoundary:{fromState:'NOT_FINISHED',state:'WIN',completed:1,total:2}},b.frame,a.frame,a.frames);
+     assert.equal(loadCandidate(input,ended,prior),undefined);
      assert.equal(loadCandidate(input,refuted,prior),undefined);
      assert.equal(loadCandidate(input,{...proof,after:b.frame},prior),undefined);
      assert.equal(loadCandidate(input,{...proof,guard:'different'},prior),undefined);
@@ -51,7 +53,12 @@ for await(const line of createInterface({input:fs.createReadStream('/tmp/actions
    assert.notEqual(loadCandidate({...input,gameCode:'witness'},proof,prior)?.digest,p.digest);
    const decision={sequence:n,level:old.level,field,previous:span.text,...p};
    reviews.push(decision);
-   console.log('REVIEW',JSON.stringify(decision));
+
  }
 }
 fs.writeFileSync('/tmp/results/reviews.json',JSON.stringify(reviews,null,2)+'\n');
+const read=p=>JSON.parse(fs.readFileSync(new URL(p,import.meta.url)));
+assert.deepEqual(reviews,read('./verdicts.json'));
+assert.deepEqual(reviews.map(v=>v.digest),read('../../../../src/sic/load-reviews.json'));
+assert.equal(new Set(reviews.map(v=>v.digest)).size,reviews.length);
+console.log('C14',reviews.length,'exact independent reviews, including mutation controls');

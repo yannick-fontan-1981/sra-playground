@@ -137,7 +137,10 @@ export function captureLoad(c:Choice,r:DirectionalReturn,before:Rows,after?:Rows
   const ref=r.sessionId+':epoch:'+r.fromLevel+':revision:';
   const n=Number(/:revision:(\d+):frame:/.exec(c.capturedAt.observationRef)?.[1]);
   if(!nat(n)||c.capturedAt.observationRef!==ref+n+':frame:'+fingerprint(before))return;
-  const g=r.nativeCheck;
+  const g=r.nativeCheck, boundary=r.publicBoundary;
+  // Older native receipts omit the public boundary. A supplied one must agree.
+  if(boundary&&(boundary.fromState!=='NOT_FINISHED'||boundary.state!=='NOT_FINISHED'
+    ||boundary.total!==boundary.completed))return {before};
   if(!after||r.restart||r.gameOver||r.toLevel!==r.fromLevel||g?.family!=='sic_carry_to_frame'||g.matched!==true
     ||(g.experimentVerdict&&g.experimentVerdict!=='supported')||!g.reason||r.frameCount!==1||frames?.length!==1
     ||!equal(frames[0],after)||!valid(after)||after.length!==before.length||after[0]?.length!==before[0]?.length
@@ -156,7 +159,9 @@ export function loadCandidate(input:FieldInput,proof:LoadProof,prior:Explanation
   if(!plan)return;
   let text:string|undefined;
   if(field==='result'){
-    if(!proof.after||!proof.returned||!refs.has(proof.returned)||proof.returned!==input.returnedRef
+    const revision=Number(/:revision:(\d+):frame:/.exec(here)?.[1]);
+    const prefix=session+':epoch:'+c.capturedAt.level+':revision:'+(revision+1)+':frame:';
+    if(!proof.after||!proof.returned||!proof.returned.startsWith(prefix)||!refs.has(proof.returned)||proof.returned!==input.returnedRef
       ||proof.guard!==plan.guard||!proof.returned.endsWith(':frame:'+fingerprint(proof.after)))return;
     text=observation(plan,proof.before,proof.after);
   }else{

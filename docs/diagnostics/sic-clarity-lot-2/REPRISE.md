@@ -1,3 +1,7 @@
+# C14 · Conservation de la projection antérieure
+
+Base hors candidat en mesure 49004061618. Vérifier les trois tests de réemploi de marque où le producteur de main a ajouté à la décision le lieu d’arrivée antérieur et le contrôle du nombre de pièces. Une projection antérieure exige la forme typée nouvelle complète, les mêmes faits et les certificats C13. N'admettre aucune perte.
+
 # C14 · Vérifier la base synchronisée
 
 Essai temporaire 49003483600 sur 9b22ed86. Les 53 champs candidats concordent dans Chromium, dont 51 gains et deux reprises A25. Échec utile du contrôle de conservation, neuf champs supplémentaires sont perdus dès A32. Relire séparément le rendu synchronisé sans lecteur candidat, conserver les signatures originales et vérifier chaque différence avant toute admission.

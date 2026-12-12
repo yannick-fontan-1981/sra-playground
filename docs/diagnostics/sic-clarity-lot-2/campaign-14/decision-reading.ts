@@ -1,3 +1,4 @@
+import { priorPreviewForm } from './preview-compatibility.ts';
 import { captureLoad, loadCandidate, type LoadProof } from './load-reading.ts';
 import reviewedLoads from './load-reviews.json' with {type:'json'};
 import { priorTerminalForm } from './transfer-contact.ts';
@@ -131,7 +132,7 @@ export function ordinaryPresentation(input: FieldInput, reading?: DecisionReadin
   }
   if (first.status === 'composed_qualified' || !choice || input.criteria || !choice.capturedAt ||
     !captureChoiceRationale(choice,choice.capturedAt,choice.continuation)) return first;
-  const prior = priorInputForm(choice) ?? priorTerminalForm(choice);
+  const prior = priorInputForm(choice) ?? priorTerminalForm(choice) ?? priorPreviewForm(choice);
   if (!prior) return first;
   const key = input.field==='reason' ? 'clause' : input.field==='expectation' ? 'expected' : undefined;
   if (key && !same(input.clause,choice[key])) return first;
