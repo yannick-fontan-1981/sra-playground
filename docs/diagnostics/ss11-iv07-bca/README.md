@@ -1,0 +1,30 @@
+# SS11 · Passage du niveau 1 au niveau 2 avec IV-07 et la BCA
+
+Les deux bras utilisent le moteur de `main` à `405f7fb9` et les modules du banc IV‑07 à `b9c8d95c`. Chaque bras charge SS11 une fois. Au crédit L1, le banc reprend la session SIC au lieu de créer un agent ou de charger directement L2. Le budget de comparaison est de 240 gestes par niveau.
+
+Le bras BCA met à l’épreuve une règle issue de BCA‑02c et BCA‑02d. Un échange prouvé au premier niveau fournit un motif de tester une hypothèse locale au niveau suivant. Il faut une proposition d’interaction native d’un geste, un seul objet admissible et un rayon actuellement observable. La proposition reste soumise aux gardes et à l’arbitrage SIC. Le banc lie tout essai exécuté à la commande et au retour effectivement acquis. Un même essai exécuté sur le même rayon est écarté tant que les conditions observées restent identiques.
+
+Le rapprochement porte sur les preuves de décision. Les modules d’affichage et le code de production sont hors du banc. Le dossier de sortie contient uniquement des commandes, leurs empreintes de transition et les mesures de l’essai.
+
+## Reproduction
+
+Avec Node 24, depuis la racine du dépôt. Le dernier contrôle lit les 82 commandes de la qualification IV‑07 après les parcours. Pour rendre ce commit disponible sur un clone neuf, récupérer `docs/inner-voice-20261211` depuis `origin`.
+
+```text
+node docs/diagnostics/ss11-iv07-bca/compare.mjs iv07 <dossier-de-sortie>
+node docs/diagnostics/ss11-iv07-bca/compare.mjs bca <dossier-de-sortie>
+node docs/diagnostics/ss11-iv07-bca/compare.mjs compare <dossier-de-sortie>
+```
+
+Le contrôle exige le crédit à A82 dans les deux bras, l’égalité de leurs commandes et retours sur L1, puis l’égalité des commandes avec le rejeu IV‑07 qualifié.
+
+## Résultat natif
+
+| Variante | Crédit L1 | Gestes au L2 | Crédit L2 |
+| --- | ---: | ---: | --- |
+| IV‑07 seul | 82 | 240 | Aucun |
+| IV‑07 et règle BCA | 82 | 240 | Aucun |
+
+Les **322 commandes et leurs empreintes de transition** sont identiques. Les 82 premières commandes correspondent aussi au rejeu IV‑07 qualifié. Dans le bras BCA, la règle a examiné 112 décisions après le premier crédit. Aucun essai n’a réuni les conditions d’admission. Le raccordement a donc été évalué sur le parcours continu, et le gain potentiel d’un essai exécuté par cette règle reste à mesurer.
+
+Un contrôle local de la règle a vérifié l’activation après crédit, l’abstention en cas de cibles concurrentes, le refus d’un doublon après exécution et la réadmission après changement du rayon observé.
