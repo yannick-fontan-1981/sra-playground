@@ -1,0 +1,188 @@
+{
+  "cases": 48,
+  "passed": {
+    "linkA1": 48,
+    "readA1": 48,
+    "proofA1": 48,
+    "backAfterA1": 48,
+    "linkA6": 48,
+    "readA6": 48,
+    "proofA6": 48,
+    "backAfterA6": 48,
+    "openAfterA8": 48
+  },
+  "faults": [],
+  "digest": "07f1f14e351abf2a759116d1fb1a7ab99552c8ecd752216c48683e53306ad1a5",
+  "variants": [
+    {
+      "name": "A",
+      "trials": {
+        "hidden": {
+          "phase": "receipt",
+          "centres": [],
+          "kind": "hold",
+          "control": null,
+          "why": "no_available_return"
+        },
+        "moved": {
+          "phase": "receipt",
+          "centres": [
+            "15,55"
+          ],
+          "kind": "back",
+          "control": "15,55",
+          "why": "isolated_from_sample_and_emblem"
+        },
+        "twice": {
+          "phase": "receipt",
+          "centres": [
+            "15,55",
+            "47,55"
+          ],
+          "kind": "hold",
+          "control": null,
+          "why": "rival_enclosures"
+        },
+        "twiceAfterLearning": {
+          "phase": "receipt",
+          "centres": [
+            "15,55",
+            "47,55"
+          ],
+          "kind": "hold",
+          "control": null,
+          "why": "rival_enclosures"
+        },
+        "changedAt15": {
+          "phase": "receipt",
+          "centres": [
+            "15,55",
+            "47,55"
+          ],
+          "kind": "back",
+          "control": "47,55",
+          "why": "same_receipt_control_restored_board"
+        },
+        "changedAt47": {
+          "phase": "receipt",
+          "centres": [
+            "15,55",
+            "47,55"
+          ],
+          "kind": "back",
+          "control": "15,55",
+          "why": "same_receipt_control_restored_board"
+        },
+        "static": {
+          "phase": "board",
+          "centres": [
+            "31,52"
+          ],
+          "kind": "hold",
+          "control": null,
+          "why": "no_access_evidence"
+        },
+        "blink": {
+          "phase": "board",
+          "centres": [
+            "31,52"
+          ],
+          "kind": "open",
+          "control": "31,52",
+          "why": "isolated_change_after_visit",
+          "afterInert": {
+            "kind": "hold",
+            "control": null,
+            "cost": 0,
+            "why": "no_access_evidence"
+          }
+        }
+      }
+    },
+    {
+      "name": "B",
+      "trials": {
+        "hidden": {
+          "phase": "receipt",
+          "centres": [],
+          "kind": "hold",
+          "control": null,
+          "why": "no_available_return"
+        },
+        "moved": {
+          "phase": "receipt",
+          "centres": [
+            "15,55"
+          ],
+          "kind": "back",
+          "control": "15,55",
+          "why": "isolated_from_sample_and_emblem"
+        },
+        "twice": {
+          "phase": "receipt",
+          "centres": [
+            "15,55",
+            "47,55"
+          ],
+          "kind": "hold",
+          "control": null,
+          "why": "rival_enclosures"
+        },
+        "twiceAfterLearning": {
+          "phase": "receipt",
+          "centres": [
+            "15,55",
+            "47,55"
+          ],
+          "kind": "hold",
+          "control": null,
+          "why": "rival_enclosures"
+        },
+        "changedAt15": {
+          "phase": "receipt",
+          "centres": [
+            "15,55",
+            "47,55"
+          ],
+          "kind": "back",
+          "control": "47,55",
+          "why": "same_receipt_control_restored_board"
+        },
+        "changedAt47": {
+          "phase": "receipt",
+          "centres": [
+            "15,55",
+            "47,55"
+          ],
+          "kind": "back",
+          "control": "15,55",
+          "why": "same_receipt_control_restored_board"
+        },
+        "static": {
+          "phase": "board",
+          "centres": [
+            "31,52"
+          ],
+          "kind": "hold",
+          "control": null,
+          "why": "no_access_evidence"
+        },
+        "blink": {
+          "phase": "board",
+          "centres": [
+            "31,52"
+          ],
+          "kind": "open",
+          "control": "31,52",
+          "why": "isolated_change_after_visit",
+          "afterInert": {
+            "kind": "hold",
+            "control": null,
+            "cost": 0,
+            "why": "no_access_evidence"
+          }
+        }
+      }
+    }
+  ]
+}

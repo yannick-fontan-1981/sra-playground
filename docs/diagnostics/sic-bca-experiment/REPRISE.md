@@ -1,3 +1,7 @@
+# BCA-02d · Série 4 · Contrastes visuels
+
+Après `afb5478e`, [48 reprises et modifications ciblées](BCA-02d/robustesse.md). Les neuf contrôles suivent les rotations, réflexions et changements de palette. Deux retours identiques suspendent le choix. Une seule variation d’encre dans le verrou provoque un essai. Le retour inerte le suspend sans retirer les valeurs. Reçu robustesse reproduit à l’octet. Étape suivante, coût des interventions locales dans le jeu.
+
 # BCA-02d · Série 3 · Relief et dépôt
 
 Après `bca0e5ec`, [contrôle de sept grilles](BCA-02d/lecture.md#du-centre-au-point-envoyé). Le contour strict manque 866 points actifs de retour, d’ouverture ou de soumission. Le cadre avec relief les récupère, sans résoudre la question des 512 points candidats inertes des pupitres verrouillés. A21, A52 et A55 sont désormais attribués avant leur retour. Reçus archives et contacts régénérés et comparés. Ensuite, confronter les conseils aux copies du jeu et faire varier la présentation.
