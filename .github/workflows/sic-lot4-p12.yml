@@ -64,3 +64,16 @@ jobs:
           name: lot4-P12-native-${{ github.sha }}
           path: /tmp/p12
           retention-days: 30
+      - name: Package the checked files unchanged
+        run: |
+          mkdir -p /tmp/release/.openai
+          cp .openai/hosting.json /tmp/release/.openai/
+          cp /tmp/p12/{source,checksums} /tmp/release
+          sha256sum --quiet --check /tmp/release/checksums
+          test -s dist/index.html
+          mv dist /tmp/release/dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lot4-P12-integrated-${{ github.sha }}
+          path: /tmp/release/
+          include-hidden-files: true
