@@ -2,7 +2,13 @@
 
 Branche expérimentale `experiment/sic-bca-prsm-20261211` depuis `e11361eafc109901e2beeaf1a0eb017d51dd500e`. [Pilote documentaire](https://github.com/yannick-fontan-1981/sra-playground/tree/f3ea22ce8a93cece31b43d226680d86434e62d1d/docs/diagnostics/sic-coherences-attendues). Aucun changement du jeu, des seuils, du site, des évaluations G01–G03 ou d’EBG.
 
-## État final · 11 décembre 2026, heure de Recife
+## Livraison demandée · 11 décembre 2026, heure de Recife
+
+Après clôture expérimentale, l’auteur demande l’intégration sur main et la publication sur le Site existant. L’[itinéraire BCA-02 à BCA-10](CHANTIER.md) et le prochain essai remplacent le prompt historique. Travail repris à `cd3da8caf98d67dab7eca16b6c36753cf60b137a`. La nouvelle base d’intégration `1aca148b794b27b4e699af46651722af6b4e7bb0` comprend le lot 2. Conserver les accès du Site et les autres jeux.
+
+La série d’explication relie la source, le lecteur et la mesure utilisée au choix avant le clic, puis le retour à la validation ou à la révision. Les noms géométriques sont des aides à la lecture. La comparaison continue à utiliser l’échantillon entier. Avant fusion, contrôler le résultat natif, la continuité et le résumé Chromium complet sur le résultat de l’intégration. Après fusion, comparer les arbres de sources et refaire le contrôle depuis L1 sur le Site publié. Ne déduire aucune admission formelle de la visibilité des phrases.
+
+## Clôture expérimentale historique · 11 décembre 2026, heure de Recife
 
 **Expérience terminée.** La [source moteur vérifiée sur cette branche](https://github.com/yannick-fontan-1981/sra-playground/commit/4f77fab42b9dcc02ee7f7533954dfdd91181dbad) est `4f77fab42b9dcc02ee7f7533954dfdd91181dbad`. Le [run 48905292694](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48905292694) est terminé avec succès. TypeScript, neuf tests BCA, PRSM natif et Chromium, contrats, 26 cohortes de continuité, deux parcours complets SS08 et SS09 et réconciliation finale réussis. [Métadonnées et empreintes des 30 archives](preuves/github.json) relevées sur GitHub, avec dates d’expiration. Les reçus locaux des six sessions et du test apparié sont conservés dans le dépôt.
 
@@ -20,13 +26,13 @@ Le [bilan](BILAN.md) et le [journal des 29 décisions](PARCOURS.md) détaillent 
 
 Vérifier les références distantes et lire `AGENTS.md`. Comparer la tête distante au SHA transmis dans le chat puis exécuter depuis la racine les [contrôles de lecture](README.md). La commande `git diff --exit-code 4f77fab42b9dcc02ee7f7533954dfdd91181dbad HEAD -- src tests scripts .github experiments` doit rester silencieuse sur la tête de clôture. Une variation du nombre de gestes d’un témoin interrompu au temps ne suffit pas à établir une régression. Ne pas attribuer les 113 lectures à autant de décisions causalement démontrées.
 
-### Prochain prompt de reprise
+### Ancien prompt avant livraison
 
 > Reprends BCA-02 dans yannick-fontan-1981/sra-playground, branche experiment/sic-bca-prsm-20261211. Vérifie la tête transmise, main et les références du tableau. Lis AGENTS.md, puis REPRISE.md, BILAN.md et LACUNES.md dans docs/diagnostics/sic-bca-experiment. Exécute les contrôles de lecture, conserve le moteur 4f77fab4 et réutilise le run 48905292694. L’inventaire des 109 jeux existe déjà. Réalise uniquement l’essai discriminant de fin de bilan sur une interface inédite préparée indépendamment. Gèle les prédictions et les témoins avant de voir la cible. Relève la première liaison proposée, la source mesurée, la mémoire utilisée, les tickets de réponse et le crédit officiel. Compare au retrait de la correspondance. Sépare un échec de perception d’un échec d’exploitation. Aucune adaptation du moteur avant le verdict, aucune campagne complète, fusion ou publication. Pousse le protocole puis le résultat et mets à jour REPRISE.md.
 
 ## Journal chronologique
 
-Les actions à faire citées dans les séries anciennes relèvent de leur date. L’état final ci-dessus prévaut.
+Les actions à faire citées dans les séries anciennes relèvent de leur date. L’état de livraison en tête prévaut.
 
 ## Prédictions de développement avant codage
 

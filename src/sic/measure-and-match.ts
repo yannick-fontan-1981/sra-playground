@@ -1,3 +1,4 @@
+import { explainSelection, explainReturn } from './explain-linked-displays.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeFamily, NativeProposal, NativeCommand, NativeObservation, NativeRows, NativeRecord } from '../logos-engine/v6-native-types.ts';
 import { action, noun, site } from './reasoning-english.ts';
@@ -122,20 +123,13 @@ export function createMeasureAndMatch(mask:EvidenceMask='all'):NativeFamily<Offe
       const source=noun('source',{location:site(sx+1,sy+1,'pixel')});
       const clause=reply?action('match',{subject:noun('response'),object:noun('measurement',{of:source})}):
         access?action('test',{object:noun('connection',{of:source})}):action('measure',{object:source});
-      const address='row '+(sy+1)+', column '+(sx+1);
-      const tied=trial.alternatives.filter(a=>a.gain===1).length>1;
-      const why=reply?'The highlighted source at '+address+' has a recorded reading. Only this open choice matches its symbol.':
-        access?'The linked source at '+address+' is already measured. Test whether the connection can change.':
-        prior?'Both controls point to the unread source at '+address+'. This control previously separated their links.':
-        tied?'Several controls reach unread sources. Try the first and check the source at '+address+'.':
-        'The mark on this control points to the unread source at '+address+'.';
-      const expected=reply?'Check for a new highlighted source or official credit.':
-        access?'Check whether a previously unreachable source can now be measured.':
-        'Look for a change on the linked source and a symbol in the display. A symbol alone cannot identify its source.';
-      const choice=choiceRationale('coherence.'+trial.kind,clause,{...trial,prior,mask},evidence);
+      const explanation=explainSelection(m,trial,prior,local?.tried[context]??[],local?.last);
+      const goal=reply?action('match',{object:noun('response'),destination:{preposition:'to',term:noun('measurement',{of:source})}}):
+        access?action('test',{object:noun('connection',{of:source})}):action('identify',{object:noun('measurement',{of:source})});
+      const choice=choiceRationale('coherence.'+trial.kind,clause,{...trial,prior,mask},evidence,{goal});
       const witness=await ObservedInputDomain.makeLocusWitness(o,rows,[x,y],{reason:label,evidence});
       return {status:'proposed',facts:{current_interface:true},kind:measurementId,layout:m,trial,context,coherenceForecast:choice.facts,actions:[command],
-        steps:[{action:command,point_binding:witness,expected_after:{test:trial.expected},resolutionExplanation:{choice,why,expected,purpose:label,...(!reply?{mode:'measurement'}:{})}}],
+        steps:[{action:command,point_binding:witness,expected_after:{test:trial.expected},resolutionExplanation:{choice,...explanation,purpose:label,...(!reply?{mode:'measurement'}:{})}}],
         binding:{observation_ref:ref,level_epoch:o.level_epoch,frame_hash:o.frame_hash},
         sicSituationCard:{strategy:measurementId,need:label,mode:'exploration',situation:label,evidence,agenda:[]},
         compositions:[{id:need.id,observed:false,open_question:label,relations:['contributes_to:'+parent]}],
@@ -152,7 +146,8 @@ export function createMeasureAndMatch(mask:EvidenceMask='all'):NativeFamily<Offe
     after(p,_i,b,a,first,second) {
       const {status}=evaluate(p,b,a,first,second);
       return {matched:status==='unreadable'?null:!['contradicted','conflict'].includes(status),
-        reason:'coherence_'+status,seal_prefix:true,resolutionObservation:{status,source:p.trial.source,
+        reason:'coherence_'+status,seal_prefix:true,observed:explainReturn(p.layout,p.trial,status,first,second),
+        resolutionObservation:{status,source:p.trial.source,
           value:status==='confirmed'?reading(second,p.layout):null}};
     },
     record(b,a,_command,first,second,p) {
