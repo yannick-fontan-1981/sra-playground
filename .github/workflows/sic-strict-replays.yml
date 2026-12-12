@@ -32,7 +32,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: node scripts/prepare-python.mjs
+      - uses: ./.github/actions/prepare-sic-python
       - name: Replay the complete game from level one
         run: |
           mkdir -p qualification

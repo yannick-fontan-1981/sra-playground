@@ -111,7 +111,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: node scripts/prepare-python.mjs
+      - uses: ./.github/actions/prepare-sic-python
       - name: Replay one complete cohort from level one
         run: |
           mkdir -p continuity

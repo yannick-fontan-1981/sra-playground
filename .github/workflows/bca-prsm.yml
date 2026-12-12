@@ -73,7 +73,7 @@ jobs:
         run: npm run typecheck
       - name: Prepare local assets
         if: matrix.check == 'browser'
-        run: node scripts/prepare-python.mjs
+        uses: ./.github/actions/prepare-sic-python
       - name: Vite and Chromium
         if: matrix.check == 'browser'
         run: |

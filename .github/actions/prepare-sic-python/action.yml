@@ -1,0 +1,13 @@
+name: Prepare the SIC Python runtime
+description: Reuse the pinned runtime assets and verify them against the manifest.
+runs:
+  using: composite
+  steps:
+    - name: Restore runtime assets
+      uses: actions/cache@v4
+      with:
+        path: public/vendor/pyodide
+        key: sic-python-runtime-v1-${{ runner.os }}-${{ hashFiles('scripts/python-runtime-assets.json') }}
+    - name: Verify cached files and fetch missing assets
+      shell: bash
+      run: node scripts/prepare-python.mjs
