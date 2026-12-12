@@ -1,0 +1,51 @@
+name: C10 · Comparer les reçus Chromium avant et après synchronisation
+on:
+  push:
+    branches: [diagnostic/sic-lot5-c10-ls20-332]
+    paths: [.github/workflows/sic-lot5-c10-link-check.yml]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  links:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 31fb80b5d353e564ae18fbd18be3bb48f2927bb6
+          persist-credentials: false
+          sparse-checkout: docs/diagnostics/sic-clarity-lot-5/c10
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49002491484
+          pattern: lot5-ordinary-3c3f9891d2cb9acfaf9a9b79e71edb9e8093733c-[12]
+          merge-multiple: true
+          path: before
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49012883821
+          pattern: c10-synced-31fb80b5d353e564ae18fbd18be3bb48f2927bb6-*
+          path: after
+      - name: Compare the same actions
+        run: |
+          python - <<'PY'
+          import json,pathlib
+          def first(a,b,p=''):
+              if a==b: return
+              if type(a)==type(b) and isinstance(a,(dict,list)) and len(a)==len(b):
+                  for k in (a if type(a) is dict else range(len(a))):
+                      if a[k]!=b[k]: return first(a[k],b[k],p+'/'+str(k))
+              print('C10DIFF',p,str(a)[:280],str(b)[:280])
+              return True
+          data=json.load(open('docs/diagnostics/sic-clarity-lot-5/c10/fields.json'))
+          data.sort(key=lambda e:(e['game']!='SS09',e['n']))
+          for e in data:
+              g=e['game']; n=e['n']
+              a=json.load(open(f'before/{g}-ordinary.json'))
+              path=next(pathlib.Path('after').glob(f'*-{g}-1'))
+              b=json.load((path/(g+'-ordinary.json')).open())
+              if first(a['rows'][n-1],b['rows'][n-1],g+str(n)):break
+          PY
