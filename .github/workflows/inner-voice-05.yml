@@ -134,3 +134,79 @@ jobs:
           else
             node "$D/iv05/prsm.mjs" --one observe receipts
           fi
+  protected:
+    if: contains(github.event.head_commit.message, '[protected]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        game: [LIFE, SS10]
+        mode: [base, observe, active, withdraw, restore, mute]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - if: matrix.game == 'LIFE'
+        run: python3 -m pip install numpy 'pydantic>=2,<3'
+      - run: node "$D/iv05/protected.mjs" "${{ matrix.game }}" "${{ matrix.mode }}" receipts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: protected-${{ matrix.game }}-${{ matrix.mode }}
+          path: receipts/
+          retention-days: 10
+  prism:
+    if: contains(github.event.head_commit.message, '[prism]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        pair: ['base observe', 'global broad', 'active withdraw', 'restore mute', 'induce omitEpisode']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: |
+          node "$D/iv05/control.test.mjs"
+          node "$D/iv05/reserve.mjs" | diff - "$D/iv05/reserve.json"
+          for mode in ${{ matrix.pair }}; do
+            node "$D/iv05/prsm.mjs" --one "$mode" receipts
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prism-${{ strategy.job-index }}
+          path: receipts/
+          retention-days: 10
+  prism-check:
+    needs: prism
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            docs/diagnostics/inner-voice
+            src
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: prism-*
+          path: receipts/
+          merge-multiple: true
+      - run: |
+          node "$D/iv05/prsm.mjs" --join receipts
+          python3 -c 'import json; print(json.dumps(json.load(open("receipts/prsm.json")), ensure_ascii=False, indent=1))'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: comparison-prsm
+          path: receipts/prsm.json
+          retention-days: 10
