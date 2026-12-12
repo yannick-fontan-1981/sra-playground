@@ -18,6 +18,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 3
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -47,7 +48,24 @@ jobs:
         env:
           PLAYWRIGHT_MODULE: /tmp/pw/node_modules/playwright/index.mjs
         run: |
+          # The generator invalidates historical semantic reviews on main.
+          # First reconstruct the live baseline, including the actual compiled panel.
+          base=03d5efe2cfbe0c634515443c00110607a87e4cc7
+          test "$(git rev-parse "$base^{tree}")" = b9c48703d802e182e2c1b6ed41e721fd8154bc52
+          git diff --exit-code --stat "$base" HEAD -- scripts public package.json package-lock.json
+          git diff --name-only "$base" HEAD -- src | sort > /tmp/changed
+          printf '%s\n' src/sic/{exact-field-lot4-ordinary.json,exact-field-lot4-reviews.json,resolution-explanation-migration.ts} | diff - /tmp/changed
+          git restore --source="$base" --worktree -- src
+          git diff --exit-code "$base" -- src
+          npm run build > /tmp/p12/base-build.log 2>&1 || { tail -n 16 /tmp/p12/base-build.log | cut -c1-220; exit 1; }
+          sha256sum scripts/sic-choice-rationale-reviewed.json src/sic/choice-rationale-reviewed.json > /tmp/p12/registries
+          echo '6bf350ae8c6c394ba4e9951c10a44772d2dbafa1cc0d669647e2e94d6c1f6c3e  dist/assets/panel-Bs4uOke1.js' | sha256sum -c
+          echo '6e14bdb4e4230d42e070a91a17dbc91e55d1de82db31be3204bb0d6d7b426e0c  dist/index.html' | sha256sum -c
+          git restore --worktree -- src scripts/sic-choice-rationale-reviewed.json
+          git diff --exit-code --stat
           npm run build >/tmp/p12/build.log 2>&1 || { tail -n 18 /tmp/p12/build.log | cut -c1-240; exit 1; }
+          sha256sum --check /tmp/p12/registries
+          git restore --worktree -- src/sic/choice-rationale-reviewed.json scripts/sic-choice-rationale-reviewed.json
           git diff --exit-code --stat
           git rev-parse HEAD HEAD^{tree} | tee /tmp/p12/source
           find dist -type f -print0 | sort -z | xargs -0 sha256sum > /tmp/p12/checksums
