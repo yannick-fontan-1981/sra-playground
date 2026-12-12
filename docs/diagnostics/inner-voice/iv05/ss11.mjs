@@ -20,7 +20,8 @@ function checkpoint(count) {
   const novel=first.filter(p=>p.proposal.verdicts.testPerformed==='confirmed');
   return {count:t.length,credits:t.filter(x=>x.credit).length,closed:batches.find(b=>b.actions===t.length)?.closed,
     unique:new Set(t.map(x=>x.transition)).size,commands:digest(commands.slice(0,count)),tickets:digest(t),
-    fields:digest(triplets.slice(0,count)),contradictions:t.filter(x=>!x.matched).map(x=>x.n),
+    fields:digest(r.snapshots[count]??triplets.slice(0,count)),
+    retrospective:digest(triplets.slice(0,count)),contradictions:t.filter(x=>!x.matched).map(x=>x.n),
     information:!h.length?null:{contacts:contacts.length,novel:novel.map(p=>p.n),
       entries:novel.filter(p=>p.proposal.verdicts.entry==='confirmed').map(p=>p.n),
       excludedEntries:novel.filter(p=>p.proposal.verdicts.entry==='contradicted').map(p=>p.n),
@@ -29,12 +30,14 @@ function checkpoint(count) {
 }
 const at80=checkpoint(80);
 const report={mode,at80,at160:checkpoint(160),final:checkpoint(240),
+  revisions:Object.entries(r.snapshots).flatMap(([count,lines])=>lines.flatMap((line,i)=>
+    Object.keys(line).filter(key=>line[key]!==triplets[i][key]).map(key=>({at:i+1,count,key,then:line[key],later:triplets[i][key]})))),
   firstCredit:ts.find(t=>t.credit)?.n??null,landmarks:[same(61),same(70)],events,
   wall:r.wall,observerMs:r.overhead,probeMs:r.interventionMs,trace:r.trace,source:r.source,
   questions:rows.filter(x=>x.fields.question.text).map(r=>r.n),
   transitions:ts.map(t=>t.transition.slice(0,16)),order:commands.map(a=>a.id===6?[a.id,a.data.x,a.data.y]:a.id),
   series:ts.filter(t=>!t.index).map(t=>[t.n,t.plan]),
-  examples:rows.filter(x=>[16,17,18,27,36,43,54,61,62,70].includes(x.n)),
+  examples:rows.filter(x=>[16,17,18,25,27,36,43,44,51,52,54,55,61,62,63,70].includes(x.n)),
   tests:observer?.contracts.filter(x=>[17,18,36,54,63].includes(x.at)),
   review:observer?.reviews.find(x=>x.at===61)};
 await mkdir(folder,{recursive:true});
@@ -42,6 +45,7 @@ await writeFile(join(folder,mode+'.json'),JSON.stringify(short({report,receipts:
   contracts:observer?.contracts,reviews:observer?.reviews,opportunities:observer?.opportunities})));
 console.log('RESULT',JSON.stringify(report));
 if(observer)assert.equal(events.length,1);
+assert.ok(report.revisions.every(x=>x.key==='observed'));
 if(['base','observe','withdraw'].includes(mode)){
   assert.deepEqual(ts.slice(0,80),archive.receipts);
   assert.equal(at80.fields,archive.base.fields);

@@ -68,7 +68,7 @@ export async function run({observer,intervention,limit=80}={}){
   });
   const audit=new ChoiceRationaleRecorder({code:'SS11'});
   audit.write=()=>{};
-  const receipts=[],batches=[],commands=[];
+  const receipts=[],batches=[],commands=[],snapshots={};
   const transport={async request(op){
     const result=await service.handle(op);
     ticket=result.ticket;
@@ -139,17 +139,7 @@ export async function run({observer,intervention,limit=80}={}){
       const old=audit.drafts.get(state.sequence-17); if(old){delete old.before;delete old.after;}
     }
   });
-  const start=performance.now();
-  try{
-    for(let i=0;i<limit/16;i++){
-      await agent.run(16);
-      const s=agent.snapshot;
-      assert.notEqual(s.status,'error',s.message);
-      assert.equal(s.sicActionCoverage.sicOnly,s.actionCount);
-      batches.push({actions:s.actionCount,credits:board.levelsCompleted,closed:s.cycles});
-      console.log("checkpoint",s.actionCount,board.levelsCompleted,s.cycles,s.status);
-      if(s.status!=='paused'||board.levelsCompleted)break;
-    }
+  function project(){
     const timeline=audit.history.within(agent.snapshot.sessionId).flatMap(l=>l.timeline);
     assert.equal(timeline.length,receipts.length);
     const triplets=timeline.map(({action,rationale:why,expected:check,result:observed,check:verdict})=>{
@@ -159,7 +149,22 @@ export async function run({observer,intervention,limit=80}={}){
       assert.equal(verdict.matched,receipts[action-1].matched);
       return {why,check,observed};
     });
-    return {commands,receipts,triplets,batches,overhead,interventionMs,wall:performance.now()-start,
+    return triplets;
+  }
+  const start=performance.now();
+  try{
+    for(let i=0;i<limit/16;i++){
+      await agent.run(16);
+      const s=agent.snapshot;
+      assert.notEqual(s.status,'error',s.message);
+      assert.equal(s.sicActionCoverage.sicOnly,s.actionCount);
+      batches.push({actions:s.actionCount,credits:board.levelsCompleted,closed:s.cycles});
+      if(s.actionCount%80===0) snapshots[s.actionCount]=structuredClone(project());
+      console.log("checkpoint",s.actionCount,board.levelsCompleted,s.cycles,s.status);
+      if(s.status!=='paused'||board.levelsCompleted)break;
+    }
+    const triplets=project();
+    return {commands,receipts,triplets,batches,snapshots,overhead,interventionMs,wall:performance.now()-start,
       source:agent.snapshot.sourceDigest,trace:audit.eventHash.copy().digest('hex')};
   }finally{agent.dispose()}
 }
