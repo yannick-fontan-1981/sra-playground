@@ -1,5 +1,9 @@
 # Livraison du lot 2 · PR [#324](https://github.com/yannick-fontan-1981/sra-playground/pull/324)
 
+## Vérification sur le domaine publié
+
+Premier passage sur COLM depuis L1. Le jeu indique WIN avec 6 niveaux et 103 actions. Les 309 textes, les couleurs, les trois champs de A56, le lien A55 et les six images sont identiques au reçu de référence. Le contrôle global a néanmoins refusé la redirection d’un script annexe de l’hébergeur sous `/cdn-cgi/`. Même redirection au chargement de BP35, interrompu avant de décompter un résultat. Reprendre les deux parcours avec le routage privé limité aux ressources de l’application et laisser au navigateur les requêtes propres au CDN. Conserver toutes les assertions sur les jeux, les textes, les liens, les erreurs de page et les empreintes. Aucun changement du site. Les 11 jobs de 48914026551 sont réussis.
+
 ## Site privé v387 · Contrôle des parcours en cours
 
 La [reconstruction du commit intégré](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48914331162) réussit. [Archive 16589342719](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48914331162/artifacts/16589342719). Le build de publication a été produit après fusion par `npm ci` puis `npm run build` sur le même arbre que `main` à `1aca148b794b27b4e699af46651722af6b4e7bb0`. Les 512 fichiers des deux reconstructions et du contrôle en PR coïncident, empreinte du manifeste trié `0431342f7876b980cfad7656c542f34e3409a42ae6dd4c699e9e911569f2ee54`. Les 512 fichiers ont aussi été relus dans l’archive privée de livraison, seul le manifeste d’hébergement est ajouté.
