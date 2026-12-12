@@ -1,3 +1,11 @@
+# BCA-02b · Clôture de développement · 12 décembre 2026
+
+**Le sujet d’une mesure disparue peut orienter la réponse hors ligne.** [Bilan et reproduction](BCA-02b/README.md) · [Cas A17 et A24](BCA-02b/prismes.md) · [Préfixes inversés et faux déclenchements](BCA-02b/prefixes.json) · [Prochain prompt BCA-02c](BCA-02b/PROMPT-BCA-02c.md).
+
+Branche `experiment/sic-bca-02b-provenance-20261212` issue de [e5333fd2](https://github.com/yannick-fontan-1981/sra-playground/commit/e5333fd2d06c0948c789a1431dfbe174c89083ae). Critères `f2085c08`, observateur `e6444804`, comparaisons `fe80eec7`, Prismes `3089a187`, préfixes `b10ce72d`, révision `e41e6247`, [dernière source contrôlée](https://github.com/yannick-fontan-1981/sra-playground/commit/e7136d2d8676ad6e7de6d8362d97fe039b29b40b). Ce dernier commit de clôture ajoute le bilan, le prompt et la présente entrée. Moteur `e2b16336`, dernier main observé `0831c47d`. Dossiers de production et archives antérieures préservés. Ni fusion ni publication. Le site n’a pas été requalifié.
+
+A53, deux propositions opposées donnent WIN après préfixes imposés. Aucune réponse sans comparaison ou sans mémoire. Sur 128 cas construits à valeurs distinctes, 128 réponses correctes contre 64 par raccourci. Deux propositions inertes sur Prismes, quatre fausses lectures locales de marques encadrées et quatre réponses justifiées refusées par la couverture stricte. Le transfert spontané reste à démontrer. À la reprise, vérifier la tête distante et rejouer les contrôles du bilan. Ne pas réutiliser ces exemples comme cible inédite.
+
 # BCA-02b · Série 7 · Coût d’une exigence de couverture
 
 [Contrôle de nécessité](BCA-02b/revisions.mjs) et [résultats](BCA-02b/revisions.json). Dans les quatre montages, enlever seulement la valeur du sujet non demandé du tableau de réponses suffit à bloquer une décision pourtant correcte. Le test sans le garde rend bien le bon centre. Cette perte de quatre décisions est distincte de la détection des quatre marques encadrées. Ne pas généraliser l’exigence de représentation complète des mesures. Le contrôle ciblé `bash docs/diagnostics/sic-bca-experiment/BCA-02b/verifier.sh` reproduit tous les reçus en 17 secondes environ. Prochaine opération, bilan de clôture et prompt BCA-02c.
