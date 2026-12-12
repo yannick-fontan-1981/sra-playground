@@ -3041,7 +3041,6 @@ async function selectGame(code: string, historyMode: 'push' | 'replace' | 'none'
   selectedGame = game;
   const prismes = game.code === 'PRSM';
   element('.player').classList.toggle('prismes', prismes);
-  canvas.classList.remove('native-scale');
   manualReturns = [];
   manualSequence = 0;
   observation = null;
@@ -3066,7 +3065,7 @@ async function selectGame(code: string, historyMode: 'push' | 'replace' | 'none'
     : 'Arrow keys and Space for actions. Click the board to interact. Z or Control Z to undo. R to reset the level. In SS01, C or a click selects a Merchant.';
   if (prismes) {
     canvas.setAttribute('aria-label', 'Prismes. Click the controls on the board.');
-    element('#keyboard-help').textContent = 'The board contains all controls. The four corners toggle the viewing scale.';
+    element('#keyboard-help').textContent = 'Click the controls on the board.';
   }
   document.title = `SRA Playground · ${game.code} — Symbolic Reasoning Agent`;
   setMode(enteringNativeManualGame ? 'manual' : mode);
@@ -3178,17 +3177,12 @@ canvas.addEventListener('click', (event: MouseEvent) => {
   const rect = canvas.getBoundingClientRect();
   const x = Math.max(0, Math.min(canvas.width - 1, Math.floor(((event.clientX - rect.left) / rect.width) * canvas.width)));
   const y = Math.max(0, Math.min(canvas.height - 1, Math.floor(((event.clientY - rect.top) / rect.height) * canvas.height)));
-  if (selectedGame.code === 'PRSM') {
-    const won = observation?.state === 'WIN';
-    const [cx, cy] = won ? [5, 54] as const : [32, 14] as const;
-    if (Math.abs(x - cx) <= 5 && Math.abs(y - cy) <= 5) canvas.classList.toggle('native-scale');
+  if (selectedGame.code === 'PRSM' && observation?.state === 'WIN') {
     // Manual controls on the trophy screen remain clickable. A terminal
     // observation never offers the solver another command.
-    if (won) {
-      void run(() => runtime.action(6, { x, y }), { action: 6 });
-      focusCanvas();
-      return;
-    }
+    void run(() => runtime.action(6, { x, y }), { action: 6 });
+    focusCanvas();
+    return;
   }
   perform(6, { x, y });
   focusCanvas();

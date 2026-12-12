@@ -27,15 +27,14 @@ async function frame(page) {
 }
 async function manual(p,r) {
   const ref=game(), board=p.locator('#game-canvas');
-  const scale=async ()=>{
+  const checkFormerZoomButton=async (x,y)=>{
+    await board.scrollIntoViewIfNeeded();
     const b=await board.boundingBox();
-    await p.mouse.click(b.x+32.5*b.width/64,b.y+14.5*b.height/64);
+    await p.mouse.click(b.x+(x+.5)*b.width/64,b.y+(y+.5)*b.height/64);
     assert.equal(await frame(p),expected(ref.observe()));
-    return (await board.boundingBox()).width;
+    assert.equal((await board.boundingBox()).width,b.width);
   };
-  await board.scrollIntoViewIfNeeded();
-  assert.equal(await scale(),64);
-  assert.ok((await scale())>64);
+  await checkFormerZoomButton(32,14);
   r.clicks=[]; r.counts=[];
   for(const [reads,answers] of [['01','10'],['00','01'],['11','11'],['10','10'],['011','00'],['100','11']]){
     const points=[...Array.from(reads,c=>[+c?51:12,36]),...Array.from(answers,c=>[+c?41:22,54])];
@@ -60,6 +59,7 @@ async function manual(p,r) {
     }
   }
   assert.equal(ref.observe().state,'WIN');
+  await checkFormerZoomButton(5,54);
   await board.screenshot({path:dir+'manual-trophy.png'});
   const b=await board.boundingBox();
   await p.mouse.click(b.x+32.5*b.width/64,b.y+53.5*b.height/64);
