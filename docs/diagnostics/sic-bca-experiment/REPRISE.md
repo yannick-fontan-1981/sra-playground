@@ -38,3 +38,9 @@ Le [premier Chromium](https://github.com/yannick-fontan-1981/sra-playground/acti
 Le [test de mémoire](memoire.mjs) remplace uniquement le symbole de la première mesure par celui de la seconde dans un flux de vues stables. Même observation à la troisième décision. La commande proposée passe de la réponse droite à la réponse gauche. Sans correspondance de valeur, le même geste exploratoire revient dans les deux cas. [Reçu](preuves/memoire.json). Expérience de décision avec un historique artificiel et arrêt avant le troisième clic. Aucun crédit de jeu pour ce test.
 
 Les [29 prédictions et retours](preuves/all.json), la [référence locale](preuves/reference.json), [sans classement par couverture](preuves/without-gain.json) et [sans transfert](preuves/without-transfer.json) sont archivés. Ajouter les deux témoins restants à leur arrêt normal, finaliser la relecture de toutes les observations et la revue des 119 automatismes. Ne pas relancer de campagne F.
+
+## Série 5 · Lecture de chaque famille de décision
+
+[119 entrées de code](inventaire/AUTOMATISMES.md) et [table des mécanismes](inventaire/automatismes.csv) reliées aux 211 couples jeu–famille actifs dans F. Contrôles `python3 -B inventaire/catalogue.py` et `python3 -B inventaire/inventaire.py` réussis. Exemples relus sur DICO, R11L, le transport et les symétries. Les deux scripts séparent les fréquences historiques, la revue du code actuel et les interprétations. Le lien au code identifie une branche par famille et ne reconstitue pas chaque décision des 19 768 gestes.
+
+Les contrats TypeScript et les tests de continuité unitaires sont passés sur 4f77fab4. Attendre la réconciliation des cohortes protégées et contrôler les reçus des retraits avant le bilan.
