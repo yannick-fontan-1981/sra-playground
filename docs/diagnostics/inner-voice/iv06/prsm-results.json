@@ -1,0 +1,2336 @@
+{
+ "report": [
+  {
+   "mode": "base",
+   "actions": 29,
+   "returns": 29,
+   "series": 29,
+   "firstCredit": 4,
+   "credits": 6,
+   "costs": [
+    4,
+    4,
+    4,
+    4,
+    7,
+    6
+   ],
+   "trace": "3499172a6e282f93aea43b886b86c0c9866f2b64cf4c709abefc922baae39345",
+   "summary": "695b409fed4b3af460a510ada1fcc0d706e8201e8d26bb0f9be89d05f4c85d0a",
+   "time": {
+    "elapsed": 24726.705799,
+    "monitoring": 0,
+    "probes": 0,
+    "forecastMs": 0
+   },
+   "overhead": 0,
+   "difference": null
+  },
+  {
+   "mode": "observe",
+   "actions": 29,
+   "returns": 29,
+   "series": 29,
+   "firstCredit": 4,
+   "credits": 6,
+   "costs": [
+    4,
+    4,
+    4,
+    4,
+    7,
+    6
+   ],
+   "trace": "3499172a6e282f93aea43b886b86c0c9866f2b64cf4c709abefc922baae39345",
+   "summary": "695b409fed4b3af460a510ada1fcc0d706e8201e8d26bb0f9be89d05f4c85d0a",
+   "time": {
+    "elapsed": 25084.829383999997,
+    "monitoring": 13.201274999999441,
+    "probes": 5.8203849999999875,
+    "forecastMs": 12.987458999995852
+   },
+   "overhead": 32.00911899999528,
+   "difference": null,
+   "audit": {
+    "exact": [
+     1,
+     5,
+     9,
+     13,
+     17,
+     18,
+     19,
+     20,
+     24,
+     25,
+     26
+    ],
+    "kind": [
+     2,
+     3,
+     6,
+     7,
+     10,
+     11,
+     14,
+     15,
+     21,
+     22,
+     27,
+     28
+    ],
+    "boundaries": [
+     4,
+     8,
+     12,
+     16,
+     23,
+     29
+    ],
+    "missed": []
+   },
+   "forecastHash": "d367a59105488bdf224714ea46c88f440be085b1d2a1644ad860e136e017afcb",
+   "committed": [],
+   "confirmedMeasurements": [
+    1,
+    2,
+    5,
+    6,
+    9,
+    10,
+    13,
+    14,
+    19,
+    21,
+    26,
+    27
+   ],
+   "replies": [
+    3,
+    4,
+    7,
+    8,
+    11,
+    12,
+    15,
+    16,
+    22,
+    23,
+    28,
+    29
+   ],
+   "advisoryBefore": 8,
+   "objectionsAfter": 1,
+   "silent": 21,
+   "fields": {
+    "why": 29,
+    "check": 29,
+    "observed": 29,
+    "question": 8,
+    "answer": 8,
+    "revision": 1,
+    "usedAt": 4
+   },
+   "links": [
+    {
+     "from": 1,
+     "to": 5,
+     "grade": "used",
+     "command": "12,36",
+     "without": "12,36",
+     "budget": 600,
+     "before": "session:epoch:2:revision:5:frame:9073226a6e82edff",
+     "evidence": "session:epoch:1:revision:2:frame:bb9f8c9aa1783d44"
+    },
+    {
+     "from": 5,
+     "to": 9,
+     "grade": "changed",
+     "command": "51,36",
+     "without": "12,36",
+     "budget": 600,
+     "before": "session:epoch:3:revision:9:frame:bc67c07e6c7ed69b",
+     "evidence": "session:epoch:2:revision:6:frame:7efdd5612f486ed3"
+    },
+    {
+     "from": 9,
+     "to": 13,
+     "grade": "changed",
+     "command": "51,36",
+     "without": "12,36",
+     "budget": 600,
+     "before": "session:epoch:4:revision:13:frame:17cbd45258600c12",
+     "evidence": "session:epoch:3:revision:10:frame:ce499ce68eacd313"
+    },
+    {
+     "from": 13,
+     "to": 17,
+     "grade": "used",
+     "command": "12,36",
+     "without": "12,36",
+     "budget": 600,
+     "before": "session:epoch:5:revision:17:frame:540a6e6b9389a0bb",
+     "evidence": "session:epoch:4:revision:14:frame:086d69680110270d"
+    }
+   ]
+  },
+  {
+   "mode": "full",
+   "actions": 28,
+   "returns": 28,
+   "series": 28,
+   "firstCredit": 4,
+   "credits": 6,
+   "costs": [
+    4,
+    4,
+    4,
+    4,
+    7,
+    5
+   ],
+   "trace": "125ebf45e4b63b7e7e223aa026d8b46d26a30dbcc86576df11fb010194d1c801",
+   "summary": "0d6090c7ec4333c9eaf3fdfa482fa18d9dd642e0ae4eb4e0a184291317d2d8e2",
+   "time": {
+    "elapsed": 23468.968420999998,
+    "monitoring": 14.085126000008586,
+    "probes": 9.049833000000035,
+    "forecastMs": 11.437205999999605
+   },
+   "overhead": 34.572165000008226,
+   "difference": 24,
+   "fitAtContrast": {
+    "at": 20,
+    "sample": [
+     {
+      "context": {
+       "empty": true,
+       "tied": true,
+       "candidate": true
+      },
+      "effect": true,
+      "source": "session:epoch:5:revision:18:frame:bbdc8337a37d9db6"
+     },
+     {
+      "context": {
+       "empty": false,
+       "tied": true,
+       "candidate": true
+      },
+      "effect": false,
+      "source": "session:epoch:5:revision:21:frame:82cad764bf2cf74c"
+     }
+    ],
+    "learned": {
+     "key": "empty",
+     "value": true,
+     "sources": [
+      "session:epoch:5:revision:18:frame:bbdc8337a37d9db6",
+      "session:epoch:5:revision:21:frame:82cad764bf2cf74c"
+     ]
+    },
+    "restored": false
+   },
+   "audit": {
+    "exact": [
+     1,
+     5,
+     9,
+     13,
+     17,
+     18,
+     19,
+     20,
+     24,
+     25
+    ],
+    "kind": [
+     2,
+     3,
+     6,
+     7,
+     10,
+     11,
+     14,
+     15,
+     21,
+     22,
+     26,
+     27
+    ],
+    "boundaries": [
+     4,
+     8,
+     12,
+     16,
+     23,
+     28
+    ],
+    "missed": []
+   },
+   "forecastHash": "0e3c081f7714e1bd0cd9eb913f10cc55e299c4aa4a6e0991353407a33800cf89",
+   "committed": [
+    17,
+    18,
+    20,
+    24
+   ],
+   "confirmedMeasurements": [
+    1,
+    2,
+    5,
+    6,
+    9,
+    10,
+    13,
+    14,
+    19,
+    21,
+    25,
+    26
+   ],
+   "replies": [
+    3,
+    4,
+    7,
+    8,
+    11,
+    12,
+    15,
+    16,
+    22,
+    23,
+    27,
+    28
+   ],
+   "advisoryBefore": 9,
+   "objectionsAfter": 4,
+   "silent": 17,
+   "fields": {
+    "why": 28,
+    "check": 28,
+    "observed": 28,
+    "question": 11,
+    "answer": 11,
+    "revision": 4,
+    "usedAt": 5
+   },
+   "links": [
+    {
+     "from": 1,
+     "to": 5,
+     "grade": "used",
+     "command": "12,36",
+     "without": "12,36",
+     "budget": 600,
+     "before": "session:epoch:2:revision:5:frame:9073226a6e82edff",
+     "evidence": "session:epoch:1:revision:2:frame:bb9f8c9aa1783d44"
+    },
+    {
+     "from": 5,
+     "to": 9,
+     "grade": "changed",
+     "command": "51,36",
+     "without": "12,36",
+     "budget": 600,
+     "before": "session:epoch:3:revision:9:frame:bc67c07e6c7ed69b",
+     "evidence": "session:epoch:2:revision:6:frame:7efdd5612f486ed3"
+    },
+    {
+     "from": 9,
+     "to": 13,
+     "grade": "changed",
+     "command": "51,36",
+     "without": "12,36",
+     "budget": 600,
+     "before": "session:epoch:4:revision:13:frame:17cbd45258600c12",
+     "evidence": "session:epoch:3:revision:10:frame:ce499ce68eacd313"
+    },
+    {
+     "from": 13,
+     "to": 17,
+     "grade": "used",
+     "command": "12,36",
+     "without": "12,36",
+     "budget": 600,
+     "before": "session:epoch:5:revision:17:frame:540a6e6b9389a0bb",
+     "evidence": "session:epoch:4:revision:14:frame:086d69680110270d"
+    },
+    {
+     "from": 17,
+     "to": 24,
+     "grade": "changed",
+     "command": "51,36",
+     "without": "12,36",
+     "budget": 600,
+     "before": "session:epoch:6:revision:24:frame:556d30bb6677ec9f",
+     "evidence": "session:epoch:5:revision:18:frame:bbdc8337a37d9db6"
+    }
+   ]
+  },
+  {
+   "mode": "positiveRemoved",
+   "actions": 29,
+   "returns": 29,
+   "series": 29,
+   "firstCredit": 4,
+   "credits": 6,
+   "costs": [
+    4,
+    4,
+    4,
+    4,
+    7,
+    6
+   ],
+   "trace": "3499172a6e282f93aea43b886b86c0c9866f2b64cf4c709abefc922baae39345",
+   "summary": "695b409fed4b3af460a510ada1fcc0d706e8201e8d26bb0f9be89d05f4c85d0a",
+   "time": {
+    "elapsed": 24624.353886,
+    "monitoring": 13.308173999991595,
+    "probes": 5.158712999997988,
+    "forecastMs": 11.844708999999511
+   },
+   "overhead": 30.311595999989095,
+   "difference": null,
+   "fitAtContrast": {
+    "at": 20,
+    "sample": [
+     {
+      "context": {
+       "empty": false,
+       "tied": true,
+       "candidate": true
+      },
+      "effect": false,
+      "source": "session:epoch:5:revision:21:frame:82cad764bf2cf74c"
+     }
+    ],
+    "learned": null,
+    "restored": false
+   },
+   "audit": {
+    "exact": [
+     1,
+     5,
+     9,
+     13,
+     17,
+     18,
+     19,
+     20,
+     24,
+     25,
+     26
+    ],
+    "kind": [
+     2,
+     3,
+     6,
+     7,
+     10,
+     11,
+     14,
+     15,
+     21,
+     22,
+     27,
+     28
+    ],
+    "boundaries": [
+     4,
+     8,
+     12,
+     16,
+     23,
+     29
+    ],
+    "missed": []
+   },
+   "forecastHash": "d367a59105488bdf224714ea46c88f440be085b1d2a1644ad860e136e017afcb",
+   "committed": [
+    17,
+    18
+   ],
+   "confirmedMeasurements": [
+    1,
+    2,
+    5,
+    6,
+    9,
+    10,
+    13,
+    14,
+    19,
+    21,
+    26,
+    27
+   ],
+   "replies": [
+    3,
+    4,
+    7,
+    8,
+    11,
+    12,
+    15,
+    16,
+    22,
+    23,
+    28,
+    29
+   ],
+   "advisoryBefore": 8,
+   "objectionsAfter": 3,
+   "silent": 19,
+   "fields": {
+    "why": 29,
+    "check": 29,
+    "observed": 29,
+    "question": 10,
+    "answer": 10,
+    "revision": 3,
+    "usedAt": 4
+   },
+   "links": [
+    {
+     "from": 1,
+     "to": 5,
+     "grade": "used",
+     "command": "12,36",
+     "without": "12,36",
+     "budget": 600,
+     "before": "session:epoch:2:revision:5:frame:9073226a6e82edff",
+     "evidence": "session:epoch:1:revision:2:frame:bb9f8c9aa1783d44"
+    },
+    {
+     "from": 5,
+     "to": 9,
+     "grade": "changed",
+     "command": "51,36",
+     "without": "12,36",
+     "budget": 600,
+     "before": "session:epoch:3:revision:9:frame:bc67c07e6c7ed69b",
+     "evidence": "session:epoch:2:revision:6:frame:7efdd5612f486ed3"
+    },
+    {
+     "from": 9,
+     "to": 13,
+     "grade": "changed",
+     "command": "51,36",
+     "without": "12,36",
+     "budget": 600,
+     "before": "session:epoch:4:revision:13:frame:17cbd45258600c12",
+     "evidence": "session:epoch:3:revision:10:frame:ce499ce68eacd313"
+    },
+    {
+     "from": 13,
+     "to": 17,
+     "grade": "used",
+     "command": "12,36",
+     "without": "12,36",
+     "budget": 600,
+     "before": "session:epoch:5:revision:17:frame:540a6e6b9389a0bb",
+     "evidence": "session:epoch:4:revision:14:frame:086d69680110270d"
+    }
+   ]
+  },
+  {
+   "mode": "negativeRemoved",
+   "actions": 29,
+   "returns": 29,
+   "series": 29,
+   "firstCredit": 4,
+   "credits": 6,
+   "costs": [
+    4,
+    4,
+    4,
+    4,
+    7,
+    6
+   ],
+   "trace": "3499172a6e282f93aea43b886b86c0c9866f2b64cf4c709abefc922baae39345",
+   "summary": "695b409fed4b3af460a510ada1fcc0d706e8201e8d26bb0f9be89d05f4c85d0a",
+   "time": {
+    "elapsed": 25093.612525,
+    "monitoring": 13.801148000011835,
+    "probes": 5.870984999999564,
+    "forecastMs": 13.190738999986934
+   },
+   "overhead": 32.86287199999833,
+   "difference": null,
+   "fitAtContrast": {
+    "at": 20,
+    "sample": [
+     {
+      "context": {
+       "empty": true,
+       "tied": true,
+       "candidate": true
+      },
+      "effect": true,
+      "source": "session:epoch:5:revision:18:frame:bbdc8337a37d9db6"
+     }
+    ],
+    "learned": null,
+    "restored": false
+   },
+   "audit": {
+    "exact": [
+     1,
+     5,
+     9,
+     13,
+     17,
+     18,
+     19,
+     20,
+     24,
+     25,
+     26
+    ],
+    "kind": [
+     2,
+     3,
+     6,
+     7,
+     10,
+     11,
+     14,
+     15,
+     21,
+     22,
+     27,
+     28
+    ],
+    "boundaries": [
+     4,
+     8,
+     12,
+     16,
+     23,
+     29
+    ],
+    "missed": []
+   },
+   "forecastHash": "d367a59105488bdf224714ea46c88f440be085b1d2a1644ad860e136e017afcb",
+   "committed": [
+    17,
+    18
+   ],
+   "confirmedMeasurements": [
+    1,
+    2,
+    5,
+    6,
+    9,
+    10,
+    13,
+    14,
+    19,
+    21,
+    26,
+    27
+   ],
+   "replies": [
+    3,
+    4,
+    7,
+    8,
+    11,
+    12,
+    15,
+    16,
+    22,
+    23,
+    28,
+    29
+   ],
+   "advisoryBefore": 8,
+   "objectionsAfter": 3,
+   "silent": 19,
+   "fields": {
+    "why": 29,
+    "check": 29,
+    "observed": 29,
+    "question": 10,
+    "answer": 10,
+    "revision": 3,
+    "usedAt": 4
+   },
+   "links": [
+    {
+     "from": 1,
+     "to": 5,
+     "grade": "used",
+     "command": "12,36",
+     "without": "12,36",
+     "budget": 600,
+     "before": "session:epoch:2:revision:5:frame:9073226a6e82edff",
+     "evidence": "session:epoch:1:revision:2:frame:bb9f8c9aa1783d44"
+    },
+    {
+     "from": 5,
+     "to": 9,
+     "grade": "changed",
+     "command": "51,36",
+     "without": "12,36",
+     "budget": 600,
+     "before": "session:epoch:3:revision:9:frame:bc67c07e6c7ed69b",
+     "evidence": "session:epoch:2:revision:6:frame:7efdd5612f486ed3"
+    },
+    {
+     "from": 9,
+     "to": 13,
+     "grade": "changed",
+     "command": "51,36",
+     "without": "12,36",
+     "budget": 600,
+     "before": "session:epoch:4:revision:13:frame:17cbd45258600c12",
+     "evidence": "session:epoch:3:revision:10:frame:ce499ce68eacd313"
+    },
+    {
+     "from": 13,
+     "to": 17,
+     "grade": "used",
+     "command": "12,36",
+     "without": "12,36",
+     "budget": 600,
+     "before": "session:epoch:5:revision:17:frame:540a6e6b9389a0bb",
+     "evidence": "session:epoch:4:revision:14:frame:086d69680110270d"
+    }
+   ]
+  },
+  {
+   "mode": "proofRemoved",
+   "actions": 29,
+   "returns": 29,
+   "series": 29,
+   "firstCredit": 4,
+   "credits": 6,
+   "costs": [
+    4,
+    4,
+    4,
+    4,
+    7,
+    6
+   ],
+   "trace": "3499172a6e282f93aea43b886b86c0c9866f2b64cf4c709abefc922baae39345",
+   "summary": "695b409fed4b3af460a510ada1fcc0d706e8201e8d26bb0f9be89d05f4c85d0a",
+   "time": {
+    "elapsed": 25109.798310000002,
+    "monitoring": 12.924191000001429,
+    "probes": 6.072046000002956,
+    "forecastMs": 13.359353999996983
+   },
+   "overhead": 32.35559100000137,
+   "difference": null,
+   "fitAtContrast": {
+    "at": 20,
+    "sample": [
+     {
+      "context": {
+       "empty": true,
+       "tied": true,
+       "candidate": true
+      },
+      "effect": null,
+      "source": "session:epoch:5:revision:18:frame:bbdc8337a37d9db6"
+     },
+     {
+      "context": {
+       "empty": false,
+       "tied": true,
+       "candidate": true
+      },
+      "effect": false,
+      "source": "session:epoch:5:revision:21:frame:82cad764bf2cf74c"
+     }
+    ],
+    "learned": null,
+    "restored": false
+   },
+   "audit": {
+    "exact": [
+     1,
+     5,
+     9,
+     13,
+     17,
+     18,
+     19,
+     20,
+     24,
+     25,
+     26
+    ],
+    "kind": [
+     2,
+     3,
+     6,
+     7,
+     10,
+     11,
+     14,
+     15,
+     21,
+     22,
+     27,
+     28
+    ],
+    "boundaries": [
+     4,
+     8,
+     12,
+     16,
+     23,
+     29
+    ],
+    "missed": []
+   },
+   "forecastHash": "d367a59105488bdf224714ea46c88f440be085b1d2a1644ad860e136e017afcb",
+   "committed": [
+    17,
+    18
+   ],
+   "confirmedMeasurements": [
+    1,
+    2,
+    5,
+    6,
+    9,
+    10,
+    13,
+    14,
+    19,
+    21,
+    26,
+    27
+   ],
+   "replies": [
+    3,
+    4,
+    7,
+    8,
+    11,
+    12,
+    15,
+    16,
+    22,
+    23,
+    28,
+    29
+   ],
+   "advisoryBefore": 8,
+   "objectionsAfter": 3,
+   "silent": 19,
+   "fields": {
+    "why": 29,
+    "check": 29,
+    "observed": 29,
+    "question": 10,
+    "answer": 10,
+    "revision": 3,
+    "usedAt": 4
+   },
+   "links": [
+    {
+     "from": 1,
+     "to": 5,
+     "grade": "used",
+     "command": "12,36",
+     "without": "12,36",
+     "budget": 600,
+     "before": "session:epoch:2:revision:5:frame:9073226a6e82edff",
+     "evidence": "session:epoch:1:revision:2:frame:bb9f8c9aa1783d44"
+    },
+    {
+     "from": 5,
+     "to": 9,
+     "grade": "changed",
+     "command": "51,36",
+     "without": "12,36",
+     "budget": 600,
+     "before": "session:epoch:3:revision:9:frame:bc67c07e6c7ed69b",
+     "evidence": "session:epoch:2:revision:6:frame:7efdd5612f486ed3"
+    },
+    {
+     "from": 9,
+     "to": 13,
+     "grade": "changed",
+     "command": "51,36",
+     "without": "12,36",
+     "budget": 600,
+     "before": "session:epoch:4:revision:13:frame:17cbd45258600c12",
+     "evidence": "session:epoch:3:revision:10:frame:ce499ce68eacd313"
+    },
+    {
+     "from": 13,
+     "to": 17,
+     "grade": "used",
+     "command": "12,36",
+     "without": "12,36",
+     "budget": 600,
+     "before": "session:epoch:5:revision:17:frame:540a6e6b9389a0bb",
+     "evidence": "session:epoch:4:revision:14:frame:086d69680110270d"
+    }
+   ]
+  },
+  {
+   "mode": "restore",
+   "actions": 28,
+   "returns": 28,
+   "series": 28,
+   "firstCredit": 4,
+   "credits": 6,
+   "costs": [
+    4,
+    4,
+    4,
+    4,
+    7,
+    5
+   ],
+   "trace": "125ebf45e4b63b7e7e223aa026d8b46d26a30dbcc86576df11fb010194d1c801",
+   "summary": "0d6090c7ec4333c9eaf3fdfa482fa18d9dd642e0ae4eb4e0a184291317d2d8e2",
+   "time": {
+    "elapsed": 23878.457049,
+    "monitoring": 15.993803000003027,
+    "probes": 6.822619000003215,
+    "forecastMs": 12.740434999999252
+   },
+   "overhead": 35.55685700000549,
+   "difference": 24,
+   "fitAtContrast": {
+    "at": 20,
+    "sample": [
+     {
+      "context": {
+       "empty": true,
+       "tied": true,
+       "candidate": true
+      },
+      "effect": true,
+      "source": "session:epoch:5:revision:18:frame:bbdc8337a37d9db6"
+     },
+     {
+      "context": {
+       "empty": false,
+       "tied": true,
+       "candidate": true
+      },
+      "effect": false,
+      "source": "session:epoch:5:revision:21:frame:82cad764bf2cf74c"
+     }
+    ],
+    "learned": {
+     "key": "empty",
+     "value": true,
+     "sources": [
+      "session:epoch:5:revision:18:frame:bbdc8337a37d9db6",
+      "session:epoch:5:revision:21:frame:82cad764bf2cf74c"
+     ]
+    },
+    "restored": true
+   },
+   "audit": {
+    "exact": [
+     1,
+     5,
+     9,
+     13,
+     17,
+     18,
+     19,
+     20,
+     24,
+     25
+    ],
+    "kind": [
+     2,
+     3,
+     6,
+     7,
+     10,
+     11,
+     14,
+     15,
+     21,
+     22,
+     26,
+     27
+    ],
+    "boundaries": [
+     4,
+     8,
+     12,
+     16,
+     23,
+     28
+    ],
+    "missed": []
+   },
+   "forecastHash": "0e3c081f7714e1bd0cd9eb913f10cc55e299c4aa4a6e0991353407a33800cf89",
+   "committed": [
+    17,
+    18,
+    20,
+    24
+   ],
+   "confirmedMeasurements": [
+    1,
+    2,
+    5,
+    6,
+    9,
+    10,
+    13,
+    14,
+    19,
+    21,
+    25,
+    26
+   ],
+   "replies": [
+    3,
+    4,
+    7,
+    8,
+    11,
+    12,
+    15,
+    16,
+    22,
+    23,
+    27,
+    28
+   ],
+   "advisoryBefore": 9,
+   "objectionsAfter": 4,
+   "silent": 17,
+   "fields": {
+    "why": 28,
+    "check": 28,
+    "observed": 28,
+    "question": 11,
+    "answer": 11,
+    "revision": 4,
+    "usedAt": 5
+   },
+   "links": [
+    {
+     "from": 1,
+     "to": 5,
+     "grade": "used",
+     "command": "12,36",
+     "without": "12,36",
+     "budget": 600,
+     "before": "session:epoch:2:revision:5:frame:9073226a6e82edff",
+     "evidence": "session:epoch:1:revision:2:frame:bb9f8c9aa1783d44"
+    },
+    {
+     "from": 5,
+     "to": 9,
+     "grade": "changed",
+     "command": "51,36",
+     "without": "12,36",
+     "budget": 600,
+     "before": "session:epoch:3:revision:9:frame:bc67c07e6c7ed69b",
+     "evidence": "session:epoch:2:revision:6:frame:7efdd5612f486ed3"
+    },
+    {
+     "from": 9,
+     "to": 13,
+     "grade": "changed",
+     "command": "51,36",
+     "without": "12,36",
+     "budget": 600,
+     "before": "session:epoch:4:revision:13:frame:17cbd45258600c12",
+     "evidence": "session:epoch:3:revision:10:frame:ce499ce68eacd313"
+    },
+    {
+     "from": 13,
+     "to": 17,
+     "grade": "used",
+     "command": "12,36",
+     "without": "12,36",
+     "budget": 600,
+     "before": "session:epoch:5:revision:17:frame:540a6e6b9389a0bb",
+     "evidence": "session:epoch:4:revision:14:frame:086d69680110270d"
+    },
+    {
+     "from": 17,
+     "to": 24,
+     "grade": "changed",
+     "command": "51,36",
+     "without": "12,36",
+     "budget": 600,
+     "before": "session:epoch:6:revision:24:frame:556d30bb6677ec9f",
+     "evidence": "session:epoch:5:revision:18:frame:bbdc8337a37d9db6"
+    }
+   ]
+  },
+  {
+   "mode": "mute",
+   "actions": 28,
+   "returns": 28,
+   "series": 28,
+   "firstCredit": 4,
+   "credits": 6,
+   "costs": [
+    4,
+    4,
+    4,
+    4,
+    7,
+    5
+   ],
+   "trace": "125ebf45e4b63b7e7e223aa026d8b46d26a30dbcc86576df11fb010194d1c801",
+   "summary": "0d6090c7ec4333c9eaf3fdfa482fa18d9dd642e0ae4eb4e0a184291317d2d8e2",
+   "time": {
+    "elapsed": 24697.421916,
+    "monitoring": 13.718891999992593,
+    "probes": 8.292373000002044,
+    "forecastMs": 13.511249000004227
+   },
+   "overhead": 35.522513999998864,
+   "difference": 24,
+   "fitAtContrast": {
+    "at": 20,
+    "sample": [
+     {
+      "context": {
+       "empty": true,
+       "tied": true,
+       "candidate": true
+      },
+      "effect": true,
+      "source": "session:epoch:5:revision:18:frame:bbdc8337a37d9db6"
+     },
+     {
+      "context": {
+       "empty": false,
+       "tied": true,
+       "candidate": true
+      },
+      "effect": false,
+      "source": "session:epoch:5:revision:21:frame:82cad764bf2cf74c"
+     }
+    ],
+    "learned": {
+     "key": "empty",
+     "value": true,
+     "sources": [
+      "session:epoch:5:revision:18:frame:bbdc8337a37d9db6",
+      "session:epoch:5:revision:21:frame:82cad764bf2cf74c"
+     ]
+    },
+    "restored": false
+   },
+   "audit": {
+    "exact": [
+     1,
+     5,
+     9,
+     13,
+     17,
+     18,
+     19,
+     20,
+     24,
+     25
+    ],
+    "kind": [
+     2,
+     3,
+     6,
+     7,
+     10,
+     11,
+     14,
+     15,
+     21,
+     22,
+     26,
+     27
+    ],
+    "boundaries": [
+     4,
+     8,
+     12,
+     16,
+     23,
+     28
+    ],
+    "missed": []
+   },
+   "forecastHash": "0e3c081f7714e1bd0cd9eb913f10cc55e299c4aa4a6e0991353407a33800cf89",
+   "committed": [
+    17,
+    18,
+    20,
+    24
+   ],
+   "confirmedMeasurements": [
+    1,
+    2,
+    5,
+    6,
+    9,
+    10,
+    13,
+    14,
+    19,
+    21,
+    25,
+    26
+   ],
+   "replies": [
+    3,
+    4,
+    7,
+    8,
+    11,
+    12,
+    15,
+    16,
+    22,
+    23,
+    27,
+    28
+   ],
+   "advisoryBefore": 0,
+   "objectionsAfter": 0,
+   "silent": 28,
+   "fields": {
+    "why": 28,
+    "check": 28,
+    "observed": 28,
+    "question": 0,
+    "answer": 0,
+    "revision": 0,
+    "usedAt": 0
+   },
+   "links": [
+    {
+     "from": 1,
+     "to": 5,
+     "grade": "used",
+     "command": "12,36",
+     "without": "12,36",
+     "budget": 600,
+     "before": "session:epoch:2:revision:5:frame:9073226a6e82edff",
+     "evidence": "session:epoch:1:revision:2:frame:bb9f8c9aa1783d44"
+    },
+    {
+     "from": 5,
+     "to": 9,
+     "grade": "changed",
+     "command": "51,36",
+     "without": "12,36",
+     "budget": 600,
+     "before": "session:epoch:3:revision:9:frame:bc67c07e6c7ed69b",
+     "evidence": "session:epoch:2:revision:6:frame:7efdd5612f486ed3"
+    },
+    {
+     "from": 9,
+     "to": 13,
+     "grade": "changed",
+     "command": "51,36",
+     "without": "12,36",
+     "budget": 600,
+     "before": "session:epoch:4:revision:13:frame:17cbd45258600c12",
+     "evidence": "session:epoch:3:revision:10:frame:ce499ce68eacd313"
+    },
+    {
+     "from": 13,
+     "to": 17,
+     "grade": "used",
+     "command": "12,36",
+     "without": "12,36",
+     "budget": 600,
+     "before": "session:epoch:5:revision:17:frame:540a6e6b9389a0bb",
+     "evidence": "session:epoch:4:revision:14:frame:086d69680110270d"
+    },
+    {
+     "from": 17,
+     "to": 24,
+     "grade": "changed",
+     "command": "51,36",
+     "without": "12,36",
+     "budget": 600,
+     "before": "session:epoch:6:revision:24:frame:556d30bb6677ec9f",
+     "evidence": "session:epoch:5:revision:18:frame:bbdc8337a37d9db6"
+    }
+   ]
+  },
+  {
+   "mode": "rollback",
+   "actions": 29,
+   "returns": 29,
+   "series": 29,
+   "firstCredit": 4,
+   "credits": 6,
+   "costs": [
+    4,
+    4,
+    4,
+    4,
+    7,
+    6
+   ],
+   "trace": "3499172a6e282f93aea43b886b86c0c9866f2b64cf4c709abefc922baae39345",
+   "summary": "695b409fed4b3af460a510ada1fcc0d706e8201e8d26bb0f9be89d05f4c85d0a",
+   "time": {
+    "elapsed": 25408.491431000002,
+    "monitoring": 0,
+    "probes": 0,
+    "forecastMs": 0
+   },
+   "overhead": 0,
+   "difference": null
+  }
+ ],
+ "evidence": [
+  {
+   "n": 2,
+   "choice": {
+    "kind": "measure",
+    "source": "48,14",
+    "control": "51,36"
+   },
+   "branch": {
+    "keep": "individual values",
+    "obligation": "match request",
+    "first": {
+     "kind": "reply"
+    },
+    "condition": "response bank opens with one match",
+    "withinBudget": true,
+    "cost": {
+     "prepare": 0,
+     "test": 1,
+     "resume": 1,
+     "restore": 0,
+     "total": 2
+    }
+   },
+   "selected": {
+    "goal": "G_official_completion",
+    "property": "measure",
+    "source": "48,14",
+    "expected": "the linked source changes and a value is visible",
+    "rival": "a repeated or unavailable measurement",
+    "terminal": {
+     "action_ref": "ACTION6",
+     "data": {
+      "x": 51,
+      "y": 36
+     }
+    },
+    "cost": 1,
+    "options": [
+     {
+      "control": "12,36",
+      "source": "15,14",
+      "gain": 0
+     },
+     {
+      "control": "51,36",
+      "source": "48,14",
+      "gain": 1
+     }
+    ],
+    "known": [
+     [
+      "15,14",
+      "session:epoch:1:revision:2:frame:bb9f8c9aa1783d44"
+     ]
+    ],
+    "links": [
+     {
+      "control": "12,36",
+      "source": "15,14"
+     },
+     {
+      "control": "51,36",
+      "source": "48,14"
+     }
+    ],
+    "context": "bb9f8c9aa1783d44",
+    "prior": null
+   },
+   "separation": "unknown",
+   "status": "confirmed",
+   "link": null,
+   "retained": null,
+   "revision": null,
+   "fields": {
+    "why": {
+     "text": "The left source already gave the cross. The right reader now points to the unread right source. The other reader would revisit a known source.",
+     "status": "orange"
+    },
+    "check": {
+     "text": "Watch the right source at row 15, column 49. Its top edge should change while the display shows a symbol. A symbol alone cannot confirm which source it came from.",
+     "status": "orange"
+    },
+    "observed": {
+     "text": "The top edge of the right source changed. Its reading is the ring. The answers opened with the left source highlighted.",
+     "status": "orange"
+    },
+    "question": {
+     "text": "Should I click the same reader again?",
+     "status": "orange"
+    },
+    "answer": {
+     "text": "No. It would measure the same source again. The other reader points to the unread right source.",
+     "status": "orange"
+    },
+    "revision": {
+     "text": null,
+     "status": "missing"
+    },
+    "usedAt": {
+     "text": null,
+     "status": "missing"
+    }
+   },
+   "alsoBefore": null,
+   "pre": {
+    "why": "The left source already gave the cross. The right reader now points to the unread right source. The other reader would revisit a known source.",
+    "check": "Watch the right source at row 15, column 49. Its top edge should change while the display shows a symbol. A symbol alone cannot confirm which source it came from.",
+    "question": "Should I click the same reader again?",
+    "answer": "No. It would measure the same source again. The other reader points to the unread right source."
+   },
+   "post": null
+  },
+  {
+   "n": 6,
+   "choice": {
+    "kind": "measure",
+    "source": "15,14",
+    "control": "12,36"
+   },
+   "branch": {
+    "keep": "individual values",
+    "obligation": "match request",
+    "first": {
+     "kind": "reply"
+    },
+    "condition": "response bank opens with one match",
+    "withinBudget": true,
+    "cost": {
+     "prepare": 0,
+     "test": 1,
+     "resume": 1,
+     "restore": 0,
+     "total": 2
+    }
+   },
+   "selected": {
+    "goal": "G_official_completion",
+    "property": "measure",
+    "source": "15,14",
+    "expected": "the linked source changes and a value is visible",
+    "rival": "a repeated or unavailable measurement",
+    "terminal": {
+     "action_ref": "ACTION6",
+     "data": {
+      "x": 12,
+      "y": 36
+     }
+    },
+    "cost": 1,
+    "options": [
+     {
+      "control": "12,36",
+      "source": "15,14",
+      "gain": 1
+     },
+     {
+      "control": "51,36",
+      "source": "48,14",
+      "gain": 0
+     }
+    ],
+    "known": [
+     [
+      "48,14",
+      "session:epoch:2:revision:6:frame:7efdd5612f486ed3"
+     ]
+    ],
+    "links": [
+     {
+      "control": "12,36",
+      "source": "15,14"
+     },
+     {
+      "control": "51,36",
+      "source": "48,14"
+     }
+    ],
+    "context": "7efdd5612f486ed3",
+    "prior": null
+   },
+   "separation": "unknown",
+   "status": "confirmed",
+   "link": null,
+   "retained": null,
+   "revision": null,
+   "fields": {
+    "why": {
+     "text": "The right source already gave the cross. The left reader now points to the unread left source. The other reader would revisit a known source.",
+     "status": "orange"
+    },
+    "check": {
+     "text": "Watch the left source at row 15, column 16. Its top edge should change while the display shows a symbol. A symbol alone cannot confirm which source it came from.",
+     "status": "orange"
+    },
+    "observed": {
+     "text": "The top edge of the left source changed. Its reading is the ring. The answers opened with the left source highlighted.",
+     "status": "orange"
+    },
+    "question": {
+     "text": "Should I click the same reader again?",
+     "status": "orange"
+    },
+    "answer": {
+     "text": "Yes. It now points to the unread left source.",
+     "status": "orange"
+    },
+    "revision": {
+     "text": null,
+     "status": "missing"
+    },
+    "usedAt": {
+     "text": null,
+     "status": "missing"
+    }
+   },
+   "alsoBefore": null,
+   "pre": {
+    "why": "The right source already gave the cross. The left reader now points to the unread left source. The other reader would revisit a known source.",
+    "check": "Watch the left source at row 15, column 16. Its top edge should change while the display shows a symbol. A symbol alone cannot confirm which source it came from.",
+    "question": "Should I click the same reader again?",
+    "answer": "Yes. It now points to the unread left source."
+   },
+   "post": null
+  },
+  {
+   "n": 17,
+   "choice": {
+    "kind": "measure",
+    "source": "15,14",
+    "control": "12,36"
+   },
+   "branch": {
+    "keep": [
+     "failed reading",
+     "separate"
+    ],
+    "obligation": "read missing source",
+    "first": {
+     "kind": "measure",
+     "source": "15,14",
+     "control": "12,36"
+    },
+    "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+    "withinBudget": true,
+    "cost": {
+     "prepare": 0,
+     "test": 1,
+     "resume": 1,
+     "restore": 0,
+     "total": 2
+    }
+   },
+   "selected": {
+    "goal": "G_official_completion",
+    "property": "measure",
+    "source": "15,14",
+    "expected": "the linked source changes and a value is visible",
+    "rival": "a repeated or unavailable measurement",
+    "terminal": {
+     "action_ref": "ACTION6",
+     "data": {
+      "x": 12,
+      "y": 36
+     }
+    },
+    "cost": 1,
+    "options": [
+     {
+      "control": "12,36",
+      "source": "15,14",
+      "gain": 1
+     },
+     {
+      "control": "51,36",
+      "source": "15,14",
+      "gain": 1
+     }
+    ],
+    "known": [],
+    "links": [
+     {
+      "control": "12,36",
+      "source": "15,14"
+     },
+     {
+      "control": "51,36",
+      "source": "15,14"
+     }
+    ],
+    "context": "540a6e6b9389a0bb",
+    "prior": {
+     "after": "session:epoch:4:revision:14:frame:086d69680110270d",
+     "before": "session:epoch:4:revision:13:frame:17cbd45258600c12",
+     "signature": "1110111/1100011/1010101/0010100/0001000/0001000/0001000"
+    },
+    "budget": 600
+   },
+   "separation": "confirmed",
+   "status": "contradicted",
+   "link": {
+    "from": 13,
+    "to": 17,
+    "grade": "used",
+    "command": "12,36",
+    "without": "12,36",
+    "budget": 600,
+    "before": "session:epoch:5:revision:17:frame:540a6e6b9389a0bb",
+    "evidence": "session:epoch:4:revision:14:frame:086d69680110270d"
+   },
+   "retained": "session:epoch:5:revision:18:frame:bbdc8337a37d9db6",
+   "revision": "applied",
+   "fields": {
+    "why": {
+     "text": "Both readers point to the left source. The shape of the left reader matches a reader that previously separated their connections. Try it first.",
+     "status": "orange"
+    },
+    "check": {
+     "text": "Watch the left source at row 15, column 16. Its top edge should change while the display shows a symbol. Check whether the readers then point to different sources.",
+     "status": "orange"
+    },
+    "observed": {
+     "text": "The top edge of the left source did not change. The displayed symbol cannot be attributed to it. The readers now point to different sources.",
+     "status": "orange"
+    },
+    "question": {
+     "text": "Did the failed reading also rule out the switch?",
+     "status": "orange"
+    },
+    "answer": {
+     "text": "The connections split. I still have no verified reading from this source.",
+     "status": "orange"
+    },
+    "revision": {
+     "text": "Keep the switch unless the connections stay together on a later test.",
+     "status": "orange"
+    },
+    "usedAt": {
+     "text": "A24 · Removing the role changed the proposed reader.",
+     "status": "orange"
+    }
+   },
+   "alsoBefore": {
+    "why": {
+     "text": "Both readers point to the left source. The shape of the left reader matches a reader that previously separated their connections. Try it first.",
+     "status": "orange"
+    },
+    "check": {
+     "text": "Watch the left source at row 15, column 16. Its top edge should change while the display shows a symbol. Check whether the readers then point to different sources.",
+     "status": "orange"
+    },
+    "observed": {
+     "text": null,
+     "status": "missing"
+    },
+    "question": {
+     "text": "Why try this shape first when both readers point to one source?",
+     "status": "orange"
+    },
+    "answer": {
+     "text": "At action 13 it separated the connections. I still need a separate sign that the source gave a reading.",
+     "status": "orange"
+    },
+    "revision": {
+     "text": null,
+     "status": "missing"
+    },
+    "usedAt": {
+     "text": null,
+     "status": "missing"
+    }
+   },
+   "pre": {
+    "why": "Both readers point to the left source. The shape of the left reader matches a reader that previously separated their connections. Try it first.",
+    "check": "Watch the left source at row 15, column 16. Its top edge should change while the display shows a symbol. Check whether the readers then point to different sources.",
+    "question": "Why try this shape first when both readers point to one source?",
+    "answer": "At action 13 it separated the connections. I still need a separate sign that the source gave a reading."
+   },
+   "post": {
+    "question": "Did the failed reading also rule out the switch?",
+    "answer": "The connections split. I still have no verified reading from this source.",
+    "revision": "Keep the switch unless the connections stay together on a later test."
+   }
+  },
+  {
+   "n": 18,
+   "choice": {
+    "kind": "measure",
+    "source": "15,14",
+    "control": "12,36"
+   },
+   "branch": {
+    "keep": [
+     "failed reading",
+     "separate"
+    ],
+    "obligation": "read missing source",
+    "first": {
+     "kind": "measure",
+     "source": "48,14",
+     "control": "51,36"
+    },
+    "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+    "withinBudget": true,
+    "cost": {
+     "prepare": 0,
+     "test": 1,
+     "resume": 1,
+     "restore": 0,
+     "total": 2
+    }
+   },
+   "selected": {
+    "goal": "G_official_completion",
+    "property": "measure",
+    "source": "15,14",
+    "expected": "the linked source changes and a value is visible",
+    "rival": "a repeated or unavailable measurement",
+    "terminal": {
+     "action_ref": "ACTION6",
+     "data": {
+      "x": 12,
+      "y": 36
+     }
+    },
+    "cost": 1,
+    "options": [
+     {
+      "control": "12,36",
+      "source": "15,14",
+      "gain": 1
+     },
+     {
+      "control": "51,36",
+      "source": "48,14",
+      "gain": 1
+     }
+    ],
+    "known": [],
+    "links": [
+     {
+      "control": "12,36",
+      "source": "15,14"
+     },
+     {
+      "control": "51,36",
+      "source": "48,14"
+     }
+    ],
+    "context": "bbdc8337a37d9db6",
+    "prior": null
+   },
+   "separation": "not-tested",
+   "status": "contradicted",
+   "link": null,
+   "retained": "session:epoch:5:revision:18:frame:bbdc8337a37d9db6",
+   "revision": "applied",
+   "fields": {
+    "why": {
+     "text": "Each reader points to a different unread source. Either could add one reading. Start with the left reader.",
+     "status": "orange"
+    },
+    "check": {
+     "text": "Watch the left source at row 15, column 16. Its top edge should change while the display shows a symbol. A symbol alone cannot confirm which source it came from.",
+     "status": "orange"
+    },
+    "observed": {
+     "text": "The change in animation frame 1 was temporary. A patch of 95 connected pixels changed between row 33, column 8 and row 41, column 18. 20 other regions changed. The top edge of the left source did not change. The displayed symbol cannot be attributed to it.",
+     "status": "orange"
+    },
+    "question": {
+     "text": "Did this click test the switch again?",
+     "status": "orange"
+    },
+    "answer": {
+     "text": "The readers already pointed to different sources before the click.",
+     "status": "orange"
+    },
+    "revision": {
+     "text": "Keep the earlier result until the readers point to the same source again.",
+     "status": "orange"
+    },
+    "usedAt": {
+     "text": null,
+     "status": "missing"
+    }
+   },
+   "alsoBefore": null,
+   "pre": {
+    "why": "Each reader points to a different unread source. Either could add one reading. Start with the left reader.",
+    "check": "Watch the left source at row 15, column 16. Its top edge should change while the display shows a symbol. A symbol alone cannot confirm which source it came from."
+   },
+   "post": {
+    "question": "Did this click test the switch again?",
+    "answer": "The readers already pointed to different sources before the click.",
+    "revision": "Keep the earlier result until the readers point to the same source again."
+   }
+  },
+  {
+   "n": 19,
+   "choice": {
+    "kind": "measure",
+    "source": "48,14",
+    "control": "51,36"
+   },
+   "branch": {
+    "keep": [
+     "source value",
+     "coupled"
+    ],
+    "obligation": "read missing source",
+    "first": {
+     "kind": "measure",
+     "source": "15,14",
+     "control": "12,36"
+    },
+    "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+    "withinBudget": true,
+    "cost": {
+     "prepare": 0,
+     "test": 1,
+     "resume": 1,
+     "restore": 0,
+     "total": 2
+    }
+   },
+   "selected": {
+    "goal": "G_official_completion",
+    "property": "measure",
+    "source": "48,14",
+    "expected": "the linked source changes and a value is visible",
+    "rival": "a repeated or unavailable measurement",
+    "terminal": {
+     "action_ref": "ACTION6",
+     "data": {
+      "x": 51,
+      "y": 36
+     }
+    },
+    "cost": 1,
+    "options": [
+     {
+      "control": "51,36",
+      "source": "48,14",
+      "gain": 1
+     }
+    ],
+    "known": [],
+    "links": [
+     {
+      "control": "12,36",
+      "source": "15,14"
+     },
+     {
+      "control": "51,36",
+      "source": "48,14"
+     }
+    ],
+    "context": "bbdc8337a37d9db6",
+    "prior": null
+   },
+   "separation": "not-tested",
+   "status": "confirmed",
+   "link": null,
+   "retained": "session:epoch:5:revision:18:frame:bbdc8337a37d9db6",
+   "revision": null,
+   "fields": {
+    "why": {
+     "text": "The left reader has already been tried with these connections. Try the right reader for the right source.",
+     "status": "orange"
+    },
+    "check": {
+     "text": "Watch the right source at row 15, column 49. Its top edge should change while the display shows a symbol. A symbol alone cannot confirm which source it came from.",
+     "status": "orange"
+    },
+    "observed": {
+     "text": "The top edge of the right source changed. Its reading is the diamond. The right reader now points to the left source.",
+     "status": "orange"
+    },
+    "question": {
+     "text": null,
+     "status": "missing"
+    },
+    "answer": {
+     "text": null,
+     "status": "missing"
+    },
+    "revision": {
+     "text": null,
+     "status": "missing"
+    },
+    "usedAt": {
+     "text": null,
+     "status": "missing"
+    }
+   },
+   "alsoBefore": null,
+   "pre": {
+    "why": "The left reader has already been tried with these connections. Try the right reader for the right source.",
+    "check": "Watch the right source at row 15, column 49. Its top edge should change while the display shows a symbol. A symbol alone cannot confirm which source it came from."
+   },
+   "post": null
+  },
+  {
+   "n": 20,
+   "choice": {
+    "kind": "measure",
+    "source": "15,14",
+    "control": "12,36"
+   },
+   "branch": {
+    "keep": [
+     "failed reading",
+     "coupled"
+    ],
+    "obligation": "read missing source",
+    "first": {
+     "kind": "measure",
+     "source": "15,14",
+     "control": "51,36"
+    },
+    "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+    "withinBudget": true,
+    "cost": {
+     "prepare": 0,
+     "test": 1,
+     "resume": 1,
+     "restore": 0,
+     "total": 2
+    }
+   },
+   "selected": {
+    "goal": "G_official_completion",
+    "property": "measure",
+    "source": "15,14",
+    "expected": "the linked source changes and a value is visible",
+    "rival": "a repeated or unavailable measurement",
+    "terminal": {
+     "action_ref": "ACTION6",
+     "data": {
+      "x": 12,
+      "y": 36
+     }
+    },
+    "cost": 1,
+    "options": [
+     {
+      "control": "12,36",
+      "source": "15,14",
+      "gain": 1
+     },
+     {
+      "control": "51,36",
+      "source": "15,14",
+      "gain": 1
+     }
+    ],
+    "known": [
+     [
+      "48,14",
+      "session:epoch:5:revision:20:frame:fe69a752b7b07ba2"
+     ]
+    ],
+    "links": [
+     {
+      "control": "12,36",
+      "source": "15,14"
+     },
+     {
+      "control": "51,36",
+      "source": "15,14"
+     }
+    ],
+    "context": "fe69a752b7b07ba2",
+    "prior": null
+   },
+   "separation": "contradicted",
+   "status": "contradicted",
+   "link": null,
+   "retained": "session:epoch:5:revision:18:frame:bbdc8337a37d9db6",
+   "revision": "applied",
+   "fields": {
+    "why": {
+     "text": "The right source already gave the diamond. Both readers point to the unread left source. They appear equally informative. Try the left reader first.",
+     "status": "orange"
+    },
+    "check": {
+     "text": "Watch the left source at row 15, column 16. Its top edge should change while the display shows a symbol. A symbol alone cannot confirm which source it came from.",
+     "status": "orange"
+    },
+    "observed": {
+     "text": "The top edge of the left source did not change. The displayed symbol cannot be attributed to it. Keep the diamond already confirmed for the right source.",
+     "status": "orange"
+    },
+    "question": {
+     "text": "Does this shape always separate the connections?",
+     "status": "orange"
+    },
+    "answer": {
+     "text": "No. They stayed together. This time I already had a reading.",
+     "status": "orange"
+    },
+    "revision": {
+     "text": "Drop the broader claim. Keep the initial tie-break only when no reading is known.",
+     "status": "orange"
+    },
+    "usedAt": {
+     "text": null,
+     "status": "missing"
+    }
+   },
+   "alsoBefore": null,
+   "pre": {
+    "why": "The right source already gave the diamond. Both readers point to the unread left source. They appear equally informative. Try the left reader first.",
+    "check": "Watch the left source at row 15, column 16. Its top edge should change while the display shows a symbol. A symbol alone cannot confirm which source it came from."
+   },
+   "post": {
+    "question": "Does this shape always separate the connections?",
+    "answer": "No. They stayed together. This time I already had a reading.",
+    "revision": "Drop the broader claim. Keep the initial tie-break only when no reading is known."
+   }
+  },
+  {
+   "n": 24,
+   "choice": {
+    "kind": "measure",
+    "source": "48,14",
+    "control": "51,36"
+   },
+   "branch": {
+    "keep": [
+     "failed reading",
+     "separate"
+    ],
+    "obligation": "read missing source",
+    "first": {
+     "kind": "measure",
+     "source": "15,14",
+     "control": "12,36"
+    },
+    "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+    "withinBudget": true,
+    "cost": {
+     "prepare": 0,
+     "test": 1,
+     "resume": 1,
+     "restore": 0,
+     "total": 2
+    }
+   },
+   "selected": {
+    "goal": "G_official_completion",
+    "property": "measure",
+    "source": "48,14",
+    "expected": "the linked source changes and a value is visible",
+    "rival": "a repeated or unavailable measurement",
+    "terminal": {
+     "action_ref": "ACTION6",
+     "data": {
+      "x": 51,
+      "y": 36
+     }
+    },
+    "cost": 1,
+    "options": [
+     {
+      "control": "51,36",
+      "source": "48,14",
+      "gain": 1
+     },
+     {
+      "control": "12,36",
+      "source": "48,14",
+      "gain": 1
+     }
+    ],
+    "known": [],
+    "links": [
+     {
+      "control": "12,36",
+      "source": "48,14"
+     },
+     {
+      "control": "51,36",
+      "source": "48,14"
+     }
+    ],
+    "context": "556d30bb6677ec9f",
+    "prior": {
+     "after": "session:epoch:5:revision:18:frame:bbdc8337a37d9db6",
+     "before": "session:epoch:5:revision:17:frame:540a6e6b9389a0bb",
+     "signature": "1110111/1100011/1010101/0010100/0001000/0001000/0001000"
+    },
+    "budget": 600
+   },
+   "separation": "confirmed",
+   "status": "contradicted",
+   "link": {
+    "from": 17,
+    "to": 24,
+    "grade": "changed",
+    "command": "51,36",
+    "without": "12,36",
+    "budget": 600,
+    "before": "session:epoch:6:revision:24:frame:556d30bb6677ec9f",
+    "evidence": "session:epoch:5:revision:18:frame:bbdc8337a37d9db6"
+   },
+   "retained": "session:epoch:6:revision:25:frame:aa0ad2c7155d6508",
+   "revision": "applied",
+   "fields": {
+    "why": {
+     "text": "Both readers point to the right source. The shape of the right reader matches a reader that previously separated their connections. Try it first.",
+     "status": "orange"
+    },
+    "check": {
+     "text": "Watch the right source at row 15, column 49. Its top edge should change while the display shows a symbol. Check whether the readers then point to different sources.",
+     "status": "orange"
+    },
+    "observed": {
+     "text": "The top edge of the right source did not change. The displayed symbol cannot be attributed to it. The readers now point to different sources.",
+     "status": "orange"
+    },
+    "question": {
+     "text": "Did the failed reading also rule out the switch?",
+     "status": "orange"
+    },
+    "answer": {
+     "text": "The connections split. I still have no verified reading from this source.",
+     "status": "orange"
+    },
+    "revision": {
+     "text": "Keep this shape as a possible switch when both readers point to one source and no reading is known.",
+     "status": "orange"
+    },
+    "usedAt": {
+     "text": null,
+     "status": "missing"
+    }
+   },
+   "alsoBefore": {
+    "why": {
+     "text": "Both readers point to the right source. The shape of the right reader matches a reader that previously separated their connections. Try it first.",
+     "status": "orange"
+    },
+    "check": {
+     "text": "Watch the right source at row 15, column 49. Its top edge should change while the display shows a symbol. Check whether the readers then point to different sources.",
+     "status": "orange"
+    },
+    "observed": {
+     "text": null,
+     "status": "missing"
+    },
+    "question": {
+     "text": "Why try this shape first when both readers point to one source?",
+     "status": "orange"
+    },
+    "answer": {
+     "text": "At action 17 it separated the connections. I still need a separate sign that the source gave a reading.",
+     "status": "orange"
+    },
+    "revision": {
+     "text": null,
+     "status": "missing"
+    },
+    "usedAt": {
+     "text": null,
+     "status": "missing"
+    }
+   },
+   "pre": {
+    "why": "Both readers point to the right source. The shape of the right reader matches a reader that previously separated their connections. Try it first.",
+    "check": "Watch the right source at row 15, column 49. Its top edge should change while the display shows a symbol. Check whether the readers then point to different sources.",
+    "question": "Why try this shape first when both readers point to one source?",
+    "answer": "At action 17 it separated the connections. I still need a separate sign that the source gave a reading."
+   },
+   "post": {
+    "question": "Did the failed reading also rule out the switch?",
+    "answer": "The connections split. I still have no verified reading from this source.",
+    "revision": "Keep this shape as a possible switch when both readers point to one source and no reading is known."
+   }
+  },
+  {
+   "n": 25,
+   "choice": {
+    "kind": "measure",
+    "source": "15,14",
+    "control": "12,36"
+   },
+   "branch": {
+    "keep": [
+     "source value",
+     "coupled"
+    ],
+    "obligation": "read missing source",
+    "first": {
+     "kind": "measure",
+     "source": "48,14",
+     "control": "12,36"
+    },
+    "condition": "same controls, unique links and source identities, ordinary order, no fatal guard",
+    "withinBudget": true,
+    "cost": {
+     "prepare": 0,
+     "test": 1,
+     "resume": 1,
+     "restore": 0,
+     "total": 2
+    }
+   },
+   "selected": {
+    "goal": "G_official_completion",
+    "property": "measure",
+    "source": "15,14",
+    "expected": "the linked source changes and a value is visible",
+    "rival": "a repeated or unavailable measurement",
+    "terminal": {
+     "action_ref": "ACTION6",
+     "data": {
+      "x": 12,
+      "y": 36
+     }
+    },
+    "cost": 1,
+    "options": [
+     {
+      "control": "12,36",
+      "source": "15,14",
+      "gain": 1
+     },
+     {
+      "control": "51,36",
+      "source": "48,14",
+      "gain": 1
+     }
+    ],
+    "known": [],
+    "links": [
+     {
+      "control": "12,36",
+      "source": "15,14"
+     },
+     {
+      "control": "51,36",
+      "source": "48,14"
+     }
+    ],
+    "context": "aa0ad2c7155d6508",
+    "prior": null
+   },
+   "separation": "not-tested",
+   "status": "confirmed",
+   "link": null,
+   "retained": "session:epoch:6:revision:25:frame:aa0ad2c7155d6508",
+   "revision": null,
+   "fields": {
+    "why": {
+     "text": "Each reader points to a different unread source. Either could add one reading. Start with the left reader.",
+     "status": "orange"
+    },
+    "check": {
+     "text": "Watch the left source at row 15, column 16. Its top edge should change while the display shows a symbol. A symbol alone cannot confirm which source it came from.",
+     "status": "orange"
+    },
+    "observed": {
+     "text": "The top edge of the left source changed. Its reading is the four blocks. The left reader now points to the right source.",
+     "status": "orange"
+    },
+    "question": {
+     "text": null,
+     "status": "missing"
+    },
+    "answer": {
+     "text": null,
+     "status": "missing"
+    },
+    "revision": {
+     "text": null,
+     "status": "missing"
+    },
+    "usedAt": {
+     "text": null,
+     "status": "missing"
+    }
+   },
+   "alsoBefore": null,
+   "pre": {
+    "why": "Each reader points to a different unread source. Either could add one reading. Start with the left reader.",
+    "check": "Watch the left source at row 15, column 16. Its top edge should change while the display shows a symbol. A symbol alone cannot confirm which source it came from."
+   },
+   "post": null
+  }
+ ],
+ "rawAtContrast": [
+  {
+   "context": {
+    "empty": true,
+    "tied": true,
+    "candidate": true
+   },
+   "effect": true,
+   "source": "session:epoch:5:revision:18:frame:bbdc8337a37d9db6"
+  },
+  {
+   "context": {
+    "empty": false,
+    "tied": true,
+    "candidate": true
+   },
+   "effect": false,
+   "source": "session:epoch:5:revision:21:frame:82cad764bf2cf74c"
+  }
+ ],
+ "priorRegulatorWithdrawal": {
+  "verdict": {
+   "verdicts": {
+    "reading": "contradicted",
+    "split": "suspended",
+    "initial": "suspended"
+   },
+   "missing": {
+    "reading": [],
+    "split": [
+     "linkEvidence"
+    ],
+    "initial": [
+     "linkEvidence"
+    ]
+   },
+   "selective": [],
+   "global": [],
+   "retract": [
+    "reading"
+   ],
+   "suspend": [
+    "split",
+    "initial"
+   ]
+  },
+  "action": "abstain"
+ }
+}
