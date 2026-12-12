@@ -37,7 +37,7 @@ function intention(c:Choice, before:Rows, palette:readonly string[]) {
   if(!box(actor)||!box(object)||!box(frame)||!box(d?.expectedActor)||!nat(d.ink)||!order||!cross
     ||!nat(order.selected)||!Array.isArray(order.options)||!equal(order.options[order.selected]?.object,object)
     ||!c.evidence.includes(order.evidence)||f.delivered==null||!nat(f.delivered)||order.selected!==f.delivered
-    ||order.options.length!==d.total||f.remainingPickups!==d.total-f.delivered||d.finalDelivery
+    ||d.total!==2||order.options.length!==d.total||f.remainingPickups!==d.total-f.delivered||d.finalDelivery
     ||(held!=null&&!box(held))||!valid(before)
     ||[actor,object,frame,d.expectedActor,...(held?[held]:[])].some(b=>b[2]>=before[0]!.length||b[3]>=before.length)
     ||width(object)>=width(frame)-1||height(object)>=height(frame)-1)return;
@@ -71,7 +71,7 @@ function intention(c:Choice, before:Rows, palette:readonly string[]) {
     if(a.axis==='row'&&a.returnOverlap&&next&&box(next.box)&&nat(next.ink)&&equal(next.box,f.nextPickup)
       &&!dx&&dy>0&&a.target>=v&&a.target<=next.box[3]&&a.target+height(actor)>next.box[1]
       &&cells(next.box,(i,j)=>before[j]?.[i]===next.ink)>0){
-      p.reason=`Take the ${name} shape ${move.toLowerCase()} toward row ${a.target+1} before crossing. Returning at that height should put the carrier within reach of the ${colorName(next.ink,palette)} shape at ${at(next.box)}.`;
+      p.reason=`The carrier is ${a.target-y} pixels above row ${a.target+1}. Move the ${name} shape ${move.toLowerCase()} ${v===a.target?"to that row":"toward it"} before crossing. Returning at that height should put the carrier within reach of the ${colorName(next.ink,palette)} shape at ${at(next.box)}.`;
     }else if(a.axis==='column'&&dx>0&&!dy&&command===cross.forward&&u===a.target&&u===cross.from){
       p.reason=`The carrier is at the right height with the ${name} shape. ${move} takes it to ${at(end)}, the departure point for crossing to ${goal}.`;
     }else return;
@@ -118,20 +118,20 @@ function observation(q:Plan, before:Rows, after:Rows):string|undefined {
     const start=`The carrier and the ${name} shape moved ${move.toLowerCase()} together by ${dist} pixels. The shape is now at ${at(dest)}.`;
     const left=a.target-end[1];
     if(a.axis==='column')return start+` The carrier reached ${at(end)}, ready to cross.`;
-    return start+(left?` The carrier is still ${left} pixels above the planned crossing row, row ${a.target+1}.`:
+    return start+(left?` The carrier is still ${left} pixels above row ${a.target+1}, the planned crossing height.`:
       ` The carrier reached row ${a.target+1} and can now move toward the crossing point.`);
   }else if(phase==='release'&&held){
     const inside=one(last.filter(p=>p.color===ink&&sameSize(p.bbox)&&p.bbox[0]>frame[0]&&p.bbox[2]<frame[2]
       &&p.bbox[1]>frame[1]&&p.bbox[3]<frame[3]));
     if(!inside||overlaps(inside.bbox,end)||!cells(held,(i,j)=>!within(frame,i,j)&&before[j]?.[i]===ink)
       ||cells(held,(i,j)=>!within(frame,i,j)&&seen(i,j))||cells(inside.bbox,seen)<=cells(inside.bbox,(i,j)=>before[j]?.[i]===ink))return;
-    return `The ${name} shape now fits entirely inside the frame at ${at(frame)}. Its top left corner is at ${at(inside.bbox)}. The pixels outside the frame cleared while the carrier stayed at ${at(end)}, confirming the release.`;
+    return `The ${name} shape now fits entirely inside the frame at ${at(frame)}. Its top left corner is at ${at(inside.bbox)}. The part that stuck out disappeared while the carrier stayed at ${at(end)}, confirming the release.`;
   }
 }
 
 export type LoadProof={before:Rows; returned?:string; after?:Rows; guard?:string};
 export function captureLoad(c:Choice,r:DirectionalReturn,before:Rows,after?:Rows,frames?:readonly Rows[]):LoadProof|undefined {
-  if(!c.criterion.startsWith('sequential_carry_detail.')||c.continuation||c.invalid||!c.capturedAt||!c.facts
+  if(!c.criterion?.startsWith('sequential_carry_detail.')||c.continuation||c.invalid||!c.capturedAt||!c.facts
     ||c.capturedAt.stepIndex!==0||c.capturedAt.sequence+1!==r.sequence||r.fromLevel!==c.capturedAt.level
     ||r.clickPosition||'ACTION'+r.command!==c.facts.command)return;
   const ref=r.sessionId+':epoch:'+r.fromLevel+':revision:';

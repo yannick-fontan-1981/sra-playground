@@ -39,11 +39,28 @@ jobs:
           unzip -p /tmp/public.zip 'CGWL/native.jsonl.audit.jsonl.gz' > /tmp/actions.gz
       - name: Read the public boards and decisions
         run: |
-          cp "$D/load-reading.ts" src/sic/load-reading.ts
+          cp "$D"/{decision-reading,load-reading}.ts src/sic/
+          echo '[]' > src/sic/load-reviews.json
           node "$D/read.mjs"
+          cp /tmp/results/reviews.json "$D/verdicts.json"
+          node -e 'console.log(JSON.stringify(require("/tmp/results/reviews.json").map(x=>x.digest)))' > src/sic/load-reviews.json
+          cp "$D/ordinary.mjs" "$D/../delivery/ordinary.mjs"
+          unzip -q /tmp/c13.zip browser/viewer.json field-review-viewer.json -d /tmp/c13
           npm ci > /tmp/install.log
-          node_modules/.bin/tsc --noEmit | head -20
-          git grep -n "ordinaryPresentation(" -- src | cut -c1-155 | head -12
+          node scripts/prepare-python.mjs > /tmp/python.log
+          node_modules/.bin/tsc --noEmit
+          node_modules/.bin/vite build > /tmp/build.log
+      - name: Preview CGWL from L1 using only a temporary registry
+        env:
+          PLAYWRIGHT_MODULE: /tmp/pw/node_modules/playwright/index.mjs
+          C13_DIR: /tmp/c13
+        run: |
+          npm install --prefix /tmp/pw --no-save --package-lock=false playwright@1.56.1 > /tmp/pw.log
+          /tmp/pw/node_modules/.bin/playwright install chromium >> /tmp/pw.log
+          node "$D/../delivery/ordinary.mjs" run /tmp/results CGWL || {
+            node -e 'const r=require("/tmp/results/CGWL-ordinary.json");console.log(r.failure?.slice(0,700),r.counts,r.rows?.[24]?.fields?.map(x=>x.variant),r.transport?.map(x=>x.links.length))'
+            exit 1
+          }
       - uses: actions/upload-artifact@v4
         if: always()
         with:

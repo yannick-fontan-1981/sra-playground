@@ -1,6 +1,6 @@
 # Campagne 14 · Candidats à relire avant toute admission
 
-Base synchronisée `938ae96b662f36159e040c21e5e247f74c5689dd` sur main `405f7fb9a28a0383ff344d6c6210d88adfc98b79`. Reçus 49001323491 et 49002096155, puis contrôle des retours publics 49002282820 (archive native 16460431831). A25, le rectangle (43,25) comprend aussi le cadre. Après Space, le motif de 7 × 4 est isolé à (50,27). Deux familles à contrôler, remise et déplacements de collecte. Aucun changement des règles de jeu.
+Base synchronisée `938ae96b662f36159e040c21e5e247f74c5689dd` sur main `405f7fb9a28a0383ff344d6c6210d88adfc98b79`. Reçus 49001323491 et 49002096155, puis contrôle des retours publics 49002282820 (archive native 16460431831). A25, le rectangle (43,25) comprend aussi le cadre. Après Space, le motif de 7 × 4 est isolé à (50,27). Deux familles à contrôler, remise et déplacements de collecte. Premier passage 49002746468. 53 propositions dont 51 gains possibles. Affiner le nombre de pixels avant la traversée puis éprouver un registre temporaire contre Chromium et les mutations. Aucun changement des règles de jeu.
 
 # Livraison du lot 2 · PR [#324](https://github.com/yannick-fontan-1981/sra-playground/pull/324) · v387 vérifiée
 
