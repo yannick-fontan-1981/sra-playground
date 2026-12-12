@@ -7,7 +7,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createInterface } from 'node:readline';
 import { join, resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { pathToFileURL, fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 
 const [task, out, csv='all', ...flags] = process.argv.slice(2);
@@ -425,6 +425,13 @@ async function inspect(page,base,report,prior) {
   [report.composed,report.orange,report.absent]=statuses.map((_,i)=>channels.reduce((n,c)=>n+report.counts[c][i],0));
   report.lost=report.delta.filter(d=>d.before.status===statuses[0] && d.after.status!==statuses[0]).length;
   report.gained=report.delta.filter(d=>d.before.status!==statuses[0] && d.after.status===statuses[0]).length;
+  if (prior) {
+    // Only reviewed wording changes may differ from the C13 ordinary texts.
+    const reviewed=json(fileURLToPath(new URL('./dnoi-review.json',import.meta.url)))
+      .filter(x=>game==='DNOI' && x.previous!==x.text);
+    assert.deepEqual(report.delta.map(x=>[x.at,x.level,x.before.text,x.after.text]),
+      reviewed.map(x=>[game+'/'+x.sequence+'/'+x.field,x.level,x.previous,x.text]),game+' reviewed texts');
+  }
   await triplet(page,report);
   assert.equal(report.absent,0,game+' missing fields');
   assert.equal(report.lost,0,game+' C13 fields no longer composed, see delta');

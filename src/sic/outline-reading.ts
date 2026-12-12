@@ -19,8 +19,17 @@ function probe(c:Choice){
   const trial=(action_ref:string)=>({command:{action_ref,data:{}},box:null,marker:false,repeated:false});
   const a=trial(order.probe), b=trial(order.alternative);
   if(!equal(target,a)||!equal(peer,b))return;
-  const source=inputChoiceRationale(order,0,null,new Map([[order.probe,a],[order.alternative,b]]),c.evidence);
-  if(!source || !equal(source.clause,c.clause)||!equal(source.expected,c.expected)||source.criterion!==c.criterion)return;
+  // Only the comparison survives in an archived choice. A visible outline
+  // can suppress the direct key test at capture time. Reconstruct each complete
+  // form and require one consistent match, including its prediction and evidence.
+  const candidates=new Map([[order.probe,a],[order.alternative,b]]);
+  const matches=(edition:'current'|'original')=>{
+    const source=inputChoiceRationale(order,0,null,candidates,c.evidence,edition);
+    return source && source.criterion===c.criterion && equal(source.clause,c.clause)
+      && equal(source.expected,c.expected) && equal(source.facts,c.facts)
+      && equal(source.evidence,c.evidence) && equal(source.goal,c.goal);
+  };
+  if(!matches('current') && !matches('original'))return;
   return {key:publicActionLabels[order.probe],id:Number(order.probe.slice(-1))};
 }
 

@@ -18,15 +18,27 @@ for(const name of readdirSync(dir).filter(x=>/^strict-\d+\.jsonl$/.test(x)).sort
     assert.deepEqual([r.mode,r.parallelWorkers,r.reason,r.authority,r.actions,r.levels,r.target,r.recoveries],
       ['sic',1,'target_levels_completed',ref.actions,ref.actions,ref.target,ref.target,{reset:0,undo:0}],code);
     assert.equal(r.trace,ref.trace,code);
+    for (const key of ['series','pathKinds','decisions','resumes']) assert.deepEqual(r[key],ref[key],code+' '+key);
+    assert.equal(r.effects.length,r.actions);
+    let richer=0;
+    for(const [i,e] of r.effects.entries()){
+      const prior=ref.effects[i], at=code+' A'+(i+1);
+      assert.equal(e.length,10,at);
+      assert.deepEqual(e.slice(0,9),prior.slice(0,9),at);
+      assert.ok(e[9]===prior[9] || (Number.isInteger(e[9]) && Number.isInteger(prior[9]) && e[9]>prior[9]),at+' evidence');
+      if(e[9]>prior[9]) richer++;
+    }
     assert.equal(r.levelStats.length,ref.target);
-    const levels=r.levelStats.map(({level,actions,won,scoredMs,prefixHash,budget,ms},i)=>{
+    const levels=r.levelStats.map(({level,actions,won,scoredMs,activeMs,prefixHash,budget,ms},i)=>{
       const original=ref.levelStats[i];
       assert.deepEqual([level,actions,won,prefixHash,budget.actions,budget.activeTimeMs],
         [i+1,original.actions,true,original.prefixHash,original.budget.actions,original.budget.activeTimeMs],code+' L'+level);
-      assert.ok(actions<=budget.actions && Number.isFinite(scoredMs) && scoredMs<=budget.activeTimeMs,code+' L'+level);
-      return {level,actions,scoredMs,ms,cap:budget.activeTimeMs,limit:budget.actions,prefixHash};
+      assert.deepEqual(budget,original.budget,code+' L'+level+' budget');
+      assert.ok([activeMs,ms,scoredMs].every(n=>Number.isFinite(n)&&n>=0));
+      assert.ok(actions<=budget.actions && activeMs<=budget.activeTimeMs && scoredMs<=budget.activeTimeMs,code+' L'+level);
+      return {level,actions,scoredMs,activeMs,ms,cap:budget.activeTimeMs,limit:budget.actions,prefixHash};
     });
-    results.push({code,trace:r.trace,levels});
+    results.push({code,richer,trace:r.trace,levels});
   }
 }
 assert.equal(left.size,0,[...left].join(','));

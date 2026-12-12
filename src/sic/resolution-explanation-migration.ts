@@ -22,6 +22,9 @@ import { carryCheck } from './check-carry-en.ts';
 import { carryReason } from './reason-carry-en.ts';
 import { transitionCheck, transitionReason } from './check-transition-en.ts';
 import { conciseChoice } from './concise-choice-en.ts';
+import type { OperandPlan } from './operand-composition.ts';
+import operandRevalidations from './operand-key-revalidations.json' with { type: 'json' };
+import repairRevalidations from './field-repair-revalidations.json' with { type: 'json' };
 import reviewedRevalidations from './exact-field-revalidations.json' with { type: 'json' };
 import fieldSignatures from './exact-field-reviews.json' with { type: 'json' };
 import reviews from './choice-rationale-reviewed.json' with { type: 'json' };
@@ -175,16 +178,53 @@ export function planReading(input: FieldInput): { text: string; signature: strin
   return { text, signature: sha256Bytes(new TextEncoder().encode(encoded)) };
 }
 
+// Operand keys serialize the first reference of every preserved site inside
+// a JSON string. Check these references against the actual decision before
+// stripping their session prefix, just as for the outer evidence array.
+// The binding, order, epoch, revision, frame and all other facts stay signed.
+function portableOperand(input: FieldInput, choice: CapturedChoiceRationale): FieldInput | undefined {
+  const o = choice.facts?.operand as OperandPlan | undefined;
+  if (choice.criterion !== 'composition.reuse_operand_at_new_site' || typeof choice.capturedAt.observationRef !== 'string' || !o?.key || !Array.isArray(o.keptRefs)
+    || !o.keptRefs.length || !Array.isArray(choice.evidence)) return;
+  const prefix = choice.capturedAt.observationRef.split(':epoch:')[0];
+  if (!prefix || !o.keptRefs.every(pair => Array.isArray(pair) && pair.length === 2 && pair.every(ref =>
+    typeof ref === 'string' && ref.startsWith(prefix + ':epoch:') && choice.evidence.includes(ref)
+    && input.knownEvidence?.has(ref)))) return;
+  let key: unknown;
+  try { key = JSON.parse(o.key); } catch { return; }
+  if (!Array.isArray(key) || key.length !== 5 || JSON.stringify(key) !== o.key || key[0] !== o.role
+    || !equal(key[2], o.target) || key[3] !== o.steps?.[0]?.input
+    || !equal(key[4], o.keptRefs.map(pair => pair[0]))) return;
+  key[4] = o.keptRefs.map(pair => pair[0]!.slice(prefix.length));
+  const operand = { ...o, key: JSON.stringify(key) };
+  return { ...input, choice: { ...choice, facts: { ...choice.facts, operand } } };
+}
+
 export function exactFieldPresentation(input: FieldInput, registry: ExactFieldSignatures): ExplanationPresentation | undefined {
   const { gameCode, field, choice } = input;
   if (!gameCode || !choice?.capturedAt || !Object.hasOwn(registry, gameCode)) return;
   const token = registry[gameCode]?.[field]?.[choice.capturedAt.sequence];
   if (!token) return;
+  const portable = (operandRevalidations as Readonly<Record<string, string>>)[token];
+  if (portable) {
+    const bound = portableOperand(input, choice);
+    if (!bound) return;
+    const plan = field === 'result' ? undefined : planReading(bound);
+    const digest = field === 'result' ? exactFieldDigest(bound) : plan?.signature;
+    if (digest !== portable) return;
+    const text = plan?.text ?? resolutionSentence(input.clause, input.palette, choice);
+    if (!text || text === input.legacy) return;
+    return { status: 'composed_qualified', text, variant: 'exact-' + token };
+  }
   const digest = exactFieldDigest(input);
   // An already admitted field can have a second independently reviewed
   // certificate. Both full digests are bound. Removing or replacing the
   // original registry entry also invalidates its revalidation.
-  if (!digest || (token !== digest && (reviewedRevalidations as Readonly<Record<string, string>>)[token] !== digest)) {
+  // The bound repair reader adds the click, footprint and ordered prefix.
+  // Require both the original certificate and its reviewed successor.
+  const boundRepair = choice.criterion === 'field-repair.model-consensus-and-independent-rewrite.v1'
+    && (repairRevalidations as Readonly<Record<string, string>>)[token] === digest;
+  if (!digest || (token !== digest && !boundRepair && (reviewedRevalidations as Readonly<Record<string, string>>)[token] !== digest)) {
     const planned = planReading(input);
     if (!planned || planned.signature !== token) return;
     return { status: 'composed_qualified', text: planned.text, variant: 'exact-' + token };

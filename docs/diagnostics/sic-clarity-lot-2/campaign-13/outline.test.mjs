@@ -25,3 +25,20 @@ test('A second outline beside a recolored one is insufficient to identify a movi
   outline(after,13,0);
   assert.equal(outlineReturn(c,r,boards),undefined);
 });
+
+test('A retained outline probe must reproduce one complete comparison, including its Check',()=>{
+  const ref='outline:epoch:1:revision:1:frame:0123456789abcdef';
+  const actions=['ACTION2','ACTION4','ACTION3','ACTION1'];
+  const comparison={probe:actions[0],alternative:actions[1],witnessedReturns:0,alternativeReturns:0,otherInputs:12,
+    nearestAlternatives:actions.slice(1).map(action=>({action,returns:0,deferred:false})),evidence:[],criterion:'encounter_order'};
+  const options=new Map(actions.map(action_ref=>[action_ref,{command:{action_ref,data:{}},box:null,marker:false,repeated:false}]));
+  const at={observationRef:ref,stepIndex:0,sequence:0,level:1};
+  const scan=rows=>captureChoiceRationale(inputChoiceRationale(comparison,0,null,options,[ref],'current',[],rows),at);
+  const hollow=scan([[1,1,1,1,1],[1,0,0,0,1],[1,1,1,1,1]]);
+  const solid=scan([[1,1,1,1,1],[1,1,1,1,1],[1,1,1,1,1]]);
+  assert.notDeepEqual(hollow.expected,solid.expected);
+  assert.match(outlineReading(hollow,'expectation',[]),/^After Down/);
+  assert.equal(outlineReading({...hollow,expected:solid.expected},'expectation',[]),undefined);
+  assert.equal(outlineReading({...hollow,goal:undefined},'expectation',[]),undefined);
+  assert.equal(outlineReading({...hollow,evidence:[]},'expectation',[]),undefined);
+});

@@ -26,6 +26,10 @@ on:
       - docs/diagnostics/sic-clarity-lot-2/campaign-3/common-integration/import.test.mjs
       - docs/diagnostics/sic-clarity-lot-2/campaign-3/common-integration/returned.json
       - src/sic/clarity-continuity.ts
+      - src/sic/decision-reading.ts
+      - src/sic/transfer-contact.ts
+      - src/sic/outline-reading.ts
+      - src/sic/resolution-explanation-migration.ts
       - src/sic/explanation-match.ts
       - docs/diagnostics/sic-clarity-lot-2/campaign-5/retained.test.mjs
       - src/sic/exact-field-reviews.json
