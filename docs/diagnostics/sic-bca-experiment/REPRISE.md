@@ -12,3 +12,7 @@ Le contrôle `node docs/diagnostics/prismes-playground/replay.mjs` retrouve le p
 - **Existant à comparer.** Les classifications par changement d’état de public-input-exploration, les expériences préparées, test-observed-compositions et les couvertures de joint-catalogue-views ne suffisent pas à déclencher ces deux décisions sur la référence. Ne pas fournir de rôle au décideur depuis le banc.
 
 Mesurer d’abord le passage réel du L2 puis poursuivre jusqu’à la fin du jeu ou au premier blocage. Même protocole, une session native depuis L1, entrées publiques uniquement. Le candidat devrait privilégier une nouvelle source, puis répondre d’après sa valeur. Retirer uniquement la préférence pour la source absente devrait pouvoir provoquer une relecture. Retirer la liaison valeur–réponse devrait faire perdre la justification du choix. Comparer les tickets et les retours, pas seulement le compteur. Prévoir des interfaces permutées et des contre-exemples. Le résultat reste expérimental.
+
+## Série 1 · Première exécution native
+
+Le témoin relancé depuis L1 termine L1 en 34 actions et consomme le temps actif du L2 en 459 actions supplémentaires. Première exécution de la famille de mesure avec les mêmes plafonds et les seules observations publiques, six crédits en 4, 4, 4, 4, 7, 6 gestes. Ce résultat de développement doit être reproduit avec les prédictions capturées avant la commande et dans Chromium. Vérifier à part les retraits de preuve, le transfert et la continuité avant toute intégration. Aucune publication demandée.
