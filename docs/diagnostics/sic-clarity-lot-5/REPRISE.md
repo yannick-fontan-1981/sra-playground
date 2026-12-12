@@ -1,3 +1,13 @@
+# PR 325 · Fusion vérifiée et préparation du paquet de main
+
+GitHub confirme la fusion de #325 à `405f7fb9a28a0383ff344d6c6210d88adfc98b79` sur main. Aucune différence de fichier avec la tête `d4f3d6b469d2098228b60f97eb5bb8e0861c1876` de codex/sic-clarity-lot-5. Site v389 `094653f54428c25ce0a52314a46d3d1c19ff869c` préservé pendant la reconstruction. Le suivi hors main conserve ses propres commits pour ne pas déplacer la source de la livraison.
+
+Contrôle direct sur SS07, 16539490157 et 16537583499, empreinte `6fc69c53c3f14e825504560c0d659a99b20a2c91606c887607c4bd21b1f268e8`. Les 219 commandes et décisions, observations, exécutions, preuves et retours de 16598581029 conservent les choix du lot 2. Les 1 647 champs de 16599136936 et de 16587298838 concordent ainsi que 2 682 citations. Les 314 sauts sur 23 témoins ont été suivis. Pour SS01 et SS05 les registres de main sont inchangés. Les 175 lignes de continuité concordent avec 48820070406. En reprenant les bornes d’étapes GitHub de C9, le run 48931859054 mesure 10,13 min murales, 51,15 min cumulées, un pic de 13 groupes et 35,19 min jusqu’au dernier contrôle. Les durées précédentes isolent les rejeux dans ces étapes.
+
+Prochaine vérification sur la fusion, contrôler le paquet 48993735627 contre les 512 empreintes et les 5 728 entrées de 16598741275, surveiller les répétitions de continuité 48993735611 et de rejeux stricts 48993735614, vérifier l’arbre Git `9bf78abb92555933629af9819a08e2cfa29d4608` et les accès avant publication privée. Après livraison, tester en priorité SS09, LS20 et SS07 depuis L1 dans le panneau ordinaire.
+
+Suivi précédent `cee144fb70a5607c4483c924667a08a7ae0cb9d7` sur `docs/sic-lot-5-livraison-20261212`.
+
 # PR 325 · Qualification de la tête et des images avant fusion
 
 Le 12 décembre 2026. Branche codex/sic-clarity-lot-5 `d4f3d6b469d2098228b60f97eb5bb8e0861c1876`, arbre `9bf78abb92555933629af9819a08e2cfa29d4608`. Main `0831c47de2efed3467355569a24bf52a3ac141e9` inclus, 111 commits d’avance et aucun de retard. La fusion de test `0e6d0f7066bff0c781c8a0593dc8be464ed9dca5` n’a aucun écart de fichier. Site v389 `094653f54428c25ce0a52314a46d3d1c19ff869c`, accès inchangés.
