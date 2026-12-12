@@ -1,45 +1,33 @@
-# Reprendre Inner Voice · IV-07
+# Reprendre Inner Voice · IV-08
 
-[Bilan IV-06](iv06/README.md) · [SS11](iv06/ss11.md) · [Vérification](iv06/verification.md) · [Prompt à copier](PROMPT-IV-07.md) · [Reprise IV-06 archivée](https://github.com/yannick-fontan-1981/sra-playground/blob/3351fa261c9a61822d1162bb06c0e510cfbf3159/docs/diagnostics/inner-voice/REPRISE.md)
+[Bilan IV-07](iv07/README.md) · [Preuve SS11](iv07/ss11.md) · [Qualification](iv07/verification.md) · [Prompt IV-08](PROMPT-IV-08.md) · [Reprise IV-07 archivée](https://github.com/yannick-fontan-1981/sra-playground/blob/db11dae04ec24b5fb6e4cb117518147ee1603148/docs/diagnostics/inner-voice/REPRISE.md)
 
-Branche `docs/inner-voice-20261211` de `yannick-fontan-1981/sra-playground`. Gel SS11 et transfert 9a996bf732e2af4186acc12460d9392082a4c11d. Qualification GitHub 724dce1d2935ed20d160bd3a31be6ab67a93e84b. Dernier code exploratoire vérifié localement et poussé 7026f58a590dd1912af104d5984f2a79866f5ca7, suivi des bilans et de la reprise. Dernier main vérifié 0831c47de2efed3467355569a24bf52a3ac141e9. Vérifier les références distantes avant toute modification. Aucun changement du produit pendant IV-06, aucune intégration sur main, aucun déploiement.
+Branche docs/inner-voice-20261211 du dépôt yannick-fontan-1981/sra-playground. Bilan poussé 5d2aa547a0d40316c34a95a2eb57b48eeaf77892 suivi de cette reprise. Code du banc qualifié 90e11bc0c7cf4332599f7436567bd5727a81fd85, [run 48995347452](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48995347452). Lecteur dcf577e5355f389d2ba4bc94c18ccc8d602ab72c. Gel initial e74803e5b3e189911ee6250bb0c112c1394cfb9a, supplément 5db16da891f88b8af13520604bd2973fe55b6435. Dernier main contrôlé 405f7fb9a28a0383ff344d6c6210d88adfc98b79. Le spécialiste et les admissions ont changé sur main. Relever à nouveau les deux têtes, comparer et garder les branches séparées. Pas de fusion ni de déploiement IV-07.
 
 ## Contrôles depuis la racine
 
-Node 24, npm ci, Python 3, Playwright avec Chromium installé ou variable CHROMIUM_PATH. La continuité réutilise les tickets archivés. Ne pas écraser les preuves historiques. Le rejeu des 48 cas est un contrôle de non-régression sur une réserve consommée.
+Node 24, npm ci, Python 3, NumPy, Pydantic 2, Playwright, Chromium installé ou variable CHROMIUM_PATH. Le premier script rejoue l'ensemble de la reprise IV-07, continuité SIC incluse sur les lots archivés. Préserver les reçus, aucune option d'écriture. Le script manuel utilise Vite sur une boucle locale. L'export SS04 exige l'archive native dans sic-clarity-lot-1. Le lecteur et les parcours du site sont distincts.
 
 ```bash
 set -e
 D=docs/diagnostics/inner-voice
-node "$D/test.mjs"
-node "$D/lecture.mjs"
-node "$D/temoins.mjs"
-node "$D/iv03/common.test.mjs"
-node "$D/iv03/prsm-test.mjs"
-node "$D/iv03/ss10.mjs"
-node "$D/iv03/transversal.mjs"
-node "$D/iv03/lecture.mjs"
-python3 -B "$D/iv03/test-lecture.py"
-node --test --test-concurrency=1 tests/inner-voice-*.test.ts tests/sic-resolution-summary.test.ts
-python3 -B "$D/iv04/receipts.py"
-python3 -B "$D/iv04/continuity.py"
-node "$D/iv05/control.test.mjs"
-node "$D/iv05/reserve.mjs" | diff - "$D/iv05/reserve.json"
-node "$D/iv05/compare-actor.mjs"
-node "$D/iv05/check.mjs"
-python3 -B "$D/iv05/browser-check.py" "$D/iv05/browser-reports.json"
-node "$D/iv05/reader.mjs"
-python3 -B "$D/iv05/reader-test.py"
-node "$D/iv06/compare.mjs"
-node "$D/iv06/effects-check.mjs"
-node "$D/iv06/prsm-verify.mjs"
-node "$D/iv06/transfer.mjs"
-python3 -B "$D/iv06/browser-verify.py"
-node "$D/iv06/reader.mjs"
-python3 -B "$D/iv06/reader-test.py"
-npm run typecheck
+P=$D/iv07
+bash "$P/controls-resume.sh"
+node "$P/controls-parent.mjs"
+node "$P/controls-native.mjs"
+python3 -B "$D/iv06/browser-verify.py" "$P/controls-browser.json"
+node "$P/verify-passive.mjs"
+python3 -B "$P/native.py"
+python3 -B "$P/reserve.py" | diff - "$P/reserve.json"
+node "$P/transfer.mjs"
+node "$P/compare.mjs"
+node "$P/frames.mjs"
+python3 -B "$P/reader.py"
+python3 -B "$P/manual.py"
 ```
 
-## Premier contrôle de compréhension
+Pour vérifier les 23 relevés à la source, extraire l'artefact iv07-results 16625119466 puis passer son dossier à compare.mjs. S'il n'est plus disponible, les commandes de rejeu figurent dans [verification.md](iv07/verification.md). Ne pas remplacer les chronométrages d'origine. Les témoins sur Slate et Zephyr sont consommés comme les quatre mondes précédents.
 
-Comparer les deux extrémités du déplacement A53 puis A54 du parcours complet à l'entrée A95. Le premier Up de la préparation échange déjà les deux positions. Il interrompt le second. Première prédiction de l'observateur additionnel à A54. A122 et A184 conservent les coins du support. À A185 le motif composite échappe à la reconnaissance. Aucune règle d'échange n'a encore conduit le choix. Les parcours IC et ICM finissent les trois expériences à A52, aucun ne résout le niveau en 240 gestes. Garder le témoin A56 → A63 et les retards de I et de C seuls. L'épreuve suivante doit distinguer l'effet acquis, son usage et la nécessité de le conserver.
+## Première lecture
+
+A53 apprend l'échange avec le motif, A54 consomme la preuve, A59 déplace le motif dans l'axe du contrôle, A62 rouvre le passage et A70 échange les deux acteurs. Sans poursuite de la priorité, A71 annule ce second échange. A78 dépose le motif sur le contrôle avec quatre coins mal prédits. A82 obtient le crédit. Dans le bras perméable, A66 ne transpose pas les deux acteurs à travers le passage fermé et A73 les transpose après ouverture depuis une autre position. Deux modèles rivaux finissent à 88 malgré leurs erreurs. Le résultat principal exige des trajets supplémentaires et un modèle de planification fourni. Aucun transfert autonome démontré.

@@ -2,7 +2,9 @@
 
 **Question directrice.** Le SRA peut-il relire ce qu’il s’était engagé à vérifier, découvrir qu’il a tiré une conclusion trop large et corriger son prochain choix ?
 
-[Essai et résultats](BILAN.md) · [Relecture interactive](Inner-Voice.html) · [12 cohérences du raisonnement](COHERENCES.md) · [Resolution Summary](RESOLUTION-SUMMARY.md) · [Transformation](TRANSFORMATION.md) · [Témoins SS10 et SS11](SS10-SS11.md) · [Bilan IV-03](iv03/README.md) · [Relecture IV-03](iv03/IV-03.html) · [Bilan IV-04](iv04/README.md) · [Bilan IV-05](iv05/README.md) · [Relecture IV-05](iv05/IV-05.html) · [Bilan IV-06](iv06/README.md) · [Relecture IV-06](iv06/IV-06.html) · [Reprise IV-07](REPRISE.md)
+[Essai et résultats](BILAN.md) · [Relecture interactive](Inner-Voice.html) · [12 cohérences du raisonnement](COHERENCES.md) · [Resolution Summary](RESOLUTION-SUMMARY.md) · [Transformation](TRANSFORMATION.md) · [Témoins SS10 et SS11](SS10-SS11.md) · [Bilan IV-03](iv03/README.md) · [Relecture IV-03](iv03/IV-03.html) · [Bilan IV-04](iv04/README.md) · [Bilan IV-05](iv05/README.md) · [Relecture IV-05](iv05/IV-05.html) · [Bilan IV-06](iv06/README.md) · [Relecture IV-06](iv06/IV-06.html) · [Bilan IV-07](iv07/README.md) · [Relecture IV-07](iv07/IV-07.html) · [Reprise IV-08](REPRISE.md)
+
+**IV-07.** Le banc résout SS11 L1 en 82 gestes, vérifiés dans Chromium. Inverser le premier échange puis reprendre coûte trois gestes de plus. Abandonner la priorité juste après le transfert des acteurs laisse le niveau ouvert à 240. La prévision du support échoue encore à A78. Aucun déploiement.
 
 **IV-06.** SS11 achève trois essais à A52 au lieu de A70, mais le détour revient à A63. Un échange observé à A53 est défait aussitôt. Le contrôle exploratoire sépare les prédictions d’arrivée et de motif. Dans deux familles construites, le littéral appris dans PRSM change dix choix après effacement de la partie. Aucune promotion.
 
