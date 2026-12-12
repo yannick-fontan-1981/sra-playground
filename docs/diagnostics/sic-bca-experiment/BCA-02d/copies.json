@@ -1,0 +1,598 @@
+[
+  {
+    "name": "A-all",
+    "counts": {
+      "read/lecture": 10,
+      "null/inactif": 33,
+      "back/retour": 10,
+      "open/ouverture": 1,
+      "deposit/soumission": 1
+    },
+    "early": [
+      {
+        "n": 2,
+        "k": 5,
+        "advice": {
+          "kind": "back",
+          "control": "31,55",
+          "cost": 1,
+          "why": "Un cadre hors du reçu peut rendre les lecteurs. Conserver le motif avant de quitter la vue.",
+          "check": [
+            "same_subjects_and_readers",
+            "inert_or_other_page",
+            "terminal"
+          ]
+        },
+        "actual": [
+          31,
+          28
+        ],
+        "trial": {
+          "cost": 1,
+          "xy": [
+            31,
+            55
+          ],
+          "after": "05cf2653344fac81e8a8db75505133f60221abeb0aec8e251f51362b6e2d3c6e",
+          "state": "NOT_FINISHED"
+        },
+        "omitted": 3,
+        "inert": 3,
+        "withoutChange": "back",
+        "withoutReuse": "back"
+      },
+      {
+        "n": 7,
+        "k": 8,
+        "advice": {
+          "kind": "back",
+          "control": "31,55",
+          "cost": 1,
+          "why": "Ce motif a déjà rendu les lecteurs depuis un reçu. Vérifier les mêmes sujets.",
+          "check": [
+            "same_subjects_and_readers",
+            "inert_or_other_page",
+            "terminal"
+          ]
+        },
+        "actual": [
+          19,
+          7
+        ],
+        "trial": {
+          "cost": 1,
+          "xy": [
+            31,
+            55
+          ],
+          "after": "1494f638c85ced6976f301b60e0347b8f6a352a012ee5911125fc291db123ed8",
+          "state": "NOT_FINISHED"
+        },
+        "omitted": 1,
+        "inert": 1,
+        "withoutChange": "back",
+        "withoutReuse": "back"
+      },
+      {
+        "n": 9,
+        "k": 52,
+        "advice": {
+          "kind": "open",
+          "control": "31,52",
+          "cost": 1,
+          "why": "Le cadre indépendant a changé après une visite. Chercher les choix et relire la demande.",
+          "check": [
+            "visible_choices_and_request",
+            "locked_or_display",
+            "terminal"
+          ]
+        },
+        "actual": [
+          31,
+          36
+        ],
+        "trial": {
+          "cost": 1,
+          "xy": [
+            31,
+            52
+          ],
+          "after": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486",
+          "state": "NOT_FINISHED"
+        },
+        "omitted": 43,
+        "inert": 27,
+        "withoutChange": "hold",
+        "withoutReuse": "open"
+      }
+    ],
+    "premature": {
+      "cost": 1,
+      "xy": [
+        31,
+        52
+      ],
+      "after": "05cf2653344fac81e8a8db75505133f60221abeb0aec8e251f51362b6e2d3c6e",
+      "state": "NOT_FINISHED"
+    },
+    "late": {
+      "cost": 1,
+      "xy": [
+        31,
+        52
+      ],
+      "after": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486",
+      "state": "NOT_FINISHED"
+    },
+    "hold": {
+      "cost": 0,
+      "after": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486",
+      "state": "NOT_FINISHED"
+    },
+    "explore": {
+      "cost": 1,
+      "xy": [
+        16,
+        29
+      ],
+      "after": "709f266d41ad57656bdf063bd40df7bf5ac89b7d6d5c5a632735434f24faa498",
+      "state": "WIN"
+    },
+    "conditional": {
+      "cost": 1,
+      "xy": [
+        16,
+        39
+      ],
+      "after": "709f266d41ad57656bdf063bd40df7bf5ac89b7d6d5c5a632735434f24faa498",
+      "state": "WIN"
+    }
+  },
+  {
+    "name": "B-all",
+    "counts": {
+      "read/lecture": 10,
+      "null/inactif": 33,
+      "back/retour": 10,
+      "open/ouverture": 1,
+      "deposit/soumission": 1
+    },
+    "early": [
+      {
+        "n": 2,
+        "k": 5,
+        "advice": {
+          "kind": "back",
+          "control": "31,55",
+          "cost": 1,
+          "why": "Un cadre hors du reçu peut rendre les lecteurs. Conserver le motif avant de quitter la vue.",
+          "check": [
+            "same_subjects_and_readers",
+            "inert_or_other_page",
+            "terminal"
+          ]
+        },
+        "actual": [
+          31,
+          28
+        ],
+        "trial": {
+          "cost": 1,
+          "xy": [
+            31,
+            55
+          ],
+          "after": "05cf2653344fac81e8a8db75505133f60221abeb0aec8e251f51362b6e2d3c6e",
+          "state": "NOT_FINISHED"
+        },
+        "omitted": 3,
+        "inert": 3,
+        "withoutChange": "back",
+        "withoutReuse": "back"
+      },
+      {
+        "n": 7,
+        "k": 8,
+        "advice": {
+          "kind": "back",
+          "control": "31,55",
+          "cost": 1,
+          "why": "Ce motif a déjà rendu les lecteurs depuis un reçu. Vérifier les mêmes sujets.",
+          "check": [
+            "same_subjects_and_readers",
+            "inert_or_other_page",
+            "terminal"
+          ]
+        },
+        "actual": [
+          19,
+          7
+        ],
+        "trial": {
+          "cost": 1,
+          "xy": [
+            31,
+            55
+          ],
+          "after": "1494f638c85ced6976f301b60e0347b8f6a352a012ee5911125fc291db123ed8",
+          "state": "NOT_FINISHED"
+        },
+        "omitted": 1,
+        "inert": 1,
+        "withoutChange": "back",
+        "withoutReuse": "back"
+      },
+      {
+        "n": 9,
+        "k": 52,
+        "advice": {
+          "kind": "open",
+          "control": "31,52",
+          "cost": 1,
+          "why": "Le cadre indépendant a changé après une visite. Chercher les choix et relire la demande.",
+          "check": [
+            "visible_choices_and_request",
+            "locked_or_display",
+            "terminal"
+          ]
+        },
+        "actual": [
+          31,
+          36
+        ],
+        "trial": {
+          "cost": 1,
+          "xy": [
+            31,
+            52
+          ],
+          "after": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486",
+          "state": "NOT_FINISHED"
+        },
+        "omitted": 43,
+        "inert": 27,
+        "withoutChange": "hold",
+        "withoutReuse": "open"
+      }
+    ],
+    "premature": {
+      "cost": 1,
+      "xy": [
+        31,
+        52
+      ],
+      "after": "05cf2653344fac81e8a8db75505133f60221abeb0aec8e251f51362b6e2d3c6e",
+      "state": "NOT_FINISHED"
+    },
+    "late": {
+      "cost": 1,
+      "xy": [
+        31,
+        52
+      ],
+      "after": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486",
+      "state": "NOT_FINISHED"
+    },
+    "hold": {
+      "cost": 0,
+      "after": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486",
+      "state": "NOT_FINISHED"
+    },
+    "explore": {
+      "cost": 1,
+      "xy": [
+        16,
+        29
+      ],
+      "after": "33929d1990d392a0ffcb070065b7a2a8b01e018d3ce3bc0f831b5ad86b26a65b",
+      "state": "GAME_OVER"
+    },
+    "conditional": {
+      "cost": 1,
+      "xy": [
+        47,
+        39
+      ],
+      "after": "709f266d41ad57656bdf063bd40df7bf5ac89b7d6d5c5a632735434f24faa498",
+      "state": "WIN"
+    }
+  },
+  {
+    "name": "A-without-value",
+    "counts": {
+      "read/lecture": 10,
+      "null/inactif": 33,
+      "back/retour": 10,
+      "open/ouverture": 1,
+      "deposit/soumission": 1
+    },
+    "early": [
+      {
+        "n": 2,
+        "k": 5,
+        "advice": {
+          "kind": "back",
+          "control": "31,55",
+          "cost": 1,
+          "why": "Un cadre hors du reçu peut rendre les lecteurs. Conserver le motif avant de quitter la vue.",
+          "check": [
+            "same_subjects_and_readers",
+            "inert_or_other_page",
+            "terminal"
+          ]
+        },
+        "actual": [
+          31,
+          28
+        ],
+        "trial": {
+          "cost": 1,
+          "xy": [
+            31,
+            55
+          ],
+          "after": "05cf2653344fac81e8a8db75505133f60221abeb0aec8e251f51362b6e2d3c6e",
+          "state": "NOT_FINISHED"
+        },
+        "omitted": 3,
+        "inert": 3,
+        "withoutChange": "back",
+        "withoutReuse": "back"
+      },
+      {
+        "n": 7,
+        "k": 8,
+        "advice": {
+          "kind": "back",
+          "control": "31,55",
+          "cost": 1,
+          "why": "Ce motif a déjà rendu les lecteurs depuis un reçu. Vérifier les mêmes sujets.",
+          "check": [
+            "same_subjects_and_readers",
+            "inert_or_other_page",
+            "terminal"
+          ]
+        },
+        "actual": [
+          19,
+          7
+        ],
+        "trial": {
+          "cost": 1,
+          "xy": [
+            31,
+            55
+          ],
+          "after": "1494f638c85ced6976f301b60e0347b8f6a352a012ee5911125fc291db123ed8",
+          "state": "NOT_FINISHED"
+        },
+        "omitted": 1,
+        "inert": 1,
+        "withoutChange": "back",
+        "withoutReuse": "back"
+      },
+      {
+        "n": 9,
+        "k": 52,
+        "advice": {
+          "kind": "open",
+          "control": "31,52",
+          "cost": 1,
+          "why": "Le cadre indépendant a changé après une visite. Chercher les choix et relire la demande.",
+          "check": [
+            "visible_choices_and_request",
+            "locked_or_display",
+            "terminal"
+          ]
+        },
+        "actual": [
+          31,
+          36
+        ],
+        "trial": {
+          "cost": 1,
+          "xy": [
+            31,
+            52
+          ],
+          "after": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486",
+          "state": "NOT_FINISHED"
+        },
+        "omitted": 43,
+        "inert": 27,
+        "withoutChange": "hold",
+        "withoutReuse": "open"
+      }
+    ],
+    "premature": {
+      "cost": 1,
+      "xy": [
+        31,
+        52
+      ],
+      "after": "05cf2653344fac81e8a8db75505133f60221abeb0aec8e251f51362b6e2d3c6e",
+      "state": "NOT_FINISHED"
+    },
+    "late": {
+      "cost": 1,
+      "xy": [
+        31,
+        52
+      ],
+      "after": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486",
+      "state": "NOT_FINISHED"
+    },
+    "hold": {
+      "cost": 0,
+      "after": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486",
+      "state": "NOT_FINISHED"
+    },
+    "explore": {
+      "cost": 1,
+      "xy": [
+        16,
+        29
+      ],
+      "after": "709f266d41ad57656bdf063bd40df7bf5ac89b7d6d5c5a632735434f24faa498",
+      "state": "WIN"
+    },
+    "conditional": {
+      "cost": 1,
+      "xy": [
+        16,
+        39
+      ],
+      "after": "709f266d41ad57656bdf063bd40df7bf5ac89b7d6d5c5a632735434f24faa498",
+      "state": "WIN"
+    }
+  },
+  {
+    "name": "B-without-value",
+    "counts": {
+      "read/lecture": 10,
+      "null/inactif": 33,
+      "back/retour": 10,
+      "open/ouverture": 1,
+      "deposit/soumission": 1
+    },
+    "early": [
+      {
+        "n": 2,
+        "k": 5,
+        "advice": {
+          "kind": "back",
+          "control": "31,55",
+          "cost": 1,
+          "why": "Un cadre hors du reçu peut rendre les lecteurs. Conserver le motif avant de quitter la vue.",
+          "check": [
+            "same_subjects_and_readers",
+            "inert_or_other_page",
+            "terminal"
+          ]
+        },
+        "actual": [
+          31,
+          28
+        ],
+        "trial": {
+          "cost": 1,
+          "xy": [
+            31,
+            55
+          ],
+          "after": "05cf2653344fac81e8a8db75505133f60221abeb0aec8e251f51362b6e2d3c6e",
+          "state": "NOT_FINISHED"
+        },
+        "omitted": 3,
+        "inert": 3,
+        "withoutChange": "back",
+        "withoutReuse": "back"
+      },
+      {
+        "n": 7,
+        "k": 8,
+        "advice": {
+          "kind": "back",
+          "control": "31,55",
+          "cost": 1,
+          "why": "Ce motif a déjà rendu les lecteurs depuis un reçu. Vérifier les mêmes sujets.",
+          "check": [
+            "same_subjects_and_readers",
+            "inert_or_other_page",
+            "terminal"
+          ]
+        },
+        "actual": [
+          19,
+          7
+        ],
+        "trial": {
+          "cost": 1,
+          "xy": [
+            31,
+            55
+          ],
+          "after": "1494f638c85ced6976f301b60e0347b8f6a352a012ee5911125fc291db123ed8",
+          "state": "NOT_FINISHED"
+        },
+        "omitted": 1,
+        "inert": 1,
+        "withoutChange": "back",
+        "withoutReuse": "back"
+      },
+      {
+        "n": 9,
+        "k": 52,
+        "advice": {
+          "kind": "open",
+          "control": "31,52",
+          "cost": 1,
+          "why": "Le cadre indépendant a changé après une visite. Chercher les choix et relire la demande.",
+          "check": [
+            "visible_choices_and_request",
+            "locked_or_display",
+            "terminal"
+          ]
+        },
+        "actual": [
+          31,
+          36
+        ],
+        "trial": {
+          "cost": 1,
+          "xy": [
+            31,
+            52
+          ],
+          "after": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486",
+          "state": "NOT_FINISHED"
+        },
+        "omitted": 43,
+        "inert": 27,
+        "withoutChange": "hold",
+        "withoutReuse": "open"
+      }
+    ],
+    "premature": {
+      "cost": 1,
+      "xy": [
+        31,
+        52
+      ],
+      "after": "05cf2653344fac81e8a8db75505133f60221abeb0aec8e251f51362b6e2d3c6e",
+      "state": "NOT_FINISHED"
+    },
+    "late": {
+      "cost": 1,
+      "xy": [
+        31,
+        52
+      ],
+      "after": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486",
+      "state": "NOT_FINISHED"
+    },
+    "hold": {
+      "cost": 0,
+      "after": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486",
+      "state": "NOT_FINISHED"
+    },
+    "explore": {
+      "cost": 1,
+      "xy": [
+        16,
+        29
+      ],
+      "after": "33929d1990d392a0ffcb070065b7a2a8b01e018d3ce3bc0f831b5ad86b26a65b",
+      "state": "GAME_OVER"
+    },
+    "conditional": {
+      "cost": 1,
+      "xy": [
+        47,
+        39
+      ],
+      "after": "709f266d41ad57656bdf063bd40df7bf5ac89b7d6d5c5a632735434f24faa498",
+      "state": "WIN"
+    }
+  }
+]

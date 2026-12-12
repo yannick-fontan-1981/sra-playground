@@ -1,3 +1,7 @@
+# BCA-02d · Série 2 · Retours et ouverture sur les archives
+
+Après [640be18d](https://github.com/yannick-fontan-1981/sra-playground/commit/640be18d364b767f655cb7736bd31ba0a6a1d9b2), [quatre relectures, deux histoires](BCA-02d/conduites.md). Les propositions isolées d’A2, A7 et A9 atteignent les écrans d’A5, A8 et A52. À A9, masquer la différence locale rend l’observateur indécis. Sur la banque, le premier essai à gauche termine déjà la partie en échec dans la variante B. Les deux reçus sont reproductibles. Prochaine série, chercher les faux retours, les faux verrous et les commandes ambiguës.
+
 # BCA-02d · Série 1 · Départ et critères du 12 décembre 2026
 
 Branche `experiment/sic-bca-02d-acces-20261212` depuis [c9db72b1](https://github.com/yannick-fontan-1981/sra-playground/commit/c9db72b10abd18c2640c11734213450bd06efbea). [Protocole avant code](BCA-02d/PROTOCOLE.md). Reprise de BCA-02, 02b et 02c réussie sous Node 24.24.0, dont 220 tickets, planche, archives, relevé de livraison et mutations, neuf tests ciblés et six reçus de 02c. Comparaisons GitHub de chemins depuis e2b16336 et fdc25ec6 conformes. Main observé 0831c47d. Étape suivante, retrouver les commandes à partir des seules vues et comparer les propositions aux envois historiques.
