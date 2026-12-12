@@ -1,0 +1,41 @@
+// The IV-06 ranker remains before the native filter and arbitrator. In the
+// wider arm, expose all native walking destinations, independent of ranking.
+import {registerHooks} from 'node:module';
+import assert from 'node:assert/strict';
+import {laboratory} from '../iv06/lab.mjs';
+export async function measure(policy,observer){
+  const hook=registerHooks({load(url,ctx,next){
+    const out=next(url,ctx);
+    const insert=(needle,extra)=>{
+      const src=String(out.source);
+      assert.equal(src.split(needle).length,2,needle);
+      out.source=src.replace(needle,extra);
+    };
+    if(url.endsWith('/observed-actor-composition.ts')&&policy){
+      const key='const choices=[continued,resumeCalibration,calibration,retained,reverseExchangeOffer';
+      insert(key,`globalThis.iv07.offerSource=()=>({
+        original:[...frontier,...directOffers],
+        directions:ink=>observedDirections(h,ink),
+        paths:()=>scene.actors.flatMap(actor=>{
+          if(actor.ink!==scene.active.ink&&(!h.available.includes('ACTION6')||
+            h.guarded.includes(JSON.stringify([scene.active.ink,scene.active.cell,'ACTION6',actor.ink]))))return [];
+          return [...walks(scene,h,actor).values()].flatMap(({cell,route})=>{
+            if(!route.length||route.length>Math.min(16,remaining))return [];
+            const test=JSON.stringify(['stance',actor.ink,actor.cell,cell]);
+            if(h.guarded.includes(test)||route.some(s=>refutedMovement(scene,h,s)))return [];
+            return [atOpportunity(scene,h,actor,route,'compare_reachable_positions',0,test,cell)];
+          });
+        })
+      }); `+key);
+    }
+    if(url.endsWith('/iv05/ss11-native.mjs')&&policy){
+      const start="observe('prepare',beforeAct);",end="observe('acquire',effect);";
+      insert(start,'globalThis.iv07.before(beforeAct,board.frame); '+start);
+      insert(end,end+' globalThis.iv07.after(iv,effect,draft.before.frame,board.frame);');
+    }
+    return out;
+  }});
+  globalThis.iv07=observer;
+  try{return await laboratory(policy);}
+  finally{hook.deregister();delete globalThis.iv07;}
+}
