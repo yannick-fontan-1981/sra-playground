@@ -1,0 +1,57 @@
+name: SIC lot 1 · focused ordinary review
+on:
+  push:
+    branches: [codex/sic-clarity-lot-1]
+    paths: [docs/diagnostics/sic-clarity-lot-1/campaign-11/request.json]
+permissions:
+  contents: read
+jobs:
+  focused:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Check the retained decisions before replay
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/summary"
+          mkdir -p "$dir"
+          if test -f scripts/review-sic-lot1-focused.mjs; then
+            node scripts/review-sic-lot1-focused.mjs "$dir"
+          fi
+      - name: Build and replay the ordinary SIC timeline from L1
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/browser-runtime/node_modules/playwright/index.mjs
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/summary"
+          npm ci > "$dir/install.log" 2>&1
+          npm install --prefix "$RUNNER_TEMP/browser-runtime" --no-save --package-lock=false playwright@1.56.1 > "$dir/playwright.log" 2>&1
+          "$RUNNER_TEMP/browser-runtime/node_modules/.bin/playwright" install chromium >> "$dir/playwright.log" 2>&1
+          npm run build > "$dir/build.log" 2>&1 || { tail -32 "$dir/build.log" | cut -c1-260; exit 1; }
+          sha256sum dist/index.html dist/assets/*js > "$dir/bundle.sha256"
+          node scripts/verify-sic-lot1-ordinary.mjs browser "$dir" ISOS,GIGO
+      - name: Check shared admissions and retained witnesses
+        if: always()
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/summary"
+          git diff --exit-code --stat -- scripts/sic-choice-rationale-reviewed.json src/sic/choice-rationale-reviewed.json
+          node scripts/verify-sic-integration-retained.mjs > "$dir/integration.json"
+          node scripts/validate-sic-clarity-lot-3-admissions.mjs > "$dir/lot3.log"
+          shopt -s nullglob
+          node --test --test-concurrency=1 tests/sic-*ordinary*.test.* tests/sic-lot1-{grip,circuit}.test.* tests/sic-exact-field-{catalogue,reviews}.test.mjs tests/sic-lot1-focused*.test.* > "$dir/tests.log" 2>&1 || { tail -60 "$dir/tests.log" | cut -c1-250; exit 1; }
+          tail -10 "$dir/tests.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lot1-focused-${{ github.sha }}
+          path: ${{ runner.temp }}/summary
+          retention-days: 90
