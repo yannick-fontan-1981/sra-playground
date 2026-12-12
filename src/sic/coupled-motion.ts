@@ -848,7 +848,12 @@ export function createSicVerifyCoupledRoute(): NativeFamily<Proposal> {
         remainingRoute: projected && route && route.actions.length > index + 1
           ? { actions: route.actions.slice(index + 1), expected: route.expected.slice(index + 1) } : null };
       if (contact) return receipt;
-      return { events: [], reviewEvidence: route ? projected
+      // Preserve the unique match itself. The planner's zero-vector fallback is not a measurement.
+      const probe = !route && !won ? { resolutionObservation: {
+        schema: 'sic.pair-probe-return.v1', beforeRef: before.observation_ref, afterRef: after.observation_ref,
+        previous, detected: measured, match, command: command.action_ref,
+      } } : {};
+      return { events: [], ...probe, reviewEvidence: route ? projected
         ? 'Both pieces reached their projected positions.'
         : 'The returned positions differ from the joint forecast. SIC stops the planned sequence.'
         : describeCoupledProbe(second, previous) };

@@ -267,8 +267,8 @@
     },
     {
       "game": "GLOB",
-      "sourceSha": "7f8293b2ffd15077414e98a827f1f7c50bc97ba4",
-      "runId": 48476838310,
+      "sourceSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
+      "runId": 48575696496,
       "levelActions": [
         4,
         2,
@@ -299,6 +299,36 @@
           "action": 4
         },
         {
+          "level": 2,
+          "gesture": 1,
+          "action": 5
+        },
+        {
+          "level": 2,
+          "gesture": 2,
+          "action": 6
+        },
+        {
+          "level": 3,
+          "gesture": 1,
+          "action": 7
+        },
+        {
+          "level": 3,
+          "gesture": 2,
+          "action": 8
+        },
+        {
+          "level": 3,
+          "gesture": 3,
+          "action": 9
+        },
+        {
+          "level": 3,
+          "gesture": 4,
+          "action": 10
+        },
+        {
           "level": 4,
           "gesture": 1,
           "action": 11
@@ -324,8 +354,8 @@
           "action": 79
         }
       ],
-      "question": "Forme d'instruction distincte du surlignage ; origine choisie ; relecture commune A74–75 ; composition finale.",
-      "review": "glob-7f8293b2-field-review.json",
+      "question": "A1 et A7, départ central. A2–4, deux parcours et une cible. A5–6, instruction isolée. A8–10, interruption et répétition. A74–75, comparateur encore absent.",
+      "review": "glob-cadbd207-field-review.json",
       "scope": "Full chronological baseline review plus independently checked final source deltas."
     },
     {
@@ -1546,5 +1576,5 @@
       "scope": "Full chronological baseline review plus independently checked final source deltas."
     }
   ],
-  "anchorCount": 231
+  "anchorCount": 237
 }

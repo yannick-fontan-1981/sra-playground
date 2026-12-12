@@ -1,4 +1,4 @@
-import { populationClarityChoice, populationUnconfirmedColors, populationPlacementReturnFocus, measurePopulationPlacementReturn, type PopulationPlacementIntent } from './population-placement-clarity.ts';
+import { populationClarityChoice, populationUnconfirmedColors, populationPlacementReturnFocus, measurePopulationPlacementReturn, readPopulationPlacementReturn, type PopulationPlacementIntent } from './population-placement-clarity.ts';
 import { maximumInjectiveMatching } from '../logos-engine/v5-reference-population-calculus.ts';
 import { composeVacancyMoves } from './vacancy-composition.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
@@ -734,11 +734,28 @@ export function createSicVerifyReferencePlacement(family = verifyReferencePlacem
       if (after.levels_completed > before.levels_completed) return { matched: true, seal_prefix: true,
         reason: 'official_boundary', sic_need: { id: proposal.needId, status: 'satisfied' } };
       const choice = proposal.route?.[index] ?? proposal.choice;
+      // This proof is made on the two public rasters of the very step being
+      // returned. Neither later colors nor a suffix's final roster are inputs.
+      const continuingReturn = (scene: Scene, selected: Cell | null = null) => {
+        if (before.level_epoch !== after.level_epoch || before.state !== after.state
+          || before.observation_ref === after.observation_ref) return {};
+        const explanation = proposal.steps?.[index]?.resolutionExplanation as { choice?: { facts?: PopulationPlacementIntent } } | undefined;
+        const intent = explanation?.choice?.facts;
+        if (!intent || 'ACTION' + intent.command !== choice.command.action_ref || key(intent.cell) !== key(choice.cell)
+          || (intent.phase === 'select' ? !selected || key(selected) !== key(choice.cell)
+            : !choice.expected || !intent.expected || key(choice.expected) !== key(intent.expected))) return {};
+        const result = measurePopulationPlacementReturn(intent, scene, first, second,
+          before.observation_ref, after.observation_ref, selected);
+        if (!result?.after || intent.phase === 'select' && !result.selection
+          || !readPopulationPlacementReturn(result, before.observation_ref, after.observation_ref)) return {};
+        return { resolutionObservation: result };
+      };
       if (choice.command.action_ref === 'ACTION6') {
         const scene = selectionScene(proposal.local.scene, choice.cell, first, second);
         const selected = scene && selectedPopulationCell(scene, second);
         const matched = !!scene && (!proposal.route || !!selected && key(selected) === key(choice.cell));
-        return { matched, seal_prefix: !matched || index + 1 >= proposal.actions.length,
+        return { ...(matched && scene && selected && index + 1 < proposal.actions.length ? continuingReturn(scene, selected) : {}),
+          matched, seal_prefix: !matched || index + 1 >= proposal.actions.length,
           reason: matched ? 'selection_marker_observed' : 'selection_unconfirmed' };
       }
       const scene = index > 0 ? measureReferencePopulation(first, proposal.local.scene) as Scene | null : proposal.local.scene;
@@ -748,7 +765,8 @@ export function createSicVerifyReferencePlacement(family = verifyReferencePlacem
         return { matched: false, seal_prefix: true, reason: 'neighbor_placement_did_not_complete_reference' };
       }
       const neighborChange = scene && measured?.destination && changedNeighbors(scene, measured.next, choice.cell, measured.destination).length > 0;
-      return { matched, seal_prefix: !matched || !!neighborChange || index + 1 >= proposal.actions.length,
+      return { ...(matched && scene && !neighborChange && index + 1 < proposal.actions.length ? continuingReturn(scene) : {}),
+        matched, seal_prefix: !matched || !!neighborChange || index + 1 >= proposal.actions.length,
         reason: matched ? 'population_return_measured' : 'population_effect_contradicted' };
     },
     record(before, after, _command, first, second, proposal, index, animation) {

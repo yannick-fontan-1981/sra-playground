@@ -161,6 +161,28 @@ function locateActor(rows: NativeRows, { actor, pitch }: GlyphRouteMemory): Nati
   return matches.length === 1 ? matches[0]! : null;
 }
 
+/** Read the three measurements on a single public frame. A partial gauge,
+ * ambiguous actor or truncated display cannot attest to an arrival. */
+export function measuredFogDisplay(rows: NativeRows, carry: FogGlyphCarry, hiddenInk: number) {
+  const { memory, display, oriented } = carry;
+  const { actor, pitch, reserve } = memory;
+  const [l, t, r, b] = display.box;
+  const width = rows[0]?.length;
+  if (!width || !Number.isInteger(pitch) || pitch < 1 || pitch > width || pitch > rows.length
+    || !rows.every(row => row.length === width) || actor.length !== pitch ** 2
+    || l < 0 || t < 0 || r >= width || b >= rows.length || r < l || b < t
+    || reserve.left < 0 || reserve.right > width || reserve.active === reserve.depleted
+    || !Number.isInteger(reserve.cost) || reserve.cost <= 0) return;
+  const cells = reserveCells(rows, carry);
+  if (!cells.length || cells.length !== (oriented?.dots.length ?? reserve.right - reserve.left)
+    || cells.some(ink => ink !== reserve.active && ink !== reserve.depleted)) return;
+  const pixels = cells.filter(ink => ink === reserve.active).length;
+  if (pixels % reserve.cost) return;
+  const at = locateActor(rows, memory);
+  const glyph = at && readFogDisplay(rows, carry, hiddenInk);
+  if (at && glyph) return { at, glyph, units: pixels / reserve.cost };
+}
+
 function visibleTarget(rows: NativeRows, local: FogGlyphRoute): Target | null {
   const { carry: { display, memory: { peerScale, pitch }, oriented }, at } = local;
   if (oriented) {
@@ -183,7 +205,40 @@ function visibleTarget(rows: NativeRows, local: FogGlyphRoute): Target | null {
   return peers.length === 1 ? peers[0]! : null;
 }
 
-function scanFog(rows: NativeRows, local: FogGlyphRoute, ref: string, rotationContact = false): FogGlyphRoute {
+/** Locate the first displacement in the public animation before citing an entry. */
+export function fogEntryFrame(frames: readonly NativeRows[], local: FogGlyphRoute, step: FogGlyphStep) {
+  const { memory } = local.carry;
+  const move = cycleMoves.find(([key]) => key === step.action);
+  if (!move || !step.entry || step.entry[0] !== local.at[0] + move[1] * memory.pitch
+    || step.entry[1] !== local.at[1] + move[2] * memory.pitch) return;
+  for (const [i, rows] of frames.entries()) {
+    const at = locateActor(rows, memory);
+    if (!at || same(at, local.at)) continue;
+    // The first unambiguous displacement must reach the selected entry.
+    return same(at, step.entry) ? i + 1 : undefined;
+  }
+}
+
+/** Re-read the map without issuing evidence or updating the route memory. */
+export function measureFogDiscovery(beforeRows: NativeRows, afterRows: NativeRows, local: FogGlyphRoute, step: FogGlyphStep) {
+  if (!local?.carry?.memory?.reserve || !local.positions || !local.glyph || local.target || !step.band?.vector
+    || !step.entry || !same(step.entry, step.to)) return;
+  const { carry, hiddenInk } = local;
+  const before = measuredFogDisplay(beforeRows, carry, hiddenInk), after = measuredFogDisplay(afterRows, carry, hiddenInk);
+  if (!before || !after || !same(before.at, local.at) || before.units !== local.units || !match(before.glyph, local.glyph)
+    || !match(before.glyph, after.glyph) || same(before.at, after.at) || visibleTarget(beforeRows, local)) return;
+  const [dx, dy] = step.band.vector;
+  const x = after.at[0] - step.entry[0], y = after.at[1] - step.entry[1];
+  if (x * dy !== y * dx || x * dx + y * dy <= 0) return;
+  const { target, atlas } = scanFog(afterRows, { ...local, at: after.at });
+  if (!target) return;
+  const newlySeen = local.positions.filter(at => !same(at, after.at) && !local.atlas[pointKey(at)] && atlas[pointKey(at)]
+    && !pixelsAt(afterRows, at, carry.memory.pitch).includes(hiddenInk));
+  const open = newlySeen.find(at => atlas[pointKey(at)] === 'floor');
+  if (newlySeen.length) return { before, after, target, tiles: newlySeen.length, open };
+}
+
+function scanFog(rows: NativeRows, local: FogGlyphRoute, ref?: string, rotationContact = false): FogGlyphRoute {
   const { carry: { memory: { pitch, floor, reserve, bandInks }, stations }, at, hiddenInk } = local;
   const seen = visibleTarget(rows, local), previous = local.target;
   const sameTarget = seen && previous && same(seen.at, previous.at) && match(seen.glyph, previous.glyph);
@@ -223,7 +278,7 @@ function scanFog(rows: NativeRows, local: FogGlyphRoute, ref: string, rotationCo
     atlas[key] = 'wall';
   }
   const measured = rotationContact ? at : rotation.length === 1 ? rotation[0] : undefined;
-  return { ...local, atlas, target, bands: strips, refs: [...local.refs.slice(-7), ref],
+  return { ...local, atlas, target, bands: strips, refs: ref === undefined ? local.refs : [...local.refs.slice(-7), ref],
     samples: measured ? [...local.samples.slice(-23), { at: measured, tick: local.tick }] : local.samples };
 }
 

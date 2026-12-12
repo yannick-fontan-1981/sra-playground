@@ -8,6 +8,7 @@ import { publicCompletionFrames } from './observed-role-completion.ts';
 import { exhaustedGroupTests } from './group-test-exhaustion.ts';
 import { describeUnresolvedScopeReturn } from './observed-group-effects.ts';
 import { scopeChoiceRationale, scopeOptionFacts, type ScopeChoiceBasis } from './choice-scope-rationale.ts';
+import type { SubsetExperimentReturn } from './subset-experiment-clarity.ts';
 
 export const subsetExperimentId = 'sic_subset_experiment';
 const objective = 'G_official_completion';
@@ -185,6 +186,10 @@ export function createSicSubsetExperiment(): NativeFamily<SubsetProposal> {
       memory.lastAttemptRef = after.observation_ref;
       const scene = measureSubsetScene(rows);
       if (!scene) return { events: [] };
+      const returnBasis = { schema: 'sic.subset-experiment-return.v1' as const,
+        beforeRef: before.observation_ref, afterRef: after.observation_ref, point: proposal.choice.point,
+        total: scene.boxes.length, candidatesBefore: proposal.domain.possible.length,
+        completedLevel: after.levels_completed > before.levels_completed ? before.level_epoch : null };
       let frameIndex = -1;
       const feedback = subsetFeedback(rows, frames.length ? frames : [returned], scene, index => { frameIndex = index; });
       const { shape } = proposal.choice;
@@ -237,9 +242,16 @@ export function createSicSubsetExperiment(): NativeFamily<SubsetProposal> {
         let verdict: 'refuted' | 'undecided' | 'supported' = 'supported';
         if (!remaining.length || (strategy === 'confirm_candidate' && matchesGroup && feedback.label === 'LOCAL')) verdict = 'refuted';
         else if (!matchesGroup || strategy === 'access_smaller_group') verdict = 'undecided';
+        const resolutionObservation: SubsetExperimentReturn = { ...returnBasis, phase: 'feedback',
+          candidatesAfter: memory.possible.length, feedback: { response: feedback.label, firstGroup: observed.size,
+            example: center(testedCell),
+            matchesChosenGroup: matchesGroup, modelRefuted: !remaining.length,
+            firstFrame: resolutionCompletion ? winningOnset + 1 : animation && onset >= 0 ? onset + 1 : null,
+            lastFrame: animation ? frameIndex + 1 : null,
+            onlyCandidate: remaining.length === 1 ? center(scene.boxes[remaining[0]!]!) : null } };
         return { events: [{ kind: 'sic_observed_scope_feedback', result: feedback.label, tested: observed.size,
           candidates: memory.possible.length, modelRefuted: !remaining.length, observation: after.observation_ref }],
-          ...finding(verdict, `${measured}${discrepancy} ${result}${finalCandidate}`), ...(resolutionCompletion ? { resolutionCompletion }
+          ...(!returnBasis.completedLevel || resolutionCompletion ? { resolutionObservation } : {}), ...finding(verdict, `${measured}${discrepancy} ${result}${finalCandidate}`), ...(resolutionCompletion ? { resolutionCompletion }
             : resolutionAnimation ? { resolutionAnimation } : {}) };
       }
       const next = measureSubsetScene(returned);
@@ -256,7 +268,10 @@ export function createSicSubsetExperiment(): NativeFamily<SubsetProposal> {
         const button = scene.controls.find((control: Scene['controls'][number]) => center(control.bbox).every((value, axis) => value === proposal.choice.point[axis]));
         const animation = viewFrame >= 0 && button ? { frameIndex: viewFrame,
           bounds: encloseReturnRegions(button.bbox, scene.boxes), comparison: 'tracked_sites' as const } : undefined;
-        return { events: [], ...finding(verdict, observation), ...(animation ? { resolutionAnimation: animation } : {}) };
+        const resolutionObservation: SubsetExperimentReturn = { ...returnBasis, phase: 'navigation',
+          candidatesAfter: memory.possible.length, navigation: { visibleBefore: scene.focus.length,
+            visibleAfter: next.focus.length, newlyVisible: newCells } };
+        return { events: [], resolutionObservation, ...finding(verdict, observation), ...(animation ? { resolutionAnimation: animation } : {}) };
       }
       if (feedback?.status === 'partial_propagation_unknown') return { events: [], ...finding('undecided',
         'The animation spread beyond the first group and stopped short of the full board. SIC keeps the possible answers open because neither of its two predicted responses was observed.') };

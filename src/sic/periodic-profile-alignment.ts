@@ -170,7 +170,7 @@ function hasProfileControls(observation: NativeObservation): boolean {
 
 /** Describe a public measurement already used to learn the selected direction. */
 export function observeMeasuredProfileDirection(before: NativeObservation, command: NativeCommand,
-  rows: NativeRows, returned: NativeRows, frames: readonly NativeRows[]) {
+  rows: NativeRows, returned: NativeRows, frames: readonly NativeRows[], after?: NativeObservation) {
   if (!directions.test(command.action_ref) || !hasProfileControls(before)
     || rows.length !== returned.length || rows[0]?.length !== returned[0]?.length) return undefined;
   const measured = measure(rows);
@@ -191,7 +191,14 @@ export function observeMeasuredProfileDirection(before: NativeObservation, comma
     ...layout.gauges.map(({ box: [left, , right, bottom] }) =>
       ({ label: 'Gauge and marked target', box: [left, layout.bottom + 1, right, bottom] as NativeBox })),
   ]);
-  return { reviewEvidence: `${motion} It stayed selected. The other measured patterns stayed the same. ${readings}`,
+  const measuredShift = after && before.level_epoch === after.level_epoch && before.state === after.state
+    && before.levels_completed === after.levels_completed ? { resolutionObservation: {
+      schema: 'sic.profile-direction-return.v1', beforeRef: before.observation_ref, afterRef: after.observation_ref,
+      command: command.action_ref, profile: capturePeriodicProfileReturn({ before, after, layout, previous: sample,
+        returned: shift.next, expectedShifts: null, expectedSelected: sample.selected, frameIndex: null,
+        reverseWasKnown: false, reverseTestedHere: false, routeNeedsReverse: false }),
+    } } : {};
+  return { ...measuredShift, reviewEvidence: `${motion} It stayed selected. The other measured patterns stayed the same. ${readings}`,
     ...(resolutionAnimation ? { resolutionAnimation } : {}) };
 }
 
@@ -200,7 +207,8 @@ function totalsAfter(layout: Layout, sample: Sample, shifts: number[]): number[]
 }
 
 function gaugeReadings(layout: Layout, totals: number[]): string {
-  return layout.gauges.map((gauge, i) => ({ x: gauge.x, reading: `${totals[i]} of ${gauge.height}` }))
+  return layout.gauges.map((gauge, i) => ({ x: gauge.x, reading: totals[i]! > gauge.height
+    ? `${totals[i]} (target ${gauge.height})` : `${totals[i]} of ${gauge.height}` }))
     .sort((first, second) => first.x - second.x).map(({ reading }) => reading).join(', ');
 }
 

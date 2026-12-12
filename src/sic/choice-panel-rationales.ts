@@ -1,7 +1,7 @@
 import type { NativeBox, NativeCommand } from '../logos-engine/v6-native-types.ts';
 import { choiceRationale } from './choice-rationale.ts';
 import { commandTerm } from './choice-input-rationale.ts';
-import { action, check, compareTerms, count, noun, pair, relate, sentences, site, type Clause, type Term } from './reasoning-english.ts';
+import { action, check, compareTerms, count, noun, pair, relate, sentences, site, such, type Clause, type Term } from './reasoning-english.ts';
 
 export type PanelChoicePhase = 'uncover_source' | 'reach_bridge_control' | 'reach_mechanism_control' | 'reach_matching_marker'
   | 'reach_floor_edge' | 'compare_marker' | 'reuse_terrain_change' | 'move_attached_support' | 'align_support'
@@ -134,8 +134,27 @@ export function panelChoice(facts:PanelChoiceFacts,evidence:readonly string[]) {
       requires(noun('transfer',{modifier:'longer'}),noun('test',{of:noun('control',{of:noun('piece',{modifier:'other'})})})));break;
     case 'recheck_direction_after_click': cause=relate('so',action('change',{subject:commandTerm(facts.previousCommand!)??noun('click'),object:noun('board'),tense:'past'}),
       requires(noun('direction',{of:control}),noun('test',{})));break;
-    case 'recheck_prior_level_direction': cause=sentences(action('change',{subject:control,object:noun('board'),tense:'past',destination:{preposition:'at',term:noun('level',{modifier:'earlier'})}}),
-      requires(noun('effect',{of:control}),noun('confirmation'),action('use',{object:noun('arrangement',{modifier:'current'})})));break;
+    case 'recheck_prior_level_direction': {
+      const previous = action('change',{subject:control,object:noun('board'),tense:'past',
+        destination:{preposition:'at',term:noun('level',{modifier:'earlier'})}});
+      const memory = facts.source.recalledDirection as { inputs?: string[]; refs?: string[] } | undefined;
+      const prior = memory?.refs?.[memory.inputs?.indexOf(command.action_ref) ?? -1];
+      const clicks = facts.source.stationaryClickRefs;
+      if (prior && evidence.includes(prior) && /^ACTION[1-4]$/.test(command.action_ref)
+        && !facts.previousCommand && Array.isArray(clicks) && clicks.length === 2 && new Set(clicks).size === clicks.length
+        && clicks.every(ref => typeof ref === 'string' && ref !== prior && evidence.includes(ref))) {
+        cause = sentences(previous, relate('so',
+          action('leave',{subject:count('click',clicks.length),object:noun('board',{article:'this'}),state:'unchanged',tense:'past'}),
+          action('test',{subject:such('SIC'),object:control,purpose:check(action('move',{subject:noun('shape',{article:'a'})}))}), 'comma'));
+        const shape = noun('shape',{article:'a'});
+        expected = sentences(action('compare',{object:noun('shape',{modifier:'visible',plural:true}),
+          destination:{preposition:'after',term:control}}),
+          check(relate('or',relate('or',action('move',{subject:shape}),action('change',{subject:noun('appearance',{of:noun('control',{article:'a'})})})),
+            action('stay',{subject:noun('board'),state:'unchanged'}))));
+      } else cause = sentences(previous, requires(noun('effect',{of:control}),noun('confirmation'),
+        action('use',{object:noun('arrangement',{modifier:'current'})})));
+      break;
+    }
     case 'test_panel_control': {
       const location=control.kind==='input'&&control.point?site(control.point[0]+1,control.point[1]+1,'pixel'):where(target);
       const key=noun('control',{location});

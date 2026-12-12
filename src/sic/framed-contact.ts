@@ -1,3 +1,4 @@
+import { fogGlyphChoice, framedContactChoice, measuredContactTurn } from './fog-glyph-explanation.ts';
 import { framedChoiceRationale } from './choice-route-rationales.ts';
 import { morphologyPairs, type MorphologyPair } from '../logos-engine/v6-morphology-measurements.ts';
 import { ObservedMeter } from '../logos-engine/v6-inventory-caller-context.ts';
@@ -202,6 +203,10 @@ function reviewFogStep(local: FogGlyphRoute, step: FogGlyphStep, observed: NonNu
     case 'fog_transport_landing_measured':
       effect = `Entering at ${position(step.entry)} established a transfer to ${position(state.at)}. SIC can use the connection on later routes. ${changes || 'The displayed motif stayed the same.'}`;
       focus.push({ label: 'Transfer entry', box: footprint(step.entry, pitch) });
+      if (state.target && !local.target) {
+        effect += ` The newly visible area shows an exit candidate at ${position(state.target.at)}.`;
+        focus.push({ label: 'Revealed exit motif', box: state.target.box });
+      }
       break;
     case 'fog_matching_exit_revealed':
       effect = state.target ? `The revealed area shows a framed exit candidate at ${position(state.target.at)}.` : '';
@@ -455,11 +460,11 @@ function trackReserveCue(first: NativeRows, returned: NativeRows, surface: Nativ
 }
 function reviewFramedArrival(first: NativeRows, returned: NativeRows, frames: readonly NativeRows[], body: Body,
   landing: NativePoint, plan: Plan, managed: ManagedFramedPlan | undefined, reserveBand?: FramedReserve, effect?: string,
-  cue?: ReserveCue) {
+  cue?: ReserveCue, turn?: ReturnType<typeof measuredContactTurn>) {
   const { at, pitch } = body;
   const prior = pixelsAt(first, at, pitch), endpoint = pixelsAt(returned, landing, pitch);
   const sameMotif = prior.length === endpoint.length && endpoint.every((ink, index) => ink === prior[index]);
-  const arrival = `The tracked piece reached ${position(landing)}.${sameMotif ? ' Its visible motif stayed the same.' : ''}`;
+  const arrival = `The tracked piece reached ${position(landing)}.${sameMotif ? turn ? ' The moving piece kept its appearance.' : ' Its visible motif stayed the same.' : ''}`;
   const testedExit = plan.contact && pointKey(landing) === pointKey(plan.target) && (!managed || managed.obligation === 'exit');
   const gauge = managed ? measureManagedReserve(first, returned, managed) : reserveBand && {
     from: reserveSteps(first, reserveBand), to: reserveSteps(returned, reserveBand),
@@ -475,6 +480,7 @@ function reviewFramedArrival(first: NativeRows, returned: NativeRows, frames: re
       : undefined;
   const focus = [{ label: 'Tracked piece before the command', box: footprint(at, pitch) },
     { label: 'Observed position of the tracked piece', box: footprint(landing, pitch) }];
+  if (turn) focus.push({ label: 'Rotated motif', box: turn.box });
   if (gauge) focus.push({ label: 'Movement gauge', box: gauge.gauge });
   else if (strip) focus.push({ label: 'Color strip that changed',
     box: [strip.left, strip.row, strip.right - 1, strip.row] });
@@ -633,6 +639,9 @@ function cycleProposal(family: string, plan: { cycle: NonNullable<Proposal['cycl
   const target = cycleSubject(local.layout, step.target), action = { action_ref: step.action, data: {} };
   const walk = 'walk' in step ? step.walk?.slice(0, remaining) ?? [] : [];
   const actions = walk.length > 1 ? walk.map(leg => ({ action_ref: leg.action, data: {} })) : [action];
+  // Compare the display at the decision, never the outcome of the proposed contact.
+  const shown = 'glyphRoute' in plan && inContact && (step.purpose === 'test_color' || step.purpose === 'test_shape')
+    ? readGlyph(rows, plan.glyphRoute.local.layout.shownBox, plan.glyphRoute.local.layout.display.scale) : null;
   const { point: [sx, sy], side, scale } = 'display' in local.layout ? local.layout.display : local.layout.symbol;
   const symbol: NativeBox = [sx, sy, sx + side * scale - 1, sy + side * scale - 1];
   const motifs = 'glyphWorkshop' in plan
@@ -648,6 +657,7 @@ function cycleProposal(family: string, plan: { cycle: NonNullable<Proposal['cycl
           choice: framedChoiceRationale({ kind: 'cycle', purpose: step.purpose, input: command.action_ref, contact: inContact, known,
             current: local.at, target: step.target, step, model: colorProof ? { ...local, colorProof } : local,
             reserve: step.units, distance: step.distance,
+            ...(shown ? { shown } : {}),
             budget: 'budget' in step ? step.budget : undefined, index, tracking: 'tracking' in step ? step.tracking : undefined },
             proofRefs),
           evidence: proofRefs, ...(primaryEvidence ? { primaryEvidence } : {}) } };
@@ -709,11 +719,7 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
     if (!local || !step) return null;
     const { pitch } = local.carry.memory;
     const projection = fogGlyphPrediction(local, step);
-    // Evidence for the forecast is also needed on approach, before
-    // the first command whose landing could turn the glyph.
-    const turnSource = step.need === 'rotation'
-      ? local.carry.rotationWitness ?? (local.carry.oriented ? undefined : local.carry.rotation.evidence)
-      : undefined;
+    // fogGlyphChoice retains the rotation and target witnesses throughout the approach.
     const evidence: [string, ...string[]] = [ref, ...new Set([...local.refs, ...(projection?.refs ?? [])].filter(previous => previous !== ref))];
     const effectKnown = projection && (step.effect !== 'rotation' || step.rotationConfidence === 1);
     const probe = !!step.band || !!step.effect && step.effect !== 'charge' && step.effect !== 'transport' && !effectKnown;
@@ -743,13 +749,7 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
       fogGlyph: { local, step }, needId: need.id, binding: { observation_ref: ref, level_epoch: local.epoch }, actions: [action],
       steps: [{ action, expected_after: { landing: step.band ? null : step.to, glyph: effectKnown ? projection.glyph : null },
         resolutionExplanation: { ...explainFogStep(local, step, observation.palette ?? [], !!effectKnown, projection?.refs[0]),
-          choice: framedChoiceRationale({ kind: 'fog', purpose: step.need, input: step.action, contact: !!step.effect,
-            known: { shape: !!effectKnown && step.effect === 'shape', color: !!effectKnown && step.effect === 'color', rotation: !!effectKnown && step.effect === 'rotation' },
-            current: local.glyph, target: local.target, step, model: local, reserve: local.units, distance: step.distance, index: 0,
-            revealEstimate: step.revealEstimate, band: !!step.band, rotationContacts: step.need === 'rotation' ? fogGlyphAlignmentContacts(local) ?? undefined : undefined,
-            color: local.glyph.ink, targetColor: local.target?.glyph.ink },
-            [...evidence, ...(turnSource ? [turnSource] : []),
-              ...(step.need === 'rotation' && local.target?.evidence ? [local.target.evidence] : [])]) } }],
+          choice: fogGlyphChoice(local, step, evidence, !!effectKnown) } }],
       sicSituationCard: { strategy: selected.id, need: needs[step.need], situation: reason, mode, evidence, agenda: entries,
         triggerCard: card, focus: footprint(local.at, pitch), landing: footprint(step.to, pitch), target,
         addressedRegion: footprint(step.target, pitch), reserve: local.units, steps: step.distance,
@@ -909,6 +909,21 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
       const walk = (!recalled || managed) && plan?.walk && plan.walk.length > 1
         ? plan.walk.slice(0, Math.min(remaining, maximumCommittedActions)) : [];
       const actions = walk.length ? walk.map(step => ({ action_ref: step.command, data: {} })) : [command];
+      // Only the previous settled scene can justify linking a control test to a rule edit.
+      const prior = !plan && !managed && visiblePair && execution?.readPriorDirectionalScene?.(before => {
+        const edits = visiblePair.sites.map(([l,t,r,b]) => {
+          if (l == null || t == null || r == null || b == null || l > r || t > b) return 0;
+          let changed = 0;
+          for (let y = t; y <= b; y++) for (let x = l; x <= r; x++) {
+            if (before[y]?.[x] == null || rows[y]?.[x] == null) return 0;
+            if (before[y]![x] !== rows[y]![x]) changed++;
+          }
+          return changed;
+        });
+        return edits.filter(Boolean).length === 1 ? edits : null;
+      });
+      const priorEdit = prior && prior.family === 'sic_verify_sequence_edits' && prior.afterRef === ref
+        && prior.levelEpoch === observation.level_epoch ? prior : undefined;
       return { status: 'proposed', kind: family, actions, action, plan, target, surface, inset, needId: need.id, pair,
         ...(managed && rotation ? { managed, rotation } : {}),
         ...(fallback && body ? { adoptedBody: body } : {}),
@@ -916,11 +931,12 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
         steps: actions.map((action, index) => ({ action, expected_after: walk[index]?.landing ?? null,
           ...(walk[index] ? { landingBefore: walk[index]!.beneath } : {}),
           resolutionExplanation: { ...explainFramedWalk(plan, managed, walk[index], index, !!inset),
-            choice: framedChoiceRationale({ kind: managed ? 'managed' : 'initial', purpose: managed?.obligation ?? (plan ? 'contact' : 'control'),
+            choice: framedContactChoice({ kind: managed ? 'managed' : 'initial', purpose: managed?.obligation ?? (plan ? 'contact' : 'control'),
               input: action.action_ref, contact: !!plan?.contact, inset: !!inset, trials: local.trials,
               known: { rotation: !!rotation, shape: false, color: false }, current: body, target, step: walk[index] ?? plan,
               model: { pair, inset, surface, blocked: local.blocked, tested: local.tested }, route: managed ?? plan, reserve: managed?.reserve,
-              distance: managed?.steps, budget: managed?.budget, index }, evidence) } })),
+              distance: managed?.steps, budget: managed?.budget, index,
+              ...(priorEdit ? { priorEdit } : {}) }, priorEdit ? [...evidence, priorEdit.beforeRef] : evidence) } })),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSituationCard: { strategy, mode: managed ? mode : plan?.contact ? 'solving' : 'exploration',
           need: managed ? transit ? 'Match the color and orientation and reach the exit within the reserve'
@@ -1346,7 +1362,12 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
             const [next] = await morphologyPairs(second, 'eligible_components');
             const rotation = next.length === 1 && observedFramedRotation(proposal.pair, next[0]!,
               pixelsAt(first, plan.landing, pitch), after.observation_ref);
-            if (rotation) state.rotation = rotation;
+            if (rotation) {
+              state.rotation = rotation;
+              const turn = measuredContactTurn(first, second, proposal.pair.sites);
+              if (turn) return reviewFramedArrival(first, second, frames, body, plan.landing, plan, proposal.managed, state.reserveBand,
+                `The motif at ${position(turn.at)} rotated by a ${turn.amount} turn. The other motif stayed the same.`, cue, turn);
+            }
           }
           return reviewFramedArrival(first, second, frames, body, plan.landing, plan, proposal.managed, state.reserveBand, undefined, cue);
         } else {

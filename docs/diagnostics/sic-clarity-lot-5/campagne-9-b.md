@@ -1,0 +1,29 @@
+# Série B · Suivre une poussée et reconnaître une permutation imprévue
+
+La relecture porte sur 85 décisions de sept niveaux, dont huit encore absentes du registre de campagne 8. Les trois champs ont été comparés séparément avec le rendu qualifié de départ. La sélection éditoriale retient huit Why, cinq Check et sept Observed. Les vingt champs étaient orange. Les notes de SS06 et SS08 restent à 4,4/5. Cette relecture ne couvre pas tous leurs niveaux.
+
+## SS06 · 29 décisions
+
+**Niveau 4, A188–189.** À A188, le corps rouge recouvre le motif de l’appui attendu. Les deux positions sont bonnes. La première lecture ne retrouve pas cet appui. Après enregistrement des gestes précédents, le motif connu permet de le retrouver dans la même image. À A189, Down avance le rouge en ligne 11, colonne 15. La poussée prévue par Left concerne la charge en colonne 13 et l’amènerait en colonne 12. Aucune permutation n’est établie.
+
+**Niveau 6, A255–260 et A268–273.** Le rouge puis l’orange s’alignent pour la même réflexion. L’orange rejoint l’itinéraire en passant par la ligne 14. Le rouge reste alors sur sa destination en ligne 7, colonne 10. Les Why conservent le nombre de mouvements nécessaires pour la pièce active et la projection distincte de Space.
+
+**Niveau 7, A309–316.** A309 place l’orange en ligne 5, colonne 13. Les quatre Down suivants déplacent le motif de la charge, successivement des lignes 6 à 7, 7 à 8, 8 à 9 et 9 à 10. La pièce entre chaque fois dans la case libérée. L’hérité citait les deux passages. Le candidat de campagne 8 comptait les pixels modifiés et perdait cette information. Le nouveau retour permet de regarder l’image 3 où les positions se lisent ensemble. Le masque complet de la charge se décale d’un pixel à chaque image. La pièce rouge reste en ligne 7, colonne 14. Les passages en ligne 10, colonne 11 et en ligne 14, colonne 16 montrent leurs deux motifs ouverts avant, pendant et après chaque poussée. Ils étaient déjà ouverts. Ces gestes ne prouvent donc ni une ouverture ni sa cause. À A315, le premier contrôle manque à nouveau un appui masqué. La relecture de la même image le retrouve.
+
+**A325–326 et A334–338.** Les Why de A325 et A337 situent le dernier pas à gauche, de la colonne 12 à la colonne 11 en ligne 7. Ils indiquent aussi l’arrivée possible en ligne 12, colonne 16. L’orange fait ce trajet en premier. A334 donne la main au rouge. Les raisons de A326 et A338 restent héritées parce qu’elles situent le réflecteur diagonal utilisé par Space.
+
+## SS08 · 56 décisions
+
+**Niveau 3, A94–111.** À A97, le dernier pas à droite aligne l’orange en ligne 11, colonne 9. A98 éprouve la réflexion. A100 sélectionne la violette, puis A101 la place en ligne 11, colonne 13.
+
+À A102, le Why sépare le pas à droite du transfert éventuel de la violette vers la ligne 12, colonne 15. Le Check ajoute la position attendue de l’orange et le déplacement supposé du réflecteur en colonne 15. Le retour hérité listait quatre positions. Le nouveau retour nomme l’inversion prouvée à l’image 3. La violette portant la marque atteint la case initiale de l’orange en ligne 15, colonne 14. L’orange occupe la case initiale de la violette en ligne 11, colonne 13. Le motif initial du réflecteur est à nouveau visible en ligne 11, colonne 14. Cela suffit à justifier une révision. Rien ici n’explique le mécanisme interne du changement. La commande suivante est une sélection, à A103. Le texte hérité y conserve les deux positions, que le candidat ne situe pas.
+
+À A106, l’échange entre les deux pièces était prévu. Après la sélection à A107, Space déplace la violette seule à A108. Le contour avant la commande correspond à sa case d’arrivée. Le Why distingue la pièce sélectionnée de la pièce transférée. À A110–111, la partenaire de l’échange est désormais une charge. Les deux cases sont inversées, sans preuve d’ouverture.
+
+**A116–132 et A138–150.** À A117 et A139, Down devait faire bouger la violette et le réflecteur. Le contrôle situe les deux déplacements prévus et la pièce immobile. La grille finale reste identique à la grille de départ. L’Observed hérité conserve la différence entre position prévue et position constatée. À A119 et A122, le Check puis l’Observed permettent de suivre la violette et la charge dans les deux sens. Leur permutation ne prouve pas l’ouverture d’un passage. À A124, les positions des pièces restent fixes tandis que le motif change de case. Le candidat qui réduit le contrôle à la seule position de l’orange est écarté. A128–129 conservent l’échange horizontal. A131 confirme l’autre projection de la violette. À A141, le compteur de pixels perd l’échange des deux pièces. À A149 le dernier pas de gauche place l’orange pour la réflexion de A150.
+
+**Niveaux 4, 6 et 7.** A160 garde le diagnostic de l’appui masqué. A218 conserve l’image où les deux destinations sont occupées ensemble. A337 distingue le changement imprévu de l’image 4 et les deux appuis modifiés à l’image 5. À A338 l’ouverture reste une prévision à contrôler. A381 distingue l’arrivée de la pièce et le motif que la lecture ne confirme pas. L’appui non confirmé à A390 est identifié à A391. La révision de A392 conserve les deux positions mesurées.
+
+## Reproduction
+
+[verify-c9-b.py](verify-c9-b.py) lit les deux flux depuis le niveau 1. Il réutilise le repérage indépendant de [verify-c8-b.py](verify-c8-b.py), recalcule les masques et compare les prévisions au geste effectivement proposé. Le mode `--baseline` vérifie les prémisses visuelles de campagne 8. Le mode `--rendered` vérifie les champs des 85 décisions, dont le texte et la couleur des vingt choix éditoriaux. Les autorisations passent séparément par le registre commun. Les coordonnées et les couleurs de référence appartiennent au contrôle. Le producteur générique reçoit les positions, la grille et les images publiques du geste.

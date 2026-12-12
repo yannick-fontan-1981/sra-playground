@@ -1,0 +1,176 @@
+name: SIC lot 5 post-merge comparison
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/sic-clarity-lot-5]
+    paths: ['.github/workflows/sic-lot5-reprojection.yml','scripts/verify-sic-lot5-reprojection.mjs','scripts/sic-exact-field-catalogue.mjs','scripts/build-sic-exact-field-reviews.mjs']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Reconcile two parents before any replay
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          D=docs/diagnostics/sic-clarity-lot-5/delivery
+          git fetch --depth=1 --no-tags origin 967759ce09ab477871d52d7cfac154a56109024f 0831c47de2efed3467355569a24bf52a3ac141e9 1e48ce6c03513fe87ef14be3f751fe5031a7fd01
+          python "$D/combine.py"
+          python "$D/reconcile-producers.py"
+          for id in 16539490157 16537583499; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "/tmp/$id.zip"
+          done
+          python docs/diagnostics/sic-clarity-lot-2/delivery/ss07-shared.py /tmp/16539490157.zip /tmp/16537583499.zip
+          npm ci
+          node scripts/validate-sic-clarity-lot-3-admissions.mjs
+          node scripts/build-sic-choice-rationale-registry.mjs > /tmp/registry.log
+          node scripts/verify-sic-integration-retained.mjs
+          git diff --exit-code --stat -- src scripts
+  compare:
+    # Historical C9 re-projection is defined only for the unchanged C9 producers.
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      RENDER_RUN: '48815224516'
+      RENDERER: '00753456cbd47c47a9a2257e20cc30fd9a589e65'
+      SOURCE: '8cb573a00d84ff78d026c197ac3d396958070533'
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 436616e57f3899d5ded245da4f267a27b24c39ae
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: |
+          npm ci
+          node --check scripts/verify-sic-lot5-reprojection.mjs
+          node --input-type=module -e "import {readFieldReviews} from './scripts/sic-exact-field-catalogue.mjs'; const r=readFieldReviews(); console.log('REVIEWED',r.records.size)"
+          git fetch --depth=1 --no-tags origin "$SOURCE"
+          # The sole permitted data delta is rederived and checked below.
+          git diff --quiet "$SOURCE" HEAD -- src package.json package-lock.json ':!src/sic/exact-field-reviews.json'
+          git show "$SOURCE:src/sic/exact-field-reviews.json" > "$RUNNER_TEMP/native-registry.json"
+          git show "$SOURCE:docs/diagnostics/sic-clarity-lot-5/reader-admissions.json" > "$RUNNER_TEMP/preceding.json"
+          node --input-type=module <<'NODE'
+          import {readFileSync} from 'node:fs';
+          import assert from 'node:assert/strict';
+          const old=JSON.parse(readFileSync(process.env.RUNNER_TEMP+'/native-registry.json'));
+          const current=JSON.parse(readFileSync('src/sic/exact-field-reviews.json'));
+          const delta=JSON.parse(readFileSync('docs/diagnostics/sic-clarity-lot-5/campagne-9-signatures.json'));
+          assert.equal(delta.source,process.env.SOURCE);
+          const prior=JSON.parse(readFileSync(process.env.RUNNER_TEMP+'/preceding.json')).entries;
+          const entries=JSON.parse(readFileSync('docs/diagnostics/sic-clarity-lot-5/reader-admissions.json')).entries;
+          const key=e=>[e.game,e.action,e.field].join('/');
+          const byKey=new Map(entries.map(e=>[key(e),e]));
+          const approved=new Map(delta.changes.map(e=>[key(e),e]));
+          assert.equal(byKey.size,entries.length);
+          assert.equal(approved.size,delta.changes.length);
+          const priorIds=new Set(prior.map(key));
+          assert.equal(priorIds.size,prior.length);
+          assert.equal(priorIds.size,2698);
+          assert.ok(delta.changes.every(c=>!['SS01','SS05','SS07'].includes(c.game)));
+          const additions=delta.changes.filter(e=>!priorIds.has(key(e)));
+          assert.equal(entries.length,prior.length+additions.length);
+          const rebound=additions.filter(e=>e.before!==null);
+          assert.equal(rebound.length,0);
+          for(const e of additions){
+            const next=byKey.get(key(e));
+            assert.equal(next.signature,e.signature);
+            assert.equal(e.before,null);
+            assert.equal(e.previousStatus,'prewritten');
+          }
+          for(const entry of prior){
+            const change=approved.get(key(entry));
+            const next=byKey.get(key(entry));
+            if(!change)assert.deepEqual(next,entry);
+            else{
+              assert.equal(entry.signature,change.before);
+              assert.equal(next.signature,change.signature);
+              assert.equal(entry.inherited,next.inherited);
+            }
+          }
+          const protectedChecks=prior.filter(e=>e.game==='SS07'&&e.retained&&e.field==='expectation');
+          assert.equal(protectedChecks.length,219);
+          const priorDelta=JSON.parse(readFileSync('docs/diagnostics/sic-clarity-lot-5/campagne-4-signatures.json'));
+          const additional=new Set(priorDelta.changes.filter(x=>x.game==='SS07'&&x.field==='expectation').map(key));
+          assert.equal(additional.size,196);
+          let renewed=0;
+          for(const check of protectedChecks){
+            const id=key(check), next=byKey.get(id);
+            if(!additional.has(id)||!approved.has(id))assert.deepEqual(next,check);
+            else {
+              const c=approved.get(id);
+              assert.equal(c.previousText,c.text);
+              assert.deepEqual(next,{...check,source:process.env.SOURCE,signature:c.signature});
+              renewed++;
+            }
+          }
+          assert.equal(renewed,0);
+          console.log('SS07 checks verified',protectedChecks.length,'additional signatures refreshed',renewed);
+          for (const {game,action,field,before,signature} of delta.changes) {
+            const i=action-1;
+            assert.equal(old[game]?.[field]?.[i]??null,before);
+            assert.match(signature,/^[a-f0-9]{64}$/);
+            assert.equal(current[game][field][i],signature);
+            const list=(old[game]??={})[field]??=[];
+            while(list.length<=i)list.push(null);
+            list[i]=signature;
+          }
+          assert.deepEqual(old,current);
+          NODE
+      - name: Rebuild reviewed signatures from the merged native source
+        run: |
+          gh run download 48803174819 --pattern 'verified-*-1' -D before
+          # The previous audit is read only through its rendered snapshots and field comparisons.
+          find before -type f ! -name '*-browser.json' ! -name 'fields.json' -delete
+          for i in $(seq 1 80); do
+            status=$(gh run view "$RENDER_RUN" --json status --jq .status)
+            [[ "$status" == completed ]] && break
+            sleep 15
+          done
+          test "$(gh run view "$RENDER_RUN" --json conclusion --jq .conclusion)" = success
+          gh run download "$RENDER_RUN" --pattern 'verified-*-1' -D native
+          for group in native/verified-*-1/*; do
+            test "$(cat "$group/renderer.sha")" = "$RENDERER"
+            mv "$group" native/
+          done
+          node --max-old-space-size=6400 scripts/verify-sic-lot5-reprojection.mjs "$SOURCE" native before report
+      - name: Recheck the four editorial reviews against the activated Chromium fields
+        run: |
+          D=docs/diagnostics/sic-clarity-lot-5
+          mkdir check
+          for g in SS06 SS08 SS09; do
+            (cd native; zip -q -0 "../check/verified-$g.zip" "$g/fields.json" "$g/source.sha" "$g/run.jsonl.audit.jsonl" "$g/$g-browser.json")
+          done
+          python "$D/verify-c7-a.py" --rendered check/verified-SS0{6,8,9}.zip --out report/series-a.json
+          # Verify the revised approach premise and then the original C6 alignment.
+          python "$D/verify-c7-b.py" native --rendered native --out report/series-b.json
+          python "$D/verify-c7-c.py" native/LS20,LS19,TR87 > report/series-c.json
+          python "$D/verify-c8-a.py" native/SS09 --rendered > report/revisions.json
+          python "$D/verify-c8-b.py" native --rendered native --out report/relay8.json
+          python "$D/verify-c8-c.py" native/LS20,LS19,TR87 > report/reserve8.json
+          python "$D/verify-c9-a.py" native/SS09 --rendered > report/premises9.json
+          python "$D/verify-c9-b.py" native --rendered native --out report/relay9.json
+          python "$D/verify-c9-c.py" native/LS20,LS19,TR87 --rendered native/LS20,LS19,TR87 > report/reserve9.json
+          python "$D/verify-c9-d.py" native --rendered native > report/series-d9.json
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RENDER_RUN/jobs?per_page=100" > report/renderer-jobs.json
+      - name: Reconstruct the 21-game register and verify all navigation receipts
+        run: |
+          git fetch --no-tags --depth=1 origin 34f49d5bd391e9d053b7c048dc2fff901a763a55
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16537799991/zip" > qualification.zip
+          python docs/diagnostics/sic-clarity-lot-5/collect-c9-receipts.py "$SOURCE" "$RENDERER" "$RENDER_RUN"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sic-lot5-main-comparison-${{ github.run_attempt }}
+          path: report/
+          retention-days: 60

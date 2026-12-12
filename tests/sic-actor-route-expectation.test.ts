@@ -28,7 +28,24 @@ async function source(row: any) {
   const raw = proposal.steps[row.index]!.resolutionExplanation!.choice!;
   assert.equal(raw.criterion, 'actors.follow_required_route');
   assert.deepEqual(raw.facts.forecast, row.choice.facts.forecast);
-  assert.deepEqual(raw.expected, row.choice.expected);
+  if (row.type === 'selected_actor') {
+    // Traction was observed on the partner. The current leg still belongs
+    // to the requested actor, who will move only after the selection.
+    const { actor, select } = raw.facts;
+    assert.ok(row.memory.roles[actor as number].pull);
+    assert.equal(row.memory.roles[select as number].pull, undefined);
+    assert.equal((raw.facts.routeLeg as ActorChoiceFacts['routeLeg'])?.actor, select);
+    assert.equal(raw.facts.relayStep, undefined);
+    assert.deepEqual({ kind:'selection', guard:'selected_actor', selection:{ from:actor, to:select } },
+      row.choice.facts.forecast);
+    assert.deepEqual(actorRouteExpectedClause(row.choice.facts.forecast),
+      row.choice.expected);
+    assert.equal(renderSentence(raw.expected!, row.before.palette),
+      'Check whether the selection mark moves from the green piece at row 7, column 8 to the orange piece at row 7, column 7. '
+      + 'Check whether the green piece and the orange piece stay in place.');
+  } else {
+    assert.deepEqual(raw.expected, row.choice.expected);
+  }
   const before = await measure(row.before, row.sequence - 1, session);
   const after = await measure(row.after, row.sequence, session);
   const captured = captureChoiceRationale(raw, { observationRef: before.observation_ref, sequence: row.sequence - 1,
@@ -38,6 +55,24 @@ async function source(row: any) {
   assert.ok(text);
   return { family, proposal, raw, captured, text, before, after, session };
 }
+
+test('without evidence of traction the same click retains the joint pose and the selection check', async () => {
+  const row = corpus.evidence.find((entry: any) => entry.type === 'selected_actor');
+  const memory = structuredClone(row.memory);
+  delete memory.roles[row.choice.facts.actor].pull;
+  const family = createObservedActorComposition();
+  family.restore(memory);
+  const before = await measure(row.prefixBoard, row.prefixRevision, row.binding.split(':epoch:')[0]);
+  const proposal = await family.propose(before, row.prefixBoard.frame, [], 500 - row.prefixRevision);
+  assert.deepEqual(proposal?.actions, row.actions);
+  const choice = proposal!.steps[row.index]!.resolutionExplanation!.choice!;
+  assert.equal(choice.criterion, 'actors.relay_selection');
+  const facts = choice.facts as unknown as ActorChoiceFacts;
+  assert.equal(facts.routeLeg, undefined);
+  assert.equal(facts.relayStep?.pieces.length, 2);
+  assert.equal(renderSentence(choice.expected!, row.before.palette),
+    'Check whether the selection mark moves from the green piece to the orange piece at row 7, column 7 while both pieces stay in place.');
+});
 
 for (const row of corpus.evidence) test(`a native ${row.type} forecast is retained before the command and remains immutable after its return`, async () => {
   const { family, proposal, captured, text, before, after } = await source(row);
@@ -71,8 +106,8 @@ test('the expected reflector and passages come from the retained model, includin
   assert.match(reflected.text, /1 reflector moves from row 11, column 15 to row 10, column 15/);
   const row = corpus.evidence.find((entry: any) => entry.type === 'relay_pose_multiple_fields');
   const { text, raw } = await source(row);
-  assert.match(text, /7 passages open between row 8, column 13 and row 14, column 13/);
-  assert.match(text, /7 passages close between row 8, column 7 and row 14, column 7/);
+  assert.match(text, /7 passages open in column 13, rows 8–14/);
+  assert.match(text, /7 passages close in column 7, rows 8–14/);
   const forecast = structuredClone(raw.facts.forecast) as Extract<ActorRouteForecast, { kind: 'pose' }>;
   const opening = forecast.fields.find(field => !field.before && field.after)!;
   const reversed = { ...forecast, fields: forecast.fields.map(field => field === opening ? { ...field, before: true, after: false } : field) };

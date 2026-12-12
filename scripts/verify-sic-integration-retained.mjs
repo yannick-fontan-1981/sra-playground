@@ -350,15 +350,183 @@ const pinnedCatalogues = {
     "5ba7b6f1c40510c34974c9540848a9eed2aea8735a7847b62dad7dc43694f6c9"
   ]
 };
+// PR 325. Validate the actual producers before undoing only the recorded
+// substitutions. The older checks below run on the reconstructed main catalogues.
+const lot5Join = {
+  "src/sic/reasoning-english.ts": [
+    "51bae6e64bec60421459388dd9934a9a03eb3c54d3b48d043bb3a61b6eedf8fb",
+    "84c0cdfaf69fd8a4ef5825d9c2ce7d01536637ecc1417747d99c7446232ac078"
+  ],
+  "src/sic/resolution-reasoning.ts": [
+    "ecc126356e41ffee70c63139454138e5c6a18555b9244fd501e8c226a3ad6711",
+    "d6a79384e5d63c8c7539aa6fc618b1789981942f75d18f3e5a922095d575c062"
+  ],
+  "src/sic/resolution-language-en.ts": [
+    "5276b366270750d4995ba97bbb53a427a073c27fc69c31fbe54b99e70d8c4051",
+    "e5c75a27b7ea6cc0a583c07987e83130f9f2312f66b423de47bf22c00baf3b78"
+  ],
+  "src/sic/resolution-summary.ts": [
+    "d1059563c221c9aee2734c94638ad52f7d24203771740b6fdb86e7280fc8947d",
+    "33233577e48f5f01020d4309721b8612b8f1be33d6c98030e992119ffdcab1c9"
+  ],
+  "src/sic/completion-evidence.ts": [
+    "fa04f22234bbb24c59df7f95397c761774dbb4aee7c27475bf3f58a7c5b934af",
+    "edc61ad5f3a95e8485516f592f2dfb880f1f827cd85d6ff37284fd237f1c2e78"
+  ],
+  "src/sic/choice-input-rationale.ts": [
+    "dc40a76e0f10c67f567253ff87736f65bc91e976088b77e1525cf6b5c710849b",
+    "02e84d39801d8eed401c9e36394a637d6a37fd5762d002a95bcbc2728900bb3b"
+  ],
+  "src/sic/choice-prepared-rationale.ts": [
+    "1bd5fb754d4e6483255a63962dc36ccc0959eea656af67d9c652c90ba020b449",
+    "5744ddecdd189571fee6450727074de9621d5b85d21913cc4bdf9f2da1427f27"
+  ],
+  "src/sic/test-prepared-effects.ts": [
+    "c4adf1e187f8adc84f0f8cb03875f4cd7ba54839a0bf2861c17b201e7d91387a",
+    "3e4ffca7547d10c7664d634bd3e03b952c2fec7ce31df1ffe8b646ffd6c6ee32"
+  ],
+  "src/sic/public-input-exploration.ts": [
+    "b2bf29ee03754b2335aee8573430f9adac2205e5a4efe309b9d49e96299939ba",
+    "660e5dfa9419694fac87b2f2d799daadfa1cc570e2cccb283e7d246ba3da9fbd"
+  ],
+  "src/sic/input-return.ts": [
+    "f268a38096e4d2c638801aa2f958f80d0dcd9d9bc671896f1441e276de072f37",
+    "4084a2512f1b8ff16523fcfe3ae4e901fa0aa314bbcd5ca82b722ce9d6393406"
+  ],
+  "src/sic/choice-actor-rationales.ts": [
+    "4dd5191635c8788052e3360b793fdc458922ae6d46e63c5bd0e844e305752cbe",
+    "75af8968bd54c3b9592516ff28fb6f535a208c0f03f34d9495982de8563274a2"
+  ],
+  "src/sic/observed-actor-composition.ts": [
+    "e4b50bec176f0418004ea0c65cec192fe54a5e38da8d1a32e88ed7776ac5a2d2",
+    "74d41a30eb717809cedc0a5bc5dfafdcc504f50d9f164e81d0a397d1aec6497f"
+  ],
+  "src/sic/choice-route-rationales.ts": [
+    "80ea191f1e27c53c73ce640c0e409a3bfc2fefe60395b5bc96769a4f237f6971",
+    "105d17989072e31db01590c6df48845cb3a8ecf01f108e09a12a21c3ab02eaa4"
+  ],
+  "src/sic/framed-contact.ts": [
+    "27a642cab7934d438d867cfa708c7cf2ed1d214f28b4862d48d8c04243cd3b88",
+    "6af7b0a63fbe6ea9c7dd353d3ba7c5d2c7b0d21d89d38935df4138953267a083"
+  ]
+};
+const lot5Parents = {
+  "docs/diagnostics/sic-choice-rationale-109/review-ft09.json": [
+    "03d3201fb8c174a4ee155f7d1ca774477b4d2c9a05e6391dffb67a772fb34bfa",
+    "7208e493c18ce1cc1bbd86f9b60ab103c4dabab9110a81463abd4fe6cd31b02e",
+    {
+      "src/sic/choice-rationale.ts": "a7a87bb4dd1aa56443fd54f967a0f9ac11feb90a681260d7adfc2704d26e37db",
+      "src/sic/reasoning-english.ts": "5df49a699de929bf96f952fae063da0cc2c83faf2797327da3ffeb8599bea136",
+      "src/sic/resolution-reasoning.ts": "9a384c0a9ca8154903cfe194754a3ae3e9caa1972f142686e1b6a5f6784b3b8e",
+      "src/sic/resolution-language-en.ts": "d37b823a5df0e9e71b54db997686dfe5ecaf0ea3130c2678f1ceedf0363bff6d",
+      "src/sic/resolution-summary.ts": "59ad213a1495c916bac137bb7ccef19ee46b0c72901d0ffba56476b0db3dc9fe",
+      "src/sic/completion-evidence.ts": "239b9bf0c5c7069c16adbe3116599a9eb64e6541a8d5ae0a0a989ea5dfa62fb5",
+      "src/logos-engine/v6-native-runtime.ts": "03a00ed54325a35d6d1fe652c64120bbaed4bf129778a9eb00e467d24f9a18e6"
+    }
+  ],
+  "docs/diagnostics/sic-choice-rationale-109/review-esct.json": [
+    "4402293b5ba486082434f8153e050729ce61eea431a68ed356030f3b0e6cea88",
+    "4ca04875603faa7f4a2ab804a8f258b7f8969d5c021f82f143056b77d4e27ad5",
+    {
+      "src/sic/choice-rationale.ts": "a7a87bb4dd1aa56443fd54f967a0f9ac11feb90a681260d7adfc2704d26e37db",
+      "src/sic/reasoning-english.ts": "5df49a699de929bf96f952fae063da0cc2c83faf2797327da3ffeb8599bea136",
+      "src/sic/resolution-reasoning.ts": "9a384c0a9ca8154903cfe194754a3ae3e9caa1972f142686e1b6a5f6784b3b8e",
+      "src/sic/resolution-language-en.ts": "d37b823a5df0e9e71b54db997686dfe5ecaf0ea3130c2678f1ceedf0363bff6d",
+      "src/logos-engine/v6-native-runtime.ts": "03a00ed54325a35d6d1fe652c64120bbaed4bf129778a9eb00e467d24f9a18e6"
+    }
+  ],
+  "docs/diagnostics/sic-choice-rationale-109/review-spor.json": [
+    "e09bd25d42b13cf57c9f43580a6f6b9530d21b309022d96a5de8e135a85df322",
+    "5abb92263bae671c69a7d7b00d66eb779d26213f5c115cdea15495495a71d0fe",
+    {
+      "src/sic/choice-rationale.ts": "a7a87bb4dd1aa56443fd54f967a0f9ac11feb90a681260d7adfc2704d26e37db",
+      "src/sic/reasoning-english.ts": "5df49a699de929bf96f952fae063da0cc2c83faf2797327da3ffeb8599bea136",
+      "src/sic/resolution-reasoning.ts": "9a384c0a9ca8154903cfe194754a3ae3e9caa1972f142686e1b6a5f6784b3b8e",
+      "src/sic/resolution-language-en.ts": "d37b823a5df0e9e71b54db997686dfe5ecaf0ea3130c2678f1ceedf0363bff6d",
+      "src/sic/prepared-return.ts": "f5b53901b070ab9a1b0afeccd0647e4beafb5ab44b207b2365621e4bc260dda1",
+      "src/sic/choice-input-rationale.ts": "d8674aac27789bee3bd64c5cb472a7b80c140fb9818dfbb835648ed1ea579479",
+      "src/sic/choice-prepared-rationale.ts": "d1c817ec871ded17b78a29ca764b7949d724fbd4be2912aefdbb938f01a0c989",
+      "src/sic/test-prepared-effects.ts": "07ebc03cd770cbe40d14c91e6e5305f1fedbd654933bf61f44b3161f510f213a",
+      "src/sic/public-input-exploration.ts": "4d5cfd15bb19fff00b57b1ed49a8b9868d09dd9d5915e7319d74b3d92f71893d",
+      "src/sic/input-return.ts": "109cfed08b448f7bc2822a0c764d5253fb34de34a8d9d5f8464f5b1d89220136",
+      "src/logos-engine/v6-native-runtime.ts": "03a00ed54325a35d6d1fe652c64120bbaed4bf129778a9eb00e467d24f9a18e6"
+    }
+  ],
+  "docs/diagnostics/sic-choice-rationale-109/review-recovery.json": [
+    "88cb6d065fd73436e18d32fd33e7cb5355e0119df78fed281362fd95bc0320e5",
+    "bb35ea55b4ca68f32657db7927e55b675c63e661027103fa1a2f2218cb740052",
+    {
+      "src/sic/choice-actor-rationales.ts": "6922cf84f4e439888e269264d8c6af8ed952461cdab5a70e98e8e4392cc4e08d",
+      "src/sic/observed-actor-composition.ts": "da8359dbfa9f8e3b3b9b806f88f62c69c18019d94fd8af2d7e04665dfd62d3e6",
+      "src/sic/test-prepared-effects.ts": "07ebc03cd770cbe40d14c91e6e5305f1fedbd654933bf61f44b3161f510f213a",
+      "src/sic/choice-rationale.ts": "a7a87bb4dd1aa56443fd54f967a0f9ac11feb90a681260d7adfc2704d26e37db",
+      "src/sic/reasoning-english.ts": "5df49a699de929bf96f952fae063da0cc2c83faf2797327da3ffeb8599bea136",
+      "src/sic/resolution-language-en.ts": "d37b823a5df0e9e71b54db997686dfe5ecaf0ea3130c2678f1ceedf0363bff6d",
+      "src/sic/resolution-summary.ts": "59ad213a1495c916bac137bb7ccef19ee46b0c72901d0ffba56476b0db3dc9fe"
+    }
+  ],
+  "docs/diagnostics/sic-choice-rationale-109/review-scope.json": [
+    "5ee1b39db4198571bd1f6d3cd4020f633330a4de851d7d728bb76946fc0493e6",
+    "1bcec941a11f080e28c78615098dfd96bf0732063165a96ac9c2432682387bca",
+    {
+      "src/sic/choice-progress-rationales.ts": "531347ceb2a70059ce4b8d3ae39c8bdaf605d8c33805250f7d4b622d7865de98",
+      "src/sic/choice-route-rationales.ts": "d4b8930d804801c8475b14a55ddb77ff493a58d8bf6508ac9a75cd892da1580a",
+      "src/sic/choice-structure-rationales.ts": "883ea9df5f43d3e5130f73759b5825b0a43f76eb60419e4c82c6144225c312ab",
+      "src/sic/framed-contact.ts": "e4a43c2058e9605aefc4fbc61af885517ffa7322b8c027b3afe10c39e41101dc",
+      "src/sic/observed-carrier-reduction.ts": "820f396379c2b9cdc25ff2341e5c3fae8c04167ec802356b6c5e7d235bbf65f4",
+      "src/sic/translate-coupled-pieces.ts": "d938ef8ca6476a92b14f531069cd6a79b1732b6784458fc557c7795f36b4b63c"
+    }
+  ],
+  "docs/diagnostics/sic-choice-rationale-109/review-scope-b.json": [
+    "1339dd898c502d5fb90f208b540ee83bd122c379d501162de659da29ddca57aa",
+    "e3507b6f9f40d05c1071f1669c998dae1c78dc0b0b1bad6910ae072aa88002f9",
+    {
+      "src/sic/choice-route-rationales.ts": "892d837b0c251528bcba662aff78e4683d29386fccd05d7cb99fede203d716c3",
+      "src/sic/choice-structure-rationales.ts": "883ea9df5f43d3e5130f73759b5825b0a43f76eb60419e4c82c6144225c312ab",
+      "src/sic/framed-contact.ts": "e4a43c2058e9605aefc4fbc61af885517ffa7322b8c027b3afe10c39e41101dc",
+      "src/sic/observed-carrier-reduction.ts": "820f396379c2b9cdc25ff2341e5c3fae8c04167ec802356b6c5e7d235bbf65f4",
+      "src/sic/translate-coupled-pieces.ts": "55249830d60581fa9f59081a2cb9ca4473cc462f35255fb8eb1b21b8a186dfec"
+    }
+  ],
+  "docs/diagnostics/sic-clarity-lot-3/review-lot3.json": [
+    "d8ec000d3266ec45da64120d34e0e251354d8beac75bf19c5be1cf80fc7afd29",
+    "9ad22c0795f82147e43ec64118cd80a25c819dd3f9de7a763d817de24d39e0fd",
+    {
+      "src/sic/choice-route-rationales.ts": "30ccf4682fc86da9dee145df9d297ee588991156667ca0996f9321c57b78f85f",
+      "src/sic/translate-coupled-pieces.ts": "27b628d49aa18039a874e3f10f3a3e81b3b78550aca27cd61bb4fe63f1298494"
+    }
+  ]
+};
+const beforeLot5 = new Map(), checkedLot5 = new Set();
+for (const [file, [mainHash, lotHash, branchSources]] of Object.entries(lot5Parents)) {
+  const raw = bytes(file).toString();
+  let main = raw, lot = raw;
+  for (const {path, sha256} of JSON.parse(raw).sourceFingerprints) {
+    const [current, previous] = lot5Join[path] ?? [sha256, sha256];
+    if (lot5Join[path]) {
+      assert.equal(sha256, current, file + ' current binding ' + path);
+      assert.equal(digest(bytes(path)), current, path + ' current source');
+      checkedLot5.add(path);
+    }
+    main = main.replace(sha256, previous);
+    lot = lot.replace(sha256, branchSources[path] ?? previous);
+  }
+  assert.equal(digest(main), mainHash, file + ' main 0831c47d');
+  assert.equal(digest(lot), lotHash, file + ' C9 967759ce');
+  beforeLot5.set(file, main);
+}
+assert.equal(checkedLot5.size, Object.keys(lot5Join).length);
+const producerAtLot4 = file => lot5Join[file]?.[1] ?? digest(bytes(file));
+
 const checked = new Set();
 for (const [file, parents] of Object.entries(pinnedCatalogues)) {
-  const raw = bytes(file).toString();
+  const raw = beforeLot5.get(file);
   const restored = parents.map(() => raw);
   for (const {path, sha256} of JSON.parse(raw).sourceFingerprints) {
     if (!joined[path]) continue;
     const [source, ...old] = specific[file]?.[path] ?? joined[path];
     assert.equal(sha256, source, path);
-    assert.equal(digest(bytes(path)), source, path);
+    assert.equal(producerAtLot4(path), source, path);
     old.forEach((hash, i) => { restored[i] = restored[i].replace(source, hash); });
     checked.add(path);
   }
@@ -524,12 +692,12 @@ const checkedEighth = new Set();
 const checkedSeventh = new Set();
 const checkedFourth = new Set();
 for (const [key, original] of Object.entries(originals)) {
-  const name = directory + 'review-' + key + '.json', raw = bytes(name).toString();
+  const name = directory + 'review-' + key + '.json', raw = beforeLot5.get(name);
   let previous = raw, parentTwo = raw, parentThree = raw;
   let priorBranch = raw, priorMain = raw;
   for (const source of JSON.parse(raw).sourceFingerprints) {
     const pair = replacements[source.path], update = fourth[source.path];
-    const actual = digest(bytes(source.path));
+    const actual = producerAtLot4(source.path);
     if (pair && update) assert.equal(pair[1], update[0], source.path + ' campaign 3 source');
     const latest = seventh[source.path];
     const prior = update?.[1] ?? pair?.[1];
@@ -610,4 +778,4 @@ assert.equal(checkedEighth.size, Object.keys(eighth).length, 'Every C8 source mu
 assert.equal(checkedSeventh.size, Object.keys(seventh).length, 'Every C7 fingerprint must match a source record');
 assert.equal(checkedFourth.size, Object.keys(fourth).length, 'Every C4 fingerprint must match a source record');
 
-console.log(JSON.stringify({ games, resets, enriched, producerCount: checked.size }));
+console.log(JSON.stringify({ games, resets, enriched, producerCount: checked.size, lot5Producers: checkedLot5.size }));

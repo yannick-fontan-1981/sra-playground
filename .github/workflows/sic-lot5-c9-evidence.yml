@@ -1,0 +1,46 @@
+name: SIC lot 5 campaign 9 panel comparison
+on:
+  push:
+    branches: [codex/sic-clarity-lot-5]
+    paths: ['.github/workflows/sic-lot5-c9-evidence.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: docs/diagnostics/sic-clarity-lot-5
+      - name: Compare earlier unapproved alternatives with the new individual signatures
+        run: |
+          set -euo pipefail
+          for retry in $(seq 1 60); do
+            if gh run download 48811631160 --name reader-SS06-1 -D SS06; then break; fi
+            sleep 12
+          done
+          gh run download 48811631160 --name reader-SS08-1 -D SS08
+          gh run download 48803174819 --name verified-links-1 -D prior
+          gh run download 48803174819 --name verified-gates-1 -D prior
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          for game, selected in {'SS06':{0:[24,25,26,27,28,29,325,337],2:[310,311,312,313]},
+                                 'SS08':{0:[97,102,108,120,131,149],1:[102,117,119,122,139],2:[102,119,122]}}.items():
+              assert (Path(game)/'source.sha').read_text().strip()=='8cb573a00d84ff78d026c197ac3d396958070533'
+              def read(root):return json.loads((root/game/'fields.json').read_text())
+              base=read(Path('prior'))
+              current=read(Path('.'))
+              for i, ns in selected.items():
+                  for n in ns:
+                      a,b=base[n-1],current[n-1]
+                      assert all(a[k]==b[k] for k in ('game','level','n','command','before','after'))
+                      f,v=a['fields'][i],b['fields'][i]
+                      assert f['legacy']==v['legacy']
+                      entry=v['options'][0]
+                      print('PANEL9',json.dumps([game,n,a['level'],v['field'],b['criterion'],entry['key'],entry['text'],v['legacy'],f['display']['status'],f['display']['text']],separators=(',',':')))
+          PY

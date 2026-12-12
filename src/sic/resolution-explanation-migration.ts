@@ -23,8 +23,11 @@ import { carryReason } from './reason-carry-en.ts';
 import { transitionCheck, transitionReason } from './check-transition-en.ts';
 import { conciseChoice } from './concise-choice-en.ts';
 import type { OperandPlan } from './operand-composition.ts';
+import { portableIsolation } from './portable-isolation.ts';
+import isolationRevalidations from './isolation-key-revalidations.json' with { type: 'json' };
 import operandRevalidations from './operand-key-revalidations.json' with { type: 'json' };
 import repairRevalidations from './field-repair-revalidations.json' with { type: 'json' };
+import lot5Revalidations from './exact-field-lot5-revalidations.json' with { type: 'json' };
 import reviewedRevalidations from './exact-field-revalidations.json' with { type: 'json' };
 import fieldSignatures from './exact-field-reviews.json' with { type: 'json' };
 import reviews from './choice-rationale-reviewed.json' with { type: 'json' };
@@ -205,6 +208,13 @@ export function exactFieldPresentation(input: FieldInput, registry: ExactFieldSi
   if (!gameCode || !choice?.capturedAt || !Object.hasOwn(registry, gameCode)) return;
   const token = registry[gameCode]?.[field]?.[choice.capturedAt.sequence];
   if (!token) return;
+  const isolation = (isolationRevalidations as Readonly<Record<string, string>>)[token];
+  if (isolation) {
+    const bound = portableIsolation(input, choice);
+    if (!bound || exactFieldDigest(bound) !== isolation) return;
+    return { status: 'composed_qualified', text: resolutionSentence(input.clause, input.palette, choice)!,
+      variant: 'exact-' + token };
+  }
   const portable = (operandRevalidations as Readonly<Record<string, string>>)[token];
   if (portable) {
     const bound = portableOperand(input, choice);
@@ -224,7 +234,9 @@ export function exactFieldPresentation(input: FieldInput, registry: ExactFieldSi
   // Require both the original certificate and its reviewed successor.
   const boundRepair = choice.criterion === 'field-repair.model-consensus-and-independent-rewrite.v1'
     && (repairRevalidations as Readonly<Record<string, string>>)[token] === digest;
-  if (!digest || (token !== digest && !boundRepair && (reviewedRevalidations as Readonly<Record<string, string>>)[token] !== digest)) {
+  if (!digest || (token !== digest && !boundRepair
+      && (lot5Revalidations as Readonly<Record<string, string>>)[token] !== digest
+      && (reviewedRevalidations as Readonly<Record<string, string>>)[token] !== digest)) {
     const planned = planReading(input);
     if (!planned || planned.signature !== token) return;
     return { status: 'composed_qualified', text: planned.text, variant: 'exact-' + token };

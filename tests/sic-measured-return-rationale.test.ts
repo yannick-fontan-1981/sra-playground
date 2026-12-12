@@ -24,7 +24,8 @@ test('a configuration explains the expected color separately from a contradicted
     refs: [], rule: 'test_an_unseen_configuration_of_observed_controls', configurationTrial: trial }, 0, [ref(3)], memory)!;
   assert.ok(choice.expected);
   const expected = renderSentence(choice.expected);
-  assert.match(expected, /site at pixel \(1, 1\) becomes color 8 while the other sites keep their colors/);
+  assert.equal(memory.factors.length, 2);
+  assert.equal(expected, 'Check whether the site at pixel (1, 1) becomes color 8 while 1 tracked site keeps its color.');
   const before = observation(4), after = observation(5);
   const result = reviewConfigurationTrial(trial, memory, before, after, board(3, 6), board(3, 6), []);
   const facts = readPreparedReturn(result?.resolutionObservation, ref(4), ref(5));
@@ -83,13 +84,18 @@ test('diagnostic observation facts bind to the acquired family, action index and
 });
 
 
-test('a preview check does not invent matching peers when the source offer tracks none', () => {
+test('a preview checks the count when no individual peer is tracked and the position when a peer is tracked', () => {
   const experiment: any = { phase: 'witnessedPreview', a: 'ACTION5', b: 'ACTION5', rule: 'subject_reaches_visible_indicator', refs: [],
     witnessedPreview: { basis: 'observed_in_previous_level', command: 'ACTION5', from: [8, 10], indicated: [14, 10], peers: [], witness: { before: ref(1), after: ref(2) } } };
   const one = preparedChoiceRationale(experiment, 0, [ref(2)])!;
   assert.match(renderSentence(one.clause), /arrival in an earlier level/);
-  assert.doesNotMatch(renderSentence(one.expected!), /matching piece/);
+  assert.deepEqual(one.facts.preview.peers, []);
+  assert.equal(renderSentence(one.expected!),
+    'Check whether the piece at pixel (5, 6) covers pixel (8, 6) while the count of the matching pieces stays unchanged.');
+  assert.doesNotMatch(renderSentence(one.expected!), /[0-9]+ matching pieces?|in place/);
   experiment.witnessedPreview.peers = [[2, 4]];
   const two = preparedChoiceRationale(experiment, 0, [ref(2)])!;
-  assert.match(renderSentence(two.expected!), /1 matching piece stays in place/);
+  assert.deepEqual(two.facts.preview.peers, [[2, 4]]);
+  assert.equal(renderSentence(two.expected!),
+    'Check whether the piece at pixel (5, 6) covers pixel (8, 6) while 1 matching piece stays in place.');
 });

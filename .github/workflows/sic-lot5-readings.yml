@@ -1,0 +1,91 @@
+name: SIC lot 5 campaign 9 receipt validation
+on:
+  push:
+    branches: [codex/sic-clarity-lot-5]
+    paths: ['.github/workflows/sic-lot5-readings.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 48
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SOURCE: '8cb573a00d84ff78d026c197ac3d396958070533'
+      RUN_ID: '48811631160'
+      D: docs/diagnostics/sic-clarity-lot-5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check all 15 archived groups on the exact production tree
+        run: |
+          set -euo pipefail
+          mkdir old receipts proof
+          git fetch --depth=1 --no-tags origin "$SOURCE"
+          git diff --quiet "$SOURCE" HEAD -- src package.json package-lock.json ':!src/sic/exact-field-reviews.json'
+          git show "$SOURCE:$D/reader-admissions.json" > "$RUNNER_TEMP/c8-admissions.json"
+          export C9_PRIOR="$RUNNER_TEMP/c8-admissions.json"
+          for wait in $(seq 1 100); do
+            count=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/artifacts?per_page=100" --jq '.total_count')
+            [[ "$count" -eq 15 ]] && break
+            sleep 20
+          done
+          for run in "$RUN_ID" 48803174819; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts?per_page=100" > "$run.json"
+            while read -r id name; do
+              if [[ "$run" == "$RUN_ID" ]]; then
+                dir=receipts
+                case "$name" in
+                  reader-*-1) ;;
+                  *) continue ;;
+                esac
+              else
+                dir=old
+                [[ "$name" == verified-*-1 ]] || continue
+              fi
+              gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$dir/$name.zip"
+            done < <(jq -r '.artifacts[]|[.id,.name]|@tsv' "$run.json")
+          done
+          test "$(ls receipts/*.zip | wc -l)" -eq 15
+          gh run view "$RUN_ID" --json headSha,conclusion > proof/status.json
+          test "$(jq -r .headSha proof/status.json)" = "$SOURCE"
+          test "$(ls old/*.zip | wc -l)" -eq 10
+          mkdir receipts/reference native
+          python - <<'PY'
+          import glob,zipfile
+          from pathlib import Path
+          for path in glob.glob('old/*.zip'):
+              with zipfile.ZipFile(path) as z:
+                  for n in z.namelist():
+                      if n.endswith('/run.jsonl'):
+                          Path('receipts/reference',n.split('/')[-2]+'.jsonl').write_bytes(z.read(n))
+          PY
+          python "$D/audit-c9-native.py" receipts old --out proof/native.json
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/jobs?per_page=100" > proof/jobs.json
+          sha256sum receipts/*.zip old/*.zip > proof/sha256.txt
+          for path in receipts/*.zip; do
+            group=${path#receipts/reader-}
+            group=${group%-1.zip}
+            case "$group" in
+              SS06|SS08|SS09|CASC,*|GLOB,*|LS20,*|RSWP,*)
+                unzip -qo "$path" 'source.sha' 'run.jsonl.audit.jsonl' 'fields.json' '*-browser.json' -d "native/$group" ;;
+            esac
+          done
+          python "$D/verify-c7-a.py" receipts/reader-SS0{6,8,9}-1.zip --out proof/series-a.json
+          # Verify the revised approach premise and then the original C6 alignment.
+          python "$D/verify-c7-b.py" native --out proof/series-b.json
+          python "$D/verify-c7-c.py" native/LS20,LS19,TR87 > proof/series-c.json
+          python "$D/verify-c8-a.py" native/SS09 > proof/revisions.json
+          python "$D/verify-c8-b.py" native --out proof/relay8.json
+          python "$D/verify-c8-c.py" native/LS20,LS19,TR87 > proof/reserve8.json
+          python "$D/verify-c9-a.py" native/SS09 > proof/premises9.json
+          python "$D/verify-c9-b.py" native --out proof/relay9.json
+          python "$D/verify-c9-c.py" native/LS20,LS19,TR87 > proof/reserve9.json
+          # Includes the C8 regional, mask, stock and trigger controls.
+          python "$D/verify-c9-d.py" native > proof/series-d9.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sic-lot5-c9-receipts-${{ github.run_attempt }}
+          path: proof/
+          retention-days: 60

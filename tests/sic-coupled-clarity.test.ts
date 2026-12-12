@@ -142,3 +142,28 @@ test('a retained clearance after returning control to the pair is not a fictitio
   assert.equal(sites.clearedUse?.evidence, sample(1).decisionRef);
   assert.doesNotThrow(() => retainNativeJson(sites));
 });
+
+test('a pair probe distinguishes a motionless return from a single moving member', () => {
+  const { row, facts } = pairFixture(1);
+  const probe = { ...facts, input: 'ACTION2', untested: ['ACTION2', 'ACTION3'],
+    sites: { ...facts.sites, matchingAppearance: true },
+    samples: [{ input: 'ACTION1', first: [0, 0], second: [0, 0] }] };
+  assert.match(text(probe, row).why, /Both pieces stayed in place after Up.*Down and Left.*ranks Down first.*each piece/);
+  probe.samples[0]!.second[1] = 1;
+  assert.doesNotMatch(text(probe, row).why, /stayed in place/);
+});
+
+test('ranking a pair probe requires matching footprints, their separation and evidence of a shortened order', () => {
+  const { row, facts } = pairFixture(1);
+  const probe: CoupledClarityFacts = { ...facts, previous: [[5,2,7,4],[12,10,14,12]], gapBefore: 15,
+    sites: { ...facts.sites, pieces: [[2,5],[10,12]] } };
+  const measured = text(probe, row);
+  assert.match(measured.why, /test order ranks Up first.*whether the pieces can meet/);
+  assert.match(measured.check, /distance and the direction for each piece/);
+  for (const missing of [{ previous: [] }, { gapBefore: 14 }, { untested: ['ACTION1','ACTION4'] }]) {
+    assert.match(text({ ...probe, ...missing }, row).why, /whether both pieces move together/);
+  }
+  const sampled = { ...probe, input: 'ACTION2', untested: ['ACTION2','ACTION4'],
+    samples: [{ input: 'ACTION1', first: [0,0], second: [0,0] }] };
+  assert.match(text(sampled, row).why, /Both pieces stayed in place after Up.*test order ranks Down first/);
+});

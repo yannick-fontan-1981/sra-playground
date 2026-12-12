@@ -236,8 +236,14 @@ export function preparedPhysicalReturn(receipt: DirectionalReturn, choice: Captu
   // nonterminal access test, which must be tied to its settled frame.
   if (won && choice.criterion === 'prepared.test_terminal_contact') return partialContact(receipt, choice, true, boards);
   if (!won && choice.criterion === 'prepared.prepare_object_displacement'
-    && nativeCheck.observationFacts?.schema === 'sic.contact-arrival.v1')
-    return partialContact(receipt, choice, false, boards);
+    && nativeCheck.observationFacts?.schema === 'sic.contact-arrival.v1') {
+    const partial = partialContact(receipt, choice, false, boards);
+    if (!partial || !choice.facts.firstContact || receipt.frameCount !== 1 || boards.frames?.length !== 1
+      || !identical(boards.after, boards.frames[0]!)) return partial;
+    // The arrival alone cannot locate the object. A measured first contact
+    // also binds the starting masks and each pixel at the projected landing.
+    return observedContactLeg(choice, receipt, boards.before, boards.after) ?? partial;
+  }
   if (['prepared.test_terminal_contact', 'prepared.read_prepared_access', 'prepared.use_confirmed_access', 'prepared.change_stalled_access'].includes(choice.criterion))
     return !won && boards.frames?.length && receipt.frameCount === boards.frames.length && identical(boards.after, boards.frames.at(-1)!)
       ? observedAccessTest(choice, receipt, boards.before, boards.after) : undefined;

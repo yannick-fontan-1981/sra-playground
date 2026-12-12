@@ -10,7 +10,7 @@ import { sicNeedId } from './need-identity.ts';
 import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts';
 import { planNodeEffect, readProgramReturn, type NodeEffectPlan, type PortAlternatives, type PortSamples } from './program-node-effects.ts';
 import { planNeighborProgram, reflectedInstruction, type NeighborProgramPlan } from './program-neighbor-effect.ts';
-import { programOriginExplanation, measureProgramOriginReturn, type ProgramOriginFacts } from './program-origin-explanation.ts';
+import { programOriginExplanation, measureProgramOriginReturn, type ProgramOriginFacts, type StartComparison, type ProgramTrial } from './program-origin-explanation.ts';
 
 export const programOriginId = 'sic_program_origin';
 export const learnProgramOriginId = 'sic_learn_program_origin';
@@ -45,12 +45,12 @@ const graph = compileStrategyGraph({ id: 'find_start_for_visible_program', versi
 type Strategy = keyof typeof programOriginStrategies;
 type Layout = { nodes: number[][]; boxes: number[][]; word: string[]; common_fill: number };
 type Rule = [string, number, number];
-type Placement = { node: number; color: number; solving: boolean; effect?: NodeEffectPlan; neighbor?: NeighborProgramPlan };
+type Placement = { comparison?: StartComparison; node: number; color: number; solving: boolean; effect?: NodeEffectPlan; neighbor?: NeighborProgramPlan };
 type State = { epoch: number; layoutKey: string; pending: Placement | null; rules: Record<string, Rule[]>;
-  attempted: number[]; evidence: string[]; stopped: boolean; transferredTarget?: number;
+  lastTrial?: ProgramTrial; attempted: number[]; evidence: string[]; stopped: boolean; transferredTarget?: number;
   measuredPorts?: PortSamples; blockedFills?: number[]; reflectedDirection?: -1 | 1 };
 type Proposal = NativeProposal & { layout: Layout; local: State; strategy: Strategy; node: number; solving: boolean;
-  target: number; fills: (number | null)[]; needId: string; launch: number; effect?: NodeEffectPlan; neighbor?: NeighborProgramPlan };
+  comparison?: StartComparison; target: number; fills: (number | null)[]; needId: string; launch: number; effect?: NodeEffectPlan; neighbor?: NeighborProgramPlan };
 type ScoredProgram = { epoch: number; score: number; target: number; rules: State['rules']; evidence: string[]; blockedFills?: number[] };
 const empty = (epoch: number, layoutKey: string): State =>
   ({ epoch, layoutKey, pending: null, rules: {}, attempted: [], evidence: [], stopped: false });
@@ -84,10 +84,11 @@ function measurementNode(layout: Layout, fills: (number | null)[], local: State)
     .filter(({ node }) => fills[node] === layout.common_fill && !local.attempted.includes(node))
     .sort((a, b) => a.rank - b.rank);
   return choices[0] ? { node: choices[0].node, width: widest.length,
-    centralDistance: choices[0].rank, candidates: choices } : null;
+    centralDistance: choices[0].rank, candidates: choices,
+    band: widest, marked: widest.filter(node => fills[node] != null && fills[node] !== layout.common_fill) } : null;
 }
 
-function originFor(rows: NativeRows, layout: Layout, fills: (number | null)[], target: number, local: State): number | null {
+function originFor(rows: NativeRows, layout: Layout, fills: (number | null)[], target: number, local: State): StartComparison | null {
   const tables = new Map<string, (number | null)[][]>();
   const withStrokes = Object.values(local.rules).some(rules => rules.some(rule => rule[0] === 'stroke_priority'));
   const strokes = withStrokes ? strokeModels(rows, layout).strokes : undefined;
@@ -103,15 +104,33 @@ function originFor(rows: NativeRows, layout: Layout, fills: (number | null)[], t
   }
   const origins = layout.nodes.flatMap((_, i) => {
     if (fills[i] !== layout.common_fill || local.attempted.includes(i)) return [];
+    const path: number[][] = [];
     let positions = new Set<number | null>([i]);
     for (const symbol of layout.word) {
       const table = tables.get(symbol)!;
       positions = new Set([...positions].flatMap(position => position === null ? [null] : table[position]!));
       if (positions.has(null) || positions.size === 0) return [];
+      // Keep every surviving position, never a single retrospectively chosen route.
+      path.push([...positions] as number[]);
     }
-    return positions.size === 1 && positions.has(target) ? [i] : [];
+    return positions.size === 1 && positions.has(target) ? [{ node: i, path }] : [];
   });
-  return origins.length === 1 ? origins[0]! : null;
+  const unique = origins.length === 1 ? origins[0] : undefined;
+  // Keep a branch-specific witness. Equality of two sets of positions alone
+  // cannot distinguish a full cycle from a swap of the two endpoints.
+  const turns = layout.word.slice(1, -1);
+  const loops = unique?.path[0]?.map(landing => {
+    let current = landing;
+    const visits = [landing];
+    for (const symbol of turns) {
+      const next = tables.get(symbol)![current]!;
+      if (next.length !== 1 || next[0] == null) return [];
+      current = next[0];
+      visits.push(current);
+    }
+    return visits;
+  });
+  return { compatible: origins.map(row => row.node), ...(unique && loops ? { path: unique.path, loops } : {}) };
 }
 
 function strokeModels(rows: NativeRows, layout: Layout) {
@@ -161,17 +180,21 @@ function testNewInstruction(rows: NativeRows, layout: Layout, fills: (number | n
     const routes = unfamiliarPorts.map(ports => {
       let positions = new Set([origin]);
       const visited = new Set<number>();
+      let stationaryPrefix = 0, step = 0;
       for (const symbol of layout.word) {
         const tables = familiar.get(symbol) ?? [ports];
         const options = [...positions].flatMap(position => tables.flatMap(table => table[position]!.map(next => next ?? position)));
         // A missing port may leave the piece in place. This is a trial hypothesis.
         positions = new Set(options.filter(next => next === target || fills[next] === layout.common_fill));
+        if (step === stationaryPrefix && positions.size === 1 && positions.has(origin)) stationaryPrefix++;
+        step++;
         for (const position of positions) if (position !== origin) visited.add(position);
       }
-      return { reaches: positions.size === 1 && positions.has(target), movement: visited.size };
+      return { reaches: positions.size === 1 && positions.has(target), movement: visited.size, stationaryPrefix };
     }).filter(result => result.reaches);
     if (!routes.length) return [];
-    return [{ origin, support: routes.length, movement: Math.min(...routes.map(route => route.movement)) }];
+    return [{ origin, support: routes.length, movement: Math.min(...routes.map(route => route.movement)),
+      stationaryPrefix: Math.min(...routes.map(route => route.stationaryPrefix)) }];
   });
   trials.sort((a, b) => a.movement - b.movement || b.support - a.support || a.origin - b.origin);
   return trials[0] ? { ...trials[0], alternatives: trials } : null;
@@ -185,9 +208,8 @@ function programTrace(proposal: Proposal, first: NativeRows, frames: readonly Na
   });
 }
 
-function learnPorts(proposal: Proposal, first: NativeRows, trace: ReturnType<typeof programTrace>) {
+function learnPorts(proposal: Proposal, first: NativeRows, observations: PortSamples) {
   const { layout, local } = proposal;
-  const observations = fixedProgramSamples({ layout, trace }) as Record<string, number[][]>;
   const links = Object.fromEntries([-1, 1].map(direction => [direction, fixedConnectedPorts(first, layout.nodes, direction)]));
   const measureTransfer = local.transferredTarget !== undefined;
   const stroke = measureTransfer ? strokeModels(first, layout) : null;
@@ -298,7 +320,8 @@ export function createSicProgramOrigin(family = programOriginId): NativeFamily<P
         && (local.transferredTarget === undefined || value === local.transferredTarget) ? [i] : []);
       if (goals.length !== 1) return null;
       const target = goals[0]!;
-      const origin = !local.pending && remaining >= 2 ? originFor(rows, layout, fills, target, local) : null;
+      const evaluated = !local.pending && remaining >= 2 ? originFor(rows, layout, fills, target, local) : null;
+      const origin = evaluated?.compatible.length === 1 ? evaluated.compatible[0]! : null;
       const canProbe = !local.pending && origin === null && remaining >= 2;
       const neighbor = local.pending?.neighbor ?? (canProbe && local.reflectedDirection !== undefined
         ? planNeighborProgram(rows, layout.nodes, layout.word.length, local.reflectedDirection, fills, layout.common_fill, target,
@@ -334,17 +357,27 @@ export function createSicProgramOrigin(family = programOriginId): NativeFamily<P
       const expected = command === click ? `Check that the piece appears at ${start} while the displayed instructions stay the same.`
         : solving ? 'Follow the piece as the instructions light up and look for it at the marked destination.'
           : 'Compare the instruction that lights up with the node the piece reaches at that step.';
+      // Only carry a projection through a confirmed placement. This metadata never
+      // supplies rules, selects a node or changes the probe order.
+      const comparison = local.pending?.comparison ?? (novel
+        ? { compatible: [], stationaryPrefix: novel.stationaryPrefix }
+        : (probe || origin !== null) && evaluated ? evaluated : undefined);
+      const trial = local.lastTrial;
+      const previousTrial = trial && evidence.includes(trial.beforeRef) && evidence.includes(trial.afterRef)
+        && ((!local.pending && (origin !== null || effect) && trial.afterRef === ref)
+          || (local.pending?.solving && comparison?.measuredBy === trial.afterRef)) ? trial : undefined;
       const rationaleFacts: ProgramOriginFacts = { strategy, origin: center(layout.nodes[node]!), target: center(layout.nodes[target]!),
         instructions: layout.word.length, placed: !!local.pending, word: layout.word,
         nodes: layout.nodes.map(center), instructionBoxes: layout.boxes.map(box), launch: Number(run.action_ref.slice(6)),
         ruleCounts: [...new Set(layout.word)].map(symbol => ({ symbol, count: applicableRules(local.rules[symbol] ?? []).length })),
         rules: Object.fromEntries([...new Set(layout.word)].map(symbol => [symbol, applicableRules(local.rules[symbol] ?? [])])),
-        measuredPorts: local.measuredPorts,
+        measuredPorts: local.measuredPorts, ...(comparison ? { comparison } : {}),
+        ...(previousTrial ? { previousTrial } : {}),
         attempted: local.attempted, ...(probe ? { probe } : {}), ...(novel ? { novel } : {}),
         ...(effect ? { repeat: { nodes: effect.repeat, blocked: effect.blocked, ...effect.selection } } : {}),
         ...(neighbor ? { neighbor: { repellers: neighbor.repellers, arrivals: neighbor.arrivals, ...neighbor.selection } } : {}),
         ...(local.reflectedDirection === undefined ? {} : { reflectedDirection: local.reflectedDirection }) };
-      return { status: 'proposed', kind: family, actions, strategy, layout, local, node, target, solving, fills, needId: need.id, launch: Number(run.action_ref.slice(6)),
+      return { status: 'proposed', kind: family, actions, strategy, layout, local, node, target, solving, fills, ...(comparison ? { comparison } : {}), needId: need.id, launch: Number(run.action_ref.slice(6)),
         ...(effect ? { effect } : {}), ...(neighbor ? { neighbor } : {}),
         steps: [{ action: command, expected_after: null, ...(binding ? { point_binding: binding } : {}),
           resolutionExplanation: { why, expected, evidence, choice: programOriginExplanation(rationaleFacts, evidence) } }],
@@ -379,7 +412,7 @@ export function createSicProgramOrigin(family = programOriginId): NativeFamily<P
       const { local, node, solving, layout, target, fills, effect, neighbor } = proposal;
       const won = after.levels_completed > before.levels_completed;
       const resolutionObservation = measureProgramOriginReturn({ layout, origin: node, target, color: local.pending?.color ?? null,
-        launch: proposal.launch,
+        launch: proposal.launch, repeat: local.pending?.effect?.repeat,
         before, after, first, second, frames });
       if (won && local.pending && fills[target] != null
         && Object.values(local.rules).some(rules => rules.length > 0)
@@ -411,7 +444,12 @@ export function createSicProgramOrigin(family = programOriginId): NativeFamily<P
       const evidence = [...local.evidence.slice(-4), after.observation_ref];
       if (!local.pending) {
         const color = placed(proposal, second);
-        state = { ...local, evidence, pending: color === null ? null : { node, color, solving,
+        // Keep the ID of the trial used at selection. The placement is a new
+        // observation, not a fresh measurement of the program.
+        const previous = local.lastTrial;
+        const comparison = proposal.comparison && solving && previous?.afterRef === before.observation_ref
+          ? { ...proposal.comparison, measuredBy: previous.afterRef } : proposal.comparison;
+        state = { ...local, evidence, pending: color === null ? null : { node, color, solving, ...(comparison ? { comparison } : {}),
           ...(effect ? { effect } : {}), ...(neighbor ? { neighbor } : {}) }, stopped: color === null };
         if (color !== null) {
           const proof = observedTrackedRegions(frames, second, [{ label: 'Selected starting node', box: box(layout.nodes[node]!) },
@@ -420,13 +458,17 @@ export function createSicProgramOrigin(family = programOriginId): NativeFamily<P
         }
       } else {
         const trace = programTrace(proposal, first, frames);
-        state = { ...local, evidence, pending: null, attempted: [...local.attempted, node],
-          rules: effect || neighbor ? local.rules : learnPorts(proposal, first, trace) };
+        const samples = fixedProgramSamples({ layout, trace }) as PortSamples;
+        const lastTrial: ProgramTrial | undefined = effect || neighbor ? undefined : {
+          beforeRef: before.observation_ref, afterRef: after.observation_ref, origin: node, samples, moves: resolutionObservation.moves };
+        state = { ...local, evidence, pending: null, attempted: [...local.attempted, node], lastTrial,
+          rules: effect || neighbor ? local.rules : learnPorts(proposal, first, samples) };
         if (local.transferredTarget !== undefined) {
           const returned = readProgramReturn(layout.word, trace, node,
             layout.nodes.every(region => fixedFill(second, region) !== local.pending!.color));
           const interruptedFill = returned.interruption === null ? null : fills[returned.interruption];
           if (interruptedFill != null && interruptedFill !== layout.common_fill && interruptedFill !== fills[target]) {
+            if (lastTrial) lastTrial.interruption = { node: returned.interruption!, fill: interruptedFill };
             state.blockedFills = [...new Set([...(local.blockedFills ?? []), interruptedFill])];
           }
           state.measuredPorts = { ...local.measuredPorts };

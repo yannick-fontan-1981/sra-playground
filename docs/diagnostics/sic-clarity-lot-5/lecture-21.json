@@ -1,0 +1,2808 @@
+{
+  "schema": "sic.lot5.reader-progress.v4",
+  "info": {
+    "main": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01",
+    "previous": "3de14dbb0d221b1e67afceb23a12e1e6c876f33b",
+    "previousNativeRun": 48676247688,
+    "previousRenderRun": 48678649782,
+    "previousProjectionRun": 48678715749,
+    "first": "dc1318b36587d08bda6fec87416fdee8b5213d0e",
+    "firstRun": 48690514780,
+    "source": "81d8b01654aafc194574146bbf18473f8182112b",
+    "run": 48690710419,
+    "renderer": "322de52f11b53097d33365ee6b6833c3065a28a1",
+    "renderRun": 48692911994,
+    "reprojection": "b4ccd13cae2b8dc68a0558b7119193441b2e686e",
+    "reprojectionRun": 48693043021,
+    "targeted": 48690769757,
+    "targetedSource": "9735386c40fa207d279369be1b023de8ab55d7b8"
+  },
+  "counts": {
+    "nGames": 21,
+    "levels": 134,
+    "actions": 3889,
+    "white": 5761,
+    "orange": 5906,
+    "absent": 0,
+    "reviewed": 938,
+    "levelsRead": 90,
+    "gains": 241,
+    "channels": {
+      "reason": 101,
+      "expectation": 16,
+      "result": 124
+    },
+    "renewed": 359,
+    "rewritten": 53,
+    "controls": 11,
+    "controlLevels": 79,
+    "controlActions": 3628,
+    "images": 2774,
+    "linksFollowed": 928,
+    "mean": 3.9905
+  },
+  "fieldOrder": [
+    "Why",
+    "Check",
+    "Observed"
+  ],
+  "games": [
+    {
+      "game": "GMAP",
+      "previous": 3.5,
+      "score": 3.7,
+      "assessment": "A16 conserve les deux positions sans inventer leur trajectoire. La perte de correspondance impose un autre essai pour prédire la rencontre. A17–21 localisent les modifications et les changements de couleur.",
+      "gap": "A13–15. Distinguer le rôle des deux pièces et la justification du premier rapprochement. A17–20, alléger la description des régions.",
+      "levels": 6,
+      "actions": 69,
+      "scope": "partial",
+      "currentReview": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "levelsRead": [
+        2,
+        3
+      ],
+      "white": [
+        65,
+        65,
+        69
+      ],
+      "previousWhite": [
+        65,
+        65,
+        64
+      ],
+      "delta": [
+        0,
+        0,
+        5
+      ],
+      "orange": [
+        4,
+        4,
+        0
+      ],
+      "absent": [
+        0,
+        0,
+        0
+      ],
+      "renewed": [
+        0,
+        0,
+        1
+      ],
+      "percentWhite": 96.14,
+      "reviewWhite": [
+        6,
+        6,
+        10
+      ],
+      "verified": {
+        "actions": 69,
+        "discrepancies": 0,
+        "canvases": 267,
+        "links": 295,
+        "pixelMatches": 30,
+        "linksFollowed": 10,
+        "publicHash": "f63ed311cfb67de154dabcfe365822604e5b42568377eb0106b05dba8297650c"
+      }
+    },
+    {
+      "game": "TRIA",
+      "previous": 3.4,
+      "score": 3.6,
+      "assessment": "A12–15 précisent les deux directions comparées et l’ordre des essais. Right sans Left isole le test. Les trois ouvertures modifiées et les 457 stables restent des indices. Deux échanges de huit pixels sont mesurés à l’image 2.",
+      "gap": "A1–5 puis A7 et A11. Montrer pourquoi ces essais distinguent des ouvertures possibles sans leur attribuer de fonction certaine.",
+      "levels": 6,
+      "actions": 119,
+      "scope": "partial",
+      "currentReview": [
+        1,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "levelsRead": [
+        1,
+        2
+      ],
+      "white": [
+        108,
+        111,
+        114
+      ],
+      "previousWhite": [
+        105,
+        109,
+        110
+      ],
+      "delta": [
+        3,
+        2,
+        4
+      ],
+      "orange": [
+        11,
+        8,
+        5
+      ],
+      "absent": [
+        0,
+        0,
+        0
+      ],
+      "renewed": [
+        1,
+        3,
+        3
+      ],
+      "percentWhite": 93.28,
+      "reviewWhite": [
+        7,
+        10,
+        13
+      ],
+      "verified": {
+        "actions": 119,
+        "discrepancies": 0,
+        "canvases": 357,
+        "links": 822,
+        "pixelMatches": 48,
+        "linksFollowed": 16,
+        "publicHash": "07dd90f9ddc98c390fb56a97ce753ba3bf403da6f65001b33a38f88e60f13e8f"
+      }
+    },
+    {
+      "game": "SS08",
+      "previous": 3.9,
+      "score": 4.0,
+      "assessment": "A160, A381 et A390–391 séparent les positions confirmées et la prévision globale refusée. A337–338 gardent la chronologie des images 3 à 5. A218 confirme la présence simultanée des deux pièces aux destinations.",
+      "gap": "A284, A290, A306, A348–349 et A401–404. Préserver l’alignement intermédiaire. A381 et A390, isoler la première divergence du plateau.",
+      "levels": 8,
+      "actions": 463,
+      "scope": "partial",
+      "currentReview": [
+        94,
+        95,
+        96,
+        99,
+        101,
+        104,
+        110,
+        112,
+        115,
+        118,
+        126,
+        127,
+        128,
+        133,
+        134,
+        137,
+        140,
+        142,
+        144,
+        145,
+        146,
+        148,
+        151,
+        156,
+        160,
+        166,
+        167,
+        168,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        177,
+        218,
+        226,
+        228,
+        229,
+        230,
+        232,
+        233,
+        234,
+        235,
+        237,
+        239,
+        240,
+        284,
+        287,
+        288,
+        290,
+        299,
+        300,
+        301,
+        303,
+        304,
+        306,
+        308,
+        309,
+        312,
+        334,
+        335,
+        336,
+        337,
+        338,
+        339,
+        340,
+        341,
+        342,
+        343,
+        344,
+        345,
+        346,
+        347,
+        348,
+        349,
+        351,
+        352,
+        353,
+        354,
+        355,
+        356,
+        381,
+        388,
+        389,
+        390,
+        391,
+        392,
+        393,
+        394,
+        395,
+        396,
+        397,
+        398,
+        401,
+        402,
+        403,
+        404,
+        407,
+        408,
+        409,
+        410,
+        411,
+        412,
+        413,
+        414,
+        415,
+        416,
+        417,
+        418,
+        420,
+        421,
+        422,
+        423,
+        424,
+        431,
+        432,
+        434,
+        435,
+        436,
+        437,
+        439,
+        440,
+        441,
+        442,
+        443,
+        444,
+        445,
+        447,
+        448
+      ],
+      "levelsRead": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "white": [
+        45,
+        122,
+        130
+      ],
+      "previousWhite": [
+        5,
+        122,
+        125
+      ],
+      "delta": [
+        40,
+        0,
+        5
+      ],
+      "orange": [
+        418,
+        341,
+        333
+      ],
+      "absent": [
+        0,
+        0,
+        0
+      ],
+      "renewed": [
+        0,
+        49,
+        47
+      ],
+      "percentWhite": 21.38,
+      "reviewWhite": [
+        45,
+        122,
+        130
+      ],
+      "verified": {
+        "actions": 463,
+        "discrepancies": 0,
+        "canvases": 1377,
+        "links": 7015,
+        "pixelMatches": 390,
+        "linksFollowed": 130,
+        "publicHash": "bfb7b4ce19d83da557380445addc446ea1272c02d0273bb8858351f2b792fce4"
+      }
+    },
+    {
+      "game": "REWI",
+      "previous": 3.7,
+      "score": 3.8,
+      "assessment": "A1 et A27. L’ancre du motif est localisée. En l’absence de correspondance, l’ordre des tests départage deux directions de priorité égale. Le même contrôle vaut pour quatre autres départs.",
+      "gap": "Distinguer d’un seul coup d’œil une exploration inédite de la répétition d’un déplacement ayant révélé une autre vue.",
+      "levels": 6,
+      "actions": 31,
+      "scope": "partial",
+      "currentReview": [
+        1,
+        2,
+        3,
+        4,
+        9,
+        12,
+        20,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "levelsRead": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "white": [
+        15,
+        12,
+        12
+      ],
+      "previousWhite": [
+        9,
+        12,
+        12
+      ],
+      "delta": [
+        6,
+        0,
+        0
+      ],
+      "orange": [
+        16,
+        19,
+        19
+      ],
+      "absent": [
+        0,
+        0,
+        0
+      ],
+      "renewed": [
+        0,
+        2,
+        2
+      ],
+      "percentWhite": 41.94,
+      "reviewWhite": [
+        15,
+        12,
+        12
+      ],
+      "verified": {
+        "actions": 31,
+        "discrepancies": 0,
+        "canvases": 99,
+        "links": 106,
+        "pixelMatches": 45,
+        "linksFollowed": 16,
+        "publicHash": "268ef5feee1b425f02145a693ea9fadcffe27297e4c48d501b099b35429da6e5"
+      }
+    },
+    {
+      "game": "RSWP",
+      "previous": 4.0,
+      "score": 4.0,
+      "assessment": "A12–14 puis A20–21 séparent le réglage du panneau, le récepteur et la capacité de conversion. A55 précise le contrôle de la pause. La disponibilité et les attentes sont conservées.",
+      "gap": "A34, A44, A52 et A55–56. Relier les motifs du récepteur à sa capacité et à la durée d’attente avant de condenser les tours.",
+      "levels": 6,
+      "actions": 110,
+      "scope": "partial",
+      "currentReview": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        107,
+        108,
+        109,
+        110
+      ],
+      "levelsRead": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "white": [
+        48,
+        75,
+        49
+      ],
+      "previousWhite": [
+        43,
+        74,
+        49
+      ],
+      "delta": [
+        5,
+        1,
+        0
+      ],
+      "orange": [
+        62,
+        35,
+        61
+      ],
+      "absent": [
+        0,
+        0,
+        0
+      ],
+      "renewed": [
+        0,
+        0,
+        0
+      ],
+      "percentWhite": 52.12,
+      "reviewWhite": [
+        48,
+        75,
+        49
+      ],
+      "verified": {
+        "actions": 110,
+        "discrepancies": 0,
+        "canvases": 327,
+        "links": 671,
+        "pixelMatches": 249,
+        "linksFollowed": 84,
+        "publicHash": "bade2ac23962439c420ebe1e5985a9031bb8959c269e581f7ecb925ff6c88836"
+      }
+    },
+    {
+      "game": "CASC",
+      "previous": 3.7,
+      "score": 3.7,
+      "assessment": "A67–68. La pièce quitte la colonne 8. Les neuf pixels de sol de la colonne 7 restent identiques. La position finale de l’acteur ne prouve pas celle de la pièce.",
+      "gap": "Chercher un témoin indépendant du déplacement à A68 ou maintenir le doute.",
+      "levels": 6,
+      "actions": 95,
+      "scope": "partial",
+      "currentReview": [
+        2,
+        3,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70
+      ],
+      "levelsRead": [
+        1,
+        5
+      ],
+      "white": [
+        93,
+        93,
+        92
+      ],
+      "previousWhite": [
+        93,
+        93,
+        92
+      ],
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "orange": [
+        2,
+        2,
+        3
+      ],
+      "absent": [
+        0,
+        0,
+        0
+      ],
+      "renewed": [
+        0,
+        0,
+        0
+      ],
+      "percentWhite": 97.54,
+      "reviewWhite": [
+        6,
+        6,
+        5
+      ],
+      "verified": {
+        "actions": 95,
+        "discrepancies": 0,
+        "canvases": 351,
+        "links": 354,
+        "pixelMatches": 20,
+        "linksFollowed": 8,
+        "publicHash": "5bd296e64541c6105baa479d9edbc66f02980172f6e3e525c1fea54b931a06a1"
+      }
+    },
+    {
+      "game": "GRAV",
+      "previous": 3.7,
+      "score": 3.7,
+      "assessment": "A19–23. Deux clics sans changement précèdent Down. Les 15 pixels verts retirés coïncident avec les 15 apparus après translation. Les textes hérités conservent cette information.",
+      "gap": "A21. Composer à partir des clics inchangés et de la silhouette verte plutôt que du seul compte de pixels.",
+      "levels": 6,
+      "actions": 80,
+      "scope": "partial",
+      "currentReview": [
+        1,
+        3,
+        19,
+        20,
+        21,
+        22,
+        23,
+        66
+      ],
+      "levelsRead": [
+        1,
+        2,
+        5
+      ],
+      "white": [
+        58,
+        58,
+        38
+      ],
+      "previousWhite": [
+        58,
+        58,
+        38
+      ],
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "orange": [
+        22,
+        22,
+        42
+      ],
+      "absent": [
+        0,
+        0,
+        0
+      ],
+      "renewed": [
+        0,
+        0,
+        0
+      ],
+      "percentWhite": 64.17,
+      "reviewWhite": [
+        5,
+        5,
+        4
+      ],
+      "verified": {
+        "actions": 80,
+        "discrepancies": 0,
+        "canvases": 240,
+        "links": 356,
+        "pixelMatches": 24,
+        "linksFollowed": 8,
+        "publicHash": "041cff98c116cfbc506ee66a4fbb6c1045324547ac9b08f079c385d742a4938d"
+      }
+    },
+    {
+      "game": "DICO",
+      "previous": 4.0,
+      "score": 4.0,
+      "assessment": "A32–33. La première case testée est dans le groupe vu à l’image 2. La réponse générale à l’image 8 réduit le choix sous hypothèse. A27 garde le Why hérité, plus court.",
+      "gap": "A26–27. Réduire l’explication du test individuel tout en conservant le nombre conditionnel de candidats et l’ordre des cases.",
+      "levels": 6,
+      "actions": 71,
+      "scope": "partial",
+      "currentReview": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        8,
+        10,
+        11,
+        18,
+        19,
+        22,
+        23,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        39,
+        40,
+        71
+      ],
+      "levelsRead": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "white": [
+        10,
+        7,
+        20
+      ],
+      "previousWhite": [
+        4,
+        7,
+        20
+      ],
+      "delta": [
+        6,
+        0,
+        0
+      ],
+      "orange": [
+        61,
+        64,
+        51
+      ],
+      "absent": [
+        0,
+        0,
+        0
+      ],
+      "renewed": [
+        0,
+        4,
+        7
+      ],
+      "percentWhite": 17.37,
+      "reviewWhite": [
+        10,
+        7,
+        20
+      ],
+      "verified": {
+        "actions": 71,
+        "discrepancies": 0,
+        "canvases": 213,
+        "links": 132,
+        "pixelMatches": 72,
+        "linksFollowed": 24,
+        "publicHash": "f96180d10f67324f78ac5e53aa7921f7482a19a42bbcffb9ba1d8450723d0f0d"
+      }
+    },
+    {
+      "game": "KATA",
+      "previous": 4.0,
+      "score": 4.2,
+      "assessment": "Sur 92 retours, le point d’ancrage avant et après la commande se déplace avec la silhouette entière. La comparaison indique si la prévision tient.",
+      "gap": "A28 puis les fins de niveau. Vérifier que le lecteur distingue la forme placée de sa prochaine prévisualisation.",
+      "levels": 6,
+      "actions": 144,
+      "scope": "partial",
+      "currentReview": [
+        1,
+        6,
+        7,
+        16,
+        17,
+        18,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        71,
+        72,
+        73,
+        74,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        92,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        105,
+        108,
+        109,
+        110,
+        111,
+        112,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143
+      ],
+      "levelsRead": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "white": [
+        144,
+        144,
+        144
+      ],
+      "previousWhite": [
+        144,
+        144,
+        52
+      ],
+      "delta": [
+        0,
+        0,
+        92
+      ],
+      "orange": [
+        0,
+        0,
+        0
+      ],
+      "absent": [
+        0,
+        0,
+        0
+      ],
+      "renewed": [
+        0,
+        0,
+        0
+      ],
+      "percentWhite": 100.0,
+      "reviewWhite": [
+        105,
+        105,
+        105
+      ],
+      "verified": {
+        "actions": 144,
+        "discrepancies": 0,
+        "canvases": 432,
+        "links": 996,
+        "pixelMatches": 315,
+        "linksFollowed": 105,
+        "publicHash": "fa6bdf1bf8de3f0e7d33ad8688a17ec2ef32f50efde087d4e005447839f97f4c"
+      }
+    },
+    {
+      "game": "LS20",
+      "previous": 4.1,
+      "score": 4.2,
+      "assessment": "A346–392 séparent entrée, sortie et réserve. A365–366, le déplacement aboutit mais la rotation prévue manque. Les tours reprennent à A368. A380 et A389 distinguent recharge et transfert.",
+      "gap": "A370, A374 et A378–392. Réduire la répétition en gardant l’acquisition antérieure de la carte et la réserve prévue au terme du parcours.",
+      "levels": 7,
+      "actions": 393,
+      "scope": "partial",
+      "currentReview": [
+        8,
+        15,
+        294,
+        295,
+        296,
+        338,
+        340,
+        341,
+        342,
+        343,
+        344,
+        345,
+        346,
+        347,
+        348,
+        349,
+        350,
+        351,
+        352,
+        353,
+        354,
+        355,
+        356,
+        357,
+        358,
+        359,
+        360,
+        361,
+        362,
+        363,
+        364,
+        365,
+        366,
+        367,
+        368,
+        369,
+        370,
+        371,
+        372,
+        373,
+        374,
+        375,
+        376,
+        377,
+        378,
+        379,
+        380,
+        381,
+        382,
+        383,
+        384,
+        385,
+        386,
+        387,
+        388,
+        389,
+        390,
+        391,
+        392,
+        393
+      ],
+      "levelsRead": [
+        1,
+        7
+      ],
+      "white": [
+        37,
+        57,
+        55
+      ],
+      "previousWhite": [
+        37,
+        46,
+        43
+      ],
+      "delta": [
+        0,
+        11,
+        12
+      ],
+      "orange": [
+        356,
+        336,
+        338
+      ],
+      "absent": [
+        0,
+        0,
+        0
+      ],
+      "renewed": [
+        31,
+        35,
+        35
+      ],
+      "percentWhite": 12.64,
+      "reviewWhite": [
+        37,
+        57,
+        55
+      ],
+      "verified": {
+        "actions": 393,
+        "discrepancies": 0,
+        "canvases": 1179,
+        "links": 2923,
+        "pixelMatches": 180,
+        "linksFollowed": 60,
+        "publicHash": "15771f3bd44b7a12c22128d902357301a26858b9bcf441833181432ccf9d33da"
+      }
+    },
+    {
+      "game": "SS09",
+      "previous": 4.1,
+      "score": 4.2,
+      "assessment": "A303 et A313 séparent la position mesurée de la fermeture du passage à l’image 4. A466–475 conservent le relais. A476 situe les deux pièces sur les destinations dans la même image. A716 conserve les positions malgré le refus de la scène.",
+      "gap": "A716 puis A717. Expliquer précisément la prémisse refusée avant de recalculer le trajet. Garder la position d’alignement lorsque la cible finale ne suffit pas.",
+      "levels": 8,
+      "actions": 739,
+      "scope": "partial",
+      "currentReview": [
+        207,
+        208,
+        214,
+        216,
+        221,
+        222,
+        301,
+        303,
+        304,
+        313,
+        314,
+        323,
+        324,
+        327,
+        328,
+        329,
+        330,
+        331,
+        332,
+        335,
+        336,
+        337,
+        338,
+        339,
+        340,
+        341,
+        346,
+        347,
+        348,
+        349,
+        350,
+        351,
+        353,
+        400,
+        403,
+        448,
+        449,
+        450,
+        451,
+        452,
+        453,
+        454,
+        455,
+        457,
+        458,
+        459,
+        460,
+        461,
+        462,
+        463,
+        464,
+        465,
+        466,
+        467,
+        468,
+        469,
+        470,
+        471,
+        472,
+        473,
+        474,
+        475,
+        476,
+        607,
+        608,
+        609,
+        611,
+        612,
+        613,
+        614,
+        615,
+        616,
+        617,
+        618,
+        619,
+        620,
+        623,
+        625,
+        626,
+        627,
+        628,
+        629,
+        630,
+        631,
+        632,
+        633,
+        634,
+        638,
+        639,
+        640,
+        641,
+        642,
+        643,
+        651,
+        652,
+        653,
+        655,
+        656,
+        657,
+        658,
+        659,
+        660,
+        661,
+        662,
+        663,
+        664,
+        667,
+        669,
+        670,
+        671,
+        672,
+        673,
+        674,
+        675,
+        676,
+        677,
+        678,
+        682,
+        683,
+        684,
+        685,
+        686,
+        687,
+        697,
+        698,
+        699,
+        700,
+        701,
+        702,
+        703,
+        704,
+        705,
+        709,
+        710,
+        711,
+        712,
+        713,
+        714,
+        715,
+        716
+      ],
+      "levelsRead": [
+        3,
+        4,
+        5,
+        6,
+        8
+      ],
+      "white": [
+        64,
+        138,
+        140
+      ],
+      "previousWhite": [
+        23,
+        138,
+        138
+      ],
+      "delta": [
+        41,
+        0,
+        2
+      ],
+      "orange": [
+        675,
+        601,
+        599
+      ],
+      "absent": [
+        0,
+        0,
+        0
+      ],
+      "renewed": [
+        0,
+        66,
+        67
+      ],
+      "percentWhite": 15.43,
+      "reviewWhite": [
+        64,
+        138,
+        140
+      ],
+      "verified": {
+        "actions": 739,
+        "discrepancies": 0,
+        "canvases": 2224,
+        "links": 10105,
+        "pixelMatches": 420,
+        "linksFollowed": 140,
+        "publicHash": "b35a11043382545679c73cdbf56c2f104e1a0da69f47c1e797aa25ead796beb2"
+      }
+    },
+    {
+      "game": "ONDE",
+      "previous": 3.9,
+      "score": 3.9,
+      "assessment": "A23 garde les deux échanges de 47 et 48 pixels. À A24 on peut suivre les deux décalages, la sélection et les jauges.",
+      "gap": "A22–24, justifier l’ordre des boutons et conserver les deux échanges de couleur.",
+      "levels": 6,
+      "actions": 44,
+      "scope": "partial",
+      "currentReview": [
+        1,
+        2,
+        8,
+        9,
+        18,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        33,
+        34,
+        35,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44
+      ],
+      "levelsRead": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "white": [
+        32,
+        32,
+        34
+      ],
+      "previousWhite": [
+        32,
+        32,
+        34
+      ],
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "orange": [
+        12,
+        12,
+        10
+      ],
+      "absent": [
+        0,
+        0,
+        0
+      ],
+      "renewed": [
+        0,
+        0,
+        0
+      ],
+      "percentWhite": 74.24,
+      "reviewWhite": [
+        22,
+        22,
+        25
+      ],
+      "verified": {
+        "actions": 44,
+        "discrepancies": 0,
+        "canvases": 132,
+        "links": 134,
+        "pixelMatches": 78,
+        "linksFollowed": 26,
+        "publicHash": "4ee36eb48e6ab8062e2c5e1021ba4944f65da3469b6cb2b21a5d00858917214f"
+      }
+    },
+    {
+      "game": "MOTO",
+      "previous": 3.9,
+      "score": 3.9,
+      "assessment": "A3, A5 et A14 localisent la pièce fixe et le test de lancement. Le transfert est visible mais le Why A14 concentre trop d’informations.",
+      "gap": "A14, séparer la raison du test et la prévision de transfert, puis lire les gestes suivants.",
+      "levels": 6,
+      "actions": 57,
+      "scope": "partial",
+      "currentReview": [
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        14,
+        15,
+        16
+      ],
+      "levelsRead": [
+        1,
+        2,
+        3
+      ],
+      "white": [
+        57,
+        57,
+        57
+      ],
+      "previousWhite": [
+        57,
+        57,
+        57
+      ],
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "orange": [
+        0,
+        0,
+        0
+      ],
+      "absent": [
+        0,
+        0,
+        0
+      ],
+      "renewed": [
+        0,
+        0,
+        0
+      ],
+      "percentWhite": 100.0,
+      "reviewWhite": [
+        10,
+        10,
+        10
+      ],
+      "verified": {
+        "actions": 57,
+        "discrepancies": 0,
+        "canvases": 171,
+        "links": 247,
+        "pixelMatches": 24,
+        "linksFollowed": 8,
+        "publicHash": "34b2788a09e7e7f44078e4b8f273db3b02f1f53587cfb183198187f4d14b4ddb"
+      }
+    },
+    {
+      "game": "SS06",
+      "previous": 4.1,
+      "score": 4.1,
+      "assessment": "A87 et A116 associent les ouvertures et les fermetures aux colonnes. A101, A102 et A107 restent localisés. A188 et A315 dissocient deux positions correctes du contrôle final non confirmé.",
+      "gap": "A87 et A116. Réduire encore les contrôles sans omettre le réflecteur. A188 et A315, trouver la première divergence physique.",
+      "levels": 8,
+      "actions": 405,
+      "scope": "partial",
+      "currentReview": [
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        112,
+        115,
+        116,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        131,
+        132,
+        135,
+        136,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        170,
+        176,
+        185,
+        186,
+        188,
+        189,
+        198,
+        200,
+        202,
+        255,
+        256,
+        257,
+        258,
+        259,
+        260,
+        263,
+        264,
+        265,
+        266,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        276,
+        277,
+        278,
+        279,
+        280,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307,
+        308,
+        309,
+        315,
+        316,
+        317,
+        318,
+        319,
+        320,
+        321,
+        322,
+        323,
+        324,
+        327,
+        328,
+        329,
+        330,
+        331,
+        332,
+        333,
+        335,
+        336,
+        339,
+        340,
+        341,
+        342,
+        343,
+        405
+      ],
+      "levelsRead": [
+        3,
+        4,
+        6,
+        7,
+        8
+      ],
+      "white": [
+        4,
+        130,
+        130
+      ],
+      "previousWhite": [
+        4,
+        128,
+        128
+      ],
+      "delta": [
+        0,
+        2,
+        2
+      ],
+      "orange": [
+        401,
+        275,
+        275
+      ],
+      "absent": [
+        0,
+        0,
+        0
+      ],
+      "renewed": [
+        0,
+        0,
+        0
+      ],
+      "percentWhite": 21.73,
+      "reviewWhite": [
+        4,
+        130,
+        130
+      ],
+      "verified": {
+        "actions": 405,
+        "discrepancies": 0,
+        "canvases": 1215,
+        "links": 5270,
+        "pixelMatches": 390,
+        "linksFollowed": 130,
+        "publicHash": "880131b6aa7fd53d2f925d8372cc4f4b836425278b01ff100812999648a3f7c9"
+      }
+    },
+    {
+      "game": "VC33",
+      "previous": 4.0,
+      "score": 4.0,
+      "assessment": "A26–29. Les marques et les références sont distinguées et chaque débit est contrôlé. Le Why répète les coordonnées.",
+      "gap": "Après A29, suivre les marques avec moins de répétitions.",
+      "levels": 7,
+      "actions": 192,
+      "scope": "partial",
+      "currentReview": [
+        1,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        55,
+        92,
+        155,
+        190
+      ],
+      "levelsRead": [
+        1,
+        3,
+        4,
+        5,
+        7
+      ],
+      "white": [
+        192,
+        192,
+        52
+      ],
+      "previousWhite": [
+        192,
+        192,
+        52
+      ],
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "orange": [
+        0,
+        0,
+        140
+      ],
+      "absent": [
+        0,
+        0,
+        0
+      ],
+      "renewed": [
+        0,
+        0,
+        0
+      ],
+      "percentWhite": 75.69,
+      "reviewWhite": [
+        13,
+        13,
+        12
+      ],
+      "verified": {
+        "actions": 192,
+        "discrepancies": 0,
+        "canvases": 576,
+        "links": 1162,
+        "pixelMatches": 33,
+        "linksFollowed": 11,
+        "publicHash": "02d285ee02554b6866388cc0b4a1204572b95ca9cba9b2633a5f2bf6412d311f"
+      }
+    },
+    {
+      "game": "TRCP",
+      "previous": 4.1,
+      "score": 4.1,
+      "assessment": "A20–24. Le décompte des ouvertures, les deux sorties à préserver et les trois couleurs à l’image 3 restent explicites.",
+      "gap": "Suivre le changement de sortie et les effets retardés.",
+      "levels": 6,
+      "actions": 240,
+      "scope": "partial",
+      "currentReview": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        65,
+        67,
+        68,
+        69,
+        70,
+        72,
+        76,
+        77,
+        101,
+        102,
+        120,
+        121,
+        123,
+        126,
+        131,
+        138,
+        143,
+        145,
+        148,
+        150,
+        163,
+        169,
+        206,
+        211,
+        216,
+        220,
+        221,
+        222,
+        223,
+        224
+      ],
+      "levelsRead": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "white": [
+        237,
+        240,
+        240
+      ],
+      "previousWhite": [
+        237,
+        240,
+        240
+      ],
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "orange": [
+        3,
+        0,
+        0
+      ],
+      "absent": [
+        0,
+        0,
+        0
+      ],
+      "renewed": [
+        0,
+        0,
+        0
+      ],
+      "percentWhite": 99.58,
+      "reviewWhite": [
+        81,
+        84,
+        84
+      ],
+      "verified": {
+        "actions": 240,
+        "discrepancies": 0,
+        "canvases": 720,
+        "links": 1295,
+        "pixelMatches": 243,
+        "linksFollowed": 81,
+        "publicHash": "a3f1804798e2d5020498a4bbd71f73ebeeb63fba95f5c7b73487c60814a62d12"
+      }
+    },
+    {
+      "game": "TR87",
+      "previous": 4.0,
+      "score": 4.1,
+      "assessment": "A159–165. Une modification du dessin justifie de vérifier séparément si une pièce se déplace. Le premier test ne démontre pas le contrôle de la pièce entière.",
+      "gap": "A165. Quatre régions changent, dont des pixels hors des motifs. Relier le résultat au test sans inventer de déplacement. Reprendre A27–29.",
+      "levels": 6,
+      "actions": 199,
+      "scope": "partial",
+      "currentReview": [
+        1,
+        2,
+        3,
+        4,
+        27,
+        28,
+        29,
+        30,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166
+      ],
+      "levelsRead": [
+        1,
+        2,
+        6
+      ],
+      "white": [
+        196,
+        199,
+        98
+      ],
+      "previousWhite": [
+        196,
+        199,
+        96
+      ],
+      "delta": [
+        0,
+        0,
+        2
+      ],
+      "orange": [
+        3,
+        0,
+        101
+      ],
+      "absent": [
+        0,
+        0,
+        0
+      ],
+      "renewed": [
+        3,
+        3,
+        0
+      ],
+      "percentWhite": 82.58,
+      "reviewWhite": [
+        13,
+        16,
+        10
+      ],
+      "verified": {
+        "actions": 199,
+        "discrepancies": 0,
+        "canvases": 597,
+        "links": 1164,
+        "pixelMatches": 48,
+        "linksFollowed": 16,
+        "publicHash": "e4969e7a485a27363f6cbf31d56639885882bf1d79f4731aa4ed111033c8cc7b"
+      }
+    },
+    {
+      "game": "VALV",
+      "previous": 4.1,
+      "score": 4.1,
+      "assessment": "A24–26. Le seuil de neuf pixels vides, l’apport et la décharge sont distincts. Les trois récepteurs restent suivis entre les images 6 et 7.",
+      "gap": "Poursuivre après A28 et vérifier les critères de fin du transfert.",
+      "levels": 6,
+      "actions": 57,
+      "scope": "partial",
+      "currentReview": [
+        4,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        48
+      ],
+      "levelsRead": [
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "white": [
+        57,
+        57,
+        57
+      ],
+      "previousWhite": [
+        57,
+        57,
+        57
+      ],
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "orange": [
+        0,
+        0,
+        0
+      ],
+      "absent": [
+        0,
+        0,
+        0
+      ],
+      "renewed": [
+        0,
+        0,
+        0
+      ],
+      "percentWhite": 100.0,
+      "reviewWhite": [
+        10,
+        10,
+        10
+      ],
+      "verified": {
+        "actions": 57,
+        "discrepancies": 0,
+        "canvases": 171,
+        "links": 314,
+        "pixelMatches": 24,
+        "linksFollowed": 8,
+        "publicHash": "49a6e78c878b9c77ccc3de6e1b60da3b66c8a941ead0e494aa43f5f8540de043"
+      }
+    },
+    {
+      "game": "VOIS",
+      "previous": 4.1,
+      "score": 4.1,
+      "assessment": "A183–185. La sélection prépare un déplacement et libère la case suivante. L’inventaire des cinq voisins alourdit A184.",
+      "gap": "À A184, isoler le voisin décisif et conserver la preuve des autres.",
+      "levels": 6,
+      "actions": 196,
+      "scope": "partial",
+      "currentReview": [
+        1,
+        27,
+        91,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        196
+      ],
+      "levelsRead": [
+        1,
+        2,
+        5,
+        6
+      ],
+      "white": [
+        196,
+        196,
+        72
+      ],
+      "previousWhite": [
+        196,
+        196,
+        72
+      ],
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "orange": [
+        0,
+        0,
+        124
+      ],
+      "absent": [
+        0,
+        0,
+        0
+      ],
+      "renewed": [
+        0,
+        0,
+        0
+      ],
+      "percentWhite": 78.91,
+      "reviewWhite": [
+        13,
+        13,
+        13
+      ],
+      "verified": {
+        "actions": 196,
+        "discrepancies": 0,
+        "canvases": 588,
+        "links": 1854,
+        "pixelMatches": 36,
+        "linksFollowed": 12,
+        "publicHash": "a6b6808a3eedbc4f503f651f4e200d74ec3300be6b72b4526511ea2c996abc6b"
+      }
+    },
+    {
+      "game": "TEQU",
+      "previous": 4.2,
+      "score": 4.2,
+      "assessment": "A21–24. Un ajustement sans dépense se distingue de la pose qui réduit le stock. La transition d’A23 reste à préciser.",
+      "gap": "A23, distinguer alignement et pose. Étendre la lecture aux interruptions.",
+      "levels": 6,
+      "actions": 106,
+      "scope": "partial",
+      "currentReview": [
+        1,
+        21,
+        22,
+        23,
+        24,
+        25,
+        27,
+        28,
+        40,
+        50,
+        51,
+        66,
+        106
+      ],
+      "levelsRead": [
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "white": [
+        106,
+        106,
+        106
+      ],
+      "previousWhite": [
+        106,
+        106,
+        106
+      ],
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "orange": [
+        0,
+        0,
+        0
+      ],
+      "absent": [
+        0,
+        0,
+        0
+      ],
+      "renewed": [
+        0,
+        0,
+        0
+      ],
+      "percentWhite": 100.0,
+      "reviewWhite": [
+        13,
+        13,
+        13
+      ],
+      "verified": {
+        "actions": 106,
+        "discrepancies": 0,
+        "canvases": 317,
+        "links": 599,
+        "pixelMatches": 39,
+        "linksFollowed": 13,
+        "publicHash": "99134f1122735c51f217cadfa023bbf44efd77d12cf11fab9979bfcb51ad7cd4"
+      }
+    },
+    {
+      "game": "GLOB",
+      "previous": 4.2,
+      "score": 4.2,
+      "assessment": "A15–18. Le rapport entre 64 et 32 pixels justifie la priorité. Les essais sans effet sont correctement limités à la configuration.",
+      "gap": "A16–18, expliciter le changement d’essai sans répéter tout le contexte.",
+      "levels": 6,
+      "actions": 79,
+      "scope": "partial",
+      "currentReview": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        31,
+        32,
+        37,
+        38,
+        39,
+        59,
+        60,
+        61,
+        69,
+        70,
+        72,
+        73,
+        74,
+        75,
+        79
+      ],
+      "levelsRead": [
+        5,
+        6
+      ],
+      "white": [
+        67,
+        66,
+        64
+      ],
+      "previousWhite": [
+        67,
+        66,
+        64
+      ],
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "orange": [
+        12,
+        13,
+        15
+      ],
+      "absent": [
+        0,
+        0,
+        0
+      ],
+      "renewed": [
+        0,
+        0,
+        0
+      ],
+      "percentWhite": 83.12,
+      "reviewWhite": [
+        22,
+        21,
+        19
+      ],
+      "verified": {
+        "actions": 79,
+        "discrepancies": 0,
+        "canvases": 237,
+        "links": 204,
+        "pixelMatches": 66,
+        "linksFollowed": 22,
+        "publicHash": "d517987e32b093b3cb2287aa30a46860288df054ad2d48e3c81f0cbcf82c8201"
+      }
+    }
+  ],
+  "controls": [
+    {
+      "game": "LP85",
+      "levels": 8,
+      "actions": 189,
+      "nativeWallMs": 39690,
+      "prefixes": [
+        "5fd87809ca31d185f273cae83fa67b11a89ceaa30ada9d48143e1bc5374e9eb2",
+        "bea227afb52808b7f792bf0fd5d7ed290a69dc4e0ad48420f290cb4842cc2de8",
+        "c12f9e793e639725712e4c48236375e23d7c3d6268061daebf798a14ad25cbba",
+        "6ff208ee7a85bb9964b9c9f532c999ce0511edefbb508d0f45abaae34cf89129",
+        "fc8681ef397db75c1f3421e4b61bc60df2ec40ad4104420f9c63ed8c9b5ef6bb",
+        "4ad804933315cc6f4a02e13a870507fe4fe735e676a5c527765a8e5b732219de",
+        "f0d21ea155e19b3ffd354463aba91674e2fe421457bc5c50b954f5e25f16af3d",
+        "81489e6173ef277917d6facc42d8a08a11c33db880ce90638d47a7fb04e1469b"
+      ],
+      "budgetMarginsMs": [
+        7842,
+        10562,
+        8530,
+        7683,
+        8846,
+        9262,
+        7594,
+        29663
+      ],
+      "effectsSha256": "a3608e27436ff625b6fa680d4912e1f12f61c84e7a3f8df2183cb6e13fa67f60",
+      "publicHash": "6aec32274c596980fdec25787f124717dce572c1120e1fb1f992e07f792ce4d3",
+      "reader": "nLP85.zip",
+      "white": [
+        20,
+        23,
+        0
+      ],
+      "proofs": [
+        3,
+        1
+      ],
+      "browser": [
+        189,
+        189,
+        0,
+        [],
+        567,
+        632
+      ]
+    },
+    {
+      "game": "LS19",
+      "levels": 8,
+      "actions": 332,
+      "nativeWallMs": 71134,
+      "prefixes": [
+        "873ad01cc34d5b61e4b7435c6da535142bb5a7c785a4a97d88d548b252313c6c",
+        "0290f34f93881e7c97c33f430296335b1c3459c25db70828b733625df654e130",
+        "352406e80076f9c5e6ef18c2f6e07bd49f907aa2a2cf8078e1e6794a3648757c",
+        "57b173302fd85c2daebf82f6190a89553ffdcc7d45f34a02f1b7ee13b0959f08",
+        "022f0546341f5c8b2d8bc7071a07fe16584bd2d3ee66771ce6301292b44e733f",
+        "5e2b3528be4e13dba658f4dae6de604f02338993221c4e5b6f5bbc81661d1255",
+        "e0c49b57b5839d7dc6b97d71e69c051af3aeba4c09c1fe90a4718aece472301a",
+        "04353a68c6e193db09d36d861d7dcf6bfe6c6dd8e92cf61b53f8316b84f2ee3c"
+      ],
+      "budgetMarginsMs": [
+        6805,
+        7045,
+        7236,
+        7736,
+        7642,
+        7295,
+        21743,
+        41187
+      ],
+      "effectsSha256": "ba3c927956c99382e96b5ed14e0248db321e5282b99a6d5ae0486963f2edad5c",
+      "publicHash": "3b43545f882259ba39975a2b374f333fa1652413dda405914f1efd102036ae88",
+      "reader": "nLS20.zip",
+      "white": [
+        0,
+        0,
+        0
+      ],
+      "proofs": [
+        3,
+        1
+      ],
+      "browser": [
+        332,
+        332,
+        0,
+        [],
+        996,
+        2285
+      ]
+    },
+    {
+      "game": "REGN",
+      "levels": 6,
+      "actions": 132,
+      "nativeWallMs": 65710,
+      "prefixes": [
+        "b00a56adad8180b9427c0ca84381383b025d051ab96a5c8ec1e9f01a1090c26c",
+        "f2864f915cf19426bc41c71361b247a363cb76d51d8252e23f814e38aef879ee",
+        "dee893afe0971cf764557d0b0aec960e61395f6bad1f017f20ea11d7c7c02ccb",
+        "8216a5a899ed063ab3b803d2effccb56496ec5b0c91924fa88952bfb5463c2b9",
+        "73f7e1a058f29438a1796ea0af78f4b12d61288a3364945360c525f6460d178b",
+        "da4ea6f5c5907f172d7ba57c080bb7ba44d6cad3bed85579c19a7808e0885807"
+      ],
+      "budgetMarginsMs": [
+        88500,
+        87398,
+        85962,
+        62395,
+        78460,
+        76819
+      ],
+      "effectsSha256": "849e576d1264462d9fc246452acdb36eafb034176d1ff79c5a6a781244707dcd",
+      "publicHash": "0fbb534efcf6b1a7b654492a48d275ec6bd72152b6d7a4da802f55c9d22c8ad6",
+      "reader": "nREGN.zip",
+      "white": [
+        1,
+        0,
+        0
+      ],
+      "proofs": [
+        3,
+        1
+      ],
+      "browser": [
+        132,
+        132,
+        0,
+        [],
+        396,
+        496
+      ]
+    },
+    {
+      "game": "DC22",
+      "levels": 6,
+      "actions": 630,
+      "nativeWallMs": 435918,
+      "prefixes": [
+        "b1b5c16f11a012560f0638c481b4b7d346e4fa119ef5fb943357f3185d5e0c8e",
+        "8773b34b1edba0ca44544949307c9a563b9d9af493488a916c795912a161b910",
+        "0750b95ce856e9bedf3cc4ec9662c081823559bdc232b23788eefe5bf677c11f",
+        "87e1c51418d91b86058950faeac3bbb2dd173f92191a3def59b435a0d2d72cbe",
+        "58c84f6d809d7558184d9a844e5a1058874644183e7f7bf25e5861ea07918509",
+        "854ad877ba896c78a9a63fb3e30bf49d1a8778c164861f1fb935abce3c706e36"
+      ],
+      "budgetMarginsMs": [
+        10825,
+        18535,
+        13009,
+        30510,
+        90977,
+        229020
+      ],
+      "effectsSha256": "56901aac70fe21c00e8e187cadaa855106b656b6fa3b6b36cd53c577cbcf3246",
+      "publicHash": "7f4f9dd1bb811f1e118ca2fcb9f0aab37377411f13357455bee11e922ee927c5",
+      "reader": "nREGN.zip",
+      "white": [
+        1,
+        0,
+        0
+      ],
+      "proofs": [
+        3,
+        1
+      ],
+      "browser": [
+        630,
+        630,
+        0,
+        [],
+        1933,
+        4834
+      ]
+    },
+    {
+      "game": "UPST",
+      "levels": 6,
+      "actions": 72,
+      "nativeWallMs": 29571,
+      "prefixes": [
+        "b9a472bb8aa301eade8c569bb94842e2c1b6cd6a4892dad50a5096106b932907",
+        "b692dc25bfdf15f91f20f35961fdc939a5cf8427827a62fba28b0c38471381fb",
+        "386657c5535819ccdb1180e909b4be05a8c91018fd84e8a0c9f74ae1de6b7afc",
+        "ebc1b3986db3bc4d9c8d20c08649348049bd0ab39ad8531119918d0823990569",
+        "a0b29acd7a7320f062e396ff384f26c13141f7750db2bff745f60743f424c15d",
+        "eb53670dec4cedd4802ed4e627590c9d9c71e197d82179fa03bfc0a6acd5f091"
+      ],
+      "budgetMarginsMs": [
+        31641,
+        9181,
+        16726,
+        11265,
+        18343,
+        11842
+      ],
+      "effectsSha256": "c1d509834861ea8b695e6fab39da79373791aa5df1c92189e8a3a7845a3804fc",
+      "publicHash": "9feec038d17f2dbc72acc3773f7b695d008b66cbe5db89eee6c48479fd65d106",
+      "reader": "nRSWP.zip",
+      "white": [
+        50,
+        59,
+        15
+      ],
+      "proofs": [
+        3,
+        1
+      ],
+      "browser": [
+        72,
+        72,
+        0,
+        [],
+        216,
+        557
+      ]
+    },
+    {
+      "game": "CATR",
+      "levels": 6,
+      "actions": 121,
+      "nativeWallMs": 58467,
+      "prefixes": [
+        "76cf26b6347cf72bc7ef34d416298a035313e2e0036c3c09de6777eabf264aa0",
+        "5f50b6ea4655513f0684c33236c38c136c5704bd26630f8bcd182c509a1c6907",
+        "a4b45900acec9bcb0329095b379187f0b24ce309fb41834b86ddbe420c75cdd5",
+        "d2ca24050cc125bd6fba45447e6688be60957c7183839f6a38a485ff6b533f9a",
+        "01384d1c7dfb30a1c061e4c4825447853144220962a663c96c99966719e2c163",
+        "d7b968a945b368ea28bea4308057298bed82344fb99ce17952e14b41267e4d93"
+      ],
+      "budgetMarginsMs": [
+        79740,
+        89148,
+        88691,
+        88328,
+        50434,
+        86927
+      ],
+      "effectsSha256": "3a7004cfb9b528544a3e8035bd7170555b47c11ae9cc040f4ef2c1656af945c8",
+      "publicHash": "75407315ef2df79b10eecfd52b60116a062acedff1c89fe169ed55456ed738e6",
+      "reader": "nRSWP.zip",
+      "white": [
+        38,
+        101,
+        36
+      ],
+      "proofs": [
+        3,
+        1
+      ],
+      "browser": [
+        121,
+        121,
+        0,
+        [],
+        363,
+        528
+      ]
+    },
+    {
+      "game": "SC25",
+      "levels": 6,
+      "actions": 153,
+      "nativeWallMs": 43929,
+      "prefixes": [
+        "899f9857e7f597a81d5e01597818e973f420a9b178315717b582e35b4bfde1b9",
+        "7f88d1436f776cceedfc5491cbe6a47103a22334dce04533fb11da5ee7d66735",
+        "c567bb842d2c8cc5d9c0fe7aed26548db15038f4318f928ee8a6743cadc52830",
+        "560ca3a17f27aa6a3f5aa695e90dc98b3543c0cfeec5efda50096f0947ee4de2",
+        "1b88de8cea871a0787acb9a146c3b17fcb87b333c11b2d766cb7c59cd9b08417",
+        "6743f1973788f1eede609cadb43601837687215dfa6f384f2158dfe5aa7d05fd"
+      ],
+      "budgetMarginsMs": [
+        10791,
+        7058,
+        8736,
+        12517,
+        20974,
+        11786
+      ],
+      "effectsSha256": "57942403647a0ef5071bf4261033885fe41f5ba7bb3477687a66372d70ef8eed",
+      "publicHash": "ada26e56c450b607d0be4f3c5bede606f2756a87974cec38ec67dddc682e7d9a",
+      "reader": "nSC25.zip",
+      "white": [
+        151,
+        151,
+        0
+      ],
+      "proofs": [
+        3,
+        1
+      ],
+      "browser": [
+        153,
+        153,
+        0,
+        [],
+        483,
+        1944
+      ]
+    },
+    {
+      "game": "SS01",
+      "levels": 8,
+      "actions": 444,
+      "nativeWallMs": 98244,
+      "prefixes": [
+        "8c3b44dc69ee37c7eaccdec679323d3c862d14bda80b61aaaa08e4017e5fbe40",
+        "c7663bc2c446a1985c786790a15303093989753c6ee658dcb5b86e58a12d6406",
+        "9c75f359d15392809f063f07d6fa47aa156460df848cc1435ae936cdd309d182",
+        "41bef22c1250ba32c61b5495a62dd72d60f3ce79bac3c38a5b2fd157d7a2dfbf",
+        "96f7be54cbeb0407c80f6369e3a9d092da290419666235ec9298663c05ebbb08",
+        "fb0c8a6de3c932b9b7cf75297eeb24f01ac1e6813ae26e2215bad8aa4d611895",
+        "6fdb2480ae628efaffd35b66f2932e0b4531d57d00d09be8bbdca9c2cb572d80",
+        "fa0a9473ed9bc3257f157ef41ff5e5bd9399cdc5d74807407fca0530c0498044"
+      ],
+      "budgetMarginsMs": [
+        65731,
+        60504,
+        78786,
+        147659,
+        107731,
+        206013,
+        66913,
+        76551
+      ],
+      "effectsSha256": "76e64251c9cc534a395b97252ad9449411b3fd46eb55bdf21002ff58f2e3d5c4",
+      "publicHash": "d71fc3a77bd7085622d098cc8946e1b6c8f1d49ab2a04ee0ee6e19e074b5b384",
+      "reader": "nSS01.zip",
+      "white": [
+        6,
+        8,
+        8
+      ],
+      "proofs": [
+        24,
+        8
+      ],
+      "browser": [
+        444,
+        444,
+        0,
+        [],
+        1292,
+        2411
+      ]
+    },
+    {
+      "game": "SS05",
+      "levels": 8,
+      "actions": 393,
+      "nativeWallMs": 46290,
+      "prefixes": [
+        "dc8e6b703554964fe38ce6ffd12e38be25c6b4390f6e7e0ea6c65dc0662894fb",
+        "6caab37eb1055492318aef8333ac32dd7241344ebfe8210eeb029455f5c521f5",
+        "8b8e6d359a949a58def35cceef7910ce015c57f9f91cd14aa46d829655c0758b",
+        "2c03c6f9087ab0e57a6632f39a09b5fb93c98e0c17369e54e3a718bd2fefff20",
+        "2abb36726ba80c29432edea110de9ba6310173e52165a4bf053a4dbdbb9d1e40",
+        "de89af8c8774c1384beadcd64e4ab1c4fce0aabe1c63f55a9e24e6ad72247ec9",
+        "bd6ea578ecc1f72c4e0c8e505dbbe85b76519472b94cfef6d2864bc638dd5a33",
+        "abc0ae249bc5b543b5b608f8c4fad4c3ec85050825580fd5eae64045ca5c0aa7"
+      ],
+      "budgetMarginsMs": [
+        67440,
+        126889,
+        100276,
+        170456,
+        60480,
+        51048,
+        111540,
+        71740
+      ],
+      "effectsSha256": "85c620ffdfd72803600127cf548c99879e284f88a680356284ef9776044fcaf0",
+      "publicHash": "c8ae03ed2ed96a9cda206d6e2699d2b7faca44d6bca5d61a62be1760eabf6eed",
+      "reader": "nSS05.zip",
+      "white": [
+        3,
+        3,
+        3
+      ],
+      "proofs": [
+        9,
+        3
+      ],
+      "browser": [
+        393,
+        393,
+        0,
+        [],
+        1179,
+        4030
+      ]
+    },
+    {
+      "game": "SS07",
+      "levels": 8,
+      "actions": 549,
+      "nativeWallMs": 177882,
+      "prefixes": [
+        "c121bd4eb3393fe8cdd66311d018520af89f3fbae2790466ff8c61fa45412440",
+        "7ee6147d5dc68ddb7e1805b1aabd50ba041b37806588122133f29a6069d87ec8",
+        "f828e600fdd6315c233e3a9892929fda200d7c85274bf7740c02f1a6a561060e",
+        "bef903b563b4e55b8fce779ad7f2d7c905c32346ea7757d1bd34fd35fe114c38",
+        "c41bb4e4d97ca20a538c217301ae143348b29bc61f5e3dde680ebf34cb0cdbdb",
+        "ed575b238178822b6dd9f1940c8bfdb2acbf56e7784cb7c0f6d73f7318e6f98f",
+        "645e7887f6c7a17a3d6d12c329d8666051e1a2b59d40f164771a99ca5509a018",
+        "879a8eef9f3b634269c66d60adca7315bbda3a150ae483bea13c0cf4e2e54e69"
+      ],
+      "budgetMarginsMs": [
+        108142,
+        108078,
+        51941,
+        172204,
+        126207,
+        90391,
+        152122,
+        227809
+      ],
+      "effectsSha256": "4f611f19f4407326495e649517277c4a2de9b64232e13ca9ba48a73aeae509b3",
+      "publicHash": "d282e39a552b52762d6e2c36d76a9be9d84b185106b3a32d46b7ec98f089bdcd",
+      "reader": "nSS07.zip",
+      "white": [
+        2,
+        340,
+        0
+      ],
+      "proofs": [
+        660,
+        220
+      ],
+      "browser": [
+        549,
+        549,
+        0,
+        [],
+        1647,
+        7053
+      ]
+    },
+    {
+      "game": "WA30",
+      "levels": 9,
+      "actions": 613,
+      "nativeWallMs": 273820,
+      "prefixes": [
+        "b8590d9cd1f336a57ab225ee2221c5dad1bb5bc156b281cd9fce79e6b4889dd0",
+        "8719651603c98bc70a2b99158bc36466a6fa7dcebbf5b2c85f7a8f13e4d2680e",
+        "1edf2d53da640199b3f81fa992c683adf76bde5c48dd1f1789c41c94cf9ccd20",
+        "28496b886b71f98917c9d5fc36cc7aa70065aaf39e3e794c0acff950611acd8f",
+        "9accdb2af15f5800704fda20e8ab8e61df1a8a6181e8130f6d97424a64c85f79",
+        "73ffd1e2c54aa69168c2146652a2ad1d8a8a34a80ac8ef01a98aff8f13c12f6f",
+        "9eaad4abd00b3cac9da6b297f2872829cdf8d1425a6bc5154f40c7bb186e5240",
+        "f7087cebfb21f5416cf68869f13a27cf4c92462870f06ecf7677cbef1d5ed8e0",
+        "b66300dd5d4096e5a33d3facc34ff9f5ff21fcd6d2238d60f5f69b93a8c9add9"
+      ],
+      "budgetMarginsMs": [
+        10343,
+        27618,
+        15321,
+        7138,
+        24379,
+        5288,
+        6716,
+        29057,
+        928
+      ],
+      "effectsSha256": "fbf42c086f1c86ca153dbdb6197b49a0b2cd11bfd52495cae242fcc9a297f006",
+      "publicHash": "836b6cbb634c41436ba546d00650145d6c6cb3ec09516562078c5ebdac3a38d6",
+      "reader": "nWA30.zip",
+      "white": [
+        517,
+        592,
+        0
+      ],
+      "proofs": [
+        3,
+        1
+      ],
+      "browser": [
+        613,
+        613,
+        0,
+        [],
+        1833,
+        7582
+      ]
+    }
+  ]
+}

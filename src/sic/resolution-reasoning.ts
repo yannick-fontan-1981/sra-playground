@@ -1,3 +1,14 @@
+import { routePremiseFinding } from './actor-route-premise.ts';
+import { comparisonFinding } from './comparison-finding.ts';
+import { channelProjectionFinding } from './channel-projection-return.ts';
+import { actorRelayFinding } from './actor-relay-return.ts';
+import { observedFogGlyphReturn } from './fog-glyph-explanation.ts';
+import { probeRegionFinding } from './probe-region-finding.ts';
+import { observedServiceOrView } from './observed-service-or-view.ts';
+import { stationaryCursorMark } from './choice-prepared-rationale.ts';
+import type { Experiment } from './preparation-experiments.ts';
+import { observeFinalInputReaction } from './completion-evidence.ts';
+import { measureComponentTranslations } from './observed-translation.ts';
 import { measuredObservation } from './measured-observation.ts';
 import { framedTrial } from './clarity-continuity-return.ts';
 import { interactionFinding } from './clarity-interactions.ts';
@@ -378,6 +389,24 @@ function observedFieldReturn(plan: NativeResolution | null, receipt: Directional
     ...(completion ? [completedLevel(receipt.fromLevel)] : []));
 }
 
+/** Keep the winning animation on the old board. Match unique full masks, never
+ * the new level, and leave the causal role of each movement open. */
+export function finalInputMovements(before: NativeRows, after: NativeRows, frames: readonly NativeRows[], level: number, changedLevel: boolean) {
+  const witness = observeFinalInputReaction(before, frames, { settledNext: changedLevel ? after : undefined })?.resolutionCompletion;
+  if (!witness || witness.frameIndex == null) return;
+  const image = frames[witness.frameIndex];
+  if (!image || image.length !== before.length || !image.every((row,i)=>row.length===before[i]?.length)) return;
+  const area = before.length * (before[0]?.length ?? 0);
+  const moves = measureComponentTranslations(before, image, p => p.area > 1 && p.area * 4 < area);
+  if (!moves.length || moves.length > 3) return;
+  const position = (b: readonly number[]) => site(b[0]!+1,b[1]!+1,'pixel');
+  return sentences(action('show', { subject: reference('frame', witness.frameIndex+1),
+    object: count('movement', moves.length), tense:'past' }),
+    ...moves.map(({from,to})=>action('move', { subject:noun('shape',{ink:from.color}), origin:position(from.bbox),
+      destination:{ preposition:'to', term:position(to.bbox) }, tense:'past' })),
+    completedLevel(level), action('remain', { subject:noun('winningCondition'), state:'unknown' }));
+}
+
 // For a timed slide the native check compares the origin of the single
 // observed box against the predicted stop. It does not decide the phase
 // of the obstacle. The independent pixel count only localizes the changes.
@@ -446,7 +475,22 @@ export function projectResolutionReasoning(receipt: DirectionalReturn, plan: Nat
   const inputFinding = (inputReturn ? observedInputPatternReturn(inputReturn, choice, receipt, won, boards)
     ?? composeInputReturn(inputReturn, distinguishesTint(choice.clause))
     : framedTrial(choice, receipt.nativeCheck?.observationFacts, receipt.nativeCheck?.observationRef))
+    // Prefer all three independently measured regions over naming only
+    // the largest and leaving the other two unlocated.
+    ?? (!won && boards && inputReturn && inputReturn.changedRegions === 3 && !receipt.translation
+      ? probeRegionFinding(choice, receipt, boards) : undefined)
     ?? (!won && boards ? directProbeFinding(choice, receipt, boards) : undefined);
+  const serviceOrView = observedServiceOrView(choice, receipt.nativeCheck?.observationFacts, receipt.nativeCheck?.observationRef ?? '', won, receipt.command, receipt.clickPosition);
+  const fogFinding = observedFogGlyphReturn(choice, boards, won ? receipt.fromLevel : undefined);
+  const relayFinding = choice.criterion.startsWith('actors.') ? routePremiseFinding(choice, receipt, won, boards) ?? actorRelayFinding(choice, receipt, won, boards) : undefined;
+  const cursor = choice.facts.cursor as Experiment['cursorTrial'];
+  const mark = !won && boards && choice.criterion === 'prepared.cursor_select' && cursor && receipt.command === 6
+    && cursor.command === 'ACTION6:' + receipt.clickPosition?.join(',')
+    ? stationaryCursorMark(cursor, boards.before, boards.after, boards.frames ?? []) : undefined;
+  const movement = won && boards?.frames && (choice.criterion.startsWith('input.') || choice.criterion.startsWith('composition.'))
+    ? finalInputMovements(boards.before, boards.after, boards.frames, receipt.fromLevel, receipt.toLevel !== receipt.fromLevel) : undefined;
+  const direct = comparisonFinding(receipt, choice, won, boards) ?? mark ?? movement ?? serviceOrView ?? relayFinding ?? fogFinding ?? channelProjectionFinding(choice, receipt, won)
+    ?? (!won && !inputFinding && boards ? probeRegionFinding(choice, receipt, boards) : undefined);
   const markedFinding = observedMarkedReturn(choice, receipt, won);
   const carryFinding = observedCarryContact(choice, receipt, won, boards);
   const arrivalFinding = receipt.nativeCheck?.family === plan?.family
@@ -497,7 +541,7 @@ export function projectResolutionReasoning(receipt: DirectionalReturn, plan: Nat
     && ('click' in choice.facts || 'size' in choice.facts || 'stepEffectKnown' in choice.facts);
   const pattern = (boards && plan?.family === receipt.nativeCheck?.family ? interactionFinding(receipt, choice, won, boards) : undefined)
     ?? (boundRepair ? undefined : patternFinding(receipt, plan, won, boards)) ?? indicatorFinding(receipt, plan, won, boards);
-  const measured = pattern ?? (compartment ? composeCompartmentReturn(compartment)
+  const measured = pattern ?? direct ?? (compartment ? composeCompartmentReturn(compartment)
     : preparedFinding ?? physical?.clause ?? preparedPhysicalReturn(receipt, choice, won, boards)
       ?? travelReading(choice, receipt, won, boards) ?? transportStepReturn(choice, receipt, won, boards)
       ?? inputFinding ?? routeFinding ?? markedFinding

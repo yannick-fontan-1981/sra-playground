@@ -1,0 +1,122 @@
+name: SIC lot 5 · Ordinary Resolution Summary from L1
+on:
+  push:
+    branches: [codex/sic-clarity-lot-5]
+    paths:
+      - '.github/workflows/sic-lot5-ordinary.yml'
+      - 'docs/diagnostics/sic-clarity-lot-5/delivery/ordinary.mjs'
+      - 'docs/diagnostics/sic-clarity-lot-5/delivery/ordinary.py'
+      - 'docs/diagnostics/sic-clarity-lot-5/delivery/ordinary-request.json'
+permissions:
+  contents: read
+  actions: read
+env:
+  D: docs/diagnostics/sic-clarity-lot-5/delivery
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      groups: ${{ steps.plan.outputs.groups }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - id: plan
+        run: |
+          node "$D/ordinary.mjs" plan 10 > /tmp/plan
+          echo "groups=$(cat /tmp/plan)" >> "$GITHUB_OUTPUT"
+  replay:
+    name: Ordinary Chromium / ${{ matrix.games }}
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.groups) }}
+    env:
+      GAMES: ${{ matrix.games }}
+      GROUP: ${{ matrix.group }}
+      PLAYWRIGHT_MODULE: /tmp/pw/node_modules/playwright/index.mjs
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Build the combined source
+        run: |
+          mkdir -p /tmp/results
+          npm ci > /tmp/npm.log
+          npm run build > /tmp/build.log || { tail -40 /tmp/build.log; exit 1; }
+          git diff --exit-code --stat -- src scripts/sic-choice-rationale-reviewed.json
+          find dist -type f -print0 | sort -z | xargs -0 sha256sum > "/tmp/results/build-$GROUP.sha256"
+      - name: Inspect the ordinary summary and follow cited observations
+        run: |
+          npm install --prefix /tmp/pw --no-save --package-lock=false playwright@1.56.1 > /tmp/pw.log
+          /tmp/pw/node_modules/.bin/playwright install chromium >> /tmp/pw.log
+          node "$D/ordinary.mjs" run /tmp/results "$GAMES"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lot5-ordinary-${{ github.sha }}-${{ matrix.group }}
+          path: /tmp/results/
+          retention-days: 30
+          if-no-files-found: error
+          overwrite: true
+  reference:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Pin archived C9 text, colors, observations and pixels outside the browser
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: python3 "$D/ordinary.py" extract /tmp/c9
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lot5-c9-${{ github.sha }}
+          path: /tmp/c9/reference.json
+          retention-days: 30
+          overwrite: true
+  combine:
+    if: ${{ !cancelled() }}
+    needs: [replay, reference]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: lot5-ordinary-${{ github.sha }}-*
+          path: /tmp/results
+          merge-multiple: true
+      - name: Count ordinary commands separately from resets
+        run: node "$D/ordinary.mjs" collect /tmp/results
+      - uses: actions/download-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: lot5-c9-${{ github.sha }}
+          path: /tmp/c9
+      - name: Reconcile all C9 fields and the shared witnesses
+        if: ${{ !cancelled() }}
+        run: python3 "$D/ordinary.py" compare /tmp/c9 /tmp/results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lot5-ordinary-totals-${{ github.sha }}
+          path: /tmp/results/
+          retention-days: 30
+          overwrite: true

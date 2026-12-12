@@ -1,3 +1,4 @@
+import { channelPigmentName } from './channel-pigment-name.ts';
 import { outlineResultText } from './outline-reading.ts';
 import { routeResultText } from './object-route-reading.ts';
 import { transferResultText } from './transfer-probe-reading.ts';
@@ -31,12 +32,13 @@ export function resolutionSentence(clause: Clause | undefined, palette: readonly
     const preview = previewResultText(choice,clause);
     if (preview) return preview;
   }
-  if (hasBoundWording(clause, palette)) return renderSentence(clause, palette);
+  const describeInk = choice?.criterion.startsWith('channels.') ? channelPigmentName : undefined;
+  if (hasBoundWording(clause, palette)) return renderSentence(clause, palette, describeInk);
   if (!choice || !captureChoiceRationale(choice, choice.capturedAt, choice.continuation)) return;
   const encoded = JSON.stringify(clause);
   const retained = [choice.clause, choice.goal, choice.expected, choiceReasonClause(choice)]
     .some(source => source && JSON.stringify(source) === encoded);
-  return retained ? renderSentence(clause, palette) : undefined;
+  return retained ? renderSentence(clause, palette, describeInk) : undefined;
 }
 
 export function resultClauses(step: ResolutionStep): readonly (Clause | undefined)[] {

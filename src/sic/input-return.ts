@@ -2,8 +2,9 @@ import type { NativeBox, NativeCommand, NativeObservation, NativeRows } from '..
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import { measureChangedRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import type { ChoiceRationale } from './choice-rationale.ts';
-import { commandTerm } from './choice-input-rationale.ts';
-import { observedCommandKey } from './observed-command-frontier.ts';
+import { describeRecheck, recheckResponse, validRecheck } from './recheck-response.ts';
+import { commandTerm, type RectangleTest } from './choice-input-rationale.ts';
+import { observedCommandKey, observedCommandState } from './observed-command-frontier.ts';
 import type { CapturedChoiceRationale } from './choice-rationale.ts';
 import { observeDirectionalReturn, type DirectionalReturn } from './directional-return.ts';
 import { measureComponentTranslations } from './observed-translation.ts';
@@ -14,8 +15,12 @@ interface InputReturnFacts {
   readonly beforeRef: string;
   readonly afterRef: string;
   readonly command: string;
+  readonly restored?: import('./restored-regions.ts').RestoredRegion;
+  readonly group?: { inks?: number[]; boxes: readonly NativeBox[]; outside: number; regions: number; largest?: { box: NativeBox; pixels: number } };
+  readonly recheck?: ReturnType<typeof recheckResponse>;
   readonly changedPixels: number;
   readonly changedRegions: number;
+  readonly patch?: { box: NativeBox; pixels: number };
   readonly frames: number;
   readonly changedFrames: number;
   readonly commandsBefore: readonly string[];
@@ -68,8 +73,34 @@ export function measureInputReturn(choice: ChoiceRationale | undefined, before: 
   });
   const measured = measureChangedRegions(first, second);
   const validFrames = frames.filter(frame => frame.length === first.length && frame.every(row => row.length === first[0]!.length));
+  const group = choice.facts.rectangle as RectangleTest | undefined;
+  const repeatKey = !part && command.action_ref !== 'ACTION6' && measured.totalPixels > 0 && !resized.length
+    && (comparison as { witnessedReturns?: number }).witnessedReturns;
+  const recheck = !!choice.facts.frontier || !!repeatKey;
+  let groupFacts: InputReturnFacts['group'];
+  if (group) {
+    if (!part?.rectangular || !group.peers.length || group.source !== observedCommandState(before)) return;
+    const [l,t,r,b] = part.bbox;
+    const expected = oldParts.filter(p => p !== part && p.rectangular
+      && p.bbox[2]-p.bbox[0] === r-l && p.bbox[3]-p.bbox[1] === b-t);
+    // Refuse a partial comparison. If another rectangle changed, leave the
+    // detailed inherited description of those changes in place.
+    if (expected.length !== group.peers.length || !expected.every((p,i) => same(p.bbox, group.peers[i]!)
+      && !changes(first,second,p.bbox))) return;
+    const outside = measureChangedRegions(first,second,[part.bbox,...group.peers]);
+    const inks = expected.map(p => p.color);
+    if (group.inks && !same(group.inks, inks)) return;
+    groupFacts = { boxes: group.peers, inks, outside: outside.totalPixels, regions: outside.regions.length,
+      ...(outside.regions[0] ? { largest: outside.regions[0] } : {}) };
+  }
+  if ((recheck || group) && (!frames.length || validFrames.length !== frames.length || changes(frames.at(-1)!, second)
+    || !same(before.palette ?? [], after.palette ?? []))) return;
   return { schema: 'sic.input-return.v1', beforeRef: before.observation_ref, afterRef: after.observation_ref, command: key,
+    ...(groupFacts ? { group: groupFacts } : {}),
+    ...(recheck ? { recheck: recheckResponse(first, second, frames, measured.regions[0]) } : {}),
     changedPixels: measured.totalPixels, changedRegions: measured.regions.length,
+    ...(!recheck && !group && part && replacements.size && measured.regions.length > 1
+      && measured.regions[0] ? { patch: { box: measured.regions[0].box, pixels: measured.regions[0].pixels } } : {}),
     frames: validFrames.length, changedFrames: validFrames.filter(frame => changes(first, frame) > 0).length,
     commandsBefore: [...before.available_action_refs], commandsAfter: [...after.available_action_refs],
     sameCommands: same([...before.available_action_refs].sort(), [...after.available_action_refs].sort()),
@@ -95,6 +126,28 @@ export function readInputReturn(value: unknown, beforeRef: string, afterRef: str
   if (f.rectangle && (!box(f.rectangle.before) || !box(f.rectangle.after) || !Number.isSafeInteger(f.rectangle.ink)
     || f.rectangle.before[0] !== f.rectangle.after[0] || f.rectangle.before[1] !== f.rectangle.after[1]
     || f.rectangle.before[3] !== f.rectangle.after[3] || f.rectangle.before[2] === f.rectangle.after[2])) return;
+  if (f.patch !== undefined) {
+    const p = f.patch;
+    if (!p || !f.target?.replacements.length || f.group || f.recheck || f.changedRegions < 2
+      || !box(p.box) || !Number.isSafeInteger(p.pixels) || p.pixels < 1
+      || p.pixels * f.changedRegions < f.changedPixels || p.pixels + f.changedRegions - 1 > f.changedPixels
+      || p.pixels > (p.box[2]-p.box[0]+1)*(p.box[3]-p.box[1]+1)) return;
+  }
+  if (f.group !== undefined) {
+    const g = f.group;
+    if (!g || f.recheck || !f.target || !f.frames || !Array.isArray(g.boxes) || !g.boxes.length || !g.boxes.every(box)
+      || ![g.regions,g.outside].every(n => Number.isSafeInteger(n) && n >= 0) || g.regions > g.outside
+      || f.target.regionChanges + g.outside !== f.changedPixels
+      || !!g.regions !== !!g.outside || !!g.largest !== !!g.regions) return;
+    const [l,t,r,b] = f.target.box;
+    if (new Set([f.target.box,...g.boxes].map(b => b.join(','))).size !== g.boxes.length + 1
+      || g.boxes.some(([x,y,u,v]) => u-x !== r-l || v-y !== b-t)) return;
+    if (g.inks !== undefined && (!Array.isArray(g.inks) || g.inks.length !== g.boxes.length
+      || !g.inks.every(ink => Number.isSafeInteger(ink) && ink >= 0))) return;
+    if (g.largest && (!box(g.largest.box) || !Number.isSafeInteger(g.largest.pixels)
+      || g.largest.pixels < 1 || g.largest.pixels + g.regions - 1 > g.outside || g.largest.pixels * g.regions < g.outside)) return;
+  }
+  if (f.recheck !== undefined && !validRecheck(f.recheck, f)) return;
   return f;
 }
 
@@ -107,6 +160,33 @@ export function distinguishesTint(term: unknown): boolean {
 }
 
 export function composeInputReturn(f: InputReturnFacts, precise = true): Clause | undefined {
+  if (f.group && f.target) {
+    const { group, target } = f;
+    const input = commandTerm(f.command);
+    if (input?.kind !== 'input' || !input.point) return;
+    const selected = noun('shape', { ink: target.ink, location: site(input.point[0] + 1,input.point[1] + 1,'pixel') });
+    const clauses: Clause[] = [];
+    const replacement = target.replacements[0];
+    if (replacement && target.replacements.length === 1 && replacement[1] === target.area && target.area === target.regionChanges)
+      clauses.push(action('become', { subject: selected, object: color(replacement[0]), tense: 'past' }));
+    else if (!target.regionChanges) clauses.push(action('stay', { subject: selected, state: 'unchanged', tense: 'past',
+      destination: { preposition: 'in', term: noun('frame', { modifier: 'final' }) } }));
+    else return;
+    clauses.push(action('keep', { subject: count('shape',group.boxes.length,undefined,group.inks?.some(i => i !== target.ink) ? 'same-sized' : 'matching'),
+      object: noun('appearance', { article: group.boxes.length === 1 ? 'its' : 'their' }), destination: { preposition: 'in', term: noun('frame', { modifier: 'final' }) }, tense: 'past' }));
+    if (group.largest) {
+      const [l,t,r,b] = group.largest.box;
+      clauses.push(action('change', { subject: count('pixel',group.largest.pixels,undefined,'connected'),
+        origin: site(l+1,t+1,'pixel'), destination: { preposition: 'to', term: site(r+1,b+1,'pixel') }, tense: 'past' }));
+      if (group.regions > 1) clauses.push(action('change', { subject: count('region',group.regions-1,undefined,'other'), tense: 'past' }));
+    } else if (!f.changedFrames) clauses.push(action('show', { subject: f.frames === 1 ? noun('frame', { modifier: 'returned' }) : noun('animation'), object: noun('change', { article: 'no', modifier: 'visible' }), tense: 'past' }));
+    else if (!f.changedPixels) clauses.push(action('change', { subject: noun('board'), manner: 'temporarily', tense: 'past' }));
+    else clauses.push(action('change', { subject: noun('region', { article: 'no', modifier: 'other' }), tense: 'past' }));
+    clauses.push(f.sameCommands ? action('remain', { subject: noun('command', { plural: true, modifier: 'available' }), state: 'unchanged', tense: 'past' })
+      : action('change', { subject: noun('command', { plural: true, modifier: 'available' }), tense: 'past' }));
+    return sentences(...clauses);
+  }
+  if (f.recheck) return describeRecheck(f.recheck, f, commandTerm(f.command)!);
   // A changed-pixel total alone remains a gap. Keep the legacy result unless
   // this receipt can name an observed object or a measured color replacement.
   if (f.changedPixels && !f.rectangle && !f.target?.replacements.length) return;
@@ -140,7 +220,13 @@ export function composeInputReturn(f: InputReturnFacts, precise = true): Clause 
       subject: noun('bar', { ink: r.ink, modifier: 'horizontal', location: site(r.before[0] + 1, r.before[1] + 1, 'pixel') }),
       origin: count('pixel', width(r.before)), destination: { preposition: 'to', term: count('pixel', width(r.after)) }, tense: 'past' }));
   }
-  if (f.changedPixels) clauses.push(action('change', { subject: count('region', f.changedRegions, undefined, 'separate'),
+  if (f.patch) {
+    const [l,t,r,b] = f.patch.box;
+    clauses.push(action('contain', { subject: noun('region', { modifier:'largest' }),
+      object:count('pixel',f.patch.pixels,undefined,'connected'), origin:site(l+1,t+1,'pixel'),
+      destination:{ preposition:'to', term:site(r+1,b+1,'pixel') },tense:'past' }),
+      action('change',{subject:count('region',f.changedRegions-1,undefined,'other'),tense:'past'}));
+  } else if (f.changedPixels) clauses.push(action('change', { subject: count('region', f.changedRegions, undefined, 'separate'),
     destination: { preposition: 'in', term: noun('board', { modifier: 'settled' }) }, tense: 'past' }));
   if (f.frames && !f.changedFrames) clauses.push(action('stay', { subject: noun('board'), state: 'unchanged',
     destination: { preposition: 'in', term: count('frame', f.frames, f.frames > 1 ? f.frames : undefined, 'observed') }, tense: 'past' }));

@@ -88,3 +88,24 @@ test('an unresolved control measures identity and resting position without manuf
   assert.match(phase.why, /Down measures the stop.*after the movement of the obstacle/);
   assert.doesNotMatch(phase.why, /tests the entry.*candidate opening/);
 });
+
+test('area centres and tied probes leave entry hypothetical after a repeated arrangement', () => {
+  const facts = comparison();
+  facts.slots = 2;
+  facts.openings = [[8, 0, 10, 2], [1, 3, 5, 7]];
+  const { why } = render(facts);
+  assert.match(why, /2 possible openings.*pixel \(10, 2\).*pixel \(4, 6\).*repeated the known arrangement/);
+  assert.match(why, /Left and Right have no recorded test.*ranks Left first.*Check whether Left moves a matching piece into a candidate opening/);
+  facts.frontier!.comparison = { ...facts.frontier!.comparison, otherInputs: 3 };
+  assert.doesNotMatch(render(facts).why, /2 possible openings/);
+});
+
+test('two pairs of matching sides may nominate the same visible opening', () => {
+  const facts = comparison();
+  facts.slots = 3;
+  facts.openings = [[8, 0, 10, 2], [8, 0, 10, 2], [1, 3, 5, 7]];
+  const { why } = render(facts);
+  assert.match(why, /2 possible openings.*pixel \(10, 2\) and pixel \(4, 6\)/);
+  assert.match(why, /matching borders do not establish a passage/i);
+  assert.equal(facts.openings.length, 3);
+});
