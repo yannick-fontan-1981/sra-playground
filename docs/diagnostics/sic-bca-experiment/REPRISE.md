@@ -1,3 +1,9 @@
+# BCA-02b · Série 2 · Des pixels aux choix hors ligne
+
+[Critères figés à f2085c08](https://github.com/yannick-fontan-1981/sra-playground/commit/f2085c08e2eb55864d63fb6ca9bf863174a9c10f). [Indices](BCA-02b/indices.mjs), [observateur](BCA-02b/observateur.mjs), [flux public](BCA-02b/flux.mjs), [journal](BCA-02b/archives.json), [dépouillement indépendant des prédictions](BCA-02b/verdict.json). Depuis le sous-dossier BCA-02b, `node archives.mjs --check` puis `node depouiller.mjs | cmp - verdict.json`. Node 24.24.0.
+
+Quatre relectures, deux histoires visuelles distinctes. Sur chacune, dix prédictions de lecture confirmées, zéro sur les 45 autres gestes. À A6 le gain de couverture privilégie le soleil, le retrait de mémoire ramène à la goutte. Dès A53, les centres proposés à gauche en A et à droite en B donnent WIN sur deux copies arrêtées juste avant ce geste. Sans mémoire ou sans comparaison, aucune réponse proposée. Le comparateur existant est appelé 35 fois par histoire **dans le banc seulement**. Cinquante abstentions de décision dont les retours et l’ouverture. Aucun parcours autonome ni modification de SIC. À faire, départager les raccourcis, éprouver les réfutations et contrôler Prismes sur préfixes égaux.
+
 # BCA-02b · Série 1 · Reprise et critères avant code
 
 Branche `experiment/sic-bca-02b-provenance-20261212` depuis `e5333fd2d06c0948c789a1431dfbe174c89083ae`. [Protocole et premiers écarts](BCA-02b/PROTOCOLE.md). Contrôles BCA-02 réussis sur les quatre archives, moteur `e2b16336` conservé. À A1, le rapprochement avec le cadre existe mais ne produit pas d’attente de lecture. Étape suivante, prédire le sujet avant chaque clic et confronter le retour à cette prédiction hors ligne. Les deux conduites est un cas de développement.

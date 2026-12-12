@@ -1,0 +1,159 @@
+[
+  {
+    "names": [
+      "A-all",
+      "A-without-value"
+    ],
+    "history": "c251f53d55ce8f73ce067fa38859bc154e3994221195eee2a21f4b19e98b88ba",
+    "counts": {
+      "lecture": 10,
+      "inactif": 33,
+      "retour": 10,
+      "ouverture": 1,
+      "soumission": 1
+    },
+    "compared": 35,
+    "offers": [
+      1,
+      6,
+      53,
+      54,
+      55
+    ],
+    "abstentions": 50,
+    "predictions": [
+      1,
+      6,
+      17,
+      20,
+      27,
+      29,
+      31,
+      34,
+      38,
+      47
+    ],
+    "falsePredictions": 0,
+    "missedReadings": 0,
+    "newFacts": [
+      1,
+      6
+    ],
+    "values": {
+      "verticale": "338cf0c804685319bff37f82f9efc93f1708eaf7b6085aaa784b31ef7a04fee3",
+      "horizontale": "0e4a704083f7a689e93ddcff2a7978d897ae32ccbec7890fae15351625d631e8"
+    },
+    "firstReplyView": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486",
+    "archived": {
+      "choix": "gauche",
+      "valeur": "verticale",
+      "attendue": "verticale",
+      "correcte": true,
+      "etat": "WIN"
+    },
+    "isolatedTests": {
+      "first": {
+        "control": "10,51",
+        "after": "e2ffbaf3535deb34d0066e102b1af57dcba394fd5c487b0e346ef148e18b13ce",
+        "state": "NOT_FINISHED",
+        "credit": 0
+      },
+      "other": {
+        "control": "52,51",
+        "after": "232c2ad23679ab9323755f2a7b53ed6a11a34bdd0cf85477e89f98b2ec8cd38d",
+        "state": "NOT_FINISHED",
+        "credit": 0
+      },
+      "repeat": {
+        "control": "10,51",
+        "after": "e2ffbaf3535deb34d0066e102b1af57dcba394fd5c487b0e346ef148e18b13ce",
+        "state": "NOT_FINISHED",
+        "credit": 0
+      },
+      "reply": {
+        "control": "16,39",
+        "after": "709f266d41ad57656bdf063bd40df7bf5ac89b7d6d5c5a632735434f24faa498",
+        "state": "WIN",
+        "credit": 1
+      }
+    }
+  },
+  {
+    "names": [
+      "B-all",
+      "B-without-value"
+    ],
+    "history": "9eebd20e41e7b4e7cb6ec1962d9166e40172eab41779cab82006a53c2c4c0c18",
+    "counts": {
+      "lecture": 10,
+      "inactif": 33,
+      "retour": 10,
+      "ouverture": 1,
+      "soumission": 1
+    },
+    "compared": 35,
+    "offers": [
+      1,
+      6,
+      53,
+      54,
+      55
+    ],
+    "abstentions": 50,
+    "predictions": [
+      1,
+      6,
+      17,
+      20,
+      27,
+      29,
+      31,
+      34,
+      38,
+      47
+    ],
+    "falsePredictions": 0,
+    "missedReadings": 0,
+    "newFacts": [
+      1,
+      6
+    ],
+    "values": {
+      "horizontale": "0e4a704083f7a689e93ddcff2a7978d897ae32ccbec7890fae15351625d631e8"
+    },
+    "firstReplyView": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486",
+    "archived": {
+      "choix": "gauche",
+      "valeur": "verticale",
+      "attendue": "horizontale",
+      "correcte": false,
+      "etat": "GAME_OVER"
+    },
+    "isolatedTests": {
+      "first": {
+        "control": "10,51",
+        "after": "df8e770698e522543dec56dc48959e12122760fca7c9a6f7f2d183de3d729f64",
+        "state": "NOT_FINISHED",
+        "credit": 0
+      },
+      "other": {
+        "control": "52,51",
+        "after": "232c2ad23679ab9323755f2a7b53ed6a11a34bdd0cf85477e89f98b2ec8cd38d",
+        "state": "NOT_FINISHED",
+        "credit": 0
+      },
+      "repeat": {
+        "control": "10,51",
+        "after": "df8e770698e522543dec56dc48959e12122760fca7c9a6f7f2d183de3d729f64",
+        "state": "NOT_FINISHED",
+        "credit": 0
+      },
+      "reply": {
+        "control": "47,39",
+        "after": "709f266d41ad57656bdf063bd40df7bf5ac89b7d6d5c5a632735434f24faa498",
+        "state": "WIN",
+        "credit": 1
+      }
+    }
+  }
+]
