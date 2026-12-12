@@ -2689,7 +2689,7 @@ function updateInterface(): void {
   if (levelCount && observation) levelSelect.value = String(observation.level);
   const nextLevel = Boolean(observation && hasNextLevel(observation));
   const victory = complete && !nextLevel;
-  element('#win-overlay').hidden = selectedGame.code === 'PRSM' || !ready() || !complete || (mode === 'agent' && !victory);
+  element('#win-overlay').hidden = !ready() || !complete || (mode === 'agent' && !victory);
   const gameCode = selectedGame.code;
   const multiHero = isMultiHeroNativeGame(gameCode);
   const solo = selectedGame.code === 'SS06' && ss06Solo;
@@ -3177,13 +3177,6 @@ canvas.addEventListener('click', (event: MouseEvent) => {
   const rect = canvas.getBoundingClientRect();
   const x = Math.max(0, Math.min(canvas.width - 1, Math.floor(((event.clientX - rect.left) / rect.width) * canvas.width)));
   const y = Math.max(0, Math.min(canvas.height - 1, Math.floor(((event.clientY - rect.top) / rect.height) * canvas.height)));
-  if (selectedGame.code === 'PRSM' && observation?.state === 'WIN') {
-    // Manual controls on the trophy screen remain clickable. A terminal
-    // observation never offers the solver another command.
-    void run(() => runtime.action(6, { x, y }), { action: 6 });
-    focusCanvas();
-    return;
-  }
   perform(6, { x, y });
   focusCanvas();
 });
