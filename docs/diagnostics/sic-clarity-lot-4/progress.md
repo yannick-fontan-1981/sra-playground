@@ -6,6 +6,8 @@ Série de diagnostic · Le registre ordinaire antérieur contient 31/48/0 signat
 
 GRIL · [preuve native 49001473583](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49001473583), 74 gestes, 6 niveaux. [Détail des admissions](pass-12/review.md) · 56 Why, 69 Check et 60 Observed candidats. Les 37 autres gardent leur repli. Le registre commun historique reste intact. Vérification ordinaire à suivre.
 
+SERI · Les 33 nouveaux Why et cinq Check modifiés ont été revus contre la commande réelle. 54/54/38 candidats, 16 retours orange. [Contrôle du DOM](pass-12/check-dom.mjs) et audit négatif de chaque signature sur un nouveau rejeu. Lancer ensemble la continuité, les tests croisés et le résumé ordinaire, sur ce même commit.
+
 # SIC · lot 4 · livraison v389
 
 [PR 323 fusionnée](https://github.com/yannick-fontan-1981/sra-playground/pull/323) et [site privé publié](https://sra-playground.yannick-fontan.chatgpt.site). La branche `codex/sic-clarity-lot-4` a livré les 21 jeux. [Main intégré](https://github.com/yannick-fontan-1981/sra-playground/commit/0831c47de2efed3467355569a24bf52a3ac141e9) `0831c47de2efed3467355569a24bf52a3ac141e9`. Commit local et distant Sites `094653f54428c25ce0a52314a46d3d1c19ff869c`. Arbre partagé `53bd9a3992537a4d307cbd331a1f27c966c7f5d1`. Accès privé inchangé, révision 3.

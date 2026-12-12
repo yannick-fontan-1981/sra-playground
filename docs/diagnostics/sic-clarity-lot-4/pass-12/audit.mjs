@@ -1,10 +1,11 @@
-import { exactFieldDigest } from '../../../../src/sic/resolution-explanation-migration.ts';
+import { exactFieldDigest, exactFieldPresentation } from '../../../../src/sic/resolution-explanation-migration.ts';
 import { ordinaryPresentation } from '../../../../src/sic/decision-reading.ts';
 import { resultClauses,resolutionSentence } from '../../../../src/sic/resolution-language-en.ts';
 const { previous,reference } = await import(new URL('./reference.mjs','file://'+process.argv[2]));
 import registry from '../../../../src/sic/exact-field-reviews.json' with { type:'json' };
 import { readFileSync,writeFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
+import currentRegistry from '../../../../src/sic/exact-field-lot4-reviews.json' with { type:'json' };
 const path=process.argv[2], rows=name=>readFileSync(path+name,'utf8').trim().split('\n').map(line=>JSON.parse(line));
 const audits=rows('.audit.jsonl').filter(r=>r.kind==='action');
 const fields=['reason','expectation','result'];
@@ -31,6 +32,21 @@ for (const native of rows('')) {
         const text=resolutionSentence(clause,palette,choice), digest=exactFieldDigest(input);
         const signed=registry[game]?.[field]?.[choice?.capturedAt.sequence];
         const current=ordinaryPresentation(input);
+        if (current.status==='composed_qualified') {
+          assert.ok(digest && text && text!==input.legacy);
+          assert.equal(choice.capturedAt.sequence,n-1);
+          assert.equal(currentRegistry[game][field][n-1],digest);
+          assert.equal(current.text,text);
+          assert.ok(r.audit && !r.audit.invalidChoice && !r.audit.untraceableEvidence && !r.audit.foreignEvidence && !r.audit.futureEvidence);
+          const rejected=delta=>assert.equal(exactFieldPresentation({...input,...delta},currentRegistry),undefined);
+          rejected({legacy:input.legacy+'!'});
+          rejected({knownEvidence:new Set()});
+          rejected({choice:{...choice,facts:{...choice.facts,unexpected:1}}});
+          if(k===2) {
+            assert.equal(ref,r.receipt.nativeCheck.observationRef);
+            rejected({returnedRef:undefined});
+          }
+        }
         return {text,digest,signed,visible:current.status,shown:current.text,same:old[3][k][1]===text};
       });
       return {field,cert:prior.certified.has(n+'/'+field),legacy:labels[k],candidates};
