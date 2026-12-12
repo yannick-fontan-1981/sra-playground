@@ -1,0 +1,139 @@
+critere|familles|attente_candidate|experience_proposee
+contact.prepare_next_piece_contact|08 07|Le support doit atteindre une position commune aux trois contacts futurs.|Interrompre l’approche un cran avant et vérifier les contacts restants.
+carry.reuse_feasible_carry_route|04 08|Une suite déjà mesurée peut préserver la charge jusqu’à sa destination.|Contrôler le décalage de la charge à chaque virage.
+delivery.fewest_complete_commands|14|Plusieurs trajets courts ne sont comparables que s’ils livrent tous la pièce attendue.|Vérifier la réception après immobilisation sur chaque trajet concurrent.
+channels.extend_confirmed_openings|05 06|Une ouverture supplémentaire peut relier une sortie en maintenant les autres circuits séparés.|Vérifier chaque sortie voisine après l’ouverture.
+prepared.reach_contact_stance|08|Pour pousser, il faut pouvoir atteindre le côté opposé à la case libre visée.|Comparer une approche latérale et une approche dans l’axe.
+actors.test_reachable_object_response|11|Un pas mesuré vers l’objet accessible pourrait le déplacer.|Distinguer le déplacement de l’acteur seul du déplacement du motif touché.
+circuit.pull_for_later_access|08 10|Tirer la pièce adjacente vers un espace libre pourrait préparer un passage ultérieur.|Vérifier séparément le déplacement et l’accès après placement.
+cavity-access.measured-stop-or-contrasting-control.v1|13 11|Une direction non mesurée peut identifier la pièce commandée.|Inverser la commande et suivre le même motif plutôt que le seul curseur.
+reception.prepare_next_match|08 01|Les positions préparées maintenant devraient permettre le prochain appariement.|Décaler un seul partenaire et comparer les paires accessibles.
+gauges.advance_marker_on_clear_route|01 08|Deux écarts de position doivent être réduits sans bloquer le marqueur.|Annuler un seul écart et contrôler si l’autre peut encore être réduit.
+ports.shortest_separated_route|05 06|Les paires de ports peuvent rester connectées sans chevauchement.|Comparer le premier croisement possible et une route disjointe.
+markers.prepare_shape_contact|01 08|Une forme différente de la forme courante est requise pour le placement attribué.|Observer le contour après contact avant de conclure à la compatibilité.
+reflection.preserve_coverage_during_approach|03 10|Le mouvement mesuré permet de préparer un alignement tout en conservant la couverture.|Mesurer les cellules déjà couvertes sur le premier pas où les modèles divergent.
+lattice.shortest_marker_test|09 13|Une marque proche est accessible pour en tester la fonction.|Comparer le retour au contact avec celui d’une cellule voisine sans marque.
+gravity.reuse_propagation_for_supports|05 08|Un prolongement peut former les appuis adjacents nécessaires au prochain arrêt.|Retirer un seul appui et relever la première position d’arrêt.
+prepared.prepare_object_displacement|06 08|Déplacer un obstacle vers la place libre derrière lui devrait dégager la case voulue.|Vérifier la vacance puis la possibilité effective d’y entrer.
+panel.reach_floor_edge|09 11|Le contact d’un objet bordant le sol pourrait changer l’accès.|Vérifier quels passages sont traversables avant et après contact.
+push.use_clear_walking_route|05 04|Un déplacement libre peut rejoindre la destination en préservant les obstacles utiles.|Contrôler que la première marche ne déplace aucune charge.
+coupled.reposition_for_later_approach|10 12|Un écart inchangé peut masquer une préparation utile à un rapprochement ultérieur.|Comparer à distance égale les possibilités de rapprochement après préparation.
+recall.catalogue_shortest_unvisited_configuration|02 13|Une configuration sans visite enregistrée peut compléter la couverture du catalogue.|Vérifier si la carte révèle un fait absent des autres vues.
+actors.prepare_object_placement|08 14|Un placement préparé par contact pourrait permettre deux occupations simultanées.|Contrôler les deux destinations au même instant après le déplacement.
+coupled.measure_untested_direction|11 13|La même commande peut produire deux déplacements dont dépend la rencontre.|Mesurer séparément les deux vecteurs avant de prévoir l’écart suivant.
+markers.follow_route_to_assigned_fit|01 10|Si la disposition reste conforme, la forme prévue peut couvrir les marques attribuées.|Tester la couverture de chaque repère et l’absence de perte ailleurs.
+slots.place_selected_token|01 02|Le jeton sélectionné devrait satisfaire la référence de la case vide.|Contrôler l’identité déposée et la disparition de la lacune.
+slots.select_matching_token|01 08|La référence de la case libre peut désigner le jeton à sélectionner.|Permuter les jetons à cases fixes et vérifier lequel est choisi.
+contacts.park_before_selection|06 08|Le premier objet doit libérer la place requise par l’autre avant la relève.|Vérifier l’empreinte entière après stationnement puis la place du second objet.
+grid.weighted_route|10 13|Un trajet plus long peut éviter un ensemble de passages incertains ou risqués.|Révéler une seule case inconnue et comparer le classement des routes.
+circuit.walk_through_open_gates|05 08|Les passages actuellement ouverts peuvent soutenir une route continue jusqu’à la sortie.|Vérifier que quitter la commande ne coupe pas la route avant le franchissement.
+scope.dense_probe|13|Une réponse collective peut renseigner sur plusieurs cellules candidates.|Compter les candidates réellement exclues par chacun des deux retours.
+carry.prepare_joint_contact|07 08|Préparer un contact commun peut rendre une route auparavant inaccessible.|Comparer l’accès avec un puis plusieurs contacts effectifs.
+symbols.select_indicated_symbol|01 08|Le symbole marqué par le guide pourrait devoir être sélectionné avant l’opération.|Permuter les symboles et observer si le choix suit le guide.
+input.only|13|Une commande isolée offre une mesure possible sans prouver sa valeur informative.|Comparer l’animation et l’état stabilisé et laisser le bénéfice relatif inconnu.
+frames.discover_station|02 13|Une zone inconnue peut contenir la station absente de la carte.|Compter les cellules réellement dévoilées et contrôler la présence de la station.
+grid.continue_guarded_route|10 13|Une progression conforme au modèle permet de poursuivre la route sous réserve du risque réévalué.|Introduire une observation contraire sur la prochaine case et contrôler l’arrêt.
+carriers.remove_crossed_piece|11 14|Le saut pourrait enlever précisément la pièce intermédiaire.|Comparer les deux extrémités et le nombre de pièces restantes après réception.
+chart.shared_shortest_direction|CONSENSUS|Les positions encore compatibles peuvent partager le premier pas vers la marque.|Ajouter une seconde localisation compatible avec une direction différente. Une seule salle ne prouve aucun consensus multiple.
+contacts.follow_complete_fitting_route|01 05|Le rapprochement peut placer la pièce dans l’ouverture qui lui correspond.|Contrôler l’ajustement complet au lieu de la seule réduction de distance.
+feedback.preserve_trial|04 13|Un préfixe conforme doit être conservé pour que la réponse renseigne sur le test prévu.|Permuter une tuile du préfixe et vérifier que le retour est attribué au test réellement déposé.
+coverage.reach_interaction_stance|08|Une poussée mesurée nécessite une pièce adjacente et une arrivée libre.|Occuper l’arrivée en gardant le même côté d’approche.
+crossings.select_compatible_swatch|01 07|La couleur d’une ligne peut satisfaire plusieurs cases partagées.|Modifier seulement la ligne croisée et vérifier les cases qui conservent la couleur.
+supports.select_exposed_transfer|06 08|La pièce exposée et le support libre permettent un transfert.|Recouvrir la pièce et comparer les transferts autorisés.
+slots.measure|01 11|Un clic distant peut fournir la couleur exigée par la marque.|Contrôler le pigment obtenu et la cible qui le reçoit.
+symbols.load_indicated_operand|01 02|L’opérande sélectionné devrait combler la place libre prévue par la recette.|Inverser l’ordre des deux opérandes et observer la première différence.
+input.fewer_returns|13|Un essai moins fréquent peut compléter les observations disponibles.|Contrôler si la nouvelle entrée produit une information différente malgré le seul avantage du compteur.
+column.prepare|12 14|L’intérêt d’un dépôt dépend des réponses possibles aux placements suivants.|Comparer les menaces restantes après la première réponse imprévue.
+captures.select_required_source|08 09|Sélectionner la pièce engagée dans la prochaine prise peut révéler la réception autorisée.|Observer les cases proposées après sélection de deux sources concurrentes.
+layout.park_move|06 10|Une pièce excédentaire peut être déplacée ou recouverte sans perdre les placements requis.|Contrôler quelles pièces restent accessibles après le rangement.
+reflection.verify_transferred_displacement|03 04|La commande transférée peut préserver un déplacement mesuré malgré le changement de scène.|Tester un point où translation et réflexion conduisent à des cases différentes.
+relations.minimum_toggles_apart|02 14|Une seule modification pourrait satisfaire les huit cadres ensemble.|Vérifier chaque cadre après la bascule et isoler ceux qui changent aussi.
+prepared.approach_mechanism_test|08 11|Une relation connue entre acteur et repère peut fournir un accès absent de la marche ordinaire.|Observer le contact réel puis l’accès à la nouvelle région.
+gravity.remove_route_obstruction|08 10|Enlever la tuile qui bloque la chute devrait préserver une réception sûre.|Vérifier l’arrêt effectif et les mouvements collatéraux après retrait.
+spans.resize|01 07|Le support doit ajuster sa largeur à l’intervalle à couvrir.|Comparer deux largeurs successives à ancrage fixe et vérifier les deux extrémités.
+channels.test_separated_connection|05 11|La première ouverture peut amorcer une connexion isolée vers la sortie correspondante.|Vérifier l’ouverture locale puis la propagation après raccordement complet.
+contacts.select_next_contributor|08 11|Le prochain déplacement exige que le contrôle passe à l’autre pièce.|Conserver la commande directionnelle et mesurer quel objet bouge après la sélection.
+lines.best_modeled_reply|12 14|La valeur d’une case dépend de la riposte qui pourrait compléter ou couper une ligne.|Comparer les alignements encore réalisables après deux ripostes différentes.
+ports.measure_unused_control|01 13|Mesurer une direction peut préciser comment aligner les ports.|Comparer le vecteur du centre et le décalage des ouvertures.
+remote.test_first_unmeasured_support_control|09 11|Une commande semblable au passage pourrait le modifier à distance.|Mesurer le passage avec et sans activation de cette commande.
+layout.uncover_select|02 09|Déplacer la couche supérieure peut révéler le pigment manquant de l’exemple.|Vérifier l’identité de la couche découverte et sa disponibilité.
+actors.measure_control_direction|01 11|La marque superposée peut désigner l’acteur commandé.|Déplacer la sélection et mesurer qui suit la même commande.
+lattice.test_separate_control|09 11|Une commande séparée peut changer le régime d’interaction quand le compteur est vide.|Répéter une commande connue avant et après en conservant la position.
+support.observe_outstanding_request|08 12|L’occupation présente du support peut modifier la demande encore sans réponse.|Comparer un même délai sur le support et hors du support.
+view.repeat_sample_preserving_change|04 13|La vue peut varier pendant que le motif de référence reste stable.|Mesurer indépendamment le motif et le déplacement des limites visibles.
+feedback.reuse_submission|02 14|Une saisie complète peut nécessiter la commande de validation déjà mesurée.|Comparer la dernière insertion seule et la soumission explicite.
+frames.test_contrasting_surface|09 11|Un sol contrasté peut changer le motif qui le touche.|Comparer le contact sur un sol ordinaire et sur cette surface.
+encounters.preserve_following_queue|10 12|Une première rencontre pourrait préserver un acteur pour la suivante.|Contrôler les survivants et leur ordre au passage entre deux rencontres.
+frames.identify_unmeasured_rigid_control|04 13|Une commande pourrait translater tout le motif comme un seul corps.|Comparer les vecteurs d’au moins deux éléments éloignés.
+markers.identify_highlight_support|01 13|Un point saillant pourrait désigner l’objet directement mobile.|Vérifier si le point accompagne le mouvement et si un autre sujet est affecté.
+prepared.test_terminal_contact|01 14|Une marque ressemblant à une arrivée antérieure pourrait déclencher le passage.|Contrôler séparément le contact exact et le crédit officiel.
+facets.reuse_extension|01 02|La face déjà mesurée pourrait permettre d’ajouter la dernière pièce.|Vérifier le rattachement et la satisfaction de la forme complète.
+lattice.complete_prepared_contact|08 12|Après changement de l’indicateur, un contact encore actif peut remplir la place libre.|Comparer la même pression avant et après la préparation.
+profiles.reuse_shift_in_shortest_sum_route|07 14|Les décalages mesurés pourraient annuler ensemble l’écart des trois jauges.|Mesurer chaque écart résiduel pour exclure une simple compensation de la somme.
+panel.test_panel_control|09 13|Une zone du panneau pourrait commander une autre région.|Comparer les changements du panneau et du plateau après le clic.
+code.run_matching_route|01 14|Les réglages préparés devraient reproduire la séquence visée.|Comparer les états intermédiaires dans l’ordre au lieu de la seule configuration finale.
+grid.weighted_safe_route|10 13|Les observations de risque peuvent rendre un détour préférable.|Contrôler l’effet du même risque après un changement de route.
+lattice.nearest_untested_marker|09 13|Rejoindre la marque la plus proche ouvre une possibilité de test.|Constater le contact avant d’attribuer à la marque une fonction.
+crossings.measure_line_advance|04 11|Une commande pourrait déplacer la ligne par rapport au croisement.|Comparer le déplacement du motif et la couleur du point commun.
+program.prepare_stack_reduction|05 08|Une instruction mesurée peut rapprocher deux piles pour en permettre la réduction.|Comparer le nombre de piles avant approche, au contact puis après exécution.
+delivery.clear_receiver_access|06 08|Le déplacement d’une pièce restante par un autre transporteur peut dégager la réception.|Mesurer l’accès libéré avant d’attribuer le crédit au seul déplacement.
+lines.verify_transferred_roles|01 04|Les marques peuvent conserver leur rôle après réorganisation du plateau.|Suivre l’identité de la marque en changeant sa position.
+carriers.measure_required_motion|11 13|Le sens du mouvement du contour peut différer du sens de la commande.|Comparer séparément la translation du contour et celle du contenu.
+carriers.move_survey_ingress|09 13|Déplacer un support chargé pourrait dévoiler de nouvelles arrivées.|Comparer la zone d’entrée avant et après à charge conservée.
+frames.discover_exit|02 13|Le débouché absent de la carte peut apparaître dans une zone à découvrir.|Séparer les cases révélées et la confirmation d’une sortie accessible.
+metric.select_required_top_supplier|06 08|La pièce supérieure peut devenir la prochaine source de transfert.|Modifier la superposition sans changer la couleur requise et vérifier la sélection.
+poles.network_continuation_turn|05 11|Tourner une pièce peut modifier la connectivité de tout le réseau.|Vérifier les deux liaisons adjacentes et la continuité au-delà.
+display-coupling.new-setting-or-measured-spacing.v1|01 13|Un réglage inédit peut réduire un écart entre indicateurs.|Comparer réduction de distance et capacité à séparer deux causes possibles.
+surfaces.shortest_untested_crossing|05 13|Le franchissement restant peut étendre la carte des surfaces accessibles.|Contrôler la réception et l’accès retour après la tentative.
+actuators.select_displaced_piece|01 09|La sélection de la pièce mal placée peut indiquer les commandes compatibles.|Choisir une autre pièce et comparer les marques disponibles.
+descent.approach_open_column|05 13|Un corridor visible peut conduire à une ouverture sur une zone inconnue.|Contrôler la révélation au bord puis l’accès à la colonne.
+facets.matching_seed_space|01 10|Le premier placement peut préserver le volume requis pour les faces latérales.|Comparer deux ancrages de même forme et les extensions encore possibles.
+jumps.exit_after_guarded_landing|05 14|La flèche rencontrée à la réception pourrait conduire à la sortie visible.|Contrôler la direction après réception puis le crédit.
+metric.test_unmeasured_transfer_geometry|01 11|Une pièce compatible avec le support peut y être transférée.|Comparer l’occupation des deux supports après un dépôt.
+ports.measure_rotation|04 05|Une rotation pourrait conserver l’angle entre les ouvertures tout en déplaçant leurs directions.|Suivre chaque ouverture puis vérifier le raccord voisin.
+replay.measure_first_untried_control|11 13|Le mouvement inconnu doit être mesuré avant de prévoir l’approche.|Vérifier l’écart entre point de départ et point d’arrivée stabilisé.
+support.approach_activation|01 09|Un support de couleur différente pourrait avoir la même fonction que celui déjà activé.|Comparer deux contacts équivalents à pigment différent.
+view.test_first_untried_direction|04 13|Un changement de vue peut rendre un motif jusque-là introuvable localisable.|Contrôler si l’échantillon reste fixe et si une fenêtre compatible apparaît.
+controls.first_unmeasured|11 13|Deux commandes encore inconnues demandent deux retours comparables.|Appliquer les deux dans un contexte équivalent pour distinguer commande et état.
+encounters.test_terminal_survival|12 14|Le bilan des rencontres successives peut laisser assez de pièces pour conclure.|Contrôler les effectifs après chaque rencontre et la condition de fin.
+gravity.enter_exit_column|05 14|Une réception alignée sur la sortie peut permettre la dernière traversée.|Distinguer alignement, arrivée et crédit après stabilisation.
+markers.measure_remaining_control|11 13|Une commande restante peut révéler une autre transformation de la pièce sélectionnée.|Conserver la sélection et comparer au déplacement déjà connu.
+point.farthest_admissible_direct_step|05 08|La portée mesurée limite les points de réception directe.|Comparer deux points de part et d’autre de la limite en contrôlant les obstacles.
+program.identify_bearer|01 11|La marque d’une instruction déjà observée peut désigner son porteur.|Vérifier qui exécute l’instruction lorsque la marque change de place.
+support.nominal_direction_toward_receiver|01 11|La direction nominale peut réduire la distance au support.|Contrôler le déplacement réel avant de prolonger la trajectoire.
+surfaces.shortest_mapped_goal_route|05 14|Les segments déjà cartographiés pourraient former un parcours complet vers le but.|Vérifier chaque franchissement après modification d’une seule surface.
+composition.fewer_matching_suffix_trials|12 13|Une même fin de séquence peut fournir un contexte comparable pour deux essais.|Comparer les retours de deux préfixes différents à suffixe égal avant de les regrouper.
+carry.measure_direction_with_outline|01 11|Le contour pourrait identifier la pièce dont la commande mesure le déplacement.|Vérifier si contour et pièce se déplacent ensemble.
+contact.measure_support_displacement|04 11|Une commande peut changer la position du support ou sa longueur.|Mesurer indépendamment les déplacements des deux extrémités.
+frames.test_inset_fit|01 09|Un motif de mêmes dimensions que la pièce pourrait lui offrir un accès.|Comparer le contact exact et une approche décalée de la même ouverture.
+reflection.measure_unresolved_direction|03 11|Le déplacement de la pièce peut entraîner celui de son reflet.|Mesurer les composantes parallèles et perpendiculaires à l’axe supposé.
+surfaces.follow_visible_approach|05 08|Les cellules visibles pourraient former une approche libre vers l’ouverture.|Vérifier le passage après l’approche et distinguer les deux réussites.
+prepared.cursor_select|01 09|La marque distinctive pourrait désigner une pièce sélectionnable.|Comparer la marque et le sujet qui répond après le clic.
+prepared.cursor_verify|11 13|Après sélection, un mouvement différent peut révéler le nouvel acteur.|Rejouer une même direction à sélection différente en contrôlant les obstacles.
+carry.measure_promising_direction|11 13|La direction nominale pourrait réduire l’écart avec l’objet.|Mesurer la distance après l’action avant de lui attribuer une fonction de transport.
+contact.identify_active_support|01 13|Deux réceptions possibles pourraient révéler quel support est actif.|Comparer la réception observée aux deux prédictions distinctes.
+contrast-controls.observed-coupling-distance.v1|01 11|L’alignement peut distinguer des commandes de même apparence par leur indicateur distant.|Permuter les liaisons sans changer l’ordre gauche-droite et relever l’indicateur affecté.
+origin.confirmed_measurement_start|04 08|Le nœud occupé constitue une origine commune pour tester des instructions inchangées.|Contrôler la position et la stabilité du panneau entre deux mesures.
+panel.compare_non_point_control|11 13|Clic et déplacement peuvent agir sur des composantes différentes du panneau.|Comparer les éléments modifiés à état initial commun.
+captures.reveal_first_untried_source|09 13|Une sélection peut dévoiler les arrivées associées à cette source.|Changer uniquement la source et observer les points offerts.
+captures.test_offered_landing|05 11|Une arrivée signalée peut permettre une prise au saut.|Contrôler l’arrivée puis la disparition de la seule pièce intermédiaire.
+code.unmeasured_sequence|12 13|Les colonnes visibles peuvent imposer un ordre d’exécution aux instructions.|Échanger deux instructions voisines et comparer le premier état différent.
+exchange.approach_unmeasured_control|08 11|Une commande non attribuée peut ouvrir un passage encore sans liaison connue.|Comparer l’état de chaque passage avant contact, pendant maintien et après relâchement.
+gauge.compare_matching_controls|01 13|Deux commandes de même couleur peuvent contribuer différemment à la jauge incomplète.|Mesurer chaque effet à niveau de jauge égal.
+origin.central_measurement_site|05 13|Une position centrale peut permettre davantage de mesures sans heurter le bord.|Comparer les commandes discriminantes au centre et en bordure.
+prefixes.complete_despite_reset|10 14|Un symbole commun peut faire progresser deux lignes malgré la perte temporaire d’un préfixe.|Comparer les trois préfixes au retour et contrôler la possibilité de reconstruire celui perdu.
+reception.closest_untried_orientation|01 13|Une orientation différente peut présenter une couleur compatible au récepteur.|Changer l’orientation sans déplacer le récepteur et vérifier la face reçue.
+staged.deposit|02 07|Un contour couvrant la marque peut fournir une des contributions manquantes.|Contrôler le nombre de contributions après dépôt et la disponibilité de la suivante.
+cargo.attach_modeled|04 07|Un groupe adjacent peut être attaché en bloc sans déplacement du porteur.|Vérifier le transfert de toutes les tuiles et la stabilité du porteur.
+cargo.move_modeled|04 08|Le transport peut préserver les espaces nécessaires à une rotation ultérieure.|Vérifier l’espace occupé par la charge et le dégagement autour du pivot.
+carry.first_unmeasured_direction|11 13|Une première direction peut mesurer un déplacement encore inconnu.|Distinguer effet de la commande et priorité arbitraire de l’ordre des essais.
+collection.insert_marked_contribution|02 09|Quand aucune couche ne porte de marque, la commande marquée pourrait ajouter une couche.|Mesurer la taille de la séquence et la position du nouvel élément.
+collection.remove_marked_member|09 11|Une marque sur une couche pourrait désigner un élément à retirer.|Vérifier l’identité de la couche retirée et la conservation des voisines.
+contacts.detour_for_complete_fitting_route|05 08|Un séparateur peut imposer un détour pour rejoindre une ouverture compatible.|Vérifier la continuité du contour de la pièce sur tout le détour.
+feedback.distinctive_outline|01 09|Un contour singulier peut indiquer la commande qui révèle la place active.|Observer la place modifiée et comparer à un contour ordinaire.
+orientation.prepare_unaligned_piece|01 10|La pièce déjà alignée peut rester fixe pendant la préparation de l’autre.|Vérifier la conservation du premier alignement après sélection puis rotation.
+point.measure_range_and_cost|01 08|La correspondance de forme et de couleur peut proposer une cible dont la portée reste inconnue.|Mesurer portée et coût à deux distances pour séparer compatibilité et accessibilité.
+reception.measure_required_route_direction|05 11|Une commande pourrait produire le déplacement requis par la route des récepteurs.|Contrôler le vecteur mesuré et sa compatibilité avec le segment visé.
+reception.use_measured_route_direction|04 05|Un déplacement déjà mesuré peut rester valable sur le segment suivant.|Comparer le retour au premier changement de voisinage.
+staged.align_missing|02 08|L’alignement sur la marque peut préparer la dernière contribution.|Vérifier l’alignement puis le dépôt avant de conclure au remplissage.
+surfaces.nearest_adjacent_opening|05 14|Une ouverture voisine plus proche du but peut engager une route utile.|Vérifier la connexion au-delà de l’ouverture pour exclure une impasse.

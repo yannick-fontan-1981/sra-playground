@@ -1,3 +1,4 @@
+import {composeSupportedRoute} from './supported-route.ts';
 import { findFrameContactTrial } from './frame-contact-trial.ts';
 import {projectExchange,type ExchangeProof,type Projection} from './exchange-projection.ts';
 import { observedPressureRecoveryGroup } from './public-input-exploration.ts';
@@ -240,6 +241,7 @@ type History = {
   individualArrivals?:Record<string,string>;
   exchangePath?:Projection[];
   exchangeSuspended?:boolean;
+  reflectionTried?:boolean;
   riskExperiment?: RiskExperimentMemory;
   openingContactEpoch?: number;
   loadHeldGate?: LoadHeldGate;
@@ -2368,6 +2370,8 @@ function draft(scene: Scene, h: History, o: NativeObservation): Offer[] {
 
 
 type RelayField = {
+  relationEvidence?:string[];
+  cargoGlyph?:string;
   floor: number[];
   water: number[];
   waterInks: Record<number,number>;
@@ -2409,6 +2413,115 @@ const encode=(cell:Cell)=>{const [x,y]=point(cell);return x+y*64;};
 const decodeCell=(cell:number)=>key([cell%64,Math.floor(cell/64)]);
 const toAxis=([x,y]:Point)=>x+y*64;
 const sorted=(cells:number[])=>cells.sort((a,b)=>a-b);
+
+// A reflector can carry a route between disconnected regions even without
+// pressure controls. A transferred transposition identifies the actor, not
+// the mirror law. The nearest image is a hypothesis checked by relayAgreement.
+async function prepareReflectedExchange(scene:Scene,h:History,o:NativeObservation,remaining:number,execution?:NativeExecution) {
+  const shape=h.shape;
+  if(!shape || h.relayField || h.relay?.length || h.reflectionTried || scene.actors.length!==2 ||
+    scene.goals.length!==2 || scene.plates.length || !h.available?.includes('ACTION6'))return;
+  const peers=shape.inks.filter(ink=>h.roles[ink]?.transpose);
+  if(peers.length!==1)return;
+  const ink=peers[0]!, proof=h.roles[ink]!.transpose!;
+  const mirrors=relayReflectors(scene);
+  if(mirrors.length!==1)return;
+  const dirs=shape.inks.map(i=>observedDirections(h,i));
+  if(dirs.some(ds=>ds.length!==4))return;
+  const free=h.available.filter(a=>a!=='ACTION6'&&dirs.every(ds=>ds.every(d=>d.action!==a)));
+  if(free.length!==1)return;
+  const field:RelayField={floor:[],water:[],waterInks:{},plate:null,gates:[],
+    goals:scene.goals.map(encode),arms:mirrors.map(m=>m.arms),learnedMobility:true,
+    relationEvidence:[proof.reference,o.observation_ref]};
+  for(const [c,t] of scene.tiles){
+    const i=encode(c);
+    if(t.gate||t.plate)return;
+    if(t.uniform&&!t.passable){
+      if(t.pixels[0]!==shape.backing){field.water.push(i);field.waterInks[i]=t.pixels[0]!;}
+    }else if(t.passable||t.mirror||scene.goals.includes(c)||scene.actors.some(a=>a.cell===c)||
+      (t.object&&proof.mask.every(j=>t.pixels[j]===proof.pattern[j])))field.floor.push(i);
+    else return;
+  }
+  h.reflectionTried=true;
+  const pose=relayPose(scene,{...h,relayField:field});
+  if(!pose||!field.water.length)return;
+  const active=shape.inks.indexOf(scene.active.ink);
+  const model:RelayModel={floor:new Set(field.floor),water:new Set(field.water),
+    goals:field.goals,arms:field.arms,gates:field.gates,plate:field.plate,
+    trigger:free[0]!,activeActor:active,nearestReflection:true,allowIntermediatePeerPush:true,
+    controls:dirs.map(ds=>ds.map(d=>({action:d.action,axis:toAxis(d.axis)}))),
+    capacity:shape.inks.map(i=>i===ink?0:Math.max(1,h.roles[i]?.capacity??0)),
+    exchanges:shape.inks.map(i=>i===ink?{actor:proof.reference,cargo:proof.reference}:undefined)};
+  const route=await findRelayPlan(model,pose,{singleStep:true,maxNodes:22000,
+    yieldControl:execution?.yieldControl??(async()=>{}),signal:execution?.signal,
+    objective:{accept:s=>field.goals.every(g=>s.actors.includes(g)),rank:()=>0}});
+  if(!route?.length||!route.some(s=>s.projected.length))return;
+  let selected=active,count=route.length;
+  for(const step of route){if(step.actor!==selected)count++;selected=step.actor;}
+  if(count>remaining)return;
+  h.relayField=field;
+  h.relay=route;
+}
+
+// Bind previously observed support material separately from predictions
+// painted over the medium. Repeated unknown subjects can obstruct a push;
+// their reaction and the continuation remain conditional on physical returns.
+async function prepareSeparatedAccess(scene:Scene,h:History,o:NativeObservation,remaining:number,execution?:NativeExecution){
+  const shape=h.shape, support=h.transfer?.support, trigger=h.transfer?.triggerEvidence;
+  if(!shape||!support?.subject||!trigger||!h.trigger||h.reflectionTried||h.relay?.length||
+    scene.actors.length!==2||scene.goals.length!==2||scene.plates.length||!h.available?.includes('ACTION6'))return;
+  const pushers=shape.inks.filter(i=>h.roles[i]?.verifiedPush), pullers=shape.inks.filter(i=>h.roles[i]?.pull);
+  if(pushers.length!==1||pullers.length!==1||pushers[0]===pullers[0])return;
+  const mirrors=relayReflectors(scene);
+  if(mirrors.length!==1)return;
+  const dirs=shape.inks.map(i=>observedDirections(h,i));
+  if(dirs.some(ds=>ds.length!==4))return;
+  const push=h.roles[pushers[0]!]!.verifiedPush!,pull=h.roles[pullers[0]!]!.pull!;
+  const field:RelayField={floor:[],water:[],waterInks:{},plate:null,gates:[],goals:scene.goals.map(encode),
+    arms:mirrors.map(m=>m.arms),learnedMobility:true,relationEvidence:[support.evidence,trigger,push,pull,o.observation_ref]};
+  // Rebind the measured surface, so a projected plus hiding the water
+  // does not get counted as a new support.
+  const imprint=support.pattern.map(ink=>o.palette?o.palette.indexOf(ink):Number(ink));
+  if(!imprint.every(i=>Number.isInteger(i)&&i>=0))return;
+  field.mobileSupportImprint=imprint.join(',');
+  const unknown:Tile[]=[];
+  for(const [cell,tile] of scene.tiles){
+    if(tile.plate||tile.gate)return;
+    const p=encode(cell);
+    if(tile.uniform&&tile.pixels[0]===shape.backing)continue;
+    if(!tile.passable&&!tile.mirror&&!scene.goals.includes(cell)&&!scene.actors.some(a=>a.cell===cell)){
+      const medium=tile.pixels.find(ink=>color(o,ink)===support.medium);
+      if(medium!==undefined){
+        field.water.push(p);field.waterInks[p]=medium;
+        continue;
+      }
+      if(tile.object&&tile.pixels.every((v,i)=>color(o,v)===support.subject![i])){
+        field.cargoGlyph=tileKey(tile);
+      }else unknown.push(tile);
+    }
+    field.floor.push(p);
+  }
+  if(!field.cargoGlyph||unknown.length<2||unknown.some(t=>t.uniform||tileKey(t)!==tileKey(unknown[0])))return;
+  const glyph=unknown[0]!;
+  field.subjectPatterns=[{glyph:tileKey(glyph),interior:inset(glyph.pixels,shape.pitch)}];
+  const pose=relayPose(scene,{...h,relayField:field});
+  if(!pose||!pose.loads.length||pose.subjects?.length!==unknown.length)return;
+  h.reflectionTried=true;
+  const active=shape.inks.indexOf(scene.active.ink);
+  const model:RelayModel={floor:new Set(field.floor),water:new Set(field.water),
+    goals:field.goals,arms:field.arms,gates:field.gates,plate:field.plate,
+    trigger:h.trigger,nearestReflection:true,allowIntermediatePeerPush:true,
+    sinkingSubjects:true,cancelAdjacentSubjects:true,activeActor:active,
+    controls:dirs.map(ds=>ds.map(d=>({action:d.action,axis:toAxis(d.axis)}))),
+    capacity:shape.inks.map(i=>i===pushers[0]?pose.loads.length+unknown.length:0),
+    pull:shape.inks.map(i=>i===pullers[0])};
+  const route=await composeSupportedRoute(model,pose,{yieldControl:execution?.yieldControl??(async()=>{}),signal:execution?.signal});
+  if(!route?.length)return;
+  let selected=active,count=route.length;
+  for(const step of route){if(step.actor!==selected)count++;selected=step.actor;}
+  if(count>remaining)return;
+  h.relayField=field;h.relay=route;
+}
 
 function relayReflectors(scene:Scene){
   return [...scene.tiles].flatMap(([cell,tile])=>tile.mirror?[{cell:encode(cell),arms:tile.mirror.map(toAxis)}]:[])
@@ -4184,6 +4297,7 @@ function relayPose(scene: Scene,h:History):RelayState|undefined {
     isRelaySubject(scene,field,cell,tile,h.shape!.pitch)?[encode(cell)]:[])):undefined;
   const loads=sorted([...scene.tiles].filter(([cell,tile])=>{
     const id=encode(cell),binding=h.hydraulic?.bindings[id];
+    if(field.cargoGlyph)return tileKey(tile)===field.cargoGlyph;
     return tile.object&&!(h.barrierMarks?.[id]?.closed===tileKey(tile))&&(!field.measuredGround||field.floor.includes(id))&&!subjects?.includes(id)
       &&(!binding||!platformGlyph(tile,h.shape!.pitch,field.waterInks[id]!,binding.accent));
   }).map(([cell])=>encode(cell)));
@@ -4202,8 +4316,11 @@ function relayPose(scene: Scene,h:History):RelayState|undefined {
     const cell=encode(id);
     const occupied=actors.includes(cell)||loads.includes(cell)||reflectors.includes(cell)||subjects?.includes(cell);
     const visible=!occupied&&!tile.preview&&tileKey(tile)===field.mobileSupportImprint;
+    const masked=field.cargoGlyph&&tile.preview&&h.shape&&tile.pixels.every((ink,index)=>
+      h.shape!.mask.includes(index)?ink===tile.pixels[Math.floor(tile.pixels.length/2)]
+        :String(ink)===field.mobileSupportImprint!.split(',')[index]);
     const knownUnderlay=h.supports[id]===field.mobileSupportImprint
-      && (occupied||supported(scene,h,id));
+      && (occupied||masked||supported(scene,h,id));
     return visible||knownUnderlay?[cell]:[];
   }):field.water.filter(cell=>{
     const id=decodeCell(cell), tile=scene.tiles.get(id);
@@ -4329,6 +4446,7 @@ async function relayOffer(scene:Scene,h:History,o:NativeObservation,remaining:nu
   if(!pose)return;
   const observedRolePair=hasObservedTransportRoles(h);
   if(h.relay?.length&&!sameRelayPose(pose,h.relay[0]!.before))delete h.relay;
+  if(field.relationEvidence&&!h.relay?.length)return;
   const fingerprint=JSON.stringify([relayPoseKey(pose),scene.active.ink]);
   const spare=h.available?.filter(ref=>ref!=='ACTION6'&&!h.directions.some(direction=>direction.action===ref))??[];
   const {rayTransparent,...relayField} = field;
@@ -4576,6 +4694,7 @@ async function relayOffer(scene:Scene,h:History,o:NativeObservation,remaining:nu
     const combined=occupant?.reflectorOnControl&&h.compositeReflectors?.[tileKey(occupant)];
     if(combined)groundEvidence.push(combined.evidence);
   }
+  if(field.relationEvidence)groundEvidence.push(...field.relationEvidence);
   if(field.testedActorPlacement)groundEvidence.push(field.testedActorPlacement);
   if(field.measuredMobileSupport){
     for(const role of Object.values(h.mobileSupportMotion??{}))groundEvidence.push(role.reference);
@@ -6151,6 +6270,21 @@ function sharedAccessOffer(scene: Scene, h: History, o: NativeObservation, rows:
 
 const selectionSetupKey = (observation: NativeObservation, test: string) => JSON.stringify(['object_selection', observation.frame_hash, test]);
 
+// A square projection on a non-walkable medium is visually distinct
+// from an actor preview. Accept only an unchanged, single predicted
+// aperture onto that medium when exactly one repeated subject disappears.
+function projectedSubjectOutline(scene:Scene,h:History,step:RelayStep,cell:number):boolean {
+  const field=h.relayField, subjects=step.before.subjects, after=step.after.subjects;
+  if(!field?.cargoGlyph||!subjects||!after||subjects.length!==after.length+1||
+    !after.every(p=>subjects.includes(p))||step.projected.length!==1||
+    step.action!==h.trigger||field.waterInks[cell]===undefined)return false;
+  const tile=scene.tiles.get(decodeCell(cell));
+  const middle=tile&&Math.floor(tile.pixels.length/2);
+  return !!tile && tile.pixels.length>=9 && tile.object && tileKey(tile)!==field.cargoGlyph &&
+    tile.pixels.every((p,i)=>i===middle?p===field.waterInks[cell]:p===tile.pixels[0]) &&
+    tile.pixels[0]!==field.waterInks[cell];
+}
+
 function actorStepIsBound(scene: Scene, h: History, observation: NativeObservation, step: Step): boolean {
   const direction = step.tile && observedDirections(h, step.actor).find(candidate => candidate.action === step.action.action_ref);
   const destination = step.contact ?? step.to ?? (direction ? next(step.from, direction.axis) : undefined);
@@ -7031,6 +7165,8 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         h.relayChecked=[];
       }
       if(h.relayField?.cargoHandoff&&!h.relay?.length){delete h.relayField;h.relayChecked=[];}
+      await prepareReflectedExchange(scene,h,o,remaining,execution);
+      await prepareSeparatedAccess(scene,h,o,remaining,execution);
       let early:Offer|undefined;
       if(handoff&&!h.relayField){
         const field=cargoHandoffField(scene,h,o);
@@ -7143,8 +7279,9 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       if (pending && !retained) delete h.deferredContact;
       const contact = retained ?? interaction;
       const calibration = !continued && !planned && !continuing ? measureBeforeContact(scene,h,direct,contact) : undefined;
-      const exchange=projectJointAccess(scene,h,o,remaining);
-      const choices=[exchange,continued,resumeCalibration,calibration,retained,reverseExchangeOffer(scene,h,o),gateTrial,phaseTrial,continuing?question:undefined,planned,continuing?undefined:question,experiment,composed,directed,interaction,...frontier,direct,...(revision?directOffers:[])];
+      const exchange=h.relayField?.relationEvidence?undefined:projectJointAccess(scene,h,o,remaining);
+      const transfer=h.relayField?.relationEvidence&&h.relay?.length?planned:undefined;
+      const choices=[transfer,exchange,continued,resumeCalibration,calibration,retained,reverseExchangeOffer(scene,h,o),gateTrial,phaseTrial,continuing?question:undefined,transfer?undefined:planned,continuing?undefined:question,experiment,composed,directed,interaction,...frontier,direct,...(revision?directOffers:[])];
       const summarize = (candidate:Offer) => ({ kind:candidate.kind,score:candidate.score,commands:candidate.steps.length,
         actor:candidate.ink,...(candidate.target?{target:candidate.target}:{}) });
       const excluded: { offer:ReturnType<typeof summarize>; reason:string }[] = [];
@@ -7230,6 +7367,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         &&(!step.phaseEvidence||step.phaseEvidence===h.hydraulic?.evidence)
         &&!h.relayRefutations?.[relayTransitionKey(step.relay.before,step.relay.actor,step.relay.action,step.relay.after)]
         && step.relay.projected.every(cell=>scene.tiles.get(decodeCell(cell))?.preview
+          || projectedSubjectOutline(scene,h,step.relay!,cell)
           || step.relay!.before.actors.includes(cell)||step.relay!.before.loads.includes(cell));
       const joint = !step.expectedActors || step.expectedActors.every(actor=>scene?.actors.some(part=>part.ink===actor.ink&&part.cell===actor.from)&&scene.tiles.get(actor.to)?.preview);
       const pendingAccess=p.offer.testsAccessTo;

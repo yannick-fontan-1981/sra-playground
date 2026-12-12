@@ -14,6 +14,7 @@ import { gridCeilings, gridContinuity, requireGridContinuity } from './sic-grid-
 import { orientedDeliveryCeilings, orientedDeliverySeriesLevels, requireOrientedDelivery } from './sic-oriented-delivery-contract.mjs';
 export { measureOrientedDelivery } from './sic-oriented-delivery-contract.mjs';
 export { requireExecutedPrefix } from './sic-continuity-contract.mjs';
+import { measureReflectedAccess } from './sic-reflected-access-continuity.mjs';
 import { measureManipulation, requireManipulation } from './measure-ss01-manipulation.mjs';
 import { compileLevel, equal, initialState, stepWorld } from '../experiments/sinking-star-ss02/src/core.ts';
 import { SS02_LEVELS } from '../experiments/sinking-star-ss02/src/levels.ts';
@@ -1067,8 +1068,8 @@ export function checkRun(run) {
   assert.ok(Array.isArray(tickets) && tickets.length > 0, 'Missing executed tickets');
   assert.equal(tickets.length, run.sic);
   assert.equal(tickets.length, run.issued);
-  const campaignLengths = { SS11: 3, SNAR: gridContinuity.length, ETAG: surfaceContinuity.length, SK48: supportSelectionContinuity.length, LF52: carrierPreparationContinuity.length, CGWL: passengerContinuity.length, WEAV: crossingContinuity.length, GRAV: matchingEdgeContinuity.length, DC22: publicPanelContinuity.length, SIGN: 6, GABA: cargoContinuity.length, LKEY: profileContinuity.length, COLM: queueContinuity.length, ESCT: openingContinuity.length, VOIS: populationContinuity.length, PORT: passageContinuity.length, LS20: workshopPhaseContinuity.length, WA30: orientedDeliveryCeilings.length, SS02: 8, SS03: 8, SS04: 8, SS05: 8, SS06: 8, SS07: 8 };
-  assert.equal(levels.length, code === 'SS10' ? 5 : reference?.length ?? campaignLengths[code] ?? 1, code + ' incomplete campaign');
+  const campaignLengths = { SS11: 4, SNAR: gridContinuity.length, ETAG: surfaceContinuity.length, SK48: supportSelectionContinuity.length, LF52: carrierPreparationContinuity.length, CGWL: passengerContinuity.length, WEAV: crossingContinuity.length, GRAV: matchingEdgeContinuity.length, DC22: publicPanelContinuity.length, SIGN: 6, GABA: cargoContinuity.length, LKEY: profileContinuity.length, COLM: queueContinuity.length, ESCT: openingContinuity.length, VOIS: populationContinuity.length, PORT: passageContinuity.length, LS20: workshopPhaseContinuity.length, WA30: orientedDeliveryCeilings.length, SS02: 8, SS03: 8, SS04: 8, SS05: 8, SS06: 8, SS07: 8 };
+  assert.equal(levels.length, code === 'SS10' ? 6 : reference?.length ?? campaignLengths[code] ?? 1, code + ' incomplete campaign');
   if (code === 'WA30') {
     assert.equal(run.start, 1, 'WA30 must start at level one');
     assert.equal(run.initialCompleted, 0, 'WA30 must preserve one chronological session');
@@ -1289,7 +1290,7 @@ export function checkRun(run) {
     if (code === 'SS11') {
       // Native measurement from L1 with the first acquired transposition.
       // Keep the historical L1 ceiling and require actual continued steps.
-      const [ceiling, actions, followUps] = [[82, 63, 38], [29, 29, 12], [17, 17, 7]][i];
+      const [ceiling, actions, followUps] = [[82, 63, 38], [29, 29, 12], [17, 17, 7], [31, 31, 23]][i];
       assert.ok(issued.length <= ceiling && issued.every(t => t.resets === 0),
         'SS11 L' + row.level + ' exceeded the credit ceiling or reset');
       assert.ok(continued >= Math.min(issued.length - 1, Math.ceil(followUps * issued.length / actions)),
@@ -1298,8 +1299,10 @@ export function checkRun(run) {
         'SS11 transferred a prediction contradicted by the acquired return');
     }
     if (code === 'SS10') {
+      if (row.level === 6) assert.ok(issued.length <= 73 && issued.every(t => t.resets === 1),
+        'SS10 L6 exceeded its measured route or introduced another reset');
       if (row.level < 4) assert.ok(issued.every(ticket => ticket.resets === 0));
-      assert.ok(continued >= [30, 50, 28, 18, 5][row.level - 1], 'SS10 lost its guarded preparation routes');
+      assert.ok(continued >= [30, 50, 28, 18, 5, 50][row.level - 1], 'SS10 lost its guarded preparation routes');
       if (row.level === 2) {
         assert.equal(issued[0]?.pressure?.kind, 'select');
         assert.equal(issued[0]?.pressure?.role, 'pull');
@@ -1367,6 +1370,8 @@ export function checkRun(run) {
       }
     }
     const physical = reference ? measureManipulation(row.level, issued)
+      : (code === 'SS10' && row.level === 6) || (code === 'SS11' && row.level === 4)
+        ? measureReflectedAccess(code, row.level, issued)
       : code === 'SIGN' && markedFieldContinuity[i][1] > 0 ? measuredMotionSeries(run, issued, groups, 'marker walk',
         ['sic_verify_marked_lattice', 'sic_learn_marked_lattice'])
       : code === 'GABA' ? measuredMotionSeries(run, issued, groups, 'cargo transport',
@@ -1484,8 +1489,8 @@ function main() {
       ['local-carry', 'SS05', '8', '155'],
       ['actor-composition', 'SS06', '8', '125'],
       ['destination-set', 'SS07', '8', '180'],
-      ['pressure-transfer', 'SS10', '5', '150'],
-      ['exchange-access', 'SS11', '3', '240'],
+      ['pressure-transfer', 'SS10', '6', '150'],
+      ['exchange-access', 'SS11', '4', '240'],
       ['marked-field', 'source:SIGN', '6', '98'],
       ['cargo-transport', 'source:GABA', String(cargoContinuity.length), '128'],
       ['profile-preparation', 'source:LKEY', String(profileContinuity.length), String(Math.max(...profileCeilings))],
