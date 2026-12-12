@@ -1,3 +1,13 @@
+# BCA-02c · Clôture hors ligne · 12 décembre 2026
+
+**La seconde visite peut être nécessaire pour ouvrir sans que sa valeur soit nécessaire pour répondre.** [Bilan et reproduction](BCA-02c/README.md) · [Contrat sans autorité de commande](BCA-02c/CONTRAT.md) · [Prompt BCA-02d](BCA-02c/PROMPT-BCA-02d.md).
+
+Branche `experiment/sic-bca-02c-suffisance-20261212` depuis `fdc25ec6f96c3d9a4b3fbbe34c8172148b4c0081`. Critères `ba200ce5`, Prismes `4b8727fa`, conduites `42054013`, révisions `6ea24555`, ouverture `cdc13539`, barres `55ed4e4c`, [dernière source contrôlée](https://github.com/yannick-fontan-1981/sra-playground/commit/c2c4608b7aa5fe089b06ebd1ffbe1525e602138e) `c2c4608b`, suivie de cette clôture documentaire. Moteur `e2b16336`. Dernier main vérifié `0831c47d`. Aucune fusion, publication ou vérification du site courant. Aucun changement des archives et du moteur.
+
+Les quatre copies des conduites gagnent avec la seule preuve demandée après ouverture fournie. Sur les scènes régulières à deux visites, 768 décisions correctes contre 512 strictes. Des marques représentées parmi les choix trompent encore les deux calculs. Après une relecture discriminante, 16 erreurs subsistent sur 48 situations adverses construites. L’absence de transfert spontané établie en BCA-02 n’est pas révisée.
+
+Vérifier la tête distante avant de reprendre. Suivre les contrôles du bilan. Les six reçus de 02c sont reproductibles par `bash docs/diagnostics/sic-bca-experiment/BCA-02c/verifier.sh`. Pour la suite, examiner la découverte du retour et de l’ouverture, leur coût et leur réversibilité.
+
 # BCA-02c · Série 7 · Risque de changement de demande
 
 Après [55ed4e4c](https://github.com/yannick-fontan-1981/sra-playground/commit/55ed4e4c0cba229ab7507f53d48a6e702a3c411d), [128 paires à demande révisable](BCA-02c/demande.md). Une seule lecture ciblée produit 128 réponses si la demande tient, aucune si elle change. Deux lectures permettent les deux suites. La preuve change dans 128 paires, le point dans 64. Sur les 96 refus tardifs de la série 5 après ouverture précoce, emprunter la valeur du voisin donnerait 32 succès fortuits, 32 erreurs et 32 refus. Les six reçus sont reproduits par `bash docs/diagnostics/sic-bca-experiment/BCA-02c/verifier.sh`. Étape suivante, clore le bilan et décrire le prochain essai sans autorité de commande.
