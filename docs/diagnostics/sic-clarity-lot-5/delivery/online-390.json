@@ -1,0 +1,958 @@
+{
+  "date": "2026-12-12",
+  "git": "405f7fb9a28a0383ff344d6c6210d88adfc98b79",
+  "site": "fb4887dedcbdcac4ee15caa81985ccb423637e5d",
+  "version": 390,
+  "siteURL": "https://sra-playground.yannick-fontan.chatgpt.site",
+  "qualificationRun": 48931858963,
+  "archive": 16599136936,
+  "observations": [
+    {
+      "game": "CASC",
+      "scope": "lot-5",
+      "start": 1,
+      "levelsCompleted": 6,
+      "actions": 95,
+      "recoveries": 0,
+      "channels": {
+        "Why": [
+          95,
+          0,
+          0
+        ],
+        "Check": [
+          95,
+          0,
+          0
+        ],
+        "Observed": [
+          94,
+          1,
+          0
+        ]
+      },
+      "verdict": "The game reports WIN.",
+      "white": 284,
+      "orange": 1,
+      "absent": 0
+    },
+    {
+      "game": "DICO",
+      "scope": "lot-5",
+      "start": 1,
+      "levelsCompleted": 6,
+      "actions": 71,
+      "recoveries": 0,
+      "channels": {
+        "Why": [
+          32,
+          39,
+          0
+        ],
+        "Check": [
+          31,
+          40,
+          0
+        ],
+        "Observed": [
+          41,
+          30,
+          0
+        ]
+      },
+      "verdict": "The game reports WIN.",
+      "white": 104,
+      "orange": 109,
+      "absent": 0
+    },
+    {
+      "game": "GLOB",
+      "scope": "lot-5",
+      "start": 1,
+      "levelsCompleted": 6,
+      "actions": 79,
+      "recoveries": 0,
+      "channels": {
+        "Why": [
+          67,
+          12,
+          0
+        ],
+        "Check": [
+          66,
+          13,
+          0
+        ],
+        "Observed": [
+          64,
+          15,
+          0
+        ]
+      },
+      "verdict": "The game reports WIN.",
+      "white": 197,
+      "orange": 40,
+      "absent": 0
+    },
+    {
+      "game": "GMAP",
+      "scope": "lot-5",
+      "start": 1,
+      "levelsCompleted": 6,
+      "actions": 69,
+      "recoveries": 0,
+      "channels": {
+        "Why": [
+          68,
+          1,
+          0
+        ],
+        "Check": [
+          68,
+          1,
+          0
+        ],
+        "Observed": [
+          69,
+          0,
+          0
+        ]
+      },
+      "verdict": "The game reports WIN.",
+      "white": 205,
+      "orange": 2,
+      "absent": 0
+    },
+    {
+      "game": "GRAV",
+      "scope": "lot-5",
+      "start": 1,
+      "levelsCompleted": 6,
+      "actions": 80,
+      "recoveries": 0,
+      "channels": {
+        "Why": [
+          59,
+          21,
+          0
+        ],
+        "Check": [
+          59,
+          21,
+          0
+        ],
+        "Observed": [
+          39,
+          41,
+          0
+        ]
+      },
+      "verdict": "The game reports WIN.",
+      "white": 157,
+      "orange": 83,
+      "absent": 0
+    },
+    {
+      "game": "KATA",
+      "scope": "lot-5",
+      "start": 1,
+      "levelsCompleted": 6,
+      "actions": 144,
+      "recoveries": 0,
+      "channels": {
+        "Why": [
+          144,
+          0,
+          0
+        ],
+        "Check": [
+          144,
+          0,
+          0
+        ],
+        "Observed": [
+          144,
+          0,
+          0
+        ]
+      },
+      "verdict": "The game reports WIN.",
+      "white": 432,
+      "orange": 0,
+      "absent": 0
+    },
+    {
+      "game": "LS20",
+      "scope": "lot-5",
+      "start": 1,
+      "levelsCompleted": 7,
+      "actions": 393,
+      "recoveries": 0,
+      "channels": {
+        "Why": [
+          154,
+          239,
+          0
+        ],
+        "Check": [
+          124,
+          269,
+          0
+        ],
+        "Observed": [
+          55,
+          338,
+          0
+        ]
+      },
+      "verdict": "The game reports WIN.",
+      "white": 333,
+      "orange": 846,
+      "absent": 0,
+      "fullTimeline": {
+        "fieldsAndLinks": "378441-a40d2ba-d71a49c",
+        "targetFieldsAndLinks": "21762-a9460a59-69edb3f3",
+        "colorMismatches": 0,
+        "linksVisited": [
+          {
+            "from": 102,
+            "to": 101,
+            "level": 3,
+            "frame": "eac92ab6c46171e4"
+          },
+          {
+            "from": 108,
+            "to": 107,
+            "level": 4,
+            "frame": "3e5a665a2eaac361"
+          },
+          {
+            "from": 145,
+            "to": 144,
+            "level": 4,
+            "frame": "a537264c7706f162"
+          },
+          {
+            "from": 154,
+            "to": 153,
+            "level": 5,
+            "frame": "21fd67980160b059"
+          }
+        ]
+      }
+    },
+    {
+      "game": "MOTO",
+      "scope": "lot-5",
+      "start": 1,
+      "levelsCompleted": 6,
+      "actions": 57,
+      "recoveries": 0,
+      "channels": {
+        "Why": [
+          57,
+          0,
+          0
+        ],
+        "Check": [
+          57,
+          0,
+          0
+        ],
+        "Observed": [
+          57,
+          0,
+          0
+        ]
+      },
+      "verdict": "The game reports WIN.",
+      "white": 171,
+      "orange": 0,
+      "absent": 0
+    },
+    {
+      "game": "ONDE",
+      "scope": "lot-5",
+      "start": 1,
+      "levelsCompleted": 6,
+      "actions": 44,
+      "recoveries": 0,
+      "channels": {
+        "Why": [
+          32,
+          12,
+          0
+        ],
+        "Check": [
+          32,
+          12,
+          0
+        ],
+        "Observed": [
+          34,
+          10,
+          0
+        ]
+      },
+      "verdict": "The game reports WIN.",
+      "white": 98,
+      "orange": 34,
+      "absent": 0
+    },
+    {
+      "game": "REWI",
+      "scope": "lot-5",
+      "start": 1,
+      "levelsCompleted": 6,
+      "actions": 31,
+      "recoveries": 0,
+      "channels": {
+        "Why": [
+          15,
+          16,
+          0
+        ],
+        "Check": [
+          12,
+          19,
+          0
+        ],
+        "Observed": [
+          12,
+          19,
+          0
+        ]
+      },
+      "verdict": "The game reports WIN.",
+      "white": 39,
+      "orange": 54,
+      "absent": 0
+    },
+    {
+      "game": "RSWP",
+      "scope": "lot-5",
+      "start": 1,
+      "levelsCompleted": 6,
+      "actions": 110,
+      "recoveries": 0,
+      "channels": {
+        "Why": [
+          53,
+          57,
+          0
+        ],
+        "Check": [
+          80,
+          30,
+          0
+        ],
+        "Observed": [
+          59,
+          51,
+          0
+        ]
+      },
+      "verdict": "The game reports WIN.",
+      "white": 192,
+      "orange": 138,
+      "absent": 0
+    },
+    {
+      "game": "SS01",
+      "scope": "control",
+      "start": 1,
+      "levelsCompleted": 8,
+      "actions": 444,
+      "recoveries": 1,
+      "channels": {
+        "Why": [
+          387,
+          58,
+          0
+        ],
+        "Check": [
+          445,
+          0,
+          0
+        ],
+        "Observed": [
+          397,
+          48,
+          0
+        ]
+      },
+      "verdict": "The game reports WIN.",
+      "white": 1227,
+      "orange": 105,
+      "absent": 0,
+      "fullTimeline": {
+        "fieldsAndLinks": "349266-cc5c5ef3-357ca98d",
+        "targetFieldsAndLinks": "7854-1cd848f6-d892bb92",
+        "colorMismatches": 0,
+        "linksVisited": [
+          {
+            "from": 37,
+            "to": 22,
+            "level": 1,
+            "frame": "98d6b90a7d691037"
+          },
+          {
+            "from": 69,
+            "to": 68,
+            "level": 2,
+            "frame": "772e2a88d111ccdb"
+          },
+          {
+            "from": 376,
+            "to": 375,
+            "level": 7,
+            "frame": "7a40bba97c81a37f"
+          }
+        ]
+      }
+    },
+    {
+      "game": "SS05",
+      "scope": "control",
+      "start": 1,
+      "levelsCompleted": 8,
+      "actions": 393,
+      "recoveries": 0,
+      "channels": {
+        "Why": [
+          346,
+          47,
+          0
+        ],
+        "Check": [
+          392,
+          1,
+          0
+        ],
+        "Observed": [
+          364,
+          29,
+          0
+        ]
+      },
+      "verdict": "The game reports WIN.",
+      "white": 1102,
+      "orange": 77,
+      "absent": 0,
+      "fullTimeline": {
+        "fieldsAndLinks": "406553-281c0f10-81ddbf14",
+        "targetFieldsAndLinks": "3042-b31ccf-f28c5bf1",
+        "colorMismatches": 0,
+        "linksVisited": [
+          {
+            "from": 139,
+            "to": 138,
+            "level": 3,
+            "frame": "8a2f60cf645379e5"
+          },
+          {
+            "from": 140,
+            "to": 139,
+            "level": 3,
+            "frame": "4f2411f567b38c9d"
+          }
+        ]
+      }
+    },
+    {
+      "game": "SS06",
+      "scope": "lot-5",
+      "start": 1,
+      "levelsCompleted": 8,
+      "actions": 405,
+      "recoveries": 0,
+      "channels": {
+        "Why": [
+          100,
+          305,
+          0
+        ],
+        "Check": [
+          145,
+          260,
+          0
+        ],
+        "Observed": [
+          145,
+          260,
+          0
+        ]
+      },
+      "verdict": "The game reports WIN.",
+      "white": 390,
+      "orange": 825,
+      "absent": 0
+    },
+    {
+      "game": "SS07",
+      "scope": "control",
+      "start": 1,
+      "levelsCompleted": 8,
+      "actions": 549,
+      "recoveries": 0,
+      "channels": {
+        "Why": [
+          314,
+          235,
+          0
+        ],
+        "Check": [
+          508,
+          41,
+          0
+        ],
+        "Observed": [
+          507,
+          42,
+          0
+        ]
+      },
+      "verdict": "The game reports WIN.",
+      "white": 1329,
+      "orange": 318,
+      "absent": 0,
+      "fullTimeline": {
+        "fieldsAndLinks": "614537-aaf9cc53-d179a841",
+        "targetFieldsAndLinks": "26676-600ab538-d3618de4",
+        "colorMismatches": 0,
+        "linksVisited": [
+          {
+            "from": 39,
+            "to": 38,
+            "level": 1,
+            "frame": "ead01dda3613d5a9"
+          },
+          {
+            "from": 289,
+            "to": 288,
+            "level": 6,
+            "frame": "c9b17f33da03de0d"
+          },
+          {
+            "from": 547,
+            "to": 546,
+            "level": 8,
+            "frame": "d085606efde6549c"
+          },
+          {
+            "from": 49,
+            "to": 48,
+            "level": 1,
+            "frame": "d8aa07f4e1b7359d"
+          },
+          {
+            "from": 68,
+            "to": 67,
+            "level": 2,
+            "frame": "c5a70310d7ffcf0b"
+          },
+          {
+            "from": 71,
+            "to": 70,
+            "level": 2,
+            "frame": "16d43db3bae544e5"
+          },
+          {
+            "from": 74,
+            "to": 73,
+            "level": 2,
+            "frame": "c868958f5d237e49"
+          },
+          {
+            "from": 89,
+            "to": 88,
+            "level": 2,
+            "frame": "376327e45bc68b13"
+          },
+          {
+            "from": 92,
+            "to": 91,
+            "level": 2,
+            "frame": "4c45dcbe075f20ff"
+          },
+          {
+            "from": 95,
+            "to": 94,
+            "level": 2,
+            "frame": "ff51db4d638ece8b"
+          },
+          {
+            "from": 106,
+            "to": 105,
+            "level": 2,
+            "frame": "11dcd95d0e7a0928"
+          },
+          {
+            "from": 109,
+            "to": 108,
+            "level": 2,
+            "frame": "0bdd8b7aa8f78616"
+          },
+          {
+            "from": 121,
+            "to": 120,
+            "level": 3,
+            "frame": "3810b4f0592aeb1c"
+          },
+          {
+            "from": 125,
+            "to": 124,
+            "level": 3,
+            "frame": "e3fc373230460644"
+          },
+          {
+            "from": 137,
+            "to": 136,
+            "level": 3,
+            "frame": "36388a469aae623d"
+          },
+          {
+            "from": 145,
+            "to": 144,
+            "level": 4,
+            "frame": "6bb73858df22e66c"
+          },
+          {
+            "from": 156,
+            "to": 155,
+            "level": 4,
+            "frame": "84b48632bae3ed10"
+          },
+          {
+            "from": 171,
+            "to": 170,
+            "level": 4,
+            "frame": "5c5825b4e24d661c"
+          },
+          {
+            "from": 220,
+            "to": 219,
+            "level": 5,
+            "frame": "909d495c9a03f998"
+          },
+          {
+            "from": 231,
+            "to": 230,
+            "level": 5,
+            "frame": "d0fb85e4e0eface5"
+          },
+          {
+            "from": 282,
+            "to": 281,
+            "level": 5,
+            "frame": "c2c0293ee01e7b82"
+          },
+          {
+            "from": 305,
+            "to": 304,
+            "level": 6,
+            "frame": "dceb0f20910c7ecd"
+          },
+          {
+            "from": 541,
+            "to": 540,
+            "level": 8,
+            "frame": "13c924171f134a72"
+          }
+        ]
+      }
+    },
+    {
+      "game": "SS08",
+      "scope": "lot-5",
+      "start": 1,
+      "levelsCompleted": 8,
+      "actions": 463,
+      "recoveries": 1,
+      "channels": {
+        "Why": [
+          105,
+          359,
+          0
+        ],
+        "Check": [
+          150,
+          314,
+          0
+        ],
+        "Observed": [
+          156,
+          308,
+          0
+        ]
+      },
+      "verdict": "The game reports WIN.",
+      "white": 409,
+      "orange": 980,
+      "absent": 0
+    },
+    {
+      "game": "SS09",
+      "scope": "lot-5",
+      "start": 1,
+      "levelsCompleted": 8,
+      "actions": 739,
+      "recoveries": 2,
+      "channels": {
+        "Why": [
+          202,
+          539,
+          0
+        ],
+        "Check": [
+          167,
+          574,
+          0
+        ],
+        "Observed": [
+          165,
+          576,
+          0
+        ]
+      },
+      "verdict": "The game reports WIN.",
+      "white": 530,
+      "orange": 1687,
+      "absent": 0,
+      "fullTimeline": {
+        "fieldsAndLinks": "815125-ea62c6f2-dfa2d72",
+        "targetFieldsAndLinks": "30708-9873a3ad-5fb30f7f",
+        "colorMismatches": 0,
+        "linksVisited": [
+          {
+            "from": 94,
+            "to": 93,
+            "level": 1,
+            "frame": "d050be61737e613f"
+          },
+          {
+            "from": 110,
+            "to": 109,
+            "level": 1,
+            "frame": "90b4d85026455dc9"
+          },
+          {
+            "from": 529,
+            "to": 528,
+            "level": 7,
+            "frame": "46ed99fe3b69e71a"
+          },
+          {
+            "from": 540,
+            "to": 539,
+            "level": 7,
+            "frame": "5cc80e4d23f5f690"
+          }
+        ]
+      }
+    },
+    {
+      "game": "TEQU",
+      "scope": "lot-5",
+      "start": 1,
+      "levelsCompleted": 6,
+      "actions": 106,
+      "recoveries": 0,
+      "channels": {
+        "Why": [
+          106,
+          0,
+          0
+        ],
+        "Check": [
+          106,
+          0,
+          0
+        ],
+        "Observed": [
+          106,
+          0,
+          0
+        ]
+      },
+      "verdict": "The game reports WIN.",
+      "white": 318,
+      "orange": 0,
+      "absent": 0
+    },
+    {
+      "game": "TR87",
+      "scope": "lot-5",
+      "start": 1,
+      "levelsCompleted": 6,
+      "actions": 199,
+      "recoveries": 0,
+      "channels": {
+        "Why": [
+          199,
+          0,
+          0
+        ],
+        "Check": [
+          199,
+          0,
+          0
+        ],
+        "Observed": [
+          99,
+          100,
+          0
+        ]
+      },
+      "verdict": "The game reports WIN.",
+      "white": 497,
+      "orange": 100,
+      "absent": 0
+    },
+    {
+      "game": "TRCP",
+      "scope": "lot-5",
+      "start": 1,
+      "levelsCompleted": 6,
+      "actions": 240,
+      "recoveries": 0,
+      "channels": {
+        "Why": [
+          237,
+          3,
+          0
+        ],
+        "Check": [
+          240,
+          0,
+          0
+        ],
+        "Observed": [
+          240,
+          0,
+          0
+        ]
+      },
+      "verdict": "The game reports WIN.",
+      "white": 717,
+      "orange": 3,
+      "absent": 0
+    },
+    {
+      "game": "TRIA",
+      "scope": "lot-5",
+      "start": 1,
+      "levelsCompleted": 6,
+      "actions": 119,
+      "recoveries": 0,
+      "channels": {
+        "Why": [
+          114,
+          5,
+          0
+        ],
+        "Check": [
+          111,
+          8,
+          0
+        ],
+        "Observed": [
+          119,
+          0,
+          0
+        ]
+      },
+      "verdict": "The game reports WIN.",
+      "white": 344,
+      "orange": 13,
+      "absent": 0
+    },
+    {
+      "game": "VALV",
+      "scope": "lot-5",
+      "start": 1,
+      "levelsCompleted": 6,
+      "actions": 57,
+      "recoveries": 0,
+      "channels": {
+        "Why": [
+          57,
+          0,
+          0
+        ],
+        "Check": [
+          57,
+          0,
+          0
+        ],
+        "Observed": [
+          57,
+          0,
+          0
+        ]
+      },
+      "verdict": "The game reports WIN.",
+      "white": 171,
+      "orange": 0,
+      "absent": 0
+    },
+    {
+      "game": "VC33",
+      "scope": "lot-5",
+      "start": 1,
+      "levelsCompleted": 7,
+      "actions": 192,
+      "recoveries": 0,
+      "channels": {
+        "Why": [
+          192,
+          0,
+          0
+        ],
+        "Check": [
+          192,
+          0,
+          0
+        ],
+        "Observed": [
+          52,
+          140,
+          0
+        ]
+      },
+      "verdict": "The game reports WIN.",
+      "white": 436,
+      "orange": 140,
+      "absent": 0
+    },
+    {
+      "game": "VOIS",
+      "scope": "lot-5",
+      "start": 1,
+      "levelsCompleted": 6,
+      "actions": 196,
+      "recoveries": 0,
+      "channels": {
+        "Why": [
+          196,
+          0,
+          0
+        ],
+        "Check": [
+          196,
+          0,
+          0
+        ],
+        "Observed": [
+          72,
+          124,
+          0
+        ]
+      },
+      "verdict": "The game reports WIN.",
+      "white": 464,
+      "orange": 124,
+      "absent": 0
+    }
+  ]
+}
