@@ -1,0 +1,254 @@
+{
+  "WA30 A608": {
+    "level": 9,
+    "links": [
+      "Action 607",
+      "Action 606",
+      "Action 605",
+      "Action 604",
+      "Action 603",
+      "Action 602",
+      "Action 596",
+      "Action 578",
+      "Action 577",
+      "Action 576",
+      "Level 6, action 327",
+      "Level 6, action 326",
+      "Level 2, action 33",
+      "Level 2, action 32"
+    ],
+    "text": [
+      "The held cargo occupies the receiver at row 6, column 7. Check whether the piece with the white border at row 6, column 7 stays after the detachment at row 6, column 7. Check whether the piece with the white border at row 6, column 7 has the resting appearance.",
+      "Check whether the piece with the white border at row 6, column 7 stays after the detachment at row 6, column 7. Check whether the piece with the white border at row 6, column 7 has the resting appearance. Check whether the controlled carrier at row 6, column 8 stays at row 6, column 8. Check whether the controlled carrier at row 6, column 8 has the leftward orientation.",
+      "Prewritten explanation · The controlled piece stayed at row 6, column 8 and kept its facing."
+    ],
+    "colors": [
+      "rgb(227, 225, 223)",
+      "rgb(227, 225, 223)",
+      "rgb(232, 149, 56)"
+    ]
+  },
+  "WA30 A609": {
+    "level": 9,
+    "links": [
+      "Action 608",
+      "Action 607",
+      "Action 606",
+      "Action 605",
+      "Action 604",
+      "Action 603",
+      "Action 596",
+      "Action 578",
+      "Action 577",
+      "Action 576",
+      "Level 6, action 327",
+      "Level 6, action 326",
+      "Level 2, action 33",
+      "Level 2, action 32"
+    ],
+    "text": [
+      "Prewritten explanation · Move to the free square at row 7, column 8 to give the other piece room for its delivery. Check which of the 6 remaining receiving cells acquire a resting part.",
+      "Prewritten explanation · The controlled piece should reach row 7, column 8 facing down. Watch whether an undelivered part moves.",
+      "Prewritten explanation · The controlled piece moved to row 7, column 8. 1 other part moved during this turn."
+    ],
+    "colors": [
+      "rgb(232, 149, 56)",
+      "rgb(232, 149, 56)",
+      "rgb(232, 149, 56)"
+    ]
+  },
+  "WA30 A610": {
+    "level": 9,
+    "links": [
+      "Action 609",
+      "Action 608",
+      "Action 607",
+      "Action 606",
+      "Action 605",
+      "Action 604",
+      "Action 596",
+      "Level 6, action 327",
+      "Level 6, action 326",
+      "Level 2, action 33",
+      "Level 2, action 32"
+    ],
+    "text": [
+      "Prewritten explanation · Move to the free square at row 7, column 9 to give the other piece room for its delivery. Check which of the 5 remaining receiving cells acquire a resting part.",
+      "Prewritten explanation · The controlled piece should reach row 7, column 9 facing right. Watch whether an undelivered part moves.",
+      "Prewritten explanation · The controlled piece moved to row 7, column 9. 1 other part moved during this turn."
+    ],
+    "colors": [
+      "rgb(232, 149, 56)",
+      "rgb(232, 149, 56)",
+      "rgb(232, 149, 56)"
+    ]
+  },
+  "WA30 A611": {
+    "level": 9,
+    "links": [
+      "Action 610",
+      "Action 609",
+      "Action 608",
+      "Action 607",
+      "Action 606",
+      "Action 605",
+      "Action 596",
+      "Level 6, action 327",
+      "Level 6, action 326",
+      "Level 2, action 33",
+      "Level 2, action 32"
+    ],
+    "text": [
+      "Prewritten explanation · Move to the free square at row 8, column 9 to give the other piece room for its delivery. Check which of the 5 remaining receiving cells acquire a resting part.",
+      "Prewritten explanation · The controlled piece should reach row 8, column 9 facing down. Watch whether an undelivered part moves.",
+      "Prewritten explanation · The controlled piece moved to row 8, column 9. 1 other part moved during this turn."
+    ],
+    "colors": [
+      "rgb(232, 149, 56)",
+      "rgb(232, 149, 56)",
+      "rgb(232, 149, 56)"
+    ]
+  },
+  "WA30 A612": {
+    "level": 9,
+    "links": [
+      "Action 611",
+      "Action 610",
+      "Action 609",
+      "Action 608",
+      "Action 607",
+      "Action 606",
+      "Action 605",
+      "Action 596",
+      "Level 6, action 327",
+      "Level 6, action 326",
+      "Level 2, action 33",
+      "Level 2, action 32"
+    ],
+    "text": [
+      "Prewritten explanation · An earlier turn showed the other piece move the part now at row 8, column 8. Wait to see whether it moves this part farther. Check which of the 5 remaining receiving cells acquire a resting part.",
+      "Prewritten explanation · The controlled piece should reach row 9, column 9 facing down. Watch whether an undelivered part moves.",
+      "Prewritten explanation · The controlled piece moved to row 9, column 9. 1 other part moved during this turn. Receiving cells occupied changed from 8 to 9 of 13."
+    ],
+    "colors": [
+      "rgb(232, 149, 56)",
+      "rgb(232, 149, 56)",
+      "rgb(232, 149, 56)"
+    ]
+  },
+  "WA30 A613": {
+    "level": 9,
+    "links": [
+      "Action 612",
+      "Action 610",
+      "Action 609",
+      "Action 608",
+      "Action 607",
+      "Action 606",
+      "Action 605",
+      "Action 596",
+      "Level 6, action 327",
+      "Level 6, action 326",
+      "Level 2, action 33",
+      "Level 2, action 32"
+    ],
+    "text": [
+      "Prewritten explanation · Move to the free square at row 8, column 9 to give the other piece room for its delivery. Check which of the 5 remaining receiving cells acquire a resting part.",
+      "Prewritten explanation · The controlled piece should reach row 10, column 9 facing down. Watch whether an undelivered part moves.",
+      "Prewritten explanation · In the winning animation, the receiving cell at row 6, column 8 now shows a resting part. 9 of 13 measured receiving cells show a resting part in this frame. The full winning arrangement remains open. The game recorded another completed level."
+    ],
+    "colors": [
+      "rgb(232, 149, 56)",
+      "rgb(232, 149, 56)",
+      "rgb(232, 149, 56)"
+    ]
+  },
+  "LS19 A190": {
+    "level": 6,
+    "links": [
+      "Level 4, action 126",
+      "Action 189",
+      "Action 188",
+      "Action 187",
+      "Action 186",
+      "Action 185",
+      "Action 184",
+      "Action 183"
+    ],
+    "text": [
+      "Prewritten explanation · A measured rotation can bring the glyph into the exit’s orientation while preserving its color. The next planned stop at row 9, column 13 is 6 moves away. The reserve covers 21 moves. The full projected route to the exit at row 53, column 29 takes 31 moves. At the refill at row 9, column 29, 14 moves from here, the reserve is projected to rise from 8 moves to 22 moves on contact. At the refill at row 25, column 41, 21 moves from here, the reserve is projected to rise from 16 moves to 22 moves on contact.",
+      "Prewritten explanation · The next position is row 25, column 9. Check the next landing and compare the displayed motif and reserve.",
+      "Prewritten explanation · The piece reached row 25, column 9 with its displayed shape, color and orientation preserved. The gauge changed from 21 moves to 20 moves."
+    ],
+    "colors": [
+      "rgb(232, 149, 56)",
+      "rgb(232, 149, 56)",
+      "rgb(232, 149, 56)"
+    ]
+  },
+  "LS19 A194": {
+    "level": 6,
+    "links": [
+      "Level 4, action 126",
+      "Action 193",
+      "Action 188",
+      "Action 187",
+      "Action 186",
+      "Action 185",
+      "Action 184",
+      "Action 183"
+    ],
+    "text": [
+      "Prewritten explanation · A measured rotation can bring the glyph into the exit’s orientation while preserving its color. The next planned stop at row 9, column 13 is 2 moves away. The reserve covers 17 moves. The full projected route to the exit at row 53, column 29 takes 27 moves. At the refill at row 9, column 29, 10 moves from here, the reserve is projected to rise from 8 moves to 22 moves on contact. At the refill at row 25, column 41, 17 moves from here, the reserve is projected to rise from 16 moves to 22 moves on contact.",
+      "Prewritten explanation · The next position is row 9, column 9. Check the next landing and compare the displayed motif and reserve.",
+      "Prewritten explanation · The piece reached row 9, column 9 with its displayed shape, color and orientation preserved. The gauge changed from 17 moves to 16 moves."
+    ],
+    "colors": [
+      "rgb(232, 149, 56)",
+      "rgb(232, 149, 56)",
+      "rgb(232, 149, 56)"
+    ]
+  },
+  "GRIL A48": {
+    "level": 6,
+    "links": [
+      "Action 47",
+      "Action 46",
+      "Action 45",
+      "Action 44",
+      "Action 43"
+    ],
+    "text": [
+      "Prewritten explanation · SIC compares the likely information gained per command. A move to the right is projected to rule out 5 possible arrangements across one shape after one shift. Select the shape that needs to move first.",
+      "Prewritten explanation · Check that the chosen shape’s catalogue opens while the shapes stay in place.",
+      "Prewritten explanation · The intended catalogue opened while the visible field stayed fixed."
+    ],
+    "colors": [
+      "rgb(232, 149, 56)",
+      "rgb(232, 149, 56)",
+      "rgb(232, 149, 56)"
+    ]
+  },
+  "GRIL A62": {
+    "level": 6,
+    "links": [
+      "Action 61",
+      "Action 60",
+      "Action 59",
+      "Action 58",
+      "Action 57",
+      "Action 56",
+      "Action 55"
+    ],
+    "text": [
+      "Prewritten explanation · SIC compares the likely information gained per command. A move to the right is projected to rule out 1 possible arrangement across one shape after 3 shifts. Select the shape that needs to move first.",
+      "Prewritten explanation · Check that the chosen shape’s catalogue opens while the shapes stay in place.",
+      "Prewritten explanation · The intended catalogue opened while the visible field stayed fixed."
+    ],
+    "colors": [
+      "rgb(232, 149, 56)",
+      "rgb(232, 149, 56)",
+      "rgb(232, 149, 56)"
+    ]
+  }
+}

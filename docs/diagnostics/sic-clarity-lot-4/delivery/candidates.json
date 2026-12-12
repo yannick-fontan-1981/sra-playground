@@ -1,0 +1,1772 @@
+[
+  {
+    "game": "AS66",
+    "action": 14,
+    "field": "Why",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "The first piece at pixel (41, 7) and the second piece at pixel (25, 39) share the same appearance. Up lacks a recorded comparison. Up ranks first in the order of Up, Down, Left, and Right. Test Up to measure the displacement of the first piece at pixel (41, 7) and the second piece at pixel (25, 39) to predict the meeting.",
+    "e9a20a99": "The first piece at pixel (41, 7) and the second piece at pixel (25, 39) share the same appearance. The remaining test order is Up, Down, Left, and Right. Use Up to check whether both pieces move together.",
+    "combined": "The first piece at pixel (41, 7) and the second piece at pixel (25, 39) share the same appearance. The remaining test order is Up, Down, Left, and Right. Use Up to check whether both pieces move together."
+  },
+  {
+    "game": "AS66",
+    "action": 14,
+    "field": "Check",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "Check whether the first piece at pixel (41, 7) moves. Check whether the second piece at pixel (25, 39) moves. Measure the displacement of the first piece at pixel (41, 7) and the second piece at pixel (25, 39). Compare the direction of the first piece at pixel (41, 7) with the direction of the second piece at pixel (25, 39).",
+    "e9a20a99": "Check whether the first piece at pixel (41, 7) moves. Check whether the second piece at pixel (25, 39) moves. Measure the displacement of each piece. Compare the directions.",
+    "combined": "Check whether the first piece at pixel (41, 7) moves. Check whether the second piece at pixel (25, 39) moves. Measure the displacement of each piece. Compare the directions."
+  },
+  {
+    "game": "AS66",
+    "action": 14,
+    "field": "Observed",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "The piece at pixel (41, 7) and the piece at pixel (25, 39) stayed in place. A different pattern moved from pixel (21, 11) to pixel (25, 11).",
+    "e9a20a99": "The piece at pixel (41, 7) and the piece at pixel (25, 39) stayed in place. A different pattern moved from pixel (21, 11) to pixel (25, 11).",
+    "combined": "The first piece at pixel (41, 7) stayed in place. The second piece at pixel (25, 39) stayed in place."
+  },
+  {
+    "game": "AS66",
+    "action": 15,
+    "field": "Observed",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "The piece at pixel (41, 7) and the piece at pixel (25, 39) stayed in place. A different pattern moved from pixel (25, 11) to pixel (29, 11).",
+    "e9a20a99": "The piece at pixel (41, 7) and the piece at pixel (25, 39) stayed in place. A different pattern moved from pixel (25, 11) to pixel (29, 11).",
+    "combined": "The first piece at pixel (41, 7) stayed in place. The second piece at pixel (25, 39) stayed in place."
+  },
+  {
+    "game": "AS66",
+    "action": 16,
+    "field": "Observed",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "242 pixels changed. 98 connected pixels changed between pixel (8, 6) and pixel (56, 55). 3 other regions changed.",
+    "e9a20a99": "242 pixels changed. 98 connected pixels changed between pixel (8, 6) and pixel (56, 55). 3 other regions changed.",
+    "combined": "The first piece at pixel (41, 7) stayed in place. The second piece at pixel (25, 39) stayed in place."
+  },
+  {
+    "game": "AS66",
+    "action": 17,
+    "field": "Why",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "The first piece at pixel (41, 7) and the second piece at pixel (25, 39) share the same appearance. Right lacks a recorded comparison. Right ranks first in the order of Right. Test Right to measure the displacement of the first piece at pixel (41, 7) and the second piece at pixel (25, 39) to predict the meeting.",
+    "e9a20a99": "The first piece at pixel (41, 7) and the second piece at pixel (25, 39) share the same appearance. The remaining test order is Right. Use Right to check whether both pieces move together.",
+    "combined": "The first piece at pixel (41, 7) and the second piece at pixel (25, 39) share the same appearance. Right lacks a recorded comparison. Right ranks first in the order of Right. Test Right to measure the displacement of the first piece at pixel (41, 7) and the second piece at pixel (25, 39) to predict the meeting."
+  },
+  {
+    "game": "AS66",
+    "action": 17,
+    "field": "Check",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "Check whether the first piece at pixel (41, 7) moves. Check whether the second piece at pixel (25, 39) moves. Measure the displacement of the first piece at pixel (41, 7) and the second piece at pixel (25, 39). Compare the direction of the first piece at pixel (41, 7) with the direction of the second piece at pixel (25, 39).",
+    "e9a20a99": "Check whether the first piece at pixel (41, 7) moves. Check whether the second piece at pixel (25, 39) moves. Measure the displacement of each piece. Compare the directions.",
+    "combined": "Check whether the first piece at pixel (41, 7) moves. Check whether the second piece at pixel (25, 39) moves. Measure the displacement of the first piece at pixel (41, 7) and the second piece at pixel (25, 39). Compare the direction of the first piece at pixel (41, 7) with the direction of the second piece at pixel (25, 39)."
+  },
+  {
+    "game": "AS66",
+    "action": 17,
+    "field": "Observed",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "The piece at pixel (41, 7) and the piece at pixel (25, 39) stayed in place. A different pattern moved from pixel (33, 11) to pixel (37, 11).",
+    "e9a20a99": "The piece at pixel (41, 7) and the piece at pixel (25, 39) stayed in place. A different pattern moved from pixel (33, 11) to pixel (37, 11).",
+    "combined": "The first piece at pixel (41, 7) stayed in place. The second piece at pixel (25, 39) stayed in place."
+  },
+  {
+    "game": "AS66",
+    "action": 31,
+    "field": "Why",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "The first piece at pixel (9, 35) and the second piece at pixel (33, 47) share the same appearance. Up lacks a recorded comparison. Up ranks first in the order of Up, Down, Left, and Right. Test Up to measure the displacement of the first piece at pixel (9, 35) and the second piece at pixel (33, 47) to predict the meeting.",
+    "e9a20a99": "The first piece at pixel (9, 35) and the second piece at pixel (33, 47) share the same appearance. The remaining test order is Up, Down, Left, and Right. Use Up to check whether both pieces move together.",
+    "combined": "The first piece at pixel (9, 35) and the second piece at pixel (33, 47) share the same appearance. The remaining test order is Up, Down, Left, and Right. Use Up to check whether both pieces move together."
+  },
+  {
+    "game": "AS66",
+    "action": 31,
+    "field": "Check",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "Check whether the first piece at pixel (9, 35) moves. Check whether the second piece at pixel (33, 47) moves. Measure the displacement of the first piece at pixel (9, 35) and the second piece at pixel (33, 47). Compare the direction of the first piece at pixel (9, 35) with the direction of the second piece at pixel (33, 47).",
+    "e9a20a99": "Check whether the first piece at pixel (9, 35) moves. Check whether the second piece at pixel (33, 47) moves. Measure the displacement of each piece. Compare the directions.",
+    "combined": "Check whether the first piece at pixel (9, 35) moves. Check whether the second piece at pixel (33, 47) moves. Measure the displacement of each piece. Compare the directions."
+  },
+  {
+    "game": "AS66",
+    "action": 31,
+    "field": "Observed",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "The board did not change after Up.",
+    "e9a20a99": "The board did not change after Up.",
+    "combined": "The first piece at pixel (9, 35) stayed in place. The second piece at pixel (33, 47) stayed in place."
+  },
+  {
+    "game": "AS66",
+    "action": 76,
+    "field": "Why",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "The first piece at pixel (23, 22) and the second piece at pixel (29, 22) share the same appearance. Up lacks a recorded comparison. Up ranks first in the order of Up, Down, Left, and Right. Test Up to measure the displacement of the first piece at pixel (23, 22) and the second piece at pixel (29, 22) to predict the meeting.",
+    "e9a20a99": "The first piece at pixel (23, 22) and the second piece at pixel (29, 22) share the same appearance. The remaining test order is Up, Down, Left, and Right. Use Up to check whether both pieces move together.",
+    "combined": "Both pieces at pixel (23, 22) and pixel (29, 22) share the same appearance. The remaining test order is Up, Down, Left, and Right. Test Up to measure the movement of each piece. SIC needs these measurements to predict a meeting."
+  },
+  {
+    "game": "AS66",
+    "action": 76,
+    "field": "Check",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "Check whether the first piece at pixel (23, 22) moves. Check whether the second piece at pixel (29, 22) moves. Measure the displacement of the first piece at pixel (23, 22) and the second piece at pixel (29, 22). Compare the direction of the first piece at pixel (23, 22) with the direction of the second piece at pixel (29, 22).",
+    "e9a20a99": "Check whether the first piece at pixel (23, 22) moves. Check whether the second piece at pixel (29, 22) moves. Measure the displacement of each piece. Compare the directions.",
+    "combined": "Check whether both pieces at pixel (23, 22) and pixel (29, 22) move. Measure the displacement of each piece. Compare their directions."
+  },
+  {
+    "game": "AS66",
+    "action": 76,
+    "field": "Observed",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "The piece at pixel (23, 22) stayed in place. The other piece moved from pixel (29, 22) to pixel (29, 20).",
+    "e9a20a99": "The piece at pixel (23, 22) stayed in place. The other piece moved from pixel (29, 22) to pixel (29, 20).",
+    "combined": "The first piece at pixel (23, 22) stayed in place. The second piece at pixel (29, 22) moved to pixel (29, 20)."
+  },
+  {
+    "game": "AS66",
+    "action": 77,
+    "field": "Why",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "The first piece at pixel (23, 22) and the second piece at pixel (29, 20) share the same appearance. Down lacks a recorded comparison. Down ranks first in the order of Down, Left, and Right. Test Down to measure the displacement of the first piece at pixel (23, 22) and the second piece at pixel (29, 20) to predict the meeting.",
+    "e9a20a99": "The first piece at pixel (23, 22) and the second piece at pixel (29, 20) share the same appearance. The remaining test order is Down, Left, and Right. Use Down to check whether both pieces move together.",
+    "combined": "The first piece at pixel (23, 22) and the second piece at pixel (29, 20) share the same appearance. The remaining test order is Down, Left, and Right. Use Down to check whether both pieces move together."
+  },
+  {
+    "game": "AS66",
+    "action": 77,
+    "field": "Check",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "Check whether the first piece at pixel (23, 22) moves. Check whether the second piece at pixel (29, 20) moves. Measure the displacement of the first piece at pixel (23, 22) and the second piece at pixel (29, 20). Compare the direction of the first piece at pixel (23, 22) with the direction of the second piece at pixel (29, 20).",
+    "e9a20a99": "Check whether the first piece at pixel (23, 22) moves. Check whether the second piece at pixel (29, 20) moves. Measure the displacement of each piece. Compare the directions.",
+    "combined": "Check whether the first piece at pixel (23, 22) moves. Check whether the second piece at pixel (29, 20) moves. Measure the displacement of each piece. Compare the directions."
+  },
+  {
+    "game": "AS66",
+    "action": 77,
+    "field": "Observed",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "A pattern moved from pixel (15, 18) to pixel (15, 24).",
+    "e9a20a99": "A pattern moved from pixel (15, 18) to pixel (15, 24).",
+    "combined": "The first piece at pixel (23, 22) stayed in place. The second piece at pixel (29, 20) moved to pixel (29, 22)."
+  },
+  {
+    "game": "AS66",
+    "action": 78,
+    "field": "Why",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "The first piece at pixel (23, 22) and the second piece at pixel (29, 22) share the same appearance. Left lacks a recorded comparison. Left ranks first in the order of Left and Right. Test Left to measure the displacement of the first piece at pixel (23, 22) and the second piece at pixel (29, 22) to predict the meeting.",
+    "e9a20a99": "The first piece at pixel (23, 22) and the second piece at pixel (29, 22) share the same appearance. The remaining test order is Left and Right. Use Left to check whether both pieces move together.",
+    "combined": "The first piece at pixel (23, 22) and the second piece at pixel (29, 22) share the same appearance. The remaining test order is Left and Right. Use Left to check whether both pieces move together."
+  },
+  {
+    "game": "AS66",
+    "action": 78,
+    "field": "Check",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "Check whether the first piece at pixel (23, 22) moves. Check whether the second piece at pixel (29, 22) moves. Measure the displacement of the first piece at pixel (23, 22) and the second piece at pixel (29, 22). Compare the direction of the first piece at pixel (23, 22) with the direction of the second piece at pixel (29, 22).",
+    "e9a20a99": "Check whether the first piece at pixel (23, 22) moves. Check whether the second piece at pixel (29, 22) moves. Measure the displacement of each piece. Compare the directions.",
+    "combined": "Check whether the first piece at pixel (23, 22) moves. Check whether the second piece at pixel (29, 22) moves. Measure the displacement of each piece. Compare the directions."
+  },
+  {
+    "game": "AS66",
+    "action": 78,
+    "field": "Observed",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "100 connected pixels changed between pixel (14, 13) and pixel (50, 48).",
+    "e9a20a99": "100 connected pixels changed between pixel (14, 13) and pixel (50, 48).",
+    "combined": "The first piece at pixel (23, 22) stayed in place. The second piece at pixel (29, 22) stayed in place."
+  },
+  {
+    "game": "AS66",
+    "action": 79,
+    "field": "Why",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "The first piece at pixel (23, 22) and the second piece at pixel (29, 22) share the same appearance. Right lacks a recorded comparison. Right ranks first in the order of Right. Test Right to measure the displacement of the first piece at pixel (23, 22) and the second piece at pixel (29, 22) to predict the meeting.",
+    "e9a20a99": "The first piece at pixel (23, 22) and the second piece at pixel (29, 22) share the same appearance. The remaining test order is Right. Use Right to check whether both pieces move together.",
+    "combined": "The first piece at pixel (23, 22) and the second piece at pixel (29, 22) share the same appearance. The remaining test order is Right. Use Right to check whether both pieces move together."
+  },
+  {
+    "game": "AS66",
+    "action": 79,
+    "field": "Check",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "Check whether the first piece at pixel (23, 22) moves. Check whether the second piece at pixel (29, 22) moves. Measure the displacement of the first piece at pixel (23, 22) and the second piece at pixel (29, 22). Compare the direction of the first piece at pixel (23, 22) with the direction of the second piece at pixel (29, 22).",
+    "e9a20a99": "Check whether the first piece at pixel (23, 22) moves. Check whether the second piece at pixel (29, 22) moves. Measure the displacement of each piece. Compare the directions.",
+    "combined": "Check whether the first piece at pixel (23, 22) moves. Check whether the second piece at pixel (29, 22) moves. Measure the displacement of each piece. Compare the directions."
+  },
+  {
+    "game": "AS66",
+    "action": 90,
+    "field": "Why",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "The first piece at pixel (40, 17) and the second piece at pixel (22, 35) share the same appearance. Up lacks a recorded comparison. Up ranks first in the order of Up, Down, Left, and Right. Test Up to measure the displacement of the first piece at pixel (40, 17) and the second piece at pixel (22, 35) to predict the meeting.",
+    "e9a20a99": "The first piece at pixel (40, 17) and the second piece at pixel (22, 35) share the same appearance. The remaining test order is Up, Down, Left, and Right. Use Up to check whether both pieces move together.",
+    "combined": "The first piece at pixel (40, 17) and the second piece at pixel (22, 35) share the same appearance. The remaining test order is Up, Down, Left, and Right. Use Up to check whether both pieces move together."
+  },
+  {
+    "game": "AS66",
+    "action": 90,
+    "field": "Check",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "Check whether the first piece at pixel (40, 17) moves. Check whether the second piece at pixel (22, 35) moves. Measure the displacement of the first piece at pixel (40, 17) and the second piece at pixel (22, 35). Compare the direction of the first piece at pixel (40, 17) with the direction of the second piece at pixel (22, 35).",
+    "e9a20a99": "Check whether the first piece at pixel (40, 17) moves. Check whether the second piece at pixel (22, 35) moves. Measure the displacement of each piece. Compare the directions.",
+    "combined": "Check whether the first piece at pixel (40, 17) moves. Check whether the second piece at pixel (22, 35) moves. Measure the displacement of each piece. Compare the directions."
+  },
+  {
+    "game": "AS66",
+    "action": 118,
+    "field": "Why",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "The paired border marks 1 candidate opening at pixel (48, 40). Down tests the entry of the magenta tracked piece at pixel (12, 32) into the candidate opening at pixel (48, 40). The role of this opening remains unknown. Compare the positions of the visible shapes to check whether Down moves a shape. Down and Left have no recorded test in this comparison. The test order ranks Down first to resolve the tie. This comparison has 3 other inputs to test.",
+    "e9a20a99": "The paired border marks 1 candidate opening at pixel (48, 40). Down tests the entry of the magenta tracked piece at pixel (12, 32) into the candidate opening at pixel (48, 40). The role of this opening remains unknown. Compare the positions of the visible shapes to check whether Down moves a shape. Down and Left have no recorded test in this comparison. The test order ranks Down first to resolve the tie. This comparison has 3 other inputs to test.",
+    "combined": "The paired border marks 1 candidate opening at pixel (48, 40). Down tests the entry of the magenta tracked piece at pixel (12, 32) into the candidate opening at pixel (48, 40). The role of this opening remains unknown. Down and Left have no recorded test in this comparison. The test order ranks Down first to resolve the tie. Check whether Down moves a visible shape."
+  },
+  {
+    "game": "AS66",
+    "action": 119,
+    "field": "Why",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "The paired border marks 1 candidate opening at pixel (48, 40). Left tests the entry of the magenta tracked piece at pixel (12, 24) into the candidate opening at pixel (48, 40). The role of this opening remains unknown. Compare the positions of the visible shapes to check whether Left moves a shape. Left and Right have no recorded test in this comparison. The test order ranks Left first to resolve the tie. This comparison has 3 other inputs to test.",
+    "e9a20a99": "The paired border marks 1 candidate opening at pixel (48, 40). Left tests the entry of the magenta tracked piece at pixel (12, 24) into the candidate opening at pixel (48, 40). The role of this opening remains unknown. Compare the positions of the visible shapes to check whether Left moves a shape. Left and Right have no recorded test in this comparison. The test order ranks Left first to resolve the tie. This comparison has 3 other inputs to test.",
+    "combined": "The paired border marks 1 candidate opening at pixel (48, 40). Left tests the entry of the magenta tracked piece at pixel (12, 24) into the candidate opening at pixel (48, 40). The role of this opening remains unknown. Left and Right have no recorded test in this comparison. The test order ranks Left first to resolve the tie. Check whether Left moves a visible shape."
+  },
+  {
+    "game": "AS66",
+    "action": 120,
+    "field": "Why",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "The paired border marks 1 candidate opening at pixel (48, 40). Right tests the entry of the magenta tracked piece at pixel (48, 24) into the candidate opening at pixel (48, 40). The role of this opening remains unknown. The effect of Right is unknown in this arrangement. Right ranks first before Up because 0 tests are less than 1 test. This comparison has 3 other inputs to test.",
+    "e9a20a99": "The paired border marks 1 candidate opening at pixel (48, 40). Right tests the entry of the magenta tracked piece at pixel (48, 24) into the candidate opening at pixel (48, 40). The role of this opening remains unknown. The effect of Right is unknown in this arrangement. Right ranks first before Up because 0 tests are less than 1 test. This comparison has 3 other inputs to test.",
+    "combined": "The paired border marks 1 candidate opening at pixel (48, 40). Right tests the entry of the magenta tracked piece at pixel (48, 24) into the candidate opening at pixel (48, 40). The role of this opening remains unknown. Up has 1 recorded test, but Right has no recorded test. Check whether Right moves a visible shape."
+  },
+  {
+    "game": "AS66",
+    "action": 125,
+    "field": "Why",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "The first piece at pixel (39, 23) and the second piece at pixel (47, 39) share the same appearance. Up lacks a recorded comparison. Up ranks first in the order of Up, Down, Left, and Right. Test Up to measure the displacement of the first piece at pixel (39, 23) and the second piece at pixel (47, 39) to predict the meeting.",
+    "e9a20a99": "The first piece at pixel (39, 23) and the second piece at pixel (47, 39) share the same appearance. The remaining test order is Up, Down, Left, and Right. Use Up to check whether both pieces move together.",
+    "combined": "The first piece at pixel (39, 23) and the second piece at pixel (47, 39) share the same appearance. The remaining test order is Up, Down, Left, and Right. Use Up to check whether both pieces move together."
+  },
+  {
+    "game": "AS66",
+    "action": 125,
+    "field": "Check",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "Check whether the first piece at pixel (39, 23) moves. Check whether the second piece at pixel (47, 39) moves. Measure the displacement of the first piece at pixel (39, 23) and the second piece at pixel (47, 39). Compare the direction of the first piece at pixel (39, 23) with the direction of the second piece at pixel (47, 39).",
+    "e9a20a99": "Check whether the first piece at pixel (39, 23) moves. Check whether the second piece at pixel (47, 39) moves. Measure the displacement of each piece. Compare the directions.",
+    "combined": "Check whether the first piece at pixel (39, 23) moves. Check whether the second piece at pixel (47, 39) moves. Measure the displacement of each piece. Compare the directions."
+  },
+  {
+    "game": "AS66",
+    "action": 125,
+    "field": "Observed",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "94 connected pixels changed between pixel (7, 10) and pixel (59, 51).",
+    "e9a20a99": "94 connected pixels changed between pixel (7, 10) and pixel (59, 51).",
+    "combined": "The first piece at pixel (39, 23) stayed in place. The second piece at pixel (47, 39) stayed in place."
+  },
+  {
+    "game": "AS66",
+    "action": 131,
+    "field": "Why",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "The paired border marks 1 candidate opening at pixel (44, 42). Down tests the entry of the yellow tracked piece at pixel (20, 32) into the candidate opening at pixel (44, 42). The role of this opening remains unknown. Compare the positions of the visible shapes to check whether Down moves a shape. Down and Left have no recorded test in this comparison. The test order ranks Down first to resolve the tie. This comparison has 3 other inputs to test.",
+    "e9a20a99": "The paired border marks 1 candidate opening at pixel (44, 42). Down tests the entry of the yellow tracked piece at pixel (20, 32) into the candidate opening at pixel (44, 42). The role of this opening remains unknown. Compare the positions of the visible shapes to check whether Down moves a shape. Down and Left have no recorded test in this comparison. The test order ranks Down first to resolve the tie. This comparison has 3 other inputs to test.",
+    "combined": "The paired border marks 1 candidate opening at pixel (44, 42). Down tests the entry of the yellow tracked piece at pixel (20, 32) into the candidate opening at pixel (44, 42). The role of this opening remains unknown. Down and Left have no recorded test in this comparison. The test order ranks Down first to resolve the tie. Check whether Down moves a visible shape."
+  },
+  {
+    "game": "AS66",
+    "action": 132,
+    "field": "Why",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "The paired border marks 1 candidate opening at pixel (44, 42). Left tests the entry of the yellow tracked piece at pixel (20, 38) into the candidate opening at pixel (44, 42). The role of this opening remains unknown. Compare the positions of the visible shapes to check whether Left moves a shape. Left and Right have no recorded test in this comparison. The test order ranks Left first to resolve the tie. This comparison has 3 other inputs to test.",
+    "e9a20a99": "The paired border marks 1 candidate opening at pixel (44, 42). Left tests the entry of the yellow tracked piece at pixel (20, 38) into the candidate opening at pixel (44, 42). The role of this opening remains unknown. Compare the positions of the visible shapes to check whether Left moves a shape. Left and Right have no recorded test in this comparison. The test order ranks Left first to resolve the tie. This comparison has 3 other inputs to test.",
+    "combined": "The paired border marks 1 candidate opening at pixel (44, 42). Left tests the entry of the yellow tracked piece at pixel (20, 38) into the candidate opening at pixel (44, 42). The role of this opening remains unknown. Left and Right have no recorded test in this comparison. The test order ranks Left first to resolve the tie. Check whether Left moves a visible shape."
+  },
+  {
+    "game": "AS66",
+    "action": 133,
+    "field": "Why",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "The paired border marks 1 candidate opening at pixel (44, 42). Right tests the entry of the yellow tracked piece at pixel (20, 38) into the candidate opening at pixel (44, 42). The role of this opening remains unknown. The effect of Right is unknown in this arrangement. Right ranks first before Up because 0 tests are less than 1 test. This comparison has 3 other inputs to test.",
+    "e9a20a99": "The paired border marks 1 candidate opening at pixel (44, 42). Right tests the entry of the yellow tracked piece at pixel (20, 38) into the candidate opening at pixel (44, 42). The role of this opening remains unknown. The effect of Right is unknown in this arrangement. Right ranks first before Up because 0 tests are less than 1 test. This comparison has 3 other inputs to test.",
+    "combined": "The paired border marks 1 candidate opening at pixel (44, 42). Right tests the entry of the yellow tracked piece at pixel (20, 38) into the candidate opening at pixel (44, 42). The role of this opening remains unknown. Up has 1 recorded test, but Right has no recorded test. Check whether Right moves a visible shape."
+  },
+  {
+    "game": "CN04",
+    "action": 29,
+    "field": "Why",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "The first piece at pixel (18, 39) and the second piece at pixel (15, 45) share the same appearance. Up lacks a recorded comparison. Up ranks first in the order of Up, Down, Left, and Right. Test Up to measure the displacement of the first piece at pixel (18, 39) and the second piece at pixel (15, 45) to predict the meeting.",
+    "e9a20a99": "The first piece at pixel (18, 39) and the second piece at pixel (15, 45) share the same appearance. The remaining test order is Up, Down, Left, and Right. Use Up to check whether both pieces move together.",
+    "combined": "The first piece at pixel (18, 39) and the second piece at pixel (15, 45) share the same appearance. The remaining test order is Up, Down, Left, and Right. Use Up to check whether both pieces move together."
+  },
+  {
+    "game": "CN04",
+    "action": 29,
+    "field": "Check",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "Check whether the first piece at pixel (18, 39) moves. Check whether the second piece at pixel (15, 45) moves. Measure the displacement of the first piece at pixel (18, 39) and the second piece at pixel (15, 45). Compare the direction of the first piece at pixel (18, 39) with the direction of the second piece at pixel (15, 45).",
+    "e9a20a99": "Check whether the first piece at pixel (18, 39) moves. Check whether the second piece at pixel (15, 45) moves. Measure the displacement of each piece. Compare the directions.",
+    "combined": "Check whether the first piece at pixel (18, 39) moves. Check whether the second piece at pixel (15, 45) moves. Measure the displacement of each piece. Compare the directions."
+  },
+  {
+    "game": "CN04",
+    "action": 62,
+    "field": "Why",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "The first piece at pixel (21, 15) and the second piece at pixel (21, 33) share the same appearance. Up lacks a recorded comparison. Up ranks first in the order of Up, Down, Left, and Right. Test Up to measure the displacement of the first piece at pixel (21, 15) and the second piece at pixel (21, 33) to predict the meeting.",
+    "e9a20a99": "The first piece at pixel (21, 15) and the second piece at pixel (21, 33) share the same appearance. The remaining test order is Up, Down, Left, and Right. Use Up to check whether both pieces move together.",
+    "combined": "Both pieces at pixel (21, 15) and pixel (21, 33) share the same appearance. The remaining test order is Up, Down, Left, and Right. Test Up to measure the movement of each piece. SIC needs these measurements to predict a meeting."
+  },
+  {
+    "game": "CN04",
+    "action": 62,
+    "field": "Check",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "Check whether the first piece at pixel (21, 15) moves. Check whether the second piece at pixel (21, 33) moves. Measure the displacement of the first piece at pixel (21, 15) and the second piece at pixel (21, 33). Compare the direction of the first piece at pixel (21, 15) with the direction of the second piece at pixel (21, 33).",
+    "e9a20a99": "Check whether the first piece at pixel (21, 15) moves. Check whether the second piece at pixel (21, 33) moves. Measure the displacement of each piece. Compare the directions.",
+    "combined": "Check whether both pieces at pixel (21, 15) and pixel (21, 33) move. Measure the displacement of each piece. Compare their directions."
+  },
+  {
+    "game": "CN04",
+    "action": 62,
+    "field": "Observed",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "162 pixels changed. 72 connected pixels changed between pixel (9, 18) and pixel (17, 29). 2 other regions changed.",
+    "e9a20a99": "162 pixels changed. 72 connected pixels changed between pixel (9, 18) and pixel (17, 29). 2 other regions changed.",
+    "combined": "The first piece at pixel (21, 15) moved to pixel (21, 12). The second piece at pixel (21, 33) moved to pixel (21, 30). Both pieces moved in the same direction."
+  },
+  {
+    "game": "CN04",
+    "action": 63,
+    "field": "Why",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "The first piece at pixel (21, 12) and the second piece at pixel (21, 30) share the same appearance. Down lacks a recorded comparison. Down ranks first in the order of Down, Left, and Right. Test Down to measure the displacement of the first piece at pixel (21, 12) and the second piece at pixel (21, 30) to predict the meeting.",
+    "e9a20a99": "The first piece at pixel (21, 12) and the second piece at pixel (21, 30) share the same appearance. The remaining test order is Down, Left, and Right. Use Down to check whether both pieces move together.",
+    "combined": "Both pieces at pixel (21, 12) and pixel (21, 30) share the same appearance. Up moved both pieces in the same direction. The remaining test order is Down, Left, and Right. Test Down to measure the movement of each piece. SIC needs these measurements to predict a meeting."
+  },
+  {
+    "game": "CN04",
+    "action": 63,
+    "field": "Check",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "Check whether the first piece at pixel (21, 12) moves. Check whether the second piece at pixel (21, 30) moves. Measure the displacement of the first piece at pixel (21, 12) and the second piece at pixel (21, 30). Compare the direction of the first piece at pixel (21, 12) with the direction of the second piece at pixel (21, 30).",
+    "e9a20a99": "Check whether the first piece at pixel (21, 12) moves. Check whether the second piece at pixel (21, 30) moves. Measure the displacement of each piece. Compare the directions.",
+    "combined": "Check whether both pieces at pixel (21, 12) and pixel (21, 30) move. Measure the displacement of each piece. Compare their directions."
+  },
+  {
+    "game": "CN04",
+    "action": 63,
+    "field": "Observed",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "163 pixels changed. 72 connected pixels changed between pixel (9, 18) and pixel (17, 29). 3 other regions changed.",
+    "e9a20a99": "163 pixels changed. 72 connected pixels changed between pixel (9, 18) and pixel (17, 29). 3 other regions changed.",
+    "combined": "The first piece at pixel (21, 12) moved to pixel (21, 15). The second piece at pixel (21, 30) moved to pixel (21, 33). Both pieces moved in the same direction."
+  },
+  {
+    "game": "CN04",
+    "action": 64,
+    "field": "Why",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "The first piece at pixel (21, 15) and the second piece at pixel (21, 33) share the same appearance. Left lacks a recorded comparison. Left ranks first in the order of Left and Right. Test Left to measure the displacement of the first piece at pixel (21, 15) and the second piece at pixel (21, 33) to predict the meeting.",
+    "e9a20a99": "The first piece at pixel (21, 15) and the second piece at pixel (21, 33) share the same appearance. The remaining test order is Left and Right. Use Left to check whether both pieces move together.",
+    "combined": "Both pieces at pixel (21, 15) and pixel (21, 33) share the same appearance. Down moved both pieces in the same direction. The remaining test order is Left and Right. Test Left to measure the movement of each piece. SIC needs these measurements to predict a meeting."
+  },
+  {
+    "game": "CN04",
+    "action": 64,
+    "field": "Check",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "Check whether the first piece at pixel (21, 15) moves. Check whether the second piece at pixel (21, 33) moves. Measure the displacement of the first piece at pixel (21, 15) and the second piece at pixel (21, 33). Compare the direction of the first piece at pixel (21, 15) with the direction of the second piece at pixel (21, 33).",
+    "e9a20a99": "Check whether the first piece at pixel (21, 15) moves. Check whether the second piece at pixel (21, 33) moves. Measure the displacement of each piece. Compare the directions.",
+    "combined": "Check whether both pieces at pixel (21, 15) and pixel (21, 33) move. Measure the displacement of each piece. Compare their directions."
+  },
+  {
+    "game": "CN04",
+    "action": 64,
+    "field": "Observed",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "144 pixels changed. 36 connected pixels changed between pixel (12, 15) and pixel (17, 23). 4 other regions changed.",
+    "e9a20a99": "144 pixels changed. 36 connected pixels changed between pixel (12, 15) and pixel (17, 23). 4 other regions changed.",
+    "combined": "The first piece at pixel (21, 15) moved to pixel (18, 15). The second piece at pixel (21, 33) moved to pixel (18, 33). Both pieces moved in the same direction."
+  },
+  {
+    "game": "CN04",
+    "action": 65,
+    "field": "Why",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "The first piece at pixel (18, 15) and the second piece at pixel (18, 33) share the same appearance. Right lacks a recorded comparison. Right ranks first in the order of Right. Test Right to measure the displacement of the first piece at pixel (18, 15) and the second piece at pixel (18, 33) to predict the meeting.",
+    "e9a20a99": "The first piece at pixel (18, 15) and the second piece at pixel (18, 33) share the same appearance. The remaining test order is Right. Use Right to check whether both pieces move together.",
+    "combined": "Both pieces at pixel (18, 15) and pixel (18, 33) share the same appearance. Left moved both pieces in the same direction. Right is the untested direction. Test Right to measure the movement of each piece. SIC needs these measurements to predict a meeting."
+  },
+  {
+    "game": "CN04",
+    "action": 65,
+    "field": "Check",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "Check whether the first piece at pixel (18, 15) moves. Check whether the second piece at pixel (18, 33) moves. Measure the displacement of the first piece at pixel (18, 15) and the second piece at pixel (18, 33). Compare the direction of the first piece at pixel (18, 15) with the direction of the second piece at pixel (18, 33).",
+    "e9a20a99": "Check whether the first piece at pixel (18, 15) moves. Check whether the second piece at pixel (18, 33) moves. Measure the displacement of each piece. Compare the directions.",
+    "combined": "Check whether both pieces at pixel (18, 15) and pixel (18, 33) move. Measure the displacement of each piece. Compare their directions."
+  },
+  {
+    "game": "CN04",
+    "action": 65,
+    "field": "Observed",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "144 pixels changed. 36 connected pixels changed between pixel (12, 15) and pixel (17, 23). 4 other regions changed.",
+    "e9a20a99": "144 pixels changed. 36 connected pixels changed between pixel (12, 15) and pixel (17, 23). 4 other regions changed.",
+    "combined": "The first piece at pixel (18, 15) moved to pixel (21, 15). The second piece at pixel (18, 33) moved to pixel (21, 33). Both pieces moved in the same direction."
+  },
+  {
+    "game": "CN04",
+    "action": 94,
+    "field": "Why",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "The first piece at pixel (24, 27) and the second piece at pixel (9, 33) share the same appearance. Up lacks a recorded comparison. Up ranks first in the order of Up, Down, Left, and Right. Test Up to measure the displacement of the first piece at pixel (24, 27) and the second piece at pixel (9, 33) to predict the meeting.",
+    "e9a20a99": "The first piece at pixel (24, 27) and the second piece at pixel (9, 33) share the same appearance. The remaining test order is Up, Down, Left, and Right. Use Up to check whether both pieces move together.",
+    "combined": "The first piece at pixel (24, 27) and the second piece at pixel (9, 33) share the same appearance. The remaining test order is Up, Down, Left, and Right. Use Up to check whether both pieces move together."
+  },
+  {
+    "game": "CN04",
+    "action": 94,
+    "field": "Check",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "Check whether the first piece at pixel (24, 27) moves. Check whether the second piece at pixel (9, 33) moves. Measure the displacement of the first piece at pixel (24, 27) and the second piece at pixel (9, 33). Compare the direction of the first piece at pixel (24, 27) with the direction of the second piece at pixel (9, 33).",
+    "e9a20a99": "Check whether the first piece at pixel (24, 27) moves. Check whether the second piece at pixel (9, 33) moves. Measure the displacement of each piece. Compare the directions.",
+    "combined": "Check whether the first piece at pixel (24, 27) moves. Check whether the second piece at pixel (9, 33) moves. Measure the displacement of each piece. Compare the directions."
+  },
+  {
+    "game": "CN04",
+    "action": 94,
+    "field": "Observed",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "198 pixels changed. 171 connected pixels changed between pixel (9, 9) and pixel (26, 29). 2 other regions changed.",
+    "e9a20a99": "198 pixels changed. 171 connected pixels changed between pixel (9, 9) and pixel (26, 29). 2 other regions changed.",
+    "combined": "The first piece at pixel (24, 27) moved to pixel (24, 24). The second piece at pixel (9, 33) moved to pixel (9, 30). Both pieces moved in the same direction."
+  },
+  {
+    "game": "CN04",
+    "action": 95,
+    "field": "Why",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "The first piece at pixel (24, 24) and the second piece at pixel (9, 30) share the same appearance. Down lacks a recorded comparison. Down ranks first in the order of Down, Left, and Right. Test Down to measure the displacement of the first piece at pixel (24, 24) and the second piece at pixel (9, 30) to predict the meeting.",
+    "e9a20a99": "The first piece at pixel (24, 24) and the second piece at pixel (9, 30) share the same appearance. The remaining test order is Down, Left, and Right. Use Down to check whether both pieces move together.",
+    "combined": "Both pieces at pixel (24, 24) and pixel (9, 30) share the same appearance. Up moved both pieces in the same direction. The remaining test order is Down, Left, and Right. Test Down to measure the movement of each piece. SIC needs these measurements to predict a meeting."
+  },
+  {
+    "game": "CN04",
+    "action": 95,
+    "field": "Check",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "Check whether the first piece at pixel (24, 24) moves. Check whether the second piece at pixel (9, 30) moves. Measure the displacement of the first piece at pixel (24, 24) and the second piece at pixel (9, 30). Compare the direction of the first piece at pixel (24, 24) with the direction of the second piece at pixel (9, 30).",
+    "e9a20a99": "Check whether the first piece at pixel (24, 24) moves. Check whether the second piece at pixel (9, 30) moves. Measure the displacement of each piece. Compare the directions.",
+    "combined": "Check whether both pieces at pixel (24, 24) and pixel (9, 30) move. Measure the displacement of each piece. Compare their directions."
+  },
+  {
+    "game": "CN04",
+    "action": 95,
+    "field": "Observed",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "199 pixels changed. 171 connected pixels changed between pixel (9, 9) and pixel (26, 29). 3 other regions changed.",
+    "e9a20a99": "199 pixels changed. 171 connected pixels changed between pixel (9, 9) and pixel (26, 29). 3 other regions changed.",
+    "combined": "The first piece at pixel (24, 24) moved to pixel (24, 27). The second piece at pixel (9, 30) moved to pixel (9, 33). Both pieces moved in the same direction."
+  },
+  {
+    "game": "CN04",
+    "action": 96,
+    "field": "Why",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "The first piece at pixel (24, 27) and the second piece at pixel (9, 33) share the same appearance. Left lacks a recorded comparison. Left ranks first in the order of Left and Right. Test Left to measure the displacement of the first piece at pixel (24, 27) and the second piece at pixel (9, 33) to predict the meeting.",
+    "e9a20a99": "The first piece at pixel (24, 27) and the second piece at pixel (9, 33) share the same appearance. The remaining test order is Left and Right. Use Left to check whether both pieces move together.",
+    "combined": "Both pieces at pixel (24, 27) and pixel (9, 33) share the same appearance. Down moved both pieces in the same direction. The remaining test order is Left and Right. Test Left to measure the movement of each piece. SIC needs these measurements to predict a meeting."
+  },
+  {
+    "game": "CN04",
+    "action": 96,
+    "field": "Check",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "Check whether the first piece at pixel (24, 27) moves. Check whether the second piece at pixel (9, 33) moves. Measure the displacement of the first piece at pixel (24, 27) and the second piece at pixel (9, 33). Compare the direction of the first piece at pixel (24, 27) with the direction of the second piece at pixel (9, 33).",
+    "e9a20a99": "Check whether the first piece at pixel (24, 27) moves. Check whether the second piece at pixel (9, 33) moves. Measure the displacement of each piece. Compare the directions.",
+    "combined": "Check whether both pieces at pixel (24, 27) and pixel (9, 33) move. Measure the displacement of each piece. Compare their directions."
+  },
+  {
+    "game": "CN04",
+    "action": 96,
+    "field": "Observed",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "288 pixels changed. 189 connected pixels changed between pixel (6, 12) and pixel (17, 35). 1 other region changed.",
+    "e9a20a99": "288 pixels changed. 189 connected pixels changed between pixel (6, 12) and pixel (17, 35). 1 other region changed.",
+    "combined": "The first piece at pixel (24, 27) moved to pixel (21, 27). The second piece at pixel (9, 33) moved to pixel (6, 33). Both pieces moved in the same direction."
+  },
+  {
+    "game": "CN04",
+    "action": 97,
+    "field": "Why",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "The first piece at pixel (21, 27) and the second piece at pixel (6, 33) share the same appearance. Right lacks a recorded comparison. Right ranks first in the order of Right. Test Right to measure the displacement of the first piece at pixel (21, 27) and the second piece at pixel (6, 33) to predict the meeting.",
+    "e9a20a99": "The first piece at pixel (21, 27) and the second piece at pixel (6, 33) share the same appearance. The remaining test order is Right. Use Right to check whether both pieces move together.",
+    "combined": "Both pieces at pixel (21, 27) and pixel (6, 33) share the same appearance. Left moved both pieces in the same direction. Right is the untested direction. Test Right to measure the movement of each piece. SIC needs these measurements to predict a meeting."
+  },
+  {
+    "game": "CN04",
+    "action": 97,
+    "field": "Check",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "Check whether the first piece at pixel (21, 27) moves. Check whether the second piece at pixel (6, 33) moves. Measure the displacement of the first piece at pixel (21, 27) and the second piece at pixel (6, 33). Compare the direction of the first piece at pixel (21, 27) with the direction of the second piece at pixel (6, 33).",
+    "e9a20a99": "Check whether the first piece at pixel (21, 27) moves. Check whether the second piece at pixel (6, 33) moves. Measure the displacement of each piece. Compare the directions.",
+    "combined": "Check whether both pieces at pixel (21, 27) and pixel (6, 33) move. Measure the displacement of each piece. Compare their directions."
+  },
+  {
+    "game": "CN04",
+    "action": 97,
+    "field": "Observed",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "288 pixels changed. 189 connected pixels changed between pixel (6, 12) and pixel (17, 35). 1 other region changed.",
+    "e9a20a99": "288 pixels changed. 189 connected pixels changed between pixel (6, 12) and pixel (17, 35). 1 other region changed.",
+    "combined": "The first piece at pixel (21, 27) moved to pixel (24, 27). The second piece at pixel (6, 33) moved to pixel (9, 33). Both pieces moved in the same direction."
+  },
+  {
+    "game": "CN04",
+    "action": 142,
+    "field": "Why",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "The first piece at pixel (54, 6) and the second piece at pixel (48, 9) share the same appearance. Up lacks a recorded comparison. Up ranks first in the order of Up, Down, Left, and Right. Test Up to measure the displacement of the first piece at pixel (54, 6) and the second piece at pixel (48, 9) to predict the meeting.",
+    "e9a20a99": "The first piece at pixel (54, 6) and the second piece at pixel (48, 9) share the same appearance. The remaining test order is Up, Down, Left, and Right. Use Up to check whether both pieces move together.",
+    "combined": "The first piece at pixel (54, 6) and the second piece at pixel (48, 9) share the same appearance. The remaining test order is Up, Down, Left, and Right. Use Up to check whether both pieces move together."
+  },
+  {
+    "game": "CN04",
+    "action": 142,
+    "field": "Check",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "Check whether the first piece at pixel (54, 6) moves. Check whether the second piece at pixel (48, 9) moves. Measure the displacement of the first piece at pixel (54, 6) and the second piece at pixel (48, 9). Compare the direction of the first piece at pixel (54, 6) with the direction of the second piece at pixel (48, 9).",
+    "e9a20a99": "Check whether the first piece at pixel (54, 6) moves. Check whether the second piece at pixel (48, 9) moves. Measure the displacement of each piece. Compare the directions.",
+    "combined": "Check whether the first piece at pixel (54, 6) moves. Check whether the second piece at pixel (48, 9) moves. Measure the displacement of each piece. Compare the directions."
+  },
+  {
+    "game": "CN04",
+    "action": 142,
+    "field": "Observed",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "72 pixels changed. 36 connected pixels changed between pixel (48, 15) and pixel (56, 20). 2 other regions changed.",
+    "e9a20a99": "72 pixels changed. 36 connected pixels changed between pixel (48, 15) and pixel (56, 20). 2 other regions changed.",
+    "combined": "The first piece at pixel (54, 6) moved to pixel (54, 3). The second piece at pixel (48, 9) moved to pixel (48, 6). Both pieces moved in the same direction."
+  },
+  {
+    "game": "CN04",
+    "action": 143,
+    "field": "Why",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "The first piece at pixel (54, 3) and the second piece at pixel (48, 6) share the same appearance. Down lacks a recorded comparison. Down ranks first in the order of Down, Left, and Right. Test Down to measure the displacement of the first piece at pixel (54, 3) and the second piece at pixel (48, 6) to predict the meeting.",
+    "e9a20a99": "The first piece at pixel (54, 3) and the second piece at pixel (48, 6) share the same appearance. The remaining test order is Down, Left, and Right. Use Down to check whether both pieces move together.",
+    "combined": "Both pieces at pixel (54, 3) and pixel (48, 6) share the same appearance. Up moved both pieces in the same direction. The remaining test order is Down, Left, and Right. Test Down to measure the movement of each piece. SIC needs these measurements to predict a meeting."
+  },
+  {
+    "game": "CN04",
+    "action": 143,
+    "field": "Check",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "Check whether the first piece at pixel (54, 3) moves. Check whether the second piece at pixel (48, 6) moves. Measure the displacement of the first piece at pixel (54, 3) and the second piece at pixel (48, 6). Compare the direction of the first piece at pixel (54, 3) with the direction of the second piece at pixel (48, 6).",
+    "e9a20a99": "Check whether the first piece at pixel (54, 3) moves. Check whether the second piece at pixel (48, 6) moves. Measure the displacement of each piece. Compare the directions.",
+    "combined": "Check whether both pieces at pixel (54, 3) and pixel (48, 6) move. Measure the displacement of each piece. Compare their directions."
+  },
+  {
+    "game": "CN04",
+    "action": 143,
+    "field": "Observed",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "72 pixels changed. 36 connected pixels changed between pixel (48, 15) and pixel (56, 20). 2 other regions changed.",
+    "e9a20a99": "72 pixels changed. 36 connected pixels changed between pixel (48, 15) and pixel (56, 20). 2 other regions changed.",
+    "combined": "The first piece at pixel (54, 3) moved to pixel (54, 6). The second piece at pixel (48, 6) moved to pixel (48, 9). Both pieces moved in the same direction."
+  },
+  {
+    "game": "CN04",
+    "action": 144,
+    "field": "Why",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "The first piece at pixel (54, 6) and the second piece at pixel (48, 9) share the same appearance. Left lacks a recorded comparison. Left ranks first in the order of Left and Right. Test Left to measure the displacement of the first piece at pixel (54, 6) and the second piece at pixel (48, 9) to predict the meeting.",
+    "e9a20a99": "The first piece at pixel (54, 6) and the second piece at pixel (48, 9) share the same appearance. The remaining test order is Left and Right. Use Left to check whether both pieces move together.",
+    "combined": "Both pieces at pixel (54, 6) and pixel (48, 9) share the same appearance. Down moved both pieces in the same direction. The remaining test order is Left and Right. Test Left to measure the movement of each piece. SIC needs these measurements to predict a meeting."
+  },
+  {
+    "game": "CN04",
+    "action": 144,
+    "field": "Check",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "Check whether the first piece at pixel (54, 6) moves. Check whether the second piece at pixel (48, 9) moves. Measure the displacement of the first piece at pixel (54, 6) and the second piece at pixel (48, 9). Compare the direction of the first piece at pixel (54, 6) with the direction of the second piece at pixel (48, 9).",
+    "e9a20a99": "Check whether the first piece at pixel (54, 6) moves. Check whether the second piece at pixel (48, 9) moves. Measure the displacement of each piece. Compare the directions.",
+    "combined": "Check whether both pieces at pixel (54, 6) and pixel (48, 9) move. Measure the displacement of each piece. Compare their directions."
+  },
+  {
+    "game": "CN04",
+    "action": 144,
+    "field": "Observed",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "145 pixels changed. 144 connected pixels changed between pixel (45, 6) and pixel (56, 20). 1 other region changed.",
+    "e9a20a99": "145 pixels changed. 144 connected pixels changed between pixel (45, 6) and pixel (56, 20). 1 other region changed.",
+    "combined": "The first piece at pixel (54, 6) moved to pixel (51, 6). The second piece at pixel (48, 9) moved to pixel (45, 9). Both pieces moved in the same direction."
+  },
+  {
+    "game": "CN04",
+    "action": 145,
+    "field": "Why",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "The first piece at pixel (51, 6) and the second piece at pixel (45, 9) share the same appearance. Right lacks a recorded comparison. Right ranks first in the order of Right. Test Right to measure the displacement of the first piece at pixel (51, 6) and the second piece at pixel (45, 9) to predict the meeting.",
+    "e9a20a99": "The first piece at pixel (51, 6) and the second piece at pixel (45, 9) share the same appearance. The remaining test order is Right. Use Right to check whether both pieces move together.",
+    "combined": "Both pieces at pixel (51, 6) and pixel (45, 9) share the same appearance. Left moved both pieces in the same direction. Right is the untested direction. Test Right to measure the movement of each piece. SIC needs these measurements to predict a meeting."
+  },
+  {
+    "game": "CN04",
+    "action": 145,
+    "field": "Check",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "Check whether the first piece at pixel (51, 6) moves. Check whether the second piece at pixel (45, 9) moves. Measure the displacement of the first piece at pixel (51, 6) and the second piece at pixel (45, 9). Compare the direction of the first piece at pixel (51, 6) with the direction of the second piece at pixel (45, 9).",
+    "e9a20a99": "Check whether the first piece at pixel (51, 6) moves. Check whether the second piece at pixel (45, 9) moves. Measure the displacement of each piece. Compare the directions.",
+    "combined": "Check whether both pieces at pixel (51, 6) and pixel (45, 9) move. Measure the displacement of each piece. Compare their directions."
+  },
+  {
+    "game": "CN04",
+    "action": 145,
+    "field": "Observed",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "144 connected pixels changed between pixel (45, 6) and pixel (56, 20).",
+    "e9a20a99": "144 connected pixels changed between pixel (45, 6) and pixel (56, 20).",
+    "combined": "The first piece at pixel (51, 6) moved to pixel (54, 6). The second piece at pixel (45, 9) moved to pixel (48, 9). Both pieces moved in the same direction."
+  },
+  {
+    "game": "CN04",
+    "action": 197,
+    "field": "Why",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "The first piece at pixel (48, 12) and the second piece at pixel (54, 15) share the same appearance. Up lacks a recorded comparison. Up ranks first in the order of Up, Down, Left, and Right. Test Up to measure the displacement of the first piece at pixel (48, 12) and the second piece at pixel (54, 15) to predict the meeting.",
+    "e9a20a99": "The first piece at pixel (48, 12) and the second piece at pixel (54, 15) share the same appearance. The remaining test order is Up, Down, Left, and Right. Use Up to check whether both pieces move together.",
+    "combined": "The first piece at pixel (48, 12) and the second piece at pixel (54, 15) share the same appearance. The remaining test order is Up, Down, Left, and Right. Use Up to check whether both pieces move together."
+  },
+  {
+    "game": "CN04",
+    "action": 197,
+    "field": "Check",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "Check whether the first piece at pixel (48, 12) moves. Check whether the second piece at pixel (54, 15) moves. Measure the displacement of the first piece at pixel (48, 12) and the second piece at pixel (54, 15). Compare the direction of the first piece at pixel (48, 12) with the direction of the second piece at pixel (54, 15).",
+    "e9a20a99": "Check whether the first piece at pixel (48, 12) moves. Check whether the second piece at pixel (54, 15) moves. Measure the displacement of each piece. Compare the directions.",
+    "combined": "Check whether the first piece at pixel (48, 12) moves. Check whether the second piece at pixel (54, 15) moves. Measure the displacement of each piece. Compare the directions."
+  },
+  {
+    "game": "CN04",
+    "action": 197,
+    "field": "Observed",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "A pattern moved from pixel (54, 15) to pixel (54, 12).",
+    "e9a20a99": "A pattern moved from pixel (54, 15) to pixel (54, 12).",
+    "combined": "The first piece at pixel (48, 12) moved to pixel (48, 9). The second piece at pixel (54, 15) moved to pixel (54, 12). Both pieces moved in the same direction."
+  },
+  {
+    "game": "CN04",
+    "action": 198,
+    "field": "Why",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "The first piece at pixel (48, 9) and the second piece at pixel (54, 12) share the same appearance. Down lacks a recorded comparison. Down ranks first in the order of Down, Left, and Right. Test Down to measure the displacement of the first piece at pixel (48, 9) and the second piece at pixel (54, 12) to predict the meeting.",
+    "e9a20a99": "The first piece at pixel (48, 9) and the second piece at pixel (54, 12) share the same appearance. The remaining test order is Down, Left, and Right. Use Down to check whether both pieces move together.",
+    "combined": "Both pieces at pixel (48, 9) and pixel (54, 12) share the same appearance. Up moved both pieces in the same direction. The remaining test order is Down, Left, and Right. Test Down to measure the movement of each piece. SIC needs these measurements to predict a meeting."
+  },
+  {
+    "game": "CN04",
+    "action": 198,
+    "field": "Check",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "Check whether the first piece at pixel (48, 9) moves. Check whether the second piece at pixel (54, 12) moves. Measure the displacement of the first piece at pixel (48, 9) and the second piece at pixel (54, 12). Compare the direction of the first piece at pixel (48, 9) with the direction of the second piece at pixel (54, 12).",
+    "e9a20a99": "Check whether the first piece at pixel (48, 9) moves. Check whether the second piece at pixel (54, 12) moves. Measure the displacement of each piece. Compare the directions.",
+    "combined": "Check whether both pieces at pixel (48, 9) and pixel (54, 12) move. Measure the displacement of each piece. Compare their directions."
+  },
+  {
+    "game": "CN04",
+    "action": 198,
+    "field": "Observed",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "A pattern moved from pixel (54, 12) to pixel (54, 15).",
+    "e9a20a99": "A pattern moved from pixel (54, 12) to pixel (54, 15).",
+    "combined": "The first piece at pixel (48, 9) moved to pixel (48, 12). The second piece at pixel (54, 12) moved to pixel (54, 15). Both pieces moved in the same direction."
+  },
+  {
+    "game": "CN04",
+    "action": 199,
+    "field": "Why",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "The first piece at pixel (48, 12) and the second piece at pixel (54, 15) share the same appearance. Left lacks a recorded comparison. Left ranks first in the order of Left and Right. Test Left to measure the displacement of the first piece at pixel (48, 12) and the second piece at pixel (54, 15) to predict the meeting.",
+    "e9a20a99": "The first piece at pixel (48, 12) and the second piece at pixel (54, 15) share the same appearance. The remaining test order is Left and Right. Use Left to check whether both pieces move together.",
+    "combined": "Both pieces at pixel (48, 12) and pixel (54, 15) share the same appearance. Down moved both pieces in the same direction. The remaining test order is Left and Right. Test Left to measure the movement of each piece. SIC needs these measurements to predict a meeting."
+  },
+  {
+    "game": "CN04",
+    "action": 199,
+    "field": "Check",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "Check whether the first piece at pixel (48, 12) moves. Check whether the second piece at pixel (54, 15) moves. Measure the displacement of the first piece at pixel (48, 12) and the second piece at pixel (54, 15). Compare the direction of the first piece at pixel (48, 12) with the direction of the second piece at pixel (54, 15).",
+    "e9a20a99": "Check whether the first piece at pixel (48, 12) moves. Check whether the second piece at pixel (54, 15) moves. Measure the displacement of each piece. Compare the directions.",
+    "combined": "Check whether both pieces at pixel (48, 12) and pixel (54, 15) move. Measure the displacement of each piece. Compare their directions."
+  },
+  {
+    "game": "CN04",
+    "action": 199,
+    "field": "Observed",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "A pattern moved from pixel (48, 6) to pixel (45, 6).",
+    "e9a20a99": "A pattern moved from pixel (48, 6) to pixel (45, 6).",
+    "combined": "The first piece at pixel (48, 12) moved to pixel (45, 12). The second piece at pixel (54, 15) moved to pixel (51, 15). Both pieces moved in the same direction."
+  },
+  {
+    "game": "CN04",
+    "action": 200,
+    "field": "Why",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "The first piece at pixel (45, 12) and the second piece at pixel (51, 15) share the same appearance. Right lacks a recorded comparison. Right ranks first in the order of Right. Test Right to measure the displacement of the first piece at pixel (45, 12) and the second piece at pixel (51, 15) to predict the meeting.",
+    "e9a20a99": "The first piece at pixel (45, 12) and the second piece at pixel (51, 15) share the same appearance. The remaining test order is Right. Use Right to check whether both pieces move together.",
+    "combined": "Both pieces at pixel (45, 12) and pixel (51, 15) share the same appearance. Left moved both pieces in the same direction. Right is the untested direction. Test Right to measure the movement of each piece. SIC needs these measurements to predict a meeting."
+  },
+  {
+    "game": "CN04",
+    "action": 200,
+    "field": "Check",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "Check whether the first piece at pixel (45, 12) moves. Check whether the second piece at pixel (51, 15) moves. Measure the displacement of the first piece at pixel (45, 12) and the second piece at pixel (51, 15). Compare the direction of the first piece at pixel (45, 12) with the direction of the second piece at pixel (51, 15).",
+    "e9a20a99": "Check whether the first piece at pixel (45, 12) moves. Check whether the second piece at pixel (51, 15) moves. Measure the displacement of each piece. Compare the directions.",
+    "combined": "Check whether both pieces at pixel (45, 12) and pixel (51, 15) move. Measure the displacement of each piece. Compare their directions."
+  },
+  {
+    "game": "CN04",
+    "action": 200,
+    "field": "Observed",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "A pattern moved from pixel (45, 6) to pixel (48, 6).",
+    "e9a20a99": "A pattern moved from pixel (45, 6) to pixel (48, 6).",
+    "combined": "The first piece at pixel (45, 12) moved to pixel (48, 12). The second piece at pixel (51, 15) moved to pixel (54, 15). Both pieces moved in the same direction."
+  },
+  {
+    "game": "GABA",
+    "action": 346,
+    "field": "Why",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "Up produced an arrival at pixel (55, 44). The matching indicator predicted an arrival in an earlier level. The current indicator marks pixel (55, 9), so test Up to check whether the piece at pixel (55, 14) covers the current mark.",
+    "e9a20a99": "Up produced an arrival at pixel (55, 44). The matching indicator predicted an arrival in an earlier level. The current indicator marks pixel (55, 9), so test Up to check whether the piece at pixel (55, 14) covers the current mark.",
+    "combined": "A piece reached the matching indicator on level 5 with Up. Check whether Up moves the piece at pixel (55, 14) to the indicator at pixel (55, 9)."
+  },
+  {
+    "game": "GABA",
+    "action": 347,
+    "field": "Why",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "The last return contradicted the prediction for the piece at pixel (55, 14) and the 5-pixel-wide indicator at pixel (55, 9). Up produced an arrival at pixel (55, 44). Use Up to test an untried pairing between the piece at pixel (55, 14) and the 1-pixel-wide indicator at pixel (55, 9).",
+    "e9a20a99": "The last return contradicted the prediction for the piece at pixel (55, 14) and the 5-pixel-wide indicator at pixel (55, 9). Up produced an arrival at pixel (55, 44). Use Up to test an untried pairing between the piece at pixel (55, 14) and the 1-pixel-wide indicator at pixel (55, 9).",
+    "combined": "A piece reached the matching indicator on level 5 with Up. Check whether Up moves the piece at pixel (55, 14) to the indicator at pixel (55, 9)."
+  },
+  {
+    "game": "LS19",
+    "action": 174,
+    "field": "Why",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "The first piece at pixel (9, 37) and the second piece at pixel (25, 41) share the same appearance. Up lacks a recorded comparison. Up ranks first in the order of Up, Down, Left, and Right. Test Up to measure the displacement of the first piece at pixel (9, 37) and the second piece at pixel (25, 41) to predict the meeting.",
+    "e9a20a99": "The first piece at pixel (9, 37) and the second piece at pixel (25, 41) share the same appearance. The remaining test order is Up, Down, Left, and Right. Use Up to check whether both pieces move together.",
+    "combined": "The first piece at pixel (9, 37) and the second piece at pixel (25, 41) share the same appearance. The remaining test order is Up, Down, Left, and Right. Use Up to check whether both pieces move together."
+  },
+  {
+    "game": "LS19",
+    "action": 174,
+    "field": "Check",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "Check whether the first piece at pixel (9, 37) moves. Check whether the second piece at pixel (25, 41) moves. Measure the displacement of the first piece at pixel (9, 37) and the second piece at pixel (25, 41). Compare the direction of the first piece at pixel (9, 37) with the direction of the second piece at pixel (25, 41).",
+    "e9a20a99": "Check whether the first piece at pixel (9, 37) moves. Check whether the second piece at pixel (25, 41) moves. Measure the displacement of each piece. Compare the directions.",
+    "combined": "Check whether the first piece at pixel (9, 37) moves. Check whether the second piece at pixel (25, 41) moves. Measure the displacement of each piece. Compare the directions."
+  },
+  {
+    "game": "PORT",
+    "action": 61,
+    "field": "Why",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "Up produced an arrival at pixel (17, 37). The matching indicator predicted an arrival in an earlier level. The current indicator marks pixel (17, 9), so test Up to check whether the piece at pixel (13, 9) covers the current mark.",
+    "e9a20a99": "Up produced an arrival at pixel (17, 37). The matching indicator predicted an arrival in an earlier level. The current indicator marks pixel (17, 9), so test Up to check whether the piece at pixel (13, 9) covers the current mark.",
+    "combined": "A piece reached the matching indicator on level 3 with Up. Check whether Up moves the piece at pixel (13, 9) to the indicator at pixel (17, 9)."
+  },
+  {
+    "game": "PORT",
+    "action": 61,
+    "field": "Observed",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "The tracked piece at pixel (13, 9) stayed in place. It did not cover the indicated position at pixel (17, 9). Both boards showed 1 matching piece. Frame 2 showed a temporary change. 1149 connected pixels changed between pixel (7, 3) and pixel (58, 54). 5 other regions changed.",
+    "e9a20a99": "The tracked piece at pixel (13, 9) stayed in place. It did not cover the indicated position at pixel (17, 9). Both boards showed 1 matching piece. Frame 2 showed a temporary change. 1149 connected pixels changed between pixel (7, 3) and pixel (58, 54). 5 other regions changed.",
+    "combined": "Frame 2 showed a temporary change. The settled board matched the initial board. The tracked piece at pixel (13, 9) stayed in place. It did not cover the indicated position at pixel (17, 9). Both boards showed 1 matching piece."
+  },
+  {
+    "game": "PORT",
+    "action": 62,
+    "field": "Why",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "Left produced an arrival at pixel (37, 37). The matching indicator predicted an arrival in an earlier level. The current indicator marks pixel (17, 9), so test Left to check whether the piece at pixel (13, 9) covers the current mark.",
+    "e9a20a99": "Left produced an arrival at pixel (37, 37). The matching indicator predicted an arrival in an earlier level. The current indicator marks pixel (17, 9), so test Left to check whether the piece at pixel (13, 9) covers the current mark.",
+    "combined": "A piece reached the matching indicator on level 3 with Left. Check whether Left moves the piece at pixel (13, 9) to the indicator at pixel (17, 9)."
+  },
+  {
+    "game": "PORT",
+    "action": 62,
+    "field": "Observed",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "The tracked piece at pixel (13, 9) stayed in place. It did not cover the indicated position at pixel (17, 9). Both boards showed 1 matching piece. Frame 2 showed a temporary change. 1149 connected pixels changed between pixel (7, 3) and pixel (58, 54). 5 other regions changed.",
+    "e9a20a99": "The tracked piece at pixel (13, 9) stayed in place. It did not cover the indicated position at pixel (17, 9). Both boards showed 1 matching piece. Frame 2 showed a temporary change. 1149 connected pixels changed between pixel (7, 3) and pixel (58, 54). 5 other regions changed.",
+    "combined": "Frame 2 showed a temporary change. The settled board matched the initial board. The tracked piece at pixel (13, 9) stayed in place. It did not cover the indicated position at pixel (17, 9). Both boards showed 1 matching piece."
+  },
+  {
+    "game": "PORT",
+    "action": 80,
+    "field": "Why",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "Up produced an arrival at pixel (21, 17). The matching indicator predicted an arrival in an earlier level. The current indicator marks pixel (17, 9), so test Up to check whether the piece at pixel (13, 9) covers the current mark.",
+    "e9a20a99": "Up produced an arrival at pixel (21, 17). The matching indicator predicted an arrival in an earlier level. The current indicator marks pixel (17, 9), so test Up to check whether the piece at pixel (13, 9) covers the current mark.",
+    "combined": "A piece reached the matching indicator on level 4 with Up. Check whether Up moves the piece at pixel (13, 9) to the indicator at pixel (17, 9)."
+  },
+  {
+    "game": "PORT",
+    "action": 80,
+    "field": "Observed",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "The tracked piece at pixel (13, 9) stayed in place. It did not cover the indicated position at pixel (17, 9). Both boards showed 1 matching piece. Frame 2 showed a temporary change. 1228 connected pixels changed between pixel (7, 3) and pixel (58, 54). 5 other regions changed.",
+    "e9a20a99": "The tracked piece at pixel (13, 9) stayed in place. It did not cover the indicated position at pixel (17, 9). Both boards showed 1 matching piece. Frame 2 showed a temporary change. 1228 connected pixels changed between pixel (7, 3) and pixel (58, 54). 5 other regions changed.",
+    "combined": "Frame 2 showed a temporary change. The settled board matched the initial board. The tracked piece at pixel (13, 9) stayed in place. It did not cover the indicated position at pixel (17, 9). Both boards showed 1 matching piece."
+  },
+  {
+    "game": "PORT",
+    "action": 81,
+    "field": "Why",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "Left produced an arrival at pixel (37, 37). The matching indicator predicted an arrival in an earlier level. The current indicator marks pixel (17, 9), so test Left to check whether the piece at pixel (13, 9) covers the current mark.",
+    "e9a20a99": "Left produced an arrival at pixel (37, 37). The matching indicator predicted an arrival in an earlier level. The current indicator marks pixel (17, 9), so test Left to check whether the piece at pixel (13, 9) covers the current mark.",
+    "combined": "A piece reached the matching indicator on level 3 with Left. Check whether Left moves the piece at pixel (13, 9) to the indicator at pixel (17, 9)."
+  },
+  {
+    "game": "PORT",
+    "action": 81,
+    "field": "Observed",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "The tracked piece at pixel (13, 9) stayed in place. It did not cover the indicated position at pixel (17, 9). Both boards showed 1 matching piece. Frame 2 showed a temporary change. 1228 connected pixels changed between pixel (7, 3) and pixel (58, 54). 5 other regions changed.",
+    "e9a20a99": "The tracked piece at pixel (13, 9) stayed in place. It did not cover the indicated position at pixel (17, 9). Both boards showed 1 matching piece. Frame 2 showed a temporary change. 1228 connected pixels changed between pixel (7, 3) and pixel (58, 54). 5 other regions changed.",
+    "combined": "Frame 2 showed a temporary change. The settled board matched the initial board. The tracked piece at pixel (13, 9) stayed in place. It did not cover the indicated position at pixel (17, 9). Both boards showed 1 matching piece."
+  },
+  {
+    "game": "PORT",
+    "action": 99,
+    "field": "Why",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "Up produced an arrival at pixel (21, 17). The matching indicator predicted an arrival in an earlier level. The current indicator marks pixel (17, 9), so test Up to check whether the piece at pixel (13, 9) covers the current mark.",
+    "e9a20a99": "Up produced an arrival at pixel (21, 17). The matching indicator predicted an arrival in an earlier level. The current indicator marks pixel (17, 9), so test Up to check whether the piece at pixel (13, 9) covers the current mark.",
+    "combined": "A piece reached the matching indicator on level 4 with Up. Check whether Up moves the piece at pixel (13, 9) to the indicator at pixel (17, 9)."
+  },
+  {
+    "game": "PORT",
+    "action": 99,
+    "field": "Observed",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "The tracked piece at pixel (13, 9) stayed in place. It did not cover the indicated position at pixel (17, 9). Both boards showed 1 matching piece. Frame 2 showed a temporary change. 1286 connected pixels changed between pixel (7, 3) and pixel (58, 54). 1 other region changed.",
+    "e9a20a99": "The tracked piece at pixel (13, 9) stayed in place. It did not cover the indicated position at pixel (17, 9). Both boards showed 1 matching piece. Frame 2 showed a temporary change. 1286 connected pixels changed between pixel (7, 3) and pixel (58, 54). 1 other region changed.",
+    "combined": "Frame 2 showed a temporary change. The settled board matched the initial board. The tracked piece at pixel (13, 9) stayed in place. It did not cover the indicated position at pixel (17, 9). Both boards showed 1 matching piece."
+  },
+  {
+    "game": "PORT",
+    "action": 100,
+    "field": "Why",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "Left produced an arrival at pixel (37, 37). The matching indicator predicted an arrival in an earlier level. The current indicator marks pixel (17, 9), so test Left to check whether the piece at pixel (13, 9) covers the current mark.",
+    "e9a20a99": "Left produced an arrival at pixel (37, 37). The matching indicator predicted an arrival in an earlier level. The current indicator marks pixel (17, 9), so test Left to check whether the piece at pixel (13, 9) covers the current mark.",
+    "combined": "A piece reached the matching indicator on level 3 with Left. Check whether Left moves the piece at pixel (13, 9) to the indicator at pixel (17, 9)."
+  },
+  {
+    "game": "PORT",
+    "action": 100,
+    "field": "Observed",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "The tracked piece at pixel (13, 9) stayed in place. It did not cover the indicated position at pixel (17, 9). Both boards showed 1 matching piece. Frame 2 showed a temporary change. 1286 connected pixels changed between pixel (7, 3) and pixel (58, 54). 1 other region changed.",
+    "e9a20a99": "The tracked piece at pixel (13, 9) stayed in place. It did not cover the indicated position at pixel (17, 9). Both boards showed 1 matching piece. Frame 2 showed a temporary change. 1286 connected pixels changed between pixel (7, 3) and pixel (58, 54). 1 other region changed.",
+    "combined": "Frame 2 showed a temporary change. The settled board matched the initial board. The tracked piece at pixel (13, 9) stayed in place. It did not cover the indicated position at pixel (17, 9). Both boards showed 1 matching piece."
+  },
+  {
+    "game": "SC25",
+    "action": 153,
+    "field": "Why",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "The mark at pixel (35.5, 11) and the earlier mark at pixel (53.5, 13) share the same color and the same shape. SIC completed an earlier level when the projected destination was pixel (53.5, 12.5). Up should move the controlled piece at pixel (35.5, 14.5) to pixel (35.5, 10.5). Check whether this level advances.",
+    "e9a20a99": "An earlier level advanced when SIC moved toward a similar mark. Use Up to test the contact with the matching mark at pixel (35.5, 11).",
+    "combined": "An earlier level advanced when SIC moved toward a similar mark. Use Up to test the contact with the matching mark at pixel (35.5, 11)."
+  },
+  {
+    "game": "SC25",
+    "action": 153,
+    "field": "Check",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "Check whether the controlled piece reaches pixel (35.5, 10.5). Check whether SIC completes the level.",
+    "e9a20a99": "Check whether the controlled piece reaches the planned cell at pixel (35.5, 10.5) and the level advances.",
+    "combined": "Check whether the controlled piece reaches the planned cell at pixel (35.5, 10.5) and the level advances."
+  },
+  {
+    "game": "SERI",
+    "action": 21,
+    "field": "Why",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "Compare the positions of the visible shapes to check whether Up moves a shape. Up and Down have no recorded test in this comparison. The test order ranks Up first to resolve the tie. This comparison has 34 other inputs to test.",
+    "e9a20a99": "Use Up to check whether a visible shape moves. Up and Down have no recorded test in this comparison, so the test order ranks Up first.",
+    "combined": "Use Up to check whether a visible shape moves. Up and Down have no recorded test in this comparison, so the test order ranks Up first."
+  },
+  {
+    "game": "SERI",
+    "action": 21,
+    "field": "Check",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "Check whether Up changes the board. Compare the animation with the settled board. Check whether the available commands change.",
+    "e9a20a99": "Check whether a visible shape moves or its appearance changes after Up. Compare the animation with the settled board. Check whether the available commands change.",
+    "combined": "Check whether a visible shape moves or its appearance changes after Up. Compare the animation with the settled board. Check whether the available commands change."
+  },
+  {
+    "game": "SERI",
+    "action": 22,
+    "field": "Why",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "Compare the positions of the visible shapes to check whether Left moves a shape. Left and Right have no recorded test in this comparison. The test order ranks Left first to resolve the tie. This comparison has 34 other inputs to test.",
+    "e9a20a99": "The arrangement changed after Up. Use Left to check whether a visible shape moves. Left and Right have no recorded test in this comparison, so the test order ranks Left first.",
+    "combined": "The arrangement changed after Up. Use Left to check whether a visible shape moves. Left and Right have no recorded test in this comparison, so the test order ranks Left first."
+  },
+  {
+    "game": "SERI",
+    "action": 22,
+    "field": "Check",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "Check whether Left changes the board. Compare the animation with the settled board. Check whether the available commands change.",
+    "e9a20a99": "Check whether a visible shape moves or its appearance changes after Left. Compare the animation with the settled board. Check whether the available commands change.",
+    "combined": "Check whether a visible shape moves or its appearance changes after Left. Compare the animation with the settled board. Check whether the available commands change."
+  },
+  {
+    "game": "SERI",
+    "action": 23,
+    "field": "Why",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "Compare the positions of the visible shapes to check whether Down moves a shape. Down and Space have no recorded test in this comparison. The test order ranks Down first to resolve the tie. This comparison has 34 other inputs to test.",
+    "e9a20a99": "The arrangement changed after Left. Use Down to check whether a visible shape moves. Down and Space have no recorded test in this comparison, so the test order ranks Down first.",
+    "combined": "The arrangement changed after Left. Use Down to check whether a visible shape moves. Down and Space have no recorded test in this comparison, so the test order ranks Down first."
+  },
+  {
+    "game": "SERI",
+    "action": 23,
+    "field": "Check",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "Check whether Down changes the board. Compare the animation with the settled board. Check whether the available commands change.",
+    "e9a20a99": "Check whether a visible shape moves or its appearance changes after Down. Compare the animation with the settled board. Check whether the available commands change.",
+    "combined": "Check whether a visible shape moves or its appearance changes after Down. Compare the animation with the settled board. Check whether the available commands change."
+  },
+  {
+    "game": "SERI",
+    "action": 24,
+    "field": "Why",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "Compare the positions of the visible shapes to check whether Right moves a shape. Right and Space have no recorded test in this comparison. The test order ranks Right first to resolve the tie. This comparison has 33 other inputs to test.",
+    "e9a20a99": "The arrangement changed after Down. Use Right to check whether a visible shape moves. Right and Space have no recorded test in this comparison, so the test order ranks Right first.",
+    "combined": "The arrangement changed after Down. Use Right to check whether a visible shape moves. Right and Space have no recorded test in this comparison, so the test order ranks Right first."
+  },
+  {
+    "game": "SERI",
+    "action": 24,
+    "field": "Check",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "Check whether Right changes the board. Compare the animation with the settled board. Check whether the available commands change.",
+    "e9a20a99": "Check whether a visible shape moves or its appearance changes after Right. Compare the animation with the settled board. Check whether the available commands change.",
+    "combined": "Check whether a visible shape moves or its appearance changes after Right. Compare the animation with the settled board. Check whether the available commands change."
+  },
+  {
+    "game": "SERI",
+    "action": 25,
+    "field": "Why",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "Check whether Space can change the board or produce a visible response during the animation. Space and Click at pixel (32, 47) have no recorded test in this comparison. The test order ranks Space first to resolve the tie. This comparison has 34 other inputs to test.",
+    "e9a20a99": "The arrangement changed after Right. Use Space to check whether the board responds. Space and Click at pixel (32, 47) have no recorded test in this comparison, so the test order ranks Space first.",
+    "combined": "The arrangement changed after Right. Use Space to check whether the board responds. Space and Click at pixel (32, 47) have no recorded test in this comparison, so the test order ranks Space first."
+  },
+  {
+    "game": "SERI",
+    "action": 25,
+    "field": "Check",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "Check whether Space changes the board. Compare the animation with the settled board. Check whether the available commands change.",
+    "e9a20a99": "Check whether a visible shape moves or its appearance changes after Space. Compare the animation with the settled board. Check whether the available commands change.",
+    "combined": "Check whether a visible shape moves or its appearance changes after Space. Compare the animation with the settled board. Check whether the available commands change."
+  },
+  {
+    "game": "SERI",
+    "action": 26,
+    "field": "Why",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "Check whether Click can change the gray shape at pixel (32, 47) or affect a different region. Click at pixel (32, 47) and Click at pixel (58, 17) have no recorded test in this comparison. The larger gray shape at pixel (32, 47) ranks before the black shape at pixel (58, 17) because 60 pixels exceed 49 pixels. This comparison has 34 other inputs to test.",
+    "e9a20a99": "The arrangement changed after Space. SIC uses this click to check whether the gray shape at pixel (32, 47) responds or the board changes elsewhere. This shape precedes the black shape at pixel (58, 17) in the test order because 60 pixels exceed 49 pixels. This comparison has no recorded test of either click. SIC has 34 other inputs to test in this arrangement.",
+    "combined": "Check whether the gray shape at pixel (32, 47) changes after this click or a different region changes. This shape and the black shape at pixel (58, 17) have no recorded test in this comparison. The test order ranks the larger shape first because 60 pixels exceed 49 pixels. This comparison has 34 other inputs."
+  },
+  {
+    "game": "SERI",
+    "action": 26,
+    "field": "Observed",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "The selected gray shape at pixel (32, 47) stayed unchanged in the settled board. The settled board stayed unchanged after Click at pixel (32, 47). The board stayed unchanged in 1 observed frame. All 7 available commands stayed unchanged. This test did not show a visible response in this arrangement. 34 other inputs have no recorded test in this arrangement.",
+    "e9a20a99": "The selected gray shape at pixel (32, 47) showed no visible response in 1 observed frame. The settled board and all 7 available commands stayed unchanged after the click. 34 other inputs have no recorded test in this arrangement.",
+    "combined": "The selected gray shape at pixel (32, 47) stayed unchanged in the settled board. The settled board stayed unchanged after Click at pixel (32, 47). The board stayed unchanged in 1 observed frame. All 7 available commands stayed unchanged. This test did not show a visible response in this arrangement. 34 other inputs have no recorded test in this arrangement."
+  },
+  {
+    "game": "SERI",
+    "action": 27,
+    "field": "Why",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "Check whether Click can change the black shape at pixel (58, 17) or affect a different region. Click at pixel (58, 17) and Click at pixel (38, 28) have no recorded test in this comparison. The test order ranks Click at pixel (58, 17) first to resolve the tie. This comparison has 33 other inputs to test.",
+    "e9a20a99": "SIC uses this click to check whether the black shape at pixel (58, 17) responds or the board changes elsewhere. This shape and the black shape at pixel (38, 28) tie at 49 pixels, so the test order ranks this click first. This comparison has no recorded test of either click. SIC has 33 other inputs to test in this arrangement.",
+    "combined": "Check whether the black shape at pixel (58, 17) changes after this click or a different region changes. Click at pixel (58, 17) and Click at pixel (38, 28) have no recorded test in this comparison. The test order ranks Click at pixel (58, 17) first. This comparison has 33 other inputs."
+  },
+  {
+    "game": "SERI",
+    "action": 27,
+    "field": "Observed",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "The selected black shape at pixel (58, 17) stayed unchanged in the settled board. The settled board stayed unchanged after Click at pixel (58, 17). The board stayed unchanged in 1 observed frame. All 7 available commands stayed unchanged. This test did not show a visible response in this arrangement. 33 other inputs have no recorded test in this arrangement.",
+    "e9a20a99": "The selected black shape at pixel (58, 17) showed no visible response in 1 observed frame. The settled board and all 7 available commands stayed unchanged after the click. 33 other inputs have no recorded test in this arrangement.",
+    "combined": "The selected black shape at pixel (58, 17) stayed unchanged in the settled board. The settled board stayed unchanged after Click at pixel (58, 17). The board stayed unchanged in 1 observed frame. All 7 available commands stayed unchanged. This test did not show a visible response in this arrangement. 33 other inputs have no recorded test in this arrangement."
+  },
+  {
+    "game": "SERI",
+    "action": 28,
+    "field": "Why",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "Check whether Click can change the black shape at pixel (38, 28) or affect a different region. Click at pixel (38, 28) and Click at pixel (58, 39) have no recorded test in this comparison. The test order ranks Click at pixel (38, 28) first to resolve the tie. This comparison has 32 other inputs to test.",
+    "e9a20a99": "SIC uses this click to check whether the black shape at pixel (38, 28) responds or the board changes elsewhere. This shape and the black shape at pixel (58, 39) tie at 49 pixels, so the test order ranks this click first. This comparison has no recorded test of either click. SIC has 32 other inputs to test in this arrangement.",
+    "combined": "Check whether the black shape at pixel (38, 28) changes after this click or a different region changes. Click at pixel (38, 28) and Click at pixel (58, 39) have no recorded test in this comparison. The test order ranks Click at pixel (38, 28) first. This comparison has 32 other inputs."
+  },
+  {
+    "game": "SERI",
+    "action": 30,
+    "field": "Why",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "Check whether Click can change the black shape at pixel (58, 39) or affect a different region. Click at pixel (58, 39) and Click at pixel (7, 17) have no recorded test in this comparison. The larger black shape at pixel (58, 39) ranks before the black shape at pixel (7, 17) because 49 pixels exceed 40 pixels. This comparison has 34 other inputs to test.",
+    "e9a20a99": "SIC uses this click to check whether the black shape at pixel (58, 39) responds or the board changes elsewhere. This shape precedes the black shape at pixel (7, 17) in the test order because 49 pixels exceed 40 pixels. This comparison has no recorded test of either click. SIC has 34 other inputs to test in this arrangement.",
+    "combined": "Check whether the black shape at pixel (58, 39) changes after this click or a different region changes. This shape and the black shape at pixel (7, 17) have no recorded test in this comparison. The test order ranks the larger shape first because 49 pixels exceed 40 pixels. This comparison has 34 other inputs."
+  },
+  {
+    "game": "SERI",
+    "action": 30,
+    "field": "Observed",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "The selected black shape at pixel (58, 39) stayed unchanged in the settled board. The settled board stayed unchanged after Click at pixel (58, 39). The board stayed unchanged in 1 observed frame. All 7 available commands stayed unchanged. This test did not show a visible response in this arrangement. 34 other inputs have no recorded test in this arrangement.",
+    "e9a20a99": "The selected black shape at pixel (58, 39) showed no visible response in 1 observed frame. The settled board and all 7 available commands stayed unchanged after the click. 34 other inputs have no recorded test in this arrangement.",
+    "combined": "The selected black shape at pixel (58, 39) stayed unchanged in the settled board. The settled board stayed unchanged after Click at pixel (58, 39). The board stayed unchanged in 1 observed frame. All 7 available commands stayed unchanged. This test did not show a visible response in this arrangement. 34 other inputs have no recorded test in this arrangement."
+  },
+  {
+    "game": "SERI",
+    "action": 31,
+    "field": "Why",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "Check whether Click can change the black shape at pixel (7, 17) or affect a different region. Click at pixel (7, 17) and Click at pixel (17, 17) have no recorded test in this comparison. The test order ranks Click at pixel (7, 17) first to resolve the tie. This comparison has 33 other inputs to test.",
+    "e9a20a99": "SIC uses this click to check whether the black shape at pixel (7, 17) responds or the board changes elsewhere. This shape and the black shape at pixel (17, 17) tie at 40 pixels, so the test order ranks this click first. This comparison has no recorded test of either click. SIC has 33 other inputs to test in this arrangement.",
+    "combined": "Check whether the black shape at pixel (7, 17) changes after this click or a different region changes. Click at pixel (7, 17) and Click at pixel (17, 17) have no recorded test in this comparison. The test order ranks Click at pixel (7, 17) first. This comparison has 33 other inputs."
+  },
+  {
+    "game": "SERI",
+    "action": 32,
+    "field": "Why",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "Check whether Click can change the black shape at pixel (17, 17) or affect a different region. Click at pixel (17, 17) and Click at pixel (27, 17) have no recorded test in this comparison. The test order ranks Click at pixel (17, 17) first to resolve the tie. This comparison has 34 other inputs to test.",
+    "e9a20a99": "The arrangement changed after Click at pixel (7, 17). SIC uses this click to check whether the black shape at pixel (17, 17) responds or the board changes elsewhere. This shape and the black shape at pixel (27, 17) tie at 40 pixels, so the test order ranks this click first. This comparison has no recorded test of either click. SIC has 34 other inputs to test in this arrangement.",
+    "combined": "Check whether the black shape at pixel (17, 17) changes after this click or a different region changes. Click at pixel (17, 17) and Click at pixel (27, 17) have no recorded test in this comparison. The test order ranks Click at pixel (17, 17) first. This comparison has 34 other inputs."
+  },
+  {
+    "game": "SERI",
+    "action": 32,
+    "field": "Observed",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "The selected black shape at pixel (17, 17) stayed unchanged in the settled board. The settled board stayed unchanged after Click at pixel (17, 17). The board stayed unchanged in 1 observed frame. All 7 available commands stayed unchanged. This test did not show a visible response in this arrangement. 34 other inputs have no recorded test in this arrangement.",
+    "e9a20a99": "The selected black shape at pixel (17, 17) showed no visible response in 1 observed frame. The settled board and all 7 available commands stayed unchanged after the click. 34 other inputs have no recorded test in this arrangement.",
+    "combined": "The selected black shape at pixel (17, 17) stayed unchanged in the settled board. The settled board stayed unchanged after Click at pixel (17, 17). The board stayed unchanged in 1 observed frame. All 7 available commands stayed unchanged. This test did not show a visible response in this arrangement. 34 other inputs have no recorded test in this arrangement."
+  },
+  {
+    "game": "SERI",
+    "action": 33,
+    "field": "Why",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "Check whether Click can change the black shape at pixel (27, 17) or affect a different region. Click at pixel (27, 17) and Click at pixel (37, 17) have no recorded test in this comparison. The test order ranks Click at pixel (27, 17) first to resolve the tie. This comparison has 33 other inputs to test.",
+    "e9a20a99": "SIC uses this click to check whether the black shape at pixel (27, 17) responds or the board changes elsewhere. This shape and the black shape at pixel (37, 17) tie at 40 pixels, so the test order ranks this click first. This comparison has no recorded test of either click. SIC has 33 other inputs to test in this arrangement.",
+    "combined": "Check whether the black shape at pixel (27, 17) changes after this click or a different region changes. Click at pixel (27, 17) and Click at pixel (37, 17) have no recorded test in this comparison. The test order ranks Click at pixel (27, 17) first. This comparison has 33 other inputs."
+  },
+  {
+    "game": "SERI",
+    "action": 33,
+    "field": "Observed",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "The selected black shape at pixel (27, 17) stayed unchanged in the settled board. The settled board stayed unchanged after Click at pixel (27, 17). The board stayed unchanged in 1 observed frame. All 7 available commands stayed unchanged. This test did not show a visible response in this arrangement. 33 other inputs have no recorded test in this arrangement.",
+    "e9a20a99": "The selected black shape at pixel (27, 17) showed no visible response in 1 observed frame. The settled board and all 7 available commands stayed unchanged after the click. 33 other inputs have no recorded test in this arrangement.",
+    "combined": "The selected black shape at pixel (27, 17) stayed unchanged in the settled board. The settled board stayed unchanged after Click at pixel (27, 17). The board stayed unchanged in 1 observed frame. All 7 available commands stayed unchanged. This test did not show a visible response in this arrangement. 33 other inputs have no recorded test in this arrangement."
+  },
+  {
+    "game": "SERI",
+    "action": 34,
+    "field": "Why",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "Check whether Click can change the black shape at pixel (37, 17) or affect a different region. Click at pixel (37, 17) and Click at pixel (47, 17) have no recorded test in this comparison. The test order ranks Click at pixel (37, 17) first to resolve the tie. This comparison has 32 other inputs to test.",
+    "e9a20a99": "SIC uses this click to check whether the black shape at pixel (37, 17) responds or the board changes elsewhere. This shape and the black shape at pixel (47, 17) tie at 40 pixels, so the test order ranks this click first. This comparison has no recorded test of either click. SIC has 32 other inputs to test in this arrangement.",
+    "combined": "Check whether the black shape at pixel (37, 17) changes after this click or a different region changes. Click at pixel (37, 17) and Click at pixel (47, 17) have no recorded test in this comparison. The test order ranks Click at pixel (37, 17) first. This comparison has 32 other inputs."
+  },
+  {
+    "game": "SERI",
+    "action": 34,
+    "field": "Observed",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "The selected black shape at pixel (37, 17) stayed unchanged in the settled board. The settled board stayed unchanged after Click at pixel (37, 17). The board stayed unchanged in 1 observed frame. All 7 available commands stayed unchanged. This test did not show a visible response in this arrangement. 32 other inputs have no recorded test in this arrangement.",
+    "e9a20a99": "The selected black shape at pixel (37, 17) showed no visible response in 1 observed frame. The settled board and all 7 available commands stayed unchanged after the click. 32 other inputs have no recorded test in this arrangement.",
+    "combined": "The selected black shape at pixel (37, 17) stayed unchanged in the settled board. The settled board stayed unchanged after Click at pixel (37, 17). The board stayed unchanged in 1 observed frame. All 7 available commands stayed unchanged. This test did not show a visible response in this arrangement. 32 other inputs have no recorded test in this arrangement."
+  },
+  {
+    "game": "SERI",
+    "action": 35,
+    "field": "Why",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "Check whether Click can change the black shape at pixel (47, 17) or affect a different region. Click at pixel (47, 17) and Click at pixel (6, 55) have no recorded test in this comparison. The test order ranks Click at pixel (47, 17) first to resolve the tie. This comparison has 31 other inputs to test.",
+    "e9a20a99": "SIC uses this click to check whether the black shape at pixel (47, 17) responds or the board changes elsewhere. This shape and the black shape at pixel (6, 55) tie at 40 pixels, so the test order ranks this click first. This comparison has no recorded test of either click. SIC has 31 other inputs to test in this arrangement.",
+    "combined": "Check whether the black shape at pixel (47, 17) changes after this click or a different region changes. Click at pixel (47, 17) and Click at pixel (6, 55) have no recorded test in this comparison. The test order ranks Click at pixel (47, 17) first. This comparison has 31 other inputs."
+  },
+  {
+    "game": "SERI",
+    "action": 35,
+    "field": "Observed",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "The selected black shape at pixel (47, 17) stayed unchanged in the settled board. The settled board stayed unchanged after Click at pixel (47, 17). The board stayed unchanged in 1 observed frame. All 7 available commands stayed unchanged. This test did not show a visible response in this arrangement. 31 other inputs have no recorded test in this arrangement.",
+    "e9a20a99": "The selected black shape at pixel (47, 17) showed no visible response in 1 observed frame. The settled board and all 7 available commands stayed unchanged after the click. 31 other inputs have no recorded test in this arrangement.",
+    "combined": "The selected black shape at pixel (47, 17) stayed unchanged in the settled board. The settled board stayed unchanged after Click at pixel (47, 17). The board stayed unchanged in 1 observed frame. All 7 available commands stayed unchanged. This test did not show a visible response in this arrangement. 31 other inputs have no recorded test in this arrangement."
+  },
+  {
+    "game": "SERI",
+    "action": 36,
+    "field": "Why",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "Check whether Click can change the black shape at pixel (6, 55) or affect a different region. Click at pixel (6, 55) and Click at pixel (16, 55) have no recorded test in this comparison. The test order ranks Click at pixel (6, 55) first to resolve the tie. This comparison has 30 other inputs to test.",
+    "e9a20a99": "SIC uses this click to check whether the black shape at pixel (6, 55) responds or the board changes elsewhere. This shape and the black shape at pixel (16, 55) tie at 40 pixels, so the test order ranks this click first. This comparison has no recorded test of either click. SIC has 30 other inputs to test in this arrangement.",
+    "combined": "Check whether the black shape at pixel (6, 55) changes after this click or a different region changes. Click at pixel (6, 55) and Click at pixel (16, 55) have no recorded test in this comparison. The test order ranks Click at pixel (6, 55) first. This comparison has 30 other inputs."
+  },
+  {
+    "game": "SERI",
+    "action": 37,
+    "field": "Why",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "Check whether Click can change the black shape at pixel (16, 55) or affect a different region. Click at pixel (16, 55) and Click at pixel (26, 55) have no recorded test in this comparison. The test order ranks Click at pixel (16, 55) first to resolve the tie. This comparison has 29 other inputs to test.",
+    "e9a20a99": "SIC uses this click to check whether the black shape at pixel (16, 55) responds or the board changes elsewhere. This shape and the black shape at pixel (26, 55) tie at 40 pixels, so the test order ranks this click first. This comparison has no recorded test of either click. SIC has 29 other inputs to test in this arrangement.",
+    "combined": "Check whether the black shape at pixel (16, 55) changes after this click or a different region changes. Click at pixel (16, 55) and Click at pixel (26, 55) have no recorded test in this comparison. The test order ranks Click at pixel (16, 55) first. This comparison has 29 other inputs."
+  },
+  {
+    "game": "SERI",
+    "action": 38,
+    "field": "Why",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "Check whether Click can change the black shape at pixel (26, 55) or affect a different region. Click at pixel (26, 55) and Click at pixel (36, 55) have no recorded test in this comparison. The test order ranks Click at pixel (26, 55) first to resolve the tie. This comparison has 34 other inputs to test.",
+    "e9a20a99": "The arrangement changed after Click at pixel (16, 55). SIC uses this click to check whether the black shape at pixel (26, 55) responds or the board changes elsewhere. This shape and the black shape at pixel (36, 55) tie at 40 pixels, so the test order ranks this click first. This comparison has no recorded test of either click. SIC has 34 other inputs to test in this arrangement.",
+    "combined": "Check whether the black shape at pixel (26, 55) changes after this click or a different region changes. Click at pixel (26, 55) and Click at pixel (36, 55) have no recorded test in this comparison. The test order ranks Click at pixel (26, 55) first. This comparison has 34 other inputs."
+  },
+  {
+    "game": "SERI",
+    "action": 39,
+    "field": "Why",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "Check whether Click can change the black shape at pixel (36, 55) or affect a different region. Click at pixel (36, 55) and Click at pixel (46, 55) have no recorded test in this comparison. The test order ranks Click at pixel (36, 55) first to resolve the tie. This comparison has 34 other inputs to test.",
+    "e9a20a99": "The arrangement changed after Click at pixel (26, 55). SIC uses this click to check whether the black shape at pixel (36, 55) responds or the board changes elsewhere. This shape and the black shape at pixel (46, 55) tie at 40 pixels, so the test order ranks this click first. This comparison has no recorded test of either click. SIC has 34 other inputs to test in this arrangement.",
+    "combined": "Check whether the black shape at pixel (36, 55) changes after this click or a different region changes. Click at pixel (36, 55) and Click at pixel (46, 55) have no recorded test in this comparison. The test order ranks Click at pixel (36, 55) first. This comparison has 34 other inputs."
+  },
+  {
+    "game": "SERI",
+    "action": 40,
+    "field": "Why",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "Check whether Click can change the black shape at pixel (46, 55) or affect a different region. Click at pixel (46, 55) and Click at pixel (56, 55) have no recorded test in this comparison. The test order ranks Click at pixel (46, 55) first to resolve the tie. This comparison has 34 other inputs to test.",
+    "e9a20a99": "The arrangement changed after Click at pixel (36, 55). SIC uses this click to check whether the black shape at pixel (46, 55) responds or the board changes elsewhere. This shape and the black shape at pixel (56, 55) tie at 40 pixels, so the test order ranks this click first. This comparison has no recorded test of either click. SIC has 34 other inputs to test in this arrangement.",
+    "combined": "Check whether the black shape at pixel (46, 55) changes after this click or a different region changes. Click at pixel (46, 55) and Click at pixel (56, 55) have no recorded test in this comparison. The test order ranks Click at pixel (46, 55) first. This comparison has 34 other inputs."
+  },
+  {
+    "game": "SERI",
+    "action": 41,
+    "field": "Why",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "Check whether Click can change the black shape at pixel (56, 55) or affect a different region. Click at pixel (56, 55) and Click at pixel (7, 6) have no recorded test in this comparison. The larger black shape at pixel (56, 55) ranks before the black shape at pixel (7, 6) because 40 pixels exceed 37 pixels. This comparison has 34 other inputs to test.",
+    "e9a20a99": "The arrangement changed after Click at pixel (46, 55). SIC uses this click to check whether the black shape at pixel (56, 55) responds or the board changes elsewhere. This shape precedes the black shape at pixel (7, 6) in the test order because 40 pixels exceed 37 pixels. This comparison has no recorded test of either click. SIC has 34 other inputs to test in this arrangement.",
+    "combined": "Check whether the black shape at pixel (56, 55) changes after this click or a different region changes. This shape and the black shape at pixel (7, 6) have no recorded test in this comparison. The test order ranks the larger shape first because 40 pixels exceed 37 pixels. This comparison has 34 other inputs."
+  },
+  {
+    "game": "SERI",
+    "action": 42,
+    "field": "Why",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "Check whether Click can change the black shape at pixel (57, 17) or affect a different region. Click at pixel (57, 17) and Click at pixel (7, 6) have no recorded test in this comparison. The larger black shape at pixel (57, 17) ranks before the black shape at pixel (7, 6) because 40 pixels exceed 37 pixels. This comparison has 34 other inputs to test.",
+    "e9a20a99": "The arrangement changed after Click at pixel (56, 55). SIC uses this click to check whether the black shape at pixel (57, 17) responds or the board changes elsewhere. This shape precedes the black shape at pixel (7, 6) in the test order because 40 pixels exceed 37 pixels. This comparison has no recorded test of either click. SIC has 34 other inputs to test in this arrangement.",
+    "combined": "Check whether the black shape at pixel (57, 17) changes after this click or a different region changes. This shape and the black shape at pixel (7, 6) have no recorded test in this comparison. The test order ranks the larger shape first because 40 pixels exceed 37 pixels. This comparison has 34 other inputs."
+  },
+  {
+    "game": "SERI",
+    "action": 43,
+    "field": "Why",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "Check whether Click can change the black shape at pixel (7, 6) or affect a different region. Click at pixel (7, 6) and Click at pixel (39, 6) have no recorded test in this comparison. The test order ranks Click at pixel (7, 6) first to resolve the tie. This comparison has 34 other inputs to test.",
+    "e9a20a99": "The arrangement changed after Click at pixel (57, 17). SIC uses this click to check whether the black shape at pixel (7, 6) responds or the board changes elsewhere. This shape and the black shape at pixel (39, 6) tie at 37 pixels, so the test order ranks this click first. This comparison has no recorded test of either click. SIC has 34 other inputs to test in this arrangement.",
+    "combined": "Check whether the black shape at pixel (7, 6) changes after this click or a different region changes. Click at pixel (7, 6) and Click at pixel (39, 6) have no recorded test in this comparison. The test order ranks Click at pixel (7, 6) first. This comparison has 34 other inputs."
+  },
+  {
+    "game": "SERI",
+    "action": 44,
+    "field": "Why",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "Check whether Click can change the black shape at pixel (39, 6) or affect a different region. Click at pixel (39, 6) and Click at pixel (8, 39) have no recorded test in this comparison. The test order ranks Click at pixel (39, 6) first to resolve the tie. This comparison has 34 other inputs to test.",
+    "e9a20a99": "The arrangement changed after Click at pixel (7, 6). SIC uses this click to check whether the black shape at pixel (39, 6) responds or the board changes elsewhere. This shape and the black shape at pixel (8, 39) tie at 37 pixels, so the test order ranks this click first. This comparison has no recorded test of either click. SIC has 34 other inputs to test in this arrangement.",
+    "combined": "Check whether the black shape at pixel (39, 6) changes after this click or a different region changes. Click at pixel (39, 6) and Click at pixel (8, 39) have no recorded test in this comparison. The test order ranks Click at pixel (39, 6) first. This comparison has 34 other inputs."
+  },
+  {
+    "game": "SERI",
+    "action": 44,
+    "field": "Observed",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "The selected black shape at pixel (39, 6) stayed unchanged in the settled board. The settled board stayed unchanged after Click at pixel (39, 6). The board stayed unchanged in 1 observed frame. All 7 available commands stayed unchanged. This test did not show a visible response in this arrangement. 34 other inputs have no recorded test in this arrangement.",
+    "e9a20a99": "The selected black shape at pixel (39, 6) showed no visible response in 1 observed frame. The settled board and all 7 available commands stayed unchanged after the click. 34 other inputs have no recorded test in this arrangement.",
+    "combined": "The selected black shape at pixel (39, 6) stayed unchanged in the settled board. The settled board stayed unchanged after Click at pixel (39, 6). The board stayed unchanged in 1 observed frame. All 7 available commands stayed unchanged. This test did not show a visible response in this arrangement. 34 other inputs have no recorded test in this arrangement."
+  },
+  {
+    "game": "SERI",
+    "action": 45,
+    "field": "Why",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "Check whether Click can change the black shape at pixel (8, 39) or affect a different region. Click at pixel (8, 39) and Click at pixel (18, 39) have no recorded test in this comparison. The test order ranks Click at pixel (8, 39) first to resolve the tie. This comparison has 33 other inputs to test.",
+    "e9a20a99": "SIC uses this click to check whether the black shape at pixel (8, 39) responds or the board changes elsewhere. This shape and the black shape at pixel (18, 39) tie at 37 pixels, so the test order ranks this click first. This comparison has no recorded test of either click. SIC has 33 other inputs to test in this arrangement.",
+    "combined": "Check whether the black shape at pixel (8, 39) changes after this click or a different region changes. Click at pixel (8, 39) and Click at pixel (18, 39) have no recorded test in this comparison. The test order ranks Click at pixel (8, 39) first. This comparison has 33 other inputs."
+  },
+  {
+    "game": "SERI",
+    "action": 46,
+    "field": "Why",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "Check whether Click can change the black shape at pixel (18, 39) or affect a different region. Click at pixel (18, 39) and Click at pixel (28, 39) have no recorded test in this comparison. The test order ranks Click at pixel (18, 39) first to resolve the tie. This comparison has 33 other inputs to test.",
+    "e9a20a99": "The arrangement changed after Click at pixel (8, 39). SIC uses this click to check whether the black shape at pixel (18, 39) responds or the board changes elsewhere. This shape and the black shape at pixel (28, 39) tie at 37 pixels, so the test order ranks this click first. This comparison has no recorded test of either click. SIC has 33 other inputs to test in this arrangement.",
+    "combined": "Check whether the black shape at pixel (18, 39) changes after this click or a different region changes. Click at pixel (18, 39) and Click at pixel (28, 39) have no recorded test in this comparison. The test order ranks Click at pixel (18, 39) first. This comparison has 33 other inputs."
+  },
+  {
+    "game": "SERI",
+    "action": 46,
+    "field": "Observed",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "The selected black shape at pixel (18, 39) stayed unchanged in the settled board. The settled board stayed unchanged after Click at pixel (18, 39). The board stayed unchanged in 1 observed frame. All 7 available commands stayed unchanged. This test did not show a visible response in this arrangement. 33 other inputs have no recorded test in this arrangement.",
+    "e9a20a99": "The selected black shape at pixel (18, 39) showed no visible response in 1 observed frame. The settled board and all 7 available commands stayed unchanged after the click. 33 other inputs have no recorded test in this arrangement.",
+    "combined": "The selected black shape at pixel (18, 39) stayed unchanged in the settled board. The settled board stayed unchanged after Click at pixel (18, 39). The board stayed unchanged in 1 observed frame. All 7 available commands stayed unchanged. This test did not show a visible response in this arrangement. 33 other inputs have no recorded test in this arrangement."
+  },
+  {
+    "game": "SERI",
+    "action": 47,
+    "field": "Why",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "Check whether Click can change the black shape at pixel (28, 39) or affect a different region. Click at pixel (28, 39) and Click at pixel (38, 39) have no recorded test in this comparison. The test order ranks Click at pixel (28, 39) first to resolve the tie. This comparison has 32 other inputs to test.",
+    "e9a20a99": "SIC uses this click to check whether the black shape at pixel (28, 39) responds or the board changes elsewhere. This shape and the black shape at pixel (38, 39) tie at 37 pixels, so the test order ranks this click first. This comparison has no recorded test of either click. SIC has 32 other inputs to test in this arrangement.",
+    "combined": "Check whether the black shape at pixel (28, 39) changes after this click or a different region changes. Click at pixel (28, 39) and Click at pixel (38, 39) have no recorded test in this comparison. The test order ranks Click at pixel (28, 39) first. This comparison has 32 other inputs."
+  },
+  {
+    "game": "SERI",
+    "action": 47,
+    "field": "Observed",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "The selected black shape at pixel (28, 39) stayed unchanged in the settled board. The settled board stayed unchanged after Click at pixel (28, 39). The board stayed unchanged in 1 observed frame. All 7 available commands stayed unchanged. This test did not show a visible response in this arrangement. 32 other inputs have no recorded test in this arrangement.",
+    "e9a20a99": "The selected black shape at pixel (28, 39) showed no visible response in 1 observed frame. The settled board and all 7 available commands stayed unchanged after the click. 32 other inputs have no recorded test in this arrangement.",
+    "combined": "The selected black shape at pixel (28, 39) stayed unchanged in the settled board. The settled board stayed unchanged after Click at pixel (28, 39). The board stayed unchanged in 1 observed frame. All 7 available commands stayed unchanged. This test did not show a visible response in this arrangement. 32 other inputs have no recorded test in this arrangement."
+  },
+  {
+    "game": "SERI",
+    "action": 48,
+    "field": "Why",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "Check whether Click can change the black shape at pixel (38, 39) or affect a different region. Click at pixel (38, 39) and Click at pixel (48, 39) have no recorded test in this comparison. The test order ranks Click at pixel (38, 39) first to resolve the tie. This comparison has 31 other inputs to test.",
+    "e9a20a99": "SIC uses this click to check whether the black shape at pixel (38, 39) responds or the board changes elsewhere. This shape and the black shape at pixel (48, 39) tie at 37 pixels, so the test order ranks this click first. This comparison has no recorded test of either click. SIC has 31 other inputs to test in this arrangement.",
+    "combined": "Check whether the black shape at pixel (38, 39) changes after this click or a different region changes. Click at pixel (38, 39) and Click at pixel (48, 39) have no recorded test in this comparison. The test order ranks Click at pixel (38, 39) first. This comparison has 31 other inputs."
+  },
+  {
+    "game": "SERI",
+    "action": 48,
+    "field": "Observed",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "The selected black shape at pixel (38, 39) stayed unchanged in the settled board. The settled board stayed unchanged after Click at pixel (38, 39). The board stayed unchanged in 1 observed frame. All 7 available commands stayed unchanged. This test did not show a visible response in this arrangement. 31 other inputs have no recorded test in this arrangement.",
+    "e9a20a99": "The selected black shape at pixel (38, 39) showed no visible response in 1 observed frame. The settled board and all 7 available commands stayed unchanged after the click. 31 other inputs have no recorded test in this arrangement.",
+    "combined": "The selected black shape at pixel (38, 39) stayed unchanged in the settled board. The settled board stayed unchanged after Click at pixel (38, 39). The board stayed unchanged in 1 observed frame. All 7 available commands stayed unchanged. This test did not show a visible response in this arrangement. 31 other inputs have no recorded test in this arrangement."
+  },
+  {
+    "game": "SERI",
+    "action": 49,
+    "field": "Why",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "Check whether Click can change the black shape at pixel (48, 39) or affect a different region. Click at pixel (48, 39) and Click at pixel (7, 55) have no recorded test in this comparison. The test order ranks Click at pixel (48, 39) first to resolve the tie. This comparison has 30 other inputs to test.",
+    "e9a20a99": "SIC uses this click to check whether the black shape at pixel (48, 39) responds or the board changes elsewhere. This shape and the black shape at pixel (7, 55) tie at 37 pixels, so the test order ranks this click first. This comparison has no recorded test of either click. SIC has 30 other inputs to test in this arrangement.",
+    "combined": "Check whether the black shape at pixel (48, 39) changes after this click or a different region changes. Click at pixel (48, 39) and Click at pixel (7, 55) have no recorded test in this comparison. The test order ranks Click at pixel (48, 39) first. This comparison has 30 other inputs."
+  },
+  {
+    "game": "SERI",
+    "action": 49,
+    "field": "Observed",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "The selected black shape at pixel (48, 39) stayed unchanged in the settled board. The settled board stayed unchanged after Click at pixel (48, 39). The board stayed unchanged in 1 observed frame. All 7 available commands stayed unchanged. This test did not show a visible response in this arrangement. 30 other inputs have no recorded test in this arrangement.",
+    "e9a20a99": "The selected black shape at pixel (48, 39) showed no visible response in 1 observed frame. The settled board and all 7 available commands stayed unchanged after the click. 30 other inputs have no recorded test in this arrangement.",
+    "combined": "The selected black shape at pixel (48, 39) stayed unchanged in the settled board. The settled board stayed unchanged after Click at pixel (48, 39). The board stayed unchanged in 1 observed frame. All 7 available commands stayed unchanged. This test did not show a visible response in this arrangement. 30 other inputs have no recorded test in this arrangement."
+  },
+  {
+    "game": "SERI",
+    "action": 50,
+    "field": "Why",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "Check whether Click can change the black shape at pixel (7, 55) or affect a different region. Click at pixel (7, 55) and Click at pixel (17, 55) have no recorded test in this comparison. The test order ranks Click at pixel (7, 55) first to resolve the tie. This comparison has 29 other inputs to test.",
+    "e9a20a99": "SIC uses this click to check whether the black shape at pixel (7, 55) responds or the board changes elsewhere. This shape and the black shape at pixel (17, 55) tie at 37 pixels, so the test order ranks this click first. This comparison has no recorded test of either click. SIC has 29 other inputs to test in this arrangement.",
+    "combined": "Check whether the black shape at pixel (7, 55) changes after this click or a different region changes. Click at pixel (7, 55) and Click at pixel (17, 55) have no recorded test in this comparison. The test order ranks Click at pixel (7, 55) first. This comparison has 29 other inputs."
+  },
+  {
+    "game": "SERI",
+    "action": 51,
+    "field": "Why",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "Check whether Click can change the black shape at pixel (17, 55) or affect a different region. Click at pixel (17, 55) and Click at pixel (27, 55) have no recorded test in this comparison. The test order ranks Click at pixel (17, 55) first to resolve the tie. This comparison has 28 other inputs to test.",
+    "e9a20a99": "SIC uses this click to check whether the black shape at pixel (17, 55) responds or the board changes elsewhere. This shape and the black shape at pixel (27, 55) tie at 37 pixels, so the test order ranks this click first. This comparison has no recorded test of either click. SIC has 28 other inputs to test in this arrangement.",
+    "combined": "Check whether the black shape at pixel (17, 55) changes after this click or a different region changes. Click at pixel (17, 55) and Click at pixel (27, 55) have no recorded test in this comparison. The test order ranks Click at pixel (17, 55) first. This comparison has 28 other inputs."
+  },
+  {
+    "game": "SERI",
+    "action": 52,
+    "field": "Why",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "Check whether Click can change the black shape at pixel (27, 55) or affect a different region. Click at pixel (27, 55) and Click at pixel (37, 55) have no recorded test in this comparison. The test order ranks Click at pixel (27, 55) first to resolve the tie. This comparison has 34 other inputs to test.",
+    "e9a20a99": "The arrangement changed after Click at pixel (17, 55). SIC uses this click to check whether the black shape at pixel (27, 55) responds or the board changes elsewhere. This shape and the black shape at pixel (37, 55) tie at 37 pixels, so the test order ranks this click first. This comparison has no recorded test of either click. SIC has 34 other inputs to test in this arrangement.",
+    "combined": "Check whether the black shape at pixel (27, 55) changes after this click or a different region changes. Click at pixel (27, 55) and Click at pixel (37, 55) have no recorded test in this comparison. The test order ranks Click at pixel (27, 55) first. This comparison has 34 other inputs."
+  },
+  {
+    "game": "SERI",
+    "action": 53,
+    "field": "Why",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "Check whether Click can change the black shape at pixel (37, 55) or affect a different region. Click at pixel (37, 55) and Click at pixel (47, 55) have no recorded test in this comparison. The test order ranks Click at pixel (37, 55) first to resolve the tie. This comparison has 34 other inputs to test.",
+    "e9a20a99": "The arrangement changed after Click at pixel (27, 55). SIC uses this click to check whether the black shape at pixel (37, 55) responds or the board changes elsewhere. This shape and the black shape at pixel (47, 55) tie at 37 pixels, so the test order ranks this click first. This comparison has no recorded test of either click. SIC has 34 other inputs to test in this arrangement.",
+    "combined": "Check whether the black shape at pixel (37, 55) changes after this click or a different region changes. Click at pixel (37, 55) and Click at pixel (47, 55) have no recorded test in this comparison. The test order ranks Click at pixel (37, 55) first. This comparison has 34 other inputs."
+  },
+  {
+    "game": "SERI",
+    "action": 54,
+    "field": "Why",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "Check whether Click can change the black shape at pixel (47, 55) or affect a different region. Click at pixel (47, 55) and Click at pixel (57, 55) have no recorded test in this comparison. The test order ranks Click at pixel (47, 55) first to resolve the tie. This comparison has 34 other inputs to test.",
+    "e9a20a99": "The arrangement changed after Click at pixel (37, 55). SIC uses this click to check whether the black shape at pixel (47, 55) responds or the board changes elsewhere. This shape and the black shape at pixel (57, 55) tie at 37 pixels, so the test order ranks this click first. This comparison has no recorded test of either click. SIC has 34 other inputs to test in this arrangement.",
+    "combined": "Check whether the black shape at pixel (47, 55) changes after this click or a different region changes. Click at pixel (47, 55) and Click at pixel (57, 55) have no recorded test in this comparison. The test order ranks Click at pixel (47, 55) first. This comparison has 34 other inputs."
+  },
+  {
+    "game": "SS02",
+    "action": 1,
+    "field": "Why",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "Compare the positions of the visible shapes to check whether Up moves a shape. Up and Down have no recorded test in this comparison. The test order ranks Up first to resolve the tie. This comparison has 3 other inputs to test.",
+    "e9a20a99": "Use Up to check whether a visible shape moves. Up and Down have no recorded test in this comparison, so the test order ranks Up first.",
+    "combined": "Use Up to check whether a visible shape moves. Up and Down have no recorded test in this comparison, so the test order ranks Up first."
+  },
+  {
+    "game": "SS02",
+    "action": 1,
+    "field": "Check",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "Check whether Up changes the board. Compare the animation with the settled board. Check whether the available commands change.",
+    "e9a20a99": "Check whether a visible shape moves or its appearance changes after Up. Compare the animation with the settled board. Check whether the available commands change.",
+    "combined": "Check whether a visible shape moves or its appearance changes after Up. Compare the animation with the settled board. Check whether the available commands change."
+  },
+  {
+    "game": "SS02",
+    "action": 1,
+    "field": "Observed",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "10 pixels changed between pixel (15, 27) and pixel (17, 32). Direct control remains unconfirmed.",
+    "e9a20a99": "The center of the pattern moved from pixel (16, 31) to pixel (16, 28). The upward movement covered 3 pixels. All 4 available commands stayed unchanged.",
+    "combined": "The center of the pattern moved from pixel (16, 31) to pixel (16, 28). The upward movement covered 3 pixels. All 4 available commands stayed unchanged."
+  },
+  {
+    "game": "SS02",
+    "action": 2,
+    "field": "Why",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "Compare the positions of the visible shapes to check whether Left moves a shape. Left and Right have no recorded test in this comparison. The test order ranks Left first to resolve the tie. This comparison has 3 other inputs to test.",
+    "e9a20a99": "The arrangement changed after Up. Use Left to check whether a visible shape moves. Left and Right have no recorded test in this comparison, so the test order ranks Left first.",
+    "combined": "Up changed the board, so the search defers Down as the opposite direction. Left and Right have no recorded test in this comparison. The test order ranks Left first to resolve the tie. Check whether Left moves a visible shape."
+  },
+  {
+    "game": "SS02",
+    "action": 2,
+    "field": "Check",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "Check whether Left changes the board. Compare the animation with the settled board. Check whether the available commands change.",
+    "e9a20a99": "Check whether a visible shape moves or its appearance changes after Left. Compare the animation with the settled board. Check whether the available commands change.",
+    "combined": "Compare the positions and the appearance of the visible shapes after Left. Compare the animation with the settled board. Check whether the available commands change."
+  },
+  {
+    "game": "SS02",
+    "action": 2,
+    "field": "Observed",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "10 pixels changed between pixel (12, 27) and pixel (17, 29). Direct control remains unconfirmed.",
+    "e9a20a99": "The center of the pattern moved from pixel (16, 28) to pixel (13, 28). The leftward movement covered 3 pixels. All 4 available commands stayed unchanged.",
+    "combined": "The center of the pattern moved from pixel (16, 28) to pixel (13, 28). The leftward movement covered 3 pixels. All 4 available commands stayed unchanged."
+  },
+  {
+    "game": "SS02",
+    "action": 3,
+    "field": "Why",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "The effect of Down is unknown in this arrangement. Down ranks first before Up because 0 tests are less than 1 test. This comparison has 3 other inputs to test.",
+    "e9a20a99": "The arrangement changed after Left. Use Down to check whether a visible shape moves. Down has no recorded test in this comparison while Up has 1 recorded test.",
+    "combined": "Left changed the board, so the search defers Right as the opposite direction. Up has 1 recorded test, but Down has no recorded test. Check whether Down moves a visible shape."
+  },
+  {
+    "game": "SS02",
+    "action": 3,
+    "field": "Check",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "Check whether Down changes the board. Compare the animation with the settled board. Check whether the available commands change.",
+    "e9a20a99": "Check whether a visible shape moves or its appearance changes after Down. Compare the animation with the settled board. Check whether the available commands change.",
+    "combined": "Compare the positions and the appearance of the visible shapes after Down. Compare the animation with the settled board. Check whether the available commands change."
+  },
+  {
+    "game": "SS02",
+    "action": 3,
+    "field": "Observed",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "10 connected pixels changed between pixel (12, 27) and pixel (14, 32).",
+    "e9a20a99": "The center of the pattern moved from pixel (13, 28) to pixel (13, 31). The downward movement covered 3 pixels. All 4 available commands stayed unchanged.",
+    "combined": "The center of the pattern moved from pixel (13, 28) to pixel (13, 31). The downward movement covered 3 pixels. All 4 available commands stayed unchanged."
+  },
+  {
+    "game": "SS02",
+    "action": 4,
+    "field": "Why",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "The effect of Right is unknown in this arrangement. Right ranks first before Down because 0 tests are less than 1 test. This comparison has 3 other inputs to test.",
+    "e9a20a99": "The arrangement changed after Down. Use Right to check whether a visible shape moves. Right has no recorded test in this comparison while Down has 1 recorded test.",
+    "combined": "Down changed the board, so the search defers Up as the opposite direction. Down has 1 recorded test, but Right has no recorded test. Check whether Right moves a visible shape."
+  },
+  {
+    "game": "SS02",
+    "action": 4,
+    "field": "Check",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "Check whether Right changes the board. Compare the animation with the settled board. Check whether the available commands change.",
+    "e9a20a99": "Check whether a visible shape moves or its appearance changes after Right. Compare the animation with the settled board. Check whether the available commands change.",
+    "combined": "Compare the positions and the appearance of the visible shapes after Right. Compare the animation with the settled board. Check whether the available commands change."
+  },
+  {
+    "game": "SS02",
+    "action": 4,
+    "field": "Observed",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "10 connected pixels changed between pixel (12, 30) and pixel (17, 32).",
+    "e9a20a99": "The center of the pattern moved from pixel (13, 31) to pixel (16, 31). The rightward movement covered 3 pixels. All 4 available commands stayed unchanged.",
+    "combined": "The center of the pattern moved from pixel (13, 31) to pixel (16, 31). The rightward movement covered 3 pixels. All 4 available commands stayed unchanged."
+  },
+  {
+    "game": "SS02",
+    "action": 5,
+    "field": "Why",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "The effect of Down is unknown in this arrangement. Down and Right have 1 recorded test each. The test order ranks Down first to resolve the tie. This comparison has 2 other inputs to test.",
+    "e9a20a99": "The effect of Down is unknown in this arrangement. Down and Right have 1 recorded test each. The test order ranks Down first to resolve the tie. This comparison has 2 other inputs to test.",
+    "combined": "Check whether Down moves a visible shape in this arrangement. Down and Right have 1 recorded test each in this comparison. The test order ranks Down first. This comparison has 2 other inputs."
+  },
+  {
+    "game": "SS02",
+    "action": 5,
+    "field": "Observed",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "10 connected pixels changed between pixel (15, 30) and pixel (17, 35).",
+    "e9a20a99": "The center of the pattern moved from pixel (16, 31) to pixel (16, 34). The downward movement covered 3 pixels. All 4 available commands stayed unchanged.",
+    "combined": "The center of the pattern moved from pixel (16, 31) to pixel (16, 34). The downward movement covered 3 pixels. All 4 available commands stayed unchanged."
+  },
+  {
+    "game": "SS02",
+    "action": 9,
+    "field": "Why",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "Approach the contact at pixel (21, 30) before the contact at pixel (18, 27). The selected route costs 10 points. The nearest mark is 10 cells away. Each cell adds 4 points. The total score is 50 points against 52 points.",
+    "e9a20a99": "Use Right to approach the cell at row 10, column 7. This cell is 10 cells from the nearest mark. The route with 50 points ranks before the route with 52 points at row 9, column 6.",
+    "combined": "Use Right to approach the cell at row 10, column 7. This cell is 10 cells from the nearest mark. The route with 50 points ranks before the route with 52 points at row 9, column 6."
+  },
+  {
+    "game": "SS02",
+    "action": 9,
+    "field": "Check",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "The controlled piece should reach pixel (18, 30). Check whether the pattern at pixel (21, 30) changes.",
+    "e9a20a99": "Check whether the controlled piece moves from row 10, column 5 to row 10, column 6.",
+    "combined": "Check whether the controlled piece moves from row 10, column 5 to row 10, column 6."
+  },
+  {
+    "game": "SS02",
+    "action": 9,
+    "field": "Observed",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "The controlled piece moved from pixel (15, 30) to pixel (18, 30). The projected target is at pixel (21, 30).",
+    "e9a20a99": "The controlled piece moved from row 10, column 5 to row 10, column 6. The route requires a move toward row 10, column 7.",
+    "combined": "The controlled piece moved from row 10, column 5 to row 10, column 6. The route requires a move toward row 10, column 7."
+  },
+  {
+    "game": "SS02",
+    "action": 10,
+    "field": "Why",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "Test the contact at pixel (21, 30) before the contact at pixel (18, 27). The selected route costs 6 points. The nearest mark is 10 cells away. Each cell adds 4 points. The total score is 46 points against 50 points.",
+    "e9a20a99": "Use Right to reach the cell at row 10, column 7. This cell is 10 cells from the nearest mark. The route with 46 points ranks before the route with 50 points at row 9, column 6.",
+    "combined": "Use Right to reach the cell at row 10, column 7. This cell is 10 cells from the nearest mark. The route with 46 points ranks before the route with 50 points at row 9, column 6."
+  },
+  {
+    "game": "SS02",
+    "action": 10,
+    "field": "Check",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "The controlled piece should reach pixel (21, 30). Check whether the pattern at pixel (21, 30) changes.",
+    "e9a20a99": "Check whether the controlled piece moves from row 10, column 6 to the planned cell at row 10, column 7.",
+    "combined": "Check whether the controlled piece moves from row 10, column 6 to the planned cell at row 10, column 7."
+  },
+  {
+    "game": "SS02",
+    "action": 10,
+    "field": "Observed",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "The controlled piece moved from pixel (18, 30) to pixel (21, 30). The controlled piece reached the target at pixel (21, 30).",
+    "e9a20a99": "The controlled piece moved from row 10, column 6 to row 10, column 7. Test the access from row 10, column 7.",
+    "combined": "The controlled piece moved from row 10, column 6 to row 10, column 7. Test the access from row 10, column 7."
+  },
+  {
+    "game": "SS02",
+    "action": 11,
+    "field": "Why",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "Approach the contact at pixel (27, 30) before the contact at pixel (24, 30). The selected route costs 4 points. The nearest mark is 8 cells away. Each cell adds 4 points. The total score is 36 points against 38 points.",
+    "e9a20a99": "Use Right to approach the cell at row 10, column 9. This cell is 8 cells from the nearest mark. The route with 36 points ranks before the route with 38 points at row 10, column 8.",
+    "combined": "Use Right to approach the cell at row 10, column 9. This cell is 8 cells from the nearest mark. The route with 36 points ranks before the route with 38 points at row 10, column 8."
+  },
+  {
+    "game": "SS02",
+    "action": 11,
+    "field": "Check",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "The controlled piece should reach pixel (24, 30). Check whether the pattern at pixel (27, 30) changes.",
+    "e9a20a99": "Check whether the controlled piece moves from row 10, column 7 to row 10, column 8.",
+    "combined": "Check whether the controlled piece moves from row 10, column 7 to row 10, column 8."
+  },
+  {
+    "game": "SS02",
+    "action": 11,
+    "field": "Observed",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "The controlled piece moved from pixel (21, 30) to pixel (24, 30). The projected target is at pixel (27, 30).",
+    "e9a20a99": "The controlled piece moved from row 10, column 7 to row 10, column 8. The route requires a move toward row 10, column 9.",
+    "combined": "The controlled piece moved from row 10, column 7 to row 10, column 8. The route requires a move toward row 10, column 9."
+  },
+  {
+    "game": "SS02",
+    "action": 12,
+    "field": "Why",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "Test the contact at pixel (27, 30) before the contact at pixel (30, 30). The selected route costs 2 points. The nearest mark is 8 cells away. Each cell adds 4 points. The total score is 34 points against 36 points.",
+    "e9a20a99": "Use Right to reach the cell at row 10, column 9. This cell is 8 cells from the nearest mark. The route with 34 points ranks before the route with 36 points at row 10, column 10.",
+    "combined": "Use Right to reach the cell at row 10, column 9. This cell is 8 cells from the nearest mark. The route with 34 points ranks before the route with 36 points at row 10, column 10."
+  },
+  {
+    "game": "SS02",
+    "action": 12,
+    "field": "Check",
+    "P11certified": true,
+    "visible": "orange",
+    "P11": "The controlled piece should reach pixel (27, 30). Check whether the pattern at pixel (27, 30) changes.",
+    "e9a20a99": "Check whether the controlled piece moves from row 10, column 8 to the planned cell at row 10, column 9.",
+    "combined": "Check whether the controlled piece moves from row 10, column 8 to the planned cell at row 10, column 9."
+  },
+  {
+    "game": "SS02",
+    "action": 12,
+    "field": "Observed",
+    "P11certified": false,
+    "visible": "orange",
+    "P11": "The controlled piece moved from pixel (24, 30) to pixel (27, 30). The controlled piece reached the target at pixel (27, 30).",
+    "e9a20a99": "The controlled piece moved from row 10, column 8 to row 10, column 9. Test the access from row 10, column 9.",
+    "combined": "The controlled piece moved from row 10, column 8 to row 10, column 9. Test the access from row 10, column 9."
+  }
+]

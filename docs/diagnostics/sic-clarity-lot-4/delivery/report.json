@@ -1,0 +1,164 @@
+{
+  "native": {
+    "source": "dd924be47ea5cc91543ca02e4f1f55201a5cc288",
+    "groups": 10,
+    "levels": 143,
+    "actions": 4275,
+    "visits": 652,
+    "wall": 723008,
+    "peak": 7,
+    "active": 1216514,
+    "cumulative": 2151147,
+    "textChanges": 163,
+    "proofChanges": 0,
+    "white": 1739
+  },
+  "browser": {
+    "levels": 136,
+    "actions": 3882,
+    "composed": 1739,
+    "orange": 9907,
+    "absent": 0,
+    "changes": 0,
+    "lost": 0,
+    "gained": 0,
+    "links": 102,
+    "proofs": 45,
+    "certified": 10079,
+    "certifiedRendered": 1739,
+    "otherComposed": 0,
+    "otherPrewritten": 0
+  },
+  "browserTiming": {
+    "parallel": 8,
+    "replayMs": 1538439,
+    "elapsedMs": 412170
+  },
+  "differences": {
+    "changedFromP11": 163,
+    "changedCertified": 68,
+    "changedFromBranch": 122
+  },
+  "strict": {
+    "schema": "sic.strict-qualified.v1",
+    "sha": "b467e17a3a5960a57f3e1d6f59df2fe57751b109",
+    "runId": "48922117819",
+    "replayAttempts": {
+      "CGWL": 1,
+      "DC22": 1,
+      "ETAG": 1,
+      "GRAV": 1,
+      "LF52": 1,
+      "SK48": 1,
+      "SNAR": 1,
+      "SPOR": 1,
+      "WA30": 1,
+      "WEAV": 1
+    },
+    "codes": [
+      "CGWL",
+      "DC22",
+      "ETAG",
+      "GRAV",
+      "LF52",
+      "SK48",
+      "SNAR",
+      "SPOR",
+      "WA30",
+      "WEAV"
+    ],
+    "sha256": "f0b3e05fdbf851093227cf3c784416e294752e45cbda4c571f4ce10c14888a9a",
+    "commands": {
+      "CGWL": [
+        15,
+        16,
+        15,
+        18,
+        61,
+        42
+      ],
+      "DC22": [
+        22,
+        44,
+        45,
+        76,
+        185,
+        258
+      ],
+      "ETAG": [
+        7,
+        35,
+        40,
+        46,
+        66,
+        80
+      ],
+      "GRAV": [
+        11,
+        32,
+        6,
+        8,
+        13,
+        10
+      ],
+      "LF52": [
+        8,
+        40,
+        46,
+        54,
+        99,
+        91,
+        148,
+        68,
+        112,
+        47
+      ],
+      "SK48": [
+        19,
+        39,
+        33,
+        33,
+        33,
+        69,
+        80,
+        42
+      ],
+      "SNAR": [
+        16,
+        24,
+        23,
+        36,
+        35,
+        29
+      ],
+      "SPOR": [
+        14,
+        14,
+        17,
+        17,
+        29,
+        30
+      ],
+      "WA30": [
+        26,
+        59,
+        76,
+        48,
+        113,
+        48,
+        42,
+        135,
+        66
+      ],
+      "WEAV": [
+        27,
+        28,
+        24,
+        40,
+        40,
+        40
+      ]
+    }
+  },
+  "sha256BuildManifest": "14a011a2e708ceccafd397ccb60d031b2f857efa7ec2bc6ba816f22148252b3f"
+}
