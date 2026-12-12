@@ -1,0 +1,486 @@
+{
+  "forks": [
+    {
+      "variant": "A",
+      "taken": [
+        [
+          10,
+          48
+        ],
+        [
+          36,
+          58
+        ]
+      ],
+      "view": "05cf2653344fac81e8a8db75505133f60221abeb0aec8e251f51362b6e2d3c6e",
+      "knownRequested": true,
+      "suggested": {
+        "control": "52,51",
+        "source": "a8a93aa0bdddfe9075b079b96326a68bd127a6d8224a4a15bf437317d48f822a",
+        "gain": 1
+      },
+      "purpose": "test_access_or_extend_coverage",
+      "routes": [
+        {
+          "label": "openNow",
+          "cost": 1,
+          "opened": false,
+          "stillSuggested": "52,51"
+        },
+        {
+          "label": "repeat",
+          "cost": 3,
+          "opened": false,
+          "stillSuggested": "52,51"
+        },
+        {
+          "label": "complement",
+          "cost": 3,
+          "opened": true,
+          "bank": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486",
+          "noMemory": {
+            "sameOpening": true,
+            "reply": null
+          },
+          "preHash": "16988d741b7a0f94a8a621ffa36514b161cda94059846ea1556f4cbec3967f40",
+          "proof": {
+            "source": "d0b6421ee4e21a8f7e72bf8eaf7531872f164759eddacc73bab61a083ebfa774",
+            "value": "338cf0c804685319bff37f82f9efc93f1708eaf7b6085aaa784b31ef7a04fee3",
+            "prior": "0c975c8160ee6336e95941d11d242eccb6932adb4fd893826e10c0c22d463e1b",
+            "returned": "e2ffbaf3535deb34d0066e102b1af57dcba394fd5c487b0e346ef148e18b13ce",
+            "command": [
+              10,
+              48
+            ],
+            "control": "10,51",
+            "emblem": [
+              27,
+              17,
+              35,
+              27
+            ],
+            "patch": [
+              22,
+              29,
+              40,
+              47
+            ],
+            "format": "15/19x19"
+          },
+          "requestedReading": 1,
+          "trials": {
+            "raw": {
+              "control": "16,39",
+              "state": "WIN",
+              "credit": 1
+            },
+            "focus": {
+              "control": "16,39",
+              "state": "WIN",
+              "credit": 1
+            },
+            "withoutOthers": {
+              "control": "16,39",
+              "state": "WIN",
+              "credit": 1
+            }
+          },
+          "opposite": "GAME_OVER",
+          "withoutTarget": null,
+          "withoutComparison": null,
+          "strictWithoutOthers": null
+        }
+      ]
+    },
+    {
+      "variant": "A",
+      "taken": [
+        [
+          52,
+          48
+        ],
+        [
+          31,
+          51
+        ]
+      ],
+      "view": "850cfd3d9659eb7cff8b02a9683fb94d2581660e37cd579104a2c06d90e1fd79",
+      "knownRequested": false,
+      "suggested": {
+        "control": "10,51",
+        "source": "d0b6421ee4e21a8f7e72bf8eaf7531872f164759eddacc73bab61a083ebfa774",
+        "gain": 1
+      },
+      "purpose": "possible_requested_value",
+      "routes": [
+        {
+          "label": "openNow",
+          "cost": 1,
+          "opened": false,
+          "stillSuggested": "10,51"
+        },
+        {
+          "label": "repeat",
+          "cost": 3,
+          "opened": false,
+          "stillSuggested": "10,51"
+        },
+        {
+          "label": "complement",
+          "cost": 3,
+          "opened": true,
+          "bank": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486",
+          "noMemory": {
+            "sameOpening": true,
+            "reply": null
+          },
+          "preHash": "39712eaf646073189c59f7e2150fec4e46e57e4f3f8b1922323b80cfa4f391e7",
+          "proof": {
+            "source": "d0b6421ee4e21a8f7e72bf8eaf7531872f164759eddacc73bab61a083ebfa774",
+            "value": "338cf0c804685319bff37f82f9efc93f1708eaf7b6085aaa784b31ef7a04fee3",
+            "prior": "850cfd3d9659eb7cff8b02a9683fb94d2581660e37cd579104a2c06d90e1fd79",
+            "returned": "e2ffbaf3535deb34d0066e102b1af57dcba394fd5c487b0e346ef148e18b13ce",
+            "command": [
+              10,
+              48
+            ],
+            "control": "10,51",
+            "emblem": [
+              27,
+              17,
+              35,
+              27
+            ],
+            "patch": [
+              22,
+              29,
+              40,
+              47
+            ],
+            "format": "15/19x19"
+          },
+          "requestedReading": 2,
+          "trials": {
+            "raw": {
+              "control": "16,39",
+              "state": "WIN",
+              "credit": 1
+            },
+            "focus": {
+              "control": "16,39",
+              "state": "WIN",
+              "credit": 1
+            },
+            "withoutOthers": {
+              "control": "16,39",
+              "state": "WIN",
+              "credit": 1
+            }
+          },
+          "opposite": "GAME_OVER",
+          "withoutTarget": null,
+          "withoutComparison": null,
+          "strictWithoutOthers": null
+        }
+      ]
+    },
+    {
+      "variant": "B",
+      "taken": [
+        [
+          10,
+          48
+        ],
+        [
+          36,
+          58
+        ]
+      ],
+      "view": "05cf2653344fac81e8a8db75505133f60221abeb0aec8e251f51362b6e2d3c6e",
+      "knownRequested": true,
+      "suggested": {
+        "control": "52,51",
+        "source": "a8a93aa0bdddfe9075b079b96326a68bd127a6d8224a4a15bf437317d48f822a",
+        "gain": 1
+      },
+      "purpose": "test_access_or_extend_coverage",
+      "routes": [
+        {
+          "label": "openNow",
+          "cost": 1,
+          "opened": false,
+          "stillSuggested": "52,51"
+        },
+        {
+          "label": "repeat",
+          "cost": 3,
+          "opened": false,
+          "stillSuggested": "52,51"
+        },
+        {
+          "label": "complement",
+          "cost": 3,
+          "opened": true,
+          "bank": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486",
+          "noMemory": {
+            "sameOpening": true,
+            "reply": null
+          },
+          "preHash": "487e8661e7ab723af76569d775458735a5b05fd8a1e05bf3f02cf26f84a2812b",
+          "proof": {
+            "source": "d0b6421ee4e21a8f7e72bf8eaf7531872f164759eddacc73bab61a083ebfa774",
+            "value": "0e4a704083f7a689e93ddcff2a7978d897ae32ccbec7890fae15351625d631e8",
+            "prior": "0c975c8160ee6336e95941d11d242eccb6932adb4fd893826e10c0c22d463e1b",
+            "returned": "df8e770698e522543dec56dc48959e12122760fca7c9a6f7f2d183de3d729f64",
+            "command": [
+              10,
+              48
+            ],
+            "control": "10,51",
+            "emblem": [
+              27,
+              17,
+              35,
+              27
+            ],
+            "patch": [
+              22,
+              29,
+              40,
+              47
+            ],
+            "format": "15/19x19"
+          },
+          "requestedReading": 1,
+          "trials": {
+            "raw": {
+              "control": "47,39",
+              "state": "WIN",
+              "credit": 1
+            },
+            "focus": {
+              "control": "47,39",
+              "state": "WIN",
+              "credit": 1
+            },
+            "withoutOthers": {
+              "control": "47,39",
+              "state": "WIN",
+              "credit": 1
+            }
+          },
+          "opposite": "GAME_OVER",
+          "withoutTarget": null,
+          "withoutComparison": null,
+          "strictWithoutOthers": null
+        }
+      ]
+    },
+    {
+      "variant": "B",
+      "taken": [
+        [
+          52,
+          48
+        ],
+        [
+          31,
+          51
+        ]
+      ],
+      "view": "850cfd3d9659eb7cff8b02a9683fb94d2581660e37cd579104a2c06d90e1fd79",
+      "knownRequested": false,
+      "suggested": {
+        "control": "10,51",
+        "source": "d0b6421ee4e21a8f7e72bf8eaf7531872f164759eddacc73bab61a083ebfa774",
+        "gain": 1
+      },
+      "purpose": "possible_requested_value",
+      "routes": [
+        {
+          "label": "openNow",
+          "cost": 1,
+          "opened": false,
+          "stillSuggested": "10,51"
+        },
+        {
+          "label": "repeat",
+          "cost": 3,
+          "opened": false,
+          "stillSuggested": "10,51"
+        },
+        {
+          "label": "complement",
+          "cost": 3,
+          "opened": true,
+          "bank": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486",
+          "noMemory": {
+            "sameOpening": true,
+            "reply": null
+          },
+          "preHash": "56d285618242aa8aa9f4c6a7ae8592c5245f3a509fa82334be94017396bae564",
+          "proof": {
+            "source": "d0b6421ee4e21a8f7e72bf8eaf7531872f164759eddacc73bab61a083ebfa774",
+            "value": "0e4a704083f7a689e93ddcff2a7978d897ae32ccbec7890fae15351625d631e8",
+            "prior": "850cfd3d9659eb7cff8b02a9683fb94d2581660e37cd579104a2c06d90e1fd79",
+            "returned": "df8e770698e522543dec56dc48959e12122760fca7c9a6f7f2d183de3d729f64",
+            "command": [
+              10,
+              48
+            ],
+            "control": "10,51",
+            "emblem": [
+              27,
+              17,
+              35,
+              27
+            ],
+            "patch": [
+              22,
+              29,
+              40,
+              47
+            ],
+            "format": "15/19x19"
+          },
+          "requestedReading": 2,
+          "trials": {
+            "raw": {
+              "control": "47,39",
+              "state": "WIN",
+              "credit": 1
+            },
+            "focus": {
+              "control": "47,39",
+              "state": "WIN",
+              "credit": 1
+            },
+            "withoutOthers": {
+              "control": "47,39",
+              "state": "WIN",
+              "credit": 1
+            }
+          },
+          "opposite": "GAME_OVER",
+          "withoutTarget": null,
+          "withoutComparison": null,
+          "strictWithoutOthers": null
+        }
+      ]
+    }
+  ],
+  "captures": [
+    {
+      "name": "A-all",
+      "guarded": [
+        {
+          "frame": "0c975c8160ee6336e95941d11d242eccb6932adb4fd893826e10c0c22d463e1b",
+          "control": "10,51",
+          "external": null,
+          "retained": "10,51"
+        },
+        {
+          "frame": "05cf2653344fac81e8a8db75505133f60221abeb0aec8e251f51362b6e2d3c6e",
+          "control": "52,51",
+          "external": 252,
+          "retained": null
+        }
+      ],
+      "rejectedReadTest": "provisional",
+      "history": "d3b0ae913c62578dab8029e7caf1295a28995e9dfc1dee69014ac5e427dc50c4",
+      "earlyRequest": "d0b6421ee4e21a8f7e72bf8eaf7531872f164759eddacc73bab61a083ebfa774",
+      "afterFirst": "test_access_or_extend_coverage",
+      "proposed": [
+        53,
+        54,
+        55
+      ],
+      "A53": "16,39",
+      "verdict": "WIN"
+    },
+    {
+      "name": "B-all",
+      "guarded": [
+        {
+          "frame": "0c975c8160ee6336e95941d11d242eccb6932adb4fd893826e10c0c22d463e1b",
+          "control": "10,51",
+          "external": null,
+          "retained": "10,51"
+        },
+        {
+          "frame": "05cf2653344fac81e8a8db75505133f60221abeb0aec8e251f51362b6e2d3c6e",
+          "control": "52,51",
+          "external": 252,
+          "retained": null
+        }
+      ],
+      "rejectedReadTest": "provisional",
+      "history": "11dda0a1754412245d61886427379b97462d5e88b5274a2073391bf44d2dfabd",
+      "earlyRequest": "d0b6421ee4e21a8f7e72bf8eaf7531872f164759eddacc73bab61a083ebfa774",
+      "afterFirst": "test_access_or_extend_coverage",
+      "proposed": [
+        53,
+        54,
+        55
+      ],
+      "A53": "47,39",
+      "verdict": "WIN"
+    },
+    {
+      "name": "A-without-value",
+      "guarded": [
+        {
+          "frame": "0c975c8160ee6336e95941d11d242eccb6932adb4fd893826e10c0c22d463e1b",
+          "control": "10,51",
+          "external": null,
+          "retained": "10,51"
+        },
+        {
+          "frame": "05cf2653344fac81e8a8db75505133f60221abeb0aec8e251f51362b6e2d3c6e",
+          "control": "52,51",
+          "external": 252,
+          "retained": null
+        }
+      ],
+      "rejectedReadTest": "provisional",
+      "history": "d3b0ae913c62578dab8029e7caf1295a28995e9dfc1dee69014ac5e427dc50c4",
+      "earlyRequest": "d0b6421ee4e21a8f7e72bf8eaf7531872f164759eddacc73bab61a083ebfa774",
+      "afterFirst": "test_access_or_extend_coverage",
+      "proposed": [
+        53,
+        54,
+        55
+      ],
+      "A53": "16,39",
+      "verdict": "WIN"
+    },
+    {
+      "name": "B-without-value",
+      "guarded": [
+        {
+          "frame": "0c975c8160ee6336e95941d11d242eccb6932adb4fd893826e10c0c22d463e1b",
+          "control": "10,51",
+          "external": null,
+          "retained": "10,51"
+        },
+        {
+          "frame": "05cf2653344fac81e8a8db75505133f60221abeb0aec8e251f51362b6e2d3c6e",
+          "control": "52,51",
+          "external": 252,
+          "retained": null
+        }
+      ],
+      "rejectedReadTest": "provisional",
+      "history": "11dda0a1754412245d61886427379b97462d5e88b5274a2073391bf44d2dfabd",
+      "earlyRequest": "d0b6421ee4e21a8f7e72bf8eaf7531872f164759eddacc73bab61a083ebfa774",
+      "afterFirst": "test_access_or_extend_coverage",
+      "proposed": [
+        53,
+        54,
+        55
+      ],
+      "A53": "47,39",
+      "verdict": "WIN"
+    }
+  ]
+}

@@ -1,3 +1,7 @@
+# BCA-02c · Série 3 · Accès et preuve demandée
+
+[Copies des conduites](BCA-02c/conduites.md) après [4b8727fa](https://github.com/yannick-fontan-1981/sra-playground/commit/4b8727fabae93af37394c8e1bd103e66dece29e3). Quatre ouvertures après complément, zéro après répétition. Avec oubli des deux faits les choix s’ouvrent encore. Retirer uniquement le soleil au comparateur donne quatre abstentions strictes et quatre réponses gagnantes de la variante ciblée. Le garde prudent des panneaux refuse le soleil à A6. `node conduites.mjs | cmp - conduites.json` réussi. Prochaine série, les huit scènes initiales et les variations contrôlées de la demande, du verrou et de la provenance.
+
 # BCA-02c · Série 2 · Le coût d’un essai sur Prismes
 
 [Protocole gelé à ba200ce5](https://github.com/yannick-fontan-1981/sra-playground/commit/ba200ce5375c2a9e9f2f67694102bbaa75e1858f). [Coût et jumeaux des panneaux](BCA-02c/panneaux.md). Les deux propositions initiales sont inertes. Après chaque suspension, le prochain centre l’est aussi, jusqu’à quatre essais par préfixe. Le clic historique rétablit la même sortie, compteur excepté. Le refus prudent manque aussi une lecture dans chacun des deux jumeaux actifs. Reproduction réussie par `node panneaux.mjs | cmp - panneaux.json` dans BCA-02c. Étape suivante, éprouver ce refus sur les conduites et dissocier accès, mémoire et réponse.
