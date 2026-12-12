@@ -70,3 +70,29 @@ for(const t of l2.SS11.sameState){
     t.alternatives.every(x=>x.id!==t.choice && x.length===t.reference.length && !x.won));
 }
 console.log('SS11 · historical L2 · two supports built and used. Six alternate continuations failed.');
+
+// New ordinary summary on the frozen build. Verify the prefix and its divergent endings.
+// Compare written observations, not unobserved pixels, private state or future intent.
+const ui=await source('temoins/ss11-ui.json','b6cf00e8dbf751903d7f6f9692a3a03fa59b0bbedd86bcd8c17b42deef50b057');
+assert.deepEqual([ui.game,ui.mode,ui.before['action-count'],ui.errors,ui.rows.length],['SS11','sic','0',[],80]);
+assert.deepEqual(ui.batches.map(s=>[+s['action-count'],+s['level-count']]),[[16,0],[32,0],[48,0],[64,0],[80,0]]);
+const action=n=>ui.rows[n-1], command=n=>action(n).title.split(' · ')[1], observed=n=>action(n).fields[2][2];
+for(const [i,r] of ui.rows.entries()){
+  assert.equal(r.n,i+1);
+  assert.deepEqual(r.fields.map(f=>f[0]),['reason','expectation','result']);
+  assert.ok(r.fields.every(f=>f[1]==='prewritten' && f[2].startsWith('Prewritten explanation · ')));
+}
+assert.deepEqual(ui.rows.filter(r=>r.engine?.endsWith('contradicted')).map(r=>r.n),[16,61,70]);
+assert.match(observed(17),/selection mark is on the purple piece/);
+for(let offset=0;offset<7;offset++){
+  const ns=[18,36,54].map(start=>start+offset);
+  assert.ok(ns.every(n=>command(n)==='Right' && observed(n)===observed(ns[0])));
+  assert.ok(observed(ns[0]).endsWith('from row 15, column '+(6+offset)+' to row 15, column '+(7+offset)+'.'));
+}
+assert.deepEqual([25,43,61].map(command),['Left','Right','Space']);
+assert.ok([25,43,61].every(n=>action(n).fields[0][2].includes('object is within reach')));
+assert.match(observed(25),/to row 15, column 12/);
+assert.match(observed(43),/to row 15, column 14/);
+assert.match(observed(61),/stayed at row 15, column 13/);
+assert.match(observed(62),/to row 15, column 14/);
+console.log('SS11 · ordinary L1 · 240 prewritten fields. Same reported approach, then Left / Right / Space.');
