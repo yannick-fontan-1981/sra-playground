@@ -1,3 +1,9 @@
+# BCA-02 · Série 3 · Dépôt des empreintes avant révélation
+
+[Gel](https://github.com/yannick-fontan-1981/sra-playground/commit/720ba3a1e3efa345f2e09fcd2ae2773becbbb23f) puis [banc](https://github.com/yannick-fontan-1981/sra-playground/commit/a745939ea5784cd78fe31bec019d141d70e310ab) vérifiés. L’évaluateur a travaillé dans un dossier distinct sans historique ni accès demandé au dépôt. Il a reçu les contraintes relationnelles, le format des échanges, les plafonds et la consigne de contrôler ses cas. Il a communiqué uniquement le SHA-256 du [sceau](BCA-02/sceau.sha256), `9f21ab8929917cb715c473e94b81ecf8d03c1fcbbbbfb37cafa56643ba414ef1`. Les quatre fichiers correspondent, sans consultation de leur contenu par l’expérimentateur à ce stade.
+
+Après confirmation de ce dépôt sur GitHub, ouvrir les fichiers, contrôler la jouabilité et l’absence d’indice, puis réaliser les quatre sessions. Ce cloisonnement est procédural, avec environnement et famille de modèles communs. Il ne constitue pas une expertise externe indépendante.
+
 # BCA-02 · Série 2 · Banc de capture
 
 [Gel poussé et relu sur GitHub](https://github.com/yannick-fontan-1981/sra-playground/commit/720ba3a1e3efa345f2e09fcd2ae2773becbbb23f) avant de mandater le concepteur indépendant. [Session](BCA-02/session.mjs) et [lanceur](BCA-02/essai.mjs) sans import de solution. Écriture synchrone du ticket, puis de la commande, puis de la vue publique et du retour. La mémoire locale est copiée à ces frontières. Les compteurs V8 documenteront les fonctions réellement appelées, séparément de toute interprétation hors ligne. Leur coût éventuel est commun aux quatre sessions.
