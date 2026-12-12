@@ -1,0 +1,252 @@
+{
+  "conditions": 32,
+  "digest": "286b88ff55dcaf9ac698c42cbcdbb17c81fcc3f0439c8edca1d1db8adc2c14a6",
+  "examples": [
+    {
+      "config": {
+        "request": 0,
+        "cross": false,
+        "swap": false,
+        "values": [
+          0,
+          1
+        ]
+      },
+      "estimate": {
+        "routes": [
+          {
+            "access": "early",
+            "question": "same",
+            "opening": {
+              "possible": true,
+              "cost": 1,
+              "path": [
+                "open"
+              ]
+            }
+          },
+          {
+            "access": "late",
+            "question": "same",
+            "opening": {
+              "possible": true,
+              "cost": 4,
+              "path": [
+                "try_locked",
+                "read_missing",
+                "return",
+                "open"
+              ]
+            }
+          },
+          {
+            "access": "late",
+            "question": "other",
+            "opening": {
+              "possible": true,
+              "cost": 4,
+              "path": [
+                "try_locked",
+                "read_missing",
+                "return",
+                "open"
+              ]
+            }
+          },
+          {
+            "access": "early",
+            "question": "other",
+            "opening": {
+              "possible": true,
+              "cost": 5,
+              "path": [
+                "open",
+                "exit",
+                "read_missing",
+                "return",
+                "open"
+              ]
+            }
+          },
+          {
+            "access": "early",
+            "question": "other",
+            "opening": {
+              "possible": false
+            }
+          }
+        ],
+        "complete": {
+          "possible": true,
+          "cost": 3,
+          "path": [
+            "read_missing",
+            "return",
+            "open"
+          ]
+        },
+        "all": {
+          "minimumOpening": 1,
+          "worstOpening": null,
+          "minimumForCoverage": 3,
+          "minimax": "48,54"
+        },
+        "assumingStable": {
+          "minimumOpening": 1,
+          "worstOpening": 4,
+          "minimumForCoverage": 3,
+          "minimax": "48,54"
+        },
+        "assumingEarly": {
+          "minimumOpening": 1,
+          "worstOpening": null,
+          "minimumForCoverage": 3,
+          "minimax": "48,54"
+        },
+        "assumingRecoverable": {
+          "minimumOpening": 1,
+          "worstOpening": 5,
+          "minimumForCoverage": 3,
+          "minimax": "48,54"
+        },
+        "assumingBoth": {
+          "minimumOpening": 1,
+          "worstOpening": 1,
+          "minimumForCoverage": 1,
+          "minimax": "31,31"
+        },
+        "byDeadline": [
+          {
+            "budget": 0,
+            "possible": null,
+            "coversAll": null
+          },
+          {
+            "budget": 1,
+            "possible": "31,31",
+            "coversAll": null
+          },
+          {
+            "budget": 2,
+            "possible": "31,31",
+            "coversAll": null
+          },
+          {
+            "budget": 3,
+            "possible": "31,31",
+            "coversAll": "48,54"
+          },
+          {
+            "budget": 4,
+            "possible": "31,31",
+            "coversAll": "48,54"
+          },
+          {
+            "budget": 5,
+            "possible": "31,31",
+            "coversAll": "48,54"
+          }
+        ]
+      },
+      "actual": {
+        "stable": {
+          "path": [
+            "open"
+          ],
+          "stages": [],
+          "seal": "b718dbb9b1543fc240d1add3d535c819ae302c9b2353c9499b5b3931fcaecd3f"
+        },
+        "lockedfalse": {
+          "path": [
+            "open",
+            "other",
+            "back",
+            "open"
+          ],
+          "stages": [],
+          "seal": "3bd78a3fc9a1ab68dd0d1c7f50f56aab0144459a437bcd63336a120ede9e1ae8"
+        },
+        "completefalse": {
+          "path": [
+            "other",
+            "back",
+            "open"
+          ],
+          "stages": [],
+          "seal": "8cc42118818ff956abe3214fde0cc264f80fc41ab835941ad5b5abf6b352a927"
+        },
+        "lockedtrue": {
+          "path": [
+            "open",
+            "other",
+            "back",
+            "open"
+          ],
+          "stages": [],
+          "seal": "56543c68e6e769898f911e324e0a9539b36b5de7420d282b5c274b00907bdb7c"
+        },
+        "completetrue": {
+          "path": [
+            "other",
+            "back",
+            "open"
+          ],
+          "stages": [],
+          "seal": "86c2c1a3b3c2be13be13e32accf715354be70326d952be09982a78f0b5e0323b"
+        },
+        "restored": {
+          "path": [
+            "open",
+            "leave",
+            "other",
+            "back",
+            "open"
+          ],
+          "stages": [
+            "missing",
+            "board_seen",
+            "sample_seen",
+            "returned_with_sample",
+            "match_recovered"
+          ],
+          "seal": "7154adc8f112e75653be06a9062bb59fe46f496c33883565ce13b79c9cb6b6ec"
+        },
+        "frozen": {
+          "path": [
+            "open",
+            "leave",
+            "other"
+          ],
+          "stages": [
+            "missing",
+            "board_seen",
+            "reader_unconfirmed"
+          ],
+          "seal": "34a462f002f8ce98e7731ed009f1afb9009ec0c55e89ced03ce6cc4f8e78191d"
+        },
+        "trap": {
+          "path": [
+            "open",
+            "leave"
+          ],
+          "stages": [
+            "missing",
+            "exit_unresolved"
+          ],
+          "seal": "5db894c803eb788a79456f90f07695f124236acdb0f76fdd5498fdb97bb1aa0a"
+        },
+        "inert": {
+          "path": [
+            "open",
+            "leave"
+          ],
+          "stages": [
+            "missing",
+            "no_exit_effect"
+          ],
+          "seal": "b23f8c3c9bb9a909bf5fc90b9163991503a2642da898986f8416cdf17540a53b"
+        }
+      }
+    }
+  ]
+}

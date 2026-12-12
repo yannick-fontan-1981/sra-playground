@@ -20,6 +20,8 @@ SERI · Les 33 nouveaux Why et cinq Check modifiés ont été revus contre la co
 
 bda4d755 · [Chromium et rejeux 49020808216](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49020808216) 331 blancs et 53 orange avec #333. Budgets 49020814234 réussis. La PR #331 modifie panel.ts et decision-reading.ts pendant la continuité. Relancer la validation complète de la PR sur cet ensemble avant fusion, sans réutiliser les preuves de rendu de l'ancienne interface. Nouvelle base 45afe381865d14532afbfdd7e483c92ddfa65c22, arbre de fusion Git vérifié ad1bba045e5f1d57b5ca252356ba8d5913c1c627.
 
+27a29ff8 · [Chromium et rejeux 49023459627](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49023459627) · 331 blancs, 53 orange, 512 ressources identifiées, 19 captures confirmées sur la base v393. Budgets 49023466539 et continuité 49023466504 réussis. PR #334 arrivée avant fusion, interface et moteur modifiés. Préserver cette intégration, requalifier sur la dernière base. Nouvelle base 03d5efe2cfbe0c634515443c00110607a87e4cc7, arbre de fusion Git vérifié c1fd377d4dbc3269f33bbcd755b92645d6a4adfe.
+
 # SIC · lot 4 · livraison v389
 
 [PR 323 fusionnée](https://github.com/yannick-fontan-1981/sra-playground/pull/323) et [site privé publié](https://sra-playground.yannick-fontan.chatgpt.site). La branche `codex/sic-clarity-lot-4` a livré les 21 jeux. [Main intégré](https://github.com/yannick-fontan-1981/sra-playground/commit/0831c47de2efed3467355569a24bf52a3ac141e9) `0831c47de2efed3467355569a24bf52a3ac141e9`. Commit local et distant Sites `094653f54428c25ce0a52314a46d3d1c19ff869c`. Arbre partagé `53bd9a3992537a4d307cbd331a1f27c966c7f5d1`. Accès privé inchangé, révision 3.

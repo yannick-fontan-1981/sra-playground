@@ -1,0 +1,629 @@
+{
+ "sessions": [
+  {
+   "game": "PRSM",
+   "mode": "dialogue",
+   "chromium": "141.0.7390.37",
+   "budget": {
+    "targetLevels": 6,
+    "levelActionCaps": [
+     600,
+     600,
+     600,
+     600,
+     600,
+     600
+    ]
+   },
+   "source": "3afcb44669c400545fa3089e8a96a1c84aaa62169c88824d924089f7cbeb5758",
+   "trace": "3499172a6e282f93aea43b886b86c0c9866f2b64cf4c709abefc922baae39345",
+   "observations": "b96cc584a03bf1390a037fb8bcc38bbc673c7b6f0033adfb105cbcbe95a59afd",
+   "actions": 29,
+   "credits": 6,
+   "prefixes": 29,
+   "closures": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+   ],
+   "errors": [],
+   "executionMs": 69787,
+   "prepared": [
+    {
+     "n": 17,
+     "ms": 357,
+     "fields": [
+      "Prewritten explanation · Why try this shape first when both readers point to one source?",
+      "Prewritten explanation · At action 13 it separated the connections. I still need a separate sign that the source gave a reading."
+     ],
+     "selected": [
+      "Prewritten explanation · Both readers point to the left source. The shape of the left reader matches a reader that previously separated their connections. Try it first.",
+      "Prewritten explanation · Watch the left source at row 15, column 16. Its top edge should change while the display shows a symbol. Check whether the readers then point to different sources."
+     ]
+    }
+   ],
+   "voiceCoverage": {
+    "question": "Question · 12 prewritten · 17 absent",
+    "answer": "Answer · 12 prewritten · 17 absent",
+    "revision": "Proposed revision · 3 prewritten · 26 absent",
+    "usedAt": "Used at · 4 prewritten · 25 absent"
+   },
+   "coverage": [
+    [
+     "Why",
+     "0",
+     "29",
+     "0"
+    ],
+    [
+     "Check",
+     "0",
+     "29",
+     "0"
+    ],
+    [
+     "Observed",
+     "0",
+     "29",
+     "0"
+    ]
+   ],
+   "frozenChecked": 58,
+   "openMs": 207,
+   "fields": "128fd03af94c93f2910d92e6bbc11a658fbf2aa858881ebdd72dbb8899814876",
+   "originalChecked": 87,
+   "voice": {
+    "question": 13,
+    "answer": 13,
+    "usedAt": 4,
+    "revision": 3
+   },
+   "keyboard": []
+  },
+  {
+   "game": "PRSM",
+   "mode": "plain",
+   "chromium": "141.0.7390.37",
+   "budget": {
+    "targetLevels": 6,
+    "levelActionCaps": [
+     600,
+     600,
+     600,
+     600,
+     600,
+     600
+    ]
+   },
+   "source": "3afcb44669c400545fa3089e8a96a1c84aaa62169c88824d924089f7cbeb5758",
+   "trace": "3499172a6e282f93aea43b886b86c0c9866f2b64cf4c709abefc922baae39345",
+   "observations": "b96cc584a03bf1390a037fb8bcc38bbc673c7b6f0033adfb105cbcbe95a59afd",
+   "actions": 29,
+   "credits": 6,
+   "prefixes": 29,
+   "closures": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+   ],
+   "errors": [],
+   "executionMs": 69396,
+   "prepared": [
+    {
+     "n": 17,
+     "ms": 275,
+     "fields": [],
+     "selected": []
+    }
+   ],
+   "voiceCoverage": {},
+   "coverage": [
+    [
+     "Why",
+     "0",
+     "29",
+     "0"
+    ],
+    [
+     "Check",
+     "0",
+     "29",
+     "0"
+    ],
+    [
+     "Observed",
+     "0",
+     "29",
+     "0"
+    ]
+   ],
+   "frozenChecked": 58,
+   "openMs": 198,
+   "fields": "128fd03af94c93f2910d92e6bbc11a658fbf2aa858881ebdd72dbb8899814876",
+   "originalChecked": 87,
+   "voice": {},
+   "keyboard": []
+  },
+  {
+   "game": "PRSM",
+   "mode": "closed",
+   "chromium": "141.0.7390.37",
+   "budget": {
+    "targetLevels": 6,
+    "levelActionCaps": [
+     600,
+     600,
+     600,
+     600,
+     600,
+     600
+    ]
+   },
+   "source": "3afcb44669c400545fa3089e8a96a1c84aaa62169c88824d924089f7cbeb5758",
+   "trace": "3499172a6e282f93aea43b886b86c0c9866f2b64cf4c709abefc922baae39345",
+   "observations": "b96cc584a03bf1390a037fb8bcc38bbc673c7b6f0033adfb105cbcbe95a59afd",
+   "actions": 29,
+   "credits": 6,
+   "prefixes": 29,
+   "closures": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+   ],
+   "errors": [],
+   "executionMs": 68584,
+   "prepared": [
+    {
+     "n": 17,
+     "ms": 260,
+     "fields": [],
+     "selected": []
+    }
+   ]
+  }
+ ],
+ "entries": [
+  {
+   "n": 1,
+   "voice": [
+    [
+     "before",
+     "question",
+     "prewritten",
+     "Prewritten explanation · Does either reader promise more information?"
+    ],
+    [
+     "before",
+     "answer",
+     "prewritten",
+     "Prewritten explanation · Both point to the same unread source. I have no recalled switch to break this tie."
+    ],
+    [
+     "used",
+     "usedAt",
+     "prewritten",
+     "Prewritten explanation · Used at A5 · The choice compares the reader shapes using the earlier switch."
+    ]
+   ],
+   "links": [
+    "Used at A5"
+   ],
+   "order": [
+    "reason",
+    "before",
+    "expectation",
+    "result",
+    "used"
+   ]
+  },
+  {
+   "n": 2,
+   "voice": [
+    [
+     "before",
+     "question",
+     "prewritten",
+     "Prewritten explanation · Should I click the same reader again?"
+    ],
+    [
+     "before",
+     "answer",
+     "prewritten",
+     "Prewritten explanation · No. It would measure the same source again. The other reader points to the unread right source."
+    ]
+   ],
+   "links": [],
+   "order": [
+    "reason",
+    "before",
+    "expectation",
+    "result"
+   ]
+  },
+  {
+   "n": 5,
+   "voice": [
+    [
+     "before",
+     "question",
+     "prewritten",
+     "Prewritten explanation · Why try this shape first when both readers point to one source?"
+    ],
+    [
+     "before",
+     "answer",
+     "prewritten",
+     "Prewritten explanation · At action 1 it separated the connections. I still need a separate sign that the source gave a reading."
+    ],
+    [
+     "used",
+     "usedAt",
+     "prewritten",
+     "Prewritten explanation · Used at A9 · The choice compares the reader shapes using the earlier switch."
+    ]
+   ],
+   "links": [
+    "Evidence · A1",
+    "Used at A9"
+   ],
+   "order": [
+    "reason",
+    "source",
+    "before",
+    "expectation",
+    "result",
+    "used"
+   ]
+  },
+  {
+   "n": 6,
+   "voice": [
+    [
+     "before",
+     "question",
+     "prewritten",
+     "Prewritten explanation · Should I click the same reader again?"
+    ],
+    [
+     "before",
+     "answer",
+     "prewritten",
+     "Prewritten explanation · Yes. It now points to the unread left source."
+    ]
+   ],
+   "links": [],
+   "order": [
+    "reason",
+    "before",
+    "expectation",
+    "result"
+   ]
+  },
+  {
+   "n": 9,
+   "voice": [
+    [
+     "before",
+     "question",
+     "prewritten",
+     "Prewritten explanation · Why try this shape first when both readers point to one source?"
+    ],
+    [
+     "before",
+     "answer",
+     "prewritten",
+     "Prewritten explanation · At action 5 it separated the connections. I still need a separate sign that the source gave a reading."
+    ],
+    [
+     "used",
+     "usedAt",
+     "prewritten",
+     "Prewritten explanation · Used at A13 · The choice compares the reader shapes using the earlier switch."
+    ]
+   ],
+   "links": [
+    "Evidence · A5",
+    "Used at A13"
+   ],
+   "order": [
+    "reason",
+    "source",
+    "before",
+    "expectation",
+    "result",
+    "used"
+   ]
+  },
+  {
+   "n": 10,
+   "voice": [
+    [
+     "before",
+     "question",
+     "prewritten",
+     "Prewritten explanation · Should I click the same reader again?"
+    ],
+    [
+     "before",
+     "answer",
+     "prewritten",
+     "Prewritten explanation · Yes. It now points to the unread left source."
+    ]
+   ],
+   "links": [],
+   "order": [
+    "reason",
+    "before",
+    "expectation",
+    "result"
+   ]
+  },
+  {
+   "n": 13,
+   "voice": [
+    [
+     "before",
+     "question",
+     "prewritten",
+     "Prewritten explanation · Why try this shape first when both readers point to one source?"
+    ],
+    [
+     "before",
+     "answer",
+     "prewritten",
+     "Prewritten explanation · At action 9 it separated the connections. I still need a separate sign that the source gave a reading."
+    ],
+    [
+     "used",
+     "usedAt",
+     "prewritten",
+     "Prewritten explanation · Used at A17 · The choice compares the reader shapes using the earlier switch."
+    ]
+   ],
+   "links": [
+    "Evidence · A9",
+    "Used at A17"
+   ],
+   "order": [
+    "reason",
+    "source",
+    "before",
+    "expectation",
+    "result",
+    "used"
+   ]
+  },
+  {
+   "n": 14,
+   "voice": [
+    [
+     "before",
+     "question",
+     "prewritten",
+     "Prewritten explanation · Should I click the same reader again?"
+    ],
+    [
+     "before",
+     "answer",
+     "prewritten",
+     "Prewritten explanation · No. It would measure the same source again. The other reader points to the unread right source."
+    ]
+   ],
+   "links": [],
+   "order": [
+    "reason",
+    "before",
+    "expectation",
+    "result"
+   ]
+  },
+  {
+   "n": 17,
+   "voice": [
+    [
+     "before",
+     "question",
+     "prewritten",
+     "Prewritten explanation · Why try this shape first when both readers point to one source?"
+    ],
+    [
+     "before",
+     "answer",
+     "prewritten",
+     "Prewritten explanation · At action 13 it separated the connections. I still need a separate sign that the source gave a reading."
+    ],
+    [
+     "after",
+     "question",
+     "prewritten",
+     "Prewritten explanation · Did the failed reading also rule out the switch?"
+    ],
+    [
+     "after",
+     "answer",
+     "prewritten",
+     "Prewritten explanation · The readers now point to different sources. The left source gave no verified reading."
+    ],
+    [
+     "after",
+     "revision",
+     "prewritten",
+     "Prewritten explanation · Keep this shape as a possible switch when both readers point to one source and no reading is known."
+    ]
+   ],
+   "links": [
+    "Evidence · A13"
+   ],
+   "order": [
+    "reason",
+    "source",
+    "before",
+    "expectation",
+    "result",
+    "after"
+   ]
+  },
+  {
+   "n": 18,
+   "voice": [
+    [
+     "after",
+     "question",
+     "prewritten",
+     "Prewritten explanation · Did this click test the switch again?"
+    ],
+    [
+     "after",
+     "answer",
+     "prewritten",
+     "Prewritten explanation · The readers already pointed to different sources before the click."
+    ],
+    [
+     "after",
+     "revision",
+     "prewritten",
+     "Prewritten explanation · Keep the earlier result until the readers point to the same source again."
+    ]
+   ],
+   "links": [],
+   "order": [
+    "reason",
+    "expectation",
+    "result",
+    "after"
+   ]
+  },
+  {
+   "n": 20,
+   "voice": [
+    [
+     "after",
+     "question",
+     "prewritten",
+     "Prewritten explanation · Does this shape always separate the connections?"
+    ],
+    [
+     "after",
+     "answer",
+     "prewritten",
+     "Prewritten explanation · No. They stayed together. This time I already had a reading."
+    ],
+    [
+     "after",
+     "revision",
+     "prewritten",
+     "Prewritten explanation · Drop the broader claim. Keep the initial tie-break only when no reading is known."
+    ]
+   ],
+   "links": [],
+   "order": [
+    "reason",
+    "expectation",
+    "result",
+    "after"
+   ]
+  },
+  {
+   "n": 24,
+   "voice": [
+    [
+     "before",
+     "question",
+     "prewritten",
+     "Prewritten explanation · Does either reader promise more information?"
+    ],
+    [
+     "before",
+     "answer",
+     "prewritten",
+     "Prewritten explanation · Both point to the same unread source. I have no recalled switch to break this tie."
+    ]
+   ],
+   "links": [],
+   "order": [
+    "reason",
+    "before",
+    "expectation",
+    "result"
+   ]
+  }
+ ]
+}

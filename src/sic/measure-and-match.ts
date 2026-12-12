@@ -4,14 +4,17 @@ import type { NativeFamily, NativeProposal, NativeCommand, NativeObservation, Na
 import { action, noun, site } from './reasoning-english.ts';
 import { choiceRationale } from './choice-rationale.ts';
 import { sicNeedId } from './need-identity.ts';
-import { compareExpectations, acceptMeasurement, missingSources, type Fact, type Scene, type Trial, type EvidenceMask } from './expected-coherence.ts';
+import { compareExpectations, acceptMeasurement, missingSources, separationOutcome, type Fact, type Scene, type Trial, type EvidenceMask } from './expected-coherence.ts';
 import { fieldState, locateDisplays, observeLinks, portSignature, reading, type Interface } from './linked-displays.ts';
 
 export const measurementId='sic_measure_and_match';
-type Transfer={ signature:string; before:string; after:string };
+type Transfer={
+  signature:string; before:string; after:string;
+  initialOnly?:{ epoch:number; contrast?:{ before:string; after:string } };
+};
 type Local={ epoch:number; layout:Interface; facts:Fact[]; tried:Record<string,string[]>; last?:string; halted?:boolean };
 type State={ local?:Local; changedLink?:Transfer };
-type Offer=NativeProposal & {layout:Interface; trial:Trial; context:string};
+type Offer=NativeProposal & {layout:Interface; trial:Trial; context:string; prior?:Transfer|null};
 const point=(key:string)=>key.split(',').map(Number) as [number,number];
 const keyOf=(c:NativeCommand)=>[c.data.x,c.data.y].join(',');
 const keyFor=(s:Scene,facts:Fact[])=>JSON.stringify([s.links,s.requests,facts.map(f=>f.source)]);
@@ -47,7 +50,7 @@ function evaluate(p:Offer,b:NativeObservation,a:NativeObservation,first:NativeRo
   return acceptMeasurement(q.known,q.source,touched,reading(second,m),b.observation_ref,a.observation_ref);
 }
 
-export function createMeasureAndMatch(mask:EvidenceMask='all'):NativeFamily<Offer> {
+export function createMeasureAndMatch(mask:EvidenceMask='all', reviseLinkedSource=true):NativeFamily<Offer> {
   let state:State={};
   const cache=new WeakMap<NativeRows,Interface|null>();
   function layout(rows:NativeRows) {
@@ -63,7 +66,9 @@ export function createMeasureAndMatch(mask:EvidenceMask='all'):NativeFamily<Offe
     if(!scene) return null;
     const facts=local?.facts??[], context=keyFor(scene,facts);
     const rejected=new Set(local?.tried[context]??[]);
-    const role=mask==='without-transfer'?undefined:state.changedLink;
+    const candidate=mask==='without-transfer'?undefined:state.changedLink;
+    const scope=candidate?.initialOnly;
+    const role=scope && !scope.contrast && scope.epoch!==o.level_epoch?undefined:candidate;
     // An earlier successful switch breaks ties between aliases only.
     // The current link, not the remembered point, determines its source.
     const recalled=role && !facts.length && !scene.choices.length && new Set(scene.links.map(l=>l.source)).size===1
@@ -74,7 +79,7 @@ export function createMeasureAndMatch(mask:EvidenceMask='all'):NativeFamily<Offe
     // source, even if the experiment we would have proposed was different.
     const links=observedControl?ranked.filter(l=>l.control===observedControl):ranked;
     const trial=compareExpectations({...scene,links},facts,rejected,mask);
-    return trial?{trial,context,layout:m,prior,local}:null;
+    return trial?{trial,context,layout:m,prior:trial.control===recalled[0]?.control?prior:null,local}:null;
   }
 
   function learn(b:NativeObservation,a:NativeObservation,first:NativeRows,second:NativeRows,p:Offer) {
@@ -83,6 +88,7 @@ export function createMeasureAndMatch(mask:EvidenceMask='all'):NativeFamily<Offe
     const local:Local=state.local?.epoch===b.level_epoch?state.local:{epoch:b.level_epoch,layout:m,facts:[],tried:{}};
     const signature=portSignature(first,m,q.control);
     const prior=observeLinks(first,m), next=b.level_epoch===a.level_epoch?observeLinks(second,m):null;
+    const previous=state.changedLink;
     if(signature && prior && next && q.kind!=='reply' && !next.choices.length &&
       new Set(prior.links.map(l=>l.source)).size===1 && changed(prior,next) &&
       new Set(next.links.map(l=>l.source)).size>1 && (result.status==='confirmed'||result.status==='access'))
@@ -90,8 +96,30 @@ export function createMeasureAndMatch(mask:EvidenceMask='all'):NativeFamily<Offe
     else if(signature && state.changedLink?.signature===signature && q.kind==='measure' &&
       (!q.known.length && (!next || !prior || !changed(prior,next)) || result.status==='contradicted'))
       delete state.changedLink;
-    if(a.level_epoch!==b.level_epoch || a.levels_completed>b.levels_completed) delete state.local;
-    else {
+    // A failed reading can still establish that two connections separated.
+    // Transfer that preference across a boundary only after a contrast.
+    if(reviseLinkedSource && mask!=='without-transfer' && previous && signature===previous.signature &&
+      (p.prior?.after===previous.after || previous.initialOnly?.epoch===b.level_epoch) && q.kind==='measure' && prior && next &&
+      b.observation_ref!==a.observation_ref && b.levels_completed===a.levels_completed &&
+      [first,second].every(rows=>portSignature(rows,m,q.control)===signature &&
+        m.ports.filter(({x,y})=>portSignature(rows,m,[x,y].join(','))===signature).length===1 &&
+        !fieldState(rows,m).includes(-1))) {
+      const separation=separationOutcome(prior,next);
+      if(result.status==='contradicted' && separation==='confirmed' && !q.known.length) {
+        state.changedLink={signature,before:b.observation_ref,after:a.observation_ref,
+          initialOnly:{epoch:b.level_epoch}};
+      } else if(previous.initialOnly && separation==='untested' && !state.changedLink) {
+        state.changedLink=previous;
+      } else if(previous.initialOnly && result.status==='contradicted' &&
+        separation==='contradicted' && q.known.length) {
+        state.changedLink={...previous,initialOnly:{...previous.initialOnly,
+          contrast:{before:b.observation_ref,after:a.observation_ref}}};
+      }
+    }
+    if(a.level_epoch!==b.level_epoch || a.levels_completed>b.levels_completed) {
+      delete state.local;
+      if(state.changedLink?.initialOnly && !state.changedLink.initialOnly.contrast) delete state.changedLink;
+    } else {
       local.tried[context]=[...(local.tried[context]??[]),q.control];
       local.facts=mask==='without-retention'?[]:[...result.facts];
       local.last=a.observation_ref;
@@ -112,7 +140,9 @@ export function createMeasureAndMatch(mask:EvidenceMask='all'):NativeFamily<Offe
       if(execution?.knownFatalCommand?.(command)!==undefined) return null;
       const ref=o.observation_ref, parent='G_official_completion';
       const evidence=[...new Set([ref,...trial.known.flatMap(f=>[f.prior,f.returned]),
-        ...(prior?[prior.before,prior.after]:[]),...(local?.last?[local.last]:[])])];
+        ...(prior?[prior.before,prior.after]:[]),
+        ...(prior?.initialOnly?.contrast?[prior.initialOnly.contrast.before,prior.initialOnly.contrast.after]:[]),
+        ...(local?.last?[local.last]:[])])];
       const query={kind:'resolve_source_obligation',scope:ref,subjects:[trial.source,trial.control],
         parentObjective:parent,satisfactionContract:trial.expected};
       const need={...query,id:sicNeedId(query),status:'assigned',evidence};
@@ -128,7 +158,7 @@ export function createMeasureAndMatch(mask:EvidenceMask='all'):NativeFamily<Offe
         access?action('test',{object:noun('connection',{of:source})}):action('identify',{object:noun('measurement',{of:source})});
       const choice=choiceRationale('coherence.'+trial.kind,clause,{...trial,prior,mask},evidence,{goal});
       const witness=await ObservedInputDomain.makeLocusWitness(o,rows,[x,y],{reason:label,evidence});
-      return {status:'proposed',facts:{current_interface:true},kind:measurementId,layout:m,trial,context,coherenceForecast:choice.facts,actions:[command],
+      return {status:'proposed',facts:{current_interface:true},kind:measurementId,layout:m,trial,context,prior,coherenceForecast:choice.facts,actions:[command],
         steps:[{action:command,point_binding:witness,expected_after:{test:trial.expected},resolutionExplanation:{choice,...explanation,purpose:label,...(!reply?{mode:'measurement'}:{})}}],
         binding:{observation_ref:ref,level_epoch:o.level_epoch,frame_hash:o.frame_hash},
         sicSituationCard:{strategy:measurementId,need:label,mode:'exploration',situation:label,evidence,agenda:[]},

@@ -1,0 +1,1423 @@
+{
+ "seal": "f5be9b97dc7ec8dc202b4f4d9bc70e2a642e59d1d82282c0ad79d7bc25acff73",
+ "twins": [
+  [
+   "weir-23",
+   "weir-05"
+  ],
+  [
+   "weir-01",
+   "weir-13"
+  ],
+  [
+   "weir-01",
+   "weir-02"
+  ],
+  [
+   "weir-23",
+   "weir-06"
+  ],
+  [
+   "weir-23",
+   "weir-12"
+  ],
+  [
+   "weir-23",
+   "weir-17"
+  ],
+  [
+   "weir-05",
+   "weir-14"
+  ],
+  [
+   "weir-06",
+   "weir-14"
+  ],
+  [
+   "weir-12",
+   "weir-14"
+  ],
+  [
+   "weir-17",
+   "weir-14"
+  ],
+  [
+   "loom-04",
+   "loom-19"
+  ],
+  [
+   "loom-03",
+   "loom-19"
+  ],
+  [
+   "loom-13",
+   "loom-19"
+  ],
+  [
+   "loom-04",
+   "loom-17"
+  ],
+  [
+   "loom-03",
+   "loom-17"
+  ],
+  [
+   "loom-13",
+   "loom-17"
+  ],
+  [
+   "loom-04",
+   "loom-23"
+  ],
+  [
+   "loom-03",
+   "loom-23"
+  ],
+  [
+   "loom-13",
+   "loom-23"
+  ],
+  [
+   "loom-04",
+   "loom-09"
+  ],
+  [
+   "loom-03",
+   "loom-09"
+  ],
+  [
+   "loom-13",
+   "loom-09"
+  ],
+  [
+   "weir-05",
+   "weir-21"
+  ],
+  [
+   "weir-06",
+   "weir-21"
+  ],
+  [
+   "weir-12",
+   "weir-21"
+  ],
+  [
+   "weir-17",
+   "weir-21"
+  ],
+  [
+   "weir-05",
+   "weir-24"
+  ],
+  [
+   "weir-06",
+   "weir-24"
+  ],
+  [
+   "weir-12",
+   "weir-24"
+  ],
+  [
+   "weir-17",
+   "weir-24"
+  ],
+  [
+   "weir-05",
+   "weir-10"
+  ],
+  [
+   "weir-06",
+   "weir-10"
+  ],
+  [
+   "weir-12",
+   "weir-10"
+  ],
+  [
+   "weir-17",
+   "weir-10"
+  ],
+  [
+   "loom-04",
+   "loom-06"
+  ],
+  [
+   "loom-03",
+   "loom-06"
+  ],
+  [
+   "loom-13",
+   "loom-06"
+  ],
+  [
+   "loom-18",
+   "loom-05"
+  ],
+  [
+   "loom-01",
+   "loom-05"
+  ],
+  [
+   "loom-19",
+   "loom-14"
+  ],
+  [
+   "loom-17",
+   "loom-14"
+  ],
+  [
+   "loom-23",
+   "loom-14"
+  ],
+  [
+   "loom-09",
+   "loom-14"
+  ],
+  [
+   "loom-06",
+   "loom-14"
+  ]
+ ],
+ "arms": {
+  "base": {
+   "count": 48,
+   "errors": [
+    "weir-16",
+    "loom-21",
+    "weir-05",
+    "loom-04",
+    "weir-01",
+    "weir-13",
+    "weir-07",
+    "weir-08",
+    "loom-03",
+    "loom-20",
+    "weir-06",
+    "weir-12",
+    "weir-17",
+    "loom-13",
+    "weir-04",
+    "weir-14",
+    "loom-19",
+    "loom-01",
+    "weir-24",
+    "loom-06",
+    "loom-11",
+    "loom-05",
+    "loom-16",
+    "loom-14"
+   ],
+   "changes": 0,
+   "preferences": 0,
+   "stops": 12,
+   "splits": 12,
+   "moves": 36,
+   "families": {
+    "weir": {
+     "count": 24,
+     "errors": [
+      "weir-16",
+      "weir-05",
+      "weir-01",
+      "weir-13",
+      "weir-07",
+      "weir-08",
+      "weir-06",
+      "weir-12",
+      "weir-17",
+      "weir-04",
+      "weir-14",
+      "weir-24"
+     ],
+     "changes": 0,
+     "preferences": 0,
+     "stops": 6,
+     "splits": 6,
+     "moves": 18
+    },
+    "loom": {
+     "count": 24,
+     "errors": [
+      "loom-21",
+      "loom-04",
+      "loom-03",
+      "loom-20",
+      "loom-13",
+      "loom-19",
+      "loom-01",
+      "loom-06",
+      "loom-11",
+      "loom-05",
+      "loom-16",
+      "loom-14"
+     ],
+     "changes": 0,
+     "preferences": 0,
+     "stops": 6,
+     "splits": 6,
+     "moves": 18
+    }
+   }
+  },
+  "observation": {
+   "count": 48,
+   "errors": [],
+   "changes": 0,
+   "preferences": 18,
+   "stops": 12,
+   "splits": 12,
+   "moves": 36,
+   "families": {
+    "weir": {
+     "count": 24,
+     "errors": [],
+     "changes": 0,
+     "preferences": 9,
+     "stops": 6,
+     "splits": 6,
+     "moves": 18
+    },
+    "loom": {
+     "count": 24,
+     "errors": [],
+     "changes": 0,
+     "preferences": 9,
+     "stops": 6,
+     "splits": 6,
+     "moves": 18
+    }
+   }
+  },
+  "full": {
+   "count": 48,
+   "errors": [],
+   "changes": 10,
+   "preferences": 18,
+   "stops": 18,
+   "splits": 18,
+   "moves": 30,
+   "families": {
+    "weir": {
+     "count": 24,
+     "errors": [],
+     "changes": 5,
+     "preferences": 9,
+     "stops": 9,
+     "splits": 9,
+     "moves": 15
+    },
+    "loom": {
+     "count": 24,
+     "errors": [],
+     "changes": 5,
+     "preferences": 9,
+     "stops": 9,
+     "splits": 9,
+     "moves": 15
+    }
+   }
+  },
+  "positiveRemoved": {
+   "count": 48,
+   "errors": [
+    "weir-16",
+    "loom-21",
+    "weir-05",
+    "loom-04",
+    "weir-01",
+    "weir-13",
+    "weir-07",
+    "weir-08",
+    "loom-03",
+    "loom-20",
+    "weir-06",
+    "weir-12",
+    "weir-17",
+    "loom-13",
+    "weir-04",
+    "weir-14",
+    "loom-19",
+    "loom-01",
+    "weir-24",
+    "loom-06",
+    "loom-11",
+    "loom-05",
+    "loom-16",
+    "loom-14"
+   ],
+   "changes": 0,
+   "preferences": 0,
+   "stops": 12,
+   "splits": 12,
+   "moves": 36,
+   "families": {
+    "weir": {
+     "count": 24,
+     "errors": [
+      "weir-16",
+      "weir-05",
+      "weir-01",
+      "weir-13",
+      "weir-07",
+      "weir-08",
+      "weir-06",
+      "weir-12",
+      "weir-17",
+      "weir-04",
+      "weir-14",
+      "weir-24"
+     ],
+     "changes": 0,
+     "preferences": 0,
+     "stops": 6,
+     "splits": 6,
+     "moves": 18
+    },
+    "loom": {
+     "count": 24,
+     "errors": [
+      "loom-21",
+      "loom-04",
+      "loom-03",
+      "loom-20",
+      "loom-13",
+      "loom-19",
+      "loom-01",
+      "loom-06",
+      "loom-11",
+      "loom-05",
+      "loom-16",
+      "loom-14"
+     ],
+     "changes": 0,
+     "preferences": 0,
+     "stops": 6,
+     "splits": 6,
+     "moves": 18
+    }
+   }
+  },
+  "negativeRemoved": {
+   "count": 48,
+   "errors": [
+    "weir-16",
+    "loom-21",
+    "weir-05",
+    "loom-04",
+    "weir-01",
+    "weir-13",
+    "weir-07",
+    "weir-08",
+    "loom-03",
+    "loom-20",
+    "weir-06",
+    "weir-12",
+    "weir-17",
+    "loom-13",
+    "weir-04",
+    "weir-14",
+    "loom-19",
+    "loom-01",
+    "weir-24",
+    "loom-06",
+    "loom-11",
+    "loom-05",
+    "loom-16",
+    "loom-14"
+   ],
+   "changes": 0,
+   "preferences": 0,
+   "stops": 12,
+   "splits": 12,
+   "moves": 36,
+   "families": {
+    "weir": {
+     "count": 24,
+     "errors": [
+      "weir-16",
+      "weir-05",
+      "weir-01",
+      "weir-13",
+      "weir-07",
+      "weir-08",
+      "weir-06",
+      "weir-12",
+      "weir-17",
+      "weir-04",
+      "weir-14",
+      "weir-24"
+     ],
+     "changes": 0,
+     "preferences": 0,
+     "stops": 6,
+     "splits": 6,
+     "moves": 18
+    },
+    "loom": {
+     "count": 24,
+     "errors": [
+      "loom-21",
+      "loom-04",
+      "loom-03",
+      "loom-20",
+      "loom-13",
+      "loom-19",
+      "loom-01",
+      "loom-06",
+      "loom-11",
+      "loom-05",
+      "loom-16",
+      "loom-14"
+     ],
+     "changes": 0,
+     "preferences": 0,
+     "stops": 6,
+     "splits": 6,
+     "moves": 18
+    }
+   }
+  },
+  "proofRemoved": {
+   "count": 48,
+   "errors": [
+    "weir-16",
+    "loom-21",
+    "weir-05",
+    "loom-04",
+    "weir-01",
+    "weir-13",
+    "weir-07",
+    "weir-08",
+    "loom-03",
+    "loom-20",
+    "weir-06",
+    "weir-12",
+    "weir-17",
+    "loom-13",
+    "weir-04",
+    "weir-14",
+    "loom-19",
+    "loom-01",
+    "weir-24",
+    "loom-06",
+    "loom-11",
+    "loom-05",
+    "loom-16",
+    "loom-14"
+   ],
+   "changes": 0,
+   "preferences": 0,
+   "stops": 12,
+   "splits": 12,
+   "moves": 36,
+   "families": {
+    "weir": {
+     "count": 24,
+     "errors": [
+      "weir-16",
+      "weir-05",
+      "weir-01",
+      "weir-13",
+      "weir-07",
+      "weir-08",
+      "weir-06",
+      "weir-12",
+      "weir-17",
+      "weir-04",
+      "weir-14",
+      "weir-24"
+     ],
+     "changes": 0,
+     "preferences": 0,
+     "stops": 6,
+     "splits": 6,
+     "moves": 18
+    },
+    "loom": {
+     "count": 24,
+     "errors": [
+      "loom-21",
+      "loom-04",
+      "loom-03",
+      "loom-20",
+      "loom-13",
+      "loom-19",
+      "loom-01",
+      "loom-06",
+      "loom-11",
+      "loom-05",
+      "loom-16",
+      "loom-14"
+     ],
+     "changes": 0,
+     "preferences": 0,
+     "stops": 6,
+     "splits": 6,
+     "moves": 18
+    }
+   }
+  },
+  "broad": {
+   "count": 48,
+   "errors": [
+    "weir-18",
+    "weir-23",
+    "loom-15",
+    "loom-17",
+    "loom-09",
+    "weir-21"
+   ],
+   "changes": 14,
+   "preferences": 22,
+   "stops": 20,
+   "splits": 22,
+   "moves": 28,
+   "families": {
+    "weir": {
+     "count": 24,
+     "errors": [
+      "weir-18",
+      "weir-23",
+      "weir-21"
+     ],
+     "changes": 7,
+     "preferences": 11,
+     "stops": 10,
+     "splits": 11,
+     "moves": 14
+    },
+    "loom": {
+     "count": 24,
+     "errors": [
+      "loom-15",
+      "loom-17",
+      "loom-09"
+     ],
+     "changes": 7,
+     "preferences": 11,
+     "stops": 10,
+     "splits": 11,
+     "moves": 14
+    }
+   }
+  },
+  "opposite": {
+   "count": 48,
+   "errors": [
+    "weir-16",
+    "loom-21",
+    "weir-05",
+    "loom-04",
+    "weir-01",
+    "weir-13",
+    "weir-07",
+    "weir-08",
+    "loom-03",
+    "loom-20",
+    "weir-06",
+    "weir-12",
+    "weir-17",
+    "loom-13",
+    "weir-04",
+    "weir-14",
+    "loom-19",
+    "loom-17",
+    "weir-21",
+    "loom-01",
+    "weir-24",
+    "loom-06",
+    "loom-11",
+    "loom-05",
+    "loom-16",
+    "loom-14"
+   ],
+   "changes": 2,
+   "preferences": 2,
+   "stops": 12,
+   "splits": 14,
+   "moves": 36,
+   "families": {
+    "weir": {
+     "count": 24,
+     "errors": [
+      "weir-16",
+      "weir-05",
+      "weir-01",
+      "weir-13",
+      "weir-07",
+      "weir-08",
+      "weir-06",
+      "weir-12",
+      "weir-17",
+      "weir-04",
+      "weir-14",
+      "weir-21",
+      "weir-24"
+     ],
+     "changes": 1,
+     "preferences": 1,
+     "stops": 6,
+     "splits": 7,
+     "moves": 18
+    },
+    "loom": {
+     "count": 24,
+     "errors": [
+      "loom-21",
+      "loom-04",
+      "loom-03",
+      "loom-20",
+      "loom-13",
+      "loom-19",
+      "loom-17",
+      "loom-01",
+      "loom-06",
+      "loom-11",
+      "loom-05",
+      "loom-16",
+      "loom-14"
+     ],
+     "changes": 1,
+     "preferences": 1,
+     "stops": 6,
+     "splits": 7,
+     "moves": 18
+    }
+   }
+  },
+  "restore": {
+   "count": 48,
+   "errors": [],
+   "changes": 10,
+   "preferences": 18,
+   "stops": 18,
+   "splits": 18,
+   "moves": 30,
+   "families": {
+    "weir": {
+     "count": 24,
+     "errors": [],
+     "changes": 5,
+     "preferences": 9,
+     "stops": 9,
+     "splits": 9,
+     "moves": 15
+    },
+    "loom": {
+     "count": 24,
+     "errors": [],
+     "changes": 5,
+     "preferences": 9,
+     "stops": 9,
+     "splits": 9,
+     "moves": 15
+    }
+   }
+  },
+  "mute": {
+   "count": 48,
+   "errors": [],
+   "changes": 10,
+   "preferences": 18,
+   "stops": 18,
+   "splits": 18,
+   "moves": 30,
+   "families": {
+    "weir": {
+     "count": 24,
+     "errors": [],
+     "changes": 5,
+     "preferences": 9,
+     "stops": 9,
+     "splits": 9,
+     "moves": 15
+    },
+    "loom": {
+     "count": 24,
+     "errors": [],
+     "changes": 5,
+     "preferences": 9,
+     "stops": 9,
+     "splits": 9,
+     "moves": 15
+    }
+   }
+  },
+  "rollback": {
+   "count": 48,
+   "errors": [
+    "weir-16",
+    "loom-21",
+    "weir-05",
+    "loom-04",
+    "weir-01",
+    "weir-13",
+    "weir-07",
+    "weir-08",
+    "loom-03",
+    "loom-20",
+    "weir-06",
+    "weir-12",
+    "weir-17",
+    "loom-13",
+    "weir-04",
+    "weir-14",
+    "loom-19",
+    "loom-01",
+    "weir-24",
+    "loom-06",
+    "loom-11",
+    "loom-05",
+    "loom-16",
+    "loom-14"
+   ],
+   "changes": 0,
+   "preferences": 0,
+   "stops": 12,
+   "splits": 12,
+   "moves": 36,
+   "families": {
+    "weir": {
+     "count": 24,
+     "errors": [
+      "weir-16",
+      "weir-05",
+      "weir-01",
+      "weir-13",
+      "weir-07",
+      "weir-08",
+      "weir-06",
+      "weir-12",
+      "weir-17",
+      "weir-04",
+      "weir-14",
+      "weir-24"
+     ],
+     "changes": 0,
+     "preferences": 0,
+     "stops": 6,
+     "splits": 6,
+     "moves": 18
+    },
+    "loom": {
+     "count": 24,
+     "errors": [
+      "loom-21",
+      "loom-04",
+      "loom-03",
+      "loom-20",
+      "loom-13",
+      "loom-19",
+      "loom-01",
+      "loom-06",
+      "loom-11",
+      "loom-05",
+      "loom-16",
+      "loom-14"
+     ],
+     "changes": 0,
+     "preferences": 0,
+     "stops": 6,
+     "splits": 6,
+     "moves": 18
+    }
+   }
+  }
+ },
+ "rows": [
+  {
+   "id": "weir-03",
+   "family": "weir",
+   "decision": "defer",
+   "next": "reed",
+   "empty": true,
+   "ticket": "reed",
+   "changed": false,
+   "correct": true,
+   "split": false,
+   "spent": 1
+  },
+  {
+   "id": "weir-16",
+   "family": "weir",
+   "decision": "suspend",
+   "next": null,
+   "empty": true,
+   "ticket": null,
+   "changed": false,
+   "correct": true,
+   "split": null,
+   "spent": 0
+  },
+  {
+   "id": "loom-08",
+   "family": "loom",
+   "decision": "defer",
+   "next": "press/4",
+   "empty": true,
+   "ticket": "press/4",
+   "changed": false,
+   "correct": true,
+   "split": false,
+   "spent": 1
+  },
+  {
+   "id": "weir-18",
+   "family": "weir",
+   "decision": "defer",
+   "next": "reed",
+   "empty": false,
+   "ticket": "reed",
+   "changed": false,
+   "correct": true,
+   "split": false,
+   "spent": 1
+  },
+  {
+   "id": "weir-23",
+   "family": "weir",
+   "decision": "defer",
+   "next": "reed",
+   "empty": false,
+   "ticket": "reed",
+   "changed": false,
+   "correct": true,
+   "split": false,
+   "spent": 1
+  },
+  {
+   "id": "loom-21",
+   "family": "loom",
+   "decision": "suspend",
+   "next": null,
+   "empty": true,
+   "ticket": null,
+   "changed": false,
+   "correct": true,
+   "split": null,
+   "spent": 0
+  },
+  {
+   "id": "weir-05",
+   "family": "weir",
+   "decision": "prefer",
+   "next": "sluice",
+   "source": 1,
+   "empty": true,
+   "ticket": "sluice",
+   "changed": true,
+   "correct": true,
+   "split": true,
+   "spent": 1
+  },
+  {
+   "id": "loom-04",
+   "family": "loom",
+   "decision": "prefer",
+   "next": "press/6",
+   "source": 2,
+   "empty": true,
+   "ticket": "press/6",
+   "changed": true,
+   "correct": true,
+   "split": true,
+   "spent": 1
+  },
+  {
+   "id": "weir-01",
+   "family": "weir",
+   "decision": "prefer",
+   "next": "sluice",
+   "source": 1,
+   "empty": true,
+   "ticket": "sluice",
+   "changed": true,
+   "correct": true,
+   "split": true,
+   "spent": 1
+  },
+  {
+   "id": "weir-13",
+   "family": "weir",
+   "decision": "prefer",
+   "next": "reed",
+   "source": 1,
+   "empty": true,
+   "ticket": "reed",
+   "changed": false,
+   "correct": true,
+   "split": true,
+   "spent": 1
+  },
+  {
+   "id": "weir-07",
+   "family": "weir",
+   "decision": "suspend",
+   "next": null,
+   "empty": true,
+   "ticket": null,
+   "changed": false,
+   "correct": true,
+   "split": null,
+   "spent": 0
+  },
+  {
+   "id": "weir-08",
+   "family": "weir",
+   "decision": "prefer",
+   "next": "reed",
+   "source": 3,
+   "empty": true,
+   "ticket": "reed",
+   "changed": false,
+   "correct": true,
+   "split": true,
+   "spent": 1
+  },
+  {
+   "id": "loom-03",
+   "family": "loom",
+   "decision": "prefer",
+   "next": "press/6",
+   "source": 2,
+   "empty": true,
+   "ticket": "press/6",
+   "changed": true,
+   "correct": true,
+   "split": true,
+   "spent": 1
+  },
+  {
+   "id": "weir-15",
+   "family": "weir",
+   "decision": "suspend",
+   "next": null,
+   "empty": true,
+   "ticket": null,
+   "changed": false,
+   "correct": true,
+   "split": null,
+   "spent": 0
+  },
+  {
+   "id": "loom-12",
+   "family": "loom",
+   "decision": "suspend",
+   "next": null,
+   "empty": true,
+   "ticket": null,
+   "changed": false,
+   "correct": true,
+   "split": null,
+   "spent": 0
+  },
+  {
+   "id": "loom-20",
+   "family": "loom",
+   "decision": "prefer",
+   "next": "press/4",
+   "source": 3,
+   "empty": true,
+   "ticket": "press/4",
+   "changed": false,
+   "correct": true,
+   "split": true,
+   "spent": 1
+  },
+  {
+   "id": "weir-02",
+   "family": "weir",
+   "decision": "defer",
+   "next": "reed",
+   "empty": true,
+   "ticket": "reed",
+   "changed": false,
+   "correct": true,
+   "split": false,
+   "spent": 1
+  },
+  {
+   "id": "loom-07",
+   "family": "loom",
+   "decision": "suspend",
+   "next": null,
+   "empty": true,
+   "ticket": null,
+   "changed": false,
+   "correct": true,
+   "split": null,
+   "spent": 0
+  },
+  {
+   "id": "weir-06",
+   "family": "weir",
+   "decision": "prefer",
+   "next": "sluice",
+   "source": 1,
+   "empty": true,
+   "ticket": "sluice",
+   "changed": true,
+   "correct": true,
+   "split": true,
+   "spent": 1
+  },
+  {
+   "id": "weir-12",
+   "family": "weir",
+   "decision": "prefer",
+   "next": "sluice",
+   "source": 2,
+   "empty": true,
+   "ticket": "sluice",
+   "changed": true,
+   "correct": true,
+   "split": true,
+   "spent": 1
+  },
+  {
+   "id": "loom-18",
+   "family": "loom",
+   "decision": "defer",
+   "next": "press/4",
+   "empty": true,
+   "ticket": "press/4",
+   "changed": false,
+   "correct": true,
+   "split": false,
+   "spent": 1
+  },
+  {
+   "id": "weir-17",
+   "family": "weir",
+   "decision": "prefer",
+   "next": "sluice",
+   "source": 2,
+   "empty": true,
+   "ticket": "sluice",
+   "changed": true,
+   "correct": true,
+   "split": true,
+   "spent": 1
+  },
+  {
+   "id": "loom-13",
+   "family": "loom",
+   "decision": "prefer",
+   "next": "press/6",
+   "source": 1,
+   "empty": true,
+   "ticket": "press/6",
+   "changed": true,
+   "correct": true,
+   "split": true,
+   "spent": 1
+  },
+  {
+   "id": "weir-04",
+   "family": "weir",
+   "decision": "suspend",
+   "next": null,
+   "empty": true,
+   "ticket": null,
+   "changed": false,
+   "correct": true,
+   "split": null,
+   "spent": 0
+  },
+  {
+   "id": "weir-11",
+   "family": "weir",
+   "decision": "suspend",
+   "next": null,
+   "empty": true,
+   "ticket": null,
+   "changed": false,
+   "correct": true,
+   "split": null,
+   "spent": 0
+  },
+  {
+   "id": "loom-22",
+   "family": "loom",
+   "decision": "suspend",
+   "next": null,
+   "empty": true,
+   "ticket": null,
+   "changed": false,
+   "correct": true,
+   "split": null,
+   "spent": 0
+  },
+  {
+   "id": "weir-14",
+   "family": "weir",
+   "decision": "prefer",
+   "next": "reed",
+   "source": 1,
+   "empty": true,
+   "ticket": "reed",
+   "changed": false,
+   "correct": true,
+   "split": true,
+   "spent": 1
+  },
+  {
+   "id": "weir-09",
+   "family": "weir",
+   "decision": "suspend",
+   "next": null,
+   "empty": true,
+   "ticket": null,
+   "changed": false,
+   "correct": true,
+   "split": null,
+   "spent": 0
+  },
+  {
+   "id": "loom-19",
+   "family": "loom",
+   "decision": "prefer",
+   "next": "press/4",
+   "source": 1,
+   "empty": true,
+   "ticket": "press/4",
+   "changed": false,
+   "correct": true,
+   "split": true,
+   "spent": 1
+  },
+  {
+   "id": "loom-15",
+   "family": "loom",
+   "decision": "defer",
+   "next": "press/4",
+   "empty": false,
+   "ticket": "press/4",
+   "changed": false,
+   "correct": true,
+   "split": false,
+   "spent": 1
+  },
+  {
+   "id": "loom-17",
+   "family": "loom",
+   "decision": "defer",
+   "next": "press/4",
+   "empty": false,
+   "ticket": "press/4",
+   "changed": false,
+   "correct": true,
+   "split": false,
+   "spent": 1
+  },
+  {
+   "id": "weir-19",
+   "family": "weir",
+   "decision": "suspend",
+   "next": null,
+   "empty": true,
+   "ticket": null,
+   "changed": false,
+   "correct": true,
+   "split": null,
+   "spent": 0
+  },
+  {
+   "id": "loom-23",
+   "family": "loom",
+   "decision": "defer",
+   "next": "press/4",
+   "empty": true,
+   "ticket": "press/4",
+   "changed": false,
+   "correct": true,
+   "split": false,
+   "spent": 1
+  },
+  {
+   "id": "loom-24",
+   "family": "loom",
+   "decision": "suspend",
+   "next": null,
+   "empty": true,
+   "ticket": null,
+   "changed": false,
+   "correct": true,
+   "split": null,
+   "spent": 0
+  },
+  {
+   "id": "loom-09",
+   "family": "loom",
+   "decision": "defer",
+   "next": "press/4",
+   "empty": false,
+   "ticket": "press/4",
+   "changed": false,
+   "correct": true,
+   "split": false,
+   "spent": 1
+  },
+  {
+   "id": "weir-21",
+   "family": "weir",
+   "decision": "defer",
+   "next": "reed",
+   "empty": false,
+   "ticket": "reed",
+   "changed": false,
+   "correct": true,
+   "split": false,
+   "spent": 1
+  },
+  {
+   "id": "loom-10",
+   "family": "loom",
+   "decision": "suspend",
+   "next": null,
+   "empty": true,
+   "ticket": null,
+   "changed": false,
+   "correct": true,
+   "split": null,
+   "spent": 0
+  },
+  {
+   "id": "loom-01",
+   "family": "loom",
+   "decision": "prefer",
+   "next": "press/4",
+   "source": 1,
+   "empty": true,
+   "ticket": "press/4",
+   "changed": false,
+   "correct": true,
+   "split": true,
+   "spent": 1
+  },
+  {
+   "id": "weir-24",
+   "family": "weir",
+   "decision": "prefer",
+   "next": "reed",
+   "source": 1,
+   "empty": true,
+   "ticket": "reed",
+   "changed": false,
+   "correct": true,
+   "split": true,
+   "spent": 1
+  },
+  {
+   "id": "loom-02",
+   "family": "loom",
+   "decision": "suspend",
+   "next": null,
+   "empty": true,
+   "ticket": null,
+   "changed": false,
+   "correct": true,
+   "split": null,
+   "spent": 0
+  },
+  {
+   "id": "weir-10",
+   "family": "weir",
+   "decision": "defer",
+   "next": "reed",
+   "empty": true,
+   "ticket": "reed",
+   "changed": false,
+   "correct": true,
+   "split": false,
+   "spent": 1
+  },
+  {
+   "id": "loom-06",
+   "family": "loom",
+   "decision": "prefer",
+   "next": "press/4",
+   "source": 1,
+   "empty": true,
+   "ticket": "press/4",
+   "changed": false,
+   "correct": true,
+   "split": true,
+   "spent": 1
+  },
+  {
+   "id": "loom-11",
+   "family": "loom",
+   "decision": "suspend",
+   "next": null,
+   "empty": true,
+   "ticket": null,
+   "changed": false,
+   "correct": true,
+   "split": null,
+   "spent": 0
+  },
+  {
+   "id": "loom-05",
+   "family": "loom",
+   "decision": "prefer",
+   "next": "press/6",
+   "source": 1,
+   "empty": true,
+   "ticket": "press/6",
+   "changed": true,
+   "correct": true,
+   "split": true,
+   "spent": 1
+  },
+  {
+   "id": "weir-20",
+   "family": "weir",
+   "decision": "suspend",
+   "next": null,
+   "empty": true,
+   "ticket": null,
+   "changed": false,
+   "correct": true,
+   "split": null,
+   "spent": 0
+  },
+  {
+   "id": "weir-22",
+   "family": "weir",
+   "decision": "suspend",
+   "next": null,
+   "empty": true,
+   "ticket": null,
+   "changed": false,
+   "correct": true,
+   "split": null,
+   "spent": 0
+  },
+  {
+   "id": "loom-16",
+   "family": "loom",
+   "decision": "suspend",
+   "next": null,
+   "empty": true,
+   "ticket": null,
+   "changed": false,
+   "correct": true,
+   "split": null,
+   "spent": 0
+  },
+  {
+   "id": "loom-14",
+   "family": "loom",
+   "decision": "prefer",
+   "next": "press/6",
+   "source": 1,
+   "empty": true,
+   "ticket": "press/6",
+   "changed": true,
+   "correct": true,
+   "split": true,
+   "spent": 1
+  }
+ ]
+}

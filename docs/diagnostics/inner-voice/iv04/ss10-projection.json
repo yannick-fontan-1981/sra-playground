@@ -1,0 +1,52 @@
+{
+ "game": "ss10",
+ "actions": 307,
+ "coverage": [
+  [
+   "Why",
+   "0",
+   "308",
+   "0"
+  ],
+  [
+   "Check",
+   "1",
+   "246",
+   "61"
+  ],
+  [
+   "Observed",
+   "1",
+   "307",
+   "0"
+  ]
+ ],
+ "counts": [
+  "Question · 62 prewritten · 245 absent",
+  "Answer · 62 prewritten · 245 absent",
+  "Proposed revision · 0 prewritten · 307 absent",
+  "Used at · 2 prewritten · 305 absent"
+ ],
+ "fields": "2e2092eab5f959c8515b4aaae39b1dafe0698aa764cecf48bb5de730833c9196",
+ "voice": "d513e058c50ecf8527138ab89f052776613fa9a0726b814f07033f25555c55e6",
+ "keyboard": [
+  [
+   244,
+   245
+  ],
+  [
+   245,
+   244
+  ],
+  [
+   295,
+   296
+  ],
+  [
+   296,
+   295
+  ]
+ ],
+ "pauses": [],
+ "chromium": "141.0.7390.37"
+}

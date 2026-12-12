@@ -1,0 +1,1097 @@
+{
+ "archiveSha256": "e981d8464de597d5edc0c03a7ddf031ba0598ec2760f517f34f67a277c7e2396",
+ "archiveSource": "9cd99f85155c81c634eeffa58b0069ca8324604b",
+ "operations": {
+  "startLevel": 1,
+  "workers": 1,
+  "mode": "sic",
+  "actions": 443,
+  "levels": 8,
+  "trace": "edd2a72881e8a3ceb9ef474839491ececb9198884912422803ec2adda1e33340",
+  "operations": 444,
+  "recoveries": {
+   "reset": 1,
+   "undo": 0
+  },
+  "eventTrace": "55f51e7df55dce4896a75039f84812f689d427f77826e220fd3fc4ddd8ef81a9"
+ },
+ "families": {
+  "sic_public_input_exploration": 432,
+  "sic_verify_coupled_route": 1,
+  "sic_test_prepared_effects": 10
+ },
+ "credits": [
+  51,
+  105,
+  119,
+  166,
+  245,
+  280,
+  362,
+  443
+ ],
+ "counts": {
+  "noCalibration": 4,
+  "noTargetOnRay": 375,
+  "predicted": 47,
+  "ambiguousRay": 17
+ },
+ "forecasts": [
+  {
+   "at": 12,
+   "command": 1,
+   "start": [
+    17,
+    32
+   ],
+   "destination": [
+    17,
+    26
+   ],
+   "source": 11,
+   "plainRay": true,
+   "oneStep": false,
+   "arrival": true,
+   "exact": true,
+   "overlay": false,
+   "projected": true,
+   "local": true
+  },
+  {
+   "at": 16,
+   "command": 4,
+   "start": [
+    14,
+    32
+   ],
+   "destination": [
+    17,
+    32
+   ],
+   "source": 11,
+   "plainRay": true,
+   "oneStep": true,
+   "arrival": true,
+   "exact": true,
+   "overlay": false,
+   "projected": true,
+   "local": true
+  },
+  {
+   "at": 20,
+   "command": 3,
+   "start": [
+    26,
+    32
+   ],
+   "destination": [
+    14,
+    32
+   ],
+   "source": 11,
+   "plainRay": true,
+   "oneStep": false,
+   "arrival": true,
+   "exact": true,
+   "overlay": false,
+   "projected": true,
+   "local": true
+  },
+  {
+   "at": 29,
+   "command": 2,
+   "start": [
+    26,
+    26
+   ],
+   "destination": [
+    26,
+    32
+   ],
+   "source": 11,
+   "plainRay": true,
+   "oneStep": false,
+   "arrival": true,
+   "exact": true,
+   "overlay": false,
+   "projected": true,
+   "local": true
+  },
+  {
+   "at": 54,
+   "command": 2,
+   "start": [
+    17,
+    20
+   ],
+   "destination": [
+    17,
+    23
+   ],
+   "source": 11,
+   "plainRay": true,
+   "oneStep": true,
+   "arrival": true,
+   "exact": true,
+   "overlay": false,
+   "projected": true,
+   "local": true
+  },
+  {
+   "at": 60,
+   "command": 3,
+   "start": [
+    29,
+    20
+   ],
+   "destination": [
+    17,
+    20
+   ],
+   "source": 11,
+   "plainRay": true,
+   "oneStep": false,
+   "arrival": true,
+   "exact": true,
+   "overlay": false,
+   "projected": true,
+   "local": true
+  },
+  {
+   "at": 70,
+   "command": 1,
+   "start": [
+    29,
+    35
+   ],
+   "destination": [
+    29,
+    20
+   ],
+   "source": 11,
+   "plainRay": true,
+   "oneStep": false,
+   "arrival": true,
+   "exact": true,
+   "overlay": false,
+   "projected": true,
+   "local": true
+  },
+  {
+   "at": 81,
+   "command": 3,
+   "start": [
+    44,
+    35
+   ],
+   "destination": [
+    29,
+    35
+   ],
+   "source": 11,
+   "plainRay": true,
+   "oneStep": false,
+   "arrival": true,
+   "exact": true,
+   "overlay": false,
+   "projected": true,
+   "local": true
+  },
+  {
+   "at": 96,
+   "command": 1,
+   "start": [
+    44,
+    38
+   ],
+   "destination": [
+    44,
+    35
+   ],
+   "source": 11,
+   "plainRay": true,
+   "oneStep": true,
+   "arrival": true,
+   "exact": false,
+   "overlay": true,
+   "projected": true,
+   "local": true
+  },
+  {
+   "at": 111,
+   "command": 3,
+   "start": [
+    23,
+    29
+   ],
+   "destination": [
+    17,
+    29
+   ],
+   "source": 11,
+   "plainRay": true,
+   "oneStep": false,
+   "arrival": true,
+   "exact": true,
+   "overlay": false,
+   "projected": true,
+   "local": true
+  },
+  {
+   "at": 114,
+   "command": 1,
+   "start": [
+    17,
+    35
+   ],
+   "destination": [
+    17,
+    23
+   ],
+   "source": 11,
+   "plainRay": true,
+   "oneStep": false,
+   "arrival": true,
+   "exact": false,
+   "overlay": true,
+   "projected": true,
+   "local": true
+  },
+  {
+   "at": 116,
+   "command": 4,
+   "start": [
+    29,
+    23
+   ],
+   "destination": [
+    44,
+    23
+   ],
+   "source": 11,
+   "plainRay": false,
+   "oneStep": false,
+   "arrival": true,
+   "exact": true,
+   "overlay": false,
+   "projected": true,
+   "local": true
+  },
+  {
+   "at": 135,
+   "command": 1,
+   "start": [
+    26,
+    20
+   ],
+   "destination": [
+    26,
+    17
+   ],
+   "source": 11,
+   "plainRay": true,
+   "oneStep": true,
+   "arrival": true,
+   "exact": true,
+   "overlay": false,
+   "projected": true,
+   "local": true
+  },
+  {
+   "at": 139,
+   "command": 4,
+   "start": [
+    32,
+    20
+   ],
+   "destination": [
+    35,
+    20
+   ],
+   "source": 11,
+   "plainRay": true,
+   "oneStep": true,
+   "arrival": true,
+   "exact": true,
+   "overlay": false,
+   "projected": true,
+   "local": true
+  },
+  {
+   "at": 151,
+   "command": 3,
+   "start": [
+    26,
+    32
+   ],
+   "destination": [
+    23,
+    32
+   ],
+   "source": 11,
+   "plainRay": true,
+   "oneStep": true,
+   "arrival": true,
+   "exact": true,
+   "overlay": false,
+   "projected": true,
+   "local": true
+  },
+  {
+   "at": 153,
+   "command": 3,
+   "start": [
+    23,
+    29
+   ],
+   "destination": [
+    14,
+    29
+   ],
+   "source": 142,
+   "plainRay": true,
+   "oneStep": false,
+   "arrival": true,
+   "exact": true,
+   "overlay": false,
+   "projected": true,
+   "local": true
+  },
+  {
+   "at": 162,
+   "command": 4,
+   "start": [
+    29,
+    44
+   ],
+   "destination": [
+    38,
+    44
+   ],
+   "source": 142,
+   "plainRay": true,
+   "oneStep": false,
+   "arrival": true,
+   "exact": true,
+   "overlay": false,
+   "projected": true,
+   "local": true
+  },
+  {
+   "at": 163,
+   "command": 1,
+   "start": [
+    38,
+    44
+   ],
+   "destination": [
+    38,
+    17
+   ],
+   "source": 142,
+   "plainRay": false,
+   "oneStep": true,
+   "arrival": false,
+   "exact": false,
+   "overlay": false,
+   "projected": false,
+   "local": false
+  },
+  {
+   "at": 176,
+   "command": 4,
+   "start": [
+    44,
+    14
+   ],
+   "destination": [
+    53,
+    14
+   ],
+   "source": 11,
+   "plainRay": true,
+   "oneStep": false,
+   "arrival": true,
+   "exact": true,
+   "overlay": false,
+   "projected": true,
+   "local": true
+  },
+  {
+   "at": 194,
+   "command": 1,
+   "start": [
+    44,
+    38
+   ],
+   "destination": [
+    44,
+    14
+   ],
+   "source": 11,
+   "plainRay": false,
+   "oneStep": false,
+   "arrival": true,
+   "exact": true,
+   "overlay": false,
+   "projected": true,
+   "local": true
+  },
+  {
+   "at": 210,
+   "command": 4,
+   "start": [
+    35,
+    38
+   ],
+   "destination": [
+    44,
+    38
+   ],
+   "source": 11,
+   "plainRay": true,
+   "oneStep": false,
+   "arrival": true,
+   "exact": true,
+   "overlay": false,
+   "projected": true,
+   "local": true
+  },
+  {
+   "at": 218,
+   "command": 2,
+   "start": [
+    35,
+    32
+   ],
+   "destination": [
+    35,
+    38
+   ],
+   "source": 11,
+   "plainRay": false,
+   "oneStep": false,
+   "arrival": true,
+   "exact": true,
+   "overlay": false,
+   "projected": true,
+   "local": true
+  },
+  {
+   "at": 222,
+   "command": 3,
+   "start": [
+    38,
+    32
+   ],
+   "destination": [
+    35,
+    32
+   ],
+   "source": 11,
+   "plainRay": true,
+   "oneStep": true,
+   "arrival": true,
+   "exact": true,
+   "overlay": false,
+   "projected": true,
+   "local": true
+  },
+  {
+   "at": 227,
+   "command": 2,
+   "start": [
+    38,
+    23
+   ],
+   "destination": [
+    38,
+    32
+   ],
+   "source": 11,
+   "plainRay": false,
+   "oneStep": false,
+   "arrival": true,
+   "exact": true,
+   "overlay": false,
+   "projected": true,
+   "local": true
+  },
+  {
+   "at": 229,
+   "command": 1,
+   "start": [
+    38,
+    35
+   ],
+   "destination": [
+    38,
+    23
+   ],
+   "source": 11,
+   "plainRay": false,
+   "oneStep": false,
+   "arrival": true,
+   "exact": true,
+   "overlay": false,
+   "projected": true,
+   "local": true
+  },
+  {
+   "at": 240,
+   "command": 4,
+   "start": [
+    20,
+    35
+   ],
+   "destination": [
+    38,
+    35
+   ],
+   "source": 11,
+   "plainRay": false,
+   "oneStep": false,
+   "arrival": true,
+   "exact": false,
+   "overlay": true,
+   "projected": true,
+   "local": true
+  },
+  {
+   "at": 249,
+   "command": 4,
+   "start": [
+    8,
+    26
+   ],
+   "destination": [
+    11,
+    26
+   ],
+   "source": 11,
+   "plainRay": true,
+   "oneStep": true,
+   "arrival": true,
+   "exact": true,
+   "overlay": false,
+   "projected": true,
+   "local": true
+  },
+  {
+   "at": 252,
+   "command": 2,
+   "start": [
+    8,
+    23
+   ],
+   "destination": [
+    8,
+    26
+   ],
+   "source": 11,
+   "plainRay": true,
+   "oneStep": true,
+   "arrival": true,
+   "exact": false,
+   "overlay": true,
+   "projected": true,
+   "local": true
+  },
+  {
+   "at": 260,
+   "command": 4,
+   "start": [
+    20,
+    41
+   ],
+   "destination": [
+    35,
+    41
+   ],
+   "source": 11,
+   "plainRay": true,
+   "oneStep": false,
+   "arrival": true,
+   "exact": true,
+   "overlay": false,
+   "projected": true,
+   "local": true
+  },
+  {
+   "at": 269,
+   "command": 2,
+   "start": [
+    20,
+    32
+   ],
+   "destination": [
+    20,
+    41
+   ],
+   "source": 11,
+   "plainRay": true,
+   "oneStep": false,
+   "arrival": true,
+   "exact": false,
+   "overlay": true,
+   "projected": true,
+   "local": true
+  },
+  {
+   "at": 281,
+   "command": 4,
+   "start": [
+    23,
+    41
+   ],
+   "destination": [
+    38,
+    41
+   ],
+   "source": 11,
+   "plainRay": false,
+   "oneStep": true,
+   "arrival": false,
+   "exact": false,
+   "overlay": false,
+   "projected": false,
+   "local": false
+  },
+  {
+   "at": 283,
+   "command": 3,
+   "start": [
+    26,
+    44
+   ],
+   "destination": [
+    11,
+    44
+   ],
+   "source": 142,
+   "plainRay": true,
+   "oneStep": false,
+   "arrival": true,
+   "exact": false,
+   "overlay": true,
+   "projected": true,
+   "local": true
+  },
+  {
+   "at": 289,
+   "command": 2,
+   "start": [
+    17,
+    35
+   ],
+   "destination": [
+    17,
+    41
+   ],
+   "source": 11,
+   "plainRay": true,
+   "oneStep": false,
+   "arrival": true,
+   "exact": true,
+   "overlay": false,
+   "projected": true,
+   "local": true
+  },
+  {
+   "at": 306,
+   "command": 3,
+   "start": [
+    41,
+    41
+   ],
+   "destination": [
+    38,
+    41
+   ],
+   "source": 11,
+   "plainRay": true,
+   "oneStep": true,
+   "arrival": true,
+   "exact": true,
+   "overlay": false,
+   "projected": true,
+   "local": true
+  },
+  {
+   "at": 310,
+   "command": 2,
+   "start": [
+    41,
+    35
+   ],
+   "destination": [
+    41,
+    41
+   ],
+   "source": 11,
+   "plainRay": true,
+   "oneStep": false,
+   "arrival": true,
+   "exact": true,
+   "overlay": false,
+   "projected": true,
+   "local": true
+  },
+  {
+   "at": 315,
+   "command": 3,
+   "start": [
+    47,
+    47
+   ],
+   "destination": [
+    23,
+    47
+   ],
+   "source": 11,
+   "plainRay": true,
+   "oneStep": false,
+   "arrival": true,
+   "exact": false,
+   "overlay": true,
+   "projected": true,
+   "local": true
+  },
+  {
+   "at": 318,
+   "command": 4,
+   "start": [
+    17,
+    47
+   ],
+   "destination": [
+    47,
+    47
+   ],
+   "source": 11,
+   "plainRay": true,
+   "oneStep": false,
+   "arrival": true,
+   "exact": false,
+   "overlay": false,
+   "projected": true,
+   "local": true
+  },
+  {
+   "at": 377,
+   "command": 3,
+   "start": [
+    50,
+    23
+   ],
+   "destination": [
+    32,
+    23
+   ],
+   "source": 11,
+   "plainRay": true,
+   "oneStep": false,
+   "arrival": true,
+   "exact": true,
+   "overlay": false,
+   "projected": true,
+   "local": true
+  },
+  {
+   "at": 389,
+   "command": 2,
+   "start": [
+    50,
+    8
+   ],
+   "destination": [
+    50,
+    23
+   ],
+   "source": 11,
+   "plainRay": true,
+   "oneStep": false,
+   "arrival": true,
+   "exact": false,
+   "overlay": true,
+   "projected": true,
+   "local": true
+  },
+  {
+   "at": 402,
+   "command": 2,
+   "start": [
+    5,
+    38
+   ],
+   "destination": [
+    5,
+    50
+   ],
+   "source": 142,
+   "plainRay": true,
+   "oneStep": false,
+   "arrival": true,
+   "exact": true,
+   "overlay": false,
+   "projected": true,
+   "local": true
+  },
+  {
+   "at": 411,
+   "command": 3,
+   "start": [
+    17,
+    38
+   ],
+   "destination": [
+    5,
+    38
+   ],
+   "source": 142,
+   "plainRay": true,
+   "oneStep": false,
+   "arrival": true,
+   "exact": false,
+   "overlay": true,
+   "projected": true,
+   "local": true
+  },
+  {
+   "at": 418,
+   "command": 2,
+   "start": [
+    17,
+    32
+   ],
+   "destination": [
+    17,
+    38
+   ],
+   "source": 142,
+   "plainRay": true,
+   "oneStep": false,
+   "arrival": true,
+   "exact": false,
+   "overlay": false,
+   "projected": true,
+   "local": true
+  },
+  {
+   "at": 429,
+   "command": 3,
+   "start": [
+    47,
+    32
+   ],
+   "destination": [
+    17,
+    32
+   ],
+   "source": 142,
+   "plainRay": false,
+   "oneStep": false,
+   "arrival": true,
+   "exact": true,
+   "overlay": false,
+   "projected": true,
+   "local": true
+  },
+  {
+   "at": 431,
+   "command": 4,
+   "start": [
+    14,
+    32
+   ],
+   "destination": [
+    47,
+    32
+   ],
+   "source": 142,
+   "plainRay": false,
+   "oneStep": false,
+   "arrival": true,
+   "exact": false,
+   "overlay": true,
+   "projected": true,
+   "local": true
+  },
+  {
+   "at": 436,
+   "command": 3,
+   "start": [
+    53,
+    38
+   ],
+   "destination": [
+    17,
+    38
+   ],
+   "source": 11,
+   "plainRay": false,
+   "oneStep": true,
+   "arrival": false,
+   "exact": false,
+   "overlay": false,
+   "projected": false,
+   "local": false
+  },
+  {
+   "at": 437,
+   "command": 3,
+   "start": [
+    50,
+    38
+   ],
+   "destination": [
+    17,
+    38
+   ],
+   "source": 11,
+   "plainRay": false,
+   "oneStep": true,
+   "arrival": false,
+   "exact": false,
+   "overlay": false,
+   "projected": false,
+   "local": false
+  },
+  {
+   "at": 438,
+   "command": 3,
+   "start": [
+    47,
+    38
+   ],
+   "destination": [
+    17,
+    38
+   ],
+   "source": 11,
+   "plainRay": false,
+   "oneStep": true,
+   "arrival": false,
+   "exact": false,
+   "overlay": false,
+   "projected": false,
+   "local": false
+  }
+ ],
+ "linked": [
+  {
+   "support": [
+    44,
+    38
+   ],
+   "remote": [
+    23,
+    35
+   ],
+   "triggered": 95,
+   "step": 96,
+   "entered": 103,
+   "beyond": 104,
+   "credit": 105,
+   "heldUntil": 104
+  },
+  {
+   "support": [
+    17,
+    35
+   ],
+   "remote": [
+    35,
+    23
+   ],
+   "triggered": 113,
+   "step": 114,
+   "entered": null,
+   "beyond": null,
+   "credit": 119,
+   "heldUntil": 118
+  },
+  {
+   "support": [
+    20,
+    32
+   ],
+   "remote": [
+    56,
+    17
+   ],
+   "triggered": 268,
+   "step": 269,
+   "entered": null,
+   "beyond": null,
+   "credit": 280,
+   "heldUntil": 279
+  },
+  {
+   "support": [
+    50,
+    8
+   ],
+   "remote": [
+    50,
+    44
+   ],
+   "triggered": 388,
+   "step": 389,
+   "entered": 442,
+   "beyond": null,
+   "credit": 443,
+   "heldUntil": 442
+  },
+  {
+   "support": [
+    17,
+    32
+   ],
+   "remote": [
+    44,
+    38
+   ],
+   "triggered": 417,
+   "step": 418,
+   "entered": null,
+   "beyond": null,
+   "credit": null,
+   "heldUntil": 428
+  },
+  {
+   "support": [
+    14,
+    32
+   ],
+   "remote": [
+    44,
+    38
+   ],
+   "triggered": 430,
+   "step": 431,
+   "entered": 438,
+   "beyond": null,
+   "credit": 443,
+   "heldUntil": 442
+  }
+ ],
+ "missedHolds": [
+  [
+   341,
+   "noTargetOnRay"
+  ],
+  [
+   369,
+   "noTargetOnRay"
+  ],
+  [
+   419,
+   "noTargetOnRay"
+  ]
+ ],
+ "ablation": {
+  "imported": 0,
+  "locallyCorrect": 42
+ }
+}

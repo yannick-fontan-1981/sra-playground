@@ -1,0 +1,197 @@
+name: Inner Voice IV-07 controls
+on:
+  push:
+    branches: [docs/inner-voice-20261211]
+    paths:
+      - '.github/workflows/inner-voice-iv07-controls.yml'
+      - 'docs/diagnostics/inner-voice/iv07/PROTOCOL.md'
+permissions:
+  contents: read
+env:
+  D: docs/diagnostics/inner-voice
+jobs:
+  phase:
+    runs-on: ubuntu-24.04
+    outputs:
+      sealed: ${{ steps.check.outputs.sealed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            docs/diagnostics/inner-voice/iv07
+      - id: check
+        run: |
+          if test -s "$D/iv07/PROTOCOL.md"; then
+            echo 'sealed=yes' >> "$GITHUB_OUTPUT"
+          else
+            echo 'sealed=no' >> "$GITHUB_OUTPUT"
+          fi
+  resume:
+    needs: phase
+    if: needs.phase.outputs.sealed == 'no'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Reproduce archived checks and continuity on executed tickets
+        run: |
+          npm ci
+          python3 -m pip install playwright==1.56.0
+          python3 -m playwright install chromium --only-shell
+          bash "$D/iv07/controls-resume.sh"
+          git diff --exit-code -- "$D" src tests scripts
+  browser:
+    needs: phase
+    if: needs.phase.outputs.sealed == 'no'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {game: SS11, mode: all}
+          - {game: PRSM, mode: all}
+          - {game: LIFE, mode: all}
+          - {game: SS10, mode: dialogue}
+          - {game: SS10, mode: plain}
+          - {game: SS10, mode: closed}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: |
+          npm ci
+          python3 -m pip install playwright==1.56.0
+          python3 -m playwright install chromium --only-shell
+          if [[ "${{ matrix.game }}" == LIFE ]]; then
+            node scripts/prepare-python.mjs || node scripts/prepare-python.mjs
+          fi
+          npx vite build > /tmp/build.log
+      - name: Play through the ordinary panel
+        run: |
+          game=${{ matrix.game }}
+          mode=${{ matrix.mode }}
+          if [[ $game == SS10 ]]; then
+            python3 -B "$D/iv05/browser-full.py" dist receipts --game "$game" --mode "$mode"
+          elif [[ $game == LIFE ]]; then
+            python3 -B "$D/iv05/browser-full.py" dist receipts --game "$game"
+          else
+            python3 -B "$D/iv04/browser.py" dist receipts --game "$game"
+          fi
+          cat receipts/browser.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-${{ matrix.game }}-${{ matrix.mode }}
+          path: receipts/
+          retention-days: 10
+  compare:
+    needs: browser
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            docs/diagnostics/inner-voice
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: browser-*
+          path: histories/
+      - name: Recheck native traces and independent fields across modes
+        run: |
+          python3 -m pip install playwright==1.56.0
+          python3 -B "$D/iv06/browser-verify.py" histories
+          python3 -B - <<'PY'
+          from pathlib import Path
+          import json
+          reports = [r for path in sorted(Path('histories').rglob('browser.json')) for r in json.loads(path.read_text())]
+          assert len(reports) == 12
+          Path('controls-browser.json').write_text(json.dumps(reports, ensure_ascii=False, indent=1)+'\n')
+          PY
+          python3 -B "$D/iv06/browser-verify.py" controls-browser.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: comparison-chromium
+          path: controls-browser.json
+          retention-days: 10
+
+  native:
+    needs: phase
+    if: needs.phase.outputs.sealed == 'yes'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {game: PRSM, modes: 'base observe full'}
+          - {game: PRSM, modes: 'proofRemoved positiveRemoved negativeRemoved'}
+          - {game: PRSM, modes: 'restore mute rollback'}
+          - {game: LIFE, modes: 'base observe active'}
+          - {game: LIFE, modes: 'withdraw restore mute'}
+          - {game: SS10, modes: 'base observe active'}
+          - {game: SS10, modes: 'withdraw restore mute'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - if: matrix.game == 'LIFE'
+        run: python3 -m pip install numpy 'pydantic>=2,<3'
+      - name: Start each witness at L1 in a fresh process
+        run: |
+          game=${{ matrix.game }}
+          for mode in ${{ matrix.modes }}; do
+            if [[ $game == PRSM ]]; then
+              node "$D/iv06/prsm.mjs" "$mode" receipts
+            else
+              node "$D/iv05/protected.mjs" "$game" "$mode" receipts
+            fi
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: controls-${{ matrix.game }}-${{ strategy.job-index }}
+          path: receipts/
+          retention-days: 14
+  verdict:
+    needs: native
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            docs/diagnostics/inner-voice
+            src
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: controls-*
+          path: receipts/
+          merge-multiple: true
+      - name: Compare to IV-06 with only the timers removed
+        run: |
+          node "$D/iv06/prsm-check.mjs" receipts
+          node "$D/iv07/controls-native.mjs" receipts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: comparison-native
+          path: receipts/controls-native.json
+          retention-days: 14

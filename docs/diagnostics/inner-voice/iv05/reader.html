@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inner Voice · Decision review</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;background:#101921;color:#f2f5f8;max-width:1000px;padding:clamp(16px,4vw,52px);font:16px/1.5 system-ui,sans-serif}
+h1{font-size:clamp(24px,5vw,40px);line-height:1.15;letter-spacing:-.035em;margin:.3em 0}
+small,header p{color:#aabccb}header p{max-width:70ch;margin:.5em 0 1.4em}.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+small{font-size:.78rem;font-weight:700;letter-spacing:.12em}nav{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}
+button,select{font:inherit;font-size:.94rem;cursor:pointer;background:#192b38;border:1px solid #425564;color:inherit;padding:7px 12px;border-radius:6px;max-width:100%}
+button[aria-pressed=true]{background:#8de3d2;color:#11292c;border-color:#8de3d2;font-weight:650}
+button:focus-visible,select:focus-visible{outline:3px solid #e89538;outline-offset:3px}
+article{border-top:1px solid #466477;padding-top:4px}article p{display:grid;grid-template-columns:150px 1fr;gap:6px 16px;margin:14px 0}article b,article strong{font-weight:580}
+section{background:#152631;border-left:3px solid #70c8ba;padding:16px;margin:18px 0}section>strong{color:#9fe7db}section p{font-size:0;grid-template-columns:150px 1fr}
+section p>*{font-size:16px}.sic-prewritten-explanation{color:#e89538}strong.sic-explanation-status{font-size:12px;font-weight:500}
+[data-inner-voice=used],[data-inner-voice=source]{display:block} [data-inner-voice=used] button{margin-right:5px}
+footer{font-size:.88rem;color:#acbecb;padding-top:1em;border-top:1px solid #38505f;margin-top:24px}
+@media(max-width:620px){article p,section p{display:block}article p>b{display:block}section{padding:12px}button{padding:7px 10px}}
+</style></head><body>
+<header><small>SRA PLAYGROUND　/　IV-05</small><h1>Resolution summary</h1>
+<p>Selected moments from the laboratory. Follow the question from the proposed move to the recorded result. Open “Later use” to see whether a subsequent decision used the evidence.</p></header>
+<div class="bar"><select aria-label="Experiment" id="game"></select><small id="place"></small></div>
+<nav id="moves" aria-label="Actions"></nav><nav id="time" aria-label="Available evidence"></nav>
+<article id="row" aria-live="polite"></article><footer>Orange marks prewritten wording. A recorded revision describes a change in the experimental session. A link identifies a verified comparison. Only a controlled withdrawal can show that a choice changed.</footer>
+<script>
+/* VIEW */
+const data=/* DATA */;
+const game=document.querySelector('#game'),row=document.querySelector('#row'),time=document.querySelector('#time'),moves=document.querySelector('#moves');
+let cursor,stage;
+data.forEach(([name],i)=>game.add(new Option(name,i)));
+function btn(box,word,active,click){
+ const button=document.createElement('button');
+ button.textContent=word;button.setAttribute('aria-pressed',String(active));
+ button.onclick=()=>{click();draw();[...box.children].find(b=>b.textContent===word)?.focus()};
+ box.append(button)
+}
+function change(){cursor=data[game.selectedIndex][3];stage=0;draw()}
+function draw(){
+ const [group,rows,links]=data[game.selectedIndex], current=rows.find(x=>x.n===cursor), f=current.fields;
+ const pause=current.phase==='pause',name=n=>typeof n==='string'?n:(group.startsWith('SS10')?'T':'A')+n;
+ const go=n=>{cursor=n;stage=2;draw(); moves.querySelector('[aria-pressed=true]').focus()};
+ for(const box of [row,time,moves])box.replaceChildren();
+ document.querySelector('#place').textContent=pause?'NO ACTION ISSUED':'LABORATORY　/　'+name(cursor);
+ rows.forEach(({n})=>btn(moves,name(n),n===cursor,()=>cursor=n));
+ if(!pause)['At selection','After return','Later use'].forEach((t,i)=>btn(time,t,stage===i,()=>stage=i));
+ function show(phase,record){
+   if(!record)return;
+   const d=Object.fromEntries(['question','answer','revision'].map(k=>[k,record[k]?.text]));
+   if(!d.question&&!d.answer&&!d.revision)return;
+   showDialogue(row,phase,{...d,suspended:pause});
+   for(const line of row.lastElementChild.querySelectorAll('p')){
+     for(const node of [...line.childNodes])if(node.nodeType===3)node.remove();
+   }
+   if(current.revision==='applied'&&d.revision)row.lastElementChild.querySelector('[data-voice-field=revision]').parentNode.firstChild.textContent='Recorded revision';
+ }
+ if(pause){show('pause',f);return}
+ function field(id,label){
+   const item=f[id]; if(!item.text)return;
+   const line=document.createElement('p'),b=document.createElement('b'),v=document.createElement('span');
+   b.textContent=label; v.dataset.field=id;
+   if(item.status==='orange'){mark(v,id);delete v.dataset.voiceField}
+   v.append(item.text);line.append(b,v);row.append(line);
+ }
+ field('why','Why');
+ const source=links.find(([a,b])=>b===cursor);
+ if(source)showVoiceLink(row,'source',{action:source[0]},go);
+ show('before',current.phase==='before'?f:current.alsoBefore);
+ field('check','Check');
+ if(stage>=1){
+   field('observed','Observed');
+   if(current.phase==='after')show('after',f);
+ }
+ const to=links.find(([a,b])=>a===cursor);
+ if(stage===2&&to&&f.usedAt.text)showVoiceLink(row,'used',{action:to[1],use:f.usedAt.text},go);
+ if(group.startsWith('SS10'))row.querySelectorAll('button').forEach(b=>b.textContent=b.textContent.replace(/A(\d+)/,'T$1'));
+}
+game.onchange=change;change();
+</script></body></html>

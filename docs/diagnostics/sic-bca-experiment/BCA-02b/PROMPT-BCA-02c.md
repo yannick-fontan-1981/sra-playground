@@ -1,0 +1,21 @@
+# SRA · BCA-02c · Quand une preuve suffit-elle pour agir ?
+
+Reprends `yannick-fontan-1981/sra-playground` sur `experiment/sic-bca-02b-provenance-20261212`. La dernière source de contrôles BCA-02b est `e7136d2d8676ad6e7de6d8362d97fe039b29b40b`, suivie du bilan et de ce prompt. Vérifie la tête de clôture transmise dans le chat et son journal, le départ BCA-02 `e5333fd2d06c0948c789a1431dfbe174c89083ae`, le moteur de référence `e2b163365c6dbd3c8e41c51d9d56ef4502ce8864` et main, dernier relevé `0831c47de2efed3467355569a24bf52a3ac141e9`, avant toute modification. Crée une branche expérimentale distincte depuis la clôture. Préserve le moteur et les preuves historiques.
+
+Lis AGENTS.md puis, dans `docs/diagnostics/sic-bca-experiment/`, le début de REPRISE.md, BCA-02b/README.md, BCA-02b/prismes.md et ce prompt. Exécute les contrôles de reproduction du bilan avec Node 24. Réutilise les archives. Aucune nouvelle session autonome, campagne complète, fusion ou publication.
+
+## Pourquoi poursuivre
+
+À A6 des conduites, la première mesure fait préférer le lecteur du sujet manquant. La demande était déjà visible. Les choix ne s’ouvrent qu’après les deux lectures. Sur des scènes construites, quatre barres encadrées trompent le test local. Exiger que toute valeur enregistrée figure parmi les choix les écarte, mais fait perdre quatre réponses justifiées lorsque la valeur non sollicitée est absente. La contrainte d’ouverture, la preuve d’attribution et la preuve suffisante pour répondre sont trois questions distinctes.
+
+L’adaptateur fait aussi deux fausses propositions sur Prismes, à A6 et A20. Les commandes suggérées n’y produisent aucun effet. Le spécialiste de Prismes reste intact. L’expérience de rappel à A24 montre seulement un gain local pour séparer les liaisons. Elle ne prouve aucun gain de session.
+
+## Protocole proposé
+
+1. Hors ligne, reproduis les deux faux essais et les quatre abstentions coûteuses avant de coder. Fige séparément les hypothèses « toute mesure est nécessaire pour ouvrir », « la seule mesure demandée suffit pour répondre quand les choix sont ouverts », « un témoin de progression peut ressembler à une valeur ». Prévois pour chacune la première observation qui la réfuterait et les faits indépendants à conserver.
+2. Conserve les propositions brutes et examine si les indices permettent de distinguer une commande d’un affichage. Oppose des vues identiques où l’effet du clic diffère. Si rien ne les distingue avant le clic, chiffre le coût de l’essai, la révision et le prochain choix. Ne masque pas les erreurs avec une règle de position, de palette, d’identifiant, de niveau, de cardinalité propre à un jeu ou de parcours.
+3. Construis des contrôles où la demande apparaît avant ou après la mesure, les réponses s’ouvrent tôt ou tard, une autre valeur est absente de la banque, la provenance est contredite, une barre est encadrée ou les valeurs sont égales. Compare à observations identiques la couverture actuelle, le seul fait demandé et le retrait de preuve. Ne confonds pas exactitude du clic et validité de toutes les prémisses.
+4. Mesure les décisions différentes et leurs conséquences sur des copies arrêtées aux mêmes préfixes. Distingue faux essais, réponses injustifiées, abstentions utiles, abstentions coûteuses et coût d’information. Les explications préalables ne peuvent dépendre du retour futur. Conserve séparation, mesure, hypothèse de rappel et vérification du résultat comme verdicts indépendants.
+5. Propose le contrat minimal d’un observateur parallèle sans autorité de commande. Ne branche rien dans SIC à cette étape. Documente les conditions manquantes avant un futur changement du moteur et les contrôles AGENTS.md requis. Les deux conduites et tous les montages BCA-02b appartiennent au développement. Une qualification en aveugle exigera une autre cible conçue indépendamment après un nouveau gel, avec permutations des sujets et de l’ordre.
+
+Travaille par petites séries. Pousse chaque série vérifiée et actualise REPRISE.md à chaque fois. Préserve Prismes, G01–G03, EBG et les preuves BCA-02 et BCA-02b. Dans le chat, donne des exemples de raisonnements qui changent le choix. Termine par résultats, limites, SHA vérifiés, liens GitHub et prochain prompt.

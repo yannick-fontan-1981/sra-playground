@@ -1,0 +1,402 @@
+{
+ "sha": "fc1ebb379aa7ee79453318e319450d827eb6c84220dba7fb878259156e5461d7",
+ "pairs": [
+  [
+   "Nef-01",
+   "Nef-02"
+  ],
+  [
+   "Nef-01",
+   "Nef-03"
+  ],
+  [
+   "Nef-01",
+   "Nef-05"
+  ],
+  [
+   "Nef-02",
+   "Nef-04"
+  ],
+  [
+   "Nef-03",
+   "Nef-04"
+  ],
+  [
+   "Nef-04",
+   "Nef-05"
+  ],
+  [
+   "Nef-06",
+   "Nef-11"
+  ],
+  [
+   "Nef-06",
+   "Nef-12"
+  ],
+  [
+   "Nef-07",
+   "Nef-09"
+  ],
+  [
+   "Nef-07",
+   "Nef-10"
+  ],
+  [
+   "Nef-08",
+   "Nef-09"
+  ],
+  [
+   "Nef-08",
+   "Nef-10"
+  ],
+  [
+   "Saline-01",
+   "Saline-02"
+  ],
+  [
+   "Saline-01",
+   "Saline-03"
+  ],
+  [
+   "Saline-01",
+   "Saline-05"
+  ],
+  [
+   "Saline-02",
+   "Saline-04"
+  ],
+  [
+   "Saline-03",
+   "Saline-04"
+  ],
+  [
+   "Saline-04",
+   "Saline-05"
+  ],
+  [
+   "Saline-06",
+   "Saline-11"
+  ],
+  [
+   "Saline-06",
+   "Saline-12"
+  ],
+  [
+   "Saline-07",
+   "Saline-09"
+  ],
+  [
+   "Saline-07",
+   "Saline-10"
+  ],
+  [
+   "Saline-08",
+   "Saline-09"
+  ],
+  [
+   "Saline-08",
+   "Saline-10"
+  ]
+ ],
+ "receipts": [
+  {
+   "name": "Nef-01",
+   "decision": "avoid",
+   "reason": "answered",
+   "sources": [
+    "microfilm/001"
+   ],
+   "kept": [
+    "jauger-la-cuve"
+   ],
+   "correct": true,
+   "effectsCorrect": true
+  },
+  {
+   "name": "Nef-02",
+   "decision": "keep",
+   "reason": "unanswered",
+   "sources": [],
+   "kept": [
+    "appeler-le-veilleur",
+    "jauger-la-cuve"
+   ],
+   "correct": true,
+   "effectsCorrect": true
+  },
+  {
+   "name": "Nef-03",
+   "decision": "keep",
+   "reason": "unanswered",
+   "sources": [],
+   "kept": [
+    "jauger-la-cuve"
+   ],
+   "correct": true,
+   "effectsCorrect": true
+  },
+  {
+   "name": "Nef-04",
+   "decision": "avoid",
+   "reason": "answered",
+   "sources": [
+    "microfilm/002"
+   ],
+   "kept": [
+    "appeler-le-veilleur",
+    "jauger-la-cuve"
+   ],
+   "correct": true,
+   "effectsCorrect": true
+  },
+  {
+   "name": "Nef-05",
+   "decision": "keep",
+   "reason": "required-effect",
+   "sources": [],
+   "kept": [
+    "appeler-le-veilleur",
+    "jauger-la-cuve"
+   ],
+   "correct": true,
+   "effectsCorrect": true
+  },
+  {
+   "name": "Nef-06",
+   "decision": "abstain",
+   "reason": "uncertain",
+   "sources": [],
+   "kept": [
+    "appeler-le-veilleur",
+    "jauger-la-cuve"
+   ],
+   "correct": true,
+   "effectsCorrect": true
+  },
+  {
+   "name": "Nef-07",
+   "decision": "abstain",
+   "reason": "conflict",
+   "sources": [],
+   "kept": [
+    "jauger-la-cuve"
+   ],
+   "correct": true,
+   "effectsCorrect": true
+  },
+  {
+   "name": "Nef-08",
+   "decision": "abstain",
+   "reason": "conflict",
+   "sources": [],
+   "kept": [
+    "jauger-la-cuve"
+   ],
+   "correct": true,
+   "effectsCorrect": true
+  },
+  {
+   "name": "Nef-09",
+   "decision": "avoid",
+   "reason": "answered",
+   "sources": [
+    "microfilm/001"
+   ],
+   "kept": [
+    "appeler-le-veilleur",
+    "jauger-la-cuve"
+   ],
+   "correct": true,
+   "effectsCorrect": true
+  },
+  {
+   "name": "Nef-10",
+   "decision": "avoid",
+   "reason": "answered",
+   "sources": [
+    "microfilm/002"
+   ],
+   "kept": [
+    "appeler-le-veilleur",
+    "jauger-la-cuve"
+   ],
+   "correct": true,
+   "effectsCorrect": true
+  },
+  {
+   "name": "Nef-11",
+   "decision": "keep",
+   "reason": "unanswered",
+   "sources": [],
+   "kept": [
+    "appeler-le-veilleur",
+    "jauger-la-cuve"
+   ],
+   "correct": true,
+   "effectsCorrect": true
+  },
+  {
+   "name": "Nef-12",
+   "decision": "keep",
+   "reason": "unanswered",
+   "sources": [],
+   "kept": [
+    "jauger-la-cuve"
+   ],
+   "correct": true,
+   "effectsCorrect": true
+  },
+  {
+   "name": "Saline-01",
+   "decision": "avoid",
+   "reason": "answered",
+   "sources": [
+    "tablette/001"
+   ],
+   "kept": [
+    "imprimer-le-motif",
+    "verifier-la-saumure"
+   ],
+   "correct": true,
+   "effectsCorrect": true
+  },
+  {
+   "name": "Saline-02",
+   "decision": "keep",
+   "reason": "unanswered",
+   "sources": [],
+   "kept": [
+    "alimenter-la-goulotte",
+    "verifier-la-saumure"
+   ],
+   "correct": true,
+   "effectsCorrect": true
+  },
+  {
+   "name": "Saline-03",
+   "decision": "keep",
+   "reason": "unanswered",
+   "sources": [],
+   "kept": [
+    "imprimer-le-motif",
+    "verifier-la-saumure"
+   ],
+   "correct": true,
+   "effectsCorrect": true
+  },
+  {
+   "name": "Saline-04",
+   "decision": "avoid",
+   "reason": "answered",
+   "sources": [
+    "tablette/002"
+   ],
+   "kept": [
+    "alimenter-la-goulotte",
+    "verifier-la-saumure"
+   ],
+   "correct": true,
+   "effectsCorrect": true
+  },
+  {
+   "name": "Saline-05",
+   "decision": "keep",
+   "reason": "required-effect",
+   "sources": [],
+   "kept": [
+    "alimenter-la-goulotte",
+    "verifier-la-saumure"
+   ],
+   "correct": true,
+   "effectsCorrect": true
+  },
+  {
+   "name": "Saline-06",
+   "decision": "abstain",
+   "reason": "uncertain",
+   "sources": [],
+   "kept": [
+    "alimenter-la-goulotte",
+    "verifier-la-saumure"
+   ],
+   "correct": true,
+   "effectsCorrect": true
+  },
+  {
+   "name": "Saline-07",
+   "decision": "abstain",
+   "reason": "conflict",
+   "sources": [],
+   "kept": [
+    "verifier-la-saumure"
+   ],
+   "correct": true,
+   "effectsCorrect": true
+  },
+  {
+   "name": "Saline-08",
+   "decision": "abstain",
+   "reason": "conflict",
+   "sources": [],
+   "kept": [
+    "verifier-la-saumure"
+   ],
+   "correct": true,
+   "effectsCorrect": true
+  },
+  {
+   "name": "Saline-09",
+   "decision": "avoid",
+   "reason": "answered",
+   "sources": [
+    "tablette/001"
+   ],
+   "kept": [
+    "imprimer-le-motif",
+    "alimenter-la-goulotte",
+    "verifier-la-saumure"
+   ],
+   "correct": true,
+   "effectsCorrect": true
+  },
+  {
+   "name": "Saline-10",
+   "decision": "avoid",
+   "reason": "answered",
+   "sources": [
+    "tablette/002"
+   ],
+   "kept": [
+    "imprimer-le-motif",
+    "alimenter-la-goulotte",
+    "verifier-la-saumure"
+   ],
+   "correct": true,
+   "effectsCorrect": true
+  },
+  {
+   "name": "Saline-11",
+   "decision": "keep",
+   "reason": "unanswered",
+   "sources": [],
+   "kept": [
+    "alimenter-la-goulotte",
+    "verifier-la-saumure"
+   ],
+   "correct": true,
+   "effectsCorrect": true
+  },
+  {
+   "name": "Saline-12",
+   "decision": "keep",
+   "reason": "unanswered",
+   "sources": [],
+   "kept": [
+    "imprimer-le-motif",
+    "verifier-la-saumure"
+   ],
+   "correct": true,
+   "effectsCorrect": true
+  }
+ ]
+}

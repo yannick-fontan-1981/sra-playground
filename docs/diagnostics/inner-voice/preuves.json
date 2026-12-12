@@ -1,0 +1,1189 @@
+{
+  "fixture": "../sic-bca-experiment/preuves/all.json",
+  "unit": "isolated family from L1",
+  "report": [
+    {
+      "mode": "base",
+      "stop": "win",
+      "levels": 6,
+      "actions": 29,
+      "costs": [
+        4,
+        4,
+        4,
+        4,
+        7,
+        6
+      ],
+      "proposed": [],
+      "applied": [],
+      "scope": [],
+      "recalled": [],
+      "memoryChange": null,
+      "firstChoiceChange": null,
+      "trace": "3532b5c28c30d583692fe12eb14d50ad8743abb82a8de6bd4939860aa5242970"
+    },
+    {
+      "mode": "observe",
+      "stop": "win",
+      "levels": 6,
+      "actions": 29,
+      "costs": [
+        4,
+        4,
+        4,
+        4,
+        7,
+        6
+      ],
+      "proposed": [
+        17
+      ],
+      "applied": [],
+      "scope": [],
+      "recalled": [
+        [
+          1,
+          5
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          13,
+          17
+        ]
+      ],
+      "memoryChange": null,
+      "firstChoiceChange": null,
+      "trace": "3532b5c28c30d583692fe12eb14d50ad8743abb82a8de6bd4939860aa5242970"
+    },
+    {
+      "mode": "active",
+      "stop": "win",
+      "levels": 6,
+      "actions": 29,
+      "costs": [
+        4,
+        4,
+        4,
+        4,
+        7,
+        6
+      ],
+      "proposed": [
+        17
+      ],
+      "applied": [
+        17
+      ],
+      "scope": [],
+      "recalled": [
+        [
+          1,
+          5
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          13,
+          17
+        ]
+      ],
+      "memoryChange": 17,
+      "firstChoiceChange": null,
+      "trace": "1a45919127baed9c8799f02a624eb9d247cca8a17bb63b0ebaef848a5051a1df"
+    },
+    {
+      "mode": "without-proof",
+      "stop": "win",
+      "levels": 6,
+      "actions": 29,
+      "costs": [
+        4,
+        4,
+        4,
+        4,
+        7,
+        6
+      ],
+      "proposed": [],
+      "applied": [],
+      "scope": [],
+      "recalled": [
+        [
+          1,
+          5
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          13,
+          17
+        ]
+      ],
+      "memoryChange": null,
+      "firstChoiceChange": null,
+      "trace": "3532b5c28c30d583692fe12eb14d50ad8743abb82a8de6bd4939860aa5242970"
+    },
+    {
+      "mode": "silent",
+      "stop": "win",
+      "levels": 6,
+      "actions": 29,
+      "costs": [
+        4,
+        4,
+        4,
+        4,
+        7,
+        6
+      ],
+      "proposed": [
+        17
+      ],
+      "applied": [
+        17
+      ],
+      "scope": [],
+      "recalled": [
+        [
+          1,
+          5
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          13,
+          17
+        ]
+      ],
+      "memoryChange": 17,
+      "firstChoiceChange": null,
+      "trace": "1a45919127baed9c8799f02a624eb9d247cca8a17bb63b0ebaef848a5051a1df"
+    },
+    {
+      "mode": "broad",
+      "stop": "win",
+      "levels": 6,
+      "actions": 29,
+      "costs": [
+        4,
+        4,
+        4,
+        4,
+        7,
+        6
+      ],
+      "proposed": [
+        17
+      ],
+      "applied": [
+        17
+      ],
+      "scope": [
+        [
+          18,
+          "already-apart",
+          true
+        ],
+        [
+          20,
+          "tested",
+          false
+        ]
+      ],
+      "recalled": [
+        [
+          1,
+          5
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          13,
+          17
+        ]
+      ],
+      "memoryChange": 17,
+      "firstChoiceChange": null,
+      "trace": "6bb60e3905acd1186c69632be0c6386af5b3ad61d4bb5026766bb100e80f35b0"
+    },
+    {
+      "mode": "initial",
+      "stop": "win",
+      "levels": 6,
+      "actions": 28,
+      "costs": [
+        4,
+        4,
+        4,
+        4,
+        7,
+        5
+      ],
+      "proposed": [
+        17,
+        24
+      ],
+      "applied": [
+        17,
+        24
+      ],
+      "scope": [
+        [
+          18,
+          "already-apart",
+          true
+        ],
+        [
+          20,
+          "narrower-rule",
+          true
+        ]
+      ],
+      "recalled": [
+        [
+          1,
+          5
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          13,
+          17
+        ],
+        [
+          17,
+          24
+        ]
+      ],
+      "memoryChange": 17,
+      "firstChoiceChange": 24,
+      "trace": "aca6d692c3c53cb23273ab35cace5c7d22d473edab601011afd373c29fc76dec"
+    },
+    {
+      "mode": "initial-without-proof",
+      "stop": "win",
+      "levels": 6,
+      "actions": 29,
+      "costs": [
+        4,
+        4,
+        4,
+        4,
+        7,
+        6
+      ],
+      "proposed": [],
+      "applied": [],
+      "scope": [],
+      "recalled": [
+        [
+          1,
+          5
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          13,
+          17
+        ]
+      ],
+      "memoryChange": null,
+      "firstChoiceChange": null,
+      "trace": "3532b5c28c30d583692fe12eb14d50ad8743abb82a8de6bd4939860aa5242970"
+    },
+    {
+      "mode": "initial-silent",
+      "stop": "win",
+      "levels": 6,
+      "actions": 28,
+      "costs": [
+        4,
+        4,
+        4,
+        4,
+        7,
+        5
+      ],
+      "proposed": [
+        17,
+        24
+      ],
+      "applied": [
+        17,
+        24
+      ],
+      "scope": [
+        [
+          18,
+          "already-apart",
+          true
+        ],
+        [
+          20,
+          "narrower-rule",
+          true
+        ]
+      ],
+      "recalled": [
+        [
+          1,
+          5
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          13,
+          17
+        ],
+        [
+          17,
+          24
+        ]
+      ],
+      "memoryChange": 17,
+      "firstChoiceChange": 24,
+      "trace": "aca6d692c3c53cb23273ab35cace5c7d22d473edab601011afd373c29fc76dec"
+    },
+    {
+      "mode": "no-explanation-link",
+      "stop": "win",
+      "levels": 6,
+      "actions": 29,
+      "costs": [
+        4,
+        4,
+        4,
+        4,
+        7,
+        6
+      ],
+      "proposed": [],
+      "applied": [],
+      "scope": [],
+      "recalled": [],
+      "memoryChange": null,
+      "firstChoiceChange": null,
+      "trace": "3532b5c28c30d583692fe12eb14d50ad8743abb82a8de6bd4939860aa5242970"
+    }
+  ],
+  "comparison": [
+    {
+      "mode": "base",
+      "steps": [
+        {
+          "n": 17,
+          "control": "12,36",
+          "before": "inner-voice-lab:epoch:5:revision:17:frame:540a6e6b9389a0bb",
+          "after": "inner-voice-lab:epoch:5:revision:18:frame:bbdc8337a37d9db6",
+          "status": "contradicted",
+          "separation": "confirmed",
+          "role": null
+        },
+        {
+          "n": 18,
+          "control": "12,36",
+          "before": "inner-voice-lab:epoch:5:revision:18:frame:bbdc8337a37d9db6",
+          "after": "inner-voice-lab:epoch:5:revision:19:frame:bbdc8337a37d9db6",
+          "status": "contradicted",
+          "separation": "not-tested",
+          "role": null
+        },
+        {
+          "n": 19,
+          "control": "51,36",
+          "before": "inner-voice-lab:epoch:5:revision:19:frame:bbdc8337a37d9db6",
+          "after": "inner-voice-lab:epoch:5:revision:20:frame:fe69a752b7b07ba2",
+          "status": "confirmed",
+          "separation": "not-tested",
+          "role": null
+        },
+        {
+          "n": 20,
+          "control": "12,36",
+          "before": "inner-voice-lab:epoch:5:revision:20:frame:fe69a752b7b07ba2",
+          "after": "inner-voice-lab:epoch:5:revision:21:frame:82cad764bf2cf74c",
+          "status": "contradicted",
+          "separation": "contradicted",
+          "role": null
+        },
+        {
+          "n": 21,
+          "control": "51,36",
+          "before": "inner-voice-lab:epoch:5:revision:21:frame:82cad764bf2cf74c",
+          "after": "inner-voice-lab:epoch:5:revision:22:frame:4daf1fcf5e540660",
+          "status": "confirmed",
+          "separation": "unknown",
+          "role": null
+        },
+        {
+          "n": 22,
+          "control": "22,54",
+          "before": "inner-voice-lab:epoch:5:revision:22:frame:4daf1fcf5e540660",
+          "after": "inner-voice-lab:epoch:5:revision:23:frame:4362085c6ff06f65",
+          "status": "next_request",
+          "separation": "unknown",
+          "role": null
+        },
+        {
+          "n": 23,
+          "control": "22,54",
+          "before": "inner-voice-lab:epoch:5:revision:23:frame:4362085c6ff06f65",
+          "after": "inner-voice-lab:epoch:6:revision:24:frame:556d30bb6677ec9f",
+          "status": "credit",
+          "separation": "unknown",
+          "role": null
+        },
+        {
+          "n": 24,
+          "control": "12,36",
+          "before": "inner-voice-lab:epoch:6:revision:24:frame:556d30bb6677ec9f",
+          "after": "inner-voice-lab:epoch:6:revision:25:frame:5f7687003ea13cf6",
+          "status": "contradicted",
+          "separation": "contradicted",
+          "role": null
+        }
+      ]
+    },
+    {
+      "mode": "active",
+      "steps": [
+        {
+          "n": 17,
+          "control": "12,36",
+          "before": "inner-voice-lab:epoch:5:revision:17:frame:540a6e6b9389a0bb",
+          "after": "inner-voice-lab:epoch:5:revision:18:frame:bbdc8337a37d9db6",
+          "status": "contradicted",
+          "separation": "confirmed",
+          "role": "inner-voice-lab:epoch:5:revision:18:frame:bbdc8337a37d9db6",
+          "from": 13
+        },
+        {
+          "n": 18,
+          "control": "12,36",
+          "before": "inner-voice-lab:epoch:5:revision:18:frame:bbdc8337a37d9db6",
+          "after": "inner-voice-lab:epoch:5:revision:19:frame:bbdc8337a37d9db6",
+          "status": "contradicted",
+          "separation": "not-tested",
+          "role": null
+        },
+        {
+          "n": 19,
+          "control": "51,36",
+          "before": "inner-voice-lab:epoch:5:revision:19:frame:bbdc8337a37d9db6",
+          "after": "inner-voice-lab:epoch:5:revision:20:frame:fe69a752b7b07ba2",
+          "status": "confirmed",
+          "separation": "not-tested",
+          "role": null
+        },
+        {
+          "n": 20,
+          "control": "12,36",
+          "before": "inner-voice-lab:epoch:5:revision:20:frame:fe69a752b7b07ba2",
+          "after": "inner-voice-lab:epoch:5:revision:21:frame:82cad764bf2cf74c",
+          "status": "contradicted",
+          "separation": "contradicted",
+          "role": null
+        },
+        {
+          "n": 21,
+          "control": "51,36",
+          "before": "inner-voice-lab:epoch:5:revision:21:frame:82cad764bf2cf74c",
+          "after": "inner-voice-lab:epoch:5:revision:22:frame:4daf1fcf5e540660",
+          "status": "confirmed",
+          "separation": "unknown",
+          "role": null
+        },
+        {
+          "n": 22,
+          "control": "22,54",
+          "before": "inner-voice-lab:epoch:5:revision:22:frame:4daf1fcf5e540660",
+          "after": "inner-voice-lab:epoch:5:revision:23:frame:4362085c6ff06f65",
+          "status": "next_request",
+          "separation": "unknown",
+          "role": null,
+          "from": 21
+        },
+        {
+          "n": 23,
+          "control": "22,54",
+          "before": "inner-voice-lab:epoch:5:revision:23:frame:4362085c6ff06f65",
+          "after": "inner-voice-lab:epoch:6:revision:24:frame:556d30bb6677ec9f",
+          "status": "credit",
+          "separation": "unknown",
+          "role": null,
+          "from": 19
+        },
+        {
+          "n": 24,
+          "control": "12,36",
+          "before": "inner-voice-lab:epoch:6:revision:24:frame:556d30bb6677ec9f",
+          "after": "inner-voice-lab:epoch:6:revision:25:frame:5f7687003ea13cf6",
+          "status": "contradicted",
+          "separation": "contradicted",
+          "role": null
+        }
+      ]
+    },
+    {
+      "mode": "broad",
+      "steps": [
+        {
+          "n": 17,
+          "control": "12,36",
+          "before": "inner-voice-lab:epoch:5:revision:17:frame:540a6e6b9389a0bb",
+          "after": "inner-voice-lab:epoch:5:revision:18:frame:bbdc8337a37d9db6",
+          "status": "contradicted",
+          "separation": "confirmed",
+          "role": "inner-voice-lab:epoch:5:revision:18:frame:bbdc8337a37d9db6",
+          "from": 13
+        },
+        {
+          "n": 18,
+          "control": "12,36",
+          "before": "inner-voice-lab:epoch:5:revision:18:frame:bbdc8337a37d9db6",
+          "after": "inner-voice-lab:epoch:5:revision:19:frame:bbdc8337a37d9db6",
+          "status": "contradicted",
+          "separation": "not-tested",
+          "role": "inner-voice-lab:epoch:5:revision:18:frame:bbdc8337a37d9db6",
+          "scope": {
+            "rule": "CR01",
+            "question": "already-apart",
+            "retain": true
+          }
+        },
+        {
+          "n": 19,
+          "control": "51,36",
+          "before": "inner-voice-lab:epoch:5:revision:19:frame:bbdc8337a37d9db6",
+          "after": "inner-voice-lab:epoch:5:revision:20:frame:fe69a752b7b07ba2",
+          "status": "confirmed",
+          "separation": "not-tested",
+          "role": "inner-voice-lab:epoch:5:revision:18:frame:bbdc8337a37d9db6"
+        },
+        {
+          "n": 20,
+          "control": "12,36",
+          "before": "inner-voice-lab:epoch:5:revision:20:frame:fe69a752b7b07ba2",
+          "after": "inner-voice-lab:epoch:5:revision:21:frame:82cad764bf2cf74c",
+          "status": "contradicted",
+          "separation": "contradicted",
+          "role": null,
+          "scope": {
+            "rule": "CR01",
+            "question": "tested",
+            "broad": "contradicted",
+            "retain": false
+          }
+        },
+        {
+          "n": 21,
+          "control": "51,36",
+          "before": "inner-voice-lab:epoch:5:revision:21:frame:82cad764bf2cf74c",
+          "after": "inner-voice-lab:epoch:5:revision:22:frame:4daf1fcf5e540660",
+          "status": "confirmed",
+          "separation": "unknown",
+          "role": null
+        },
+        {
+          "n": 22,
+          "control": "22,54",
+          "before": "inner-voice-lab:epoch:5:revision:22:frame:4daf1fcf5e540660",
+          "after": "inner-voice-lab:epoch:5:revision:23:frame:4362085c6ff06f65",
+          "status": "next_request",
+          "separation": "unknown",
+          "role": null,
+          "from": 21
+        },
+        {
+          "n": 23,
+          "control": "22,54",
+          "before": "inner-voice-lab:epoch:5:revision:23:frame:4362085c6ff06f65",
+          "after": "inner-voice-lab:epoch:6:revision:24:frame:556d30bb6677ec9f",
+          "status": "credit",
+          "separation": "unknown",
+          "role": null,
+          "from": 19
+        },
+        {
+          "n": 24,
+          "control": "12,36",
+          "before": "inner-voice-lab:epoch:6:revision:24:frame:556d30bb6677ec9f",
+          "after": "inner-voice-lab:epoch:6:revision:25:frame:5f7687003ea13cf6",
+          "status": "contradicted",
+          "separation": "contradicted",
+          "role": null
+        }
+      ]
+    },
+    {
+      "mode": "initial",
+      "steps": [
+        {
+          "n": 17,
+          "control": "12,36",
+          "before": "inner-voice-lab:epoch:5:revision:17:frame:540a6e6b9389a0bb",
+          "after": "inner-voice-lab:epoch:5:revision:18:frame:bbdc8337a37d9db6",
+          "status": "contradicted",
+          "separation": "confirmed",
+          "role": "inner-voice-lab:epoch:5:revision:18:frame:bbdc8337a37d9db6",
+          "from": 13
+        },
+        {
+          "n": 18,
+          "control": "12,36",
+          "before": "inner-voice-lab:epoch:5:revision:18:frame:bbdc8337a37d9db6",
+          "after": "inner-voice-lab:epoch:5:revision:19:frame:bbdc8337a37d9db6",
+          "status": "contradicted",
+          "separation": "not-tested",
+          "role": "inner-voice-lab:epoch:5:revision:18:frame:bbdc8337a37d9db6",
+          "scope": {
+            "rule": "CR01",
+            "question": "already-apart",
+            "retain": true
+          }
+        },
+        {
+          "n": 19,
+          "control": "51,36",
+          "before": "inner-voice-lab:epoch:5:revision:19:frame:bbdc8337a37d9db6",
+          "after": "inner-voice-lab:epoch:5:revision:20:frame:fe69a752b7b07ba2",
+          "status": "confirmed",
+          "separation": "not-tested",
+          "role": "inner-voice-lab:epoch:5:revision:18:frame:bbdc8337a37d9db6"
+        },
+        {
+          "n": 20,
+          "control": "12,36",
+          "before": "inner-voice-lab:epoch:5:revision:20:frame:fe69a752b7b07ba2",
+          "after": "inner-voice-lab:epoch:5:revision:21:frame:82cad764bf2cf74c",
+          "status": "contradicted",
+          "separation": "contradicted",
+          "role": "inner-voice-lab:epoch:5:revision:18:frame:bbdc8337a37d9db6",
+          "scope": {
+            "rule": "CR01",
+            "question": "narrower-rule",
+            "broad": "contradicted",
+            "retain": true
+          }
+        },
+        {
+          "n": 21,
+          "control": "51,36",
+          "before": "inner-voice-lab:epoch:5:revision:21:frame:82cad764bf2cf74c",
+          "after": "inner-voice-lab:epoch:5:revision:22:frame:4daf1fcf5e540660",
+          "status": "confirmed",
+          "separation": "unknown",
+          "role": "inner-voice-lab:epoch:5:revision:18:frame:bbdc8337a37d9db6"
+        },
+        {
+          "n": 22,
+          "control": "22,54",
+          "before": "inner-voice-lab:epoch:5:revision:22:frame:4daf1fcf5e540660",
+          "after": "inner-voice-lab:epoch:5:revision:23:frame:4362085c6ff06f65",
+          "status": "next_request",
+          "separation": "unknown",
+          "role": "inner-voice-lab:epoch:5:revision:18:frame:bbdc8337a37d9db6",
+          "from": 21
+        },
+        {
+          "n": 23,
+          "control": "22,54",
+          "before": "inner-voice-lab:epoch:5:revision:23:frame:4362085c6ff06f65",
+          "after": "inner-voice-lab:epoch:6:revision:24:frame:556d30bb6677ec9f",
+          "status": "credit",
+          "separation": "unknown",
+          "role": "inner-voice-lab:epoch:5:revision:18:frame:bbdc8337a37d9db6",
+          "from": 19
+        },
+        {
+          "n": 24,
+          "control": "51,36",
+          "before": "inner-voice-lab:epoch:6:revision:24:frame:556d30bb6677ec9f",
+          "after": "inner-voice-lab:epoch:6:revision:25:frame:aa0ad2c7155d6508",
+          "status": "contradicted",
+          "separation": "confirmed",
+          "role": "inner-voice-lab:epoch:6:revision:25:frame:aa0ad2c7155d6508",
+          "from": 17,
+          "withdrawal": {
+            "before": "inner-voice-lab:epoch:6:revision:24:frame:556d30bb6677ec9f",
+            "remaining": 600,
+            "from": 17,
+            "control": "12,36",
+            "why": "Both readers point to the unread right source. They appear equally informative. Try the left reader first."
+          }
+        }
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "n": 1,
+      "level": 1,
+      "control": "12,36",
+      "why": "Both readers point to the unread left source. They appear equally informative. Try the left reader first.",
+      "check": "Watch the left source at row 15, column 16. Its top edge should change while the display shows a symbol. A symbol alone cannot confirm which source it came from.",
+      "observed": "The top edge of the left source changed. Its reading is the cross. The other reader points to the right source.",
+      "pre": null,
+      "post": null,
+      "applied": false
+    },
+    {
+      "n": 2,
+      "level": 1,
+      "control": "51,36",
+      "why": "The left source already gave the cross. The right reader now points to the unread right source. The other reader would revisit a known source.",
+      "check": "Watch the right source at row 15, column 49. Its top edge should change while the display shows a symbol. A symbol alone cannot confirm which source it came from.",
+      "observed": "The top edge of the right source changed. Its reading is the ring. The answers opened with the left source highlighted.",
+      "pre": {
+        "question": "Should I use the same reader again?",
+        "answer": "No. The other reader points to the unread right source. The previous reader would repeat the measurement from action 1."
+      },
+      "post": null,
+      "from": 1,
+      "applied": false
+    },
+    {
+      "n": 3,
+      "level": 1,
+      "control": "41,54",
+      "why": "The border highlights the left source. Its recorded reading is the cross. Only the right answer matches that reading.",
+      "check": "If the highlighted border identifies the request, choosing the cross should move the highlight to another source or complete the level.",
+      "observed": "The highlight moved from the left source to the right source. Use the reading saved for that source next.",
+      "pre": {
+        "question": "Which reading answers this request?",
+        "answer": "Action 1 recorded the symbol for the left source."
+      },
+      "post": null,
+      "from": 1,
+      "applied": false
+    },
+    {
+      "n": 4,
+      "level": 1,
+      "control": "22,54",
+      "why": "The border highlights the right source. Its recorded reading is the ring. Only the left answer matches that reading.",
+      "check": "If the highlighted border identifies the request, choosing the ring should move the highlight to another source or complete the level.",
+      "observed": "The game credited the level after the answer for the right source.",
+      "pre": {
+        "question": "Which reading answers this request?",
+        "answer": "Action 2 recorded the symbol for the right source."
+      },
+      "post": null,
+      "from": 2,
+      "applied": false
+    },
+    {
+      "n": 5,
+      "level": 2,
+      "control": "12,36",
+      "why": "Both readers point to the right source. The shape of the left reader matches a reader that previously separated their connections. Try it first.",
+      "check": "Watch the right source at row 15, column 49. Its top edge should change while the display shows a symbol. Check whether the readers then point to different sources.",
+      "observed": "The top edge of the right source changed. Its reading is the cross. The left reader now points to the left source.",
+      "pre": {
+        "question": "What did I learn from action 1 that I can test again?",
+        "answer": "A reader with this shape separated the connections. I need to check the split and the reading separately."
+      },
+      "post": null,
+      "from": 1,
+      "applied": false
+    },
+    {
+      "n": 6,
+      "level": 2,
+      "control": "12,36",
+      "why": "The right source already gave the cross. The left reader now points to the unread left source. The other reader would revisit a known source.",
+      "check": "Watch the left source at row 15, column 16. Its top edge should change while the display shows a symbol. A symbol alone cannot confirm which source it came from.",
+      "observed": "The top edge of the left source changed. Its reading is the ring. The answers opened with the left source highlighted.",
+      "pre": {
+        "question": "Should I use the same reader again?",
+        "answer": "Yes. It now points to the unread left source. The other reader would repeat the measurement from action 5."
+      },
+      "post": null,
+      "from": 5,
+      "applied": false
+    },
+    {
+      "n": 7,
+      "level": 2,
+      "control": "22,54",
+      "why": "The border highlights the left source. Its recorded reading is the ring. Only the left answer matches that reading.",
+      "check": "If the highlighted border identifies the request, choosing the ring should move the highlight to another source or complete the level.",
+      "observed": "The highlight moved from the left source to the right source. Use the reading saved for that source next.",
+      "pre": {
+        "question": "Which reading answers this request?",
+        "answer": "Action 6 recorded the symbol for the left source."
+      },
+      "post": null,
+      "from": 6,
+      "applied": false
+    },
+    {
+      "n": 8,
+      "level": 2,
+      "control": "41,54",
+      "why": "The border highlights the right source. Its recorded reading is the cross. Only the right answer matches that reading.",
+      "check": "If the highlighted border identifies the request, choosing the cross should move the highlight to another source or complete the level.",
+      "observed": "The game credited the level after the answer for the right source.",
+      "pre": {
+        "question": "Which reading answers this request?",
+        "answer": "Action 5 recorded the symbol for the right source."
+      },
+      "post": null,
+      "from": 5,
+      "applied": false
+    },
+    {
+      "n": 9,
+      "level": 3,
+      "control": "51,36",
+      "why": "Both readers point to the right source. The shape of the right reader matches a reader that previously separated their connections. Try it first.",
+      "check": "Watch the right source at row 15, column 49. Its top edge should change while the display shows a symbol. Check whether the readers then point to different sources.",
+      "observed": "The top edge of the right source changed. Its reading is the cross. The right reader now points to the left source.",
+      "pre": {
+        "question": "What did I learn from action 5 that I can test again?",
+        "answer": "A reader with this shape separated the connections. I need to check the split and the reading separately."
+      },
+      "post": null,
+      "from": 5,
+      "applied": false
+    },
+    {
+      "n": 10,
+      "level": 3,
+      "control": "51,36",
+      "why": "The right source already gave the cross. The right reader now points to the unread left source. The other reader would revisit a known source.",
+      "check": "Watch the left source at row 15, column 16. Its top edge should change while the display shows a symbol. A symbol alone cannot confirm which source it came from.",
+      "observed": "The top edge of the left source changed. Its reading is the cross. The two sources have separate readings of the same symbol. The answers opened with the left source highlighted.",
+      "pre": {
+        "question": "Should I use the same reader again?",
+        "answer": "Yes. It now points to the unread left source. The other reader would repeat the measurement from action 9."
+      },
+      "post": null,
+      "from": 9,
+      "applied": false
+    },
+    {
+      "n": 11,
+      "level": 3,
+      "control": "41,54",
+      "why": "The border highlights the left source. Both sources gave the cross. The highlight tells us which source to answer for. Only the right answer matches that reading.",
+      "check": "If the highlighted border identifies the request, choosing the cross should move the highlight to another source or complete the level.",
+      "observed": "The highlight moved from the left source to the right source. The new request has the same recorded symbol.",
+      "pre": {
+        "question": "Which reading answers this request?",
+        "answer": "Action 10 recorded the symbol for the left source. The other source gave the same symbol in a separate test."
+      },
+      "post": null,
+      "from": 10,
+      "applied": false
+    },
+    {
+      "n": 12,
+      "level": 3,
+      "control": "41,54",
+      "why": "The border highlights the right source. Both sources gave the cross. The highlight tells us which source to answer for. Only the right answer matches that reading.",
+      "check": "If the highlighted border identifies the request, choosing the cross should move the highlight to another source or complete the level.",
+      "observed": "The game credited the level after the answer for the right source.",
+      "pre": {
+        "question": "Which reading answers this request?",
+        "answer": "Action 9 recorded the symbol for the right source. The other source gave the same symbol in a separate test."
+      },
+      "post": null,
+      "from": 9,
+      "applied": false
+    },
+    {
+      "n": 13,
+      "level": 4,
+      "control": "51,36",
+      "why": "Both readers point to the left source. The shape of the right reader matches a reader that previously separated their connections. Try it first.",
+      "check": "Watch the left source at row 15, column 16. Its top edge should change while the display shows a symbol. Check whether the readers then point to different sources.",
+      "observed": "The top edge of the left source changed. Its reading is the four blocks. The other reader points to the right source.",
+      "pre": {
+        "question": "What did I learn from action 9 that I can test again?",
+        "answer": "A reader with this shape separated the connections. I need to check the split and the reading separately."
+      },
+      "post": null,
+      "from": 9,
+      "applied": false
+    },
+    {
+      "n": 14,
+      "level": 4,
+      "control": "12,36",
+      "why": "The left source already gave the four blocks. The left reader now points to the unread right source. The other reader would revisit a known source.",
+      "check": "Watch the right source at row 15, column 49. Its top edge should change while the display shows a symbol. A symbol alone cannot confirm which source it came from.",
+      "observed": "The top edge of the right source changed. Its reading is the diamond. The answers opened with the left source highlighted.",
+      "pre": {
+        "question": "Should I use the same reader again?",
+        "answer": "No. The other reader points to the unread right source. The previous reader would repeat the measurement from action 13."
+      },
+      "post": null,
+      "from": 13,
+      "applied": false
+    },
+    {
+      "n": 15,
+      "level": 4,
+      "control": "41,54",
+      "why": "The border highlights the left source. Its recorded reading is the four blocks. Only the right answer matches that reading.",
+      "check": "If the highlighted border identifies the request, choosing the four blocks should move the highlight to another source or complete the level.",
+      "observed": "The highlight moved from the left source to the right source. Use the reading saved for that source next.",
+      "pre": {
+        "question": "Which reading answers this request?",
+        "answer": "Action 13 recorded the symbol for the left source."
+      },
+      "post": null,
+      "from": 13,
+      "applied": false
+    },
+    {
+      "n": 16,
+      "level": 4,
+      "control": "22,54",
+      "why": "The border highlights the right source. Its recorded reading is the diamond. Only the left answer matches that reading.",
+      "check": "If the highlighted border identifies the request, choosing the diamond should move the highlight to another source or complete the level.",
+      "observed": "The game credited the level after the answer for the right source.",
+      "pre": {
+        "question": "Which reading answers this request?",
+        "answer": "Action 14 recorded the symbol for the right source."
+      },
+      "post": null,
+      "from": 14,
+      "applied": false
+    },
+    {
+      "n": 17,
+      "level": 5,
+      "control": "12,36",
+      "why": "Both readers point to the left source. The shape of the left reader matches a reader that previously separated their connections. Try it first.",
+      "check": "Watch the left source at row 15, column 16. Its top edge should change while the display shows a symbol. Check whether the readers then point to different sources.",
+      "observed": "The top edge of the left source did not change. The displayed symbol cannot be attributed to it. The readers now point to different sources.",
+      "pre": {
+        "question": "What did I learn from action 13 that I can test again?",
+        "answer": "A reader with this shape separated the connections. I need to check the split and the reading separately."
+      },
+      "post": {
+        "question": "Did the failed reading also disprove the switch?",
+        "answer": "No. The readers now point to different sources. I still have no reading for the left source.",
+        "revision": "I kept the shape as a possible switch. I still need to measure the left source."
+      },
+      "from": 13,
+      "applied": true
+    },
+    {
+      "n": 18,
+      "level": 5,
+      "control": "12,36",
+      "why": "Each reader points to a different unread source. Either could add one reading. Start with the left reader.",
+      "check": "Watch the left source at row 15, column 16. Its top edge should change while the display shows a symbol. A symbol alone cannot confirm which source it came from.",
+      "observed": "The top edge of the left source did not change. The displayed symbol cannot be attributed to it.",
+      "pre": null,
+      "post": {
+        "question": "Did I test the switch again?",
+        "answer": "The readers were already pointing to different sources before this click.",
+        "revision": "I kept the earlier evidence. I can test the switch when both readers point to one source."
+      },
+      "applied": false,
+      "scope": {
+        "rule": "CR01",
+        "question": "already-apart",
+        "retain": true
+      }
+    },
+    {
+      "n": 19,
+      "level": 5,
+      "control": "51,36",
+      "why": "The left reader has already been tried with these connections. Try the right reader for the right source.",
+      "check": "Watch the right source at row 15, column 49. Its top edge should change while the display shows a symbol. A symbol alone cannot confirm which source it came from.",
+      "observed": "The top edge of the right source changed. Its reading is the diamond. The right reader now points to the left source.",
+      "pre": null,
+      "post": null,
+      "applied": false
+    },
+    {
+      "n": 20,
+      "level": 5,
+      "control": "12,36",
+      "why": "The right source already gave the diamond. Both readers point to the unread left source. They appear equally informative. Try the left reader first.",
+      "check": "Watch the left source at row 15, column 16. Its top edge should change while the display shows a symbol. A symbol alone cannot confirm which source it came from.",
+      "observed": "The top edge of the left source did not change. The displayed symbol cannot be attributed to it. Keep the diamond already confirmed for the right source.",
+      "pre": null,
+      "post": {
+        "question": "Does this reader always split the connections?",
+        "answer": "No. Both readers still point to one source. I had already recorded a reading this time.",
+        "revision": "I can still use this shape to break a tie when both readers point to one source and I have no readings yet."
+      },
+      "applied": false,
+      "scope": {
+        "rule": "CR01",
+        "question": "narrower-rule",
+        "broad": "contradicted",
+        "retain": true
+      }
+    },
+    {
+      "n": 21,
+      "level": 5,
+      "control": "51,36",
+      "why": "The right source already gave the diamond. The left reader has already been tried with these connections. Try the right reader for the left source.",
+      "check": "Watch the left source at row 15, column 16. Its top edge should change while the display shows a symbol. A symbol alone cannot confirm which source it came from.",
+      "observed": "The top edge of the left source changed. Its reading is the diamond. The two sources have separate readings of the same symbol. The answers opened with the left source highlighted.",
+      "pre": null,
+      "post": null,
+      "applied": false
+    },
+    {
+      "n": 22,
+      "level": 5,
+      "control": "22,54",
+      "why": "The border highlights the left source. Both sources gave the diamond. The highlight tells us which source to answer for. Only the left answer matches that reading.",
+      "check": "If the highlighted border identifies the request, choosing the diamond should move the highlight to another source or complete the level.",
+      "observed": "The highlight moved from the left source to the right source. The new request has the same recorded symbol.",
+      "pre": {
+        "question": "Which reading answers this request?",
+        "answer": "Action 21 recorded the symbol for the left source. The other source gave the same symbol in a separate test."
+      },
+      "post": null,
+      "from": 21,
+      "applied": false
+    },
+    {
+      "n": 23,
+      "level": 5,
+      "control": "22,54",
+      "why": "The border highlights the right source. Both sources gave the diamond. The highlight tells us which source to answer for. Only the left answer matches that reading.",
+      "check": "If the highlighted border identifies the request, choosing the diamond should move the highlight to another source or complete the level.",
+      "observed": "The game credited the level after the answer for the right source.",
+      "pre": {
+        "question": "Which reading answers this request?",
+        "answer": "Action 19 recorded the symbol for the right source. The other source gave the same symbol in a separate test."
+      },
+      "post": null,
+      "from": 19,
+      "applied": false
+    },
+    {
+      "n": 24,
+      "level": 6,
+      "control": "51,36",
+      "why": "Both readers point to the right source. The shape of the right reader matches a reader that previously separated their connections. Try it first.",
+      "check": "Watch the right source at row 15, column 49. Its top edge should change while the display shows a symbol. Check whether the readers then point to different sources.",
+      "observed": "The top edge of the right source did not change. The displayed symbol cannot be attributed to it. The readers now point to different sources.",
+      "pre": {
+        "question": "What did I learn from action 17 that I can test again?",
+        "answer": "A reader with this shape separated the connections. I need to check the split and the reading separately."
+      },
+      "post": {
+        "question": "Did the failed reading also disprove the switch?",
+        "answer": "No. The readers now point to different sources. I still have no reading for the right source.",
+        "revision": "I kept the shape as a possible switch. I still need to measure the right source."
+      },
+      "from": 17,
+      "applied": true
+    },
+    {
+      "n": 25,
+      "level": 6,
+      "control": "12,36",
+      "why": "Each reader points to a different unread source. Either could add one reading. Start with the left reader.",
+      "check": "Watch the left source at row 15, column 16. Its top edge should change while the display shows a symbol. A symbol alone cannot confirm which source it came from.",
+      "observed": "The top edge of the left source changed. Its reading is the four blocks. The left reader now points to the right source.",
+      "pre": null,
+      "post": null,
+      "applied": false
+    },
+    {
+      "n": 26,
+      "level": 6,
+      "control": "12,36",
+      "why": "The left source already gave the four blocks. Both readers point to the unread right source. They appear equally informative. Try the left reader first.",
+      "check": "Watch the right source at row 15, column 49. Its top edge should change while the display shows a symbol. A symbol alone cannot confirm which source it came from.",
+      "observed": "The top edge of the right source changed. Its reading is the four blocks. The two sources have separate readings of the same symbol. The answers opened with the left source highlighted.",
+      "pre": null,
+      "post": null,
+      "applied": false
+    },
+    {
+      "n": 27,
+      "level": 6,
+      "control": "41,54",
+      "why": "The border highlights the left source. Both sources gave the four blocks. The highlight tells us which source to answer for. Only the right answer matches that reading.",
+      "check": "If the highlighted border identifies the request, choosing the four blocks should move the highlight to another source or complete the level.",
+      "observed": "The highlight moved from the left source to the right source. The new request has the same recorded symbol.",
+      "pre": {
+        "question": "Which reading answers this request?",
+        "answer": "Action 25 recorded the symbol for the left source. The other source gave the same symbol in a separate test."
+      },
+      "post": null,
+      "from": 25,
+      "applied": false
+    },
+    {
+      "n": 28,
+      "level": 6,
+      "control": "41,54",
+      "why": "The border highlights the right source. Both sources gave the four blocks. The highlight tells us which source to answer for. Only the right answer matches that reading.",
+      "check": "If the highlighted border identifies the request, choosing the four blocks should move the highlight to another source or complete the level.",
+      "observed": "The game credited the level after the answer for the right source.",
+      "pre": {
+        "question": "Which reading answers this request?",
+        "answer": "Action 26 recorded the symbol for the right source. The other source gave the same symbol in a separate test."
+      },
+      "post": null,
+      "from": 26,
+      "applied": false
+    }
+  ]
+}

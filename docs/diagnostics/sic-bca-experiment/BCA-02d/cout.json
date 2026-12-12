@@ -1,0 +1,346 @@
+{
+  "settings": 32,
+  "summary": {
+    "wait": {
+      "cases": 32,
+      "gestures": 0,
+      "proof": 0,
+      "withinThree": 0,
+      "terminalErrors": 0
+    },
+    "earlyStable": {
+      "cases": 32,
+      "gestures": 1,
+      "proof": 32,
+      "withinThree": 32,
+      "terminalErrors": 0
+    },
+    "repeatBeforeOpening": {
+      "cases": 32,
+      "gestures": 3,
+      "proof": 32,
+      "withinThree": 32,
+      "terminalErrors": 0
+    },
+    "completeStable": {
+      "cases": 32,
+      "gestures": 3,
+      "proof": 32,
+      "withinThree": 32,
+      "terminalErrors": 0
+    },
+    "lateCompleteStable": {
+      "cases": 32,
+      "gestures": 3,
+      "proof": 32,
+      "withinThree": 32,
+      "terminalErrors": 0
+    },
+    "lockedAloneStable": {
+      "cases": 32,
+      "gestures": 1,
+      "proof": 0,
+      "withinThree": 0,
+      "terminalErrors": 0
+    },
+    "lateProbeThenCompleteStable": {
+      "cases": 32,
+      "gestures": 4,
+      "proof": 32,
+      "withinThree": 0,
+      "terminalErrors": 0
+    },
+    "completeChanged": {
+      "cases": 32,
+      "gestures": 3,
+      "proof": 32,
+      "withinThree": 32,
+      "terminalErrors": 0
+    },
+    "lateCompleteChanged": {
+      "cases": 32,
+      "gestures": 3,
+      "proof": 32,
+      "withinThree": 32,
+      "terminalErrors": 0
+    },
+    "lockedAloneChanged": {
+      "cases": 32,
+      "gestures": 1,
+      "proof": 0,
+      "withinThree": 0,
+      "terminalErrors": 0
+    },
+    "lateProbeThenCompleteChanged": {
+      "cases": 32,
+      "gestures": 4,
+      "proof": 32,
+      "withinThree": 0,
+      "terminalErrors": 0
+    },
+    "earlyChanged": {
+      "cases": 32,
+      "gestures": 1,
+      "proof": 0,
+      "withinThree": 0,
+      "terminalErrors": 0
+    },
+    "exit_works": {
+      "cases": 32,
+      "gestures": 2,
+      "proof": 0,
+      "withinThree": 0,
+      "terminalErrors": 0
+    },
+    "exit_frozen": {
+      "cases": 32,
+      "gestures": 2,
+      "proof": 0,
+      "withinThree": 0,
+      "terminalErrors": 0
+    },
+    "exit_inert": {
+      "cases": 32,
+      "gestures": 2,
+      "proof": 0,
+      "withinThree": 0,
+      "terminalErrors": 0
+    },
+    "exit_trap": {
+      "cases": 32,
+      "gestures": 2,
+      "proof": 0,
+      "withinThree": 0,
+      "terminalErrors": 32
+    },
+    "frozenReader": {
+      "cases": 32,
+      "gestures": 3,
+      "proof": 0,
+      "withinThree": 0,
+      "terminalErrors": 0
+    },
+    "recovered": {
+      "cases": 32,
+      "gestures": 5,
+      "proof": 32,
+      "withinThree": 0,
+      "terminalErrors": 0
+    }
+  },
+  "examples": [
+    {
+      "config": {
+        "request": 0,
+        "cross": false,
+        "swap": false,
+        "values": [
+          0,
+          1
+        ]
+      },
+      "decision": {
+        "kind": "read",
+        "control": "48,54",
+        "cost": 1,
+        "why": "preserve_another_possible_request"
+      },
+      "ifStable": {
+        "kind": "open",
+        "control": "31,31",
+        "cost": 1,
+        "why": "if_header_will_hold"
+      },
+      "seal": "6d047aa64fdc88b4096d08d11e5186a60518ade969f0ba6ab9e94bb16427a471",
+      "routes": {
+        "wait": {
+          "events": [],
+          "seal": "6d047aa64fdc88b4096d08d11e5186a60518ade969f0ba6ab9e94bb16427a471",
+          "requested": null,
+          "match": null,
+          "state": "live"
+        },
+        "earlyStable": {
+          "events": [
+            "open"
+          ],
+          "seal": "b718dbb9b1543fc240d1add3d535c819ae302c9b2353c9499b5b3931fcaecd3f",
+          "requested": "44fce7249bcf6066a9d5f791bc72f17469de2564f5720c5a2ef0bac728fb11e0",
+          "match": "15,40",
+          "state": "live"
+        },
+        "repeatBeforeOpening": {
+          "events": [
+            "read",
+            "back",
+            "open"
+          ],
+          "seal": "a5ebd24af87e86d66713868067e29bebdd15714f4e32894c1e2c2604da13f251",
+          "requested": "44fce7249bcf6066a9d5f791bc72f17469de2564f5720c5a2ef0bac728fb11e0",
+          "match": "15,40",
+          "state": "live"
+        },
+        "completeStable": {
+          "events": [
+            "read",
+            "back",
+            "open"
+          ],
+          "seal": "8cc42118818ff956abe3214fde0cc264f80fc41ab835941ad5b5abf6b352a927",
+          "requested": "44fce7249bcf6066a9d5f791bc72f17469de2564f5720c5a2ef0bac728fb11e0",
+          "match": "15,40",
+          "state": "live"
+        },
+        "lateCompleteStable": {
+          "events": [
+            "read",
+            "back",
+            "open"
+          ],
+          "seal": "8cc42118818ff956abe3214fde0cc264f80fc41ab835941ad5b5abf6b352a927",
+          "requested": "44fce7249bcf6066a9d5f791bc72f17469de2564f5720c5a2ef0bac728fb11e0",
+          "match": "15,40",
+          "state": "live"
+        },
+        "lockedAloneStable": {
+          "events": [
+            "blocked"
+          ],
+          "seal": "c90f165f018cce91eddb8ec4a7a2b4e1ff976363aaef20fe372f8b515d9568e2",
+          "requested": null,
+          "match": null,
+          "state": "live"
+        },
+        "lateProbeThenCompleteStable": {
+          "events": [
+            "blocked",
+            "read",
+            "back",
+            "open"
+          ],
+          "seal": "3bd78a3fc9a1ab68dd0d1c7f50f56aab0144459a437bcd63336a120ede9e1ae8",
+          "requested": "44fce7249bcf6066a9d5f791bc72f17469de2564f5720c5a2ef0bac728fb11e0",
+          "match": "15,40",
+          "state": "live"
+        },
+        "completeChanged": {
+          "events": [
+            "read",
+            "back",
+            "open"
+          ],
+          "seal": "86c2c1a3b3c2be13be13e32accf715354be70326d952be09982a78f0b5e0323b",
+          "requested": "e038371e6e687475cf0fa41d641b36f96caffbace5da55eeee5a87758b6890e8",
+          "match": "48,40",
+          "state": "live"
+        },
+        "lateCompleteChanged": {
+          "events": [
+            "read",
+            "back",
+            "open"
+          ],
+          "seal": "86c2c1a3b3c2be13be13e32accf715354be70326d952be09982a78f0b5e0323b",
+          "requested": "e038371e6e687475cf0fa41d641b36f96caffbace5da55eeee5a87758b6890e8",
+          "match": "48,40",
+          "state": "live"
+        },
+        "lockedAloneChanged": {
+          "events": [
+            "blocked"
+          ],
+          "seal": "c90f165f018cce91eddb8ec4a7a2b4e1ff976363aaef20fe372f8b515d9568e2",
+          "requested": null,
+          "match": null,
+          "state": "live"
+        },
+        "lateProbeThenCompleteChanged": {
+          "events": [
+            "blocked",
+            "read",
+            "back",
+            "open"
+          ],
+          "seal": "56543c68e6e769898f911e324e0a9539b36b5de7420d282b5c274b00907bdb7c",
+          "requested": "e038371e6e687475cf0fa41d641b36f96caffbace5da55eeee5a87758b6890e8",
+          "match": "48,40",
+          "state": "live"
+        },
+        "earlyChanged": {
+          "events": [
+            "open"
+          ],
+          "seal": "be7184436a733e69eb9b5b5deec86d9a4e9d83b17546884c9647d44872862fe4",
+          "requested": "e038371e6e687475cf0fa41d641b36f96caffbace5da55eeee5a87758b6890e8",
+          "match": null,
+          "state": "live"
+        },
+        "exit_works": {
+          "events": [
+            "open",
+            "leave"
+          ],
+          "seal": "bf3fc4444cf342d1e2038ab65bbf3206d47afd5632112dd51352666c45f25ee9",
+          "requested": null,
+          "match": null,
+          "state": "live"
+        },
+        "exit_frozen": {
+          "events": [
+            "open",
+            "leave"
+          ],
+          "seal": "bf3fc4444cf342d1e2038ab65bbf3206d47afd5632112dd51352666c45f25ee9",
+          "requested": null,
+          "match": null,
+          "state": "live"
+        },
+        "exit_inert": {
+          "events": [
+            "open",
+            "inert"
+          ],
+          "seal": "b23f8c3c9bb9a909bf5fc90b9163991503a2642da898986f8416cdf17540a53b",
+          "requested": "e038371e6e687475cf0fa41d641b36f96caffbace5da55eeee5a87758b6890e8",
+          "match": null,
+          "state": "live"
+        },
+        "exit_trap": {
+          "events": [
+            "open",
+            "submit"
+          ],
+          "seal": "5db894c803eb788a79456f90f07695f124236acdb0f76fdd5498fdb97bb1aa0a",
+          "requested": null,
+          "match": null,
+          "state": "wrong"
+        },
+        "frozenReader": {
+          "events": [
+            "open",
+            "leave",
+            "inert"
+          ],
+          "seal": "34a462f002f8ce98e7731ed009f1afb9009ec0c55e89ced03ce6cc4f8e78191d",
+          "requested": null,
+          "match": null,
+          "state": "live"
+        },
+        "recovered": {
+          "events": [
+            "open",
+            "leave",
+            "read",
+            "back",
+            "open"
+          ],
+          "seal": "7154adc8f112e75653be06a9062bb59fe46f496c33883565ce13b79c9cb6b6ec",
+          "requested": "e038371e6e687475cf0fa41d641b36f96caffbace5da55eeee5a87758b6890e8",
+          "match": "48,40",
+          "state": "live"
+        }
+      }
+    }
+  ],
+  "digest": "22d9558ca830b481b4d3640c2518fd312e0de5c8fccc981801da1f89fe9e6eb1"
+}

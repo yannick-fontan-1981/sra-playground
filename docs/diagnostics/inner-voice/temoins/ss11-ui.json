@@ -1,0 +1,2680 @@
+{
+ "game": "SS11",
+ "mode": "sic",
+ "browser": "141.0.7390.37",
+ "before": {
+  "message": "Ready to run from level 1.",
+  "action-count": "0",
+  "level-count": "0",
+  "prefix-count": "0"
+ },
+ "batches": [
+  {
+   "message": "Batch limit reached: 16 actions.",
+   "action-count": "16",
+   "level-count": "0",
+   "prefix-count": "9"
+  },
+  {
+   "message": "Batch limit reached: 16 actions.",
+   "action-count": "32",
+   "level-count": "0",
+   "prefix-count": "12"
+  },
+  {
+   "message": "Batch limit reached: 16 actions.",
+   "action-count": "48",
+   "level-count": "0",
+   "prefix-count": "14"
+  },
+  {
+   "message": "Batch limit reached: 16 actions.",
+   "action-count": "64",
+   "level-count": "0",
+   "prefix-count": "18"
+  },
+  {
+   "message": "Batch limit reached: 16 actions.",
+   "action-count": "80",
+   "level-count": "0",
+   "prefix-count": "20"
+  }
+ ],
+ "errors": [],
+ "coverage": [
+  "Why0800",
+  "Check0800",
+  "Observed0800"
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "title": "Action 1 · Up",
+   "plan": "Plan Test the command with Up.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · A black mark singles out the red piece as the likely recipient of the controls. Up comes first in the available input order among commands whose movement is still unmeasured and which SIC can test here."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Compare the red piece and its selection mark. The command could move the piece, change the mark or leave both as they are."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The red piece moved from row 7, column 8 to row 6, column 8."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": []
+  },
+  {
+   "n": 2,
+   "title": "Action 2 · Down",
+   "plan": "Plan Test the command with Down.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · A light gray mark singles out the red piece as the likely recipient of the controls. Down comes first in the available input order among commands whose movement is still unmeasured and which SIC can test here. Up moved the piece here from row 7, column 8. The opposite command label gives SIC a return to test."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check whether the red piece returns to row 7, column 8. If it stays in place, check its selection mark."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The red piece moved from row 6, column 8 to row 7, column 8. The piece returned to its position before Up."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 1"
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Action 3 · Left",
+   "plan": "Plan Test the command with Left.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · A pink mark singles out the red piece as the likely recipient of the controls. Left comes first in the available input order among commands whose movement is still unmeasured and which SIC can test here."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Compare the red piece and its selection mark. The command could move the piece, change the mark or leave both as they are."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The red piece stayed at row 7, column 8. Its selection mark changed."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Action 4 · Click",
+   "plan": "Plan Issue Click at pixel (31, 40).",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · The next planned move uses the purple piece to reach row 14, column 10. Check that it receives the controls before starting the move."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Look for the selection mark on the purple piece while the pieces stay where they are."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The selection mark is on the purple piece at row 13, column 10. It left the red piece. The pieces stayed on their squares."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Action 5 · Down",
+   "plan": "Plan Issue Down.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · A marked destination at row 15, column 6 is still empty. Earlier movement tests provide a route with 6 commands remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 14, column 10 and check that the pieces already in position stay there."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The purple piece moved from row 13, column 10 to row 14, column 10."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 4",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Action 6 · Down",
+   "plan": "Plan Issue Down.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · A marked destination at row 15, column 6 is still empty. Earlier movement tests provide a route with 5 commands remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 15, column 10 and check that the pieces already in position stay there."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The purple piece moved from row 14, column 10 to row 15, column 10."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 5",
+    "Action 4",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 7,
+   "title": "Action 7 · Left",
+   "plan": "Plan Issue Left.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · A marked destination at row 15, column 6 is still empty. Earlier movement tests provide a route with 4 commands remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 15, column 9 and check that the pieces already in position stay there."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The purple piece moved from row 15, column 10 to row 15, column 9."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 6",
+    "Action 4",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 8,
+   "title": "Action 8 · Left",
+   "plan": "Plan Issue Left.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · A marked destination at row 15, column 6 is still empty. Earlier movement tests provide a route with 3 commands remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 15, column 8 and check that the pieces already in position stay there."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The purple piece moved from row 15, column 9 to row 15, column 8."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 7",
+    "Action 4",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 9,
+   "title": "Action 9 · Left",
+   "plan": "Plan Issue Left.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · A marked destination at row 15, column 6 is still empty. Earlier movement tests provide a route with 2 commands remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 15, column 7 and check that the pieces already in position stay there."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The purple piece moved from row 15, column 8 to row 15, column 7."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 8",
+    "Action 4",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 10,
+   "title": "Action 10 · Left",
+   "plan": "Plan Issue Left.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · A marked destination at row 15, column 6 is still empty. Earlier movement tests provide a route with 1 command remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 15, column 6 and check that the pieces already in position stay there."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The purple piece moved from row 15, column 7 to row 15, column 6."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 9",
+    "Action 4",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 11,
+   "title": "Action 11 · Click",
+   "plan": "Plan Issue Click at pixel (25, 22).",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · A piece already occupies the marked destination at row 15, column 6. Another destination is still open. Test whether clicking the red piece transfers control while preserving that placement."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Look for the selection mark on the red piece while the pieces stay where they are."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The selection mark is on the red piece at row 7, column 8. It left the purple piece. The pieces stayed on their squares."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 10",
+    "Action 4",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 12,
+   "title": "Action 12 · Right",
+   "plan": "Plan Test the command with Right.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · A gray mark singles out the red piece as the likely recipient of the controls. Right comes first in the available input order among commands whose movement is still unmeasured and which SIC can test here."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Compare the red piece and its selection mark. The command could move the piece, change the mark or leave both as they are."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The red piece moved from row 7, column 8 to row 7, column 9."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 11",
+    "Action 4",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 13,
+   "title": "Action 13 · Right",
+   "plan": "Plan Issue Right.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · The next step reaches row 7, column 10 on the approach to the control at row 7, column 10. The route lets SIC test whether occupying the control changes the passage at row 10, column 10. It has 1 command remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check that the red piece reaches row 7, column 10. Compare the visible passage after the piece occupies the control."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The red piece moved from row 7, column 9 to row 7, column 10."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 12",
+    "Action 11",
+    "Action 4",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 14,
+   "title": "Action 14 · Down",
+   "plan": "Plan Reach the marked destination with Down.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · A marked destination at row 15, column 14 is still empty. Earlier movement tests provide a route with 12 commands remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the red piece at row 8, column 10 and check that the pieces already in position stay there."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The red piece moved from row 7, column 10 to row 8, column 10. The purple piece stayed at row 15, column 6."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 4",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 15,
+   "title": "Action 15 · Down",
+   "plan": "Plan Reach the marked destination with Down.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · A marked destination at row 15, column 14 is still empty. Earlier movement tests provide a route with 11 commands remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the red piece at row 9, column 10 and check that the pieces already in position stay there."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The red piece moved from row 8, column 10 to row 9, column 10. The purple piece stayed at row 15, column 6."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 14",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 4",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 16,
+   "title": "Action 16 · Down",
+   "plan": "Plan Reach the marked destination with Down.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · A marked destination at row 15, column 14 is still empty. Earlier movement tests provide a route with 10 commands remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the red piece at row 10, column 10 and check that the pieces already in position stay there."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The red piece stayed at row 9, column 10. Its predicted position was row 10, column 10. The purple piece stayed at row 15, column 6."
+    ]
+   ],
+   "engine": "Engine check actor outcome contradicted",
+   "citations": [
+    "Action 15",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 4",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 17,
+   "title": "Action 17 · Click",
+   "plan": "Plan Select the purple actor with Click at pixel (19, 46).",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · The purple piece can approach the object at row 15, column 14 using the measured controls. Select this piece to test whether contact allows entry or moves the object."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Look for the selection mark on the purple piece while the pieces stay where they are."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The selection mark is on the purple piece at row 15, column 6. It left the red piece. The pieces stayed on their squares."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 16",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 4",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 18,
+   "title": "Action 18 · Right",
+   "plan": "Plan Check whether the purple actor can move the movable object with Right.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · The click confirmed which piece receives the controls. Continue the intended test with that piece. The measured route next reaches row 15, column 7 on the way to row 15, column 14. It has 8 commands remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 15, column 7 before continuing to the interaction."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The purple piece moved from row 15, column 6 to row 15, column 7."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 19,
+   "title": "Action 19 · Right",
+   "plan": "Plan Check whether the purple actor can move the movable object with Right.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · The click confirmed which piece receives the controls. Continue the intended test with that piece. The measured route next reaches row 15, column 8 on the way to row 15, column 14. It has 7 commands remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 15, column 8 before continuing to the interaction."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The purple piece moved from row 15, column 7 to row 15, column 8."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 18",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 20,
+   "title": "Action 20 · Right",
+   "plan": "Plan Check whether the purple actor can move the movable object with Right.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · The click confirmed which piece receives the controls. Continue the intended test with that piece. The measured route next reaches row 15, column 9 on the way to row 15, column 14. It has 6 commands remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 15, column 9 before continuing to the interaction."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The purple piece moved from row 15, column 8 to row 15, column 9."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 19",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 21,
+   "title": "Action 21 · Right",
+   "plan": "Plan Check whether the purple actor can move the movable object with Right.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · The click confirmed which piece receives the controls. Continue the intended test with that piece. The measured route next reaches row 15, column 10 on the way to row 15, column 14. It has 5 commands remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 15, column 10 before continuing to the interaction."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The purple piece moved from row 15, column 9 to row 15, column 10."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 20",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 22,
+   "title": "Action 22 · Right",
+   "plan": "Plan Check whether the purple actor can move the movable object with Right.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · The click confirmed which piece receives the controls. Continue the intended test with that piece. The measured route next reaches row 15, column 11 on the way to row 15, column 14. It has 4 commands remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 15, column 11 before continuing to the interaction."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The purple piece moved from row 15, column 10 to row 15, column 11."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 21",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 23,
+   "title": "Action 23 · Right",
+   "plan": "Plan Check whether the purple actor can move the movable object with Right.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · The click confirmed which piece receives the controls. Continue the intended test with that piece. The measured route next reaches row 15, column 12 on the way to row 15, column 14. It has 3 commands remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 15, column 12 before continuing to the interaction."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The purple piece moved from row 15, column 11 to row 15, column 12."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 22",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 24,
+   "title": "Action 24 · Right",
+   "plan": "Plan Check whether the purple actor can move the movable object with Right.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · The click confirmed which piece receives the controls. Continue the intended test with that piece. The measured route next reaches row 15, column 13 on the way to row 15, column 14. It has 2 commands remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 15, column 13 before continuing to the interaction."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The purple piece moved from row 15, column 12 to row 15, column 13."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 23",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 25,
+   "title": "Action 25 · Left",
+   "plan": "Plan Check whether the purple actor can move the movable object with Left.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · The click confirmed which piece receives the controls. Continue the intended test with that piece. The object is within reach. Its response to contact at this position is still open."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Look for entry into the marked square, movement of the object, or another visible change."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The purple piece moved from row 15, column 13 to row 15, column 12."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 24",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 26,
+   "title": "Action 26 · Right",
+   "plan": "Plan Issue Right.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · A marked destination at row 15, column 14 is still empty. Earlier movement tests provide a route with 2 commands remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 15, column 13 and check that the pieces already in position stay there."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The purple piece moved from row 15, column 12 to row 15, column 13."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 25",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 27,
+   "title": "Action 27 · Right",
+   "plan": "Plan Issue Right.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · A marked destination at row 15, column 14 is still empty. Earlier movement tests provide a route with 1 command remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 15, column 14 and check that the pieces already in position stay there."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The purple piece moved from row 15, column 13 to row 15, column 14."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 26",
+    "Action 25",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 28,
+   "title": "Action 28 · Left",
+   "plan": "Plan Check whether the purple actor can move the movable object with Left.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · The measured route next reaches row 15, column 13 on the way to row 15, column 6. It has 8 commands remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 15, column 13 before continuing to the interaction."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The purple piece moved from row 15, column 14 to row 15, column 13."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 27",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 29,
+   "title": "Action 29 · Left",
+   "plan": "Plan Check whether the purple actor can move the movable object with Left.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · The measured route next reaches row 15, column 12 on the way to row 15, column 6. It has 7 commands remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 15, column 12 before continuing to the interaction."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The purple piece moved from row 15, column 13 to row 15, column 12."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 28",
+    "Action 27",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 30,
+   "title": "Action 30 · Left",
+   "plan": "Plan Check whether the purple actor can move the movable object with Left.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · The measured route next reaches row 15, column 11 on the way to row 15, column 6. It has 6 commands remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 15, column 11 before continuing to the interaction."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The purple piece moved from row 15, column 12 to row 15, column 11."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 29",
+    "Action 27",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 31,
+   "title": "Action 31 · Left",
+   "plan": "Plan Check whether the purple actor can move the movable object with Left.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · The measured route next reaches row 15, column 10 on the way to row 15, column 6. It has 5 commands remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 15, column 10 before continuing to the interaction."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The purple piece moved from row 15, column 11 to row 15, column 10."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 30",
+    "Action 27",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 32,
+   "title": "Action 32 · Left",
+   "plan": "Plan Check whether the purple actor can move the movable object with Left.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · The measured route next reaches row 15, column 9 on the way to row 15, column 6. It has 4 commands remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 15, column 9 before continuing to the interaction."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The purple piece moved from row 15, column 10 to row 15, column 9."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 31",
+    "Action 27",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 33,
+   "title": "Action 33 · Left",
+   "plan": "Plan Check whether the purple actor can move the movable object with Left.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · The measured route next reaches row 15, column 8 on the way to row 15, column 6. It has 3 commands remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 15, column 8 before continuing to the interaction."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The purple piece moved from row 15, column 9 to row 15, column 8."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 32",
+    "Action 27",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 34,
+   "title": "Action 34 · Left",
+   "plan": "Plan Check whether the purple actor can move the movable object with Left.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · The measured route next reaches row 15, column 7 on the way to row 15, column 6. It has 2 commands remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 15, column 7 before continuing to the interaction."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The purple piece moved from row 15, column 8 to row 15, column 7."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 33",
+    "Action 27",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 35,
+   "title": "Action 35 · Left",
+   "plan": "Plan Check whether the purple actor can move the movable object with Left.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · The object is within reach. Its response to contact at this position is still open."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Look for entry into the marked square, movement of the object, or another visible change."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The purple piece moved from row 15, column 7 to row 15, column 6."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 34",
+    "Action 27",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 36,
+   "title": "Action 36 · Right",
+   "plan": "Plan Check whether the purple actor can move the movable object with Right.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · The measured route next reaches row 15, column 7 on the way to row 15, column 14. It has 8 commands remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 15, column 7 before continuing to the interaction."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The purple piece moved from row 15, column 6 to row 15, column 7."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 35",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 37,
+   "title": "Action 37 · Right",
+   "plan": "Plan Check whether the purple actor can move the movable object with Right.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · The measured route next reaches row 15, column 8 on the way to row 15, column 14. It has 7 commands remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 15, column 8 before continuing to the interaction."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The purple piece moved from row 15, column 7 to row 15, column 8."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 36",
+    "Action 35",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 38,
+   "title": "Action 38 · Right",
+   "plan": "Plan Check whether the purple actor can move the movable object with Right.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · The measured route next reaches row 15, column 9 on the way to row 15, column 14. It has 6 commands remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 15, column 9 before continuing to the interaction."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The purple piece moved from row 15, column 8 to row 15, column 9."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 37",
+    "Action 35",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 39,
+   "title": "Action 39 · Right",
+   "plan": "Plan Check whether the purple actor can move the movable object with Right.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · The measured route next reaches row 15, column 10 on the way to row 15, column 14. It has 5 commands remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 15, column 10 before continuing to the interaction."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The purple piece moved from row 15, column 9 to row 15, column 10."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 38",
+    "Action 35",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 40,
+   "title": "Action 40 · Right",
+   "plan": "Plan Check whether the purple actor can move the movable object with Right.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · The measured route next reaches row 15, column 11 on the way to row 15, column 14. It has 4 commands remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 15, column 11 before continuing to the interaction."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The purple piece moved from row 15, column 10 to row 15, column 11."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 39",
+    "Action 35",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 41,
+   "title": "Action 41 · Right",
+   "plan": "Plan Check whether the purple actor can move the movable object with Right.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · The measured route next reaches row 15, column 12 on the way to row 15, column 14. It has 3 commands remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 15, column 12 before continuing to the interaction."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The purple piece moved from row 15, column 11 to row 15, column 12."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 40",
+    "Action 35",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 42,
+   "title": "Action 42 · Right",
+   "plan": "Plan Check whether the purple actor can move the movable object with Right.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · The measured route next reaches row 15, column 13 on the way to row 15, column 14. It has 2 commands remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 15, column 13 before continuing to the interaction."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The purple piece moved from row 15, column 12 to row 15, column 13."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 41",
+    "Action 35",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 43,
+   "title": "Action 43 · Right",
+   "plan": "Plan Check whether the purple actor can move the movable object with Right.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · The object is within reach. Its response to contact at this position is still open."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Look for entry into the marked square, movement of the object, or another visible change."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The purple piece moved from row 15, column 13 to row 15, column 14."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 42",
+    "Action 35",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 44,
+   "title": "Action 44 · Left",
+   "plan": "Plan Check whether the purple actor can move the movable object with Left.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · The measured route next reaches row 15, column 13 on the way to row 15, column 6. It has 8 commands remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 15, column 13 before continuing to the interaction."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The purple piece moved from row 15, column 14 to row 15, column 13."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 43",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 45,
+   "title": "Action 45 · Left",
+   "plan": "Plan Check whether the purple actor can move the movable object with Left.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · The measured route next reaches row 15, column 12 on the way to row 15, column 6. It has 7 commands remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 15, column 12 before continuing to the interaction."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The purple piece moved from row 15, column 13 to row 15, column 12."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 44",
+    "Action 43",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 46,
+   "title": "Action 46 · Left",
+   "plan": "Plan Check whether the purple actor can move the movable object with Left.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · The measured route next reaches row 15, column 11 on the way to row 15, column 6. It has 6 commands remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 15, column 11 before continuing to the interaction."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The purple piece moved from row 15, column 12 to row 15, column 11."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 45",
+    "Action 43",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 47,
+   "title": "Action 47 · Left",
+   "plan": "Plan Check whether the purple actor can move the movable object with Left.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · The measured route next reaches row 15, column 10 on the way to row 15, column 6. It has 5 commands remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 15, column 10 before continuing to the interaction."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The purple piece moved from row 15, column 11 to row 15, column 10."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 46",
+    "Action 43",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 48,
+   "title": "Action 48 · Left",
+   "plan": "Plan Check whether the purple actor can move the movable object with Left.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · The measured route next reaches row 15, column 9 on the way to row 15, column 6. It has 4 commands remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 15, column 9 before continuing to the interaction."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The purple piece moved from row 15, column 10 to row 15, column 9."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 47",
+    "Action 43",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 49,
+   "title": "Action 49 · Left",
+   "plan": "Plan Check whether the purple actor can move the movable object with Left.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · The measured route next reaches row 15, column 8 on the way to row 15, column 6. It has 3 commands remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 15, column 8 before continuing to the interaction."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The purple piece moved from row 15, column 9 to row 15, column 8."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 48",
+    "Action 43",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 50,
+   "title": "Action 50 · Left",
+   "plan": "Plan Check whether the purple actor can move the movable object with Left.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · The measured route next reaches row 15, column 7 on the way to row 15, column 6. It has 2 commands remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 15, column 7 before continuing to the interaction."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The purple piece moved from row 15, column 8 to row 15, column 7."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 49",
+    "Action 43",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 51,
+   "title": "Action 51 · Right",
+   "plan": "Plan Check whether the purple actor can move the movable object with Right.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · The object is within reach. Its response to contact at this position is still open."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Look for entry into the marked square, movement of the object, or another visible change."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The purple piece moved from row 15, column 7 to row 15, column 8."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 50",
+    "Action 43",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 52,
+   "title": "Action 52 · Left",
+   "plan": "Plan Issue Left.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · A marked destination at row 15, column 6 is still empty. Earlier movement tests provide a route with 2 commands remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 15, column 7 and check that the pieces already in position stay there."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The purple piece moved from row 15, column 8 to row 15, column 7."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 51",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 53,
+   "title": "Action 53 · Left",
+   "plan": "Plan Issue Left.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · A marked destination at row 15, column 6 is still empty. Earlier movement tests provide a route with 1 command remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 15, column 6 and check that the pieces already in position stay there."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The purple piece moved from row 15, column 7 to row 15, column 6."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 52",
+    "Action 51",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 54,
+   "title": "Action 54 · Right",
+   "plan": "Plan Check whether the purple actor can move the movable object with Right.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · The measured route next reaches row 15, column 7 on the way to row 15, column 14. It has 8 commands remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 15, column 7 before continuing to the interaction."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The purple piece moved from row 15, column 6 to row 15, column 7."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 53",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 55,
+   "title": "Action 55 · Right",
+   "plan": "Plan Check whether the purple actor can move the movable object with Right.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · The measured route next reaches row 15, column 8 on the way to row 15, column 14. It has 7 commands remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 15, column 8 before continuing to the interaction."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The purple piece moved from row 15, column 7 to row 15, column 8."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 54",
+    "Action 53",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 56,
+   "title": "Action 56 · Right",
+   "plan": "Plan Check whether the purple actor can move the movable object with Right.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · The measured route next reaches row 15, column 9 on the way to row 15, column 14. It has 6 commands remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 15, column 9 before continuing to the interaction."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The purple piece moved from row 15, column 8 to row 15, column 9."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 55",
+    "Action 53",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 57,
+   "title": "Action 57 · Right",
+   "plan": "Plan Check whether the purple actor can move the movable object with Right.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · The measured route next reaches row 15, column 10 on the way to row 15, column 14. It has 5 commands remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 15, column 10 before continuing to the interaction."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The purple piece moved from row 15, column 9 to row 15, column 10."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 56",
+    "Action 53",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 58,
+   "title": "Action 58 · Right",
+   "plan": "Plan Check whether the purple actor can move the movable object with Right.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · The measured route next reaches row 15, column 11 on the way to row 15, column 14. It has 4 commands remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 15, column 11 before continuing to the interaction."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The purple piece moved from row 15, column 10 to row 15, column 11."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 57",
+    "Action 53",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 59,
+   "title": "Action 59 · Right",
+   "plan": "Plan Check whether the purple actor can move the movable object with Right.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · The measured route next reaches row 15, column 12 on the way to row 15, column 14. It has 3 commands remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 15, column 12 before continuing to the interaction."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The purple piece moved from row 15, column 11 to row 15, column 12."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 58",
+    "Action 53",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 60,
+   "title": "Action 60 · Right",
+   "plan": "Plan Check whether the purple actor can move the movable object with Right.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · The measured route next reaches row 15, column 13 on the way to row 15, column 14. It has 2 commands remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 15, column 13 before continuing to the interaction."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The purple piece moved from row 15, column 12 to row 15, column 13."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 59",
+    "Action 53",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 61,
+   "title": "Action 61 · Space",
+   "plan": "Plan Check whether the purple actor can move the movable object with Space.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · The object is within reach. Its response to contact at this position is still open."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Look for entry into the marked square, movement of the object, or another visible change."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The purple piece stayed at row 15, column 13."
+    ]
+   ],
+   "engine": "Engine check actor outcome contradicted",
+   "citations": [
+    "Action 60",
+    "Action 53",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 62,
+   "title": "Action 62 · Right",
+   "plan": "Plan Issue Right.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · A marked destination at row 15, column 14 is still empty. Earlier movement tests provide a route with 1 command remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 15, column 14 and check that the pieces already in position stay there."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The purple piece moved from row 15, column 13 to row 15, column 14."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 61",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 63,
+   "title": "Action 63 · Left",
+   "plan": "Plan Check whether the purple actor can move the movable object with Left.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · The measured route next reaches row 15, column 13 on the way to row 15, column 6. It has 8 commands remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 15, column 13 before continuing to the interaction."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The purple piece moved from row 15, column 14 to row 15, column 13."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 62",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 64,
+   "title": "Action 64 · Left",
+   "plan": "Plan Check whether the purple actor can move the movable object with Left.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · The measured route next reaches row 15, column 12 on the way to row 15, column 6. It has 7 commands remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 15, column 12 before continuing to the interaction."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The purple piece moved from row 15, column 13 to row 15, column 12."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 63",
+    "Action 62",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 65,
+   "title": "Action 65 · Left",
+   "plan": "Plan Check whether the purple actor can move the movable object with Left.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · The measured route next reaches row 15, column 11 on the way to row 15, column 6. It has 6 commands remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 15, column 11 before continuing to the interaction."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The purple piece moved from row 15, column 12 to row 15, column 11."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 64",
+    "Action 62",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 66,
+   "title": "Action 66 · Left",
+   "plan": "Plan Check whether the purple actor can move the movable object with Left.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · The measured route next reaches row 15, column 10 on the way to row 15, column 6. It has 5 commands remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 15, column 10 before continuing to the interaction."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The purple piece moved from row 15, column 11 to row 15, column 10."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 65",
+    "Action 62",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 67,
+   "title": "Action 67 · Left",
+   "plan": "Plan Check whether the purple actor can move the movable object with Left.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · The measured route next reaches row 15, column 9 on the way to row 15, column 6. It has 4 commands remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 15, column 9 before continuing to the interaction."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The purple piece moved from row 15, column 10 to row 15, column 9."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 66",
+    "Action 62",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 68,
+   "title": "Action 68 · Left",
+   "plan": "Plan Check whether the purple actor can move the movable object with Left.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · The measured route next reaches row 15, column 8 on the way to row 15, column 6. It has 3 commands remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 15, column 8 before continuing to the interaction."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The purple piece moved from row 15, column 9 to row 15, column 8."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 67",
+    "Action 62",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 69,
+   "title": "Action 69 · Left",
+   "plan": "Plan Check whether the purple actor can move the movable object with Left.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · The measured route next reaches row 15, column 7 on the way to row 15, column 6. It has 2 commands remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 15, column 7 before continuing to the interaction."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The purple piece moved from row 15, column 8 to row 15, column 7."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 68",
+    "Action 62",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 70,
+   "title": "Action 70 · Space",
+   "plan": "Plan Check whether the purple actor can move the movable object with Space.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · The object is within reach. Its response to contact at this position is still open."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Look for entry into the marked square, movement of the object, or another visible change."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The purple piece stayed at row 15, column 7."
+    ]
+   ],
+   "engine": "Engine check actor outcome contradicted",
+   "citations": [
+    "Action 69",
+    "Action 62",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 71,
+   "title": "Action 71 · Left",
+   "plan": "Plan Issue Left.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · A marked destination at row 15, column 6 is still empty. Earlier movement tests provide a route with 1 command remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 15, column 6 and check that the pieces already in position stay there."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · The purple piece moved from row 15, column 7 to row 15, column 6."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 70",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 72,
+   "title": "Action 72 · Up",
+   "plan": "Plan Check whether the purple actor can move the movable object with Up.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · The measured route next reaches row 14, column 6 on the way to row 15, column 14. It has 10 commands remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 14, column 6 before continuing to the interaction."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · A patch of 10 connected pixels changed between row 42, column 18 and row 47, column 20."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 71",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 73,
+   "title": "Action 73 · Right",
+   "plan": "Plan Check whether the purple actor can move the movable object with Right.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · The measured route next reaches row 14, column 7 on the way to row 15, column 14. It has 9 commands remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 14, column 7 before continuing to the interaction."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · A patch of 10 connected pixels changed between row 42, column 18 and row 44, column 23."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 72",
+    "Action 71",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 74,
+   "title": "Action 74 · Right",
+   "plan": "Plan Check whether the purple actor can move the movable object with Right.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · The measured route next reaches row 14, column 8 on the way to row 15, column 14. It has 8 commands remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 14, column 8 before continuing to the interaction."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · A visible shape moved from (20, 41) to (23, 41) in board pixels."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 73",
+    "Action 71",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 75,
+   "title": "Action 75 · Right",
+   "plan": "Plan Check whether the purple actor can move the movable object with Right.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · The measured route next reaches row 14, column 9 on the way to row 15, column 14. It has 7 commands remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 14, column 9 before continuing to the interaction."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · A visible shape moved from (23, 41) to (26, 41) in board pixels."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 74",
+    "Action 71",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 76,
+   "title": "Action 76 · Right",
+   "plan": "Plan Check whether the purple actor can move the movable object with Right.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · The measured route next reaches row 14, column 10 on the way to row 15, column 14. It has 6 commands remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 14, column 10 before continuing to the interaction."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · A visible shape moved from (26, 41) to (29, 41) in board pixels."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 75",
+    "Action 71",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 77,
+   "title": "Action 77 · Right",
+   "plan": "Plan Check whether the purple actor can move the movable object with Right.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · The measured route next reaches row 14, column 11 on the way to row 15, column 14. It has 5 commands remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 14, column 11 before continuing to the interaction."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · A visible shape moved from (29, 41) to (32, 41) in board pixels."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 76",
+    "Action 71",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 78,
+   "title": "Action 78 · Right",
+   "plan": "Plan Check whether the purple actor can move the movable object with Right.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · The measured route next reaches row 14, column 12 on the way to row 15, column 14. It has 4 commands remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 14, column 12 before continuing to the interaction."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · A visible shape moved from (32, 41) to (35, 41) in board pixels."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 77",
+    "Action 71",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 79,
+   "title": "Action 79 · Right",
+   "plan": "Plan Check whether the purple actor can move the movable object with Right.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · The measured route next reaches row 14, column 13 on the way to row 15, column 14. It has 3 commands remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 14, column 13 before continuing to the interaction."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · A visible shape moved from (35, 41) to (38, 41) in board pixels."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 78",
+    "Action 71",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  },
+  {
+   "n": 80,
+   "title": "Action 80 · Right",
+   "plan": "Plan Check whether the purple actor can move the movable object with Right.",
+   "fields": [
+    [
+     "reason",
+     "prewritten",
+     "Prewritten explanation · The measured route next reaches row 14, column 14 on the way to row 15, column 14. It has 2 commands remaining."
+    ],
+    [
+     "expectation",
+     "prewritten",
+     "Prewritten explanation · Check the purple piece at row 14, column 14 before continuing to the interaction."
+    ],
+    [
+     "result",
+     "prewritten",
+     "Prewritten explanation · A visible shape moved from (38, 41) to (41, 41) in board pixels."
+    ]
+   ],
+   "engine": "Engine check actor outcome observed",
+   "citations": [
+    "Action 79",
+    "Action 71",
+    "Action 17",
+    "Action 13",
+    "Action 12",
+    "Action 11",
+    "Action 3",
+    "Action 2",
+    "Action 1"
+   ]
+  }
+ ]
+}
