@@ -11,6 +11,13 @@ export async function measure(policy,observer){
       assert.equal(src.split(needle).length,2,needle);
       out.source=src.replace(needle,extra);
     };
+    // A new laboratory offer needs a typed explanation in order to issue
+    // a ticket. Use the existing joint placement rationale for the same
+    // parent aim, retaining the real kind and the native step prediction.
+    if(url.endsWith('/choice-actor-rationales.ts')&&policy){
+      const joint="facts.kind === 'test_complete_destination_arrangement'";
+      insert(joint,joint+" || facts.kind === 'compare_reachable_positions'");
+    }
     if(url.endsWith('/observed-actor-composition.ts')&&policy){
       const key='const choices=[continued,resumeCalibration,calibration,retained,reverseExchangeOffer';
       insert(key,`globalThis.iv07.offerSource=()=>({

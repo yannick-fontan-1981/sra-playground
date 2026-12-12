@@ -4,6 +4,7 @@ on:
     branches: [docs/inner-voice-20261211]
     paths:
       - 'docs/diagnostics/inner-voice/iv07/PROTOCOL.md'
+      - 'docs/diagnostics/inner-voice/iv07/ADDENDUM.md'
 permissions:
   contents: read
 jobs:
@@ -20,6 +21,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             src
+            experiments
+            public
             scripts
             reference/v6
             docs/diagnostics/inner-voice
