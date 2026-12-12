@@ -3,7 +3,7 @@ import {readFile,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {revise,removeEach} from './control.mjs';
 
-const modes=['base','observe','active','withdraw','restore','mute','persistent'];
+const modes=['base','observe','active','withdraw','restore','mute','persistent','withoutEntry','withoutExternal'];
 const url=file=>new URL(file,import.meta.url);
 const file=url('ss11.json');
 const read=async path=>JSON.parse(await readFile(path,'utf8'));
@@ -35,7 +35,7 @@ function extract(all){
 const dir=process.argv[2];
 const data=dir?extract(await Promise.all(modes.map(async m=>(await read(join(dir,m+'.json'))).report))):await read(file);
 const {summaries:all,review}=data;
-const [b,o,a,w,r,m,p]=all;
+const [b,o,a,w,r,m,p,left,right]=all;
 const old=await read(url('../iv03/ss11.json'));
 assert.deepEqual(all.map(s=>s.mode),modes);
 for(const row of all){
@@ -57,6 +57,13 @@ assert.equal(a.firstPlan,36);
 assert.equal(a.lastTransitionDifference,61);
 assert.equal(a.firstDelay.at,51);
 assert.equal(a.firstDelay.actual,52);
+assert.deepEqual(left.event.comparison,['keep','avoid']);
+assert.deepEqual(right.event.comparison,['avoid','keep']);
+for(const cut of [w,left,right]){
+  assert.equal(cut.event.applied,false);
+  assert.equal(cut.trace,b.trace);
+  assert.equal(cut.event.remaining,a.event.remaining);
+}
 assert.deepEqual(w.event.comparison,['keep','keep']);
 assert.deepEqual(a.event.comparison,['avoid','avoid']);
 assert.deepEqual(a.event,r.event);
@@ -68,4 +75,4 @@ assert.ok(review.ablations.identified.suspend.includes('performed'));
 assert.ok(review.ablations.identified.suspend.includes('entry'));
 assert.ok(review.ablations.visible.selective.includes('performed'));
 if(dir)await writeFile(file,JSON.stringify(data,null,1)+'\n');
-console.log('SS11 L1 · 7 × 240 · 240 fields at A80 verified, temporary exclusion, withdrawal, restoration, suppression and persistent control');
+console.log('SS11 L1 · 9 × 240 · 240 fields at A80 verified, temporary exclusion, withdrawal, restoration, suppression and persistent control');

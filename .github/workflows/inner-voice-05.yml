@@ -217,7 +217,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mode: [base, observe, active, withdraw, restore, mute, persistent]
+        mode: [base, observe, active, withdraw, restore, mute, persistent, withoutEntry, withoutExternal]
     steps:
       - uses: actions/checkout@v4
         with:

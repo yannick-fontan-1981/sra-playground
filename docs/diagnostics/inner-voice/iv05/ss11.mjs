@@ -4,7 +4,7 @@ import {join} from 'node:path';
 import {run,digest} from './ss11-native.mjs';
 import {monitor} from './actor.mjs';
 const [mode,folder]=process.argv.slice(2);
-assert.ok(['base','observe','active','withdraw','restore','mute','persistent'].includes(mode));
+assert.ok(['base','observe','active','withdraw','restore','mute','persistent','withoutEntry','withoutExternal'].includes(mode));
 const observer=mode==='base'?null:monitor(mode);
 const r=await run({observer,intervention:observer?.intervene,limit:240});
 const {receipts:ts,commands,triplets,batches}=r;
@@ -46,7 +46,7 @@ await writeFile(join(folder,mode+'.json'),JSON.stringify(short({report,receipts:
 console.log('RESULT',JSON.stringify(report));
 if(observer)assert.equal(events.length,1);
 assert.ok(report.revisions.every(x=>x.key==='observed'));
-if(['base','observe','withdraw'].includes(mode)){
+if(['base','observe','withdraw','withoutEntry','withoutExternal'].includes(mode)){
   assert.deepEqual(ts.slice(0,80),archive.receipts);
   assert.equal(at80.fields,archive.base.fields);
   assert.equal(at80.closed,20);

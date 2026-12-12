@@ -1,0 +1,7 @@
+# Renforcement du retrait de preuve SS11
+
+Le premier banc a exécuté sept sessions. Les budgets et préfixes concordent, mais une faille du témoin de retrait est apparue à la relecture du code. Il calculait les deux comparaisons après retrait et empêchait aussi l'écriture par le nom de la condition. Un retour au parcours initial était donc possible même si le résultat des comparaisons n'avait pas été lu. On ne retient pas ce premier retrait comme preuve de causalité.
+
+Après les sept premiers résultats, avant deux retraits séparés supplémentaires, on fixe la correction suivante. Même droit de révision pour toutes les sessions actives, choix du seul masque à l'entrée de la comparaison. Les deux verdicts doivent conclure à une réponse acquise, avec le même retour précis. Sans preuve d'entrée, prédire respectivement « conserver, éviter ». Sans constat sur les autres cases, prédire « éviter, conserver ». Dans les deux cas, prévoir le trajet entier de référence. Ne fournir ni ordre ni préférence à la famille en l'absence de justification. Vérifier la restauration et le masquage de l'affichage sous le même arbitre. Le contrôleur commun, le critère de comparabilité, les données réservées, les plafonds et les autres protocoles restent identiques au [gel initial](PROTOCOL.md).
+
+Ces deux ablations natives sont des contrôles supplémentaires sur un épisode déjà connu. Elles ne comptent pas comme évaluations inédites. Conserver les empreintes du premier et du second banc pour vérifier que la correction du témoin ne change aucune trajectoire commune.

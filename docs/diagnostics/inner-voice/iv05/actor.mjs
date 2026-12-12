@@ -98,10 +98,16 @@ export function monitor(mode) {
     if(!alt || alt.candidate.key!==c.candidate.key || alt.exposure.verdict!=='new')return;
     const r=rationale(copy,p,c,prior,2);
     if(!r.eligible)return;
-    const applied=!['observe','withdraw'].includes(mode);
+    // Match the intervention site on the intact prefix. Give the same
+    // authority to every active arm, including both individual withdrawals.
+    // Only the comparisons that survive the assigned mask may enable it.
+    const decision=mode==='withdraw'?r.cut:mode==='restore'?r.restored:
+      mode==='withoutEntry'?r.oneAtATime[0]:mode==='withoutExternal'?r.oneAtATime[1]:r.all;
+    const applied=mode!=='observe' && decision.length===2 &&
+      decision.every(item=>item.decision==='avoid'&&item.sources.length===1&&item.sources[0]===prior.effect.after);
     const event={...summary,source:prior.n,oldGoal:prior.facts.kind,candidate:describe(o),
       replacement:describe(other.offer),rationale:r,applied,temporary:mode!=='persistent',
-      decision:mode==='withdraw'?r.cut:mode==='restore'?r.restored:r.all};
+      decision};
     events.push(event);
     if(applied){
       assert.ok(event.decision.every(d=>d.decision==='avoid'));
@@ -116,7 +122,7 @@ export function monitor(mode) {
         const row=rows[e.at-1],origin=rows[e.source-1];
         const actual=describe(v.history[e.at-1].offer);
         assert.deepEqual(actual,e.applied?e.replacement:e.candidate);
-        if(mode==='withdraw')continue;
+        if(!e.applied && mode!=='observe')continue;
         const word=x=>({status:'orange',text:x});
         row.fields.question=word('What could '+e.candidate.at(-1)+' still tell me after the earlier entry?');
         row.fields.answer=word('At A'+e.source+' the piece entered the mark. No other square changed on the final board. I still cannot see what lies under the piece.');
