@@ -2,6 +2,8 @@
 
 Synchronisation de `80a428a08cab41b47b8974761b4aec9cdeeded55` avec `405f7fb9a28a0383ff344d6c6210d88adfc98b79` après contrôle des 18 fichiers du lot depuis 0831c47d. Site observé v390, source fb4887dedcbdcac4ee15caa81985ccb423637e5d. Référence ordinaire v389 · GRIL 222 orange et SERI 162 orange. Requalifier les candidats actuels et leurs preuves indépendamment du registre de P11. Contrôler A48 et A62 avant les 33 motifs modifiés de SERI.
 
+Série de diagnostic · Le registre ordinaire antérieur contient 31/48/0 signatures sur GRIL et 7/49/12 sur SERI. Les certificats de P11 ne remplacent pas ces entrées. Le contrôle natif [audit.mjs](pass-12/audit.mjs) compare les clauses en cours, les textes hérités, les preuves et les digests du choix complet aux lectures de P11.
+
 # SIC · lot 4 · livraison v389
 
 [PR 323 fusionnée](https://github.com/yannick-fontan-1981/sra-playground/pull/323) et [site privé publié](https://sra-playground.yannick-fontan.chatgpt.site). La branche `codex/sic-clarity-lot-4` a livré les 21 jeux. [Main intégré](https://github.com/yannick-fontan-1981/sra-playground/commit/0831c47de2efed3467355569a24bf52a3ac141e9) `0831c47de2efed3467355569a24bf52a3ac141e9`. Commit local et distant Sites `094653f54428c25ce0a52314a46d3d1c19ff869c`. Arbre partagé `53bd9a3992537a4d307cbd331a1f27c966c7f5d1`. Accès privé inchangé, révision 3.

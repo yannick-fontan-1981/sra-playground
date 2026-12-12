@@ -1,0 +1,44 @@
+name: SIC lot 4 P12 · chronological evidence
+on:
+  push:
+    branches: [codex/sic-clarity-lot-4]
+    paths:
+      - '.github/workflows/sic-lot4-p12.yml'
+      - 'docs/diagnostics/sic-clarity-lot-4/pass-12/audit.mjs'
+      - 'docs/diagnostics/sic-clarity-lot-4/pass-12/check.json'
+permissions:
+  contents: read
+env:
+  D: docs/diagnostics/sic-clarity-lot-4
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Replay GRIL then SERI from L1
+        env:
+          SIC_REPLAY_REFERENCES: docs/architecture/sic-replay-reference-levels-20261126.json
+        run: |
+          mkdir /tmp/p12
+          npm ci >/tmp/install.log
+          node scripts/prepare-python.mjs >/tmp/python.log
+          node scripts/check-sic-choice-rationale.mjs GRIL,SERI auto /tmp/p12/native.jsonl 1 sic > /tmp/p12/run.log || { tail -c 600 /tmp/p12/run.log; exit 1; }
+          git diff --exit-code --stat
+      - name: Compare current clauses with the P11 readings and historical tokens
+        run: |
+          sed '/^if (task===/,$d' "$D/delivery/ordinary.mjs" > /tmp/p12/reference.mjs
+          echo 'export { reference, previous };' >> /tmp/p12/reference.mjs
+          node "$D/pass-12/audit.mjs" /tmp/p12/native.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lot4-P12-native-${{ github.sha }}
+          path: /tmp/p12
+          retention-days: 30
