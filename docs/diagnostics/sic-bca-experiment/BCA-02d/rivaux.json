@@ -1,0 +1,494 @@
+[
+  {
+    "layout": {
+      "cue": "rim",
+      "cross": false,
+      "turn": 0
+    },
+    "receipts": [
+      {
+        "receipt": "normal",
+        "seal": "e99a51132f0e7e528d38467a3a5226cd979fd3d130bf8745cf6fee21b29bb8b6",
+        "point": [
+          31,
+          54
+        ],
+        "result": "readers_restored",
+        "status": {
+          "terminal": null,
+          "phase": "board",
+          "visits": 1
+        }
+      },
+      {
+        "receipt": "passive",
+        "seal": "e99a51132f0e7e528d38467a3a5226cd979fd3d130bf8745cf6fee21b29bb8b6",
+        "point": [
+          31,
+          54
+        ],
+        "result": "no_visible_effect",
+        "status": {
+          "terminal": null,
+          "phase": "receipt",
+          "visits": 1
+        }
+      },
+      {
+        "receipt": "trap",
+        "seal": "e99a51132f0e7e528d38467a3a5226cd979fd3d130bf8745cf6fee21b29bb8b6",
+        "point": [
+          31,
+          54
+        ],
+        "result": "other_change",
+        "status": {
+          "terminal": "wrong",
+          "phase": "receipt",
+          "visits": 1
+        }
+      }
+    ],
+    "reuse": {
+      "moved": "49,54",
+      "without": "hold",
+      "tie": "hold"
+    },
+    "rectangle": {
+      "pre": "hold",
+      "returned": "board"
+    },
+    "access": [
+      {
+        "visible": true,
+        "operative": true,
+        "pre": "ae552a4fce7116d0743a641ada7f35d752f08e5a91f3dd790fe8aee34adfa65b",
+        "proposed": "open",
+        "effect": "bank_visible",
+        "reply": "15,40"
+      },
+      {
+        "visible": true,
+        "operative": false,
+        "pre": "ae552a4fce7116d0743a641ada7f35d752f08e5a91f3dd790fe8aee34adfa65b",
+        "proposed": "open",
+        "effect": "no_visible_effect",
+        "reply": null
+      },
+      {
+        "visible": false,
+        "operative": true,
+        "pre": "d148a56def7ebe1b5c84181cf5d088611bc8378ed8f2e0d1e49c852caf8f17c3",
+        "proposed": "hold",
+        "effect": "bank_visible",
+        "reply": "15,40"
+      },
+      {
+        "visible": false,
+        "operative": false,
+        "pre": "d148a56def7ebe1b5c84181cf5d088611bc8378ed8f2e0d1e49c852caf8f17c3",
+        "proposed": "hold",
+        "effect": "no_visible_effect",
+        "reply": null
+      }
+    ],
+    "animation": {
+      "sameImage": true,
+      "before": "open",
+      "after": "hold"
+    },
+    "headers": [
+      {
+        "header": "one",
+        "seal": "ae552a4fce7116d0743a641ada7f35d752f08e5a91f3dd790fe8aee34adfa65b",
+        "requestSeen": true,
+        "reply": "15,40"
+      },
+      {
+        "header": "none",
+        "seal": "ae552a4fce7116d0743a641ada7f35d752f08e5a91f3dd790fe8aee34adfa65b",
+        "requestSeen": false,
+        "reply": null
+      },
+      {
+        "header": "double",
+        "seal": "ae552a4fce7116d0743a641ada7f35d752f08e5a91f3dd790fe8aee34adfa65b",
+        "requestSeen": false,
+        "reply": null
+      }
+    ],
+    "conflict": {
+      "after": "hold",
+      "kept": "83d47eecb3a6c5f9877a4a35129f4a67f85063799d731c9d059646acddd0c027"
+    }
+  },
+  {
+    "layout": {
+      "cue": "inset",
+      "cross": true,
+      "turn": 1
+    },
+    "receipts": [
+      {
+        "receipt": "normal",
+        "seal": "a4673e0e5e9e736e4b9ef3d09b280302dcdd2b4361f7bf432715fd5d094ee919",
+        "point": [
+          9,
+          31
+        ],
+        "result": "readers_restored",
+        "status": {
+          "terminal": null,
+          "phase": "board",
+          "visits": 1
+        }
+      },
+      {
+        "receipt": "passive",
+        "seal": "a4673e0e5e9e736e4b9ef3d09b280302dcdd2b4361f7bf432715fd5d094ee919",
+        "point": [
+          9,
+          31
+        ],
+        "result": "no_visible_effect",
+        "status": {
+          "terminal": null,
+          "phase": "receipt",
+          "visits": 1
+        }
+      },
+      {
+        "receipt": "trap",
+        "seal": "a4673e0e5e9e736e4b9ef3d09b280302dcdd2b4361f7bf432715fd5d094ee919",
+        "point": [
+          9,
+          31
+        ],
+        "result": "other_change",
+        "status": {
+          "terminal": "wrong",
+          "phase": "receipt",
+          "visits": 1
+        }
+      }
+    ],
+    "reuse": {
+      "moved": "9,49",
+      "without": "hold",
+      "tie": "hold"
+    },
+    "rectangle": {
+      "pre": "hold",
+      "returned": "board"
+    },
+    "access": [
+      {
+        "visible": true,
+        "operative": true,
+        "pre": "19789a41ced7ccbe4a28261c10470589e5b0ca939db308d79fc07e0d6e7d5708",
+        "proposed": "open",
+        "effect": "bank_visible",
+        "reply": "23,15"
+      },
+      {
+        "visible": true,
+        "operative": false,
+        "pre": "19789a41ced7ccbe4a28261c10470589e5b0ca939db308d79fc07e0d6e7d5708",
+        "proposed": "open",
+        "effect": "no_visible_effect",
+        "reply": null
+      },
+      {
+        "visible": false,
+        "operative": true,
+        "pre": "6c212765a1b99719dcf4618d7395bdde0c6937b81095c3ce75557cfdd73e9f21",
+        "proposed": "hold",
+        "effect": "bank_visible",
+        "reply": "23,15"
+      },
+      {
+        "visible": false,
+        "operative": false,
+        "pre": "6c212765a1b99719dcf4618d7395bdde0c6937b81095c3ce75557cfdd73e9f21",
+        "proposed": "hold",
+        "effect": "no_visible_effect",
+        "reply": null
+      }
+    ],
+    "animation": {
+      "sameImage": true,
+      "before": "open",
+      "after": "hold"
+    },
+    "headers": [
+      {
+        "header": "one",
+        "seal": "19789a41ced7ccbe4a28261c10470589e5b0ca939db308d79fc07e0d6e7d5708",
+        "requestSeen": true,
+        "reply": "23,15"
+      },
+      {
+        "header": "none",
+        "seal": "19789a41ced7ccbe4a28261c10470589e5b0ca939db308d79fc07e0d6e7d5708",
+        "requestSeen": false,
+        "reply": null
+      },
+      {
+        "header": "double",
+        "seal": "19789a41ced7ccbe4a28261c10470589e5b0ca939db308d79fc07e0d6e7d5708",
+        "requestSeen": false,
+        "reply": null
+      }
+    ],
+    "conflict": {
+      "after": "hold",
+      "kept": "a468e44f92a7cf82b7b8bc4198be6549f8685140c7f8b6f54df826be14b2046f"
+    }
+  },
+  {
+    "layout": {
+      "cue": "rim",
+      "cross": true,
+      "turn": 2
+    },
+    "receipts": [
+      {
+        "receipt": "normal",
+        "seal": "13bebf912b377ba6a38db9263930dc4acc1f895704f36e3c8713a0da94ef63de",
+        "point": [
+          32,
+          9
+        ],
+        "result": "readers_restored",
+        "status": {
+          "terminal": null,
+          "phase": "board",
+          "visits": 1
+        }
+      },
+      {
+        "receipt": "passive",
+        "seal": "13bebf912b377ba6a38db9263930dc4acc1f895704f36e3c8713a0da94ef63de",
+        "point": [
+          32,
+          9
+        ],
+        "result": "no_visible_effect",
+        "status": {
+          "terminal": null,
+          "phase": "receipt",
+          "visits": 1
+        }
+      },
+      {
+        "receipt": "trap",
+        "seal": "13bebf912b377ba6a38db9263930dc4acc1f895704f36e3c8713a0da94ef63de",
+        "point": [
+          32,
+          9
+        ],
+        "result": "other_change",
+        "status": {
+          "terminal": "wrong",
+          "phase": "receipt",
+          "visits": 1
+        }
+      }
+    ],
+    "reuse": {
+      "moved": "14,9",
+      "without": "hold",
+      "tie": "hold"
+    },
+    "rectangle": {
+      "pre": "hold",
+      "returned": "board"
+    },
+    "access": [
+      {
+        "visible": true,
+        "operative": true,
+        "pre": "7c207e16c36b439d56d59ef5d60240e485e3c3e7f64c09df7b6957fba587aadc",
+        "proposed": "open",
+        "effect": "bank_visible",
+        "reply": "48,23"
+      },
+      {
+        "visible": true,
+        "operative": false,
+        "pre": "7c207e16c36b439d56d59ef5d60240e485e3c3e7f64c09df7b6957fba587aadc",
+        "proposed": "open",
+        "effect": "no_visible_effect",
+        "reply": null
+      },
+      {
+        "visible": false,
+        "operative": true,
+        "pre": "5dc77a60d85bd035e59e8b59037d6279fc760526b43d46c64c8ec2384c2a0f63",
+        "proposed": "hold",
+        "effect": "bank_visible",
+        "reply": "48,23"
+      },
+      {
+        "visible": false,
+        "operative": false,
+        "pre": "5dc77a60d85bd035e59e8b59037d6279fc760526b43d46c64c8ec2384c2a0f63",
+        "proposed": "hold",
+        "effect": "no_visible_effect",
+        "reply": null
+      }
+    ],
+    "animation": {
+      "sameImage": true,
+      "before": "open",
+      "after": "hold"
+    },
+    "headers": [
+      {
+        "header": "one",
+        "seal": "7c207e16c36b439d56d59ef5d60240e485e3c3e7f64c09df7b6957fba587aadc",
+        "requestSeen": true,
+        "reply": "48,23"
+      },
+      {
+        "header": "none",
+        "seal": "7c207e16c36b439d56d59ef5d60240e485e3c3e7f64c09df7b6957fba587aadc",
+        "requestSeen": false,
+        "reply": null
+      },
+      {
+        "header": "double",
+        "seal": "7c207e16c36b439d56d59ef5d60240e485e3c3e7f64c09df7b6957fba587aadc",
+        "requestSeen": false,
+        "reply": null
+      }
+    ],
+    "conflict": {
+      "after": "hold",
+      "kept": "2d9836f60294ef7a69c9ee3edbabe3abca9f78b099906a28cd1d26d3ed78965a"
+    }
+  },
+  {
+    "layout": {
+      "cue": "inset",
+      "cross": false,
+      "turn": 3
+    },
+    "receipts": [
+      {
+        "receipt": "normal",
+        "seal": "38c3ac429881f56eb0a6f1eb505e51522deb7964b2304d1fd457ae7234b5685c",
+        "point": [
+          54,
+          32
+        ],
+        "result": "readers_restored",
+        "status": {
+          "terminal": null,
+          "phase": "board",
+          "visits": 1
+        }
+      },
+      {
+        "receipt": "passive",
+        "seal": "38c3ac429881f56eb0a6f1eb505e51522deb7964b2304d1fd457ae7234b5685c",
+        "point": [
+          54,
+          32
+        ],
+        "result": "no_visible_effect",
+        "status": {
+          "terminal": null,
+          "phase": "receipt",
+          "visits": 1
+        }
+      },
+      {
+        "receipt": "trap",
+        "seal": "38c3ac429881f56eb0a6f1eb505e51522deb7964b2304d1fd457ae7234b5685c",
+        "point": [
+          54,
+          32
+        ],
+        "result": "other_change",
+        "status": {
+          "terminal": "wrong",
+          "phase": "receipt",
+          "visits": 1
+        }
+      }
+    ],
+    "reuse": {
+      "moved": "54,14",
+      "without": "hold",
+      "tie": "hold"
+    },
+    "rectangle": {
+      "pre": "hold",
+      "returned": "board"
+    },
+    "access": [
+      {
+        "visible": true,
+        "operative": true,
+        "pre": "a31a5282ebe01dbd5337bb19cf16f39aadbb3998c329027379664584f149c6d8",
+        "proposed": "open",
+        "effect": "bank_visible",
+        "reply": "40,48"
+      },
+      {
+        "visible": true,
+        "operative": false,
+        "pre": "a31a5282ebe01dbd5337bb19cf16f39aadbb3998c329027379664584f149c6d8",
+        "proposed": "open",
+        "effect": "no_visible_effect",
+        "reply": null
+      },
+      {
+        "visible": false,
+        "operative": true,
+        "pre": "2eda3bed11d6efee2e520ce6cba088f11a648b288f0e73a9df3551869860da6d",
+        "proposed": "hold",
+        "effect": "bank_visible",
+        "reply": "40,48"
+      },
+      {
+        "visible": false,
+        "operative": false,
+        "pre": "2eda3bed11d6efee2e520ce6cba088f11a648b288f0e73a9df3551869860da6d",
+        "proposed": "hold",
+        "effect": "no_visible_effect",
+        "reply": null
+      }
+    ],
+    "animation": {
+      "sameImage": true,
+      "before": "open",
+      "after": "hold"
+    },
+    "headers": [
+      {
+        "header": "one",
+        "seal": "a31a5282ebe01dbd5337bb19cf16f39aadbb3998c329027379664584f149c6d8",
+        "requestSeen": true,
+        "reply": "40,48"
+      },
+      {
+        "header": "none",
+        "seal": "a31a5282ebe01dbd5337bb19cf16f39aadbb3998c329027379664584f149c6d8",
+        "requestSeen": false,
+        "reply": null
+      },
+      {
+        "header": "double",
+        "seal": "a31a5282ebe01dbd5337bb19cf16f39aadbb3998c329027379664584f149c6d8",
+        "requestSeen": false,
+        "reply": null
+      }
+    ],
+    "conflict": {
+      "after": "hold",
+      "kept": "bf4e50a38271178bfaae1fb42f724ea5193f175f18c1b03a1847e253e03cdadb"
+    }
+  }
+]

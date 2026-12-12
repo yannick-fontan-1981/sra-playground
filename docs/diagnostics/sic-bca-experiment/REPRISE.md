@@ -1,3 +1,7 @@
+# BCA-02d · Série 3 · L’apparence d’une commande
+
+Après [06c4b7f1](https://github.com/yannick-fontan-1981/sra-playground/commit/06c4b7f14b6b519bc5ce4fcb16ef6c2f0134349a), [contre-exemples](BCA-02d/rivaux.md). Quatre départages par mémoire d’un retour déplacé. Le même premier essai peut aussi être terminal dans quatre mondes construits. Une tuile fixe sait ouvrir et une tuile changeante peut rester passive. Quatre refus dus à un cadre rectangulaire conservés. Vérification par `node rivaux.mjs | cmp - rivaux.json`. Suite, opposer les coûts de l’ouverture et de la protection contre une demande révisable.
+
 # BCA-02d · Série 2 · Retours et ouverture sur les archives
 
 Après [640be18d](https://github.com/yannick-fontan-1981/sra-playground/commit/640be18d364b767f655cb7736bd31ba0a6a1d9b2), [quatre relectures, deux histoires](BCA-02d/conduites.md). Les propositions isolées d’A2, A7 et A9 atteignent les écrans d’A5, A8 et A52. À A9, masquer la différence locale rend l’observateur indécis. Sur la banque, le premier essai à gauche termine déjà la partie en échec dans la variante B. Les deux reçus sont reproductibles. Prochaine série, chercher les faux retours, les faux verrous et les commandes ambiguës.
