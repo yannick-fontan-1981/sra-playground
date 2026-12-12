@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 7271e91e65121ef433e1ff94d66870b32095aa19
+          ref: 1e98e07d643287863ee7743ad6dd42fdd2696c3c
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -20,7 +20,7 @@ jobs:
       - name: Build the exact qualified source
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD^{tree})" = "0fb28498c9512eb4e607d177f7c407fa4e5cb09c"
+          test "$(git rev-parse HEAD^{tree})" = "219e2d66f5c960e94b7b917933379e7cfdd9983b"
           npm ci > /tmp/install.log
           npm run build > /tmp/build.log 2>&1 || { tail -30 /tmp/build.log | cut -c1-200; exit 1; }
           git diff --exit-code --stat
@@ -39,8 +39,8 @@ jobs:
           "$RUNNER_TEMP/browser-runtime/node_modules/.bin/playwright" install chromium >> /tmp/playwright.log 2>&1
           source=$(cat /tmp/bundle/source.sha)
           echo "Workflow $GITHUB_SHA · measured source $source"
-          test "$source" = "7271e91e65121ef433e1ff94d66870b32095aa19"
-          test "$(git rev-parse HEAD^{tree})" = "0fb28498c9512eb4e607d177f7c407fa4e5cb09c"
+          test "$source" = "9fe0ebee4815d335242ff37644c33107efe453bf"
+          test "$(git rev-parse HEAD^{tree})" = "cf1860581089223135591b537e363d480fba799f"
           GITHUB_SHA="$source" node scripts/verify-sic-lot1-ordinary.mjs browser /tmp/bundle/timelines ISOS,GIGO
       - uses: actions/upload-artifact@v4
         if: always()
