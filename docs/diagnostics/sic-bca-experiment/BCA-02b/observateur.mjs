@@ -7,14 +7,15 @@ const identity=ss=>ss.map(s=>s.source).sort().join('/');
 const edge=({source,control})=>[source,control].join('@');
 
 export function observe(initial,mask='all') {
-  let view=analyse(initial), subjects=[], facts=[], board, forecast;
-  const disputed=new Set(), rejected=new Set();
+  let view=analyse(initial), subjects=[], facts=[], board, forecast, proposed;
+  const disputed=new Set(), rejected=new Set(), inert=new Set();
 
   function refresh() {
+    proposed=null;
     board=bindings(view);
     if(!board) return;
     if(identity(subjects)!==identity(board.subjects)) {
-      facts=[]; disputed.clear(); rejected.clear();
+      facts=[]; disputed.clear(); rejected.clear(); inert.clear();
     }
     subjects=board.subjects;
   }
@@ -26,10 +27,13 @@ export function observe(initial,mask='all') {
     const sources=subjects.map(s=>s.source);
     const scene={sources,links:board?.links??[],requests:bank?.requests??[],choices:bank?.choices??[]};
     const excluded=new Set(scene.links.filter(l=>rejected.has(edge(l))).map(l=>l.control));
+    // A failed point disqualifies only that proposal on the same grid.
+    for(const c of scene.choices) if(inert.has(view.hash+'@'+c.control)) excluded.add(c.control);
     // Use the existing comparison contract, including its full coverage condition.
     const compare=!!(subjects.length && (board || bank));
     const trial=compare ? compareExpectations(scene,facts,excluded,mask) : null;
     const decision=trial && (trial.kind==='reply' || trial.kind==='measure') ? trial : null;
+    proposed=decision;
     return structuredClone({frame:view.hash,board,bank,compare,trial,decision,facts});
   }
 
@@ -37,9 +41,10 @@ export function observe(initial,mask='all') {
     if(forecast) throw Error('A return is pending');
     const links=board?addressed(board,xy):[];
     const link=links.length===1 && !rejected.has(edge(links[0])) ? links[0] : null;
-    forecast={xy:[...xy],prior:view.hash,links,link,
-      hypotheses:link?['navigation_without_binding','new_subject_copy_with_sample']:[],
-      deadline:link?'next_observation':null};
+    const reply=proposed?.kind==='reply' && proposed.control===xy.join(',') ? proposed.control : null;
+    forecast={reply,xy:[...xy],prior:view.hash,links,link,
+      hypotheses:link?['navigation_without_binding','new_subject_copy_with_sample']:reply?['immediate_progress','inert_control']:[],
+      deadline:link || reply?'next_observation':null};
     return structuredClone(forecast);
   }
 
@@ -48,6 +53,11 @@ export function observe(initial,mask='all') {
     const next=analyse(rows), {link,links,xy,prior}=forecast;
     const result={changed:next.hash!==prior,after:next.hash,
       link:links.length>1?'ambiguous':links.length?'suspended':'untested',measurement:'untested'};
+    if(forecast.reply) {
+      // A different picture alone does not prove acceptance or game credit.
+      result.reply=result.changed?'change_only':'no_immediate_progress';
+      if(!result.changed) inert.add(prior+'@'+forecast.reply);
+    }
     if(link) {
       const witness=evidence(view,next,subjects);
       result.evidence=witness;

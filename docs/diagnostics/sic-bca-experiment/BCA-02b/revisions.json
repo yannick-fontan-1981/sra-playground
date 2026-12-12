@@ -12,7 +12,8 @@
       "selected": "15,40",
       "expected": "48,40",
       "falseReply": true,
-      "repeatedAfterNoChange": true
+      "repeatedAfterNoChange": false,
+      "otherDemandPreserved": true
     }
   },
   {
@@ -28,7 +29,8 @@
       "selected": "15,40",
       "expected": "48,40",
       "falseReply": true,
-      "repeatedAfterNoChange": true
+      "repeatedAfterNoChange": false,
+      "otherDemandPreserved": true
     }
   },
   {
@@ -44,7 +46,8 @@
       "selected": "15,40",
       "expected": "48,40",
       "falseReply": true,
-      "repeatedAfterNoChange": true
+      "repeatedAfterNoChange": false,
+      "otherDemandPreserved": true
     }
   },
   {
@@ -60,7 +63,8 @@
       "selected": "15,40",
       "expected": "48,40",
       "falseReply": true,
-      "repeatedAfterNoChange": true
+      "repeatedAfterNoChange": false,
+      "otherDemandPreserved": true
     }
   }
 ]

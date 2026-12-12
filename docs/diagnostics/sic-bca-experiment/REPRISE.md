@@ -1,3 +1,9 @@
+# BCA-02b · Série 5 · Inversion réelle et faux déclenchements
+
+[Quatre préfixes et contrôle sur Prismes](BCA-02b/prefixes.json). Cinq gestes imposés, dont les deux lectures en ordre normal puis inverse. À écran final identique, les quatre clics de réponse isolés donnent WIN. Le sujet demandé est lu en premier puis en second. La navigation est fournie. Aucun crédit autonome.
+
+Sur 29 vues préalables de Prismes, l’adaptateur des conduites fait deux fausses propositions, à A6 et A20. Dans les deux cas, tester (15,14) sur une copie ne modifie aucun pixel final. Après un clic de réponse proposé sans changement visible, l’observateur s’abstient désormais de reproposer ce centre à vue identique. L’hypothèse d’exclusion le trompe toujours au premier choix. [Vérifications](BCA-02b/verifier.sh) réussies. Prochaine opération, contrôler aussi la révision des tentatives de lecture et le cas d’une marque encadrée.
+
 # BCA-02b · Série 4 · Portée du rappel d’A17
 
 [Analyse de Prismes](BCA-02b/prismes.md) et [preuve](BCA-02b/prismes.json). Depuis BCA-02b, `node prismes.mjs | cmp - prismes.json`. Les 29 tickets sont réconciliés. A20 réfute la prédiction de séparation inconditionnelle. À A21 la séparation n’est pas lisible, la mesure du second losange est confirmée.

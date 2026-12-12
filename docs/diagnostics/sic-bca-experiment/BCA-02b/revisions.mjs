@@ -88,11 +88,17 @@ for(const page of [true,false]) for(const cue of ['rim','inset']) {
   assert.notEqual(selected,reject);
   const idle=step(rival,at(selected),g.final);
   assert.equal(idle.outcome.changed,false);
-  assert.equal(rival.consider().decision.control,selected);
+  assert.equal(idle.outcome.reply,'no_immediate_progress');
+  assert.deepEqual(rival.consider().facts,original.facts);
+  assert.equal(rival.consider().decision,null);
+  // A separate request is not poisoned by the failure of the previous point.
+  const otherDemand=fixture({request:1});
+  passive(rival,otherDemand.final);
+  assert.equal(rival.consider().decision.control,String(otherDemand.answer));
   checks.push({page,cue,linkReversal:true,commandReused:trial.pre.decision.control,
     brokenLink:retry.outcome.link,conflict:c.outcome.measurement,
     preserved:c.outcome.facts.length,missingOther:'abstain',
-    incompatibleConvention:{selected,expected:reject,falseReply:true,repeatedAfterNoChange:true}});
+    incompatibleConvention:{selected,expected:reject,falseReply:true,repeatedAfterNoChange:false,otherDemandPreserved:true}});
 }
 function at(s) {return s.split(',').map(Number);}
 console.log(JSON.stringify(checks,null,2));

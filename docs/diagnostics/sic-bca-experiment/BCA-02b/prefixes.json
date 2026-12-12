@@ -1,0 +1,105 @@
+{
+  "fixedPrefixes": [
+    {
+      "variant": "A",
+      "order": [
+        1,
+        5,
+        6,
+        8,
+        52
+      ],
+      "readers": [
+        "10,51",
+        "52,51"
+      ],
+      "requestedReading": 1,
+      "choice": "16,39",
+      "view": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486",
+      "isolatedReturn": "WIN"
+    },
+    {
+      "variant": "B",
+      "order": [
+        1,
+        5,
+        6,
+        8,
+        52
+      ],
+      "readers": [
+        "10,51",
+        "52,51"
+      ],
+      "requestedReading": 1,
+      "choice": "47,39",
+      "view": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486",
+      "isolatedReturn": "WIN"
+    },
+    {
+      "variant": "A",
+      "order": [
+        6,
+        8,
+        1,
+        5,
+        52
+      ],
+      "readers": [
+        "52,51",
+        "10,51"
+      ],
+      "requestedReading": 2,
+      "choice": "16,39",
+      "view": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486",
+      "isolatedReturn": "WIN"
+    },
+    {
+      "variant": "B",
+      "order": [
+        6,
+        8,
+        1,
+        5,
+        52
+      ],
+      "readers": [
+        "52,51",
+        "10,51"
+      ],
+      "requestedReading": 2,
+      "choice": "47,39",
+      "view": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486",
+      "isolatedReturn": "WIN"
+    }
+  ],
+  "otherInterface": {
+    "opportunities": 29,
+    "actualCommandsWithReadingHypothesis": 0,
+    "abstentions": 27,
+    "falseOffers": [
+      {
+        "n": 6,
+        "grid": "7efdd5612f486ed30935cf2a09355ce15e6830ffe08e55051197cda8deba2e96",
+        "proposed": "15,14",
+        "recorded": [
+          12,
+          36
+        ],
+        "changed": false,
+        "creditDelta": 0
+      },
+      {
+        "n": 20,
+        "grid": "fe69a752b7b07ba2d298fbd20e5432a96686688533270abd8ae72c9979c503fb",
+        "proposed": "15,14",
+        "recorded": [
+          12,
+          36
+        ],
+        "changed": false,
+        "creditDelta": 0
+      }
+    ]
+  }
+}
