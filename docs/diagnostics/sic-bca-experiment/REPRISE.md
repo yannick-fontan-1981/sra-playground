@@ -1,3 +1,7 @@
+# BCA-02d · Série 6 · Prix d’une récupération
+
+Après `b5be7b5b`, [32 conditions à règles stipulées](BCA-02d/cout.md). Ouvrir coûte un geste si la question tient, cinq si elle change et qu’une récupération fonctionne. Compléter d’abord en coûte trois. Une sortie semblable au retour soumet 32 erreurs dans le piège. Le pupitre retrouvé n’atteste pas la disponibilité d’un lecteur. Reçu cout régénéré et comparé. Étape suivante, relecture, risque de dépôt et retraits à preuve égale.
+
 # BCA-02d · Série 5 · Coût sur copies du jeu
 
 Après `6adb1acd`, [interventions locales](BCA-02d/copies.md). Sur les deux historiques, l’essai A9 atteint la grille des choix 43 gestes plus tôt. Après A52, essayer le futur point d’exploration dépose une réponse et perd en B. Les quatre préfixes permutés confirment l’accès après complément uniquement. Reçu copies reproduit à l’octet. Étape suivante, changer la règle d’accès et la possibilité de revenir sans changer le préfixe.
