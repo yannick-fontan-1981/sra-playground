@@ -3097,7 +3097,8 @@ export function renderResolutionSummary(panel: HTMLElement, levels: readonly Res
         const detail = document.createElement('details'), caption = document.createElement('summary');
         detail.dataset.sicPhase = `${level.level}:${phase.action}:comparison`;
         detail.open = expanded.get(detail.dataset.sicPhase) ?? false;
-        caption.textContent = `Compare tool and piece · action ${phase.action}`;
+        caption.textContent = phase.reading.comparison.spatial ? `Compare the boards · action ${phase.action}`
+          : `Compare tool and piece · action ${phase.action}`;
         detail.append(caption, renderFrames([['Before', before], ['After', after]], palette));
         row.append(detail);
         const next = level.timeline.find(step => step.action === phase.action + 1);
@@ -3105,7 +3106,8 @@ export function renderResolutionSummary(panel: HTMLElement, levels: readonly Res
           const link = document.createElement('button');
           link.type = 'button';
           link.className = 'sic-resolution-evidence-link';
-          link.textContent = `See the movement test · action ${next.action}`;
+          link.textContent = next.reading.comparison.spatial ? `Compare the next change · action ${next.action}`
+            : `See the movement test · action ${next.action}`;
           link.addEventListener('click', () => {
             openAction(next.action, level.level);
             const target = content.querySelector<HTMLDetailsElement>(`[data-sic-phase="${level.level}:${next.action}:comparison"]`);

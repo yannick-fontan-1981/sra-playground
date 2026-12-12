@@ -138,9 +138,37 @@ async function proof(page, data, report) {
   report.links.push({from:195,to:196,opened:'5:196:comparison'});
 }
 
+// Check both complete public boards, then follow a real consecutive comparison.
+async function inspectSpatialProof(page, data, report, level) {
+  const selector = '[data-sic-resolution-action] details[data-sic-phase$=":comparison"]';
+  const pairs = await page.locator(selector).evaluateAll(ds=>ds.map(d=>({
+    sequence:Number(d.closest('[data-sic-resolution-action]').dataset.sicResolutionAction),
+    linked:Array.from(d.parentElement.querySelectorAll('button')).some(b=>b.textContent.startsWith('Compare the next change'))
+  })));
+  const source = pairs.find(x=>x.linked);
+  if (!source) return;
+  const row = n=>page.locator('[data-sic-resolution-action="'+n+'"]');
+  const frames = [];
+  for (const n of [source.sequence,source.sequence+1]) {
+    const detail = row(n).locator('[data-sic-phase="'+level+':'+n+':comparison"]');
+    if (n===source.sequence) await openDetails(detail);
+    else assert.ok(await detail.evaluate(d=>d.open));
+    const op=data.actions[n-1], shown=await images(detail.locator('canvas'));
+    assert.deepEqual(shown,[op.before,op.after].map(rows=>rgba(rows,data.palette)));
+    frames.push(shown);
+    if (n===source.sequence) {
+      await row(n).screenshot({path:join(directory,report.game+'-L'+level+'-comparison.png')});
+      await row(n).getByRole('button',{name:'Compare the next change · action '+(n+1),exact:true}).click();
+      assert.equal(await page.evaluate(()=>document.activeElement.dataset.sicResolutionAction),String(n+1));
+    }
+  }
+  assert.equal(frames[0][1],frames[1][0]);
+  report.links.push({level,from:source.sequence,to:source.sequence+1,frames});
+}
+
 async function inspect(page, game, report) {
   const session=pinned(game), data=reference(game);
-  const reviewedDigests=new Set(read('src/sic/decision-reading-reviews.json'));
+  const reviewedDigests=new Set([...read('src/sic/decision-reading-reviews.json'),...read('src/sic/spatial-reading-reviews.json')]);
   assert.equal(data.sourceSha,session.sourceSha);
   report.start=Date.now();
   report.url='/?game='+game+'&runThrough='+session.target+'#playground';
@@ -214,6 +242,7 @@ async function inspect(page, game, report) {
     }
     assert.equal(report.rows.length-initial,actions,game+' L'+level);
     if (game==='DC22' && level===5) await proof(page,data,report);
+    if (['ISOS','GIGO'].includes(game)) await inspectSpatialProof(page,data,report,level);
   }
   assert.equal(report.rows.length,session.actions);
   const counts=Object.fromEntries(channels.map(field=>[field,[0,0,0]]));
@@ -261,9 +290,22 @@ async function inspect(page, game, report) {
   }
   assert.deepEqual(coverage,channels.map(k=>[k,...counts[k]]));
   const expectedCounts=read(root+'ordinary-admissions.json').find(x=>x.game===game);
+  const target = read(root+'campaign-11/qualified.json')[game];
+  if (target) {
+    assert.ok(report.links.length>0,game+' comparison links');
+    const spatial = new Set(read('src/sic/spatial-reading-reviews.json'));
+    const bound=report.rows.flatMap(x=>x.fields.filter(f=>spatial.has(f.variant?.replace(/^reading-/,''))));
+    console.log('SPATIAL',game,bound.length,report.links.length);
+    assert.equal(bound.length,target.signed);
+    for(const row of report.rows) {
+      const fallback=row.fields.filter(f=>f.orange);
+      for(const field of fallback) assert.match(field.text,/^Prewritten explanation · .+/);
+      if(fallback.length) console.log('RETAINED',game,row.sequence,fallback.map(f=>f.field).join(','));
+    }
+  }
   for (const [j,field] of channels.entries()) {
     const sum=['prior','exact','reading','variant'].reduce((s,k)=>s+expectedCounts[k][j],0);
-    assert.deepEqual(counts[field],[sum,expectedCounts.orange[j],0],game+' '+field);
+    assert.deepEqual(counts[field],target ? [session.actions-target.orange[j],target.orange[j],0] : [sum,expectedCounts.orange[j],0],game+' '+field);
   }
   if (game==='SS04') {
     assert.ok(report.reset);
@@ -349,7 +391,7 @@ if (task==='plan') {
   for (const [,d] of events.sort(([a],[b])=>a-b)) peak=Math.max(peak,running+=d);
   assert.deepEqual([total.levels,total.actions,total.reset,total.composed+total.orange,total.absent],
     request.mode==='pilot'?[6,630,0,1890,0]:[136,3886,1,11661,0]);
-  if(request.mode==='all') assert.deepEqual([total.composed,total.orange],[6619,5042]);
+  if(request.mode==='all') assert.deepEqual([total.composed,total.orange],[6868,4793]);
   const output={sha,request,total,peak,replayMs,wallMs:Math.max(...results.map(x=>x.end))-Math.min(...results.map(x=>x.start)),results};
   writeFileSync(join(directory,'ordinary.json'),JSON.stringify(output,null,2));
   console.log('LOT1_TOTAL '+JSON.stringify({...output,results:undefined}));
