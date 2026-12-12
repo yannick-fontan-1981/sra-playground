@@ -2,6 +2,17 @@
 
 Branche expérimentale `experiment/sic-bca-prsm-20261211` depuis `e11361eafc109901e2beeaf1a0eb017d51dd500e`. [Pilote documentaire](https://github.com/yannick-fontan-1981/sra-playground/tree/f3ea22ce8a93cece31b43d226680d86434e62d1d/docs/diagnostics/sic-coherences-attendues). Aucun changement du jeu, des seuils, du site, des évaluations G01–G03 ou d’EBG.
 
+## Contrôle de livraison · suivi séparé de la PR
+
+Source corrigée `fe07da95e41fdef7ce367acaf63b586d34a156d8`, puis synchronisée avec le lot 2 à `2223efa916ab7c36fc0578a453d536589408455b` sur [la PR 328](https://github.com/yannick-fontan-1981/sra-playground/pull/328). L’arbre des deux intégrations testées est identique, `5217a7afa5b641c025d8a1c57a3184a2ae981ec9`. Première fusion d’essai `381182515ce8194b44c19bbd6f0840ea7a8f1c6c`. Les [11 tests et les deux contrôles PRSM](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48916093361), les [rejeux stricts](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48916093379) et la [continuité](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48916093469) réussissent, 43 jobs. GitHub attendait encore le contrôle final. Après synchronisation des 107 commits de main, la nouvelle fusion d’essai `284bc68f5730ba0fc7060f0574b21bb614095736` n’a aucun écart de fichiers. Vérifier les runs 48918011006, 48918011015, 48918011045 puis l’intégration avant publication. Version antérieure 387, arbre de main `1aca148b` vérifié. Accès inchangés.
+
+Le [vérificateur de livraison](verifier-livraison.mjs) confronte la famille aux tickets enregistrés par le moteur natif et aux 87 champs visibles dans le navigateur. En attendant la publication, les contrôles ci-dessous utilisent le relevé du navigateur local. Ils sont indépendants du verdict GitHub. Ne pas annoncer de validation sur le Site avant de refaire cette lecture sur le déploiement et de vérifier les sources.
+
+```bash
+node docs/diagnostics/sic-bca-experiment/verifier-livraison.mjs
+node docs/diagnostics/sic-bca-experiment/mutations-livraison.mjs
+```
+
 ## Livraison demandée · 11 décembre 2026, heure de Recife
 
 Après clôture expérimentale, l’auteur demande l’intégration sur main et la publication sur le Site existant. L’[itinéraire BCA-02 à BCA-10](CHANTIER.md) et le prochain essai remplacent le prompt historique. Travail repris à `cd3da8caf98d67dab7eca16b6c36753cf60b137a`. La nouvelle base d’intégration `1aca148b794b27b4e699af46651722af6b4e7bb0` comprend le lot 2. Conserver les accès du Site et les autres jeux.
