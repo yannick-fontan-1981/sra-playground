@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {observer as passive, projection as timeline} from '../iv03/prsm.mjs';
 import {assess} from '../revision.mjs';
 import {fieldState, observeLinks, portSignature} from '../../../../src/sic/linked-displays.ts';
-import {revise} from './control.mjs';
+import {revise,inferScope} from './control.mjs';
 export {options} from '../iv03/prsm.mjs';
 
 const same=(x,y)=>!!x && !!y && ['before','after','signature'].every(k=>x[k]===y[k]);
@@ -45,6 +45,8 @@ export function observer() {
   const meter=passive('observe');
   const active=variant!=='observe', muted=variant==='mute';
   let pending, tracked, cut=false;
+  const infer=['induce','omitEpisode'].includes(variant);
+  const episodes=[];
   return {
     rows:meter.rows,links:meter.links,
     prepare(p,first,session,twin) {
@@ -53,7 +55,7 @@ export function observer() {
       const m=p.layout, scene=observeLinks(first,m);
       const signature=q.kind==='measure'?portSignature(first,m,q.control):null;
       const selected={goal:p.sicLocalDecision?.objective?.parent??p.bundle_template?.objective_ref,property:q.kind,source:q.source,
-        expected:q.expected,rival:q.rival,terminal:p.actions[0],cost:1,
+        expected:q.expected,rival:q.rival??{reject:q.expected},terminal:p.actions[0],cost:1,
         options:q.alternatives,known:q.known.map(f=>[f.source,f.returned]),
         links:scene?.links,context:p.binding.frame_hash,prior:q.prior,budget:twin?.budget};
       pending={selected,q,m,signature,scene,session};
@@ -80,7 +82,24 @@ export function observer() {
           provenance:recalled || previous,reading:status,split:row.separation,empty:q.known.length===0
         };
         const input=contract(evidence);
-        const policy=variant==='global'?'global':variant==='broad'?'broad':'selective';
+        // A third intervention starts with the broad hypothesis. Only mixed
+        // measurement failures enter its *training* sample. Do not remove
+        // the physical observation or its existing native memory in omitEpisode.
+        let learned=null;
+        if(infer && evidence.reading==='contradicted' && evidence.identity && evidence.bound &&
+          evidence.scoped && evidence.provenance && typeof witness(evidence.split)==='boolean') {
+          const context={empty:evidence.empty,tied:new Set(scene.links.map(l=>l.source)).size===1,
+            candidate:!!signature};
+          const effect=witness(evidence.split);
+          if(variant==='omitEpisode' && effect && !cut)cut=true;
+          else episodes.push({context,effect,source:row.after});
+          learned=inferScope(episodes);
+          row.training={episodes:structuredClone(episodes),learned};
+          // The native consumer accepts only an initial tie. An unrelated
+          // fitted condition cannot justify keeping this specialist's role.
+          if(learned && (learned.key!=='empty'||!learned.value))learned=null;
+        }
+        const policy=infer?(learned?'selective':'broad'):variant==='global'?'global':variant==='broad'?'broad':'selective';
         const decide=c=>response(c,policy,previous,recalled);
         if(!cut && ['withdraw','restore'].includes(variant) && !saved && decide(input)==='record') {
           // Mask only the first relevant proof at the reviewer boundary.
@@ -109,7 +128,7 @@ export function observer() {
           }
           row.post=action==='record'?{
             question:'Did the failed reading also rule out the switch?',
-            answer:'The connections split. The '+row.source+' source still has no verified reading.',
+            answer:'The connections split. I still have no verified reading from this source.',
             revision:policy==='broad'?'Keep the switch unless the connections stay together on a later test.':
               'Keep this shape as a possible switch when both readers point to one source and no reading is known.'
           }:row.separation==='not-tested'?{

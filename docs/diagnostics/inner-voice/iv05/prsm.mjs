@@ -6,7 +6,7 @@ import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {labels} from '../iv03/common.mjs';
 
-const modes=['base','observe','global','broad','active','withdraw','restore','mute'];
+const modes=['base','observe','global','broad','active','withdraw','restore','mute','induce','omitEpisode'];
 const [cmd,name,folder]=process.argv.slice(2);
 const dir=cmd==='--one'?folder:name;
 const file=mode=>join(dir,'prsm-'+mode+'.json');
@@ -44,11 +44,11 @@ if(cmd==='--one') {
   const {revise}=await import('./control.mjs');
   const [{result:old},...runs]=await Promise.all([load(new URL('../iv03/prsm.json',import.meta.url)),
     ...modes.map(mode=>load(file(mode)))]);
-  const [base,obs,global,broad,active,withdraw,restore,mute]=runs.map(x=>x.out);
+  const [base,obs,global,broad,active,withdraw,restore,mute,induce,omit]=runs.map(x=>x.out);
   const report=runs.map(({out,time},i)=>{
     const {mode,credits,actions,costs,trace,summary,rows,trajectory}=out;
     assert.equal(mode,modes[i]);
-    const revised=['active','restore','mute'].includes(mode);
+    const revised=['active','restore','mute','induce'].includes(mode);
     const reference=old.report[revised?2:0];
     assert.equal(credits,6);
     for(const key of ['actions','costs','trace','summary'])assert.deepEqual(out[key],reference[key]);
@@ -60,7 +60,7 @@ if(cmd==='--one') {
       assert.equal(trajectory[first].before,base.trajectory[first].before);
     }
     const remaps=rows.filter(r=>r.applied).map(r=>r.n);
-    assert.deepEqual(remaps,revised?[17,18,20,24]:mode==='broad'?[17,18]:[]);
+    assert.deepEqual(remaps,revised?[17,18,20,24]:['broad','omitEpisode'].includes(mode)?[17,18]:[]);
     const links=rows.flatMap(r=>r.link?[r.link]:[]);
     if(mode!=='base') {
       assert.deepEqual([rows[1].comparison.verdict,rows[5].comparison.verdict],['redundant','progress']);
@@ -107,6 +107,12 @@ if(cmd==='--one') {
   assert.equal(withdraw.rows[16].withdrawal.action,'abstain');
   assert.deepEqual(restore.rows[16].withdrawal.restoredFrom,[active.rows[16].before,active.rows[16].after]);
   assert.deepEqual(mute.rows.map(r=>r.retained),active.rows.map(r=>r.retained));
+  assert.equal(induce.rows[19].training.learned.key,'empty');
+  assert.equal(induce.rows[19].training.learned.value,true);
+  assert.equal(omit.rows[19].training.learned,null);
+  assert.equal(omit.rows[16].retained,induce.rows[16].retained);
+  assert.deepEqual(omit.trajectory.slice(0,23),induce.trajectory.slice(0,23));
+  assert.equal(omit.rows[19].retained,null);
   const mixed=active.rows[16].regulation.input;
   for(const out of [obs,global,broad,restore,mute])assert.deepEqual(out.rows[16].regulation.input,mixed);
   const ablations={};
@@ -130,7 +136,7 @@ if(cmd==='--one') {
   const extract=r=>({n:r.n,before:r.before,after:r.after,selected:r.selected,
     regulation:r.regulation,applied:r.applied,retained:r.retained,link:r.link,
     fields:r.fields,revision:r.revision,alsoBefore:r.alsoBefore});
-  const result={report,ablations,constructedRetirement:{input:changed,review:revise(changed)},
+  const result={report,ablations,training:{complete:induce.rows[19].training,cut:omit.rows[19].training},constructedRetirement:{input:changed,review:revise(changed)},
     reference:[17,24].map(n=>extract(obs.rows[n-1])),active:[2,6,17,18,20,24].map(witness).map(extract),
     broad:extract(broad.rows[19]),withdrawal:withdraw.rows[16].withdrawal,restoration:restore.rows[16].withdrawal};
   await save(join(dir,'prsm.json'),result);
