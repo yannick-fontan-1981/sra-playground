@@ -1,3 +1,9 @@
+# BCA-02 · Série 2 · Banc de capture
+
+[Gel poussé et relu sur GitHub](https://github.com/yannick-fontan-1981/sra-playground/commit/720ba3a1e3efa345f2e09fcd2ae2773becbbb23f) avant de mandater le concepteur indépendant. [Session](BCA-02/session.mjs) et [lanceur](BCA-02/essai.mjs) sans import de solution. Écriture synchrone du ticket, puis de la commande, puis de la vue publique et du retour. La mémoire locale est copiée à ces frontières. Les compteurs V8 documenteront les fonctions réellement appelées, séparément de toute interprétation hors ligne. Leur coût éventuel est commun aux quatre sessions.
+
+Contrôle technique sur les trois premiers clics connus de Prismes avec fin artificielle au troisième, sans crédit. Les deux faits successifs et le ticket qui les consomme sont visibles, avec un retour par commande. Le premier essai sur cible reste à faire. Déposer les empreintes du concepteur avant de consulter ses quatre fichiers.
+
 # BCA-02 · Série 1 · Protocole figé
 
 Branche `experiment/sic-bca-02-transfert-20261212` créée depuis `e25949f24133052bc1c7e2c659191b28da39748e`. Le [protocole](BCA-02/PROTOCOLE.md) et les [empreintes](BCA-02/gel.json) sont arrêtés avant toute cible. Références confirmées, main à `e2b16336`, pilote à `f3ea22ce`, généralisation à `d464a323`, G02 à `f8ce67db`, EBG à `570782c5`, PRSM à `2223efa9`. Aucun écart hors dossier BCA entre le suivi et main.
