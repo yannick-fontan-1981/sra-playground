@@ -1,3 +1,7 @@
+# BCA-02b · Série 1 · Reprise et critères avant code
+
+Branche `experiment/sic-bca-02b-provenance-20261212` depuis `e5333fd2d06c0948c789a1431dfbe174c89083ae`. [Protocole et premiers écarts](BCA-02b/PROTOCOLE.md). Contrôles BCA-02 réussis sur les quatre archives, moteur `e2b16336` conservé. À A1, le rapprochement avec le cadre existe mais ne produit pas d’attente de lecture. Étape suivante, prédire le sujet avant chaque clic et confronter le retour à cette prédiction hors ligne. Les deux conduites est un cas de développement.
+
 # BCA-02 · Clôture scientifique · 12 décembre 2026
 
 **Transfert spontané absent sur Les deux conduites.** [Verdict et quatre vues](BCA-02/README.md) · [Journal](BCA-02/journal.md) · [Point A17](BCA-02/A17.md) · [Prompt proposé pour BCA-02b](BCA-02/PROMPT-BCA-02b.md).
