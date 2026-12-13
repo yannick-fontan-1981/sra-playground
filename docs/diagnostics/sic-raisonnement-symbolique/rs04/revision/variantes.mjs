@@ -1,3 +1,4 @@
+import { mesurer } from './distance.mjs';
 import { retainNativeJson } from '../../../../../src/logos-engine/v6-native-owned.ts';
 // Jeux du banc uniquement. L'adaptateur public relie les commandes à l'interface transformée.
 import { readFileSync } from 'node:fs';
@@ -12,6 +13,8 @@ import { measureNativeObservation, publicFrameHash } from '../../../../../src/lo
 
 const dossier = process.argv[2];
 const source = JSON.parse(readFileSync(dossier)).transfer;
+const comparaison = process.env.RS04E_DISTANCE === '1';
+let simulation;
 const essais = {};
 const original = SS11_LEVELS[6];
 for (const [i, duo] of ['W...Z', 'Z.W..', '..ZW.'].entries())
@@ -75,6 +78,21 @@ for (const n of [4, 6, 7])
       flipX: axe < 0,
       flipY: n === 6,
     };
+// Nouvelle série après le second gel. Le rivage change de côté, tout
+// comme le besoin de consommer la charge. L'autre commande reste lisible.
+for (const n of [5, 8, 9])
+  for (const sens of [-1, 1]) {
+    const niveau = essai(n, sens, n === 8);
+    const rows = niveau.rows.map((r) => r.split(''));
+    const bas = n + 5;
+    rows[bas + 1][8 + sens] = sens < 0 ? '.' : '#';
+    rows[bas + 2][6] = '.';
+    rows[bas + 2][7] = '.';
+    niveau.rows = rows.map((r) => r.join(''));
+    niveau.circuits[1].buttons = [{ x: 6, y: bas + 2 }];
+    essais['réserve-' + n + (sens < 0 ? 'O' : 'E')] = { niveau, flipX: n === 8, flipY: sens < 0 };
+  }
+if (comparaison) essais.cible = { niveau: original };
 const ambigu = structuredClone(original);
 ambigu.circuits[0].buttons.push({ x: 7, y: 6 });
 essais.ambigu = { niveau: ambigu };
@@ -85,9 +103,11 @@ essais.contradiction = { niveau: original };
 let trace, mode;
 globalThis.poursuivre = (input) => poursuivre(input, (t) => (trace = t));
 globalThis.arbitre = (input) =>
-  proposer(input, mode, (t) => {
-    trace = t;
-  });
+  comparaison
+    ? ((simulation = mesurer(input)), undefined)
+    : proposer(input, mode, (t) => {
+        trace = t;
+      });
 const hook = registerHooks({
   load(url, ctx, next) {
     const r = next(url, ctx);
@@ -152,6 +172,10 @@ async function tester(cas, bras) {
   const cap = 240;
   while (j <= cap) {
     const p = await famille.propose(b.o, b.rows, {}, cap + 1 - j);
+    if (comparaison) {
+      assert.ok(simulation?.length);
+      return { cas, simulation };
+    }
     retainNativeJson(famille.state().relayField ?? null);
     const prévu = famille.state().relayField?.révision && famille.state().relay?.length;
     if (cas === 'ambigu') {
@@ -210,7 +234,13 @@ async function tester(cas, bras) {
 }
 try {
   for (const cas of process.argv.length > 3 ? process.argv.slice(3) : Object.keys(essais)) {
-    for (const bras of ['complet']) {
+    if (comparaison && cas !== 'cible' && !cas.startsWith('réserve')) continue;
+    simulation = undefined;
+    for (const bras of comparaison
+      ? ['distance']
+      : cas.startsWith('réserve')
+        ? ['complet', 'sans-révision', 'sans-réaffectation', 'libre']
+        : ['complet']) {
       const r = await tester(cas, bras);
       if (trace) assert.equal(trace.mode, bras);
       console.log(JSON.stringify(r));

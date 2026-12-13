@@ -1,0 +1,804 @@
+{
+  "gelInitial": [
+    {
+      "cas": "variante-0-0",
+      "bras": "complet",
+      "issue": "crédit",
+      "sonde": 28,
+      "révision": "confirmed",
+      "extractions": 4208,
+      "gestes": 38,
+      "continus": 28,
+      "appuis": [
+        7,
+        9,
+        28,
+        31
+      ]
+    },
+    {
+      "cas": "variante-0-1",
+      "bras": "complet",
+      "issue": "crédit",
+      "sonde": 28,
+      "révision": "confirmed",
+      "extractions": 4246,
+      "gestes": 38,
+      "continus": 28,
+      "appuis": [
+        7,
+        9,
+        28,
+        31
+      ]
+    },
+    {
+      "cas": "variante-0-2",
+      "bras": "complet",
+      "issue": "crédit",
+      "sonde": 29,
+      "révision": "confirmed",
+      "extractions": 4494,
+      "gestes": 40,
+      "continus": 30,
+      "appuis": [
+        7,
+        9,
+        29,
+        33
+      ]
+    },
+    {
+      "cas": "variante-1-0",
+      "bras": "complet",
+      "issue": "crédit",
+      "sonde": 32,
+      "révision": "confirmed",
+      "extractions": 4939,
+      "gestes": 42,
+      "continus": 27,
+      "appuis": [
+        5,
+        15,
+        32,
+        35
+      ]
+    },
+    {
+      "cas": "variante-1-1",
+      "bras": "complet",
+      "issue": "crédit",
+      "sonde": 32,
+      "révision": "confirmed",
+      "extractions": 4977,
+      "gestes": 42,
+      "continus": 27,
+      "appuis": [
+        5,
+        15,
+        32,
+        35
+      ]
+    },
+    {
+      "cas": "variante-1-2",
+      "bras": "complet",
+      "issue": "crédit",
+      "sonde": 33,
+      "révision": "confirmed",
+      "extractions": 5225,
+      "gestes": 44,
+      "continus": 29,
+      "appuis": [
+        5,
+        15,
+        33,
+        37
+      ]
+    },
+    {
+      "cas": "variante-2-0",
+      "bras": "complet",
+      "issue": "crédit",
+      "sonde": 27,
+      "révision": "confirmed",
+      "extractions": 4235,
+      "gestes": 37,
+      "continus": 27,
+      "appuis": [
+        4,
+        6,
+        27,
+        30
+      ]
+    },
+    {
+      "cas": "variante-2-1",
+      "bras": "complet",
+      "issue": "crédit",
+      "sonde": 27,
+      "révision": "confirmed",
+      "extractions": 4273,
+      "gestes": 37,
+      "continus": 27,
+      "appuis": [
+        4,
+        6,
+        27,
+        30
+      ]
+    },
+    {
+      "cas": "variante-2-2",
+      "bras": "complet",
+      "issue": "crédit",
+      "sonde": 28,
+      "révision": "confirmed",
+      "extractions": 4521,
+      "gestes": 39,
+      "continus": 29,
+      "appuis": [
+        4,
+        6,
+        28,
+        32
+      ]
+    },
+    {
+      "cas": "carte-4O",
+      "bras": "complet",
+      "issue": "abstention",
+      "j": 1
+    },
+    {
+      "cas": "carte-4E",
+      "bras": "complet",
+      "issue": "abstention",
+      "j": 1
+    },
+    {
+      "cas": "carte-6O",
+      "bras": "complet",
+      "issue": "crédit",
+      "sonde": 24,
+      "révision": "confirmed",
+      "extractions": 3739,
+      "gestes": 35,
+      "continus": 26,
+      "appuis": [
+        24,
+        28
+      ]
+    },
+    {
+      "cas": "carte-6E",
+      "bras": "complet",
+      "issue": "abstention",
+      "j": 1
+    },
+    {
+      "cas": "carte-7O",
+      "bras": "complet",
+      "issue": "crédit",
+      "sonde": 25,
+      "révision": "confirmed",
+      "extractions": 3894,
+      "gestes": 36,
+      "continus": 27,
+      "appuis": [
+        25,
+        29
+      ]
+    },
+    {
+      "cas": "carte-7E",
+      "bras": "complet",
+      "issue": "abstention",
+      "j": 1
+    },
+    {
+      "cas": "ambigu",
+      "bras": "complet",
+      "issue": "liaison suspendue"
+    },
+    {
+      "cas": "inerte",
+      "bras": "complet",
+      "issue": "actor_outcome_contradicted",
+      "geste": 33
+    },
+    {
+      "cas": "contradiction",
+      "bras": "complet",
+      "issue": "actor_outcome_contradicted",
+      "geste": 1
+    }
+  ],
+  "aprèsCorrection": [
+    {
+      "cas": "variante-0-0",
+      "bras": "complet",
+      "issue": "crédit",
+      "sonde": 28,
+      "révision": "confirmed",
+      "extractions": 4208,
+      "gestes": 38,
+      "continus": 28,
+      "appuis": [
+        7,
+        9,
+        28,
+        31
+      ]
+    },
+    {
+      "cas": "variante-0-1",
+      "bras": "complet",
+      "issue": "crédit",
+      "sonde": 28,
+      "révision": "confirmed",
+      "extractions": 4246,
+      "gestes": 38,
+      "continus": 28,
+      "appuis": [
+        7,
+        9,
+        28,
+        31
+      ]
+    },
+    {
+      "cas": "variante-0-2",
+      "bras": "complet",
+      "issue": "crédit",
+      "sonde": 29,
+      "révision": "confirmed",
+      "extractions": 4494,
+      "gestes": 40,
+      "continus": 30,
+      "appuis": [
+        7,
+        9,
+        29,
+        33
+      ]
+    },
+    {
+      "cas": "variante-1-0",
+      "bras": "complet",
+      "issue": "crédit",
+      "sonde": 32,
+      "révision": "confirmed",
+      "extractions": 4939,
+      "gestes": 42,
+      "continus": 27,
+      "appuis": [
+        5,
+        15,
+        32,
+        35
+      ]
+    },
+    {
+      "cas": "variante-1-1",
+      "bras": "complet",
+      "issue": "crédit",
+      "sonde": 32,
+      "révision": "confirmed",
+      "extractions": 4977,
+      "gestes": 42,
+      "continus": 27,
+      "appuis": [
+        5,
+        15,
+        32,
+        35
+      ]
+    },
+    {
+      "cas": "variante-1-2",
+      "bras": "complet",
+      "issue": "crédit",
+      "sonde": 33,
+      "révision": "confirmed",
+      "extractions": 5225,
+      "gestes": 44,
+      "continus": 29,
+      "appuis": [
+        5,
+        15,
+        33,
+        37
+      ]
+    },
+    {
+      "cas": "variante-2-0",
+      "bras": "complet",
+      "issue": "crédit",
+      "sonde": 27,
+      "révision": "confirmed",
+      "extractions": 4235,
+      "gestes": 37,
+      "continus": 27,
+      "appuis": [
+        4,
+        6,
+        27,
+        30
+      ]
+    },
+    {
+      "cas": "variante-2-1",
+      "bras": "complet",
+      "issue": "crédit",
+      "sonde": 27,
+      "révision": "confirmed",
+      "extractions": 4273,
+      "gestes": 37,
+      "continus": 27,
+      "appuis": [
+        4,
+        6,
+        27,
+        30
+      ]
+    },
+    {
+      "cas": "variante-2-2",
+      "bras": "complet",
+      "issue": "crédit",
+      "sonde": 28,
+      "révision": "confirmed",
+      "extractions": 4521,
+      "gestes": 39,
+      "continus": 29,
+      "appuis": [
+        4,
+        6,
+        28,
+        32
+      ]
+    },
+    {
+      "cas": "carte-4O",
+      "bras": "complet",
+      "issue": "crédit",
+      "révision": "direct",
+      "extractions": 7314,
+      "gestes": 50,
+      "continus": 33,
+      "appuis": []
+    },
+    {
+      "cas": "carte-4E",
+      "bras": "complet",
+      "issue": "crédit",
+      "sonde": 22,
+      "révision": "suspended",
+      "extractions": 2919,
+      "gestes": 30,
+      "continus": 22,
+      "appuis": [
+        22
+      ]
+    },
+    {
+      "cas": "carte-6O",
+      "bras": "complet",
+      "issue": "crédit",
+      "sonde": 24,
+      "révision": "confirmed",
+      "extractions": 3739,
+      "gestes": 35,
+      "continus": 26,
+      "appuis": [
+        24,
+        28
+      ]
+    },
+    {
+      "cas": "carte-6E",
+      "bras": "complet",
+      "issue": "crédit",
+      "sonde": 24,
+      "révision": "suspended",
+      "extractions": 3239,
+      "gestes": 32,
+      "continus": 24,
+      "appuis": [
+        24
+      ]
+    },
+    {
+      "cas": "carte-7O",
+      "bras": "complet",
+      "issue": "crédit",
+      "sonde": 25,
+      "révision": "confirmed",
+      "extractions": 3894,
+      "gestes": 36,
+      "continus": 27,
+      "appuis": [
+        25,
+        29
+      ]
+    },
+    {
+      "cas": "carte-7E",
+      "bras": "complet",
+      "issue": "crédit",
+      "sonde": 25,
+      "révision": "suspended",
+      "extractions": 3399,
+      "gestes": 33,
+      "continus": 25,
+      "appuis": [
+        25
+      ]
+    },
+    {
+      "cas": "réserve-5O",
+      "bras": "complet",
+      "issue": "crédit",
+      "sonde": 23,
+      "révision": "suspended",
+      "extractions": 3075,
+      "gestes": 31,
+      "continus": 23,
+      "appuis": [
+        23
+      ]
+    },
+    {
+      "cas": "réserve-5O",
+      "bras": "sans-révision",
+      "issue": "crédit",
+      "sonde": 23,
+      "révision": "suspended",
+      "extractions": 3061,
+      "gestes": 31,
+      "continus": 23,
+      "appuis": [
+        23
+      ]
+    },
+    {
+      "cas": "réserve-5O",
+      "bras": "sans-réaffectation",
+      "issue": "crédit",
+      "sonde": 23,
+      "révision": "suspended",
+      "extractions": 3075,
+      "gestes": 31,
+      "continus": 23,
+      "appuis": [
+        23
+      ]
+    },
+    {
+      "cas": "réserve-5O",
+      "bras": "libre",
+      "issue": "crédit",
+      "sonde": 23,
+      "révision": "suspended",
+      "extractions": 3150,
+      "gestes": 31,
+      "continus": 23,
+      "appuis": [
+        23
+      ]
+    },
+    {
+      "cas": "réserve-5E",
+      "bras": "complet",
+      "issue": "crédit",
+      "sonde": 23,
+      "révision": "confirmed",
+      "extractions": 3475,
+      "gestes": 34,
+      "continus": 25,
+      "appuis": [
+        23,
+        26
+      ]
+    },
+    {
+      "cas": "réserve-5E",
+      "bras": "sans-révision",
+      "issue": "abstention",
+      "j": 24,
+      "extractions": 10164
+    },
+    {
+      "cas": "réserve-5E",
+      "bras": "sans-réaffectation",
+      "issue": "abstention",
+      "j": 24,
+      "extractions": 36426
+    },
+    {
+      "cas": "réserve-5E",
+      "bras": "libre",
+      "issue": "crédit",
+      "sonde": 23,
+      "révision": "confirmed",
+      "extractions": 3475,
+      "gestes": 34,
+      "continus": 25,
+      "appuis": [
+        23,
+        26
+      ]
+    },
+    {
+      "cas": "réserve-8O",
+      "bras": "complet",
+      "issue": "crédit",
+      "sonde": 26,
+      "révision": "suspended",
+      "extractions": 3555,
+      "gestes": 34,
+      "continus": 26,
+      "appuis": [
+        26
+      ]
+    },
+    {
+      "cas": "réserve-8O",
+      "bras": "sans-révision",
+      "issue": "crédit",
+      "sonde": 26,
+      "révision": "suspended",
+      "extractions": 3541,
+      "gestes": 34,
+      "continus": 26,
+      "appuis": [
+        26
+      ]
+    },
+    {
+      "cas": "réserve-8O",
+      "bras": "sans-réaffectation",
+      "issue": "crédit",
+      "sonde": 26,
+      "révision": "suspended",
+      "extractions": 3555,
+      "gestes": 34,
+      "continus": 26,
+      "appuis": [
+        26
+      ]
+    },
+    {
+      "cas": "réserve-8O",
+      "bras": "libre",
+      "issue": "crédit",
+      "sonde": 26,
+      "révision": "suspended",
+      "extractions": 3627,
+      "gestes": 34,
+      "continus": 26,
+      "appuis": [
+        26
+      ]
+    },
+    {
+      "cas": "réserve-8E",
+      "bras": "complet",
+      "issue": "crédit",
+      "sonde": 26,
+      "révision": "confirmed",
+      "extractions": 3950,
+      "gestes": 37,
+      "continus": 28,
+      "appuis": [
+        26,
+        29
+      ]
+    },
+    {
+      "cas": "réserve-8E",
+      "bras": "sans-révision",
+      "issue": "abstention",
+      "j": 27,
+      "extractions": 10441
+    },
+    {
+      "cas": "réserve-8E",
+      "bras": "sans-réaffectation",
+      "issue": "abstention",
+      "j": 27,
+      "extractions": 11382
+    },
+    {
+      "cas": "réserve-8E",
+      "bras": "libre",
+      "issue": "crédit",
+      "sonde": 26,
+      "révision": "confirmed",
+      "extractions": 3950,
+      "gestes": 37,
+      "continus": 28,
+      "appuis": [
+        26,
+        29
+      ]
+    },
+    {
+      "cas": "réserve-9O",
+      "bras": "complet",
+      "issue": "crédit",
+      "sonde": 27,
+      "révision": "suspended",
+      "extractions": 3715,
+      "gestes": 35,
+      "continus": 27,
+      "appuis": [
+        27
+      ]
+    },
+    {
+      "cas": "réserve-9O",
+      "bras": "sans-révision",
+      "issue": "crédit",
+      "sonde": 27,
+      "révision": "suspended",
+      "extractions": 3701,
+      "gestes": 35,
+      "continus": 27,
+      "appuis": [
+        27
+      ]
+    },
+    {
+      "cas": "réserve-9O",
+      "bras": "sans-réaffectation",
+      "issue": "crédit",
+      "sonde": 27,
+      "révision": "suspended",
+      "extractions": 3715,
+      "gestes": 35,
+      "continus": 27,
+      "appuis": [
+        27
+      ]
+    },
+    {
+      "cas": "réserve-9O",
+      "bras": "libre",
+      "issue": "crédit",
+      "sonde": 27,
+      "révision": "suspended",
+      "extractions": 3790,
+      "gestes": 35,
+      "continus": 27,
+      "appuis": [
+        27
+      ]
+    },
+    {
+      "cas": "réserve-9E",
+      "bras": "complet",
+      "issue": "crédit",
+      "sonde": 27,
+      "révision": "confirmed",
+      "extractions": 4115,
+      "gestes": 38,
+      "continus": 29,
+      "appuis": [
+        27,
+        30
+      ]
+    },
+    {
+      "cas": "réserve-9E",
+      "bras": "sans-révision",
+      "issue": "abstention",
+      "j": 28,
+      "extractions": 11198
+    },
+    {
+      "cas": "réserve-9E",
+      "bras": "sans-réaffectation",
+      "issue": "abstention",
+      "j": 28,
+      "extractions": 11352
+    },
+    {
+      "cas": "réserve-9E",
+      "bras": "libre",
+      "issue": "crédit",
+      "sonde": 27,
+      "révision": "confirmed",
+      "extractions": 4115,
+      "gestes": 38,
+      "continus": 29,
+      "appuis": [
+        27,
+        30
+      ]
+    },
+    {
+      "cas": "ambigu",
+      "bras": "complet",
+      "issue": "liaison suspendue"
+    },
+    {
+      "cas": "inerte",
+      "bras": "complet",
+      "issue": "actor_outcome_contradicted",
+      "geste": 33
+    },
+    {
+      "cas": "contradiction",
+      "bras": "complet",
+      "issue": "actor_outcome_contradicted",
+      "geste": 1
+    }
+  ],
+  "distanceSeule": [
+    {
+      "cas": "réserve-5O",
+      "simulation": [
+        {
+          "extractions": 25165,
+          "projection": 162
+        }
+      ]
+    },
+    {
+      "cas": "réserve-5E",
+      "simulation": [
+        {
+          "extractions": 20045,
+          "projection": 130
+        }
+      ]
+    },
+    {
+      "cas": "réserve-8O",
+      "simulation": [
+        {
+          "extractions": 22241,
+          "projection": 150
+        }
+      ]
+    },
+    {
+      "cas": "réserve-8E",
+      "simulation": [
+        {
+          "extractions": 30242,
+          "projection": null
+        }
+      ]
+    },
+    {
+      "cas": "réserve-9O",
+      "simulation": [
+        {
+          "extractions": 22280,
+          "projection": 149
+        }
+      ]
+    },
+    {
+      "cas": "réserve-9E",
+      "simulation": [
+        {
+          "extractions": 37804,
+          "projection": null
+        }
+      ]
+    },
+    {
+      "cas": "cible",
+      "simulation": [
+        {
+          "extractions": 36075,
+          "projection": null
+        }
+      ]
+    }
+  ]
+}

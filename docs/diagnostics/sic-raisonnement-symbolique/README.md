@@ -1,6 +1,8 @@
 # SIC · Raisonnement symbolique, mémoire et dialogue
 
-**Pilotage du 12 décembre 2026 · [RS-04 — Faire intervenir les cohérences avant le choix](RS-04.md)**
+**Pilotage du 13 décembre 2026 · [RS-04 — Faire intervenir les cohérences avant le choix](RS-04.md)**
+
+**[RS-04E · SS11 L7 depuis L1](rs04/revision/README.md)** — Sept crédits en 258 gestes, sans reprise. Au L7, le pilote révise son obligation de maintien et réutilise une charge. Les deux retraits échouent. La recherche libre après la même préparation réussit aussi en 44 gestes. Six cartes réservées sur six sont créditées. Le site reste inchangé.
 
 **[RS-04D · SS11 L6 depuis L1](rs04/ss11/README.md)** — Le pilote obtient six crédits en 214 gestes. Les effets isolés coûtent 69 gestes au L6, leur arbitrage conjoint en coûte 34. Les neuf variantes sont créditées, dont une sans plan avec les effets isolés. Le lecteur, les limites du transfert et les preuves sont décrits dans le bilan. Le site reste inchangé.
 
