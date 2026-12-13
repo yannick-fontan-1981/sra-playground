@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import { createReadStream } from 'node:fs';
 import { createInterface } from 'node:readline';
-import { exactFieldDigest, exactFieldPresentation } from '../../../../src/sic/resolution-explanation-migration.ts';
+import { exactFieldDigest, exactFieldPresentation, exactFieldSentence as resolutionSentence } from '../../../../src/sic/resolution-explanation-migration.ts';
 import { ordinaryPresentation } from '../../../../src/sic/decision-reading.ts';
-import { resultClauses, resolutionSentence } from '../../../../src/sic/resolution-language-en.ts';
+import { resultClauses } from '../../../../src/sic/resolution-language-en.ts';
 import registry from '../../../../src/sic/exact-field-lot4-reviews.json' with { type: 'json' };
 
 const gameCode = 'MIND', fields = ['reason', 'expectation', 'result'];

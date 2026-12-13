@@ -1,3 +1,9 @@
+# P14 · conservation des validations récentes de v409
+
+Le contrôle 49169925710 a correctement bloqué les deux registres générés après la PR #352. Les catalogues courants lient 298 variantes à resolution-language-en.ts, dont 80 également à resolution-summary.ts. Ces deux fichiers reprennent exactement leur contenu de main. Le texte des seuls essais admissibles passe par la fonction commune de lecture des champs exacts. La preuve est préparée avec les autres images publiques au retour, sans toucher aux sprites originaux. Les 87 matrices avant/après sont identiques à celles déjà contrôlées sur 3d9a74d0. Les 2 550 rejets sont reproduits.
+
+Le contrôle historique P11 49169925718 déclenché lors de la synchronisation exige encore que le registre global de v388 soit intact. Cette condition n’était déjà plus vraie sur main. P14 vérifie explicitement sa conservation par rapport à la base actuelle et celle des deux registres produits au build. Aucun registre du lot 1 ne doit être rétabli à une version antérieure.
+
 # SIC · P14 · intégration v409
 
 Sur 3d9a74d0, qualification 49165128949, preuves 16699102520, build 16699256716, budgets 49165134095, continuité 49165134104 réussis. Les 279 champs, textes, couleurs et variantes sont identiques à caa8f22d. Zéro perte sur les 511 témoins. La PR #352 change le lecteur ordinaire avant la fusion de #349. GitHub exige la réconciliation sur la nouvelle base.

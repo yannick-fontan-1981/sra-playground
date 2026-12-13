@@ -1,3 +1,4 @@
+import { trialBoundReading } from './trial-bound-reading.ts';
 import { confirmedTransfer, guardedApproach } from './guarded-route-reading.ts';
 import { outlineReading } from './outline-reading.ts';
 import { routeReading } from './object-route-reading.ts';
@@ -114,6 +115,13 @@ export interface FieldInput {
 export type ExactFieldSignatures = Readonly<Record<string, Partial<Record<ExplanationField, readonly (string | null)[]>>>>;
 const signatures = fieldSignatures as unknown as ExactFieldSignatures;
 
+// Render the conditional bound only for the matching captured Why. This is
+// the single text used both for the exact signature and its presentation.
+export function exactFieldSentence(clause?: Clause, palette: readonly string[] = [], choice?: CapturedChoiceRationale) {
+  return (clause && choice && trialBoundReading(choice, clause, palette))
+    ?? resolutionSentence(clause, palette, choice);
+}
+
 /** An exact admission is tied to the decision, the rendered sentence and its
  * own legacy counterpart. Session identifiers vary between replays; strip
  * only the validated local prefix, retaining epoch, revision and board hash.
@@ -133,7 +141,7 @@ export function exactFieldDigest(input: FieldInput): string | undefined {
     if (field === 'reason' && choice.goal && equal(explanationClauseShape(choice.clause), explanationClauseShape(choice.goal))) return;
     if (!equal(clause, field === 'reason' ? choiceReasonClause(choice) : choice.expected)) return;
   }
-  const text = resolutionSentence(clause, palette, choice);
+  const text = exactFieldSentence(clause, palette, choice);
   if (!text || text === input.legacy) return;
   const session = scope[1] + ':epoch:';
   const encoded = JSON.stringify(['exact-field.v1', gameCode, field, choice, clause, text, input.legacy ?? null,
@@ -260,7 +268,7 @@ export function exactFieldPresentation(input: FieldInput, registry: ExactFieldSi
     return { status: 'composed_qualified', text: reading.text, variant: 'exact-' + token };
   }
 
-  return { status: 'composed_qualified', text: resolutionSentence(input.clause, input.palette, choice)!,
+  return { status: 'composed_qualified', text: exactFieldSentence(input.clause, input.palette, choice)!,
     variant: 'exact-' + digest };
 }
 

@@ -41,7 +41,7 @@ jobs:
           set -o pipefail
           sed '/^if (task===/,$d' "$D/delivery/ordinary.mjs" > /tmp/p14/reference.mjs
           echo 'export { reference, previous };' >> /tmp/p14/reference.mjs
-          node "$D/pass-12/audit.mjs" /tmp/p14/native.jsonl > /tmp/p14/audit.log
+          node "$D/pass-14/audit.mjs" /tmp/p14/native.jsonl > /tmp/p14/audit.log
           node "$D/pass-14/negative.mjs" /tmp/p14/native.jsonl | tee /tmp/p14/negative.log
           node "$D/pass-13/negative.mjs" /tmp/p14/native.jsonl
           node "$D/pass-13/moves.mjs" /tmp/p14/native.jsonl.HANO.json
@@ -57,13 +57,14 @@ jobs:
           test "$(git rev-parse "$base^{tree}")" = e47357202961ce7c5b8679ce2febc29e06f10aa9
           git diff --exit-code --stat "$base" HEAD -- scripts public package.json package-lock.json
           git diff --name-only "$base" HEAD -- src | sort > /tmp/changed
-          printf '%s\n' src/sic/{exact-field-lot4-reviews.json,resolution-language-en.ts,resolution-summary.ts,trial-bound-reading.ts} | diff - /tmp/changed
+          printf '%s\n' src/sic/{directional-return.ts,exact-field-lot4-reviews.json,resolution-explanation-migration.ts,trial-bound-reading.ts} | diff - /tmp/changed
+          git diff --exit-code "$base" HEAD -- src/sic/resolution-language-en.ts src/sic/resolution-summary.ts src/sic/choice-rationale-reviewed.json src/sic/exact-field-reviews.json
           git restore --source="$base" --worktree -- src
           git diff --exit-code "$base" -- src
           npm run build > /tmp/p14/base-build.log 2>&1 || { tail -n 16 /tmp/p14/base-build.log | cut -c1-220; exit 1; }
           sha256sum scripts/sic-choice-rationale-reviewed.json src/sic/choice-rationale-reviewed.json > /tmp/p14/registries
           find dist -type f -print0 | sort -z | xargs -0 sha256sum > /tmp/p14/base-checksums
-          sha256sum /tmp/p14/base-checksums
+          echo '39765a82da2e6a49e3de6150aa59ddd578e6d09ca2c68175419abc703592608e  /tmp/p14/base-checksums' | sha256sum -c
           git restore --worktree -- src scripts/sic-choice-rationale-reviewed.json
           git diff --exit-code --stat
           npm run build >/tmp/p14/build.log 2>&1 || { tail -n 18 /tmp/p14/build.log | cut -c1-240; exit 1; }

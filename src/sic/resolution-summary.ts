@@ -378,13 +378,12 @@ function translatedPatternProof(receipt: DirectionalReturn, before?: NativeRows,
 // miss every changed pixel. Reframe the already measured pixel sites at 1:1.
 // Cell indices are not pixels. Never use a planned site or the next level.
 export function recropDifference(receipt: DirectionalReturn, reasoning: ResolutionReasoning | undefined,
-  crop: { before: NativeRows; after: NativeRows | null }, before?: NativeRows, after?: NativeRows,
-  feedback?: ResolutionEvidence['choice']) {
+  crop: { before: NativeRows; after: NativeRows | null }, before?: NativeRows, after?: NativeRows) {
   const width = before?.[0]?.length, finding = reasoning?.finding;
   if (!width || !before || !after || !receipt.changes?.totalPixels || receipt.fromLevel !== receipt.toLevel
     || receipt.restart || receipt.gameOver || !reasoning?.findingCoversObservation || !finding || !crop.after
     || before.length !== after.length || before.some(row => row.length !== width) || after.some(row => row.length !== width)
-    || (!feedback && JSON.stringify(crop.before) !== JSON.stringify(crop.after))) return;
+    || JSON.stringify(crop.before) !== JSON.stringify(crop.after)) return;
   const points: NativeBox[] = [];
   function visit(value: unknown): void {
     if (!value || typeof value !== 'object') return;
@@ -396,26 +395,6 @@ export function recropDifference(receipt: DirectionalReturn, reasoning: Resoluti
     } else for (const child of Object.values(value)) visit(child);
   }
   visit(finding);
-  // For a positional trial, the first sprite can be a palette that stays
-  // unchanged or hides the newly filled slot. Keep every measured change,
-  // including the returned marks, and the clicked tile for comparison.
-  if (feedback && points.length) {
-    let left = width, top = before.length, right = -1, bottom = -1, changes = 0;
-    for (const [y, row] of before.entries()) {
-      for (const [x, ink] of row.entries()) {
-        if (ink === after[y]![x]) continue;
-        left = Math.min(left, x); top = Math.min(top, y);
-        right = Math.max(right, x); bottom = Math.max(bottom, y);
-        changes++;
-      }
-    }
-    if (changes !== receipt.changes.totalPixels) return;
-    points.push([left, top, right, bottom]);
-    const tile = feedback.facts.palettePoint;
-    if (Array.isArray(tile) && tile.length === 2 && tile.every(Number.isSafeInteger)) {
-      points.push([tile[0], tile[1], tile[0], tile[1]]);
-    }
-  }
   const [first, ...others] = points;
   if (!first || !others.length) return;
   const [x, y, right, bottom] = encloseReturnRegions(first, others);
@@ -476,7 +455,6 @@ function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | nu
   const measured = [transitionNotice, pressure?.result, check?.observed ?? opening?.observation ?? checkResult, completion?.observation, response,
     receipt.gameOver ? gameOverObservation : undefined]
     .filter((value): value is string => !!value);
-  const feedback = evidence?.choice?.criterion.startsWith('feedback.') ? evidence.choice : undefined;
   const proof = completion ? { label: 'Completion animation', beforeLabel: 'Board before the winning action',
     afterLabel: 'Animation frame ' + completion.animationFrame + ' before the score changed',
     before: completion.before, after: completion.after }
@@ -486,7 +464,7 @@ function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | nu
     : animation?.[1] && animation[2] ? { label: 'Contact cell', before: animation[1].pixels, after: animation[2].pixels }
     : transient && transientPatch ? { label: 'Observed animation', beforeLabel: 'Before the tested action',
       afterLabel: `Animation frame ${transient.frame} from the tested action`, before: transientPatch.before, after: transientPatch.after }
-      : crop ? (!won && recropDifference(receipt, reasoning, crop, before, after, feedback))
+      : crop ? (!won && recropDifference(receipt, reasoning, crop, before, after))
         || { label: 'label' in crop ? crop.label : 'Changed area', before: crop.before, after: crop.after }
       : won ? undefined : translatedPatternProof(receipt, before, after);
   const description = pressure?.result ?? explainResult(receipt, won, evidence?.mode === 'measurement');
