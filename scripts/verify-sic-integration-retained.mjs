@@ -519,12 +519,68 @@ const series26Catalogues = {
   "docs/diagnostics/sic-choice-rationale-109/review-spor.json": "c753442b55a583a748ffb19c7fec95154a89f83433988d592de3a7ff2138085c",
   "docs/diagnostics/sic-choice-rationale-109/review-recovery.json": "dc83a5c249c2095ffe0b598088903c93e2ed0fcdcc4f5b3e0be5369fb996a0ea"
 };
+// C13. Check the exact producer bytes at the synchronized tip first. Restore
+// only those bindings, and require byte-for-byte equality with all four parents.
+const trialProducers = {
+  "src/sic/native-resolution.ts": [
+    "51f04e7d93d6de2bb216f6f57380dd6057c254a2fd4e785f4727bcb914afb2a1",
+    "5911fe55e202a5144757c8ef9264d26d17d8217ce6ed8e6935dbc354e831800e"
+  ],
+  "src/logos-engine/v6-native-runtime.ts": [
+    "8d37fe0db8f83e41a2172388890cd634ce0b1427c99f004a9225b9aa37418900",
+    "e5f04e717e407134ff3ef865f6e74fa3085027a2d2c514cf040fa139f811a0f0"
+  ],
+  "src/logos-engine/v6-native-types.ts": [
+    "d148eb149a1f5321611d01a851c542e60cb7e7ec2d8924a673e6c9bd40b5de7e",
+    "53fd7c345e8a52d0afb3e5c63d50d8194a653986f86574765a6cc96694c6e272"
+  ],
+  "src/sic/choice-input-rationale.ts": [
+    "dc40a76e0f10c67f567253ff87736f65bc91e976088b77e1525cf6b5c710849b",
+    "9e1cd2629fd35d1a51c2bbb1fb225a1747620b574ef47dd524ebd7097950f65d"
+  ],
+  "src/sic/public-input-exploration.ts": [
+    "b2bf29ee03754b2335aee8573430f9adac2205e5a4efe309b9d49e96299939ba",
+    "c743b7b8d4f69dd9e572cbac9278e91fee3796a5149f7975eb2bdce5efaec4af"
+  ],
+  "src/sic/resolution-summary.ts": [
+    "6f73914287d508baa3cee7a751e93ca8468ba27c4c111d072eb8a4dd1286f682",
+    "6b4cc8b1454fe3be53fc9fad8d03c57dd5958cb6f08070dc8874fd462c6d3261"
+  ],
+  "src/runtime/v6-agent.ts": [
+    "57b4eae1add544a4478589c62c68e6750d946a793221518460b83b41b846d5a4",
+    "53c4776caf4e2276b2569e442894091578e51601c8db48924be4081cdfa7b7ef"
+  ]
+};
+const trialParents = {
+  "docs/diagnostics/sic-choice-rationale-109/review-esct.json": "a87e1ba9d933836cca9c379be5c8bee7554a1dca4048f588aca1a4f991c4412c",
+  "docs/diagnostics/sic-choice-rationale-109/review-spor.json": "63f26ec720903820a91886f9fa9d8026495d1c75af762843792f7e59ed116fdf",
+  "docs/diagnostics/sic-choice-rationale-109/review-ft09.json": "28802939dadc2b0eac77565134d4bee89a56ff0059f6c27d80547e86e2379a12",
+  "docs/diagnostics/sic-choice-rationale-109/review-recovery.json": "0019e6444983e26b5cfdb0784e2aa125a67c59a134a09908aba13bfb74efa89d"
+};
+const beforeTrials = new Map(), trialSources = new Set();
+for (const [file, parent] of Object.entries(trialParents)) {
+  let raw = bytes(file).toString();
+  for (const {path,sha256} of JSON.parse(raw).sourceFingerprints) {
+    const pair=trialProducers[path];
+    if (!pair) continue;
+    const [prior,current]=pair;
+    assert.equal(sha256,current,file+' C13 binding '+path);
+    assert.equal(digest(bytes(path)),current,'C13 producer '+path);
+    assert.equal(raw.split(current).length,2);
+    raw=raw.replace(current,prior);
+    trialSources.add(path);
+  }
+  assert.equal(digest(raw),parent,file+' restored pre-C13 catalogue');
+  beforeTrials.set(file,raw);
+}
+assert.equal(trialSources.size,Object.keys(trialProducers).length);
+const producerBeforeTrials = name => trialProducers[name]?.[0] ?? digest(bytes(name));
 const beforeSeries26 = new Map();
 for (const [file, pinned] of Object.entries(series26Catalogues)) {
-  let raw = bytes(file).toString();
+  let raw = beforeTrials.get(file) ?? bytes(file).toString();
   const bindings = JSON.parse(raw).sourceFingerprints;
   for (const [name,[current, prior]] of Object.entries(series26Sources)) {
-    assert.equal(digest(bytes(name)), current, name + ' S26 source');
+    assert.equal(producerBeforeTrials(name), current, name + ' S26 source');
     const binding = bindings.find(s=>s.path===name);
     if (!binding) continue; // The exact parent digest below also verifies its full path list.
     assert.equal(binding.sha256, current, file + ' S26 binding ' + name);
@@ -533,7 +589,7 @@ for (const [file, pinned] of Object.entries(series26Catalogues)) {
   assert.equal(digest(raw), pinned, file + ' restored S26 parent');
   beforeSeries26.set(file, raw);
 }
-const sourceBeforeSeries26 = name => series26Sources[name]?.[1] ?? digest(bytes(name));
+const sourceBeforeSeries26 = name => series26Sources[name]?.[1] ?? producerBeforeTrials(name);
 // Bind the five current producers before reconstructing the unchanged
 // pre-C12 catalogues. All older parent checks still apply byte for byte.
 const c12 = new Map(Object.entries({
@@ -560,7 +616,7 @@ const c12 = new Map(Object.entries({
 }));
 const checkedC12 = new Set();
 function beforeC12(file) {
-  let raw=beforeSeries26.get(file) ?? bytes(file).toString();
+  let raw=beforeSeries26.get(file) ?? beforeTrials.get(file) ?? bytes(file).toString();
   for (const {path,sha256} of JSON.parse(raw).sourceFingerprints) {
     const pair=c12.get(path);
     if (!pair) continue;
