@@ -4,6 +4,7 @@ import { review } from './inner-voice-common.ts';
 import { checkSeries, learnSeries, type SeriesEvidence, type SeriesTest } from './series-effect.ts';
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 
+import { observeRole, type VisibleRole } from './visible-relations.ts';
 import { ControlMemory } from './control-memory.ts';
 
 type Scope = {universe_ref:string; focus:readonly number[]; boxes:readonly NativeBox[]};
@@ -19,29 +20,32 @@ export type ScopeQuestion = ReturnType<typeof scopeQuestion>;
 type Fact={owner:string;before:string;after:string;question:ScopeQuestion;frame:string;
   settled:boolean; frames:number; transient:boolean};
 export type SeriesSource={owner:string;role:SeriesEvidence;alternative?:SeriesEvidence;objection?:string};
-export type FunctionalView={controls?:ReturnType<ControlMemory['snapshot']>;tests:readonly Fact[];series?:SeriesSource;frame:string};
+export type FunctionalView={role?:VisibleRole;controls?:ReturnType<ControlMemory['snapshot']>;tests:readonly Fact[];series?:SeriesSource;frame:string};
 const same=(a:NativeRows,b:NativeRows)=>a.length===b.length&&a.every((row,y)=>
   row.length===b[y]!.length&&row.every((v,x)=>v===b[y]![x]));
 const state=(o:NativeObservation)=>JSON.stringify([o.level_epoch,o.levels_completed,o.state,o.frame_hash,
   [...o.available_action_refs].sort()]);
 
 // Session-local. Read only at the exact next revision in the witnessed chain.
-// A reset, undo, missing record, different interface or level invalidates the view.
+// A reset, undo, gap or interface change invalidates scope facts. A credited
+// role must be rebound to a unique visible instance on the following level.
 export class FunctionalMemory {
   private ref?:string;
   private context?:string;
   private facts=new Map<string,Fact>();
   private series?:SeriesSource;
+  private role?:VisibleRole;
   private controls=new ControlMemory();
   read(o:NativeObservation):FunctionalView|undefined{
     if(this.ref!==o.observation_ref||this.context!==state(o))return;
-    if(this.facts.size||this.series||this.controls.present)return {controls:this.controls.snapshot(),tests:[...this.facts.values()],series:this.series,frame:o.frame_hash};
+    if(this.facts.size||this.series||this.controls.present||this.role)return {...(this.role?{role:this.role}:{}),controls:this.controls.snapshot(),tests:[...this.facts.values()],series:this.series,frame:o.frame_hash};
   }
   record(owner:string,question:ScopeQuestion|undefined,command:NativeCommand,
     before:NativeObservation,after:NativeObservation,rows:NativeRows,next:NativeRows,frames:readonly NativeRows[],trial?:SeriesTest){
     const prior=this.ref===before.observation_ref&&this.context===state(before);
+    this.role=observeRole(prior?this.role:undefined,command,before,after,rows,next);
     this.controls.observe(prior,owner,command,before,after,rows,next,frames);
-    if(!question&&!trial&&!this.facts.size&&!this.series&&!this.controls.present)return;
+    if(!this.role&&!question&&!trial&&!this.facts.size&&!this.series&&!this.controls.present)return;
     this.ref=after.observation_ref;
     this.context=state(after);
     const priorSeries=prior?this.series:undefined;

@@ -1,0 +1,276 @@
+{
+  "sha": "16918e2f347e6867402e1969d451fb6fcb2ab640",
+  "run": 49166905045,
+  "lots": [
+    {
+      "label": "03",
+      "job": 151249418916,
+      "start": "2026-12-13T21:40:04Z",
+      "end": "2026-12-13T21:45:10Z",
+      "replayStart": "2026-12-13T21:41:19Z",
+      "replayEnd": "2026-12-13T21:45:04Z",
+      "sha256": "9e0aea3c08b58b36a00bb78088f43e99a2909d0ec00d71c08f17d71d3f047b53",
+      "zip": "sha256:1ec1196b14acde0782ed180387c5fe481ac4d6d54bd74ed8cdbff428307f00ea"
+    },
+    {
+      "label": "01",
+      "job": 151249418918,
+      "start": "2026-12-13T21:45:29Z",
+      "end": "2026-12-13T21:53:58Z",
+      "replayStart": "2026-12-13T21:46:48Z",
+      "replayEnd": "2026-12-13T21:53:55Z",
+      "sha256": "ebb13d33e5b85c01a41aa6b513f4dc538505c680b2431dfee49413fc459cec6c",
+      "zip": "sha256:f6f3063c908a2c3f4410d8ccb47b5265af77043ffa44deae3f887af364e853d3"
+    },
+    {
+      "label": "14",
+      "job": 151249418919,
+      "start": "2026-12-13T21:38:00Z",
+      "end": "2026-12-13T21:42:41Z",
+      "replayStart": "2026-12-13T21:39:10Z",
+      "replayEnd": "2026-12-13T21:42:34Z",
+      "sha256": "3d749f490c517ec3219542ad0255ca4c3dc40368b324862426d7aa6a55bdb2ad",
+      "zip": "sha256:b0f8017ee68c81afa80d4cbef4ecd9f1cf79c1f8ad447b63df4e83bf5bc1c7c6"
+    },
+    {
+      "label": "17",
+      "job": 151249418931,
+      "start": "2026-12-13T21:45:13Z",
+      "end": "2026-12-13T21:50:57Z",
+      "replayStart": "2026-12-13T21:46:35Z",
+      "replayEnd": "2026-12-13T21:50:52Z",
+      "sha256": "5e9d8e58df1c254b4fe0304ba5683df51a3473fa18b8b56e61f39624c33e0ca0",
+      "zip": "sha256:c8cee0bcacfbb454b4186a7509aee5e1cbeea53a172b0be5feab2f3e6fecd3d0"
+    },
+    {
+      "label": "02",
+      "job": 151249418940,
+      "start": "2026-12-13T21:43:23Z",
+      "end": "2026-12-13T21:48:38Z",
+      "replayStart": "2026-12-13T21:45:08Z",
+      "replayEnd": "2026-12-13T21:48:33Z",
+      "sha256": "5395448b44e67d7c4e7a8fabd0368e1a1040ec6ae6f981080ea60a6f96f87d02",
+      "zip": "sha256:93f49e3ba12aa5e7e03281c1109751665c618fe1da22c0399a1b1743b2ca1962"
+    },
+    {
+      "label": "06",
+      "job": 151249418941,
+      "start": "2026-12-13T21:39:19Z",
+      "end": "2026-12-13T21:45:48Z",
+      "replayStart": "2026-12-13T21:40:21Z",
+      "replayEnd": "2026-12-13T21:45:45Z",
+      "sha256": "fb930ee068e50095288552a1a46b3bc8e3735ebb561e519dee4497f2b327d09a",
+      "zip": "sha256:a1d4f35fe09851607d26cfee472fc01344beb895333545d2c37ab347c7c5fb97"
+    },
+    {
+      "label": "08",
+      "job": 151249418944,
+      "start": "2026-12-13T21:38:40Z",
+      "end": "2026-12-13T21:44:27Z",
+      "replayStart": "2026-12-13T21:39:39Z",
+      "replayEnd": "2026-12-13T21:44:24Z",
+      "sha256": "5586590dfdc112ae0213dbd21e7d2bcb9dc5c636241f9c6d07857c947f715162",
+      "zip": "sha256:bf6cd456ba2c9c2d11efcf8173f54ee22b002055975981537e39995c4313be27"
+    },
+    {
+      "label": "05",
+      "job": 151249418945,
+      "start": "2026-12-13T21:43:21Z",
+      "end": "2026-12-13T21:48:10Z",
+      "replayStart": "2026-12-13T21:44:56Z",
+      "replayEnd": "2026-12-13T21:48:04Z",
+      "sha256": "59f04ecc91599146ce16924b434438ac4fefbb36266d51535bb8ea962d677e00",
+      "zip": "sha256:d12fde6c972cec1e9903a37efcc8801521f996810f49da0733eeaedbd1ad8d31"
+    },
+    {
+      "label": "11",
+      "job": 151249418946,
+      "start": "2026-12-13T21:41:40Z",
+      "end": "2026-12-13T21:46:24Z",
+      "replayStart": "2026-12-13T21:43:17Z",
+      "replayEnd": "2026-12-13T21:46:19Z",
+      "sha256": "4db001e9be266ea4a0e2da543b4ea54b29a4087a38480f7ca682098369da150a",
+      "zip": "sha256:5f685f0bdc8ebc12a73eee6ddf3f5faee639710b4d57ff75081d6764d931254e"
+    },
+    {
+      "label": "07",
+      "job": 151249418967,
+      "start": "2026-12-13T21:45:45Z",
+      "end": "2026-12-13T21:52:36Z",
+      "replayStart": "2026-12-13T21:47:05Z",
+      "replayEnd": "2026-12-13T21:52:33Z",
+      "sha256": "bd0fe03227b9c61d947d512f7d1ff77214ddb2c2839c2bc53ae784c326add4ed",
+      "zip": "sha256:c06212ba9c3ef99419d391318ed15960582c6a4294b654c2b7a96fd8467d7fc7"
+    },
+    {
+      "label": "13",
+      "job": 151249418987,
+      "start": "2026-12-13T21:43:08Z",
+      "end": "2026-12-13T21:48:53Z",
+      "replayStart": "2026-12-13T21:44:18Z",
+      "replayEnd": "2026-12-13T21:48:50Z",
+      "sha256": "de32fc7acb2621f56c82068df2b15ac5a2dd910c9624bc31e917966743b31817",
+      "zip": "sha256:c2aa830424f27356fef95cbb09bb94e163cc4788502d03ab4ba8d767664caebd"
+    },
+    {
+      "label": "04",
+      "job": 151249418990,
+      "start": "2026-12-13T21:48:41Z",
+      "end": "2026-12-13T21:58:51Z",
+      "replayStart": "2026-12-13T21:49:52Z",
+      "replayEnd": "2026-12-13T21:58:48Z",
+      "sha256": "04bb1aa0ffaf36feb40bfb769ad39a3b59f90ffbdd0c9f7c6bcc6f95782fda2a",
+      "zip": "sha256:6b05ade6038f087514acc326f1bfd1f16204d7a48a1eaffd985c307f158242ef"
+    },
+    {
+      "label": "12",
+      "job": 151249418993,
+      "start": "2026-12-13T21:50:23Z",
+      "end": "2026-12-13T21:54:51Z",
+      "replayStart": "2026-12-13T21:51:33Z",
+      "replayEnd": "2026-12-13T21:54:45Z",
+      "sha256": "0309542a84af38979d8735ea5b48e86819968916b7fd48f451bb2a5b5667c7ac",
+      "zip": "sha256:e31473a4b7512f69d43586f2037c54264b88bff893a327279381804606b357ed"
+    },
+    {
+      "label": "10",
+      "job": 151249418995,
+      "start": "2026-12-13T21:46:27Z",
+      "end": "2026-12-13T21:51:46Z",
+      "replayStart": "2026-12-13T21:47:27Z",
+      "replayEnd": "2026-12-13T21:51:41Z",
+      "sha256": "b13c5518fcadc359b9fd6c4f59a0c2445de91e42db042a0466d1a332ace75400",
+      "zip": "sha256:27c52fde13ef26231a4f3174a1371a57e0066de7290adcd428e05ac17d502505"
+    },
+    {
+      "label": "09",
+      "job": 151249419019,
+      "start": "2026-12-13T21:46:04Z",
+      "end": "2026-12-13T21:50:48Z",
+      "replayStart": "2026-12-13T21:47:23Z",
+      "replayEnd": "2026-12-13T21:50:42Z",
+      "sha256": "6a18ff1818ba38fff7dc15e6ade3f9cbfb57ba70bf6da620feaabaa96a1b0843",
+      "zip": "sha256:a48e3e4f39518366505437f52c1e2e66ac4603764288b6241e6fb2eb5e866ee4"
+    },
+    {
+      "label": "18",
+      "job": 151249419038,
+      "start": "2026-12-13T21:50:03Z",
+      "end": "2026-12-13T21:55:01Z",
+      "replayStart": "2026-12-13T21:51:27Z",
+      "replayEnd": "2026-12-13T21:54:58Z",
+      "sha256": "8b474d17605a805d9660639031f0b4f5ff6f4d72e7dc883f0ca116c7393aea9e",
+      "zip": "sha256:a88f4210927359cea18ee4e9d422b13a0f6511092202119c65e00ebab46ed120"
+    },
+    {
+      "label": "signal",
+      "job": 151249419070,
+      "start": "2026-12-13T21:56:11Z",
+      "end": "2026-12-13T21:58:15Z",
+      "replayStart": "2026-12-13T21:57:54Z",
+      "replayEnd": "2026-12-13T21:58:10Z",
+      "sha256": "4f471e1209ba26c8b929c9a5c57d48dac9b6a94a86a4bb41e75d9c0d49b3e451",
+      "zip": "sha256:fe94498fc173b05f069e6d10006d497a93ea37ec943bcf294e6f0a33f5d9bb6b"
+    },
+    {
+      "label": "24",
+      "job": 151249419094,
+      "start": "2026-12-13T21:56:00Z",
+      "end": "2026-12-13T22:00:48Z",
+      "replayStart": "2026-12-13T21:56:58Z",
+      "replayEnd": "2026-12-13T22:00:45Z",
+      "sha256": "2ded847e43038134e49147c37e7914dc8c75db1c686e76f18937cc74951978d7",
+      "zip": "sha256:03575d95f809ce7b7158ab6d4d96c80adb205a9861b272181b1789fa261db9d8"
+    },
+    {
+      "label": "26",
+      "job": 151249419102,
+      "start": "2026-12-13T21:56:10Z",
+      "end": "2026-12-13T22:01:42Z",
+      "replayStart": "2026-12-13T21:57:13Z",
+      "replayEnd": "2026-12-13T22:01:39Z",
+      "sha256": "58b22b24056c798cb8248e4e9745882ffb4b45e398fb36be35c004159c61dfc7",
+      "zip": "sha256:fa084826ed31d0603d95a09e5320398865117e5f96e69d4433e4ed7370fb5b6d"
+    },
+    {
+      "label": "19",
+      "job": 151249419108,
+      "start": "2026-12-13T21:50:51Z",
+      "end": "2026-12-13T21:56:44Z",
+      "replayStart": "2026-12-13T21:51:59Z",
+      "replayEnd": "2026-12-13T21:56:41Z",
+      "sha256": "64ec424c3499f7b478b9d8162f671cbb2e86c3483cfbb4a36e0fb10b6d11a777",
+      "zip": "sha256:6dbb67665f067c44473f3c80bf3ba4ed19fc06703aeedadc3b3bd2feb37d6661"
+    },
+    {
+      "label": "21",
+      "job": 151249419136,
+      "start": "2026-12-13T21:55:17Z",
+      "end": "2026-12-13T22:00:45Z",
+      "replayStart": "2026-12-13T21:56:20Z",
+      "replayEnd": "2026-12-13T22:00:41Z",
+      "sha256": "5f96a7fe285f5deeefd1cf942f3a915a7be75124ecc4e420f5a9b6497f5a5cba",
+      "zip": "sha256:98b738575f7c8814ff90168b3ed9fde11bd9825283b86877ac402e35ab6e0244"
+    },
+    {
+      "label": "23",
+      "job": 151249419143,
+      "start": "2026-12-13T21:55:48Z",
+      "end": "2026-12-13T22:01:42Z",
+      "replayStart": "2026-12-13T21:56:50Z",
+      "replayEnd": "2026-12-13T22:01:37Z",
+      "sha256": "023ca4c88be128e319be2b5a357d9a0d6f92ac87e7fa6eec658b0e633710c6d5",
+      "zip": "sha256:00ef25b476f796803cb824c00fa0b8951a5146913328458467bf7f58adb6ecb4"
+    },
+    {
+      "label": "22",
+      "job": 151249419154,
+      "start": "2026-12-13T21:55:26Z",
+      "end": "2026-12-13T22:00:22Z",
+      "replayStart": "2026-12-13T21:56:24Z",
+      "replayEnd": "2026-12-13T22:00:19Z",
+      "sha256": "c2482254b86c4ce75d860c7abc656a1a43b962b61f1bb77208196e54569b08b8",
+      "zip": "sha256:05b27c211237e3614a5af06c6015535e1851987a20457fffe4b1cade73877c85"
+    },
+    {
+      "label": "15",
+      "job": 151249419157,
+      "start": "2026-12-13T21:50:50Z",
+      "end": "2026-12-13T21:56:51Z",
+      "replayStart": "2026-12-13T21:51:52Z",
+      "replayEnd": "2026-12-13T21:56:47Z",
+      "sha256": "6db8e4cfbf56e7ce4da1e4b8c0c425a32d6592b7ee71795eed7a82e0be5ff8ca",
+      "zip": "sha256:5ffbc356c98f296e05f0073357f27853686260642605582c18e1d89e62f8e291"
+    },
+    {
+      "label": "16",
+      "job": 151249419162,
+      "start": "2026-12-13T21:54:53Z",
+      "end": "2026-12-13T22:01:49Z",
+      "replayStart": "2026-12-13T21:56:04Z",
+      "replayEnd": "2026-12-13T22:01:45Z",
+      "sha256": "39e601440a7aa351059b0612820d7bc0ef2e55b99f7644ec95e5bea65721f9a6",
+      "zip": "sha256:f499a1e19828194dcde0fb6a2c7feb97c5804b13a7d5d316aa675f4a60e6289f"
+    },
+    {
+      "label": "20",
+      "job": 151249419174,
+      "start": "2026-12-13T21:52:49Z",
+      "end": "2026-12-13T21:58:15Z",
+      "replayStart": "2026-12-13T21:54:04Z",
+      "replayEnd": "2026-12-13T21:58:09Z",
+      "sha256": "1b6e9d5fc621becb8395adae8455865fddbb87c8bb206c0f93b1b2d01b58eea5",
+      "zip": "sha256:e2df8a8c7f5f5af9385aeee05de60d94d5470fdd2ae73e4758c1d0c5145ff238"
+    },
+    {
+      "label": "25",
+      "job": 151249419305,
+      "start": "2026-12-13T21:56:05Z",
+      "end": "2026-12-13T22:00:54Z",
+      "replayStart": "2026-12-13T21:57:18Z",
+      "replayEnd": "2026-12-13T22:00:49Z",
+      "sha256": "04b3b3c62e8017fa731af2563ecb479274aea2ed35663fbf3f853b71d7416a55",
+      "zip": "sha256:a1a25336622793c709a612ceda8890b26299b4df1afe9e1aa082c7037fb8ed1c"
+    }
+  ]
+}
