@@ -1,3 +1,5 @@
+import {retraits} from './retraits.mjs';
+import {cell,indices} from './indices.mjs';
 // Deux diagnostics d'entrée. Le banc natif fournit l'observation et les rôles
 // archivés. On interrompt la proposition AVANT la recherche d'un chemin.
 import {registerHooks} from 'node:module';
@@ -6,6 +8,7 @@ import {projectRelayReflection} from '../../../../src/sic/observed-relay-plan.ts
 import {supposer} from './supposer.mjs';
 const banc=new URL('../../sic-bca-experiment/bca28/transfert.mjs',import.meta.url);
 const stop=new Error('observation capturée');
+export const captures=new Map();
 let capture;
 const hook=registerHooks({load(url,ctx,next){
   const result=next(url,ctx);
@@ -25,44 +28,13 @@ const hook=registerHooks({load(url,ctx,next){
 }});
 globalThis.captureBeforeSearch=(scene,input)=>{capture={scene,input};throw stop};
 
-const cell=n=>'case('+n%64+','+Math.floor(n/64)+')';
-function indices({scene,input}){
-  const {model,access,start}=scene;
-  const contexte=input.evidence;
-  const faits=[];
-  const ajouter=(...fait)=>faits.push({fait,instant:1,ref:contexte,contexte});
-  const corps=[...start.actors,...start.loads].map(n=>[n,(start.actors.includes(n)?'acteur':'charge')+'@'+cell(n)]);
-  for(const [site,pigment] of Object.entries(access.switches)){
-    const c=cell(+site);
-    ajouter('commande',c);
-    ajouter('contact',c);
-    ajouter('marque',c,'indice-'+pigment);
-    for(const [n,objet] of corps){
-      if(+site===n)ajouter('occupe',objet,c);
-      // Compatibilité géométrique faible. Le corps occupe une seule case
-      // du même pavage. Son trajet et sa capacité à activer restent inconnus.
-      else ajouter('compatible',objet,c);
-    }
-  }
-  for(const g of model.gates){
-    // Aucune marque visible sous le corps qui masque cette porte.
-    if(g.cell===access.covered)continue;
-    ajouter('variable',cell(g.cell));
-    ajouter('marque',cell(g.cell),'indice-'+access.links[g.cell]);
-  }
-  for(const p of access.platforms){
-    ajouter('variable',cell(p.cell));
-    ajouter('marque',cell(p.cell),'indice-'+access.switches[p.control]);
-    ajouter('indiceLien',cell(p.control),cell(p.cell));
-    if(!corps.some(([n])=>n===p.control))ajouter('bloqué',cell(p.cell));
-  }
-  return {faits,contexte};
-}
 try{
   const {exercise}=await import(banc.href);
   for(const id of [10,11]){
     capture=undefined;
     await assert.rejects(exercise(id),error=>error===stop);
+    captures.set(id,capture);
+    retraits(capture,id);
     const {faits,contexte}=indices(capture);
     const hypotheses=supposer(faits,{contexte,instant:1});
     assert.ok(hypotheses.every(h=>h.statut==='possible'));
