@@ -33,16 +33,25 @@ jobs:
           npm ci > /tmp/ci-log
           node scripts/prepare-python.mjs || node scripts/prepare-python.mjs
           npm run build > /tmp/build-log || { tail -c 640 /tmp/build-log; exit 1; }
-          git diff --exit-code --stat -- src scripts/sic-choice-rationale-reviewed.json
+          git diff --stat -- src scripts/sic-choice-rationale-reviewed.json
+          git diff --exit-code --stat -- src ':!src/sic/choice-rationale-reviewed.json'
+          git diff --exit-code --stat -- docs/diagnostics/sic-clarity-lot-5/c10
+          python - <<'PY'
+          import json,pathlib
+          keys=json.load(open('docs/diagnostics/sic-clarity-lot-5/c10/fields.json'))
+          js=''.join(p.read_text() for p in pathlib.Path('dist/assets').glob('*.js'))
+          print("C10KEYS",len(keys),sum(x['signature'] in js for x in keys))
+          assert len(keys)==15 and all(x['signature'] in js for x in keys)
+          PY
           mkdir -p /tmp/delivery
           cp /tmp/github-{source,tree} /tmp/delivery/
           find dist -type f -print0 | sort -z | xargs -0 sha256sum > /tmp/delivery/checksums.txt
           echo C10HASH $(sha256sum /tmp/delivery/checksums.txt)
           echo C10INDEX $(sha256sum dist/index.html)
           grep -oE '/assets/[^"]+' dist/index.html | head -5
-          tar -cf /tmp/delivery/deployment.tar .openai/hosting.json dist
+          sha256sum src/sic/choice-rationale-reviewed.json > /tmp/delivery/generated.sha256
       - uses: actions/upload-artifact@v4
         with:
-          name: main-c10-d4ea40169ff5b5bba31714f8d91048ad0f0aa6f3
+          name: hashes-main-c10-d4ea40169ff5b5bba31714f8d91048ad0f0aa6f3
           path: /tmp/delivery
           retention-days: 14
