@@ -1,0 +1,127 @@
+{
+  "reference": "d6afd73d8bf48a63f8d5073f11db4c74e11eb332",
+  "main": "49a59e1ad77339e3e983338f3fdd2001610330c3",
+  "pre342": "d44db7f335d3b0aa759b667b8825c348045d39f9",
+  "merges": {
+    "342": "72de296b0ed5f1d544c081ecf44b90d94b6ef6af",
+    "343": "6d340e3351cfa6a11ad08949d56b45c13c0b57f8",
+    "344": "eb0ff789ee967317f8df45519c65556d456e7be6",
+    "345": "704a78e7e9f80a3c57ef96c342299f27b7e94daf",
+    "346": "b178de683eaa850400410acbae7321c3508556c5",
+    "347": "49a59e1ad77339e3e983338f3fdd2001610330c3"
+  },
+  "scope": "Comparaison des contenus GitHub et empreintes SHA-256 des sept producteurs. La conformité des phrases et des admissions se vérifie séparément.",
+  "changes": [
+    {
+      "path": "src/sic/native-resolution.ts",
+      "catalogues": [
+        "esct",
+        "ft09",
+        "spor"
+      ],
+      "previousSha256": "51f04e7d93d6de2bb216f6f57380dd6057c254a2fd4e785f4727bcb914afb2a1",
+      "sha256": "5911fe55e202a5144757c8ef9264d26d17d8217ce6ed8e6935dbc354e831800e",
+      "prs": [
+        343
+      ],
+      "intermediateSha256": {},
+      "review": "Enregistre les stratégies conditionnelles dans les stratégies de situation et leur sélection par famille."
+    },
+    {
+      "path": "src/logos-engine/v6-native-runtime.ts",
+      "catalogues": [
+        "esct",
+        "ft09",
+        "spor"
+      ],
+      "previousSha256": "8d37fe0db8f83e41a2172388890cd634ce0b1427c99f004a9225b9aa37418900",
+      "sha256": "e5f04e717e407134ff3ef865f6e74fa3085027a2d2c514cf040fa139f811a0f0",
+      "prs": [
+        342,
+        343,
+        346,
+        347
+      ],
+      "intermediateSha256": {
+        "342": "412b469b066c61b7fe0f0a7ea52d4d07039a79ecf5edcc004f3898f83ad3f2ad",
+        "343": "dce7d978537285577281d9f6689557d47c474c6434ba6e5b92b7f908b61eb8e1",
+        "346": "aadc1f394a4f930fa816cd614050f13b852359a6d138598a70e4929fb7bd8f3d"
+      },
+      "review": "Partage et enregistre la mémoire fonctionnelle, instancie l’expérience conditionnelle, garde la famille propriétaire de l’annulation et compte les retours délibérés dans le budget existant."
+    },
+    {
+      "path": "src/logos-engine/v6-native-types.ts",
+      "catalogues": [
+        "esct"
+      ],
+      "previousSha256": "d148eb149a1f5321611d01a851c542e60cb7e7ec2d8924a673e6c9bd40b5de7e",
+      "sha256": "53fd7c345e8a52d0afb3e5c63d50d8194a653986f86574765a6cc96694c6e272",
+      "prs": [
+        342,
+        346,
+        347
+      ],
+      "intermediateSha256": {
+        "342": "bcb37b2dbf03b1b805fbd3e4bb07dad516893de152b5ea4354262fc54c62925c",
+        "346": "d51d3d600334cd47da887d3604a6233720df7859f8cd6c6c8b4c7a812049f33c"
+      },
+      "review": "Étend les types de proposition, de mémoire et de bilan pour les tests de série et les options d’annulation ou de réinitialisation après expérience."
+    },
+    {
+      "path": "src/sic/resolution-summary.ts",
+      "catalogues": [
+        "ft09",
+        "recovery"
+      ],
+      "previousSha256": "6f73914287d508baa3cee7a751e93ca8468ba27c4c111d072eb8a4dd1286f682",
+      "sha256": "6b4cc8b1454fe3be53fc9fad8d03c57dd5958cb6f08070dc8874fd462c6d3261",
+      "prs": [
+        347
+      ],
+      "intermediateSha256": {},
+      "review": "Rattache l’annulation à la grille de la commande correspondante. Ajoute la comparaison des coûts et le contrôle du retour pour les expériences réversibles. La réinitialisation cible toujours l’entrée du niveau."
+    },
+    {
+      "path": "src/runtime/v6-agent.ts",
+      "catalogues": [
+        "recovery"
+      ],
+      "previousSha256": "57b4eae1add544a4478589c62c68e6750d946a793221518460b83b41b846d5a4",
+      "sha256": "53c4776caf4e2276b2569e442894091578e51601c8db48924be4081cdfa7b7ef",
+      "prs": [
+        346,
+        347
+      ],
+      "intermediateSha256": {
+        "346": "4d8e53fddc17f4797f11cd305dd76209a2c5a7f0671ef70cc6ae1a552f5bcfb9"
+      },
+      "review": "Transmet les commandes de retour disponibles, vérifie l’annulation et décompte les retours volontaires de l’expérience."
+    },
+    {
+      "path": "src/sic/choice-input-rationale.ts",
+      "catalogues": [
+        "spor"
+      ],
+      "previousSha256": "dc40a76e0f10c67f567253ff87736f65bc91e976088b77e1525cf6b5c710849b",
+      "sha256": "9e1cd2629fd35d1a51c2bbb1fb225a1747620b574ef47dd524ebd7097950f65d",
+      "prs": [
+        342
+      ],
+      "intermediateSha256": {},
+      "review": "Ajoute un classement pour discriminer deux formes ou prolonger une série. Vérifie la profondeur, les commandes comparées et les deux références avant composition."
+    },
+    {
+      "path": "src/sic/public-input-exploration.ts",
+      "catalogues": [
+        "spor"
+      ],
+      "previousSha256": "b2bf29ee03754b2335aee8573430f9adac2205e5a4efe309b9d49e96299939ba",
+      "sha256": "c743b7b8d4f69dd9e572cbac9278e91fee3796a5149f7975eb2bdce5efaec4af",
+      "prs": [
+        342
+      ],
+      "intermediateSha256": {},
+      "review": "Départage des entrées à égalité à partir de séries, de réponses ou de commandes mémorisées. Transporte les références de l’essai et vérifie son effet au retour."
+    }
+  ]
+}

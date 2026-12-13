@@ -1,0 +1,31 @@
+{
+  "game": "EVAS",
+  "sha": "9fd27bf75539b34b6dbcc46f05ec85aad390bcd4",
+  "start": 1797137806660,
+  "replayEnd": 1797137931704,
+  "end": 1797138091497,
+  "chromium": "141.0.7390.37",
+  "verdict": "VICTORY",
+  "levels": 6,
+  "actions": 86,
+  "counts": {
+    "reason": [
+      76,
+      10,
+      0
+    ],
+    "expectation": [
+      82,
+      4,
+      0
+    ],
+    "result": [
+      61,
+      25,
+      0
+    ]
+  },
+  "variants": 179,
+  "links": 504,
+  "reset": false
+}

@@ -2,13 +2,13 @@ name: SIC lot 1 · focused ordinary review
 on:
   push:
     branches: [codex/sic-clarity-lot-1]
-    paths: [docs/diagnostics/sic-clarity-lot-1/campaign-12/request.json]
+    paths: [docs/diagnostics/sic-clarity-lot-1/campaign-13/request.json]
 permissions:
   contents: read
 jobs:
   focused:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
         with:
@@ -23,6 +23,7 @@ jobs:
           set -euo pipefail
           dir="$RUNNER_TEMP/summary"
           mkdir -p "$dir"
+          node scripts/review-sic-lot1-probe.mjs "$dir" > "$dir/probe.log"
           if test -f scripts/review-sic-lot1-temporal.mjs; then
             node scripts/review-sic-lot1-temporal.mjs "$dir" > "$dir/temporal.log"
           fi
@@ -35,7 +36,7 @@ jobs:
           dir="$RUNNER_TEMP/summary"
           npm ci > "$dir/install.log" 2>&1
           npm run typecheck > "$dir/types.log" 2>&1 || { head -30 "$dir/types.log" | cut -c1-320; exit 1; }
-          node --test tests/sic-{facet-growth,nested-passage}-reading.test.ts $(find tests -name sic-temporal-reading.test.ts) > "$dir/transfer.log" 2>&1 || { head -65 "$dir/transfer.log"; exit 1; }
+          node --test tests/sic-{facet-growth,nested-passage}-reading.test.ts tests/sic-temporal-reading.test.ts tests/sic-indicator-trial.test.ts $(find tests -name sic-directional-trial.test.ts) > "$dir/transfer.log" 2>&1 || { head -65 "$dir/transfer.log"; exit 1; }
           tail -10 "$dir/transfer.log"
       - name: Build and replay the ordinary SIC timeline from L1
         if: ${{ !contains(github.event.head_commit.message, '[proposals]') }}
@@ -48,7 +49,18 @@ jobs:
           "$RUNNER_TEMP/browser-runtime/node_modules/.bin/playwright" install chromium >> "$dir/playwright.log" 2>&1
           npm run build > "$dir/build.log" 2>&1 || { tail -32 "$dir/build.log" | cut -c1-260; exit 1; }
           sha256sum dist/index.html dist/assets/*js > "$dir/bundle.sha256"
-          node scripts/verify-sic-lot1-ordinary.mjs browser "$dir" EVAS
+          git rev-parse HEAD 'HEAD^{tree}' > "$RUNNER_TEMP/site-source.txt"
+          tar cf "$RUNNER_TEMP/site.tar" dist
+          (cd "$RUNNER_TEMP" && sha256sum site.tar >> site-source.txt)
+          node scripts/verify-sic-lot1-ordinary.mjs browser "$dir" REGN
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && !contains(github.event.head_commit.message, '[proposals]') }}
+        with:
+          name: lot1-verified-site-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/site-source.txt
+            ${{ runner.temp }}/site.tar
+          retention-days: 14
       - name: Check shared admissions and retained witnesses
         if: ${{ always() && !contains(github.event.head_commit.message, '[proposals]') }}
         run: |
