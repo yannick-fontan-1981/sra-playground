@@ -251,6 +251,7 @@ export class V6AgentService {
         this.current = observation; this.sequence = operation.sequence;
         backendWork = true;
         const yielded = await this.backend.advance({ command: pending.command, observation, executionMs: operation.executionMs,
+          ...(operation.resetAvailable===true ? {resetAvailable:true} : {}),
           ...(this.supportsUndo && operation.undoAvailable === true ? {undoAvailable:true} : {}) }, this.execution(signal));
         this.checkSignal(signal);
         return this.accept(yielded);

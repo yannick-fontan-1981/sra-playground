@@ -101,7 +101,7 @@ export interface V6AgentResult {
 export type V6AgentOperation =
   | { type: 'init'; sessionId: string; sequence: 0; observation: V6PublicObservation; budgets: V6Budgets; supportsUndo?: boolean;
       recovery?: import('../sic/active-recovery.ts').RecoveryPack }
-  | { type: 'advance'; sessionId: string; sequence: number; ticketId: string; observation: V6PublicObservation; executionMs: number; undoAvailable?: boolean }
+  | { type: 'advance'; sessionId: string; sequence: number; ticketId: string; observation: V6PublicObservation; executionMs: number; undoAvailable?: boolean; resetAvailable?:boolean }
   | { type: 'reset_level'; sessionId: string; sequence: number; observation: V6PublicObservation }
   | { type: 'undo_action'; sessionId: string; sequence: number; observation: V6PublicObservation }
   | { type: 'edit'; sessionId: string; sequence: number; edit: NativeGraphEdit }

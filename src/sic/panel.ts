@@ -3130,7 +3130,13 @@ export function renderResolutionSummary(panel: HTMLElement, levels: readonly Res
           row.append(recovery);
           showMetadata(recovery, 'Recovery', event.method === 'undo' ? 'Undo' : 'Reset level');
           showField(recovery, 'Recovery plan', event.choice?.goal, event.choice);
-          showExplanation(recovery, 'Recovery why', 'reason', event.choice?.clause, event.rationale ?? phase.recovery, event.choice);
+          showExplanation(recovery, 'Recovery why', 'reason', event.returnClause ?? event.choice?.clause, event.rationale ?? phase.recovery, event.choice);
+          if (event.returnReview) {
+            const labels = {continue:'Continue',inverse:'Inverse',route:'Physical route',undo:'Undo',reset:'Reset and replay'};
+            for(const option of event.returnReview.options) {
+              if(option.cost!==null&&!option.missing.length)showMetadata(recovery,labels[option.method],String(option.cost));
+            }
+          }
           showExplanation(recovery, 'Recovery check', 'expectation', event.choice?.expected, undefined, event.choice);
           showExplanation(recovery, 'Recovery observed', 'result', event.resultClause, undefined, event.choice);
           if (full && event.board) {

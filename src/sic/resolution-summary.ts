@@ -4,7 +4,7 @@ import { capturePassages } from './passage-proof.ts';
 import { captureReading, type DecisionReading } from './decision-reading.ts';
 import type { NativeBox, NativeProjectedMove, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { cropReturn, describeMeasuredPatch, encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
-import { sicObservedControlRecovery, sicObservedCoverageDeadlock, sicObservedGameOver, sicObservedMotionCycle, sicObservedRecoverableSupportRoute, sicObservedTransportDeadlock,
+import { sicProbeReset, sicReversibleProbe, sicObservedControlRecovery, sicObservedCoverageDeadlock, sicObservedGameOver, sicObservedMotionCycle, sicObservedRecoverableSupportRoute, sicObservedTransportDeadlock,
   sicObservedUnplannedMaterialLoss, sicObservedWeightShortage } from '../logos-engine/v6-native-types.ts';
 import type { ContactFinding } from './contact-discoveries.ts';
 import { boardPixelLocation, publicActionLabels, stationaryInputReport } from './public-command-label.ts';
@@ -13,10 +13,13 @@ import type { DirectionalReturn } from './directional-return.ts';
 import type { NativeResolution, RecordedResolutionReturn, ResolutionEvidence, ResolutionEvidenceSource, ResolutionStopEvidence } from './native-resolution.ts';
 import { isLevelCompletion } from './recovery.ts';
 import { completedLevel, observedBoardClause, projectResolutionReasoning, type ResolutionReasoning } from './resolution-reasoning.ts';
-import { action, count, noun, reference, relate, such, type Clause } from './reasoning-english.ts';
+import { action, count, noun, reference, relate, renderSentence, such, type Clause } from './reasoning-english.ts';
 import { describeRecoveryReturn, type RecoveryPublicReturn, type RecoveryReturnFacts } from './recovery-return.ts';
 
+type ReturnReview = NonNullable<import('../logos-engine/v6-native-types.ts').NativeAfterResult['returnReview']>;
 export interface ResolutionRecoveryEvent {
+  readonly returnReview?: ReturnReview;
+  readonly returnClause?: Clause;
   readonly method: 'undo' | 'reset';
   readonly reason: string;
   readonly rationale?: string;
@@ -643,19 +646,31 @@ export class ResolutionHistory {
   }
 
   recordRecovery(sessionId: string, level: number, sequence: number, method: 'undo' | 'reset', reason: string,
-    choice?: ResolutionEvidence['choice'], before?: NativeRows, after?: RecoveryPublicReturn): ResolutionRecoveryEvent | undefined {
+    choice?: ResolutionEvidence['choice'], before?: NativeRows, after?: RecoveryPublicReturn,
+    trace?:readonly unknown[]): ResolutionRecoveryEvent | undefined {
     const cause = recoveryCause[reason];
-    if (sessionId !== this.session || !cause) return;
-    const outcome = `SIC ${method === 'undo' ? 'undid the command' : 'reset the level'} to ${cause}.`;
+    const probe=reason===sicReversibleProbe||reason===sicProbeReset;
+    if (sessionId !== this.session || (!cause && !probe)) return;
+    const last=probe&&trace?[...trace].reverse().find(item=>item && typeof item==='object' && 'kind' in item && item.kind==='actual_outcome') as
+      {action:number;returnReview?:ReturnReview;undoReview?:{arbitration?:ReturnReview}}|undefined:undefined;
+    const review=last?.action===sequence?last.returnReview??last.undoReview?.arbitration:undefined;
+    const returnReview=review?.chosen===method?review:undefined;
     const searchLimit = reason === sicObservedRecoverableSupportRoute ? ' The search from the current arrangement had reached its limit.' : '';
     const restart = action(method, { subject: such('SIC'), object: method === 'undo' ? noun('command') : reference('level', level), tense: 'past' });
-    const clause = reason === sicObservedGameOver ? relate('because', restart,
+    const alternatives=returnReview?.options.filter(p=>p.cost!==null&&!p.missing.length);
+    const chosen=alternatives?.find(p=>p.method===method);
+    const other=alternatives?.filter(p=>p.method!==method).sort((a,b)=>a.cost!-b.cost!)[0];
+    const price=(p:NonNullable<typeof chosen>)=>action('cost',{subject:noun(p.method==='reset'?'reset':p.method==='route'?'route':'recovery'),object:count('command',p.cost!)});
+    const comparison=chosen?(other?relate('while',price(chosen),price(other)):price(chosen)):undefined;
+    const clause = comparison ? relate('because',restart,comparison) : reason === sicObservedGameOver ? relate('because', restart,
       action('end', { subject: noun('game'), object: noun('trial'), tense: 'past' })) : restart;
     const record = this.levels.get(level), entries = record?.recoveries;
     const target = method === 'reset' ? record?.entryBoard : record?.lastDecisionBoard;
     const targetAction = method === 'reset' ? record?.entryAction : record?.lastDecisionAction;
     const result = describeRecoveryReturn(method, level, before, after, target);
+    const outcome=probe?renderSentence(clause):`SIC ${method === 'undo' ? 'undid the command' : 'reset the level'} to ${cause}.`;
     const event: ResolutionRecoveryEvent = { method, reason, rationale: outcome + searchLimit,
+      ...(probe?{returnClause:clause,returnReview}:{}),
       ...(choice ? { choice } : {}), ...(before ? { board: structuredClone(before) } : {}),
       ...(result ? { resultClause: result.clause, resultFacts: result.facts, afterBoard: structuredClone(after!.frame),
         ...(target ? { targetBoard: structuredClone(target), targetAction } : {}) } : {}) };

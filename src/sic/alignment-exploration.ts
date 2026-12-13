@@ -145,7 +145,7 @@ export function cargoKey(move: CargoMove): string {
 
 /** Plan with the observed push, pull and support effects, and release only the first manipulation. */
 export function firstCargoMove(board: Board, initial: CargoState, dry: ReadonlySet<number>, remaining: readonly number[],
-  mark: number, refused: readonly string[], placement: 'footholds' | 'weights' = 'footholds'): CargoMove | null {
+  mark: number, refused: readonly string[], placement: 'footholds' | 'weights' = 'footholds', onRoute?: (cost:number)=>void): CargoMove | null {
   const occupied = (state: CargoState) => placement === 'weights' ? state.crates : state.supports;
   const order = (state: CargoState) => {
     const unmet = remaining.filter(i => !occupied(state).includes(i));
@@ -155,7 +155,10 @@ export function firstCargoMove(board: Board, initial: CargoState, dry: ReadonlyS
   const queue: CargoState[] = [initial], visited = new Map<string, number>();
   for (let i = 0; queue.length && i < 3600; i++) {
     const state = queue.shift()!;
-    if (remaining.every(goal => occupied(state).includes(goal))) return state.first ?? null;
+    if (remaining.every(goal => occupied(state).includes(goal))) {
+      onRoute?.(state.cost);
+      return state.first ?? null;
+    }
     const free = (cell: number) => (dry.has(cell) || state.supports.includes(cell)) && cell !== mark && !state.crates.includes(cell);
     for (const actor of [state.active, 1 - state.active] as const) {
       const role = actor as 0 | 1, other = state.actors[1 - role]!;
