@@ -1,0 +1,4352 @@
+[
+  {
+    "variation": "origine",
+    "mode": "ligne",
+    "geste": 6,
+    "acquisition": 5,
+    "commande": "ACTION6:49,15",
+    "decision": {
+      "rule": "direct",
+      "action": "ACTION6:49,15",
+      "predictions": [],
+      "original": "ACTION6:20,15",
+      "actionTested": "ACTION6:17,15",
+      "ref": "sra-v6-6e9e6db7-59c3-4e0e-a08e-5eaf3e5d896b:epoch:1:revision:5:frame:8582db3762417036",
+      "evidence": "sra-v6-6e9e6db7-59c3-4e0e-a08e-5eaf3e5d896b:epoch:1:revision:6:frame:472c6fb7e2b88617",
+      "extension": {
+        "role": {
+          "actionTested": "ACTION6:17,15",
+          "after": "472c6fb7e2b88617:ACTION6,ACTION7",
+          "before": "8582db3762417036:ACTION6,ACTION7",
+          "direction": {
+            "x": 0,
+            "y": 1
+          },
+          "empty": 5,
+          "evidence": "sra-v6-6e9e6db7-59c3-4e0e-a08e-5eaf3e5d896b:epoch:1:revision:6:frame:472c6fb7e2b88617",
+          "height": 2,
+          "ink": 11,
+          "length": 3,
+          "origin": {
+            "x": 15,
+            "y": 13
+          },
+          "pitch": 3,
+          "ref": "sra-v6-6e9e6db7-59c3-4e0e-a08e-5eaf3e5d896b:epoch:1:revision:5:frame:8582db3762417036",
+          "side": -1,
+          "support": 1,
+          "verdicts": {
+            "extends": "confirmed",
+            "replaces": "contradicted"
+          },
+          "vertical": true,
+          "width": 2
+        },
+        "chosen": {
+          "action": "ACTION6:49,15",
+          "cell": {
+            "x": 47,
+            "y": 22
+          },
+          "direction": {
+            "x": -1,
+            "y": 0
+          },
+          "supported": true
+        },
+        "gaps": [
+          {
+            "action": "ACTION6:49,15",
+            "cell": {
+              "x": 47,
+              "y": 22
+            },
+            "direction": {
+              "x": -1,
+              "y": 0
+            },
+            "supported": true
+          },
+          {
+            "action": "ACTION6:20,43",
+            "cell": {
+              "x": 18,
+              "y": 41
+            },
+            "direction": {
+              "x": -1,
+              "y": 1
+            },
+            "supported": true
+          },
+          {
+            "action": "ACTION6:40,43",
+            "cell": {
+              "x": 38,
+              "y": 38
+            },
+            "direction": {
+              "x": 1,
+              "y": 1
+            },
+            "supported": false
+          },
+          {
+            "action": "ACTION6:52,43",
+            "cell": {
+              "x": 50,
+              "y": 50
+            },
+            "direction": {
+              "x": -1,
+              "y": -1
+            },
+            "supported": true
+          }
+        ],
+        "verdicts": {
+          "0": "confirmed",
+          "1": "confirmed",
+          "2": "contradicted",
+          "3": "confirmed"
+        }
+      }
+    },
+    "criterion": "input.discriminate_series",
+    "proof": [
+      "sra-v6-6e9e6db7-59c3-4e0e-a08e-5eaf3e5d896b:epoch:1:revision:6:frame:472c6fb7e2b88617",
+      "sra-v6-6e9e6db7-59c3-4e0e-a08e-5eaf3e5d896b:epoch:1:revision:5:frame:8582db3762417036"
+    ],
+    "source": "sra-v6-6e9e6db7-59c3-4e0e-a08e-5eaf3e5d896b:epoch:1:revision:6:frame:472c6fb7e2b88617",
+    "selected": {
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 49,
+          "y": 15
+        }
+      },
+      "box": [
+        49,
+        7,
+        49,
+        23
+      ],
+      "marker": false,
+      "repeated": false,
+      "shape": {
+        "color": 3,
+        "area": 17
+      }
+    },
+    "alternative": {
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 20,
+          "y": 15
+        }
+      },
+      "box": [
+        20,
+        7,
+        20,
+        23
+      ],
+      "marker": false,
+      "repeated": false,
+      "shape": {
+        "color": 3,
+        "area": 17
+      }
+    },
+    "before": [
+      [
+        5,
+        5
+      ],
+      [
+        5,
+        5
+      ]
+    ],
+    "terminal": false,
+    "after": [
+      [
+        11,
+        11
+      ],
+      [
+        11,
+        11
+      ]
+    ],
+    "pixels": 11,
+    "retour": "sra-v6-6e9e6db7-59c3-4e0e-a08e-5eaf3e5d896b:epoch:1:revision:7:frame:06ac2b792c949e93"
+  },
+  {
+    "variation": "origine",
+    "mode": "ligne",
+    "geste": 7,
+    "acquisition": 6,
+    "commande": "ACTION6:20,43",
+    "decision": {
+      "rule": "direct",
+      "action": "ACTION6:20,43",
+      "predictions": [],
+      "original": "ACTION6:20,15",
+      "actionTested": "ACTION6:49,15",
+      "ref": "sra-v6-6e9e6db7-59c3-4e0e-a08e-5eaf3e5d896b:epoch:1:revision:6:frame:472c6fb7e2b88617",
+      "evidence": "sra-v6-6e9e6db7-59c3-4e0e-a08e-5eaf3e5d896b:epoch:1:revision:7:frame:06ac2b792c949e93",
+      "extension": {
+        "role": {
+          "actionTested": "ACTION6:49,15",
+          "after": "06ac2b792c949e93:ACTION6,ACTION7",
+          "before": "472c6fb7e2b88617:ACTION6,ACTION7",
+          "direction": {
+            "x": -1,
+            "y": 0
+          },
+          "empty": 5,
+          "evidence": "sra-v6-6e9e6db7-59c3-4e0e-a08e-5eaf3e5d896b:epoch:1:revision:7:frame:06ac2b792c949e93",
+          "height": 2,
+          "ink": 11,
+          "length": 3,
+          "origin": {
+            "x": 47,
+            "y": 22
+          },
+          "pitch": 3,
+          "ref": "sra-v6-6e9e6db7-59c3-4e0e-a08e-5eaf3e5d896b:epoch:1:revision:6:frame:472c6fb7e2b88617",
+          "side": -1,
+          "support": 1,
+          "verdicts": {
+            "extend": "confirmed",
+            "site": "contradicted"
+          },
+          "vertical": true,
+          "width": 2
+        },
+        "chosen": {
+          "action": "ACTION6:20,43",
+          "cell": {
+            "x": 18,
+            "y": 41
+          },
+          "direction": {
+            "x": -1,
+            "y": 1
+          },
+          "supported": true
+        },
+        "gaps": [
+          {
+            "action": "ACTION6:20,43",
+            "cell": {
+              "x": 18,
+              "y": 41
+            },
+            "direction": {
+              "x": -1,
+              "y": 1
+            },
+            "supported": true
+          },
+          {
+            "action": "ACTION6:40,43",
+            "cell": {
+              "x": 38,
+              "y": 38
+            },
+            "direction": {
+              "x": 1,
+              "y": 1
+            },
+            "supported": false
+          },
+          {
+            "action": "ACTION6:52,43",
+            "cell": {
+              "x": 50,
+              "y": 50
+            },
+            "direction": {
+              "x": -1,
+              "y": -1
+            },
+            "supported": true
+          }
+        ],
+        "verdicts": {
+          "0": "confirmed",
+          "1": "contradicted",
+          "2": "confirmed"
+        }
+      }
+    },
+    "criterion": "input.discriminate_series",
+    "proof": [
+      "sra-v6-6e9e6db7-59c3-4e0e-a08e-5eaf3e5d896b:epoch:1:revision:7:frame:06ac2b792c949e93",
+      "sra-v6-6e9e6db7-59c3-4e0e-a08e-5eaf3e5d896b:epoch:1:revision:6:frame:472c6fb7e2b88617"
+    ],
+    "source": "sra-v6-6e9e6db7-59c3-4e0e-a08e-5eaf3e5d896b:epoch:1:revision:7:frame:06ac2b792c949e93",
+    "selected": {
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 20,
+          "y": 43
+        }
+      },
+      "box": [
+        20,
+        35,
+        20,
+        51
+      ],
+      "marker": false,
+      "repeated": false,
+      "shape": {
+        "color": 3,
+        "area": 17
+      }
+    },
+    "alternative": {
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 20,
+          "y": 15
+        }
+      },
+      "box": [
+        20,
+        7,
+        20,
+        23
+      ],
+      "marker": false,
+      "repeated": false,
+      "shape": {
+        "color": 3,
+        "area": 17
+      }
+    },
+    "before": [
+      [
+        5,
+        5
+      ],
+      [
+        5,
+        5
+      ]
+    ],
+    "terminal": false,
+    "after": [
+      [
+        11,
+        11
+      ],
+      [
+        11,
+        11
+      ]
+    ],
+    "pixels": 11,
+    "retour": "sra-v6-6e9e6db7-59c3-4e0e-a08e-5eaf3e5d896b:epoch:1:revision:8:frame:da968397e76b177d"
+  },
+  {
+    "variation": "origine",
+    "mode": "ligne",
+    "geste": 8,
+    "acquisition": 7,
+    "commande": "ACTION6:40,43",
+    "decision": {
+      "rule": "direct",
+      "action": "ACTION6:40,43",
+      "predictions": [],
+      "original": "ACTION6:20,15",
+      "actionTested": "ACTION6:20,43",
+      "ref": "sra-v6-6e9e6db7-59c3-4e0e-a08e-5eaf3e5d896b:epoch:1:revision:7:frame:06ac2b792c949e93",
+      "evidence": "sra-v6-6e9e6db7-59c3-4e0e-a08e-5eaf3e5d896b:epoch:1:revision:8:frame:da968397e76b177d",
+      "extension": {
+        "role": {
+          "actionTested": "ACTION6:20,43",
+          "after": "da968397e76b177d:ACTION6,ACTION7",
+          "before": "06ac2b792c949e93:ACTION6,ACTION7",
+          "direction": {
+            "x": -1,
+            "y": 1
+          },
+          "empty": 5,
+          "evidence": "sra-v6-6e9e6db7-59c3-4e0e-a08e-5eaf3e5d896b:epoch:1:revision:8:frame:da968397e76b177d",
+          "height": 2,
+          "ink": 11,
+          "length": 3,
+          "origin": {
+            "x": 18,
+            "y": 41
+          },
+          "pitch": 3,
+          "ref": "sra-v6-6e9e6db7-59c3-4e0e-a08e-5eaf3e5d896b:epoch:1:revision:7:frame:06ac2b792c949e93",
+          "side": -1,
+          "support": 1,
+          "verdicts": {
+            "extend": "confirmed",
+            "site": "contradicted"
+          },
+          "vertical": true,
+          "width": 2
+        },
+        "chosen": {
+          "action": "ACTION6:40,43",
+          "cell": {
+            "x": 38,
+            "y": 38
+          },
+          "direction": {
+            "x": 1,
+            "y": 1
+          },
+          "supported": false
+        },
+        "gaps": [
+          {
+            "action": "ACTION6:40,43",
+            "cell": {
+              "x": 38,
+              "y": 38
+            },
+            "direction": {
+              "x": 1,
+              "y": 1
+            },
+            "supported": false
+          },
+          {
+            "action": "ACTION6:52,43",
+            "cell": {
+              "x": 50,
+              "y": 50
+            },
+            "direction": {
+              "x": -1,
+              "y": -1
+            },
+            "supported": true
+          }
+        ],
+        "verdicts": {
+          "0": "contradicted",
+          "1": "confirmed"
+        }
+      }
+    },
+    "criterion": "input.discriminate_series",
+    "proof": [
+      "sra-v6-6e9e6db7-59c3-4e0e-a08e-5eaf3e5d896b:epoch:1:revision:8:frame:da968397e76b177d",
+      "sra-v6-6e9e6db7-59c3-4e0e-a08e-5eaf3e5d896b:epoch:1:revision:7:frame:06ac2b792c949e93"
+    ],
+    "source": "sra-v6-6e9e6db7-59c3-4e0e-a08e-5eaf3e5d896b:epoch:1:revision:8:frame:da968397e76b177d",
+    "selected": {
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 40,
+          "y": 43
+        }
+      },
+      "box": [
+        40,
+        35,
+        40,
+        51
+      ],
+      "marker": false,
+      "repeated": false,
+      "shape": {
+        "color": 3,
+        "area": 17
+      }
+    },
+    "alternative": {
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 20,
+          "y": 15
+        }
+      },
+      "box": [
+        20,
+        7,
+        20,
+        23
+      ],
+      "marker": false,
+      "repeated": false,
+      "shape": {
+        "color": 3,
+        "area": 17
+      }
+    },
+    "before": [
+      [
+        5,
+        5
+      ],
+      [
+        5,
+        5
+      ]
+    ],
+    "terminal": false,
+    "after": [
+      [
+        5,
+        5
+      ],
+      [
+        5,
+        5
+      ]
+    ],
+    "pixels": 0,
+    "retour": "sra-v6-6e9e6db7-59c3-4e0e-a08e-5eaf3e5d896b:epoch:1:revision:9:frame:da968397e76b177d"
+  },
+  {
+    "variation": "origine",
+    "mode": "ligne",
+    "geste": 10,
+    "acquisition": 7,
+    "commande": "ACTION6:52,43",
+    "decision": {
+      "rule": "direct",
+      "action": "ACTION6:52,43",
+      "predictions": [],
+      "original": "ACTION6:20,15",
+      "actionTested": "ACTION6:20,43",
+      "ref": "sra-v6-6e9e6db7-59c3-4e0e-a08e-5eaf3e5d896b:epoch:1:revision:7:frame:06ac2b792c949e93",
+      "evidence": "sra-v6-6e9e6db7-59c3-4e0e-a08e-5eaf3e5d896b:epoch:1:revision:8:frame:da968397e76b177d",
+      "extension": {
+        "role": {
+          "actionTested": "ACTION6:20,43",
+          "after": "da968397e76b177d:ACTION6,ACTION7",
+          "before": "06ac2b792c949e93:ACTION6,ACTION7",
+          "direction": {
+            "x": -1,
+            "y": 1
+          },
+          "empty": 5,
+          "evidence": "sra-v6-6e9e6db7-59c3-4e0e-a08e-5eaf3e5d896b:epoch:1:revision:8:frame:da968397e76b177d",
+          "height": 2,
+          "ink": 11,
+          "length": 3,
+          "origin": {
+            "x": 18,
+            "y": 41
+          },
+          "pitch": 3,
+          "ref": "sra-v6-6e9e6db7-59c3-4e0e-a08e-5eaf3e5d896b:epoch:1:revision:7:frame:06ac2b792c949e93",
+          "side": -1,
+          "support": 1,
+          "verdicts": {
+            "extend": "confirmed",
+            "site": "contradicted"
+          },
+          "vertical": true,
+          "width": 2
+        },
+        "chosen": {
+          "action": "ACTION6:52,43",
+          "cell": {
+            "x": 50,
+            "y": 50
+          },
+          "direction": {
+            "x": -1,
+            "y": -1
+          },
+          "supported": true
+        },
+        "gaps": [
+          {
+            "action": "ACTION6:52,43",
+            "cell": {
+              "x": 50,
+              "y": 50
+            },
+            "direction": {
+              "x": -1,
+              "y": -1
+            },
+            "supported": true
+          }
+        ],
+        "verdicts": {
+          "0": "confirmed"
+        }
+      }
+    },
+    "criterion": "input.discriminate_series",
+    "proof": [
+      "sra-v6-6e9e6db7-59c3-4e0e-a08e-5eaf3e5d896b:epoch:1:revision:10:frame:da968397e76b177d",
+      "sra-v6-6e9e6db7-59c3-4e0e-a08e-5eaf3e5d896b:epoch:1:revision:7:frame:06ac2b792c949e93",
+      "sra-v6-6e9e6db7-59c3-4e0e-a08e-5eaf3e5d896b:epoch:1:revision:8:frame:da968397e76b177d"
+    ],
+    "source": "sra-v6-6e9e6db7-59c3-4e0e-a08e-5eaf3e5d896b:epoch:1:revision:10:frame:da968397e76b177d",
+    "selected": {
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 52,
+          "y": 43
+        }
+      },
+      "box": [
+        52,
+        35,
+        52,
+        51
+      ],
+      "marker": false,
+      "repeated": false,
+      "shape": {
+        "color": 3,
+        "area": 17
+      }
+    },
+    "alternative": {
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 20,
+          "y": 15
+        }
+      },
+      "box": [
+        20,
+        7,
+        20,
+        23
+      ],
+      "marker": false,
+      "repeated": false,
+      "shape": {
+        "color": 3,
+        "area": 17
+      }
+    },
+    "before": [
+      [
+        5,
+        5
+      ],
+      [
+        5,
+        5
+      ]
+    ],
+    "terminal": true,
+    "after": null,
+    "pixels": 1013,
+    "retour": "sra-v6-6e9e6db7-59c3-4e0e-a08e-5eaf3e5d896b:epoch:2:revision:11:frame:117e089131dd22fb"
+  },
+  {
+    "variation": "origine",
+    "mode": "sans-voix",
+    "geste": 6,
+    "acquisition": 5,
+    "commande": "ACTION6:49,15",
+    "decision": {
+      "rule": "C13",
+      "action": "ACTION6:49,15",
+      "predictions": [
+        {
+          "action": "ACTION6:49,15",
+          "model": "site",
+          "outcome": "stable"
+        },
+        {
+          "action": "ACTION6:49,15",
+          "model": "extend",
+          "outcome": "changed"
+        }
+      ],
+      "original": "ACTION6:20,15",
+      "actionTested": "ACTION6:17,15",
+      "ref": "sra-v6-806f6e31-a4b0-49e2-ac45-d68862e09a8b:epoch:1:revision:5:frame:8582db3762417036",
+      "evidence": "sra-v6-806f6e31-a4b0-49e2-ac45-d68862e09a8b:epoch:1:revision:6:frame:472c6fb7e2b88617",
+      "extension": {
+        "role": {
+          "actionTested": "ACTION6:17,15",
+          "after": "472c6fb7e2b88617:ACTION6,ACTION7",
+          "before": "8582db3762417036:ACTION6,ACTION7",
+          "direction": {
+            "x": 0,
+            "y": 1
+          },
+          "empty": 5,
+          "evidence": "sra-v6-806f6e31-a4b0-49e2-ac45-d68862e09a8b:epoch:1:revision:6:frame:472c6fb7e2b88617",
+          "height": 2,
+          "ink": 11,
+          "length": 3,
+          "origin": {
+            "x": 15,
+            "y": 13
+          },
+          "pitch": 3,
+          "ref": "sra-v6-806f6e31-a4b0-49e2-ac45-d68862e09a8b:epoch:1:revision:5:frame:8582db3762417036",
+          "side": -1,
+          "support": 1,
+          "verdicts": {
+            "extends": "confirmed",
+            "replaces": "contradicted"
+          },
+          "vertical": true,
+          "width": 2
+        },
+        "chosen": {
+          "action": "ACTION6:49,15",
+          "cell": {
+            "x": 47,
+            "y": 22
+          },
+          "direction": {
+            "x": -1,
+            "y": 0
+          },
+          "supported": true
+        },
+        "gaps": [
+          {
+            "action": "ACTION6:49,15",
+            "cell": {
+              "x": 47,
+              "y": 22
+            },
+            "direction": {
+              "x": -1,
+              "y": 0
+            },
+            "supported": true
+          },
+          {
+            "action": "ACTION6:20,43",
+            "cell": {
+              "x": 18,
+              "y": 41
+            },
+            "direction": {
+              "x": -1,
+              "y": 1
+            },
+            "supported": true
+          },
+          {
+            "action": "ACTION6:40,43",
+            "cell": {
+              "x": 38,
+              "y": 38
+            },
+            "direction": {
+              "x": 1,
+              "y": 1
+            },
+            "supported": false
+          },
+          {
+            "action": "ACTION6:52,43",
+            "cell": {
+              "x": 50,
+              "y": 50
+            },
+            "direction": {
+              "x": -1,
+              "y": -1
+            },
+            "supported": true
+          }
+        ],
+        "verdicts": {
+          "0": "confirmed",
+          "1": "confirmed",
+          "2": "contradicted",
+          "3": "confirmed"
+        }
+      }
+    },
+    "criterion": "input.discriminate_series",
+    "proof": [
+      "sra-v6-806f6e31-a4b0-49e2-ac45-d68862e09a8b:epoch:1:revision:6:frame:472c6fb7e2b88617",
+      "sra-v6-806f6e31-a4b0-49e2-ac45-d68862e09a8b:epoch:1:revision:5:frame:8582db3762417036"
+    ],
+    "source": "sra-v6-806f6e31-a4b0-49e2-ac45-d68862e09a8b:epoch:1:revision:6:frame:472c6fb7e2b88617",
+    "selected": {
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 49,
+          "y": 15
+        }
+      },
+      "box": [
+        49,
+        7,
+        49,
+        23
+      ],
+      "marker": false,
+      "repeated": false,
+      "shape": {
+        "color": 3,
+        "area": 17
+      }
+    },
+    "alternative": {
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 20,
+          "y": 15
+        }
+      },
+      "box": [
+        20,
+        7,
+        20,
+        23
+      ],
+      "marker": false,
+      "repeated": false,
+      "shape": {
+        "color": 3,
+        "area": 17
+      }
+    },
+    "before": [
+      [
+        5,
+        5
+      ],
+      [
+        5,
+        5
+      ]
+    ],
+    "terminal": false,
+    "after": [
+      [
+        11,
+        11
+      ],
+      [
+        11,
+        11
+      ]
+    ],
+    "pixels": 11,
+    "retour": "sra-v6-806f6e31-a4b0-49e2-ac45-d68862e09a8b:epoch:1:revision:7:frame:06ac2b792c949e93"
+  },
+  {
+    "variation": "origine",
+    "mode": "sans-voix",
+    "geste": 7,
+    "acquisition": 6,
+    "commande": "ACTION6:20,43",
+    "decision": {
+      "rule": "C13",
+      "action": "ACTION6:20,43",
+      "predictions": [
+        {
+          "action": "ACTION6:20,43",
+          "model": "site",
+          "outcome": "stable"
+        },
+        {
+          "action": "ACTION6:20,43",
+          "model": "extend",
+          "outcome": "changed"
+        }
+      ],
+      "original": "ACTION6:20,15",
+      "actionTested": "ACTION6:49,15",
+      "ref": "sra-v6-806f6e31-a4b0-49e2-ac45-d68862e09a8b:epoch:1:revision:6:frame:472c6fb7e2b88617",
+      "evidence": "sra-v6-806f6e31-a4b0-49e2-ac45-d68862e09a8b:epoch:1:revision:7:frame:06ac2b792c949e93",
+      "extension": {
+        "role": {
+          "actionTested": "ACTION6:49,15",
+          "after": "06ac2b792c949e93:ACTION6,ACTION7",
+          "before": "472c6fb7e2b88617:ACTION6,ACTION7",
+          "direction": {
+            "x": -1,
+            "y": 0
+          },
+          "empty": 5,
+          "evidence": "sra-v6-806f6e31-a4b0-49e2-ac45-d68862e09a8b:epoch:1:revision:7:frame:06ac2b792c949e93",
+          "height": 2,
+          "ink": 11,
+          "length": 3,
+          "origin": {
+            "x": 47,
+            "y": 22
+          },
+          "pitch": 3,
+          "ref": "sra-v6-806f6e31-a4b0-49e2-ac45-d68862e09a8b:epoch:1:revision:6:frame:472c6fb7e2b88617",
+          "side": -1,
+          "support": 1,
+          "verdicts": {
+            "extend": "confirmed",
+            "site": "contradicted"
+          },
+          "vertical": true,
+          "width": 2
+        },
+        "chosen": {
+          "action": "ACTION6:20,43",
+          "cell": {
+            "x": 18,
+            "y": 41
+          },
+          "direction": {
+            "x": -1,
+            "y": 1
+          },
+          "supported": true
+        },
+        "gaps": [
+          {
+            "action": "ACTION6:20,43",
+            "cell": {
+              "x": 18,
+              "y": 41
+            },
+            "direction": {
+              "x": -1,
+              "y": 1
+            },
+            "supported": true
+          },
+          {
+            "action": "ACTION6:40,43",
+            "cell": {
+              "x": 38,
+              "y": 38
+            },
+            "direction": {
+              "x": 1,
+              "y": 1
+            },
+            "supported": false
+          },
+          {
+            "action": "ACTION6:52,43",
+            "cell": {
+              "x": 50,
+              "y": 50
+            },
+            "direction": {
+              "x": -1,
+              "y": -1
+            },
+            "supported": true
+          }
+        ],
+        "verdicts": {
+          "0": "confirmed",
+          "1": "contradicted",
+          "2": "confirmed"
+        }
+      }
+    },
+    "criterion": "input.discriminate_series",
+    "proof": [
+      "sra-v6-806f6e31-a4b0-49e2-ac45-d68862e09a8b:epoch:1:revision:7:frame:06ac2b792c949e93",
+      "sra-v6-806f6e31-a4b0-49e2-ac45-d68862e09a8b:epoch:1:revision:6:frame:472c6fb7e2b88617"
+    ],
+    "source": "sra-v6-806f6e31-a4b0-49e2-ac45-d68862e09a8b:epoch:1:revision:7:frame:06ac2b792c949e93",
+    "selected": {
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 20,
+          "y": 43
+        }
+      },
+      "box": [
+        20,
+        35,
+        20,
+        51
+      ],
+      "marker": false,
+      "repeated": false,
+      "shape": {
+        "color": 3,
+        "area": 17
+      }
+    },
+    "alternative": {
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 20,
+          "y": 15
+        }
+      },
+      "box": [
+        20,
+        7,
+        20,
+        23
+      ],
+      "marker": false,
+      "repeated": false,
+      "shape": {
+        "color": 3,
+        "area": 17
+      }
+    },
+    "before": [
+      [
+        5,
+        5
+      ],
+      [
+        5,
+        5
+      ]
+    ],
+    "terminal": false,
+    "after": [
+      [
+        11,
+        11
+      ],
+      [
+        11,
+        11
+      ]
+    ],
+    "pixels": 11,
+    "retour": "sra-v6-806f6e31-a4b0-49e2-ac45-d68862e09a8b:epoch:1:revision:8:frame:da968397e76b177d"
+  },
+  {
+    "variation": "origine",
+    "mode": "sans-voix",
+    "geste": 8,
+    "acquisition": 7,
+    "commande": "ACTION6:40,43",
+    "decision": {
+      "rule": "C13",
+      "action": "ACTION6:40,43",
+      "predictions": [
+        {
+          "action": "ACTION6:40,43",
+          "model": "site",
+          "outcome": "stable"
+        },
+        {
+          "action": "ACTION6:40,43",
+          "model": "extend",
+          "outcome": "changed"
+        }
+      ],
+      "original": "ACTION6:20,15",
+      "actionTested": "ACTION6:20,43",
+      "ref": "sra-v6-806f6e31-a4b0-49e2-ac45-d68862e09a8b:epoch:1:revision:7:frame:06ac2b792c949e93",
+      "evidence": "sra-v6-806f6e31-a4b0-49e2-ac45-d68862e09a8b:epoch:1:revision:8:frame:da968397e76b177d",
+      "extension": {
+        "role": {
+          "actionTested": "ACTION6:20,43",
+          "after": "da968397e76b177d:ACTION6,ACTION7",
+          "before": "06ac2b792c949e93:ACTION6,ACTION7",
+          "direction": {
+            "x": -1,
+            "y": 1
+          },
+          "empty": 5,
+          "evidence": "sra-v6-806f6e31-a4b0-49e2-ac45-d68862e09a8b:epoch:1:revision:8:frame:da968397e76b177d",
+          "height": 2,
+          "ink": 11,
+          "length": 3,
+          "origin": {
+            "x": 18,
+            "y": 41
+          },
+          "pitch": 3,
+          "ref": "sra-v6-806f6e31-a4b0-49e2-ac45-d68862e09a8b:epoch:1:revision:7:frame:06ac2b792c949e93",
+          "side": -1,
+          "support": 1,
+          "verdicts": {
+            "extend": "confirmed",
+            "site": "contradicted"
+          },
+          "vertical": true,
+          "width": 2
+        },
+        "chosen": {
+          "action": "ACTION6:40,43",
+          "cell": {
+            "x": 38,
+            "y": 38
+          },
+          "direction": {
+            "x": 1,
+            "y": 1
+          },
+          "supported": false
+        },
+        "gaps": [
+          {
+            "action": "ACTION6:40,43",
+            "cell": {
+              "x": 38,
+              "y": 38
+            },
+            "direction": {
+              "x": 1,
+              "y": 1
+            },
+            "supported": false
+          },
+          {
+            "action": "ACTION6:52,43",
+            "cell": {
+              "x": 50,
+              "y": 50
+            },
+            "direction": {
+              "x": -1,
+              "y": -1
+            },
+            "supported": true
+          }
+        ],
+        "verdicts": {
+          "0": "contradicted",
+          "1": "confirmed"
+        }
+      }
+    },
+    "criterion": "input.discriminate_series",
+    "proof": [
+      "sra-v6-806f6e31-a4b0-49e2-ac45-d68862e09a8b:epoch:1:revision:8:frame:da968397e76b177d",
+      "sra-v6-806f6e31-a4b0-49e2-ac45-d68862e09a8b:epoch:1:revision:7:frame:06ac2b792c949e93"
+    ],
+    "source": "sra-v6-806f6e31-a4b0-49e2-ac45-d68862e09a8b:epoch:1:revision:8:frame:da968397e76b177d",
+    "selected": {
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 40,
+          "y": 43
+        }
+      },
+      "box": [
+        40,
+        35,
+        40,
+        51
+      ],
+      "marker": false,
+      "repeated": false,
+      "shape": {
+        "color": 3,
+        "area": 17
+      }
+    },
+    "alternative": {
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 20,
+          "y": 15
+        }
+      },
+      "box": [
+        20,
+        7,
+        20,
+        23
+      ],
+      "marker": false,
+      "repeated": false,
+      "shape": {
+        "color": 3,
+        "area": 17
+      }
+    },
+    "before": [
+      [
+        5,
+        5
+      ],
+      [
+        5,
+        5
+      ]
+    ],
+    "terminal": false,
+    "after": [
+      [
+        5,
+        5
+      ],
+      [
+        5,
+        5
+      ]
+    ],
+    "pixels": 0,
+    "retour": "sra-v6-806f6e31-a4b0-49e2-ac45-d68862e09a8b:epoch:1:revision:9:frame:da968397e76b177d"
+  },
+  {
+    "variation": "origine",
+    "mode": "sans-voix",
+    "geste": 10,
+    "acquisition": 7,
+    "commande": "ACTION6:52,43",
+    "decision": {
+      "rule": "C13",
+      "action": "ACTION6:52,43",
+      "predictions": [
+        {
+          "action": "ACTION6:52,43",
+          "model": "site",
+          "outcome": "stable"
+        },
+        {
+          "action": "ACTION6:52,43",
+          "model": "extend",
+          "outcome": "changed"
+        }
+      ],
+      "original": "ACTION6:20,15",
+      "actionTested": "ACTION6:20,43",
+      "ref": "sra-v6-806f6e31-a4b0-49e2-ac45-d68862e09a8b:epoch:1:revision:7:frame:06ac2b792c949e93",
+      "evidence": "sra-v6-806f6e31-a4b0-49e2-ac45-d68862e09a8b:epoch:1:revision:8:frame:da968397e76b177d",
+      "extension": {
+        "role": {
+          "actionTested": "ACTION6:20,43",
+          "after": "da968397e76b177d:ACTION6,ACTION7",
+          "before": "06ac2b792c949e93:ACTION6,ACTION7",
+          "direction": {
+            "x": -1,
+            "y": 1
+          },
+          "empty": 5,
+          "evidence": "sra-v6-806f6e31-a4b0-49e2-ac45-d68862e09a8b:epoch:1:revision:8:frame:da968397e76b177d",
+          "height": 2,
+          "ink": 11,
+          "length": 3,
+          "origin": {
+            "x": 18,
+            "y": 41
+          },
+          "pitch": 3,
+          "ref": "sra-v6-806f6e31-a4b0-49e2-ac45-d68862e09a8b:epoch:1:revision:7:frame:06ac2b792c949e93",
+          "side": -1,
+          "support": 1,
+          "verdicts": {
+            "extend": "confirmed",
+            "site": "contradicted"
+          },
+          "vertical": true,
+          "width": 2
+        },
+        "chosen": {
+          "action": "ACTION6:52,43",
+          "cell": {
+            "x": 50,
+            "y": 50
+          },
+          "direction": {
+            "x": -1,
+            "y": -1
+          },
+          "supported": true
+        },
+        "gaps": [
+          {
+            "action": "ACTION6:52,43",
+            "cell": {
+              "x": 50,
+              "y": 50
+            },
+            "direction": {
+              "x": -1,
+              "y": -1
+            },
+            "supported": true
+          }
+        ],
+        "verdicts": {
+          "0": "confirmed"
+        }
+      }
+    },
+    "criterion": "input.discriminate_series",
+    "proof": [
+      "sra-v6-806f6e31-a4b0-49e2-ac45-d68862e09a8b:epoch:1:revision:10:frame:da968397e76b177d",
+      "sra-v6-806f6e31-a4b0-49e2-ac45-d68862e09a8b:epoch:1:revision:7:frame:06ac2b792c949e93",
+      "sra-v6-806f6e31-a4b0-49e2-ac45-d68862e09a8b:epoch:1:revision:8:frame:da968397e76b177d"
+    ],
+    "source": "sra-v6-806f6e31-a4b0-49e2-ac45-d68862e09a8b:epoch:1:revision:10:frame:da968397e76b177d",
+    "selected": {
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 52,
+          "y": 43
+        }
+      },
+      "box": [
+        52,
+        35,
+        52,
+        51
+      ],
+      "marker": false,
+      "repeated": false,
+      "shape": {
+        "color": 3,
+        "area": 17
+      }
+    },
+    "alternative": {
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 20,
+          "y": 15
+        }
+      },
+      "box": [
+        20,
+        7,
+        20,
+        23
+      ],
+      "marker": false,
+      "repeated": false,
+      "shape": {
+        "color": 3,
+        "area": 17
+      }
+    },
+    "before": [
+      [
+        5,
+        5
+      ],
+      [
+        5,
+        5
+      ]
+    ],
+    "terminal": true,
+    "after": null,
+    "pixels": 1013,
+    "retour": "sra-v6-806f6e31-a4b0-49e2-ac45-d68862e09a8b:epoch:2:revision:11:frame:117e089131dd22fb"
+  },
+  {
+    "variation": "origine",
+    "mode": "complet",
+    "geste": 6,
+    "acquisition": 5,
+    "commande": "ACTION6:49,15",
+    "decision": {
+      "rule": "C13",
+      "action": "ACTION6:49,15",
+      "predictions": [
+        {
+          "action": "ACTION6:49,15",
+          "model": "site",
+          "outcome": "stable"
+        },
+        {
+          "action": "ACTION6:49,15",
+          "model": "extend",
+          "outcome": "changed"
+        }
+      ],
+      "original": "ACTION6:20,15",
+      "actionTested": "ACTION6:17,15",
+      "ref": "sra-v6-265b035f-ef76-4698-baeb-f6467a36e4e1:epoch:1:revision:5:frame:8582db3762417036",
+      "evidence": "sra-v6-265b035f-ef76-4698-baeb-f6467a36e4e1:epoch:1:revision:6:frame:472c6fb7e2b88617",
+      "extension": {
+        "role": {
+          "actionTested": "ACTION6:17,15",
+          "after": "472c6fb7e2b88617:ACTION6,ACTION7",
+          "before": "8582db3762417036:ACTION6,ACTION7",
+          "direction": {
+            "x": 0,
+            "y": 1
+          },
+          "empty": 5,
+          "evidence": "sra-v6-265b035f-ef76-4698-baeb-f6467a36e4e1:epoch:1:revision:6:frame:472c6fb7e2b88617",
+          "height": 2,
+          "ink": 11,
+          "length": 3,
+          "origin": {
+            "x": 15,
+            "y": 13
+          },
+          "pitch": 3,
+          "ref": "sra-v6-265b035f-ef76-4698-baeb-f6467a36e4e1:epoch:1:revision:5:frame:8582db3762417036",
+          "side": -1,
+          "support": 1,
+          "verdicts": {
+            "extends": "confirmed",
+            "replaces": "contradicted"
+          },
+          "vertical": true,
+          "width": 2
+        },
+        "chosen": {
+          "action": "ACTION6:49,15",
+          "cell": {
+            "x": 47,
+            "y": 22
+          },
+          "direction": {
+            "x": -1,
+            "y": 0
+          },
+          "supported": true
+        },
+        "gaps": [
+          {
+            "action": "ACTION6:49,15",
+            "cell": {
+              "x": 47,
+              "y": 22
+            },
+            "direction": {
+              "x": -1,
+              "y": 0
+            },
+            "supported": true
+          },
+          {
+            "action": "ACTION6:20,43",
+            "cell": {
+              "x": 18,
+              "y": 41
+            },
+            "direction": {
+              "x": -1,
+              "y": 1
+            },
+            "supported": true
+          },
+          {
+            "action": "ACTION6:40,43",
+            "cell": {
+              "x": 38,
+              "y": 38
+            },
+            "direction": {
+              "x": 1,
+              "y": 1
+            },
+            "supported": false
+          },
+          {
+            "action": "ACTION6:52,43",
+            "cell": {
+              "x": 50,
+              "y": 50
+            },
+            "direction": {
+              "x": -1,
+              "y": -1
+            },
+            "supported": true
+          }
+        ],
+        "verdicts": {
+          "0": "confirmed",
+          "1": "confirmed",
+          "2": "contradicted",
+          "3": "confirmed"
+        }
+      }
+    },
+    "criterion": "input.discriminate_series",
+    "proof": [
+      "sra-v6-265b035f-ef76-4698-baeb-f6467a36e4e1:epoch:1:revision:6:frame:472c6fb7e2b88617",
+      "sra-v6-265b035f-ef76-4698-baeb-f6467a36e4e1:epoch:1:revision:5:frame:8582db3762417036"
+    ],
+    "source": "sra-v6-265b035f-ef76-4698-baeb-f6467a36e4e1:epoch:1:revision:6:frame:472c6fb7e2b88617",
+    "selected": {
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 49,
+          "y": 15
+        }
+      },
+      "box": [
+        49,
+        7,
+        49,
+        23
+      ],
+      "marker": false,
+      "repeated": false,
+      "shape": {
+        "color": 3,
+        "area": 17
+      }
+    },
+    "alternative": {
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 20,
+          "y": 15
+        }
+      },
+      "box": [
+        20,
+        7,
+        20,
+        23
+      ],
+      "marker": false,
+      "repeated": false,
+      "shape": {
+        "color": 3,
+        "area": 17
+      }
+    },
+    "before": [
+      [
+        5,
+        5
+      ],
+      [
+        5,
+        5
+      ]
+    ],
+    "terminal": false,
+    "after": [
+      [
+        11,
+        11
+      ],
+      [
+        11,
+        11
+      ]
+    ],
+    "pixels": 11,
+    "retour": "sra-v6-265b035f-ef76-4698-baeb-f6467a36e4e1:epoch:1:revision:7:frame:06ac2b792c949e93"
+  },
+  {
+    "variation": "origine",
+    "mode": "complet",
+    "geste": 7,
+    "acquisition": 6,
+    "commande": "ACTION6:20,43",
+    "decision": {
+      "rule": "C13",
+      "action": "ACTION6:20,43",
+      "predictions": [
+        {
+          "action": "ACTION6:20,43",
+          "model": "site",
+          "outcome": "stable"
+        },
+        {
+          "action": "ACTION6:20,43",
+          "model": "extend",
+          "outcome": "changed"
+        }
+      ],
+      "original": "ACTION6:20,15",
+      "actionTested": "ACTION6:49,15",
+      "ref": "sra-v6-265b035f-ef76-4698-baeb-f6467a36e4e1:epoch:1:revision:6:frame:472c6fb7e2b88617",
+      "evidence": "sra-v6-265b035f-ef76-4698-baeb-f6467a36e4e1:epoch:1:revision:7:frame:06ac2b792c949e93",
+      "extension": {
+        "role": {
+          "actionTested": "ACTION6:49,15",
+          "after": "06ac2b792c949e93:ACTION6,ACTION7",
+          "before": "472c6fb7e2b88617:ACTION6,ACTION7",
+          "direction": {
+            "x": -1,
+            "y": 0
+          },
+          "empty": 5,
+          "evidence": "sra-v6-265b035f-ef76-4698-baeb-f6467a36e4e1:epoch:1:revision:7:frame:06ac2b792c949e93",
+          "height": 2,
+          "ink": 11,
+          "length": 3,
+          "origin": {
+            "x": 47,
+            "y": 22
+          },
+          "pitch": 3,
+          "ref": "sra-v6-265b035f-ef76-4698-baeb-f6467a36e4e1:epoch:1:revision:6:frame:472c6fb7e2b88617",
+          "side": -1,
+          "support": 1,
+          "verdicts": {
+            "extend": "confirmed",
+            "site": "contradicted"
+          },
+          "vertical": true,
+          "width": 2
+        },
+        "chosen": {
+          "action": "ACTION6:20,43",
+          "cell": {
+            "x": 18,
+            "y": 41
+          },
+          "direction": {
+            "x": -1,
+            "y": 1
+          },
+          "supported": true
+        },
+        "gaps": [
+          {
+            "action": "ACTION6:20,43",
+            "cell": {
+              "x": 18,
+              "y": 41
+            },
+            "direction": {
+              "x": -1,
+              "y": 1
+            },
+            "supported": true
+          },
+          {
+            "action": "ACTION6:40,43",
+            "cell": {
+              "x": 38,
+              "y": 38
+            },
+            "direction": {
+              "x": 1,
+              "y": 1
+            },
+            "supported": false
+          },
+          {
+            "action": "ACTION6:52,43",
+            "cell": {
+              "x": 50,
+              "y": 50
+            },
+            "direction": {
+              "x": -1,
+              "y": -1
+            },
+            "supported": true
+          }
+        ],
+        "verdicts": {
+          "0": "confirmed",
+          "1": "contradicted",
+          "2": "confirmed"
+        }
+      }
+    },
+    "criterion": "input.discriminate_series",
+    "proof": [
+      "sra-v6-265b035f-ef76-4698-baeb-f6467a36e4e1:epoch:1:revision:7:frame:06ac2b792c949e93",
+      "sra-v6-265b035f-ef76-4698-baeb-f6467a36e4e1:epoch:1:revision:6:frame:472c6fb7e2b88617"
+    ],
+    "source": "sra-v6-265b035f-ef76-4698-baeb-f6467a36e4e1:epoch:1:revision:7:frame:06ac2b792c949e93",
+    "selected": {
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 20,
+          "y": 43
+        }
+      },
+      "box": [
+        20,
+        35,
+        20,
+        51
+      ],
+      "marker": false,
+      "repeated": false,
+      "shape": {
+        "color": 3,
+        "area": 17
+      }
+    },
+    "alternative": {
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 20,
+          "y": 15
+        }
+      },
+      "box": [
+        20,
+        7,
+        20,
+        23
+      ],
+      "marker": false,
+      "repeated": false,
+      "shape": {
+        "color": 3,
+        "area": 17
+      }
+    },
+    "before": [
+      [
+        5,
+        5
+      ],
+      [
+        5,
+        5
+      ]
+    ],
+    "terminal": false,
+    "after": [
+      [
+        11,
+        11
+      ],
+      [
+        11,
+        11
+      ]
+    ],
+    "pixels": 11,
+    "retour": "sra-v6-265b035f-ef76-4698-baeb-f6467a36e4e1:epoch:1:revision:8:frame:da968397e76b177d"
+  },
+  {
+    "variation": "origine",
+    "mode": "complet",
+    "geste": 8,
+    "acquisition": 7,
+    "commande": "ACTION6:52,43",
+    "decision": {
+      "rule": "C13",
+      "action": "ACTION6:52,43",
+      "predictions": [
+        {
+          "action": "ACTION6:52,43",
+          "model": "site",
+          "outcome": "stable"
+        },
+        {
+          "action": "ACTION6:52,43",
+          "model": "extend",
+          "outcome": "changed"
+        }
+      ],
+      "original": "ACTION6:20,15",
+      "actionTested": "ACTION6:20,43",
+      "ref": "sra-v6-265b035f-ef76-4698-baeb-f6467a36e4e1:epoch:1:revision:7:frame:06ac2b792c949e93",
+      "evidence": "sra-v6-265b035f-ef76-4698-baeb-f6467a36e4e1:epoch:1:revision:8:frame:da968397e76b177d",
+      "extension": {
+        "role": {
+          "actionTested": "ACTION6:20,43",
+          "after": "da968397e76b177d:ACTION6,ACTION7",
+          "before": "06ac2b792c949e93:ACTION6,ACTION7",
+          "direction": {
+            "x": -1,
+            "y": 1
+          },
+          "empty": 5,
+          "evidence": "sra-v6-265b035f-ef76-4698-baeb-f6467a36e4e1:epoch:1:revision:8:frame:da968397e76b177d",
+          "height": 2,
+          "ink": 11,
+          "length": 3,
+          "origin": {
+            "x": 18,
+            "y": 41
+          },
+          "pitch": 3,
+          "ref": "sra-v6-265b035f-ef76-4698-baeb-f6467a36e4e1:epoch:1:revision:7:frame:06ac2b792c949e93",
+          "side": -1,
+          "support": 1,
+          "verdicts": {
+            "extend": "confirmed",
+            "site": "contradicted"
+          },
+          "vertical": true,
+          "width": 2
+        },
+        "chosen": {
+          "action": "ACTION6:52,43",
+          "cell": {
+            "x": 50,
+            "y": 50
+          },
+          "direction": {
+            "x": -1,
+            "y": -1
+          },
+          "supported": true
+        },
+        "gaps": [
+          {
+            "action": "ACTION6:40,43",
+            "cell": {
+              "x": 38,
+              "y": 38
+            },
+            "direction": {
+              "x": 1,
+              "y": 1
+            },
+            "supported": false
+          },
+          {
+            "action": "ACTION6:52,43",
+            "cell": {
+              "x": 50,
+              "y": 50
+            },
+            "direction": {
+              "x": -1,
+              "y": -1
+            },
+            "supported": true
+          }
+        ],
+        "verdicts": {
+          "0": "contradicted",
+          "1": "confirmed"
+        }
+      }
+    },
+    "criterion": "input.discriminate_series",
+    "proof": [
+      "sra-v6-265b035f-ef76-4698-baeb-f6467a36e4e1:epoch:1:revision:8:frame:da968397e76b177d",
+      "sra-v6-265b035f-ef76-4698-baeb-f6467a36e4e1:epoch:1:revision:7:frame:06ac2b792c949e93"
+    ],
+    "source": "sra-v6-265b035f-ef76-4698-baeb-f6467a36e4e1:epoch:1:revision:8:frame:da968397e76b177d",
+    "selected": {
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 52,
+          "y": 43
+        }
+      },
+      "box": [
+        52,
+        35,
+        52,
+        51
+      ],
+      "marker": false,
+      "repeated": false,
+      "shape": {
+        "color": 3,
+        "area": 17
+      }
+    },
+    "alternative": {
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 20,
+          "y": 15
+        }
+      },
+      "box": [
+        20,
+        7,
+        20,
+        23
+      ],
+      "marker": false,
+      "repeated": false,
+      "shape": {
+        "color": 3,
+        "area": 17
+      }
+    },
+    "before": [
+      [
+        5,
+        5
+      ],
+      [
+        5,
+        5
+      ]
+    ],
+    "terminal": true,
+    "after": null,
+    "pixels": 1013,
+    "retour": "sra-v6-265b035f-ef76-4698-baeb-f6467a36e4e1:epoch:2:revision:9:frame:117e089131dd22fb"
+  },
+  {
+    "variation": "origine",
+    "mode": "direct",
+    "geste": 6,
+    "acquisition": 5,
+    "commande": "ACTION6:49,15",
+    "decision": {
+      "rule": "direct",
+      "action": "ACTION6:49,15",
+      "predictions": [],
+      "original": "ACTION6:20,15",
+      "actionTested": "ACTION6:17,15",
+      "ref": "sra-v6-611fe4f1-53ab-4fad-bc73-03f938b3f769:epoch:1:revision:5:frame:8582db3762417036",
+      "evidence": "sra-v6-611fe4f1-53ab-4fad-bc73-03f938b3f769:epoch:1:revision:6:frame:472c6fb7e2b88617",
+      "extension": {
+        "role": {
+          "actionTested": "ACTION6:17,15",
+          "after": "472c6fb7e2b88617:ACTION6,ACTION7",
+          "before": "8582db3762417036:ACTION6,ACTION7",
+          "direction": {
+            "x": 0,
+            "y": 1
+          },
+          "empty": 5,
+          "evidence": "sra-v6-611fe4f1-53ab-4fad-bc73-03f938b3f769:epoch:1:revision:6:frame:472c6fb7e2b88617",
+          "height": 2,
+          "ink": 11,
+          "length": 3,
+          "origin": {
+            "x": 15,
+            "y": 13
+          },
+          "pitch": 3,
+          "ref": "sra-v6-611fe4f1-53ab-4fad-bc73-03f938b3f769:epoch:1:revision:5:frame:8582db3762417036",
+          "side": -1,
+          "support": 1,
+          "verdicts": {
+            "extends": "confirmed",
+            "replaces": "contradicted"
+          },
+          "vertical": true,
+          "width": 2
+        },
+        "chosen": {
+          "action": "ACTION6:49,15",
+          "cell": {
+            "x": 47,
+            "y": 22
+          },
+          "direction": {
+            "x": -1,
+            "y": 0
+          },
+          "supported": true
+        },
+        "gaps": [
+          {
+            "action": "ACTION6:49,15",
+            "cell": {
+              "x": 47,
+              "y": 22
+            },
+            "direction": {
+              "x": -1,
+              "y": 0
+            },
+            "supported": true
+          },
+          {
+            "action": "ACTION6:20,43",
+            "cell": {
+              "x": 18,
+              "y": 41
+            },
+            "direction": {
+              "x": -1,
+              "y": 1
+            },
+            "supported": true
+          },
+          {
+            "action": "ACTION6:40,43",
+            "cell": {
+              "x": 38,
+              "y": 38
+            },
+            "direction": {
+              "x": 1,
+              "y": 1
+            },
+            "supported": false
+          },
+          {
+            "action": "ACTION6:52,43",
+            "cell": {
+              "x": 50,
+              "y": 50
+            },
+            "direction": {
+              "x": -1,
+              "y": -1
+            },
+            "supported": true
+          }
+        ],
+        "verdicts": {
+          "0": "confirmed",
+          "1": "confirmed",
+          "2": "contradicted",
+          "3": "confirmed"
+        }
+      }
+    },
+    "criterion": "input.discriminate_series",
+    "proof": [
+      "sra-v6-611fe4f1-53ab-4fad-bc73-03f938b3f769:epoch:1:revision:6:frame:472c6fb7e2b88617",
+      "sra-v6-611fe4f1-53ab-4fad-bc73-03f938b3f769:epoch:1:revision:5:frame:8582db3762417036"
+    ],
+    "source": "sra-v6-611fe4f1-53ab-4fad-bc73-03f938b3f769:epoch:1:revision:6:frame:472c6fb7e2b88617",
+    "selected": {
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 49,
+          "y": 15
+        }
+      },
+      "box": [
+        49,
+        7,
+        49,
+        23
+      ],
+      "marker": false,
+      "repeated": false,
+      "shape": {
+        "color": 3,
+        "area": 17
+      }
+    },
+    "alternative": {
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 20,
+          "y": 15
+        }
+      },
+      "box": [
+        20,
+        7,
+        20,
+        23
+      ],
+      "marker": false,
+      "repeated": false,
+      "shape": {
+        "color": 3,
+        "area": 17
+      }
+    },
+    "before": [
+      [
+        5,
+        5
+      ],
+      [
+        5,
+        5
+      ]
+    ],
+    "terminal": false,
+    "after": [
+      [
+        11,
+        11
+      ],
+      [
+        11,
+        11
+      ]
+    ],
+    "pixels": 11,
+    "retour": "sra-v6-611fe4f1-53ab-4fad-bc73-03f938b3f769:epoch:1:revision:7:frame:06ac2b792c949e93"
+  },
+  {
+    "variation": "origine",
+    "mode": "direct",
+    "geste": 7,
+    "acquisition": 6,
+    "commande": "ACTION6:20,43",
+    "decision": {
+      "rule": "direct",
+      "action": "ACTION6:20,43",
+      "predictions": [],
+      "original": "ACTION6:20,15",
+      "actionTested": "ACTION6:49,15",
+      "ref": "sra-v6-611fe4f1-53ab-4fad-bc73-03f938b3f769:epoch:1:revision:6:frame:472c6fb7e2b88617",
+      "evidence": "sra-v6-611fe4f1-53ab-4fad-bc73-03f938b3f769:epoch:1:revision:7:frame:06ac2b792c949e93",
+      "extension": {
+        "role": {
+          "actionTested": "ACTION6:49,15",
+          "after": "06ac2b792c949e93:ACTION6,ACTION7",
+          "before": "472c6fb7e2b88617:ACTION6,ACTION7",
+          "direction": {
+            "x": -1,
+            "y": 0
+          },
+          "empty": 5,
+          "evidence": "sra-v6-611fe4f1-53ab-4fad-bc73-03f938b3f769:epoch:1:revision:7:frame:06ac2b792c949e93",
+          "height": 2,
+          "ink": 11,
+          "length": 3,
+          "origin": {
+            "x": 47,
+            "y": 22
+          },
+          "pitch": 3,
+          "ref": "sra-v6-611fe4f1-53ab-4fad-bc73-03f938b3f769:epoch:1:revision:6:frame:472c6fb7e2b88617",
+          "side": -1,
+          "support": 1,
+          "verdicts": {
+            "extend": "confirmed",
+            "site": "contradicted"
+          },
+          "vertical": true,
+          "width": 2
+        },
+        "chosen": {
+          "action": "ACTION6:20,43",
+          "cell": {
+            "x": 18,
+            "y": 41
+          },
+          "direction": {
+            "x": -1,
+            "y": 1
+          },
+          "supported": true
+        },
+        "gaps": [
+          {
+            "action": "ACTION6:20,43",
+            "cell": {
+              "x": 18,
+              "y": 41
+            },
+            "direction": {
+              "x": -1,
+              "y": 1
+            },
+            "supported": true
+          },
+          {
+            "action": "ACTION6:40,43",
+            "cell": {
+              "x": 38,
+              "y": 38
+            },
+            "direction": {
+              "x": 1,
+              "y": 1
+            },
+            "supported": false
+          },
+          {
+            "action": "ACTION6:52,43",
+            "cell": {
+              "x": 50,
+              "y": 50
+            },
+            "direction": {
+              "x": -1,
+              "y": -1
+            },
+            "supported": true
+          }
+        ],
+        "verdicts": {
+          "0": "confirmed",
+          "1": "contradicted",
+          "2": "confirmed"
+        }
+      }
+    },
+    "criterion": "input.discriminate_series",
+    "proof": [
+      "sra-v6-611fe4f1-53ab-4fad-bc73-03f938b3f769:epoch:1:revision:7:frame:06ac2b792c949e93",
+      "sra-v6-611fe4f1-53ab-4fad-bc73-03f938b3f769:epoch:1:revision:6:frame:472c6fb7e2b88617"
+    ],
+    "source": "sra-v6-611fe4f1-53ab-4fad-bc73-03f938b3f769:epoch:1:revision:7:frame:06ac2b792c949e93",
+    "selected": {
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 20,
+          "y": 43
+        }
+      },
+      "box": [
+        20,
+        35,
+        20,
+        51
+      ],
+      "marker": false,
+      "repeated": false,
+      "shape": {
+        "color": 3,
+        "area": 17
+      }
+    },
+    "alternative": {
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 20,
+          "y": 15
+        }
+      },
+      "box": [
+        20,
+        7,
+        20,
+        23
+      ],
+      "marker": false,
+      "repeated": false,
+      "shape": {
+        "color": 3,
+        "area": 17
+      }
+    },
+    "before": [
+      [
+        5,
+        5
+      ],
+      [
+        5,
+        5
+      ]
+    ],
+    "terminal": false,
+    "after": [
+      [
+        11,
+        11
+      ],
+      [
+        11,
+        11
+      ]
+    ],
+    "pixels": 11,
+    "retour": "sra-v6-611fe4f1-53ab-4fad-bc73-03f938b3f769:epoch:1:revision:8:frame:da968397e76b177d"
+  },
+  {
+    "variation": "origine",
+    "mode": "direct",
+    "geste": 8,
+    "acquisition": 7,
+    "commande": "ACTION6:52,43",
+    "decision": {
+      "rule": "direct",
+      "action": "ACTION6:52,43",
+      "predictions": [],
+      "original": "ACTION6:20,15",
+      "actionTested": "ACTION6:20,43",
+      "ref": "sra-v6-611fe4f1-53ab-4fad-bc73-03f938b3f769:epoch:1:revision:7:frame:06ac2b792c949e93",
+      "evidence": "sra-v6-611fe4f1-53ab-4fad-bc73-03f938b3f769:epoch:1:revision:8:frame:da968397e76b177d",
+      "extension": {
+        "role": {
+          "actionTested": "ACTION6:20,43",
+          "after": "da968397e76b177d:ACTION6,ACTION7",
+          "before": "06ac2b792c949e93:ACTION6,ACTION7",
+          "direction": {
+            "x": -1,
+            "y": 1
+          },
+          "empty": 5,
+          "evidence": "sra-v6-611fe4f1-53ab-4fad-bc73-03f938b3f769:epoch:1:revision:8:frame:da968397e76b177d",
+          "height": 2,
+          "ink": 11,
+          "length": 3,
+          "origin": {
+            "x": 18,
+            "y": 41
+          },
+          "pitch": 3,
+          "ref": "sra-v6-611fe4f1-53ab-4fad-bc73-03f938b3f769:epoch:1:revision:7:frame:06ac2b792c949e93",
+          "side": -1,
+          "support": 1,
+          "verdicts": {
+            "extend": "confirmed",
+            "site": "contradicted"
+          },
+          "vertical": true,
+          "width": 2
+        },
+        "chosen": {
+          "action": "ACTION6:52,43",
+          "cell": {
+            "x": 50,
+            "y": 50
+          },
+          "direction": {
+            "x": -1,
+            "y": -1
+          },
+          "supported": true
+        },
+        "gaps": [
+          {
+            "action": "ACTION6:40,43",
+            "cell": {
+              "x": 38,
+              "y": 38
+            },
+            "direction": {
+              "x": 1,
+              "y": 1
+            },
+            "supported": false
+          },
+          {
+            "action": "ACTION6:52,43",
+            "cell": {
+              "x": 50,
+              "y": 50
+            },
+            "direction": {
+              "x": -1,
+              "y": -1
+            },
+            "supported": true
+          }
+        ],
+        "verdicts": {
+          "0": "contradicted",
+          "1": "confirmed"
+        }
+      }
+    },
+    "criterion": "input.discriminate_series",
+    "proof": [
+      "sra-v6-611fe4f1-53ab-4fad-bc73-03f938b3f769:epoch:1:revision:8:frame:da968397e76b177d",
+      "sra-v6-611fe4f1-53ab-4fad-bc73-03f938b3f769:epoch:1:revision:7:frame:06ac2b792c949e93"
+    ],
+    "source": "sra-v6-611fe4f1-53ab-4fad-bc73-03f938b3f769:epoch:1:revision:8:frame:da968397e76b177d",
+    "selected": {
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 52,
+          "y": 43
+        }
+      },
+      "box": [
+        52,
+        35,
+        52,
+        51
+      ],
+      "marker": false,
+      "repeated": false,
+      "shape": {
+        "color": 3,
+        "area": 17
+      }
+    },
+    "alternative": {
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 20,
+          "y": 15
+        }
+      },
+      "box": [
+        20,
+        7,
+        20,
+        23
+      ],
+      "marker": false,
+      "repeated": false,
+      "shape": {
+        "color": 3,
+        "area": 17
+      }
+    },
+    "before": [
+      [
+        5,
+        5
+      ],
+      [
+        5,
+        5
+      ]
+    ],
+    "terminal": true,
+    "after": null,
+    "pixels": 1013,
+    "retour": "sra-v6-611fe4f1-53ab-4fad-bc73-03f938b3f769:epoch:2:revision:9:frame:117e089131dd22fb"
+  },
+  {
+    "variation": "reflection",
+    "mode": "complet",
+    "geste": 11,
+    "acquisition": 10,
+    "commande": "ACTION6:11,43",
+    "decision": {
+      "rule": "C13",
+      "action": "ACTION6:11,43",
+      "predictions": [
+        {
+          "action": "ACTION6:11,43",
+          "model": "site",
+          "outcome": "stable"
+        },
+        {
+          "action": "ACTION6:11,43",
+          "model": "extend",
+          "outcome": "changed"
+        }
+      ],
+      "original": "ACTION6:49,15",
+      "actionTested": "ACTION6:46,15",
+      "ref": "sra-v6-50cf06c9-4f9c-4aa5-9635-0c0eb6508ddd:epoch:1:revision:10:frame:82fa96992c2e0183",
+      "evidence": "sra-v6-50cf06c9-4f9c-4aa5-9635-0c0eb6508ddd:epoch:1:revision:11:frame:beec31573f2b4ad0",
+      "extension": {
+        "role": {
+          "actionTested": "ACTION6:46,15",
+          "after": "beec31573f2b4ad0:ACTION6,ACTION7",
+          "before": "82fa96992c2e0183:ACTION6,ACTION7",
+          "direction": {
+            "x": 0,
+            "y": 1
+          },
+          "empty": 5,
+          "evidence": "sra-v6-50cf06c9-4f9c-4aa5-9635-0c0eb6508ddd:epoch:1:revision:11:frame:beec31573f2b4ad0",
+          "height": 2,
+          "ink": 11,
+          "length": 3,
+          "origin": {
+            "x": 47,
+            "y": 13
+          },
+          "pitch": 3,
+          "ref": "sra-v6-50cf06c9-4f9c-4aa5-9635-0c0eb6508ddd:epoch:1:revision:10:frame:82fa96992c2e0183",
+          "side": 1,
+          "support": 1,
+          "verdicts": {
+            "extends": "confirmed",
+            "replaces": "contradicted"
+          },
+          "vertical": true,
+          "width": 2
+        },
+        "chosen": {
+          "action": "ACTION6:11,43",
+          "cell": {
+            "x": 12,
+            "y": 50
+          },
+          "direction": {
+            "x": 1,
+            "y": -1
+          },
+          "supported": true
+        },
+        "gaps": [
+          {
+            "action": "ACTION6:11,43",
+            "cell": {
+              "x": 12,
+              "y": 50
+            },
+            "direction": {
+              "x": 1,
+              "y": -1
+            },
+            "supported": true
+          },
+          {
+            "action": "ACTION6:23,43",
+            "cell": {
+              "x": 24,
+              "y": 38
+            },
+            "direction": {
+              "x": -1,
+              "y": 1
+            },
+            "supported": false
+          },
+          {
+            "action": "ACTION6:43,43",
+            "cell": {
+              "x": 44,
+              "y": 41
+            },
+            "direction": {
+              "x": 1,
+              "y": 1
+            },
+            "supported": true
+          }
+        ],
+        "verdicts": {
+          "0": "confirmed",
+          "1": "contradicted",
+          "2": "confirmed"
+        }
+      }
+    },
+    "criterion": "input.discriminate_series",
+    "proof": [
+      "sra-v6-50cf06c9-4f9c-4aa5-9635-0c0eb6508ddd:epoch:1:revision:11:frame:beec31573f2b4ad0",
+      "sra-v6-50cf06c9-4f9c-4aa5-9635-0c0eb6508ddd:epoch:1:revision:10:frame:82fa96992c2e0183"
+    ],
+    "source": "sra-v6-50cf06c9-4f9c-4aa5-9635-0c0eb6508ddd:epoch:1:revision:11:frame:beec31573f2b4ad0",
+    "selected": {
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 11,
+          "y": 43
+        }
+      },
+      "box": [
+        11,
+        35,
+        11,
+        51
+      ],
+      "marker": false,
+      "repeated": false,
+      "shape": {
+        "color": 3,
+        "area": 17
+      }
+    },
+    "alternative": {
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 49,
+          "y": 15
+        }
+      },
+      "box": [
+        49,
+        7,
+        49,
+        23
+      ],
+      "marker": false,
+      "repeated": false,
+      "shape": {
+        "color": 3,
+        "area": 17
+      }
+    },
+    "before": [
+      [
+        5,
+        5
+      ],
+      [
+        5,
+        5
+      ]
+    ],
+    "terminal": false,
+    "after": [
+      [
+        11,
+        11
+      ],
+      [
+        11,
+        11
+      ]
+    ],
+    "pixels": 11,
+    "retour": "sra-v6-50cf06c9-4f9c-4aa5-9635-0c0eb6508ddd:epoch:1:revision:12:frame:7d8d88f4bee4709d"
+  },
+  {
+    "variation": "reflection",
+    "mode": "complet",
+    "geste": 12,
+    "acquisition": 11,
+    "commande": "ACTION6:43,43",
+    "decision": {
+      "rule": "C13",
+      "action": "ACTION6:43,43",
+      "predictions": [
+        {
+          "action": "ACTION6:43,43",
+          "model": "site",
+          "outcome": "stable"
+        },
+        {
+          "action": "ACTION6:43,43",
+          "model": "extend",
+          "outcome": "changed"
+        }
+      ],
+      "original": "ACTION6:49,15",
+      "actionTested": "ACTION6:11,43",
+      "ref": "sra-v6-50cf06c9-4f9c-4aa5-9635-0c0eb6508ddd:epoch:1:revision:11:frame:beec31573f2b4ad0",
+      "evidence": "sra-v6-50cf06c9-4f9c-4aa5-9635-0c0eb6508ddd:epoch:1:revision:12:frame:7d8d88f4bee4709d",
+      "extension": {
+        "role": {
+          "actionTested": "ACTION6:11,43",
+          "after": "7d8d88f4bee4709d:ACTION6,ACTION7",
+          "before": "beec31573f2b4ad0:ACTION6,ACTION7",
+          "direction": {
+            "x": 1,
+            "y": -1
+          },
+          "empty": 5,
+          "evidence": "sra-v6-50cf06c9-4f9c-4aa5-9635-0c0eb6508ddd:epoch:1:revision:12:frame:7d8d88f4bee4709d",
+          "height": 2,
+          "ink": 11,
+          "length": 3,
+          "origin": {
+            "x": 12,
+            "y": 50
+          },
+          "pitch": 3,
+          "ref": "sra-v6-50cf06c9-4f9c-4aa5-9635-0c0eb6508ddd:epoch:1:revision:11:frame:beec31573f2b4ad0",
+          "side": 1,
+          "support": 1,
+          "verdicts": {
+            "extend": "confirmed",
+            "site": "contradicted"
+          },
+          "vertical": true,
+          "width": 2
+        },
+        "chosen": {
+          "action": "ACTION6:43,43",
+          "cell": {
+            "x": 44,
+            "y": 41
+          },
+          "direction": {
+            "x": 1,
+            "y": 1
+          },
+          "supported": true
+        },
+        "gaps": [
+          {
+            "action": "ACTION6:43,43",
+            "cell": {
+              "x": 44,
+              "y": 41
+            },
+            "direction": {
+              "x": 1,
+              "y": 1
+            },
+            "supported": true
+          }
+        ],
+        "verdicts": {
+          "0": "confirmed"
+        }
+      }
+    },
+    "criterion": "input.discriminate_series",
+    "proof": [
+      "sra-v6-50cf06c9-4f9c-4aa5-9635-0c0eb6508ddd:epoch:1:revision:12:frame:7d8d88f4bee4709d",
+      "sra-v6-50cf06c9-4f9c-4aa5-9635-0c0eb6508ddd:epoch:1:revision:11:frame:beec31573f2b4ad0"
+    ],
+    "source": "sra-v6-50cf06c9-4f9c-4aa5-9635-0c0eb6508ddd:epoch:1:revision:12:frame:7d8d88f4bee4709d",
+    "selected": {
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 43,
+          "y": 43
+        }
+      },
+      "box": [
+        43,
+        35,
+        43,
+        51
+      ],
+      "marker": false,
+      "repeated": false,
+      "shape": {
+        "color": 3,
+        "area": 17
+      }
+    },
+    "alternative": {
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 49,
+          "y": 15
+        }
+      },
+      "box": [
+        49,
+        7,
+        49,
+        23
+      ],
+      "marker": false,
+      "repeated": false,
+      "shape": {
+        "color": 3,
+        "area": 17
+      }
+    },
+    "before": [
+      [
+        5,
+        5
+      ],
+      [
+        5,
+        5
+      ]
+    ],
+    "terminal": true,
+    "after": null,
+    "pixels": 1013,
+    "retour": "sra-v6-50cf06c9-4f9c-4aa5-9635-0c0eb6508ddd:epoch:2:revision:13:frame:a0ec99ab2d2eec78"
+  },
+  {
+    "variation": "palette",
+    "mode": "complet",
+    "geste": 6,
+    "acquisition": 5,
+    "commande": "ACTION6:49,15",
+    "decision": {
+      "rule": "C13",
+      "action": "ACTION6:49,15",
+      "predictions": [
+        {
+          "action": "ACTION6:49,15",
+          "model": "site",
+          "outcome": "stable"
+        },
+        {
+          "action": "ACTION6:49,15",
+          "model": "extend",
+          "outcome": "changed"
+        }
+      ],
+      "original": "ACTION6:20,15",
+      "actionTested": "ACTION6:17,15",
+      "ref": "sra-v6-c3898a5e-7ad3-40c9-9636-ebc2c46827ac:epoch:1:revision:5:frame:5df85416efe60095",
+      "evidence": "sra-v6-c3898a5e-7ad3-40c9-9636-ebc2c46827ac:epoch:1:revision:6:frame:ddcfdaede934f518",
+      "extension": {
+        "role": {
+          "actionTested": "ACTION6:17,15",
+          "after": "ddcfdaede934f518:ACTION6,ACTION7",
+          "before": "5df85416efe60095:ACTION6,ACTION7",
+          "direction": {
+            "x": 0,
+            "y": 1
+          },
+          "empty": 3,
+          "evidence": "sra-v6-c3898a5e-7ad3-40c9-9636-ebc2c46827ac:epoch:1:revision:6:frame:ddcfdaede934f518",
+          "height": 2,
+          "ink": 15,
+          "length": 3,
+          "origin": {
+            "x": 15,
+            "y": 13
+          },
+          "pitch": 3,
+          "ref": "sra-v6-c3898a5e-7ad3-40c9-9636-ebc2c46827ac:epoch:1:revision:5:frame:5df85416efe60095",
+          "side": -1,
+          "support": 1,
+          "verdicts": {
+            "extends": "confirmed",
+            "replaces": "contradicted"
+          },
+          "vertical": true,
+          "width": 2
+        },
+        "chosen": {
+          "action": "ACTION6:49,15",
+          "cell": {
+            "x": 47,
+            "y": 22
+          },
+          "direction": {
+            "x": -1,
+            "y": 0
+          },
+          "supported": true
+        },
+        "gaps": [
+          {
+            "action": "ACTION6:49,15",
+            "cell": {
+              "x": 47,
+              "y": 22
+            },
+            "direction": {
+              "x": -1,
+              "y": 0
+            },
+            "supported": true
+          },
+          {
+            "action": "ACTION6:20,43",
+            "cell": {
+              "x": 18,
+              "y": 41
+            },
+            "direction": {
+              "x": -1,
+              "y": 1
+            },
+            "supported": true
+          },
+          {
+            "action": "ACTION6:40,43",
+            "cell": {
+              "x": 38,
+              "y": 38
+            },
+            "direction": {
+              "x": 1,
+              "y": 1
+            },
+            "supported": false
+          },
+          {
+            "action": "ACTION6:52,43",
+            "cell": {
+              "x": 50,
+              "y": 50
+            },
+            "direction": {
+              "x": -1,
+              "y": -1
+            },
+            "supported": true
+          }
+        ],
+        "verdicts": {
+          "0": "confirmed",
+          "1": "confirmed",
+          "2": "contradicted",
+          "3": "confirmed"
+        }
+      }
+    },
+    "criterion": "input.discriminate_series",
+    "proof": [
+      "sra-v6-c3898a5e-7ad3-40c9-9636-ebc2c46827ac:epoch:1:revision:6:frame:ddcfdaede934f518",
+      "sra-v6-c3898a5e-7ad3-40c9-9636-ebc2c46827ac:epoch:1:revision:5:frame:5df85416efe60095"
+    ],
+    "source": "sra-v6-c3898a5e-7ad3-40c9-9636-ebc2c46827ac:epoch:1:revision:6:frame:ddcfdaede934f518",
+    "selected": {
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 49,
+          "y": 15
+        }
+      },
+      "box": [
+        49,
+        7,
+        49,
+        23
+      ],
+      "marker": false,
+      "repeated": false,
+      "shape": {
+        "color": 4,
+        "area": 17
+      }
+    },
+    "alternative": {
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 20,
+          "y": 15
+        }
+      },
+      "box": [
+        20,
+        7,
+        20,
+        23
+      ],
+      "marker": false,
+      "repeated": false,
+      "shape": {
+        "color": 4,
+        "area": 17
+      }
+    },
+    "before": [
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        3
+      ]
+    ],
+    "terminal": false,
+    "after": [
+      [
+        15,
+        15
+      ],
+      [
+        15,
+        15
+      ]
+    ],
+    "pixels": 11,
+    "retour": "sra-v6-c3898a5e-7ad3-40c9-9636-ebc2c46827ac:epoch:1:revision:7:frame:d64da2bfae1a3e67"
+  },
+  {
+    "variation": "palette",
+    "mode": "complet",
+    "geste": 7,
+    "acquisition": 6,
+    "commande": "ACTION6:20,43",
+    "decision": {
+      "rule": "C13",
+      "action": "ACTION6:20,43",
+      "predictions": [
+        {
+          "action": "ACTION6:20,43",
+          "model": "site",
+          "outcome": "stable"
+        },
+        {
+          "action": "ACTION6:20,43",
+          "model": "extend",
+          "outcome": "changed"
+        }
+      ],
+      "original": "ACTION6:20,15",
+      "actionTested": "ACTION6:49,15",
+      "ref": "sra-v6-c3898a5e-7ad3-40c9-9636-ebc2c46827ac:epoch:1:revision:6:frame:ddcfdaede934f518",
+      "evidence": "sra-v6-c3898a5e-7ad3-40c9-9636-ebc2c46827ac:epoch:1:revision:7:frame:d64da2bfae1a3e67",
+      "extension": {
+        "role": {
+          "actionTested": "ACTION6:49,15",
+          "after": "d64da2bfae1a3e67:ACTION6,ACTION7",
+          "before": "ddcfdaede934f518:ACTION6,ACTION7",
+          "direction": {
+            "x": -1,
+            "y": 0
+          },
+          "empty": 3,
+          "evidence": "sra-v6-c3898a5e-7ad3-40c9-9636-ebc2c46827ac:epoch:1:revision:7:frame:d64da2bfae1a3e67",
+          "height": 2,
+          "ink": 15,
+          "length": 3,
+          "origin": {
+            "x": 47,
+            "y": 22
+          },
+          "pitch": 3,
+          "ref": "sra-v6-c3898a5e-7ad3-40c9-9636-ebc2c46827ac:epoch:1:revision:6:frame:ddcfdaede934f518",
+          "side": -1,
+          "support": 1,
+          "verdicts": {
+            "extend": "confirmed",
+            "site": "contradicted"
+          },
+          "vertical": true,
+          "width": 2
+        },
+        "chosen": {
+          "action": "ACTION6:20,43",
+          "cell": {
+            "x": 18,
+            "y": 41
+          },
+          "direction": {
+            "x": -1,
+            "y": 1
+          },
+          "supported": true
+        },
+        "gaps": [
+          {
+            "action": "ACTION6:20,43",
+            "cell": {
+              "x": 18,
+              "y": 41
+            },
+            "direction": {
+              "x": -1,
+              "y": 1
+            },
+            "supported": true
+          },
+          {
+            "action": "ACTION6:40,43",
+            "cell": {
+              "x": 38,
+              "y": 38
+            },
+            "direction": {
+              "x": 1,
+              "y": 1
+            },
+            "supported": false
+          },
+          {
+            "action": "ACTION6:52,43",
+            "cell": {
+              "x": 50,
+              "y": 50
+            },
+            "direction": {
+              "x": -1,
+              "y": -1
+            },
+            "supported": true
+          }
+        ],
+        "verdicts": {
+          "0": "confirmed",
+          "1": "contradicted",
+          "2": "confirmed"
+        }
+      }
+    },
+    "criterion": "input.discriminate_series",
+    "proof": [
+      "sra-v6-c3898a5e-7ad3-40c9-9636-ebc2c46827ac:epoch:1:revision:7:frame:d64da2bfae1a3e67",
+      "sra-v6-c3898a5e-7ad3-40c9-9636-ebc2c46827ac:epoch:1:revision:6:frame:ddcfdaede934f518"
+    ],
+    "source": "sra-v6-c3898a5e-7ad3-40c9-9636-ebc2c46827ac:epoch:1:revision:7:frame:d64da2bfae1a3e67",
+    "selected": {
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 20,
+          "y": 43
+        }
+      },
+      "box": [
+        20,
+        35,
+        20,
+        51
+      ],
+      "marker": false,
+      "repeated": false,
+      "shape": {
+        "color": 4,
+        "area": 17
+      }
+    },
+    "alternative": {
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 20,
+          "y": 15
+        }
+      },
+      "box": [
+        20,
+        7,
+        20,
+        23
+      ],
+      "marker": false,
+      "repeated": false,
+      "shape": {
+        "color": 4,
+        "area": 17
+      }
+    },
+    "before": [
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        3
+      ]
+    ],
+    "terminal": false,
+    "after": [
+      [
+        15,
+        15
+      ],
+      [
+        15,
+        15
+      ]
+    ],
+    "pixels": 11,
+    "retour": "sra-v6-c3898a5e-7ad3-40c9-9636-ebc2c46827ac:epoch:1:revision:8:frame:f6c2876df79abb55"
+  },
+  {
+    "variation": "palette",
+    "mode": "complet",
+    "geste": 8,
+    "acquisition": 7,
+    "commande": "ACTION6:52,43",
+    "decision": {
+      "rule": "C13",
+      "action": "ACTION6:52,43",
+      "predictions": [
+        {
+          "action": "ACTION6:52,43",
+          "model": "site",
+          "outcome": "stable"
+        },
+        {
+          "action": "ACTION6:52,43",
+          "model": "extend",
+          "outcome": "changed"
+        }
+      ],
+      "original": "ACTION6:20,15",
+      "actionTested": "ACTION6:20,43",
+      "ref": "sra-v6-c3898a5e-7ad3-40c9-9636-ebc2c46827ac:epoch:1:revision:7:frame:d64da2bfae1a3e67",
+      "evidence": "sra-v6-c3898a5e-7ad3-40c9-9636-ebc2c46827ac:epoch:1:revision:8:frame:f6c2876df79abb55",
+      "extension": {
+        "role": {
+          "actionTested": "ACTION6:20,43",
+          "after": "f6c2876df79abb55:ACTION6,ACTION7",
+          "before": "d64da2bfae1a3e67:ACTION6,ACTION7",
+          "direction": {
+            "x": -1,
+            "y": 1
+          },
+          "empty": 3,
+          "evidence": "sra-v6-c3898a5e-7ad3-40c9-9636-ebc2c46827ac:epoch:1:revision:8:frame:f6c2876df79abb55",
+          "height": 2,
+          "ink": 15,
+          "length": 3,
+          "origin": {
+            "x": 18,
+            "y": 41
+          },
+          "pitch": 3,
+          "ref": "sra-v6-c3898a5e-7ad3-40c9-9636-ebc2c46827ac:epoch:1:revision:7:frame:d64da2bfae1a3e67",
+          "side": -1,
+          "support": 1,
+          "verdicts": {
+            "extend": "confirmed",
+            "site": "contradicted"
+          },
+          "vertical": true,
+          "width": 2
+        },
+        "chosen": {
+          "action": "ACTION6:52,43",
+          "cell": {
+            "x": 50,
+            "y": 50
+          },
+          "direction": {
+            "x": -1,
+            "y": -1
+          },
+          "supported": true
+        },
+        "gaps": [
+          {
+            "action": "ACTION6:40,43",
+            "cell": {
+              "x": 38,
+              "y": 38
+            },
+            "direction": {
+              "x": 1,
+              "y": 1
+            },
+            "supported": false
+          },
+          {
+            "action": "ACTION6:52,43",
+            "cell": {
+              "x": 50,
+              "y": 50
+            },
+            "direction": {
+              "x": -1,
+              "y": -1
+            },
+            "supported": true
+          }
+        ],
+        "verdicts": {
+          "0": "contradicted",
+          "1": "confirmed"
+        }
+      }
+    },
+    "criterion": "input.discriminate_series",
+    "proof": [
+      "sra-v6-c3898a5e-7ad3-40c9-9636-ebc2c46827ac:epoch:1:revision:8:frame:f6c2876df79abb55",
+      "sra-v6-c3898a5e-7ad3-40c9-9636-ebc2c46827ac:epoch:1:revision:7:frame:d64da2bfae1a3e67"
+    ],
+    "source": "sra-v6-c3898a5e-7ad3-40c9-9636-ebc2c46827ac:epoch:1:revision:8:frame:f6c2876df79abb55",
+    "selected": {
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 52,
+          "y": 43
+        }
+      },
+      "box": [
+        52,
+        35,
+        52,
+        51
+      ],
+      "marker": false,
+      "repeated": false,
+      "shape": {
+        "color": 4,
+        "area": 17
+      }
+    },
+    "alternative": {
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 20,
+          "y": 15
+        }
+      },
+      "box": [
+        20,
+        7,
+        20,
+        23
+      ],
+      "marker": false,
+      "repeated": false,
+      "shape": {
+        "color": 4,
+        "area": 17
+      }
+    },
+    "before": [
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        3
+      ]
+    ],
+    "terminal": true,
+    "after": null,
+    "pixels": 1013,
+    "retour": "sra-v6-c3898a5e-7ad3-40c9-9636-ebc2c46827ac:epoch:2:revision:9:frame:250738f4f4f6686a"
+  },
+  {
+    "variation": "longueurs",
+    "mode": "complet",
+    "geste": 6,
+    "acquisition": 5,
+    "commande": "ACTION6:20,43",
+    "decision": {
+      "rule": "C13",
+      "action": "ACTION6:20,43",
+      "predictions": [
+        {
+          "action": "ACTION6:20,43",
+          "model": "site",
+          "outcome": "stable"
+        },
+        {
+          "action": "ACTION6:20,43",
+          "model": "extend",
+          "outcome": "changed"
+        }
+      ],
+      "original": "ACTION6:20,15",
+      "actionTested": "ACTION6:17,15",
+      "ref": "sra-v6-28ea6124-df44-4443-8065-c332ca0e45eb:epoch:1:revision:5:frame:5197744e8bd998c1",
+      "evidence": "sra-v6-28ea6124-df44-4443-8065-c332ca0e45eb:epoch:1:revision:6:frame:3972e3187170d2f8",
+      "extension": {
+        "role": {
+          "actionTested": "ACTION6:17,15",
+          "after": "3972e3187170d2f8:ACTION6,ACTION7",
+          "before": "5197744e8bd998c1:ACTION6,ACTION7",
+          "direction": {
+            "x": 0,
+            "y": 1
+          },
+          "empty": 5,
+          "evidence": "sra-v6-28ea6124-df44-4443-8065-c332ca0e45eb:epoch:1:revision:6:frame:3972e3187170d2f8",
+          "height": 2,
+          "ink": 11,
+          "length": 3,
+          "origin": {
+            "x": 15,
+            "y": 13
+          },
+          "pitch": 3,
+          "ref": "sra-v6-28ea6124-df44-4443-8065-c332ca0e45eb:epoch:1:revision:5:frame:5197744e8bd998c1",
+          "side": -1,
+          "support": 1,
+          "verdicts": {
+            "extends": "confirmed",
+            "replaces": "contradicted"
+          },
+          "vertical": true,
+          "width": 2
+        },
+        "chosen": {
+          "action": "ACTION6:20,43",
+          "cell": {
+            "x": 18,
+            "y": 41
+          },
+          "direction": {
+            "x": -1,
+            "y": 1
+          },
+          "supported": true
+        },
+        "gaps": [
+          {
+            "action": "ACTION6:20,43",
+            "cell": {
+              "x": 18,
+              "y": 41
+            },
+            "direction": {
+              "x": -1,
+              "y": 1
+            },
+            "supported": true
+          },
+          {
+            "action": "ACTION6:40,43",
+            "cell": {
+              "x": 38,
+              "y": 38
+            },
+            "direction": {
+              "x": 1,
+              "y": 1
+            },
+            "supported": false
+          },
+          {
+            "action": "ACTION6:49,16",
+            "cell": {
+              "x": 47,
+              "y": 22
+            },
+            "direction": {
+              "x": -1,
+              "y": 0
+            },
+            "supported": true
+          },
+          {
+            "action": "ACTION6:52,44",
+            "cell": {
+              "x": 50,
+              "y": 50
+            },
+            "direction": {
+              "x": -1,
+              "y": -1
+            },
+            "supported": true
+          }
+        ],
+        "verdicts": {
+          "0": "confirmed",
+          "1": "contradicted",
+          "2": "confirmed",
+          "3": "confirmed"
+        }
+      }
+    },
+    "criterion": "input.discriminate_series",
+    "proof": [
+      "sra-v6-28ea6124-df44-4443-8065-c332ca0e45eb:epoch:1:revision:6:frame:3972e3187170d2f8",
+      "sra-v6-28ea6124-df44-4443-8065-c332ca0e45eb:epoch:1:revision:5:frame:5197744e8bd998c1"
+    ],
+    "source": "sra-v6-28ea6124-df44-4443-8065-c332ca0e45eb:epoch:1:revision:6:frame:3972e3187170d2f8",
+    "selected": {
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 20,
+          "y": 43
+        }
+      },
+      "box": [
+        20,
+        35,
+        20,
+        51
+      ],
+      "marker": false,
+      "repeated": false,
+      "shape": {
+        "color": 3,
+        "area": 17
+      }
+    },
+    "alternative": {
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 20,
+          "y": 15
+        }
+      },
+      "box": [
+        20,
+        7,
+        20,
+        23
+      ],
+      "marker": false,
+      "repeated": false,
+      "shape": {
+        "color": 3,
+        "area": 17
+      }
+    },
+    "before": [
+      [
+        5,
+        5
+      ],
+      [
+        5,
+        5
+      ]
+    ],
+    "terminal": false,
+    "after": [
+      [
+        11,
+        11
+      ],
+      [
+        11,
+        11
+      ]
+    ],
+    "pixels": 11,
+    "retour": "sra-v6-28ea6124-df44-4443-8065-c332ca0e45eb:epoch:1:revision:7:frame:d1624265f966be01"
+  },
+  {
+    "variation": "longueurs",
+    "mode": "complet",
+    "geste": 7,
+    "acquisition": 6,
+    "commande": "ACTION6:49,16",
+    "decision": {
+      "rule": "C13",
+      "action": "ACTION6:49,16",
+      "predictions": [
+        {
+          "action": "ACTION6:49,16",
+          "model": "site",
+          "outcome": "stable"
+        },
+        {
+          "action": "ACTION6:49,16",
+          "model": "extend",
+          "outcome": "changed"
+        }
+      ],
+      "original": "ACTION6:20,15",
+      "actionTested": "ACTION6:20,43",
+      "ref": "sra-v6-28ea6124-df44-4443-8065-c332ca0e45eb:epoch:1:revision:6:frame:3972e3187170d2f8",
+      "evidence": "sra-v6-28ea6124-df44-4443-8065-c332ca0e45eb:epoch:1:revision:7:frame:d1624265f966be01",
+      "extension": {
+        "role": {
+          "actionTested": "ACTION6:20,43",
+          "after": "d1624265f966be01:ACTION6,ACTION7",
+          "before": "3972e3187170d2f8:ACTION6,ACTION7",
+          "direction": {
+            "x": -1,
+            "y": 1
+          },
+          "empty": 5,
+          "evidence": "sra-v6-28ea6124-df44-4443-8065-c332ca0e45eb:epoch:1:revision:7:frame:d1624265f966be01",
+          "height": 2,
+          "ink": 11,
+          "length": 3,
+          "origin": {
+            "x": 18,
+            "y": 41
+          },
+          "pitch": 3,
+          "ref": "sra-v6-28ea6124-df44-4443-8065-c332ca0e45eb:epoch:1:revision:6:frame:3972e3187170d2f8",
+          "side": -1,
+          "support": 1,
+          "verdicts": {
+            "extend": "confirmed",
+            "site": "contradicted"
+          },
+          "vertical": true,
+          "width": 2
+        },
+        "chosen": {
+          "action": "ACTION6:49,16",
+          "cell": {
+            "x": 47,
+            "y": 22
+          },
+          "direction": {
+            "x": -1,
+            "y": 0
+          },
+          "supported": true
+        },
+        "gaps": [
+          {
+            "action": "ACTION6:40,43",
+            "cell": {
+              "x": 38,
+              "y": 38
+            },
+            "direction": {
+              "x": 1,
+              "y": 1
+            },
+            "supported": false
+          },
+          {
+            "action": "ACTION6:49,16",
+            "cell": {
+              "x": 47,
+              "y": 22
+            },
+            "direction": {
+              "x": -1,
+              "y": 0
+            },
+            "supported": true
+          },
+          {
+            "action": "ACTION6:52,44",
+            "cell": {
+              "x": 50,
+              "y": 50
+            },
+            "direction": {
+              "x": -1,
+              "y": -1
+            },
+            "supported": true
+          }
+        ],
+        "verdicts": {
+          "0": "contradicted",
+          "1": "confirmed",
+          "2": "confirmed"
+        }
+      }
+    },
+    "criterion": "input.discriminate_series",
+    "proof": [
+      "sra-v6-28ea6124-df44-4443-8065-c332ca0e45eb:epoch:1:revision:7:frame:d1624265f966be01",
+      "sra-v6-28ea6124-df44-4443-8065-c332ca0e45eb:epoch:1:revision:6:frame:3972e3187170d2f8"
+    ],
+    "source": "sra-v6-28ea6124-df44-4443-8065-c332ca0e45eb:epoch:1:revision:7:frame:d1624265f966be01",
+    "selected": {
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 49,
+          "y": 16
+        }
+      },
+      "box": [
+        49,
+        9,
+        49,
+        23
+      ],
+      "marker": false,
+      "repeated": false,
+      "shape": {
+        "color": 3,
+        "area": 15
+      }
+    },
+    "alternative": {
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 20,
+          "y": 15
+        }
+      },
+      "box": [
+        20,
+        7,
+        20,
+        23
+      ],
+      "marker": false,
+      "repeated": false,
+      "shape": {
+        "color": 3,
+        "area": 17
+      }
+    },
+    "before": [
+      [
+        5,
+        5
+      ],
+      [
+        5,
+        5
+      ]
+    ],
+    "terminal": false,
+    "after": [
+      [
+        11,
+        11
+      ],
+      [
+        11,
+        11
+      ]
+    ],
+    "pixels": 11,
+    "retour": "sra-v6-28ea6124-df44-4443-8065-c332ca0e45eb:epoch:1:revision:8:frame:e02ec504e84843dd"
+  },
+  {
+    "variation": "longueurs",
+    "mode": "complet",
+    "geste": 8,
+    "acquisition": 7,
+    "commande": "ACTION6:52,44",
+    "decision": {
+      "rule": "C13",
+      "action": "ACTION6:52,44",
+      "predictions": [
+        {
+          "action": "ACTION6:52,44",
+          "model": "site",
+          "outcome": "stable"
+        },
+        {
+          "action": "ACTION6:52,44",
+          "model": "extend",
+          "outcome": "changed"
+        }
+      ],
+      "original": "ACTION6:20,15",
+      "actionTested": "ACTION6:49,16",
+      "ref": "sra-v6-28ea6124-df44-4443-8065-c332ca0e45eb:epoch:1:revision:7:frame:d1624265f966be01",
+      "evidence": "sra-v6-28ea6124-df44-4443-8065-c332ca0e45eb:epoch:1:revision:8:frame:e02ec504e84843dd",
+      "extension": {
+        "role": {
+          "actionTested": "ACTION6:49,16",
+          "after": "e02ec504e84843dd:ACTION6,ACTION7",
+          "before": "d1624265f966be01:ACTION6,ACTION7",
+          "direction": {
+            "x": -1,
+            "y": 0
+          },
+          "empty": 5,
+          "evidence": "sra-v6-28ea6124-df44-4443-8065-c332ca0e45eb:epoch:1:revision:8:frame:e02ec504e84843dd",
+          "height": 2,
+          "ink": 11,
+          "length": 3,
+          "origin": {
+            "x": 47,
+            "y": 22
+          },
+          "pitch": 3,
+          "ref": "sra-v6-28ea6124-df44-4443-8065-c332ca0e45eb:epoch:1:revision:7:frame:d1624265f966be01",
+          "side": -1,
+          "support": 1,
+          "verdicts": {
+            "extend": "confirmed",
+            "site": "contradicted"
+          },
+          "vertical": true,
+          "width": 2
+        },
+        "chosen": {
+          "action": "ACTION6:52,44",
+          "cell": {
+            "x": 50,
+            "y": 50
+          },
+          "direction": {
+            "x": -1,
+            "y": -1
+          },
+          "supported": true
+        },
+        "gaps": [
+          {
+            "action": "ACTION6:40,43",
+            "cell": {
+              "x": 38,
+              "y": 38
+            },
+            "direction": {
+              "x": 1,
+              "y": 1
+            },
+            "supported": false
+          },
+          {
+            "action": "ACTION6:52,44",
+            "cell": {
+              "x": 50,
+              "y": 50
+            },
+            "direction": {
+              "x": -1,
+              "y": -1
+            },
+            "supported": true
+          }
+        ],
+        "verdicts": {
+          "0": "contradicted",
+          "1": "confirmed"
+        }
+      }
+    },
+    "criterion": "input.discriminate_series",
+    "proof": [
+      "sra-v6-28ea6124-df44-4443-8065-c332ca0e45eb:epoch:1:revision:8:frame:e02ec504e84843dd",
+      "sra-v6-28ea6124-df44-4443-8065-c332ca0e45eb:epoch:1:revision:7:frame:d1624265f966be01"
+    ],
+    "source": "sra-v6-28ea6124-df44-4443-8065-c332ca0e45eb:epoch:1:revision:8:frame:e02ec504e84843dd",
+    "selected": {
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 52,
+          "y": 44
+        }
+      },
+      "box": [
+        52,
+        37,
+        52,
+        51
+      ],
+      "marker": false,
+      "repeated": false,
+      "shape": {
+        "color": 3,
+        "area": 15
+      }
+    },
+    "alternative": {
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 20,
+          "y": 15
+        }
+      },
+      "box": [
+        20,
+        7,
+        20,
+        23
+      ],
+      "marker": false,
+      "repeated": false,
+      "shape": {
+        "color": 3,
+        "area": 17
+      }
+    },
+    "before": [
+      [
+        5,
+        5
+      ],
+      [
+        5,
+        5
+      ]
+    ],
+    "terminal": true,
+    "after": null,
+    "pixels": 996,
+    "retour": "sra-v6-28ea6124-df44-4443-8065-c332ca0e45eb:epoch:2:revision:9:frame:72b1bb2962608b40"
+  },
+  {
+    "variation": "pivot",
+    "mode": "complet",
+    "geste": 9,
+    "acquisition": 8,
+    "commande": "ACTION6:43,20",
+    "decision": {
+      "rule": "C13",
+      "action": "ACTION6:43,20",
+      "predictions": [
+        {
+          "action": "ACTION6:43,20",
+          "model": "site",
+          "outcome": "stable"
+        },
+        {
+          "action": "ACTION6:43,20",
+          "model": "extend",
+          "outcome": "changed"
+        }
+      ],
+      "original": "ACTION6:43,17",
+      "actionTested": "ACTION6:15,17",
+      "ref": "sra-v6-75d2a0c0-d1f2-48cb-b821-810c61ec6cf8:epoch:1:revision:8:frame:cfab486658c575cb",
+      "evidence": "sra-v6-75d2a0c0-d1f2-48cb-b821-810c61ec6cf8:epoch:1:revision:9:frame:ec55642091c8f860",
+      "extension": {
+        "role": {
+          "actionTested": "ACTION6:15,17",
+          "after": "ec55642091c8f860:ACTION6,ACTION7",
+          "before": "cfab486658c575cb:ACTION6,ACTION7",
+          "direction": {
+            "x": 1,
+            "y": 0
+          },
+          "empty": 5,
+          "evidence": "sra-v6-75d2a0c0-d1f2-48cb-b821-810c61ec6cf8:epoch:1:revision:9:frame:ec55642091c8f860",
+          "height": 2,
+          "ink": 11,
+          "length": 3,
+          "origin": {
+            "x": 13,
+            "y": 15
+          },
+          "pitch": 3,
+          "ref": "sra-v6-75d2a0c0-d1f2-48cb-b821-810c61ec6cf8:epoch:1:revision:8:frame:cfab486658c575cb",
+          "side": -1,
+          "support": 1,
+          "verdicts": {
+            "extends": "confirmed",
+            "replaces": "contradicted"
+          },
+          "vertical": false,
+          "width": 2
+        },
+        "chosen": {
+          "action": "ACTION6:43,20",
+          "cell": {
+            "x": 41,
+            "y": 18
+          },
+          "direction": {
+            "x": 1,
+            "y": -1
+          },
+          "supported": true
+        },
+        "gaps": [
+          {
+            "action": "ACTION6:43,20",
+            "cell": {
+              "x": 41,
+              "y": 18
+            },
+            "direction": {
+              "x": 1,
+              "y": -1
+            },
+            "supported": true
+          },
+          {
+            "action": "ACTION6:43,40",
+            "cell": {
+              "x": 38,
+              "y": 38
+            },
+            "direction": {
+              "x": 1,
+              "y": 1
+            },
+            "supported": false
+          },
+          {
+            "action": "ACTION6:16,49",
+            "cell": {
+              "x": 22,
+              "y": 47
+            },
+            "direction": {
+              "x": 0,
+              "y": -1
+            },
+            "supported": true
+          },
+          {
+            "action": "ACTION6:44,52",
+            "cell": {
+              "x": 50,
+              "y": 50
+            },
+            "direction": {
+              "x": -1,
+              "y": -1
+            },
+            "supported": true
+          }
+        ],
+        "verdicts": {
+          "0": "confirmed",
+          "1": "contradicted",
+          "2": "confirmed",
+          "3": "confirmed"
+        }
+      }
+    },
+    "criterion": "input.discriminate_series",
+    "proof": [
+      "sra-v6-75d2a0c0-d1f2-48cb-b821-810c61ec6cf8:epoch:1:revision:9:frame:ec55642091c8f860",
+      "sra-v6-75d2a0c0-d1f2-48cb-b821-810c61ec6cf8:epoch:1:revision:8:frame:cfab486658c575cb"
+    ],
+    "source": "sra-v6-75d2a0c0-d1f2-48cb-b821-810c61ec6cf8:epoch:1:revision:9:frame:ec55642091c8f860",
+    "selected": {
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 43,
+          "y": 20
+        }
+      },
+      "box": [
+        35,
+        20,
+        51,
+        20
+      ],
+      "marker": false,
+      "repeated": false,
+      "shape": {
+        "color": 3,
+        "area": 17
+      }
+    },
+    "alternative": {
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 43,
+          "y": 17
+        }
+      },
+      "box": [
+        35,
+        17,
+        51,
+        17
+      ],
+      "marker": false,
+      "repeated": false,
+      "shape": {
+        "color": 3,
+        "area": 17
+      }
+    },
+    "before": [
+      [
+        5,
+        5
+      ],
+      [
+        5,
+        5
+      ]
+    ],
+    "terminal": false,
+    "after": [
+      [
+        11,
+        11
+      ],
+      [
+        11,
+        11
+      ]
+    ],
+    "pixels": 11,
+    "retour": "sra-v6-75d2a0c0-d1f2-48cb-b821-810c61ec6cf8:epoch:1:revision:10:frame:2e645d66951b4cb8"
+  },
+  {
+    "variation": "pivot",
+    "mode": "complet",
+    "geste": 10,
+    "acquisition": 9,
+    "commande": "ACTION6:16,49",
+    "decision": {
+      "rule": "C13",
+      "action": "ACTION6:16,49",
+      "predictions": [
+        {
+          "action": "ACTION6:16,49",
+          "model": "site",
+          "outcome": "stable"
+        },
+        {
+          "action": "ACTION6:16,49",
+          "model": "extend",
+          "outcome": "changed"
+        }
+      ],
+      "original": "ACTION6:43,17",
+      "actionTested": "ACTION6:43,20",
+      "ref": "sra-v6-75d2a0c0-d1f2-48cb-b821-810c61ec6cf8:epoch:1:revision:9:frame:ec55642091c8f860",
+      "evidence": "sra-v6-75d2a0c0-d1f2-48cb-b821-810c61ec6cf8:epoch:1:revision:10:frame:2e645d66951b4cb8",
+      "extension": {
+        "role": {
+          "actionTested": "ACTION6:43,20",
+          "after": "2e645d66951b4cb8:ACTION6,ACTION7",
+          "before": "ec55642091c8f860:ACTION6,ACTION7",
+          "direction": {
+            "x": 1,
+            "y": -1
+          },
+          "empty": 5,
+          "evidence": "sra-v6-75d2a0c0-d1f2-48cb-b821-810c61ec6cf8:epoch:1:revision:10:frame:2e645d66951b4cb8",
+          "height": 2,
+          "ink": 11,
+          "length": 3,
+          "origin": {
+            "x": 41,
+            "y": 18
+          },
+          "pitch": 3,
+          "ref": "sra-v6-75d2a0c0-d1f2-48cb-b821-810c61ec6cf8:epoch:1:revision:9:frame:ec55642091c8f860",
+          "side": -1,
+          "support": 1,
+          "verdicts": {
+            "extend": "confirmed",
+            "site": "contradicted"
+          },
+          "vertical": false,
+          "width": 2
+        },
+        "chosen": {
+          "action": "ACTION6:16,49",
+          "cell": {
+            "x": 22,
+            "y": 47
+          },
+          "direction": {
+            "x": 0,
+            "y": -1
+          },
+          "supported": true
+        },
+        "gaps": [
+          {
+            "action": "ACTION6:43,40",
+            "cell": {
+              "x": 38,
+              "y": 38
+            },
+            "direction": {
+              "x": 1,
+              "y": 1
+            },
+            "supported": false
+          },
+          {
+            "action": "ACTION6:16,49",
+            "cell": {
+              "x": 22,
+              "y": 47
+            },
+            "direction": {
+              "x": 0,
+              "y": -1
+            },
+            "supported": true
+          },
+          {
+            "action": "ACTION6:44,52",
+            "cell": {
+              "x": 50,
+              "y": 50
+            },
+            "direction": {
+              "x": -1,
+              "y": -1
+            },
+            "supported": true
+          }
+        ],
+        "verdicts": {
+          "0": "contradicted",
+          "1": "confirmed",
+          "2": "confirmed"
+        }
+      }
+    },
+    "criterion": "input.discriminate_series",
+    "proof": [
+      "sra-v6-75d2a0c0-d1f2-48cb-b821-810c61ec6cf8:epoch:1:revision:10:frame:2e645d66951b4cb8",
+      "sra-v6-75d2a0c0-d1f2-48cb-b821-810c61ec6cf8:epoch:1:revision:9:frame:ec55642091c8f860"
+    ],
+    "source": "sra-v6-75d2a0c0-d1f2-48cb-b821-810c61ec6cf8:epoch:1:revision:10:frame:2e645d66951b4cb8",
+    "selected": {
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 16,
+          "y": 49
+        }
+      },
+      "box": [
+        9,
+        49,
+        23,
+        49
+      ],
+      "marker": false,
+      "repeated": false,
+      "shape": {
+        "color": 3,
+        "area": 15
+      }
+    },
+    "alternative": {
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 43,
+          "y": 17
+        }
+      },
+      "box": [
+        35,
+        17,
+        51,
+        17
+      ],
+      "marker": false,
+      "repeated": false,
+      "shape": {
+        "color": 3,
+        "area": 17
+      }
+    },
+    "before": [
+      [
+        5,
+        5
+      ],
+      [
+        5,
+        5
+      ]
+    ],
+    "terminal": false,
+    "after": [
+      [
+        11,
+        11
+      ],
+      [
+        11,
+        11
+      ]
+    ],
+    "pixels": 11,
+    "retour": "sra-v6-75d2a0c0-d1f2-48cb-b821-810c61ec6cf8:epoch:1:revision:11:frame:87e1071dd1a8ff5e"
+  },
+  {
+    "variation": "pivot",
+    "mode": "complet",
+    "geste": 11,
+    "acquisition": 10,
+    "commande": "ACTION6:44,52",
+    "decision": {
+      "rule": "C13",
+      "action": "ACTION6:44,52",
+      "predictions": [
+        {
+          "action": "ACTION6:44,52",
+          "model": "site",
+          "outcome": "stable"
+        },
+        {
+          "action": "ACTION6:44,52",
+          "model": "extend",
+          "outcome": "changed"
+        }
+      ],
+      "original": "ACTION6:43,17",
+      "actionTested": "ACTION6:16,49",
+      "ref": "sra-v6-75d2a0c0-d1f2-48cb-b821-810c61ec6cf8:epoch:1:revision:10:frame:2e645d66951b4cb8",
+      "evidence": "sra-v6-75d2a0c0-d1f2-48cb-b821-810c61ec6cf8:epoch:1:revision:11:frame:87e1071dd1a8ff5e",
+      "extension": {
+        "role": {
+          "actionTested": "ACTION6:16,49",
+          "after": "87e1071dd1a8ff5e:ACTION6,ACTION7",
+          "before": "2e645d66951b4cb8:ACTION6,ACTION7",
+          "direction": {
+            "x": 0,
+            "y": -1
+          },
+          "empty": 5,
+          "evidence": "sra-v6-75d2a0c0-d1f2-48cb-b821-810c61ec6cf8:epoch:1:revision:11:frame:87e1071dd1a8ff5e",
+          "height": 2,
+          "ink": 11,
+          "length": 3,
+          "origin": {
+            "x": 22,
+            "y": 47
+          },
+          "pitch": 3,
+          "ref": "sra-v6-75d2a0c0-d1f2-48cb-b821-810c61ec6cf8:epoch:1:revision:10:frame:2e645d66951b4cb8",
+          "side": -1,
+          "support": 1,
+          "verdicts": {
+            "extend": "confirmed",
+            "site": "contradicted"
+          },
+          "vertical": false,
+          "width": 2
+        },
+        "chosen": {
+          "action": "ACTION6:44,52",
+          "cell": {
+            "x": 50,
+            "y": 50
+          },
+          "direction": {
+            "x": -1,
+            "y": -1
+          },
+          "supported": true
+        },
+        "gaps": [
+          {
+            "action": "ACTION6:43,40",
+            "cell": {
+              "x": 38,
+              "y": 38
+            },
+            "direction": {
+              "x": 1,
+              "y": 1
+            },
+            "supported": false
+          },
+          {
+            "action": "ACTION6:44,52",
+            "cell": {
+              "x": 50,
+              "y": 50
+            },
+            "direction": {
+              "x": -1,
+              "y": -1
+            },
+            "supported": true
+          }
+        ],
+        "verdicts": {
+          "0": "contradicted",
+          "1": "confirmed"
+        }
+      }
+    },
+    "criterion": "input.discriminate_series",
+    "proof": [
+      "sra-v6-75d2a0c0-d1f2-48cb-b821-810c61ec6cf8:epoch:1:revision:11:frame:87e1071dd1a8ff5e",
+      "sra-v6-75d2a0c0-d1f2-48cb-b821-810c61ec6cf8:epoch:1:revision:10:frame:2e645d66951b4cb8"
+    ],
+    "source": "sra-v6-75d2a0c0-d1f2-48cb-b821-810c61ec6cf8:epoch:1:revision:11:frame:87e1071dd1a8ff5e",
+    "selected": {
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 44,
+          "y": 52
+        }
+      },
+      "box": [
+        37,
+        52,
+        51,
+        52
+      ],
+      "marker": false,
+      "repeated": false,
+      "shape": {
+        "color": 3,
+        "area": 15
+      }
+    },
+    "alternative": {
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 43,
+          "y": 17
+        }
+      },
+      "box": [
+        35,
+        17,
+        51,
+        17
+      ],
+      "marker": false,
+      "repeated": false,
+      "shape": {
+        "color": 3,
+        "area": 17
+      }
+    },
+    "before": [
+      [
+        5,
+        5
+      ],
+      [
+        5,
+        5
+      ]
+    ],
+    "terminal": true,
+    "after": null,
+    "pixels": 996,
+    "retour": "sra-v6-75d2a0c0-d1f2-48cb-b821-810c61ec6cf8:epoch:2:revision:12:frame:75a2f15eb8c5bd44"
+  }
+]
