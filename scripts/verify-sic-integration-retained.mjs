@@ -500,29 +500,13 @@ const lot5Parents = {
 // Reconstruct main before S26. Only producer fingerprints may change.
 // All earlier parent, guard, receipt and wording checks remain in force.
 const series26Sources = {
-  "src/logos-engine/v6-native-runtime.ts": [
-    "8d37fe0db8f83e41a2172388890cd634ce0b1427c99f004a9225b9aa37418900",
-    "734d06c29df73a03dac4e83be01a7e729135be2c638385f2e4435ed5e69723c9"
-  ],
-  "src/sic/resolution-summary.ts": [
-    "6f73914287d508baa3cee7a751e93ca8468ba27c4c111d072eb8a4dd1286f682",
-    "d1059563c221c9aee2734c94638ad52f7d24203771740b6fdb86e7280fc8947d"
-  ],
-  "src/sic/resolution-reasoning.ts": [
-    "280d5ba4489ae80bf6ac29c9b8c6aca0829cabe5b098dea754b1485d56b83392",
-    "ecc126356e41ffee70c63139454138e5c6a18555b9244fd501e8c226a3ad6711"
-  ],
-  "src/sic/observed-actor-composition.ts": [
-    "96d978a7caf92e6d078ce5de9ca9f8160b23029f1057411aed1549fc5dcbbbbe",
-    "e4b50bec176f0418004ea0c65cec192fe54a5e38da8d1a32e88ed7776ac5a2d2"
-  ],
   "src/sic/choice-rationale.ts": [
     "74eea367130a37ed92962321572163a021f17d68b854bfd2f0668b0125518c4d",
     "6bbf178e26669b0b0b636a1de4a3adf465713948f4e5c0c341cc210787d01846"
   ],
   "src/sic/reasoning-english.ts": [
-    "c37876ad2d6c869fad822e045ac5525d136c85d6d98ea50ab89ecb1794c3c02d",
-    "51bae6e64bec60421459388dd9934a9a03eb3c54d3b48d043bb3a61b6eedf8fb"
+    "a1fe80fd660b810537bb2261bc4c249cd5d2d129b6d4ec7935a3057472a3c0d2",
+    "5c395f8606422e5355b6b90ed08c3dae8e004695ecbca2897d6651d8c24db2a2"
   ],
   "src/sic/resolution-language-en.ts": [
     "d24ed28daa9b8a98f86108ced941766179536e28b47c41448b91742ac476a04e",
@@ -530,10 +514,10 @@ const series26Sources = {
   ]
 };
 const series26Catalogues = {
-  "docs/diagnostics/sic-choice-rationale-109/review-ft09.json": "24b823b3817843333f1faea95100a458f798924a47f905f6a998f9dd65b55e2f",
-  "docs/diagnostics/sic-choice-rationale-109/review-esct.json": "66f1071ec9b25a51d47b1852d5834b5ad260cd801efb1a068a14ebbcaeeb9288",
-  "docs/diagnostics/sic-choice-rationale-109/review-spor.json": "dce11a8875bfa1db0c6bbf0061bd9385c10cdaf235a572c6ff04b3c0ada7feee",
-  "docs/diagnostics/sic-choice-rationale-109/review-recovery.json": "c86ab701ca6d369808119f47613e1352aedb03c0f30a248fbd63fa838760aea3"
+  "docs/diagnostics/sic-choice-rationale-109/review-ft09.json": "2ddc718a733a6b106e2be5a39aadf8a3414bef51469520a6133358c34ea68f12",
+  "docs/diagnostics/sic-choice-rationale-109/review-esct.json": "6b614f4c67a000588aa7e80d90023752f987281a39b322f33f4b0e8405678f40",
+  "docs/diagnostics/sic-choice-rationale-109/review-spor.json": "c753442b55a583a748ffb19c7fec95154a89f83433988d592de3a7ff2138085c",
+  "docs/diagnostics/sic-choice-rationale-109/review-recovery.json": "dc83a5c249c2095ffe0b598088903c93e2ed0fcdcc4f5b3e0be5369fb996a0ea"
 };
 const beforeSeries26 = new Map();
 for (const [file, pinned] of Object.entries(series26Catalogues)) {
@@ -550,15 +534,54 @@ for (const [file, pinned] of Object.entries(series26Catalogues)) {
   beforeSeries26.set(file, raw);
 }
 const sourceBeforeSeries26 = name => series26Sources[name]?.[1] ?? digest(bytes(name));
+// Bind the five current producers before reconstructing the unchanged
+// pre-C12 catalogues. All older parent checks still apply byte for byte.
+const c12 = new Map(Object.entries({
+  "src/sic/reasoning-english.ts": [
+    "51bae6e64bec60421459388dd9934a9a03eb3c54d3b48d043bb3a61b6eedf8fb",
+    "5c395f8606422e5355b6b90ed08c3dae8e004695ecbca2897d6651d8c24db2a2"
+  ],
+  "src/sic/resolution-reasoning.ts": [
+    "ecc126356e41ffee70c63139454138e5c6a18555b9244fd501e8c226a3ad6711",
+    "280d5ba4489ae80bf6ac29c9b8c6aca0829cabe5b098dea754b1485d56b83392"
+  ],
+  "src/sic/resolution-summary.ts": [
+    "d1059563c221c9aee2734c94638ad52f7d24203771740b6fdb86e7280fc8947d",
+    "6f73914287d508baa3cee7a751e93ca8468ba27c4c111d072eb8a4dd1286f682"
+  ],
+  "src/logos-engine/v6-native-runtime.ts": [
+    "734d06c29df73a03dac4e83be01a7e729135be2c638385f2e4435ed5e69723c9",
+    "8d37fe0db8f83e41a2172388890cd634ce0b1427c99f004a9225b9aa37418900"
+  ],
+  "src/sic/observed-actor-composition.ts": [
+    "e4b50bec176f0418004ea0c65cec192fe54a5e38da8d1a32e88ed7776ac5a2d2",
+    "96d978a7caf92e6d078ce5de9ca9f8160b23029f1057411aed1549fc5dcbbbbe"
+  ]
+}));
+const checkedC12 = new Set();
+function beforeC12(file) {
+  let raw=beforeSeries26.get(file) ?? bytes(file).toString();
+  for (const {path,sha256} of JSON.parse(raw).sourceFingerprints) {
+    const pair=c12.get(path);
+    if (!pair) continue;
+    const [prior,current]=pair;
+    assert.equal(sha256,current,file+' C12 binding '+path);
+    assert.equal(sourceBeforeSeries26(path),current,path+' actual C12 producer');
+    checkedC12.add(path);
+    raw=raw.replace(current,prior);
+  }
+  return raw;
+}
+const producerBeforeC12 = path => c12.get(path)?.[0] ?? sourceBeforeSeries26(path);
 const beforeLot5 = new Map(), checkedLot5 = new Set();
 for (const [file, [mainHash, lotHash, branchSources]] of Object.entries(lot5Parents)) {
-  const raw = beforeSeries26.get(file) ?? bytes(file).toString();
+  const raw = beforeC12(file);
   let main = raw, lot = raw;
   for (const {path, sha256} of JSON.parse(raw).sourceFingerprints) {
     const [current, previous] = lot5Join[path] ?? [sha256, sha256];
     if (lot5Join[path]) {
       assert.equal(sha256, current, file + ' current binding ' + path);
-      assert.equal(sourceBeforeSeries26(path), current, path + ' current source');
+      assert.equal(producerBeforeC12(path), current, path + ' current source');
       checkedLot5.add(path);
     }
     main = main.replace(sha256, previous);
@@ -569,7 +592,8 @@ for (const [file, [mainHash, lotHash, branchSources]] of Object.entries(lot5Pare
   beforeLot5.set(file, main);
 }
 assert.equal(checkedLot5.size, Object.keys(lot5Join).length);
-const producerAtLot4 = file => lot5Join[file]?.[1] ?? sourceBeforeSeries26(file);
+assert.equal(checkedC12.size, c12.size);
+const producerAtLot4 = file => lot5Join[file]?.[1] ?? producerBeforeC12(file);
 
 const checked = new Set();
 for (const [file, parents] of Object.entries(pinnedCatalogues)) {

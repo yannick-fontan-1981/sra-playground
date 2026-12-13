@@ -57,7 +57,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        batch: [6]
+        batch: [0,1,2,3,4,5,6,7,8]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -183,14 +183,6 @@ jobs:
           - {batch: 8, part: 5, total: 6}
     steps:
       - uses: actions/download-artifact@v4
-        if: matrix.batch != 6
-        with:
-          github-token: ${{ github.token }}
-          run-id: 49062546871
-          name: s26-view-${{ matrix.batch }}
-          path: ${{ runner.temp }}/view
-      - uses: actions/download-artifact@v4
-        if: matrix.batch == 6
         with:
           name: s26-view-${{ matrix.batch }}
           path: ${{ runner.temp }}/view
@@ -202,6 +194,8 @@ jobs:
             experiments
             reference
             public
+            architecture
+            videos
             docs/diagnostics/sic-clarity-lot-3
       - uses: actions/setup-node@v4
         with:
