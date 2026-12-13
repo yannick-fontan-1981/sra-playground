@@ -23,7 +23,7 @@
     },
     {
       "path": "src/sic/resolution-reasoning.ts",
-      "sha256": "ecc126356e41ffee70c63139454138e5c6a18555b9244fd501e8c226a3ad6711"
+      "sha256": "280d5ba4489ae80bf6ac29c9b8c6aca0829cabe5b098dea754b1485d56b83392"
     },
     {
       "path": "src/sic/resolution-language-en.ts",
@@ -35,7 +35,7 @@
     },
     {
       "path": "src/logos-engine/v6-native-runtime.ts",
-      "sha256": "734d06c29df73a03dac4e83be01a7e729135be2c638385f2e4435ed5e69723c9"
+      "sha256": "8d37fe0db8f83e41a2172388890cd634ce0b1427c99f004a9225b9aa37418900"
     },
     {
       "path": "src/logos-engine/v6-native-types.ts",

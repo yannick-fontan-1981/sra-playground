@@ -500,6 +500,22 @@ const lot5Parents = {
 // Reconstruct main before S26. Only producer fingerprints may change.
 // All earlier parent, guard, receipt and wording checks remain in force.
 const series26Sources = {
+  "src/logos-engine/v6-native-runtime.ts": [
+    "8d37fe0db8f83e41a2172388890cd634ce0b1427c99f004a9225b9aa37418900",
+    "734d06c29df73a03dac4e83be01a7e729135be2c638385f2e4435ed5e69723c9"
+  ],
+  "src/sic/resolution-summary.ts": [
+    "6f73914287d508baa3cee7a751e93ca8468ba27c4c111d072eb8a4dd1286f682",
+    "d1059563c221c9aee2734c94638ad52f7d24203771740b6fdb86e7280fc8947d"
+  ],
+  "src/sic/resolution-reasoning.ts": [
+    "280d5ba4489ae80bf6ac29c9b8c6aca0829cabe5b098dea754b1485d56b83392",
+    "ecc126356e41ffee70c63139454138e5c6a18555b9244fd501e8c226a3ad6711"
+  ],
+  "src/sic/observed-actor-composition.ts": [
+    "96d978a7caf92e6d078ce5de9ca9f8160b23029f1057411aed1549fc5dcbbbbe",
+    "e4b50bec176f0418004ea0c65cec192fe54a5e38da8d1a32e88ed7776ac5a2d2"
+  ],
   "src/sic/choice-rationale.ts": [
     "74eea367130a37ed92962321572163a021f17d68b854bfd2f0668b0125518c4d",
     "6bbf178e26669b0b0b636a1de4a3adf465713948f4e5c0c341cc210787d01846"
@@ -525,7 +541,9 @@ for (const [file, pinned] of Object.entries(series26Catalogues)) {
   const bindings = JSON.parse(raw).sourceFingerprints;
   for (const [name,[current, prior]] of Object.entries(series26Sources)) {
     assert.equal(digest(bytes(name)), current, name + ' S26 source');
-    assert.equal(bindings.find(s=>s.path===name)?.sha256, current, file + ' S26 binding ' + name);
+    const binding = bindings.find(s=>s.path===name);
+    if (!binding) continue; // The exact parent digest below also verifies its full path list.
+    assert.equal(binding.sha256, current, file + ' S26 binding ' + name);
     raw = raw.replace(current, prior);
   }
   assert.equal(digest(raw), pinned, file + ' restored S26 parent');
