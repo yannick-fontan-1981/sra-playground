@@ -74,16 +74,19 @@ test('contradictory or ambiguous returns and stale subjects cannot verify a circ
 });
 test('recovery explanation binds command prices only to the acquired ticket', () => {
   const h = new ResolutionHistory();
-  h.observe({ sessionId: 'run', level: 2, sequence: 11, command: 1, completed: false });
+  h.observe({ sessionId: 'run', level: 2, sequence: 11, command: 1, completed: false }, [[1]]);
+  const restored = { level: 2, frame: [[1]], state: 'NOT_FINISHED' };
   const review = arbitrateReturn([route('route', 17), route('undo', 0), route('reset', 30)], 50);
-  const result = h.recordRecovery('run', 2, 11, 'undo', sicReversibleProbe, undefined, undefined, undefined, [
+  const result = h.recordRecovery('run', 2, 11, 'undo', sicReversibleProbe, undefined, [[2]], restored, [
     { kind: 'actual_outcome', action: 11, returnReview: review },
   ]);
   assert.equal(result?.returnReview?.chosen, 'undo');
-  assert.ok(result?.returnClause);
+  assert.ok(result?.returnClause && result.returnExpected);
+  assert.equal(result.resultFacts?.targetMatched, true);
   assert.match(result!.rationale!, /17|seventeen/);
-  const later = h.recordRecovery('run', 2, 12, 'undo', sicReversibleProbe, undefined, undefined, undefined, [
+  const later = h.recordRecovery('run', 2, 12, 'undo', sicReversibleProbe, undefined, [[2]], restored, [
     { kind: 'actual_outcome', action: 11, returnReview: review },
   ]);
   assert.ok(!later?.returnReview);
+  assert.equal(later?.resultFacts?.targetMatched, null);
 });

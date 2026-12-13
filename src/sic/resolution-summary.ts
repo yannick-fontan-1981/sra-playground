@@ -20,6 +20,7 @@ type ReturnReview = NonNullable<import('../logos-engine/v6-native-types.ts').Nat
 export interface ResolutionRecoveryEvent {
   readonly returnReview?: ReturnReview;
   readonly returnClause?: Clause;
+  readonly returnExpected?: Clause;
   readonly method: 'undo' | 'reset';
   readonly reason: string;
   readonly rationale?: string;
@@ -133,6 +134,7 @@ type Recovery = { readonly text: string; readonly clause: Clause; readonly event
 type MutableLevel = { actions: number; decisions: number; reasons: number; checks: number; contradictions: number; completedAt?: number; stop?: string;
   stopEvidenceAction?: number; stopCode?: string; suspension?: Dialogue;
   lastReceipt?: { readonly returnedRef: string; readonly decisionRef: string };
+  lastCommandBoard?: NativeRows; lastCommandAction?: number;
   entryBoard?: NativeRows; entryAction?: number; lastDecisionBoard?: NativeRows; lastDecisionAction?: number;
   readonly actionsByNumber: Map<number, Landmark>; readonly recoveries: Map<number, Recovery>;
   readonly recordedEffects: Map<number, { text: string; proof?: ResolutionStep['proof']; supportingObservationRef?: string }>; };
@@ -631,6 +633,9 @@ export class ResolutionHistory {
       level.entryBoard = structuredClone(before);
       level.entryAction = action.sequence;
     }
+    // Projection may be deferred until after Undo. Bind the target to the command itself.
+    level.lastCommandBoard = before;
+    level.lastCommandAction = action.sequence;
     level.actions++;
     level.suspension = undefined;
     level.stop = undefined;
@@ -665,12 +670,17 @@ export class ResolutionHistory {
     const clause = comparison ? relate('because',restart,comparison) : reason === sicObservedGameOver ? relate('because', restart,
       action('end', { subject: noun('game'), object: noun('trial'), tense: 'past' })) : restart;
     const record = this.levels.get(level), entries = record?.recoveries;
-    const target = method === 'reset' ? record?.entryBoard : record?.lastDecisionBoard;
-    const targetAction = method === 'reset' ? record?.entryAction : record?.lastDecisionAction;
+    const immediate = record?.lastCommandAction === sequence ? record.lastCommandBoard : undefined;
+    const target = method === 'reset' ? record?.entryBoard : immediate ??
+      (record?.lastDecisionAction === sequence ? record.lastDecisionBoard : undefined);
+    const targetAction = method === 'reset' ? record?.entryAction : sequence;
+    const returnExpected = probe ? action('match', { subject: noun('board', { modifier: 'observed' }),
+      object: noun('arrangement', { modifier: method === 'reset' ? 'initial' : 'earlier', of: reference('level', level) }),
+      tense: 'should' }) : undefined;
     const result = describeRecoveryReturn(method, level, before, after, target);
     const outcome=probe?renderSentence(clause):`SIC ${method === 'undo' ? 'undid the command' : 'reset the level'} to ${cause}.`;
     const event: ResolutionRecoveryEvent = { method, reason, rationale: outcome + searchLimit,
-      ...(probe?{returnClause:clause,returnReview}:{}),
+      ...(probe?{returnClause:clause,returnExpected,returnReview}:{}),
       ...(choice ? { choice } : {}), ...(before ? { board: structuredClone(before) } : {}),
       ...(result ? { resultClause: result.clause, resultFacts: result.facts, afterBoard: structuredClone(after!.frame),
         ...(target ? { targetBoard: structuredClone(target), targetAction } : {}) } : {}) };
