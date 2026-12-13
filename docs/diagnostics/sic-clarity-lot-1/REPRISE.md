@@ -208,3 +208,7 @@ La PR #333 a intégré le transport des charges et la compatibilité des aperçu
 ### Bilan final C11 · v393
 
 [PR #331](https://github.com/yannick-fontan-1981/sra-playground/pull/331) fusionnée, tête 5ec54adf, main 45afe381865d14532afbfdd7e483c92ddfa65c22, source Sites eac4960d462eca75c7faf8fea94677e44e7d2cfd, arbre commun 0ae4ddad458646dff7c2ff486b2bc2520344332d. Voir [le bilan de livraison, les preuves et les limites](campaign-11/BILAN.md). Deux victoires Chromium sur le paquet publié, 253 champs convertis sur 275, aucun champ absent. Sur le domaine privé, les deux entrées et 40 fichiers ont été vérifiés après publication. Reste à reproduire les deux parcours directement dans le navigateur du domaine privé. Pour C12, EVAS seul après ce contrôle.
+
+### C12 · EVAS seul · témoin ordinaire
+
+Branche synchronisée à abf68d81 avec main d4ea40169ff5b5bba31714f8d91048ad0f0aa6f3. Le site a avancé à la v398 (f062fb4cf4c17b1a9814a6c83b1815f394f3b070). Reçus C11 et contrôles postfusion 49023270787 et 49023270804 vérifiés. Avant toute évolution du rendu, mesurer les 86 gestes depuis L1 dans Chromium, comparer les 258 champs à la référence 40/218 et vérifier les images. Périmètre envisagé, les attentes de mesure et les traversées synchronisées. A63 doit distinguer l'image initiale des intervalles de déplacement.
