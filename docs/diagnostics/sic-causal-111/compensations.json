@@ -1,0 +1,47 @@
+[
+  {
+    "game": "CATR",
+    "level": 1,
+    "i": 21,
+    "k": 22,
+    "j": 23,
+    "first_alone": true,
+    "digest": "b4b1822d3aba5dd8246293006e2aa10508fa6f8c9f2534da2c237e9b733b7b7c"
+  },
+  {
+    "game": "AS66",
+    "level": 5,
+    "i": 1,
+    "k": 2,
+    "j": 6,
+    "first_alone": false,
+    "digest": "6b16b1fa7987e7ff70f3e676f5d372c1362ca2b9c1098b8473f3e97b125e9de9"
+  },
+  {
+    "game": "AS66",
+    "level": 5,
+    "i": 1,
+    "k": 3,
+    "j": 6,
+    "first_alone": false,
+    "digest": "b12284e46154d1c185fb69d3009033ea9be12749b1084216d0bdd98ebe008428"
+  },
+  {
+    "game": "AS66",
+    "level": 5,
+    "i": 1,
+    "k": 4,
+    "j": 6,
+    "first_alone": false,
+    "digest": "7926dda484053fa0582bbb8744142202b8fee606e4e77ebad4c767d052f24e01"
+  },
+  {
+    "game": "AS66",
+    "level": 5,
+    "i": 1,
+    "k": 5,
+    "j": 6,
+    "first_alone": true,
+    "digest": "08dad02e2fa47644abdb4f9ec58bf7c056af947cfb4ce28988256161e504db3d"
+  }
+]

@@ -1,0 +1,22 @@
+jeu,lot,reference,premiere,apres_retrait,credit,meme_empreinte,relais,motif,double,credit_double,motif_double,simples_conserves,paires_conservees
+AMZE,pilote,3,sic_indicated_jump,3,1,1,sic_learn_indicated_jump,,71,1,,0,0
+CATL,pilote,8,sic_labeled_sequence,8,1,1,sic_apply_consensus_after_observed_submission,,,,,0,0
+CONN,pilote,8,sic_public_input_exploration,28,1,0,sic_trial_repeated_linear_controls > sic_test_prepared_effects,,,,,4,6
+DICO,pilote,5,sic_subset_experiment,5,1,1,sic_learn_scope_effects,,5,1,,4,6
+FITE,pilote,12,sic_public_input_exploration,12,1,1,sic_recheck_directional_controls > sic_preserve_room_to_survive > sic_cavity_access,,0,0,no_applicable_transferred_family,6,15
+GARE,reserve,7,sic_framed_reception,11,1,0,sic_public_input_exploration > sic_follow_observed_framed_transfer,,,,,1,1
+GORI,pilote,2,sic_animation_contact,7,0,0,sic_public_input_exploration,level_action_budget,,,,1,0
+HANO,pilote,6,sic_ordered_support_transfer,6,1,1,sic_learn_support_moves,,6,1,,0,0
+LOGI,pilote,2,sic_display_coupling,16,1,0,sic_public_input_exploration > sic_contrast_controls,,,,,0,0
+MEMO,reserve,10,sic_verify_occurrence_from_feedback,10,1,1,sic_public_input_exploration,,,,,0,0
+ONDE,pilote,7,sic_public_input_exploration,2,1,0,sic_recheck_directional_controls,,,,,4,7
+POLA,reserve,2,sic_align_opposing_faces,7,1,0,sic_test_prepared_effects > sic_public_input_exploration > sic_learn_observed_reorientation,,,,,0,0
+RECR,pilote,3,sic_ordered_replenishment,3,1,1,sic_public_input_exploration > sic_prepare_ordered_encounters,,,,,0,0
+RLAI,pilote,2,sic_compare_conditional_effects,80,0,0,sic_learn_visible_group_effects > sic_public_input_exploration > sic_test_prepared_effects,level_action_budget,,,,0,0
+RSRV,reserve,2,sic_compare_conditional_effects,19,0,0,sic_public_input_exploration,no_admissible_prefix,,,,0,0
+SEQN,reserve,4,sic_public_input_exploration,4,1,1,sic_recheck_directional_controls,,,,,0,0
+SKBN,pilote,22,sic_transport_contact,22,1,1,sic_learn_transport_access,,80,0,level_action_budget,0,0
+STCK,pilote,3,sic_marked_collection,3,1,1,sic_public_input_exploration,,,,,0,0
+SYME,pilote,9,sic_field_repair,9,1,1,sic_learn_correspondence,,9,1,,0,0
+TICT,reserve,3,sic_probe_control_grid,5,1,0,sic_public_input_exploration > sic_contrast_controls,,,,,0,0
+VALV,pilote,10,sic_field_isolation,15,0,0,sic_public_input_exploration,level_action_budget,,,,2,5
