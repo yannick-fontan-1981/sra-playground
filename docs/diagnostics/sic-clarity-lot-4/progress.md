@@ -1,3 +1,11 @@
+# SIC · lot 4 · P14 livrée · MIND · v411 privée
+
+[PR #349](https://github.com/yannick-fontan-1981/sra-playground/pull/349) fusionnée à `084843f4eb2584825b901f50d18db78b04caf34b`. Tête de livraison `47733d64a50c7398e9438fead45001c1c5f07823`. Source Sites locale et distante `416dde8a73761376ce6abc48a4c7bec8a9011928`. Arbre commun `fb9e633f807c76be6c14dc42e1fcef98d8e39f29`. Aucune divergence de production. Ce suivi documentaire vient après la publication.
+
+**MIND · 279 blancs / 0 orange**. Vérifié dans le navigateur sur le site privé, VICTORY depuis L1 en 8 / 8 / 15 / 20 / 18 / 24 actions. Note du rendu 4,6/5. Les 511 admissions témoins sont préservées. 2 529 blancs / 9 117 orange sur les 21 jeux par report des 17 non rejoués. [Livraison](pass-14/delivery.md) · [Domaine privé](pass-14/live.json) · [Chronologie ordinaire](pass-14/ordinary.json) · [Illustrations](pass-14/pictures.json).
+
+P15 proposée · ZIPP seul. Reproduire le premier refus sur la base actuelle. Les workflows historiques P14 figent leurs bases. Ne pas lancer le contrôle de v388 pour évaluer le registre actuel. Contrôler les deux registres générés et préserver toutes les sources encore liées aux validations. Vérifier les images de retour indépendamment des textes.
+
 # P14 · MIND qualifié · vérification du build après la PR #354
 
 Candidat efad755a41d25d1247d4835ffc6dcb8d639db49e. Run 49176352335 réussi, preuves 16703194233 et build 16703224061. 115 tests, 2 550 rejets MIND, 540 liens, 87 paires, 99 sites mesurés, 6 soumissions finales et 279 champs dynamiques. 511 champs témoins conservés. Continuité 49176358138 et budgets 49176358149 réussis. La PR #354 ne modifie que les contrôles de CI. La vérification de publication exige le même code de production, les deux mêmes registres et un manifeste SHA-256 identique pour les 512 fichiers. Empreinte 8fc324c42967305d8a744cb49d35acafc5d710d0b58663ea528a44dfe73f4e59. Les contrôles de PR s’exécutent sur la base actuelle.

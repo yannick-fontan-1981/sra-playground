@@ -1,0 +1,195 @@
+{
+  "sha": "efad755a41d25d1247d4835ffc6dcb8d639db49e",
+  "entryScripts": [
+    "/assets/index-k3qNFP1-.js"
+  ],
+  "rows": [
+    {
+      "game": "MIND",
+      "levels": 6,
+      "actions": 93,
+      "actionCounts": [
+        8,
+        8,
+        15,
+        20,
+        18,
+        24
+      ],
+      "composed": 279,
+      "orange": 0,
+      "absent": 0,
+      "counts": {
+        "reason": [
+          93,
+          0,
+          0
+        ],
+        "expectation": [
+          93,
+          0,
+          0
+        ],
+        "result": [
+          93,
+          0,
+          0
+        ]
+      },
+      "changes": 279,
+      "lost": 0,
+      "gained": 279,
+      "links": 540,
+      "proofs": 93,
+      "certified": 279,
+      "certifiedRendered": 218,
+      "otherComposed": 61,
+      "otherPrewritten": 0
+    },
+    {
+      "game": "HANO",
+      "levels": 4,
+      "actions": 60,
+      "actionCounts": [
+        6,
+        10,
+        14,
+        30
+      ],
+      "composed": 180,
+      "orange": 0,
+      "absent": 0,
+      "counts": {
+        "reason": [
+          60,
+          0,
+          0
+        ],
+        "expectation": [
+          60,
+          0,
+          0
+        ],
+        "result": [
+          60,
+          0,
+          0
+        ]
+      },
+      "changes": 180,
+      "lost": 0,
+      "gained": 180,
+      "links": 120,
+      "proofs": 60,
+      "certified": 180,
+      "certifiedRendered": 180,
+      "otherComposed": 0,
+      "otherPrewritten": 0
+    },
+    {
+      "game": "GRIL",
+      "levels": 6,
+      "actions": 74,
+      "actionCounts": [
+        5,
+        5,
+        8,
+        8,
+        13,
+        35
+      ],
+      "composed": 185,
+      "orange": 37,
+      "absent": 0,
+      "counts": {
+        "reason": [
+          56,
+          18,
+          0
+        ],
+        "expectation": [
+          69,
+          5,
+          0
+        ],
+        "result": [
+          60,
+          14,
+          0
+        ]
+      },
+      "changes": 185,
+      "lost": 0,
+      "gained": 185,
+      "links": 12,
+      "proofs": 14,
+      "certified": 185,
+      "certifiedRendered": 185,
+      "otherComposed": 0,
+      "otherPrewritten": 0
+    },
+    {
+      "game": "SERI",
+      "levels": 6,
+      "actions": 54,
+      "actionCounts": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        34
+      ],
+      "composed": 146,
+      "orange": 16,
+      "absent": 0,
+      "counts": {
+        "reason": [
+          54,
+          0,
+          0
+        ],
+        "expectation": [
+          54,
+          0,
+          0
+        ],
+        "result": [
+          38,
+          16,
+          0
+        ]
+      },
+      "changes": 146,
+      "lost": 0,
+      "gained": 146,
+      "links": 3,
+      "proofs": 5,
+      "certified": 142,
+      "certifiedRendered": 108,
+      "otherComposed": 38,
+      "otherPrewritten": 0
+    }
+  ],
+  "totals": {
+    "levels": 22,
+    "actions": 281,
+    "composed": 790,
+    "orange": 53,
+    "absent": 0,
+    "changes": 790,
+    "lost": 0,
+    "gained": 790,
+    "links": 675,
+    "proofs": 172,
+    "certified": 786,
+    "certifiedRendered": 691,
+    "otherComposed": 99,
+    "otherPrewritten": 0
+  },
+  "timing": {
+    "parallel": 1,
+    "replayMs": 150123,
+    "elapsedMs": 1683397
+  }
+}

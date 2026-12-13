@@ -1,0 +1,2141 @@
+[
+  {
+    "sequence": 1,
+    "level": 1,
+    "capture": "MIND-A1.png",
+    "label": "Measured area",
+    "extent": [
+      1,
+      43,
+      21,
+      60
+    ],
+    "changedPixels": 124,
+    "sites": [
+      [
+        5,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 1",
+      "Measured area after action 1"
+    ]
+  },
+  {
+    "sequence": 2,
+    "level": 1,
+    "capture": "MIND-A2.png",
+    "label": "Measured area",
+    "extent": [
+      1,
+      43,
+      15,
+      59
+    ],
+    "changedPixels": 75,
+    "sites": [
+      [
+        11,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 2",
+      "Measured area after action 2"
+    ]
+  },
+  {
+    "sequence": 3,
+    "level": 1,
+    "capture": "MIND-A3.png",
+    "label": "Measured area",
+    "extent": [
+      1,
+      43,
+      62,
+      59
+    ],
+    "changedPixels": 70,
+    "sites": [
+      [
+        17,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 3",
+      "Measured area after action 3"
+    ]
+  },
+  {
+    "sequence": 4,
+    "level": 1,
+    "capture": "MIND-A4.png",
+    "label": "Measured area",
+    "extent": [
+      1,
+      1,
+      62,
+      64
+    ],
+    "changedPixels": 355,
+    "sites": [
+      [
+        5,
+        15
+      ],
+      [
+        5,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 4",
+      "Measured area after action 4"
+    ]
+  },
+  {
+    "sequence": 5,
+    "level": 1,
+    "capture": "MIND-A5.png",
+    "label": "Measured area",
+    "extent": [
+      1,
+      43,
+      21,
+      59
+    ],
+    "changedPixels": 100,
+    "sites": [
+      [
+        5,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 5",
+      "Measured area after action 5"
+    ]
+  },
+  {
+    "sequence": 6,
+    "level": 1,
+    "capture": "MIND-A6.png",
+    "label": "Measured area",
+    "extent": [
+      7,
+      43,
+      15,
+      59
+    ],
+    "changedPixels": 50,
+    "sites": [
+      [
+        11,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 6",
+      "Measured area after action 6"
+    ]
+  },
+  {
+    "sequence": 7,
+    "level": 1,
+    "capture": "MIND-A7.png",
+    "label": "Measured area",
+    "extent": [
+      1,
+      43,
+      62,
+      59
+    ],
+    "changedPixels": 70,
+    "sites": [
+      [
+        17,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 7",
+      "Measured area after action 7"
+    ]
+  },
+  {
+    "sequence": 8,
+    "level": 1,
+    "capture": "MIND-A8.png",
+    "label": "Submitted arrangement",
+    "extent": [
+      3,
+      45,
+      19,
+      49
+    ],
+    "labels": [
+      "Board at submission"
+    ]
+  },
+  {
+    "sequence": 9,
+    "level": 2,
+    "capture": "MIND-A9.png",
+    "label": "Measured area",
+    "extent": [
+      1,
+      43,
+      27,
+      59
+    ],
+    "changedPixels": 125,
+    "sites": [
+      [
+        5,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 9",
+      "Measured area after action 9"
+    ]
+  },
+  {
+    "sequence": 10,
+    "level": 2,
+    "capture": "MIND-A10.png",
+    "label": "Measured area",
+    "extent": [
+      1,
+      43,
+      21,
+      59
+    ],
+    "changedPixels": 100,
+    "sites": [
+      [
+        11,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 10",
+      "Measured area after action 10"
+    ]
+  },
+  {
+    "sequence": 11,
+    "level": 2,
+    "capture": "MIND-A11.png",
+    "label": "Measured area",
+    "extent": [
+      1,
+      43,
+      62,
+      59
+    ],
+    "changedPixels": 95,
+    "sites": [
+      [
+        17,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 11",
+      "Measured area after action 11"
+    ]
+  },
+  {
+    "sequence": 12,
+    "level": 2,
+    "capture": "MIND-A12.png",
+    "label": "Measured area",
+    "extent": [
+      1,
+      10,
+      62,
+      64
+    ],
+    "changedPixels": 314,
+    "sites": [
+      [
+        5,
+        15
+      ],
+      [
+        5,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 12",
+      "Measured area after action 12"
+    ]
+  },
+  {
+    "sequence": 13,
+    "level": 2,
+    "capture": "MIND-A13.png",
+    "label": "Measured area",
+    "extent": [
+      1,
+      43,
+      27,
+      59
+    ],
+    "changedPixels": 100,
+    "sites": [
+      [
+        5,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 13",
+      "Measured area after action 13"
+    ]
+  },
+  {
+    "sequence": 14,
+    "level": 2,
+    "capture": "MIND-A14.png",
+    "label": "Measured area",
+    "extent": [
+      7,
+      43,
+      21,
+      59
+    ],
+    "changedPixels": 50,
+    "sites": [
+      [
+        11,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 14",
+      "Measured area after action 14"
+    ]
+  },
+  {
+    "sequence": 15,
+    "level": 2,
+    "capture": "MIND-A15.png",
+    "label": "Measured area",
+    "extent": [
+      1,
+      43,
+      62,
+      59
+    ],
+    "changedPixels": 95,
+    "sites": [
+      [
+        17,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 15",
+      "Measured area after action 15"
+    ]
+  },
+  {
+    "sequence": 16,
+    "level": 2,
+    "capture": "MIND-A16.png",
+    "label": "Submitted arrangement",
+    "extent": [
+      3,
+      45,
+      19,
+      49
+    ],
+    "labels": [
+      "Board at submission"
+    ]
+  },
+  {
+    "sequence": 17,
+    "level": 3,
+    "capture": "MIND-A17.png",
+    "label": "Measured area",
+    "extent": [
+      1,
+      43,
+      27,
+      59
+    ],
+    "changedPixels": 125,
+    "sites": [
+      [
+        5,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 17",
+      "Measured area after action 17"
+    ]
+  },
+  {
+    "sequence": 18,
+    "level": 3,
+    "capture": "MIND-A18.png",
+    "label": "Measured area",
+    "extent": [
+      1,
+      43,
+      21,
+      59
+    ],
+    "changedPixels": 100,
+    "sites": [
+      [
+        11,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 18",
+      "Measured area after action 18"
+    ]
+  },
+  {
+    "sequence": 19,
+    "level": 3,
+    "capture": "MIND-A19.png",
+    "label": "Measured area",
+    "extent": [
+      1,
+      43,
+      21,
+      59
+    ],
+    "changedPixels": 75,
+    "sites": [
+      [
+        17,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 19",
+      "Measured area after action 19"
+    ]
+  },
+  {
+    "sequence": 20,
+    "level": 3,
+    "capture": "MIND-A20.png",
+    "label": "Measured area",
+    "extent": [
+      1,
+      43,
+      62,
+      59
+    ],
+    "changedPixels": 70,
+    "sites": [
+      [
+        23,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 20",
+      "Measured area after action 20"
+    ]
+  },
+  {
+    "sequence": 21,
+    "level": 3,
+    "capture": "MIND-A21.png",
+    "label": "Measured area",
+    "extent": [
+      1,
+      10,
+      62,
+      64
+    ],
+    "changedPixels": 398,
+    "sites": [
+      [
+        5,
+        15
+      ],
+      [
+        5,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 21",
+      "Measured area after action 21"
+    ]
+  },
+  {
+    "sequence": 22,
+    "level": 3,
+    "capture": "MIND-A22.png",
+    "label": "Measured area",
+    "extent": [
+      1,
+      43,
+      27,
+      59
+    ],
+    "changedPixels": 100,
+    "sites": [
+      [
+        5,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 22",
+      "Measured area after action 22"
+    ]
+  },
+  {
+    "sequence": 23,
+    "level": 3,
+    "capture": "MIND-A23.png",
+    "label": "Measured area",
+    "extent": [
+      7,
+      43,
+      21,
+      59
+    ],
+    "changedPixels": 75,
+    "sites": [
+      [
+        11,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 23",
+      "Measured area after action 23"
+    ]
+  },
+  {
+    "sequence": 24,
+    "level": 3,
+    "capture": "MIND-A24.png",
+    "label": "Measured area",
+    "extent": [
+      7,
+      43,
+      21,
+      59
+    ],
+    "changedPixels": 50,
+    "sites": [
+      [
+        17,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 24",
+      "Measured area after action 24"
+    ]
+  },
+  {
+    "sequence": 25,
+    "level": 3,
+    "capture": "MIND-A25.png",
+    "label": "Measured area",
+    "extent": [
+      1,
+      43,
+      62,
+      59
+    ],
+    "changedPixels": 70,
+    "sites": [
+      [
+        23,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 25",
+      "Measured area after action 25"
+    ]
+  },
+  {
+    "sequence": 26,
+    "level": 3,
+    "capture": "MIND-A26.png",
+    "label": "Measured area",
+    "extent": [
+      1,
+      1,
+      62,
+      64
+    ],
+    "changedPixels": 447,
+    "sites": [
+      [
+        5,
+        23
+      ],
+      [
+        5,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 26",
+      "Measured area after action 26"
+    ]
+  },
+  {
+    "sequence": 27,
+    "level": 3,
+    "capture": "MIND-A27.png",
+    "label": "Measured area",
+    "extent": [
+      1,
+      43,
+      27,
+      59
+    ],
+    "changedPixels": 75,
+    "sites": [
+      [
+        5,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 27",
+      "Measured area after action 27"
+    ]
+  },
+  {
+    "sequence": 28,
+    "level": 3,
+    "capture": "MIND-A28.png",
+    "label": "Measured area",
+    "extent": [
+      1,
+      43,
+      21,
+      59
+    ],
+    "changedPixels": 100,
+    "sites": [
+      [
+        11,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 28",
+      "Measured area after action 28"
+    ]
+  },
+  {
+    "sequence": 29,
+    "level": 3,
+    "capture": "MIND-A29.png",
+    "label": "Measured area",
+    "extent": [
+      7,
+      43,
+      21,
+      59
+    ],
+    "changedPixels": 50,
+    "sites": [
+      [
+        17,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 29",
+      "Measured area after action 29"
+    ]
+  },
+  {
+    "sequence": 30,
+    "level": 3,
+    "capture": "MIND-A30.png",
+    "label": "Measured area",
+    "extent": [
+      1,
+      43,
+      62,
+      59
+    ],
+    "changedPixels": 70,
+    "sites": [
+      [
+        23,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 30",
+      "Measured area after action 30"
+    ]
+  },
+  {
+    "sequence": 31,
+    "level": 3,
+    "capture": "MIND-A31.png",
+    "label": "Submitted arrangement",
+    "extent": [
+      3,
+      45,
+      25,
+      49
+    ],
+    "labels": [
+      "Board at submission"
+    ]
+  },
+  {
+    "sequence": 32,
+    "level": 4,
+    "capture": "MIND-A32.png",
+    "label": "Measured area",
+    "extent": [
+      1,
+      43,
+      9,
+      57
+    ],
+    "changedPixels": 25,
+    "sites": [
+      [
+        5,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 32",
+      "Measured area after action 32"
+    ]
+  },
+  {
+    "sequence": 33,
+    "level": 4,
+    "capture": "MIND-A33.png",
+    "label": "Measured area",
+    "extent": [
+      7,
+      43,
+      15,
+      57
+    ],
+    "changedPixels": 25,
+    "sites": [
+      [
+        11,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 33",
+      "Measured area after action 33"
+    ]
+  },
+  {
+    "sequence": 34,
+    "level": 4,
+    "capture": "MIND-A34.png",
+    "label": "Measured area",
+    "extent": [
+      13,
+      43,
+      21,
+      57
+    ],
+    "changedPixels": 25,
+    "sites": [
+      [
+        17,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 34",
+      "Measured area after action 34"
+    ]
+  },
+  {
+    "sequence": 35,
+    "level": 4,
+    "capture": "MIND-A35.png",
+    "label": "Measured area",
+    "extent": [
+      19,
+      43,
+      62,
+      57
+    ],
+    "changedPixels": 45,
+    "sites": [
+      [
+        23,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 35",
+      "Measured area after action 35"
+    ]
+  },
+  {
+    "sequence": 36,
+    "level": 4,
+    "capture": "MIND-A36.png",
+    "label": "Measured area",
+    "extent": [
+      1,
+      10,
+      62,
+      64
+    ],
+    "changedPixels": 271,
+    "sites": [
+      [
+        5,
+        15
+      ],
+      [
+        5,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 36",
+      "Measured area after action 36"
+    ]
+  },
+  {
+    "sequence": 37,
+    "level": 4,
+    "capture": "MIND-A37.png",
+    "label": "Measured area",
+    "extent": [
+      1,
+      43,
+      13,
+      57
+    ],
+    "changedPixels": 25,
+    "sites": [
+      [
+        5,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 37",
+      "Measured area after action 37"
+    ]
+  },
+  {
+    "sequence": 38,
+    "level": 4,
+    "capture": "MIND-A38.png",
+    "label": "Measured area",
+    "extent": [
+      7,
+      43,
+      25,
+      57
+    ],
+    "changedPixels": 25,
+    "sites": [
+      [
+        11,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 38",
+      "Measured area after action 38"
+    ]
+  },
+  {
+    "sequence": 39,
+    "level": 4,
+    "capture": "MIND-A39.png",
+    "label": "Measured area",
+    "extent": [
+      13,
+      43,
+      31,
+      57
+    ],
+    "changedPixels": 25,
+    "sites": [
+      [
+        17,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 39",
+      "Measured area after action 39"
+    ]
+  },
+  {
+    "sequence": 40,
+    "level": 4,
+    "capture": "MIND-A40.png",
+    "label": "Measured area",
+    "extent": [
+      19,
+      43,
+      62,
+      57
+    ],
+    "changedPixels": 45,
+    "sites": [
+      [
+        23,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 40",
+      "Measured area after action 40"
+    ]
+  },
+  {
+    "sequence": 41,
+    "level": 4,
+    "capture": "MIND-A41.png",
+    "label": "Measured area",
+    "extent": [
+      1,
+      1,
+      62,
+      64
+    ],
+    "changedPixels": 313,
+    "sites": [
+      [
+        5,
+        23
+      ],
+      [
+        5,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 41",
+      "Measured area after action 41"
+    ]
+  },
+  {
+    "sequence": 42,
+    "level": 4,
+    "capture": "MIND-A42.png",
+    "label": "Measured area",
+    "extent": [
+      1,
+      43,
+      19,
+      57
+    ],
+    "changedPixels": 25,
+    "sites": [
+      [
+        5,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 42",
+      "Measured area after action 42"
+    ]
+  },
+  {
+    "sequence": 43,
+    "level": 4,
+    "capture": "MIND-A43.png",
+    "label": "Measured area",
+    "extent": [
+      7,
+      43,
+      31,
+      57
+    ],
+    "changedPixels": 25,
+    "sites": [
+      [
+        11,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 43",
+      "Measured area after action 43"
+    ]
+  },
+  {
+    "sequence": 44,
+    "level": 4,
+    "capture": "MIND-A44.png",
+    "label": "Measured area",
+    "extent": [
+      13,
+      43,
+      31,
+      57
+    ],
+    "changedPixels": 25,
+    "sites": [
+      [
+        17,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 44",
+      "Measured area after action 44"
+    ]
+  },
+  {
+    "sequence": 45,
+    "level": 4,
+    "capture": "MIND-A45.png",
+    "label": "Measured area",
+    "extent": [
+      3,
+      43,
+      62,
+      57
+    ],
+    "changedPixels": 45,
+    "sites": [
+      [
+        23,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 45",
+      "Measured area after action 45"
+    ]
+  },
+  {
+    "sequence": 46,
+    "level": 4,
+    "capture": "MIND-A46.png",
+    "label": "Measured area",
+    "extent": [
+      1,
+      1,
+      62,
+      64
+    ],
+    "changedPixels": 340,
+    "sites": [
+      [
+        5,
+        31
+      ],
+      [
+        5,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 46",
+      "Measured area after action 46"
+    ]
+  },
+  {
+    "sequence": 47,
+    "level": 4,
+    "capture": "MIND-A47.png",
+    "label": "Measured area",
+    "extent": [
+      1,
+      43,
+      31,
+      57
+    ],
+    "changedPixels": 25,
+    "sites": [
+      [
+        5,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 47",
+      "Measured area after action 47"
+    ]
+  },
+  {
+    "sequence": 48,
+    "level": 4,
+    "capture": "MIND-A48.png",
+    "label": "Measured area",
+    "extent": [
+      7,
+      43,
+      19,
+      57
+    ],
+    "changedPixels": 25,
+    "sites": [
+      [
+        11,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 48",
+      "Measured area after action 48"
+    ]
+  },
+  {
+    "sequence": 49,
+    "level": 4,
+    "capture": "MIND-A49.png",
+    "label": "Measured area",
+    "extent": [
+      13,
+      43,
+      31,
+      57
+    ],
+    "changedPixels": 25,
+    "sites": [
+      [
+        17,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 49",
+      "Measured area after action 49"
+    ]
+  },
+  {
+    "sequence": 50,
+    "level": 4,
+    "capture": "MIND-A50.png",
+    "label": "Measured area",
+    "extent": [
+      3,
+      43,
+      62,
+      57
+    ],
+    "changedPixels": 45,
+    "sites": [
+      [
+        23,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 50",
+      "Measured area after action 50"
+    ]
+  },
+  {
+    "sequence": 51,
+    "level": 4,
+    "capture": "MIND-A51.png",
+    "label": "Submitted arrangement",
+    "extent": [
+      3,
+      45,
+      25,
+      49
+    ],
+    "labels": [
+      "Board at submission"
+    ]
+  },
+  {
+    "sequence": 52,
+    "level": 5,
+    "capture": "MIND-A52.png",
+    "label": "Measured area",
+    "extent": [
+      1,
+      43,
+      9,
+      57
+    ],
+    "changedPixels": 25,
+    "sites": [
+      [
+        5,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 52",
+      "Measured area after action 52"
+    ]
+  },
+  {
+    "sequence": 53,
+    "level": 5,
+    "capture": "MIND-A53.png",
+    "label": "Measured area",
+    "extent": [
+      7,
+      43,
+      15,
+      57
+    ],
+    "changedPixels": 25,
+    "sites": [
+      [
+        11,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 53",
+      "Measured area after action 53"
+    ]
+  },
+  {
+    "sequence": 54,
+    "level": 5,
+    "capture": "MIND-A54.png",
+    "label": "Measured area",
+    "extent": [
+      13,
+      43,
+      21,
+      57
+    ],
+    "changedPixels": 25,
+    "sites": [
+      [
+        17,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 54",
+      "Measured area after action 54"
+    ]
+  },
+  {
+    "sequence": 55,
+    "level": 5,
+    "capture": "MIND-A55.png",
+    "label": "Measured area",
+    "extent": [
+      19,
+      43,
+      27,
+      57
+    ],
+    "changedPixels": 25,
+    "sites": [
+      [
+        23,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 55",
+      "Measured area after action 55"
+    ]
+  },
+  {
+    "sequence": 56,
+    "level": 5,
+    "capture": "MIND-A56.png",
+    "label": "Measured area",
+    "extent": [
+      25,
+      43,
+      62,
+      57
+    ],
+    "changedPixels": 45,
+    "sites": [
+      [
+        29,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 56",
+      "Measured area after action 56"
+    ]
+  },
+  {
+    "sequence": 57,
+    "level": 5,
+    "capture": "MIND-A57.png",
+    "label": "Measured area",
+    "extent": [
+      1,
+      1,
+      62,
+      64
+    ],
+    "changedPixels": 414,
+    "sites": [
+      [
+        5,
+        15
+      ],
+      [
+        5,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 57",
+      "Measured area after action 57"
+    ]
+  },
+  {
+    "sequence": 58,
+    "level": 5,
+    "capture": "MIND-A58.png",
+    "label": "Measured area",
+    "extent": [
+      1,
+      43,
+      13,
+      57
+    ],
+    "changedPixels": 25,
+    "sites": [
+      [
+        5,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 58",
+      "Measured area after action 58"
+    ]
+  },
+  {
+    "sequence": 59,
+    "level": 5,
+    "capture": "MIND-A59.png",
+    "label": "Measured area",
+    "extent": [
+      7,
+      43,
+      25,
+      57
+    ],
+    "changedPixels": 25,
+    "sites": [
+      [
+        11,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 59",
+      "Measured area after action 59"
+    ]
+  },
+  {
+    "sequence": 60,
+    "level": 5,
+    "capture": "MIND-A60.png",
+    "label": "Measured area",
+    "extent": [
+      13,
+      43,
+      21,
+      57
+    ],
+    "changedPixels": 25,
+    "sites": [
+      [
+        17,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 60",
+      "Measured area after action 60"
+    ]
+  },
+  {
+    "sequence": 61,
+    "level": 5,
+    "capture": "MIND-A61.png",
+    "label": "Measured area",
+    "extent": [
+      19,
+      43,
+      31,
+      57
+    ],
+    "changedPixels": 25,
+    "sites": [
+      [
+        23,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 61",
+      "Measured area after action 61"
+    ]
+  },
+  {
+    "sequence": 62,
+    "level": 5,
+    "capture": "MIND-A62.png",
+    "label": "Measured area",
+    "extent": [
+      3,
+      43,
+      62,
+      57
+    ],
+    "changedPixels": 45,
+    "sites": [
+      [
+        29,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 62",
+      "Measured area after action 62"
+    ]
+  },
+  {
+    "sequence": 63,
+    "level": 5,
+    "capture": "MIND-A63.png",
+    "label": "Measured area",
+    "extent": [
+      1,
+      1,
+      62,
+      64
+    ],
+    "changedPixels": 414,
+    "sites": [
+      [
+        5,
+        23
+      ],
+      [
+        5,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 63",
+      "Measured area after action 63"
+    ]
+  },
+  {
+    "sequence": 64,
+    "level": 5,
+    "capture": "MIND-A64.png",
+    "label": "Measured area",
+    "extent": [
+      1,
+      43,
+      13,
+      57
+    ],
+    "changedPixels": 25,
+    "sites": [
+      [
+        5,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 64",
+      "Measured area after action 64"
+    ]
+  },
+  {
+    "sequence": 65,
+    "level": 5,
+    "capture": "MIND-A65.png",
+    "label": "Measured area",
+    "extent": [
+      7,
+      43,
+      31,
+      57
+    ],
+    "changedPixels": 25,
+    "sites": [
+      [
+        11,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 65",
+      "Measured area after action 65"
+    ]
+  },
+  {
+    "sequence": 66,
+    "level": 5,
+    "capture": "MIND-A66.png",
+    "label": "Measured area",
+    "extent": [
+      13,
+      43,
+      21,
+      57
+    ],
+    "changedPixels": 25,
+    "sites": [
+      [
+        17,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 66",
+      "Measured area after action 66"
+    ]
+  },
+  {
+    "sequence": 67,
+    "level": 5,
+    "capture": "MIND-A67.png",
+    "label": "Measured area",
+    "extent": [
+      3,
+      43,
+      27,
+      57
+    ],
+    "changedPixels": 25,
+    "sites": [
+      [
+        23,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 67",
+      "Measured area after action 67"
+    ]
+  },
+  {
+    "sequence": 68,
+    "level": 5,
+    "capture": "MIND-A68.png",
+    "label": "Measured area",
+    "extent": [
+      21,
+      43,
+      62,
+      57
+    ],
+    "changedPixels": 45,
+    "sites": [
+      [
+        29,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 68",
+      "Measured area after action 68"
+    ]
+  },
+  {
+    "sequence": 69,
+    "level": 5,
+    "capture": "MIND-A69.png",
+    "label": "Submitted arrangement",
+    "extent": [
+      3,
+      45,
+      31,
+      49
+    ],
+    "labels": [
+      "Board at submission"
+    ]
+  },
+  {
+    "sequence": 70,
+    "level": 6,
+    "capture": "MIND-A70.png",
+    "label": "Measured area",
+    "extent": [
+      1,
+      43,
+      9,
+      57
+    ],
+    "changedPixels": 25,
+    "sites": [
+      [
+        5,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 70",
+      "Measured area after action 70"
+    ]
+  },
+  {
+    "sequence": 71,
+    "level": 6,
+    "capture": "MIND-A71.png",
+    "label": "Measured area",
+    "extent": [
+      7,
+      43,
+      15,
+      57
+    ],
+    "changedPixels": 25,
+    "sites": [
+      [
+        11,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 71",
+      "Measured area after action 71"
+    ]
+  },
+  {
+    "sequence": 72,
+    "level": 6,
+    "capture": "MIND-A72.png",
+    "label": "Measured area",
+    "extent": [
+      13,
+      43,
+      21,
+      57
+    ],
+    "changedPixels": 25,
+    "sites": [
+      [
+        17,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 72",
+      "Measured area after action 72"
+    ]
+  },
+  {
+    "sequence": 73,
+    "level": 6,
+    "capture": "MIND-A73.png",
+    "label": "Measured area",
+    "extent": [
+      19,
+      43,
+      27,
+      57
+    ],
+    "changedPixels": 25,
+    "sites": [
+      [
+        23,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 73",
+      "Measured area after action 73"
+    ]
+  },
+  {
+    "sequence": 74,
+    "level": 6,
+    "capture": "MIND-A74.png",
+    "label": "Measured area",
+    "extent": [
+      25,
+      43,
+      62,
+      57
+    ],
+    "changedPixels": 45,
+    "sites": [
+      [
+        29,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 74",
+      "Measured area after action 74"
+    ]
+  },
+  {
+    "sequence": 75,
+    "level": 6,
+    "capture": "MIND-A75.png",
+    "label": "Measured area",
+    "extent": [
+      1,
+      1,
+      62,
+      64
+    ],
+    "changedPixels": 394,
+    "sites": [
+      [
+        5,
+        15
+      ],
+      [
+        5,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 75",
+      "Measured area after action 75"
+    ]
+  },
+  {
+    "sequence": 76,
+    "level": 6,
+    "capture": "MIND-A76.png",
+    "label": "Measured area",
+    "extent": [
+      1,
+      43,
+      19,
+      57
+    ],
+    "changedPixels": 25,
+    "sites": [
+      [
+        5,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 76",
+      "Measured area after action 76"
+    ]
+  },
+  {
+    "sequence": 77,
+    "level": 6,
+    "capture": "MIND-A77.png",
+    "label": "Measured area",
+    "extent": [
+      7,
+      43,
+      31,
+      57
+    ],
+    "changedPixels": 25,
+    "sites": [
+      [
+        11,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 77",
+      "Measured area after action 77"
+    ]
+  },
+  {
+    "sequence": 78,
+    "level": 6,
+    "capture": "MIND-A78.png",
+    "label": "Measured area",
+    "extent": [
+      3,
+      43,
+      21,
+      57
+    ],
+    "changedPixels": 25,
+    "sites": [
+      [
+        17,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 78",
+      "Measured area after action 78"
+    ]
+  },
+  {
+    "sequence": 79,
+    "level": 6,
+    "capture": "MIND-A79.png",
+    "label": "Measured area",
+    "extent": [
+      19,
+      43,
+      37,
+      57
+    ],
+    "changedPixels": 25,
+    "sites": [
+      [
+        23,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 79",
+      "Measured area after action 79"
+    ]
+  },
+  {
+    "sequence": 80,
+    "level": 6,
+    "capture": "MIND-A80.png",
+    "label": "Measured area",
+    "extent": [
+      25,
+      43,
+      62,
+      57
+    ],
+    "changedPixels": 45,
+    "sites": [
+      [
+        29,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 80",
+      "Measured area after action 80"
+    ]
+  },
+  {
+    "sequence": 81,
+    "level": 6,
+    "capture": "MIND-A81.png",
+    "label": "Measured area",
+    "extent": [
+      1,
+      18,
+      62,
+      64
+    ],
+    "changedPixels": 355,
+    "sites": [
+      [
+        5,
+        23
+      ],
+      [
+        5,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 81",
+      "Measured area after action 81"
+    ]
+  },
+  {
+    "sequence": 82,
+    "level": 6,
+    "capture": "MIND-A82.png",
+    "label": "Measured area",
+    "extent": [
+      1,
+      43,
+      13,
+      57
+    ],
+    "changedPixels": 25,
+    "sites": [
+      [
+        5,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 82",
+      "Measured area after action 82"
+    ]
+  },
+  {
+    "sequence": 83,
+    "level": 6,
+    "capture": "MIND-A83.png",
+    "label": "Measured area",
+    "extent": [
+      7,
+      43,
+      25,
+      57
+    ],
+    "changedPixels": 25,
+    "sites": [
+      [
+        11,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 83",
+      "Measured area after action 83"
+    ]
+  },
+  {
+    "sequence": 84,
+    "level": 6,
+    "capture": "MIND-A84.png",
+    "label": "Measured area",
+    "extent": [
+      13,
+      43,
+      25,
+      57
+    ],
+    "changedPixels": 25,
+    "sites": [
+      [
+        17,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 84",
+      "Measured area after action 84"
+    ]
+  },
+  {
+    "sequence": 85,
+    "level": 6,
+    "capture": "MIND-A85.png",
+    "label": "Measured area",
+    "extent": [
+      19,
+      43,
+      31,
+      57
+    ],
+    "changedPixels": 25,
+    "sites": [
+      [
+        23,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 85",
+      "Measured area after action 85"
+    ]
+  },
+  {
+    "sequence": 86,
+    "level": 6,
+    "capture": "MIND-A86.png",
+    "label": "Measured area",
+    "extent": [
+      25,
+      43,
+      62,
+      57
+    ],
+    "changedPixels": 45,
+    "sites": [
+      [
+        29,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 86",
+      "Measured area after action 86"
+    ]
+  },
+  {
+    "sequence": 87,
+    "level": 6,
+    "capture": "MIND-A87.png",
+    "label": "Measured area",
+    "extent": [
+      1,
+      26,
+      62,
+      64
+    ],
+    "changedPixels": 297,
+    "sites": [
+      [
+        5,
+        31
+      ],
+      [
+        5,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 87",
+      "Measured area after action 87"
+    ]
+  },
+  {
+    "sequence": 88,
+    "level": 6,
+    "capture": "MIND-A88.png",
+    "label": "Measured area",
+    "extent": [
+      1,
+      43,
+      37,
+      57
+    ],
+    "changedPixels": 25,
+    "sites": [
+      [
+        5,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 88",
+      "Measured area after action 88"
+    ]
+  },
+  {
+    "sequence": 89,
+    "level": 6,
+    "capture": "MIND-A89.png",
+    "label": "Measured area",
+    "extent": [
+      3,
+      43,
+      15,
+      57
+    ],
+    "changedPixels": 25,
+    "sites": [
+      [
+        11,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 89",
+      "Measured area after action 89"
+    ]
+  },
+  {
+    "sequence": 90,
+    "level": 6,
+    "capture": "MIND-A90.png",
+    "label": "Measured area",
+    "extent": [
+      13,
+      43,
+      37,
+      57
+    ],
+    "changedPixels": 25,
+    "sites": [
+      [
+        17,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 90",
+      "Measured area after action 90"
+    ]
+  },
+  {
+    "sequence": 91,
+    "level": 6,
+    "capture": "MIND-A91.png",
+    "label": "Measured area",
+    "extent": [
+      15,
+      43,
+      27,
+      57
+    ],
+    "changedPixels": 25,
+    "sites": [
+      [
+        23,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 91",
+      "Measured area after action 91"
+    ]
+  },
+  {
+    "sequence": 92,
+    "level": 6,
+    "capture": "MIND-A92.png",
+    "label": "Measured area",
+    "extent": [
+      25,
+      43,
+      62,
+      57
+    ],
+    "changedPixels": 45,
+    "sites": [
+      [
+        29,
+        47
+      ]
+    ],
+    "labels": [
+      "Measured area before action 92",
+      "Measured area after action 92"
+    ]
+  },
+  {
+    "sequence": 93,
+    "level": 6,
+    "capture": "MIND-A93.png",
+    "label": "Submitted arrangement",
+    "extent": [
+      3,
+      45,
+      31,
+      49
+    ],
+    "labels": [
+      "Board at submission"
+    ]
+  }
+]

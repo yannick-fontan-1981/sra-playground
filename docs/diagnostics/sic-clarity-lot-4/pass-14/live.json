@@ -1,0 +1,71 @@
+{
+  "version": 411,
+  "main": "084843f4eb2584825b901f50d18db78b04caf34b",
+  "source": "416dde8a73761376ce6abc48a4c7bec8a9011928",
+  "tree": "fb9e633f807c76be6c14dc42e1fcef98d8e39f29",
+  "deploymentId": "appgdep_6b1f2f6680bc8191b0e985940136f7b3",
+  "accessRevision": 3,
+  "files": 512,
+  "manifestSHA256": "8fc324c42967305d8a744cb49d35acafc5d710d0b58663ea528a44dfe73f4e59",
+  "siteStorage": {
+    "archive_format": "tar",
+    "sediment_file_id": "file_0000000085ac820ea52ebd06f7c801b6",
+    "content_hash": "sha256:bc6a975f4df0e500ae2523f4a8511560af5c36d4119c2abe66c6f7127ff85635",
+    "size_bytes": 189327360,
+    "file_count": 513
+  },
+  "qualification": "efad755a41d25d1247d4835ffc6dcb8d639db49e",
+  "releaseHead": "47733d64a50c7398e9438fead45001c1c5f07823",
+  "interactive": {
+    "site": "https://sra-playground.yannick-fontan.chatgpt.site/?game=MIND&runThrough=6#playground",
+    "verdict": "WIN",
+    "heading": "VICTORY",
+    "planning": "SIC",
+    "levels": [
+      8,
+      8,
+      15,
+      20,
+      18,
+      24
+    ],
+    "completedPlans": 93,
+    "recoveries": 0,
+    "coverage": {
+      "reason": [
+        93,
+        0,
+        0
+      ],
+      "expectation": [
+        93,
+        0,
+        0
+      ],
+      "result": [
+        93,
+        0,
+        0
+      ]
+    },
+    "visibleQualifiedWhite": 279,
+    "color": "rgb(227, 225, 223)",
+    "distinctVariants": 279,
+    "linksListed": 540,
+    "proofFollowed": "A13 to A12",
+    "pairsViewed": {
+      "A12": [
+        62,
+        55
+      ],
+      "A13": [
+        27,
+        17
+      ]
+    },
+    "order": "Full timeline L1 to L6. JSON.stringify of flattened [field,status,variant,color,text] arrays, FNV-1a over UTF-16 code units",
+    "liveChecksum": "f6f5653a",
+    "artifactChecksum": "f6f5653a",
+    "qualityLabel": "Dynamic explanation quality · 2.3/5 · provisional · candidate F"
+  }
+}
