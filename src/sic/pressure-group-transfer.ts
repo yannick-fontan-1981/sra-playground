@@ -19,11 +19,15 @@ export type PressureCircuit = {
   readonly epoch: number; readonly grid: ExplorationScene['grid']; readonly plates: readonly NativeBox[]; readonly goals: readonly NativeBox[];
   readonly gate: NativeBox; readonly gatePath: readonly number[]; readonly closed: Pattern; readonly checks: readonly PressureCheck[];
   readonly refused: readonly { key: string; hash: string }[];
+  readonly entry?: {hash:string; revision:number};
+  readonly openedIn?: number;
+  readonly returnRefs?: readonly string[];
 };
 export type PressureTrial = {
   readonly kind: 'select' | 'route' | 'move' | 'placement' | 'contrast' | 'exit';
   readonly gate: NativeBox; readonly plates: readonly NativeBox[]; readonly destinationPlate?: number;
   readonly role: Role; readonly actorColor: number; readonly roleRefs: readonly string[];
+  readonly returnRefs?: readonly string[];
 };
 const same = (a: Pattern, b: Pattern) => a.length === b.length && a.every((value, i) => value === b[i]);
 const mask = (tile: Pattern, color: number, highlight: number, selected: boolean) =>
@@ -118,7 +122,7 @@ export function bindPressureCircuit(memory: PressureMemory, observation: NativeO
   const gatePath = Array.from({ length: horizontal ? w : h }, (_, i) => horizontal
     ? Math.floor(h / 2) * w + i : i * w + Math.floor(w / 2));
   if (gatePath.every(i => board.pixels[gate]![i] === memory.floor)) return null;
-  return { epoch: observation.level_epoch, grid, plates: plates.map(i => board.boxes[i]!), gate: board.boxes[gate]!,
+  return { epoch: observation.level_epoch, entry:{hash:observation.frame_hash,revision:observation.revision}, grid, plates: plates.map(i => board.boxes[i]!), gate: board.boxes[gate]!,
     goals: findVisibleDestinations(rows, observation.palette, grid).flatMap(goal => goal.boxes)
       .filter(box => !plates.includes(board.index(box)) && board.index(box) !== gate),
     closed: board.pixels[gate]!, gatePath, checks: [{ active: [], held: [], gate: 'closed', ref: observation.observation_ref }], refused: [] };
@@ -135,7 +139,7 @@ export function observePressureCircuit(memory: PressureMemory, circuit: Pressure
 }
 
 export function planPressureCircuit(memory: PressureMemory, circuit: PressureCircuit, observation: NativeObservation, rows: NativeRows,
-  limit: number): { scene: ExplorationScene; id: string; choice: DiscoveryTrial } | null {
+  limit: number, onRepair?:(cost:number)=>void): { scene: ExplorationScene; id: string; choice: DiscoveryTrial } | null {
   const { grid } = circuit, floor = memory.floor, allowed = observation.available_action_refs;
   const board = boardOf({ grid, floor, currentActor: [0, 0, 0, 0] }, rows, allowed);
   const controls = actorPositions(memory, board.pixels);
@@ -164,7 +168,7 @@ export function planPressureCircuit(memory: PressureMemory, circuit: PressureCir
     scene, id: 'pressure:' + key, choice: { kind: 'test_surface' as const, objective, question, target: board.boxes[target]!,
       steps, unlocksAccess: true, evidence: 'recorded_change' as const, ...extras,
       pressure: { kind, role: role === 0 ? 'push' as const : 'pull' as const, actorColor: [memory.push!.color, memory.pull!.color][role]!,
-        gate: circuit.gate, plates: circuit.plates, roleRefs, ...(destinationPlate === undefined ? {} : { destinationPlate }) },
+        gate: circuit.gate, plates: circuit.plates, roleRefs, ...(circuit.returnRefs?{returnRefs:circuit.returnRefs}:{}), ...(destinationPlate === undefined ? {} : { destinationPlate }) },
     },
   });
   const select = (role: 0 | 1, key: string, objective: string, question: string) => {
@@ -175,9 +179,11 @@ export function planPressureCircuit(memory: PressureMemory, circuit: PressureCir
         { kind: 'test_control_transfer', point: [Math.floor((l + r) / 2), Math.floor((t + b) / 2)] }) : null;
   };
   if (current.held.length < plates.length) {
-    const move = firstCargoMove(board, { actors, active, crates, supports: [], cost: 0 }, dry, plates, gate, refused, 'weights');
+    let cost=0;
+    const move = firstCargoMove(board, { actors, active, crates, supports: [], cost: 0 }, dry, plates, gate, refused, 'weights',n=>{cost=n});
     if (!move) return null;
     const key = cargoKey(move), role = move.actor;
+    if (role === active || allowed.includes('ACTION6')) onRepair?.(cost);
     const objective = 'Hold the matching pressure plates with crates';
     const question = `${reuse} ${current.held.length} of ${plates.length} plates are held by crates. `
       + `Use the ${name(role)} actor to ${role === 0 ? 'push' : 'pull'} the next crate, then inspect the door after each placement.`;
@@ -234,7 +240,7 @@ export function planPressureCircuit(memory: PressureMemory, circuit: PressureCir
   }).sort((a, b) => a.cost - b.cost);
   const next = options[0];
   if (!next) return null;
-  const objective = 'Take the actors through the verified open door';
+  const objective = 'Take the actors through the open door';
   const question = 'All matching plates are held by crates and the door shows a floor passage. Keep the crates in place and reach the visible destination cells.';
   return active === next.role ? build(next.key, 'exit', next.role, objective, question, next.goal, next.path.slice(0, limit))
     : select(next.role, next.key, objective, question);

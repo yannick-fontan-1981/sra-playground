@@ -1,3 +1,4 @@
+import { arbitrateReturn } from './inner-voice-return.ts';
 import { review } from './inner-voice-common.ts';
 
 // One possible world. Costs start AFTER the experiment. The paid probe
@@ -58,13 +59,26 @@ export function reviewUndo(input: {
       },
     ],
   });
+  const arbitration = arbitrateReturn(
+    [
+      { method: 'continue', available: true, steps: costs.keepCost, evidence: [before, after] },
+      {
+        method: 'undo',
+        available: audit.propose.keep.includes('undo'),
+        steps: restored.wins ? restored.cost : null,
+        evidence: [before, after],
+      },
+    ],
+    budget,
+  );
   return {
     before,
     after,
     model: decisive ? confirmed[0] : null,
     costs,
+    arbitration,
     verdicts: audit.verdicts,
     missing: audit.missing,
-    decision: audit.propose.keep.includes('undo') ? 'undo' : 'continue',
+    decision: arbitration.chosen === 'undo' ? 'undo' : 'continue',
   };
 }

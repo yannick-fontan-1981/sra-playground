@@ -225,7 +225,7 @@ import { retainNativeJson } from './v6-native-owned.ts';
 import type { NativeStoreWrite, StoredNativeProgram } from './v6-knowledge-store.ts';
 import type { DeltaCause, KnowledgeMemory, KnowledgeNode } from './kernel.ts';
 import { hydrateNativeState } from './v6-native-state-graph.ts';
-import { NativeEditRejected, sicReversibleProbe, isSicLevelRecovery, sicObservedGameOver, sicObservedUnplannedMaterialLoss } from './v6-native-types.ts';
+import { NativeEditRejected, sicProbeReset, sicReversibleProbe, isSicLevelRecovery, sicObservedGameOver, sicObservedUnplannedMaterialLoss } from './v6-native-types.ts';
 import { v6LevelActiveTimeMs } from './v6-time-budget.ts';
 import { NativeCompositionAuthority } from './v6-native-authority.ts';
 import { projectNativeClickReturn, type NativeClickReturn } from './v6-native-click-return.ts';
@@ -397,8 +397,8 @@ export class NativeV6Runtime implements NativeV6Backend {
   private prefix: Prefix | null = null;
   private actions = 0;
   private recoveryCount = 0;
-  private probeUndos = 0;
-  private undoCheckpoint: {frameHash:string; families:Map<string,NativeRecord>} | null = null;
+  private probeControls = 0;
+  private undoCheckpoint: {owner:string;frameHash:string; families:Map<string,NativeRecord>} | null = null;
   private readonly fatalCommands = new Map<string, number>();
   private levelStart: { level: number; families: readonly KnowledgeNode[] } | null = null;
   private sicFamilyActions = 0;
@@ -573,7 +573,7 @@ export class NativeV6Runtime implements NativeV6Backend {
     if (this.current.levels_completed >= this.budgets.targetLevels) return 'target_levels_completed';
     if (['WIN', 'GAME_OVER', 'LEVEL_COMPLETE'].includes(this.current.state)) return `native_${this.current.state.toLowerCase()}`;
     const total = this.budgets.maxActions ?? this.budgets.levelActionCaps.reduce((sum, cap) => sum + cap, 0);
-    if (this.actions + this.probeUndos >= total) return 'session_action_budget';
+    if (this.actions + this.probeControls >= total) return 'session_action_budget';
     const cap = this.budgets.levelActionCaps[this.current.level - 1];
     if (cap === undefined || (this.levelActions.get(this.current.level) ?? 0) >= cap) return 'level_action_budget';
     if (this.remainingActiveMs(this.current.level) === 0) return 'level_active_time_budget';
@@ -586,7 +586,7 @@ export class NativeV6Runtime implements NativeV6Backend {
   private remaining(): number {
     if (!this.current || !this.budgets) return 0;
     const total = this.budgets.maxActions ?? this.budgets.levelActionCaps.reduce((sum, cap) => sum + cap, 0);
-    return Math.max(0, Math.min(total - this.actions - this.probeUndos, (this.budgets.levelActionCaps[this.current.level - 1] ?? 0) - (this.levelActions.get(this.current.level) ?? 0)));
+    return Math.max(0, Math.min(total - this.actions - this.probeControls, (this.budgets.levelActionCaps[this.current.level - 1] ?? 0) - (this.levelActions.get(this.current.level) ?? 0)));
   }
   private remainingLevelActions(): number {
     if (!this.current || !this.budgets) return 0;
@@ -1639,7 +1639,8 @@ export class NativeV6Runtime implements NativeV6Backend {
       const after = this.observation;
       let result = await prefix.family.after(prefix.proposal, prefix.index, before, after,
         first.frame_rows, this.current!.frame_rows, this.current!.frame_packet,
-        !this.caller && authority==='sicOnly' && outcome.undoAvailable===true && this.remaining()>1);
+        !this.caller && authority==='sicOnly' && outcome.undoAvailable===true && this.remaining()>0,
+        !this.caller && authority==='sicOnly' ? {reset:outcome.resetAvailable===true,budget:this.remaining()} : undefined);
       const publicBoundary = first.level !== this.current!.level || first.levels_completed !== this.current!.levels_completed || ['WIN', 'GAME_OVER'].includes(this.current!.state);
       this.openPublicFrontierEpoch = !publicBoundary && prefix.proposal.follows_open_public_frontier === true ? after.level_epoch : null;
       const previousQueue = this.observedQueue?.ref === before.observation_ref ? this.observedQueue.model : null;
@@ -1826,8 +1827,8 @@ export class NativeV6Runtime implements NativeV6Backend {
       const common = this.caller && CALLER_PROVIDERS.includes(prefix.family.id as typeof CALLER_PROVIDERS[number]);
       const selectedSupport = this.acquisitionFamilies && Boolean(prefix.proposal.support_plan);
       const selectedFamily = selectedSupport ? this.acquisitionFamilies!.supports : prefix.family;
-      if(!this.caller&&(transition.outcome.reason===sicObservedUnplannedMaterialLoss||transition.outcome.reason===sicReversibleProbe)){
-        this.undoCheckpoint={frameHash:transition.first.frame_hash,
+      if(!this.caller&&(transition.outcome.reason===sicObservedUnplannedMaterialLoss||transition.outcome.reason===sicReversibleProbe||transition.outcome.returnReview?.chosen==='undo'||transition.outcome.returnReview?.chosen==='reset')){
+        this.undoCheckpoint={owner:selectedFamily.id,frameHash:transition.first.frame_hash,
           families:new Map(this.families.map(family=>[family.id,familyCheckpoint(family)]))};
       }
       // These bounded selected owners consume the native scheduling argument.
@@ -1951,8 +1952,10 @@ export class NativeV6Runtime implements NativeV6Backend {
     const recoverableLoss = fatalKey && !this.fatalCommands.has(fatalKey) && this.remaining() > 0
       && this.remainingActiveMs(this.current!.level) > 0;
     const reversible = !officialStop && !this.caller && this.undoCheckpoint
-      && lastWitness?.outcome.reason===sicReversibleProbe && !this.budgetReason();
-    const stopReason = reversible ? sicReversibleProbe : sourceStop===sicObservedUnplannedMaterialLoss&&this.undoCheckpoint&&!officialStop?sourceStop:recoverableLoss ? sicObservedGameOver
+      && (lastWitness?.outcome.reason===sicReversibleProbe || lastWitness?.outcome.returnReview?.chosen==='undo') && !this.budgetReason();
+    const restartProbe = !officialStop && !this.caller && !this.budgetReason()
+      && lastWitness?.outcome.returnReview?.chosen==='reset';
+    const stopReason = reversible ? sicReversibleProbe : restartProbe ? sicProbeReset : sourceStop===sicObservedUnplannedMaterialLoss&&this.undoCheckpoint&&!officialStop?sourceStop:recoverableLoss ? sicObservedGameOver
       : officialStop ? this.budgetReason() : sourceStop ?? incompleteStop ?? parentStop ?? this.budgetReason();
     if (stopReason && isSicLevelRecovery(stopReason)) {
       const choice = recoverableLoss && stopReason === sicObservedGameOver && lastWitness
@@ -2451,7 +2454,11 @@ export class NativeV6Runtime implements NativeV6Backend {
     const cause = this.reason!;
     const writes:NativeStoreWrite[]=this.families.map(family=>{
       const entry=checkpoint.families.get(family.id)!;
-      return {id:`family_state:${family.id}`,kind:'family_state',family:family.id,value:family.stateAfterActionUndo?.(entry,{cause, observed:before, restored:measured})??entry};
+      const learned = family.id===checkpoint.owner
+        ? family.stateAfterActionUndo?.(entry,{cause,observed:before,restored:measured}) : undefined;
+      if(cause===sicReversibleProbe && family.id===checkpoint.owner && !learned)
+        throw Error('Undo could not rebind the experiment evidence');
+      return {id:`family_state:${family.id}`,kind:'family_state',family:family.id,value:learned??entry};
     });
     const receipt={level:next.level,observation_ref:measured.observation_ref,before_observation_ref:before.observation_ref,
       action_ref:'UNDO',cause};
@@ -2460,7 +2467,7 @@ export class NativeV6Runtime implements NativeV6Backend {
     this.check(execution);
     await knowledge.commit(writes,{workflow:SELECTION_PROGRAM,step:'recovery',statement:'official_action_undo'});
     if(cause===sicReversibleProbe){
-      this.probeUndos++;
+      this.probeControls++;
       this.levelActions.set(next.level,(this.levelActions.get(next.level)??0)+1);
     }
     this.current=next;this.observation=measured;this.recoveryCount++;
@@ -2488,12 +2495,14 @@ export class NativeV6Runtime implements NativeV6Backend {
     const recovery = isSicLevelRecovery(this.reason) ? this.reason : undefined;
     const retained = new Map<string, NativeRecord>();
     if (recovery) for (const family of this.families) {
-      if (family.requestedStopReason?.(before) !== recovery) continue;
+      if (recovery!==sicProbeReset && family.requestedStopReason?.(before) !== recovery) continue;
+      if(recovery===sicProbeReset && this.undoCheckpoint?.owner!==family.id)continue;
       const entry = this.levelStart!.families.find(node => node.family === family.id);
       const learned = family.stateAfterLevelReset?.(measured, next.frame_rows, entry
         ? hydrateNativeState(entry.value, id => knowledge.memory.nodes[id]?.value) as NativeRecord : undefined, recovery);
       if (learned) retained.set(family.id, learned);
     }
+    if(recovery===sicProbeReset && !retained.size)throw Error('Reset did not restore the witnessed entry');
     const writes: NativeStoreWrite[] = this.levelStart!.families.map(node => ({
       id: node.id, kind: 'family_state', family: node.family as string,
       value: retained.get(node.family as string) ?? hydrateNativeState(node.value, id => knowledge.memory.nodes[id]?.value),
@@ -2505,6 +2514,10 @@ export class NativeV6Runtime implements NativeV6Backend {
       status: 'observed', value: receipt, evidence: [before.observation_ref, measured.observation_ref] });
     this.check(execution);
     await knowledge.commit(writes, { workflow: SELECTION_PROGRAM, step: 'recovery', statement: 'official_level_reset' });
+    if(recovery===sicProbeReset){
+      this.probeControls++;
+      this.levelActions.set(next.level,(this.levelActions.get(next.level)??0)+1);
+    }
     this.current = next; this.observation = measured; this.recoveryCount++;this.undoCheckpoint=null;
     this.openPublicFrontierEpoch = null;
     this.prefix = null; this.kind = 'boundary'; this.reason = null;

@@ -13,7 +13,7 @@ import type {
 } from './v6-agent-protocol.ts';
 import type { KnowledgeMemory } from '../logos-engine/kernel.ts';
 import { immutableJson } from '../logos-engine/canonical.ts';
-import { sicReversibleProbe, isSicLevelRecovery, sicObservedGameOver, sicObservedMotionCycle, sicObservedWeightShortage, sicObservedUnplannedMaterialLoss, sicObservedRecoverableSupportRoute } from '../logos-engine/v6-native-types.ts';
+import { sicProbeReset, sicReversibleProbe, isSicLevelRecovery, sicObservedGameOver, sicObservedMotionCycle, sicObservedWeightShortage, sicObservedUnplannedMaterialLoss, sicObservedRecoverableSupportRoute } from '../logos-engine/v6-native-types.ts';
 
 export { BrowserV6WorkerClient } from './v6-agent-client.ts';
 
@@ -342,7 +342,7 @@ export class BrowserV6Agent {
         if (this.pending.kind === 'stopped') {
           if (maxActions === 0) { this.state('paused', 'No next action is ready for inspection.'); return; }
           if (this.canRecoverLevel(this.pending.reason)) {
-            const probe = this.pending.reason === sicReversibleProbe;
+            const probe = this.pending.reason === sicReversibleProbe || this.pending.reason === sicProbeReset;
             if (await this.acquireRecovery(epoch)) {
               if (probe) applied++;
               continue;
@@ -388,12 +388,13 @@ export class BrowserV6Agent {
         // Invalidation, unlike Pause, closes this observation's entire session.
         if (!this.stillCurrent(epoch)) return;
         const acquired = await this.request({ type: 'advance', sessionId, sequence: this.sequence, ticketId: pending.ticket!.id, observation: after, executionMs,
+          ...(this.hostCanReset()?{resetAvailable:true}:{}),
           ...(next.canUndo && this.host.undoAction && (this.host.canUndoAction?.() ?? true) ? {undoAvailable:true} : {}) }, epoch);
         if (!acquired) return;
         const progressed = next.levelsCompleted > expected.levelsCompleted || next.level > expected.level;
         // A deliberate experiment and its Undo are two separately paid gestures.
         // A one-action run pauses here, before touching the recovery control.
-        if (acquired.kind === 'stopped' && acquired.reason === sicReversibleProbe && this.canUndo(acquired.reason)) continue;
+        if (acquired.kind === 'stopped' && (acquired.reason === sicReversibleProbe || acquired.reason===sicProbeReset) && this.canRecoverLevel(acquired.reason)) continue;
         if (acquired.kind === 'stopped' && (acquired.reason === sicObservedGameOver||acquired.reason===sicObservedUnplannedMaterialLoss)
           && this.canRecoverLevel(acquired.reason)) {
           if (!this.stopRequested && await this.acquireRecovery(epoch)) continue;
@@ -502,7 +503,7 @@ export class BrowserV6Agent {
     this.retainRecoveryChoice('reset', automatic);
     this.phase = 'acting';
     const reason = this.pending?.reason;
-    this.state('acting', automatic ? reason === sicObservedGameOver ? 'Resetting after the observed game over…'
+    this.state('acting', automatic ? reason===sicProbeReset ? 'Restoring the entry after the measured experiment…' : reason === sicObservedGameOver ? 'Resetting after the observed game over…'
       : reason === sicObservedWeightShortage ? 'Resetting to recover a movable weight for the observed gate…'
       : reason === sicObservedRecoverableSupportRoute ? 'Resetting to reuse the observed support route from the level entrance…'
       : reason === sicObservedMotionCycle ? 'Resetting after repeated movement without progress…'
@@ -511,6 +512,7 @@ export class BrowserV6Agent {
     if (!this.stillCurrent(epoch) || automatic && this.stopRequested) return false;
     this.assertFresh(before, epoch, true);
     const returned = await this.host.resetLevel();
+    if(reason===sicProbeReset)this.actionCount++;
     if (!this.stillCurrent(epoch)) return false;
     const next = toV6PublicObservation(returned, this.sequence);
     if (returned.gameCode !== this.gameCode || !sameV6Observation(next, this.host.getObservation())) {

@@ -2247,7 +2247,7 @@ async function presentAgentRecovery(recover:()=>Promise<GameObservation>, method
     await present(next,generation);
     if (generation===selectionGeneration && state?.sessionId && state.reason) {
       innerVoice?.reset();
-      resolutionHistory.recordRecovery(state.sessionId, state.level, state.sequence, method, state.reason, state.recoveryChoice, recoveryBoard, next);
+      resolutionHistory.recordRecovery(state.sessionId, state.level, state.sequence, method, state.reason, state.recoveryChoice, recoveryBoard, next, state.trace);
     }
     return next;
   }catch(error){
