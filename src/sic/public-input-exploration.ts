@@ -40,6 +40,7 @@ import { componentCenterPoint } from './interior-shape-targets.ts';
 import { compareControls } from './control-memory.ts';
 import type { SeriesSource } from './functional-memory.ts';
 import { checkSeries, compareSeries, learnSeries, type SeriesEvidence, type SeriesTest } from './series-effect.ts';
+import { compareVisibleRole } from './visible-relations.ts';
 import { compareProbeClasses, visibleControl, type ResponseSource, type Control } from './coherence-probe.ts';
 import { observedCommandFrontier, observedCommandKey as commandKey, observedCommandState as interfaceKey, oppositeDirection, rememberCommandReturn,
   stationaryCommandEvidence, type ObservedCommandChoice, type ObservedCommandGraph } from './observed-command-frontier.ts';
@@ -1396,7 +1397,8 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
             ? tied => compareSeries(tied, candidates, local.transitions, source, rows, local.seriesEffect)
               ?? (foreign && foreign.owner!==publicInputExplorationId ? sharedSeriesTest(foreign,tied,candidates,source,rows) : undefined)
               ?? compareProbeClasses(tied, candidates, local.transitions, source, lastChange)
-              ?? compareControls(memory?.controls, publicInputExplorationId, rows, tied, candidates) : undefined));
+              ?? compareControls(memory?.controls, publicInputExplorationId, rows, tied, candidates)
+              ?? compareVisibleRole(memory?.role, tied, candidates) : undefined));
       const offer = frontier && candidates.get(frontier.action);
       if (!offer) return null;
       const selectedOutline = frontier === outlineProbe ? outline : undefined;
@@ -1439,7 +1441,8 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         ? stationaryClicks.slice(-2).map(edge => edge.evidence) : [];
       const priorDirectionEvidence = recalledDirection?.refs[recalledDirection.inputs.indexOf(frontier.action)];
       const proof: [string, ...string[]] = [ref, ...(inputChoice?.discrimination
-          ? [inputChoice.discrimination.ref, inputChoice.discrimination.evidence].filter(item=>item!==ref) : []),
+          ? [inputChoice.discrimination.ref, inputChoice.discrimination.evidence,
+             ...('shift' in inputChoice.discrimination ? [inputChoice.discrimination.shift.before, inputChoice.discrimination.shift.after] : [])].filter(item=>item!==ref) : []),
         ...(selectedOutline ? [selectedOutline.evidence] : []), ...(frontier.first ? [frontier.first.evidence] : []),
         ...(support ? [support.mechanism.evidence] : []),
         ...(selectedPeer ? [selectedPeer.evidence] : []),
@@ -1855,6 +1858,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         ...(panelBounds ? { panel: panelBounds } : {}), ...(panelTest ? { panelTest: testKey(frontier.action) } : {}),
         ...(contextualCommand && (walk || comparison || revealedControl || mechanism || programming || terrainStep)
           ? { panelContinuation: true as const } : {}),
+        ...(inputChoice?.discrimination && 'shift' in inputChoice.discrimination ? {roleTest:inputChoice.discrimination} : {}),
         ...(inputChoice?.discrimination && 'extension' in inputChoice.discrimination ? { seriesTest: inputChoice.discrimination } : {}),
         ...(inputChoice && !frontier.depth && !panel && visibleControl(offer) ? { testedControl: visibleControl(offer) } : {}),
         ...(clickedControl && probe ? { clickedControl } : {}), ...(box && !offer.marker ? { selectedBox: box } : {}),
