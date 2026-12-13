@@ -1,3 +1,4 @@
+import { projectRelayReflection } from '../../../../src/sic/observed-relay-plan.ts';
 // Une seule lecture initiale par scène. Les numéros locaux viennent du masque SIC.
 export const axes = [-64, 64, -1, 1];
 export const clé = ([x, y]) => x + 64 * y;
@@ -21,10 +22,27 @@ export function terrain(scene, shape, o) {
     sol = new Set([...corps, ...buts]),
     eau = new Set(),
     motifs = new Map();
+  const miroirs = [],
+    bras = [],
+    indices = [];
   const centre = (pitch * pitch - 1) / 2;
   for (const [cell, t] of scene.tiles) {
     const n = encoder(cell);
     if (sol.has(n)) continue;
+    if (t.mirror) {
+      miroirs.push(n);
+      bras.push(t.mirror.map(clé));
+      continue;
+    }
+    if (
+      !t.uniform &&
+      t.pixels[centre] === shape.floor &&
+      t.pixels.every((v, i) => i === centre || v === t.pixels[0])
+    ) {
+      indices.push({ n, teinte: t.pixels[0] });
+      sol.add(n);
+      continue;
+    }
     if (t.uniform) {
       if (t.pixels[0] === shape.floor) sol.add(n);
       else if (t.pixels[0] !== shape.backing) eau.add(n);
@@ -43,7 +61,12 @@ export function terrain(scene, shape, o) {
     charges.push(n);
   }
   const actif = encres.indexOf(scene.active.ink);
+  const fond = new Set([...sol, ...miroirs]);
   const m = {
+    fond,
+    miroirs,
+    bras,
+    indices,
     pitch,
     mask,
     phase,
@@ -56,6 +79,14 @@ export function terrain(scene, shape, o) {
     initial: { corps, charges: tri(charges), actif },
     sites: [...sol, ...eau],
   };
+  if (miroirs.length && o.available_action_refs.includes('ACTION5')) {
+    const p = projeter(m, m.initial);
+    const témoins = indices.filter(({ n }) => p?.cibles.includes(n));
+    if (témoins.length === p?.cibles.length && témoins.length && new Set(témoins.map((t) => t.teinte)).size === 1)
+      m.contour = témoins[0].teinte;
+  }
+  // Sans contour à la destination prévue, la dynamique d’un miroir est inconnue.
+  if (miroirs.length && m.contour === undefined) return;
   return m;
 }
 export function lire(m, rows) {
@@ -130,6 +161,7 @@ export function prévoir(m, s, i, d, r) {
         k = charges.indexOf(p),
         n = p + d;
       if (j >= 0) {
+        if (m.eau.has(n) && !charges.includes(n)) return { ...s, actif: i };
         if (
           (m.sol.has(n) || (m.eau.has(n) && charges.includes(n))) &&
           (n === a || !corps.includes(n)) &&
@@ -161,5 +193,37 @@ export function prévoir(m, s, i, d, r) {
   }
   corps[i] = b;
   if (r === 'traction' && charges.includes(a - d) && m.sol.has(a)) déplacer(charges.indexOf(a - d), a);
+  if (r === 'traction' && corps.includes(a - d) && m.sol.has(a)) corps[corps.indexOf(a - d)] = a;
   return état();
+}
+export function projeter(m, s) {
+  if (!m.miroirs.length) return;
+  const état = {
+    actors: s.corps,
+    loads: s.charges.filter((x) => !m.eau.has(x)),
+    supports: s.charges.filter((x) => m.eau.has(x)),
+    reflectors: m.miroirs,
+  };
+  const modèle = {
+    trigger: 'ACTION5',
+    floor: m.fond,
+    water: m.eau,
+    arms: m.bras,
+    gates: [],
+    plate: null,
+    nearestReflection: true,
+  };
+  const essai = projectRelayReflection(modèle, état, s.actif);
+  if (!essai) return;
+  const { after, projected } = essai;
+  const t = { actif: s.actif, corps: after.actors, charges: tri([...after.loads, ...after.supports]) };
+  if (pose(t) !== pose(s) && t.charges.length === s.charges.length) return { t, cibles: projected };
+}
+export function contours(m, rows, cibles) {
+  return cibles.every((n) => {
+    const [x, y] = xy(n),
+      { pitch, phase } = m;
+    const v = (i) => rows[phase[1] + pitch * y + Math.floor(i / pitch)]?.[phase[0] + pitch * x + (i % pitch)];
+    return m.mask.filter((i) => v(i) === m.contour).length >= m.mask.length - 1;
+  });
 }

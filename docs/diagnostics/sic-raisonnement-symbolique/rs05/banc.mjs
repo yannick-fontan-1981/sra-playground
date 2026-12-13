@@ -4,7 +4,7 @@ import { writeFileSync, existsSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { créer, journal } from './pilote.mjs';
 const [mode, code, sortie, fin = '1', cap = '240'] = process.argv.slice(2);
-assert.ok(['complet', 'sans-bca', 'sans-iv', 'témoin'].includes(mode));
+assert.ok(['complet', 'sans-bca', 'sans-c06', 'sans-iv', 'témoin'].includes(mode));
 assert.match(code, /^SS(1[2-9]|2[0-5])$/);
 assert.ok(!existsSync(sortie) && !existsSync(sortie + '.rs05.json'));
 assert.ok(+fin >= 1 && +fin <= 8 && +cap > 0 && +cap <= 240);

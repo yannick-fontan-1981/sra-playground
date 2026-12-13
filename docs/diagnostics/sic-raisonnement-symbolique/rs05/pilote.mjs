@@ -1,5 +1,5 @@
-import { axes, terrain, cellule, pose, prévoir, modèles, lire } from './terrain.mjs';
-import { activation, réviser } from './voix.mjs';
+import { axes, terrain, cellule, pose, prévoir, modèles, lire, projeter, contours } from './terrain.mjs';
+import { activation, réviser, épreuveReflet, dépendances } from './voix.mjs';
 import { chercher } from './recherche.mjs';
 const clé = (s, i, d) => [s.corps, s.charges, i, d].join('|');
 export function créer(mode, trace) {
@@ -34,7 +34,13 @@ export function créer(mode, trace) {
     const s = état;
     const rôles = options.map((a) => a[0]);
     let chemin;
-    if (essai && s.actif === essai.i) {
+    const projection = m.contour !== undefined && m.projection === undefined && projeter(m, s);
+    if (projection && contours(m, rows, projection.cibles)) {
+      const question = épreuveReflet(o.observation_ref, s, projection.t, mode);
+      if (!question) return;
+      trace.questions.push({ source: o.observation_ref, choix: 'projection', ...question });
+      chemin = [{ i: s.actif, d: 0, ...projection, test: true }];
+    } else if (essai && s.actif === essai.i) {
       chemin = [essai];
       essai = null;
     } else {
@@ -47,6 +53,13 @@ export function créer(mode, trace) {
           (mode === 'sans-bca' || e.accès.length || e.paires.length >= options[e.i].length - 1),
       );
       if (!ouvert) {
+        if (!m.priorité) {
+          const relation = dépendances(m, s, o.observation_ref, mode);
+          if (relation) {
+            m.priorité = relation.pénalité;
+            trace.réservation = { source: relation.source, conflits: relation.conflits };
+          }
+        }
         const plan = chercher(m, s, rôles, interdits, remaining);
         trace.recherches.push({ source: o.observation_ref, rôles, retraits: plan.retraits, coût: plan.coût });
         chemin = plan.chemin;
@@ -65,7 +78,11 @@ export function créer(mode, trace) {
       steps = [];
     const actif = m.encres[s.actif];
     source = o.observation_ref;
-    const refs = [...new Set([source, trace.initial.source, ...preuves.flat(), dernière].filter(Boolean))];
+    const refs = [
+      ...new Set(
+        [source, trace.initial.source, ...preuves.flat(), trace.réservation?.source, dernière].filter(Boolean),
+      ),
+    ];
     if (i !== s.actif) {
       if (chemin[0].test) essai = chemin[0];
       const t = { ...s, actif: i };
@@ -82,6 +99,27 @@ export function créer(mode, trace) {
       let v = s;
       for (const p of chemin.slice(0, Math.min(16, remaining))) {
         if (p.i !== i) break;
+        if (p.d === 0) {
+          if (steps.length) break;
+          if (!contours(m, rows, p.cibles)) {
+            interdits.add(clé(v, i, 0));
+            return prochain(o, rows, remaining);
+          }
+          steps.push({
+            i,
+            d: 0,
+            commande: 4,
+            acteur: actif,
+            from: cellule(v.corps[i]),
+            to: cellule(p.t.corps[i]),
+            avant: pose(v),
+            attendu: pose(p.t),
+            cibles: p.cibles,
+            prévisions: { inerte: pose(v), reflet: pose(p.t) },
+            contraste: !m.projection,
+          });
+          break;
+        }
         const d = p.d,
           commande = contrôles.indexOf(d);
         const prévisions = Object.fromEntries(options[i].map((r) => [r, pose(prévoir(m, v, i, d, r))]));
@@ -120,7 +158,7 @@ export function créer(mode, trace) {
     };
   }
   function garde(step, rows) {
-    return !!m && !gel && pose(lire(m, rows)) === step.avant;
+    return !!m && !gel && (!step.cibles || contours(m, rows, step.cibles)) && pose(lire(m, rows)) === step.avant;
   }
   function après(step, rows, a, b) {
     const crédit = a.levels_completed > b.levels_completed;
@@ -161,6 +199,15 @@ export function créer(mode, trace) {
     if (step.select !== undefined) {
       if (pose(réel) !== step.attendu) gel = true;
     } else {
+      if (step.cibles) {
+        const avis = réviser(step.prévisions, pose(réel), entrée, retour);
+        note.avis = avis;
+        m.projection = mode !== 'sans-iv' && avis.retenus.includes('reflet');
+        if (m.projection) preuves[i].push(retour);
+        état = réel;
+        dernière = retour;
+        return;
+      }
       const axe = réel.axe;
       if (axes.includes(axe) && réel.corps[i] !== état.corps[i] && !vérifiés.has(commande)) {
         const autre = contrôles.indexOf(axe);

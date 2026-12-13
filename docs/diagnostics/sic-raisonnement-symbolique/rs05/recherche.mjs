@@ -1,4 +1,4 @@
-import { axes, pose, prévoir } from './terrain.mjs';
+import { axes, pose, prévoir, projeter } from './terrain.mjs';
 // Distances avec franchissement hypothétique des zones sans appui, plus coûteux.
 function carte(m, g) {
   const dist = new Map([[g, 0]]),
@@ -47,7 +47,7 @@ export function chercher(m, start, rôles, interdits, cap, limite = 60000) {
     if (coût > cap || coût >= (vus.get(k) ?? Infinity)) return;
     vus.set(k, coût);
     const h = estimer(s);
-    const f = coût + 3 * h;
+    const f = coût + 3 * (h + (m.priorité?.(s) ?? 0));
     (file[f] ??= []).push({ s, coût, parent, pas, h });
     premier = Math.min(premier, f);
     taille++;
@@ -65,6 +65,10 @@ export function chercher(m, start, rôles, interdits, cap, limite = 60000) {
       const chemin = [];
       for (let n = u; n.pas; n = n.parent) chemin.unshift(n.pas);
       return { chemin, retraits, coût };
+    }
+    if (m.projection && !interdits.has([s.corps, s.charges, s.actif, 0].join('|'))) {
+      const reflet = projeter(m, s);
+      if (reflet) ajouter(reflet.t, coût + 1, u, { i: s.actif, d: 0, ...reflet });
     }
     for (let i = 0; i < s.corps.length; i++)
       for (const d of axes) {
