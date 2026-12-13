@@ -1,0 +1,102 @@
+{
+  "rule": {
+    "version": 1,
+    "enabled": false,
+    "scope": "within one observed transition",
+    "hypothesis": "preserve individually witnessed effects when a sibling prediction fails",
+    "rival": "discard the entire result after any mismatch",
+    "refusal": "suspend every dependent claim on loss of a shared binding",
+    "test": "withdraw the sole surviving witness, then restore it and compare the next proposal"
+  },
+  "contracts": 243,
+  "exampleCounts": {
+    "PRSM": 4,
+    "LIFE": 6,
+    "SS10": 7,
+    "SS11": 80
+  },
+  "examples": [
+    {
+      "source": "PRSM",
+      "number": 17,
+      "keep": [
+        "split",
+        "initial"
+      ],
+      "unconfirmed": [
+        "reading"
+      ]
+    },
+    {
+      "source": "LIFE",
+      "number": 35,
+      "keep": [
+        "turn"
+      ],
+      "unconfirmed": [
+        "fit",
+        "delivery"
+      ]
+    },
+    {
+      "source": "LIFE",
+      "number": 36,
+      "keep": [
+        "turn"
+      ],
+      "unconfirmed": [
+        "fit",
+        "delivery"
+      ]
+    },
+    {
+      "source": "SS11",
+      "number": 25,
+      "keep": [
+        "immediate",
+        "testPerformed"
+      ],
+      "unconfirmed": [
+        "entry",
+        "goal"
+      ]
+    },
+    {
+      "source": "SS11",
+      "number": 51,
+      "keep": [
+        "immediate",
+        "testPerformed"
+      ],
+      "unconfirmed": [
+        "entry",
+        "goal"
+      ]
+    },
+    {
+      "source": "SS11",
+      "number": 61,
+      "keep": [
+        "testPerformed"
+      ],
+      "unconfirmed": [
+        "immediate",
+        "entry",
+        "goal"
+      ]
+    },
+    {
+      "source": "SS11",
+      "number": 70,
+      "keep": [
+        "testPerformed"
+      ],
+      "unconfirmed": [
+        "immediate",
+        "entry",
+        "goal"
+      ]
+    }
+  ],
+  "controlsWithAllClaimsSuspended": 3
+}

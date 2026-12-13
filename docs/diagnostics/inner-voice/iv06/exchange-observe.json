@@ -1,0 +1,460 @@
+{
+ "mode": "observe",
+ "trace": "460f338808b171e303cf89c712b223740580364f4211986e632220f964480139",
+ "sample": [
+  {
+   "n": 97,
+   "goal": "test_observed_object_interaction",
+   "distance": 1,
+   "from": [
+    6,
+    13
+   ],
+   "to": [
+    6,
+    12
+   ],
+   "plannedContact": [
+    6,
+    12
+   ],
+   "actualContact": true,
+   "command": "ACTION1",
+   "mark": false,
+   "matched": true,
+   "external": [],
+   "glyphExchanged": true,
+   "src": [
+    3,
+    15,
+    3,
+    15,
+    15,
+    0,
+    3,
+    15,
+    3
+   ],
+   "dst": [
+    13,
+    13,
+    13,
+    13,
+    5,
+    13,
+    13,
+    13,
+    13
+   ],
+   "left": [
+    13,
+    13,
+    13,
+    13,
+    5,
+    13,
+    13,
+    13,
+    13
+   ],
+   "right": [
+    3,
+    0,
+    3,
+    15,
+    15,
+    15,
+    3,
+    15,
+    3
+   ],
+   "reversed": false,
+   "before": "0351114424dbbcccd8b5b00e5cfc4ae8f780d6a3780387881226edccab85eb55",
+   "after": "e5716e4daf2cf2e2d550647c3dacf5c500f7affa4860a0cc51fe0969e55018a5",
+   "mentions": [
+    98,
+    99,
+    100
+   ]
+  },
+  {
+   "n": 109,
+   "goal": "test_observed_object_interaction",
+   "distance": 1,
+   "from": [
+    5,
+    13
+   ],
+   "to": [
+    6,
+    13
+   ],
+   "plannedContact": [
+    6,
+    13
+   ],
+   "actualContact": true,
+   "command": "ACTION4",
+   "mark": false,
+   "matched": true,
+   "external": [],
+   "glyphExchanged": true,
+   "src": [
+    3,
+    0,
+    3,
+    15,
+    15,
+    15,
+    3,
+    15,
+    3
+   ],
+   "dst": [
+    13,
+    13,
+    13,
+    13,
+    5,
+    13,
+    13,
+    13,
+    13
+   ],
+   "left": [
+    13,
+    13,
+    13,
+    13,
+    5,
+    13,
+    13,
+    13,
+    13
+   ],
+   "right": [
+    3,
+    15,
+    3,
+    15,
+    15,
+    0,
+    3,
+    15,
+    3
+   ],
+   "reversed": false,
+   "before": "47cccb7668c56abcd4435c8628823d95e053963e936653353ec5a8a1de0e47a5",
+   "after": "efb5560f947e6c8d8787809c8eb86c9e98f11b149e6d76b56463d94a05807683",
+   "mentions": [
+    110,
+    111
+   ]
+  },
+  {
+   "n": 119,
+   "goal": "test_observed_object_interaction",
+   "distance": 1,
+   "from": [
+    6,
+    13
+   ],
+   "to": [
+    5,
+    13
+   ],
+   "plannedContact": [
+    5,
+    13
+   ],
+   "actualContact": true,
+   "command": "ACTION3",
+   "mark": false,
+   "matched": true,
+   "external": [],
+   "glyphExchanged": true,
+   "src": [
+    3,
+    0,
+    3,
+    15,
+    15,
+    15,
+    3,
+    15,
+    3
+   ],
+   "dst": [
+    13,
+    13,
+    13,
+    13,
+    5,
+    13,
+    13,
+    13,
+    13
+   ],
+   "left": [
+    13,
+    13,
+    13,
+    13,
+    5,
+    13,
+    13,
+    13,
+    13
+   ],
+   "right": [
+    3,
+    15,
+    3,
+    0,
+    15,
+    15,
+    3,
+    15,
+    3
+   ],
+   "reversed": false,
+   "before": "930936f8281b6211e4a35bb7ef7688f713cca3e49bc3d08930178f5e4889ff27",
+   "after": "cc98c4a9674ab265cb3bc87a9c9c8db16b536b1dde0bee8af7d92de317c6aedb",
+   "mentions": [
+    120
+   ]
+  },
+  {
+   "n": 125,
+   "goal": "bring_actor_to_unoccupied_destination",
+   "distance": 2,
+   "from": [
+    6,
+    11
+   ],
+   "to": [
+    6,
+    13
+   ],
+   "expected": [
+    6,
+    12
+   ],
+   "actualContact": false,
+   "command": "ACTION2",
+   "mark": false,
+   "matched": false,
+   "external": [],
+   "glyphExchanged": true,
+   "src": [
+    3,
+    0,
+    3,
+    15,
+    15,
+    15,
+    3,
+    15,
+    3
+   ],
+   "dst": [
+    13,
+    13,
+    13,
+    13,
+    5,
+    13,
+    13,
+    13,
+    13
+   ],
+   "left": [
+    13,
+    13,
+    13,
+    13,
+    5,
+    13,
+    13,
+    13,
+    13
+   ],
+   "right": [
+    3,
+    15,
+    3,
+    15,
+    15,
+    15,
+    3,
+    0,
+    3
+   ],
+   "reversed": false,
+   "before": "f56e0310d43a807f7bf93879feef4f14adf79ccf7eebddca4e6a17daaac24ef9",
+   "after": "a55e1c1de810781252994fc94bd8fb121673f879c8ee90b274f3fb07f949099a",
+   "mentions": [
+    126,
+    127
+   ]
+  },
+  {
+   "n": 139,
+   "goal": "test_observed_object_interaction",
+   "distance": 1,
+   "from": [
+    6,
+    10
+   ],
+   "to": [
+    6,
+    11
+   ],
+   "plannedContact": [
+    6,
+    11
+   ],
+   "actualContact": true,
+   "command": "ACTION2",
+   "mark": false,
+   "matched": true,
+   "external": [],
+   "glyphExchanged": true,
+   "src": [
+    3,
+    15,
+    3,
+    15,
+    15,
+    0,
+    3,
+    15,
+    3
+   ],
+   "dst": [
+    13,
+    13,
+    13,
+    13,
+    5,
+    13,
+    13,
+    13,
+    13
+   ],
+   "left": [
+    13,
+    13,
+    13,
+    13,
+    5,
+    13,
+    13,
+    13,
+    13
+   ],
+   "right": [
+    3,
+    15,
+    3,
+    15,
+    15,
+    15,
+    3,
+    0,
+    3
+   ],
+   "reversed": false,
+   "before": "454bbbf44b4e1f6b90d933aded2cbeedcb092a7b02bfe5ccddf1464f5eab13e2",
+   "after": "c5ddf7835661e04b298ec51033e7e6aca2e9d5f1d2b8b256bc2da2724900cf2b",
+   "mentions": [
+    140,
+    141,
+    142,
+    143
+   ]
+  }
+ ],
+ "ledger": [
+  {
+   "after": 97,
+   "actors": 2,
+   "transport": false,
+   "learned": false,
+   "guard": false,
+   "trial": true,
+   "motionVisits": 3,
+   "proposed": "bring_actor_to_unoccupied_destination",
+   "first": "ACTION3",
+   "expected": "5,12"
+  },
+  {
+   "after": 109,
+   "actors": 2,
+   "transport": false,
+   "learned": false,
+   "guard": false,
+   "trial": true,
+   "motionVisits": 2,
+   "proposed": "bring_actor_to_unoccupied_destination",
+   "first": "ACTION2",
+   "expected": "6,14"
+  },
+  {
+   "after": 119,
+   "actors": 2,
+   "transport": false,
+   "learned": false,
+   "guard": false,
+   "trial": true,
+   "motionVisits": 3,
+   "proposed": "bring_actor_to_unoccupied_destination",
+   "first": "ACTION2",
+   "expected": "5,14"
+  },
+  {
+   "after": 125,
+   "actors": 2,
+   "transport": false,
+   "learned": false,
+   "guard": true,
+   "trial": false,
+   "motionVisits": 1,
+   "proposed": "bring_actor_to_unoccupied_destination",
+   "first": "ACTION2",
+   "expected": "6,14"
+  },
+  {
+   "after": 139,
+   "actors": 2,
+   "transport": false,
+   "learned": false,
+   "guard": false,
+   "trial": true,
+   "motionVisits": 6,
+   "proposed": "bring_actor_to_unoccupied_destination",
+   "first": "ACTION3",
+   "expected": "5,11"
+  }
+ ],
+ "probes": [
+  {
+   "n": 126,
+   "unmodified": [
+    "bring_actor_to_unoccupied_destination",
+    [
+     "ACTION2",
+     "ACTION3"
+    ]
+   ],
+   "without": [
+    "bring_actor_to_unoccupied_destination",
+    [
+     "ACTION2",
+     "ACTION3"
+    ]
+   ],
+   "same": true
+  }
+ ]
+}

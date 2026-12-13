@@ -1,0 +1,4 @@
+IV-04 / 04
+Distinguish an approach step from its terminal command in Plan.
+Require all 21 waypoint headings, the three terminal inputs and 240 historical fields.
+Preserve the 63 checked returns and 31 quiet boundaries of the SS10 qualification.

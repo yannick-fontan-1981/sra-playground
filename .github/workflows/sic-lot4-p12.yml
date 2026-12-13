@@ -1,0 +1,97 @@
+name: SIC lot 4 P12 · ordinary final check
+on:
+  push:
+    branches: [codex/sic-clarity-lot-4]
+    paths:
+      - '.github/workflows/sic-lot4-p12.yml'
+      - 'docs/diagnostics/sic-clarity-lot-4/pass-12/confirm.json'
+      - 'docs/diagnostics/sic-clarity-lot-4/pass-12/final.json'
+permissions:
+  contents: read
+env:
+  D: docs/diagnostics/sic-clarity-lot-4
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Test admission isolation
+        run: |
+          npm ci >/tmp/npm.log
+          node --test tests/sic-series{18,19,20,21,22,23,24}*.test.ts tests/sic-exact-field-{catalogue,reviews,lot4}.test.mjs tests/sic-prepared-physical-return.test.ts tests/sic-measured-positions.test.ts > /tmp/tests.log 2>&1 || { grep -A 8 -E '^✖|^not ok' /tmp/tests.log | cut -c1-160 | head -30; exit 1; }
+          tail -8 /tmp/tests.log
+      - name: Replay GRIL then SERI from L1
+        env:
+          SIC_REPLAY_REFERENCES: docs/architecture/sic-replay-reference-levels-20261126.json
+        run: |
+          mkdir /tmp/p12
+          cp /tmp/tests.log /tmp/p12/
+          node scripts/prepare-python.mjs >/tmp/python.log
+          node scripts/check-sic-choice-rationale.mjs GRIL,SERI auto /tmp/p12/native.jsonl 1 sic > /tmp/p12/run.log || { tail -c 600 /tmp/p12/run.log; exit 1; }
+          git diff --exit-code --stat
+      - name: Compare current clauses with the P11 readings and historical tokens
+        run: |
+          sed '/^if (task===/,$d' "$D/delivery/ordinary.mjs" > /tmp/p12/reference.mjs
+          echo 'export { reference, previous };' >> /tmp/p12/reference.mjs
+          node "$D/pass-12/audit.mjs" /tmp/p12/native.jsonl
+          node "$D/pass-12/verify-ordinary.mjs" /tmp/p12/native.jsonl
+      - name: Build and inspect both ordinary SIC summaries, with no injected journal
+        if: ${{ !cancelled() }}
+        env:
+          PLAYWRIGHT_MODULE: /tmp/pw/node_modules/playwright/index.mjs
+        run: |
+          # The generator invalidates historical semantic reviews on main.
+          # First reconstruct the live baseline, including the actual compiled panel.
+          base=03d5efe2cfbe0c634515443c00110607a87e4cc7
+          test "$(git rev-parse "$base^{tree}")" = b9c48703d802e182e2c1b6ed41e721fd8154bc52
+          git diff --exit-code --stat "$base" HEAD -- scripts public package.json package-lock.json
+          git diff --name-only "$base" HEAD -- src | sort > /tmp/changed
+          printf '%s\n' src/sic/{exact-field-lot4-ordinary.json,exact-field-lot4-reviews.json,resolution-explanation-migration.ts} | diff - /tmp/changed
+          git restore --source="$base" --worktree -- src
+          git diff --exit-code "$base" -- src
+          npm run build > /tmp/p12/base-build.log 2>&1 || { tail -n 16 /tmp/p12/base-build.log | cut -c1-220; exit 1; }
+          sha256sum scripts/sic-choice-rationale-reviewed.json src/sic/choice-rationale-reviewed.json > /tmp/p12/registries
+          echo '6bf350ae8c6c394ba4e9951c10a44772d2dbafa1cc0d669647e2e94d6c1f6c3e  dist/assets/panel-Bs4uOke1.js' | sha256sum -c
+          echo 'bcf5e398c54b9d230a237a808973c109aca2343949c140e006a88d088d5d8c0e  dist/index.html' | sha256sum -c
+          git restore --worktree -- src scripts/sic-choice-rationale-reviewed.json
+          git diff --exit-code --stat
+          npm run build >/tmp/p12/build.log 2>&1 || { tail -n 18 /tmp/p12/build.log | cut -c1-240; exit 1; }
+          sha256sum --check /tmp/p12/registries
+          git restore --worktree -- src/sic/choice-rationale-reviewed.json scripts/sic-choice-rationale-reviewed.json
+          git diff --exit-code --stat
+          git rev-parse HEAD HEAD^{tree} | tee /tmp/p12/source
+          find dist -type f -print0 | sort -z | xargs -0 sha256sum > /tmp/p12/checksums
+          sha256sum /tmp/p12/checksums
+          npm install --prefix /tmp/pw --no-save --package-lock=false playwright@1.56.1 > /tmp/pw.log
+          /tmp/pw/node_modules/.bin/playwright install chromium >> /tmp/pw.log
+          sed 's/^const focus=.*/const focus={GRIL:[48,62],SERI:[36,37,50]};/' "$D/delivery/ordinary.mjs" > /tmp/p12/viewer.mjs
+          node /tmp/p12/viewer.mjs run /tmp/p12 GRIL,SERI
+          node /tmp/p12/viewer.mjs collect /tmp/p12 GRIL,SERI
+          node "$D/pass-12/check-dom.mjs"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lot4-P12-native-${{ github.sha }}
+          path: /tmp/p12
+          retention-days: 30
+      - name: Package the checked files unchanged
+        run: |
+          mkdir -p /tmp/release/.openai
+          cp .openai/hosting.json /tmp/release/.openai/
+          cp /tmp/p12/{source,checksums} /tmp/release
+          sha256sum --quiet --check /tmp/release/checksums
+          test -s dist/index.html
+          mv dist /tmp/release/dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lot4-P12-integrated-${{ github.sha }}
+          path: /tmp/release/
+          include-hidden-files: true

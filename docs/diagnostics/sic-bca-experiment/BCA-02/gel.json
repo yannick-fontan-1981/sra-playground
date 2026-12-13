@@ -1,0 +1,19 @@
+{
+  "base": "e25949f24133052bc1c7e2c659191b28da39748e",
+  "reference": "e2b163365c6dbd3c8e41c51d9d56ef4502ce8864",
+  "tree": "5217a7afa5b641c025d8a1c57a3184a2ae981ec9",
+  "src": "41a71bfb00c4d218c3ac9ca35a3ddab698ceb30a",
+  "sic": "68a4cb6bd3c46998b26b72988f99cce10733cd37",
+  "referenceV6": "786dcf51ca57773d8e3a8948ce9ea3655e7baf8e",
+  "policies": {
+    "laya_proto/common_frontier_policy.drm.json": "a6f6fe587dfe5e6d65b19d44b45120bd807d4bfaa80117821999d5bfd4b8d91f",
+    "morphology_policy/strategy.drm": "6e8aee941d56511273be79222b03c88d092cdc3ca1c295c91509b9cc93b15f44"
+  },
+  "recovery": {"version":1,"mode":"active","maxDepth":88,"maxNodes":1000,"solver":"sic"},
+  "sourceDigest": {
+    "all": "3afcb44669c400545fa3089e8a96a1c84aaa62169c88824d924089f7cbeb5758",
+    "without-value": "edfb55368305b2185456c27c1f256f2aaabeaf383eb3e429f2def12989139ae7"
+  },
+  "budgets": {"targetLevels":1,"levelActionCaps":[600],"levelActiveTimeCapsMs":[360000],"parallelWorkers":1},
+  "order": [["A","all"],["B","all"],["A","without-value"],["B","without-value"]]
+}

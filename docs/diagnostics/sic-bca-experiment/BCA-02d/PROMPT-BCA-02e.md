@@ -1,0 +1,17 @@
+# SRA · BCA-02e · Quelle preuve autorise un engagement irréversible ?
+
+Reprends `yannick-fontan-1981/sra-playground`, branche `experiment/sic-bca-02d-reversibilite-20261212`. Vérifie la clôture transmise dans le chat, la dernière source contrôlée `5178dbb35bf301f527600a7b5284b00349f28a27`, la base 02c `c9db72b10abd18c2640c11734213450bd06efbea`, le moteur `e2b163365c6dbd3c8e41c51d9d56ef4502ce8864` et main, dernier relevé `0831c47de2efed3467355569a24bf52a3ac141e9`. Vérifie aussi l'autre branche `experiment/sic-bca-02d-acces-20261212`, observée à `9866a440b9a5bc0499e648e6e5451db8722966f2`. Préserve-la. Vérifie les références avant toute modification.
+
+Lis AGENTS.md puis, sous `docs/diagnostics/sic-bca-experiment/`, le début de REPRISE.md et dans BCA-02d, README.md, PROTOCOLE.md, CONTRAT.md, lecture.md, copies.md, robustesse.md, cout.md, delais.md, engagement.md et ce prompt. Exécute les contrôles du bilan. Crée une branche expérimentale distincte depuis la clôture de cette branche. Compare en lecture seule les acquis et les divergences de l'autre 02d sans fusionner les branches.
+
+## Expérience
+
+Un geste d'exploration peut déjà soumettre la réponse. Un témoin stable ne distingue pas la copie de l'exclusion. La suspension systématique évite des erreurs en abandonnant aussi les bonnes réponses. Cherche le premier indice public susceptible de départager ces décisions avant le dépôt.
+
+1. Reproduis A51, A52 et A55 des conduites et les jumeaux d'engagement de 02d. Fige avant code les effets attendus, les rivaux, leurs premières réfutations et le critère d'une décision fondée. Sépare la présence d'une commande, le droit d'accès, la provenance, la stabilité, la convention et le crédit.
+2. Construis des préfixes imposés où une conséquence antérieure publique peut enseigner la convention. Oppose crédit qualifié, simple changement d'image, retour ambigu ou retardé, premier essai déjà terminal et panneau passif. Découvre si un exemple antérieur fournit réellement un témoin réutilisable. Ne donne au lecteur aucun rôle, point, nombre, étiquette du correcteur ou information future.
+3. Inverse ordre, sujets, disposition et convention. Inclue un changement de convention après une première confirmation. Cherche le premier geste où une preuve cesse d'être réutilisable et ce qui reste valide. Conserve les mondes publiquement indiscernables, y compris les refus coûteux. N'invente pas de certitude lorsqu'aucun test accessible ne tranche.
+4. À preuve égale, retire un seul appui par comparaison. Mesure prévision avant envoi, premier geste divergent, coût, occasion perdue, risque terminal et décision encore justifiable. Compare copie immédiate, suspension systématique, essai discriminant et décision appuyée sur l'expérience. Sépare conséquences du jeu et règles stipulées. Vérifie les préfixes identiques et la non-réécriture des raisons.
+5. Livre les reçus reproductibles, le contrat révisé, les limites et le prochain prompt. Un transfert en aveugle exigera un autre gel avant conception indépendante. Ces cas restent du développement.
+
+Travail hors ligne, aucune autorité dans SIC, aucune nouvelle session autonome, campagne complète, fusion ou publication. Préserve Prismes, G01–G03, EBG, BCA-02 à 02d et les archives. Travaille par petites séries, actualise REPRISE.md, commit et pousse chaque série vérifiée. Dans le chat, donne les raisonnements concrets, les conséquences scientifiques, les limites, les SHA vérifiés, les liens GitHub et le prochain prompt.

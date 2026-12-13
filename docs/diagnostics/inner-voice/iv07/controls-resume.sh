@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+set -euo pipefail
+D=docs/diagnostics/inner-voice
+node "$D/test.mjs"
+node "$D/lecture.mjs"
+node "$D/temoins.mjs"
+node "$D/iv03/common.test.mjs"
+node "$D/iv03/prsm-test.mjs"
+node "$D/iv03/ss10.mjs"
+node "$D/iv03/transversal.mjs"
+node "$D/iv03/lecture.mjs"
+python3 -B "$D/iv03/test-lecture.py"
+node --test --test-concurrency=1 tests/inner-voice-*.test.ts tests/sic-resolution-summary.test.ts
+python3 -B "$D/iv04/receipts.py"
+python3 -B "$D/iv04/continuity.py"
+node "$D/iv05/control.test.mjs"
+node "$D/iv05/reserve.mjs" | diff - "$D/iv05/reserve.json"
+node "$D/iv05/compare-actor.mjs"
+node "$D/iv05/check.mjs"
+python3 -B "$D/iv05/browser-check.py" "$D/iv05/browser-reports.json"
+node "$D/iv05/reader.mjs"
+python3 -B "$D/iv05/reader-test.py"
+node "$D/iv06/compare.mjs"
+node "$D/iv06/effects-check.mjs"
+node "$D/iv06/prsm-verify.mjs"
+node "$D/iv06/transfer.mjs"
+python3 -B "$D/iv06/browser-verify.py"
+node "$D/iv06/reader.mjs"
+python3 -B "$D/iv06/reader-test.py"
+npm run typecheck

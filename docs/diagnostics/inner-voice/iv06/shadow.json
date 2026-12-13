@@ -1,0 +1,273 @@
+{
+ "trace": "1e8092b21b5924e047e287257b19922b1ff736cb70e74f63911c290d39a701c7",
+ "learned": [
+  {
+   "at": 53,
+   "pattern": [
+    13,
+    13,
+    13,
+    13,
+    5,
+    13,
+    13,
+    13,
+    13
+   ]
+  }
+ ],
+ "predictions": [
+  {
+   "at": 54,
+   "source": 53,
+   "from": [
+    6,
+    12
+   ],
+   "command": "ACTION2",
+   "native": [
+    6,
+    13
+   ],
+   "predicted": [
+    6,
+    14
+   ],
+   "actual": [
+    6,
+    14
+   ],
+   "confirmed": true
+  },
+  {
+   "at": 95,
+   "source": 53,
+   "from": [
+    6,
+    13
+   ],
+   "command": "ACTION1",
+   "native": null,
+   "predicted": [
+    6,
+    12
+   ],
+   "actual": [
+    6,
+    12
+   ],
+   "confirmed": true
+  },
+  {
+   "at": 107,
+   "source": 53,
+   "from": [
+    5,
+    13
+   ],
+   "command": "ACTION4",
+   "native": null,
+   "predicted": [
+    6,
+    13
+   ],
+   "actual": [
+    6,
+    13
+   ],
+   "confirmed": true
+  },
+  {
+   "at": 120,
+   "source": 53,
+   "from": [
+    5,
+    11
+   ],
+   "command": "ACTION2",
+   "native": [
+    5,
+    12
+   ],
+   "predicted": [
+    5,
+    13
+   ],
+   "actual": [
+    5,
+    13
+   ],
+   "confirmed": true
+  },
+  {
+   "at": 122,
+   "source": 53,
+   "from": [
+    5,
+    14
+   ],
+   "command": "ACTION1",
+   "native": [
+    5,
+    13
+   ],
+   "predicted": [
+    5,
+    11
+   ],
+   "actual": [
+    5,
+    11
+   ],
+   "confirmed": false
+  },
+  {
+   "at": 129,
+   "source": 53,
+   "from": [
+    6,
+    14
+   ],
+   "command": "ACTION3",
+   "native": [
+    5,
+    14
+   ],
+   "predicted": [
+    4,
+    14
+   ],
+   "actual": [
+    4,
+    14
+   ],
+   "confirmed": true
+  },
+  {
+   "at": 130,
+   "source": 53,
+   "from": [
+    4,
+    14
+   ],
+   "command": "ACTION4",
+   "native": [
+    5,
+    14
+   ],
+   "predicted": [
+    6,
+    14
+   ],
+   "actual": [
+    6,
+    14
+   ],
+   "confirmed": true
+  },
+  {
+   "at": 180,
+   "source": 53,
+   "from": [
+    14,
+    14
+   ],
+   "command": "ACTION3",
+   "native": null,
+   "predicted": [
+    4,
+    14
+   ],
+   "actual": [
+    4,
+    14
+   ],
+   "confirmed": true
+  },
+  {
+   "at": 184,
+   "source": 53,
+   "from": [
+    5,
+    14
+   ],
+   "command": "ACTION4",
+   "native": [
+    6,
+    14
+   ],
+   "predicted": [
+    14,
+    14
+   ],
+   "actual": [
+    14,
+    14
+   ],
+   "confirmed": false
+  },
+  {
+   "at": 199,
+   "source": 53,
+   "from": [
+    14,
+    12
+   ],
+   "command": "ACTION2",
+   "native": [
+    14,
+    13
+   ],
+   "predicted": [
+    14,
+    14
+   ],
+   "actual": [
+    14,
+    14
+   ],
+   "confirmed": true
+  },
+  {
+   "at": 200,
+   "source": 53,
+   "from": [
+    14,
+    14
+   ],
+   "command": "ACTION1",
+   "native": [
+    14,
+    13
+   ],
+   "predicted": [
+    14,
+    12
+   ],
+   "actual": [
+    14,
+    12
+   ],
+   "confirmed": true
+  },
+  {
+   "at": 215,
+   "source": 53,
+   "from": [
+    4,
+    14
+   ],
+   "command": "ACTION4",
+   "native": null,
+   "predicted": [
+    14,
+    14
+   ],
+   "actual": [
+    14,
+    14
+   ],
+   "confirmed": true
+  }
+ ]
+}

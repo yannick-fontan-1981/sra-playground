@@ -362,7 +362,10 @@ async function run(code, games) {
         const proposal = agent.snapshot.proposal;
         const access = proposal?.offer?.access, experiment = proposal?.offer?.experiment;
         const transition = proposal?.steps?.[pendingTicket?.actionIndex]?.experimentStep;
-        dispatchedActorPlan={strategy:plan.strategy,subjects:plan.need?.subjects??[],evidence:plan.need?.evidence??[],
+        dispatchedActorPlan={strategy:plan.strategy,
+          ...(proposal?.steps?.[pendingTicket?.actionIndex]?.coherences ? {coherences:proposal.steps[pendingTicket.actionIndex].coherences,
+            applications:proposal.steps[pendingTicket.actionIndex].applications} : {}),
+          subjects:plan.need?.subjects??[],evidence:plan.need?.evidence??[],
           ...(experiment ? { experiment: { id: experiment.id, goal: experiment.goal.kind, holder: experiment.goal.holder,
             projected: transition?.projected?.length ?? 0,
             subjectsBefore: transition?.before.subjects?.length, subjectsAfter: transition?.after.subjects?.length,

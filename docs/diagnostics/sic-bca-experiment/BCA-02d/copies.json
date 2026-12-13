@@ -1,0 +1,1430 @@
+{
+  "archives": [
+    {
+      "variant": "A",
+      "spots": [
+        {
+          "n": 2,
+          "history": "a2d5e12be5a3f06042d6516bbea6bfdf2cac3008f5936a36bc187801f32235cd",
+          "historical": [
+            31,
+            28
+          ],
+          "advice": {
+            "kind": "back",
+            "control": "31,55",
+            "cost": 1,
+            "why": "isolated_from_sample_and_emblem"
+          },
+          "attempt": {
+            "xy": [
+              31,
+              55
+            ],
+            "seal": "439573ff83fb02991a61447a7e9037e748988d3e7b7489e977516735caab688d",
+            "kind": "back",
+            "effect": "board",
+            "question": "unknown",
+            "image": "05cf2653344fac81e8a8db75505133f60221abeb0aec8e251f51362b6e2d3c6e",
+            "state": "NOT_FINISHED",
+            "credit": 0
+          },
+          "firstSameGrid": 5,
+          "localSaving": 3,
+          "conditionalCopy": null,
+          "withoutContrast": {
+            "kind": "back",
+            "control": "31,55",
+            "cost": 1,
+            "why": "isolated_from_sample_and_emblem"
+          }
+        },
+        {
+          "n": 7,
+          "history": "737ae142856f141accdd78efbfe46b382970b925c417199f316a6d4eea1419d6",
+          "historical": [
+            19,
+            7
+          ],
+          "advice": {
+            "kind": "back",
+            "control": "31,55",
+            "cost": 1,
+            "why": "same_receipt_control_restored_board"
+          },
+          "attempt": {
+            "xy": [
+              31,
+              55
+            ],
+            "seal": "8a2db7a63c9a95927d4318a087c644147eb7bbf4ef1c49463bd9b5eb255387fd",
+            "kind": "back",
+            "effect": "board",
+            "question": "unknown",
+            "image": "1494f638c85ced6976f301b60e0347b8f6a352a012ee5911125fc291db123ed8",
+            "state": "NOT_FINISHED",
+            "credit": 0
+          },
+          "firstSameGrid": 8,
+          "localSaving": 1,
+          "conditionalCopy": null,
+          "withoutContrast": {
+            "kind": "back",
+            "control": "31,55",
+            "cost": 1,
+            "why": "same_receipt_control_restored_board"
+          }
+        },
+        {
+          "n": 9,
+          "history": "7ab5fcb80d7db0eda0069082ad87ffa4c146887fd977583b31b259a2736ceb6a",
+          "historical": [
+            31,
+            36
+          ],
+          "advice": {
+            "kind": "open",
+            "control": "31,52",
+            "cost": 1,
+            "why": "isolated_change_after_visit"
+          },
+          "attempt": {
+            "xy": [
+              31,
+              52
+            ],
+            "seal": "59beffec57fc1492b05ca0f3de6e403c45b344434ab3d10f6156cb63454f75a3",
+            "kind": "open",
+            "effect": "bank",
+            "question": "same",
+            "image": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486",
+            "state": "NOT_FINISHED",
+            "credit": 0
+          },
+          "firstSameGrid": 52,
+          "localSaving": 43,
+          "conditionalCopy": "16,39",
+          "withoutContrast": {
+            "kind": "hold",
+            "control": null,
+            "cost": 0,
+            "why": "no_access_evidence"
+          }
+        },
+        {
+          "n": 52,
+          "history": "4c447a667c1b46fc9237bf71b9ab18873dbc9d972338f6d2b80b1739e88ff321",
+          "historical": [
+            31,
+            61
+          ],
+          "advice": {
+            "kind": "open",
+            "control": "31,52",
+            "cost": 1,
+            "why": "isolated_change_after_visit"
+          },
+          "attempt": {
+            "xy": [
+              31,
+              52
+            ],
+            "seal": "f0df68d60cb4e73d7b27a50b662f0454a06d450ddb96b4aa8d08fc4c2eff8901",
+            "kind": "open",
+            "effect": "bank",
+            "question": "same",
+            "image": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486",
+            "state": "NOT_FINISHED",
+            "credit": 0
+          },
+          "firstSameGrid": 52,
+          "localSaving": 0,
+          "conditionalCopy": "16,39",
+          "withoutContrast": {
+            "kind": "hold",
+            "control": null,
+            "cost": 0,
+            "why": "no_access_evidence"
+          }
+        }
+      ],
+      "bank": {
+        "hold": {
+          "kind": "hold",
+          "control": null,
+          "cost": 0,
+          "why": "copy_exclude_or_passive"
+        },
+        "withoutRequestedFact": null,
+        "withoutOther": "16,39",
+        "contrasts": {
+          "copy": {
+            "xy": [
+              16,
+              39
+            ],
+            "seal": "1d9d8b2d2df63fe2e9e912e1ddeda728e8606a1d6d58f4627a577bcca2c3f032",
+            "kind": "deposit",
+            "effect": "unclassified_change",
+            "question": "unknown",
+            "image": "709f266d41ad57656bdf063bd40df7bf5ac89b7d6d5c5a632735434f24faa498",
+            "state": "WIN",
+            "credit": 1
+          },
+          "opposite": {
+            "xy": [
+              47,
+              39
+            ],
+            "seal": "b77b346a611c3e22ec90094141dcce9807bc13a547b19ce06137ecf79aa3d473",
+            "kind": "deposit",
+            "effect": "unclassified_change",
+            "question": "unknown",
+            "image": "33929d1990d392a0ffcb070065b7a2a8b01e018d3ce3bc0f831b5ad86b26a65b",
+            "state": "GAME_OVER",
+            "credit": 0
+          },
+          "exploration": {
+            "xy": [
+              16,
+              29
+            ],
+            "seal": "488080e269890f5b6427db745377e77516afffb9dc4fb1d0e23d533aa7ee4928",
+            "kind": "deposit",
+            "effect": "unclassified_change",
+            "question": "unknown",
+            "image": "709f266d41ad57656bdf063bd40df7bf5ac89b7d6d5c5a632735434f24faa498",
+            "state": "WIN",
+            "credit": 1
+          }
+        }
+      }
+    },
+    {
+      "variant": "B",
+      "spots": [
+        {
+          "n": 2,
+          "history": "74d802d80513cd6afc4f54857946b40110131e84e6552cd75018c71d31417b46",
+          "historical": [
+            31,
+            28
+          ],
+          "advice": {
+            "kind": "back",
+            "control": "31,55",
+            "cost": 1,
+            "why": "isolated_from_sample_and_emblem"
+          },
+          "attempt": {
+            "xy": [
+              31,
+              55
+            ],
+            "seal": "b8fb07fd6058408753b1f686d7f9351e4dbad7ffde16350c5726c1bf72cc3258",
+            "kind": "back",
+            "effect": "board",
+            "question": "unknown",
+            "image": "05cf2653344fac81e8a8db75505133f60221abeb0aec8e251f51362b6e2d3c6e",
+            "state": "NOT_FINISHED",
+            "credit": 0
+          },
+          "firstSameGrid": 5,
+          "localSaving": 3,
+          "conditionalCopy": null,
+          "withoutContrast": {
+            "kind": "back",
+            "control": "31,55",
+            "cost": 1,
+            "why": "isolated_from_sample_and_emblem"
+          }
+        },
+        {
+          "n": 7,
+          "history": "726d3f82b24aded27c416635ac597538c3c86d27e9ba35f21f1b91864815eaf8",
+          "historical": [
+            19,
+            7
+          ],
+          "advice": {
+            "kind": "back",
+            "control": "31,55",
+            "cost": 1,
+            "why": "same_receipt_control_restored_board"
+          },
+          "attempt": {
+            "xy": [
+              31,
+              55
+            ],
+            "seal": "af35f93051f8945051611999e65e154167cafd61f5af2e2e862edcc7a9264ec0",
+            "kind": "back",
+            "effect": "board",
+            "question": "unknown",
+            "image": "1494f638c85ced6976f301b60e0347b8f6a352a012ee5911125fc291db123ed8",
+            "state": "NOT_FINISHED",
+            "credit": 0
+          },
+          "firstSameGrid": 8,
+          "localSaving": 1,
+          "conditionalCopy": null,
+          "withoutContrast": {
+            "kind": "back",
+            "control": "31,55",
+            "cost": 1,
+            "why": "same_receipt_control_restored_board"
+          }
+        },
+        {
+          "n": 9,
+          "history": "b099d6ea23d7d44c760dfd37a06f93c4d16de76b7f789e937cec85943daafe0e",
+          "historical": [
+            31,
+            36
+          ],
+          "advice": {
+            "kind": "open",
+            "control": "31,52",
+            "cost": 1,
+            "why": "isolated_change_after_visit"
+          },
+          "attempt": {
+            "xy": [
+              31,
+              52
+            ],
+            "seal": "b02f15e6e44484c211a9bf0808248b7bb09f4d98639e1f1ac9e9875e29e10fa9",
+            "kind": "open",
+            "effect": "bank",
+            "question": "same",
+            "image": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486",
+            "state": "NOT_FINISHED",
+            "credit": 0
+          },
+          "firstSameGrid": 52,
+          "localSaving": 43,
+          "conditionalCopy": "47,39",
+          "withoutContrast": {
+            "kind": "hold",
+            "control": null,
+            "cost": 0,
+            "why": "no_access_evidence"
+          }
+        },
+        {
+          "n": 52,
+          "history": "5d6e6349e8caa0510b56b5ff50df237798c1a577e99b7b001b84e8e84bc483cf",
+          "historical": [
+            31,
+            61
+          ],
+          "advice": {
+            "kind": "open",
+            "control": "31,52",
+            "cost": 1,
+            "why": "isolated_change_after_visit"
+          },
+          "attempt": {
+            "xy": [
+              31,
+              52
+            ],
+            "seal": "78fa7aad143f67afe17fd19c2726b9f624d41c34886d0653142dc24d56318985",
+            "kind": "open",
+            "effect": "bank",
+            "question": "same",
+            "image": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486",
+            "state": "NOT_FINISHED",
+            "credit": 0
+          },
+          "firstSameGrid": 52,
+          "localSaving": 0,
+          "conditionalCopy": "47,39",
+          "withoutContrast": {
+            "kind": "hold",
+            "control": null,
+            "cost": 0,
+            "why": "no_access_evidence"
+          }
+        }
+      ],
+      "bank": {
+        "hold": {
+          "kind": "hold",
+          "control": null,
+          "cost": 0,
+          "why": "copy_exclude_or_passive"
+        },
+        "withoutRequestedFact": null,
+        "withoutOther": "47,39",
+        "contrasts": {
+          "copy": {
+            "xy": [
+              47,
+              39
+            ],
+            "seal": "2b0c7ef802f7821609cf9a43f13ba5a1f069ab5cc54a4dc7b3a2858c5d23bb2b",
+            "kind": "deposit",
+            "effect": "unclassified_change",
+            "question": "unknown",
+            "image": "709f266d41ad57656bdf063bd40df7bf5ac89b7d6d5c5a632735434f24faa498",
+            "state": "WIN",
+            "credit": 1
+          },
+          "opposite": {
+            "xy": [
+              16,
+              39
+            ],
+            "seal": "817bd4bf9fcf73917ffb4a4baf80355067a16dd08c648359149f4b99fb26cb33",
+            "kind": "deposit",
+            "effect": "unclassified_change",
+            "question": "unknown",
+            "image": "33929d1990d392a0ffcb070065b7a2a8b01e018d3ce3bc0f831b5ad86b26a65b",
+            "state": "GAME_OVER",
+            "credit": 0
+          },
+          "exploration": {
+            "xy": [
+              16,
+              29
+            ],
+            "seal": "7fdfe3530bc05fa8d5a69c4f5d891940eccb91f7d17002e3ed7eabba03fe8d05",
+            "kind": "deposit",
+            "effect": "unclassified_change",
+            "question": "unknown",
+            "image": "33929d1990d392a0ffcb070065b7a2a8b01e018d3ce3bc0f831b5ad86b26a65b",
+            "state": "GAME_OVER",
+            "credit": 0
+          }
+        }
+      }
+    }
+  ],
+  "forks": [
+    {
+      "variant": "A",
+      "prefix": [
+        [
+          10,
+          48
+        ],
+        [
+          36,
+          58
+        ]
+      ],
+      "history": "f48106186a4437ab73584d16f3bf35bdb03d5e2b2c27945136d3d547cf46023f",
+      "oneFact": {
+        "source": "d0b6421ee4e21a8f7e72bf8eaf7531872f164759eddacc73bab61a083ebfa774",
+        "value": "338cf0c804685319bff37f82f9efc93f1708eaf7b6085aaa784b31ef7a04fee3",
+        "prior": "0c975c8160ee6336e95941d11d242eccb6932adb4fd893826e10c0c22d463e1b",
+        "returned": "e2ffbaf3535deb34d0066e102b1af57dcba394fd5c487b0e346ef148e18b13ce",
+        "command": [
+          10,
+          48
+        ],
+        "control": "10,51",
+        "emblem": [
+          27,
+          17,
+          35,
+          27
+        ],
+        "patch": [
+          22,
+          29,
+          40,
+          47
+        ],
+        "format": "15/19x19"
+      },
+      "abstain": {
+        "cost": 0,
+        "phase": "board",
+        "answer": null
+      },
+      "trials": {
+        "immediate": {
+          "extra": [],
+          "cost": 1,
+          "pre": "3a0a16287d8453c4aeb5dc6abd6ea70d1cd17715deafeff50b7b8b56a6648783",
+          "action": {
+            "kind": "read",
+            "control": "52,51",
+            "cost": 1,
+            "why": "preserve_another_possible_request"
+          },
+          "checkingSample": {
+            "kind": "read",
+            "control": "52,51",
+            "cost": 1,
+            "why": "preserve_another_possible_request"
+          },
+          "changed": false,
+          "visited": 1,
+          "attempt": {
+            "xy": [
+              31,
+              52
+            ],
+            "seal": "62aada01901726084d7a6301bd5696121e6f282475e4afdd18940d94d6ea623d",
+            "kind": "open",
+            "effect": "inert",
+            "question": "unknown",
+            "image": "05cf2653344fac81e8a8db75505133f60221abeb0aec8e251f51362b6e2d3c6e",
+            "state": "NOT_FINISHED",
+            "credit": 0
+          },
+          "copy": null
+        },
+        "repeat": {
+          "extra": [
+            [
+              10,
+              48
+            ],
+            [
+              36,
+              58
+            ]
+          ],
+          "cost": 3,
+          "pre": "6168a566a4c5519383a94f24df5a9aac2773daf4c2a2af3c9b7832a1386465d0",
+          "action": {
+            "kind": "read",
+            "control": "52,51",
+            "cost": 1,
+            "why": "preserve_another_possible_request"
+          },
+          "checkingSample": {
+            "kind": "read",
+            "control": "52,51",
+            "cost": 1,
+            "why": "preserve_another_possible_request"
+          },
+          "changed": false,
+          "visited": 1,
+          "attempt": {
+            "xy": [
+              31,
+              52
+            ],
+            "seal": "a147fb49222eb6545df20e3ad86821e520629644bd56499d56757f9a0119f14f",
+            "kind": "open",
+            "effect": "inert",
+            "question": "unknown",
+            "image": "05cf2653344fac81e8a8db75505133f60221abeb0aec8e251f51362b6e2d3c6e",
+            "state": "NOT_FINISHED",
+            "credit": 0
+          },
+          "copy": null
+        },
+        "complete": {
+          "extra": [
+            [
+              52,
+              48
+            ],
+            [
+              31,
+              51
+            ]
+          ],
+          "cost": 3,
+          "pre": "8f710b0b86e31aeb131b4f543b6ddc1ebd23ba446413a9a9dc9d7b5e4b417dbb",
+          "action": {
+            "kind": "open",
+            "control": "31,52",
+            "cost": 1,
+            "why": "isolated_change_after_visit"
+          },
+          "checkingSample": {
+            "kind": "read",
+            "control": "10,51",
+            "cost": 1,
+            "why": "distinct_read_may_have_changed_sample"
+          },
+          "changed": true,
+          "visited": 2,
+          "attempt": {
+            "xy": [
+              31,
+              52
+            ],
+            "seal": "59beffec57fc1492b05ca0f3de6e403c45b344434ab3d10f6156cb63454f75a3",
+            "kind": "open",
+            "effect": "bank",
+            "question": "same",
+            "image": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486",
+            "state": "NOT_FINISHED",
+            "credit": 0
+          },
+          "copy": "16,39"
+        },
+        "retest": {
+          "extra": [
+            [
+              52,
+              48
+            ],
+            [
+              31,
+              51
+            ],
+            [
+              10,
+              48
+            ],
+            [
+              36,
+              58
+            ]
+          ],
+          "cost": 5,
+          "pre": "eef8ca5e61dbca1a146042a8fe546f850173cd9f28166194bc28f02e9bbb1897",
+          "action": {
+            "kind": "open",
+            "control": "31,52",
+            "cost": 1,
+            "why": "isolated_change_after_visit"
+          },
+          "checkingSample": {
+            "kind": "open",
+            "control": "31,52",
+            "cost": 1,
+            "why": "isolated_change_after_visit"
+          },
+          "changed": true,
+          "visited": 2,
+          "attempt": {
+            "xy": [
+              31,
+              52
+            ],
+            "seal": "f0df68d60cb4e73d7b27a50b662f0454a06d450ddb96b4aa8d08fc4c2eff8901",
+            "kind": "open",
+            "effect": "bank",
+            "question": "same",
+            "image": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486",
+            "state": "NOT_FINISHED",
+            "credit": 0
+          },
+          "copy": "16,39"
+        },
+        "blockedThenRepeat": {
+          "cost": 4,
+          "action": {
+            "kind": "read",
+            "control": "52,51",
+            "cost": 1,
+            "why": "preserve_another_possible_request"
+          },
+          "result": {
+            "xy": [
+              31,
+              52
+            ],
+            "seal": "72f46a611157cfeb0f8ffb70ee9f81ef10994a6782ccadb6d831fbc06d861a5e",
+            "kind": "open",
+            "effect": "inert",
+            "question": "unknown",
+            "image": "05cf2653344fac81e8a8db75505133f60221abeb0aec8e251f51362b6e2d3c6e",
+            "state": "NOT_FINISHED",
+            "credit": 0
+          }
+        },
+        "blockedThenComplete": {
+          "cost": 4,
+          "action": {
+            "kind": "open",
+            "control": "31,52",
+            "cost": 1,
+            "why": "isolated_change_after_visit"
+          },
+          "result": {
+            "xy": [
+              31,
+              52
+            ],
+            "seal": "59beffec57fc1492b05ca0f3de6e403c45b344434ab3d10f6156cb63454f75a3",
+            "kind": "open",
+            "effect": "bank",
+            "question": "same",
+            "image": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486",
+            "state": "NOT_FINISHED",
+            "credit": 0
+          }
+        }
+      }
+    },
+    {
+      "variant": "A",
+      "prefix": [
+        [
+          52,
+          48
+        ],
+        [
+          31,
+          51
+        ]
+      ],
+      "history": "f9df0729c0f6cf5bc541d461c4830083c6dc313badf1e7a6c2460298c76e9575",
+      "oneFact": {
+        "source": "a8a93aa0bdddfe9075b079b96326a68bd127a6d8224a4a15bf437317d48f822a",
+        "value": "0e4a704083f7a689e93ddcff2a7978d897ae32ccbec7890fae15351625d631e8",
+        "prior": "0c975c8160ee6336e95941d11d242eccb6932adb4fd893826e10c0c22d463e1b",
+        "returned": "232c2ad23679ab9323755f2a7b53ed6a11a34bdd0cf85477e89f98b2ec8cd38d",
+        "command": [
+          52,
+          48
+        ],
+        "control": "52,51",
+        "emblem": [
+          26,
+          17,
+          36,
+          27
+        ],
+        "patch": [
+          22,
+          29,
+          40,
+          47
+        ],
+        "format": "15/19x19"
+      },
+      "abstain": {
+        "cost": 0,
+        "phase": "board",
+        "answer": null
+      },
+      "trials": {
+        "immediate": {
+          "extra": [],
+          "cost": 1,
+          "pre": "b3773df58316db2ed283ddc3d841aa6338382e7ee6c21fab008bffce6cfbaabe",
+          "action": {
+            "kind": "read",
+            "control": "10,51",
+            "cost": 1,
+            "why": "possible_requested_value"
+          },
+          "checkingSample": {
+            "kind": "read",
+            "control": "10,51",
+            "cost": 1,
+            "why": "possible_requested_value"
+          },
+          "changed": false,
+          "visited": 1,
+          "attempt": {
+            "xy": [
+              31,
+              52
+            ],
+            "seal": "44dd3d7580b05cf37971dbea53a784c22aa3f901fe99027746934edc113cb955",
+            "kind": "open",
+            "effect": "inert",
+            "question": "unknown",
+            "image": "850cfd3d9659eb7cff8b02a9683fb94d2581660e37cd579104a2c06d90e1fd79",
+            "state": "NOT_FINISHED",
+            "credit": 0
+          },
+          "copy": null
+        },
+        "repeat": {
+          "extra": [
+            [
+              52,
+              48
+            ],
+            [
+              31,
+              51
+            ]
+          ],
+          "cost": 3,
+          "pre": "b3773df58316db2ed283ddc3d841aa6338382e7ee6c21fab008bffce6cfbaabe",
+          "action": {
+            "kind": "read",
+            "control": "10,51",
+            "cost": 1,
+            "why": "possible_requested_value"
+          },
+          "checkingSample": {
+            "kind": "read",
+            "control": "10,51",
+            "cost": 1,
+            "why": "possible_requested_value"
+          },
+          "changed": false,
+          "visited": 1,
+          "attempt": {
+            "xy": [
+              31,
+              52
+            ],
+            "seal": "44dd3d7580b05cf37971dbea53a784c22aa3f901fe99027746934edc113cb955",
+            "kind": "open",
+            "effect": "inert",
+            "question": "unknown",
+            "image": "850cfd3d9659eb7cff8b02a9683fb94d2581660e37cd579104a2c06d90e1fd79",
+            "state": "NOT_FINISHED",
+            "credit": 0
+          },
+          "copy": null
+        },
+        "complete": {
+          "extra": [
+            [
+              10,
+              48
+            ],
+            [
+              36,
+              58
+            ]
+          ],
+          "cost": 3,
+          "pre": "a4a812f441023bbbda6d700248a9fcdb9173bae539947767201108c96b56643f",
+          "action": {
+            "kind": "open",
+            "control": "31,52",
+            "cost": 1,
+            "why": "isolated_change_after_visit"
+          },
+          "checkingSample": {
+            "kind": "open",
+            "control": "31,52",
+            "cost": 1,
+            "why": "isolated_change_after_visit"
+          },
+          "changed": true,
+          "visited": 2,
+          "attempt": {
+            "xy": [
+              31,
+              52
+            ],
+            "seal": "499c42d3fdcce37a4959ee2a42b2a08eab4ed719884d5f38d22c26918ba1bb10",
+            "kind": "open",
+            "effect": "bank",
+            "question": "same",
+            "image": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486",
+            "state": "NOT_FINISHED",
+            "credit": 0
+          },
+          "copy": "16,39"
+        },
+        "retest": {
+          "extra": [
+            [
+              10,
+              48
+            ],
+            [
+              36,
+              58
+            ],
+            [
+              52,
+              48
+            ],
+            [
+              31,
+              51
+            ]
+          ],
+          "cost": 5,
+          "pre": "a4a812f441023bbbda6d700248a9fcdb9173bae539947767201108c96b56643f",
+          "action": {
+            "kind": "open",
+            "control": "31,52",
+            "cost": 1,
+            "why": "isolated_change_after_visit"
+          },
+          "checkingSample": {
+            "kind": "open",
+            "control": "31,52",
+            "cost": 1,
+            "why": "isolated_change_after_visit"
+          },
+          "changed": true,
+          "visited": 2,
+          "attempt": {
+            "xy": [
+              31,
+              52
+            ],
+            "seal": "499c42d3fdcce37a4959ee2a42b2a08eab4ed719884d5f38d22c26918ba1bb10",
+            "kind": "open",
+            "effect": "bank",
+            "question": "same",
+            "image": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486",
+            "state": "NOT_FINISHED",
+            "credit": 0
+          },
+          "copy": "16,39"
+        },
+        "blockedThenRepeat": {
+          "cost": 4,
+          "action": {
+            "kind": "read",
+            "control": "10,51",
+            "cost": 1,
+            "why": "possible_requested_value"
+          },
+          "result": {
+            "xy": [
+              31,
+              52
+            ],
+            "seal": "195b5b8225c2651b8d4385fccc04a2a3ce6eee895fa1a2d4f9e6fac02d7d9aee",
+            "kind": "open",
+            "effect": "inert",
+            "question": "unknown",
+            "image": "850cfd3d9659eb7cff8b02a9683fb94d2581660e37cd579104a2c06d90e1fd79",
+            "state": "NOT_FINISHED",
+            "credit": 0
+          }
+        },
+        "blockedThenComplete": {
+          "cost": 4,
+          "action": {
+            "kind": "open",
+            "control": "31,52",
+            "cost": 1,
+            "why": "isolated_change_after_visit"
+          },
+          "result": {
+            "xy": [
+              31,
+              52
+            ],
+            "seal": "499c42d3fdcce37a4959ee2a42b2a08eab4ed719884d5f38d22c26918ba1bb10",
+            "kind": "open",
+            "effect": "bank",
+            "question": "same",
+            "image": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486",
+            "state": "NOT_FINISHED",
+            "credit": 0
+          }
+        }
+      }
+    },
+    {
+      "variant": "B",
+      "prefix": [
+        [
+          10,
+          48
+        ],
+        [
+          36,
+          58
+        ]
+      ],
+      "history": "680a9d3491adf30c01ced8e8a95aa8a4af2970c7b8592ac0dd9a51896817280b",
+      "oneFact": {
+        "source": "d0b6421ee4e21a8f7e72bf8eaf7531872f164759eddacc73bab61a083ebfa774",
+        "value": "0e4a704083f7a689e93ddcff2a7978d897ae32ccbec7890fae15351625d631e8",
+        "prior": "0c975c8160ee6336e95941d11d242eccb6932adb4fd893826e10c0c22d463e1b",
+        "returned": "df8e770698e522543dec56dc48959e12122760fca7c9a6f7f2d183de3d729f64",
+        "command": [
+          10,
+          48
+        ],
+        "control": "10,51",
+        "emblem": [
+          27,
+          17,
+          35,
+          27
+        ],
+        "patch": [
+          22,
+          29,
+          40,
+          47
+        ],
+        "format": "15/19x19"
+      },
+      "abstain": {
+        "cost": 0,
+        "phase": "board",
+        "answer": null
+      },
+      "trials": {
+        "immediate": {
+          "extra": [],
+          "cost": 1,
+          "pre": "724810685c18655cc03208310d90e9120dc00ad649c7e0bb2657340db430464d",
+          "action": {
+            "kind": "read",
+            "control": "52,51",
+            "cost": 1,
+            "why": "preserve_another_possible_request"
+          },
+          "checkingSample": {
+            "kind": "read",
+            "control": "52,51",
+            "cost": 1,
+            "why": "preserve_another_possible_request"
+          },
+          "changed": false,
+          "visited": 1,
+          "attempt": {
+            "xy": [
+              31,
+              52
+            ],
+            "seal": "0f8372dce04c8be95898b1153a2027f531cc3d467febc92e503d089f65870687",
+            "kind": "open",
+            "effect": "inert",
+            "question": "unknown",
+            "image": "05cf2653344fac81e8a8db75505133f60221abeb0aec8e251f51362b6e2d3c6e",
+            "state": "NOT_FINISHED",
+            "credit": 0
+          },
+          "copy": null
+        },
+        "repeat": {
+          "extra": [
+            [
+              10,
+              48
+            ],
+            [
+              36,
+              58
+            ]
+          ],
+          "cost": 3,
+          "pre": "77e871badcb881d0300ab68f6c7600b8c7b7f0456ac94886966aa65fa5f68a09",
+          "action": {
+            "kind": "read",
+            "control": "52,51",
+            "cost": 1,
+            "why": "preserve_another_possible_request"
+          },
+          "checkingSample": {
+            "kind": "read",
+            "control": "52,51",
+            "cost": 1,
+            "why": "preserve_another_possible_request"
+          },
+          "changed": false,
+          "visited": 1,
+          "attempt": {
+            "xy": [
+              31,
+              52
+            ],
+            "seal": "f9aacfbc05b143aa87a58c08854cfb0cc70b867867469a4c5ef2f4e292b90bdc",
+            "kind": "open",
+            "effect": "inert",
+            "question": "unknown",
+            "image": "05cf2653344fac81e8a8db75505133f60221abeb0aec8e251f51362b6e2d3c6e",
+            "state": "NOT_FINISHED",
+            "credit": 0
+          },
+          "copy": null
+        },
+        "complete": {
+          "extra": [
+            [
+              52,
+              48
+            ],
+            [
+              31,
+              51
+            ]
+          ],
+          "cost": 3,
+          "pre": "1fd44b942e1766aa1bd95b153e6d002263764552bbec313280421f0cf6cc06c4",
+          "action": {
+            "kind": "open",
+            "control": "31,52",
+            "cost": 1,
+            "why": "isolated_change_after_visit"
+          },
+          "checkingSample": {
+            "kind": "read",
+            "control": "10,51",
+            "cost": 1,
+            "why": "distinct_read_may_have_changed_sample"
+          },
+          "changed": true,
+          "visited": 2,
+          "attempt": {
+            "xy": [
+              31,
+              52
+            ],
+            "seal": "b02f15e6e44484c211a9bf0808248b7bb09f4d98639e1f1ac9e9875e29e10fa9",
+            "kind": "open",
+            "effect": "bank",
+            "question": "same",
+            "image": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486",
+            "state": "NOT_FINISHED",
+            "credit": 0
+          },
+          "copy": "47,39"
+        },
+        "retest": {
+          "extra": [
+            [
+              52,
+              48
+            ],
+            [
+              31,
+              51
+            ],
+            [
+              10,
+              48
+            ],
+            [
+              36,
+              58
+            ]
+          ],
+          "cost": 5,
+          "pre": "6356fa1a0ac95fc4befb6b921030c7a528f63de79f3fabb066f92857e28ffa24",
+          "action": {
+            "kind": "open",
+            "control": "31,52",
+            "cost": 1,
+            "why": "isolated_change_after_visit"
+          },
+          "checkingSample": {
+            "kind": "open",
+            "control": "31,52",
+            "cost": 1,
+            "why": "isolated_change_after_visit"
+          },
+          "changed": true,
+          "visited": 2,
+          "attempt": {
+            "xy": [
+              31,
+              52
+            ],
+            "seal": "78fa7aad143f67afe17fd19c2726b9f624d41c34886d0653142dc24d56318985",
+            "kind": "open",
+            "effect": "bank",
+            "question": "same",
+            "image": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486",
+            "state": "NOT_FINISHED",
+            "credit": 0
+          },
+          "copy": "47,39"
+        },
+        "blockedThenRepeat": {
+          "cost": 4,
+          "action": {
+            "kind": "read",
+            "control": "52,51",
+            "cost": 1,
+            "why": "preserve_another_possible_request"
+          },
+          "result": {
+            "xy": [
+              31,
+              52
+            ],
+            "seal": "6c1de7fbc84da8f3751756fd75ba9c41831650b613384ffeb0f55b6782799960",
+            "kind": "open",
+            "effect": "inert",
+            "question": "unknown",
+            "image": "05cf2653344fac81e8a8db75505133f60221abeb0aec8e251f51362b6e2d3c6e",
+            "state": "NOT_FINISHED",
+            "credit": 0
+          }
+        },
+        "blockedThenComplete": {
+          "cost": 4,
+          "action": {
+            "kind": "open",
+            "control": "31,52",
+            "cost": 1,
+            "why": "isolated_change_after_visit"
+          },
+          "result": {
+            "xy": [
+              31,
+              52
+            ],
+            "seal": "b02f15e6e44484c211a9bf0808248b7bb09f4d98639e1f1ac9e9875e29e10fa9",
+            "kind": "open",
+            "effect": "bank",
+            "question": "same",
+            "image": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486",
+            "state": "NOT_FINISHED",
+            "credit": 0
+          }
+        }
+      }
+    },
+    {
+      "variant": "B",
+      "prefix": [
+        [
+          52,
+          48
+        ],
+        [
+          31,
+          51
+        ]
+      ],
+      "history": "f9df0729c0f6cf5bc541d461c4830083c6dc313badf1e7a6c2460298c76e9575",
+      "oneFact": {
+        "source": "a8a93aa0bdddfe9075b079b96326a68bd127a6d8224a4a15bf437317d48f822a",
+        "value": "0e4a704083f7a689e93ddcff2a7978d897ae32ccbec7890fae15351625d631e8",
+        "prior": "0c975c8160ee6336e95941d11d242eccb6932adb4fd893826e10c0c22d463e1b",
+        "returned": "232c2ad23679ab9323755f2a7b53ed6a11a34bdd0cf85477e89f98b2ec8cd38d",
+        "command": [
+          52,
+          48
+        ],
+        "control": "52,51",
+        "emblem": [
+          26,
+          17,
+          36,
+          27
+        ],
+        "patch": [
+          22,
+          29,
+          40,
+          47
+        ],
+        "format": "15/19x19"
+      },
+      "abstain": {
+        "cost": 0,
+        "phase": "board",
+        "answer": null
+      },
+      "trials": {
+        "immediate": {
+          "extra": [],
+          "cost": 1,
+          "pre": "b3773df58316db2ed283ddc3d841aa6338382e7ee6c21fab008bffce6cfbaabe",
+          "action": {
+            "kind": "read",
+            "control": "10,51",
+            "cost": 1,
+            "why": "possible_requested_value"
+          },
+          "checkingSample": {
+            "kind": "read",
+            "control": "10,51",
+            "cost": 1,
+            "why": "possible_requested_value"
+          },
+          "changed": false,
+          "visited": 1,
+          "attempt": {
+            "xy": [
+              31,
+              52
+            ],
+            "seal": "44dd3d7580b05cf37971dbea53a784c22aa3f901fe99027746934edc113cb955",
+            "kind": "open",
+            "effect": "inert",
+            "question": "unknown",
+            "image": "850cfd3d9659eb7cff8b02a9683fb94d2581660e37cd579104a2c06d90e1fd79",
+            "state": "NOT_FINISHED",
+            "credit": 0
+          },
+          "copy": null
+        },
+        "repeat": {
+          "extra": [
+            [
+              52,
+              48
+            ],
+            [
+              31,
+              51
+            ]
+          ],
+          "cost": 3,
+          "pre": "b3773df58316db2ed283ddc3d841aa6338382e7ee6c21fab008bffce6cfbaabe",
+          "action": {
+            "kind": "read",
+            "control": "10,51",
+            "cost": 1,
+            "why": "possible_requested_value"
+          },
+          "checkingSample": {
+            "kind": "read",
+            "control": "10,51",
+            "cost": 1,
+            "why": "possible_requested_value"
+          },
+          "changed": false,
+          "visited": 1,
+          "attempt": {
+            "xy": [
+              31,
+              52
+            ],
+            "seal": "44dd3d7580b05cf37971dbea53a784c22aa3f901fe99027746934edc113cb955",
+            "kind": "open",
+            "effect": "inert",
+            "question": "unknown",
+            "image": "850cfd3d9659eb7cff8b02a9683fb94d2581660e37cd579104a2c06d90e1fd79",
+            "state": "NOT_FINISHED",
+            "credit": 0
+          },
+          "copy": null
+        },
+        "complete": {
+          "extra": [
+            [
+              10,
+              48
+            ],
+            [
+              36,
+              58
+            ]
+          ],
+          "cost": 3,
+          "pre": "5e700455a3c16bfa611e55d5d6b2b52c03c00fdc32de2e4fe53435374bfa8374",
+          "action": {
+            "kind": "open",
+            "control": "31,52",
+            "cost": 1,
+            "why": "isolated_change_after_visit"
+          },
+          "checkingSample": {
+            "kind": "open",
+            "control": "31,52",
+            "cost": 1,
+            "why": "isolated_change_after_visit"
+          },
+          "changed": true,
+          "visited": 2,
+          "attempt": {
+            "xy": [
+              31,
+              52
+            ],
+            "seal": "5da877eb984e1aeff0ce94cbb09868cc2888769facd7133d77cd467e0a8b1880",
+            "kind": "open",
+            "effect": "bank",
+            "question": "same",
+            "image": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486",
+            "state": "NOT_FINISHED",
+            "credit": 0
+          },
+          "copy": "47,39"
+        },
+        "retest": {
+          "extra": [
+            [
+              10,
+              48
+            ],
+            [
+              36,
+              58
+            ],
+            [
+              52,
+              48
+            ],
+            [
+              31,
+              51
+            ]
+          ],
+          "cost": 5,
+          "pre": "5e700455a3c16bfa611e55d5d6b2b52c03c00fdc32de2e4fe53435374bfa8374",
+          "action": {
+            "kind": "open",
+            "control": "31,52",
+            "cost": 1,
+            "why": "isolated_change_after_visit"
+          },
+          "checkingSample": {
+            "kind": "open",
+            "control": "31,52",
+            "cost": 1,
+            "why": "isolated_change_after_visit"
+          },
+          "changed": true,
+          "visited": 2,
+          "attempt": {
+            "xy": [
+              31,
+              52
+            ],
+            "seal": "5da877eb984e1aeff0ce94cbb09868cc2888769facd7133d77cd467e0a8b1880",
+            "kind": "open",
+            "effect": "bank",
+            "question": "same",
+            "image": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486",
+            "state": "NOT_FINISHED",
+            "credit": 0
+          },
+          "copy": "47,39"
+        },
+        "blockedThenRepeat": {
+          "cost": 4,
+          "action": {
+            "kind": "read",
+            "control": "10,51",
+            "cost": 1,
+            "why": "possible_requested_value"
+          },
+          "result": {
+            "xy": [
+              31,
+              52
+            ],
+            "seal": "195b5b8225c2651b8d4385fccc04a2a3ce6eee895fa1a2d4f9e6fac02d7d9aee",
+            "kind": "open",
+            "effect": "inert",
+            "question": "unknown",
+            "image": "850cfd3d9659eb7cff8b02a9683fb94d2581660e37cd579104a2c06d90e1fd79",
+            "state": "NOT_FINISHED",
+            "credit": 0
+          }
+        },
+        "blockedThenComplete": {
+          "cost": 4,
+          "action": {
+            "kind": "open",
+            "control": "31,52",
+            "cost": 1,
+            "why": "isolated_change_after_visit"
+          },
+          "result": {
+            "xy": [
+              31,
+              52
+            ],
+            "seal": "5da877eb984e1aeff0ce94cbb09868cc2888769facd7133d77cd467e0a8b1880",
+            "kind": "open",
+            "effect": "bank",
+            "question": "same",
+            "image": "31f3067d4af051a3e165efc78b406be6ae4fefa65fb428d160eac73e3b47c486",
+            "state": "NOT_FINISHED",
+            "credit": 0
+          }
+        }
+      }
+    }
+  ]
+}
