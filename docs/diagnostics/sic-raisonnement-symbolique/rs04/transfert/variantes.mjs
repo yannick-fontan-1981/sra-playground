@@ -85,10 +85,10 @@ if(jeuDeTest==='ressources'){
   }
 }else for(const [num,v] of sites.entries()){
   const niveau=structuredClone(spec);
-  if(jeuDeTest==='pénurie')niveau.rows[1]=niveau.rows[1].replace('o','.');
+  if(['pénurie','combiné'].includes(jeuDeTest))niveau.rows[1]=niveau.rows[1].replace('o','.');
   // Extension de la rive en amont de la dernière plateforme.
   // Même liste de commandes que sur la grille initiale.
-  if(jeuDeTest==='extension')niveau.rows[7]=niveau.rows[7].replace('~~~~~~~~.','~~~~~~~..');
+  if(['extension','combiné'].includes(jeuDeTest))niveau.rows[7]=niveau.rows[7].replace('~~~~~~~~.','~~~~~~~..');
   const cible={x:v%64,y:v>>6};
   niveau.circuits.find(c=>c.id==='sortie').buttons=[cible];
   const r=await tester(niveau,num);

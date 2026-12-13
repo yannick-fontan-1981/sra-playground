@@ -3,7 +3,7 @@ import {registerHooks} from 'node:module';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync,writeFileSync} from 'node:fs';
 const [mode,jeu,sortie]=process.argv.slice(2);
-assert.ok(['avec','sans','local','secours'].includes(mode)&&['10','11','variantes','ressources','transfert','pénurie','extension'].includes(jeu));
+assert.ok(['avec','sans','local','secours'].includes(mode)&&['10','11','variantes','ressources','transfert','pénurie','extension','combiné'].includes(jeu));
 assert.ok(sortie&&!existsSync(sortie)&&!existsSync(sortie+'.json'));
 const traces=[];
 const précédents=new Map();
@@ -76,7 +76,7 @@ globalThis.rs04b=(scene,input,origine)=>{
 };
 try{
   if(jeu==='transfert')await import('../../../sic-bca-experiment/bca28/transfert.mjs');
-  else if(jeu==='variantes'||jeu==='ressources'||jeu==='pénurie'||jeu==='extension')await import('./variantes.mjs');
+  else if(jeu==='variantes'||jeu==='ressources'||jeu==='pénurie'||jeu==='extension'||jeu==='combiné')await import('./variantes.mjs');
   else{
     const [depth,cap]=jeu==='10'?['7','150']:['5','240'];
     Object.assign(process.env,{SIC_STUDY_CONTINUITY:'1',SIC_STUDY_WORKERS:'1',SIC_STUDY_SOLVER:'sic'});
