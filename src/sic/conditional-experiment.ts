@@ -249,6 +249,7 @@ export function createConditionalExperiment(): NativeFamily<Trial> {
         models: p.belief.models,
         evidence: p.belief.proof,
         candidates: p.ranking.options,
+        ...(p.ranking.information ? { information: p.ranking.information } : {}),
         returned: next?.values ?? null,
         verdicts: checked.verdicts,
         boundary,
