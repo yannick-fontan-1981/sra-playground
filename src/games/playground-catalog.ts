@@ -6,7 +6,15 @@ export type PlaygroundEntry = Omit<GameCatalogEntry, 'group'> & {
   group: GameCatalogEntry['group'] | 'experimental';
 };
 const path='experiments/sic-g03-r04/arc3-v3/engine.mjs';
-export const EXPERIMENTAL_GAMES: readonly PlaygroundEntry[] = [{
+const signalPath='src/games/signal/round.ts';
+const signal=(code:string,name:string,description:string):PlaygroundEntry=>({
+  code,id:code.toLowerCase()+'-signal-v1',name,description,group:'experimental',family:'signal',levels:6,
+  availability:'playable',sourcePath:signalPath,sourceUrl:SOURCE_REPOSITORY+'/blob/main/'+signalPath
+});
+export const EXPERIMENTAL_GAMES: readonly PlaygroundEntry[] = [
+  signal('RLAI','Les Relais','Allumez tous les relais avant de vider la batterie.'),
+  signal('RSRV','La Réserve','Remplissez les trois cuves sans dépasser leurs capacités.'),
+{
   code: 'PRSM', id: 'prsm-arc3-v3', name: 'Prismes', group: 'experimental',
   family: 'prismes', levels: 6, availability: 'playable',
   description: 'A visual circuit puzzle in six levels.',
