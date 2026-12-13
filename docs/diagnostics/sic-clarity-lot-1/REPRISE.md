@@ -230,3 +230,7 @@ La PR #338 a livré HANO pendant la qualification. Contrôler l’arbre de fusio
 ### C12 · Exigence de la base actualisée
 
 Le candidat f5af6c0c est vert en [continuité](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49063379885) et [strict](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49063379877). GitHub exige aussi la vérification du rapprochement sur la nouvelle base, depuis la livraison de la PR #338. Intégrer 86d017595074beaf93dee3e555c12a16639c9ad1, en conservant ses 180 admissions HANO et les 179 signatures EVAS recalculées sur l’arbre combiné fc38b0d0d6efea2f1dd37cccb95b960bcfbbe986. La seule différence supplémentaire est ce point de reprise. Reprendre la PR #341, sans écrasement du site v399.
+
+### C12 · Intégration des contacts du lot 2
+
+La PR #339 a intégré 35 retours de contact supplémentaires sur d1d623beb6d42fd407e46dc4c655a24e5fe2fdc1. Fusion des deux lecteurs dans decision-reading.ts sans conflit. Le contact ordered_contact conserve sa branche dédiée, les lectures temporelles restent réservées aux décisions lit-route. Rejouer Chromium sur la source commune avec les 179 signatures inchangées et les contrôles des quatre catalogues avant de publier.

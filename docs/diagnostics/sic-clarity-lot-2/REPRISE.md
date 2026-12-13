@@ -1,14 +1,60 @@
-# C14 · Synchronisation du lot 5 avant fusion de #333
+# C15 · Synchronisation finale de la PR #339 avec HANO
 
-Main `a89ff0b3177bc2a110f6f2897311c7a4fb417103` vient d’intégrer #332. Les 15 nouvelles signatures sont des ajouts sur cases vides, 5 Why SS09 et 10 Observed LS20. Toutes les autres cases sont identiques. La projection historique valide les 15 signatures et l'empreinte de leur relevé avant de reconstruire le parent. Le rendu garde l'intégralité des nouvelles décisions. SS07 inchangé.
+- La PR #338 a livré le lot 4 en v399 pendant la qualification. Main `86d017595074beaf93dee3e555c12a16639c9ad1` et la source Sites `26d301ba913635811116e76fbf7569f1699e7c48` partagent l'arbre `61b1c163f767a3df2853ce6d5297c34718e8bc80`. Les 21 fichiers intégrés sont disjoints du lot 2. Les 180 admissions HANO sont conservées, sans gain pour le lot 2.
+- Le contrôle des producteurs et des registres utilise ce main sur la branche et le parent réel de la fusion sur main, afin de contrôler les nouveaux registres installés. Les empreintes historiques de C14 demeurent celles de la source qualifiée. Réutiliser les propositions abbfdd63 et les preuves de provenance 49063358253.
+- Le contrôle de navigation sur `07ffe67b` inclut tous les niveaux. Dans le premier contrôle inter-niveaux, le retour vers A101 après la consultation du niveau 1 échoue, car le contrôle n'a pas envoyé l'événement de changement du niveau qui met à jour la plage des actions. Voir 49064113153, archive 16655681184. Déclencher les événements du formulaire, contrôler chaque destination et, si le panneau est en reconstruction, reprendre la navigation par les contrôles visibles. Vérifier le nouveau rendu de la même façon sur les sources combinées. Réserver la publication au paquet intégré signé par source.txt et files.sha256.
 
-La première qualification de #333 est passée sur les cinq runs cités dans [le bilan](campaign-14/BILAN.md) y compris la continuité 49009190918, 30 jobs réussis. Le contrôle obligatoire de la nouvelle combinaison reste à effectuer. Neuf téléchargements de dépendances avaient échoué avant le jeu. Seules les erreurs réseau transitoires de la préparation font désormais l'objet de deux nouvelles tentatives au maximum. Aucun budget de jeu ou contrôle de contenu modifié. Vérifier sur ce nouveau SHA les trois contrôles du lot, la continuité et les rejeux stricts avant fusion.
+# C15 · PR #339 · Liens entre les niveaux
 
-# C14 · PR #333 · Avant intégration
+Les contrôles C15 sur 620ddb96 ont réussi (49063358253, archive 16654862744). 63 comparaisons de producteurs, dont 12 écarts historiques, aucun écart entre main et le candidat. Les registres suivis, leur régénération et les différences binaires sont identiques entre les deux branches. Le témoin historique est 16634537584.
 
-Source qualifiée du lot 2 `012b9c07083e827aef140d3cff0d22d441ae111d`, main inclus `180c8213941a24358a4680f39386bac57af3c449`. [Bilan et protocole](campaign-14/BILAN.md) · [Table des 22 jeux](campaign-14/counts.json). Archives GitHub Actions 16633661184 et 16633082297. Le panel intégral et les dix rejeux stricts sont passés. La continuité 49009190918 doit réussir avec les mêmes seuils après reprise des téléchargements interrompus. Ne pas changer la source de la PR durant cette validation.
+La première exécution 49061984329, archive 16655365643, donne 143 niveaux et 3 888 actions aux budgets initiaux sur abbfdd63. Les 11 629 champs hors cible sont identiques. 35 Observed SK48 changent, les 35 passent de préécrit à composé. Le contrôle du navigateur a échoué sur A158 après avoir examiné 117 images et 208 liens du niveau courant. La capture montre six liens vers d'autres niveaux. L'origine de A158 est le retour de A157, action du niveau 5 dont l'observation ouvre le niveau 6.
 
-Au total, 10 420 champs composés, 1 244 préécrits dont 398 Why, 109 Check et 737 Observed. CGWL a 448 composés, 53 orange et une note réévaluée de 4,7/5. Les autres notes sont reconduites. La baisse de 724 par rapport au main synchronisé inclut 673 restaurations et 51 nouveautés. Site antérieur v391, source `3bf3d6e326da4ec4cb256c1235f300987287807e`. Refaire le build après fusion. Ne pas publier le build de vérification.
+Le nouveau contrôle du résumé ordinaire vérifie 436 références tirées du reçu de lecture 16539490157, y compris les liens vers un autre niveau et les plateaux initiaux. Il impose le libellé, l'empreinte publique, le niveau source et le focus de destination après activation. Les assertions sur les couleurs, images et 208 liens locaux sont conservées. Seul le contrôle évolue. Attendre le passage de cette version et les contrôles de PR avant fusion.
+
+# C15 · PR #339 · Point de contrôle avant intégration
+
+La v398 `f062fb4cf4c17b1a9814a6c83b1815f394f3b070` et le main de synchronisation ont le même arbre `0de6050a74e7400c498414e8ee6a364917e573e6`. Les 22 fichiers de la PR sont confirmés à la première tête `8e003f21`. La production reste celle de `abbfdd63`. Reprendre les contrôles de la dernière tête de PR.
+
+Le premier passage C15 49062430689 valide les propositions, les retraits et les positions partagées. Le contrôle de provenance s'arrête sur resolution-reasoning.ts. Après C14, main précise le titre d'une étape d’approche avant une interaction. L’empreinte de ce producteur passe de ecc12635 à 280d5ba4. [Contrôle des parents](campaign-15/parents.mjs) exige l'empreinte de main pour chacun des producteurs actuels comparés et l'empreinte C14 sur sa source originale. Il conserve tous les tests, les imports et les résultats du moteur courant. Le résultat doit correspondre au certificat archivé 16634537584. Les signatures historiques et les fichiers exécutés ne sont pas modifiés.
+
+# C15 · Contrôles avant fusion
+
+- Production `abbfdd633e980757a704dd7aec67b2304f3b9d1f`. Comparaison sur le SHA synchronisé `438037fda6e402e9d275f8f7cca2da5dec1d002f` réussie dans 49060880900, archive 16654456361. Les 3 888 lignes du résumé ordinaire concordent intégralement avec la v392. 10 420 composés et 1 244 orange. Aucun gain, aucune régression imputable à main sur les 22 jeux.
+- Contrôle ordinaire et strict 49061984329 en cours. C14 49061984340 réussi. Même dérive du générateur dans 49061984352 que dans 49060880872, 85 145 insertions et 150 822 suppressions sur deux fichiers. Le workflow C15 compare les produits de deux reconstructions indépendantes ainsi que les registres suivis et leurs écarts binaires. Seules les admissions suivies dans Git sont utilisées dans le build.
+- Relecture native des 100 replis et tests négatifs réussis localement. Le script [compare.mjs](campaign-15/compare.mjs) compare les deux archives ordinaires, en exigeant la conservation de chaque champ non ciblé.
+
+# C15 · Candidat à contrôler depuis L1
+
+Sur les 100 Observed orange de SK48, les deux lectures de la comparaison de contact produisent 14 + 21 propositions. Le garde natif et les deux observations sont nécessaires. Les couleurs sont retrouvées par position unique. Les copies ne sont jamais appariées individuellement sur les supports croisés. Les gestes A124, A157, A158 et A261 restent préécrits. A291 et A302 ne passent pas la relecture. [Propositions](campaign-15/verdicts.json).
+
+Les tests négatifs et la comparaison des 22 jeux doivent réussir avant intégration. Le générateur des deux fichiers choice-rationale-reviewed diverge déjà sur le témoin de synchronisation (49060880872). Comparer séparément son produit et les registres suivis par Git, sans substitution. Le contrôle ciblé 49060881007 réussit. Ne créditer aucune restauration comme gain.
+
+# C15 · Synchronisation et mesure avant modification
+
+- Fusion de main `d4ea40169ff5b5bba31714f8d91048ad0f0aa6f3` dans le lot 2 à `438037fda6e402e9d275f8f7cca2da5dec1d002f`. Les douze fichiers propres à la livraison v392 sont conservés. Site v398 à l’ouverture, source `f062fb4cf4c17b1a9814a6c83b1815f394f3b070`.
+- Mesure initiale ordinaire et stricte des 22 jeux 49060880900, contrôles de conservation 49060880872 et preuves C14 49060881007 en cours. Comparer à l’archive 16636106339 avant de compter les gains. Aucun changement de production dans cette étape.
+- Étude ciblée du seul Observed de l’ordre des contacts. Sur les reçus 16460451199, le contrôle natif confirme A105 et A112–115. L’encre absente des destinations exige de recouper les pièces avec les images. A124, A157 et A158 ne confirment pas ces positions.
+
+# SIC lot 2 · C14 terminée · Site v392
+
+[PR #333](https://github.com/yannick-fontan-1981/sra-playground/pull/333) · [Bilan](campaign-14/BILAN.md) · [Compteurs et durées](campaign-14/qualification.json) · [Livraison, captures et limite de vérification](delivery/site-392/README.md).
+
+- Dernière tête de code contrôlée `bdfae73ab332371d27bad1bd07a42b97ff8cc111`. Fusion sur main `a22b9f0d2ca7e84a5db92985772c2870cb44f06c`. Source Sites `b851339fed51b759bf68bcca80f0289c1e2dfdf7`, version 392. Même arbre Git `6b7f0c2e39a42d4c67610430359a8517d85fe433`. Les reçus de livraison sont sur la branche du lot.
+- Après fusion, les 30 jobs de continuité 49019507644 et les 11 jobs de rejeu strict 49019507436 ont tous réussi. Archive stricte 16636741663. Reconstruction 49019507518, archive 16635368526. 512 fichiers vérifiés. Même URL et accès propriétaire.
+- Vérification HTTP sur le domaine privé, puis [Chromium après livraison](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49020298049) sur le paquet intégré comparé aux 40 ressources réellement servies, archive 16636232812. Le navigateur géré manquait pour une interaction directe dans la page privée. Les 12 niveaux de CGWL et UPST sont gagnés depuis L1. Les 717 champs correspondent au passage de qualification. A21, A25, A26, A29, A55 ont 15 images et 29 liens vérifiés. Observed A26 reste orange.
+- C14 concerne CGWL uniquement. Au total 143 niveaux, 3 888 gestes et 11 664 champs. 10 420 composés et 1 244 orange, soit 398 Why, 109 Check, 737 Observed. 673 restaurations liées aux intégrations et 51 gains nouveaux. CGWL 448/53, note maintenue à 4,7/5. Autres notes reconduites.
+- Suite proposée pour C15, SK48 niveau 4 sur l'ordre du contact. A105, A112–115 puis A118–119, A121–122 et A124. Sur 44 Observed décisifs seuls en orange, 41 se rattachent à la famille P07. Ne pas extrapoler à partir du seul nom de famille. Examiner les preuves action par action. A157 ambigu et A158 témoin. Utiliser campaign-13/checks/proofs.json, candidate-fields.json et candidate-absence.json, le reçu F natif 16460451199 du run 48653889696 et le rendu ordinaire 16636106339.
+- Le générateur historique C13 sur le nouveau producteur signale COLM A39. Voir la section suivante pour la double preuve. Ne pas substituer un nouveau registre au registre historique.
+
+# C14 · Revalidation après #332 · PR #333
+
+Qualification finale sur `bdfae73ab332371d27bad1bd07a42b97ff8cc111`, arbre `6b7f0c2e39a42d4c67610430359a8517d85fe433`, avec `a89ff0b3177bc2a110f6f2897311c7a4fb417103`. Comparaison intégrale des lignes des 22 jeux avec le premier passage. Les 3 888 actions, les 11 664 champs et les cinq captures de CGWL sont inchangés. Bilan 10 420 composés et 1 244 orange, dont 398 Why, 109 Check et 737 Observed. Aucun champ absent. Détail dans [le relevé final](campaign-14/qualification.json).
+
+- Rendu et rejeux des 22 jeux 49016180769, archive 16636106339. 143/143. Durée murale de 1 522,776 s du plan à la fin de l'agrégat. Pic de 6 groupes. Natif cumulé 1 366,603 s, décompté 1 311,479 s. Chromium cumulé 2 115,409 s, pic de 4.
+- Conservation 49016180763, archive 16634537584. Build comparatif 16634014232. Contrôle ciblé 49016180750, archive 16634838052.
+- Rejeux stricts de PR 49016186927, archive 16635558082. Dix jeux, 69 niveaux, 3 308 actions. Temps mural 1 344,068 s, pic de 5, cumul 1 475,922 s.
+- Le générateur historique C13 a aussi été déclenché par le changement de main. Son témoin de contact réussit. Le job 150766731623 du run 49016180744 s’arrête sur COLM A39 Why. Il tente de recréer directement la signature native C13 sur un producteur différent. Le registre conserve `cbdab7ac0e790ff45d566c95b45662f69f95f9b5967393fcc0b9c5d9fb6c7a6d`. Le certificat complémentaire `ed582fae17ef40c22c4fb2df6baddd43f725d7e31562b1032de423fe100bfc73` est vérifié dans [join.mjs](campaign-14/join.mjs), avec comparaison des choix, des faits, des preuves et du texte identique. Les deux passages ordinaires l'admettent. Garder l'archive historique de référence 16539490157 et la validation C13 48911794714. Aucune assertion historique modifiée.
 
 # Campagne 14 · Qualification après PR #329
 

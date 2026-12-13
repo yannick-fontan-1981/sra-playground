@@ -1,3 +1,5 @@
+import { captureContact, contactCandidate } from './contact-observation.ts';
+import reviewedContacts from './contact-observation-reviews.json' with { type: 'json' };
 import { restoredReading } from './load-join.ts';
 import { priorPreviewForm } from './preview-compatibility.ts';
 import { captureLoad, loadCandidate, type LoadProof } from './load-reading.ts';
@@ -23,6 +25,7 @@ import { temporalReading } from './temporal-reading.ts';
 import temporalReviews from './temporal-reading-reviews.json' with { type: 'json' };
 import spatialReviews from './spatial-reading-reviews.json' with { type: 'json' };
 
+const contacts = new Set<string>(reviewedContacts);
 const loads = new Set<string>(reviewedLoads);
 const temporal = new Set<string>(temporalReviews);
 const spatial = new Set<string>(spatialReviews);
@@ -32,6 +35,7 @@ type Fields = Partial<Record<FieldInput['field'], Clause>>;
 export type DecisionReading = {
   readonly command: Command;
   readonly fields: Fields;
+  readonly contact?: ReturnType<typeof captureContact>;
   readonly load?: LoadProof;
   readonly comparison?: { readonly before: NativeRows; readonly after: NativeRows; readonly spatial?: boolean };
 };
@@ -48,6 +52,11 @@ function intention(choice: CapturedChoiceRationale, command: Command, before: Na
  * A crop around the button cannot establish a change in the tool's outline. */
 export function captureReading(choice: CapturedChoiceRationale | undefined, receipt: DirectionalReturn,
   before?: NativeRows, after?: NativeRows, frames?: readonly NativeRows[]): DecisionReading | undefined {
+  if (choice && before?.length && choice.criterion.startsWith('ordered_contact.')) {
+    const contact = captureContact(choice, receipt, before, after, frames);
+    if (contact) return { command: { id: receipt.command }, fields: {}, contact };
+    return;
+  }
   if (choice && before?.length && choice.criterion.startsWith('sequential_carry_detail.')) {
     const load = captureLoad(choice, receipt, before, after, frames);
     if (load) return { command: { id: receipt.command }, fields: {}, load };
@@ -138,6 +147,12 @@ function presentCaptured(input: FieldInput, reading?: DecisionReading): Explanat
 // signed check over the original typed choice. No fallback prose can qualify.
 export function ordinaryPresentation(input: FieldInput, reading?: DecisionReading): ExplanationPresentation {
   const first = presentCaptured(input,reading), choice = input.choice;
+  if (reading?.contact && reading.command.id === reading.contact.command) {
+    const proposal = contactCandidate(input, reading.contact, first);
+    if (proposal && contacts.has(proposal.digest)) return {
+      status: 'composed_qualified', text: proposal.text, variant: 'reading-' + proposal.digest
+    };
+  }
   if (reading?.load && choice?.facts.command === 'ACTION' + reading.command.id) {
     const proposal = loadCandidate(input,reading.load,first);
     if (proposal && loads.has(proposal.digest)) return {
