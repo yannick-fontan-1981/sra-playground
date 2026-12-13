@@ -496,7 +496,10 @@ async function inspect(page,base,report,prior) {
         fields:Array.from(row.querySelectorAll('[data-sic-explanation-field]'),node=>({
           field:node.dataset.sicExplanationField,status:node.dataset.sicExplanation,
           caption:node.parentElement.querySelector('.sic-resolution-field')?.textContent,
-          variant:node.dataset.sicReviewVariant,text:node.textContent,color:getComputedStyle(node).color,
+          // Match JSON's representation of a missing optional variant.
+          // Keep even an empty attribute distinct from an absent attribute.
+          ...(node.hasAttribute('data-sic-review-variant') ? {variant:node.dataset.sicReviewVariant} : {}),
+          text:node.textContent,color:getComputedStyle(node).color,
           visible:node.getClientRects().length>0&&node.checkVisibility(),
           composed:node.dataset.sicComposition==='clause',orange:node.classList.contains('sic-prewritten-explanation')
         }))

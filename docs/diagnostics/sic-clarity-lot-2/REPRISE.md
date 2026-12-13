@@ -1,3 +1,10 @@
+# C16 · PR #351, vérification des parcours et du résumé
+
+Le candidat de production 3871742648dfc2fdc4c14528bc12e6dd99a7178e a passé 49158309347, archive 16694892182. Source et signatures identiques pour la suite. Les contrôles historiques C13/C14 avaient déjà échoué sur la synchronisation (registre exact 4bbcdcaf, ancien verrou 45fca624). La vérification en deux temps de C16 passe sur les sources historiques et contemporaines, dont 56 contrôles de producteurs. Aucun registre existant modifié.
+
+- Base 563bdab7d91f5842d562db03939baeca4e0ebb85, 49157094641 / 16695721167. 143 victoires, 3 783 gestes. Les 18 parcours stables reproduisent exactement C15. Quatre parcours ont changé sur main, dont CONN 66 → 45. Le test F historique les refuse. La nouvelle comparaison vérifie chaque plafond F et exige les mêmes décisions, commandes, effets et preuves que sur le parcours synchronisé.
+- Dans 49158309266, groupe 5, les 159 champs RECR sont identiques une fois sérialisés. Le navigateur expose une propriété variant indéfinie pour les 147 champs préécrits et JSON l’omet. Le collecteur conserve désormais cette propriété uniquement si l’attribut existe. Les valeurs présentes, y compris vides, restent comparées exactement. Relancer le collecteur corrigé avant intégration. Ne créditer à C16 que les changements à trajectoire constante.
+
 # C16 · Deux séries SK48 soumises à qualification
 
 - Synchronisation 563bdab7d91f5842d562db03939baeca4e0ebb85, run 49157094641. Les reçus révèlent de nouveaux parcours de main. RECR 134 → 53, CATR 121 → 119, UPST 72 → 71. Comparer les rendus non alignables à un deuxième Chromium sur la source synchronisée. Conserver F pour les plafonds et les divergences historiques.
