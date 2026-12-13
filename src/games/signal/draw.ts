@@ -50,7 +50,7 @@ export function draw(l: Layout, r: Round, active = -1, flash = false) {
       dot(9 + 15 * i, 29, 4);
     }
   } else {
-    box(30, 7, 1, 50, 3);
+    box(30, 7, 1, 47, 3); // End at the last junction, above the charge meter.
     for (let i = 0; i < 4; i++) {
       box(30, 8 + 15 * i, 4, 2, 2);
       dot(30, 8 + 15 * i, 4);
