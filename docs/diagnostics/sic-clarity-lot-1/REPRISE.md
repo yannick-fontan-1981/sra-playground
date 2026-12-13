@@ -234,3 +234,42 @@ Le candidat f5af6c0c est vert en [continuité](https://github.com/yannick-fontan
 ### C12 · Intégration des contacts du lot 2
 
 La PR #339 a intégré 35 retours de contact supplémentaires sur d1d623beb6d42fd407e46dc4c655a24e5fe2fdc1. Fusion des deux lecteurs dans decision-reading.ts sans conflit. Le contact ordered_contact conserve sa branche dédiée, les lectures temporelles restent réservées aux décisions lit-route. Rejouer Chromium sur la source commune avec les 179 signatures inchangées et les contrôles des quatre catalogues avant de publier.
+
+### C12 · Livraison et vérification directe
+
+[PR #341](https://github.com/yannick-fontan-1981/sra-playground/pull/341) intégrée dans d6afd73d8bf48a63f8d5073f11db4c74e11eb332 après #338 et #339. Source Sites v401 5f7259cf31437ff830a35265fb4c9160bd074096, arbre commun 15c9f65adf272460d52e83291208ee72c39e65f6. Couverture du résumé, couleurs et textes contrôlés sur le [domaine privé](https://sra-playground.yannick-fontan.chatgpt.site/?game=EVAS&runThrough=6#playground). Les [preuves](campaign-12/served.json) concordent avec [Chromium](campaign-12/EVAS-browser.json). La qualification avant fusion est complète. Les rejeux stricts postfusion 49070436897 sont terminés. Suivre la réconciliation de 49070436867 sans relancer de partie.
+
+### Bilan final C12 · EVAS
+
+[Rapport et tableau des 21 jeux](campaign-12/BILAN.md) · [preuve sur le site privé](campaign-12/served.json) · [rejouer EVAS depuis L1](https://sra-playground.yannick-fontan.chatgpt.site/?game=EVAS&runThrough=6#playground).
+
+[PR #341](https://github.com/yannick-fontan-1981/sra-playground/pull/341), tête qualifiée 9fd27bf75539b34b6dbcc46f05ec85aad390bcd4, intégrée sur main d6afd73d8bf48a63f8d5073f11db4c74e11eb332. Site privé v401, source 5f7259cf31437ff830a35265fb4c9160bd074096, arbre commun 15c9f65adf272460d52e83291208ee72c39e65f6. Les contrôles postfusion sont terminés avec succès, [continuité et réconciliation](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49070436867) et [rejeux stricts](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49070436897).
+
+[Chromium 49068928466](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49068928466), archive 16657253841, continuité 49068932473, strict 49068932559. WIN en SIC depuis L1 sur le domaine privé, 3 + 4 + 13 + 16 + 27 + 23 = 86 actions. Full timeline et couverture actualisée identiques sur les six niveaux. A63 distingue 60 intervalles et l’image 61. Sur 258 champs, 40 → 219 composés, 218 → 39 orange (10 Why, 4 Check, 25 Observed). 179 conversions, 82,11 %. Note ordinaire 4,5/5, distincte de C10 et de l’indication provisoire F. Lot mixte 7 047 composés et 4 614 orange sur 11 661. Les deux échecs historiques de grammaire input restent visibles. Les témoins DC22 L5 A195–196 et SS04 L4 reset A130 → A120 restent protégés. Les contrôles privés résiduels de C11 ont été achevés sur la v398.
+
+Pour la prochaine reprise, vérifier les têtes distantes et la version publiée avant de synchroniser. C13 proposée sur REGN seul, sans mesure nouvelle dans cette campagne. Conserver les lecteurs de C11 et C12 ainsi que les livraisons concurrentes.
+
+
+### C13 · REGN seul · témoin depuis L1
+
+Branche synchronisée à 7fd5d0d6 sur main 49a59e1a (#347), v407 déployée, source 1f2e2f66. Les huit fichiers de livraison C12 sont conservés. Archive 16548220317 retrouvée, 132 gestes et 361 replis à confronter au navigateur ordinaire. Mesurer les six niveaux, classer les décisions et isoler les effets réellement prouvés avant toute modification de production. Les deux échecs input restent suivis par comparaison exacte. Voir [la demande de contrôle](campaign-13/request.json).
+
+### C13 · Relecture des essais et transferts
+
+Le témoin 9f45ac11 est lancé sous 49157043823. Le rapprochement des deux arbres de départ donne e474846fc01803c90612ba77665bd5e51a5b92d8. Les 361 textes historiques sont identiques au calcul ordinaire sur la preuve scellée. Les essais directs, les retours et les indicateurs produisent 276 propositions avant relecture. Aucune signature ajoutée. Contrôler la grammaire et la projection des décisions actuelles sur la même suite de retours, puis les refus et les signatures avant Chromium.
+
+### C13 · Candidat et vérification navigateur
+
+Le témoin actif de décision distingue 25 pertes historiques (18 Check et 7 Observed). Reconstruction des producteurs avec les mêmes faits, comparée à 130 décisions du moteur courant sur les retours publics. A83 et A84 n’ont pas de décision dans le reçu initial et ne sont pas signées. Les neuf tests des deux lecteurs passent, y compris le transfert sur deux scènes, la réfutation et la perte du suivi. Cible Chromium 301 signatures, 22/23/40 replis. La qualification doit confirmer les 132 gestes, les pages L4, les images, les liens et les compteurs. Le job de propositions 49158160591 a validé les types avant les derniers ajustements.
+
+### C13 · PR #352 · rétablissement des admissions partagées
+
+Le témoin Chromium 49157043823 (archive 16695087119) confirme WIN en 132 gestes et 386 replis, dont 25 pertes depuis v384. Le contrôle historique échoue sur cet écart et le registre commun perd les admissions de récupération après compilation. Sur la tête 26096fbb, le contrôle du registre doit encore échouer. Les sept producteurs ont évolué depuis #341. Les douze substitutions d’empreintes restaurent intégralement les quatre catalogues après inversion et le registre navigateur 838d5d8b. Les contrôles locaux valident 957 champs, les 132 champs du lot 3 et 21 tests protégés. Il ne reste que les deux échecs de grammaire identifiés par leur libellé. Nouvelle qualification sur l’arbre réconcilié, sans modification des lecteurs.
+
+### C13 · Vérifier le retour public A18
+
+Les passages 49158737757 et 49159111670 ont obtenu WIN et 110/22, 109/23 et 92/40 mais se sont arrêtés au contrôle visuel A18. Le second a validé les admissions communes et isolé exactement les deux échecs input. A18 affiche la première zone modifiée, les neuf pixels du rectangle [52,60,54,62] en coordonnées internes, et non la vignette inchangée du contrôle précédent. Vérifier le masque recalculé et les deux grilles du reçu scellé. Contrôler aussi A32 immobile et confronter chaque phrase à la mesure initiale et aux propositions. Aucune modification de production depuis aed14be2.
+
+### C13 · Qualification et intégration de #350
+
+La tête 5259c6d1 est qualifiée par Chromium 141 (49161205654, archive 16697365144). WIN depuis L1, 132 gestes, 311 champs composés et 85 orange, 564 liens suivis, 301 changements dont 25 réadmissions historiques. Les 11 tâches de rejeu strict 49161209991 passent. La fusion concurrente #350 avance main à b070125c21fde42742e332a56dfaf4891d00baa9. Ses 26 fichiers sont disjoints des 27 de la PR #352. Recompiler et vérifier le parcours sur cet ensemble avant livraison. Les contrôles de continuité et de rejeux du nouveau candidat feront foi.
