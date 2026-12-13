@@ -1,6 +1,6 @@
 # C01 à C28 · Quand envisager une relation ?
 
-[Plan RS-04](../RS-04.md) · [Règles exécutables](catalogue.json) · [Tests de retrait](verifier.mjs)
+[Bilan du pilote](RS-04A.md) · [Plan RS-04](../RS-04.md) · [Règles exécutables](catalogue.json) · [Tests de retrait](verifier.mjs)
 
 Chaque ligne propose un **minimum de départ**. Les indices ouvrent une possibilité. L’action exige ensuite une cible observable, une commande admissible et une raison de choisir cet essai. Une prévision confirmée localement peut encore avoir plusieurs explications.
 

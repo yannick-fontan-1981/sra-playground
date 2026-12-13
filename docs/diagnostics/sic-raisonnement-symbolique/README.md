@@ -2,7 +2,7 @@
 
 **Pilotage du 12 décembre 2026 · [RS-04 — Faire intervenir les cohérences avant le choix](RS-04.md)**
 
-**Première expérience proposée.** Sur SS10 L7, déterminer si Inner Voice peut tirer de la BCA un sous-but qui oriente la recherche avant la construction du plan. Mesurer l’effet de son retrait à modèle physique constant. Comparer ensuite au moteur publié. SS11 L5 sert de contre-épreuve. SS10 L8 et SS11 L6 restent les prochaines frontières.
+**[Verdict RS-04A](rs04/RS-04A.md).** À classement ordinaire identique, retirer la priorité de chaîne fait perdre le crédit de SS10 L7. Le pilote l’obtient en 76 gestes dont 54 en continuité. Sur SS11 L5, la relève est correctement prévue mais son retrait ne change aucun geste. Les deux contrôles de continuité échouent sur le pilote. Conserver la version 398. Étudier maintenant le choix de la charge après l’ouverture, puis l’abstention quand le classement usuel et la projection s’accordent.
 
 [Suivi des seize niveaux](niveaux.csv) · [Journal des essais](essais.csv) · [Protocole de départ](RS-04.md#premiere-experience) · [Résultats des retraits](https://github.com/yannick-fontan-1981/sra-playground/tree/b517768192e4f9e7980222d586035142fde92205/docs/diagnostics/sic-bca-experiment/bca28/attribution)
 

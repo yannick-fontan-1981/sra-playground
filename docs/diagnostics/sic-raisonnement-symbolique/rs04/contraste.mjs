@@ -15,12 +15,15 @@ const hook=registerHooks({load(url,ctx,next){
 }});
 const {captures}=await import('./scenes.mjs');
 const {findRelayPlan,ordering}=await import('../../../../src/sic/observed-relay-plan.ts');
+const {minimaux}=await import('./minima.mjs');
 const {preparer}=await import('./priorite.mjs');
 hook.deregister();
 
 for(const [id,{scene,input}] of captures){
   const {model,start}=scene;
   const base=ordering(model,19);
+  const mesure=await minimaux({scene,input},base,findRelayPlan);
+  console.log('minima',id,JSON.stringify(mesure));
   const essais={};
   for(const mode of 'BCDE'){
     const {trace,rank,inspect}=mode==='B'?{rank:base,inspect:()=>{}}:preparer(scene,input,base,mode);
@@ -47,9 +50,14 @@ for(const [id,{scene,input}] of captures){
       assert.equal(E.rank(o.état)+o.coût,o.sans);
     }
     assert.ok(retenu.avec<rival.avec&&retenu.sans>rival.sans);
-    assert.ok(écart>=0);
+    assert.equal(écart+1,extraction);
+    assert.deepEqual(JSON.parse(D.suite[écart]),[retenu.état,retenu.acteur,retenu.coût]);
+    assert.deepEqual(JSON.parse(E.suite[écart]),[rival.état,rival.acteur,rival.coût]);
     console.log({extraction,premièreDifférence:écart+1,D:D.suite[écart],E:E.suite[écart]});
-  }else assert.deepEqual(D.résultat,E.résultat);
+  }else{
+    assert.deepEqual(D.résultat,E.résultat);
+    assert.deepEqual(B.résultat,D.résultat);
+  }
   if(process.argv[2])for(const [mode,v] of Object.entries(essais)){
     const nom=process.argv[2]+mode+id+'.jsonl.audit.json';
     const t=JSON.parse(readFileSync(nom)).traces[0];
@@ -57,7 +65,8 @@ for(const [id,{scene,input}] of captures){
     assert.equal(v.résultat.physiques,t.physiques);
     assert.deepEqual(v.trace?.inversion,t.inversion);
     assert.deepEqual(v.trace?.départ,t.départ);
-    assert.deepEqual(v.trace?.projections,t.projections);
+    // Un reflet indisponible omet le champ facultatif essai dans le reçu JSON.
+    assert.deepEqual(v.trace&&JSON.parse(JSON.stringify(v.trace.projections)),t.projections);
     const schéma=h=>[h.id,h.roles,h.attendu,h.statut];
     assert.deepEqual(v.trace?.propositions.map(schéma),t.propositions?.map(schéma));
   }

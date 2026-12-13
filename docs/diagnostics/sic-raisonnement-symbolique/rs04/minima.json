@@ -1,0 +1,492 @@
+{
+  "10": {
+    "vue": "d48c20eb8f7c23be",
+    "disponibles": 47,
+    "nécessairesAuChoix": [
+      [
+        "commande",
+        "case(7,6)"
+      ],
+      [
+        "marque",
+        "case(7,6)",
+        "indice-14"
+      ],
+      [
+        "variable",
+        "case(7,10)"
+      ],
+      [
+        "marque",
+        "case(7,10)",
+        "indice-14"
+      ],
+      [
+        "indiceLien",
+        "case(7,6)",
+        "case(7,10)"
+      ],
+      [
+        "bloqué",
+        "case(7,10)"
+      ],
+      [
+        "variable",
+        "case(8,10)"
+      ],
+      [
+        "marque",
+        "case(8,10)",
+        "indice-14"
+      ],
+      [
+        "indiceLien",
+        "case(7,6)",
+        "case(8,10)"
+      ],
+      [
+        "bloqué",
+        "case(8,10)"
+      ],
+      [
+        "variable",
+        "case(9,10)"
+      ],
+      [
+        "marque",
+        "case(9,10)",
+        "indice-14"
+      ],
+      [
+        "indiceLien",
+        "case(7,6)",
+        "case(9,10)"
+      ],
+      [
+        "bloqué",
+        "case(9,10)"
+      ],
+      [
+        "variable",
+        "case(10,10)"
+      ],
+      [
+        "marque",
+        "case(10,10)",
+        "indice-14"
+      ],
+      [
+        "indiceLien",
+        "case(7,6)",
+        "case(10,10)"
+      ],
+      [
+        "bloqué",
+        "case(10,10)"
+      ],
+      [
+        "requiert",
+        "traverser@case(5,11)",
+        "accès@case(7,6)"
+      ],
+      [
+        "manque",
+        "accès@case(7,6)"
+      ],
+      [
+        "produit",
+        "alimenter@case(7,6)",
+        "accès@case(7,6)"
+      ],
+      [
+        "impulsionPossible",
+        "mécanisme@case(10,6)",
+        "-1"
+      ],
+      [
+        "contactOrienté",
+        "mécanisme@case(10,6)",
+        "corps@case(10,6)",
+        "-1"
+      ]
+    ],
+    "parLien": [
+      {
+        "règle": "C08",
+        "attendu": [
+          "actifSousAppui",
+          "case(7,10)"
+        ],
+        "nécessaires": [
+          [
+            "commande",
+            "case(7,6)"
+          ],
+          [
+            "marque",
+            "case(7,6)",
+            "indice-14"
+          ],
+          [
+            "variable",
+            "case(7,10)"
+          ],
+          [
+            "marque",
+            "case(7,10)",
+            "indice-14"
+          ]
+        ]
+      },
+      {
+        "règle": "C08",
+        "attendu": [
+          "actifSousAppui",
+          "case(8,10)"
+        ],
+        "nécessaires": [
+          [
+            "commande",
+            "case(7,6)"
+          ],
+          [
+            "marque",
+            "case(7,6)",
+            "indice-14"
+          ],
+          [
+            "variable",
+            "case(8,10)"
+          ],
+          [
+            "marque",
+            "case(8,10)",
+            "indice-14"
+          ]
+        ]
+      },
+      {
+        "règle": "C08",
+        "attendu": [
+          "actifSousAppui",
+          "case(9,10)"
+        ],
+        "nécessaires": [
+          [
+            "commande",
+            "case(7,6)"
+          ],
+          [
+            "marque",
+            "case(7,6)",
+            "indice-14"
+          ],
+          [
+            "variable",
+            "case(9,10)"
+          ],
+          [
+            "marque",
+            "case(9,10)",
+            "indice-14"
+          ]
+        ]
+      },
+      {
+        "règle": "C08",
+        "attendu": [
+          "actifSousAppui",
+          "case(10,10)"
+        ],
+        "nécessaires": [
+          [
+            "commande",
+            "case(7,6)"
+          ],
+          [
+            "marque",
+            "case(7,6)",
+            "indice-14"
+          ],
+          [
+            "variable",
+            "case(10,10)"
+          ],
+          [
+            "marque",
+            "case(10,10)",
+            "indice-14"
+          ]
+        ]
+      },
+      {
+        "règle": "C22",
+        "attendu": [
+          "transmission",
+          "mécanisme@case(10,6)",
+          "corps@case(10,6)",
+          "-1"
+        ],
+        "nécessaires": [
+          [
+            "impulsionPossible",
+            "mécanisme@case(10,6)",
+            "-1"
+          ],
+          [
+            "contactOrienté",
+            "mécanisme@case(10,6)",
+            "corps@case(10,6)",
+            "-1"
+          ]
+        ]
+      },
+      {
+        "règle": "C26",
+        "attendu": [
+          "praticable",
+          "case(7,10)"
+        ],
+        "nécessaires": [
+          [
+            "commande",
+            "case(7,6)"
+          ],
+          [
+            "indiceLien",
+            "case(7,6)",
+            "case(7,10)"
+          ],
+          [
+            "bloqué",
+            "case(7,10)"
+          ]
+        ]
+      },
+      {
+        "règle": "C26",
+        "attendu": [
+          "praticable",
+          "case(8,10)"
+        ],
+        "nécessaires": [
+          [
+            "commande",
+            "case(7,6)"
+          ],
+          [
+            "indiceLien",
+            "case(7,6)",
+            "case(8,10)"
+          ],
+          [
+            "bloqué",
+            "case(8,10)"
+          ]
+        ]
+      },
+      {
+        "règle": "C26",
+        "attendu": [
+          "praticable",
+          "case(9,10)"
+        ],
+        "nécessaires": [
+          [
+            "commande",
+            "case(7,6)"
+          ],
+          [
+            "indiceLien",
+            "case(7,6)",
+            "case(9,10)"
+          ],
+          [
+            "bloqué",
+            "case(9,10)"
+          ]
+        ]
+      },
+      {
+        "règle": "C26",
+        "attendu": [
+          "praticable",
+          "case(10,10)"
+        ],
+        "nécessaires": [
+          [
+            "commande",
+            "case(7,6)"
+          ],
+          [
+            "indiceLien",
+            "case(7,6)",
+            "case(10,10)"
+          ],
+          [
+            "bloqué",
+            "case(10,10)"
+          ]
+        ]
+      },
+      {
+        "règle": "C28",
+        "attendu": [
+          "admisAprès",
+          "traverser@case(5,11)",
+          "alimenter@case(7,6)"
+        ],
+        "nécessaires": [
+          [
+            "commande",
+            "case(7,6)"
+          ],
+          [
+            "marque",
+            "case(7,6)",
+            "indice-14"
+          ],
+          [
+            "variable",
+            "case(7,10)"
+          ],
+          [
+            "marque",
+            "case(7,10)",
+            "indice-14"
+          ],
+          [
+            "indiceLien",
+            "case(7,6)",
+            "case(7,10)"
+          ],
+          [
+            "bloqué",
+            "case(7,10)"
+          ],
+          [
+            "variable",
+            "case(8,10)"
+          ],
+          [
+            "marque",
+            "case(8,10)",
+            "indice-14"
+          ],
+          [
+            "indiceLien",
+            "case(7,6)",
+            "case(8,10)"
+          ],
+          [
+            "bloqué",
+            "case(8,10)"
+          ],
+          [
+            "variable",
+            "case(9,10)"
+          ],
+          [
+            "marque",
+            "case(9,10)",
+            "indice-14"
+          ],
+          [
+            "indiceLien",
+            "case(7,6)",
+            "case(9,10)"
+          ],
+          [
+            "bloqué",
+            "case(9,10)"
+          ],
+          [
+            "variable",
+            "case(10,10)"
+          ],
+          [
+            "marque",
+            "case(10,10)",
+            "indice-14"
+          ],
+          [
+            "indiceLien",
+            "case(7,6)",
+            "case(10,10)"
+          ],
+          [
+            "bloqué",
+            "case(10,10)"
+          ],
+          [
+            "requiert",
+            "traverser@case(5,11)",
+            "accès@case(7,6)"
+          ],
+          [
+            "manque",
+            "accès@case(7,6)"
+          ],
+          [
+            "produit",
+            "alimenter@case(7,6)",
+            "accès@case(7,6)"
+          ]
+        ]
+      }
+    ],
+    "rechercheAvecCesSeulsFaits": {
+      "extractions": 30144,
+      "physiques": 57
+    }
+  },
+  "11": {
+    "vue": "01033a7389b14c59",
+    "disponibles": 40,
+    "nécessairesAuChoix": [
+      [
+        "contact",
+        "case(4,6)"
+      ],
+      [
+        "occupe",
+        "acteur@case(4,6)",
+        "case(4,6)"
+      ],
+      [
+        "compatible",
+        "charge@case(9,11)",
+        "case(4,6)"
+      ]
+    ],
+    "parLien": [
+      {
+        "règle": "C19",
+        "attendu": [
+          "fonctionMaintenue",
+          "case(4,6)"
+        ],
+        "nécessaires": [
+          [
+            "contact",
+            "case(4,6)"
+          ],
+          [
+            "occupe",
+            "acteur@case(4,6)",
+            "case(4,6)"
+          ],
+          [
+            "compatible",
+            "charge@case(9,11)",
+            "case(4,6)"
+          ]
+        ]
+      }
+    ],
+    "rechercheAvecCesSeulsFaits": {
+      "extractions": 174,
+      "physiques": 34
+    }
+  }
+}
