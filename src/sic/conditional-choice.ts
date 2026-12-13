@@ -1,5 +1,6 @@
 import type { NativeRows, NativeBox } from '../logos-engine/v6-native-types.ts';
 import { rasterComponents } from '../logos-engine/v6-native-observer.ts';
+import { valueInformation } from './inner-voice-information.ts';
 import { weighUndo, reviewUndo } from './inner-voice-undo.ts';
 import { review } from './inner-voice-common.ts';
 import { discriminatingTests } from './coherence-probe.ts';
@@ -133,6 +134,10 @@ const better = (a: Value, b: Value) => a.wins > b.wins || (a.wins === b.wins && 
 // The fixed control plans a common suffix. The adaptive control separates
 // the suffixes only after a visible result would distinguish them.
 export function rankChoices(scene: Scene, belief: Belief, policy: Policy = 'adaptive', budget = Infinity) {
+  const options = calculateOptions(scene, belief, policy, budget);
+  return selectProjection(scene, belief, policy, budget, options);
+}
+function calculateOptions(scene: Scene, belief: Belief, policy: Policy, budget: number) {
   const { models } = belief;
   const memo = new Map<string, Value>();
   type World = { model: Model; v: number[] };
@@ -234,7 +239,34 @@ export function rankChoices(scene: Scene, belief: Belief, policy: Policy = 'adap
     }
     return b.progress - a.progress || a.index - b.index;
   });
-  return { chosen: options[0]!, options };
+  return options;
+}
+function selectProjection(
+  scene: Scene,
+  belief: Belief,
+  policy: Policy,
+  budget: number,
+  options: ReturnType<typeof calculateOptions>,
+) {
+  const { models } = belief;
+  const best = options[0]!;
+  // Freeze a single script across observations for the control. Both policies
+  // may finish early. Only the conditional one can use the answer or Undo.
+  if (
+    models.length > 1 &&
+    (policy === 'adaptive' || policy === 'reversible') &&
+    options.some((o) => o.informative)
+  ) {
+    const fixed = calculateOptions(scene, belief, 'fixed', budget)[0]!;
+    const value = valueInformation(models.length, fixed, best);
+    const common = options.find((o) => o.index === fixed.index)!;
+    const chosen =
+      value.decision === 'common' && !better(best, common) && (common.undos ?? 0) <= (best.undos ?? 0)
+        ? common
+        : best;
+    return { chosen, options, information: { ...value, fixed: fixed.index, adaptive: best.index } };
+  }
+  return { chosen: best, options, information: null };
 }
 
 // Resolve the two counterfactuals from the observed return, independently

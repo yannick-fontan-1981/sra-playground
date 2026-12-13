@@ -1,3 +1,4 @@
+import { valueInformation } from './inner-voice-information.ts';
 import type { NativeBox, NativeObservation, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { boardOf, cargoKey, firstCargoMove, routes } from './alignment-exploration.ts';
 import { colorName, dominantColor, findVisibleDestinations, type DiscoveryTrial } from './contact-discoveries.ts';
@@ -23,7 +24,9 @@ export type PressureCircuit = {
   readonly openedIn?: number;
   readonly returnRefs?: readonly string[];
 };
+type ExitReview = { value: ReturnType<typeof valueInformation>; exitSteps: number; probeSteps: number; evidence: string[] };
 export type PressureTrial = {
+  readonly information?: ExitReview;
   readonly kind: 'select' | 'route' | 'move' | 'placement' | 'contrast' | 'exit';
   readonly gate: NativeBox; readonly plates: readonly NativeBox[]; readonly destinationPlate?: number;
   readonly role: Role; readonly actorColor: number; readonly roleRefs: readonly string[];
@@ -163,11 +166,12 @@ export function planPressureCircuit(memory: PressureMemory, circuit: PressureCir
   const roleRefs = [memory.push.ref, memory.pull.ref, memory.plateRef];
   const reuse = `Earlier observations showed the ${name(0)} actor pushing this crate motif and the ${name(1)} actor pulling it. `
     + 'The same pressure-plate motif and a door of the same color suggest a shared circuit.';
+  let information: ExitReview | undefined;
   const build = (key: string, kind: PressureTrial['kind'], role: 0 | 1, objective: string, question: string,
     target: number, steps: DiscoveryTrial['steps'], extras: Partial<DiscoveryTrial> = {}, destinationPlate?: number) => ({
     scene, id: 'pressure:' + key, choice: { kind: 'test_surface' as const, objective, question, target: board.boxes[target]!,
       steps, unlocksAccess: true, evidence: 'recorded_change' as const, ...extras,
-      pressure: { kind, role: role === 0 ? 'push' as const : 'pull' as const, actorColor: [memory.push!.color, memory.pull!.color][role]!,
+      pressure: { kind, ...(information ? { information } : {}), role: role === 0 ? 'push' as const : 'pull' as const, actorColor: [memory.push!.color, memory.pull!.color][role]!,
         gate: circuit.gate, plates: circuit.plates, roleRefs, ...(circuit.returnRefs?{returnRefs:circuit.returnRefs}:{}), ...(destinationPlate === undefined ? {} : { destinationPlate }) },
     },
   });
@@ -195,7 +199,29 @@ export function planPressureCircuit(memory: PressureMemory, circuit: PressureCir
       { kind: role === 0 ? 'test_push' : 'test_pull', object: board.boxes[move.from]!, objectDestination: board.boxes[move.to]! },
       plate < 0 ? undefined : plate);
   }
-  if (current.gate === 'open' && verdict !== 'verified') {
+  if (current.gate !== 'open') return null;
+  // Project both legs without moving any crate. Recompute the second path with
+  // the first actor parked. Crossing the passage never depends on the omitted plate.
+  const walkToExit = (role: 0 | 1, obstacle: number) => routes(board, actors[role], (_from, to, dir) =>
+    (dry.has(to) || to === gate) && !crates.includes(to) && to !== obstacle &&
+    (role === 0 || !crates.includes(board.move(_from, dir, -1))));
+  const options = ([0, 1] as const).flatMap(role => {
+    if (goals.includes(actors[role])) return [];
+    const other = role === 0 ? 1 : 0;
+    const reachable = walkToExit(role, actors[other]);
+    return goals.flatMap(goal => {
+      const path = reachable.get(goal), key = `exit:${role}:${actors[role]}:${goal}`;
+      if (!path?.length || refused.includes(key)) return [];
+      const cost = path.length + Number(role !== active);
+      const rest = goals.filter(g => g !== goal);
+      const finish = rest.length === 1 ? walkToExit(other, goal).get(rest[0]!) : undefined;
+      const total = finish && (active === role || allowed.includes('ACTION6')) &&
+        (!finish.length || allowed.includes('ACTION6')) ? cost + finish.length + Number(!!finish.length) : null;
+      return [{ role, goal, path, key, cost, total }];
+    });
+  }).sort((a,b) => a.cost - b.cost);
+  const next = options[0];
+  if (verdict !== 'verified') {
     const puller = 1, pusher = 0;
     const walk = (from: number, to: number, dir: typeof board.directions[number]) => dry.has(to) && to !== gate
       && to !== actors[pusher] && !crates.includes(to) && !crates.includes(board.move(from, dir, -1));
@@ -214,7 +240,16 @@ export function planPressureCircuit(memory: PressureMemory, circuit: PressureCir
       });
     }).sort((a, b) => a.steps.length - b.steps.length);
     const contrast = contrasts[0];
-    if (contrast) {
+    if (contrast && next?.total != null && verdict === 'supported' && !refused.length) {
+      // Both hypotheses predict an open door with all contacts held. Price only
+      // the information purchase here. The common suffix cancels, and even
+      // granting a free restoration cannot make this test worth buying.
+      const probeSteps = contrast.steps.length + Number(active !== puller);
+      const value = valueInformation(2, { wins: 2, cost: 0 }, { wins: 2, cost: 2 * probeSteps });
+      information = { value, exitSteps: next.total, probeSteps,
+        evidence: [...new Set([...circuit.checks.filter(c => c.gate !== 'unresolved').map(c => c.ref), current.ref])] };
+    }
+    if (contrast && information?.value.decision !== 'common') {
       const objective = 'Check whether the other plate can open the door alone';
       const question = `The door stayed closed with one subset and opened with all plates. Briefly use the ${name(puller)} actor to release an untested plate, inspect the door, then restore the crate.`;
       if (active !== puller) {
@@ -228,17 +263,6 @@ export function planPressureCircuit(memory: PressureMemory, circuit: PressureCir
       }
     }
   }
-  if (current.gate !== 'open' || !goals.length) return null;
-  const options = ([0, 1] as const).flatMap(role => {
-    if (goals.includes(actors[role])) return [];
-    const reachable = routes(board, actors[role], (from, to, dir) => (dry.has(to) || to === gate)
-      && !crates.includes(to) && to !== actors[1 - role] && (role === 0 || !crates.includes(board.move(from, dir, -1))));
-    return goals.flatMap(goal => {
-      const path = reachable.get(goal), key = `exit:${role}:${actors[role]}:${goal}`;
-      return path?.length && !refused.includes(key) ? [{ role, goal, path, key, cost: path.length + Number(role !== active) }] : [];
-    });
-  }).sort((a, b) => a.cost - b.cost);
-  const next = options[0];
   if (!next) return null;
   const objective = 'Take the actors through the open door';
   const question = 'All matching plates are held by crates and the door shows a floor passage. Keep the crates in place and reach the visible destination cells.';
