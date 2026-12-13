@@ -1,5 +1,6 @@
 /** Browser-only bridge. Game state and history stay inside a dedicated worker. */
 export interface GameEnginePerceptions {
+  readonly signalSide?: 'unknown' | 'equal' | 'left' | 'right';
   readonly grid?: {
     readonly columns: number;
     readonly rows: number;

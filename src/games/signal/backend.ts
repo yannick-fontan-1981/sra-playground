@@ -1,5 +1,5 @@
 import type { GameBackend } from '../../runtime/native-game-dispatcher.ts';
-import { apply, begin, campaign, complete, layout, type Kind, type Round } from './round.ts';
+import { apply, begin, campaign, complete, layout, signalSide, type Kind, type Round } from './round.ts';
 import { draw, palette } from './draw.ts';
 
 // The optional single-room configuration is for paired laboratory trials.
@@ -24,8 +24,9 @@ export function createSignalBackend(kind: Kind, room?: { level: number; seed: nu
     const state = done ? 'WIN' : current.energy ? 'NOT_FINISHED' : 'GAME_OVER';
     return {
       frame,
+      enginePerceptions: { signalSide: signalSide(board, current) } as const,
       frames: [...animation, frame],
-      frameDurationsMs: [...animation.map((_, i) => (i ? 225 : 135)), 0],
+      frameDurationsMs: [...animation.map((_, i) => (i ? 380 : 130)), 0],
       gameCode: kind,
       availableActionIds: state === 'NOT_FINISHED' ? [6] : [],
       state,
