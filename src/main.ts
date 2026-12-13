@@ -2,6 +2,8 @@
 import { InnerVoice, type VoiceEntry } from './sic/inner-voice.ts';
 import { selectedField, showDialogue } from './sic/inner-voice-view.ts';
 import './styles.css';
+import './games/signal/player.css';
+import { showSignalSide, showSignalTransition } from './games/signal/player';
 import { fallbackPalette } from './runtime/display-palette.ts';
 import './sra-agent.css';
 import { renderSiteHeader } from './site-header';
@@ -218,6 +220,10 @@ app.innerHTML = `
             <button id="fullscreen-button" class="icon-button" type="button" aria-label="Expand game board" title="Expand game board">${icon('expand')}</button>
             <div class="canvas-stage" id="canvas-stage">
               <canvas id="game-canvas" width="64" height="64" tabindex="0" role="application" aria-label="Game board. Use the arrow keys, Space, or click to interact." aria-describedby="keyboard-help">Your browser must support canvas to play.</canvas>
+              <div id="signal-layer" lang="fr" hidden>
+                <div id="signal-side" role="status" hidden></div>
+                <div id="signal-transition" role="status" hidden><strong></strong><span></span></div>
+              </div>
               <div class="runtime-overlay" id="runtime-overlay" role="status" aria-live="polite">
                 <span class="runtime-spinner" id="runtime-spinner" aria-hidden="true"></span>
                 <p id="runtime-message">Loading game…</p>
@@ -362,8 +368,10 @@ app.innerHTML = `
               <details id="signal-rules" lang="fr" class="native-game-tutorial" open hidden>
                 <summary id="signal-goal"></summary>
                 <div class="native-game-tutorial-content">
-                  <p>Chaque touche sert une fois et coûte une charge jaune. Cliquez sur la touche entière. Une seule des deux colonnes agit, la même pour tout le niveau. Observez le premier effet pour la retrouver.</p>
+                  <p id="signal-hint" aria-live="polite"></p>
                   <p id="signal-rule"></p>
+                  <p>Le jeu fixe en secret un côté pour tout le niveau. Il vaut pour toutes les cartes, même si tu cliques sur l’autre moitié. Il peut changer au niveau suivant.</p>
+                  <p>Chaque carte coûte une charge jaune et sert une seule fois. Une croix marque les cartes utilisées.</p>
                 </div>
               </details>
               <p id="keyboard-help" class="sr-only">Arrow keys and Space for actions. Click the board to interact. Z or Control Z to undo. R to reset the level. In SS01, C or a click selects a Merchant.</p>
@@ -2707,14 +2715,15 @@ function updateInterface(): void {
   element<HTMLButtonElement>('#reset-button').disabled = !canNavigate;
   element<HTMLButtonElement>('#restart-button').disabled = !canNavigate;
   const levelSelect = element<HTMLSelectElement>('#level-select');
-  const levelCount = observation?.canSelectLevel ? observation.levelCount : 0;
+  const signalLevel = observation?.enginePerceptions?.signalSide !== undefined;
+  const levelCount = observation && (observation.canSelectLevel || signalLevel) ? observation.levelCount : 0;
   if (levelCount !== renderedLevelCount) {
     renderedLevelCount = levelCount;
     levelSelect.innerHTML = levelCount ? Array.from({ length: levelCount }, (_, index) =>
       `<option value="${index + 1}">Level ${index + 1}</option>`,
     ).join('') : '<option value="">Loading…</option>';
   }
-  levelSelect.disabled = !canNavigate || levelCount < 2;
+  levelSelect.disabled = !canNavigate || signalLevel || levelCount < 2;
   if (levelCount && observation) levelSelect.value = String(observation.level);
   const nextLevel = Boolean(observation && hasNextLevel(observation));
   const victory = complete && !nextLevel;
@@ -2749,10 +2758,12 @@ function updateInterface(): void {
   updateAgentInterface();
 }
 
-async function present(next: GameObservation, selectedGeneration: number, manualAction = false, continuous = false): Promise<void> {
+async function present(next: GameObservation, selectedGeneration: number, manualAction = false, continuous = false, signalRetry = false): Promise<void> {
   if (selectedGeneration !== selectionGeneration || next.gameCode !== selectedGame.code) return;
   const generation = ++presentationGeneration;
   const previous = observation;
+  const advances = next.enginePerceptions?.signalSide && previous?.gameCode === next.gameCode &&
+    next.level === previous.level + 1 && next.levelsCompleted > previous.levelsCompleted;
   const soloBefore = next.gameCode === 'SS06' && ss06Solo;
   if (next.gameCode === 'SS08' && next.level === SS08_TUTORIAL_LEVEL && previous?.level !== next.level) {
     element<HTMLDetailsElement>('#ss08-tutorial').open = true;
@@ -2783,9 +2794,14 @@ async function present(next: GameObservation, selectedGeneration: number, manual
   const scale = continuous ? Math.min(1, animationBudget / Math.max(1, durations.reduce((total, value) => total + value, 0))) : 1;
   const started = performance.now();
   let scheduled = 0;
-  const reducedMotion = (next.gameCode === 'SS11' || next.gameCode === 'SS12' || next.gameCode === 'SS13' || next.gameCode === 'SS14' || next.gameCode === 'SS15' || next.gameCode === 'SS16' || next.gameCode === 'SS17' || next.gameCode === 'SS18' || next.gameCode === 'SS19' || next.gameCode === 'SS20' || next.gameCode === 'SS21' || next.gameCode === 'SS22' || next.gameCode === 'SS23' || next.gameCode === 'SS24' || next.gameCode === 'SS25') && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reducedMotion = (next.enginePerceptions?.signalSide || next.gameCode === 'SS11' || next.gameCode === 'SS12' || next.gameCode === 'SS13' || next.gameCode === 'SS14' || next.gameCode === 'SS15' || next.gameCode === 'SS16' || next.gameCode === 'SS17' || next.gameCode === 'SS18' || next.gameCode === 'SS19' || next.gameCode === 'SS20' || next.gameCode === 'SS21' || next.gameCode === 'SS22' || next.gameCode === 'SS23' || next.gameCode === 'SS24' || next.gameCode === 'SS25') && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   for (let i = 0; i < frames.length; i += 1) {
     if (generation !== presentationGeneration || selectedGeneration !== selectionGeneration) return;
+    if (i === frames.length - 1 && (advances || signalRetry)) {
+      await showSignalTransition(next, signalRetry, continuous);
+      if (generation !== presentationGeneration || selectedGeneration !== selectionGeneration) return;
+      element('#signal-transition').hidden = true;
+    }
     paint(frames[i]!, next.palette ?? fallbackPalette);
     if (i < frames.length - 1 && !reducedMotion) {
       scheduled += durations[i]! * scale;
@@ -2795,6 +2811,7 @@ async function present(next: GameObservation, selectedGeneration: number, manual
   }
   if (generation !== presentationGeneration || selectedGeneration !== selectionGeneration) return;
   paint(next.frame, next.palette ?? fallbackPalette);
+  if (next.enginePerceptions?.signalSide) showSignalSide(next);
   if (next.gameCode === 'SS06' && next.state === 'NOT_FINISHED') {
     // Read the living roster from the settled image. A lost hero must not turn a duo into a solo.
     ss06Solo = visibleHeroes(next.frame).length === 1;
@@ -2849,8 +2866,16 @@ async function run(operation: () => Promise<GameObservation>, options: {
   busy = true;
   updateInterface();
   try {
-    const next = await operation();
+    let next = await operation();
     if (generation !== selectionGeneration) return;
+    // A manual retry is a level reset. Keep GAME_OVER terminal for SIC,
+    // benchmarks and replays, and never count the reset as another click.
+    const signalRetry = action !== undefined && next.gameCode === 'RLAI' && next.state === 'GAME_OVER';
+    if (signalRetry) {
+      const reset = await runtime.reset();
+      if (generation !== selectionGeneration) return;
+      next = { ...reset, frames: [...next.frames.slice(0, -1), reset.frame], frameDurationsMs: next.frameDurationsMs };
+    }
     if (next.gameCode === 'SS02' && action !== undefined) observeLesson(ss02Lessons, before, next, action);
     if (next.gameCode === 'SS03' && action !== undefined) ss03Tutorial.observe(before, next, action);
     if (next.gameCode === 'SS04' && action !== undefined) observeWizardLesson(ss04Lessons, before, next);
@@ -2883,12 +2908,12 @@ async function run(operation: () => Promise<GameObservation>, options: {
         element<HTMLDetailsElement>('#ss08-tutorial').open = true;
       }
     }
-    const presenting = present(next, generation, action !== undefined);
+    const presenting = present(next, generation, action !== undefined, false, signalRetry);
     const presentation = presentationGeneration;
     await presenting;
     if (generation !== selectionGeneration || presentation !== presentationGeneration) return;
     if (sicDisplayEnabled && mode === 'manual') {
-      manualReturns = action === undefined ? [] : recordPublicReturn(manualReturns, `manual:${generation}`, ++manualSequence, action, before, next);
+      manualReturns = action === undefined || signalRetry ? [] : recordPublicReturn(manualReturns, `manual:${generation}`, ++manualSequence, action, before, next);
       updateSicPanel();
     }
     if (next.gameCode === 'SS06' && action !== undefined) element('#game-feedback').textContent = duoFeedback(before, next, action);
@@ -3046,7 +3071,8 @@ async function selectGame(code: string, historyMode: 'push' | 'replace' | 'none'
     'ss05-piston-help', 'ss05-mirror-help', 'ss05-monster-help', 'ss06-room-help', 'ss06-role-controls',
     'ss07-room-help', 'ss07-role-controls', 'ss08-room-help', 'ss08-role-controls', 'ss09-room-help',
     'ss09-role-controls', 'ss10-room-help', 'ss10-role-controls', 'ss11-room-help', 'ss11-role-controls', 'ss12-room-help', 'ss12-role-controls', 'ss13-room-help', 'ss13-role-controls', 'ss14-room-help', 'ss14-role-controls', 'ss15-room-help', 'ss15-role-controls', 'ss16-room-help', 'ss16-role-controls', 'ss17-room-help', 'ss17-role-controls', 'ss18-room-help', 'ss18-role-controls', 'ss19-room-help', 'ss19-role-controls', 'ss20-room-help', 'ss20-role-controls', 'ss21-room-help', 'ss21-role-controls', 'ss22-room-help', 'ss22-role-controls', 'ss23-room-help', 'ss23-role-controls', 'ss24-room-help', 'ss24-role-controls', 'ss25-room-help', 'ss25-role-controls', 'native-defeat']) element(`#${id}`).hidden = true;
-  const inFrench = game.code === 'SS12' || game.code === 'SS13' || game.code === 'SS14' || game.code === 'SS15' || game.code === 'SS16' || game.code === 'SS17' || game.code === 'SS18' || game.code === 'SS19' || game.code === 'SS20' || game.code === 'SS21' || game.code === 'SS22' || game.code === 'SS23' || game.code === 'SS24' || game.code === 'SS25';
+  const signal = game.code === 'RLAI' || game.code === 'RSRV';
+  const inFrench = signal || game.code === 'SS12' || game.code === 'SS13' || game.code === 'SS14' || game.code === 'SS15' || game.code === 'SS16' || game.code === 'SS17' || game.code === 'SS18' || game.code === 'SS19' || game.code === 'SS20' || game.code === 'SS21' || game.code === 'SS22' || game.code === 'SS23' || game.code === 'SS24' || game.code === 'SS25';
   for (const [id, french, english] of [
     ['undo-button', 'Annuler', 'Undo'],
     ['reset-button', 'Recommencer', 'Reset'],
@@ -3092,15 +3118,21 @@ async function selectGame(code: string, historyMode: 'push' | 'replace' | 'none'
     : directional
     ? `Use the arrow keys to ${movement}. Z or Control Z to undo. R to reset the level.`
     : 'Arrow keys and Space for actions. Click the board to interact. Z or Control Z to undo. R to reset the level. In SS01, C or a click selects a Merchant.';
-  const signal = game.code === 'RLAI' || game.code === 'RSRV';
+  element('.player').classList.toggle('signal-game', signal);
+  element('#signal-side').hidden = true;
+  element('#signal-transition').hidden = true;
+  element('#signal-layer').hidden = !signal;
   element('#signal-rules').hidden = !signal;
+  element('#signal-hint').textContent = '';
   if (signal) {
-    const goal=game.code==='RLAI'?'Allumer tous les relais':'Remplir les trois cuves';
-    const rule=game.code==='RLAI'?'Chaque carré inverse le relais de sa couleur. Deux impulsions identiques s’annulent.':'Chaque carré verse une dose de sa couleur. Une dose au-delà du maximum vide la cuve.';
-    element('#signal-goal').textContent=goal;
-    element('#signal-rule').textContent=rule;
-    canvas.setAttribute('aria-label',game.name+' · '+goal);
-    element('#keyboard-help').textContent=element('#signal-rules').textContent??'';
+    const goal = game.code === 'RLAI' ? 'Allumer tous les relais' : 'Remplir les trois cuves';
+    element<HTMLDetailsElement>('#signal-rules').open = true;
+    element('#signal-goal').textContent = goal;
+    element('#signal-rule').textContent = game.code === 'RLAI'
+      ? 'Chaque carré allume ou éteint le relais de sa couleur. Deux carrés identiques du même côté s’annulent.'
+      : 'Chaque carré ajoute une dose à la cuve de sa couleur. Une dose de trop vide la cuve.';
+    canvas.setAttribute('aria-label', game.name + ' · ' + goal);
+    element('#keyboard-help').textContent = element('#signal-rules').textContent ?? '';
   }
   if (prismes) {
     canvas.setAttribute('aria-label', 'Prismes. Click the controls on the board.');

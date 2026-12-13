@@ -65,4 +65,20 @@ export function apply(l: Layout, r: Round, index: number) {
   }
   return { values, available, energy: r.energy - 1 };
 }
+// Two different-looking columns can still have the same effect, e.g. two
+// impulses of either colour both cancel on a relay. Never expose that key.
+export function sameEffect(l: Layout, [left, right]: Pair) {
+  return l.capacity.every((n, i) => {
+    const count = (side: number[]) => side.filter(target => target === i).length;
+    return (count(left) - count(right)) % (n + 1) === 0;
+  });
+}
+
+export function signalSide(l: Layout, r: Round) {
+  const distinct = l.cards.map(card => !sameEffect(l, card));
+  if (!distinct.some(Boolean)) return 'equal';
+  if (!distinct.some((different, i) => different && !r.available[i])) return 'unknown';
+  return l.side === 0 ? 'left' : 'right';
+}
+
 export const complete = (l: Layout, r: Round) => r.values.every((v, i) => v === l.capacity[i]);

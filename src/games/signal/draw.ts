@@ -1,4 +1,4 @@
-import type { Layout, Round } from './round.ts';
+import { sameEffect, signalSide, type Layout, type Round } from './round.ts';
 export const palette = [
   '#0c1626',
   '#172c40',
@@ -39,11 +39,6 @@ export function draw(l: Layout, r: Round, active = -1, flash = false) {
     box(x + 1, by + 1, 2, 4, i < r.energy ? 5 : 0);
   }
   if (!tanks) {
-    box(42, 5, 17, 1, 2);
-    for (let i = 0; i < 3; i++) {
-      box(41 + i * 8, 4, 3, 3, 3);
-      dot(42 + i * 8, 5, i === 1 ? 5 : 0);
-    }
     box(3, 29, 58, 1, 2);
     for (let i = 0; i < 4; i++) {
       box(9 + 15 * i, 30, 1, 4, 3);
@@ -54,12 +49,6 @@ export function draw(l: Layout, r: Round, active = -1, flash = false) {
     for (let i = 0; i < 4; i++) {
       box(30, 8 + 15 * i, 4, 2, 2);
       dot(30, 8 + 15 * i, 4);
-    }
-    for (let i = 0; i < 3; i++) {
-      const x = 5 + i * 9;
-      box(x, 6 + (i % 2) * 2, 2, 6, 12 - (i % 2));
-      box(x - 1, 5 + (i % 2) * 2, 4, 2, 3);
-      box(x, 12 + (i % 2) * 2, 2, 2, 4);
     }
   }
   for (const [i, color] of l.colors.entries()) {
@@ -98,6 +87,8 @@ export function draw(l: Layout, r: Round, active = -1, flash = false) {
       dot(x + 3, y + 7, 4);
     }
   }
+  const side = signalSide(l, r);
+  const known = side === 'left' || side === 'right';
   for (const [i, [x, y]] of l.points.entries()) {
     const on = i === active;
     box(x, y + 1, 13, 12, 1);
@@ -112,15 +103,17 @@ export function draw(l: Layout, r: Round, active = -1, flash = false) {
     }
     box(x, y, 13, 12, on ? 5 : 3);
     box(x + 1, y + 1, 11, 10, 1);
-    box(x + 6, y + 1, 1, 10, 2);
+    box(x + 6, y + 1, 1, 10, known ? 0 : 2);
+    if (known) {
+      // Keep both forecasts visible. The gold line marks the proven half.
+      const left = x + 1 + (side === 'left' ? 0 : 6);
+      box(left, y + 1, 5, 10, 2);
+      box(left + 1, y + 1, 3, 1, 5);
+    }
     for (let s = 0; s < 2; s++) {
       const u = x + 2 + 6 * s,
         items = l.cards[i]![s]!;
-      if (
-        on &&
-        flash &&
-        (s === l.side || l.cards[i]!.every((c) => [...c].sort().join() === [...items].sort().join()))
-      )
+      if (on && flash && (s === l.side || (!known && sameEffect(l, l.cards[i]!))))
         box(u - 1, y + 1, 5, 10, 4);
       for (let j = 0; j < items.length; j++) {
         const tint = l.colors[items[j]!]!,
