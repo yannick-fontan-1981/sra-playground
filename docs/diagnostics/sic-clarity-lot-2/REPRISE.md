@@ -1,3 +1,10 @@
+# C15 · PR #339 fusionnée · Reconstruction après intégration
+
+[Bilan](campaign-15/BILAN.md) · [Contrôles et scores](campaign-15/qualification.json).
+
+- Main d1d623beb6d42fd407e46dc4c655a24e5fe2fdc1, tête 61d42d23e0190ee709e592e76747c68f32ce8a7a, même arbre 9825324def5409b55956411d8c3715beb794eb31. 10 455 composés, 1 209 orange. SK48 963 composés et 81 orange. Aucun autre changement d’affichage.
+- Reconstruction intégrée 49068268420, rejeux 49068268446 et continuité 49068268450. Comparer les 512 fichiers à l’archive 16655592100 avant de publier avec les mêmes droits. Vérifier le résumé SK48 sur le site et conserver séparément les reçus HTTP et Chromium.
+
 # C15 · Synchronisation finale de la PR #339 avec HANO
 
 - La PR #338 a livré le lot 4 en v399 pendant la qualification. Main `86d017595074beaf93dee3e555c12a16639c9ad1` et la source Sites `26d301ba913635811116e76fbf7569f1699e7c48` partagent l'arbre `61b1c163f767a3df2853ce6d5297c34718e8bc80`. Les 21 fichiers intégrés sont disjoints du lot 2. Les 180 admissions HANO sont conservées, sans gain pour le lot 2.
