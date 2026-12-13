@@ -1,3 +1,4 @@
+import { selectedAlignmentReading } from './selected-alignment-reading.ts';
 import { confirmedTransfer, guardedApproach } from './guarded-route-reading.ts';
 import { outlineReading } from './outline-reading.ts';
 import { routeReading } from './object-route-reading.ts';
@@ -171,7 +172,8 @@ export function planReading(input: FieldInput): { text: string; signature: strin
       : carryReason(choice, palette) ?? transitionReason(choice, palette))
     ?? outlineReading(choice,field,palette)
     ?? routeReading(choice,field,palette)
-    ?? transferReading(choice,field,palette);
+    ?? transferReading(choice,field,palette)
+    ?? (field === 'reason' ? selectedAlignmentReading(choice, palette) : undefined);
   let path;
   if (!text && field === 'expectation' && projectedPaths) {
     text = transitionCheck(choice, palette, projectedPaths);

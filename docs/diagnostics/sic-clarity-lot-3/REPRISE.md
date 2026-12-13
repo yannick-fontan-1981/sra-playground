@@ -1,4 +1,9 @@
 # Reprise — SIC explicabilité, lot 3
+
+## Série 27 · ELAS
+
+Base GitHub 49a59e1ad77339e3e983338f3fdd2001610330c3, site privé v407 (1f2e2f66), arbre commun e474846fc01803c90612ba77665bd5e51a5b92d8. S26 livrée par #340, bilan sur docs/sic-lot-3-livraison-s26-20261213 à 5de9c616. Reçu ELAS 49008148776, s26-native-2. Un seul Why étudié, la poursuite directe de l’alignement avec une autre sélection possible. 61 candidats sur 516 champs orange. Prochaine étape, valider chaque signature et le rendu avant intégration.
+
 ## Série 26 · Cartographie et reprise
 
 **[Bilan des 21 jeux](livraison-s26.md).** Tête précédente `c611bc0e529b4027be5c884a48edcc713661073c`. Les 24 tranches passent sur l’application identique, 16 de 49109102813, sept de 49110422205 et 7.0 de 49111082075. L’agrégateur de ce dernier run déplaçait les résultats déjà lus dans le dernier dossier à lire. Le contrôle corrigé lit chaque archive à sa place et refuse toute vraie répétition. Sur les archives téléchargées, 1 735 gestes, 3 124 blancs, 2 081 orange, 5 197 images et 14 411 liens vérifiés. Les 29 champs sont blancs et leurs 120 liens vérifiés. Faire confirmer cette synthèse par GitHub, attendre les contrôles PR de la dernière tête et publier le SHA intégré. Dernier suivi sur `docs/sic-lot-3-livraison-s26-20261213`.
