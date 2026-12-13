@@ -37,6 +37,7 @@ import { navigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
 import { measureComponentTranslations } from './observed-translation.ts';
 import { componentCenterPoint } from './interior-shape-targets.ts';
+import { compareControls } from './control-memory.ts';
 import type { SeriesSource } from './functional-memory.ts';
 import { checkSeries, compareSeries, learnSeries, type SeriesEvidence, type SeriesTest } from './series-effect.ts';
 import { compareProbeClasses, visibleControl, type ResponseSource, type Control } from './coherence-probe.ts';
@@ -1375,7 +1376,8 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         }
       }
       const peerFrontier = peerProbe ? { action: peerProbe.action, probe: peerProbe.action, depth: 0, first: null } : null;
-      const foreign=execution?.readFunctionalMemory?.()?.series;
+      const memory=execution?.readFunctionalMemory?.();
+      const foreign=memory?.series;
       let inputChoice: ObservedCommandChoice | undefined;
       const frontier = projectionOnly
         ? projected ?? (recalledJoint && jointKey ? { action: jointKey, probe: jointKey, depth: 0, first: null } : null)
@@ -1393,7 +1395,8 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
           !panel && source === interfaceKey(observation)
             ? tied => compareSeries(tied, candidates, local.transitions, source, rows, local.seriesEffect)
               ?? (foreign && foreign.owner!==publicInputExplorationId ? sharedSeriesTest(foreign,tied,candidates,source,rows) : undefined)
-              ?? compareProbeClasses(tied, candidates, local.transitions, source, lastChange) : undefined));
+              ?? compareProbeClasses(tied, candidates, local.transitions, source, lastChange)
+              ?? compareControls(memory?.controls, publicInputExplorationId, rows, tied, candidates) : undefined));
       const offer = frontier && candidates.get(frontier.action);
       if (!offer) return null;
       const selectedOutline = frontier === outlineProbe ? outline : undefined;
