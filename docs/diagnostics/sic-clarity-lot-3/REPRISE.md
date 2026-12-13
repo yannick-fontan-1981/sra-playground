@@ -2,7 +2,9 @@
 
 ## Série 27 · ELAS
 
-**PR [#348](https://github.com/yannick-fontan-1981/sra-playground/pull/348)** sur `227fa415c8cd1af0795240870b73af5737347aa8`. Base 49a59e1ad77339e3e983338f3fdd2001610330c3 synchronisée, v407 privée 1f2e2f66807f108048ad1d6deff7cb415832bb49, arbre commun e474846fc01803c90612ba77665bd5e51a5b92d8. Le reçu 49008148776 s26-native-2 confirme 61 conversions Why et 743 champs inchangés. ELAS 349 blancs et 455 orange. Vérifier Chromium 49157876492, continuité 49157903514 et rejeux 49157903893. Puis recontrôler main, fusionner, publier et vérifier le résumé ordinaire depuis L1.
+**PR [#348](https://github.com/yannick-fontan-1981/sra-playground/pull/348)** sur `227fa415c8cd1af0795240870b73af5737347aa8`. Base 49a59e1ad77339e3e983338f3fdd2001610330c3, v407 privée 1f2e2f66807f108048ad1d6deff7cb415832bb49, arbre commun e474846fc01803c90612ba77665bd5e51a5b92d8. Le reçu 49008148776 s26-native-2 et le nouveau rejeu local propre depuis L1 vérifient les mêmes 268 actions, 61 conversions Why et 743 champs inchangés. ELAS 349 blancs et 455 orange. Chromium [49157876492](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49157876492) réussi sur 62 actions, 186 champs, 186 images et 393 liens, artefact 16695092620. Contrôler les résultats de la continuité 49157903514 et des rejeux 49157903893, puis vérifier main, fusionner, publier et tester ELAS depuis L1.
+
+Le registre historique de 204 variantes versionné sur main et la v407 perd ses variantes si on le régénère sur main, comme sur S27. Les empreintes de sept fichiers ont évolué sur main depuis S26. Garder le registre Git intact et vérifier le typecheck, les ressources, les pages, la galerie, la compilation Vite et l’absence de diff. Aucune modification du catalogue historique. Les 28 600 anciennes signatures exactes sont conservées.
 
 ## Série 26 · Cartographie et reprise
 
