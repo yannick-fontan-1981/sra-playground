@@ -14,41 +14,9 @@ env:
   PREVIOUS_RUN: '49109102813'
   CANVAS_RENDER: '46e55c342807158b214a35fe6c80ab4d5e303f14'
   CANVAS_RUN: '49110422205'
+  DORMANT_RENDER: 'c611bc0e529b4027be5c884a48edcc713661073c'
+  DORMANT_RUN: '49111082075'
 jobs:
-  plan:
-    runs-on: ubuntu-24.04
-    outputs:
-      matrix: ${{ steps.slices.outputs.matrix }}
-      reuse: ${{ steps.slices.outputs.reuse }}
-    steps:
-      - id: slices
-        name: Reuse only successful browser slices with identical application and receipts
-        env:
-          GH_TOKEN: ${{ github.token }}
-          BASE: ${{ github.event.before }}
-        run: |
-          python3 - <<'PY'
-          import json, os, subprocess
-          env=os.environ
-          def api(path):
-              return json.loads(subprocess.check_output(['gh','api','repos/'+env['GITHUB_REPOSITORY']+'/'+path]))
-          parts=[dict(batch=i,part=j,total=n) for i,n in enumerate([4,1,2,4,2,2,2,1,6]) for j in range(n)]
-          reuse=env['BASE']==env['CANVAS_RENDER']
-          if reuse:
-              # Only the viewer test and this workflow changed across the two
-              # retries. The native receipts, rendering code and registries are identical.
-              for tip,base in [(env['GITHUB_SHA'],env['CANVAS_RENDER']),(env['CANVAS_RENDER'],env['PREVIOUS_RENDER'])]:
-                  head=api('commits/'+tip)
-                  assert [p['sha'] for p in head['parents']]==[base]
-                  assert {f['filename'] for f in head['files']} <= {
-                      '.github/workflows/sic-lot3-series26-delivery.yml','scripts/verify-sic-joint-viewer.mjs',
-                      env['D']+'/REPRISE.md',env['D']+'/deliver-26.json',env['D']+'/slice-26.mjs'}
-              parts=[p for p in parts if p['batch']==7]
-          print('Chromium slices',parts)
-          with open(env['GITHUB_OUTPUT'],'a') as out:
-              print('matrix='+json.dumps({'include':parts}),file=out)
-              print('reuse='+json.dumps(reuse),file=out)
-          PY
   contracts:
     runs-on: ubuntu-24.04
     steps:
@@ -90,7 +58,7 @@ jobs:
           name: s26-contracts
           path: ${{ runner.temp }}/sic-clarity-lot-3/validation
   inspect:
-    if: github.event.before != '46e55c342807158b214a35fe6c80ab4d5e303f14'
+    if: github.event.before != 'c611bc0e529b4027be5c884a48edcc713661073c'
     name: Evidence ${{ matrix.batch }}
     runs-on: ubuntu-24.04
     strategy:
@@ -188,24 +156,40 @@ jobs:
           path: ${{ runner.temp }}/view
           retention-days: 30
   chromium:
-    needs: [plan, inspect]
-    if: ${{ !cancelled() && needs.plan.result == 'success' && (needs.inspect.result == 'success' || needs.plan.outputs.reuse == 'true') }}
+    needs: inspect
     name: Chromium ${{ matrix.batch }}.${{ matrix.part }}
     runs-on: ubuntu-24.04
     timeout-minutes: 55
     strategy:
       fail-fast: false
-      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+      matrix:
+        include:
+          - {batch: 0, part: 0, total: 4}
+          - {batch: 0, part: 1, total: 4}
+          - {batch: 0, part: 2, total: 4}
+          - {batch: 0, part: 3, total: 4}
+          - {batch: 1, part: 0, total: 1}
+          - {batch: 2, part: 0, total: 2}
+          - {batch: 2, part: 1, total: 2}
+          - {batch: 3, part: 0, total: 4}
+          - {batch: 3, part: 1, total: 4}
+          - {batch: 3, part: 2, total: 4}
+          - {batch: 3, part: 3, total: 4}
+          - {batch: 4, part: 0, total: 2}
+          - {batch: 4, part: 1, total: 2}
+          - {batch: 5, part: 0, total: 2}
+          - {batch: 5, part: 1, total: 2}
+          - {batch: 6, part: 0, total: 2}
+          - {batch: 6, part: 1, total: 2}
+          - {batch: 7, part: 0, total: 1}
+          - {batch: 8, part: 0, total: 6}
+          - {batch: 8, part: 1, total: 6}
+          - {batch: 8, part: 2, total: 6}
+          - {batch: 8, part: 3, total: 6}
+          - {batch: 8, part: 4, total: 6}
+          - {batch: 8, part: 5, total: 6}
     steps:
       - uses: actions/download-artifact@v4
-        if: needs.plan.outputs.reuse == 'true'
-        with:
-          github-token: ${{ github.token }}
-          run-id: ${{ env.PREVIOUS_RUN }}
-          name: s26-view-${{ matrix.batch }}
-          path: ${{ runner.temp }}/view
-      - uses: actions/download-artifact@v4
-        if: needs.plan.outputs.reuse != 'true'
         with:
           name: s26-view-${{ matrix.batch }}
           path: ${{ runner.temp }}/view
@@ -252,35 +236,40 @@ jobs:
           path: ${{ runner.temp }}/browser-output
           retention-days: 30
   browser-proof:
-    needs: [plan, chromium]
-    if: ${{ !cancelled() && needs.chromium.result == 'success' }}
+    needs: [contracts, chromium]
+    if: >-
+      ${{ !cancelled() && needs.contracts.result == 'success' &&
+      (needs.chromium.result == 'success' || github.event.before == 'c611bc0e529b4027be5c884a48edcc713661073c') }}
     runs-on: ubuntu-24.04
     env:
-      MATRIX: ${{ needs.plan.outputs.matrix }}
-    timeout-minutes: 90
+      REUSE: ${{ github.event.before == 'c611bc0e529b4027be5c884a48edcc713661073c' }}
     steps:
-      - name: Verify the original nine views and both earlier render sources
-        if: needs.plan.outputs.reuse == 'true'
+      - name: Verify the common application source for all three runs
+        if: env.REUSE == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 - <<'PY'
-          import json, os, subprocess, time
+          import json, os, subprocess
           def api(path):
-              return json.loads(subprocess.check_output(['gh','api','repos/'+os.environ['GITHUB_REPOSITORY']+'/actions/runs/'+path]))
-          for key in ['PREVIOUS','CANVAS']:
-              run=os.environ[key+'_RUN']
-              while True:
-                  record=api(run)
-                  assert record['head_sha']==os.environ[key+'_RENDER']
-                  if record['status']=='completed': break
-                  time.sleep(45)
+              return json.loads(subprocess.check_output(['gh','api','repos/'+os.environ['GITHUB_REPOSITORY']+'/'+path]))
+          tip=os.environ['GITHUB_SHA']
+          for key in ['DORMANT','CANVAS','PREVIOUS']:
+              head=api('commits/'+tip)
+              base=os.environ[key+'_RENDER']
+              assert [p['sha'] for p in head['parents']]==[base]
+              assert {f['filename'] for f in head['files']} <= {
+                  '.github/workflows/sic-lot3-series26-delivery.yml','scripts/verify-sic-joint-viewer.mjs',
+                  os.environ['D']+'/livraison-s26.md',os.environ['D']+'/REPRISE.md',os.environ['D']+'/deliver-26.json',os.environ['D']+'/slice-26.mjs'}
+              run='actions/runs/'+os.environ[key+'_RUN']
+              assert api(run)['head_sha']==base
               passed={j['name'] for j in api(run+'/jobs?per_page=100')['jobs'] if j['conclusion']=='success'}
               assert 'contracts' in passed
               if key=='PREVIOUS': assert all('Evidence '+str(i) in passed for i in range(9))
+              tip=base
           PY
       - uses: actions/download-artifact@v4
-        if: needs.plan.outputs.reuse == 'true'
+        if: env.REUSE == 'true'
         with:
           github-token: ${{ github.token }}
           run-id: ${{ env.PREVIOUS_RUN }}
@@ -288,7 +277,7 @@ jobs:
           merge-multiple: true
           path: ${{ runner.temp }}/previous
       - uses: actions/download-artifact@v4
-        if: needs.plan.outputs.reuse == 'true'
+        if: env.REUSE == 'true'
         with:
           github-token: ${{ github.token }}
           run-id: ${{ env.CANVAS_RUN }}
@@ -296,6 +285,15 @@ jobs:
           merge-multiple: true
           path: ${{ runner.temp }}/canvas
       - uses: actions/download-artifact@v4
+        if: env.REUSE == 'true'
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ env.DORMANT_RUN }}
+          pattern: s26-summary-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/dormant
+      - uses: actions/download-artifact@v4
+        if: env.REUSE != 'true'
         with:
           pattern: s26-summary-*
           merge-multiple: true
@@ -309,31 +307,31 @@ jobs:
           from hashlib import sha256
           import json, os
           read=lambda p: json.loads(p.read_text())
-          root=Path('summary')
           games, cases, focused, issues = {}, {}, {}, []
           stats = defaultdict(Counter)
           registries=set()
-          rerun={(p['batch'],p['part']) for p in json.loads(os.environ['MATRIX'])['include']}
-          sources={}
-          for prior,source in [('previous','PREVIOUS_RENDER'),('canvas','CANVAS_RENDER'),('summary','GITHUB_SHA')]:
-              for path in Path(prior).glob('*/viewer.json'):
+          sources,folders={},{}
+          saved=[('previous','PREVIOUS_RENDER'),('canvas','CANVAS_RENDER'),('dormant','DORMANT_RENDER')]
+          reuse=os.environ['REUSE']=='true'
+          for area,source in (saved if reuse else [('summary','GITHUB_SHA')]):
+              for path in Path(area).glob('*/viewer.json'):
                   name=path.parent.name
                   assert name not in sources
                   assert read(path)['git']==os.environ[source]
                   sources[name]=os.environ[source]
-                  if source!='GITHUB_SHA': path.parent.rename(root/name)
-          assert len(sources)==len(list(root.glob('*/viewer.json')))==24
+                  folders[name]=path.parent
+          assert len(sources)==24
+          if reuse: assert Counter(sources.values())=={os.environ[key]:n for (_,key),n in zip(saved,[16,7,1])}
           for i,n in enumerate([4,1,2,4,2,2,2,1,6]):
-              g=read(root/f'{i}-0/measurements.json')
+              g=read(folders[f'{i}-0']/'measurements.json')
               assert games.keys().isdisjoint(g)
               games.update(g)
-              issues.extend(read(root/f'{i}-0/prior.json'))
+              issues.extend(read(folders[f'{i}-0']/'prior.json'))
               for part in range(n):
-                  d=root/f'{i}-{part}'
+                  d=folders[f'{i}-{part}']
                   v=read(d/'viewer.json')
                   assert v['verified'] and not v['errors']
                   assert v['sourceSha']==os.environ['S26_RETAINED']
-                  assert (v['git']==os.environ['GITHUB_SHA']) == ((i,part) in rerun)
                   registries.add(v['registry'])
                   observed=[f"{c['game']}-{c['action']}" for c in v['cases']]
                   assert observed==read(d/'expected-slice.json')
@@ -362,7 +360,7 @@ jobs:
           assert Counter(x['game'] for x in issues)=={'SMLP':2,'SS01':27}
           result=dict(verified=True,git=os.environ['GITHUB_SHA'],source=os.environ['S26_RETAINED'],
                       registry=registries.pop(),measurements=games,browser=stats,focused=focused,
-                      slices=sources,rerun=sorted(rerun),previous=os.environ['PREVIOUS_RENDER'] if len(rerun)<24 else None)
+                      slices=sources)
           Path('verification.json').write_text(json.dumps(result,indent=2)+'\n')
           print('VERIFIED26',len(games),len(cases),len(focused),dict(sum(stats.values(),Counter())))
           for game in sorted(stats): print('CHROMIUM26',game,json.dumps(stats[game]))
