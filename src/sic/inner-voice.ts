@@ -9,10 +9,14 @@ import { createActorVoice } from './inner-voice-actors.ts';
 import { createDisplayVoice } from './inner-voice-displays.ts';
 import { createMaterialVoice } from './inner-voice-material.ts';
 
+import type { CoherenceClaim } from './coherence-library.ts';
+import type { Application } from './coherence-transfer.ts';
+
 export type VoiceLocation = {level:number; action:number; use?:string};
 export type VoiceEntry = VoiceLocation & {
   session:string; command:number; selected:string; returned:string;
   why?:string; check?:string;
+  expectations?:CoherenceClaim[]; applications?:Application[];
   before?:Dialogue; after?:Dialogue; read?:VoiceRead; fact?:VoiceFact;
   verdicts?:Record<string,VoiceVerdict>;
   source?:VoiceLocation; usedAt?:readonly VoiceLocation[];
@@ -89,11 +93,14 @@ export class InnerVoice {
         this.pending = cached;
         return cached.before;
       }
+      // Same signed ticket as the summary. Predictions are separate from verdicts.
+      const step=(proposal as {steps?:{coherences?:CoherenceClaim[];applications?:Application[]}[]}).steps?.[index];
       for (const adapt of this.adapters) {
         const draft = adapt({session,n,level,ref,index,command,before,proposal,plan});
         if (!draft) continue;
         this.lastProposal = proposal;
         this.pending = {session,action:n,level,command,selected:ref,acquire:draft.acquire,revision,use:draft.use,
+          ...(step?.coherences?{expectations:structuredClone(step.coherences),applications:structuredClone(step.applications)}:{}),
           why:plan.resolutionEvidence?.why, check:plan.resolutionEvidence?.expected,
           before:draft.before && Object.freeze({...draft.before}), read:draft.read && Object.freeze({...draft.read})};
         return this.pending.before;
