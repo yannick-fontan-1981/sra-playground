@@ -212,3 +212,9 @@ La PR #333 a intégré le transport des charges et la compatibilité des aperçu
 ### C12 · EVAS seul · témoin ordinaire
 
 Branche synchronisée à abf68d81 avec main d4ea40169ff5b5bba31714f8d91048ad0f0aa6f3. Le site a avancé à la v398 (f062fb4cf4c17b1a9814a6c83b1815f394f3b070). Reçus C11 et contrôles postfusion 49023270787 et 49023270804 vérifiés. Avant toute évolution du rendu, mesurer les 86 gestes depuis L1 dans Chromium, comparer les 258 champs à la référence 40/218 et vérifier les images. Périmètre envisagé, les attentes de mesure et les traversées synchronisées. A63 doit distinguer l'image initiale des intervalles de déplacement.
+
+### C12 · Candidat temporel et réconciliation des admissions
+
+Le témoin [49061305550](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49061305550), archive 16654124804, et le domaine privé v398 donnent 6 niveaux, 86 gestes et 70/67/81 replis. Sur cette même version privée, ISOS et GIGO ont gagné en 33 et 70 gestes avec 89/10 et 198/12. Les 462 renvois EVAS du témoin Chromium ont abouti. Les deux exécutions du témoin précèdent tout changement du rendu.
+
+Le build de d4ea4016 écartait les 298 variantes du registre commun, ajoutant deux échecs de récupération aux deux tests input historiques. Vérification des empreintes des cinq producteurs et des quatre catalogues actifs. Identité binaire du registre navigateur 838d5d8b après recompilation et contrôle de 957 champs, dont cinq resets. Les protections de C11 restent actives. La qualification doit retrouver 179 phrases distinctes de leur repli dans la chronologie L1–6, 219 composés et 39 replis. Lancer admissions communes, continuité et strict sur ce candidat avant toute fusion.

@@ -497,15 +497,54 @@ const lot5Parents = {
     }
   ]
 };
+// Bind the five current producers before reconstructing the unchanged
+// pre-C12 catalogues. All older parent checks still apply byte for byte.
+const c12 = new Map(Object.entries({
+  "src/sic/reasoning-english.ts": [
+    "51bae6e64bec60421459388dd9934a9a03eb3c54d3b48d043bb3a61b6eedf8fb",
+    "5c395f8606422e5355b6b90ed08c3dae8e004695ecbca2897d6651d8c24db2a2"
+  ],
+  "src/sic/resolution-reasoning.ts": [
+    "ecc126356e41ffee70c63139454138e5c6a18555b9244fd501e8c226a3ad6711",
+    "280d5ba4489ae80bf6ac29c9b8c6aca0829cabe5b098dea754b1485d56b83392"
+  ],
+  "src/sic/resolution-summary.ts": [
+    "d1059563c221c9aee2734c94638ad52f7d24203771740b6fdb86e7280fc8947d",
+    "6f73914287d508baa3cee7a751e93ca8468ba27c4c111d072eb8a4dd1286f682"
+  ],
+  "src/logos-engine/v6-native-runtime.ts": [
+    "734d06c29df73a03dac4e83be01a7e729135be2c638385f2e4435ed5e69723c9",
+    "8d37fe0db8f83e41a2172388890cd634ce0b1427c99f004a9225b9aa37418900"
+  ],
+  "src/sic/observed-actor-composition.ts": [
+    "e4b50bec176f0418004ea0c65cec192fe54a5e38da8d1a32e88ed7776ac5a2d2",
+    "96d978a7caf92e6d078ce5de9ca9f8160b23029f1057411aed1549fc5dcbbbbe"
+  ]
+}));
+const checkedC12 = new Set();
+function beforeC12(file) {
+  let raw=bytes(file).toString();
+  for (const {path,sha256} of JSON.parse(raw).sourceFingerprints) {
+    const pair=c12.get(path);
+    if (!pair) continue;
+    const [prior,current]=pair;
+    assert.equal(sha256,current,file+' C12 binding '+path);
+    assert.equal(digest(bytes(path)),current,path+' actual C12 producer');
+    checkedC12.add(path);
+    raw=raw.replace(current,prior);
+  }
+  return raw;
+}
+const producerBeforeC12 = path => c12.get(path)?.[0] ?? digest(bytes(path));
 const beforeLot5 = new Map(), checkedLot5 = new Set();
 for (const [file, [mainHash, lotHash, branchSources]] of Object.entries(lot5Parents)) {
-  const raw = bytes(file).toString();
+  const raw = beforeC12(file);
   let main = raw, lot = raw;
   for (const {path, sha256} of JSON.parse(raw).sourceFingerprints) {
     const [current, previous] = lot5Join[path] ?? [sha256, sha256];
     if (lot5Join[path]) {
       assert.equal(sha256, current, file + ' current binding ' + path);
-      assert.equal(digest(bytes(path)), current, path + ' current source');
+      assert.equal(producerBeforeC12(path), current, path + ' current source');
       checkedLot5.add(path);
     }
     main = main.replace(sha256, previous);
@@ -516,7 +555,8 @@ for (const [file, [mainHash, lotHash, branchSources]] of Object.entries(lot5Pare
   beforeLot5.set(file, main);
 }
 assert.equal(checkedLot5.size, Object.keys(lot5Join).length);
-const producerAtLot4 = file => lot5Join[file]?.[1] ?? digest(bytes(file));
+assert.equal(checkedC12.size, c12.size);
+const producerAtLot4 = file => lot5Join[file]?.[1] ?? producerBeforeC12(file);
 
 const checked = new Set();
 for (const [file, parents] of Object.entries(pinnedCatalogues)) {

@@ -58,7 +58,7 @@ jobs:
           node scripts/verify-sic-integration-retained.mjs > "$dir/integration.json"
           node scripts/validate-sic-clarity-lot-3-admissions.mjs > "$dir/lot3.log"
           shopt -s nullglob
-          node --test --test-concurrency=1 tests/sic-exact-field-{catalogue,reviews}.test.mjs tests/sic-lot1-grip.test.* tests/sic-clarity-lot-1-recovery.test.mjs > "$dir/protected.log" 2>&1 || { tail -50 "$dir/protected.log" | cut -c1-250; exit 1; }
+          node --test --test-concurrency=1 tests/sic-exact-field-{catalogue,reviews}.test.mjs tests/sic-lot1-grip.test.* tests/sic-clarity-lot-1-recovery.test.mjs tests/sic-esct-g-escort-admission.test.mjs > "$dir/protected.log" 2>&1 || { tail -50 "$dir/protected.log" | cut -c1-250; exit 1; }
           tail -10 "$dir/protected.log"
       - name: Compare ordinary tests against the unchanged production baseline
         if: ${{ always() && !contains(github.event.head_commit.message, '[proposals]') }}

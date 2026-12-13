@@ -24,6 +24,7 @@ function distinctInk(ink: number, palette: readonly string[], contrast?: boolean
   return b > g && g > r && (b-g)/(b-r) > 0.5 ? 'blue' : name;
 }
 const nouns = {
+  frameInterval: 'frame interval',
   levelCounter: 'level counter', completionCount: 'number of completed levels', estimatedDuration: 'estimated number of turns',
   winningCondition: 'winning condition', singleTriggerHypothesis: 'single-trigger hypothesis',
   workerLocation: 'worker location', receiverState: 'receiver state',
@@ -108,6 +109,7 @@ const nouns = {
 } as const;
 
 const verbs = {
+  time: ['time', 'times', 'timed'],
   search: ['search', 'searches', 'searched'],
   flash: ['flash', 'flashes', 'flashed'], consume: ['consume','consumes','consumed'],
   convert: ['convert','converts','converted'], favor: ['favor', 'favors', 'favored'],

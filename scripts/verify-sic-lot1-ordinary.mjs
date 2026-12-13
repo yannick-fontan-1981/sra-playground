@@ -211,7 +211,10 @@ async function inspectTemporalProof(page, data, report, level) {
       await page.locator('.sic-resolution-level').selectOption(String(level));
     const button=row(from).getByRole('button',{name:label,exact:true});
     assert.equal(await button.count(),1,label+' A'+from);
-    await button.click();
+    // Exercise every listener. Use pointer activation for each level's first
+    // witness and the timing example, avoiding repeated smooth scrolls otherwise.
+    if (from===63 || !report.links.some(x=>data.actions[x.from-1].level===level)) await button.click();
+    else await button.evaluate(b=>b.click());
     assert.equal(await page.evaluate(()=>document.activeElement.dataset.sicResolutionAction),String(to),label);
     assert.equal(await page.locator('.sic-resolution-level').inputValue(),String(target.level));
     if (forward) {
