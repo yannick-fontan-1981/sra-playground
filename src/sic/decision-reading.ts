@@ -21,12 +21,16 @@ import certificates from './decision-reading-reviews.json' with { type: 'json' }
 
 import { facetGrowthReading } from './facet-growth-reading.ts';
 import { nestedPassageReading } from './nested-passage-reading.ts';
+import { directionalTrial } from './directional-trial.ts';
+import { indicatorTrial } from './indicator-trial.ts';
+import reviewedTrials from './probe-reading-reviews.json' with { type: 'json' };
 import { temporalReading } from './temporal-reading.ts';
 import temporalReviews from './temporal-reading-reviews.json' with { type: 'json' };
 import spatialReviews from './spatial-reading-reviews.json' with { type: 'json' };
 
 const contacts = new Set<string>(reviewedContacts);
 const loads = new Set<string>(reviewedLoads);
+const trials = new Set<string>(reviewedTrials);
 const temporal = new Set<string>(temporalReviews);
 const spatial = new Set<string>(spatialReviews);
 const signed = new Set<string>(certificates);
@@ -35,6 +39,7 @@ type Fields = Partial<Record<FieldInput['field'], Clause>>;
 export type DecisionReading = {
   readonly command: Command;
   readonly fields: Fields;
+  readonly trial?: Fields;
   readonly contact?: ReturnType<typeof captureContact>;
   readonly load?: LoadProof;
   readonly comparison?: { readonly before: NativeRows; readonly after: NativeRows; readonly spatial?: boolean };
@@ -62,13 +67,15 @@ export function captureReading(choice: CapturedChoiceRationale | undefined, rece
     if (load) return { command: { id: receipt.command }, fields: {}, load };
     return;
   }
-  if (!choice || !before?.length || !/^(remote|panel|input|prepared|replay|circuit|coverage|exchange|facets|nested-passage|lit-route)\./.test(choice.criterion)) return;
+  if (!choice || !before?.length || !/^(remote|panel|input|controls|prepared|replay|circuit|coverage|exchange|facets|nested-passage|lit-route)\./.test(choice.criterion)) return;
   const at = choice.capturedAt, click = receipt.clickPosition;
   if (!at || at.sequence + 1 !== receipt.sequence || at.level !== receipt.fromLevel
     || !at.observationRef.startsWith(receipt.sessionId + ':epoch:' + at.level + ':revision:')
     || !at.observationRef.endsWith(':frame:' + fingerprint(before))
     || (receipt.command === 6) !== !!click) return;
   const command: Command = { id: receipt.command, ...(click && { data: { x: click[0], y: click[1] } }) };
+  const trialIntent = directionalTrial(choice,command,before) ?? indicatorTrial(choice,command,before);
+  const trial: Fields | undefined = trialIntent && {reason:trialIntent.reason,expectation:trialIntent.expectation};
   const intent = intention(choice, command, before);
   const fields: Fields = { reason: intent?.reason, expectation: intent?.expectation };
   const boundary = receipt.publicBoundary, returned = receipt.nativeCheck?.observationRef;
@@ -82,13 +89,15 @@ export function captureReading(choice: CapturedChoiceRationale | undefined, rece
     const geometry = temporalReading(choice, command, before, after, frames)?.result
       ?? facetGrowthReading(choice, command, before, after)?.result
       ?? nestedPassageReading(choice, command, before, after)?.result;
+    if (trial) trial.result = (directionalTrial(choice,command,before,after,receipt)
+      ?? indicatorTrial(choice,command,before,after,receipt))?.result;
     if (grip) comparison = { before, after };
-    else if (geometry) comparison = { before, after, spatial: true };
+    else if (geometry || trial?.result) comparison = { before, after, spatial: true };
     fields.result = grip ?? geometry ?? observedRelations(choice, command,
       { frame: before, frames: [], level: at.level, levelsCompleted: boundary.completed, state: boundary.fromState },
       { frame: after, frames, level: at.level, levelsCompleted: boundary.total, state: boundary.state }, receipt, false) ?? circuitReading(choice, command, before, after)?.result;
   }
-  if (fields.reason || fields.expectation || fields.result) return { command, fields, ...(comparison && { comparison }) };
+  if (trial || fields.reason || fields.expectation || fields.result) return { command, fields, ...(trial && {trial}), ...(comparison && { comparison }) };
 }
 
 /** Bind the original decision, command, clause tree, rendered wording and
@@ -145,7 +154,7 @@ function presentCaptured(input: FieldInput, reading?: DecisionReading): Explanat
 
 // Prefer every current admission. For an equivalent formulation, repeat the
 // signed check over the original typed choice. No fallback prose can qualify.
-export function ordinaryPresentation(input: FieldInput, reading?: DecisionReading): ExplanationPresentation {
+function existingPresentation(input: FieldInput, reading?: DecisionReading): ExplanationPresentation {
   const first = presentCaptured(input,reading), choice = input.choice;
   if (reading?.contact && reading.command.id === reading.contact.command) {
     const proposal = contactCandidate(input, reading.contact, first);
@@ -169,4 +178,18 @@ export function ordinaryPresentation(input: FieldInput, reading?: DecisionReadin
   if (key && !same(input.clause,choice[key])) return first;
   const second = presentCaptured({...input,choice:prior,clause:key ? prior[key] : input.clause},reading);
   return second.status==='composed_qualified' && /^(exact|reading)-[0-9a-f]{64}$/.test(second.variant ?? '') ? second : first;
+}
+
+// Keep all earlier admissions ahead of a fresh, independently signed trial.
+export function trialCandidate(input:FieldInput, reading?:DecisionReading) {
+  if (!reading?.trial || input.criteria) return;
+  return readingCandidate(input,{command:reading.command,fields:reading.trial});
+}
+
+export function ordinaryPresentation(input:FieldInput,reading?:DecisionReading):ExplanationPresentation {
+  const first=existingPresentation(input,reading);
+  if (first.status!=='prewritten') return first;
+  const offered=trialCandidate(input,reading);
+  return offered && trials.has(offered.digest)
+    ? {status:'composed_qualified',variant:'reading-'+offered.digest,text:offered.text} : first;
 }

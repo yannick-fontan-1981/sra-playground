@@ -35,7 +35,7 @@
     },
     {
       "path": "src/sic/resolution-summary.ts",
-      "sha256": "6f73914287d508baa3cee7a751e93ca8468ba27c4c111d072eb8a4dd1286f682"
+      "sha256": "6b4cc8b1454fe3be53fc9fad8d03c57dd5958cb6f08070dc8874fd462c6d3261"
     },
     {
       "path": "src/sic/completion-evidence.ts",
@@ -43,11 +43,11 @@
     },
     {
       "path": "src/sic/native-resolution.ts",
-      "sha256": "51f04e7d93d6de2bb216f6f57380dd6057c254a2fd4e785f4727bcb914afb2a1"
+      "sha256": "5911fe55e202a5144757c8ef9264d26d17d8217ce6ed8e6935dbc354e831800e"
     },
     {
       "path": "src/logos-engine/v6-native-runtime.ts",
-      "sha256": "8d37fe0db8f83e41a2172388890cd634ce0b1427c99f004a9225b9aa37418900"
+      "sha256": "e5f04e717e407134ff3ef865f6e74fa3085027a2d2c514cf040fa139f811a0f0"
     },
     {
       "path": "src/logos-engine/v6-field-constraints.ts",

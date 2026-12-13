@@ -31,7 +31,7 @@
     },
     {
       "path": "src/sic/native-resolution.ts",
-      "sha256": "51f04e7d93d6de2bb216f6f57380dd6057c254a2fd4e785f4727bcb914afb2a1"
+      "sha256": "5911fe55e202a5144757c8ef9264d26d17d8217ce6ed8e6935dbc354e831800e"
     },
     {
       "path": "src/sic/compartment-return.ts",
@@ -43,7 +43,7 @@
     },
     {
       "path": "src/sic/choice-input-rationale.ts",
-      "sha256": "dc40a76e0f10c67f567253ff87736f65bc91e976088b77e1525cf6b5c710849b"
+      "sha256": "9e1cd2629fd35d1a51c2bbb1fb225a1747620b574ef47dd524ebd7097950f65d"
     },
     {
       "path": "src/sic/choice-prepared-rationale.ts",
@@ -59,7 +59,7 @@
     },
     {
       "path": "src/sic/public-input-exploration.ts",
-      "sha256": "b2bf29ee03754b2335aee8573430f9adac2205e5a4efe309b9d49e96299939ba"
+      "sha256": "c743b7b8d4f69dd9e572cbac9278e91fee3796a5149f7975eb2bdce5efaec4af"
     },
     {
       "path": "src/sic/input-return.ts",
@@ -67,7 +67,7 @@
     },
     {
       "path": "src/logos-engine/v6-native-runtime.ts",
-      "sha256": "8d37fe0db8f83e41a2172388890cd634ce0b1427c99f004a9225b9aa37418900"
+      "sha256": "e5f04e717e407134ff3ef865f6e74fa3085027a2d2c514cf040fa139f811a0f0"
     }
   ],
   "admissionObstructions": [
