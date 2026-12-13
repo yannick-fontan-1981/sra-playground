@@ -262,7 +262,8 @@ function previous() {
 
 // Supplement the pinned C13 triplets with independent C14 board and navigation checks.
 async function transportProof(page,report) {
-  if(report.game!=='CGWL')return;
+  if(!['CGWL','SK48'].includes(report.game))return;
+  const contact=report.game==='SK48';
   const pane=page.locator('#sic-summary-pane'), levels=pane.locator('select.sic-resolution-level');
   const row=n=>pane.locator('[data-sic-resolution-action="'+n+'"]');
   const jump=async n=>{
@@ -274,7 +275,8 @@ async function transportProof(page,report) {
     return row(n);
   };
   report.transport=[];
-  for(const n of [21,25,26,29,55]){
+  const targets=contact ? [...json(fileURLToPath(new URL('../campaign-15/verdicts.json',import.meta.url))).map(x=>x.sequence),124,157,158,261] : [21,25,26,29,55];
+  for(const n of targets){
     const source=await jump(n);
     const panels=source.locator(':scope > details[data-sic-phase]').filter({has:page.locator('canvas')});
     for(const d of await panels.all()){
@@ -286,7 +288,7 @@ async function transportProof(page,report) {
         digest:Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),b=>b.toString(16).padStart(2,'0')).join('')};
     })));
     assert.ok(images.some(i=>i.visible&&i.nonuniform),'board '+n);
-    const filename='CGWL-A'+n+'.png';
+    const filename=report.game+'-A'+n+'.png';
     await source.screenshot({path:join(out,filename),timeout:30000});
     const links=await source.locator('button[title]').evaluateAll(nodes=>nodes.map(el=>({label:el.textContent.trim(),
       ref:el.title.slice(el.title.lastIndexOf(':epoch:'))})).filter(x=>/^Action [0-9]+$/.test(x.label)&&x.ref.includes(':frame:')));
@@ -300,8 +302,11 @@ async function transportProof(page,report) {
       link.focus=true;
     }
   }
-  assert.ok(report.rows[25].fields[2].orange);
-  console.log('CGWL_PROOF',JSON.stringify(report.transport.map(r=>[r.action,r.images.length,r.links.length])));
+  if(contact){
+    for(const n of [124,157,158,261])assert.ok(report.rows[n-1].fields[2].orange);
+    for(const p of report.transport)assert.ok(p.images.length>=3&&p.images.every(i=>i.visible&&i.nonuniform)&&p.links.length&&p.links.every(l=>l.focus),'SK48 panels '+p.action);
+  }else assert.ok(report.rows[25].fields[2].orange);
+  console.log(report.game+'_PROOF',JSON.stringify(report.transport.map(r=>[r.action,r.images.length,r.links.length])));
 }
 
 async function triplet(page,report) {
@@ -489,6 +494,15 @@ async function inspect(page,base,report,prior) {
         assert.equal(span.variant,'reading-'+x.digest);
         reviewed.push(x);
       }
+    }
+    if (game==='SK48') {
+      for(const x of json(fileURLToPath(new URL('../campaign-15/verdicts.json',import.meta.url)))){
+        const f=report.rows[x.sequence-1].fields[2];
+        assert.equal(f.status,'composed_qualified',game+' '+x.sequence);
+        assert.equal(f.variant,'reading-'+x.digest);
+        reviewed.push(x);
+      }
+      reviewed.sort((a,b)=>a.sequence-b.sequence||channels.indexOf(a.field)-channels.indexOf(b.field));
     }
     assert.deepEqual(report.delta.map(x=>[x.at,x.level,x.before.text,x.after.text]),
       reviewed.map(x=>[game+'/'+x.sequence+'/'+x.field,x.level,x.previous,x.text]),game+' reviewed texts');

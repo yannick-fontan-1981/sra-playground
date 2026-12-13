@@ -1,3 +1,9 @@
+# C15 · Candidat à contrôler depuis L1
+
+Sur les 100 Observed orange de SK48, les deux lectures de la comparaison de contact produisent 14 + 21 propositions. Le garde natif et les deux observations sont nécessaires. Les couleurs sont retrouvées par position unique. Les copies ne sont jamais appariées individuellement sur les supports croisés. Les gestes A124, A157, A158 et A261 restent préécrits. A291 et A302 ne passent pas la relecture. [Propositions](campaign-15/verdicts.json).
+
+Les tests négatifs et la comparaison des 22 jeux doivent réussir avant intégration. Le générateur des deux fichiers choice-rationale-reviewed diverge déjà sur le témoin de synchronisation (49060880872). Comparer séparément son produit et les registres suivis par Git, sans substitution. Le contrôle ciblé 49060881007 réussit. Ne créditer aucune restauration comme gain.
+
 # C15 · Synchronisation et mesure avant modification
 
 - Fusion de main `d4ea40169ff5b5bba31714f8d91048ad0f0aa6f3` dans le lot 2 à `438037fda6e402e9d275f8f7cca2da5dec1d002f`. Les douze fichiers propres à la livraison v392 sont conservés. Site v398 à l’ouverture, source `f062fb4cf4c17b1a9814a6c83b1815f394f3b070`.

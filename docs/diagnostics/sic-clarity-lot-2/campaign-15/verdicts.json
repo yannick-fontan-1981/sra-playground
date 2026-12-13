@@ -1,0 +1,282 @@
+[
+  {
+    "sequence": 101,
+    "level": 4,
+    "field": "result",
+    "previous": "Prewritten explanation · The support, its tip and the visible pieces are in the projected positions.",
+    "text": "The horizontal support moved from (8, 27) to (8, 21), bringing its tip to (47, 21). As predicted, the red piece moved from (38, 27) to (38, 21). The orange piece moved from (44, 27) to (44, 21). The blue piece moved from (26, 27) to (26, 21). The green piece moved from (32, 27) to (32, 21). The guide in column 38 still needs red above orange. The guide in column 26 still needs blue above green.",
+    "digest": "0d6388620cb6061d4fb20d1221cc556d6f4ec5b27bb13f355b65456cfac876d8"
+  },
+  {
+    "sequence": 105,
+    "level": 4,
+    "field": "result",
+    "previous": "Prewritten explanation · The support, its tip and the visible pieces are in the projected positions.",
+    "text": "The horizontal support moved from (8, 21) to (8, 15), bringing its tip to (29, 15). As predicted, the blue piece moved from (26, 21) to (26, 15). The red, orange and green pieces stayed put. The guide in column 38 still needs red above orange. The guide in column 26 still needs blue above green.",
+    "digest": "716da4936bbb04159e0a22b4016296800b36ba5aac2067498e233f160fd14c6d"
+  },
+  {
+    "sequence": 112,
+    "level": 4,
+    "field": "result",
+    "previous": "Prewritten explanation · The support, its tip and the visible pieces are in the projected positions.",
+    "text": "The horizontal support moved from (8, 27) to (8, 21), bringing its tip to (29, 21). As predicted, the green piece moved from (26, 27) to (26, 21). The red, orange and blue pieces stayed put. The guide in column 38 still needs red above orange. The guide in column 26 now shows blue above green, as required.",
+    "digest": "788d8b1b4c6e6814f989e34886003f2fd67b11c9f68cff29e808e7e7be076dd2"
+  },
+  {
+    "sequence": 113,
+    "level": 4,
+    "field": "result",
+    "previous": "Prewritten explanation · The support, its tip and the visible pieces are in the projected positions.",
+    "text": "The horizontal support stayed anchored at (8, 21). Its tip moved from (29, 21) to (23, 21). All pieces stayed in place as predicted. The guide in column 38 still needs red above orange. The guide in column 26 still shows blue above green, as required.",
+    "digest": "741bed3d1377626c5c61f8a014a37ba540db0b9c61ad2c061230d22a897e8644"
+  },
+  {
+    "sequence": 114,
+    "level": 4,
+    "field": "result",
+    "previous": "Prewritten explanation · The support, its tip and the visible pieces are in the projected positions.",
+    "text": "The horizontal support moved from (8, 21) to (8, 27), bringing its tip to (23, 27). All pieces stayed in place as predicted. The guide in column 38 still needs red above orange. The guide in column 26 still shows blue above green, as required.",
+    "digest": "e8a098bd24eaf76250a9d18a20bfcb090582e9b8e7fd7763cba59dc7301eed33"
+  },
+  {
+    "sequence": 115,
+    "level": 4,
+    "field": "result",
+    "previous": "Prewritten explanation · The support, its tip and the visible pieces are in the projected positions.",
+    "text": "The horizontal support stayed anchored at (8, 27). Its tip moved from (23, 27) to (29, 27). All pieces stayed in place as predicted. The guide in column 38 still needs red above orange. The guide in column 26 still shows blue above green, as required.",
+    "digest": "2eef55110eee80a336696736503e59359c18dbb5125ccc9d8710f086693be0c2"
+  },
+  {
+    "sequence": 116,
+    "level": 4,
+    "field": "result",
+    "previous": "Prewritten explanation · The support, its tip and the visible pieces are in the projected positions.",
+    "text": "The horizontal support stayed anchored at (8, 27). Its tip moved from (29, 27) to (35, 27). All pieces stayed in place as predicted. The guide in column 38 still needs red above orange. The guide in column 26 still shows blue above green, as required.",
+    "digest": "896b01ef9dd14b2f66d2c0b9c2085161077c73865158f0369e85595fd4cf006e"
+  },
+  {
+    "sequence": 117,
+    "level": 4,
+    "field": "result",
+    "previous": "Prewritten explanation · The support, its tip and the visible pieces are in the projected positions.",
+    "text": "The horizontal support stayed anchored at (8, 27). Its tip moved from (35, 27) to (41, 27). All pieces stayed in place as predicted. The guide in column 38 still needs red above orange. The guide in column 26 still shows blue above green, as required.",
+    "digest": "84ee5117bd81c2a325cb7bac8160b87f54bf7ac45b72f0c888c4437759c8e1c8"
+  },
+  {
+    "sequence": 118,
+    "level": 4,
+    "field": "result",
+    "previous": "Prewritten explanation · The support, its tip and the visible pieces are in the projected positions.",
+    "text": "The horizontal support moved from (8, 27) to (8, 21), bringing its tip to (41, 21). As predicted, the red piece moved from (38, 21) to (38, 15). The blue piece moved from (26, 15) to (26, 9). The green piece moved from (26, 21) to (26, 15). The orange piece stayed put. The guide in column 38 still needs red above orange. The guide in column 26 still shows blue above green, as required.",
+    "digest": "e9cc8ee45b30268cedba84e564aaedbd1879a21768cb25e010fefbcd8ed4a868"
+  },
+  {
+    "sequence": 119,
+    "level": 4,
+    "field": "result",
+    "previous": "Prewritten explanation · The support, its tip and the visible pieces are in the projected positions.",
+    "text": "The horizontal support stayed anchored at (8, 21). Its tip moved from (41, 21) to (47, 21). As predicted, the orange piece moved from (44, 21) to (50, 21). The red, blue and green pieces stayed put. The guide in column 38 still needs red above orange. The guide in column 26 still shows blue above green, as required.",
+    "digest": "aa7f65a13cd2f0e8c681fb02c6a9dbef198650adc62cf42d7d27d436167ad470"
+  },
+  {
+    "sequence": 120,
+    "level": 4,
+    "field": "result",
+    "previous": "Prewritten explanation · The support, its tip and the visible pieces are in the projected positions.",
+    "text": "The horizontal support stayed anchored at (8, 21). Its tip moved from (47, 21) to (53, 21). All pieces stayed in place as predicted. The guide in column 38 still needs red above orange. The guide in column 26 still shows blue above green, as required.",
+    "digest": "839693909d1832d7cbe45a18b9264737c4276b4a043b4b7308b25b583e013749"
+  },
+  {
+    "sequence": 121,
+    "level": 4,
+    "field": "result",
+    "previous": "Prewritten explanation · The support, its tip and the visible pieces are in the projected positions.",
+    "text": "The horizontal support stayed anchored at (8, 21). Its tip moved from (53, 21) to (47, 21). As predicted, the orange piece moved from (50, 21) to (44, 21). The red, blue and green pieces stayed put. The guide in column 38 still needs red above orange. The guide in column 26 still shows blue above green, as required.",
+    "digest": "dfd8ef1f6c282633712d241b9e927f2d348946dde0cd4f79de73c71e5f4293d7"
+  },
+  {
+    "sequence": 122,
+    "level": 4,
+    "field": "result",
+    "previous": "Prewritten explanation · The support, its tip and the visible pieces are in the projected positions.",
+    "text": "The horizontal support moved from (8, 21) to (8, 27), bringing its tip to (47, 27). As predicted, the orange piece moved from (44, 21) to (44, 27). The red, blue and green pieces stayed put. The guide in column 38 still needs red above orange. The guide in column 26 still shows blue above green, as required.",
+    "digest": "19dea615cdd8907685f1c980420769a291d9dfb5f26a0a73d79a7bdfba1ff6bf"
+  },
+  {
+    "sequence": 123,
+    "level": 4,
+    "field": "result",
+    "previous": "Prewritten explanation · The support, its tip and the visible pieces are in the projected positions.",
+    "text": "The horizontal support stayed anchored at (8, 27). Its tip moved from (47, 27) to (41, 27). As predicted, the orange piece moved from (44, 27) to (38, 27). The red, blue and green pieces stayed put. The guide in column 38 still needs red above orange. The guide in column 26 still shows blue above green, as required.",
+    "digest": "71f055982aa1ac10bcc049aec88b3fd399e40eb6501905884ba0bb6f8666f013"
+  },
+  {
+    "sequence": 178,
+    "level": 6,
+    "field": "result",
+    "previous": "Prewritten explanation · The horizontal support is on the guide at row 35, column 8 with its tip at row 35, column 38. The pieces kept their positions.",
+    "text": "The horizontal support stayed anchored at (8, 35). Its tip moved from (32, 35) to (38, 35). As predicted, the vertical support and all the cubes stayed in place. The horizontal support still does not have the required blue cube in first position.",
+    "digest": "03a759bed93c9ea226297f46599b9970a32403b5658f1790c619972dd2983eb6"
+  },
+  {
+    "sequence": 180,
+    "level": 6,
+    "field": "result",
+    "previous": "Prewritten explanation · The horizontal support is on the guide at row 35, column 8 with its tip at row 35, column 50. The pieces kept their positions.",
+    "text": "The horizontal support stayed anchored at (8, 35). Its tip moved from (44, 35) to (50, 35). As predicted, the vertical support and all the cubes stayed in place. The first cube matches the reference order from the base, compared with 0 before. The next required cube is blue.",
+    "digest": "0c6ff8a93ba617cf0f38d1e89aec9d0d4c9a57a06dfceea444ea6fa9135096b4"
+  },
+  {
+    "sequence": 184,
+    "level": 6,
+    "field": "result",
+    "previous": "Prewritten explanation · The vertical support is on the guide at row 5, column 44 with its tip at row 29, column 44. The pieces kept their positions.",
+    "text": "The vertical support stayed anchored at (44, 5). Its tip moved from (44, 23) to (44, 29). As predicted, the horizontal support and all the cubes stayed in place. The first cube matches the reference order from the base, as before. The next required cube is red.",
+    "digest": "ebd88479adc3f9eab38a32b4537fd89c9a000e117c277d0991a6597eed2640e6"
+  },
+  {
+    "sequence": 193,
+    "level": 6,
+    "field": "result",
+    "previous": "Prewritten explanation · The horizontal support is on the guide at row 35, column 8 with its tip at row 35, column 38. The pieces kept their positions.",
+    "text": "The horizontal support stayed anchored at (8, 35). Its tip moved from (32, 35) to (38, 35). As predicted, the vertical support and all the cubes stayed in place. The first 2 cubes match the reference order from the base, compared with 1 before. The next required cube is blue.",
+    "digest": "e96097b1a6ef95dd6d7649e4ecded93af7b0c2516ee43ea58eda42f7c9c84eed"
+  },
+  {
+    "sequence": 215,
+    "level": 6,
+    "field": "result",
+    "previous": "Prewritten explanation · The vertical support is on the guide at row 5, column 38 with its tip at row 47, column 38. The pieces kept their positions.",
+    "text": "The vertical support stayed anchored at (38, 5). Its tip moved from (38, 41) to (38, 47). As predicted, the horizontal support and all the cubes stayed in place. The first 3 cubes match the reference order from the base, compared with 2 before.",
+    "digest": "11496c0d9c2bc212cdf7f7f53b462111604dab536de77857698c7c2edac85535"
+  },
+  {
+    "sequence": 237,
+    "level": 7,
+    "field": "result",
+    "previous": "Prewritten explanation · The horizontal support is on the guide at row 23, column 8 with its tip at row 23, column 32. The pieces kept their positions.",
+    "text": "The horizontal support stayed anchored at (8, 23). Its tip moved from (26, 23) to (32, 23). As predicted, the vertical support and all the cubes stayed in place. The horizontal support still does not have the required blue cube in first position.",
+    "digest": "8d70807ebf28c7f15221415a5ec37e73c9fa447c10b802a5c5397698f6597206"
+  },
+  {
+    "sequence": 240,
+    "level": 7,
+    "field": "result",
+    "previous": "Prewritten explanation · The horizontal support is on the guide at row 23, column 8 with its tip at row 23, column 50. The pieces kept their positions.",
+    "text": "The horizontal support stayed anchored at (8, 23). Its tip moved from (44, 23) to (50, 23). As predicted, the vertical support and all the cubes stayed in place. The first cube matches the reference order from the base, compared with 0 before. The next required cube is green.",
+    "digest": "06ce0e9e25d66f5e748c6648957117cf4f77201b97526db4dbe3d32f8a7f79e8"
+  },
+  {
+    "sequence": 250,
+    "level": 7,
+    "field": "result",
+    "previous": "Prewritten explanation · The vertical support is on the guide at row 5, column 38 with its tip at row 41, column 38. The pieces kept their positions.",
+    "text": "The vertical support stayed anchored at (38, 5). Its tip moved from (38, 35) to (38, 41). As predicted, the horizontal support and all the cubes stayed in place. The first 2 cubes match the reference order from the base, compared with 1 before. The next required cube is red.",
+    "digest": "2534d4d97b00e0847609a802d98c70b20f05380bc8f6a0ec3c27f5e8cf4a6310"
+  },
+  {
+    "sequence": 251,
+    "level": 7,
+    "field": "result",
+    "previous": "Prewritten explanation · The vertical support is on the guide at row 5, column 38 with its tip at row 47, column 38. The pieces kept their positions.",
+    "text": "The vertical support stayed anchored at (38, 5). Its tip moved from (38, 41) to (38, 47). As predicted, the horizontal support and all the cubes stayed in place. The first 3 cubes match the reference order from the base, compared with 2 before.",
+    "digest": "86d4cef7b1e430900d5933dd6bd529d22adccf9eef60ca9743c6464c111a58a4"
+  },
+  {
+    "sequence": 255,
+    "level": 7,
+    "field": "result",
+    "previous": "Prewritten explanation · The horizontal support is on the guide at row 23, column 8 with its tip at row 23, column 44. The pieces kept their positions.",
+    "text": "The horizontal support stayed anchored at (8, 23). Its tip moved from (50, 23) to (44, 23). As predicted, the vertical support and all the cubes stayed in place. The horizontal support no longer has the required blue cube in first position.",
+    "digest": "3b611135f8955b89bf39beac5080c18204bf14d49c1e72a0e1df41b9b25c558f"
+  },
+  {
+    "sequence": 256,
+    "level": 7,
+    "field": "result",
+    "previous": "Prewritten explanation · The horizontal support is on the guide at row 23, column 8 with its tip at row 23, column 38. The pieces kept their positions.",
+    "text": "The horizontal support stayed anchored at (8, 23). Its tip moved from (44, 23) to (38, 23). As predicted, the vertical support and all the cubes stayed in place. The horizontal support still does not have the required blue cube in first position.",
+    "digest": "6070ad78276097e41eec7a911a10c2b37d6127c229e7208af076f3dfac83c175"
+  },
+  {
+    "sequence": 263,
+    "level": 7,
+    "field": "result",
+    "previous": "Prewritten explanation · The horizontal support is on the guide at row 23, column 8 with its tip at row 23, column 44. The pieces kept their positions.",
+    "text": "The horizontal support stayed anchored at (8, 23). Its tip moved from (38, 23) to (44, 23). As predicted, the vertical support and all the cubes stayed in place. The horizontal support still does not have the required blue cube in first position.",
+    "digest": "3cf95c623dca4635b680668f4bd73b6cfde580883612c9d0d37843319ca80c76"
+  },
+  {
+    "sequence": 265,
+    "level": 7,
+    "field": "result",
+    "previous": "Prewritten explanation · The vertical support is on the guide at row 5, column 44 with its tip at row 23, column 44. The pieces kept their positions.",
+    "text": "The vertical support stayed anchored at (44, 5). Its tip moved from (44, 17) to (44, 23). As predicted, the horizontal support and all the cubes stayed in place. The first 3 cubes match the reference order from the base, compared with 2 before.",
+    "digest": "71098d2a114f615e6a490bdabb140d6ba97a33f6784a1ba65d8212344e88e9e8"
+  },
+  {
+    "sequence": 266,
+    "level": 7,
+    "field": "result",
+    "previous": "Prewritten explanation · The vertical support is on the guide at row 5, column 44 with its tip at row 29, column 44. The pieces kept their positions.",
+    "text": "The vertical support stayed anchored at (44, 5). Its tip moved from (44, 23) to (44, 29). As predicted, the horizontal support and all the cubes stayed in place. The first 3 cubes match the reference order from the base, as before.",
+    "digest": "2a3a82fce7b14d601b115458ccb965b614f1135915bd097701ec9af982074576"
+  },
+  {
+    "sequence": 268,
+    "level": 7,
+    "field": "result",
+    "previous": "Prewritten explanation · The horizontal support is on the guide at row 23, column 8 with its tip at row 23, column 50. The pieces kept their positions.",
+    "text": "The horizontal support stayed anchored at (8, 23). Its tip moved from (44, 23) to (50, 23). As predicted, the vertical support and all the cubes stayed in place. The horizontal support still does not have the required blue cube in first position.",
+    "digest": "e5635e47a71a8f39363bbc563eced2b3180d728fa65d1790a135510f650f0152"
+  },
+  {
+    "sequence": 270,
+    "level": 7,
+    "field": "result",
+    "previous": "Prewritten explanation · The horizontal support is on the guide at row 29, column 8 with its tip at row 29, column 44. The pieces kept their positions.",
+    "text": "The horizontal support stayed anchored at (8, 29). Its tip moved from (50, 29) to (44, 29). As predicted, the vertical support and all the cubes stayed in place. The horizontal support still does not have the required blue cube in first position.",
+    "digest": "bec27cea14cbc4de16f5bc9fde4b17073f14465a6a8942277ad38d461364a0cc"
+  },
+  {
+    "sequence": 272,
+    "level": 7,
+    "field": "result",
+    "previous": "Prewritten explanation · The horizontal support is on the guide at row 23, column 8 with its tip at row 23, column 38. The pieces kept their positions.",
+    "text": "The horizontal support stayed anchored at (8, 23). Its tip moved from (44, 23) to (38, 23). As predicted, the vertical support and all the cubes stayed in place. The horizontal support still does not have the required blue cube in first position.",
+    "digest": "5affa8cd224740a9beac3d839016064b4be75dcc8d98cbdcac67cdccf9e9ad54"
+  },
+  {
+    "sequence": 273,
+    "level": 7,
+    "field": "result",
+    "previous": "Prewritten explanation · The horizontal support is on the guide at row 29, column 8 with its tip at row 29, column 38. The pieces kept their positions.",
+    "text": "The horizontal support moved from (8, 23) to (8, 29), bringing its tip to (38, 29). As predicted, the vertical support and all the cubes stayed in place. The horizontal support still does not have the required blue cube in first position.",
+    "digest": "ca206761f9de9a9d7de964d331cb0c2eb1051ef3d39e5cfb1d324e9cccab00f1"
+  },
+  {
+    "sequence": 274,
+    "level": 7,
+    "field": "result",
+    "previous": "Prewritten explanation · The horizontal support is on the guide at row 29, column 8 with its tip at row 29, column 44. The pieces kept their positions.",
+    "text": "The horizontal support stayed anchored at (8, 29). Its tip moved from (38, 29) to (44, 29). As predicted, the vertical support and all the cubes stayed in place. The horizontal support still does not have the required blue cube in first position.",
+    "digest": "c43bb72bf39084515786326a7b4d402fb4a8a9306a46076f9792fd082671e9ac"
+  },
+  {
+    "sequence": 275,
+    "level": 7,
+    "field": "result",
+    "previous": "Prewritten explanation · The horizontal support is on the guide at row 29, column 8 with its tip at row 29, column 50. The pieces kept their positions.",
+    "text": "The horizontal support stayed anchored at (8, 29). Its tip moved from (44, 29) to (50, 29). As predicted, the vertical support and all the cubes stayed in place. The first cube matches the reference order from the base, compared with 0 before. The next required cube is green.",
+    "digest": "ab5f82fba72d03971b495e4d1087e166089bf6c718e87dd178a67c3155803651"
+  },
+  {
+    "sequence": 333,
+    "level": 8,
+    "field": "result",
+    "previous": "Prewritten explanation · The vertical support is on the guide at row 5, column 32 with its tip at row 47, column 32. The pieces kept their positions.",
+    "text": "The vertical support stayed anchored at (32, 5). Its tip moved from (32, 41) to (32, 47). As predicted, the horizontal support and all the cubes stayed in place. The first cube matches the reference order from the base, as before. The next required cube is orange.",
+    "digest": "52a284ec3ebd1b2addccc02f39d94ce9102ff421f03e4850d1cb97c736bd9bcb"
+  }
+]
