@@ -1,5 +1,7 @@
 # SIC · Raisonnement symbolique, mémoire et dialogue
 
+**[RS-05 · Activation dès le premier niveau](rs05/README.md)** — Le pilote obtient trois nouveaux crédits L1 sur SS15, SS13 et SS18. Le retrait de la révision des rôles les fait disparaître. Sur SS15, C06 économise 26 gestes. SS23 reste bloqué.
+
 **Pilotage du 13 décembre 2026 · [RS-04 — Faire intervenir les cohérences avant le choix](RS-04.md)**
 
 **[RS-04F · SS11 terminé depuis L1](rs04/hypotheses/README.md)** — Huit crédits en 329 gestes sans reprise. Inner Voice départage six hypothèses par deux expériences réelles. Sur L8, les tests coûtent six gestes de plus que le modèle correct admis d’emblée et réduisent de 29 % les états extraits. Quinze transferts en jeu et un banc de lois cachées sont documentés. Le pilote reste expérimental.
