@@ -1,0 +1,182 @@
+[
+  {
+    "game": "SS10",
+    "mode": "nxt",
+    "levels": [
+      73,
+      114,
+      62,
+      40,
+      18,
+      73,
+      150
+    ],
+    "lastCredit": false,
+    "resets": 1,
+    "matches": 121,
+    "sameAsPublished": false,
+    "sameAsOld": true,
+    "hash": "5798cf9e971264c6cd0a21e23b213ed6321bf489e97bcc224e1972231cb54c37"
+  },
+  {
+    "game": "SS10",
+    "mode": "ci28-",
+    "levels": [
+      73,
+      114,
+      62,
+      40,
+      18,
+      73,
+      82
+    ],
+    "lastCredit": true,
+    "resets": 1,
+    "matches": 82,
+    "sameAsPublished": true,
+    "sameAsOld": false,
+    "hash": "83806fa196b056857cb385911c4edb01ef88ab7dc88f811887a2a698ce39a4ff"
+  },
+  {
+    "game": "SS10",
+    "mode": "test28-model-only",
+    "levels": [
+      73,
+      114,
+      62,
+      40,
+      18,
+      73,
+      82
+    ],
+    "lastCredit": true,
+    "resets": 1,
+    "matches": 82,
+    "sameAsPublished": true,
+    "sameAsOld": false,
+    "hash": "83806fa196b056857cb385911c4edb01ef88ab7dc88f811887a2a698ce39a4ff",
+    "instrumentation": {
+      "entered": 1,
+      "interpreted": 1,
+      "lines": 1,
+      "disputed": 0,
+      "priorExplanations": 0,
+      "proofs": 0,
+      "checked": 0
+    }
+  },
+  {
+    "game": "SS10",
+    "mode": "test28-off",
+    "levels": [
+      73,
+      114,
+      62,
+      40,
+      18,
+      73,
+      150
+    ],
+    "lastCredit": false,
+    "resets": 1,
+    "matches": 121,
+    "sameAsPublished": false,
+    "sameAsOld": true,
+    "hash": "5798cf9e971264c6cd0a21e23b213ed6321bf489e97bcc224e1972231cb54c37",
+    "instrumentation": {
+      "entered": 1,
+      "interpreted": 0,
+      "lines": 0,
+      "disputed": 0,
+      "priorExplanations": 0,
+      "proofs": 0,
+      "checked": 0
+    }
+  },
+  {
+    "game": "SS11",
+    "mode": "nxt",
+    "levels": [
+      63,
+      29,
+      17,
+      31,
+      240
+    ],
+    "lastCredit": false,
+    "resets": 3,
+    "matches": 233,
+    "sameAsPublished": false,
+    "sameAsOld": true,
+    "hash": "b4e2d5916d13e3b8adf2a53b01c9062c483c1ab3380f3e0be39b2b785ee07139"
+  },
+  {
+    "game": "SS11",
+    "mode": "ci28-",
+    "levels": [
+      63,
+      29,
+      17,
+      31,
+      40
+    ],
+    "lastCredit": true,
+    "resets": 0,
+    "matches": 40,
+    "sameAsPublished": true,
+    "sameAsOld": false,
+    "hash": "2834a16885c6fa399f6c49a73ad8a2d4350ec0bec236f87772d8cf51e9263a15"
+  },
+  {
+    "game": "SS11",
+    "mode": "test28-model-only",
+    "levels": [
+      63,
+      29,
+      17,
+      31,
+      40
+    ],
+    "lastCredit": true,
+    "resets": 0,
+    "matches": 40,
+    "sameAsPublished": true,
+    "sameAsOld": false,
+    "hash": "2834a16885c6fa399f6c49a73ad8a2d4350ec0bec236f87772d8cf51e9263a15",
+    "instrumentation": {
+      "entered": 3,
+      "interpreted": 1,
+      "lines": 1,
+      "disputed": 0,
+      "priorExplanations": 0,
+      "proofs": 0,
+      "checked": 0
+    }
+  },
+  {
+    "game": "SS11",
+    "mode": "test28-off",
+    "levels": [
+      63,
+      29,
+      17,
+      31,
+      240
+    ],
+    "lastCredit": false,
+    "resets": 3,
+    "matches": 233,
+    "sameAsPublished": false,
+    "sameAsOld": true,
+    "hash": "b4e2d5916d13e3b8adf2a53b01c9062c483c1ab3380f3e0be39b2b785ee07139",
+    "instrumentation": {
+      "entered": 6,
+      "interpreted": 0,
+      "lines": 0,
+      "disputed": 0,
+      "priorExplanations": 0,
+      "proofs": 0,
+      "checked": 0
+    }
+  }
+]
