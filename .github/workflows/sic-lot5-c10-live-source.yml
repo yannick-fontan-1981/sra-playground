@@ -1,0 +1,48 @@
+name: C10 · Identité de la source et des fichiers publiés
+on:
+  push:
+    branches: [diagnostic/sic-lot5-c10-ls20-332]
+    paths: [.github/workflows/sic-lot5-c10-live-source.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: d4ea40169ff5b5bba31714f8d91048ad0f0aa6f3
+          fetch-depth: 260
+          persist-credentials: false
+      - name: Identify the exact GitHub tree that includes 332
+        run: |
+          set -euo pipefail
+          git merge-base --is-ancestor a89ff0b3177bc2a110f6f2897311c7a4fb417103 HEAD
+          git log --first-parent --format='C10TREE %H %T' a89ff0b3177bc2a110f6f2897311c7a4fb417103^..HEAD | head -30
+          git diff --exit-code a89ff0b3177bc2a110f6f2897311c7a4fb417103 HEAD -- docs/diagnostics/sic-clarity-lot-5/c10/fields.json
+          git rev-parse HEAD > /tmp/github-source
+          git rev-parse 'HEAD^{tree}' > /tmp/github-tree
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Fingerprint the exact public assets of main
+        run: |
+          set -euo pipefail
+          npm ci > /tmp/ci-log
+          node scripts/prepare-python.mjs || node scripts/prepare-python.mjs
+          npm run build > /tmp/build-log || { tail -c 640 /tmp/build-log; exit 1; }
+          git diff --exit-code --stat -- src scripts/sic-choice-rationale-reviewed.json
+          mkdir -p /tmp/delivery
+          cp /tmp/github-{source,tree} /tmp/delivery/
+          find dist -type f -print0 | sort -z | xargs -0 sha256sum > /tmp/delivery/checksums.txt
+          echo C10HASH $(sha256sum /tmp/delivery/checksums.txt)
+          echo C10INDEX $(sha256sum dist/index.html)
+          grep -oE '/assets/[^"]+' dist/index.html | head -5
+          tar -cf /tmp/delivery/deployment.tar .openai/hosting.json dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: main-c10-d4ea40169ff5b5bba31714f8d91048ad0f0aa6f3
+          path: /tmp/delivery
+          retention-days: 14
