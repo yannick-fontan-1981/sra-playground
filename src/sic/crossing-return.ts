@@ -1,5 +1,5 @@
 import type { NativePoint } from '../logos-engine/v6-native-types.ts';
-import { action, check, color, count, noun, reference, relate, sentences, site, such, type Clause } from './reasoning-english.ts';
+import { action, check, color, count, noun, pair, reference, relate, sentences, site, such, type Clause } from './reasoning-english.ts';
 
 /** A measurement of one issued command. A click is never evidence of a stroke. */
 export type CrossingReturn = {
@@ -58,6 +58,7 @@ export function composeCrossingReturn(f: CrossingReturn): Clause {
   }
   if (f.kind === 'unchanged') return sentences(
     action('reach', { subject: active, object: at, tense: 'past', negative: true }),
+    action('remain', { subject: noun('center'), object: color(f.visible), tense: 'past' }),
     action('remain', { subject: noun('color', { of: noun('crossing') }), state: 'unconfirmed' }));
 
   // Equal inks cannot distinguish the owner. Report only the line's advance.
@@ -65,14 +66,17 @@ export function composeCrossingReturn(f: CrossingReturn): Clause {
     ? action('show', { subject: noun('crossing', { location: at }), object: color(f.visible),
       origin: noun(f.visible === f.ink ? line : other), tense: 'past' })
     : action('reach', { subject: active, object: at, tense: 'past' });
+  const result = f.peerInk === f.ink ? sentences(outcome,
+    action('share', { subject: pair(noun('row'), noun('column')), object: color(f.ink), tense: 'past' }),
+    action('identify', { subject: noun('center'), object: noun('source', { of: noun('color') }), negative: true, tense: 'can' })) : outcome;
   if (f.matches === f.total) {
     const match = action('match', { subject: count('center', f.total, f.total), object: noun('reference'), tense: 'past',
       ...(f.completion ? { destination: { preposition: 'in' as const, term: reference('frame', f.completion.frameIndex + 1) } } : {}) });
     return f.completion
-      ? sentences(outcome, match, action('complete', { subject: such('SIC'), object: reference('level', f.completion.level), tense: 'past' }))
-      : sentences(outcome, relate('but', match, action('remain', { subject: noun('level'), state: 'open', tense: 'past' }), 'comma'));
+      ? sentences(result, match, action('complete', { subject: such('SIC'), object: reference('level', f.completion.level), tense: 'past' }))
+      : sentences(result, relate('but', match, action('remain', { subject: noun('level'), state: 'open', tense: 'past' }), 'comma'));
   }
-  return sentences(outcome, f.visible === f.target
+  return sentences(result, f.visible === f.target
     ? action('match', { subject: color(f.visible), object: noun('reference'), tense: 'past' })
     : action('require', { subject: noun('reference'), object: color(f.target), origin: noun(other) }));
 }

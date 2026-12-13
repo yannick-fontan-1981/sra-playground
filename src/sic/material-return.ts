@@ -1,3 +1,4 @@
+import { splitMaterialStep } from './split-material-step.ts';
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 import type { CapturedChoiceRationale } from './choice-rationale.ts';
@@ -44,8 +45,10 @@ export function observedMaterialReturn(choice: CapturedChoiceRationale, receipt:
       || frame.some(row => row.length !== boards.before[0]!.length))) return;
   const { before, after, frames } = boards;
   if (f.variant === 'mixed' || f.variant === 'joint') return mixedReturn(choice, receipt, won, boards, frames);
-  const step = f.step as Step, demand = f.demand as Square;
-  if (f.variant !== 'single' || !choice.criterion.startsWith('merge.') || !step || !same(step.point, receipt.clickPosition)
+  const split = f.variant === 'split' ? splitMaterialStep(choice) : undefined;
+  const step: Step | undefined = split ?? (f.variant === 'single' && choice.criterion.startsWith('merge.') ? f.step as Step : undefined);
+  const demand = f.demand as Square;
+  if (!step || !same(step.point, receipt.clickPosition)
     || !demand || !valid(before, demand.box) || !natural(demand.color) || typeof f.gap !== 'number') return;
   const initial = squares(before);
   const seen = (s: Square) => s && valid(before, s.box) && width(s.box) === s.side && same(center(s.box), s.point)
@@ -72,11 +75,17 @@ export function observedMaterialReturn(choice: CapturedChoiceRationale, receipt:
   const missing = initial.filter(p => !contains(settled, p));
   if (added.length !== 1) return;
   const output = added[0]!;
+  if (split && !contains(settled, asPiece(split.next))) return;
   if (second && (!seen(second) || !persists(asPiece(second)) || same(second.box, first.box) || !f.compatibleInputs)) return;
   if (check.reason === 'two_inputs_consumed_and_output_observed' && second && !contains(settled, asPiece(second))
     && missing.length === 2 && width(output.box) > first.side && distance(first.box, second.box) === f.gap) {
     const formed = action('form', { subject: noun('square', { ink: first.color, plural: true,
       location: pair(at(first.box), at(second.box)) }), object: product(output), tense: 'past' });
+    if (split) {
+      const left = f.before.length - 2;
+      return left ? sentences(formed, action('stay', { subject: count('square', left, undefined, 'other'),
+        manner: 'in place', tense: 'past' })) : formed;
+    }
     const ready = output.ink === demand.color && width(output.box) === demand.side;
     return sentences(f.intent === 'approach' ? relate('but', action('predict', { subject: such('SIC'), tense: 'past',
       object: noun('gap', { article: 'a', modifier: 'smaller' }) }), formed, 'comma') : formed,
@@ -86,12 +95,18 @@ export function observedMaterialReturn(choice: CapturedChoiceRationale, receipt:
   }
   if (check.reason !== 'material_approached_destination' || missing.length !== 1 || !persists(output)) return;
   const target = second?.box ?? receiver;
-  if (!target || !valid(before, target) || distance(first.box, target) !== f.gap || distance(output.box, target) >= f.gap) return;
+  if (!target || !valid(before, target)) return;
+  const measure = (box: NativeBox) => {
+    if (!split || second) return distance(box, target);
+    const [x,y] = motionAnchor(box), [u,v] = center(target);
+    return Math.hypot(x-u, y-v);
+  };
+  if (measure(first.box) !== f.gap || measure(output.box) >= f.gap) return;
   return sentences(action('move', { subject: noun('square', { ink: a.ink }), tense: 'past', origin: at(a.box),
     destination: { preposition: 'to', term: at(output.box) } }),
     ...(second ? [action('remain', { subject: noun('square', { modifier: 'other' }), tense: 'past', location: at(target) })]
       : [action('approach', { subject: such('it'), tense: 'past', object: noun('receiver', { location: at(target) }) })]),
-    gap(f.gap, distance(output.box, target)));
+    gap(f.gap, measure(output.box)));
 }
 
 type Selection = { point?: NativePoint; target?: NativePoint; affected?: Piece[]; protected?: Piece[] };
