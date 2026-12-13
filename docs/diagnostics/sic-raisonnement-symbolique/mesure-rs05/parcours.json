@@ -1,0 +1,1021 @@
+{
+  "sha": "54799140039b2036292cba94839f8081b1d8f0b5",
+  "résultats": [
+    {
+      "code": "SS12",
+      "L1déjàMesuré": false,
+      "F": {
+        "crédits": 0,
+        "gestes": 240,
+        "reprises": 6,
+        "interventions": 0,
+        "niveaux": [
+          {
+            "niveau": 1,
+            "crédit": false,
+            "gestes": 240,
+            "continus": 80,
+            "directs": 0,
+            "empreinte": "a5f46fbc9651e874eeec1c226f6ec3a4dc9a8e0fc647ac4d800cfc3b1e4a42ea",
+            "dernièreImage": "034cf590417ac55f",
+            "stratégies": {
+              "calibrate_actor_action": 4,
+              "approach_a_visible_transfer_alignment": 72,
+              "test_reachable_object_contact": 106,
+              "contrast_capacity_at_a_row_of_objects": 25,
+              "test_reachable_pressure_composition": 33
+            }
+          }
+        ],
+        "empreinte": "34725b617efb000bd269277c74a80c4618bba413581577f9626f2495beef5f07"
+      },
+      "RS05": {
+        "crédits": 0,
+        "gestes": 240,
+        "reprises": 6,
+        "interventions": 0,
+        "niveaux": [
+          {
+            "niveau": 1,
+            "crédit": false,
+            "gestes": 240,
+            "continus": 80,
+            "directs": 0,
+            "empreinte": "a5f46fbc9651e874eeec1c226f6ec3a4dc9a8e0fc647ac4d800cfc3b1e4a42ea",
+            "dernièreImage": "034cf590417ac55f",
+            "stratégies": {
+              "calibrate_actor_action": 4,
+              "approach_a_visible_transfer_alignment": 72,
+              "test_reachable_object_contact": 106,
+              "contrast_capacity_at_a_row_of_objects": 25,
+              "test_reachable_pressure_composition": 33
+            }
+          }
+        ],
+        "empreinte": "34725b617efb000bd269277c74a80c4618bba413581577f9626f2495beef5f07"
+      },
+      "écart": 0,
+      "premierÉcart": null
+    },
+    {
+      "code": "SS13",
+      "L1déjàMesuré": true,
+      "F": {
+        "crédits": 0,
+        "gestes": 240,
+        "reprises": 1,
+        "interventions": 0,
+        "niveaux": [
+          {
+            "niveau": 1,
+            "crédit": false,
+            "gestes": 240,
+            "continus": 150,
+            "directs": 0,
+            "empreinte": "386b8ccb55a8a0da0bdcfd458ac63589c97617807666420c1c02b7bc7724df91",
+            "dernièreImage": "9cf17e3adc4d7dc4",
+            "stratégies": {
+              "calibrate_actor_action": 5,
+              "prepare_transfer_by_moving_reflector": 103,
+              "approach_a_visible_transfer_alignment": 60,
+              "verify_visible_transport_destination": 16,
+              "test_reachable_object_contact": 32,
+              "test_displacement_on_withdrawal": 1,
+              "test_observed_object_interaction": 21,
+              "verify_remote_exchange_reversal": 2
+            }
+          }
+        ],
+        "empreinte": "ecb28f55b277a10db8d19018b9001898b13861d012fa0d1d7133eddb649c6b0a"
+      },
+      "RS05": {
+        "crédits": 2,
+        "gestes": 390,
+        "reprises": 0,
+        "interventions": 68,
+        "niveaux": [
+          {
+            "niveau": 1,
+            "crédit": true,
+            "gestes": 68,
+            "continus": 41,
+            "directs": 68,
+            "empreinte": "e8045fc8b7ff2cd70683c610a7f23828712486e3cf4a191879a3b1f0552ab4dc",
+            "dernièreImage": "30ee2eda47dd3bc4",
+            "stratégies": {
+              "compare_visible_motion_hypotheses": 3,
+              "bring_actors_to_joint_destinations": 65
+            }
+          },
+          {
+            "niveau": 2,
+            "crédit": true,
+            "gestes": 82,
+            "continus": 39,
+            "directs": 0,
+            "empreinte": "f5efe7445da3c1a42be96d73cc91e873bd347ba7098c08cab604b159e3fe8f49",
+            "dernièreImage": "067812d339b78a00",
+            "stratégies": {
+              "calibrate_actor_action": 4,
+              "test_observed_object_interaction": 15,
+              "approach_a_visible_transfer_alignment": 12,
+              "verify_visible_transport_destination": 2,
+              "test_reachable_object_contact": 14,
+              "compose_object_with_stationary_mark": 13,
+              "bring_actor_to_unoccupied_destination": 4,
+              "test_displacement_on_withdrawal": 1,
+              "test_complete_destination_arrangement": 17
+            }
+          },
+          {
+            "niveau": 3,
+            "crédit": false,
+            "gestes": 240,
+            "continus": 112,
+            "directs": 0,
+            "empreinte": "d9ec231c008a41cd88a412112fbaffc3fcbe122ed3e069e92ca8d33ce6e3008d",
+            "dernièreImage": "57d93c45e122c072",
+            "stratégies": {
+              "measure_effect_of_independent_control": 25,
+              "calibrate_actor_action": 2,
+              "compare_element_responses": 34,
+              "restore_reference_for_element_tests": 29,
+              "test_reachable_pressure_composition": 5,
+              "test_observed_object_interaction": 145
+            }
+          }
+        ],
+        "empreinte": "4a4ade40154ec5abd245372a2448dfd53de254ecdd407442b4cfef116b13ff12"
+      },
+      "écart": 2,
+      "premierÉcart": 1
+    },
+    {
+      "code": "SS14",
+      "L1déjàMesuré": true,
+      "F": {
+        "crédits": 1,
+        "gestes": 428,
+        "reprises": 0,
+        "interventions": 0,
+        "niveaux": [
+          {
+            "niveau": 1,
+            "crédit": true,
+            "gestes": 188,
+            "continus": 11,
+            "directs": 0,
+            "empreinte": "fdff1564d4c99db8de1c42477cffe2f171505ab4ad48eab9b8b971ae0c8d3d48",
+            "dernièreImage": "a2391a1a358795c6",
+            "stratégies": {
+              "sic_test_opening_sprite_contact": 1,
+              "calibrate_actor_action": 4,
+              "approach_a_visible_transfer_alignment": 84,
+              "verify_visible_transport_destination": 2,
+              "bring_actor_to_unoccupied_destination": 2,
+              "verify_transfer_of_control": 1,
+              "contrast_capacity_at_a_row_of_objects": 73,
+              "compare_element_responses": 2,
+              "test_observed_object_interaction": 3,
+              "test_reachable_object_composition": 1,
+              "test_reachable_object_contact": 4,
+              "restore_reference_for_element_tests": 2,
+              "test_complete_destination_arrangement": 9
+            }
+          },
+          {
+            "niveau": 2,
+            "crédit": false,
+            "gestes": 240,
+            "continus": 42,
+            "directs": 0,
+            "empreinte": "d6b3eea0ceb547fbca1ad5be98705334acbd9b446ecc14c6d410bfb58797b406",
+            "dernièreImage": "d21a4757d0ac490d",
+            "stratégies": {
+              "verify_controller_for_cooperative_coverage": 22,
+              "test_reachable_object_contact": 11,
+              "test_displacement_on_withdrawal": 1,
+              "test_effect_to_open_observed_access": 11,
+              "bring_actor_through_measured_gate": 20,
+              "test_complete_destination_arrangement": 12,
+              "test_observed_object_interaction": 83,
+              "bring_actor_to_unoccupied_destination": 79,
+              "calibrate_actor_action": 1
+            }
+          }
+        ],
+        "empreinte": "7e683ceb5add0a86a9a3d7a97071afb7599d350c2ced9ac0e3cd5e1013bd7b6c"
+      },
+      "RS05": {
+        "crédits": 1,
+        "gestes": 428,
+        "reprises": 0,
+        "interventions": 0,
+        "niveaux": [
+          {
+            "niveau": 1,
+            "crédit": true,
+            "gestes": 188,
+            "continus": 11,
+            "directs": 0,
+            "empreinte": "fdff1564d4c99db8de1c42477cffe2f171505ab4ad48eab9b8b971ae0c8d3d48",
+            "dernièreImage": "a2391a1a358795c6",
+            "stratégies": {
+              "sic_test_opening_sprite_contact": 1,
+              "calibrate_actor_action": 4,
+              "approach_a_visible_transfer_alignment": 84,
+              "verify_visible_transport_destination": 2,
+              "bring_actor_to_unoccupied_destination": 2,
+              "verify_transfer_of_control": 1,
+              "contrast_capacity_at_a_row_of_objects": 73,
+              "compare_element_responses": 2,
+              "test_observed_object_interaction": 3,
+              "test_reachable_object_composition": 1,
+              "test_reachable_object_contact": 4,
+              "restore_reference_for_element_tests": 2,
+              "test_complete_destination_arrangement": 9
+            }
+          },
+          {
+            "niveau": 2,
+            "crédit": false,
+            "gestes": 240,
+            "continus": 42,
+            "directs": 0,
+            "empreinte": "d6b3eea0ceb547fbca1ad5be98705334acbd9b446ecc14c6d410bfb58797b406",
+            "dernièreImage": "d21a4757d0ac490d",
+            "stratégies": {
+              "verify_controller_for_cooperative_coverage": 22,
+              "test_reachable_object_contact": 11,
+              "test_displacement_on_withdrawal": 1,
+              "test_effect_to_open_observed_access": 11,
+              "bring_actor_through_measured_gate": 20,
+              "test_complete_destination_arrangement": 12,
+              "test_observed_object_interaction": 83,
+              "bring_actor_to_unoccupied_destination": 79,
+              "calibrate_actor_action": 1
+            }
+          }
+        ],
+        "empreinte": "7e683ceb5add0a86a9a3d7a97071afb7599d350c2ced9ac0e3cd5e1013bd7b6c"
+      },
+      "écart": 0,
+      "premierÉcart": null
+    },
+    {
+      "code": "SS15",
+      "L1déjàMesuré": true,
+      "F": {
+        "crédits": 0,
+        "gestes": 240,
+        "reprises": 0,
+        "interventions": 0,
+        "niveaux": [
+          {
+            "niveau": 1,
+            "crédit": false,
+            "gestes": 240,
+            "continus": 0,
+            "directs": 0,
+            "empreinte": "a4442a65c7b8005caa3b346a3640066c7d25ef5ede4e3fed7edb34694f6a65e8",
+            "dernièreImage": "a8ef7a06fc5901f8",
+            "stratégies": {
+              "calibrate_actor_action": 8,
+              "test_reachable_object_contact": 2,
+              "test_observed_object_interaction": 228,
+              "compare_element_responses": 1,
+              "restore_reference_for_element_tests": 1
+            }
+          }
+        ],
+        "empreinte": "e9a7ecb09613756aaaf7f90e77eba304969673c6b2617ff84a0599dc3abd4598"
+      },
+      "RS05": {
+        "crédits": 1,
+        "gestes": 287,
+        "reprises": 0,
+        "interventions": 47,
+        "niveaux": [
+          {
+            "niveau": 1,
+            "crédit": true,
+            "gestes": 47,
+            "continus": 31,
+            "directs": 47,
+            "empreinte": "a87e3a15a3aecf87639e1f45b3359b654fa267229aa8e06498881e0be596a83d",
+            "dernièreImage": "398e3ed79d87fa78",
+            "stratégies": {
+              "compare_visible_motion_hypotheses": 2,
+              "bring_actors_to_joint_destinations": 45
+            }
+          },
+          {
+            "niveau": 2,
+            "crédit": false,
+            "gestes": 240,
+            "continus": 32,
+            "directs": 0,
+            "empreinte": "675e6d7967ac48330b287b47b775917218d11caefada0051592699474ce3e27f",
+            "dernièreImage": "f08161b48bf0b47a",
+            "stratégies": {
+              "calibrate_actor_action": 7,
+              "test_reachable_object_composition": 8,
+              "test_effect_to_open_observed_access": 3,
+              "bring_actor_through_measured_gate": 13,
+              "test_complete_destination_arrangement": 8,
+              "test_reachable_object_contact": 17,
+              "test_displacement_on_withdrawal": 1,
+              "test_observed_object_interaction": 162,
+              "bring_actor_to_unoccupied_destination": 8,
+              "compare_element_responses": 2,
+              "restore_reference_for_element_tests": 11
+            }
+          }
+        ],
+        "empreinte": "d5f899ee52a51b67a793ed74c821d888329d4878b7dff480ef86c4ec454866e0"
+      },
+      "écart": 1,
+      "premierÉcart": 1
+    },
+    {
+      "code": "SS16",
+      "L1déjàMesuré": false,
+      "F": {
+        "crédits": 0,
+        "gestes": 240,
+        "reprises": 0,
+        "interventions": 0,
+        "niveaux": [
+          {
+            "niveau": 1,
+            "crédit": false,
+            "gestes": 240,
+            "continus": 121,
+            "directs": 0,
+            "empreinte": "ba15dd3fe8add0d0fe4c57f84e9bfc7532ee29026b3531aa45522beaf857194c",
+            "dernièreImage": "5397fb5653995ffb",
+            "stratégies": {
+              "calibrate_actor_action": 5,
+              "compose_object_with_stationary_mark": 22,
+              "test_displacement_on_withdrawal": 1,
+              "contrast_capacity_at_a_row_of_objects": 11,
+              "test_reachable_object_contact": 60,
+              "test_reachable_chain_composition": 6,
+              "test_reachable_pressure_composition": 9,
+              "test_observed_object_interaction": 113,
+              "compare_element_responses": 1,
+              "restore_reference_for_element_tests": 1,
+              "test_reachable_object_composition": 11
+            }
+          }
+        ],
+        "empreinte": "9db896814ab3df158e45cac6ec1b36d10e3010c5f9e803eb5d46a872039c56b4"
+      },
+      "RS05": {
+        "crédits": 0,
+        "gestes": 240,
+        "reprises": 0,
+        "interventions": 0,
+        "niveaux": [
+          {
+            "niveau": 1,
+            "crédit": false,
+            "gestes": 240,
+            "continus": 121,
+            "directs": 0,
+            "empreinte": "ba15dd3fe8add0d0fe4c57f84e9bfc7532ee29026b3531aa45522beaf857194c",
+            "dernièreImage": "5397fb5653995ffb",
+            "stratégies": {
+              "calibrate_actor_action": 5,
+              "compose_object_with_stationary_mark": 22,
+              "test_displacement_on_withdrawal": 1,
+              "contrast_capacity_at_a_row_of_objects": 11,
+              "test_reachable_object_contact": 60,
+              "test_reachable_chain_composition": 6,
+              "test_reachable_pressure_composition": 9,
+              "test_observed_object_interaction": 113,
+              "compare_element_responses": 1,
+              "restore_reference_for_element_tests": 1,
+              "test_reachable_object_composition": 11
+            }
+          }
+        ],
+        "empreinte": "9db896814ab3df158e45cac6ec1b36d10e3010c5f9e803eb5d46a872039c56b4"
+      },
+      "écart": 0,
+      "premierÉcart": null
+    },
+    {
+      "code": "SS17",
+      "L1déjàMesuré": false,
+      "F": {
+        "crédits": 0,
+        "gestes": 240,
+        "reprises": 0,
+        "interventions": 0,
+        "niveaux": [
+          {
+            "niveau": 1,
+            "crédit": false,
+            "gestes": 240,
+            "continus": 97,
+            "directs": 0,
+            "empreinte": "d35ed24795494ebe5f54e14955386582dc28032445d753f045a73176eafc6af3",
+            "dernièreImage": "c98310111255fbfb",
+            "stratégies": {
+              "calibrate_actor_action": 4,
+              "approach_a_visible_transfer_alignment": 71,
+              "verify_visible_transport_destination": 24,
+              "contrast_capacity_at_a_row_of_objects": 5,
+              "test_reachable_object_contact": 50,
+              "test_displacement_on_withdrawal": 1,
+              "test_reachable_pressure_composition": 15,
+              "test_observed_object_interaction": 61,
+              "compare_element_responses": 2,
+              "restore_reference_for_element_tests": 4,
+              "test_reachable_object_composition": 3
+            }
+          }
+        ],
+        "empreinte": "2a8e1a2bf17644d345cd8413e1f662499cd0671d6a662ad27ca3d3ac2338495f"
+      },
+      "RS05": {
+        "crédits": 0,
+        "gestes": 240,
+        "reprises": 0,
+        "interventions": 0,
+        "niveaux": [
+          {
+            "niveau": 1,
+            "crédit": false,
+            "gestes": 240,
+            "continus": 97,
+            "directs": 0,
+            "empreinte": "d35ed24795494ebe5f54e14955386582dc28032445d753f045a73176eafc6af3",
+            "dernièreImage": "c98310111255fbfb",
+            "stratégies": {
+              "calibrate_actor_action": 4,
+              "approach_a_visible_transfer_alignment": 71,
+              "verify_visible_transport_destination": 24,
+              "contrast_capacity_at_a_row_of_objects": 5,
+              "test_reachable_object_contact": 50,
+              "test_displacement_on_withdrawal": 1,
+              "test_reachable_pressure_composition": 15,
+              "test_observed_object_interaction": 61,
+              "compare_element_responses": 2,
+              "restore_reference_for_element_tests": 4,
+              "test_reachable_object_composition": 3
+            }
+          }
+        ],
+        "empreinte": "2a8e1a2bf17644d345cd8413e1f662499cd0671d6a662ad27ca3d3ac2338495f"
+      },
+      "écart": 0,
+      "premierÉcart": null
+    },
+    {
+      "code": "SS18",
+      "L1déjàMesuré": true,
+      "F": {
+        "crédits": 0,
+        "gestes": 240,
+        "reprises": 0,
+        "interventions": 0,
+        "niveaux": [
+          {
+            "niveau": 1,
+            "crédit": false,
+            "gestes": 240,
+            "continus": 50,
+            "directs": 0,
+            "empreinte": "23b01b187db07ae38a850d18670bee68ac3024ead6ca31022182a1a4e762a5c3",
+            "dernièreImage": "0552de1a61ee056c",
+            "stratégies": {
+              "calibrate_actor_action": 4,
+              "test_reachable_object_contact": 1,
+              "compose_group_destination_after_access": 19,
+              "select_actor_for_relay_plan": 3,
+              "sic_public_input_exploration": 1,
+              "bring_actor_to_unoccupied_destination": 52,
+              "test_reachable_object_composition": 18,
+              "compare_element_responses": 12,
+              "restore_reference_for_element_tests": 3,
+              "test_complete_destination_arrangement": 127
+            }
+          }
+        ],
+        "empreinte": "b93a56fca46d78a4ef8e5811695cef501d2a5c38187a8de36c47faa98082749f"
+      },
+      "RS05": {
+        "crédits": 1,
+        "gestes": 279,
+        "reprises": 2,
+        "interventions": 39,
+        "niveaux": [
+          {
+            "niveau": 1,
+            "crédit": true,
+            "gestes": 39,
+            "continus": 22,
+            "directs": 39,
+            "empreinte": "e628f1b94aa35d8dc05e66434f1480f9cbf1948ff5d84ca4437273e80da01308",
+            "dernièreImage": "70a3bc164f80b9d3",
+            "stratégies": {
+              "compare_visible_motion_hypotheses": 5,
+              "bring_actors_to_joint_destinations": 34
+            }
+          },
+          {
+            "niveau": 2,
+            "crédit": false,
+            "gestes": 240,
+            "continus": 69,
+            "directs": 0,
+            "empreinte": "7ec60e7fa60ca2693c1069ff3c253e9e06a43f2da13733ebc30707263f229fe5",
+            "dernièreImage": "02f21622b13a14bb",
+            "stratégies": {
+              "calibrate_actor_action": 18,
+              "approach_a_visible_transfer_alignment": 105,
+              "test_reachable_object_composition": 8,
+              "verify_visible_transport_destination": 11,
+              "test_reachable_object_contact": 75,
+              "test_displacement_on_withdrawal": 3,
+              "test_observed_object_interaction": 20
+            }
+          }
+        ],
+        "empreinte": "224128bc17dcbaac9f1565eb34cfb0b9aed948872eddeb55a47604c7ff28a5fc"
+      },
+      "écart": 1,
+      "premierÉcart": 1
+    },
+    {
+      "code": "SS19",
+      "L1déjàMesuré": false,
+      "F": {
+        "crédits": 0,
+        "gestes": 240,
+        "reprises": 0,
+        "interventions": 0,
+        "niveaux": [
+          {
+            "niveau": 1,
+            "crédit": false,
+            "gestes": 240,
+            "continus": 54,
+            "directs": 0,
+            "empreinte": "a37f537679e569fc3d2005f2077db58ef6e37bea0bb01cf518f5c70c581cbe38",
+            "dernièreImage": "275a1bb53d9bca0f",
+            "stratégies": {
+              "calibrate_actor_action": 6,
+              "test_observed_object_interaction": 213,
+              "test_reachable_pressure_composition": 15,
+              "compare_element_responses": 4,
+              "restore_reference_for_element_tests": 2
+            }
+          }
+        ],
+        "empreinte": "81811c0114188505323f967a404441ddf59e9edd893ae57093236aa422492973"
+      },
+      "RS05": {
+        "crédits": 0,
+        "gestes": 240,
+        "reprises": 0,
+        "interventions": 0,
+        "niveaux": [
+          {
+            "niveau": 1,
+            "crédit": false,
+            "gestes": 240,
+            "continus": 54,
+            "directs": 0,
+            "empreinte": "a37f537679e569fc3d2005f2077db58ef6e37bea0bb01cf518f5c70c581cbe38",
+            "dernièreImage": "275a1bb53d9bca0f",
+            "stratégies": {
+              "calibrate_actor_action": 6,
+              "test_observed_object_interaction": 213,
+              "test_reachable_pressure_composition": 15,
+              "compare_element_responses": 4,
+              "restore_reference_for_element_tests": 2
+            }
+          }
+        ],
+        "empreinte": "81811c0114188505323f967a404441ddf59e9edd893ae57093236aa422492973"
+      },
+      "écart": 0,
+      "premierÉcart": null
+    },
+    {
+      "code": "SS20",
+      "L1déjàMesuré": false,
+      "F": {
+        "crédits": 0,
+        "gestes": 240,
+        "reprises": 1,
+        "interventions": 0,
+        "niveaux": [
+          {
+            "niveau": 1,
+            "crédit": false,
+            "gestes": 240,
+            "continus": 92,
+            "directs": 0,
+            "empreinte": "8a5364ebfc07c6e0ee1a6ab1ee294cf9a1652c2ef27e0c913c2f68621c986571",
+            "dernièreImage": "f2c86b076c6aed8e",
+            "stratégies": {
+              "calibrate_actor_action": 4,
+              "test_reachable_object_contact": 138,
+              "test_displacement_on_withdrawal": 1,
+              "test_reachable_pressure_composition": 22,
+              "contrast_capacity_at_a_row_of_objects": 41,
+              "test_observed_object_interaction": 20,
+              "test_gate_response_after_repeated_route": 2,
+              "compose_object_with_stationary_mark": 12
+            }
+          }
+        ],
+        "empreinte": "e49854aceab0e11144939142d34a039345c5a984a8f9a08ad1d7f7a963beb436"
+      },
+      "RS05": {
+        "crédits": 0,
+        "gestes": 240,
+        "reprises": 1,
+        "interventions": 0,
+        "niveaux": [
+          {
+            "niveau": 1,
+            "crédit": false,
+            "gestes": 240,
+            "continus": 92,
+            "directs": 0,
+            "empreinte": "8a5364ebfc07c6e0ee1a6ab1ee294cf9a1652c2ef27e0c913c2f68621c986571",
+            "dernièreImage": "f2c86b076c6aed8e",
+            "stratégies": {
+              "calibrate_actor_action": 4,
+              "test_reachable_object_contact": 138,
+              "test_displacement_on_withdrawal": 1,
+              "test_reachable_pressure_composition": 22,
+              "contrast_capacity_at_a_row_of_objects": 41,
+              "test_observed_object_interaction": 20,
+              "test_gate_response_after_repeated_route": 2,
+              "compose_object_with_stationary_mark": 12
+            }
+          }
+        ],
+        "empreinte": "e49854aceab0e11144939142d34a039345c5a984a8f9a08ad1d7f7a963beb436"
+      },
+      "écart": 0,
+      "premierÉcart": null
+    },
+    {
+      "code": "SS21",
+      "L1déjàMesuré": false,
+      "F": {
+        "crédits": 0,
+        "gestes": 240,
+        "reprises": 3,
+        "interventions": 0,
+        "niveaux": [
+          {
+            "niveau": 1,
+            "crédit": false,
+            "gestes": 240,
+            "continus": 91,
+            "directs": 0,
+            "empreinte": "a163ea7aa611536bc90c2bba7f701874f42ace8575a7428141accd5450eef728",
+            "dernièreImage": "d085e0efbc18cae1",
+            "stratégies": {
+              "calibrate_actor_action": 4,
+              "compose_object_with_stationary_mark": 6,
+              "approach_a_visible_transfer_alignment": 61,
+              "verify_visible_transport_destination": 8,
+              "test_reachable_object_contact": 68,
+              "compare_element_responses": 4,
+              "restore_reference_for_element_tests": 68,
+              "test_unmeasured_command_near_object": 2,
+              "test_displacement_on_withdrawal": 1,
+              "test_observed_object_interaction": 12,
+              "contrast_capacity_at_a_row_of_objects": 1,
+              "test_reachable_pressure_composition": 5
+            }
+          }
+        ],
+        "empreinte": "d526d949646c7fc6eef57040cfcf5660b280a424da5cbbf18ea2e879c694766b"
+      },
+      "RS05": {
+        "crédits": 0,
+        "gestes": 240,
+        "reprises": 3,
+        "interventions": 0,
+        "niveaux": [
+          {
+            "niveau": 1,
+            "crédit": false,
+            "gestes": 240,
+            "continus": 91,
+            "directs": 0,
+            "empreinte": "a163ea7aa611536bc90c2bba7f701874f42ace8575a7428141accd5450eef728",
+            "dernièreImage": "d085e0efbc18cae1",
+            "stratégies": {
+              "calibrate_actor_action": 4,
+              "compose_object_with_stationary_mark": 6,
+              "approach_a_visible_transfer_alignment": 61,
+              "verify_visible_transport_destination": 8,
+              "test_reachable_object_contact": 68,
+              "compare_element_responses": 4,
+              "restore_reference_for_element_tests": 68,
+              "test_unmeasured_command_near_object": 2,
+              "test_displacement_on_withdrawal": 1,
+              "test_observed_object_interaction": 12,
+              "contrast_capacity_at_a_row_of_objects": 1,
+              "test_reachable_pressure_composition": 5
+            }
+          }
+        ],
+        "empreinte": "d526d949646c7fc6eef57040cfcf5660b280a424da5cbbf18ea2e879c694766b"
+      },
+      "écart": 0,
+      "premierÉcart": null
+    },
+    {
+      "code": "SS22",
+      "L1déjàMesuré": false,
+      "F": {
+        "crédits": 0,
+        "gestes": 240,
+        "reprises": 0,
+        "interventions": 0,
+        "niveaux": [
+          {
+            "niveau": 1,
+            "crédit": false,
+            "gestes": 240,
+            "continus": 78,
+            "directs": 0,
+            "empreinte": "9e78cd58a8c0327129c3a693f31c34bf5239df7b2a25d6ebdb3dc3eebc0252af",
+            "dernièreImage": "d25682c567ccb022",
+            "stratégies": {
+              "calibrate_actor_action": 5,
+              "test_reachable_object_composition": 8,
+              "test_displacement_on_withdrawal": 1,
+              "contrast_capacity_at_a_row_of_objects": 73,
+              "compose_object_with_stationary_mark": 3,
+              "test_reachable_object_contact": 52,
+              "verify_controller_for_cooperative_coverage": 4,
+              "approach_a_visible_transfer_alignment": 55,
+              "test_reachable_chain_composition": 5,
+              "compare_element_responses": 6,
+              "restore_reference_for_element_tests": 7,
+              "test_observed_object_interaction": 10,
+              "sic_test_prepared_effects": 1,
+              "test_reachable_pressure_composition": 8,
+              "test_gate_response_after_repeated_route": 2
+            }
+          }
+        ],
+        "empreinte": "fbce8dc8d72a9228a3bcad8278c93acff5ec9a741fcdc7a2a251c69a3be3d620"
+      },
+      "RS05": {
+        "crédits": 0,
+        "gestes": 240,
+        "reprises": 0,
+        "interventions": 0,
+        "niveaux": [
+          {
+            "niveau": 1,
+            "crédit": false,
+            "gestes": 240,
+            "continus": 78,
+            "directs": 0,
+            "empreinte": "9e78cd58a8c0327129c3a693f31c34bf5239df7b2a25d6ebdb3dc3eebc0252af",
+            "dernièreImage": "d25682c567ccb022",
+            "stratégies": {
+              "calibrate_actor_action": 5,
+              "test_reachable_object_composition": 8,
+              "test_displacement_on_withdrawal": 1,
+              "contrast_capacity_at_a_row_of_objects": 73,
+              "compose_object_with_stationary_mark": 3,
+              "test_reachable_object_contact": 52,
+              "verify_controller_for_cooperative_coverage": 4,
+              "approach_a_visible_transfer_alignment": 55,
+              "test_reachable_chain_composition": 5,
+              "compare_element_responses": 6,
+              "restore_reference_for_element_tests": 7,
+              "test_observed_object_interaction": 10,
+              "sic_test_prepared_effects": 1,
+              "test_reachable_pressure_composition": 8,
+              "test_gate_response_after_repeated_route": 2
+            }
+          }
+        ],
+        "empreinte": "fbce8dc8d72a9228a3bcad8278c93acff5ec9a741fcdc7a2a251c69a3be3d620"
+      },
+      "écart": 0,
+      "premierÉcart": null
+    },
+    {
+      "code": "SS23",
+      "L1déjàMesuré": true,
+      "F": {
+        "crédits": 0,
+        "gestes": 240,
+        "reprises": 4,
+        "interventions": 0,
+        "niveaux": [
+          {
+            "niveau": 1,
+            "crédit": false,
+            "gestes": 240,
+            "continus": 124,
+            "directs": 0,
+            "empreinte": "4b93d732df17ae88f6dbfa92556726096a6f8dc0a50274213c3daa2e73be6dd9",
+            "dernièreImage": "0e0264a323d0fca0",
+            "stratégies": {
+              "calibrate_actor_action": 4,
+              "bring_actor_to_unoccupied_destination": 120,
+              "verify_transfer_of_control": 1,
+              "test_complete_destination_arrangement": 18,
+              "test_reachable_pressure_composition": 11,
+              "test_effect_to_open_observed_access": 43,
+              "approach_a_visible_transfer_alignment": 23,
+              "compare_element_responses": 5,
+              "restore_reference_for_element_tests": 3,
+              "test_observed_object_interaction": 3,
+              "test_reachable_object_composition": 1,
+              "contrast_capacity_at_a_row_of_objects": 5,
+              "test_reachable_object_contact": 3
+            }
+          }
+        ],
+        "empreinte": "f4ba11e5ba9952023f352eedd95d8715061862f6e03017e457a40602450b4f17"
+      },
+      "RS05": {
+        "crédits": 0,
+        "gestes": 240,
+        "reprises": 4,
+        "interventions": 12,
+        "niveaux": [
+          {
+            "niveau": 1,
+            "crédit": false,
+            "gestes": 240,
+            "continus": 118,
+            "directs": 12,
+            "empreinte": "ce9b499ffa88725b98745cfecf8a7bf614c6b330b7e2fd5e3aa9b6e48b015bc3",
+            "dernièreImage": "ed50c11048a0f1e6",
+            "stratégies": {
+              "compare_visible_motion_hypotheses": 12,
+              "calibrate_actor_action": 8,
+              "test_effect_to_open_observed_access": 34,
+              "bring_actor_through_measured_gate": 12,
+              "bring_actor_to_unoccupied_destination": 105,
+              "verify_transfer_of_control": 1,
+              "test_complete_destination_arrangement": 18,
+              "test_reachable_pressure_composition": 6,
+              "test_observed_object_interaction": 2,
+              "approach_a_visible_transfer_alignment": 21,
+              "compare_element_responses": 5,
+              "restore_reference_for_element_tests": 6,
+              "test_reachable_object_composition": 1,
+              "test_reachable_object_contact": 7,
+              "verify_visible_transport_destination": 2
+            }
+          }
+        ],
+        "empreinte": "6e0f34e66227937f111371c2ec2ff59a75a7f687df541a3c62560b5c3db5d1a3"
+      },
+      "écart": 0,
+      "premierÉcart": 1
+    },
+    {
+      "code": "SS24",
+      "L1déjàMesuré": false,
+      "F": {
+        "crédits": 0,
+        "gestes": 240,
+        "reprises": 0,
+        "interventions": 0,
+        "niveaux": [
+          {
+            "niveau": 1,
+            "crédit": false,
+            "gestes": 240,
+            "continus": 65,
+            "directs": 0,
+            "empreinte": "535de0e410bfd6fcc09b136a1c672bc7913cf26da526bd617116a89aa11c9bc1",
+            "dernièreImage": "64f1793a2b1c6774",
+            "stratégies": {
+              "calibrate_actor_action": 12,
+              "test_reachable_object_composition": 11,
+              "test_reachable_object_contact": 22,
+              "test_complete_destination_arrangement": 39,
+              "test_effect_to_open_observed_access": 4,
+              "bring_actor_to_unoccupied_destination": 87,
+              "test_observed_object_interaction": 40,
+              "compare_element_responses": 6,
+              "restore_reference_for_element_tests": 1,
+              "test_reachable_pressure_composition": 10,
+              "approach_a_visible_transfer_alignment": 8
+            }
+          }
+        ],
+        "empreinte": "99e16810d4adba6d7d01469946a3d7f92048c6b450307196498dca9f7789e2d1"
+      },
+      "RS05": {
+        "crédits": 0,
+        "gestes": 240,
+        "reprises": 0,
+        "interventions": 0,
+        "niveaux": [
+          {
+            "niveau": 1,
+            "crédit": false,
+            "gestes": 240,
+            "continus": 65,
+            "directs": 0,
+            "empreinte": "535de0e410bfd6fcc09b136a1c672bc7913cf26da526bd617116a89aa11c9bc1",
+            "dernièreImage": "64f1793a2b1c6774",
+            "stratégies": {
+              "calibrate_actor_action": 12,
+              "test_reachable_object_composition": 11,
+              "test_reachable_object_contact": 22,
+              "test_complete_destination_arrangement": 39,
+              "test_effect_to_open_observed_access": 4,
+              "bring_actor_to_unoccupied_destination": 87,
+              "test_observed_object_interaction": 40,
+              "compare_element_responses": 6,
+              "restore_reference_for_element_tests": 1,
+              "test_reachable_pressure_composition": 10,
+              "approach_a_visible_transfer_alignment": 8
+            }
+          }
+        ],
+        "empreinte": "99e16810d4adba6d7d01469946a3d7f92048c6b450307196498dca9f7789e2d1"
+      },
+      "écart": 0,
+      "premierÉcart": null
+    },
+    {
+      "code": "SS25",
+      "L1déjàMesuré": false,
+      "F": {
+        "crédits": 0,
+        "gestes": 240,
+        "reprises": 0,
+        "interventions": 0,
+        "niveaux": [
+          {
+            "niveau": 1,
+            "crédit": false,
+            "gestes": 240,
+            "continus": 122,
+            "directs": 0,
+            "empreinte": "3f41e70fa3c8636679fe5af6f89d133dbf041b2ef1bb97e60955c9582720b9fc",
+            "dernièreImage": "8fc97a390c17f69a",
+            "stratégies": {
+              "calibrate_actor_action": 4,
+              "compose_object_with_stationary_mark": 20,
+              "test_complete_destination_arrangement": 60,
+              "test_reachable_object_contact": 12,
+              "contrast_capacity_at_a_row_of_objects": 2,
+              "test_extended_chain_capacity": 18,
+              "test_reachable_chain_composition": 44,
+              "test_observed_object_interaction": 80
+            }
+          }
+        ],
+        "empreinte": "25e470b428f978b2427a0108d67ba3cd6ebeaafa90186aad7b360df853254437"
+      },
+      "RS05": {
+        "crédits": 0,
+        "gestes": 240,
+        "reprises": 0,
+        "interventions": 0,
+        "niveaux": [
+          {
+            "niveau": 1,
+            "crédit": false,
+            "gestes": 240,
+            "continus": 122,
+            "directs": 0,
+            "empreinte": "3f41e70fa3c8636679fe5af6f89d133dbf041b2ef1bb97e60955c9582720b9fc",
+            "dernièreImage": "8fc97a390c17f69a",
+            "stratégies": {
+              "calibrate_actor_action": 4,
+              "compose_object_with_stationary_mark": 20,
+              "test_complete_destination_arrangement": 60,
+              "test_reachable_object_contact": 12,
+              "contrast_capacity_at_a_row_of_objects": 2,
+              "test_extended_chain_capacity": 18,
+              "test_reachable_chain_composition": 44,
+              "test_observed_object_interaction": 80
+            }
+          }
+        ],
+        "empreinte": "25e470b428f978b2427a0108d67ba3cd6ebeaafa90186aad7b360df853254437"
+      },
+      "écart": 0,
+      "premierÉcart": null
+    }
+  ]
+}
