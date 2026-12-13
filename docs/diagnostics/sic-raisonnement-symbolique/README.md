@@ -2,7 +2,7 @@
 
 **Pilotage du 12 décembre 2026 · [RS-04 — Faire intervenir les cohérences avant le choix](RS-04.md)**
 
-**[Verdict RS-04A](rs04/RS-04A.md).** À classement ordinaire identique, retirer la priorité de chaîne fait perdre le crédit de SS10 L7. Le pilote l’obtient en 76 gestes dont 54 en continuité. Sur SS11 L5, la relève est correctement prévue mais son retrait ne change aucun geste. Les deux contrôles de continuité échouent sur le pilote. Conserver la version 398. Étudier maintenant le choix de la charge après l’ouverture, puis l’abstention quand le classement usuel et la projection s’accordent.
+**[Verdict RS-04B](rs04/transfert/README.md).** La priorité locale avec décomposition d’une entrée suivie d’une poussée passe de 156 à 164 crédits sur 164 variantes de SS10 L7. Sur les niveaux officiels, le bras de secours maintient 82 gestes dont 59 continus au L7 et 40 dont 27 continus sur SS11 L5. Ces résultats concernent deux configurations distinctes. Étudier leur arbitrage avant d’ouvrir SS10 L8 et SS11 L6. La version 398 reste publiée.
 
 [Suivi des seize niveaux](niveaux.csv) · [Journal des essais](essais.csv) · [Protocole de départ](RS-04.md#premiere-experience) · [Résultats des retraits](https://github.com/yannick-fontan-1981/sra-playground/tree/b517768192e4f9e7980222d586035142fde92205/docs/diagnostics/sic-bca-experiment/bca28/attribution)
 

@@ -10,10 +10,10 @@ const json=f=>JSON.parse(readFileSync(f,'utf8'));
 const somme=s=>createHash('sha256').update(JSON.stringify(s)).digest('hex');
 const résultats=[];
 for(const id of [10,11]){
-  let référence;
+  let référence,initial;
   const donneur=json(new URL('source'+(id===10?11:10)+'.json',import.meta.url));
   const archive=json(new URL('../SS'+id+'.json',import.meta.url)).analyse[0];
-  for(const mode of ['sans','avec']){
+  for(const mode of ['sans','avec','secours']){
     const fichier=dir+'/rs04b-'+mode+id+'.jsonl';
     const run=json(fichier);
     const [trace,...reste]=json(fichier+'.json');
@@ -21,8 +21,16 @@ for(const id of [10,11]){
     const contrôles=checkRun(run);
     const ts=run.executedTickets.filter(t=>t.level===run.finish);
     assert.equal(vue(trace.source),vue(ts[0].planId));
-    const empreinte=somme(run.executedTickets.map(t=>[t.level,t.action,t.data,t.resets,vue(t.outcome?.observation_ref),t.outcome?.matched]));
-    assert.equal(empreinte,archive.empreinte);
+    const série=run.executedTickets.map(t=>[t.level,t.action,t.data,t.resets,vue(t.outcome?.observation_ref),t.outcome?.matched]);
+    const empreinte=somme(série);
+    if(mode==='sans')initial=série;
+    const indice=série.findIndex((x,i)=>JSON.stringify(x)!==JSON.stringify(initial[i]));
+    const premierÉcart=indice<0?undefined:{geste:indice-(série.length-ts.length)+1,référence:initial[indice],variante:série[indice]};
+    if(id===10&&mode==='secours'){
+      assert.equal(premierÉcart.geste,75);
+      assert.equal(ts.length,82);
+      assert.equal(contrôles.at(-1).continued,59);
+    }else assert.equal(empreinte,archive.empreinte);
     const recours=ts.flatMap((t,i)=>(t.actorPlan?.applications??[]).filter(a=>a.relation===donneur.relation)
       .map(a=>{
         assert.deepEqual(a.proof,donneur);
@@ -63,7 +71,7 @@ for(const id of [10,11]){
       }
     }
     résultats.push({jeu:run.code,mode,gestes:run.levels.map(l=>l.actions),total:run.executedTickets.length,
-      continus:contrôles.at(-1).continued,reprises:run.resets,empreinte,recours,motif:trace.motif,extractions:trace.extractions,
+      continus:contrôles.at(-1).continued,reprises:run.resets,premierÉcart,empreinte,recours,motif:trace.motif,extractions:trace.extractions,
       écart:trace.écart,apprentissage:{activation:vue(preuve.evidence[0]),passage:vue(preuve.evidence[1]),crédit:vue(preuve.credit)}});
   }
 }
