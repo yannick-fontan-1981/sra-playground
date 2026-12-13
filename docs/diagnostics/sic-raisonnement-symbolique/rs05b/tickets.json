@@ -1,0 +1,810 @@
+{
+  "comparaisons": [
+    {
+      "jeu": "CATR",
+      "interface": "originale",
+      "témoin": 32,
+      "sans-bca": 32,
+      "sans-voix": 32,
+      "complet": 30,
+      "forme": 30,
+      "sans-retour": 30,
+      "delta": -2
+    },
+    {
+      "jeu": "UPST",
+      "interface": "originale",
+      "témoin": 19,
+      "sans-bca": 19,
+      "sans-voix": 19,
+      "complet": 18,
+      "forme": 18,
+      "sans-retour": 18,
+      "delta": -1
+    },
+    {
+      "jeu": "CATR",
+      "interface": "palette",
+      "témoin": 32,
+      "complet": 30,
+      "delta": -2
+    },
+    {
+      "jeu": "UPST",
+      "interface": "palette",
+      "témoin": 19,
+      "complet": 18,
+      "delta": -1
+    },
+    {
+      "jeu": "CATR",
+      "interface": "reflection",
+      "témoin": 32,
+      "complet": 30,
+      "delta": -2
+    },
+    {
+      "jeu": "UPST",
+      "interface": "reflection",
+      "témoin": 31,
+      "complet": 28,
+      "delta": -3
+    }
+  ],
+  "cas": [
+    {
+      "jeu": "CATR",
+      "interface": "originale",
+      "geste": 23,
+      "apprentissage": 22,
+      "source": "sra-v6-9c7a5f54-ef4f-41ab-8a22-06f5466ad5ec:epoch:1:revision:23:frame:addd7a326e497971",
+      "proof": [
+        "sra-v6-9c7a5f54-ef4f-41ab-8a22-06f5466ad5ec:epoch:1:revision:23:frame:addd7a326e497971",
+        "sra-v6-9c7a5f54-ef4f-41ab-8a22-06f5466ad5ec:epoch:1:revision:22:frame:8c49c0659af32834"
+      ],
+      "rule": "C13",
+      "action": "ACTION6:27,51",
+      "predictions": [
+        {
+          "action": "ACTION6:27,51",
+          "model": "local",
+          "outcome": "stable"
+        },
+        {
+          "action": "ACTION6:27,51",
+          "model": "equivalent",
+          "outcome": "changed"
+        }
+      ],
+      "original": "ACTION6:22,17",
+      "analogy": "C20",
+      "control": {
+        "height": 5,
+        "ink": 12,
+        "width": 1
+      },
+      "ref": "sra-v6-9c7a5f54-ef4f-41ab-8a22-06f5466ad5ec:epoch:1:revision:22:frame:8c49c0659af32834",
+      "actionTested": "ACTION6:31,47",
+      "evidence": "sra-v6-9c7a5f54-ef4f-41ab-8a22-06f5466ad5ec:epoch:1:revision:23:frame:addd7a326e497971",
+      "verdicts": {
+        "stable": "contradicted",
+        "changed": "confirmed"
+      },
+      "autre": [
+        21,
+        16,
+        23,
+        18
+      ],
+      "cible": [
+        25,
+        51,
+        29,
+        51
+      ],
+      "pixelsAvant": 59,
+      "pixels": 77,
+      "retour": "sra-v6-9c7a5f54-ef4f-41ab-8a22-06f5466ad5ec:epoch:1:revision:24:frame:c4c330add76ce8cf",
+      "effetReluAprèsCoup": {
+        "stable": "contradicted",
+        "changed": "confirmed"
+      }
+    },
+    {
+      "jeu": "UPST",
+      "interface": "originale",
+      "geste": 16,
+      "apprentissage": 15,
+      "source": "sra-v6-c06e6e1b-b1e4-47f8-8ef2-f987d28efade:epoch:1:revision:16:frame:28dbfb60e730bebb",
+      "proof": [
+        "sra-v6-c06e6e1b-b1e4-47f8-8ef2-f987d28efade:epoch:1:revision:16:frame:28dbfb60e730bebb",
+        "sra-v6-c06e6e1b-b1e4-47f8-8ef2-f987d28efade:epoch:1:revision:15:frame:97ddaef0e9538cf5"
+      ],
+      "rule": "C13",
+      "action": "ACTION6:8,31",
+      "predictions": [
+        {
+          "action": "ACTION6:8,31",
+          "model": "local",
+          "outcome": "stable"
+        },
+        {
+          "action": "ACTION6:8,31",
+          "model": "equivalent",
+          "outcome": "changed"
+        }
+      ],
+      "original": "ACTION6:21,10",
+      "analogy": "C20",
+      "control": {
+        "height": 2,
+        "ink": 13,
+        "width": 1
+      },
+      "ref": "sra-v6-c06e6e1b-b1e4-47f8-8ef2-f987d28efade:epoch:1:revision:15:frame:97ddaef0e9538cf5",
+      "actionTested": "ACTION6:21,11",
+      "evidence": "sra-v6-c06e6e1b-b1e4-47f8-8ef2-f987d28efade:epoch:1:revision:16:frame:28dbfb60e730bebb",
+      "verdicts": {
+        "stable": "contradicted",
+        "changed": "confirmed"
+      },
+      "autre": [
+        20,
+        10,
+        22,
+        10
+      ],
+      "cible": [
+        8,
+        31,
+        9,
+        31
+      ],
+      "pixelsAvant": 18,
+      "pixels": 18,
+      "retour": "sra-v6-c06e6e1b-b1e4-47f8-8ef2-f987d28efade:epoch:1:revision:17:frame:b443ee244d356a74",
+      "effetReluAprèsCoup": {
+        "stable": "contradicted",
+        "changed": "confirmed"
+      }
+    },
+    {
+      "jeu": "UPST",
+      "interface": "originale",
+      "geste": 17,
+      "apprentissage": 16,
+      "source": "sra-v6-c06e6e1b-b1e4-47f8-8ef2-f987d28efade:epoch:1:revision:17:frame:b443ee244d356a74",
+      "proof": [
+        "sra-v6-c06e6e1b-b1e4-47f8-8ef2-f987d28efade:epoch:1:revision:17:frame:b443ee244d356a74",
+        "sra-v6-c06e6e1b-b1e4-47f8-8ef2-f987d28efade:epoch:1:revision:16:frame:28dbfb60e730bebb"
+      ],
+      "rule": "C13",
+      "action": "ACTION6:42,11",
+      "predictions": [
+        {
+          "action": "ACTION6:42,11",
+          "model": "local",
+          "outcome": "stable"
+        },
+        {
+          "action": "ACTION6:42,11",
+          "model": "equivalent",
+          "outcome": "changed"
+        }
+      ],
+      "original": "ACTION6:7,31",
+      "analogy": "C20",
+      "control": {
+        "height": 1,
+        "ink": 13,
+        "width": 2
+      },
+      "ref": "sra-v6-c06e6e1b-b1e4-47f8-8ef2-f987d28efade:epoch:1:revision:16:frame:28dbfb60e730bebb",
+      "actionTested": "ACTION6:8,31",
+      "evidence": "sra-v6-c06e6e1b-b1e4-47f8-8ef2-f987d28efade:epoch:1:revision:17:frame:b443ee244d356a74",
+      "verdicts": {
+        "stable": "contradicted",
+        "changed": "confirmed"
+      },
+      "autre": [
+        7,
+        30,
+        7,
+        32
+      ],
+      "cible": [
+        42,
+        11,
+        42,
+        12
+      ],
+      "pixelsAvant": 18,
+      "pixels": 30,
+      "retour": "sra-v6-c06e6e1b-b1e4-47f8-8ef2-f987d28efade:epoch:1:revision:18:frame:0929159cd2879435",
+      "effetReluAprèsCoup": {
+        "stable": "contradicted",
+        "changed": "confirmed"
+      }
+    },
+    {
+      "jeu": "CATR",
+      "interface": "palette",
+      "geste": 23,
+      "apprentissage": 22,
+      "source": "sra-v6-f0b92eb5-39c6-45e5-97b9-01bdb632fb0b:epoch:1:revision:23:frame:c458ab27f180a960",
+      "proof": [
+        "sra-v6-f0b92eb5-39c6-45e5-97b9-01bdb632fb0b:epoch:1:revision:23:frame:c458ab27f180a960",
+        "sra-v6-f0b92eb5-39c6-45e5-97b9-01bdb632fb0b:epoch:1:revision:22:frame:b0603bc5ee05a313"
+      ],
+      "rule": "C13",
+      "action": "ACTION6:27,51",
+      "predictions": [
+        {
+          "action": "ACTION6:27,51",
+          "model": "local",
+          "outcome": "stable"
+        },
+        {
+          "action": "ACTION6:27,51",
+          "model": "equivalent",
+          "outcome": "changed"
+        }
+      ],
+      "original": "ACTION6:22,17",
+      "analogy": "C20",
+      "control": {
+        "height": 5,
+        "ink": 7,
+        "width": 1
+      },
+      "ref": "sra-v6-f0b92eb5-39c6-45e5-97b9-01bdb632fb0b:epoch:1:revision:22:frame:b0603bc5ee05a313",
+      "actionTested": "ACTION6:31,47",
+      "evidence": "sra-v6-f0b92eb5-39c6-45e5-97b9-01bdb632fb0b:epoch:1:revision:23:frame:c458ab27f180a960",
+      "verdicts": {
+        "stable": "contradicted",
+        "changed": "confirmed"
+      },
+      "autre": [
+        21,
+        16,
+        23,
+        18
+      ],
+      "cible": [
+        25,
+        51,
+        29,
+        51
+      ],
+      "pixelsAvant": 59,
+      "pixels": 77,
+      "retour": "sra-v6-f0b92eb5-39c6-45e5-97b9-01bdb632fb0b:epoch:1:revision:24:frame:f6ac0232878b5112",
+      "effetReluAprèsCoup": {
+        "stable": "contradicted",
+        "changed": "confirmed"
+      }
+    },
+    {
+      "jeu": "UPST",
+      "interface": "palette",
+      "geste": 16,
+      "apprentissage": 15,
+      "source": "sra-v6-07aa7eba-7526-4f3d-8df8-7f5a242bb392:epoch:1:revision:16:frame:d9a03a466fbb4db6",
+      "proof": [
+        "sra-v6-07aa7eba-7526-4f3d-8df8-7f5a242bb392:epoch:1:revision:16:frame:d9a03a466fbb4db6",
+        "sra-v6-07aa7eba-7526-4f3d-8df8-7f5a242bb392:epoch:1:revision:15:frame:d3dc56fb96aed678"
+      ],
+      "rule": "C13",
+      "action": "ACTION6:8,31",
+      "predictions": [
+        {
+          "action": "ACTION6:8,31",
+          "model": "local",
+          "outcome": "stable"
+        },
+        {
+          "action": "ACTION6:8,31",
+          "model": "equivalent",
+          "outcome": "changed"
+        }
+      ],
+      "original": "ACTION6:21,10",
+      "analogy": "C20",
+      "control": {
+        "height": 2,
+        "ink": 14,
+        "width": 1
+      },
+      "ref": "sra-v6-07aa7eba-7526-4f3d-8df8-7f5a242bb392:epoch:1:revision:15:frame:d3dc56fb96aed678",
+      "actionTested": "ACTION6:21,11",
+      "evidence": "sra-v6-07aa7eba-7526-4f3d-8df8-7f5a242bb392:epoch:1:revision:16:frame:d9a03a466fbb4db6",
+      "verdicts": {
+        "stable": "contradicted",
+        "changed": "confirmed"
+      },
+      "autre": [
+        20,
+        10,
+        22,
+        10
+      ],
+      "cible": [
+        8,
+        31,
+        9,
+        31
+      ],
+      "pixelsAvant": 18,
+      "pixels": 18,
+      "retour": "sra-v6-07aa7eba-7526-4f3d-8df8-7f5a242bb392:epoch:1:revision:17:frame:ad8b16db87f4e84c",
+      "effetReluAprèsCoup": {
+        "stable": "contradicted",
+        "changed": "confirmed"
+      }
+    },
+    {
+      "jeu": "UPST",
+      "interface": "palette",
+      "geste": 17,
+      "apprentissage": 16,
+      "source": "sra-v6-07aa7eba-7526-4f3d-8df8-7f5a242bb392:epoch:1:revision:17:frame:ad8b16db87f4e84c",
+      "proof": [
+        "sra-v6-07aa7eba-7526-4f3d-8df8-7f5a242bb392:epoch:1:revision:17:frame:ad8b16db87f4e84c",
+        "sra-v6-07aa7eba-7526-4f3d-8df8-7f5a242bb392:epoch:1:revision:16:frame:d9a03a466fbb4db6"
+      ],
+      "rule": "C13",
+      "action": "ACTION6:42,11",
+      "predictions": [
+        {
+          "action": "ACTION6:42,11",
+          "model": "local",
+          "outcome": "stable"
+        },
+        {
+          "action": "ACTION6:42,11",
+          "model": "equivalent",
+          "outcome": "changed"
+        }
+      ],
+      "original": "ACTION6:7,31",
+      "analogy": "C20",
+      "control": {
+        "height": 1,
+        "ink": 14,
+        "width": 2
+      },
+      "ref": "sra-v6-07aa7eba-7526-4f3d-8df8-7f5a242bb392:epoch:1:revision:16:frame:d9a03a466fbb4db6",
+      "actionTested": "ACTION6:8,31",
+      "evidence": "sra-v6-07aa7eba-7526-4f3d-8df8-7f5a242bb392:epoch:1:revision:17:frame:ad8b16db87f4e84c",
+      "verdicts": {
+        "stable": "contradicted",
+        "changed": "confirmed"
+      },
+      "autre": [
+        7,
+        30,
+        7,
+        32
+      ],
+      "cible": [
+        42,
+        11,
+        42,
+        12
+      ],
+      "pixelsAvant": 18,
+      "pixels": 30,
+      "retour": "sra-v6-07aa7eba-7526-4f3d-8df8-7f5a242bb392:epoch:1:revision:18:frame:040c789162b17b35",
+      "effetReluAprèsCoup": {
+        "stable": "contradicted",
+        "changed": "confirmed"
+      }
+    },
+    {
+      "jeu": "CATR",
+      "interface": "reflection",
+      "geste": 23,
+      "apprentissage": 22,
+      "source": "sra-v6-614d3359-667d-4777-b4ae-7257172e760e:epoch:1:revision:23:frame:e11dfbd78a06d5e6",
+      "proof": [
+        "sra-v6-614d3359-667d-4777-b4ae-7257172e760e:epoch:1:revision:23:frame:e11dfbd78a06d5e6",
+        "sra-v6-614d3359-667d-4777-b4ae-7257172e760e:epoch:1:revision:22:frame:7848f80a99a9205b"
+      ],
+      "rule": "C13",
+      "action": "ACTION6:28,51",
+      "predictions": [
+        {
+          "action": "ACTION6:28,51",
+          "model": "local",
+          "outcome": "stable"
+        },
+        {
+          "action": "ACTION6:28,51",
+          "model": "equivalent",
+          "outcome": "changed"
+        }
+      ],
+      "original": "ACTION6:41,17",
+      "analogy": "C20",
+      "control": {
+        "height": 5,
+        "ink": 12,
+        "width": 1
+      },
+      "ref": "sra-v6-614d3359-667d-4777-b4ae-7257172e760e:epoch:1:revision:22:frame:7848f80a99a9205b",
+      "actionTested": "ACTION6:32,47",
+      "evidence": "sra-v6-614d3359-667d-4777-b4ae-7257172e760e:epoch:1:revision:23:frame:e11dfbd78a06d5e6",
+      "verdicts": {
+        "stable": "contradicted",
+        "changed": "confirmed"
+      },
+      "autre": [
+        40,
+        16,
+        42,
+        18
+      ],
+      "cible": [
+        26,
+        51,
+        30,
+        51
+      ],
+      "pixelsAvant": 59,
+      "pixels": 93,
+      "retour": "sra-v6-614d3359-667d-4777-b4ae-7257172e760e:epoch:1:revision:24:frame:4b0ef3c773597418",
+      "effetReluAprèsCoup": {
+        "stable": "contradicted",
+        "changed": "confirmed"
+      }
+    },
+    {
+      "jeu": "UPST",
+      "interface": "reflection",
+      "geste": 16,
+      "apprentissage": 15,
+      "source": "sra-v6-36e40da1-15f9-4c1a-9a7e-3b9a5e113fa8:epoch:1:revision:16:frame:15f80bd554479890",
+      "proof": [
+        "sra-v6-36e40da1-15f9-4c1a-9a7e-3b9a5e113fa8:epoch:1:revision:16:frame:15f80bd554479890",
+        "sra-v6-36e40da1-15f9-4c1a-9a7e-3b9a5e113fa8:epoch:1:revision:15:frame:2145f2f48ab5b212"
+      ],
+      "rule": "C13",
+      "action": "ACTION6:9,31",
+      "predictions": [
+        {
+          "action": "ACTION6:9,31",
+          "model": "local",
+          "outcome": "stable"
+        },
+        {
+          "action": "ACTION6:9,31",
+          "model": "equivalent",
+          "outcome": "changed"
+        }
+      ],
+      "original": "ACTION6:21,10",
+      "analogy": "C20",
+      "control": {
+        "height": 2,
+        "ink": 13,
+        "width": 1
+      },
+      "ref": "sra-v6-36e40da1-15f9-4c1a-9a7e-3b9a5e113fa8:epoch:1:revision:15:frame:2145f2f48ab5b212",
+      "actionTested": "ACTION6:21,11",
+      "evidence": "sra-v6-36e40da1-15f9-4c1a-9a7e-3b9a5e113fa8:epoch:1:revision:16:frame:15f80bd554479890",
+      "verdicts": {
+        "stable": "contradicted",
+        "changed": "confirmed"
+      },
+      "autre": [
+        20,
+        10,
+        22,
+        10
+      ],
+      "cible": [
+        9,
+        31,
+        10,
+        31
+      ],
+      "pixelsAvant": 12,
+      "pixels": 28,
+      "retour": "sra-v6-36e40da1-15f9-4c1a-9a7e-3b9a5e113fa8:epoch:1:revision:17:frame:121ae75670a11cf7",
+      "effetReluAprèsCoup": {
+        "stable": "contradicted",
+        "changed": "confirmed"
+      }
+    },
+    {
+      "jeu": "UPST",
+      "interface": "reflection",
+      "geste": 17,
+      "apprentissage": 16,
+      "source": "sra-v6-36e40da1-15f9-4c1a-9a7e-3b9a5e113fa8:epoch:1:revision:17:frame:121ae75670a11cf7",
+      "proof": [
+        "sra-v6-36e40da1-15f9-4c1a-9a7e-3b9a5e113fa8:epoch:1:revision:17:frame:121ae75670a11cf7",
+        "sra-v6-36e40da1-15f9-4c1a-9a7e-3b9a5e113fa8:epoch:1:revision:16:frame:15f80bd554479890"
+      ],
+      "rule": "C13",
+      "action": "ACTION6:42,11",
+      "predictions": [
+        {
+          "action": "ACTION6:42,11",
+          "model": "local",
+          "outcome": "stable"
+        },
+        {
+          "action": "ACTION6:42,11",
+          "model": "equivalent",
+          "outcome": "changed"
+        }
+      ],
+      "original": "ACTION6:31,20",
+      "analogy": "C20",
+      "control": {
+        "height": 1,
+        "ink": 13,
+        "width": 2
+      },
+      "ref": "sra-v6-36e40da1-15f9-4c1a-9a7e-3b9a5e113fa8:epoch:1:revision:16:frame:15f80bd554479890",
+      "actionTested": "ACTION6:9,31",
+      "evidence": "sra-v6-36e40da1-15f9-4c1a-9a7e-3b9a5e113fa8:epoch:1:revision:17:frame:121ae75670a11cf7",
+      "verdicts": {
+        "stable": "contradicted",
+        "changed": "confirmed"
+      },
+      "autre": [
+        31,
+        20,
+        32,
+        21
+      ],
+      "cible": [
+        42,
+        11,
+        42,
+        12
+      ],
+      "pixelsAvant": 28,
+      "pixels": 28,
+      "retour": "sra-v6-36e40da1-15f9-4c1a-9a7e-3b9a5e113fa8:epoch:1:revision:18:frame:cb58f33d4a4ea894",
+      "effetReluAprèsCoup": {
+        "stable": "contradicted",
+        "changed": "confirmed"
+      }
+    },
+    {
+      "jeu": "UPST",
+      "interface": "reflection",
+      "geste": 18,
+      "apprentissage": 17,
+      "source": "sra-v6-36e40da1-15f9-4c1a-9a7e-3b9a5e113fa8:epoch:1:revision:18:frame:cb58f33d4a4ea894",
+      "proof": [
+        "sra-v6-36e40da1-15f9-4c1a-9a7e-3b9a5e113fa8:epoch:1:revision:18:frame:cb58f33d4a4ea894",
+        "sra-v6-36e40da1-15f9-4c1a-9a7e-3b9a5e113fa8:epoch:1:revision:17:frame:121ae75670a11cf7"
+      ],
+      "rule": "C13",
+      "action": "ACTION6:51,31",
+      "predictions": [
+        {
+          "action": "ACTION6:51,31",
+          "model": "local",
+          "outcome": "stable"
+        },
+        {
+          "action": "ACTION6:51,31",
+          "model": "equivalent",
+          "outcome": "changed"
+        }
+      ],
+      "original": "ACTION6:59,13",
+      "analogy": "C20",
+      "control": {
+        "height": 2,
+        "ink": 13,
+        "width": 1
+      },
+      "ref": "sra-v6-36e40da1-15f9-4c1a-9a7e-3b9a5e113fa8:epoch:1:revision:17:frame:121ae75670a11cf7",
+      "actionTested": "ACTION6:42,11",
+      "evidence": "sra-v6-36e40da1-15f9-4c1a-9a7e-3b9a5e113fa8:epoch:1:revision:18:frame:cb58f33d4a4ea894",
+      "verdicts": {
+        "stable": "contradicted",
+        "changed": "confirmed"
+      },
+      "autre": [
+        59,
+        13,
+        60,
+        14
+      ],
+      "cible": [
+        51,
+        31,
+        52,
+        31
+      ],
+      "pixelsAvant": 28,
+      "pixels": 37,
+      "retour": "sra-v6-36e40da1-15f9-4c1a-9a7e-3b9a5e113fa8:epoch:1:revision:19:frame:2145f2f48ab5b212",
+      "effetReluAprèsCoup": {
+        "stable": "contradicted",
+        "changed": "confirmed"
+      }
+    },
+    {
+      "jeu": "UPST",
+      "interface": "reflection",
+      "geste": 20,
+      "apprentissage": 19,
+      "source": "sra-v6-36e40da1-15f9-4c1a-9a7e-3b9a5e113fa8:epoch:1:revision:20:frame:15f80bd554479890",
+      "proof": [
+        "sra-v6-36e40da1-15f9-4c1a-9a7e-3b9a5e113fa8:epoch:1:revision:20:frame:15f80bd554479890",
+        "sra-v6-36e40da1-15f9-4c1a-9a7e-3b9a5e113fa8:epoch:1:revision:19:frame:2145f2f48ab5b212"
+      ],
+      "rule": "C13",
+      "action": "ACTION6:12,31",
+      "predictions": [
+        {
+          "action": "ACTION6:12,31",
+          "model": "local",
+          "outcome": "stable"
+        },
+        {
+          "action": "ACTION6:12,31",
+          "model": "equivalent",
+          "outcome": "changed"
+        }
+      ],
+      "original": "ACTION6:21,10",
+      "analogy": "C20",
+      "control": {
+        "height": 2,
+        "ink": 13,
+        "width": 1
+      },
+      "ref": "sra-v6-36e40da1-15f9-4c1a-9a7e-3b9a5e113fa8:epoch:1:revision:19:frame:2145f2f48ab5b212",
+      "actionTested": "ACTION6:21,14",
+      "evidence": "sra-v6-36e40da1-15f9-4c1a-9a7e-3b9a5e113fa8:epoch:1:revision:20:frame:15f80bd554479890",
+      "verdicts": {
+        "stable": "contradicted",
+        "changed": "confirmed"
+      },
+      "autre": [
+        20,
+        10,
+        22,
+        10
+      ],
+      "cible": [
+        12,
+        31,
+        13,
+        31
+      ],
+      "pixelsAvant": 12,
+      "pixels": 28,
+      "retour": "sra-v6-36e40da1-15f9-4c1a-9a7e-3b9a5e113fa8:epoch:1:revision:21:frame:121ae75670a11cf7",
+      "effetReluAprèsCoup": {
+        "stable": "contradicted",
+        "changed": "confirmed"
+      }
+    },
+    {
+      "jeu": "UPST",
+      "interface": "reflection",
+      "geste": 21,
+      "apprentissage": 20,
+      "source": "sra-v6-36e40da1-15f9-4c1a-9a7e-3b9a5e113fa8:epoch:1:revision:21:frame:121ae75670a11cf7",
+      "proof": [
+        "sra-v6-36e40da1-15f9-4c1a-9a7e-3b9a5e113fa8:epoch:1:revision:21:frame:121ae75670a11cf7",
+        "sra-v6-36e40da1-15f9-4c1a-9a7e-3b9a5e113fa8:epoch:1:revision:20:frame:15f80bd554479890"
+      ],
+      "rule": "C13",
+      "action": "ACTION6:42,14",
+      "predictions": [
+        {
+          "action": "ACTION6:42,14",
+          "model": "local",
+          "outcome": "stable"
+        },
+        {
+          "action": "ACTION6:42,14",
+          "model": "equivalent",
+          "outcome": "changed"
+        }
+      ],
+      "original": "ACTION6:31,20",
+      "analogy": "C20",
+      "control": {
+        "height": 1,
+        "ink": 13,
+        "width": 2
+      },
+      "ref": "sra-v6-36e40da1-15f9-4c1a-9a7e-3b9a5e113fa8:epoch:1:revision:20:frame:15f80bd554479890",
+      "actionTested": "ACTION6:12,31",
+      "evidence": "sra-v6-36e40da1-15f9-4c1a-9a7e-3b9a5e113fa8:epoch:1:revision:21:frame:121ae75670a11cf7",
+      "verdicts": {
+        "stable": "contradicted",
+        "changed": "confirmed"
+      },
+      "autre": [
+        31,
+        20,
+        32,
+        21
+      ],
+      "cible": [
+        42,
+        14,
+        42,
+        15
+      ],
+      "pixelsAvant": 28,
+      "pixels": 28,
+      "retour": "sra-v6-36e40da1-15f9-4c1a-9a7e-3b9a5e113fa8:epoch:1:revision:22:frame:cb58f33d4a4ea894",
+      "effetReluAprèsCoup": {
+        "stable": "contradicted",
+        "changed": "confirmed"
+      }
+    },
+    {
+      "jeu": "UPST",
+      "interface": "reflection",
+      "geste": 22,
+      "apprentissage": 21,
+      "source": "sra-v6-36e40da1-15f9-4c1a-9a7e-3b9a5e113fa8:epoch:1:revision:22:frame:cb58f33d4a4ea894",
+      "proof": [
+        "sra-v6-36e40da1-15f9-4c1a-9a7e-3b9a5e113fa8:epoch:1:revision:22:frame:cb58f33d4a4ea894",
+        "sra-v6-36e40da1-15f9-4c1a-9a7e-3b9a5e113fa8:epoch:1:revision:21:frame:121ae75670a11cf7"
+      ],
+      "rule": "C13",
+      "action": "ACTION6:54,31",
+      "predictions": [
+        {
+          "action": "ACTION6:54,31",
+          "model": "local",
+          "outcome": "stable"
+        },
+        {
+          "action": "ACTION6:54,31",
+          "model": "equivalent",
+          "outcome": "changed"
+        }
+      ],
+      "original": "ACTION6:59,13",
+      "analogy": "C20",
+      "control": {
+        "height": 2,
+        "ink": 13,
+        "width": 1
+      },
+      "ref": "sra-v6-36e40da1-15f9-4c1a-9a7e-3b9a5e113fa8:epoch:1:revision:21:frame:121ae75670a11cf7",
+      "actionTested": "ACTION6:42,14",
+      "evidence": "sra-v6-36e40da1-15f9-4c1a-9a7e-3b9a5e113fa8:epoch:1:revision:22:frame:cb58f33d4a4ea894",
+      "verdicts": {
+        "stable": "contradicted",
+        "changed": "confirmed"
+      },
+      "autre": [
+        59,
+        13,
+        60,
+        14
+      ],
+      "cible": [
+        54,
+        31,
+        55,
+        31
+      ],
+      "pixelsAvant": 28,
+      "pixels": 37,
+      "retour": "sra-v6-36e40da1-15f9-4c1a-9a7e-3b9a5e113fa8:epoch:1:revision:23:frame:2145f2f48ab5b212",
+      "effetReluAprèsCoup": {
+        "stable": "contradicted",
+        "changed": "confirmed"
+      }
+    }
+  ]
+}
