@@ -1,6 +1,8 @@
 # Reprise — SIC explicabilité, lot 3
 ## Série 26 · Cartographie et reprise
 
+**Contrôle de livraison du 13 décembre.** Tête `b5e5c440a9b937ceb92eca6e4a0c627a1db22174`, main `d4ea40169ff5b5bba31714f8d91048ad0f0aa6f3`, site v398. Reçus conservés du [run 49008148776](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49008148776), neuf groupes natifs et neuf rapprochements. Le run 49004898849 reste partiel. Les 27 écarts de SS01 correspondent aux revalidations du lot 5. SMLP A4 exige de restituer le départage de deux entrées sans essai et de signer ses deux champs sur la décision native. Prochaine étape, conserver LS20 et SS09 de main, relier ces preuves puis exécuter les neuf rapprochements, Chromium et la continuité avant fusion.
+
 Branche `codex/sic-clarity-lot-3` à `e11361ea`. Dernier main observé `405f7fb9`, après les lots 2, 4, 5 et Prismes. Avant tout rejeu, [baseline-26.py](baseline-26.py) rapproche les 18 archives du manifeste S25, les lectures appariées, le préfixe Chromium, ses 12 témoins et les 62 compléments. [Référence](series-26-baseline.json) des 3 583 blancs. Les candidats restent orange tant que leur preuve et leur lecture ne sont pas toutes deux qualifiées.
 
 Rapprochement GitHub 49001346747 réussi. [Cartographie par famille](series-26-families.json). Première lecture des trois champs sur les reçus S25 à `a436f86a`, run 49001779428. Projection réussie, deux erreurs de typage à corriger dans la passe suivante, aucun nouveau blanc à ce stade. Les retours à plusieurs clauses doivent être comparés intégralement.
