@@ -50,9 +50,10 @@ jobs:
           find dist -type f -print0 | sort -z | xargs -0 sha256sum > /tmp/original/checksums
           npm install --prefix /tmp/pw --no-save --package-lock=false playwright@1.56.1 > /tmp/pw.log
           /tmp/pw/node_modules/.bin/playwright install chromium >> /tmp/pw.log
-          sed 's/^const focus=.*/const focus={HANO:[1,2,34,42]};/' "$D/delivery/ordinary.mjs" > /tmp/original/viewer.mjs
+          sed 's/^const focus=.*/const focus={};/' "$D/delivery/ordinary.mjs" > /tmp/original/viewer.mjs
           node /tmp/original/viewer.mjs run /tmp/original HANO
           node /tmp/original/viewer.mjs collect /tmp/original HANO
+          # Isolated fingerprint capture. Navigation through links is covered by the final, uninstrumented pass.
           mkdir /tmp/debug
           node "$D/pass-13/compare.mjs" prepare
           npm run build >/tmp/debug/build.log 2>&1

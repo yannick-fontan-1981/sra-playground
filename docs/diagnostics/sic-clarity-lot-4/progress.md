@@ -1,3 +1,7 @@
+# P13 · premier refus isolé, avant admission
+
+[Rejeu 49060960472](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49060960472) · les 60 commandes, effets et 180 textes candidats concordent. A1 Why a pour empreinte d817b0e6… face à 74be3c60… dans le registre historique. L’interface ordinaire montre 180 héritages. La visite des liens a arrêté le diagnostic sur le cadre initial, numéroté 0 par les preuves et affiché « Board before action 1 ». Mesurer séparément les empreintes puis contrôler explicitement cette correspondance lors de la navigation finale.
+
 # SIC · lot 4 · P13 · diagnostic HANO
 
 Synchronisation `e047d3db5ed3c0687a49b4c84936ad5833e836eb` sur main `d4ea40169ff5b5bba31714f8d91048ad0f0aa6f3` après #337. Les dix fichiers documentaires P12 sont préservés. Première passe depuis L1 pour mesurer le refus sur la version ordinaire, puis comparer les choix complets sur une copie instrumentée. Aucune admission ajoutée à cette étape.
