@@ -7,6 +7,7 @@ import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { gunzipSync } from 'node:zlib';
+import { measureChangedRegions } from '../src/logos-engine/v6-public-return-visuals.ts';
 import { symbolicDigest } from '../src/logos-engine/v6-hash.ts';
 import { applyReading } from '../src/sic-lot-1-projection.ts';
 
@@ -197,15 +198,36 @@ async function inspectTimelineProof(page, data, report, level, probe) {
     const observation=await phase(n,':observation').count() ? phase(n,':observation') : phase(n,'');
     const before=await images(decision.locator('canvas'));
     const crop=await images(observation.locator('canvas'));
-    if (probe && !decisionBoard && !before.length) {
-      // The original trace lacks captured choices on these two returns.
-      assert.ok(n===83 || n===84,'unexplained missing board A'+n);
-    } else assert.deepEqual(before,[rgba(op.before,data.palette)],'decision A'+n);
-    if (probe && !proof) {
-      assert.equal(n,32);
-      assert.deepEqual(op.before,op.after);
-      assert.deepEqual(crop,[],'no changed patch on a stationary board');
-    } else assert.deepEqual(crop,[proof.before,proof.after].map(x=>rgba(x,data.palette)),'animation A'+n);
+    // Retain both measured images on a mismatch for a complete diagnostic.
+    // Any mismatch still fails qualification at the end of the passage.
+    try {
+      if (probe && !decisionBoard && !before.length) {
+        // The original trace lacks captured choices on these two returns.
+        assert.ok(n===83 || n===84,'unexplained missing board A'+n);
+      } else assert.deepEqual(before,[rgba(op.before,data.palette)],'decision A'+n);
+      if (probe && !proof) {
+        // The new still-board receipt can explicitly show both equal boards.
+        assert.equal(n,32);
+        assert.deepEqual(op.before,op.after);
+        assert.equal(measureChangedRegions(op.before,op.after).totalPixels,0);
+        assert.deepEqual(crop,crop.length ? [op.before,op.after].map(x=>rgba(x,data.palette)) : [],'unchanged A'+n);
+      } else if (probe && proof.label==='Piece moved by the previous control') {
+        // A decision crop may be stationary. The ordinary browser shows the
+        // first measured return patch, which is a different piece of evidence.
+        assert.deepEqual(proof.before,proof.after);
+        const sample=report.nativeChanges[n-1];
+        const measured=measureChangedRegions(op.before,op.after).regions[0];
+        assert.deepEqual(measured.box,sample.box);
+        assert.equal(measured.pixels,sample.pixels);
+        const [l,t,u,v]=sample.box;
+        const cut=rows=>rows.slice(t,v+1).map(row=>row.slice(l,u+1));
+        assert.deepEqual([cut(op.before),cut(op.after)],[sample.before,sample.after]);
+        assert.deepEqual(crop,[sample.before,sample.after].map(x=>rgba(x,data.palette)),'changed region A'+n);
+      } else assert.deepEqual(crop,[proof.before,proof.after].map(x=>rgba(x,data.palette)),'animation A'+n);
+    } catch (error) {
+      if (!probe) throw error;
+      report.errors.push(String(error).slice(0,480));
+    }
     const pair=phase(n,':comparison');
     const comparison=await images(pair.locator('canvas'));
     if (await pair.count()) {
@@ -255,6 +277,12 @@ async function inspect(page, game, report) {
   const reviewedDigests=new Set([...read('src/sic/decision-reading-reviews.json'),...read('src/sic/spatial-reading-reviews.json')]);
   const temporal = game==='EVAS' ? read(root+'campaign-12/request.json') : null;
   const probe = game==='REGN' ? read(root+'campaign-13/request.json') : null;
+  if (probe) {
+    const source=readFileSync(corpus+game+'-source-proof.json.gz');
+    const seal=JSON.parse(gunzipSync(readFileSync(corpus+'tenth/'+game+'.json.gz')));
+    assert.equal(digest(source),seal.proofSha256);
+    report.nativeChanges=JSON.parse(gunzipSync(source)).examples.map(x=>x.receipt.changes?.samples[0]);
+  }
   const signatures = temporal?.signed ? read('src/sic/temporal-reading-reviews.json')
     : probe?.signed ? read('src/sic/probe-reading-reviews.json') : [];
   for (const digest of signatures) reviewedDigests.add(digest);
@@ -389,6 +417,22 @@ async function inspect(page, game, report) {
     assert.equal(report.visual.length,session.actions);
     if (temporal) assert.ok(report.links.some(x=>x.from===63 && x.to===59));
     if (probe) {
+      delete report.nativeChanges;
+      const before=read(root+'campaign-13/REGN-before.json');
+      assert.deepEqual(before.coverage.map(row=>row[2]),probe.before);
+      assert.deepEqual(before.budgets,report.budgets);
+      const records=read(join(directory,'probe-proposals.json'));
+      for (const [i,row] of report.rows.entries()) for (const [j,shown] of row.fields.entries()) {
+        const former=before.rows[i].fields[j];
+        const proposal=records.find(x=>x.action===row.sequence && x.field===shown.field);
+        if (!proposal || !signatures.includes(proposal.digest)) assert.deepEqual(JSON.parse(JSON.stringify(shown)),former);
+        else {
+          assert.equal(former.text,'Prewritten explanation · '+proposal.legacy);
+          assert.equal(shown.variant,'reading-'+proposal.digest);
+          assert.equal(shown.text,proposal.text);
+          assert.notEqual(shown.text,proposal.legacy);
+        }
+      }
       assert.ok(report.links.some(x=>x.from===47 && x.to===7 && x.title));
       assert.ok(report.links.some(x=>x.from===16 && x.to===12 && x.title));
       assert.ok(report.links.some(x=>x.from>=60 && x.from<=78 && x.to>=20 && x.to<60));

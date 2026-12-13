@@ -265,3 +265,7 @@ Le témoin actif de décision distingue 25 pertes historiques (18 Check et 7 Obs
 ### C13 · PR #352 · rétablissement des admissions partagées
 
 Le témoin Chromium 49157043823 (archive 16695087119) confirme WIN en 132 gestes et 386 replis, dont 25 pertes depuis v384. Le contrôle historique échoue sur cet écart et le registre commun perd les admissions de récupération après compilation. Sur la tête 26096fbb, le contrôle du registre doit encore échouer. Les sept producteurs ont évolué depuis #341. Les douze substitutions d’empreintes restaurent intégralement les quatre catalogues après inversion et le registre navigateur 838d5d8b. Les contrôles locaux valident 957 champs, les 132 champs du lot 3 et 21 tests protégés. Il ne reste que les deux échecs de grammaire identifiés par leur libellé. Nouvelle qualification sur l’arbre réconcilié, sans modification des lecteurs.
+
+### C13 · Vérifier le retour public A18
+
+Les passages 49158737757 et 49159111670 ont obtenu WIN et 110/22, 109/23 et 92/40 mais se sont arrêtés au contrôle visuel A18. Le second a validé les admissions communes et isolé exactement les deux échecs input. A18 affiche la première zone modifiée, les neuf pixels du rectangle [52,60,54,62] en coordonnées internes, et non la vignette inchangée du contrôle précédent. Vérifier le masque recalculé et les deux grilles du reçu scellé. Contrôler aussi A32 immobile et confronter chaque phrase à la mesure initiale et aux propositions. Aucune modification de production depuis aed14be2.
