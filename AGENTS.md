@@ -2,6 +2,10 @@
 
 Ces règles s'appliquent à tout travail réalisé sur ce dépôt, quelle que soit la conversation ou le lot.
 
+## Création et modification de jeux ARC-AGI-3
+
+Lire [la spécification commune](docs/creation-jeux-arc-agi-3.md) et la fiche du jeu concerné. Pour un nouveau jeu, écrire sa fiche et la relier à la spécification commune. Garder les plateaux sans texte. Les animations, le passage de niveau et les reprises automatiques sont produits par le moteur du jeu et testés sans interface.
+
 ## Vision du projet
 
 > Symbolic reasoning is a mechanism that can be designed, recursively transformed, and trained; the result is a highly efficient, readable, maintainable, and controllable intelligence.
