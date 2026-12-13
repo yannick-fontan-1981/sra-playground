@@ -7,11 +7,30 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: sic-strict-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 jobs:
+  history:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    outputs:
+      plan: ${{ steps.lookup.outputs.plan }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - id: lookup
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/sic-replay-reuse.mjs find strict
   replay:
+    needs: history
     name: Strict replay / ${{ matrix.game }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -31,12 +50,20 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
-      - run: node scripts/prepare-python.mjs
-      - name: Replay the complete game from level one
-        run: |
+      - name: Restore compatible strict evidence
+        id: previous
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SIC_HISTORY: ${{ needs.history.outputs.plan }}
+        run: node scripts/sic-replay-reuse.mjs strict qualification
+      - run: |
           mkdir -p qualification
           git rev-parse HEAD > qualification/source.sha
+      - name: Replay the complete game from level one
+        if: steps.previous.outputs.hit != 'true'
+        run: |
+          npm ci
+          node scripts/prepare-python.mjs
           node scripts/check-sic-chronological.mjs "$SIC_REPLAY_GAME" auto qualification/strict.jsonl 1 sic
       - name: Preserve this game's strict receipts
         if: always()
@@ -84,7 +111,7 @@ jobs:
               const file = 'parts/' + prefix + attempt + '/' + filename;
               return attempt && existsSync(file) ? readFileSync(file) : null;
             };
-            return { code, attempt, source: read('source.sha'), raw: read('strict.jsonl'), levels: read('strict.jsonl.levels') };
+            return { code, attempt, origin: read('origin.json'), source: read('source.sha'), raw: read('strict.jsonl'), levels: read('strict.jsonl.levels') };
           });
           console.log('Selected replay attempts:', Object.fromEntries(parts.map(({ code, attempt }) => [code, attempt])));
           mkdirSync('qualification', { recursive: true });
@@ -120,6 +147,7 @@ jobs:
           }
           writeFileSync('qualification/manifest.json', JSON.stringify({
             schema: 'sic.strict-qualified.v1', sha: process.env.GITHUB_SHA, runId: process.env.GITHUB_RUN_ID,
+            reused: Object.fromEntries(parts.filter(p => p.origin).map(p => [p.code, JSON.parse(p.origin)])),
             replayAttempts: Object.fromEntries(parts.map(({ code, attempt }) => [code, attempt])),
             codes: runs.map(run => run.code), sha256: createHash('sha256').update(raw).digest('hex'),
             commands: Object.fromEntries(runs.map(run => [run.code, run.levelStats.map(level => level.actions)])),
