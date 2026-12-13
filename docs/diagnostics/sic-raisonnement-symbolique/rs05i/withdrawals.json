@@ -1,0 +1,280 @@
+{
+  "sha": "16918e2f347e6867402e1969d451fb6fcb2ab640",
+  "reports": [
+    {
+      "code": "CONN",
+      "removed": "C02",
+      "levels": 6,
+      "actions": 45,
+      "without": 66,
+      "overhead": 21,
+      "first": {
+        "order": 6,
+        "with": "ACTION6:49,15",
+        "without": "ACTION6:20,15"
+      },
+      "path": [
+        8,
+        5,
+        10,
+        4,
+        9,
+        9
+      ],
+      "control": [
+        29,
+        5,
+        10,
+        4,
+        9,
+        9
+      ],
+      "trace": "75d2f8b8467978b84db961f070e9d6d9bdea19e769735cf0f7d9e0eb3fcc3895",
+      "withoutTrace": "8e8cf2b2c5d6f9dc7036537baaadefd931ba012d7f41d0fd069bf3ac2f17252e"
+    },
+    {
+      "code": "ONDE",
+      "removed": "C08",
+      "levels": 6,
+      "actions": 32,
+      "without": 44,
+      "overhead": 12,
+      "first": {
+        "order": 11,
+        "with": "ACTION6:47,1",
+        "without": "ACTION6:45,35"
+      },
+      "path": [
+        7,
+        4,
+        3,
+        6,
+        6,
+        6
+      ],
+      "control": [
+        7,
+        16,
+        3,
+        6,
+        6,
+        6
+      ],
+      "trace": "acc772470f524cb43e32ee5c3872e58b2dfea3b236bc689558753cc5a073fb94",
+      "withoutTrace": "4726ae331e4ae3dfb7a0e084d8b4577e2754384724a1f191fa507b56b79afc59"
+    },
+    {
+      "code": "RECR",
+      "removed": "C13",
+      "levels": 6,
+      "actions": 53,
+      "without": 134,
+      "overhead": 81,
+      "first": {
+        "order": 5,
+        "with": "ACTION6:12,54",
+        "without": "ACTION5"
+      },
+      "path": [
+        3,
+        6,
+        8,
+        9,
+        12,
+        15
+      ],
+      "control": [
+        3,
+        29,
+        31,
+        11,
+        15,
+        45
+      ],
+      "trace": "aa43fc6ae9b66bdfe96da6764f6bf4790e1ad7542678fbda3c8474f4adfb9935",
+      "withoutTrace": "4be4de76c6c24bedf078832d5615149b4a0558ee6783abaa817c8b349eaf6b04"
+    },
+    {
+      "code": "LP85",
+      "removed": "C13",
+      "levels": 8,
+      "actions": 154,
+      "without": 189,
+      "overhead": 35,
+      "first": {
+        "order": 143,
+        "with": "ACTION6:31,57",
+        "without": "ACTION6:6,6"
+      },
+      "path": [
+        5,
+        20,
+        18,
+        13,
+        18,
+        20,
+        13,
+        47
+      ],
+      "control": [
+        5,
+        20,
+        18,
+        13,
+        18,
+        20,
+        13,
+        82
+      ],
+      "trace": "da481ae562cf45ac8221d7eaaea57dd79bed80332f901a411fd6cd57db0dd2d5",
+      "withoutTrace": "81489e6173ef277917d6facc42d8a08a11c33db880ce90638d47a7fb04e1469b"
+    },
+    {
+      "code": "UPST",
+      "removed": "C20",
+      "levels": 6,
+      "actions": 71,
+      "without": 72,
+      "overhead": 1,
+      "first": {
+        "order": 16,
+        "with": "ACTION6:8,31",
+        "without": "ACTION6:21,10"
+      },
+      "path": [
+        18,
+        4,
+        11,
+        7,
+        14,
+        17
+      ],
+      "control": [
+        19,
+        4,
+        11,
+        7,
+        14,
+        17
+      ],
+      "trace": "3a84d5107d985b867c3fa63ef4cd661caf41a9e5a96f6ea6ca99e9fd002da8a0",
+      "withoutTrace": "eb53670dec4cedd4802ed4e627590c9d9c71e197d82179fa03bfc0a6acd5f091"
+    },
+    {
+      "code": "CATR",
+      "removed": "C20",
+      "levels": 6,
+      "actions": 119,
+      "without": 121,
+      "overhead": 2,
+      "first": {
+        "order": 23,
+        "with": "ACTION6:27,51",
+        "without": "ACTION6:22,17"
+      },
+      "path": [
+        30,
+        4,
+        5,
+        6,
+        66,
+        8
+      ],
+      "control": [
+        32,
+        4,
+        5,
+        6,
+        66,
+        8
+      ],
+      "trace": "e1bcbfc7efbc5b20cfb085958fb37bc319221c8bcddc3f9d955ea43cc835f25a",
+      "withoutTrace": "d7b968a945b368ea28bea4308057298bed82344fb99ce17952e14b41267e4d93"
+    },
+    {
+      "code": "ONDE",
+      "removed": "C25",
+      "levels": 6,
+      "actions": 32,
+      "without": 44,
+      "overhead": 12,
+      "first": {
+        "order": 11,
+        "with": "ACTION6:47,1",
+        "without": "ACTION6:45,35"
+      },
+      "path": [
+        7,
+        4,
+        3,
+        6,
+        6,
+        6
+      ],
+      "control": [
+        7,
+        16,
+        3,
+        6,
+        6,
+        6
+      ],
+      "trace": "acc772470f524cb43e32ee5c3872e58b2dfea3b236bc689558753cc5a073fb94",
+      "withoutTrace": "4726ae331e4ae3dfb7a0e084d8b4577e2754384724a1f191fa507b56b79afc59"
+    },
+    {
+      "code": "RLAI",
+      "removed": "C13",
+      "levels": 6,
+      "actions": 16,
+      "without": 16,
+      "overhead": 0,
+      "first": null,
+      "path": [
+        2,
+        2,
+        3,
+        3,
+        3,
+        3
+      ],
+      "control": [
+        2,
+        2,
+        3,
+        3,
+        3,
+        3
+      ],
+      "trace": "ddff954db4ce6fdc020a151c6d2d047056cdb9e5bb7f5b015364345630022a67",
+      "withoutTrace": "ddff954db4ce6fdc020a151c6d2d047056cdb9e5bb7f5b015364345630022a67"
+    },
+    {
+      "code": "RSRV",
+      "removed": "C13",
+      "levels": 6,
+      "actions": 18,
+      "without": 18,
+      "overhead": 0,
+      "first": null,
+      "path": [
+        2,
+        2,
+        3,
+        3,
+        4,
+        4
+      ],
+      "control": [
+        2,
+        2,
+        3,
+        3,
+        4,
+        4
+      ],
+      "trace": "19e785078048ac238488c77337e22a2cbbe0649b24e37ba75876b6f572e60ff5",
+      "withoutTrace": "19e785078048ac238488c77337e22a2cbbe0649b24e37ba75876b6f572e60ff5"
+    }
+  ]
+}

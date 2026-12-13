@@ -1,0 +1,132 @@
+{
+  "code": "LP85",
+  "trace": "da481ae562cf45ac8221d7eaaea57dd79bed80332f901a411fd6cd57db0dd2d5",
+  "decisions": [
+    {
+      "code": "LP85",
+      "order": 143,
+      "level": 8,
+      "gesture": 36,
+      "actual": "ACTION6:31,57",
+      "family": "sic_verify_slot_permutation",
+      "without": {
+        "C13": "ACTION6:6,6"
+      },
+      "changes": [
+        "C13"
+      ],
+      "rules": [
+        "C13"
+      ],
+      "detail": {
+        "veto": {
+          "order": 143,
+          "family": "sic_learn_scope_effects",
+          "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:143:frame:d99131cd6f7e95e0",
+          "level": 8,
+          "skipped": 35,
+          "first": {
+            "action": "ACTION6:6,6",
+            "owner": "sic_subset_experiment",
+            "reader": "sic_learn_scope_effects",
+            "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:108:frame:d99131cd6f7e95e0",
+            "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:109:frame:d99131cd6f7e95e0",
+            "rule": "C13",
+            "repeated": true,
+            "conserved": true,
+            "verdicts": {
+              "visible": "contradicted",
+              "silence": "confirmed"
+            }
+          }
+        },
+        "alternateTrace": "39e67e4191b1f67368381ca91e22500195c0d999d55772f2f57aee6fa063d7be",
+        "alternateActions": 155
+      }
+    },
+    {
+      "code": "LP85",
+      "order": 145,
+      "level": 8,
+      "gesture": 38,
+      "actual": "ACTION6:49,24",
+      "family": "sic_verify_slot_permutation",
+      "without": {
+        "C13": "ACTION6:6,6"
+      },
+      "changes": [
+        "C13"
+      ],
+      "rules": [
+        "C13"
+      ],
+      "detail": {
+        "veto": {
+          "order": 145,
+          "family": "sic_learn_scope_effects",
+          "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:145:frame:06efcecaf3a7c32e",
+          "level": 8,
+          "skipped": 35,
+          "first": {
+            "action": "ACTION6:6,6",
+            "owner": "sic_subset_experiment",
+            "reader": "sic_learn_scope_effects",
+            "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:108:frame:d99131cd6f7e95e0",
+            "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:109:frame:d99131cd6f7e95e0",
+            "rule": "C13",
+            "repeated": false,
+            "conserved": true,
+            "verdicts": {
+              "visible": "contradicted",
+              "silence": "confirmed"
+            }
+          }
+        },
+        "alternateTrace": "421bb89420d62d1ed8eb429ea554ce46f6737b7b3019d2e2496809b4100daee8",
+        "alternateActions": 155
+      }
+    },
+    {
+      "code": "LP85",
+      "order": 146,
+      "level": 8,
+      "gesture": 39,
+      "actual": "ACTION6:31,57",
+      "family": "sic_verify_slot_permutation",
+      "without": {
+        "C13": "ACTION6:6,6"
+      },
+      "changes": [
+        "C13"
+      ],
+      "rules": [
+        "C13"
+      ],
+      "detail": {
+        "veto": {
+          "order": 146,
+          "family": "sic_learn_scope_effects",
+          "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:146:frame:7b9615829b8be7e9",
+          "level": 8,
+          "skipped": 35,
+          "first": {
+            "action": "ACTION6:6,6",
+            "owner": "sic_subset_experiment",
+            "reader": "sic_learn_scope_effects",
+            "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:108:frame:d99131cd6f7e95e0",
+            "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:109:frame:d99131cd6f7e95e0",
+            "rule": "C13",
+            "repeated": false,
+            "conserved": true,
+            "verdicts": {
+              "visible": "contradicted",
+              "silence": "confirmed"
+            }
+          }
+        },
+        "alternateTrace": "b3e546c4a0d8b3b8b7ae2f6ec8c4d69fefb0d7d905ce7cd1a425a08f124ea100",
+        "alternateActions": 155
+      }
+    }
+  ]
+}
