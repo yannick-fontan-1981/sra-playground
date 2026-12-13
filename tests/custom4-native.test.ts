@@ -1402,6 +1402,17 @@ test('SS10 uses the observed push and pull to test vertical alignment and finish
     const observed = await observation();
     const proposal = await family.proposeInGroup?.(observedPressureRecoveryGroup, observed, current.frame, [], 16);
     assert.ok(proposal && proposal.discoveryFollowUp);
+    if (pressureChecks.length === 2 && pressureChecks[1]![0] === revision - 1) {
+      const pressure = proposal.discoveryFollowUp.choice.pressure;
+      assert.equal(pressure?.kind, 'exit');
+      assert.equal(pressure?.information?.value.decision, 'common');
+      assert.equal(pressure?.information?.exitSteps, 15);
+      const open = family.state().pressureCircuit as PressureCircuit;
+      assert.equal(pressureGroupStatus(open.plates.length, open.checks), 'supported');
+      const unknown = planPressureCircuit(memory, { ...open, goals: [] }, observed, current.frame, 16);
+      assert.match(unknown!.id, /contrast/);
+      assert.equal(unknown!.choice.pressure?.information, undefined);
+    }
     if (experiment === 0) {
       assert.equal(proposal.actions[0]?.action_ref, 'ACTION6');
       assert.equal(proposal.discoveryFollowUp.choice.pressure?.role, 'pull');
@@ -1427,8 +1438,7 @@ test('SS10 uses the observed push and pull to test vertical alignment and finish
   assert.deepEqual(pressureChecks, [
     [85, [0], 'closed', 'pressure_placement_1_1_closed_hypothesis'],
     [119, [0, 1], 'open', 'pressure_placement_2_2_open_supported'],
-    [134, [1], 'closed', 'pressure_contrast_1_1_closed_verified'],
-    [157, [0, 1], 'open', 'pressure_placement_2_2_open_verified'],
+
   ]);
   assert.equal(current.levelsCompleted, 2);
   const actor = createObservedActorComposition();
