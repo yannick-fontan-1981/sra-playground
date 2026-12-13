@@ -1,0 +1,999 @@
+{
+  "WA30": {
+    "actions": 613,
+    "counts": {
+      "reason": [
+        153,
+        460,
+        0
+      ],
+      "expectation": [
+        154,
+        459,
+        0
+      ],
+      "result": [
+        0,
+        613,
+        0
+      ]
+    },
+    "composed": 307,
+    "orange": 1532,
+    "certified": 1614,
+    "certifiedRendered": 307,
+    "otherComposed": 0,
+    "otherPrewritten": 0,
+    "actionCounts": [
+      26,
+      59,
+      76,
+      48,
+      113,
+      48,
+      42,
+      135,
+      66
+    ],
+    "lost": 0,
+    "gained": 0,
+    "absent": 0,
+    "scores": [
+      "4,5",
+      "4,5"
+    ],
+    "P11white": 307,
+    "P11orange": 1532,
+    "levels": 9,
+    "changed": 0,
+    "links": 74,
+    "sameNativeWhite": 307
+  },
+  "HPDL": {
+    "actions": 54,
+    "counts": {
+      "reason": [
+        6,
+        48,
+        0
+      ],
+      "expectation": [
+        6,
+        48,
+        0
+      ],
+      "result": [
+        0,
+        54,
+        0
+      ]
+    },
+    "composed": 12,
+    "orange": 150,
+    "certified": 156,
+    "certifiedRendered": 12,
+    "otherComposed": 0,
+    "otherPrewritten": 0,
+    "actionCounts": [
+      3,
+      6,
+      7,
+      7,
+      11,
+      20
+    ],
+    "lost": 0,
+    "gained": 0,
+    "absent": 0,
+    "scores": [
+      "4,5",
+      "4,5"
+    ],
+    "P11white": 12,
+    "P11orange": 150,
+    "levels": 6,
+    "changed": 0,
+    "links": 0,
+    "sameNativeWhite": 12
+  },
+  "PIPE": {
+    "actions": 84,
+    "counts": {
+      "reason": [
+        0,
+        84,
+        0
+      ],
+      "expectation": [
+        0,
+        84,
+        0
+      ],
+      "result": [
+        0,
+        84,
+        0
+      ]
+    },
+    "composed": 0,
+    "orange": 252,
+    "certified": 251,
+    "certifiedRendered": 0,
+    "otherComposed": 0,
+    "otherPrewritten": 0,
+    "actionCounts": [
+      4,
+      8,
+      15,
+      14,
+      19,
+      24
+    ],
+    "lost": 0,
+    "gained": 0,
+    "absent": 0,
+    "scores": [
+      "4,5",
+      "4,5"
+    ],
+    "P11white": 0,
+    "P11orange": 252,
+    "levels": 6,
+    "changed": 0,
+    "links": 0,
+    "sameNativeWhite": 0
+  },
+  "SC25": {
+    "actions": 153,
+    "counts": {
+      "reason": [
+        86,
+        67,
+        0
+      ],
+      "expectation": [
+        86,
+        67,
+        0
+      ],
+      "result": [
+        0,
+        153,
+        0
+      ]
+    },
+    "composed": 172,
+    "orange": 287,
+    "certified": 397,
+    "certifiedRendered": 172,
+    "otherComposed": 0,
+    "otherPrewritten": 0,
+    "actionCounts": [
+      17,
+      5,
+      12,
+      27,
+      45,
+      47
+    ],
+    "lost": 0,
+    "gained": 0,
+    "absent": 0,
+    "scores": [
+      "4,4",
+      "4,4"
+    ],
+    "P11white": 172,
+    "P11orange": 287,
+    "levels": 6,
+    "changed": 0,
+    "links": 0,
+    "sameNativeWhite": 172
+  },
+  "SS02": {
+    "actions": 546,
+    "counts": {
+      "reason": [
+        0,
+        546,
+        0
+      ],
+      "expectation": [
+        0,
+        546,
+        0
+      ],
+      "result": [
+        0,
+        546,
+        0
+      ]
+    },
+    "composed": 0,
+    "orange": 1638,
+    "certified": 1291,
+    "certifiedRendered": 0,
+    "otherComposed": 0,
+    "otherPrewritten": 0,
+    "actionCounts": [
+      40,
+      27,
+      39,
+      80,
+      126,
+      96,
+      54,
+      84
+    ],
+    "lost": 0,
+    "gained": 0,
+    "absent": 0,
+    "scores": [
+      "4,6",
+      "4,6"
+    ],
+    "P11white": 0,
+    "P11orange": 1638,
+    "levels": 8,
+    "changed": 0,
+    "links": 0,
+    "sameNativeWhite": 0
+  },
+  "CN04": {
+    "actions": 240,
+    "counts": {
+      "reason": [
+        38,
+        202,
+        0
+      ],
+      "expectation": [
+        38,
+        202,
+        0
+      ],
+      "result": [
+        0,
+        240,
+        0
+      ]
+    },
+    "composed": 76,
+    "orange": 644,
+    "certified": 657,
+    "certifiedRendered": 76,
+    "otherComposed": 0,
+    "otherPrewritten": 0,
+    "actionCounts": [
+      18,
+      43,
+      32,
+      43,
+      55,
+      49
+    ],
+    "lost": 0,
+    "gained": 0,
+    "absent": 0,
+    "scores": [
+      "4,6",
+      "4,6"
+    ],
+    "P11white": 76,
+    "P11orange": 644,
+    "levels": 6,
+    "changed": 0,
+    "links": 0,
+    "sameNativeWhite": 76
+  },
+  "GABA": {
+    "actions": 447,
+    "counts": {
+      "reason": [
+        218,
+        229,
+        0
+      ],
+      "expectation": [
+        444,
+        3,
+        0
+      ],
+      "result": [
+        0,
+        447,
+        0
+      ]
+    },
+    "composed": 662,
+    "orange": 679,
+    "certified": 1110,
+    "certifiedRendered": 662,
+    "otherComposed": 0,
+    "otherPrewritten": 0,
+    "actionCounts": [
+      47,
+      37,
+      67,
+      88,
+      106,
+      102
+    ],
+    "lost": 0,
+    "gained": 0,
+    "absent": 0,
+    "scores": [
+      "4,4",
+      "4,4"
+    ],
+    "P11white": 662,
+    "P11orange": 679,
+    "levels": 6,
+    "changed": 0,
+    "links": 0,
+    "sameNativeWhite": 662
+  },
+  "GARE": {
+    "actions": 56,
+    "counts": {
+      "reason": [
+        0,
+        56,
+        0
+      ],
+      "expectation": [
+        0,
+        56,
+        0
+      ],
+      "result": [
+        0,
+        56,
+        0
+      ]
+    },
+    "composed": 0,
+    "orange": 168,
+    "certified": 130,
+    "certifiedRendered": 0,
+    "otherComposed": 0,
+    "otherPrewritten": 0,
+    "actionCounts": [
+      7,
+      9,
+      2,
+      16,
+      16,
+      6
+    ],
+    "lost": 0,
+    "gained": 0,
+    "absent": 0,
+    "scores": [
+      "4,5",
+      "4,5"
+    ],
+    "P11white": 0,
+    "P11orange": 168,
+    "levels": 6,
+    "changed": 0,
+    "links": 0,
+    "sameNativeWhite": 0
+  },
+  "LS19": {
+    "actions": 332,
+    "counts": {
+      "reason": [
+        0,
+        332,
+        0
+      ],
+      "expectation": [
+        0,
+        332,
+        0
+      ],
+      "result": [
+        0,
+        332,
+        0
+      ]
+    },
+    "composed": 0,
+    "orange": 996,
+    "certified": 765,
+    "certifiedRendered": 0,
+    "otherComposed": 0,
+    "otherPrewritten": 0,
+    "actionCounts": [
+      5,
+      31,
+      42,
+      65,
+      30,
+      47,
+      58,
+      54
+    ],
+    "lost": 0,
+    "gained": 0,
+    "absent": 0,
+    "scores": [
+      "4,5",
+      "4,6"
+    ],
+    "P11white": 0,
+    "P11orange": 996,
+    "levels": 8,
+    "changed": 0,
+    "links": 16,
+    "sameNativeWhite": 0
+  },
+  "MIND": {
+    "actions": 93,
+    "counts": {
+      "reason": [
+        0,
+        93,
+        0
+      ],
+      "expectation": [
+        0,
+        93,
+        0
+      ],
+      "result": [
+        0,
+        93,
+        0
+      ]
+    },
+    "composed": 0,
+    "orange": 279,
+    "certified": 279,
+    "certifiedRendered": 0,
+    "otherComposed": 0,
+    "otherPrewritten": 0,
+    "actionCounts": [
+      8,
+      8,
+      15,
+      20,
+      18,
+      24
+    ],
+    "lost": 0,
+    "gained": 0,
+    "absent": 0,
+    "scores": [
+      "4,6",
+      "4,6"
+    ],
+    "P11white": 0,
+    "P11orange": 279,
+    "levels": 6,
+    "changed": 0,
+    "links": 0,
+    "sameNativeWhite": 0
+  },
+  "S5I5": {
+    "actions": 252,
+    "counts": {
+      "reason": [
+        122,
+        130,
+        0
+      ],
+      "expectation": [
+        122,
+        130,
+        0
+      ],
+      "result": [
+        3,
+        249,
+        0
+      ]
+    },
+    "composed": 247,
+    "orange": 509,
+    "certified": 709,
+    "certifiedRendered": 247,
+    "otherComposed": 0,
+    "otherPrewritten": 0,
+    "actionCounts": [
+      13,
+      38,
+      37,
+      30,
+      28,
+      25,
+      45,
+      36
+    ],
+    "lost": 0,
+    "gained": 0,
+    "absent": 0,
+    "scores": [
+      "4,5",
+      "4,5"
+    ],
+    "P11white": 247,
+    "P11orange": 509,
+    "levels": 8,
+    "changed": 0,
+    "links": 0,
+    "sameNativeWhite": 247
+  },
+  "ZIPP": {
+    "actions": 101,
+    "counts": {
+      "reason": [
+        0,
+        101,
+        0
+      ],
+      "expectation": [
+        0,
+        101,
+        0
+      ],
+      "result": [
+        0,
+        101,
+        0
+      ]
+    },
+    "composed": 0,
+    "orange": 303,
+    "certified": 303,
+    "certifiedRendered": 0,
+    "otherComposed": 0,
+    "otherPrewritten": 0,
+    "actionCounts": [
+      8,
+      15,
+      15,
+      15,
+      24,
+      24
+    ],
+    "lost": 0,
+    "gained": 0,
+    "absent": 0,
+    "scores": [
+      "4,6",
+      "4,6"
+    ],
+    "P11white": 0,
+    "P11orange": 303,
+    "levels": 6,
+    "changed": 0,
+    "links": 0,
+    "sameNativeWhite": 0
+  },
+  "SKBN": {
+    "actions": 109,
+    "counts": {
+      "reason": [
+        0,
+        109,
+        0
+      ],
+      "expectation": [
+        0,
+        109,
+        0
+      ],
+      "result": [
+        0,
+        109,
+        0
+      ]
+    },
+    "composed": 0,
+    "orange": 327,
+    "certified": 320,
+    "certifiedRendered": 0,
+    "otherComposed": 0,
+    "otherPrewritten": 0,
+    "actionCounts": [
+      22,
+      10,
+      19,
+      18,
+      21,
+      19
+    ],
+    "lost": 0,
+    "gained": 0,
+    "absent": 0,
+    "scores": [
+      "4,5",
+      "4,5"
+    ],
+    "P11white": 0,
+    "P11orange": 327,
+    "levels": 6,
+    "changed": 0,
+    "links": 0,
+    "sameNativeWhite": 0
+  },
+  "AS66": {
+    "actions": 161,
+    "counts": {
+      "reason": [
+        0,
+        161,
+        0
+      ],
+      "expectation": [
+        0,
+        161,
+        0
+      ],
+      "result": [
+        0,
+        161,
+        0
+      ]
+    },
+    "composed": 0,
+    "orange": 483,
+    "certified": 308,
+    "certifiedRendered": 0,
+    "otherComposed": 0,
+    "otherPrewritten": 0,
+    "actionCounts": [
+      4,
+      9,
+      16,
+      31,
+      19,
+      37,
+      13,
+      17,
+      15
+    ],
+    "lost": 0,
+    "gained": 0,
+    "absent": 0,
+    "scores": [
+      "4,4",
+      "4,4"
+    ],
+    "P11white": 0,
+    "P11orange": 483,
+    "levels": 9,
+    "changed": 0,
+    "links": 0,
+    "sameNativeWhite": 0
+  },
+  "GRIL": {
+    "actions": 74,
+    "counts": {
+      "reason": [
+        0,
+        74,
+        0
+      ],
+      "expectation": [
+        0,
+        74,
+        0
+      ],
+      "result": [
+        0,
+        74,
+        0
+      ]
+    },
+    "composed": 0,
+    "orange": 222,
+    "certified": 185,
+    "certifiedRendered": 0,
+    "otherComposed": 0,
+    "otherPrewritten": 0,
+    "actionCounts": [
+      5,
+      5,
+      8,
+      8,
+      13,
+      35
+    ],
+    "lost": 0,
+    "gained": 0,
+    "absent": 0,
+    "scores": [
+      "4,4",
+      "4,5"
+    ],
+    "P11white": 0,
+    "P11orange": 222,
+    "levels": 6,
+    "changed": 0,
+    "links": 12,
+    "sameNativeWhite": 0
+  },
+  "HANO": {
+    "actions": 60,
+    "counts": {
+      "reason": [
+        0,
+        60,
+        0
+      ],
+      "expectation": [
+        0,
+        60,
+        0
+      ],
+      "result": [
+        0,
+        60,
+        0
+      ]
+    },
+    "composed": 0,
+    "orange": 180,
+    "certified": 180,
+    "certifiedRendered": 0,
+    "otherComposed": 0,
+    "otherPrewritten": 0,
+    "actionCounts": [
+      6,
+      10,
+      14,
+      30
+    ],
+    "lost": 0,
+    "gained": 0,
+    "absent": 0,
+    "scores": [
+      "4,7",
+      "4,7"
+    ],
+    "P11white": 0,
+    "P11orange": 180,
+    "levels": 4,
+    "changed": 0,
+    "links": 0,
+    "sameNativeWhite": 0
+  },
+  "CRAF": {
+    "actions": 106,
+    "counts": {
+      "reason": [
+        56,
+        50,
+        0
+      ],
+      "expectation": [
+        56,
+        50,
+        0
+      ],
+      "result": [
+        0,
+        106,
+        0
+      ]
+    },
+    "composed": 112,
+    "orange": 206,
+    "certified": 318,
+    "certifiedRendered": 112,
+    "otherComposed": 0,
+    "otherPrewritten": 0,
+    "actionCounts": [
+      9,
+      11,
+      16,
+      19,
+      24,
+      27
+    ],
+    "lost": 0,
+    "gained": 0,
+    "absent": 0,
+    "scores": [
+      "4,5",
+      "4,5"
+    ],
+    "P11white": 112,
+    "P11orange": 206,
+    "levels": 6,
+    "changed": 0,
+    "links": 0,
+    "sameNativeWhite": 112
+  },
+  "PORT": {
+    "actions": 116,
+    "counts": {
+      "reason": [
+        42,
+        74,
+        0
+      ],
+      "expectation": [
+        42,
+        74,
+        0
+      ],
+      "result": [
+        0,
+        116,
+        0
+      ]
+    },
+    "composed": 84,
+    "orange": 264,
+    "certified": 348,
+    "certifiedRendered": 84,
+    "otherComposed": 0,
+    "otherPrewritten": 0,
+    "actionCounts": [
+      16,
+      18,
+      26,
+      19,
+      19,
+      18
+    ],
+    "lost": 0,
+    "gained": 0,
+    "absent": 0,
+    "scores": [
+      "4,7",
+      "4,7"
+    ],
+    "P11white": 84,
+    "P11orange": 264,
+    "levels": 6,
+    "changed": 0,
+    "links": 0,
+    "sameNativeWhite": 84
+  },
+  "FOGW": {
+    "actions": 173,
+    "counts": {
+      "reason": [
+        0,
+        173,
+        0
+      ],
+      "expectation": [
+        0,
+        173,
+        0
+      ],
+      "result": [
+        0,
+        173,
+        0
+      ]
+    },
+    "composed": 0,
+    "orange": 519,
+    "certified": 449,
+    "certifiedRendered": 0,
+    "otherComposed": 0,
+    "otherPrewritten": 0,
+    "actionCounts": [
+      18,
+      7,
+      18,
+      29,
+      38,
+      63
+    ],
+    "lost": 0,
+    "gained": 0,
+    "absent": 0,
+    "scores": [
+      "4,6",
+      "4,6"
+    ],
+    "P11white": 0,
+    "P11orange": 519,
+    "levels": 6,
+    "changed": 0,
+    "links": 0,
+    "sameNativeWhite": 0
+  },
+  "SERI": {
+    "actions": 54,
+    "counts": {
+      "reason": [
+        0,
+        54,
+        0
+      ],
+      "expectation": [
+        0,
+        54,
+        0
+      ],
+      "result": [
+        0,
+        54,
+        0
+      ]
+    },
+    "composed": 0,
+    "orange": 162,
+    "certified": 142,
+    "certifiedRendered": 0,
+    "otherComposed": 0,
+    "otherPrewritten": 0,
+    "actionCounts": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      34
+    ],
+    "lost": 0,
+    "gained": 0,
+    "absent": 0,
+    "scores": [
+      "4,5",
+      "4,5"
+    ],
+    "P11white": 0,
+    "P11orange": 162,
+    "levels": 6,
+    "changed": 0,
+    "links": 0,
+    "sameNativeWhite": 0
+  },
+  "TICT": {
+    "actions": 58,
+    "counts": {
+      "reason": [
+        33,
+        25,
+        0
+      ],
+      "expectation": [
+        34,
+        24,
+        0
+      ],
+      "result": [
+        0,
+        58,
+        0
+      ]
+    },
+    "composed": 67,
+    "orange": 107,
+    "certified": 167,
+    "certifiedRendered": 67,
+    "otherComposed": 0,
+    "otherPrewritten": 0,
+    "actionCounts": [
+      3,
+      12,
+      7,
+      10,
+      12,
+      14
+    ],
+    "lost": 0,
+    "gained": 0,
+    "absent": 0,
+    "scores": [
+      "4,5",
+      "4,5"
+    ],
+    "P11white": 67,
+    "P11orange": 107,
+    "levels": 6,
+    "changed": 0,
+    "links": 0,
+    "sameNativeWhite": 67
+  }
+}

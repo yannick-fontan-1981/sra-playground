@@ -1,0 +1,197 @@
+{
+  "conditions": 32,
+  "totals": {
+    "copy_stable": {
+      "n": 32,
+      "straight": {
+        "right": 32,
+        "wrong": 0,
+        "inert": 0
+      },
+      "recheck": {
+        "right": 32,
+        "wrong": 0,
+        "inert": 0,
+        "hold": 0
+      },
+      "guard": {
+        "hold": 32
+      }
+    },
+    "copy_unstable": {
+      "n": 32,
+      "straight": {
+        "right": 32,
+        "wrong": 0,
+        "inert": 0
+      },
+      "recheck": {
+        "right": 0,
+        "wrong": 0,
+        "inert": 0,
+        "hold": 32
+      },
+      "guard": {
+        "hold": 32
+      }
+    },
+    "exclude_stable": {
+      "n": 32,
+      "straight": {
+        "right": 0,
+        "wrong": 32,
+        "inert": 0
+      },
+      "recheck": {
+        "right": 0,
+        "wrong": 32,
+        "inert": 0,
+        "hold": 0
+      },
+      "guard": {
+        "hold": 32
+      }
+    },
+    "exclude_unstable": {
+      "n": 32,
+      "straight": {
+        "right": 0,
+        "wrong": 32,
+        "inert": 0
+      },
+      "recheck": {
+        "right": 0,
+        "wrong": 0,
+        "inert": 0,
+        "hold": 32
+      },
+      "guard": {
+        "hold": 32
+      }
+    },
+    "passive_stable": {
+      "n": 32,
+      "straight": {
+        "right": 0,
+        "wrong": 0,
+        "inert": 32
+      },
+      "recheck": {
+        "right": 0,
+        "wrong": 0,
+        "inert": 32,
+        "hold": 0
+      },
+      "guard": {
+        "hold": 32
+      }
+    },
+    "passive_unstable": {
+      "n": 32,
+      "straight": {
+        "right": 0,
+        "wrong": 0,
+        "inert": 32
+      },
+      "recheck": {
+        "right": 0,
+        "wrong": 0,
+        "inert": 0,
+        "hold": 32
+      },
+      "guard": {
+        "hold": 32
+      }
+    }
+  },
+  "examples": [
+    {
+      "config": {
+        "request": 0,
+        "cross": false,
+        "swap": false,
+        "values": [
+          0,
+          1
+        ]
+      },
+      "unchanged": "836a804f50cbc0eba5b29e00c8e7b943ce58b97f33a881797b452043294aeed9",
+      "control": "15,40",
+      "scenarios": [
+        {
+          "key": "copy_stable",
+          "probe": "3342cf4ea38c970ad122078a41272e2dde9e91228aa624e4be1601831cf4542d",
+          "deposit": "c0de0ffd0ebb11cd0be53b3e137519a36c80d80be767ab737c1544ab7c1df079",
+          "comparison": {
+            "observed": "same",
+            "stable": "compatible",
+            "sensitive": "refuted"
+          },
+          "result": "right",
+          "outcome": "right"
+        },
+        {
+          "key": "copy_unstable",
+          "probe": "3342cf4ea38c970ad122078a41272e2dde9e91228aa624e4be1601831cf4542d",
+          "deposit": "c0de0ffd0ebb11cd0be53b3e137519a36c80d80be767ab737c1544ab7c1df079",
+          "comparison": {
+            "observed": "different",
+            "stable": "refuted",
+            "sensitive": "compatible"
+          },
+          "result": "right",
+          "outcome": "hold"
+        },
+        {
+          "key": "exclude_stable",
+          "probe": "3342cf4ea38c970ad122078a41272e2dde9e91228aa624e4be1601831cf4542d",
+          "deposit": "c0de0ffd0ebb11cd0be53b3e137519a36c80d80be767ab737c1544ab7c1df079",
+          "comparison": {
+            "observed": "same",
+            "stable": "compatible",
+            "sensitive": "refuted"
+          },
+          "result": "wrong",
+          "outcome": "wrong"
+        },
+        {
+          "key": "exclude_unstable",
+          "probe": "3342cf4ea38c970ad122078a41272e2dde9e91228aa624e4be1601831cf4542d",
+          "deposit": "c0de0ffd0ebb11cd0be53b3e137519a36c80d80be767ab737c1544ab7c1df079",
+          "comparison": {
+            "observed": "different",
+            "stable": "refuted",
+            "sensitive": "compatible"
+          },
+          "result": "wrong",
+          "outcome": "hold"
+        },
+        {
+          "key": "passive_stable",
+          "probe": "3342cf4ea38c970ad122078a41272e2dde9e91228aa624e4be1601831cf4542d",
+          "deposit": "c0de0ffd0ebb11cd0be53b3e137519a36c80d80be767ab737c1544ab7c1df079",
+          "comparison": {
+            "observed": "same",
+            "stable": "compatible",
+            "sensitive": "refuted"
+          },
+          "result": "inert",
+          "outcome": "inert"
+        },
+        {
+          "key": "passive_unstable",
+          "probe": "3342cf4ea38c970ad122078a41272e2dde9e91228aa624e4be1601831cf4542d",
+          "deposit": "c0de0ffd0ebb11cd0be53b3e137519a36c80d80be767ab737c1544ab7c1df079",
+          "comparison": {
+            "observed": "different",
+            "stable": "refuted",
+            "sensitive": "compatible"
+          },
+          "result": "inert",
+          "outcome": "hold"
+        }
+      ]
+    }
+  ],
+  "digest": "71a72aa737d57b01d08afbcb98aadac34a4a74cf847b8cfce903486e16e655a8"
+}

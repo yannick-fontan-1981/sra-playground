@@ -1,0 +1,17 @@
+# SRA · BCA-02d · Quand peut-on ouvrir les choix sans perdre une preuve ?
+
+Reprends `yannick-fontan-1981/sra-playground` sur `experiment/sic-bca-02c-suffisance-20261212`. Vérifie la tête de clôture transmise dans le chat. La dernière source contrôlée est `c2c4608b7aa5fe089b06ebd1ffbe1525e602138e`, suivie de la clôture documentaire. Vérifie aussi BCA-02b `fdc25ec6f96c3d9a4b3fbbe34c8172148b4c0081`, le moteur `e2b163365c6dbd3c8e41c51d9d56ef4502ce8864` et main, dernier relevé `0831c47de2efed3467355569a24bf52a3ac141e9`, avant toute modification.
+
+Lis AGENTS.md, puis dans `docs/diagnostics/sic-bca-experiment/` le début de REPRISE.md, BCA-02c/README.md, BCA-02c/CONTRAT.md, BCA-02c/conduites.md, BCA-02c/demande.md, BCA-02c/barres.md et ce prompt. Exécute les contrôles de reprise du bilan. Crée une nouvelle branche expérimentale depuis la clôture vérifiée.
+
+## Question
+
+Le lecteur de la goutte peut déjà avoir livré le fait nécessaire à la réponse. SRA sait-il formuler ce qui manque pour atteindre les choix et détecter ce qu’il risque de perdre en les ouvrant ? BCA-02c fournissait tous les retours et toutes les ouvertures. L’étape suivante doit étudier ce manque précis.
+
+1. Sur les quatre archives des conduites, retrouver le premier retour utile après A1, le changement d’accès après la seconde visite, l’occasion manquée après A8 et l’ouverture historique à A52. Conserver propositions et gestes historiques séparément. Décrire avant de coder les hypothèses de commande, d’affichage, de verrou, de retour possible et de dépôt irréversible. Préciser le premier retour qui les réfuterait.
+2. Depuis les seules grilles et commandes publiques, proposer des candidats de retour et d’ouverture avec leurs rivaux. Préserver les mesures avec leur provenance. Aucun bouton, rôle, trajet, position, couleur, rang ou nombre de sujets fourni par le correcteur à la décision. Conserver la proposition brute, les abstentions, le coût et les raisons formulées avant le clic.
+3. À préfixes identiques, opposer sur copies tentative d’ouverture, visite complémentaire, relecture discriminante et abstention. Faire varier accès précoce ou tardif, possibilité de revenir, changement de demande et banque passive. Inclure le cas où une exploration irréfléchie soumet une réponse terminale. Séparer les retours du jeu des règles stipulées.
+4. À preuve identique, retirer seulement l’indice qui change la décision. Mesurer le premier geste divergent, son effet, les gestes payés ou évités, les erreurs irréversibles et les réponses encore justifiables. Distinguer perte de provenance, ignorance du verrou et ignorance de la convention. Vérifier qu’aucune suite future ne modifie la raison préalable.
+5. Livrer un contrat de lecture parallèle révisé, les limites et le prochain prompt. Tous les jeux et montages déjà étudiés sont du développement. Un transfert à l’aveugle exigera un nouveau gel avant conception indépendante et des permutations de sujets et d’ordre.
+
+Travail hors ligne, sans autorité de commande dans SIC, sans session autonome nouvelle, campagne complète, fusion ni publication. Préserve le moteur, Prismes, G01–G03, EBG, BCA-02 à BCA-02c et les archives. Procède par petites séries vérifiées, actualise REPRISE.md et pousse après chaque série. Dans le chat, privilégie les raisonnements concrets et leurs conséquences. Termine par résultats, limites, SHA vérifiés, liens GitHub et prochain prompt.

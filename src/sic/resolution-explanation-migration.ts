@@ -1,3 +1,4 @@
+import { confirmedTransfer, guardedApproach } from './guarded-route-reading.ts';
 import { outlineReading } from './outline-reading.ts';
 import { routeReading } from './object-route-reading.ts';
 import { transferReading } from './transfer-probe-reading.ts';
@@ -27,8 +28,10 @@ import { portableIsolation } from './portable-isolation.ts';
 import isolationRevalidations from './isolation-key-revalidations.json' with { type: 'json' };
 import operandRevalidations from './operand-key-revalidations.json' with { type: 'json' };
 import repairRevalidations from './field-repair-revalidations.json' with { type: 'json' };
+import lot4Revalidations from './exact-field-lot4-ordinary.json' with { type: 'json' };
 import lot5Revalidations from './exact-field-lot5-revalidations.json' with { type: 'json' };
 import reviewedRevalidations from './exact-field-revalidations.json' with { type: 'json' };
+import currentFieldSignatures from './exact-field-lot4-reviews.json' with { type: 'json' };
 import fieldSignatures from './exact-field-reviews.json' with { type: 'json' };
 import reviews from './choice-rationale-reviewed.json' with { type: 'json' };
 
@@ -203,6 +206,19 @@ function portableOperand(input: FieldInput, choice: CapturedChoiceRationale): Fi
   return { ...input, choice: { ...choice, facts: { ...choice.facts, operand } } };
 }
 
+/** Bind a second reading to the full original proof, including its own
+ * channel, captured decision, legacy wording and (only for Observed) return. */
+export function guardedRouteReading(input: FieldInput) {
+  if (!input.choice || !input.clause || input.field === 'expectation') return;
+  const digest = exactFieldDigest(input);
+  if (!digest) return;
+  const text = input.field === 'reason' ? guardedApproach(input.choice, input.palette ?? [])
+    : confirmedTransfer(input.choice, input.clause);
+  if (!text || text === input.legacy?.trim()) return;
+  const bytes = new TextEncoder().encode(JSON.stringify(['guarded-route.v1', digest, text]));
+  return { text, signature: sha256Bytes(bytes) };
+}
+
 export function exactFieldPresentation(input: FieldInput, registry: ExactFieldSignatures): ExplanationPresentation | undefined {
   const { gameCode, field, choice } = input;
   if (!gameCode || !choice?.capturedAt || !Object.hasOwn(registry, gameCode)) return;
@@ -235,11 +251,13 @@ export function exactFieldPresentation(input: FieldInput, registry: ExactFieldSi
   const boundRepair = choice.criterion === 'field-repair.model-consensus-and-independent-rewrite.v1'
     && (repairRevalidations as Readonly<Record<string, string>>)[token] === digest;
   if (!digest || (token !== digest && !boundRepair
+      && (lot4Revalidations as Readonly<Record<string, string>>)[token] !== digest
       && (lot5Revalidations as Readonly<Record<string, string>>)[token] !== digest
       && (reviewedRevalidations as Readonly<Record<string, string>>)[token] !== digest)) {
     const planned = planReading(input);
-    if (!planned || planned.signature !== token) return;
-    return { status: 'composed_qualified', text: planned.text, variant: 'exact-' + token };
+    const reading = planned?.signature === token ? planned : guardedRouteReading(input);
+    if (!reading || reading.signature !== token) return;
+    return { status: 'composed_qualified', text: reading.text, variant: 'exact-' + token };
   }
 
   return { status: 'composed_qualified', text: resolutionSentence(input.clause, input.palette, choice)!,
@@ -251,7 +269,10 @@ export function exactFieldPresentation(input: FieldInput, registry: ExactFieldSi
 export function explanationPresentation(input: FieldInput): ExplanationPresentation {
   const { field, clause, legacy, choice, knownEvidence = new Set<string>(), palette = [], criteria = browserCriteria } = input;
   if (!input.criteria) {
-    const exact = exactFieldPresentation(input, signatures);
+    // Preserve prior decisions. A new reading must independently match the
+    // entire captured choice, this channel's text and its evidence.
+    const exact = exactFieldPresentation(input, signatures)
+      ?? exactFieldPresentation(input, currentFieldSignatures);
     if (exact) return exact;
   }
   const text = clause && resolutionSentence(clause, palette, choice);

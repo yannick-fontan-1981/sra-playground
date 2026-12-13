@@ -245,6 +245,24 @@ export function readFieldReviews() {
     }
   }
 
+  // Keep the S25 signature. Only an independently bound successor of an
+  // admitted field can qualify on the integrated native decision.
+  const bindings26=join(three,'bindings-26.json');
+  if (existsSync(bindings26)) {
+    const review=read(bindings26);
+    const seen=new Set();
+    for(const row of review.decisions){
+      const key=names.find(k=>display[k]===row.channel);
+      assert.ok(key);
+      const id=address(row.game,row.action,channels[key]);
+      assert.ok(records.has(id) && !seen.has(id),id);
+      seen.add(id);
+      put(3,bindings26,row.game,row,review.sourceSha,key,true,row.legacy,row.candidate,
+        {alternative:true,digest:hash(row.candidate),signature:row.current});
+    }
+    assert.equal(seen.size,29);
+  }
+
   // Same independent decisions as sic-clarity-lot-4/check-review.py.
   const four=folder(4);
   const positive4=new Set(['pass','white','eligible_white','eligible_white_after_integration','candidate_white']);

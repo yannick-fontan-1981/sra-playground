@@ -1,0 +1,144 @@
+# SIC · Raisonnement symbolique, mémoire et dialogue
+
+**Proposition de chantier commun du 12 décembre 2026** · [Suivi des seize niveaux](niveaux.csv) · [Historique des essais](essais.csv)
+
+**Pilotage actuel · lot 03.** [Extraire les attentes relationnelles des 109 jeux](../sic-bca-experiment/extraction-109/README.md), confronter leurs prédictions au moteur avec Inner Voice, puis chercher les conditions nécessaires par retrait. Le résumé et le dialogue doivent reprendre les faits acquis et les réfutations. [Mesures depuis L1](../sic-bca-experiment/extraction-109/mesures.md) · SS10 atteint six crédits en 380 gestes et SS11 quatre en 140. Les prochaines questions portent sur SS10 L7 et SS11 L5. Les sections historiques ci-dessous décrivent les jalons initiaux.
+
+**Ambition.** Construire une capacité d’autoévaluation que l’on puisse interroger. Que cherchait l’agent ? Que croyait-il possible à cet instant ? Pourquoi a-t-il changé d’avis ? Que faudrait-il observer pour lever le doute ? Le mot « conscient » désigne ici l’accès de l’agent à ses propres buts, incertitudes et révisions. Le protocole ne mesure aucune expérience subjective.
+
+## 1. Ce que l’on sait déjà
+
+| Périmètre | Résultat archivé | Ce que l’on doit encore établir |
+| --- | --- | --- |
+| [SS10 en SIC](../inner-voice/SS10-SS11.md) | L1 à L5 crédités en 73 + 114 + 62 + 40 + 18 = 307 gestes. Une réinitialisation au L4. | Rejouer sur le SHA commun puis prolonger vers L6 à L8. Le contrôle historique s’arrête à cinq niveaux. |
+| [SS11 au laboratoire](../ss11-iv07-bca/README.md) | IV‑07 seul et IV‑07 + règle BCA obtiennent L1 à 82. L2 reste sans crédit à 240 gestes supplémentaires. Les 322 commandes et retours concordent. | Déterminer pourquoi les 112 décisions examinées au L2 n’ont donné aucun essai admissible. Qualifier séparément le moteur courant. |
+| [PRSM natif](../ss11-iv07-bca/README.md) | Six crédits pour chaque configuration. Référence 33 gestes, Inner Voice seule 33, rappel BCA seul 29, combinaison 28. Première divergence entre les deux derniers bras à A24. | Retrouver cet effet et ses preuves après chaque évolution du mécanisme commun. Le retrait BCA concerne le rappel de rôle étudié. |
+| [Généralisation par l’explication](https://github.com/yannick-fontan-1981/sra-playground/commit/5f628325a) | Une priorité entre rôles a été induite à partir des ensembles structurés du résumé. [Le lot 07](https://github.com/yannick-fontan-1981/sra-playground/commit/ef6c966b9) instrumente des continuations depuis L1. | Isoler un avantage sur situation inédite face à un agent qui peut réapprendre sur place. |
+| [Resolution Summary](../inner-voice/iv07/controls.md) | L’ancien contrôle SS10 relevait notamment 61 champs Check absents. | Refaire l’inventaire par mécanisme de production et par champ sur la base retenue. Le taux de composition actuelle reste à mesurer. |
+
+Base documentaire initiale [main 03d5efe2](https://github.com/yannick-fontan-1981/sra-playground/commit/03d5efe2cfbe0c634515443c00110607a87e4cc7). Les lignes historiques ont des provenances distinctes. Aucune nouvelle partie n’est revendiquée dans ce plan.
+
+## 2. Une seule boucle de décision
+
+| Composant | Question | Responsabilité |
+| --- | --- | --- |
+| SIC et perception | Quels faits et gestes sont disponibles maintenant ? | Identifier les objets et leurs rôles possibles, produire les offres, garder l’autorité sur les commandes et les contrôles d’exécution. |
+| Bibliothèque de cohérences attendues (BCA) | Si cette hypothèse est juste, que devrait-on voir ? | Rappeler une relation entre rôles, ses préconditions, les effets prédits séparément, le délai et les observations qui la contrediraient. |
+| Inner Voice | Quelle partie de mon modèle dois-je revoir pour atteindre le but ? | Comparer les hypothèses au retour, maintenir les acquis, identifier l’inconnue qui change le choix et proposer un essai ou une suite justifiée. |
+| Explanation-Based Generalisation (EBG) | Qu’est-ce qui explique l’effet et pourrait resservir ? | Remonter des preuves à la dépendance utile, abstraire les rôles puis soumettre une règle candidate à la BCA avec ses limites. |
+| Resolution Summary puis dialogue | Que puis-je affirmer, quand et sur quelle preuve ? | Composer les énoncés depuis les mêmes faits, rendre les doutes visibles et permettre de retrouver la décision concernée. |
+
+**Avant le geste**, figer le but, les obligations ouvertes, les observations disponibles, les hypothèses concurrentes, les prédictions et le choix effectif. Une obligation décrit ce qui reste à obtenir, pour qui et jusqu’à quel événement. Si deux hypothèses recommandent le même plan, garder l’incertitude et poursuivre. Si elles divergent, comparer le coût du test, le risque de perdre un acquis et ce que sa réponse permettrait de décider.
+
+**Après le geste**, relier la commande exécutée à son retour réel. Classer chaque effet comme confirmé, contredit, indéterminé ou non testé. Réviser seulement les conclusions qui dépendent d’une prémisse invalidée. Enregistrer séparément la révision proposée, celle qui a été retenue et la décision suivante qui l’a utilisée. Une observation compatible peut laisser plusieurs causes possibles.
+
+**À la transition**, conserver la relation apprise et sa portée. Retrouver les instances dans la nouvelle observation. Si plusieurs objets correspondent, rechercher un indice discriminant. Un changement de niveau clôt les séries en cours. Les emplacements, couleurs absolues, noms de jeu, numéros d’action et solutions d’auteur restent réservés à l’évaluation.
+
+### Les données minimales à partager
+
+- **Mémoire de travail** — but courant, sous-buts et dépendances, engagements à maintenir, hypothèses ouvertes, prochaine vérification utile et budget.
+- **Mémoire des épisodes** — identifiant stable, niveau, instant, faits publics avant et après, geste exécuté, prédictions datées, résultat, source et liens de justification. Une relecture tardive conserve l’état des connaissances d’origine.
+- **Mémoire des règles** — rôles variables, conditions, prédictions, exceptions, origine apprise ou fournie, cas positifs et négatifs, versions, portée, condition de suspension et coût. Une règle suspendue reste consultable.
+- **Mémoire du dialogue** — question, épisode visé, référents, propositions de l’utilisateur, réponses justifiées et corrections. Une déclaration de l’interlocuteur garde sa source propre.
+
+Réutiliser les identifiants des tickets SIC et les preuves existantes. Ajouter seulement les relations manquantes. Le texte affiché n’est jamais relu pour décider. La voix visible peut être coupée sans couper le raisonnement.
+
+## 3. Lots de réalisation et décisions de passage
+
+### Lot 0 · Figer le point de départ
+
+Rejouer sur un SHA fixé le moteur SIC courant, puis les deux bras du banc SS11 dans des sessions indépendantes. Démarrer au L1, conserver la mémoire entre niveaux, enregistrer les budgets et distinguer actions dans le niveau et cumul. Conserver le contrat SS10 L1–L5 et créer une mesure prolongée distincte vers L6. Pour SS11 garder 240 gestes par niveau sur le banc et lire les résultats intermédiaires à 80, 160 et 240. L’entrée directe au L2 est un diagnostic séparé.
+
+**Sortie attendue.** Un historique par variante, le premier écart de commande ou d’observation, les empreintes des traces, et un inventaire Why, Check, Observed. Tout écart avec l’archive est expliqué avant d’attribuer un gain au nouveau code.
+
+### Lot 1 · Comprendre les abstentions de la bibliothèque
+
+Pour chaque décision examinée au L2, consigner le premier obstacle vérifié et les conditions encore inconnues. Distinguer rôle non retrouvé, absence de proposition native, cible ambiguë, rayon non observable, préparation inaccessible, répétition, garde de sécurité et arbitrage défavorable. Les deux derniers s’étudient seulement si l’essai a atteint ces étapes. Reconstituer le premier cas où un contact était atteignable et où deux réponses auraient changé la suite. Si ce cas n’existe pas, documenter la capacité de perception ou de planification manquante.
+
+**Sortie attendue.** Sur la trace historique reproduite, expliquer les 112 examens sans double compte. Sur une nouvelle trace, publier son propre dénominateur. Aucun assouplissement de garde pour obtenir artificiellement des déclenchements. Une abstention justifiée est un bon résultat de diagnostic.
+
+### Lot 2 · Faire travailler BCA et Inner Voice ensemble
+
+Implémenter d’abord en observation, puis comparer les choix sur le banc. La BCA expose les preuves manquantes. Inner Voice décide quelle inconnue vaut un essai, quelle préparation peut lui donner accès et quelle réussite partielle protéger. SIC arbitre parmi les propositions autorisées. Distinguer préparation, contact effectif et retour exploitable.
+
+**Cas critique SS11 L1.** À A53 le pas attendu est démenti et l’échange est observable. Vérifier que l’agent peut préserver cet effet, le réutiliser puis protéger la nouvelle configuration après A70 jusqu’à ce que le partenaire en bénéficie. Dans le parcours expérimental à A66 et A73, distance et ouverture varient ensemble. Exiger que les deux explications restent possibles tant qu’aucune observation ne les départage. [Protocole IV‑08](../inner-voice/PROMPT-IV-08.md)
+
+**Sortie attendue.** Crédit L1 à 82 dans le témoin. Une version plus courte serait évaluée séparément. Isoler au L2 une offre effectivement exécutée, son retour et son influence sur la décision suivante. Masquer puis restaurer la seule preuve concernée à offres égales. Si le geste ne change pas, consigner une révision sans effet démontré sur le choix.
+
+### Lot 3 · Composer un plan sur SS11 L2 et avancer sur SS10 L6
+
+Vérifier si l’agent sait enchaîner plusieurs conditions dont aucune ne suffit seule. Relier le bénéficiaire, ce qui doit rester vrai, la ressource à réserver et le signal qui autorise à la libérer. Comparer un sous-but découvert par l’agent à un sous-but fourni uniquement sur le banc. L’écart mesure ce que le concepteur apporte encore.
+
+- **SS10 L3 et L5.** Séparer la création d’un appui de son usage, puis le maintien d’une commande du transfert et de l’arrivée aux destinations. Les tickets T198–T200, T295, T301 et T307 servent à relire la preuve.
+- **SS11 L2.** Mesurer l’échange vérifié, la libération utile d’un acteur, la création et l’usage des appuis, la traversée, puis le crédit officiel. Ces repères sont des critères de lecture du niveau. L’agent doit découvrir le besoin et le nombre d’appuis. Accepter tout autre parcours crédité.
+- **SS10 L6.** Tester la composition entre appui, accès et interaction à distance. À chaque blocage, ouvrir une seule question sur la première obligation perdue, puis rejouer depuis L1.
+
+**Sortie attendue.** Distinguer trois résultats dans le bilan. Une nouvelle conséquence physique vérifiée compte comme étape intermédiaire. Une baisse du coût à crédit égal compte comme gain d’efficacité. Seul un crédit officiel supplémentaire fait progresser le compteur des niveaux. Après un crédit, prolonger la même session au niveau suivant.
+
+### Lot 4 · Remplacer le préécrit dans le Resolution Summary
+
+Démarrer en parallèle dès le lot 0. Commencer par les décisions critiques des lots 1 à 3, puis couvrir tous les gestes des niveaux parcourus. Répartir les travaux éditoriaux par familles de faits, avec un seul contrat commun.
+
+| Champ | Source autorisée | Test de fidélité |
+| --- | --- | --- |
+| Why | But actif, raison du choix effectivement retenue avant le geste, alternatives évaluées si disponibles | Masquer les événements futurs. Le motif doit rester identique. |
+| Check | Prédiction antérieure et critère observable qui pourrait la réfuter | Retirer la prédiction. Aucune vérification a posteriori ne doit apparaître comme prévue. |
+| Observed | Conséquences du geste exécuté et écarts par rapport à l’attente | Retirer le retour. Aucune conséquence ne peut être affirmée. |
+
+Construire les propositions à partir des relations prouvées, choisir le sujet, l’effet, la portée, la négation, les liens temporels et le degré de certitude, puis réaliser la phrase grammaticalement. Chaque proposition renvoie à ses faits. Les phrases rédigées d’avance, sélectionnées par code ou interpolées dans un modèle restent signalées en orange et exclues du compteur dynamique. Classer séparément les cas mixtes, absents et non audités.
+
+**Sortie attendue.** Pour chaque champ publier le nombre composé et vérifié sur le total attendu, avec les autres catégories. Viser zéro préécrit et zéro affirmation sans preuve. Maintenir visibles les lacunes du moteur. Tester un changement de rôle, un résultat inverse, une preuve retirée et deux décisions de même type aux causes différentes. Vérifier la compréhension sur un échantillon relu à l’aveugle. Comparer les commandes et retours avec panneau fermé, ouvert et voix muette. Le retrait du mécanisme de révision est un test séparé.
+
+### Lot 5 · Fermer la boucle d’apprentissage EBG
+
+Partir d’une réussite ou d’un échec expliqué par des faits structurés. Remonter du résultat aux conditions qui le soutiennent, remplacer les objets par des rôles, puis retirer les conditions une à une pour rechercher les dépendances. Une condition non testée reste incertaine. Conserver les contre-exemples et l’origine de chaque prémisse.
+
+**Première règle candidate.** Quand l’accès dépend d’un support, vérifier séparément l’occupation du support, la persistance de l’accès après un relais et l’arrivée du bénéficiaire. Suspendre la règle si l’accès persiste indépendamment, si l’association devient ambiguë ou si le retour attendu manque. La règle est ici une hypothèse de recherche. Pour revendiquer une induction autonome, retrouver les relations depuis les épisodes sans les fournir au programme.
+
+**États de la règle.** Candidate hors ligne → prédiction gelée avant observation → comparaison en lecture seule → essai limité → usage qualifié dans un périmètre donné, ou suspension motivée. Rejouer avec et sans la règle, puis la restaurer. Comparer à un agent qui peut apprendre localement avec le même budget. Réinitialiser la mémoire entre expériences indépendantes.
+
+**Sortie attendue.** Documenter le premier usage, les erreurs évitées, les faux transferts et le coût. SS10 et SS11 sont des terrains connus. Pour revendiquer un transfert général, réserver avant activation deux situations indépendantes inédites, dont une ambiguë et une contradictoire, avec rôles, positions, formes et commandes variés. Prévoir deux histoires qui mènent à une même vue finale et exigent des choix opposés. Aucun nouveau jeu n’est requis pour démarrer.
+
+### Lot 6 · Premier chatbot symbolique sur les épisodes
+
+Construire un lecteur interrogeable en lecture seule. L’utilisateur désigne une partie, un moment, un objet ou une hypothèse. L’agent résout les références de la question, retrouve les faits disponibles à la date demandée et construit une réponse avec ses preuves. Une question ambiguë appelle une clarification lorsqu’elle change la réponse.
+
+| Question de recette | Ce qui valide la réponse |
+| --- | --- |
+| « À T295, avais-tu déjà gagné ? » | Distinguer le maintien observé à T295, le transfert à T301 et le crédit à T307. Ne jamais attribuer à T295 la connaissance de la suite. |
+| « Pourquoi ne pas revenir en arrière ? Et jusqu’à quand ? » | Retrouver le changement concerné, son bénéficiaire et le terme de la protection. Si le bénéficiaire est inconnu, le dire. |
+| « C’est forcément la distance qui a fait échouer l’essai ? » | Signaler les facteurs qui ont varié ensemble et proposer, si possible, une observation qui les distingue. |
+| « Et si cette caisse n’avait pas tenu la commande ? » | Distinguer une simulation conditionnelle d’un fait observé. Donner les prémisses utilisées ou reconnaître ce qui manque. |
+| « Je parlais de l’autre caisse. Qu’est-ce qui change ? » | Corriger le référent, réexaminer seulement les réponses dépendantes et conserver l’historique de la correction. |
+
+**Sortie attendue.** Mesurer réponses étayées, affirmations injustifiées, anachronismes, clarifications utiles et corrections propagées. Rejouer après paraphrase et après retrait de preuve. Exiger zéro fait inventé et zéro fuite du futur sur le jeu de recette. Pour éviter que le silence suffise, vérifier aussi que chaque question décidable reçoit les éléments attendus. Ensuite seulement, transférer le même mécanisme à une conversation hors jeu avec faits déclarés, hypothèses, désaccords et mémoire de session.
+
+## 4. Cadence et partage du travail
+
+Les cinq fenêtres peuvent contribuer simultanément. Répartition proposée, avec une branche par contribution et un seul intégrateur pour les changements communs.
+
+| Fenêtre | Production attendue | Interface partagée |
+| --- | --- | --- |
+| 1 · BCA + Inner Voice | Diagnostic des abstentions et révision sélective | Attente, choix, preuve et première divergence |
+| 2 · SS10 et SS11 | Rejeux continus, coûts et premiers blocages | Historique des essais et preuves de crédit |
+| 3 · EBG | Règles candidates, contre-exemples et retraits | Rôle, conditions, provenance et portée |
+| 4 · Resolution Summary | Composition grammaticale et audit par proposition | Faits du ticket et origine de chaque champ |
+| 5 · Dialogue et contrôle indépendant | Questions, corrections et tests à l’aveugle | Historique daté sans accès anticipé au futur |
+
+**À chaque hypothèse**, exécuter le témoin et la variante utiles sur le cas touché. Pour une modification de texte, réutiliser les traces compatibles et contrôler l’absence d’effet moteur. Pour une modification de décision, rejouer les parcours affectés depuis L1. Examiner une divergence avant d’empiler une autre correction.
+
+**À chaque lot**, ajouter les essais au journal, mettre à jour le tableau par niveau et transmettre un bilan commun à SIC SYNC. Comparer les quatre variantes lorsque les deux mécanismes sont isolables. Sur SS11, conserver la comparaison IV‑07 seul et combiné tant que les autres variantes ne sont pas équivalentes. À la première régression, suspendre la promotion, conserver la trace et identifier la cause.
+
+**Avant intégration moteur**, regrouper les contributions compatibles sur un SHA unique. Exécuter les contrôles protégés dont `npm run test:sic-continuity`, les témoins PRSM, LIFE et SS10 et la campagne des 109 jeux sur GitHub Actions pour le candidat commun. Conserver les plafonds, l’ordre chronologique et les contrôles de séries physiques. Mesurer durée murale, parallélisme et coût cumulé. Une référence n’est réutilisable qu’à code exécuté, entrées et budgets compatibles. Distinguer verdict moteur et audit éditorial. Vérifier les résultats dans l’interface livrée avant toute annonce de victoire sur le site.
+
+## 5. Mode d’emploi des mesures
+
+[Le tableau](niveaux.csv) sépare les repères historiques des prochains résultats. Les objectifs de lecture sont tirés de [SS10](../../../experiments/sinking-star-ss10/src/level-info.ts) et [SS11](../../../experiments/sinking-star-ss11/docs/level-design.md). Le moteur ne consulte jamais ces fichiers de suivi. [Le journal](essais.csv) reçoit une ligne par niveau atteint, variante et session. Ne jamais écraser un essai précédent. Un champ vide signifie inconnu ou non mesuré. Zéro est une mesure réelle.
+
+1. Inscrire l’identifiant d’essai, le lot, la révision, le mode, le départ, la mémoire conservée et le plafond. Joindre la trace ou son empreinte avec un lien vers les preuves.
+2. Relever le crédit officiel du niveau, les gestes locaux et cumulés, les réinitialisations et le premier écart avec le témoin. Un niveau non atteint reste distinct d’un niveau essayé sans crédit.
+3. Compter les décisions examinées, les essais admissibles puis exécutés, les révisions utilisées et les choix modifiés démontrés par retrait. Ajouter les transferts confirmés et infirmés. Garder les faits intermédiaires séparés des crédits.
+4. Renseigner les trois fractions de composition vérifiée et joindre le détail par origine. Consigner la durée, le premier blocage résiduel et l’expérience suivante.
+5. Comparer à conditions égales. Publier séparément les crédits, le coût, la qualité des décisions, le transfert et la fidélité des phrases. Aucun score global ne doit masquer la perte d’un crédit.
+
+**Première décision de chantier.** Si aucune offre utile n’existe au L2, travailler la reconnaissance et la préparation d’un contact. Si plusieurs offres se confondent, tester la discrimination. Si l’essai est effectué et son effet perdu au geste suivant, travailler la révision et la conservation de l’acquis. Si l’effet est conservé et la partie reste bloquée, rechercher le sous-but manquant. Chaque branche du diagnostic débouche sur une expérience vérifiable.

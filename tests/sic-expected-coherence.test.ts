@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { acceptMeasurement, compareExpectations, missingSources,
+import { acceptMeasurement, compareExpectations, missingSources, separationOutcome,
   type Fact, type Scene } from '../src/sic/expected-coherence.ts';
 
 const measured=(source:string,value:string):Fact=>({source,value,prior:'before-'+source,returned:'after-'+source});
@@ -13,6 +13,16 @@ const reading:Scene={
 const request:Scene={...reading,links:[],requests:['north'],
   choices:['high','medium','low'].map((value,index)=>({control:String(index),value}))};
 const none=new Set<string>();
+
+test('the two readers can separate without a value, only on the same interface', () => {
+  const split: Scene = {...reading, sources: ['north', 'south'], links: reading.links.slice(0, 2)};
+  const tied: Scene = {...split, links: split.links.map(link => ({...link, source: 'north'}))};
+  assert.equal(separationOutcome(tied, split), 'confirmed');
+  assert.equal(separationOutcome(tied, tied), 'contradicted');
+  assert.equal(separationOutcome(split, split), 'untested');
+  assert.equal(separationOutcome(tied, {...split, requests: ['north']}), null);
+  assert.equal(separationOutcome(tied, {...split, links: [split.links[0]!, {...split.links[1]!, control: 'new'}]}), null);
+});
 
 test('three sensors, identical values, one source still missing',()=>{
   assert.deepEqual(missingSources(reading,[high,same]),['south']);

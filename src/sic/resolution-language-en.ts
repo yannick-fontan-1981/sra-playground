@@ -1,3 +1,4 @@
+import { untriedInputReason } from './clarity-continuity.ts';
 import { relayCarryReading } from './relay-carry-reading.ts';
 import { channelPigmentName } from './channel-pigment-name.ts';
 import { outlineResultText } from './outline-reading.ts';
@@ -20,6 +21,8 @@ export function resolutionSentence(clause: Clause | undefined, palette: readonly
   choice?: CapturedChoiceRationale): string | undefined {
   if (!clause) return;
   if (choice) {
+    const tie = untriedInputReason(choice, clause);
+    if (tie) return renderSentence(tie, palette);
     const reading = relayCarryReading(choice, clause, palette);
     if (reading) return reading;
   }

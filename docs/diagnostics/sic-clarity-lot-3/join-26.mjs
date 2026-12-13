@@ -1,4 +1,5 @@
 // Only compare the pre-existing and projected decisions. No approval is written here.
+import {reviewed} from './revalidate-26.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {join} from 'node:path';
@@ -7,7 +8,7 @@ import {evidenceOf,variants} from '../../../scripts/build-sic-exact-field-review
 import {exactFieldDigest,explanationPresentation} from '../../../src/sic/resolution-explanation-migration.ts';
 const [root,base,out]=process.argv.slice(2),read=p=>JSON.parse(readFileSync(p));
 const local=n=>read(new URL(n,import.meta.url)), report=read(join(root,'report.json'));
-assert.ok(report.verified&&report.sourceSha===process.env.GITHUB_SHA);
+assert.ok(report.verified&&report.sourceSha===(process.env.S26_RETAINED||process.env.GITHUB_SHA));
 const basis=local('series-26-baseline.json'),votes=new Map(local('series-26-review.json').decisions.map(v=>[[v.game,v.action,v.channel].join('/'),v]));
 const reg=read('src/sic/exact-field-reviews.json'),diff=[];
 for(const game of report.games){
@@ -29,8 +30,9 @@ for(const game of report.games){
    const options=variants(step,g,e.publicBefore.palette,known,field);
    const input=options.find(o=>explanationPresentation(o).status==='composed_qualified');
    const token=reg[g]?.[field]?.[n-1],digest=input&&exactFieldDigest(input);
-   const text=v?.text??old.candidate[k];
-   if((!!input!==active)||(active&&(text!==r.candidate[k]||digest!==token))||r.legacy[k]!==old.legacy[k]){
+   const bound=reviewed(key,token,r);
+   const text=bound.text??v?.text??old.candidate[k];
+   if((!!input!==active)||(active&&(text!==r.candidate[k]||digest!==bound.signature||explanationPresentation(input).text!==text))||r.legacy[k]!==old.legacy[k]){
     const entry={key,game:g,action:n,field,channel:k,level:e.level,criterion:r.criterion,
       before:e.decisionRef,after:step.reasoning?.evidenceRef,beforeSha256:r.proof.beforeSha256,afterSha256:r.proof.afterSha256,
       approved:active,displayed:!!input,original:token,current:digest,options:options.map(exactFieldDigest),
@@ -44,3 +46,4 @@ for(const game of report.games){
 }
 mkdirSync(out,{recursive:true});
 writeFileSync(join(out,'differences.json'),JSON.stringify(diff,null,2)+'\n');
+if(process.env.S26_RETAINED)assert.equal(diff.length,0,'unresolved field differences');

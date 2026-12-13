@@ -1,3 +1,4 @@
+import { selectedWording, showDialogue, showVoiceLink, voiceCoverage } from './inner-voice-view.ts';
 import { ordinaryPresentation } from './decision-reading.ts';
 import type { AgentAction } from '../runtime/contracts.ts';
 import { fieldExplanationContext, type FieldChoiceFacts } from './choice-field-rationale.ts';
@@ -2844,6 +2845,7 @@ export function renderResolutionSummary(panel: HTMLElement, levels: readonly Res
   }
   coverage.append(coverageTable, paragraph('Orange explanations remain migration gaps. Each channel is reviewed separately.'));
   summary.insertBefore(coverage, controls);
+  voiceCoverage(coverage, levels);
   const showControlClaim = (row: HTMLElement, step: ResolutionStep) => {
     const claim = step.controlHoldingClaim!;
     const detail = document.createElement('details'), label = document.createElement('summary');
@@ -2966,6 +2968,7 @@ export function renderResolutionSummary(panel: HTMLElement, levels: readonly Res
       };
       showMetadata(content, 'Stop condition', labels[level.stopCode ?? ''] ?? engineKey(level.stopCode ?? 'unavailable'));
     }
+    if (level.stop) showDialogue(content, 'pause', level.suspension);
     const stopEvidenceAction = level.stopEvidenceAction;
     if (stopEvidenceAction !== undefined) {
       const priorLoss = document.createElement('button');
@@ -3079,15 +3082,23 @@ export function renderResolutionSummary(panel: HTMLElement, levels: readonly Res
         row.append(line);
       }
       showExplanation(row, 'Why', 'reason', reasoning?.why, phase.rationale, phase.choice);
+      const voice = full || phase.count === 1 ? phase.voice : undefined;
+      showVoiceLink(row, 'source', voice?.source, openAction);
+      showDialogue(row, 'before', voice?.before);
       if (full || phase.expected || reasoning?.expected) showExplanation(row, 'Check', 'expectation', reasoning?.expected, phase.expected, phase.choice, phase.projectedPaths);
       showFinding(row, reasoning?.decision === 'continue' ? 'Continue' : reasoning?.decision === 'revise' ? 'Revise'
         : reasoning?.decision === 'end' || phase.completed ? 'Outcome' : 'Observed', phase);
+      showDialogue(row, 'after', voice?.after);
+      for (const target of voice?.usedAt ?? []) showVoiceLink(row, 'used', target, openAction);
+      if (voice && (voice.why !== phase.rationale || voice.check !== phase.expected))
+        selectedWording(row,voice);
       if (phase.reading?.comparison) {
         const { before, after } = phase.reading.comparison;
         const detail = document.createElement('details'), caption = document.createElement('summary');
         detail.dataset.sicPhase = `${level.level}:${phase.action}:comparison`;
         detail.open = expanded.get(detail.dataset.sicPhase) ?? false;
-        caption.textContent = `Compare tool and piece · action ${phase.action}`;
+        caption.textContent = phase.reading.comparison.spatial ? `Compare the boards · action ${phase.action}`
+          : `Compare tool and piece · action ${phase.action}`;
         detail.append(caption, renderFrames([['Before', before], ['After', after]], palette));
         row.append(detail);
         const next = level.timeline.find(step => step.action === phase.action + 1);
@@ -3095,7 +3106,8 @@ export function renderResolutionSummary(panel: HTMLElement, levels: readonly Res
           const link = document.createElement('button');
           link.type = 'button';
           link.className = 'sic-resolution-evidence-link';
-          link.textContent = `See the movement test · action ${next.action}`;
+          link.textContent = next.reading.comparison.spatial ? `Compare the next change · action ${next.action}`
+            : `See the movement test · action ${next.action}`;
           link.addEventListener('click', () => {
             openAction(next.action, level.level);
             const target = content.querySelector<HTMLDetailsElement>(`[data-sic-phase="${level.level}:${next.action}:comparison"]`);

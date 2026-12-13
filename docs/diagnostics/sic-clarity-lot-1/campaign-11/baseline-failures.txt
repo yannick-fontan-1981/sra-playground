@@ -1,0 +1,2 @@
+Changed input grammar preserves each witnessed click and rejects a changed comparison
+The thirty circuit comparisons and twelve shape probes recompute from their decisions

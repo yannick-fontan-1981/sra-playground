@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SS11 · Plan review</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;background:#101921;color:#f2f5f8;max-width:1000px;padding:clamp(16px,4vw,52px);font:16px/1.5 system-ui,sans-serif}
+h1{font-size:clamp(24px,5vw,40px);line-height:1.15;letter-spacing:-.035em;margin:.3em 0}
+small,header p{color:#aabccb}header p{max-width:70ch;margin:.5em 0 1.4em}.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+small{font-size:.78rem;font-weight:700;letter-spacing:.12em}nav{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}
+button,select{font:inherit;font-size:.94rem;cursor:pointer;background:#192b38;border:1px solid #425564;color:inherit;padding:7px 12px;border-radius:6px;max-width:100%}
+button[aria-pressed=true]{background:#8de3d2;color:#11292c;border-color:#8de3d2;font-weight:650}
+button:focus-visible,select:focus-visible{outline:3px solid #e89538;outline-offset:3px}
+article{border-top:1px solid #466477;padding-top:4px}article p{display:grid;grid-template-columns:150px 1fr;gap:6px 16px;margin:14px 0}article b,article strong{font-weight:580}
+section{background:#152631;border-left:3px solid #70c8ba;padding:16px;margin:18px 0}section>strong{color:#9fe7db}section p{font-size:0;grid-template-columns:150px 1fr}
+section p>*{font-size:16px}.sic-prewritten-explanation{color:#e89538}strong.sic-explanation-status{font-size:12px;font-weight:500}
+[data-inner-voice=used],[data-inner-voice=source]{display:block} [data-inner-voice=used] button{margin-right:5px}
+footer{font-size:.88rem;color:#acbecb;padding-top:1em;border-top:1px solid #38505f;margin-top:24px}
+@media(max-width:620px){article p,section p{display:block}article p>b{display:block}section{padding:12px}button{padding:7px 10px}}
+h2{font-size:1.2rem;color:#99e7d8;margin:16px 0 6px}
+#moves button{padding:4px 8px;font-variant-numeric:tabular-nums}
+.muted{color:#aabccb;font-size:.9rem}
+.alert{background:#39291f;border-left:3px solid #e89538;padding:12px;margin:14px 0}
+details{margin:12px 0;border-top:1px solid #355063;padding-top:12px}
+summary{color:#99e7d8;cursor:pointer;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.grid div{background:#192b38;border-radius:8px;padding:12px;overflow-wrap:anywhere}
+.grid b,.grid span{display:block}.grid span{margin-top:6px;font-size:.9rem}
+.grid strong{color:#99e7d8} article p{grid-template-columns:158px 1fr}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:620px){.grid{grid-template-columns:1fr}.grid div{padding:10px}article p{display:block}}
+</style></head><body>
+<header><small>INNER VOICE　/　IV-06　/　SS11 · LEVEL 1</small>
+<h1>What would the answer change?</h1>
+<p>Compare two laboratory runs. At A36 the same first step can lead to two different tests. Read the prediction, then reveal the return and the wording at the end of the series.</p></header>
+<div class="bar"><select id="mode" aria-label="Run"><option>Observation</option><option>Combined rules · laboratory</option></select><small id="place"></small></div>
+<nav id="moves" aria-label="Selected actions"></nav>
+<nav id="stages" aria-label="Evidence available"></nav>
+<article id="row" aria-live="polite"></article>
+<footer>Orange marks prewritten wording. A recorded revision affected the laboratory plan for this session only. A later use shows where a comparison read the return. This review cannot establish a winning condition.</footer>
+<script>
+const data=/* RECEIPTS */;// end data
+const get=id=>document.getElementById(id),mode=get('mode'),row=get('row');
+let cursor=36,stage=0;
+function add(host,tag,text,style=''){
+ const node=document.createElement(tag);node.textContent=text;node.className=style;host.append(node);return node;
+}
+function button(host,text,active,action){
+ const b=add(host,'button',text);
+ if(active!=null)b.setAttribute('aria-pressed',String(active));
+ b.onclick=()=>{action();draw();const root=active==null?get('moves'):host;root.querySelector('[aria-pressed=true]').focus()};
+}
+function link(host,text,n){button(host,text,null,()=>{cursor=n;stage=3})}
+function draw(){
+ const {mode:run,rows,branches}=data[mode.selectedIndex];
+ const r=rows.find(x=>x.n===cursor),moves=get('moves'),stages=get('stages');
+ for(const x of [moves,stages,row])x.replaceChildren();
+ for(const item of rows)button(moves,'A'+item.n,cursor===item.n,()=>cursor=item.n);
+ ['At selection','After return','Series closure','Later use'].forEach((s,i)=>button(stages,s,stage===i,()=>stage=i));
+ get('place').textContent='A'+r.n+'　/　'+r.plan[0].toUpperCase();
+ add(row,'h2','A'+r.n+' · '+r.plan[0]);
+ add(row,'div',r.plan.length===1?'One command remaining':r.plan.length+' commands remaining · Planned last command · '+r.plan.at(-1),'muted');
+ const links=add(row,'div','','actions');
+ for(const prior of rows.filter(p=>p.target===cursor))link(links,'Evidence · A'+prior.n,prior.n);
+ function field(k,label,value=r.fields[k].text){
+   const p=add(row,'p','');add(p,'b',label);
+   if(!value){add(p,'span','Absent','muted');return}
+   const v=add(p,'span','','sic-prewritten-explanation');v.dataset.field=k;v.dataset.status='prewritten';
+   add(v,'strong','Prewritten explanation','sic-explanation-status');v.append(' · '+value);
+ }
+ function exchange(){
+   field('question','Question');field('answer','Answer');
+   field('revision',r.revision==='applied'?'Recorded revision':'Proposed revision');
+ }
+ field('why','Why');
+ if(r.phase==='before')exchange();
+ field('check','Check');
+ if(stage>0){
+   field('observed','Observed',stage===1?r.fields.observed.text:r.closed);
+   if(r.failed)add(row,'div','The first Up landed one row beyond the predicted square. The series stopped before the second Up. The planned contact was never tested.','alert');
+   if(r.phase==='after')exchange();
+   if(stage>=2)add(row,'div',r.enriched?'Updated at A'+r.enriched+' when the series closed. Select “After return” for the original wording.':'The wording stayed the same at closure.','muted');
+ }
+ if(!r.phase&&stage>=2)add(row,'div','Question, Answer and Proposed revision are absent.','muted');
+ if(stage===3){
+   field('usedAt','Used at');
+   if(r.target)link(row,'Used at A'+r.target,r.target);
+ }
+ if(cursor===36){
+   const box=add(row,'details','');box.open=true;
+   add(box,'summary','Possible outcomes · '+(run==='full'?'Space':'Right')+' selected as the final test');
+   add(box,'div','Each cost includes preparation, test, resumption and restoration, in that order. A question mark means the next route is unknown. Totals can cover different objectives.','muted');
+   const grid=add(box,'div','','grid');
+   for(const [k,title] of Object.entries({entry:'Piece enters',stationary:'Piece stays put',retreat:'Piece moves away',external:'Another square changes',lost:'Tracking fails'})){
+     for(const [command,options] of Object.entries(branches)){
+       const o=options[k],c=o.cost,cell=add(grid,'div','');
+       add(cell,'b',command+' · '+title);
+       add(cell,'span','Evidence · '+o.keep);add(cell,'span','Open task · '+o.obligation);
+       const next=typeof o.first==='string'?o.first:o.first?.stance?'compare a contact from column '+(Number(o.first.stance.split(',')[0])+1):o.first?.terminal==='ACTION4'?'return to the mark with Right':'reassess the route';
+       add(cell,'span','First proposal · '+next);
+       add(cell,'span',o.condition[0].toUpperCase()+o.condition.slice(1)+'.','muted');
+       const nums=[c.prepare,c.test,c.resume,c.restore].map(v=>v??'?');
+       add(cell,'strong',nums.join(' + ')+' = '+(c.total??'?'));
+     }
+   }
+ }
+}
+mode.onchange=()=>{cursor=36;stage=0;draw()};draw();
+</script></body></html>

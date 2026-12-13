@@ -1,4 +1,5 @@
 // The same reconciler runs over fresh native receipts and integrated retained evidence.
+import {reviewed} from './revalidate-26.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,mkdirSync,copyFileSync} from 'node:fs';
 import {join} from 'node:path';
@@ -84,8 +85,9 @@ for(const game of report.games){
     assert.equal(active.length>0,target,key+' admission');
     if(target){
       const input=active[0],signature=exactFieldDigest(input);
-      assert.ok(signature);assert.equal(registry[g][field][n-1],signature,key);
-      assert.equal(explanationPresentation(input).text,v?.text??old.candidate[k],key+' text');
+      const bound=reviewed(key,registry[g][field][n-1],r);
+      assert.ok(signature);assert.equal(bound.signature,signature,key);
+      assert.equal(explanationPresentation(input).text,bound.text??v?.text??old.candidate[k],key+' text');
       assert.equal(r.candidate[k],explanationPresentation(input).text,key+' candidate');
       if(v){
         assert.equal(signature,v.signature);assert.equal(v.renewed,before);assert.equal(v.previous,old.candidate[k]);
@@ -120,7 +122,7 @@ for(const g of Object.keys(results))for(const [field,k] of Object.entries(channe
   const target=registry[g][field]??[],computed=projected[g]?.[field]??[];
   for(let i=0;i<Math.max(target.length,computed.length);i++){
     const active=basis[g].fields[k].white.includes(i+1)||indexed.has([g,i+1,k].join('/'));
-    if(active)assert.equal(computed[i],target[i],g+(i+1)+k+' independently compiled signature');
+    if(active)assert.equal(computed[i],reviewed([g,i+1,k].join('/'),target[i]).signature,g+(i+1)+k+' independently compiled signature');
     else if(target[i]||computed[i])assert.ok(historical.dormant.some(([code,n,f])=>code===g&&n===i+1&&f===field),g+(i+1)+field);
   }
 }

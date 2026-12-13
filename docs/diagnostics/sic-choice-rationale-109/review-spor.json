@@ -27,7 +27,7 @@
     },
     {
       "path": "src/sic/resolution-language-en.ts",
-      "sha256": "106c2659f50527e80fd627b6fd1f45f1acb6593eb422b0c970290f902f4980f3"
+      "sha256": "d24ed28daa9b8a98f86108ced941766179536e28b47c41448b91742ac476a04e"
     },
     {
       "path": "src/sic/native-resolution.ts",

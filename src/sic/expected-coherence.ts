@@ -18,6 +18,17 @@ export function missingSources(scene: Scene, known: readonly Fact[]) {
   return scene.sources.filter(id => !known.some(f => f.source === id));
 }
 
+export function separationOutcome(before: Scene, after: Scene): 'confirmed' | 'contradicted' | 'untested' | null {
+  const pair = (scene: Scene) => !scene.choices.length && !scene.requests.length &&
+    scene.sources.length === 2 && new Set(scene.sources).size === 2 && scene.links.length === 2 &&
+    new Set(scene.links.map(link => link.control)).size === 2 &&
+    scene.links.every(link => scene.sources.includes(link.source));
+  if (!pair(before) || !pair(after) || !before.sources.every(source => after.sources.includes(source)) ||
+      !before.links.every(link => after.links.some(other => other.control === link.control))) return null;
+  if (new Set(before.links.map(link => link.source)).size !== 1) return 'untested';
+  return new Set(after.links.map(link => link.source)).size === 2 ? 'confirmed' : 'contradicted';
+}
+
 export function compareExpectations(scene: Scene, facts: readonly Fact[], excluded: ReadonlySet<string>,
   mask: EvidenceMask = 'all'): Trial | null {
   if (!scene.sources.length || new Set(scene.sources).size !== scene.sources.length ||
