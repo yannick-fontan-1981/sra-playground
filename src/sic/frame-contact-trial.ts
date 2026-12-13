@@ -1,3 +1,5 @@
+import { sicProbeReset, sicReversibleProbe } from '../logos-engine/v6-native-types.ts';
+import {pressureReturnOptions,restoreCircuit} from './pressure-return.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativeObservation, NativeProposal, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { cropReturn, measureChangedRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
@@ -166,6 +168,20 @@ export function createFrameContactTrial(): NativeFamily<ContactProposal> {
   };
   const family: NativeFamily<ContactProposal> = {
     id: frameContactTrialId,
+    stateAfterActionUndo(entry,{cause,observed,restored}){
+      if(cause!==sicReversibleProbe||!pressureCircuit||!entry.pressureCircuit)return;
+      const recovered=restoreCircuit(pressureCircuit,entry.pressureCircuit as PressureCircuit,
+        observed.observation_ref,restored.observation_ref);
+      return recovered?{...entry,pressureCircuit:recovered}:undefined;
+    },
+    stateAfterLevelReset(observation,rows,entry,cause){
+      if(cause!==sicProbeReset||!entry||!pressureCircuit?.entry||!pressureMemory||
+        observation.frame_hash!==pressureCircuit.entry.hash)return;
+      const bound=bindPressureCircuit(pressureMemory,observation,rows);
+      if(!bound)return;
+      const recovered=restoreCircuit(pressureCircuit,bound,pressureCircuit.checks.at(-1)!.ref,observation.observation_ref);
+      return recovered?{...entry,pressureMemory,pressureCircuit:recovered}:undefined;
+    },
     observedMechanisms: () => mechanisms.filter(witness => witness.effect !== 'translate_actor'
       || mechanisms.some(role => ['push_object', 'pull_object'].includes(role.effect)
         && witness.subject.join() === role.subject.join())),
@@ -196,7 +212,7 @@ export function createFrameContactTrial(): NativeFamily<ContactProposal> {
       const ref = observation.observation_ref;
       if (next) {
         const choice = next.choice;
-        const evidence = [ref, ...(choice.pressure?.roleRefs ?? [])];
+        const evidence = [...new Set([ref, ...(choice.pressure?.roleRefs ?? []), ...(choice.pressure?.returnRefs??[])])];
         const pointBinding = choice.point ? await ObservedInputDomain.makeLocusWitness(observation, rows, choice.point,
           { reason: choice.question, evidence: [ref] }) : null;
         const data: NativeCommand['data'] = choice.point ? { x: choice.point[0], y: choice.point[1] } : {};
@@ -246,10 +262,20 @@ export function createFrameContactTrial(): NativeFamily<ContactProposal> {
       const admitted = index === 0 && proposal.binding?.observation_ref === observation.observation_ref;
       return { admitted, reason: admitted ? 'bright_actor_and_adjacent_mark_bound_on_current_frame' : 'opening_contact_observation_changed' };
     },
-    after(proposal, index, before, after, rows, next) {
+    after(proposal, index, before, after, rows, next,_frames,undoAvailable,controls) {
       if (isFollowUp(proposal)) {
         if (before.level_epoch !== after.level_epoch) return { matched: null, seal_prefix: true, reason: 'official_boundary' };
-        if (proposal.discoveryFollowUp.circuit) return pressureReturn(proposal.discoveryFollowUp, index, before, after, rows, next).verdict;
+        if (proposal.discoveryFollowUp.circuit) {
+          const follow=proposal.discoveryFollowUp;
+          const result=pressureReturn(follow,index,before,after,rows,next);
+          if(controls && pressureMemory && result.measured && follow.choice.pressure?.kind==='contrast' &&
+             index===follow.choice.steps.length-1 && result.verdict.matched===true){
+            const returnReview=pressureReturnOptions(pressureMemory,follow.circuit!,before,after,rows,next,
+              result.measured,undoAvailable===true,controls.reset,controls.budget);
+            if(returnReview)return {...result.verdict,seal_prefix:true,returnReview};
+          }
+          return result.verdict;
+        }
         return assessFollowUp(proposal.discoveryFollowUp, index, rows, next, exploration?.alignment?.goals);
       }
       const reason = before.level_epoch === after.level_epoch ? outcome(proposal.frameContactTrial, rows, next) : 'official_boundary';
@@ -264,7 +290,9 @@ export function createFrameContactTrial(): NativeFamily<ContactProposal> {
           const prior = pressureCircuit?.epoch === after.level_epoch ? pressureCircuit : follow.circuit;
           const refused = ['projected_floor_route_diverged', 'trial_cell_not_occupied_by_actor',
             'no_crate_displacement_observed', 'control_transfer_unresolved'].includes(check.verdict.reason);
-          pressureCircuit = { ...prior, checks: check.measured ? [...prior.checks, check.measured] : prior.checks,
+          const opening = check.measured?.gate==='open' && prior.entry && !prior.openedIn
+            ? {openedIn:after.revision-prior.entry.revision} : {};
+          pressureCircuit = { ...prior, ...opening, checks: check.measured ? [...prior.checks, check.measured] : prior.checks,
             refused: refused ? [...prior.refused.filter(item => item.hash === after.frame_hash),
               { key: follow.id.slice('pressure:'.length), hash: after.frame_hash }] : prior.refused };
           return { events: check.measured ? [{ kind: 'observed_same_color_pressure_group', rule: 'all_matching_plates_held',

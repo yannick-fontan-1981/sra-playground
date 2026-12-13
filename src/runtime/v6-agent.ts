@@ -13,7 +13,7 @@ import type {
 } from './v6-agent-protocol.ts';
 import type { KnowledgeMemory } from '../logos-engine/kernel.ts';
 import { immutableJson } from '../logos-engine/canonical.ts';
-import { isSicLevelRecovery, sicObservedGameOver, sicObservedMotionCycle, sicObservedWeightShortage, sicObservedUnplannedMaterialLoss, sicObservedRecoverableSupportRoute } from '../logos-engine/v6-native-types.ts';
+import { sicProbeReset, sicReversibleProbe, isSicLevelRecovery, sicObservedGameOver, sicObservedMotionCycle, sicObservedWeightShortage, sicObservedUnplannedMaterialLoss, sicObservedRecoverableSupportRoute } from '../logos-engine/v6-native-types.ts';
 
 export { BrowserV6WorkerClient } from './v6-agent-client.ts';
 
@@ -21,7 +21,7 @@ export type V6AgentStatus = 'idle' | 'preparing' | 'thinking' | 'acting' | 'paus
 
 /**
  * UI contract: backend counts describe actual native reasoning state, with null for unavailable
- * metrics. actionCount/sequence count witnessed native actions in this session.
+ * metrics. actionCount also charges deliberate probe undos. sequence counts native tickets.
  * A paused prefix and its pending command survive Step/Run and natural level ends.
  */
 export interface V6AgentSnapshot extends V6BackendSnapshot {
@@ -180,10 +180,10 @@ export class BrowserV6Agent {
   private state(status: V6AgentStatus, message: string): void { this.status = status; this.message = message; this.emit(); }
   private stillCurrent(epoch: number): boolean { return !this.disposed && epoch === this.epoch; }
 
-  private assertFresh(expected: V6PublicObservation, epoch: number, resetting = false): void {
+  private assertFresh(expected: V6PublicObservation, epoch: number, resetting: boolean | 'undo' = false): void {
     if (!this.stillCurrent(epoch)) throw new V6AgentError('cancelled', 'The V6 session was replaced.');
     const current = this.host.getObservation();
-    if (!(resetting ? this.hostCanReset() : this.host.canDispatch()) || !this.sessionId || current?.gameCode !== this.gameCode
+    if (!(resetting === 'undo' ? this.canUndo(this.pending?.reason??null) : resetting ? this.hostCanReset() : this.host.canDispatch()) || !this.sessionId || current?.gameCode !== this.gameCode
       || expected.stepIndex !== this.sequence || !sameV6Observation(expected, current)) {
       throw new V6AgentError('stale', 'The public board changed while V6 was reasoning. Start a new session.');
     }
@@ -309,7 +309,7 @@ export class BrowserV6Agent {
     const recovery = this.host.recoveryConfiguration?.();
     this.sessionId = sessionId; this.gameCode = current.gameCode; this.observed = observation;
     this.phase = 'initializing'; this.state('preparing', 'Loading the native SRA runtime and reading the public game frames…');
-    return (await this.request({ type: 'init', sessionId, sequence: 0, observation, budgets, ...(recovery ? { recovery } : {}) }, epoch)) !== null;
+    return (await this.request({ type: 'init', sessionId, sequence: 0, observation, budgets, ...(this.host.undoAction ? {supportsUndo:true} : {}), ...(recovery ? { recovery } : {}) }, epoch)) !== null;
   }
 
   private async validateAction(result: V6AgentResult, expected: V6PublicObservation): Promise<AgentAction> {
@@ -342,7 +342,11 @@ export class BrowserV6Agent {
         if (this.pending.kind === 'stopped') {
           if (maxActions === 0) { this.state('paused', 'No next action is ready for inspection.'); return; }
           if (this.canRecoverLevel(this.pending.reason)) {
-            if (await this.acquireRecovery(epoch)) continue;
+            const probe = this.pending.reason === sicReversibleProbe || this.pending.reason === sicProbeReset;
+            if (await this.acquireRecovery(epoch)) {
+              if (probe) applied++;
+              continue;
+            }
             break;
           }
           this.finish(this.pending.reason); return;
@@ -383,9 +387,14 @@ export class BrowserV6Agent {
         // Even a Pause must acquire an action that has already entered the game.
         // Invalidation, unlike Pause, closes this observation's entire session.
         if (!this.stillCurrent(epoch)) return;
-        const acquired = await this.request({ type: 'advance', sessionId, sequence: this.sequence, ticketId: pending.ticket!.id, observation: after, executionMs }, epoch);
+        const acquired = await this.request({ type: 'advance', sessionId, sequence: this.sequence, ticketId: pending.ticket!.id, observation: after, executionMs,
+          ...(this.hostCanReset()?{resetAvailable:true}:{}),
+          ...(next.canUndo && this.host.undoAction && (this.host.canUndoAction?.() ?? true) ? {undoAvailable:true} : {}) }, epoch);
         if (!acquired) return;
         const progressed = next.levelsCompleted > expected.levelsCompleted || next.level > expected.level;
+        // A deliberate experiment and its Undo are two separately paid gestures.
+        // A one-action run pauses here, before touching the recovery control.
+        if (acquired.kind === 'stopped' && (acquired.reason === sicReversibleProbe || acquired.reason===sicProbeReset) && this.canRecoverLevel(acquired.reason)) continue;
         if (acquired.kind === 'stopped' && (acquired.reason === sicObservedGameOver||acquired.reason===sicObservedUnplannedMaterialLoss)
           && this.canRecoverLevel(acquired.reason)) {
           if (!this.stopRequested && await this.acquireRecovery(epoch)) continue;
@@ -447,7 +456,7 @@ export class BrowserV6Agent {
   }
 
   private canUndo(reason:string|null){
-    return reason===sicObservedUnplannedMaterialLoss&&!!this.knowledge.canUndoAction&&!!this.host.undoAction
+    return (reason===sicObservedUnplannedMaterialLoss||reason===sicReversibleProbe)&&!!this.knowledge.canUndoAction&&!!this.host.undoAction
       &&(this.host.canUndoAction?.()??this.host.canDispatch());
   }
 
@@ -462,15 +471,17 @@ export class BrowserV6Agent {
   }
 
   private async acquireRecovery(epoch:number):Promise<boolean>{
-    if(!this.canUndo(this.pending?.reason??null))return this.acquireLevelReset(epoch,true);
+    const probe=this.pending?.reason===sicReversibleProbe;
+    if(!this.canUndo(this.pending?.reason??null))return probe ? false : this.acquireLevelReset(epoch,true);
     const before=this.observed,sessionId=this.sessionId;
     if(!before||!sessionId||!this.stillCurrent(epoch)||this.stopRequested)return false;
-    this.assertFresh(before,epoch,true);
+    this.assertFresh(before,epoch,'undo');
     this.retainRecoveryChoice('undo', true);
-    this.phase='acting';this.state('acting','Undoing an observed unplanned loss of movable material…');
+    this.phase='acting';this.state('acting',probe?'Restoring the resources after a discriminating test…':'Undoing an observed unplanned loss of movable material…');
     if(!this.stillCurrent(epoch)||this.stopRequested)return false;
-    this.assertFresh(before,epoch,true);
+    this.assertFresh(before,epoch,'undo');
     const returned=await this.host.undoAction!();
+    if(probe)this.actionCount++;
     if(!this.stillCurrent(epoch))return false;
     const next=toV6PublicObservation(returned,this.sequence);
     if(returned.gameCode!==this.gameCode||!sameV6Observation(next,this.host.getObservation()))
@@ -492,7 +503,7 @@ export class BrowserV6Agent {
     this.retainRecoveryChoice('reset', automatic);
     this.phase = 'acting';
     const reason = this.pending?.reason;
-    this.state('acting', automatic ? reason === sicObservedGameOver ? 'Resetting after the observed game over…'
+    this.state('acting', automatic ? reason===sicProbeReset ? 'Restoring the entry after the measured experiment…' : reason === sicObservedGameOver ? 'Resetting after the observed game over…'
       : reason === sicObservedWeightShortage ? 'Resetting to recover a movable weight for the observed gate…'
       : reason === sicObservedRecoverableSupportRoute ? 'Resetting to reuse the observed support route from the level entrance…'
       : reason === sicObservedMotionCycle ? 'Resetting after repeated movement without progress…'
@@ -501,6 +512,7 @@ export class BrowserV6Agent {
     if (!this.stillCurrent(epoch) || automatic && this.stopRequested) return false;
     this.assertFresh(before, epoch, true);
     const returned = await this.host.resetLevel();
+    if(reason===sicProbeReset)this.actionCount++;
     if (!this.stillCurrent(epoch)) return false;
     const next = toV6PublicObservation(returned, this.sequence);
     if (returned.gameCode !== this.gameCode || !sameV6Observation(next, this.host.getObservation())) {

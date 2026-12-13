@@ -1,0 +1,55 @@
+import { review } from './inner-voice-common.ts';
+
+// Compare only routes to the SAME useful state. The caller supplies the cost
+// of reaching it, including setup / reselection. A recovery control is extra.
+export type ReturnMethod = 'continue' | 'inverse' | 'route' | 'undo' | 'reset';
+export type ReturnPlan = {
+  method: ReturnMethod;
+  available: boolean;
+  steps: number | null;
+  evidence: readonly string[];
+};
+export type Lesson = {
+  kind: 'relation' | 'position' | 'plan' | 'hypothesis';
+  scope: string;
+  verdict: 'confirmed' | 'unknown' | 'contradicted';
+  refs: readonly string[];
+};
+export function arbitrateReturn(plans: ReturnPlan[], budget: number) {
+  const order: ReturnMethod[] = ['continue', 'inverse', 'route', 'undo', 'reset'];
+  const options = plans.map((p) => {
+    const cost = p.steps === null ? null : p.steps + Number(p.method === 'undo' || p.method === 'reset');
+    const premises = {
+      available: p.available,
+      witnessed: p.evidence.length > 0 && p.evidence.every(Boolean),
+      feasible: cost !== null && Number.isSafeInteger(cost) && p.steps! >= 0,
+      affordable: cost !== null && cost <= budget,
+    };
+    const check = review({
+      premises,
+      claims: [{ id: p.method, needs: Object.keys(premises), tested: true, witness: true }],
+      goal: p.method,
+      handled: false,
+      boundary: true,
+    });
+    return { ...p, cost, missing: check.missing[p.method]! };
+  });
+  const ranked = options
+    .filter((p) => !p.missing.length)
+    .sort((a, b) => a.cost! - b.cost! || order.indexOf(a.method) - order.indexOf(b.method));
+  return { chosen: ranked[0]?.method ?? null, options };
+}
+
+// Coordinates and plans belong to a physical state. Only replayable evidence
+// of a relation can cross a return, after its subject has been identified.
+export function retainedLessons<T extends Lesson>(facts: readonly T[], scope: string, rebound: boolean) {
+  return facts.filter(
+    (f) =>
+      rebound &&
+      !!scope &&
+      f.scope === scope &&
+      f.kind === 'relation' &&
+      f.verdict === 'confirmed' &&
+      new Set(f.refs.filter(Boolean)).size >= 2,
+  );
+}

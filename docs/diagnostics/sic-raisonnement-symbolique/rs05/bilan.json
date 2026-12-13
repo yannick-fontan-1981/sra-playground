@@ -1,0 +1,1919 @@
+[
+  {
+    "code": "SS15",
+    "mode": "F",
+    "crédit": 0,
+    "gestes": 240,
+    "reprises": 0,
+    "continus": 0,
+    "max": 1,
+    "interventions": 0,
+    "empreinte": "a4442a65c7b8005caa3b346a3640066c7d25ef5ede4e3fed7edb34694f6a65e8",
+    "révisions": [],
+    "consommées": []
+  },
+  {
+    "code": "SS15",
+    "mode": "complet",
+    "crédit": 1,
+    "gestes": 47,
+    "reprises": 0,
+    "continus": 31,
+    "max": 9,
+    "interventions": 47,
+    "empreinte": "a87e3a15a3aecf87639e1f45b3359b654fa267229aa8e06498881e0be596a83d",
+    "révisions": [
+      {
+        "geste": 2,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-collectif",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "champ-collectif",
+          "champ"
+        ]
+      },
+      {
+        "geste": 17,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-collectif",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-court"
+        ]
+      },
+      {
+        "geste": 18,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-court"
+        ],
+        "retenus": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange"
+        ]
+      },
+      {
+        "geste": 19,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange"
+        ],
+        "retenus": [
+          "échange"
+        ]
+      },
+      {
+        "geste": 29,
+        "propositions": [
+          "champ-collectif",
+          "champ"
+        ],
+        "retenus": [
+          "champ-collectif"
+        ]
+      }
+    ],
+    "consommées": [
+      [
+        2,
+        3
+      ],
+      [
+        17,
+        18
+      ],
+      [
+        18,
+        19
+      ],
+      [
+        19,
+        20
+      ],
+      [
+        29,
+        30
+      ]
+    ],
+    "retraits": 171048,
+    "réservation": [
+      [
+        "occupationExclusive",
+        "passage-1",
+        "passage-2",
+        "appui"
+      ]
+    ],
+    "premierÉcart": 1
+  },
+  {
+    "code": "SS15",
+    "mode": "sans-bca",
+    "crédit": 1,
+    "gestes": 73,
+    "reprises": 0,
+    "continus": 51,
+    "max": 13,
+    "interventions": 73,
+    "empreinte": "47cce97f8c51772fb7e67735c955ea5fd64453d2e84e8d73069b87a860cff524",
+    "révisions": [
+      {
+        "geste": 2,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-collectif",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "champ-collectif",
+          "champ"
+        ]
+      },
+      {
+        "geste": 37,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-collectif",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange"
+        ]
+      },
+      {
+        "geste": 42,
+        "propositions": [
+          "champ-collectif",
+          "champ"
+        ],
+        "retenus": [
+          "champ-collectif"
+        ]
+      },
+      {
+        "geste": 69,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange"
+        ],
+        "retenus": [
+          "échange"
+        ]
+      }
+    ],
+    "consommées": [
+      [
+        2,
+        3
+      ],
+      [
+        37,
+        38
+      ],
+      [
+        42,
+        43
+      ],
+      [
+        69,
+        70
+      ]
+    ],
+    "retraits": 135410,
+    "premierÉcart": 2
+  },
+  {
+    "code": "SS15",
+    "mode": "sans-c06",
+    "crédit": 1,
+    "gestes": 73,
+    "reprises": 0,
+    "continus": 48,
+    "max": 13,
+    "interventions": 73,
+    "empreinte": "17d3b1d23e4b6daabe098b0c6139d843369d2f3b402c29efc127fd910483b242",
+    "révisions": [
+      {
+        "geste": 2,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-collectif",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "champ-collectif",
+          "champ"
+        ]
+      },
+      {
+        "geste": 33,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-collectif",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-court"
+        ]
+      },
+      {
+        "geste": 42,
+        "propositions": [
+          "champ-collectif",
+          "champ"
+        ],
+        "retenus": [
+          "champ-collectif"
+        ]
+      },
+      {
+        "geste": 69,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-court"
+        ],
+        "retenus": [
+          "échange"
+        ]
+      }
+    ],
+    "consommées": [
+      [
+        2,
+        3
+      ],
+      [
+        33,
+        34
+      ],
+      [
+        42,
+        43
+      ],
+      [
+        69,
+        70
+      ]
+    ],
+    "retraits": 113267,
+    "premierÉcart": 8
+  },
+  {
+    "code": "SS15",
+    "mode": "sans-iv",
+    "crédit": 0,
+    "gestes": 240,
+    "reprises": 0,
+    "continus": 40,
+    "max": 4,
+    "interventions": 10,
+    "empreinte": "a543e265213053fe041246b50562a071d21b3dda831f76e802552e87c2c07ec1",
+    "révisions": [
+      {
+        "geste": 2,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-collectif",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "champ-collectif",
+          "champ"
+        ]
+      },
+      {
+        "geste": 3,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-collectif",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "champ-collectif",
+          "champ"
+        ]
+      },
+      {
+        "geste": 4,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-collectif",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "champ-collectif",
+          "champ"
+        ]
+      },
+      {
+        "geste": 5,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-collectif",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "champ-collectif",
+          "champ"
+        ]
+      },
+      {
+        "geste": 7,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-collectif",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "échange"
+        ]
+      },
+      {
+        "geste": 8,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-collectif",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-court"
+        ]
+      },
+      {
+        "geste": 9,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-collectif",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-court"
+        ]
+      },
+      {
+        "geste": 10,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-collectif",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-court"
+        ]
+      }
+    ],
+    "consommées": [
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        10,
+        11
+      ]
+    ],
+    "retraits": 415285,
+    "réservation": [
+      [
+        "occupationExclusive",
+        "passage-1",
+        "passage-2",
+        "appui"
+      ]
+    ],
+    "premierÉcart": 3
+  },
+  {
+    "code": "SS13",
+    "mode": "F",
+    "crédit": 0,
+    "gestes": 240,
+    "reprises": 1,
+    "continus": 150,
+    "max": 11,
+    "interventions": 0,
+    "empreinte": "386b8ccb55a8a0da0bdcfd458ac63589c97617807666420c1c02b7bc7724df91",
+    "révisions": [],
+    "consommées": []
+  },
+  {
+    "code": "SS13",
+    "mode": "complet",
+    "crédit": 1,
+    "gestes": 68,
+    "reprises": 0,
+    "continus": 41,
+    "max": 14,
+    "interventions": 68,
+    "empreinte": "e8045fc8b7ff2cd70683c610a7f23828712486e3cf4a191879a3b1f0552ab4dc",
+    "révisions": [
+      {
+        "geste": 1,
+        "propositions": [
+          "inerte",
+          "reflet"
+        ],
+        "retenus": [
+          "reflet"
+        ]
+      },
+      {
+        "geste": 3,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-collectif",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ",
+          "champ-court"
+        ]
+      },
+      {
+        "geste": 10,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-court"
+        ]
+      },
+      {
+        "geste": 14,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-collectif",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange"
+        ]
+      },
+      {
+        "geste": 23,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange"
+        ],
+        "retenus": [
+          "marche",
+          "poussée",
+          "traction"
+        ]
+      },
+      {
+        "geste": 29,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction"
+        ],
+        "retenus": [
+          "traction"
+        ]
+      },
+      {
+        "geste": 31,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-court"
+        ],
+        "retenus": [
+          "marche",
+          "poussée",
+          "échange",
+          "champ-court"
+        ]
+      },
+      {
+        "geste": 41,
+        "propositions": [
+          "marche",
+          "poussée",
+          "échange",
+          "champ-court"
+        ],
+        "retenus": [
+          "échange"
+        ]
+      }
+    ],
+    "consommées": [
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        14,
+        15
+      ],
+      [
+        23,
+        24
+      ],
+      [
+        29,
+        30
+      ],
+      [
+        31,
+        32
+      ],
+      [
+        41,
+        42
+      ]
+    ],
+    "retraits": 6600,
+    "premierÉcart": 1
+  },
+  {
+    "code": "SS13",
+    "mode": "sans-bca",
+    "crédit": 1,
+    "gestes": 68,
+    "reprises": 0,
+    "continus": 41,
+    "max": 14,
+    "interventions": 68,
+    "empreinte": "e8045fc8b7ff2cd70683c610a7f23828712486e3cf4a191879a3b1f0552ab4dc",
+    "révisions": [
+      {
+        "geste": 1,
+        "propositions": [
+          "inerte",
+          "reflet"
+        ],
+        "retenus": [
+          "reflet"
+        ]
+      },
+      {
+        "geste": 3,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-collectif",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ",
+          "champ-court"
+        ]
+      },
+      {
+        "geste": 10,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-court"
+        ]
+      },
+      {
+        "geste": 14,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-collectif",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange"
+        ]
+      },
+      {
+        "geste": 23,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange"
+        ],
+        "retenus": [
+          "marche",
+          "poussée",
+          "traction"
+        ]
+      },
+      {
+        "geste": 29,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction"
+        ],
+        "retenus": [
+          "traction"
+        ]
+      },
+      {
+        "geste": 31,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-court"
+        ],
+        "retenus": [
+          "marche",
+          "poussée",
+          "échange",
+          "champ-court"
+        ]
+      },
+      {
+        "geste": 41,
+        "propositions": [
+          "marche",
+          "poussée",
+          "échange",
+          "champ-court"
+        ],
+        "retenus": [
+          "échange"
+        ]
+      }
+    ],
+    "consommées": [
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        14,
+        15
+      ],
+      [
+        23,
+        24
+      ],
+      [
+        29,
+        30
+      ],
+      [
+        31,
+        32
+      ],
+      [
+        41,
+        42
+      ]
+    ],
+    "retraits": 6600,
+    "premierÉcart": null
+  },
+  {
+    "code": "SS13",
+    "mode": "sans-iv",
+    "crédit": 0,
+    "gestes": 240,
+    "reprises": 0,
+    "continus": 143,
+    "max": 10,
+    "interventions": 18,
+    "empreinte": "deb6c64180ec01d0e5f52238a63b99debf933eaeadfe1e65a4a05fbdf099a218",
+    "révisions": [
+      {
+        "geste": 1,
+        "propositions": [
+          "inerte",
+          "reflet"
+        ],
+        "retenus": [
+          "reflet"
+        ]
+      },
+      {
+        "geste": 2,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-collectif",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "marche",
+          "traction"
+        ]
+      },
+      {
+        "geste": 4,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-collectif",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ",
+          "champ-court"
+        ]
+      },
+      {
+        "geste": 6,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-collectif",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "marche",
+          "traction"
+        ]
+      },
+      {
+        "geste": 7,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-collectif",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "traction",
+          "champ-collectif",
+          "champ",
+          "champ-court"
+        ]
+      },
+      {
+        "geste": 8,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-collectif",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "marche",
+          "traction"
+        ]
+      },
+      {
+        "geste": 9,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-collectif",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "traction",
+          "champ",
+          "champ-court"
+        ]
+      },
+      {
+        "geste": 10,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-collectif",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "marche",
+          "traction"
+        ]
+      },
+      {
+        "geste": 11,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-collectif",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "traction",
+          "champ",
+          "champ-court"
+        ]
+      },
+      {
+        "geste": 12,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-collectif",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "marche",
+          "traction"
+        ]
+      },
+      {
+        "geste": 13,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-collectif",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "marche",
+          "poussée",
+          "traction"
+        ]
+      },
+      {
+        "geste": 14,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-collectif",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "marche",
+          "poussée",
+          "traction"
+        ]
+      },
+      {
+        "geste": 15,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-collectif",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "marche",
+          "poussée",
+          "traction",
+          "champ-court"
+        ]
+      },
+      {
+        "geste": 16,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-collectif",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "marche",
+          "traction"
+        ]
+      },
+      {
+        "geste": 17,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-collectif",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "traction",
+          "champ",
+          "champ-court"
+        ]
+      },
+      {
+        "geste": 18,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-collectif",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "marche",
+          "traction"
+        ]
+      }
+    ],
+    "consommées": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        11,
+        12
+      ],
+      [
+        12,
+        13
+      ],
+      [
+        13,
+        14
+      ],
+      [
+        14,
+        15
+      ],
+      [
+        15,
+        16
+      ],
+      [
+        16,
+        17
+      ],
+      [
+        17,
+        18
+      ],
+      [
+        18,
+        19
+      ]
+    ],
+    "retraits": 614194,
+    "premierÉcart": 2
+  },
+  {
+    "code": "SS18",
+    "mode": "F",
+    "crédit": 0,
+    "gestes": 240,
+    "reprises": 0,
+    "continus": 50,
+    "max": 10,
+    "interventions": 0,
+    "empreinte": "23b01b187db07ae38a850d18670bee68ac3024ead6ca31022182a1a4e762a5c3",
+    "révisions": [],
+    "consommées": []
+  },
+  {
+    "code": "SS18",
+    "mode": "complet",
+    "crédit": 1,
+    "gestes": 39,
+    "reprises": 0,
+    "continus": 22,
+    "max": 10,
+    "interventions": 39,
+    "empreinte": "e628f1b94aa35d8dc05e66434f1480f9cbf1948ff5d84ca4437273e80da01308",
+    "révisions": [
+      {
+        "geste": 1,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-collectif",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "marche",
+          "poussée",
+          "traction"
+        ]
+      },
+      {
+        "geste": 3,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-collectif",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "champ-collectif"
+        ]
+      },
+      {
+        "geste": 5,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-collectif",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "échange"
+        ]
+      },
+      {
+        "geste": 12,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction"
+        ],
+        "retenus": [
+          "marche",
+          "poussée"
+        ]
+      }
+    ],
+    "consommées": [
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        12,
+        13
+      ]
+    ],
+    "retraits": 220855,
+    "premierÉcart": 1
+  },
+  {
+    "code": "SS18",
+    "mode": "sans-bca",
+    "crédit": 1,
+    "gestes": 40,
+    "reprises": 0,
+    "continus": 22,
+    "max": 9,
+    "interventions": 40,
+    "empreinte": "220023524ec1467d8300a9fee8219ba8f60acc46181c1165a4fb706861464a38",
+    "révisions": [
+      {
+        "geste": 1,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-collectif",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange"
+        ]
+      },
+      {
+        "geste": 3,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-collectif",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "champ-collectif"
+        ]
+      },
+      {
+        "geste": 5,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-collectif",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "échange"
+        ]
+      },
+      {
+        "geste": 28,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange"
+        ],
+        "retenus": [
+          "marche",
+          "poussée",
+          "traction"
+        ]
+      }
+    ],
+    "consommées": [
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        28,
+        29
+      ]
+    ],
+    "retraits": 42101,
+    "premierÉcart": 1
+  },
+  {
+    "code": "SS18",
+    "mode": "sans-iv",
+    "crédit": 0,
+    "gestes": 240,
+    "reprises": 0,
+    "continus": 6,
+    "max": 4,
+    "interventions": 19,
+    "empreinte": "45948622ca8517c4d5f4698f99d8535e663a5025411fc0e55f0a41754b6a4979",
+    "révisions": [
+      {
+        "geste": 1,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-collectif",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "marche",
+          "poussée",
+          "traction"
+        ]
+      },
+      {
+        "geste": 3,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-collectif",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "champ-collectif"
+        ]
+      },
+      {
+        "geste": 5,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-collectif",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "échange"
+        ]
+      },
+      {
+        "geste": 6,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-collectif",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "marche",
+          "poussée",
+          "échange"
+        ]
+      },
+      {
+        "geste": 8,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-collectif",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "champ-collectif"
+        ]
+      },
+      {
+        "geste": 9,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-collectif",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "champ-collectif"
+        ]
+      },
+      {
+        "geste": 10,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-collectif",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "champ-collectif"
+        ]
+      },
+      {
+        "geste": 11,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-collectif",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "champ-collectif"
+        ]
+      },
+      {
+        "geste": 12,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-collectif",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "champ-collectif"
+        ]
+      },
+      {
+        "geste": 13,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-collectif",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "champ-collectif"
+        ]
+      },
+      {
+        "geste": 14,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-collectif",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "champ-collectif"
+        ]
+      },
+      {
+        "geste": 15,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-collectif",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "champ-collectif"
+        ]
+      },
+      {
+        "geste": 16,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-collectif",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "traction",
+          "champ-collectif"
+        ]
+      },
+      {
+        "geste": 17,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-collectif",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "champ-collectif"
+        ]
+      },
+      {
+        "geste": 18,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-collectif",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "champ-collectif"
+        ]
+      },
+      {
+        "geste": 19,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-collectif",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "champ-collectif"
+        ]
+      }
+    ],
+    "consommées": [
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        11,
+        12
+      ],
+      [
+        12,
+        13
+      ],
+      [
+        13,
+        14
+      ],
+      [
+        14,
+        15
+      ],
+      [
+        15,
+        16
+      ],
+      [
+        16,
+        17
+      ],
+      [
+        17,
+        18
+      ],
+      [
+        18,
+        19
+      ],
+      [
+        19,
+        20
+      ]
+    ],
+    "retraits": 840000,
+    "premierÉcart": 7
+  },
+  {
+    "code": "SS14",
+    "mode": "F",
+    "crédit": 1,
+    "gestes": 188,
+    "reprises": 0,
+    "continus": 11,
+    "max": 8,
+    "interventions": 0,
+    "empreinte": "fdff1564d4c99db8de1c42477cffe2f171505ab4ad48eab9b8b971ae0c8d3d48",
+    "révisions": [],
+    "consommées": []
+  },
+  {
+    "code": "SS14",
+    "mode": "complet",
+    "crédit": 1,
+    "gestes": 188,
+    "reprises": 0,
+    "continus": 11,
+    "max": 8,
+    "interventions": 0,
+    "empreinte": "fdff1564d4c99db8de1c42477cffe2f171505ab4ad48eab9b8b971ae0c8d3d48",
+    "révisions": [],
+    "consommées": [],
+    "retraits": 0,
+    "premierÉcart": null
+  },
+  {
+    "code": "SS23",
+    "mode": "F",
+    "crédit": 0,
+    "gestes": 240,
+    "reprises": 4,
+    "continus": 124,
+    "max": 16,
+    "interventions": 0,
+    "empreinte": "4b93d732df17ae88f6dbfa92556726096a6f8dc0a50274213c3daa2e73be6dd9",
+    "révisions": [],
+    "consommées": []
+  },
+  {
+    "code": "SS23",
+    "mode": "complet",
+    "crédit": 0,
+    "gestes": 240,
+    "reprises": 4,
+    "continus": 118,
+    "max": 16,
+    "interventions": 12,
+    "empreinte": "ce9b499ffa88725b98745cfecf8a7bf614c6b330b7e2fd5e3aa9b6e48b015bc3",
+    "révisions": [
+      {
+        "geste": 1,
+        "propositions": [
+          "inerte",
+          "reflet"
+        ],
+        "retenus": [
+          "reflet"
+        ]
+      },
+      {
+        "geste": 3,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-collectif",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "champ-collectif"
+        ]
+      },
+      {
+        "geste": 5,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-collectif",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-court"
+        ]
+      },
+      {
+        "geste": 7,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-collectif",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "marche",
+          "poussée",
+          "traction",
+          "champ",
+          "champ-court"
+        ]
+      },
+      {
+        "geste": 9,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-collectif",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "marche",
+          "poussée",
+          "champ",
+          "champ-court"
+        ]
+      },
+      {
+        "geste": 10,
+        "propositions": [
+          "marche",
+          "poussée",
+          "champ",
+          "champ-court"
+        ],
+        "retenus": [
+          "marche",
+          "poussée",
+          "champ-court"
+        ]
+      },
+      {
+        "geste": 12,
+        "propositions": [
+          "marche",
+          "poussée",
+          "traction",
+          "échange",
+          "champ-court"
+        ],
+        "retenus": [
+          "échange"
+        ]
+      }
+    ],
+    "consommées": [
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        12,
+        13
+      ]
+    ],
+    "retraits": 240000,
+    "premierÉcart": 1
+  }
+]

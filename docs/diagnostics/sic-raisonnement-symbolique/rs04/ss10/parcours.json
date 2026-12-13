@@ -1,0 +1,236 @@
+{
+  "ss10": [
+    {
+      "nom": "c-publié",
+      "plafond": 150,
+      "gestes": [
+        73,
+        114,
+        62,
+        40,
+        18,
+        73,
+        82,
+        150
+      ],
+      "crédit": false,
+      "cumul": 612,
+      "préfixe": "3b0ec919611704d7b6315703e9836708d3b1361914ce699c1b230385f96d39ad",
+      "vue": "5042a44f3c04fe5e",
+      "premier": "ACTION3",
+      "empreinte": "0e2809b3699ee5d80180fa39ef4298868547f21f55e97b4bf33179057db44be4",
+      "motif": "test_observed_object_interaction"
+    },
+    {
+      "nom": "c-pilote",
+      "plafond": 150,
+      "gestes": [
+        73,
+        114,
+        62,
+        40,
+        18,
+        73,
+        82,
+        150
+      ],
+      "crédit": false,
+      "cumul": 612,
+      "préfixe": "535f4cb29e7f01146a2c2ef97a1efad6af055b32065af274e852ec5bbfa68026",
+      "vue": "5042a44f3c04fe5e",
+      "premier": "ACTION3",
+      "empreinte": "0e2809b3699ee5d80180fa39ef4298868547f21f55e97b4bf33179057db44be4",
+      "motif": "test_observed_object_interaction"
+    },
+    {
+      "nom": "c-publié160",
+      "plafond": 160,
+      "gestes": [
+        73,
+        114,
+        62,
+        40,
+        18,
+        73,
+        82,
+        160
+      ],
+      "crédit": false,
+      "cumul": 622,
+      "préfixe": "3b0ec919611704d7b6315703e9836708d3b1361914ce699c1b230385f96d39ad",
+      "vue": "5042a44f3c04fe5e",
+      "premier": "ACTION3",
+      "empreinte": "6e375c878310e2049e2e59d8191260289a94fce83c131ec485a98992470be0b4",
+      "motif": "test_observed_object_interaction"
+    },
+    {
+      "nom": "c-pilote160",
+      "plafond": 160,
+      "gestes": [
+        73,
+        114,
+        62,
+        40,
+        18,
+        73,
+        82,
+        160
+      ],
+      "crédit": false,
+      "cumul": 622,
+      "préfixe": "535f4cb29e7f01146a2c2ef97a1efad6af055b32065af274e852ec5bbfa68026",
+      "vue": "5042a44f3c04fe5e",
+      "premier": "ACTION3",
+      "empreinte": "6e375c878310e2049e2e59d8191260289a94fce83c131ec485a98992470be0b4",
+      "motif": "test_observed_object_interaction"
+    },
+    {
+      "nom": "c-sans-bca160",
+      "plafond": 160,
+      "gestes": [
+        73,
+        114,
+        62,
+        40,
+        18,
+        73,
+        82,
+        160
+      ],
+      "crédit": false,
+      "cumul": 622,
+      "préfixe": "535f4cb29e7f01146a2c2ef97a1efad6af055b32065af274e852ec5bbfa68026",
+      "vue": "5042a44f3c04fe5e",
+      "premier": "ACTION3",
+      "empreinte": "6e375c878310e2049e2e59d8191260289a94fce83c131ec485a98992470be0b4",
+      "motif": "test_observed_object_interaction",
+      "extractions": 4445,
+      "projections": 0
+    },
+    {
+      "nom": "c-sans-iv160",
+      "plafond": 160,
+      "gestes": [
+        73,
+        114,
+        62,
+        40,
+        18,
+        73,
+        82,
+        160
+      ],
+      "crédit": false,
+      "cumul": 622,
+      "préfixe": "535f4cb29e7f01146a2c2ef97a1efad6af055b32065af274e852ec5bbfa68026",
+      "vue": "5042a44f3c04fe5e",
+      "premier": "ACTION3",
+      "empreinte": "6e375c878310e2049e2e59d8191260289a94fce83c131ec485a98992470be0b4",
+      "motif": "test_observed_object_interaction",
+      "extractions": 20027,
+      "projections": 268058,
+      "ensembles": 30172,
+      "candidats": 24,
+      "ordre": [
+        518,
+        710,
+        773,
+        777
+      ]
+    },
+    {
+      "nom": "finalc",
+      "plafond": 160,
+      "gestes": [
+        73,
+        114,
+        62,
+        40,
+        18,
+        73,
+        82,
+        153
+      ],
+      "crédit": true,
+      "cumul": 615,
+      "préfixe": "535f4cb29e7f01146a2c2ef97a1efad6af055b32065af274e852ec5bbfa68026",
+      "vue": "5042a44f3c04fe5e",
+      "premier": "ACTION1",
+      "empreinte": "50373558f332b67302f01ad08d4e21cad5788f1453a91b3dc57c470c9f82d27e",
+      "motif": "compose_group_destination_after_access",
+      "extractions": 18986,
+      "projections": 347610,
+      "ensembles": 30172,
+      "candidats": 24,
+      "compatibles": 1,
+      "ordre": [
+        581,
+        518,
+        710,
+        777,
+        773
+      ],
+      "continus": 96,
+      "sélections": 25,
+      "témoins": [
+        "epoch:1:revision:44:frame:50fe70d27ae3db00",
+        "epoch:3:revision:221:frame:e0edaeaf2b4b9b88",
+        "epoch:1:revision:16:frame:32d3edcbc539244c"
+      ],
+      "appuis": [
+        {
+          "geste": 17,
+          "pixel": [
+            17,
+            29
+          ],
+          "retour": "a2c6b5b928792d9c"
+        },
+        {
+          "geste": 35,
+          "pixel": [
+            20,
+            26
+          ],
+          "retour": "6b5219ac4ca6aaaf"
+        },
+        {
+          "geste": 58,
+          "pixel": [
+            20,
+            35
+          ],
+          "retour": "a63acf5eabf4f86a"
+        },
+        {
+          "geste": 98,
+          "pixel": [
+            29,
+            38
+          ],
+          "retour": "f4355cabf3de20a7"
+        },
+        {
+          "geste": 145,
+          "pixel": [
+            17,
+            38
+          ],
+          "retour": "8aa4a76612390569"
+        }
+      ],
+      "crédits": 8
+    }
+  ],
+  "ss11": {
+    "gestes": [
+      63,
+      29,
+      17,
+      31,
+      40
+    ],
+    "continus": 27,
+    "empreinte": "98e6208a5771b9c7563498dca3ce920b60f932c7f9d4e33c3bfe7f5ca50c26d7"
+  }
+}

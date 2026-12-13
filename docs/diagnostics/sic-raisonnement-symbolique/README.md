@@ -1,12 +1,28 @@
 # SIC · Raisonnement symbolique, mémoire et dialogue
 
-**Proposition de chantier commun du 12 décembre 2026** · [Suivi des seize niveaux](niveaux.csv) · [Historique des essais](essais.csv)
+**[RS-05 · Activation dès le premier niveau](rs05/README.md)** — Le pilote obtient trois nouveaux crédits L1 sur SS15, SS13 et SS18. Le retrait de la révision des rôles les fait disparaître. Sur SS15, C06 économise 26 gestes. SS23 reste bloqué.
 
-**Pilotage actuel · lot 03.** [Extraire les attentes relationnelles des 109 jeux](../sic-bca-experiment/extraction-109/README.md), confronter leurs prédictions au moteur avec Inner Voice, puis chercher les conditions nécessaires par retrait. Le résumé et le dialogue doivent reprendre les faits acquis et les réfutations. [Mesures depuis L1](../sic-bca-experiment/extraction-109/mesures.md) · SS10 atteint six crédits en 380 gestes et SS11 quatre en 140. Les prochaines questions portent sur SS10 L7 et SS11 L5. Les sections historiques ci-dessous décrivent les jalons initiaux.
+**Pilotage du 13 décembre 2026 · [RS-04 — Faire intervenir les cohérences avant le choix](RS-04.md)**
+
+**[RS-04F · SS11 terminé depuis L1](rs04/hypotheses/README.md)** — Huit crédits en 329 gestes sans reprise. Inner Voice départage six hypothèses par deux expériences réelles. Sur L8, les tests coûtent six gestes de plus que le modèle correct admis d’emblée et réduisent de 29 % les états extraits. Quinze transferts en jeu et un banc de lois cachées sont documentés. Le pilote reste expérimental.
+
+**[RS-04E · SS11 L7 depuis L1](rs04/revision/README.md)** — Sept crédits en 258 gestes, sans reprise. Au L7, le pilote révise son obligation de maintien et réutilise une charge. Les deux retraits échouent. La recherche libre après la même préparation réussit aussi en 44 gestes. Six cartes réservées sur six sont créditées. Le site reste inchangé.
+
+**[RS-04D · SS11 L6 depuis L1](rs04/ss11/README.md)** — Le pilote obtient six crédits en 214 gestes. Les effets isolés coûtent 69 gestes au L6, leur arbitrage conjoint en coûte 34. Les neuf variantes sont créditées, dont une sans plan avec les effets isolés. Le lecteur, les limites du transfert et les preuves sont décrits dans le bilan. Le site reste inchangé.
+
+**[RS-04C · SS10 terminé sur le banc](rs04/ss10/README.md)** — Les huit crédits depuis L1 coûtent 615 gestes. Le L8 en demande 153 sous plafond expérimental de 160. Deux retraits échouent. Les hypothèses se transfèrent à deux variantes proches et une autre géométrie reste sans plan. L’arbitrage sur le L7 retrouve les 164 variantes avec cinq dépassements de budget de recherche. SS11 conserve ses cinq crédits. Le site reste inchangé.
+
+**[Verdict RS-04B](rs04/transfert/README.md).** La priorité locale avec décomposition d’une entrée suivie d’une poussée passe de 156 à 164 crédits sur 164 variantes de SS10 L7. Sur les niveaux officiels, le bras de secours maintient 82 gestes dont 59 continus au L7 et 40 dont 27 continus sur SS11 L5. Ces résultats concernent deux configurations distinctes. Leur arbitrage est étudié dans RS-04C. La version 398 reste publiée.
+
+[Suivi des seize niveaux](niveaux.csv) · [Journal des essais](essais.csv) · [Protocole de départ](RS-04.md#premiere-experience) · [Résultats des retraits](https://github.com/yannick-fontan-1981/sra-playground/tree/b517768192e4f9e7980222d586035142fde92205/docs/diagnostics/sic-bca-experiment/bca28/attribution)
+
+**Référence publiée.** Version 398, [main d4ea40169](https://github.com/yannick-fontan-1981/sra-playground/commit/d4ea40169ff5b5bba31714f8d91048ad0f0aa6f3). SS10 atteint sept crédits en 462 gestes, SS11 cinq en 180 et PRSM six en 28. Les 28 contrôles interviennent sur les deux nouveaux niveaux. Les enlever avec le transfert explicatif et la mémoire de réfutation ajoutés laisse les 642 gestes inchangés. Retirer la préparation des accès conditionnels reproduit les deux échecs. L’objectif est de prouver une contribution au choix, puis de la transférer à une autre situation.
+
+**Organisation du chantier.** RS-04 remplace l’ordre de priorité des anciens lots. Le relevé des 109 jeux reste la réserve de cas. Les sections 1 et 3 ci-dessous conservent les références et les lots d’origine, dont l’ancien lot 4 sur la rédaction. Les responsabilités communes de la section 2 restent valables. Toute nouvelle expérience suit le protocole RS-04.
 
 **Ambition.** Construire une capacité d’autoévaluation que l’on puisse interroger. Que cherchait l’agent ? Que croyait-il possible à cet instant ? Pourquoi a-t-il changé d’avis ? Que faudrait-il observer pour lever le doute ? Le mot « conscient » désigne ici l’accès de l’agent à ses propres buts, incertitudes et révisions. Le protocole ne mesure aucune expérience subjective.
 
-## 1. Ce que l’on sait déjà
+## 1. État des lieux historique
 
 | Périmètre | Résultat archivé | Ce que l’on doit encore établir |
 | --- | --- | --- |
@@ -43,7 +59,7 @@ Base documentaire initiale [main 03d5efe2](https://github.com/yannick-fontan-198
 
 Réutiliser les identifiants des tickets SIC et les preuves existantes. Ajouter seulement les relations manquantes. Le texte affiché n’est jamais relu pour décider. La voix visible peut être coupée sans couper le raisonnement.
 
-## 3. Lots de réalisation et décisions de passage
+## 3. Lots historiques et décisions de passage
 
 ### Lot 0 · Figer le point de départ
 
@@ -141,4 +157,4 @@ Les cinq fenêtres peuvent contribuer simultanément. Répartition proposée, av
 4. Renseigner les trois fractions de composition vérifiée et joindre le détail par origine. Consigner la durée, le premier blocage résiduel et l’expérience suivante.
 5. Comparer à conditions égales. Publier séparément les crédits, le coût, la qualité des décisions, le transfert et la fidélité des phrases. Aucun score global ne doit masquer la perte d’un crédit.
 
-**Première décision de chantier.** Si aucune offre utile n’existe au L2, travailler la reconnaissance et la préparation d’un contact. Si plusieurs offres se confondent, tester la discrimination. Si l’essai est effectué et son effet perdu au geste suivant, travailler la révision et la conservation de l’acquis. Si l’effet est conservé et la partie reste bloquée, rechercher le sous-but manquant. Chaque branche du diagnostic débouche sur une expérience vérifiable.
+**Décision initiale, archivée.** Si aucune offre utile n’existe au L2, travailler la reconnaissance et la préparation d’un contact. Si plusieurs offres se confondent, tester la discrimination. Si l’essai est effectué et son effet perdu au geste suivant, travailler la révision et la conservation de l’acquis. Si l’effet est conservé et la partie reste bloquée, rechercher le sous-but manquant. Chaque branche du diagnostic débouche sur une expérience vérifiable.

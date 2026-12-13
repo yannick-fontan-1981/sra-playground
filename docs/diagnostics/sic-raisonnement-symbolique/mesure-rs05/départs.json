@@ -1,0 +1,1999 @@
+[
+  {
+    "code": "AR25",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "dcb73927160522c2",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "interface": true,
+    "étape": "groupe",
+    "levels": 8
+  },
+  {
+    "code": "BP35",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "73ed3968e48e2ac7",
+    "actions": [
+      3,
+      4,
+      6,
+      7
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 9
+  },
+  {
+    "code": "CD82",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "824ef203a4308533",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "interface": true,
+    "étape": "groupe",
+    "levels": 6
+  },
+  {
+    "code": "CN04",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "76e9c99bc22f6b77",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "interface": true,
+    "étape": "groupe",
+    "levels": 6
+  },
+  {
+    "code": "DC22",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "3882264d7cb6462e",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      6
+    ],
+    "interface": true,
+    "étape": "groupe",
+    "levels": 6
+  },
+  {
+    "code": "FT09",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "b537cde839031c14",
+    "actions": [
+      6
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 6
+  },
+  {
+    "code": "G50T",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "f79ab0e9d856fdf8",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 7
+  },
+  {
+    "code": "KA59",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "a5391f47a4b5f63f",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      6
+    ],
+    "interface": true,
+    "étape": "groupe",
+    "levels": 7
+  },
+  {
+    "code": "LF52",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "8c3509a81bc0b33c",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "interface": true,
+    "étape": "groupe",
+    "levels": 10
+  },
+  {
+    "code": "LP85",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "10d339c4ff95d67f",
+    "actions": [
+      6
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 8
+  },
+  {
+    "code": "LS20",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "f530cf6adb4a6d0f",
+    "actions": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 7
+  },
+  {
+    "code": "M0R0",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "bb1341069e852a7c",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "interface": true,
+    "étape": "groupe",
+    "levels": 6
+  },
+  {
+    "code": "R11L",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "130ccc591dbbae50",
+    "actions": [
+      6
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 6
+  },
+  {
+    "code": "RE86",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "86e77cb5586f7c72",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 8
+  },
+  {
+    "code": "S5I5",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "0de899ef426dee32",
+    "actions": [
+      6
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 8
+  },
+  {
+    "code": "SB26",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "8cc17052ea2038b2",
+    "actions": [
+      5,
+      6,
+      7
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 8
+  },
+  {
+    "code": "SC25",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "518653148c1631c7",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      6
+    ],
+    "interface": true,
+    "étape": "groupe",
+    "levels": 6
+  },
+  {
+    "code": "SK48",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "e4bbd31c5eaa4d7b",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "interface": true,
+    "étape": "groupe",
+    "levels": 8
+  },
+  {
+    "code": "SP80",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "0ba719661c41cd3d",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "interface": true,
+    "étape": "groupe",
+    "levels": 6
+  },
+  {
+    "code": "SU15",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "e04c9e9cd2bdb080",
+    "actions": [
+      6,
+      7
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 9
+  },
+  {
+    "code": "TN36",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "3e8702e648bb9755",
+    "actions": [
+      6
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 7
+  },
+  {
+    "code": "TR87",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "bf60e2953965adca",
+    "actions": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 6
+  },
+  {
+    "code": "TU93",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "23357766b7528ba5",
+    "actions": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 9
+  },
+  {
+    "code": "VC33",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "fdde551e3fd269f6",
+    "actions": [
+      6
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 7
+  },
+  {
+    "code": "WA30",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "22f3ccd4739a85ce",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 9
+  },
+  {
+    "code": "SKBN",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "397457b492afea44",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      7
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 6
+  },
+  {
+    "code": "CLRS",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "e2b4355c3cbb57a2",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "interface": true,
+    "étape": "groupe",
+    "levels": 6
+  },
+  {
+    "code": "SWCH",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "2a01379c598b3d70",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      7
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 6
+  },
+  {
+    "code": "STCK",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "0aff2f0878f2054d",
+    "actions": [
+      5,
+      6,
+      7
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 6
+  },
+  {
+    "code": "HANO",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "b98de996d71bd158",
+    "actions": [
+      6,
+      7
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 4
+  },
+  {
+    "code": "SEQN",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "90b98f0d2993a933",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      7
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 6
+  },
+  {
+    "code": "MIND",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "38a98b347eb0eff5",
+    "actions": [
+      5,
+      6,
+      7
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 6
+  },
+  {
+    "code": "MEMO",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "27ba4cd855a64b3d",
+    "actions": [
+      6,
+      7
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 6
+  },
+  {
+    "code": "REGN",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "47aa13d6af55af3e",
+    "actions": [
+      3,
+      4,
+      7
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 6
+  },
+  {
+    "code": "CONN",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "8582db3762417036",
+    "actions": [
+      6,
+      7
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 6
+  },
+  {
+    "code": "DNOI",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "fe8185baa681f8b6",
+    "actions": [
+      6,
+      7
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 6
+  },
+  {
+    "code": "SYME",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "a8e7722fbd6f8241",
+    "actions": [
+      6,
+      7
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 6
+  },
+  {
+    "code": "GORI",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "b7789fb9ae19a319",
+    "actions": [
+      3,
+      4,
+      6,
+      7
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 6
+  },
+  {
+    "code": "KEYD",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "1968dffaf6bef933",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 6
+  },
+  {
+    "code": "LOGI",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "93695febfcefd196",
+    "actions": [
+      6
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 6
+  },
+  {
+    "code": "PORT",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "3e7e40321ad15433",
+    "actions": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 6
+  },
+  {
+    "code": "FOGW",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "68605777340ade0d",
+    "actions": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 6
+  },
+  {
+    "code": "LIFE",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "9cf0321c97cd4ec7",
+    "actions": [
+      6
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 6
+  },
+  {
+    "code": "VALV",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "cde1b5db276f7597",
+    "actions": [
+      6,
+      7
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 6
+  },
+  {
+    "code": "SIGN",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "bbef948cb4925d82",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 6
+  },
+  {
+    "code": "CASC",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "8c751a15869573d1",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "interface": true,
+    "étape": "groupe",
+    "levels": 6
+  },
+  {
+    "code": "CRAF",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "2731a599e06fc2a4",
+    "actions": [
+      6,
+      7
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 6
+  },
+  {
+    "code": "ESCT",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "cb790f27dc27d7dc",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 6
+  },
+  {
+    "code": "LS19",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "19e99dde912cee08",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      7
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 8
+  },
+  {
+    "code": "FITE",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "d87fbc49803097ac",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      7
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 6
+  },
+  {
+    "code": "AS66",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "39bddf2920c3e13f",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      7
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 9
+  },
+  {
+    "code": "GARE",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "372d5629c8032c12",
+    "actions": [
+      6,
+      7
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 6
+  },
+  {
+    "code": "COLM",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "9d4a426749776752",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 6
+  },
+  {
+    "code": "GABA",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "dad2631650c92187",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 6
+  },
+  {
+    "code": "FUIT",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "17c5c4147e162332",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 6
+  },
+  {
+    "code": "ETAG",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "bf64cd6cbf5bc15a",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      7
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 6
+  },
+  {
+    "code": "TICT",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "a672cd7ff15e02d1",
+    "actions": [
+      6,
+      7
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 6
+  },
+  {
+    "code": "GLOB",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "ba5d996decc75763",
+    "actions": [
+      5,
+      6,
+      7
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 6
+  },
+  {
+    "code": "KATA",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "6b968a6e6ad21fd1",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "interface": true,
+    "étape": "groupe",
+    "levels": 6
+  },
+  {
+    "code": "HOLE",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "e4e1a575a19b1589",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "interface": true,
+    "étape": "groupe",
+    "levels": 6
+  },
+  {
+    "code": "GRAV",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "864f1740139121cf",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "interface": true,
+    "étape": "groupe",
+    "levels": 6
+  },
+  {
+    "code": "VOIS",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "d1bacc3cc20afcc8",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "interface": true,
+    "étape": "groupe",
+    "levels": 6
+  },
+  {
+    "code": "POLA",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "c3a7becb1324bb0c",
+    "actions": [
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 6
+  },
+  {
+    "code": "ELAS",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "56f3647e10bd9638",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "interface": true,
+    "étape": "groupe",
+    "levels": 6
+  },
+  {
+    "code": "TRIA",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "a3db269ad73475b8",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "interface": true,
+    "étape": "groupe",
+    "levels": 6
+  },
+  {
+    "code": "SERI",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "a3d9e5b6d56eb9f7",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "interface": true,
+    "étape": "groupe",
+    "levels": 6
+  },
+  {
+    "code": "COMB",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "a188f019a6b99b2b",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "interface": true,
+    "étape": "groupe",
+    "levels": 6
+  },
+  {
+    "code": "ISOS",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "2213b32effda75e6",
+    "actions": [
+      6,
+      7
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 6
+  },
+  {
+    "code": "SELE",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "e0cab414a9ad4004",
+    "actions": [
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 6
+  },
+  {
+    "code": "REWI",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "470ca6d4cd27a31e",
+    "actions": [
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 6
+  },
+  {
+    "code": "LKEY",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "8d0eaeb50c797a2a",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "interface": true,
+    "étape": "groupe",
+    "levels": 6
+  },
+  {
+    "code": "TEQU",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "414f03727847c86e",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "interface": true,
+    "étape": "groupe",
+    "levels": 6
+  },
+  {
+    "code": "GMAP",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "2bcae799f4729d87",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      7
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 6
+  },
+  {
+    "code": "CGWL",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "5b9f513c36c7067d",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 6
+  },
+  {
+    "code": "WEAV",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "af1b67ae6a394974",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "interface": true,
+    "étape": "groupe",
+    "levels": 6
+  },
+  {
+    "code": "GRIL",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "586f549f81987020",
+    "actions": [
+      3,
+      4,
+      6,
+      7
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 6
+  },
+  {
+    "code": "DICO",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "4c66a07b55379fb4",
+    "actions": [
+      6,
+      7
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 6
+  },
+  {
+    "code": "EVAS",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "ceac639fe38e32de",
+    "actions": [
+      5,
+      6,
+      7
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 6
+  },
+  {
+    "code": "KLOT",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "b70f41cc40f08e72",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "interface": true,
+    "étape": "groupe",
+    "levels": 6
+  },
+  {
+    "code": "UPST",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "97ddaef0e9538cf5",
+    "actions": [
+      6,
+      7
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 6
+  },
+  {
+    "code": "THER",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "e4949964e4d02658",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "interface": true,
+    "étape": "groupe",
+    "levels": 6
+  },
+  {
+    "code": "ZIPP",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "32f5e9dc5ce9d135",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "interface": true,
+    "étape": "groupe",
+    "levels": 6
+  },
+  {
+    "code": "AMZE",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "0859ffa1372ea6ac",
+    "actions": [
+      6,
+      7
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 6
+  },
+  {
+    "code": "PIPE",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "cc2da57812c48d52",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "interface": true,
+    "étape": "groupe",
+    "levels": 6
+  },
+  {
+    "code": "GIGO",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "7e07e56969825161",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "interface": true,
+    "étape": "groupe",
+    "levels": 6
+  },
+  {
+    "code": "CATL",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "645b3c0a4e06f244",
+    "actions": [
+      6,
+      7
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 6
+  },
+  {
+    "code": "PRTL",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "6ef4fd56acd3239f",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "interface": true,
+    "étape": "groupe",
+    "levels": 6
+  },
+  {
+    "code": "MOTO",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "507788fb1b628579",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "interface": true,
+    "étape": "groupe",
+    "levels": 6
+  },
+  {
+    "code": "ONDE",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "f5c3dcb0500da209",
+    "actions": [
+      3,
+      4,
+      6,
+      7
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 6
+  },
+  {
+    "code": "SNAR",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "23a18f323d2571f2",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 6
+  },
+  {
+    "code": "TRCP",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "03590df58a79831a",
+    "actions": [
+      6,
+      7
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 6
+  },
+  {
+    "code": "SPOR",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "ef7046fff5e68e4f",
+    "actions": [
+      5,
+      6,
+      7
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 6
+  },
+  {
+    "code": "CWSE",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "14b234e86cb071c9",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "interface": true,
+    "étape": "groupe",
+    "levels": 6
+  },
+  {
+    "code": "CAVA",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "3a81cada09d4393d",
+    "actions": [
+      6,
+      7
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 6
+  },
+  {
+    "code": "SMLP",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "63772d1746311d0c",
+    "actions": [
+      5,
+      6,
+      7
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 6
+  },
+  {
+    "code": "DAME",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "1f154e9b119b149c",
+    "actions": [
+      6,
+      7
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 6
+  },
+  {
+    "code": "HPDL",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "a736549b36c7d3a0",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "interface": true,
+    "étape": "groupe",
+    "levels": 6
+  },
+  {
+    "code": "CATR",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "8c49c0659af32834",
+    "actions": [
+      6,
+      7
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 6
+  },
+  {
+    "code": "RECR",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "9c659d0462f191ba",
+    "actions": [
+      5,
+      6,
+      7
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 6
+  },
+  {
+    "code": "RSWP",
+    "groupe": "source100",
+    "niveau": 1,
+    "hash": "3e364c99f049645b",
+    "actions": [
+      5,
+      6,
+      7
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 6
+  },
+  {
+    "code": "SS01",
+    "groupe": "SS01-09",
+    "niveau": 1,
+    "hash": "c62141ed0108269b",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "interface": true,
+    "étape": "groupe",
+    "levels": 8
+  },
+  {
+    "code": "SS02",
+    "groupe": "SS01-09",
+    "niveau": 1,
+    "hash": "a5a8ccd4cef68201",
+    "actions": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 8
+  },
+  {
+    "code": "SS03",
+    "groupe": "SS01-09",
+    "niveau": 1,
+    "hash": "6f98abeead39c4e0",
+    "actions": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 8
+  },
+  {
+    "code": "SS04",
+    "groupe": "SS01-09",
+    "niveau": 1,
+    "hash": "93e2bd8bd7b3b193",
+    "actions": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 8
+  },
+  {
+    "code": "SS05",
+    "groupe": "SS01-09",
+    "niveau": 1,
+    "hash": "4b530cd04298862a",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "interface": false,
+    "étape": "commandes",
+    "levels": 8
+  },
+  {
+    "code": "SS06",
+    "groupe": "SS01-09",
+    "niveau": 1,
+    "hash": "4414bbe75f878963",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "interface": true,
+    "acteurs": 2,
+    "buts": 2,
+    "étape": "terrain ou pose",
+    "levels": 8
+  },
+  {
+    "code": "SS07",
+    "groupe": "SS01-09",
+    "niveau": 1,
+    "hash": "cf6c8e96a81a6cc2",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "interface": true,
+    "acteurs": 2,
+    "buts": 2,
+    "étape": "terrain ou pose",
+    "levels": 8
+  },
+  {
+    "code": "SS08",
+    "groupe": "SS01-09",
+    "niveau": 1,
+    "hash": "7fc96b754c7aeda0",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "interface": true,
+    "acteurs": 2,
+    "buts": 2,
+    "étape": "admissible",
+    "levels": 8
+  },
+  {
+    "code": "SS09",
+    "groupe": "SS01-09",
+    "niveau": 1,
+    "hash": "fd4ab1bdeb7f3700",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "interface": true,
+    "acteurs": 3,
+    "buts": 2,
+    "étape": "acteurs/buts",
+    "levels": 8
+  },
+  {
+    "code": "SS10",
+    "groupe": "SS10-25",
+    "niveau": 1,
+    "hash": "658f1e0737f55480",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "interface": true,
+    "acteurs": 3,
+    "buts": 2,
+    "étape": "acteurs/buts",
+    "levels": 8
+  },
+  {
+    "code": "SS11",
+    "groupe": "SS10-25",
+    "niveau": 1,
+    "hash": "846a64c7027d7796",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "interface": true,
+    "acteurs": 2,
+    "buts": 2,
+    "étape": "admissible",
+    "levels": 8
+  },
+  {
+    "code": "SS12",
+    "groupe": "SS10-25",
+    "niveau": 1,
+    "hash": "949785e8ef6a84f3",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "interface": true,
+    "acteurs": 2,
+    "buts": 2,
+    "étape": "terrain ou pose",
+    "levels": 8
+  },
+  {
+    "code": "SS13",
+    "groupe": "SS10-25",
+    "niveau": 1,
+    "hash": "32aade3ff7cdb87b",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "interface": true,
+    "acteurs": 2,
+    "buts": 2,
+    "étape": "admissible",
+    "levels": 8
+  },
+  {
+    "code": "SS14",
+    "groupe": "SS10-25",
+    "niveau": 1,
+    "hash": "1539cb57c93ca51c",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "interface": true,
+    "acteurs": 2,
+    "buts": 2,
+    "étape": "terrain ou pose",
+    "levels": 8
+  },
+  {
+    "code": "SS15",
+    "groupe": "SS10-25",
+    "niveau": 1,
+    "hash": "b4d2c3b5742f449e",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "interface": true,
+    "acteurs": 2,
+    "buts": 2,
+    "étape": "admissible",
+    "levels": 8
+  },
+  {
+    "code": "SS16",
+    "groupe": "SS10-25",
+    "niveau": 1,
+    "hash": "4ec1c85d592cc9e2",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "interface": true,
+    "acteurs": 3,
+    "buts": 3,
+    "étape": "terrain ou pose",
+    "levels": 8
+  },
+  {
+    "code": "SS17",
+    "groupe": "SS10-25",
+    "niveau": 1,
+    "hash": "25719d43e9a49b82",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "interface": true,
+    "acteurs": 3,
+    "buts": 3,
+    "étape": "terrain ou pose",
+    "levels": 8
+  },
+  {
+    "code": "SS18",
+    "groupe": "SS10-25",
+    "niveau": 1,
+    "hash": "2f18b66d1a891ce9",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "interface": true,
+    "acteurs": 3,
+    "buts": 3,
+    "étape": "admissible",
+    "levels": 8
+  },
+  {
+    "code": "SS19",
+    "groupe": "SS10-25",
+    "niveau": 1,
+    "hash": "e914d6c0f1f949c4",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "interface": true,
+    "acteurs": 2,
+    "buts": 0,
+    "étape": "acteurs/buts",
+    "levels": 8
+  },
+  {
+    "code": "SS20",
+    "groupe": "SS10-25",
+    "niveau": 1,
+    "hash": "401eddfd16e3cfe0",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "interface": true,
+    "acteurs": 3,
+    "buts": 3,
+    "étape": "terrain ou pose",
+    "levels": 8
+  },
+  {
+    "code": "SS21",
+    "groupe": "SS10-25",
+    "niveau": 1,
+    "hash": "95a931947c4bb8d6",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "interface": true,
+    "acteurs": 4,
+    "buts": 4,
+    "étape": "terrain ou pose",
+    "levels": 8
+  },
+  {
+    "code": "SS22",
+    "groupe": "SS10-25",
+    "niveau": 1,
+    "hash": "36b74943e9fbe9eb",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "interface": true,
+    "acteurs": 4,
+    "buts": 4,
+    "étape": "terrain ou pose",
+    "levels": 8
+  },
+  {
+    "code": "SS23",
+    "groupe": "SS10-25",
+    "niveau": 1,
+    "hash": "163b690f028a76f2",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "interface": true,
+    "acteurs": 4,
+    "buts": 4,
+    "étape": "admissible",
+    "levels": 8
+  },
+  {
+    "code": "SS24",
+    "groupe": "SS10-25",
+    "niveau": 1,
+    "hash": "baacb57a8d2e62e0",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "interface": true,
+    "acteurs": 3,
+    "buts": 1,
+    "étape": "acteurs/buts",
+    "levels": 8
+  },
+  {
+    "code": "SS25",
+    "groupe": "SS10-25",
+    "niveau": 1,
+    "hash": "ab413889ae468801",
+    "actions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "interface": true,
+    "acteurs": 3,
+    "buts": 1,
+    "étape": "acteurs/buts",
+    "levels": 8
+  }
+]

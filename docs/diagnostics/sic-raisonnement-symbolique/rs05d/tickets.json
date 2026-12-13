@@ -1,0 +1,1523 @@
+{
+  "LP85": [
+    {
+      "geste": 143,
+      "niveau": 8,
+      "lecteur": "sic_learn_scope_effects",
+      "commande": "ACTION6:31,57",
+      "sélection": "sic_verify_slot_permutation",
+      "pixels": 141,
+      "références": [
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142
+      ],
+      "plateauIdentique": true,
+      "preuve": {
+        "action": "ACTION6:6,6",
+        "owner": "sic_subset_experiment",
+        "reader": "sic_learn_scope_effects",
+        "before": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:108:frame:d99131cd6f7e95e0",
+        "after": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:109:frame:d99131cd6f7e95e0",
+        "rule": "C13",
+        "repeated": true,
+        "conserved": true,
+        "verdicts": {
+          "visible": "contradicted",
+          "silence": "confirmed"
+        }
+      },
+      "sources": [
+        {
+          "action": "ACTION6:6,6",
+          "owner": "sic_subset_experiment",
+          "reader": "sic_learn_scope_effects",
+          "before": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:108:frame:d99131cd6f7e95e0",
+          "after": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:109:frame:d99131cd6f7e95e0",
+          "rule": "C13",
+          "repeated": true,
+          "conserved": true,
+          "verdicts": {
+            "visible": "contradicted",
+            "silence": "confirmed"
+          }
+        },
+        {
+          "action": "ACTION6:24,6",
+          "owner": "sic_subset_experiment",
+          "reader": "sic_learn_scope_effects",
+          "before": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:109:frame:d99131cd6f7e95e0",
+          "after": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:110:frame:d99131cd6f7e95e0",
+          "rule": "C13",
+          "repeated": true,
+          "conserved": true,
+          "verdicts": {
+            "visible": "contradicted",
+            "silence": "confirmed"
+          }
+        },
+        {
+          "action": "ACTION6:24,9",
+          "owner": "sic_subset_experiment",
+          "reader": "sic_learn_scope_effects",
+          "before": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:110:frame:d99131cd6f7e95e0",
+          "after": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:111:frame:d99131cd6f7e95e0",
+          "rule": "C13",
+          "repeated": true,
+          "conserved": true,
+          "verdicts": {
+            "visible": "contradicted",
+            "silence": "confirmed"
+          }
+        },
+        {
+          "action": "ACTION6:12,12",
+          "owner": "sic_subset_experiment",
+          "reader": "sic_learn_scope_effects",
+          "before": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:111:frame:d99131cd6f7e95e0",
+          "after": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:112:frame:d99131cd6f7e95e0",
+          "rule": "C13",
+          "repeated": true,
+          "conserved": true,
+          "verdicts": {
+            "visible": "contradicted",
+            "silence": "confirmed"
+          }
+        },
+        {
+          "action": "ACTION6:36,12",
+          "owner": "sic_subset_experiment",
+          "reader": "sic_learn_scope_effects",
+          "before": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:112:frame:d99131cd6f7e95e0",
+          "after": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:113:frame:d99131cd6f7e95e0",
+          "rule": "C13",
+          "repeated": true,
+          "conserved": true,
+          "verdicts": {
+            "visible": "contradicted",
+            "silence": "confirmed"
+          }
+        },
+        {
+          "action": "ACTION6:6,15",
+          "owner": "sic_subset_experiment",
+          "reader": "sic_learn_scope_effects",
+          "before": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:113:frame:d99131cd6f7e95e0",
+          "after": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:114:frame:d99131cd6f7e95e0",
+          "rule": "C13",
+          "repeated": true,
+          "conserved": true,
+          "verdicts": {
+            "visible": "contradicted",
+            "silence": "confirmed"
+          }
+        },
+        {
+          "action": "ACTION6:24,15",
+          "owner": "sic_subset_experiment",
+          "reader": "sic_learn_scope_effects",
+          "before": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:114:frame:d99131cd6f7e95e0",
+          "after": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:115:frame:d99131cd6f7e95e0",
+          "rule": "C13",
+          "repeated": true,
+          "conserved": true,
+          "verdicts": {
+            "visible": "contradicted",
+            "silence": "confirmed"
+          }
+        },
+        {
+          "action": "ACTION6:42,15",
+          "owner": "sic_subset_experiment",
+          "reader": "sic_learn_scope_effects",
+          "before": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:115:frame:d99131cd6f7e95e0",
+          "after": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:116:frame:d99131cd6f7e95e0",
+          "rule": "C13",
+          "repeated": true,
+          "conserved": true,
+          "verdicts": {
+            "visible": "contradicted",
+            "silence": "confirmed"
+          }
+        },
+        {
+          "action": "ACTION6:9,18",
+          "owner": "sic_subset_experiment",
+          "reader": "sic_learn_scope_effects",
+          "before": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:116:frame:d99131cd6f7e95e0",
+          "after": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:117:frame:d99131cd6f7e95e0",
+          "rule": "C13",
+          "repeated": true,
+          "conserved": true,
+          "verdicts": {
+            "visible": "contradicted",
+            "silence": "confirmed"
+          }
+        },
+        {
+          "action": "ACTION6:27,18",
+          "owner": "sic_subset_experiment",
+          "reader": "sic_learn_scope_effects",
+          "before": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:117:frame:d99131cd6f7e95e0",
+          "after": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:118:frame:d99131cd6f7e95e0",
+          "rule": "C13",
+          "repeated": true,
+          "conserved": true,
+          "verdicts": {
+            "visible": "contradicted",
+            "silence": "confirmed"
+          }
+        },
+        {
+          "action": "ACTION6:30,21",
+          "owner": "sic_subset_experiment",
+          "reader": "sic_learn_scope_effects",
+          "before": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:118:frame:d99131cd6f7e95e0",
+          "after": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:119:frame:d99131cd6f7e95e0",
+          "rule": "C13",
+          "repeated": true,
+          "conserved": true,
+          "verdicts": {
+            "visible": "contradicted",
+            "silence": "confirmed"
+          }
+        },
+        {
+          "action": "ACTION6:36,21",
+          "owner": "sic_subset_experiment",
+          "reader": "sic_learn_scope_effects",
+          "before": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:119:frame:d99131cd6f7e95e0",
+          "after": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:120:frame:d99131cd6f7e95e0",
+          "rule": "C13",
+          "repeated": true,
+          "conserved": true,
+          "verdicts": {
+            "visible": "contradicted",
+            "silence": "confirmed"
+          }
+        },
+        {
+          "action": "ACTION6:42,21",
+          "owner": "sic_subset_experiment",
+          "reader": "sic_learn_scope_effects",
+          "before": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:120:frame:d99131cd6f7e95e0",
+          "after": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:121:frame:d99131cd6f7e95e0",
+          "rule": "C13",
+          "repeated": true,
+          "conserved": true,
+          "verdicts": {
+            "visible": "contradicted",
+            "silence": "confirmed"
+          }
+        },
+        {
+          "action": "ACTION6:15,24",
+          "owner": "sic_subset_experiment",
+          "reader": "sic_learn_scope_effects",
+          "before": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:121:frame:d99131cd6f7e95e0",
+          "after": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:122:frame:d99131cd6f7e95e0",
+          "rule": "C13",
+          "repeated": true,
+          "conserved": true,
+          "verdicts": {
+            "visible": "contradicted",
+            "silence": "confirmed"
+          }
+        },
+        {
+          "action": "ACTION6:33,24",
+          "owner": "sic_subset_experiment",
+          "reader": "sic_learn_scope_effects",
+          "before": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:122:frame:d99131cd6f7e95e0",
+          "after": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:123:frame:d99131cd6f7e95e0",
+          "rule": "C13",
+          "repeated": true,
+          "conserved": true,
+          "verdicts": {
+            "visible": "contradicted",
+            "silence": "confirmed"
+          }
+        },
+        {
+          "action": "ACTION6:42,24",
+          "owner": "sic_subset_experiment",
+          "reader": "sic_learn_scope_effects",
+          "before": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:123:frame:d99131cd6f7e95e0",
+          "after": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:124:frame:d99131cd6f7e95e0",
+          "rule": "C13",
+          "repeated": true,
+          "conserved": true,
+          "verdicts": {
+            "visible": "contradicted",
+            "silence": "confirmed"
+          }
+        },
+        {
+          "action": "ACTION6:21,30",
+          "owner": "sic_subset_experiment",
+          "reader": "sic_learn_scope_effects",
+          "before": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:124:frame:d99131cd6f7e95e0",
+          "after": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:125:frame:d99131cd6f7e95e0",
+          "rule": "C13",
+          "repeated": true,
+          "conserved": true,
+          "verdicts": {
+            "visible": "contradicted",
+            "silence": "confirmed"
+          }
+        },
+        {
+          "action": "ACTION6:30,30",
+          "owner": "sic_subset_experiment",
+          "reader": "sic_learn_scope_effects",
+          "before": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:125:frame:d99131cd6f7e95e0",
+          "after": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:126:frame:d99131cd6f7e95e0",
+          "rule": "C13",
+          "repeated": true,
+          "conserved": true,
+          "verdicts": {
+            "visible": "contradicted",
+            "silence": "confirmed"
+          }
+        },
+        {
+          "action": "ACTION6:24,33",
+          "owner": "sic_subset_experiment",
+          "reader": "sic_learn_scope_effects",
+          "before": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:126:frame:d99131cd6f7e95e0",
+          "after": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:127:frame:d99131cd6f7e95e0",
+          "rule": "C13",
+          "repeated": true,
+          "conserved": true,
+          "verdicts": {
+            "visible": "contradicted",
+            "silence": "confirmed"
+          }
+        },
+        {
+          "action": "ACTION6:42,36",
+          "owner": "sic_subset_experiment",
+          "reader": "sic_learn_scope_effects",
+          "before": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:127:frame:d99131cd6f7e95e0",
+          "after": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:128:frame:d99131cd6f7e95e0",
+          "rule": "C13",
+          "repeated": true,
+          "conserved": true,
+          "verdicts": {
+            "visible": "contradicted",
+            "silence": "confirmed"
+          }
+        },
+        {
+          "action": "ACTION6:30,42",
+          "owner": "sic_subset_experiment",
+          "reader": "sic_learn_scope_effects",
+          "before": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:128:frame:d99131cd6f7e95e0",
+          "after": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:129:frame:d99131cd6f7e95e0",
+          "rule": "C13",
+          "repeated": true,
+          "conserved": true,
+          "verdicts": {
+            "visible": "contradicted",
+            "silence": "confirmed"
+          }
+        },
+        {
+          "action": "ACTION6:30,45",
+          "owner": "sic_subset_experiment",
+          "reader": "sic_learn_scope_effects",
+          "before": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:129:frame:d99131cd6f7e95e0",
+          "after": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:130:frame:d99131cd6f7e95e0",
+          "rule": "C13",
+          "repeated": true,
+          "conserved": true,
+          "verdicts": {
+            "visible": "contradicted",
+            "silence": "confirmed"
+          }
+        },
+        {
+          "action": "ACTION6:42,45",
+          "owner": "sic_subset_experiment",
+          "reader": "sic_learn_scope_effects",
+          "before": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:130:frame:d99131cd6f7e95e0",
+          "after": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:131:frame:d99131cd6f7e95e0",
+          "rule": "C13",
+          "repeated": true,
+          "conserved": true,
+          "verdicts": {
+            "visible": "contradicted",
+            "silence": "confirmed"
+          }
+        },
+        {
+          "action": "ACTION6:23,50",
+          "owner": "sic_subset_experiment",
+          "reader": "sic_learn_scope_effects",
+          "before": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:131:frame:d99131cd6f7e95e0",
+          "after": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:132:frame:d99131cd6f7e95e0",
+          "rule": "C13",
+          "repeated": true,
+          "conserved": true,
+          "verdicts": {
+            "visible": "contradicted",
+            "silence": "confirmed"
+          }
+        },
+        {
+          "action": "ACTION6:26,50",
+          "owner": "sic_subset_experiment",
+          "reader": "sic_learn_scope_effects",
+          "before": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:132:frame:d99131cd6f7e95e0",
+          "after": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:133:frame:d99131cd6f7e95e0",
+          "rule": "C13",
+          "repeated": true,
+          "conserved": true,
+          "verdicts": {
+            "visible": "contradicted",
+            "silence": "confirmed"
+          }
+        },
+        {
+          "action": "ACTION6:29,50",
+          "owner": "sic_subset_experiment",
+          "reader": "sic_learn_scope_effects",
+          "before": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:133:frame:d99131cd6f7e95e0",
+          "after": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:134:frame:d99131cd6f7e95e0",
+          "rule": "C13",
+          "repeated": true,
+          "conserved": true,
+          "verdicts": {
+            "visible": "contradicted",
+            "silence": "confirmed"
+          }
+        },
+        {
+          "action": "ACTION6:32,50",
+          "owner": "sic_subset_experiment",
+          "reader": "sic_learn_scope_effects",
+          "before": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:134:frame:d99131cd6f7e95e0",
+          "after": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:135:frame:d99131cd6f7e95e0",
+          "rule": "C13",
+          "repeated": true,
+          "conserved": true,
+          "verdicts": {
+            "visible": "contradicted",
+            "silence": "confirmed"
+          }
+        },
+        {
+          "action": "ACTION6:35,50",
+          "owner": "sic_subset_experiment",
+          "reader": "sic_learn_scope_effects",
+          "before": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:135:frame:d99131cd6f7e95e0",
+          "after": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:136:frame:d99131cd6f7e95e0",
+          "rule": "C13",
+          "repeated": true,
+          "conserved": true,
+          "verdicts": {
+            "visible": "contradicted",
+            "silence": "confirmed"
+          }
+        },
+        {
+          "action": "ACTION6:38,50",
+          "owner": "sic_subset_experiment",
+          "reader": "sic_learn_scope_effects",
+          "before": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:136:frame:d99131cd6f7e95e0",
+          "after": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:137:frame:d99131cd6f7e95e0",
+          "rule": "C13",
+          "repeated": true,
+          "conserved": true,
+          "verdicts": {
+            "visible": "contradicted",
+            "silence": "confirmed"
+          }
+        },
+        {
+          "action": "ACTION6:23,53",
+          "owner": "sic_subset_experiment",
+          "reader": "sic_learn_scope_effects",
+          "before": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:137:frame:d99131cd6f7e95e0",
+          "after": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:138:frame:d99131cd6f7e95e0",
+          "rule": "C13",
+          "repeated": true,
+          "conserved": true,
+          "verdicts": {
+            "visible": "contradicted",
+            "silence": "confirmed"
+          }
+        },
+        {
+          "action": "ACTION6:26,53",
+          "owner": "sic_subset_experiment",
+          "reader": "sic_learn_scope_effects",
+          "before": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:138:frame:d99131cd6f7e95e0",
+          "after": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:139:frame:d99131cd6f7e95e0",
+          "rule": "C13",
+          "repeated": true,
+          "conserved": true,
+          "verdicts": {
+            "visible": "contradicted",
+            "silence": "confirmed"
+          }
+        },
+        {
+          "action": "ACTION6:29,53",
+          "owner": "sic_subset_experiment",
+          "reader": "sic_learn_scope_effects",
+          "before": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:139:frame:d99131cd6f7e95e0",
+          "after": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:140:frame:d99131cd6f7e95e0",
+          "rule": "C13",
+          "repeated": true,
+          "conserved": true,
+          "verdicts": {
+            "visible": "contradicted",
+            "silence": "confirmed"
+          }
+        },
+        {
+          "action": "ACTION6:32,53",
+          "owner": "sic_subset_experiment",
+          "reader": "sic_learn_scope_effects",
+          "before": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:140:frame:d99131cd6f7e95e0",
+          "after": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:141:frame:d99131cd6f7e95e0",
+          "rule": "C13",
+          "repeated": true,
+          "conserved": true,
+          "verdicts": {
+            "visible": "contradicted",
+            "silence": "confirmed"
+          }
+        },
+        {
+          "action": "ACTION6:35,53",
+          "owner": "sic_subset_experiment",
+          "reader": "sic_learn_scope_effects",
+          "before": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:141:frame:d99131cd6f7e95e0",
+          "after": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:142:frame:d99131cd6f7e95e0",
+          "rule": "C13",
+          "repeated": true,
+          "conserved": true,
+          "verdicts": {
+            "visible": "contradicted",
+            "silence": "confirmed"
+          }
+        },
+        {
+          "action": "ACTION6:38,53",
+          "owner": "sic_subset_experiment",
+          "reader": "sic_learn_scope_effects",
+          "before": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:142:frame:d99131cd6f7e95e0",
+          "after": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:143:frame:d99131cd6f7e95e0",
+          "rule": "C13",
+          "repeated": true,
+          "conserved": true,
+          "verdicts": {
+            "visible": "contradicted",
+            "silence": "confirmed"
+          }
+        }
+      ]
+    },
+    {
+      "geste": 145,
+      "niveau": 8,
+      "lecteur": "sic_learn_scope_effects",
+      "commande": "ACTION6:49,24",
+      "sélection": "sic_verify_slot_permutation",
+      "pixels": 8,
+      "références": [
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142
+      ],
+      "plateauIdentique": false,
+      "preuve": {
+        "action": "ACTION6:6,6",
+        "owner": "sic_subset_experiment",
+        "reader": "sic_learn_scope_effects",
+        "before": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:108:frame:d99131cd6f7e95e0",
+        "after": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:109:frame:d99131cd6f7e95e0",
+        "rule": "C13",
+        "repeated": false,
+        "conserved": true,
+        "verdicts": {
+          "visible": "contradicted",
+          "silence": "confirmed"
+        }
+      }
+    },
+    {
+      "geste": 146,
+      "niveau": 8,
+      "lecteur": "sic_learn_scope_effects",
+      "commande": "ACTION6:31,57",
+      "sélection": "sic_verify_slot_permutation",
+      "pixels": 137,
+      "références": [
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142
+      ],
+      "plateauIdentique": false,
+      "preuve": {
+        "action": "ACTION6:6,6",
+        "owner": "sic_subset_experiment",
+        "reader": "sic_learn_scope_effects",
+        "before": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:108:frame:d99131cd6f7e95e0",
+        "after": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:109:frame:d99131cd6f7e95e0",
+        "rule": "C13",
+        "repeated": false,
+        "conserved": true,
+        "verdicts": {
+          "visible": "contradicted",
+          "silence": "confirmed"
+        }
+      }
+    },
+    {
+      "geste": 147,
+      "niveau": 8,
+      "lecteur": "sic_learn_scope_effects",
+      "commande": "ACTION6:49,24",
+      "sélection": "sic_verify_slot_permutation",
+      "pixels": 9,
+      "références": [
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142
+      ],
+      "plateauIdentique": false,
+      "preuve": {
+        "action": "ACTION6:6,6",
+        "owner": "sic_subset_experiment",
+        "reader": "sic_learn_scope_effects",
+        "before": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:108:frame:d99131cd6f7e95e0",
+        "after": "sra-v6-87d48dc3-8301-40bc-b87f-55c99094e0fa:epoch:8:revision:109:frame:d99131cd6f7e95e0",
+        "rule": "C13",
+        "repeated": false,
+        "conserved": true,
+        "verdicts": {
+          "visible": "contradicted",
+          "silence": "confirmed"
+        }
+      }
+    }
+  ],
+  "CONN": [
+    {
+      "variant": "formes",
+      "acquisition": 16,
+      "origine": "sic_learn_visible_group_effects",
+      "lecteur": "sic_public_input_exploration",
+      "essais": [
+        {
+          "geste": 17,
+          "commande": "ACTION6:49,15",
+          "décision": {
+            "rule": "C13",
+            "action": "ACTION6:49,15",
+            "predictions": [
+              {
+                "action": "ACTION6:49,15",
+                "model": "site",
+                "outcome": "stable"
+              },
+              {
+                "action": "ACTION6:49,15",
+                "model": "extend",
+                "outcome": "changed"
+              }
+            ],
+            "original": "ACTION6:31,61",
+            "actionTested": "ACTION6:17,16",
+            "ref": "sra-v6-5199a4a8-4ae1-44f8-87a2-3db220c7f20a:epoch:1:revision:16:frame:65b2f27b975f3df0",
+            "evidence": "sra-v6-5199a4a8-4ae1-44f8-87a2-3db220c7f20a:epoch:1:revision:17:frame:3bee22081ecfabb2",
+            "extension": {
+              "role": {
+                "before": "65b2f27b975f3df0:ACTION6,ACTION7",
+                "after": "3bee22081ecfabb2:ACTION6,ACTION7",
+                "ref": "sra-v6-5199a4a8-4ae1-44f8-87a2-3db220c7f20a:epoch:1:revision:16:frame:65b2f27b975f3df0",
+                "evidence": "sra-v6-5199a4a8-4ae1-44f8-87a2-3db220c7f20a:epoch:1:revision:17:frame:3bee22081ecfabb2",
+                "actionTested": "ACTION6:17,16",
+                "width": 2,
+                "height": 2,
+                "vertical": true,
+                "empty": 5,
+                "ink": 11,
+                "side": -1,
+                "pitch": 3,
+                "support": 1,
+                "length": 3,
+                "origin": {
+                  "x": 15,
+                  "y": 13
+                },
+                "direction": {
+                  "x": 0,
+                  "y": 1
+                },
+                "verdicts": {
+                  "replaces": "contradicted",
+                  "extends": "confirmed"
+                }
+              },
+              "chosen": {
+                "action": "ACTION6:49,15",
+                "cell": {
+                  "x": 47,
+                  "y": 22
+                },
+                "direction": {
+                  "x": -1,
+                  "y": 0
+                },
+                "supported": true
+              },
+              "gaps": [
+                {
+                  "action": "ACTION6:49,15",
+                  "cell": {
+                    "x": 47,
+                    "y": 22
+                  },
+                  "direction": {
+                    "x": -1,
+                    "y": 0
+                  },
+                  "supported": true
+                },
+                {
+                  "action": "ACTION6:40,43",
+                  "cell": {
+                    "x": 38,
+                    "y": 38
+                  },
+                  "direction": {
+                    "x": 1,
+                    "y": 1
+                  },
+                  "supported": false
+                },
+                {
+                  "action": "ACTION6:52,43",
+                  "cell": {
+                    "x": 50,
+                    "y": 50
+                  },
+                  "direction": {
+                    "x": -1,
+                    "y": -1
+                  },
+                  "supported": true
+                },
+                {
+                  "action": "ACTION6:20,44",
+                  "cell": {
+                    "x": 18,
+                    "y": 41
+                  },
+                  "direction": {
+                    "x": -1,
+                    "y": 1
+                  },
+                  "supported": true
+                }
+              ],
+              "verdicts": {
+                "0": "confirmed",
+                "1": "contradicted",
+                "2": "confirmed",
+                "3": "confirmed"
+              }
+            },
+            "producer": "sic_learn_visible_group_effects"
+          },
+          "retour": "sra-v6-5199a4a8-4ae1-44f8-87a2-3db220c7f20a:epoch:1:revision:18:frame:5c06b44b776f046c",
+          "pixels": 11
+        },
+        {
+          "geste": 18,
+          "commande": "ACTION6:52,43",
+          "décision": {
+            "rule": "C13",
+            "action": "ACTION6:52,43",
+            "predictions": [
+              {
+                "action": "ACTION6:52,43",
+                "model": "site",
+                "outcome": "stable"
+              },
+              {
+                "action": "ACTION6:52,43",
+                "model": "extend",
+                "outcome": "changed"
+              }
+            ],
+            "original": "ACTION6:31,61",
+            "actionTested": "ACTION6:49,15",
+            "ref": "sra-v6-5199a4a8-4ae1-44f8-87a2-3db220c7f20a:epoch:1:revision:17:frame:3bee22081ecfabb2",
+            "evidence": "sra-v6-5199a4a8-4ae1-44f8-87a2-3db220c7f20a:epoch:1:revision:18:frame:5c06b44b776f046c",
+            "extension": {
+              "role": {
+                "actionTested": "ACTION6:49,15",
+                "after": "5c06b44b776f046c:ACTION6,ACTION7",
+                "before": "3bee22081ecfabb2:ACTION6,ACTION7",
+                "direction": {
+                  "x": -1,
+                  "y": 0
+                },
+                "empty": 5,
+                "evidence": "sra-v6-5199a4a8-4ae1-44f8-87a2-3db220c7f20a:epoch:1:revision:18:frame:5c06b44b776f046c",
+                "height": 2,
+                "ink": 11,
+                "length": 3,
+                "origin": {
+                  "x": 47,
+                  "y": 22
+                },
+                "pitch": 3,
+                "ref": "sra-v6-5199a4a8-4ae1-44f8-87a2-3db220c7f20a:epoch:1:revision:17:frame:3bee22081ecfabb2",
+                "side": -1,
+                "support": 1,
+                "verdicts": {
+                  "extend": "confirmed",
+                  "site": "contradicted"
+                },
+                "vertical": true,
+                "width": 2
+              },
+              "chosen": {
+                "action": "ACTION6:52,43",
+                "cell": {
+                  "x": 50,
+                  "y": 50
+                },
+                "direction": {
+                  "x": -1,
+                  "y": -1
+                },
+                "supported": true
+              },
+              "gaps": [
+                {
+                  "action": "ACTION6:40,43",
+                  "cell": {
+                    "x": 38,
+                    "y": 38
+                  },
+                  "direction": {
+                    "x": 1,
+                    "y": 1
+                  },
+                  "supported": false
+                },
+                {
+                  "action": "ACTION6:52,43",
+                  "cell": {
+                    "x": 50,
+                    "y": 50
+                  },
+                  "direction": {
+                    "x": -1,
+                    "y": -1
+                  },
+                  "supported": true
+                },
+                {
+                  "action": "ACTION6:20,44",
+                  "cell": {
+                    "x": 18,
+                    "y": 41
+                  },
+                  "direction": {
+                    "x": -1,
+                    "y": 1
+                  },
+                  "supported": true
+                }
+              ],
+              "verdicts": {
+                "0": "contradicted",
+                "1": "confirmed",
+                "2": "confirmed"
+              }
+            }
+          },
+          "retour": "sra-v6-5199a4a8-4ae1-44f8-87a2-3db220c7f20a:epoch:1:revision:19:frame:01d5523266246e65",
+          "pixels": 11
+        },
+        {
+          "geste": 19,
+          "commande": "ACTION6:20,44",
+          "décision": {
+            "rule": "C13",
+            "action": "ACTION6:20,44",
+            "predictions": [
+              {
+                "action": "ACTION6:20,44",
+                "model": "site",
+                "outcome": "stable"
+              },
+              {
+                "action": "ACTION6:20,44",
+                "model": "extend",
+                "outcome": "changed"
+              }
+            ],
+            "original": "ACTION6:31,61",
+            "actionTested": "ACTION6:52,43",
+            "ref": "sra-v6-5199a4a8-4ae1-44f8-87a2-3db220c7f20a:epoch:1:revision:18:frame:5c06b44b776f046c",
+            "evidence": "sra-v6-5199a4a8-4ae1-44f8-87a2-3db220c7f20a:epoch:1:revision:19:frame:01d5523266246e65",
+            "extension": {
+              "role": {
+                "actionTested": "ACTION6:52,43",
+                "after": "01d5523266246e65:ACTION6,ACTION7",
+                "before": "5c06b44b776f046c:ACTION6,ACTION7",
+                "direction": {
+                  "x": -1,
+                  "y": -1
+                },
+                "empty": 5,
+                "evidence": "sra-v6-5199a4a8-4ae1-44f8-87a2-3db220c7f20a:epoch:1:revision:19:frame:01d5523266246e65",
+                "height": 2,
+                "ink": 11,
+                "length": 3,
+                "origin": {
+                  "x": 50,
+                  "y": 50
+                },
+                "pitch": 3,
+                "ref": "sra-v6-5199a4a8-4ae1-44f8-87a2-3db220c7f20a:epoch:1:revision:18:frame:5c06b44b776f046c",
+                "side": -1,
+                "support": 1,
+                "verdicts": {
+                  "extend": "confirmed",
+                  "site": "contradicted"
+                },
+                "vertical": true,
+                "width": 2
+              },
+              "chosen": {
+                "action": "ACTION6:20,44",
+                "cell": {
+                  "x": 18,
+                  "y": 41
+                },
+                "direction": {
+                  "x": -1,
+                  "y": 1
+                },
+                "supported": true
+              },
+              "gaps": [
+                {
+                  "action": "ACTION6:20,44",
+                  "cell": {
+                    "x": 18,
+                    "y": 41
+                  },
+                  "direction": {
+                    "x": -1,
+                    "y": 1
+                  },
+                  "supported": true
+                }
+              ],
+              "verdicts": {
+                "0": "confirmed"
+              }
+            }
+          },
+          "retour": "sra-v6-5199a4a8-4ae1-44f8-87a2-3db220c7f20a:epoch:2:revision:20:frame:63edc3e807674cfc",
+          "pixels": 1041
+        }
+      ]
+    },
+    {
+      "variant": "transpose",
+      "acquisition": 5,
+      "origine": "sic_learn_visible_group_effects",
+      "lecteur": "sic_public_input_exploration",
+      "essais": [
+        {
+          "geste": 6,
+          "commande": "ACTION6:43,17",
+          "décision": {
+            "rule": "C13",
+            "action": "ACTION6:43,17",
+            "predictions": [
+              {
+                "action": "ACTION6:43,17",
+                "model": "site",
+                "outcome": "stable"
+              },
+              {
+                "action": "ACTION6:43,17",
+                "model": "extend",
+                "outcome": "changed"
+              }
+            ],
+            "original": "ACTION6:61,31",
+            "actionTested": "ACTION6:16,15",
+            "ref": "sra-v6-d657a2bf-0af1-459a-acf0-af762bf8085f:epoch:1:revision:5:frame:0c059ff98a12d9e1",
+            "evidence": "sra-v6-d657a2bf-0af1-459a-acf0-af762bf8085f:epoch:1:revision:6:frame:ee8c8d28eb4789a8",
+            "extension": {
+              "role": {
+                "before": "0c059ff98a12d9e1:ACTION6,ACTION7",
+                "after": "ee8c8d28eb4789a8:ACTION6,ACTION7",
+                "ref": "sra-v6-d657a2bf-0af1-459a-acf0-af762bf8085f:epoch:1:revision:5:frame:0c059ff98a12d9e1",
+                "evidence": "sra-v6-d657a2bf-0af1-459a-acf0-af762bf8085f:epoch:1:revision:6:frame:ee8c8d28eb4789a8",
+                "actionTested": "ACTION6:16,15",
+                "width": 2,
+                "height": 2,
+                "vertical": false,
+                "empty": 5,
+                "ink": 11,
+                "side": 1,
+                "pitch": 3,
+                "support": 1,
+                "length": 3,
+                "origin": {
+                  "x": 13,
+                  "y": 15
+                },
+                "direction": {
+                  "x": 1,
+                  "y": 0
+                },
+                "verdicts": {
+                  "replaces": "contradicted",
+                  "extends": "confirmed"
+                }
+              },
+              "chosen": {
+                "action": "ACTION6:43,17",
+                "cell": {
+                  "x": 41,
+                  "y": 18
+                },
+                "direction": {
+                  "x": 1,
+                  "y": -1
+                },
+                "supported": true
+              },
+              "gaps": [
+                {
+                  "action": "ACTION6:43,17",
+                  "cell": {
+                    "x": 41,
+                    "y": 18
+                  },
+                  "direction": {
+                    "x": 1,
+                    "y": -1
+                  },
+                  "supported": true
+                },
+                {
+                  "action": "ACTION6:16,46",
+                  "cell": {
+                    "x": 22,
+                    "y": 47
+                  },
+                  "direction": {
+                    "x": 0,
+                    "y": -1
+                  },
+                  "supported": true
+                },
+                {
+                  "action": "ACTION6:44,49",
+                  "cell": {
+                    "x": 50,
+                    "y": 50
+                  },
+                  "direction": {
+                    "x": -1,
+                    "y": -1
+                  },
+                  "supported": true
+                }
+              ],
+              "verdicts": {
+                "0": "confirmed",
+                "1": "confirmed",
+                "2": "confirmed"
+              }
+            },
+            "producer": "sic_learn_visible_group_effects",
+            "rival": "ACTION6:43,20"
+          },
+          "retour": "sra-v6-d657a2bf-0af1-459a-acf0-af762bf8085f:epoch:1:revision:7:frame:ee8c8d28eb4789a8",
+          "pixels": 0
+        },
+        {
+          "geste": 7,
+          "commande": "ACTION6:43,20",
+          "décision": {
+            "rule": "C13",
+            "action": "ACTION6:43,20",
+            "predictions": [
+              {
+                "action": "ACTION6:43,20",
+                "model": "site",
+                "outcome": "stable"
+              },
+              {
+                "action": "ACTION6:43,20",
+                "model": "extend",
+                "outcome": "changed"
+              }
+            ],
+            "original": "ACTION6:61,31",
+            "actionTested": "ACTION6:16,15",
+            "ref": "sra-v6-d657a2bf-0af1-459a-acf0-af762bf8085f:epoch:1:revision:5:frame:0c059ff98a12d9e1",
+            "evidence": "sra-v6-d657a2bf-0af1-459a-acf0-af762bf8085f:epoch:1:revision:6:frame:ee8c8d28eb4789a8",
+            "extension": {
+              "role": {
+                "before": "0c059ff98a12d9e1:ACTION6,ACTION7",
+                "after": "ee8c8d28eb4789a8:ACTION6,ACTION7",
+                "ref": "sra-v6-d657a2bf-0af1-459a-acf0-af762bf8085f:epoch:1:revision:5:frame:0c059ff98a12d9e1",
+                "evidence": "sra-v6-d657a2bf-0af1-459a-acf0-af762bf8085f:epoch:1:revision:6:frame:ee8c8d28eb4789a8",
+                "actionTested": "ACTION6:16,15",
+                "width": 2,
+                "height": 2,
+                "vertical": false,
+                "empty": 5,
+                "ink": 11,
+                "side": -1,
+                "pitch": 3,
+                "support": 1,
+                "length": 3,
+                "origin": {
+                  "x": 13,
+                  "y": 15
+                },
+                "direction": {
+                  "x": 1,
+                  "y": 0
+                },
+                "verdicts": {
+                  "replaces": "contradicted",
+                  "extends": "confirmed"
+                }
+              },
+              "chosen": {
+                "action": "ACTION6:43,20",
+                "cell": {
+                  "x": 41,
+                  "y": 18
+                },
+                "direction": {
+                  "x": 1,
+                  "y": -1
+                },
+                "supported": true
+              },
+              "gaps": [
+                {
+                  "action": "ACTION6:43,20",
+                  "cell": {
+                    "x": 41,
+                    "y": 18
+                  },
+                  "direction": {
+                    "x": 1,
+                    "y": -1
+                  },
+                  "supported": true
+                },
+                {
+                  "action": "ACTION6:44,40",
+                  "cell": {
+                    "x": 38,
+                    "y": 38
+                  },
+                  "direction": {
+                    "x": 1,
+                    "y": 1
+                  },
+                  "supported": false
+                },
+                {
+                  "action": "ACTION6:16,49",
+                  "cell": {
+                    "x": 22,
+                    "y": 47
+                  },
+                  "direction": {
+                    "x": 0,
+                    "y": -1
+                  },
+                  "supported": true
+                },
+                {
+                  "action": "ACTION6:44,52",
+                  "cell": {
+                    "x": 50,
+                    "y": 50
+                  },
+                  "direction": {
+                    "x": -1,
+                    "y": -1
+                  },
+                  "supported": true
+                }
+              ],
+              "verdicts": {
+                "0": "confirmed",
+                "1": "contradicted",
+                "2": "confirmed",
+                "3": "confirmed"
+              }
+            },
+            "producer": "sic_learn_visible_group_effects",
+            "objection": "sra-v6-d657a2bf-0af1-459a-acf0-af762bf8085f:epoch:1:revision:7:frame:ee8c8d28eb4789a8"
+          },
+          "retour": "sra-v6-d657a2bf-0af1-459a-acf0-af762bf8085f:epoch:1:revision:8:frame:dc72696e777b7ccc",
+          "pixels": 11
+        },
+        {
+          "geste": 8,
+          "commande": "ACTION6:16,49",
+          "décision": {
+            "rule": "C13",
+            "action": "ACTION6:16,49",
+            "predictions": [
+              {
+                "action": "ACTION6:16,49",
+                "model": "site",
+                "outcome": "stable"
+              },
+              {
+                "action": "ACTION6:16,49",
+                "model": "extend",
+                "outcome": "changed"
+              }
+            ],
+            "original": "ACTION6:61,31",
+            "actionTested": "ACTION6:43,20",
+            "ref": "sra-v6-d657a2bf-0af1-459a-acf0-af762bf8085f:epoch:1:revision:7:frame:ee8c8d28eb4789a8",
+            "evidence": "sra-v6-d657a2bf-0af1-459a-acf0-af762bf8085f:epoch:1:revision:8:frame:dc72696e777b7ccc",
+            "extension": {
+              "role": {
+                "actionTested": "ACTION6:43,20",
+                "after": "dc72696e777b7ccc:ACTION6,ACTION7",
+                "before": "ee8c8d28eb4789a8:ACTION6,ACTION7",
+                "direction": {
+                  "x": 1,
+                  "y": -1
+                },
+                "empty": 5,
+                "evidence": "sra-v6-d657a2bf-0af1-459a-acf0-af762bf8085f:epoch:1:revision:8:frame:dc72696e777b7ccc",
+                "height": 2,
+                "ink": 11,
+                "length": 3,
+                "origin": {
+                  "x": 41,
+                  "y": 18
+                },
+                "pitch": 3,
+                "ref": "sra-v6-d657a2bf-0af1-459a-acf0-af762bf8085f:epoch:1:revision:7:frame:ee8c8d28eb4789a8",
+                "side": -1,
+                "support": 1,
+                "verdicts": {
+                  "extend": "confirmed",
+                  "site": "contradicted"
+                },
+                "vertical": false,
+                "width": 2
+              },
+              "chosen": {
+                "action": "ACTION6:16,49",
+                "cell": {
+                  "x": 22,
+                  "y": 47
+                },
+                "direction": {
+                  "x": 0,
+                  "y": -1
+                },
+                "supported": true
+              },
+              "gaps": [
+                {
+                  "action": "ACTION6:44,40",
+                  "cell": {
+                    "x": 38,
+                    "y": 38
+                  },
+                  "direction": {
+                    "x": 1,
+                    "y": 1
+                  },
+                  "supported": false
+                },
+                {
+                  "action": "ACTION6:16,49",
+                  "cell": {
+                    "x": 22,
+                    "y": 47
+                  },
+                  "direction": {
+                    "x": 0,
+                    "y": -1
+                  },
+                  "supported": true
+                },
+                {
+                  "action": "ACTION6:44,52",
+                  "cell": {
+                    "x": 50,
+                    "y": 50
+                  },
+                  "direction": {
+                    "x": -1,
+                    "y": -1
+                  },
+                  "supported": true
+                }
+              ],
+              "verdicts": {
+                "0": "contradicted",
+                "1": "confirmed",
+                "2": "confirmed"
+              }
+            }
+          },
+          "retour": "sra-v6-d657a2bf-0af1-459a-acf0-af762bf8085f:epoch:1:revision:9:frame:6c9a4eaae096b491",
+          "pixels": 11
+        },
+        {
+          "geste": 9,
+          "commande": "ACTION6:44,52",
+          "décision": {
+            "rule": "C13",
+            "action": "ACTION6:44,52",
+            "predictions": [
+              {
+                "action": "ACTION6:44,52",
+                "model": "site",
+                "outcome": "stable"
+              },
+              {
+                "action": "ACTION6:44,52",
+                "model": "extend",
+                "outcome": "changed"
+              }
+            ],
+            "original": "ACTION6:61,31",
+            "actionTested": "ACTION6:16,49",
+            "ref": "sra-v6-d657a2bf-0af1-459a-acf0-af762bf8085f:epoch:1:revision:8:frame:dc72696e777b7ccc",
+            "evidence": "sra-v6-d657a2bf-0af1-459a-acf0-af762bf8085f:epoch:1:revision:9:frame:6c9a4eaae096b491",
+            "extension": {
+              "role": {
+                "actionTested": "ACTION6:16,49",
+                "after": "6c9a4eaae096b491:ACTION6,ACTION7",
+                "before": "dc72696e777b7ccc:ACTION6,ACTION7",
+                "direction": {
+                  "x": 0,
+                  "y": -1
+                },
+                "empty": 5,
+                "evidence": "sra-v6-d657a2bf-0af1-459a-acf0-af762bf8085f:epoch:1:revision:9:frame:6c9a4eaae096b491",
+                "height": 2,
+                "ink": 11,
+                "length": 3,
+                "origin": {
+                  "x": 22,
+                  "y": 47
+                },
+                "pitch": 3,
+                "ref": "sra-v6-d657a2bf-0af1-459a-acf0-af762bf8085f:epoch:1:revision:8:frame:dc72696e777b7ccc",
+                "side": -1,
+                "support": 1,
+                "verdicts": {
+                  "extend": "confirmed",
+                  "site": "contradicted"
+                },
+                "vertical": false,
+                "width": 2
+              },
+              "chosen": {
+                "action": "ACTION6:44,52",
+                "cell": {
+                  "x": 50,
+                  "y": 50
+                },
+                "direction": {
+                  "x": -1,
+                  "y": -1
+                },
+                "supported": true
+              },
+              "gaps": [
+                {
+                  "action": "ACTION6:44,40",
+                  "cell": {
+                    "x": 38,
+                    "y": 38
+                  },
+                  "direction": {
+                    "x": 1,
+                    "y": 1
+                  },
+                  "supported": false
+                },
+                {
+                  "action": "ACTION6:44,52",
+                  "cell": {
+                    "x": 50,
+                    "y": 50
+                  },
+                  "direction": {
+                    "x": -1,
+                    "y": -1
+                  },
+                  "supported": true
+                }
+              ],
+              "verdicts": {
+                "0": "contradicted",
+                "1": "confirmed"
+              }
+            }
+          },
+          "retour": "sra-v6-d657a2bf-0af1-459a-acf0-af762bf8085f:epoch:2:revision:10:frame:75149e06c65d653f",
+          "pixels": 1052
+        }
+      ]
+    }
+  ]
+}

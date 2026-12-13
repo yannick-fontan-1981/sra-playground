@@ -1,0 +1,711 @@
+[
+  {
+    "cas": "variante-0-0",
+    "bras": "complet",
+    "issue": "crédit",
+    "tests": 8,
+    "restants": [
+      4,
+      1
+    ],
+    "extractions": 23188,
+    "gestes": 65,
+    "continus": 41,
+    "appuis": [
+      15,
+      51
+    ]
+  },
+  {
+    "cas": "variante-0-0",
+    "bras": "sans-sonde",
+    "issue": "crédit",
+    "tests": 0,
+    "restants": [],
+    "extractions": 24657,
+    "gestes": 62,
+    "continus": 38,
+    "appuis": [
+      13,
+      45
+    ]
+  },
+  {
+    "cas": "variante-0-0",
+    "bras": "pair-prioritaire",
+    "issue": "crédit",
+    "tests": 3,
+    "restants": [
+      1
+    ],
+    "extractions": 24923,
+    "gestes": 66,
+    "continus": 40,
+    "appuis": [
+      17,
+      49
+    ]
+  },
+  {
+    "cas": "variante-0-1",
+    "bras": "complet",
+    "issue": "crédit",
+    "tests": 2,
+    "restants": [
+      1
+    ],
+    "extractions": 24923,
+    "gestes": 65,
+    "continus": 39,
+    "appuis": [
+      16,
+      48
+    ]
+  },
+  {
+    "cas": "variante-0-1",
+    "bras": "sans-sonde",
+    "issue": "crédit",
+    "tests": 0,
+    "restants": [],
+    "extractions": 24953,
+    "gestes": 63,
+    "continus": 39,
+    "appuis": [
+      14,
+      46
+    ]
+  },
+  {
+    "cas": "variante-0-1",
+    "bras": "pair-prioritaire",
+    "issue": "crédit",
+    "tests": 2,
+    "restants": [
+      1
+    ],
+    "extractions": 24923,
+    "gestes": 65,
+    "continus": 39,
+    "appuis": [
+      16,
+      48
+    ]
+  },
+  {
+    "cas": "variante-0-2",
+    "bras": "complet",
+    "issue": "crédit",
+    "tests": 8,
+    "restants": [
+      4,
+      1
+    ],
+    "extractions": 26962,
+    "gestes": 66,
+    "continus": 41,
+    "appuis": [
+      15,
+      52
+    ]
+  },
+  {
+    "cas": "variante-0-2",
+    "bras": "sans-sonde",
+    "issue": "crédit",
+    "tests": 0,
+    "restants": [],
+    "extractions": 25123,
+    "gestes": 64,
+    "continus": 40,
+    "appuis": [
+      15,
+      47
+    ]
+  },
+  {
+    "cas": "variante-0-2",
+    "bras": "pair-prioritaire",
+    "issue": "crédit",
+    "tests": 3,
+    "restants": [
+      1
+    ],
+    "extractions": 24923,
+    "gestes": 66,
+    "continus": 40,
+    "appuis": [
+      17,
+      49
+    ]
+  },
+  {
+    "cas": "variante-1-0",
+    "bras": "complet",
+    "issue": "crédit",
+    "tests": 9,
+    "restants": [
+      4,
+      1
+    ],
+    "extractions": 24651,
+    "gestes": 69,
+    "continus": 45,
+    "appuis": [
+      17,
+      55
+    ]
+  },
+  {
+    "cas": "variante-1-0",
+    "bras": "sans-sonde",
+    "issue": "crédit",
+    "tests": 0,
+    "restants": [],
+    "extractions": 29397,
+    "gestes": 63,
+    "continus": 38,
+    "appuis": [
+      14,
+      46
+    ]
+  },
+  {
+    "cas": "variante-1-0",
+    "bras": "pair-prioritaire",
+    "issue": "crédit",
+    "tests": 4,
+    "restants": [
+      1
+    ],
+    "extractions": 30955,
+    "gestes": 71,
+    "continus": 41,
+    "appuis": [
+      23,
+      53
+    ]
+  },
+  {
+    "cas": "variante-1-1",
+    "bras": "complet",
+    "issue": "crédit",
+    "tests": 9,
+    "restants": [
+      4,
+      1
+    ],
+    "extractions": 23431,
+    "gestes": 68,
+    "continus": 44,
+    "appuis": [
+      16,
+      54
+    ]
+  },
+  {
+    "cas": "variante-1-1",
+    "bras": "sans-sonde",
+    "issue": "crédit",
+    "tests": 0,
+    "restants": [],
+    "extractions": 29596,
+    "gestes": 64,
+    "continus": 39,
+    "appuis": [
+      15,
+      47
+    ]
+  },
+  {
+    "cas": "variante-1-1",
+    "bras": "pair-prioritaire",
+    "issue": "crédit",
+    "tests": 3,
+    "restants": [
+      1
+    ],
+    "extractions": 30955,
+    "gestes": 70,
+    "continus": 40,
+    "appuis": [
+      22,
+      52
+    ]
+  },
+  {
+    "cas": "variante-1-2",
+    "bras": "complet",
+    "issue": "crédit",
+    "tests": 2,
+    "restants": [
+      1
+    ],
+    "extractions": 30955,
+    "gestes": 69,
+    "continus": 39,
+    "appuis": [
+      21,
+      51
+    ]
+  },
+  {
+    "cas": "variante-1-2",
+    "bras": "sans-sonde",
+    "issue": "crédit",
+    "tests": 0,
+    "restants": [],
+    "extractions": 26156,
+    "gestes": 65,
+    "continus": 40,
+    "appuis": [
+      16,
+      48
+    ]
+  },
+  {
+    "cas": "variante-1-2",
+    "bras": "pair-prioritaire",
+    "issue": "crédit",
+    "tests": 2,
+    "restants": [
+      1
+    ],
+    "extractions": 30955,
+    "gestes": 69,
+    "continus": 39,
+    "appuis": [
+      21,
+      51
+    ]
+  },
+  {
+    "cas": "variante-2-0",
+    "bras": "complet",
+    "issue": "crédit",
+    "tests": 10,
+    "restants": [
+      4,
+      1
+    ],
+    "extractions": 25366,
+    "gestes": 71,
+    "continus": 47,
+    "appuis": [
+      19,
+      57
+    ]
+  },
+  {
+    "cas": "variante-2-0",
+    "bras": "sans-sonde",
+    "issue": "crédit",
+    "tests": 0,
+    "restants": [],
+    "extractions": 33826,
+    "gestes": 64,
+    "continus": 39,
+    "appuis": [
+      15,
+      47
+    ]
+  },
+  {
+    "cas": "variante-2-0",
+    "bras": "pair-prioritaire",
+    "issue": "crédit",
+    "tests": 5,
+    "restants": [
+      1
+    ],
+    "extractions": 35554,
+    "gestes": 70,
+    "continus": 41,
+    "appuis": [
+      25,
+      56
+    ]
+  },
+  {
+    "cas": "variante-2-1",
+    "bras": "complet",
+    "issue": "crédit",
+    "tests": 10,
+    "restants": [
+      4,
+      1
+    ],
+    "extractions": 24152,
+    "gestes": 71,
+    "continus": 47,
+    "appuis": [
+      19,
+      57
+    ]
+  },
+  {
+    "cas": "variante-2-1",
+    "bras": "sans-sonde",
+    "issue": "crédit",
+    "tests": 0,
+    "restants": [],
+    "extractions": 34025,
+    "gestes": 65,
+    "continus": 40,
+    "appuis": [
+      16,
+      48
+    ]
+  },
+  {
+    "cas": "variante-2-1",
+    "bras": "pair-prioritaire",
+    "issue": "crédit",
+    "tests": 4,
+    "restants": [
+      1
+    ],
+    "extractions": 35554,
+    "gestes": 69,
+    "continus": 40,
+    "appuis": [
+      24,
+      55
+    ]
+  },
+  {
+    "cas": "variante-2-2",
+    "bras": "complet",
+    "issue": "crédit",
+    "tests": 10,
+    "restants": [
+      4,
+      1
+    ],
+    "extractions": 23372,
+    "gestes": 71,
+    "continus": 47,
+    "appuis": [
+      19,
+      57
+    ]
+  },
+  {
+    "cas": "variante-2-2",
+    "bras": "sans-sonde",
+    "issue": "crédit",
+    "tests": 0,
+    "restants": [],
+    "extractions": 34534,
+    "gestes": 66,
+    "continus": 41,
+    "appuis": [
+      17,
+      49
+    ]
+  },
+  {
+    "cas": "variante-2-2",
+    "bras": "pair-prioritaire",
+    "issue": "crédit",
+    "tests": 3,
+    "restants": [
+      1
+    ],
+    "extractions": 35554,
+    "gestes": 68,
+    "continus": 39,
+    "appuis": [
+      23,
+      54
+    ]
+  },
+  {
+    "cas": "carte-15-5",
+    "bras": "complet",
+    "issue": "crédit",
+    "tests": 9,
+    "restants": [
+      4,
+      1
+    ],
+    "extractions": 20014,
+    "gestes": 72,
+    "continus": 44,
+    "appuis": [
+      17,
+      53
+    ]
+  },
+  {
+    "cas": "carte-15-5",
+    "bras": "sans-sonde",
+    "issue": "crédit",
+    "tests": 0,
+    "restants": [],
+    "extractions": 29287,
+    "gestes": 64,
+    "continus": 37,
+    "appuis": [
+      14,
+      45
+    ]
+  },
+  {
+    "cas": "carte-15-5",
+    "bras": "pair-prioritaire",
+    "issue": "crédit",
+    "tests": 3,
+    "restants": [
+      1
+    ],
+    "extractions": 28053,
+    "gestes": 73,
+    "continus": 38,
+    "appuis": [
+      20,
+      54
+    ]
+  },
+  {
+    "cas": "carte-15-6",
+    "bras": "complet",
+    "issue": "crédit",
+    "tests": 9,
+    "restants": [
+      4,
+      1
+    ],
+    "extractions": 26834,
+    "gestes": 71,
+    "continus": 45,
+    "appuis": [
+      16,
+      55
+    ]
+  },
+  {
+    "cas": "carte-15-6",
+    "bras": "sans-sonde",
+    "issue": "crédit",
+    "tests": 0,
+    "restants": [],
+    "extractions": 30658,
+    "gestes": 68,
+    "continus": 40,
+    "appuis": [
+      15,
+      52
+    ]
+  },
+  {
+    "cas": "carte-15-6",
+    "bras": "pair-prioritaire",
+    "issue": "crédit",
+    "tests": 3,
+    "restants": [
+      1
+    ],
+    "extractions": 32183,
+    "gestes": 73,
+    "continus": 44,
+    "appuis": [
+      18,
+      57
+    ]
+  },
+  {
+    "cas": "carte-16-5",
+    "bras": "complet",
+    "issue": "crédit",
+    "tests": 9,
+    "restants": [
+      4,
+      1
+    ],
+    "extractions": 20021,
+    "gestes": 72,
+    "continus": 44,
+    "appuis": [
+      17,
+      53
+    ]
+  },
+  {
+    "cas": "carte-16-5",
+    "bras": "sans-sonde",
+    "issue": "crédit",
+    "tests": 0,
+    "restants": [],
+    "extractions": 29293,
+    "gestes": 64,
+    "continus": 37,
+    "appuis": [
+      14,
+      45
+    ]
+  },
+  {
+    "cas": "carte-16-5",
+    "bras": "pair-prioritaire",
+    "issue": "crédit",
+    "tests": 3,
+    "restants": [
+      1
+    ],
+    "extractions": 28060,
+    "gestes": 73,
+    "continus": 38,
+    "appuis": [
+      20,
+      54
+    ]
+  },
+  {
+    "cas": "carte-16-6",
+    "bras": "complet",
+    "issue": "crédit",
+    "tests": 9,
+    "restants": [
+      4,
+      1
+    ],
+    "extractions": 26840,
+    "gestes": 71,
+    "continus": 45,
+    "appuis": [
+      16,
+      55
+    ]
+  },
+  {
+    "cas": "carte-16-6",
+    "bras": "sans-sonde",
+    "issue": "crédit",
+    "tests": 0,
+    "restants": [],
+    "extractions": 30663,
+    "gestes": 68,
+    "continus": 40,
+    "appuis": [
+      15,
+      52
+    ]
+  },
+  {
+    "cas": "carte-16-6",
+    "bras": "pair-prioritaire",
+    "issue": "crédit",
+    "tests": 3,
+    "restants": [
+      1
+    ],
+    "extractions": 32190,
+    "gestes": 73,
+    "continus": 44,
+    "appuis": [
+      18,
+      57
+    ]
+  },
+  {
+    "cas": "carte-17-5",
+    "bras": "complet",
+    "issue": "crédit",
+    "tests": 9,
+    "restants": [
+      4,
+      1
+    ],
+    "extractions": 19541,
+    "gestes": 71,
+    "continus": 43,
+    "appuis": [
+      17,
+      52
+    ]
+  },
+  {
+    "cas": "carte-17-5",
+    "bras": "sans-sonde",
+    "issue": "crédit",
+    "tests": 0,
+    "restants": [],
+    "extractions": 28653,
+    "gestes": 63,
+    "continus": 36,
+    "appuis": [
+      14,
+      44
+    ]
+  },
+  {
+    "cas": "carte-17-5",
+    "bras": "pair-prioritaire",
+    "issue": "crédit",
+    "tests": 3,
+    "restants": [
+      1
+    ],
+    "extractions": 27580,
+    "gestes": 72,
+    "continus": 37,
+    "appuis": [
+      20,
+      53
+    ]
+  },
+  {
+    "cas": "carte-17-6",
+    "bras": "complet",
+    "issue": "crédit",
+    "tests": 9,
+    "restants": [
+      4,
+      1
+    ],
+    "extractions": 26200,
+    "gestes": 70,
+    "continus": 44,
+    "appuis": [
+      16,
+      54
+    ]
+  },
+  {
+    "cas": "carte-17-6",
+    "bras": "sans-sonde",
+    "issue": "crédit",
+    "tests": 0,
+    "restants": [],
+    "extractions": 30183,
+    "gestes": 67,
+    "continus": 39,
+    "appuis": [
+      15,
+      51
+    ]
+  },
+  {
+    "cas": "carte-17-6",
+    "bras": "pair-prioritaire",
+    "issue": "crédit",
+    "tests": 3,
+    "restants": [
+      1
+    ],
+    "extractions": 31710,
+    "gestes": 72,
+    "continus": 43,
+    "appuis": [
+      18,
+      56
+    ]
+  },
+  {
+    "cas": "contradiction",
+    "bras": "complet",
+    "issue": "actor_outcome_contradicted",
+    "geste": 3
+  }
+]

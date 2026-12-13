@@ -10,7 +10,8 @@ import {pathToFileURL} from 'node:url';
 import {createServer} from 'vite';
 
 const {chromium} = await import(process.env.PLAYWRIGHT_MODULE ? pathToFileURL(process.env.PLAYWRIGHT_MODULE).href : 'playwright');
-const panel=process.argv[4]==='--lot3-panel';
+const series26=process.argv[4]==='--lot3-series26';
+const panel=series26 || process.argv[4]==='--lot3-panel';
 const physical=process.argv[4]==='--physical';
 const [folder, out] = process.argv.slice(2,4).map(x=>resolve(x));
 const read = name=>readFileSync(join(folder,name));
@@ -55,7 +56,11 @@ try {
   };
   const ids=new Set(cases.map(x=>x.game+'-'+x.sequence));
   assert.equal(cases.length,ids.size);
-  if(panel) {
+  if(series26) {
+    assert.equal(sourceSha,process.env.S26_RETAINED||result.git);
+    assert.ok(cases.length);
+    assert.deepEqual([...ids],JSON.parse(read('expected-slice.json')));
+  } else if(panel) {
     assert.equal(result.git,sourceSha);
     const targets=JSON.parse(readFileSync('docs/diagnostics/sic-clarity-lot-3/panel-targets-25.json'));
     assert.ok(requestedGames.length);
@@ -87,8 +92,16 @@ try {
           const fields=[...row.querySelectorAll('[data-sic-explanation-field]')].slice(0,3).map(s=>({
             name:s.dataset.sicExplanationField, status:s.dataset.sicExplanation, text:s.textContent,
             color:getComputedStyle(s).color, variant:s.dataset.sicReviewVariant}));
-          const images=[...row.querySelectorAll('canvas')].map(c=>({w:c.width,h:c.height,
-            rgba:Array.from(c.getContext('2d').getImageData(0,0,c.width,c.height).data)}));
+          const images=[...row.querySelectorAll('canvas')].map(c=>{
+            // A large comparison canvas can exceed Chromium's argument limit.
+            // Encode once, after concatenating the bytes, to avoid padding between blocks.
+            const bytes=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
+            let binary='';
+            for(let start=0;start<bytes.length;start+=8192) {
+              binary+=String.fromCharCode(...bytes.subarray(start,start+8192));
+            }
+            return {w:c.width,h:c.height,rgba:btoa(binary)};
+          });
           const links=[...row.querySelectorAll('button.sic-resolution-evidence-link')].map(b=>b.textContent);
           return {fields,images,links};
         });
@@ -112,7 +125,7 @@ try {
             const color=payload.palette[i]??'#000000';
             return [1,3,5].map(start=>parseInt(color.slice(start,start+2),16)).concat(255);
           })));
-          assert.ok(display.images.some(x=>x.w===rows[0].length && x.h===rows.length && expectedBytes.equals(Buffer.from(x.rgba))),
+          assert.ok(display.images.some(x=>x.w===rows[0].length && x.h===rows.length && expectedBytes.equals(Buffer.from(x.rgba,'base64'))),
             'decision or observation canvas does not reproduce its public pixels');
           result.images++;v.images++;
         }
@@ -172,6 +185,7 @@ try {
   result.verified=true;
 } finally {
   save();
+  if(series26)console.log('BROWSER26 '+JSON.stringify({...result,cases:result.cases.map(c=>[c.game,c.action])}));
   if(physical)console.log('S17_VIEWER '+JSON.stringify({verified:result.verified,fields:result.fields,images:result.images,links:result.links,colors:result.colors,errors:result.errors,registry:result.registry,git:result.git,cases:result.cases.map(c=>[c.game,c.action,c.images,c.links.length])}));
   await browser?.close();
   await server.close();

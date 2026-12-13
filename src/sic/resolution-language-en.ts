@@ -1,3 +1,5 @@
+import { untriedInputReason } from './clarity-continuity.ts';
+import { relayCarryReading } from './relay-carry-reading.ts';
 import { channelPigmentName } from './channel-pigment-name.ts';
 import { outlineResultText } from './outline-reading.ts';
 import { routeResultText } from './object-route-reading.ts';
@@ -18,6 +20,12 @@ import type { ResolutionLevel, ResolutionStep } from './resolution-summary.ts';
 export function resolutionSentence(clause: Clause | undefined, palette: readonly string[] = [],
   choice?: CapturedChoiceRationale): string | undefined {
   if (!clause) return;
+  if (choice) {
+    const tie = untriedInputReason(choice, clause);
+    if (tie) return renderSentence(tie, palette);
+    const reading = relayCarryReading(choice, clause, palette);
+    if (reading) return reading;
+  }
   if (choice && clause.kind === 'sentences') {
     const measured = squareResultText(choice,clause,palette) ?? supportResultText(choice,clause,palette)
       ?? passageResultText(choice,clause,palette)

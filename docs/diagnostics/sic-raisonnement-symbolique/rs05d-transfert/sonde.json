@@ -1,0 +1,226 @@
+{
+  "jeux": 109,
+  "observations": 19768,
+  "clics": 5702,
+  "changementsComparables": 4956,
+  "discontinuités": [
+    {
+      "code": "SS08",
+      "geste": 379,
+      "attendu": 2,
+      "mesuré": 43
+    },
+    {
+      "code": "SS09",
+      "geste": 648,
+      "attendu": 29,
+      "mesuré": 97
+    }
+  ],
+  "acquisitions": [
+    {
+      "code": "RECR",
+      "niveau": 1,
+      "geste": 2,
+      "producteur": "sic_ordered_replenishment"
+    },
+    {
+      "code": "RECR",
+      "niveau": 2,
+      "geste": 24,
+      "producteur": "sic_public_input_exploration"
+    },
+    {
+      "code": "RECR",
+      "niveau": 2,
+      "geste": 25,
+      "producteur": "sic_ordered_replenishment"
+    },
+    {
+      "code": "RECR",
+      "niveau": 2,
+      "geste": 31,
+      "producteur": "sic_public_input_exploration"
+    },
+    {
+      "code": "RECR",
+      "niveau": 3,
+      "geste": 34,
+      "producteur": "sic_ordered_replenishment"
+    },
+    {
+      "code": "RECR",
+      "niveau": 3,
+      "geste": 35,
+      "producteur": "sic_ordered_replenishment"
+    },
+    {
+      "code": "RECR",
+      "niveau": 3,
+      "geste": 37,
+      "producteur": "sic_ordered_replenishment"
+    },
+    {
+      "code": "RECR",
+      "niveau": 3,
+      "geste": 62,
+      "producteur": "sic_public_input_exploration"
+    },
+    {
+      "code": "RECR",
+      "niveau": 4,
+      "geste": 65,
+      "producteur": "sic_ordered_replenishment"
+    },
+    {
+      "code": "RECR",
+      "niveau": 4,
+      "geste": 66,
+      "producteur": "sic_ordered_replenishment"
+    },
+    {
+      "code": "RECR",
+      "niveau": 4,
+      "geste": 68,
+      "producteur": "sic_ordered_replenishment"
+    },
+    {
+      "code": "RECR",
+      "niveau": 4,
+      "geste": 69,
+      "producteur": "sic_ordered_replenishment"
+    },
+    {
+      "code": "RECR",
+      "niveau": 4,
+      "geste": 73,
+      "producteur": "sic_test_prepared_effects"
+    },
+    {
+      "code": "RECR",
+      "niveau": 5,
+      "geste": 76,
+      "producteur": "sic_ordered_replenishment"
+    },
+    {
+      "code": "RECR",
+      "niveau": 5,
+      "geste": 77,
+      "producteur": "sic_ordered_replenishment"
+    },
+    {
+      "code": "RECR",
+      "niveau": 5,
+      "geste": 79,
+      "producteur": "sic_ordered_replenishment"
+    },
+    {
+      "code": "RECR",
+      "niveau": 5,
+      "geste": 80,
+      "producteur": "sic_ordered_replenishment"
+    },
+    {
+      "code": "RECR",
+      "niveau": 5,
+      "geste": 83,
+      "producteur": "sic_test_prepared_effects"
+    },
+    {
+      "code": "RECR",
+      "niveau": 5,
+      "geste": 86,
+      "producteur": "sic_test_prepared_effects"
+    },
+    {
+      "code": "RECR",
+      "niveau": 5,
+      "geste": 88,
+      "producteur": "sic_test_prepared_effects"
+    },
+    {
+      "code": "RECR",
+      "niveau": 6,
+      "geste": 93,
+      "producteur": "sic_test_prepared_effects"
+    },
+    {
+      "code": "RECR",
+      "niveau": 6,
+      "geste": 94,
+      "producteur": "sic_ordered_replenishment"
+    },
+    {
+      "code": "RECR",
+      "niveau": 6,
+      "geste": 113,
+      "producteur": "sic_public_input_exploration"
+    },
+    {
+      "code": "RECR",
+      "niveau": 6,
+      "geste": 114,
+      "producteur": "sic_ordered_replenishment"
+    },
+    {
+      "code": "RECR",
+      "niveau": 6,
+      "geste": 116,
+      "producteur": "sic_ordered_replenishment"
+    },
+    {
+      "code": "RECR",
+      "niveau": 6,
+      "geste": 123,
+      "producteur": "sic_public_input_exploration"
+    },
+    {
+      "code": "RECR",
+      "niveau": 6,
+      "geste": 125,
+      "producteur": "sic_ordered_replenishment"
+    },
+    {
+      "code": "RECR",
+      "niveau": 6,
+      "geste": 132,
+      "producteur": "sic_public_input_exploration"
+    },
+    {
+      "code": "RECR",
+      "niveau": 6,
+      "geste": 133,
+      "producteur": "sic_public_input_exploration"
+    },
+    {
+      "code": "S5I5",
+      "niveau": 6,
+      "geste": 147,
+      "producteur": "sic_route_by_measured_extensions"
+    },
+    {
+      "code": "S5I5",
+      "niveau": 6,
+      "geste": 148,
+      "producteur": "sic_route_by_measured_extensions"
+    },
+    {
+      "code": "S5I5",
+      "niveau": 6,
+      "geste": 149,
+      "producteur": "sic_route_by_measured_extensions"
+    },
+    {
+      "code": "S5I5",
+      "niveau": 6,
+      "geste": 156,
+      "producteur": "sic_route_by_measured_extensions"
+    },
+    {
+      "code": "S5I5",
+      "niveau": 6,
+      "geste": 159,
+      "producteur": "sic_route_by_measured_extensions"
+    }
+  ]
+}

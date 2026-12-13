@@ -1,0 +1,1153 @@
+{
+  "SS01": {
+    "prepared.cursor_verify": {
+      "Observed": 1,
+      "fullOrange": 0,
+      "pixelReturns": 1
+    },
+    "input.encounter_order.input_order": {
+      "Observed": 1,
+      "fullOrange": 0,
+      "pixelReturns": 1
+    },
+    "travel.reach_mark_before_contact": {
+      "Observed": 18,
+      "fullOrange": 0,
+      "Why": 15
+    },
+    "travel.switch_on_changed_surface": {
+      "Observed": 4,
+      "fullOrange": 0
+    },
+    "travel.reuse_switch": {
+      "Observed": 1,
+      "fullOrange": 0
+    },
+    "prepared.recheck_witnessed_preview": {
+      "Why": 5,
+      "fullOrange": 0,
+      "Observed": 2,
+      "pixelReturns": 2
+    },
+    "prepared.test_terminal_contact": {
+      "Why": 5,
+      "fullOrange": 0
+    },
+    "prepared.prepare_object_displacement": {
+      "Why": 12,
+      "fullOrange": 0,
+      "Observed": 3
+    },
+    "prepared.reach_contact_stance": {
+      "Observed": 3,
+      "fullOrange": 0,
+      "Why": 5,
+      "pixelReturns": 1
+    },
+    "prepared.reuse_witnessed_access": {
+      "Observed": 6,
+      "fullOrange": 0
+    },
+    "prepared.prepare_boundary_support": {
+      "Why": 2,
+      "Observed": 3,
+      "fullOrange": 0
+    },
+    "travel.unmapped_direction": {
+      "Why": 1,
+      "fullOrange": 0
+    },
+    "travel.rank_contact": {
+      "Why": 11,
+      "fullOrange": 0,
+      "Observed": 6
+    },
+    "prepared.test_aligned_transfer": {
+      "Why": 1,
+      "fullOrange": 0
+    }
+  },
+  "SS05": {
+    "carry.measure_direction_with_outline": {
+      "Observed": 1,
+      "fullOrange": 0,
+      "pixelReturns": 1
+    },
+    "carry.leave_piece_holding_control": {
+      "Why": 4,
+      "fullOrange": 0,
+      "Observed": 11
+    },
+    "carry.approach_unmeasured_control": {
+      "Why": 7,
+      "fullOrange": 0
+    },
+    "carry.measure_prepared_control_access": {
+      "Why": 2,
+      "fullOrange": 0
+    },
+    "carry.reuse_feasible_carry_route": {
+      "Why": 20,
+      "fullOrange": 0,
+      "Observed": 9,
+      "Check": 1
+    },
+    "carry.prepare_unmeasured_crossing_control": {
+      "Why": 2,
+      "fullOrange": 0,
+      "Observed": 1
+    },
+    "carry.place_crossing_support": {
+      "Observed": 6,
+      "fullOrange": 0,
+      "Why": 11
+    },
+    "carry.use_supported_landing": {
+      "Observed": 1,
+      "fullOrange": 0
+    },
+    "carry.reuse_measured_reflection": {
+      "Why": 1,
+      "fullOrange": 0
+    }
+  },
+  "LF52": {
+    "visible_reduction.select_route_source": {
+      "Observed": 4,
+      "fullOrange": 0,
+      "pixelReturns": 4
+    },
+    "visible_reduction.execute_route_jump": {
+      "Observed": 4,
+      "fullOrange": 0,
+      "pixelReturns": 3
+    },
+    "carriers.measure_required_motion": {
+      "Why": 8,
+      "Check": 8,
+      "Observed": 8,
+      "fullOrange": 8,
+      "pixelReturns": 8
+    },
+    "carriers.move_solve": {
+      "Why": 178,
+      "Check": 167,
+      "fullOrange": 160,
+      "Observed": 170,
+      "pixelReturns": 170
+    },
+    "carriers.select_reachable_jump": {
+      "Why": 179,
+      "fullOrange": 161,
+      "Check": 161,
+      "Observed": 178,
+      "pixelReturns": 178
+    },
+    "carriers.remove_crossed_piece": {
+      "Why": 38,
+      "Check": 38,
+      "fullOrange": 12,
+      "Observed": 12,
+      "pixelReturns": 3
+    },
+    "carriers.move_reveal": {
+      "Why": 115,
+      "fullOrange": 105,
+      "Check": 107,
+      "Observed": 112,
+      "pixelReturns": 112
+    },
+    "prepared.recheck_witnessed_preview": {
+      "Why": 2,
+      "Check": 2,
+      "Observed": 2,
+      "fullOrange": 2,
+      "pixelReturns": 2
+    },
+    "input.encounter_order.input_order": {
+      "Why": 2,
+      "Check": 2,
+      "Observed": 2,
+      "fullOrange": 2,
+      "pixelReturns": 2
+    },
+    "carriers.move_reduce": {
+      "Why": 26,
+      "Check": 26,
+      "fullOrange": 25,
+      "Observed": 25,
+      "pixelReturns": 25
+    },
+    "carriers.reuse_preserved_support": {
+      "Why": 140,
+      "Check": 140,
+      "fullOrange": 5,
+      "Observed": 5,
+      "pixelReturns": 5
+    },
+    "carriers.test_preserved_pair": {
+      "Why": 1,
+      "Check": 1,
+      "Observed": 1,
+      "fullOrange": 1,
+      "pixelReturns": 1
+    },
+    "carriers.reveal_jump_endpoints": {
+      "Why": 7,
+      "Check": 7,
+      "Observed": 7,
+      "fullOrange": 7,
+      "pixelReturns": 7
+    },
+    "carriers.move_survey_ingress": {
+      "Why": 8,
+      "Check": 8,
+      "Observed": 8,
+      "fullOrange": 8,
+      "pixelReturns": 8
+    }
+  },
+  "KA59": {
+    "contacts.park_before_selection": {
+      "Why": 55,
+      "Check": 55,
+      "Observed": 55,
+      "fullOrange": 55,
+      "pixelReturns": 55
+    },
+    "contacts.prepare_reachable_transfer": {
+      "Why": 115,
+      "Check": 115,
+      "Observed": 115,
+      "fullOrange": 115,
+      "pixelReturns": 115
+    },
+    "contacts.test_transfer_across_separator": {
+      "Why": 1,
+      "Observed": 1,
+      "fullOrange": 0,
+      "pixelReturns": 1
+    },
+    "contacts.follow_complete_fitting_route": {
+      "Why": 34,
+      "Check": 34,
+      "Observed": 34,
+      "fullOrange": 34,
+      "pixelReturns": 27
+    },
+    "contacts.select_next_contributor": {
+      "Why": 20,
+      "Observed": 20,
+      "fullOrange": 0,
+      "pixelReturns": 20
+    },
+    "contacts.reuse_measured_transfer": {
+      "Why": 15,
+      "Observed": 15,
+      "fullOrange": 2,
+      "pixelReturns": 15,
+      "Check": 2
+    },
+    "contacts.sample_unmeasured_rhythm": {
+      "Why": 5,
+      "Check": 5,
+      "Observed": 5,
+      "fullOrange": 5,
+      "pixelReturns": 5
+    },
+    "contacts.detour_for_complete_fitting_route": {
+      "Why": 1,
+      "Check": 1,
+      "Observed": 1,
+      "fullOrange": 1,
+      "pixelReturns": 1
+    },
+    "contacts.observe_rhythm_without_motion": {
+      "Why": 11,
+      "Check": 11,
+      "Observed": 11,
+      "fullOrange": 11,
+      "pixelReturns": 11
+    },
+    "contacts.approach_extension_window": {
+      "Why": 30,
+      "Check": 30,
+      "Observed": 30,
+      "fullOrange": 30,
+      "pixelReturns": 30
+    },
+    "contacts.use_measured_extension_window": {
+      "Why": 6,
+      "Check": 5,
+      "Observed": 6,
+      "fullOrange": 5,
+      "pixelReturns": 6
+    },
+    "contacts.fit_shaped_payload": {
+      "Why": 3,
+      "Observed": 3,
+      "fullOrange": 0,
+      "pixelReturns": 3
+    },
+    "contacts.approach_future_front_contact": {
+      "Why": 9,
+      "Check": 9,
+      "Observed": 9,
+      "fullOrange": 9,
+      "pixelReturns": 9
+    },
+    "contacts.detour_to_carrier_opening": {
+      "Check": 2,
+      "Observed": 2,
+      "fullOrange": 0,
+      "pixelReturns": 2
+    },
+    "contacts.transfer_selectable_piece": {
+      "Why": 1,
+      "Observed": 1,
+      "fullOrange": 0,
+      "pixelReturns": 1
+    }
+  },
+  "ELAS": {
+    "metric.select_required_top_supplier": {
+      "Why": 8,
+      "Check": 8,
+      "Observed": 8,
+      "fullOrange": 8,
+      "pixelReturns": 8
+    },
+    "metric.test_unmeasured_transfer_geometry": {
+      "Why": 6,
+      "Check": 4,
+      "Observed": 6,
+      "fullOrange": 4,
+      "pixelReturns": 4
+    },
+    "metric.expose_required_underlayer": {
+      "Why": 14,
+      "Check": 14,
+      "Observed": 14,
+      "fullOrange": 14,
+      "pixelReturns": 14
+    },
+    "metric.fill_required_reference_color": {
+      "Why": 5,
+      "Check": 4,
+      "Observed": 5,
+      "fullOrange": 4,
+      "pixelReturns": 4
+    },
+    "layout.uncover_select": {
+      "Why": 20,
+      "Check": 20,
+      "Observed": 20,
+      "fullOrange": 20,
+      "pixelReturns": 20
+    },
+    "layout.uncover_move": {
+      "Why": 20,
+      "Check": 20,
+      "Observed": 20,
+      "fullOrange": 20,
+      "pixelReturns": 20
+    },
+    "layout.current_step_park_move.v1": {
+      "Why": 25,
+      "Check": 21,
+      "Observed": 25,
+      "fullOrange": 21,
+      "pixelReturns": 25
+    },
+    "layout.current_step_park_select.v1": {
+      "Why": 10,
+      "Check": 9,
+      "Observed": 10,
+      "fullOrange": 9,
+      "pixelReturns": 10
+    },
+    "layout.current_step_align_select.v1": {
+      "Why": 32,
+      "Check": 29,
+      "Observed": 32,
+      "fullOrange": 29,
+      "pixelReturns": 32
+    },
+    "layout.current_step_align_move.v1": {
+      "Why": 127,
+      "Check": 122,
+      "Observed": 128,
+      "fullOrange": 122,
+      "pixelReturns": 125
+    }
+  },
+  "SYME": {
+    "field-repair.model-consensus-and-independent-rewrite.v1": {
+      "Why": 73,
+      "fullOrange": 0
+    }
+  },
+  "SIGN": {
+    "lattice.nearest_untested_marker": {
+      "Observed": 11,
+      "fullOrange": 5,
+      "pixelReturns": 11,
+      "Why": 5,
+      "Check": 5
+    },
+    "lattice.test_reached_marker": {
+      "Why": 4,
+      "Observed": 4,
+      "fullOrange": 2,
+      "pixelReturns": 3,
+      "Check": 2
+    },
+    "lattice.test_separate_control": {
+      "Why": 19,
+      "Observed": 19,
+      "fullOrange": 18,
+      "pixelReturns": 19,
+      "Check": 18
+    },
+    "lattice.shortest_marker_test": {
+      "Why": 109,
+      "Check": 97,
+      "Observed": 114,
+      "fullOrange": 97,
+      "pixelReturns": 114
+    },
+    "lattice.retain_reachable_marker_test": {
+      "Why": 30,
+      "Check": 30,
+      "Observed": 33,
+      "fullOrange": 30,
+      "pixelReturns": 32
+    },
+    "lattice.switch_exhausted_group": {
+      "Why": 38,
+      "Check": 38,
+      "Observed": 38,
+      "fullOrange": 38,
+      "pixelReturns": 38
+    },
+    "lattice.complete_prepared_contact": {
+      "Why": 9,
+      "Check": 9,
+      "Observed": 13,
+      "fullOrange": 9,
+      "pixelReturns": 9
+    },
+    "lattice.arrive_in_predicted_contact_window": {
+      "Why": 27,
+      "Check": 27,
+      "Observed": 27,
+      "fullOrange": 27,
+      "pixelReturns": 27
+    },
+    "lattice.use_predicted_contact_window": {
+      "Why": 4,
+      "Check": 4,
+      "Observed": 4,
+      "fullOrange": 4,
+      "pixelReturns": 4
+    },
+    "lattice.observe_cycle_from_safe_position": {
+      "Why": 8,
+      "Check": 8,
+      "Observed": 8,
+      "fullOrange": 8,
+      "pixelReturns": 8
+    }
+  },
+  "TN36": {
+    "code.unmeasured_sequence": {
+      "Why": 2,
+      "Check": 2,
+      "Observed": 2,
+      "fullOrange": 2,
+      "pixelReturns": 1
+    },
+    "code.prepare_measured_route": {
+      "Why": 99,
+      "Observed": 99,
+      "fullOrange": 2,
+      "Check": 2
+    },
+    "code.run_matching_route": {
+      "Why": 11,
+      "Check": 11,
+      "Observed": 11,
+      "fullOrange": 11,
+      "pixelReturns": 1
+    },
+    "code.first_separate_measurement": {
+      "Why": 22,
+      "Check": 22,
+      "Observed": 22,
+      "fullOrange": 22,
+      "pixelReturns": 22
+    },
+    "prepared.recheck_witnessed_preview": {
+      "Why": 4,
+      "fullOrange": 0
+    }
+  },
+  "POLA": {
+    "orientation.select_across_axis.v1": {
+      "Observed": 1,
+      "fullOrange": 0,
+      "pixelReturns": 1
+    },
+    "orientation.test_marked_alignment.v1": {
+      "Observed": 1,
+      "fullOrange": 0
+    },
+    "poles.pair_stage_0": {
+      "Why": 1,
+      "Check": 1,
+      "Observed": 1,
+      "fullOrange": 1,
+      "pixelReturns": 1
+    },
+    "poles.pair_stage_1": {
+      "Why": 1,
+      "Check": 1,
+      "Observed": 1,
+      "fullOrange": 1,
+      "pixelReturns": 1
+    },
+    "poles.pair_stage_2": {
+      "Why": 1,
+      "Check": 1,
+      "Observed": 1,
+      "fullOrange": 1
+    },
+    "poles.select_for_turn.v1": {
+      "Why": 11,
+      "Check": 11,
+      "Observed": 11,
+      "fullOrange": 11
+    },
+    "poles.check_settled_turn.v1": {
+      "Why": 19,
+      "Check": 19,
+      "Observed": 19,
+      "fullOrange": 19
+    },
+    "poles.network_measurement_select": {
+      "Why": 1,
+      "Check": 1,
+      "Observed": 1,
+      "fullOrange": 1
+    },
+    "poles.network_measurement_turn": {
+      "Why": 1,
+      "Check": 1,
+      "Observed": 1,
+      "fullOrange": 1,
+      "pixelReturns": 1
+    },
+    "poles.network_approach_turn": {
+      "Why": 1,
+      "Check": 1,
+      "fullOrange": 0
+    },
+    "poles.prepare_marked_arrival.v1": {
+      "Observed": 1,
+      "fullOrange": 0
+    },
+    "poles.project_marked_arrival.v1": {
+      "Observed": 1,
+      "fullOrange": 0
+    }
+  },
+  "WEAV": {
+    "crossings.prepare_distinguishing_colors": {
+      "Why": 2,
+      "Check": 2,
+      "Observed": 2,
+      "fullOrange": 2
+    },
+    "crossings.measure_line_advance": {
+      "Why": 10,
+      "Check": 10,
+      "Observed": 10,
+      "fullOrange": 10
+    },
+    "crossings.measure_color_owner": {
+      "Why": 3,
+      "Check": 3,
+      "Observed": 3,
+      "fullOrange": 3
+    },
+    "crossings.select_unfinished_contributor": {
+      "Why": 12,
+      "Check": 12,
+      "Observed": 12,
+      "fullOrange": 12
+    },
+    "crossings.reuse_line_advance": {
+      "Why": 87,
+      "Check": 87,
+      "Observed": 67,
+      "fullOrange": 67
+    },
+    "crossings.reuse_measured_color_owner": {
+      "Why": 49,
+      "fullOrange": 0
+    },
+    "crossings.select_compatible_swatch": {
+      "Why": 30,
+      "Check": 30,
+      "Observed": 30,
+      "fullOrange": 30,
+      "pixelReturns": 30
+    }
+  },
+  "LKEY": {
+    "profile-transfer.bound-locate_compatible_profile.v1": {
+      "Check": 3,
+      "Observed": 3,
+      "fullOrange": 1,
+      "pixelReturns": 3,
+      "Why": 1
+    },
+    "profile-transfer.bound-test_profile_carry.v1": {
+      "Check": 3,
+      "Observed": 3,
+      "fullOrange": 1,
+      "pixelReturns": 3,
+      "Why": 1
+    },
+    "profile-transfer.bound-carry_profile_to_receiver_band.v1": {
+      "Why": 12,
+      "Check": 13,
+      "Observed": 13,
+      "fullOrange": 12,
+      "pixelReturns": 13
+    },
+    "profile-transfer.bound-fit_carried_profile.v1": {
+      "Observed": 14,
+      "fullOrange": 1,
+      "pixelReturns": 8,
+      "Why": 6,
+      "Check": 1
+    },
+    "profile-transfer.ordered-heights-and-preparation.v1": {
+      "Why": 83,
+      "Check": 77,
+      "Observed": 83,
+      "fullOrange": 77,
+      "pixelReturns": 83
+    },
+    "prepared.recheck_witnessed_preview": {
+      "Why": 3,
+      "Check": 3,
+      "Observed": 3,
+      "fullOrange": 3,
+      "pixelReturns": 3
+    }
+  },
+  "AMZE": {
+    "indicated-jump.arrow-chain-and-observation.v1": {
+      "Check": 28,
+      "Observed": 34,
+      "fullOrange": 0,
+      "pixelReturns": 28
+    }
+  },
+  "PRTL": {
+    "openings.test_selected_missing_symbol": {
+      "Why": 2,
+      "Check": 1,
+      "Observed": 2,
+      "fullOrange": 1,
+      "pixelReturns": 2
+    },
+    "openings.select_missing_partner_control": {
+      "Why": 1,
+      "Observed": 1,
+      "fullOrange": 0,
+      "pixelReturns": 1
+    },
+    "openings.test_ready_pair_entry": {
+      "Why": 2,
+      "Observed": 2,
+      "fullOrange": 0,
+      "pixelReturns": 2
+    },
+    "openings.approach_exit_after_observed_crossing": {
+      "Observed": 1,
+      "fullOrange": 0
+    },
+    "prepared.recheck_witnessed_preview": {
+      "Why": 8,
+      "Check": 8,
+      "Observed": 8,
+      "fullOrange": 8,
+      "pixelReturns": 8
+    },
+    "openings.relay_select": {
+      "Why": 2,
+      "Observed": 4,
+      "fullOrange": 0,
+      "pixelReturns": 4
+    },
+    "openings.relay_place": {
+      "Why": 2,
+      "Observed": 4,
+      "fullOrange": 0,
+      "pixelReturns": 4
+    },
+    "openings.relay_walk": {
+      "Observed": 4,
+      "fullOrange": 0,
+      "pixelReturns": 3,
+      "Why": 2
+    },
+    "openings.relay_settle": {
+      "Check": 6,
+      "Observed": 6,
+      "fullOrange": 4,
+      "pixelReturns": 6,
+      "Why": 4
+    },
+    "openings.select_transfer_symbol": {
+      "Observed": 6,
+      "fullOrange": 0,
+      "pixelReturns": 6
+    },
+    "openings.place_transfer_symbol": {
+      "Observed": 6,
+      "fullOrange": 0,
+      "pixelReturns": 6
+    },
+    "openings.take_load_for_support": {
+      "Check": 4,
+      "Observed": 4,
+      "fullOrange": 1,
+      "pixelReturns": 4,
+      "Why": 1
+    },
+    "openings.delegate_plate_to_load": {
+      "Why": 4,
+      "Observed": 2,
+      "fullOrange": 0,
+      "pixelReturns": 2,
+      "Check": 1
+    },
+    "openings.approach_exit_from_support": {
+      "Why": 9,
+      "Check": 9,
+      "Observed": 9,
+      "fullOrange": 9,
+      "pixelReturns": 6
+    },
+    "openings.align_fall_with_entry": {
+      "Why": 2,
+      "Check": 2,
+      "Observed": 2,
+      "fullOrange": 2,
+      "pixelReturns": 2
+    },
+    "openings.test_transfer_through_pair": {
+      "Why": 7,
+      "Check": 7,
+      "Observed": 7,
+      "fullOrange": 7,
+      "pixelReturns": 7
+    },
+    "openings.settle_before_approach": {
+      "Why": 13,
+      "Check": 13,
+      "Observed": 12,
+      "fullOrange": 12,
+      "pixelReturns": 12
+    },
+    "openings.approach_plate_for_placement": {
+      "Why": 3,
+      "Check": 3,
+      "Observed": 3,
+      "fullOrange": 3,
+      "pixelReturns": 3
+    },
+    "openings.align_load_with_plate": {
+      "Why": 3,
+      "Check": 3,
+      "Observed": 1,
+      "fullOrange": 1,
+      "pixelReturns": 1
+    },
+    "openings.reposition_end_for_retained_link": {
+      "Why": 5,
+      "Observed": 5,
+      "fullOrange": 4,
+      "pixelReturns": 5,
+      "Check": 4
+    },
+    "openings.select_control_for_retained_link": {
+      "Why": 2,
+      "Observed": 2,
+      "fullOrange": 1,
+      "pixelReturns": 2,
+      "Check": 1
+    },
+    "openings.enter_prepared_link_for_support": {
+      "Why": 6,
+      "Check": 6,
+      "Observed": 5,
+      "fullOrange": 5,
+      "pixelReturns": 5
+    },
+    "openings.approach_load_for_pickup": {
+      "Why": 1,
+      "Check": 1,
+      "Observed": 1,
+      "fullOrange": 1,
+      "pixelReturns": 1
+    },
+    "openings.leave_occupied_supports_for_exit": {
+      "Why": 5,
+      "fullOrange": 0,
+      "Observed": 1
+    }
+  },
+  "CAVA": {
+    "highlighted-route.jump-coverage-and-stateful-landings.v1": {
+      "Why": 76,
+      "Observed": 76,
+      "fullOrange": 64,
+      "pixelReturns": 70,
+      "Check": 64
+    },
+    "prepared.recheck_witnessed_preview": {
+      "Why": 2,
+      "Check": 2,
+      "Observed": 2,
+      "fullOrange": 2,
+      "pixelReturns": 2
+    },
+    "highlighted-route.bound-portal-transfer.v1": {
+      "Why": 5,
+      "Check": 5,
+      "Observed": 5,
+      "fullOrange": 5,
+      "pixelReturns": 5
+    }
+  },
+  "STCK": {
+    "collection.remove_marked_member": {
+      "Why": 1,
+      "Check": 1,
+      "Observed": 1,
+      "fullOrange": 1,
+      "pixelReturns": 1
+    },
+    "collection.insert_marked_contribution": {
+      "Why": 1,
+      "Check": 1,
+      "Observed": 1,
+      "fullOrange": 1,
+      "pixelReturns": 1
+    },
+    "collection.run_edited_collection": {
+      "Why": 1,
+      "Check": 1,
+      "Observed": 1,
+      "fullOrange": 1
+    },
+    "program.identify_bearer": {
+      "Why": 5,
+      "Check": 5,
+      "Observed": 5,
+      "fullOrange": 5,
+      "pixelReturns": 5
+    },
+    "program.prepare_stack_reduction": {
+      "Why": 10,
+      "Check": 10,
+      "Observed": 10,
+      "fullOrange": 10,
+      "pixelReturns": 10
+    },
+    "program.run_stack_reduction": {
+      "Why": 2,
+      "Check": 2,
+      "Observed": 2,
+      "fullOrange": 2,
+      "pixelReturns": 2
+    },
+    "program.prepare_return_probe": {
+      "Why": 1,
+      "Check": 1,
+      "Observed": 1,
+      "fullOrange": 1,
+      "pixelReturns": 1
+    },
+    "program.run_return_probe": {
+      "Why": 1,
+      "Check": 1,
+      "Observed": 1,
+      "fullOrange": 1,
+      "pixelReturns": 1
+    },
+    "program.run_supported_respondent_forecast": {
+      "Why": 6,
+      "fullOrange": 0
+    },
+    "program.preserve_shared_suffix": {
+      "Why": 3,
+      "Check": 3,
+      "Observed": 3,
+      "fullOrange": 3,
+      "pixelReturns": 3
+    },
+    "program.prepare_unfamiliar_contact": {
+      "Why": 3,
+      "Observed": 3,
+      "fullOrange": 0,
+      "pixelReturns": 3
+    },
+    "program.test_unfamiliar_contact": {
+      "Why": 1,
+      "Check": 1,
+      "Observed": 1,
+      "fullOrange": 1
+    },
+    "program.prepare_supported_contact": {
+      "Why": 3,
+      "Observed": 3,
+      "fullOrange": 1,
+      "pixelReturns": 3,
+      "Check": 1
+    },
+    "program.compare_unmeasured_surfaces": {
+      "Why": 2,
+      "fullOrange": 0
+    },
+    "program.prepare_maximum_guaranteed_reduction": {
+      "Why": 9,
+      "Observed": 9,
+      "fullOrange": 7,
+      "pixelReturns": 9,
+      "Check": 7
+    },
+    "program.run_guaranteed_reduction": {
+      "Why": 3,
+      "Check": 3,
+      "Observed": 3,
+      "fullOrange": 3,
+      "pixelReturns": 3
+    }
+  },
+  "LIFE": {
+    "material-assembly.bound-selection-and-marks.v1": {
+      "Why": 70,
+      "Check": 74,
+      "Observed": 89,
+      "fullOrange": 68,
+      "pixelReturns": 84
+    },
+    "material-assembly.retained-marks-and-compatible-delivery.v1": {
+      "Why": 50,
+      "Check": 45,
+      "Observed": 50,
+      "fullOrange": 45,
+      "pixelReturns": 49
+    }
+  },
+  "LP85": {
+    "slots.measure": {
+      "Observed": 29,
+      "fullOrange": 20,
+      "pixelReturns": 29,
+      "Why": 21,
+      "Check": 24
+    },
+    "slots.route": {
+      "Observed": 89,
+      "fullOrange": 70,
+      "pixelReturns": 81,
+      "Why": 78,
+      "Check": 70
+    },
+    "slots.distinguish": {
+      "Check": 1,
+      "Observed": 1,
+      "fullOrange": 0,
+      "pixelReturns": 1
+    },
+    "scope.dense_probe": {
+      "Why": 46,
+      "Check": 46,
+      "Observed": 46,
+      "fullOrange": 46,
+      "pixelReturns": 46
+    },
+    "scope.first_candidate": {
+      "Why": 24,
+      "Check": 24,
+      "Observed": 24,
+      "fullOrange": 24,
+      "pixelReturns": 24
+    }
+  },
+  "CLRS": {
+    "layered-fit.action-and-retained-route.v1": {
+      "Observed": 84,
+      "fullOrange": 10,
+      "pixelReturns": 78,
+      "Why": 12,
+      "Check": 12
+    }
+  },
+  "SMLP": {
+    "shared-arrival.measure": {
+      "Check": 1,
+      "fullOrange": 0,
+      "Observed": 4,
+      "pixelReturns": 4
+    },
+    "shared-arrival.equalize": {
+      "Why": 1,
+      "Observed": 1,
+      "fullOrange": 0,
+      "pixelReturns": 1
+    },
+    "shared-arrival.test-lengths": {
+      "Observed": 1,
+      "fullOrange": 0,
+      "pixelReturns": 1
+    },
+    "input.encounter_order.input_order": {
+      "Observed": 16,
+      "fullOrange": 15,
+      "pixelReturns": 16,
+      "Why": 15,
+      "Check": 15
+    },
+    "input.encounter_order.larger_shape": {
+      "Why": 12,
+      "Check": 12,
+      "Observed": 12,
+      "fullOrange": 12,
+      "pixelReturns": 12
+    },
+    "shared-arrival.prepare-timing": {
+      "Why": 20,
+      "Check": 20,
+      "Observed": 20,
+      "fullOrange": 20,
+      "pixelReturns": 20
+    },
+    "shared-arrival.test-tied-timing": {
+      "Why": 1,
+      "Check": 1,
+      "Observed": 1,
+      "fullOrange": 1,
+      "pixelReturns": 1
+    },
+    "shared-arrival.test-timing": {
+      "Observed": 2,
+      "fullOrange": 0,
+      "pixelReturns": 2
+    }
+  },
+  "SU15": {
+    "point.test_receiver_with_measured_range": {
+      "Why": 1,
+      "Observed": 1,
+      "fullOrange": 0
+    },
+    "merge.test_pair": {
+      "Why": 1,
+      "fullOrange": 0
+    },
+    "merge.measured_pair": {
+      "Why": 3,
+      "fullOrange": 0
+    },
+    "merge.approach_pair": {
+      "Why": 8,
+      "fullOrange": 0
+    },
+    "merge.deliver_matching_square": {
+      "Why": 3,
+      "fullOrange": 0
+    },
+    "merge-for-demand.material-compatibility-and-preservation.v1": {
+      "Why": 100,
+      "Check": 100,
+      "Observed": 100,
+      "fullOrange": 100,
+      "pixelReturns": 94
+    }
+  },
+  "DAME": {
+    "invited-capture.bound-reveal_first_untried_source.v1": {
+      "Why": 2,
+      "Observed": 2,
+      "fullOrange": 1,
+      "pixelReturns": 2,
+      "Check": 1
+    },
+    "invited-capture.bound-test_offered_landing.v1": {
+      "Why": 2,
+      "Observed": 2,
+      "fullOrange": 1,
+      "pixelReturns": 2,
+      "Check": 1
+    },
+    "invited-capture.bound-preserve_complete_reduction.v1": {
+      "Observed": 28,
+      "fullOrange": 25,
+      "pixelReturns": 24,
+      "Why": 27,
+      "Check": 25
+    },
+    "invited-capture.bound-select_required_source.v1": {
+      "Why": 22,
+      "Observed": 24,
+      "fullOrange": 21,
+      "pixelReturns": 24,
+      "Check": 21
+    },
+    "invited-capture.bound-test_recoloring_square.v1": {
+      "Why": 2,
+      "Check": 2,
+      "Observed": 2,
+      "fullOrange": 2,
+      "pixelReturns": 2
+    },
+    "invited-capture.bound-free_recoloring_square.v1": {
+      "Why": 1,
+      "Check": 1,
+      "Observed": 1,
+      "fullOrange": 1,
+      "pixelReturns": 1
+    },
+    "invited-capture.bound-complete_survivor_recoloring.v1": {
+      "Why": 1,
+      "Check": 1,
+      "Observed": 1,
+      "fullOrange": 1
+    },
+    "captures.select_required_source": {
+      "Why": 2,
+      "Check": 2,
+      "Observed": 2,
+      "fullOrange": 2,
+      "pixelReturns": 2
+    },
+    "captures.test_paired_exit": {
+      "Observed": 2,
+      "fullOrange": 0,
+      "pixelReturns": 2
+    },
+    "invited-capture.bound-preserve_matching_survivors.v1": {
+      "Why": 1,
+      "Observed": 1,
+      "fullOrange": 0
+    }
+  }
+}

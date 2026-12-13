@@ -1,3 +1,7 @@
+# C16 · Synchronisation et mesure initiale
+
+Branche codex/sic-clarity-lot-2. Fusion de main 49a59e1ad77339e3e983338f3fdd2001610330c3 avec 1603b615. Les seuls écarts à main sont les sept fichiers documentaires C15. Site observé v407, source 1f2e2f66807f108048ad1d6deff7cb415832bb49. Mesurer les 22 jeux par rapport aux rendus 16656413737 avant de compter tout gain. Étudier uniquement les connexions SK48 L8. Le ticket compare à sa scène initiale, comparer aussi les deux images consécutives avant toute affirmation de changement.
+
 # C15 · Livrée et vérifiée sur le domaine privé en v400
 
 [Livraison](delivery/site-400/README.md) · [Bilan](campaign-15/BILAN.md) · [Scores](campaign-15/qualification.json) · [Contrôles](delivery/site-400/controls.json).

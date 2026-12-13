@@ -1,0 +1,249 @@
+[
+  {
+    "jeu": "SS10",
+    "mode": "sans",
+    "gestes": [
+      73,
+      114,
+      62,
+      40,
+      18,
+      73,
+      82
+    ],
+    "total": 462,
+    "continus": 59,
+    "reprises": 1,
+    "empreinte": "83806fa196b056857cb385911c4edb01ef88ab7dc88f811887a2a698ce39a4ff",
+    "recours": [],
+    "motif": "rappel retiré",
+    "extractions": 45926,
+    "apprentissage": {
+      "activation": "cfb2afcc2a100279",
+      "passage": "94724a58a42a87d7",
+      "crédit": "5042a44f3c04fe5e"
+    }
+  },
+  {
+    "jeu": "SS10",
+    "mode": "avec",
+    "gestes": [
+      73,
+      114,
+      62,
+      40,
+      18,
+      73,
+      82
+    ],
+    "total": 462,
+    "continus": 59,
+    "reprises": 1,
+    "empreinte": "83806fa196b056857cb385911c4edb01ef88ab7dc88f811887a2a698ce39a4ff",
+    "recours": [
+      17,
+      17,
+      17,
+      17
+    ],
+    "motif": "maintien sous charge",
+    "extractions": 40760,
+    "écart": {
+      "extraction": 4287,
+      "retenu": {
+        "état": {
+          "actors": [
+            710,
+            393
+          ],
+          "loads": [
+            202,
+            391,
+            392
+          ],
+          "reflectors": [],
+          "supports": []
+        },
+        "avec": 102,
+        "sans": 106
+      },
+      "autre": {
+        "état": {
+          "actors": [
+            709,
+            395
+          ],
+          "loads": [
+            202,
+            392,
+            393
+          ],
+          "reflectors": [],
+          "supports": []
+        },
+        "avec": 104,
+        "sans": 104
+      }
+    },
+    "apprentissage": {
+      "activation": "cfb2afcc2a100279",
+      "passage": "94724a58a42a87d7",
+      "crédit": "5042a44f3c04fe5e"
+    }
+  },
+  {
+    "jeu": "SS10",
+    "mode": "secours",
+    "gestes": [
+      73,
+      114,
+      62,
+      40,
+      18,
+      73,
+      82
+    ],
+    "total": 462,
+    "continus": 59,
+    "reprises": 1,
+    "premierÉcart": {
+      "geste": 75,
+      "référence": [
+        7,
+        "ACTION4",
+        null,
+        1,
+        "6e91372f2b43b597",
+        true
+      ],
+      "variante": [
+        7,
+        "ACTION3",
+        null,
+        1,
+        "942cde4f9359763d",
+        true
+      ]
+    },
+    "empreinte": "bbe03e958071d1876e146317edb01a419a476c9cf83f2ad1e39afbca1c3d786c",
+    "recours": [
+      17,
+      17,
+      17,
+      17
+    ],
+    "motif": "maintien sous charge",
+    "extractions": 36431,
+    "écart": {
+      "extraction": 4304,
+      "retenu": {
+        "état": {
+          "actors": [
+            710,
+            393
+          ],
+          "loads": [
+            202,
+            391,
+            392
+          ],
+          "reflectors": [],
+          "supports": []
+        },
+        "avec": 104,
+        "sans": 106
+      },
+      "autre": {
+        "état": {
+          "actors": [
+            646,
+            332
+          ],
+          "loads": [
+            202,
+            392,
+            393
+          ],
+          "reflectors": [],
+          "supports": []
+        },
+        "avec": 105,
+        "sans": 105
+      }
+    },
+    "apprentissage": {
+      "activation": "cfb2afcc2a100279",
+      "passage": "94724a58a42a87d7",
+      "crédit": "5042a44f3c04fe5e"
+    }
+  },
+  {
+    "jeu": "SS11",
+    "mode": "sans",
+    "gestes": [
+      63,
+      29,
+      17,
+      31,
+      40
+    ],
+    "total": 180,
+    "continus": 27,
+    "reprises": 0,
+    "empreinte": "2834a16885c6fa399f6c49a73ad8a2d4350ec0bec236f87772d8cf51e9263a15",
+    "recours": [],
+    "motif": "relève déjà prioritaire",
+    "extractions": 433,
+    "apprentissage": {
+      "activation": "c502ea0803c13e6a",
+      "passage": "f58173582a80e5a1",
+      "crédit": "e28dd7d860494a1a"
+    }
+  },
+  {
+    "jeu": "SS11",
+    "mode": "avec",
+    "gestes": [
+      63,
+      29,
+      17,
+      31,
+      40
+    ],
+    "total": 180,
+    "continus": 27,
+    "reprises": 0,
+    "empreinte": "2834a16885c6fa399f6c49a73ad8a2d4350ec0bec236f87772d8cf51e9263a15",
+    "recours": [],
+    "motif": "relève déjà prioritaire",
+    "extractions": 433,
+    "apprentissage": {
+      "activation": "c502ea0803c13e6a",
+      "passage": "f58173582a80e5a1",
+      "crédit": "e28dd7d860494a1a"
+    }
+  },
+  {
+    "jeu": "SS11",
+    "mode": "secours",
+    "gestes": [
+      63,
+      29,
+      17,
+      31,
+      40
+    ],
+    "total": 180,
+    "continus": 27,
+    "reprises": 0,
+    "empreinte": "2834a16885c6fa399f6c49a73ad8a2d4350ec0bec236f87772d8cf51e9263a15",
+    "recours": [],
+    "motif": "relève déjà prioritaire",
+    "extractions": 433,
+    "apprentissage": {
+      "activation": "c502ea0803c13e6a",
+      "passage": "f58173582a80e5a1",
+      "crédit": "e28dd7d860494a1a"
+    }
+  }
+]

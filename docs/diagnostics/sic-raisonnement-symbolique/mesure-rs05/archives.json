@@ -1,0 +1,2169 @@
+[
+  {
+    "code": "AMZE",
+    "groupe": "source100",
+    "premièreImage": "0859ffa1372ea6ac",
+    "gestes": 34,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 34,
+    "étapes": {
+      "commandes": 34
+    },
+    "témoins": []
+  },
+  {
+    "code": "AR25",
+    "groupe": "source100",
+    "premièreImage": "dcb73927160522c2",
+    "gestes": 255,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "grillesDistinctes": 255,
+    "étapes": {
+      "groupe": 255
+    },
+    "témoins": []
+  },
+  {
+    "code": "AS66",
+    "groupe": "source100",
+    "premièreImage": "39bddf2920c3e13f",
+    "gestes": 161,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "grillesDistinctes": 136,
+    "étapes": {
+      "commandes": 161
+    },
+    "témoins": []
+  },
+  {
+    "code": "BP35",
+    "groupe": "source100",
+    "premièreImage": "73ed3968e48e2ac7",
+    "gestes": 397,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "grillesDistinctes": 397,
+    "étapes": {
+      "commandes": 397
+    },
+    "témoins": []
+  },
+  {
+    "code": "CASC",
+    "groupe": "source100",
+    "premièreImage": "8c751a15869573d1",
+    "gestes": 95,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 94,
+    "étapes": {
+      "groupe": 95
+    },
+    "témoins": []
+  },
+  {
+    "code": "CATL",
+    "groupe": "source100",
+    "premièreImage": "645b3c0a4e06f244",
+    "gestes": 48,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 48,
+    "étapes": {
+      "commandes": 48
+    },
+    "témoins": []
+  },
+  {
+    "code": "CATR",
+    "groupe": "source100",
+    "premièreImage": "8c49c0659af32834",
+    "gestes": 121,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 56,
+    "étapes": {
+      "commandes": 121
+    },
+    "témoins": []
+  },
+  {
+    "code": "CAVA",
+    "groupe": "source100",
+    "premièreImage": "3a81cada09d4393d",
+    "gestes": 83,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 83,
+    "étapes": {
+      "commandes": 83
+    },
+    "témoins": []
+  },
+  {
+    "code": "CD82",
+    "groupe": "source100",
+    "premièreImage": "824ef203a4308533",
+    "gestes": 111,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 101,
+    "étapes": {
+      "groupe": 111
+    },
+    "témoins": []
+  },
+  {
+    "code": "CGWL",
+    "groupe": "source100",
+    "premièreImage": "5b9f513c36c7067d",
+    "gestes": 167,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 152,
+    "étapes": {
+      "commandes": 167
+    },
+    "témoins": []
+  },
+  {
+    "code": "CLRS",
+    "groupe": "source100",
+    "premièreImage": "e2b4355c3cbb57a2",
+    "gestes": 84,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 82,
+    "étapes": {
+      "groupe": 84
+    },
+    "témoins": []
+  },
+  {
+    "code": "CN04",
+    "groupe": "source100",
+    "premièreImage": "76e9c99bc22f6b77",
+    "gestes": 240,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 229,
+    "étapes": {
+      "groupe": 240
+    },
+    "témoins": []
+  },
+  {
+    "code": "COLM",
+    "groupe": "source100",
+    "premièreImage": "9d4a426749776752",
+    "gestes": 103,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 95,
+    "étapes": {
+      "commandes": 103
+    },
+    "témoins": []
+  },
+  {
+    "code": "COMB",
+    "groupe": "source100",
+    "premièreImage": "a188f019a6b99b2b",
+    "gestes": 90,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 85,
+    "étapes": {
+      "groupe": 90
+    },
+    "témoins": []
+  },
+  {
+    "code": "CONN",
+    "groupe": "source100",
+    "premièreImage": "8582db3762417036",
+    "gestes": 66,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 40,
+    "étapes": {
+      "commandes": 66
+    },
+    "témoins": []
+  },
+  {
+    "code": "CRAF",
+    "groupe": "source100",
+    "premièreImage": "2731a599e06fc2a4",
+    "gestes": 106,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 106,
+    "étapes": {
+      "commandes": 106
+    },
+    "témoins": []
+  },
+  {
+    "code": "CWSE",
+    "groupe": "source100",
+    "premièreImage": "14b234e86cb071c9",
+    "gestes": 195,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 195,
+    "étapes": {
+      "groupe": 195
+    },
+    "témoins": []
+  },
+  {
+    "code": "DAME",
+    "groupe": "source100",
+    "premièreImage": "1f154e9b119b149c",
+    "gestes": 65,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 65,
+    "étapes": {
+      "commandes": 65
+    },
+    "témoins": []
+  },
+  {
+    "code": "DC22",
+    "groupe": "source100",
+    "premièreImage": "3882264d7cb6462e",
+    "gestes": 630,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 568,
+    "étapes": {
+      "groupe": 630
+    },
+    "témoins": []
+  },
+  {
+    "code": "DICO",
+    "groupe": "source100",
+    "premièreImage": "4c66a07b55379fb4",
+    "gestes": 71,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 56,
+    "étapes": {
+      "commandes": 71
+    },
+    "témoins": []
+  },
+  {
+    "code": "DNOI",
+    "groupe": "source100",
+    "premièreImage": "fe8185baa681f8b6",
+    "gestes": 59,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 59,
+    "étapes": {
+      "commandes": 59
+    },
+    "témoins": []
+  },
+  {
+    "code": "ELAS",
+    "groupe": "source100",
+    "premièreImage": "56f3647e10bd9638",
+    "gestes": 268,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 268,
+    "étapes": {
+      "groupe": 268
+    },
+    "témoins": []
+  },
+  {
+    "code": "ESCT",
+    "groupe": "source100",
+    "premièreImage": "cb790f27dc27d7dc",
+    "gestes": 118,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 118,
+    "étapes": {
+      "commandes": 118
+    },
+    "témoins": []
+  },
+  {
+    "code": "ETAG",
+    "groupe": "source100",
+    "premièreImage": "bf64cd6cbf5bc15a",
+    "gestes": 274,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 274,
+    "étapes": {
+      "commandes": 274
+    },
+    "témoins": []
+  },
+  {
+    "code": "EVAS",
+    "groupe": "source100",
+    "premièreImage": "ceac639fe38e32de",
+    "gestes": 86,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 73,
+    "étapes": {
+      "commandes": 86
+    },
+    "témoins": []
+  },
+  {
+    "code": "FITE",
+    "groupe": "source100",
+    "premièreImage": "d87fbc49803097ac",
+    "gestes": 64,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 47,
+    "étapes": {
+      "commandes": 64
+    },
+    "témoins": []
+  },
+  {
+    "code": "FOGW",
+    "groupe": "source100",
+    "premièreImage": "68605777340ade0d",
+    "gestes": 173,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 135,
+    "étapes": {
+      "commandes": 173
+    },
+    "témoins": []
+  },
+  {
+    "code": "FT09",
+    "groupe": "source100",
+    "premièreImage": "b537cde839031c14",
+    "gestes": 75,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 75,
+    "étapes": {
+      "commandes": 75
+    },
+    "témoins": []
+  },
+  {
+    "code": "FUIT",
+    "groupe": "source100",
+    "premièreImage": "17c5c4147e162332",
+    "gestes": 190,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 188,
+    "étapes": {
+      "commandes": 190
+    },
+    "témoins": []
+  },
+  {
+    "code": "G50T",
+    "groupe": "source100",
+    "premièreImage": "f79ab0e9d856fdf8",
+    "gestes": 301,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "grillesDistinctes": 294,
+    "étapes": {
+      "commandes": 301
+    },
+    "témoins": []
+  },
+  {
+    "code": "GABA",
+    "groupe": "source100",
+    "premièreImage": "dad2631650c92187",
+    "gestes": 447,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 445,
+    "étapes": {
+      "commandes": 447
+    },
+    "témoins": []
+  },
+  {
+    "code": "GARE",
+    "groupe": "source100",
+    "premièreImage": "372d5629c8032c12",
+    "gestes": 56,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 56,
+    "étapes": {
+      "commandes": 56
+    },
+    "témoins": []
+  },
+  {
+    "code": "GIGO",
+    "groupe": "source100",
+    "premièreImage": "7e07e56969825161",
+    "gestes": 70,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 68,
+    "étapes": {
+      "groupe": 70
+    },
+    "témoins": []
+  },
+  {
+    "code": "GLOB",
+    "groupe": "source100",
+    "premièreImage": "ba5d996decc75763",
+    "gestes": 79,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 16,
+    "étapes": {
+      "commandes": 79
+    },
+    "témoins": []
+  },
+  {
+    "code": "GMAP",
+    "groupe": "source100",
+    "premièreImage": "2bcae799f4729d87",
+    "gestes": 69,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 67,
+    "étapes": {
+      "commandes": 69
+    },
+    "témoins": []
+  },
+  {
+    "code": "GORI",
+    "groupe": "source100",
+    "premièreImage": "b7789fb9ae19a319",
+    "gestes": 46,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 37,
+    "étapes": {
+      "commandes": 46
+    },
+    "témoins": []
+  },
+  {
+    "code": "GRAV",
+    "groupe": "source100",
+    "premièreImage": "864f1740139121cf",
+    "gestes": 80,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 56,
+    "étapes": {
+      "groupe": 80
+    },
+    "témoins": []
+  },
+  {
+    "code": "GRIL",
+    "groupe": "source100",
+    "premièreImage": "586f549f81987020",
+    "gestes": 74,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 71,
+    "étapes": {
+      "commandes": 74
+    },
+    "témoins": []
+  },
+  {
+    "code": "HANO",
+    "groupe": "source100",
+    "premièreImage": "b98de996d71bd158",
+    "gestes": 60,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "grillesDistinctes": 60,
+    "étapes": {
+      "commandes": 60
+    },
+    "témoins": []
+  },
+  {
+    "code": "HOLE",
+    "groupe": "source100",
+    "premièreImage": "e4e1a575a19b1589",
+    "gestes": 78,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 77,
+    "étapes": {
+      "groupe": 78
+    },
+    "témoins": []
+  },
+  {
+    "code": "HPDL",
+    "groupe": "source100",
+    "premièreImage": "a736549b36c7d3a0",
+    "gestes": 54,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 54,
+    "étapes": {
+      "groupe": 54
+    },
+    "témoins": []
+  },
+  {
+    "code": "ISOS",
+    "groupe": "source100",
+    "premièreImage": "2213b32effda75e6",
+    "gestes": 33,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 33,
+    "étapes": {
+      "commandes": 33
+    },
+    "témoins": []
+  },
+  {
+    "code": "KA59",
+    "groupe": "source100",
+    "premièreImage": "a5391f47a4b5f63f",
+    "gestes": 311,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "grillesDistinctes": 311,
+    "étapes": {
+      "groupe": 311
+    },
+    "témoins": []
+  },
+  {
+    "code": "KATA",
+    "groupe": "source100",
+    "premièreImage": "6b968a6e6ad21fd1",
+    "gestes": 144,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 144,
+    "étapes": {
+      "groupe": 144
+    },
+    "témoins": []
+  },
+  {
+    "code": "KEYD",
+    "groupe": "source100",
+    "premièreImage": "1968dffaf6bef933",
+    "gestes": 153,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 153,
+    "étapes": {
+      "commandes": 153
+    },
+    "témoins": []
+  },
+  {
+    "code": "KLOT",
+    "groupe": "source100",
+    "premièreImage": "b70f41cc40f08e72",
+    "gestes": 100,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 100,
+    "étapes": {
+      "groupe": 100
+    },
+    "témoins": []
+  },
+  {
+    "code": "LF52",
+    "groupe": "source100",
+    "premièreImage": "8c3509a81bc0b33c",
+    "gestes": 713,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "grillesDistinctes": 713,
+    "étapes": {
+      "groupe": 713
+    },
+    "témoins": []
+  },
+  {
+    "code": "LIFE",
+    "groupe": "source100",
+    "premièreImage": "9cf0321c97cd4ec7",
+    "gestes": 139,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 139,
+    "étapes": {
+      "commandes": 139
+    },
+    "témoins": []
+  },
+  {
+    "code": "LKEY",
+    "groupe": "source100",
+    "premièreImage": "8d0eaeb50c797a2a",
+    "gestes": 119,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 116,
+    "étapes": {
+      "groupe": 119
+    },
+    "témoins": []
+  },
+  {
+    "code": "LOGI",
+    "groupe": "source100",
+    "premièreImage": "93695febfcefd196",
+    "gestes": 30,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 30,
+    "étapes": {
+      "commandes": 30
+    },
+    "témoins": []
+  },
+  {
+    "code": "LP85",
+    "groupe": "source100",
+    "premièreImage": "10d339c4ff95d67f",
+    "gestes": 189,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "grillesDistinctes": 119,
+    "étapes": {
+      "commandes": 189
+    },
+    "témoins": []
+  },
+  {
+    "code": "LS19",
+    "groupe": "source100",
+    "premièreImage": "19e99dde912cee08",
+    "gestes": 332,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "grillesDistinctes": 332,
+    "étapes": {
+      "commandes": 332
+    },
+    "témoins": []
+  },
+  {
+    "code": "LS20",
+    "groupe": "source100",
+    "premièreImage": "f530cf6adb4a6d0f",
+    "gestes": 393,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "grillesDistinctes": 393,
+    "étapes": {
+      "commandes": 393
+    },
+    "témoins": []
+  },
+  {
+    "code": "M0R0",
+    "groupe": "source100",
+    "premièreImage": "bb1341069e852a7c",
+    "gestes": 210,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 210,
+    "étapes": {
+      "groupe": 210
+    },
+    "témoins": []
+  },
+  {
+    "code": "MEMO",
+    "groupe": "source100",
+    "premièreImage": "27ba4cd855a64b3d",
+    "gestes": 60,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 60,
+    "étapes": {
+      "commandes": 60
+    },
+    "témoins": []
+  },
+  {
+    "code": "MIND",
+    "groupe": "source100",
+    "premièreImage": "38a98b347eb0eff5",
+    "gestes": 93,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 93,
+    "étapes": {
+      "commandes": 93
+    },
+    "témoins": []
+  },
+  {
+    "code": "MOTO",
+    "groupe": "source100",
+    "premièreImage": "507788fb1b628579",
+    "gestes": 57,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 56,
+    "étapes": {
+      "groupe": 57
+    },
+    "témoins": []
+  },
+  {
+    "code": "ONDE",
+    "groupe": "source100",
+    "premièreImage": "f5c3dcb0500da209",
+    "gestes": 44,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 26,
+    "étapes": {
+      "commandes": 44
+    },
+    "témoins": []
+  },
+  {
+    "code": "PIPE",
+    "groupe": "source100",
+    "premièreImage": "cc2da57812c48d52",
+    "gestes": 84,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 84,
+    "étapes": {
+      "groupe": 84
+    },
+    "témoins": []
+  },
+  {
+    "code": "POLA",
+    "groupe": "source100",
+    "premièreImage": "c3a7becb1324bb0c",
+    "gestes": 40,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 40,
+    "étapes": {
+      "commandes": 40
+    },
+    "témoins": []
+  },
+  {
+    "code": "PORT",
+    "groupe": "source100",
+    "premièreImage": "3e7e40321ad15433",
+    "gestes": 116,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 110,
+    "étapes": {
+      "commandes": 116
+    },
+    "témoins": []
+  },
+  {
+    "code": "PRTL",
+    "groupe": "source100",
+    "premièreImage": "6ef4fd56acd3239f",
+    "gestes": 108,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 103,
+    "étapes": {
+      "groupe": 108
+    },
+    "témoins": []
+  },
+  {
+    "code": "R11L",
+    "groupe": "source100",
+    "premièreImage": "130ccc591dbbae50",
+    "gestes": 97,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 97,
+    "étapes": {
+      "commandes": 97
+    },
+    "témoins": []
+  },
+  {
+    "code": "RE86",
+    "groupe": "source100",
+    "premièreImage": "86e77cb5586f7c72",
+    "gestes": 561,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "grillesDistinctes": 558,
+    "étapes": {
+      "commandes": 561
+    },
+    "témoins": []
+  },
+  {
+    "code": "RECR",
+    "groupe": "source100",
+    "premièreImage": "9c659d0462f191ba",
+    "gestes": 134,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 53,
+    "étapes": {
+      "commandes": 134
+    },
+    "témoins": []
+  },
+  {
+    "code": "REGN",
+    "groupe": "source100",
+    "premièreImage": "47aa13d6af55af3e",
+    "gestes": 132,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 33,
+    "étapes": {
+      "commandes": 132
+    },
+    "témoins": []
+  },
+  {
+    "code": "REWI",
+    "groupe": "source100",
+    "premièreImage": "470ca6d4cd27a31e",
+    "gestes": 31,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 31,
+    "étapes": {
+      "commandes": 31
+    },
+    "témoins": []
+  },
+  {
+    "code": "RSWP",
+    "groupe": "source100",
+    "premièreImage": "3e364c99f049645b",
+    "gestes": 110,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 110,
+    "étapes": {
+      "commandes": 110
+    },
+    "témoins": []
+  },
+  {
+    "code": "S5I5",
+    "groupe": "source100",
+    "premièreImage": "0de899ef426dee32",
+    "gestes": 252,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "grillesDistinctes": 249,
+    "étapes": {
+      "commandes": 252
+    },
+    "témoins": []
+  },
+  {
+    "code": "SB26",
+    "groupe": "source100",
+    "premièreImage": "8cc17052ea2038b2",
+    "gestes": 124,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "grillesDistinctes": 124,
+    "étapes": {
+      "commandes": 124
+    },
+    "témoins": []
+  },
+  {
+    "code": "SC25",
+    "groupe": "source100",
+    "premièreImage": "518653148c1631c7",
+    "gestes": 153,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 152,
+    "étapes": {
+      "groupe": 153
+    },
+    "témoins": []
+  },
+  {
+    "code": "SELE",
+    "groupe": "source100",
+    "premièreImage": "e0cab414a9ad4004",
+    "gestes": 117,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 77,
+    "étapes": {
+      "commandes": 117
+    },
+    "témoins": []
+  },
+  {
+    "code": "SEQN",
+    "groupe": "source100",
+    "premièreImage": "90b98f0d2993a933",
+    "gestes": 46,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 46,
+    "étapes": {
+      "commandes": 46
+    },
+    "témoins": []
+  },
+  {
+    "code": "SERI",
+    "groupe": "source100",
+    "premièreImage": "a3d9e5b6d56eb9f7",
+    "gestes": 54,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 38,
+    "étapes": {
+      "groupe": 54
+    },
+    "témoins": []
+  },
+  {
+    "code": "SIGN",
+    "groupe": "source100",
+    "premièreImage": "bbef948cb4925d82",
+    "gestes": 271,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 270,
+    "étapes": {
+      "commandes": 271
+    },
+    "témoins": []
+  },
+  {
+    "code": "SK48",
+    "groupe": "source100",
+    "premièreImage": "e4bbd31c5eaa4d7b",
+    "gestes": 348,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "grillesDistinctes": 345,
+    "étapes": {
+      "groupe": 348
+    },
+    "témoins": []
+  },
+  {
+    "code": "SKBN",
+    "groupe": "source100",
+    "premièreImage": "397457b492afea44",
+    "gestes": 109,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 109,
+    "étapes": {
+      "commandes": 109
+    },
+    "témoins": []
+  },
+  {
+    "code": "SMLP",
+    "groupe": "source100",
+    "premièreImage": "63772d1746311d0c",
+    "gestes": 59,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 36,
+    "étapes": {
+      "commandes": 59
+    },
+    "témoins": []
+  },
+  {
+    "code": "SNAR",
+    "groupe": "source100",
+    "premièreImage": "23a18f323d2571f2",
+    "gestes": 163,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 163,
+    "étapes": {
+      "commandes": 163
+    },
+    "témoins": []
+  },
+  {
+    "code": "SP80",
+    "groupe": "source100",
+    "premièreImage": "0ba719661c41cd3d",
+    "gestes": 110,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 110,
+    "étapes": {
+      "groupe": 110
+    },
+    "témoins": []
+  },
+  {
+    "code": "SPOR",
+    "groupe": "source100",
+    "premièreImage": "ef7046fff5e68e4f",
+    "gestes": 121,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 113,
+    "étapes": {
+      "commandes": 121
+    },
+    "témoins": []
+  },
+  {
+    "code": "SS01",
+    "groupe": "SS01-09",
+    "premièreImage": "c62141ed0108269b",
+    "gestes": 444,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "grillesDistinctes": 404,
+    "étapes": {
+      "groupe": 62,
+      "scène": 15,
+      "commandes": 367
+    },
+    "témoins": []
+  },
+  {
+    "code": "SS02",
+    "groupe": "SS01-09",
+    "premièreImage": "a5a8ccd4cef68201",
+    "gestes": 546,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "grillesDistinctes": 544,
+    "étapes": {
+      "commandes": 546
+    },
+    "témoins": []
+  },
+  {
+    "code": "SS03",
+    "groupe": "SS01-09",
+    "premièreImage": "6f98abeead39c4e0",
+    "gestes": 491,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "grillesDistinctes": 490,
+    "étapes": {
+      "commandes": 491
+    },
+    "témoins": []
+  },
+  {
+    "code": "SS04",
+    "groupe": "SS01-09",
+    "premièreImage": "93e2bd8bd7b3b193",
+    "gestes": 443,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "grillesDistinctes": 431,
+    "étapes": {
+      "commandes": 443
+    },
+    "témoins": []
+  },
+  {
+    "code": "SS05",
+    "groupe": "SS01-09",
+    "premièreImage": "4b530cd04298862a",
+    "gestes": 393,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "grillesDistinctes": 392,
+    "étapes": {
+      "commandes": 393
+    },
+    "témoins": []
+  },
+  {
+    "code": "SS06",
+    "groupe": "SS01-09",
+    "premièreImage": "4414bbe75f878963",
+    "gestes": 405,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "grillesDistinctes": 405,
+    "étapes": {
+      "terrain ou pose": 199,
+      "groupe": 165,
+      "acteurs/buts": 41
+    },
+    "témoins": []
+  },
+  {
+    "code": "SS07",
+    "groupe": "SS01-09",
+    "premièreImage": "cf6c8e96a81a6cc2",
+    "gestes": 549,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "grillesDistinctes": 546,
+    "étapes": {
+      "terrain ou pose": 223,
+      "groupe": 248,
+      "acteurs/buts": 60,
+      "admissible": 18
+    },
+    "témoins": [
+      [
+        4,
+        "2e1a7f338889a39a"
+      ],
+      [
+        5,
+        "60aded9f5d71e743"
+      ]
+    ]
+  },
+  {
+    "code": "SS08",
+    "groupe": "SS01-09",
+    "premièreImage": "7fc96b754c7aeda0",
+    "gestes": 463,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "grillesDistinctes": 426,
+    "étapes": {
+      "admissible": 56,
+      "groupe": 202,
+      "terrain ou pose": 120,
+      "acteurs/buts": 60,
+      "scène": 25
+    },
+    "témoins": [
+      [
+        1,
+        "7fc96b754c7aeda0"
+      ],
+      [
+        2,
+        "405964ac6bcc028f"
+      ]
+    ]
+  },
+  {
+    "code": "SS09",
+    "groupe": "SS01-09",
+    "premièreImage": "fd4ab1bdeb7f3700",
+    "gestes": 739,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "grillesDistinctes": 599,
+    "étapes": {
+      "acteurs/buts": 188,
+      "terrain ou pose": 295,
+      "groupe": 125,
+      "admissible": 39,
+      "scène": 92
+    },
+    "témoins": [
+      [
+        2,
+        "2cd1a2a6876490f6"
+      ],
+      [
+        6,
+        "c5984c68c2fb5e8e"
+      ]
+    ]
+  },
+  {
+    "code": "STCK",
+    "groupe": "source100",
+    "premièreImage": "0aff2f0878f2054d",
+    "gestes": 52,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 50,
+    "étapes": {
+      "commandes": 52
+    },
+    "témoins": []
+  },
+  {
+    "code": "SU15",
+    "groupe": "source100",
+    "premièreImage": "e04c9e9cd2bdb080",
+    "gestes": 122,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "grillesDistinctes": 122,
+    "étapes": {
+      "commandes": 122
+    },
+    "témoins": []
+  },
+  {
+    "code": "SWCH",
+    "groupe": "source100",
+    "premièreImage": "2a01379c598b3d70",
+    "gestes": 198,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 193,
+    "étapes": {
+      "commandes": 198
+    },
+    "témoins": []
+  },
+  {
+    "code": "SYME",
+    "groupe": "source100",
+    "premièreImage": "a8e7722fbd6f8241",
+    "gestes": 78,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 78,
+    "étapes": {
+      "commandes": 78
+    },
+    "témoins": []
+  },
+  {
+    "code": "TEQU",
+    "groupe": "source100",
+    "premièreImage": "414f03727847c86e",
+    "gestes": 106,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 103,
+    "étapes": {
+      "groupe": 106
+    },
+    "témoins": []
+  },
+  {
+    "code": "THER",
+    "groupe": "source100",
+    "premièreImage": "e4949964e4d02658",
+    "gestes": 47,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 43,
+    "étapes": {
+      "groupe": 47
+    },
+    "témoins": []
+  },
+  {
+    "code": "TICT",
+    "groupe": "source100",
+    "premièreImage": "a672cd7ff15e02d1",
+    "gestes": 58,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 49,
+    "étapes": {
+      "commandes": 58
+    },
+    "témoins": []
+  },
+  {
+    "code": "TN36",
+    "groupe": "source100",
+    "premièreImage": "3e8702e648bb9755",
+    "gestes": 138,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "grillesDistinctes": 137,
+    "étapes": {
+      "commandes": 138
+    },
+    "témoins": []
+  },
+  {
+    "code": "TR87",
+    "groupe": "source100",
+    "premièreImage": "bf60e2953965adca",
+    "gestes": 199,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 194,
+    "étapes": {
+      "commandes": 199
+    },
+    "témoins": []
+  },
+  {
+    "code": "TRCP",
+    "groupe": "source100",
+    "premièreImage": "03590df58a79831a",
+    "gestes": 240,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 240,
+    "étapes": {
+      "commandes": 240
+    },
+    "témoins": []
+  },
+  {
+    "code": "TRIA",
+    "groupe": "source100",
+    "premièreImage": "a3db269ad73475b8",
+    "gestes": 119,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 112,
+    "étapes": {
+      "groupe": 119
+    },
+    "témoins": []
+  },
+  {
+    "code": "TU93",
+    "groupe": "source100",
+    "premièreImage": "23357766b7528ba5",
+    "gestes": 205,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "grillesDistinctes": 205,
+    "étapes": {
+      "commandes": 205
+    },
+    "témoins": []
+  },
+  {
+    "code": "UPST",
+    "groupe": "source100",
+    "premièreImage": "97ddaef0e9538cf5",
+    "gestes": 72,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 55,
+    "étapes": {
+      "commandes": 72
+    },
+    "témoins": []
+  },
+  {
+    "code": "VALV",
+    "groupe": "source100",
+    "premièreImage": "cde1b5db276f7597",
+    "gestes": 57,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 55,
+    "étapes": {
+      "commandes": 57
+    },
+    "témoins": []
+  },
+  {
+    "code": "VC33",
+    "groupe": "source100",
+    "premièreImage": "fdde551e3fd269f6",
+    "gestes": 192,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "grillesDistinctes": 191,
+    "étapes": {
+      "commandes": 192
+    },
+    "témoins": []
+  },
+  {
+    "code": "VOIS",
+    "groupe": "source100",
+    "premièreImage": "d1bacc3cc20afcc8",
+    "gestes": 196,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 193,
+    "étapes": {
+      "groupe": 196
+    },
+    "témoins": []
+  },
+  {
+    "code": "WA30",
+    "groupe": "source100",
+    "premièreImage": "22f3ccd4739a85ce",
+    "gestes": 613,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "grillesDistinctes": 613,
+    "étapes": {
+      "commandes": 613
+    },
+    "témoins": []
+  },
+  {
+    "code": "WEAV",
+    "groupe": "source100",
+    "premièreImage": "af1b67ae6a394974",
+    "gestes": 199,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 193,
+    "étapes": {
+      "groupe": 199
+    },
+    "témoins": []
+  },
+  {
+    "code": "ZIPP",
+    "groupe": "source100",
+    "premièreImage": "32f5e9dc5ce9d135",
+    "gestes": 101,
+    "niveaux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grillesDistinctes": 101,
+    "étapes": {
+      "groupe": 101
+    },
+    "témoins": []
+  }
+]

@@ -37,6 +37,10 @@ import { navigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
 import { measureComponentTranslations } from './observed-translation.ts';
 import { componentCenterPoint } from './interior-shape-targets.ts';
+import { compareControls } from './control-memory.ts';
+import type { SeriesSource } from './functional-memory.ts';
+import { checkSeries, compareSeries, learnSeries, type SeriesEvidence, type SeriesTest } from './series-effect.ts';
+import { compareProbeClasses, visibleControl, type ResponseSource, type Control } from './coherence-probe.ts';
 import { observedCommandFrontier, observedCommandKey as commandKey, observedCommandState as interfaceKey, oppositeDirection, rememberCommandReturn,
   stationaryCommandEvidence, type ObservedCommandChoice, type ObservedCommandGraph } from './observed-command-frontier.ts';
 import { addressedCommandLabel, boardPixelLocation, stationaryInputReport } from './public-command-label.ts';
@@ -171,7 +175,8 @@ type State = { epoch: number; experiments: number; transitions: ObservedCommandG
   fieldLoss?: FieldResourceLoss & { ref: string };
   fieldRecovered?: string[];
   fieldRefutedLoss?: { source: string; action: string };
-  lastChange: { destination: string; action: string; evidence: string; clickEffect?: string } | null;
+  seriesEffect?: SeriesEvidence;
+  lastChange: { destination: string; action: string; evidence: string; clickEffect?: string; response?: ResponseSource } | null;
   clickedControl?: ClickedControl;
   controlledPiece?: ControlledMotion;
   directionHadLocalEffect?: true;
@@ -244,7 +249,7 @@ type State = { epoch: number; experiments: number; transitions: ObservedCommandG
   orderedEntry?: OrderedEntry;
   slotTransfer?: { layout: VisibleSlotLayout; ref: string };
   recheck: { until: number; evidence: readonly string[] } | null };
-type Proposal = NativeProposal & { walkingSeries?:BoundWalkingStep[]; walkingMark?: NativePoint; source: string; candidates: string[]; expected?: string; selectedBox?: NativeBox;
+type Proposal = NativeProposal & { seriesTest?: SeriesTest; testedControl?: Control; walkingSeries?:BoundWalkingStep[]; walkingMark?: NativePoint; source: string; candidates: string[]; expected?: string; selectedBox?: NativeBox;
   replayedInput?: { test: string; setupCommands: number };
   rankedTravel?: { grid: ObservedTravel['grid']; actor: string; target: NativePoint; test?: 'control' | 'direction'; projectedLanding?: NativePoint };
   repeatedProbe?: { target: NativeBox; kind: 'marker' | 'rectangle'; comparison?: NativeBox };
@@ -712,6 +717,27 @@ function visibleInputs(observation: NativeObservation, rows: NativeRows, inputs:
       shape: { color: part.color, area: part.area } });
   }
   return candidates;
+}
+
+function sharedSeriesTest(shared:SeriesSource, keys:readonly string[],targets:ReadonlyMap<string,VisibleInput>,
+  source:string,rows:NativeRows) {
+  const {role,owner,alternative,objection}=shared;
+  const graph={ [role.before]:[{action:role.actionTested,destination:role.after,evidence:role.evidence}] };
+  const trial=compareSeries(keys,targets,graph,source,rows,role);
+  const rival=alternative && compareSeries(keys,targets,graph,source,rows,alternative);
+  if (trial && rival && trial.action===rival.action)return;
+  const choice=trial??rival;
+  if(choice)return {...choice,producer:owner,...(objection?{objection}:{}),
+    ...(trial&&rival?{rival:rival.action}:{})};
+}
+
+// A group reader may leave the turn to an immediately available discriminating
+// trial. The public input planner must independently bind the actual command.
+export function hasSeriesAlternative(shared:SeriesSource,observation:NativeObservation,rows:NativeRows,
+  inputs:readonly NativeCommand[]) {
+  if(observation.available_action_refs.some(a=>/^ACTION[1-5]$/.test(a)))return false;
+  const targets=visibleInputs(observation,rows,inputs,false);
+  return !!sharedSeriesTest(shared,[...targets.keys()],targets,interfaceKey(observation),rows);
 }
 
 function explorationKey(observation: NativeObservation, rows: NativeRows, panel?: Proposal['panel']) {
@@ -1350,6 +1376,8 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         }
       }
       const peerFrontier = peerProbe ? { action: peerProbe.action, probe: peerProbe.action, depth: 0, first: null } : null;
+      const memory=execution?.readFunctionalMemory?.();
+      const foreign=memory?.series;
       let inputChoice: ObservedCommandChoice | undefined;
       const frontier = projectionOnly
         ? projected ?? (recalledJoint && jointKey ? { action: jointKey, probe: jointKey, depth: 0, first: null } : null)
@@ -1363,7 +1391,12 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
           ?? travelFrontier
           ?? panelProbe ?? directionalProbe
           ?? observedCommandFrontier(local.transitions, source, keys, budget,
-          board => board === source ? keys : local.options[board] ?? [], deferred, choice => { inputChoice = choice; }));
+          board => board === source ? keys : local.options[board] ?? [], deferred, choice => { inputChoice = choice; },
+          !panel && source === interfaceKey(observation)
+            ? tied => compareSeries(tied, candidates, local.transitions, source, rows, local.seriesEffect)
+              ?? (foreign && foreign.owner!==publicInputExplorationId ? sharedSeriesTest(foreign,tied,candidates,source,rows) : undefined)
+              ?? compareProbeClasses(tied, candidates, local.transitions, source, lastChange)
+              ?? compareControls(memory?.controls, publicInputExplorationId, rows, tied, candidates) : undefined));
       const offer = frontier && candidates.get(frontier.action);
       if (!offer) return null;
       const selectedOutline = frontier === outlineProbe ? outline : undefined;
@@ -1405,7 +1438,9 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const stationaryClickRefs = recalledDirection && !panelBounds && !changedByClick
         ? stationaryClicks.slice(-2).map(edge => edge.evidence) : [];
       const priorDirectionEvidence = recalledDirection?.refs[recalledDirection.inputs.indexOf(frontier.action)];
-      const proof: [string, ...string[]] = [ref, ...(selectedOutline ? [selectedOutline.evidence] : []), ...(frontier.first ? [frontier.first.evidence] : []),
+      const proof: [string, ...string[]] = [ref, ...(inputChoice?.discrimination
+          ? [inputChoice.discrimination.ref, inputChoice.discrimination.evidence].filter(item=>item!==ref) : []),
+        ...(selectedOutline ? [selectedOutline.evidence] : []), ...(frontier.first ? [frontier.first.evidence] : []),
         ...(support ? [support.mechanism.evidence] : []),
         ...(selectedPeer ? [selectedPeer.evidence] : []),
         ...(recalledDirection && changedByClick ? [changedByClick.evidence] : []),
@@ -1820,6 +1855,8 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         ...(panelBounds ? { panel: panelBounds } : {}), ...(panelTest ? { panelTest: testKey(frontier.action) } : {}),
         ...(contextualCommand && (walk || comparison || revealedControl || mechanism || programming || terrainStep)
           ? { panelContinuation: true as const } : {}),
+        ...(inputChoice?.discrimination && 'extension' in inputChoice.discrimination ? { seriesTest: inputChoice.discrimination } : {}),
+        ...(inputChoice && !frontier.depth && !panel && visibleControl(offer) ? { testedControl: visibleControl(offer) } : {}),
         ...(clickedControl && probe ? { clickedControl } : {}), ...(box && !offer.marker ? { selectedBox: box } : {}),
         ...(repeatedProbe ? { repeatedProbe: { ...repeatedProbe, ...(matchingAlternative ? { comparison: matchingAlternative } : {}) } } : {}),
         ...(collectionTrial ? { collectionTrial } : {}),
@@ -2572,11 +2609,28 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         };
       }
       rememberCommandReturn(state.transitions, source, destination, action, after.observation_ref, proposal.panel ? null : undefined);
+      const trial = index === 0 && proposal.seriesTest;
+      const result = trial ? checkSeries(trial, rows, afterRows) : undefined;
+      // A stationary failure rejects just that command. The graph now excludes
+      // it, while the original witnessed effect still applies to the same frame.
+      if (!trial || source !== destination || result?.verdicts.extend !== 'contradicted') delete state.seriesEffect;
+      if (index === 0 && (trial || proposal.testedControl) && proposal.selectedBox && source !== destination && !proposal.panel) {
+        const receipt = { before:source, after:destination, actionTested:action, ref:before.observation_ref, evidence:after.observation_ref };
+        if (trial && result?.propose.keep.includes('extend')) {
+          const {role,chosen} = trial.extension;
+          state.seriesEffect = { ...role, ...receipt, origin:chosen.cell, direction:chosen.direction, verdicts:result.verdicts };
+        } else if (!trial) {
+          const effect = learnSeries(rows,afterRows,proposal.selectedBox,receipt);
+          if (effect) state.seriesEffect = effect;
+        }
+      }
       const clickEffect = destination !== source && command.action_ref === 'ACTION6'
         && (panel || state.directionTransfer?.epoch === before.level_epoch - 1)
         ? describeContextClick(rows, afterRows, panel, state.panelWalker) : undefined;
       state.lastChange = destination === source ? null : { destination, action, evidence: after.observation_ref,
-        ...(clickEffect ? { clickEffect } : {}) };
+        ...(clickEffect ? { clickEffect } : {}),
+        ...(index === 0 && proposal.testedControl && proposal.selectedBox && changedWithin(rows, afterRows, proposal.selectedBox)
+          ? { response: { before: source, ref: before.observation_ref, control: proposal.testedControl } } : {}) };
       const events: NativeRecord[] = motionReceipt ? [{ kind: 'sic_selected_piece_motion', ...motionReceipt }] : [];
       const reflected = command.action_ref === 'ACTION5' && before.frame_hash !== after.frame_hash && !proposal.landingOutline
         ? measureReflectedSupport(rows, afterRows, before.palette ?? []) : undefined;

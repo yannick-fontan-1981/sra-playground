@@ -1,0 +1,181 @@
+{
+  "sha": "5833963f6dc3c4fb7fe0dc15bc217fad7efd0cfd",
+  "run": 49115530081,
+  "reference": "0264e74f7deef5c17f04d5ec8226c73e55968bf2",
+  "referenceRun": 49044831295,
+  "debut": "2026-12-13T13:28:59Z",
+  "fin": "2026-12-13T13:42:22+00:00",
+  "duree_s": 803,
+  "tentatives": 26,
+  "lots": {
+    "pic": 20,
+    "cumul_s": 9114
+  },
+  "rejeux": {
+    "pic": 20,
+    "cumul_s": 7081
+  },
+  "credits": 708,
+  "avant": 19768,
+  "apres": 19765,
+  "memes_prefixes": 696,
+  "jeux_identiques": 107,
+  "archives": [
+    {
+      "lot": "rs05b-01",
+      "archive": 16676768331,
+      "sha256": "sha256:0b513c447cdd930e2092f928cb9917c23009d1470dda414a18ef78ee43510218",
+      "strict": "72336c24638c52e4529497856b4114f90811001f76f6ed1cad2a5a33b453b1b7"
+    },
+    {
+      "lot": "rs05b-02",
+      "archive": 16677212201,
+      "sha256": "sha256:d55b7574df31d3de11afe41478a0c2eef4a5020d6883efdef411964743d77fa7",
+      "strict": "db805f72492ef3a28513a72a3ae3e7366829d8603a80ddc57fad85d16f18eebe"
+    },
+    {
+      "lot": "rs05b-03",
+      "archive": 16677475051,
+      "sha256": "sha256:734bad809f22d4a6427f26843e073b3b663927426b4046c6054a58f6eadb1a9e",
+      "strict": "a6b109533fb9320122e9b7d998c2d0a3c5a66535479fbb5ce4106e562c57cf52"
+    },
+    {
+      "lot": "rs05b-04",
+      "archive": 16677226934,
+      "sha256": "sha256:21ab2e4b9d4f0536d34ddb7a50055fea8b271611683886b0c97a473e29c5c38e",
+      "strict": "7c7583a4deb86584a136ef74cebf48a874b6bdea8a4d32a256e7eb0f73e7215a"
+    },
+    {
+      "lot": "rs05b-05",
+      "archive": 16677365620,
+      "sha256": "sha256:b4badc52296182c2dc193057981253c98f7235f563311cacb8e833a74c3b0e7f",
+      "strict": "9ba09c8a2444614b40f5af147a47d45e3d23876ddcaf2a235a62b7001368feef"
+    },
+    {
+      "lot": "rs05b-06",
+      "archive": 16677082740,
+      "sha256": "sha256:79f5a38d4cdab292b00ab188afb20c661d835c2ef237b1dd7e6a7b4c1b5b798a",
+      "strict": "a90e6386700b225c5b7bb164ed20d65b079223ab2512d48cd754b8048b8e491d"
+    },
+    {
+      "lot": "rs05b-07",
+      "archive": 16677336160,
+      "sha256": "sha256:ddf6668820976c702eba27064bb5276cb62699784683cb7548fa0fd49b1a30a3",
+      "strict": "b1be75e327791383e050a6362d157f1c9164c3e2915e0b0a3e70c0fce49d83b0"
+    },
+    {
+      "lot": "rs05b-08",
+      "archive": 16676209156,
+      "sha256": "sha256:634aad9db933cdae81b1f7f6bad0996a047889f02c29763749c18eda5c92692a",
+      "strict": "98d73a2ed4d194df17acca6ab4fb93de87eb43116f57210088c2658c7e6c0601"
+    },
+    {
+      "lot": "rs05b-09",
+      "archive": 16676842876,
+      "sha256": "sha256:b7b159d88c1b9be7fe0690dd90e74535987ad75374ab4dcdea0f20a8b2c081cd",
+      "strict": "fdccf7882fd6c09d0f00b1542eb4bd123641bdbff6df076452f9a4fd1526b715"
+    },
+    {
+      "lot": "rs05b-10",
+      "archive": 16677520127,
+      "sha256": "sha256:67501e97bf6287cd2f6d1c3c7993ce7de229fb104aefa6532a0474607f23fa70",
+      "strict": "d1c2a92d979b948078effed2bf2118fd73d799bf4672f995fc6788ffd51024ae"
+    },
+    {
+      "lot": "rs05b-11",
+      "archive": 16677061777,
+      "sha256": "sha256:5c4a9166d101a4741d42c107620c1ba8db65e31027dc431c443ced82954f227e",
+      "strict": "f4d38d8f3667cbbae23589fbd7d34e8a6d77c9f38d8523e0c380bc8424a2144d"
+    },
+    {
+      "lot": "rs05b-12",
+      "archive": 16676224176,
+      "sha256": "sha256:1d99a775cc1a530cf1b4de1460f4c967655e49a88545187cbdbc5a87596941da",
+      "strict": "7a3b3068c95ae52cf29374b66cd4f6ef0607b8a242cb37bf7a1a46041bd4fcf9"
+    },
+    {
+      "lot": "rs05b-13",
+      "archive": 16677047502,
+      "sha256": "sha256:44bf691b013eb0df2471d18dc3393467143ed816410b9876bb48989d2ddd4ca6",
+      "strict": "818da019a59e3491c37d1e1c8a3b8540be7f5c16bba54511ae928b67d72e2353"
+    },
+    {
+      "lot": "rs05b-14",
+      "archive": 16676248916,
+      "sha256": "sha256:7265ab3886cd53fa16fe6f235c3350fe14f1d2328373fc507636ddefc582c49d",
+      "strict": "1c24bfe1577d3c933dc2faa718d35efb4e94ed8490bc815e40684ed8b5a2b550"
+    },
+    {
+      "lot": "rs05b-15",
+      "archive": 16676684860,
+      "sha256": "sha256:94e9167611d6692689255c8cb3ad9a9c5c559ff6056cfc91f3f4b20530300dd6",
+      "strict": "6e38d2af302659345f58fc1e8530cc8e9f3272d576dc3685c275ef67fc4a845d"
+    },
+    {
+      "lot": "rs05b-16",
+      "archive": 16677310638,
+      "sha256": "sha256:b1e800256a8582119298f4cdb831ef6d270ed25b25667fe2a9f5a730df3234be",
+      "strict": "242adc042b619e9360861ce8a02604b472948405ca9a61e55ab5caddcf0df926"
+    },
+    {
+      "lot": "rs05b-17",
+      "archive": 16676283981,
+      "sha256": "sha256:6fe356981514adeac9e28153ffeedd703ae54d2979cfc8c3c2e8710695115e05",
+      "strict": "71357684091a19c4f7121a39f39a8ed964e0f131f04601abcad360abe6464e4b"
+    },
+    {
+      "lot": "rs05b-18",
+      "archive": 16677331191,
+      "sha256": "sha256:e99834a3d2ebf63e8164cf067184bf536ce658ec4e9fdbd2ad1651360c81f7c5",
+      "strict": "c93d6f6542e7c43d16e8e3aa00899ce62e9763eb668c3b371484b281cf016208"
+    },
+    {
+      "lot": "rs05b-19",
+      "archive": 16677400870,
+      "sha256": "sha256:1291d584306915439d92fc70f59d54058e37753810b27852da6ea2380cb826d7",
+      "strict": "737105da0cd4e3f3d55fd7d357548b6c8f87a1ad4465f866ef823fe4b1892aa1"
+    },
+    {
+      "lot": "rs05b-20",
+      "archive": 16677515344,
+      "sha256": "sha256:a5f2bca7d36d89fcf3aa951fb45b0edf82a6ed59268aec0d4453d75e084012eb",
+      "strict": "013cf6b7b32049fd22e04f5df7c188d543e7afd2b739d6879975c0109693ae43"
+    },
+    {
+      "lot": "rs05b-21",
+      "archive": 16677282249,
+      "sha256": "sha256:79f6548c7899950d73e28c37f7fb301bdbc3d1a0890929927bcfb027b3d3bc94",
+      "strict": "0f8a4ee9aa11ee336fb827d81de1c66fbe7b4bfe23bf9ff24cc45d20f9da2ae9"
+    },
+    {
+      "lot": "rs05b-22",
+      "archive": 16677062582,
+      "sha256": "sha256:d1ccaa4175e80a20f2b0c56d92a2df2f8baebddeb3609908376080a0a620c605",
+      "strict": "f9447c97225dd604eb8cbf36b8c928eeebdc91f50e133892b17ac7078f7c63c4"
+    },
+    {
+      "lot": "rs05b-23",
+      "archive": 16676324417,
+      "sha256": "sha256:9d987affe0e1202acc0d9781ee0b44c19edf7bc4c2de8aa1057b5c001bbf7bab",
+      "strict": "45441bc453f33446124ea2375c1852218d7347ebc20dbf890e6b06b3fdb72978"
+    },
+    {
+      "lot": "rs05b-24",
+      "archive": 16676679236,
+      "sha256": "sha256:54a87796f9e45d2558ebd9046e39033bf775184134643cff829e4dd24a0555cd",
+      "strict": "047e91376c6ad955462f20306583cefe1a2d483b95f57b8fb95064f696095713"
+    },
+    {
+      "lot": "rs05b-25",
+      "archive": 16677540534,
+      "sha256": "sha256:40c229b5d28bd71d07f164a0e69f6f5b94b7b2b33ce5fd968b5d453bb31c4565",
+      "strict": "ef00acea6fb06542377015eee9a4169d48745d1966af117f57a4b230ae06bdf1"
+    },
+    {
+      "lot": "rs05b-26",
+      "archive": 16677296298,
+      "sha256": "sha256:f36c693a1cd24ff1f1aa84ec615b9f0690c210938c6007863e6248e8da02e21f",
+      "strict": "74502efa8aa1a5eb735bc96d434930801a97755eefdb068346c7fd85dc71d79b"
+    }
+  ]
+}

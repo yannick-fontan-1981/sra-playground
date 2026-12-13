@@ -1,3 +1,4 @@
+import { measuredEdit } from './measured-step-reason.ts';
 import type { NativeBox, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 import type { CapturedChoiceRationale } from './choice-rationale.ts';
 import type { DirectionalReturn } from './directional-return.ts';
@@ -33,8 +34,13 @@ export function observedCodeReturn(choice: CapturedChoiceRationale, receipt: Dir
     const control = noun('switch', { location: site(x + 1, y + 1) });
     const change = f.nextOn ? action('become', { subject: control, state: 'active', tense: 'past' })
       : action('become', { subject: control, state: 'inactive', tense: 'past' });
-    return sentences(change, action('stay', { subject: pair(noun('setting', { modifier: 'other', plural: true }), piece),
-      state: 'unchanged', tense: 'past' }));
+    const edit = measuredEdit(choice);
+    const stable = action('stay', { subject: pair(noun('setting', { modifier: 'other', plural: true }), piece),
+      state: 'unchanged', tense: 'past' });
+    if (!edit) return sentences(change, stable);
+    const progress = edit.current > 1 ? action('remain', { subject: count('edit', edit.current - 1), location: edit.stage })
+      : action('match', { subject: edit.stage, object: noun('pattern', { modifier: 'measured' }), tense: 'past' });
+    return sentences(change, stable, progress);
   }
   if (!point(r.origin) || !natural(r.size) || !r.size || !point(r.start) || !Array.isArray(r.program)
     || !r.program.length || !same(r.program, f.program) || r.program.length !== f.columns

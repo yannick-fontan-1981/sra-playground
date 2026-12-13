@@ -1,0 +1,102 @@
+export function reconnaître({ scene, shape, memory, o, encode, toAxis, reflectors }) {
+  const roster = memory.verifiedRoster,
+    sol = memory.support;
+  if (
+    !sol?.evidence ||
+    !sol.pattern ||
+    !o.available_action_refs.includes('ACTION6') ||
+    roster?.colors.length !== 2 ||
+    scene.actors.length !== 2 ||
+    scene.plates.length ||
+    scene.goals.length !== 2 ||
+    reflectors.length ||
+    memory.motif !== JSON.stringify([shape.pitch, shape.mask])
+  )
+    return;
+  const pigment = (c) => (o.palette ? o.palette.indexOf(c) : Number(c));
+  const inks = roster.colors.map(pigment).sort((x, y) => x - y);
+  const roles = inks.map((i) => memory.roles[o.palette?.[i] ?? String(i)]);
+  if (!roles.every(Boolean) || roles.filter((r) => r.transpose).length !== 1) return;
+  const swap = roles.find((r) => r.transpose).transpose,
+    glyph = swap.pattern;
+  if (!swap.reference || !glyph || glyph.length !== shape.pitch ** 2) return;
+  const actors = inks.map((ink) => scene.actors.find((a) => a.ink === ink)?.cell);
+  if (actors.includes(undefined)) return;
+  const dirs = roles.map((r) => (r.controls?.length === 4 ? r.controls : memory.directions));
+  if (dirs.some((list) => list?.length !== 4 || list.some((d) => !o.available_action_refs.includes(d.action))))
+    return;
+  const controls = dirs.map((ds) => ds.map((d) => ({ action: d.action, axis: toAxis(d.axis) })));
+  const medium = pigment(sol.medium),
+    plate = null;
+  const floor = new Set(),
+    water = new Set(),
+    loads = [],
+    gates = [],
+    goals = scene.goals.map(encode);
+  for (const [key, t] of scene.tiles) {
+    const n = encode(key);
+    if (t.uniform && t.pixels[0] === shape.backing) continue;
+    if (t.uniform && t.pixels[0] === medium) {
+      water.add(n);
+      continue;
+    }
+    if (t.gate || t.plate || t.mirror || t.preview) return;
+    if (actors.includes(key)) {
+    } else if (goals.includes(n)) {
+      if (t.pixels[0] !== pigment(memory.goalColor)) return;
+    } else if (shape.mask.every((i) => t.pixels[i] === glyph[i])) loads.push(n);
+    else if (!t.uniform || t.pixels[0] !== shape.floor) return;
+    floor.add(n);
+  }
+  if (!water.size || !loads.length || loads.length > 10) return;
+  const start = {
+    actors: actors.map(encode),
+    loads: loads.sort((a, b) => a - b),
+    reflectors: reflectors.map((r) => r.cell),
+    supports: [],
+  };
+  const m = {
+    floor,
+    water,
+    goals,
+    plate,
+    gates,
+    arms: reflectors.map((r) => r.arms),
+    activeActor: inks.indexOf(scene.active.ink),
+    controls,
+    trigger: '',
+    nearestReflection: true,
+    allowIntermediatePeerPush: true,
+    capacity: roles.map((r) => (r.transpose ? 0 : loads.length + 1)),
+    exchanges: roles.map((r) => (r.transpose ? { actor: swap.reference, cargo: swap.reference } : null)),
+  };
+  const preuve = {
+    source: o.observation_ref,
+    sol: sol.evidence,
+    échange: swap.reference,
+    acteurs: roster.observation,
+  };
+  const relationEvidence = [
+    ...new Set(
+      [preuve.source, preuve.sol, preuve.échange, preuve.acteurs, ...dirs.flat().map((d) => d.evidence)].filter(
+        Boolean,
+      ),
+    ),
+  ];
+  const field = {
+    construction: glyph,
+    révision: true,
+    relationEvidence,
+    learnedMobility: true,
+    floor: [...floor],
+    water: [...water],
+    waterInks: Object.fromEntries([...water].map((n) => [n, medium])),
+    goals,
+    gates,
+    arms: m.arms,
+    plate,
+    cargoGlyph: glyph.join(),
+    mobileSupportImprint: sol.pattern.map(pigment).join(),
+  };
+  return { field, inks, start, m, preuve };
+}

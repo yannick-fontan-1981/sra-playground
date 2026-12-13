@@ -1,0 +1,1318 @@
+[
+  {
+    "tour": 0,
+    "id": "contact+charge",
+    "mode": "complet",
+    "essais": [
+      [
+        3,
+        false,
+        false,
+        2,
+        1
+      ],
+      [
+        1,
+        false,
+        false,
+        1,
+        8
+      ]
+    ]
+  },
+  {
+    "tour": 0,
+    "id": "contact+charge",
+    "mode": "pair-prioritaire",
+    "essais": [
+      [
+        4,
+        true,
+        false,
+        5,
+        1
+      ],
+      [
+        1,
+        false,
+        false,
+        3,
+        8
+      ],
+      [
+        3,
+        false,
+        false,
+        1,
+        1
+      ]
+    ]
+  },
+  {
+    "tour": 0,
+    "id": "contact+pair",
+    "mode": "complet",
+    "essais": [
+      [
+        3,
+        false,
+        false,
+        2,
+        1
+      ],
+      [
+        1,
+        false,
+        true,
+        1,
+        8
+      ]
+    ]
+  },
+  {
+    "tour": 0,
+    "id": "contact+pair",
+    "mode": "pair-prioritaire",
+    "essais": [
+      [
+        4,
+        true,
+        false,
+        5,
+        1
+      ],
+      [
+        1,
+        false,
+        true,
+        2,
+        8
+      ],
+      [
+        2,
+        false,
+        false,
+        1,
+        9
+      ]
+    ]
+  },
+  {
+    "tour": 0,
+    "id": "sol+charge",
+    "mode": "complet",
+    "essais": [
+      [
+        3,
+        false,
+        true,
+        4,
+        1
+      ],
+      [
+        4,
+        true,
+        false,
+        3,
+        1
+      ],
+      [
+        4,
+        true,
+        false,
+        2,
+        2
+      ],
+      [
+        1,
+        false,
+        false,
+        1,
+        8
+      ]
+    ]
+  },
+  {
+    "tour": 0,
+    "id": "sol+charge",
+    "mode": "pair-prioritaire",
+    "essais": [
+      [
+        4,
+        true,
+        false,
+        5,
+        1
+      ],
+      [
+        1,
+        false,
+        false,
+        3,
+        8
+      ],
+      [
+        3,
+        false,
+        true,
+        2,
+        1
+      ],
+      [
+        4,
+        true,
+        false,
+        1,
+        2
+      ]
+    ]
+  },
+  {
+    "tour": 0,
+    "id": "sol+pair",
+    "mode": "complet",
+    "essais": [
+      [
+        3,
+        false,
+        true,
+        4,
+        1
+      ],
+      [
+        4,
+        true,
+        false,
+        3,
+        1
+      ],
+      [
+        4,
+        true,
+        false,
+        2,
+        2
+      ],
+      [
+        1,
+        false,
+        true,
+        1,
+        8
+      ]
+    ]
+  },
+  {
+    "tour": 0,
+    "id": "sol+pair",
+    "mode": "pair-prioritaire",
+    "essais": [
+      [
+        4,
+        true,
+        false,
+        5,
+        1
+      ],
+      [
+        1,
+        false,
+        true,
+        2,
+        8
+      ],
+      [
+        2,
+        false,
+        true,
+        1,
+        9
+      ]
+    ]
+  },
+  {
+    "tour": 0,
+    "id": "rayon+charge",
+    "mode": "complet",
+    "essais": [
+      [
+        3,
+        false,
+        true,
+        4,
+        1
+      ],
+      [
+        4,
+        true,
+        false,
+        3,
+        1
+      ],
+      [
+        4,
+        true,
+        true,
+        1,
+        2
+      ]
+    ]
+  },
+  {
+    "tour": 0,
+    "id": "rayon+charge",
+    "mode": "pair-prioritaire",
+    "essais": [
+      [
+        4,
+        true,
+        false,
+        5,
+        1
+      ],
+      [
+        1,
+        false,
+        false,
+        3,
+        8
+      ],
+      [
+        3,
+        false,
+        true,
+        2,
+        1
+      ],
+      [
+        4,
+        true,
+        true,
+        1,
+        2
+      ]
+    ]
+  },
+  {
+    "tour": 0,
+    "id": "rayon+pair",
+    "mode": "complet",
+    "essais": [
+      [
+        3,
+        false,
+        true,
+        4,
+        1
+      ],
+      [
+        4,
+        true,
+        true,
+        1,
+        1
+      ]
+    ]
+  },
+  {
+    "tour": 0,
+    "id": "rayon+pair",
+    "mode": "pair-prioritaire",
+    "essais": [
+      [
+        4,
+        true,
+        true,
+        1,
+        1
+      ]
+    ]
+  },
+  {
+    "tour": 1,
+    "id": "contact+charge",
+    "mode": "complet",
+    "essais": [
+      [
+        3,
+        false,
+        false,
+        2,
+        1
+      ],
+      [
+        1,
+        false,
+        false,
+        1,
+        8
+      ]
+    ]
+  },
+  {
+    "tour": 1,
+    "id": "contact+charge",
+    "mode": "pair-prioritaire",
+    "essais": [
+      [
+        4,
+        true,
+        false,
+        5,
+        1
+      ],
+      [
+        1,
+        false,
+        false,
+        3,
+        8
+      ],
+      [
+        3,
+        false,
+        false,
+        1,
+        1
+      ]
+    ]
+  },
+  {
+    "tour": 1,
+    "id": "contact+pair",
+    "mode": "complet",
+    "essais": [
+      [
+        3,
+        false,
+        false,
+        2,
+        1
+      ],
+      [
+        1,
+        false,
+        true,
+        1,
+        8
+      ]
+    ]
+  },
+  {
+    "tour": 1,
+    "id": "contact+pair",
+    "mode": "pair-prioritaire",
+    "essais": [
+      [
+        4,
+        true,
+        false,
+        5,
+        1
+      ],
+      [
+        1,
+        false,
+        true,
+        2,
+        8
+      ],
+      [
+        2,
+        false,
+        false,
+        1,
+        9
+      ]
+    ]
+  },
+  {
+    "tour": 1,
+    "id": "sol+charge",
+    "mode": "complet",
+    "essais": [
+      [
+        3,
+        false,
+        true,
+        4,
+        1
+      ],
+      [
+        4,
+        true,
+        false,
+        3,
+        1
+      ],
+      [
+        4,
+        true,
+        false,
+        2,
+        2
+      ],
+      [
+        1,
+        false,
+        false,
+        1,
+        8
+      ]
+    ]
+  },
+  {
+    "tour": 1,
+    "id": "sol+charge",
+    "mode": "pair-prioritaire",
+    "essais": [
+      [
+        4,
+        true,
+        false,
+        5,
+        1
+      ],
+      [
+        1,
+        false,
+        false,
+        3,
+        8
+      ],
+      [
+        3,
+        false,
+        true,
+        2,
+        1
+      ],
+      [
+        4,
+        true,
+        false,
+        1,
+        2
+      ]
+    ]
+  },
+  {
+    "tour": 1,
+    "id": "sol+pair",
+    "mode": "complet",
+    "essais": [
+      [
+        3,
+        false,
+        true,
+        4,
+        1
+      ],
+      [
+        4,
+        true,
+        false,
+        3,
+        1
+      ],
+      [
+        4,
+        true,
+        false,
+        2,
+        2
+      ],
+      [
+        1,
+        false,
+        true,
+        1,
+        8
+      ]
+    ]
+  },
+  {
+    "tour": 1,
+    "id": "sol+pair",
+    "mode": "pair-prioritaire",
+    "essais": [
+      [
+        4,
+        true,
+        false,
+        5,
+        1
+      ],
+      [
+        1,
+        false,
+        true,
+        2,
+        8
+      ],
+      [
+        2,
+        false,
+        true,
+        1,
+        9
+      ]
+    ]
+  },
+  {
+    "tour": 1,
+    "id": "rayon+charge",
+    "mode": "complet",
+    "essais": [
+      [
+        3,
+        false,
+        true,
+        4,
+        1
+      ],
+      [
+        4,
+        true,
+        false,
+        3,
+        1
+      ],
+      [
+        4,
+        true,
+        true,
+        1,
+        2
+      ]
+    ]
+  },
+  {
+    "tour": 1,
+    "id": "rayon+charge",
+    "mode": "pair-prioritaire",
+    "essais": [
+      [
+        4,
+        true,
+        false,
+        5,
+        1
+      ],
+      [
+        1,
+        false,
+        false,
+        3,
+        8
+      ],
+      [
+        3,
+        false,
+        true,
+        2,
+        1
+      ],
+      [
+        4,
+        true,
+        true,
+        1,
+        2
+      ]
+    ]
+  },
+  {
+    "tour": 1,
+    "id": "rayon+pair",
+    "mode": "complet",
+    "essais": [
+      [
+        3,
+        false,
+        true,
+        4,
+        1
+      ],
+      [
+        4,
+        true,
+        true,
+        1,
+        1
+      ]
+    ]
+  },
+  {
+    "tour": 1,
+    "id": "rayon+pair",
+    "mode": "pair-prioritaire",
+    "essais": [
+      [
+        4,
+        true,
+        true,
+        1,
+        1
+      ]
+    ]
+  },
+  {
+    "tour": 2,
+    "id": "contact+charge",
+    "mode": "complet",
+    "essais": [
+      [
+        3,
+        false,
+        false,
+        2,
+        1
+      ],
+      [
+        1,
+        false,
+        false,
+        1,
+        8
+      ]
+    ]
+  },
+  {
+    "tour": 2,
+    "id": "contact+charge",
+    "mode": "pair-prioritaire",
+    "essais": [
+      [
+        4,
+        true,
+        false,
+        5,
+        1
+      ],
+      [
+        1,
+        false,
+        false,
+        3,
+        8
+      ],
+      [
+        3,
+        false,
+        false,
+        1,
+        1
+      ]
+    ]
+  },
+  {
+    "tour": 2,
+    "id": "contact+pair",
+    "mode": "complet",
+    "essais": [
+      [
+        3,
+        false,
+        false,
+        2,
+        1
+      ],
+      [
+        1,
+        false,
+        true,
+        1,
+        8
+      ]
+    ]
+  },
+  {
+    "tour": 2,
+    "id": "contact+pair",
+    "mode": "pair-prioritaire",
+    "essais": [
+      [
+        4,
+        true,
+        false,
+        5,
+        1
+      ],
+      [
+        1,
+        false,
+        true,
+        2,
+        8
+      ],
+      [
+        2,
+        false,
+        false,
+        1,
+        9
+      ]
+    ]
+  },
+  {
+    "tour": 2,
+    "id": "sol+charge",
+    "mode": "complet",
+    "essais": [
+      [
+        3,
+        false,
+        true,
+        4,
+        1
+      ],
+      [
+        4,
+        true,
+        false,
+        3,
+        1
+      ],
+      [
+        4,
+        true,
+        false,
+        2,
+        2
+      ],
+      [
+        1,
+        false,
+        false,
+        1,
+        8
+      ]
+    ]
+  },
+  {
+    "tour": 2,
+    "id": "sol+charge",
+    "mode": "pair-prioritaire",
+    "essais": [
+      [
+        4,
+        true,
+        false,
+        5,
+        1
+      ],
+      [
+        1,
+        false,
+        false,
+        3,
+        8
+      ],
+      [
+        3,
+        false,
+        true,
+        2,
+        1
+      ],
+      [
+        4,
+        true,
+        false,
+        1,
+        2
+      ]
+    ]
+  },
+  {
+    "tour": 2,
+    "id": "sol+pair",
+    "mode": "complet",
+    "essais": [
+      [
+        3,
+        false,
+        true,
+        4,
+        1
+      ],
+      [
+        4,
+        true,
+        false,
+        3,
+        1
+      ],
+      [
+        4,
+        true,
+        false,
+        2,
+        2
+      ],
+      [
+        1,
+        false,
+        true,
+        1,
+        8
+      ]
+    ]
+  },
+  {
+    "tour": 2,
+    "id": "sol+pair",
+    "mode": "pair-prioritaire",
+    "essais": [
+      [
+        4,
+        true,
+        false,
+        5,
+        1
+      ],
+      [
+        1,
+        false,
+        true,
+        2,
+        8
+      ],
+      [
+        2,
+        false,
+        true,
+        1,
+        9
+      ]
+    ]
+  },
+  {
+    "tour": 2,
+    "id": "rayon+charge",
+    "mode": "complet",
+    "essais": [
+      [
+        3,
+        false,
+        true,
+        4,
+        1
+      ],
+      [
+        4,
+        true,
+        false,
+        3,
+        1
+      ],
+      [
+        4,
+        true,
+        true,
+        1,
+        2
+      ]
+    ]
+  },
+  {
+    "tour": 2,
+    "id": "rayon+charge",
+    "mode": "pair-prioritaire",
+    "essais": [
+      [
+        4,
+        true,
+        false,
+        5,
+        1
+      ],
+      [
+        1,
+        false,
+        false,
+        3,
+        8
+      ],
+      [
+        3,
+        false,
+        true,
+        2,
+        1
+      ],
+      [
+        4,
+        true,
+        true,
+        1,
+        2
+      ]
+    ]
+  },
+  {
+    "tour": 2,
+    "id": "rayon+pair",
+    "mode": "complet",
+    "essais": [
+      [
+        3,
+        false,
+        true,
+        4,
+        1
+      ],
+      [
+        4,
+        true,
+        true,
+        1,
+        1
+      ]
+    ]
+  },
+  {
+    "tour": 2,
+    "id": "rayon+pair",
+    "mode": "pair-prioritaire",
+    "essais": [
+      [
+        4,
+        true,
+        true,
+        1,
+        1
+      ]
+    ]
+  },
+  {
+    "tour": 3,
+    "id": "contact+charge",
+    "mode": "complet",
+    "essais": [
+      [
+        3,
+        false,
+        false,
+        2,
+        1
+      ],
+      [
+        1,
+        false,
+        false,
+        1,
+        8
+      ]
+    ]
+  },
+  {
+    "tour": 3,
+    "id": "contact+charge",
+    "mode": "pair-prioritaire",
+    "essais": [
+      [
+        4,
+        true,
+        false,
+        5,
+        1
+      ],
+      [
+        1,
+        false,
+        false,
+        3,
+        8
+      ],
+      [
+        3,
+        false,
+        false,
+        1,
+        1
+      ]
+    ]
+  },
+  {
+    "tour": 3,
+    "id": "contact+pair",
+    "mode": "complet",
+    "essais": [
+      [
+        3,
+        false,
+        false,
+        2,
+        1
+      ],
+      [
+        1,
+        false,
+        true,
+        1,
+        8
+      ]
+    ]
+  },
+  {
+    "tour": 3,
+    "id": "contact+pair",
+    "mode": "pair-prioritaire",
+    "essais": [
+      [
+        4,
+        true,
+        false,
+        5,
+        1
+      ],
+      [
+        1,
+        false,
+        true,
+        2,
+        8
+      ],
+      [
+        2,
+        false,
+        false,
+        1,
+        9
+      ]
+    ]
+  },
+  {
+    "tour": 3,
+    "id": "sol+charge",
+    "mode": "complet",
+    "essais": [
+      [
+        3,
+        false,
+        true,
+        4,
+        1
+      ],
+      [
+        4,
+        true,
+        false,
+        3,
+        1
+      ],
+      [
+        4,
+        true,
+        false,
+        2,
+        2
+      ],
+      [
+        1,
+        false,
+        false,
+        1,
+        8
+      ]
+    ]
+  },
+  {
+    "tour": 3,
+    "id": "sol+charge",
+    "mode": "pair-prioritaire",
+    "essais": [
+      [
+        4,
+        true,
+        false,
+        5,
+        1
+      ],
+      [
+        1,
+        false,
+        false,
+        3,
+        8
+      ],
+      [
+        3,
+        false,
+        true,
+        2,
+        1
+      ],
+      [
+        4,
+        true,
+        false,
+        1,
+        2
+      ]
+    ]
+  },
+  {
+    "tour": 3,
+    "id": "sol+pair",
+    "mode": "complet",
+    "essais": [
+      [
+        3,
+        false,
+        true,
+        4,
+        1
+      ],
+      [
+        4,
+        true,
+        false,
+        3,
+        1
+      ],
+      [
+        4,
+        true,
+        false,
+        2,
+        2
+      ],
+      [
+        1,
+        false,
+        true,
+        1,
+        8
+      ]
+    ]
+  },
+  {
+    "tour": 3,
+    "id": "sol+pair",
+    "mode": "pair-prioritaire",
+    "essais": [
+      [
+        4,
+        true,
+        false,
+        5,
+        1
+      ],
+      [
+        1,
+        false,
+        true,
+        2,
+        8
+      ],
+      [
+        2,
+        false,
+        true,
+        1,
+        9
+      ]
+    ]
+  },
+  {
+    "tour": 3,
+    "id": "rayon+charge",
+    "mode": "complet",
+    "essais": [
+      [
+        3,
+        false,
+        true,
+        4,
+        1
+      ],
+      [
+        4,
+        true,
+        false,
+        3,
+        1
+      ],
+      [
+        4,
+        true,
+        true,
+        1,
+        2
+      ]
+    ]
+  },
+  {
+    "tour": 3,
+    "id": "rayon+charge",
+    "mode": "pair-prioritaire",
+    "essais": [
+      [
+        4,
+        true,
+        false,
+        5,
+        1
+      ],
+      [
+        1,
+        false,
+        false,
+        3,
+        8
+      ],
+      [
+        3,
+        false,
+        true,
+        2,
+        1
+      ],
+      [
+        4,
+        true,
+        true,
+        1,
+        2
+      ]
+    ]
+  },
+  {
+    "tour": 3,
+    "id": "rayon+pair",
+    "mode": "complet",
+    "essais": [
+      [
+        3,
+        false,
+        true,
+        4,
+        1
+      ],
+      [
+        4,
+        true,
+        true,
+        1,
+        1
+      ]
+    ]
+  },
+  {
+    "tour": 3,
+    "id": "rayon+pair",
+    "mode": "pair-prioritaire",
+    "essais": [
+      [
+        4,
+        true,
+        true,
+        1,
+        1
+      ]
+    ]
+  }
+]

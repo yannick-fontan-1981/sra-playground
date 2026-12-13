@@ -1,0 +1,41 @@
+name: SIC lot 3 · S26 · Rapprochement
+on:
+  push:
+    branches: [codex/sic-clarity-lot-3]
+    paths: ['docs/diagnostics/sic-clarity-lot-3/request-26.json']
+permissions:
+  contents: read
+  actions: read
+env:
+  D: docs/diagnostics/sic-clarity-lot-3
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Rapprocher S25
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B "$D/baseline-26.py" "$RUNNER_TEMP/base"
+      - run: node "$D/project-26.mjs" "$RUNNER_TEMP/base"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: s26-comparison
+          path: |
+            ${{ runner.temp }}/base/families.json
+            ${{ runner.temp }}/base/targets.json
+            ${{ runner.temp }}/base/*-fields.json
+  tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run typecheck
+      - if: always()
+        run: node --test tests/sic-series26*.test.ts

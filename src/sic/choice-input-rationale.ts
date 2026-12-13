@@ -131,7 +131,16 @@ export function inputChoiceRationale(choice: ObservedCommandChoice, depth: numbe
   let remaining = choice.otherInputs > 1 ? action('have', { subject: noun('comparison', { article: 'this' }),
     object: count('inputValue', choice.otherInputs, undefined, 'other'), purpose: action('test') }) : undefined;
   let criterion = 'input.' + choice.criterion;
-  if (choice.criterion === 'only') {
+  if (choice.discrimination && alternate && target?.shape && peer?.shape) {
+    const test = choice.discrimination;
+    if (depth || test.action !== choice.probe || test.original !== choice.alternative ||
+        !evidence.includes(test.ref) || !evidence.includes(test.evidence)) return;
+    criterion = 'extension' in test ? 'input.discriminate_series' : 'input.discriminate_shape';
+    rank = relate('so', action('change', { subject: commandTerm(test.actionTested),
+      object: noun('board', { article: 'this' }), tense: 'past' }),
+      action('test', { subject: such('SIC'), object: shape(target,probe),
+        destination: { preposition: 'before', term: shape(peer,alternate) } }), 'comma');
+  } else if (choice.criterion === 'only') {
     rank = action('have', { subject: noun('comparison'), object: count('inputValue', 1, undefined, 'remaining') });
   } else if (choice.criterion === 'deferred') {
     const previous = change && commandTerm(change.action);

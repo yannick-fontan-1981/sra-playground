@@ -1,0 +1,613 @@
+[
+  {
+    "code": "SS12",
+    "référence": {
+      "crédits": 0,
+      "atteints": 1,
+      "gestes": 240,
+      "reprises": 6,
+      "niveaux": [
+        {
+          "niveau": 1,
+          "crédit": false,
+          "gestes": 240,
+          "motif": "level_action_budget"
+        }
+      ],
+      "empreinte": "34725b617efb000bd269277c74a80c4618bba413581577f9626f2495beef5f07",
+      "trajectoire": "24dc0d495ddaad5c94335479cba3a4a7bb877029f03a23a70c6a6d9e1511f07f"
+    },
+    "F": {
+      "crédits": 0,
+      "atteints": 1,
+      "gestes": 240,
+      "reprises": 6,
+      "niveaux": [
+        {
+          "niveau": 1,
+          "crédit": false,
+          "gestes": 240,
+          "motif": "level_action_budget"
+        }
+      ],
+      "empreinte": "34725b617efb000bd269277c74a80c4618bba413581577f9626f2495beef5f07",
+      "trajectoire": "24dc0d495ddaad5c94335479cba3a4a7bb877029f03a23a70c6a6d9e1511f07f"
+    },
+    "pilote": {
+      "rappels": 0,
+      "appels": {},
+      "journaux": []
+    },
+    "premierÉcart": null,
+    "delta": 0
+  },
+  {
+    "code": "SS13",
+    "référence": {
+      "crédits": 0,
+      "atteints": 1,
+      "gestes": 240,
+      "reprises": 1,
+      "niveaux": [
+        {
+          "niveau": 1,
+          "crédit": false,
+          "gestes": 240,
+          "motif": "level_action_budget"
+        }
+      ],
+      "empreinte": "ecb28f55b277a10db8d19018b9001898b13861d012fa0d1d7133eddb649c6b0a",
+      "trajectoire": "e7d8ba14d7d4db8a7b341250086e0768a0335e2843461b14eeb984deb6c4fc8f"
+    },
+    "F": {
+      "crédits": 0,
+      "atteints": 1,
+      "gestes": 240,
+      "reprises": 1,
+      "niveaux": [
+        {
+          "niveau": 1,
+          "crédit": false,
+          "gestes": 240,
+          "motif": "level_action_budget"
+        }
+      ],
+      "empreinte": "ecb28f55b277a10db8d19018b9001898b13861d012fa0d1d7133eddb649c6b0a",
+      "trajectoire": "e7d8ba14d7d4db8a7b341250086e0768a0335e2843461b14eeb984deb6c4fc8f"
+    },
+    "pilote": {
+      "rappels": 0,
+      "appels": {},
+      "journaux": []
+    },
+    "premierÉcart": null,
+    "delta": 0
+  },
+  {
+    "code": "SS14",
+    "référence": {
+      "crédits": 1,
+      "atteints": 2,
+      "gestes": 428,
+      "reprises": 0,
+      "niveaux": [
+        {
+          "niveau": 1,
+          "crédit": true,
+          "gestes": 188,
+          "motif": null
+        },
+        {
+          "niveau": 2,
+          "crédit": false,
+          "gestes": 240,
+          "motif": "level_action_budget"
+        }
+      ],
+      "empreinte": "7e683ceb5add0a86a9a3d7a97071afb7599d350c2ced9ac0e3cd5e1013bd7b6c",
+      "trajectoire": "7118dd98b7b2f37962616917c0d2d0fad708f67d268efc787a64f1ed2edcecde"
+    },
+    "F": {
+      "crédits": 1,
+      "atteints": 2,
+      "gestes": 428,
+      "reprises": 0,
+      "niveaux": [
+        {
+          "niveau": 1,
+          "crédit": true,
+          "gestes": 188,
+          "motif": null
+        },
+        {
+          "niveau": 2,
+          "crédit": false,
+          "gestes": 240,
+          "motif": "level_action_budget"
+        }
+      ],
+      "empreinte": "7e683ceb5add0a86a9a3d7a97071afb7599d350c2ced9ac0e3cd5e1013bd7b6c",
+      "trajectoire": "7118dd98b7b2f37962616917c0d2d0fad708f67d268efc787a64f1ed2edcecde"
+    },
+    "pilote": {
+      "rappels": 0,
+      "appels": {
+        "2": {
+          "E+F": {
+            "appels": 1,
+            "plans": 0
+          },
+          "F": {
+            "appels": 1,
+            "plans": 0
+          }
+        }
+      },
+      "journaux": []
+    },
+    "premierÉcart": null,
+    "delta": 0
+  },
+  {
+    "code": "SS15",
+    "référence": {
+      "crédits": 0,
+      "atteints": 1,
+      "gestes": 240,
+      "reprises": 0,
+      "niveaux": [
+        {
+          "niveau": 1,
+          "crédit": false,
+          "gestes": 240,
+          "motif": "level_action_budget"
+        }
+      ],
+      "empreinte": "e9a7ecb09613756aaaf7f90e77eba304969673c6b2617ff84a0599dc3abd4598",
+      "trajectoire": "40330a5255cbc677740e994b186e511b195acdb351f23daa5ce40a0f5c93af6f"
+    },
+    "F": {
+      "crédits": 0,
+      "atteints": 1,
+      "gestes": 240,
+      "reprises": 0,
+      "niveaux": [
+        {
+          "niveau": 1,
+          "crédit": false,
+          "gestes": 240,
+          "motif": "level_action_budget"
+        }
+      ],
+      "empreinte": "e9a7ecb09613756aaaf7f90e77eba304969673c6b2617ff84a0599dc3abd4598",
+      "trajectoire": "40330a5255cbc677740e994b186e511b195acdb351f23daa5ce40a0f5c93af6f"
+    },
+    "pilote": {
+      "rappels": 0,
+      "appels": {},
+      "journaux": []
+    },
+    "premierÉcart": null,
+    "delta": 0
+  },
+  {
+    "code": "SS16",
+    "référence": {
+      "crédits": 0,
+      "atteints": 1,
+      "gestes": 240,
+      "reprises": 0,
+      "niveaux": [
+        {
+          "niveau": 1,
+          "crédit": false,
+          "gestes": 240,
+          "motif": "level_action_budget"
+        }
+      ],
+      "empreinte": "9db896814ab3df158e45cac6ec1b36d10e3010c5f9e803eb5d46a872039c56b4",
+      "trajectoire": "bdd9ecdbf193450fadea482d28e675a07298278c9fdf3136d1d6cc0f769ffeaa"
+    },
+    "F": {
+      "crédits": 0,
+      "atteints": 1,
+      "gestes": 240,
+      "reprises": 0,
+      "niveaux": [
+        {
+          "niveau": 1,
+          "crédit": false,
+          "gestes": 240,
+          "motif": "level_action_budget"
+        }
+      ],
+      "empreinte": "9db896814ab3df158e45cac6ec1b36d10e3010c5f9e803eb5d46a872039c56b4",
+      "trajectoire": "bdd9ecdbf193450fadea482d28e675a07298278c9fdf3136d1d6cc0f769ffeaa"
+    },
+    "pilote": {
+      "rappels": 0,
+      "appels": {},
+      "journaux": []
+    },
+    "premierÉcart": null,
+    "delta": 0
+  },
+  {
+    "code": "SS17",
+    "référence": {
+      "crédits": 0,
+      "atteints": 1,
+      "gestes": 240,
+      "reprises": 0,
+      "niveaux": [
+        {
+          "niveau": 1,
+          "crédit": false,
+          "gestes": 240,
+          "motif": "level_action_budget"
+        }
+      ],
+      "empreinte": "2a8e1a2bf17644d345cd8413e1f662499cd0671d6a662ad27ca3d3ac2338495f",
+      "trajectoire": "49aab102f5bdd00b512c5bd75ddce435de22bf94dbf313d347e2dd6d18c6a790"
+    },
+    "F": {
+      "crédits": 0,
+      "atteints": 1,
+      "gestes": 240,
+      "reprises": 0,
+      "niveaux": [
+        {
+          "niveau": 1,
+          "crédit": false,
+          "gestes": 240,
+          "motif": "level_action_budget"
+        }
+      ],
+      "empreinte": "2a8e1a2bf17644d345cd8413e1f662499cd0671d6a662ad27ca3d3ac2338495f",
+      "trajectoire": "49aab102f5bdd00b512c5bd75ddce435de22bf94dbf313d347e2dd6d18c6a790"
+    },
+    "pilote": {
+      "rappels": 0,
+      "appels": {},
+      "journaux": []
+    },
+    "premierÉcart": null,
+    "delta": 0
+  },
+  {
+    "code": "SS18",
+    "référence": {
+      "crédits": 0,
+      "atteints": 1,
+      "gestes": 240,
+      "reprises": 0,
+      "niveaux": [
+        {
+          "niveau": 1,
+          "crédit": false,
+          "gestes": 240,
+          "motif": "level_action_budget"
+        }
+      ],
+      "empreinte": "b93a56fca46d78a4ef8e5811695cef501d2a5c38187a8de36c47faa98082749f",
+      "trajectoire": "fb6e1f220edb19ebff5625939fc69d9df9baad34a184c94941bd88fbadb16145"
+    },
+    "F": {
+      "crédits": 0,
+      "atteints": 1,
+      "gestes": 240,
+      "reprises": 0,
+      "niveaux": [
+        {
+          "niveau": 1,
+          "crédit": false,
+          "gestes": 240,
+          "motif": "level_action_budget"
+        }
+      ],
+      "empreinte": "b93a56fca46d78a4ef8e5811695cef501d2a5c38187a8de36c47faa98082749f",
+      "trajectoire": "fb6e1f220edb19ebff5625939fc69d9df9baad34a184c94941bd88fbadb16145"
+    },
+    "pilote": {
+      "rappels": 0,
+      "appels": {},
+      "journaux": []
+    },
+    "premierÉcart": null,
+    "delta": 0
+  },
+  {
+    "code": "SS19",
+    "référence": {
+      "crédits": 0,
+      "atteints": 1,
+      "gestes": 240,
+      "reprises": 0,
+      "niveaux": [
+        {
+          "niveau": 1,
+          "crédit": false,
+          "gestes": 240,
+          "motif": "level_action_budget"
+        }
+      ],
+      "empreinte": "81811c0114188505323f967a404441ddf59e9edd893ae57093236aa422492973",
+      "trajectoire": "5c6573274fd090068a575aca7acfcb7419bcc6f4950d528505e027e6dc228f0d"
+    },
+    "F": {
+      "crédits": 0,
+      "atteints": 1,
+      "gestes": 240,
+      "reprises": 0,
+      "niveaux": [
+        {
+          "niveau": 1,
+          "crédit": false,
+          "gestes": 240,
+          "motif": "level_action_budget"
+        }
+      ],
+      "empreinte": "81811c0114188505323f967a404441ddf59e9edd893ae57093236aa422492973",
+      "trajectoire": "5c6573274fd090068a575aca7acfcb7419bcc6f4950d528505e027e6dc228f0d"
+    },
+    "pilote": {
+      "rappels": 0,
+      "appels": {},
+      "journaux": []
+    },
+    "premierÉcart": null,
+    "delta": 0
+  },
+  {
+    "code": "SS20",
+    "référence": {
+      "crédits": 0,
+      "atteints": 1,
+      "gestes": 240,
+      "reprises": 1,
+      "niveaux": [
+        {
+          "niveau": 1,
+          "crédit": false,
+          "gestes": 240,
+          "motif": "level_action_budget"
+        }
+      ],
+      "empreinte": "e49854aceab0e11144939142d34a039345c5a984a8f9a08ad1d7f7a963beb436",
+      "trajectoire": "2a86fc628bf5cdc40eb76b6c0fce769a752896293ac5c0f2b4785bd4c6126679"
+    },
+    "F": {
+      "crédits": 0,
+      "atteints": 1,
+      "gestes": 240,
+      "reprises": 1,
+      "niveaux": [
+        {
+          "niveau": 1,
+          "crédit": false,
+          "gestes": 240,
+          "motif": "level_action_budget"
+        }
+      ],
+      "empreinte": "e49854aceab0e11144939142d34a039345c5a984a8f9a08ad1d7f7a963beb436",
+      "trajectoire": "2a86fc628bf5cdc40eb76b6c0fce769a752896293ac5c0f2b4785bd4c6126679"
+    },
+    "pilote": {
+      "rappels": 0,
+      "appels": {},
+      "journaux": []
+    },
+    "premierÉcart": null,
+    "delta": 0
+  },
+  {
+    "code": "SS21",
+    "référence": {
+      "crédits": 0,
+      "atteints": 1,
+      "gestes": 240,
+      "reprises": 3,
+      "niveaux": [
+        {
+          "niveau": 1,
+          "crédit": false,
+          "gestes": 240,
+          "motif": "level_action_budget"
+        }
+      ],
+      "empreinte": "d526d949646c7fc6eef57040cfcf5660b280a424da5cbbf18ea2e879c694766b",
+      "trajectoire": "35f6aea4c051177ded7f8cd625c93eac19d4089f5c7d8e5748c35fbfeff4364f"
+    },
+    "F": {
+      "crédits": 0,
+      "atteints": 1,
+      "gestes": 240,
+      "reprises": 3,
+      "niveaux": [
+        {
+          "niveau": 1,
+          "crédit": false,
+          "gestes": 240,
+          "motif": "level_action_budget"
+        }
+      ],
+      "empreinte": "d526d949646c7fc6eef57040cfcf5660b280a424da5cbbf18ea2e879c694766b",
+      "trajectoire": "35f6aea4c051177ded7f8cd625c93eac19d4089f5c7d8e5748c35fbfeff4364f"
+    },
+    "pilote": {
+      "rappels": 0,
+      "appels": {},
+      "journaux": []
+    },
+    "premierÉcart": null,
+    "delta": 0
+  },
+  {
+    "code": "SS22",
+    "référence": {
+      "crédits": 0,
+      "atteints": 1,
+      "gestes": 240,
+      "reprises": 0,
+      "niveaux": [
+        {
+          "niveau": 1,
+          "crédit": false,
+          "gestes": 240,
+          "motif": "level_action_budget"
+        }
+      ],
+      "empreinte": "fbce8dc8d72a9228a3bcad8278c93acff5ec9a741fcdc7a2a251c69a3be3d620",
+      "trajectoire": "e729c8d660a12bf5af4c2eea7c4e1161a502a86761d315edc690005f2f6e1f8b"
+    },
+    "F": {
+      "crédits": 0,
+      "atteints": 1,
+      "gestes": 240,
+      "reprises": 0,
+      "niveaux": [
+        {
+          "niveau": 1,
+          "crédit": false,
+          "gestes": 240,
+          "motif": "level_action_budget"
+        }
+      ],
+      "empreinte": "fbce8dc8d72a9228a3bcad8278c93acff5ec9a741fcdc7a2a251c69a3be3d620",
+      "trajectoire": "e729c8d660a12bf5af4c2eea7c4e1161a502a86761d315edc690005f2f6e1f8b"
+    },
+    "pilote": {
+      "rappels": 0,
+      "appels": {},
+      "journaux": []
+    },
+    "premierÉcart": null,
+    "delta": 0
+  },
+  {
+    "code": "SS23",
+    "référence": {
+      "crédits": 0,
+      "atteints": 1,
+      "gestes": 240,
+      "reprises": 4,
+      "niveaux": [
+        {
+          "niveau": 1,
+          "crédit": false,
+          "gestes": 240,
+          "motif": "level_action_budget"
+        }
+      ],
+      "empreinte": "f4ba11e5ba9952023f352eedd95d8715061862f6e03017e457a40602450b4f17",
+      "trajectoire": "c79c2bf041dd626e7d3a44708b0f9cc5d262bf45057a1259f65035ab3a2fc571"
+    },
+    "F": {
+      "crédits": 0,
+      "atteints": 1,
+      "gestes": 240,
+      "reprises": 4,
+      "niveaux": [
+        {
+          "niveau": 1,
+          "crédit": false,
+          "gestes": 240,
+          "motif": "level_action_budget"
+        }
+      ],
+      "empreinte": "f4ba11e5ba9952023f352eedd95d8715061862f6e03017e457a40602450b4f17",
+      "trajectoire": "c79c2bf041dd626e7d3a44708b0f9cc5d262bf45057a1259f65035ab3a2fc571"
+    },
+    "pilote": {
+      "rappels": 0,
+      "appels": {},
+      "journaux": []
+    },
+    "premierÉcart": null,
+    "delta": 0
+  },
+  {
+    "code": "SS24",
+    "référence": {
+      "crédits": 0,
+      "atteints": 1,
+      "gestes": 240,
+      "reprises": 0,
+      "niveaux": [
+        {
+          "niveau": 1,
+          "crédit": false,
+          "gestes": 240,
+          "motif": "level_action_budget"
+        }
+      ],
+      "empreinte": "99e16810d4adba6d7d01469946a3d7f92048c6b450307196498dca9f7789e2d1",
+      "trajectoire": "c43724b87c37c8eddd722d00c29ccafbfef155ec530911650d03496abfdc1360"
+    },
+    "F": {
+      "crédits": 0,
+      "atteints": 1,
+      "gestes": 240,
+      "reprises": 0,
+      "niveaux": [
+        {
+          "niveau": 1,
+          "crédit": false,
+          "gestes": 240,
+          "motif": "level_action_budget"
+        }
+      ],
+      "empreinte": "99e16810d4adba6d7d01469946a3d7f92048c6b450307196498dca9f7789e2d1",
+      "trajectoire": "c43724b87c37c8eddd722d00c29ccafbfef155ec530911650d03496abfdc1360"
+    },
+    "pilote": {
+      "rappels": 0,
+      "appels": {},
+      "journaux": []
+    },
+    "premierÉcart": null,
+    "delta": 0
+  },
+  {
+    "code": "SS25",
+    "référence": {
+      "crédits": 0,
+      "atteints": 1,
+      "gestes": 240,
+      "reprises": 0,
+      "niveaux": [
+        {
+          "niveau": 1,
+          "crédit": false,
+          "gestes": 240,
+          "motif": "level_action_budget"
+        }
+      ],
+      "empreinte": "25e470b428f978b2427a0108d67ba3cd6ebeaafa90186aad7b360df853254437",
+      "trajectoire": "00425240582d1e4ea66c150bf6748c1389d04a7f0b6dadbea59a25f8efd70e65"
+    },
+    "F": {
+      "crédits": 0,
+      "atteints": 1,
+      "gestes": 240,
+      "reprises": 0,
+      "niveaux": [
+        {
+          "niveau": 1,
+          "crédit": false,
+          "gestes": 240,
+          "motif": "level_action_budget"
+        }
+      ],
+      "empreinte": "25e470b428f978b2427a0108d67ba3cd6ebeaafa90186aad7b360df853254437",
+      "trajectoire": "00425240582d1e4ea66c150bf6748c1389d04a7f0b6dadbea59a25f8efd70e65"
+    },
+    "pilote": {
+      "rappels": 0,
+      "appels": {},
+      "journaux": []
+    },
+    "premierÉcart": null,
+    "delta": 0
+  }
+]

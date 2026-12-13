@@ -1,0 +1,106 @@
+[
+ {
+  "codes": "DC22",
+  "label": "01"
+ },
+ {
+  "codes": "WA30",
+  "label": "02"
+ },
+ {
+  "codes": "BP35,DAME,SEQN",
+  "label": "03"
+ },
+ {
+  "codes": "LF52,GLOB,SKBN",
+  "label": "04"
+ },
+ {
+  "codes": "SS08,CASC,MOTO",
+  "label": "05"
+ },
+ {
+  "codes": "SS09,CAVA,GARE",
+  "label": "06"
+ },
+ {
+  "codes": "G50T,HPDL,MEMO,VOIS",
+  "label": "07"
+ },
+ {
+  "codes": "SS07,PRTL,SERI,GORI",
+  "label": "08"
+ },
+ {
+  "codes": "RE86,LP85,SYME,COLM",
+  "label": "09"
+ },
+ {
+  "codes": "SS01,TR87,GRAV,REWI",
+  "label": "10"
+ },
+ {
+  "codes": "ETAG,SMLP,ZIPP,SPOR",
+  "label": "11"
+ },
+ {
+  "codes": "SS02,REGN,R11L,LOGI",
+  "label": "12"
+ },
+ {
+  "codes": "SS06,TEQU,EVAS,STCK,FOGW",
+  "label": "13"
+ },
+ {
+  "codes": "ELAS,LKEY,TN36,GMAP,THER",
+  "label": "14"
+ },
+ {
+  "codes": "TRCP,TRIA,SELE,PIPE,WEAV,GRIL",
+  "label": "15"
+ },
+ {
+  "codes": "SS03,LIFE,CWSE,VALV,TICT",
+  "label": "16"
+ },
+ {
+  "codes": "LS20,M0R0,SU15,COMB,ONDE",
+  "label": "17"
+ },
+ {
+  "codes": "RECR,CGWL,VC33,ISOS,DNOI",
+  "label": "18"
+ },
+ {
+  "codes": "KA59,SK48,GIGO,SP80,HANO",
+  "label": "19"
+ },
+ {
+  "codes": "GABA,PORT,SNAR,RSWP,MIND",
+  "label": "20"
+ },
+ {
+  "codes": "SS04,CRAF,SS05,KATA,UPST",
+  "label": "21"
+ },
+ {
+  "codes": "LS19,SB26,AR25,FITE,CATL",
+  "label": "22"
+ },
+ {
+  "codes": "CN04,KEYD,CD82,DICO,FT09",
+  "label": "23"
+ },
+ {
+  "codes": "TU93,CATR,FUIT,KLOT,AMZE",
+  "label": "24"
+ },
+ {
+  "codes": "S5I5,AS66,HOLE,CLRS,POLA",
+  "label": "25"
+ },
+ {
+  "codes": "SIGN,SWCH,SC25,CONN,ESCT",
+  "label": "26"
+ }
+]

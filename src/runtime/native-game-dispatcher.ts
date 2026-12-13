@@ -23,6 +23,12 @@ export function createGameDispatcher(loadLegacy: () => Promise<GameBackend>, loa
         const code = request.code.trim().toUpperCase();
         let backend: GameBackend;
         switch (code) {
+          case 'RLAI':
+          case 'RSRV': {
+            const { createSignalBackend } = await import('../games/signal/backend.ts');
+            backend = createSignalBackend(code);
+            break;
+          }
           case 'PRSM': {
             const { createPrismesBackend } = await import('./prismes-backend.ts');
             backend = createPrismesBackend();

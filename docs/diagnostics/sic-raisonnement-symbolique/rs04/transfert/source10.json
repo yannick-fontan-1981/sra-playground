@@ -1,0 +1,16 @@
+{
+  "relation": "impulse_holds_crossing",
+  "premises": [
+    "C22",
+    "C08",
+    "C25",
+    "C28",
+    "C26"
+  ],
+  "source": "sra-v6-d0e40487-ddb2-4393-b5ce-e7df105f2704:epoch:7:revision:382:frame:d48c20eb8f7c23be",
+  "credit": "sra-v6-d0e40487-ddb2-4393-b5ce-e7df105f2704:epoch:8:revision:464:frame:5042a44f3c04fe5e",
+  "evidence": [
+    "sra-v6-d0e40487-ddb2-4393-b5ce-e7df105f2704:epoch:7:revision:399:frame:cfb2afcc2a100279",
+    "sra-v6-d0e40487-ddb2-4393-b5ce-e7df105f2704:epoch:7:revision:414:frame:94724a58a42a87d7"
+  ]
+}

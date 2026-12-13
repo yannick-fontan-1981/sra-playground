@@ -13,6 +13,7 @@ import { contactRecoveryStrategies, isContactStrategy, isRecoveryStop, rootedRec
 import type { AgendaEntry } from './strategy-agenda.ts';
 import { orderedContactId, orderedContactStrategies, verifyContactOrderId } from './ordered-contact.ts';
 import { cavityAccessId, cavityStrategies } from './cavity-access.ts';
+import { conditionalStrategies, conditionalId } from './conditional-experiment.ts';
 import { publicInputExplorationId, publicInputStrategies } from './public-input-exploration.ts';
 import { recheckDirectionalControlsId, recheckDirectionalControlsStrategies } from './recheck-directional-controls.ts';
 import { trialRepeatedLinearControlsId, trialRepeatedLinearControlsStrategies } from './trial-repeated-linear-controls.ts';
@@ -131,7 +132,7 @@ import { openingCuriosityLabel } from './opening-curiosity.ts';
 import { isFrontierInputOrder, type FrontierChoiceEvidence, type FrontierInputOrder, type FrontierLocalRule } from './frontier-configuration.ts';
 import type { NativeBoardFocus, NativeBox, NativeCompletionWitness, NativePoint, NativeReturnAnimation, NativeRows } from '../logos-engine/v6-native-types.ts';
 
-const situationStrategies = { ...orderedContactStrategies, ...cavityStrategies, ...publicInputStrategies, ...compareAvailableControlsStrategies, ...framedContactStrategies,
+const situationStrategies = { ...conditionalStrategies, ...orderedContactStrategies, ...cavityStrategies, ...publicInputStrategies, ...compareAvailableControlsStrategies, ...framedContactStrategies,
   ...transportContactStrategies, ...bandAlignmentStrategies, ...sharedArrivalStrategies, ...outlineServiceStrategies,
   ...labeledSequenceStrategies, ...markedCollectionStrategies, ...slotTransferStrategies, ...remoteSupportRouteStrategies,
   ...occurrenceRecallStrategies, ...slotPermutationStrategies, ...surfaceCopyStrategies, ...codeRouteStrategies, ...profileTransferStrategies,
@@ -971,6 +972,7 @@ export function readNativeResolution(agent: {
   const rooted = record(proposal?.rooted_line_plan);
   const rootedScene = record(rooted?.scene);
   const labels = family === orderedContactId ? orderedContactStrategies : family === cavityAccessId ? cavityStrategies
+    : family === conditionalId ? conditionalStrategies
     : family === publicInputExplorationId ? publicInputStrategies
     : family === recheckDirectionalControlsId ? recheckDirectionalControlsStrategies
     : family === trialRepeatedLinearControlsId ? trialRepeatedLinearControlsStrategies
