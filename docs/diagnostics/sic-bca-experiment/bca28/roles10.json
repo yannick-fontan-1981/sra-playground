@@ -1,0 +1,159 @@
+{
+  "interface": "ACTION1,ACTION2,ACTION3,ACTION4,ACTION5,ACTION6",
+  "motif": "[3,[1,3,4,5,7]]",
+  "roles": {
+    "#50B848": {
+      "capacity": 0,
+      "contact": true,
+      "controls": [
+        {
+          "action": "ACTION4",
+          "axis": [
+            1,
+            0
+          ],
+          "evidence": "witness:epoch:1:revision:16:frame:32d3edcbc539244c"
+        },
+        {
+          "action": "ACTION1",
+          "axis": [
+            0,
+            -1
+          ],
+          "evidence": "witness:epoch:1:revision:23:frame:84cd8f406940cc86"
+        },
+        {
+          "action": "ACTION3",
+          "axis": [
+            -1,
+            0
+          ],
+          "evidence": "witness:epoch:1:revision:24:frame:1026dd700a7adc1a"
+        },
+        {
+          "action": "ACTION2",
+          "axis": [
+            0,
+            1
+          ],
+          "evidence": "witness:epoch:1:revision:47:frame:5fd979815317b792"
+        }
+      ],
+      "moved": true,
+      "pull": "witness:epoch:1:revision:16:frame:32d3edcbc539244c"
+    },
+    "#EF4141": {
+      "capacity": 1,
+      "contact": true,
+      "controls": [
+        {
+          "action": "ACTION1",
+          "axis": [
+            0,
+            -1
+          ],
+          "evidence": "witness:epoch:1:revision:4:frame:064b73929c01f2b7"
+        },
+        {
+          "action": "ACTION4",
+          "axis": [
+            1,
+            0
+          ],
+          "evidence": "witness:epoch:1:revision:6:frame:3a7b44993ee25b9b"
+        },
+        {
+          "action": "ACTION3",
+          "axis": [
+            -1,
+            0
+          ],
+          "evidence": "witness:epoch:1:revision:32:frame:a7acf7ae6d701d6a"
+        },
+        {
+          "action": "ACTION2",
+          "axis": [
+            0,
+            1
+          ],
+          "evidence": "witness:epoch:1:revision:36:frame:7b09cc97ad4cebc0"
+        }
+      ],
+      "moved": true,
+      "verifiedPush": "witness:epoch:3:revision:221:frame:e0edaeaf2b4b9b88"
+    }
+  },
+  "directions": [
+    {
+      "action": "ACTION1",
+      "axis": [
+        0,
+        -1
+      ],
+      "evidence": "witness:epoch:4:revision:251:frame:6818f808c73210f9"
+    },
+    {
+      "action": "ACTION2",
+      "axis": [
+        0,
+        1
+      ],
+      "evidence": "witness:epoch:4:revision:252:frame:1b4aa1bcb18096f3"
+    },
+    {
+      "action": "ACTION3",
+      "axis": [
+        -1,
+        0
+      ],
+      "evidence": "witness:epoch:4:revision:253:frame:47272f624f33417c"
+    },
+    {
+      "action": "ACTION4",
+      "axis": [
+        1,
+        0
+      ],
+      "evidence": "witness:epoch:4:revision:254:frame:c7c2b16eae3d9aef"
+    }
+  ],
+  "verifiedRoster": {
+    "boundary": "witness:epoch:7:revision:382:frame:d48c20eb8f7c23be",
+    "colors": [
+      "#EF4141",
+      "#50B848"
+    ],
+    "observation": "witness:epoch:6:revision:381:frame:0c8caf61dde98336"
+  },
+  "weightedAccess": "witness:epoch:5:revision:297:frame:df01e26cd8c7e09c",
+  "trigger": "ACTION5",
+  "triggerEvidence": "witness:epoch:5:revision:303:frame:67efc2f953c0a96d",
+  "support": {
+    "evidence": "witness:epoch:1:revision:44:frame:50fe70d27ae3db00",
+    "medium": "#2765D3",
+    "pattern": [
+      "#43D9EB",
+      "#8B5A2B",
+      "#43D9EB",
+      "#8B5A2B",
+      "#43D9EB",
+      "#8B5A2B",
+      "#43D9EB",
+      "#8B5A2B",
+      "#43D9EB"
+    ],
+    "subject": [
+      "#8B5A2B",
+      "#8B5A2B",
+      "#8B5A2B",
+      "#8B5A2B",
+      "#000000",
+      "#8B5A2B",
+      "#8B5A2B",
+      "#8B5A2B",
+      "#8B5A2B"
+    ]
+  },
+  "goalColor": "#FFE14A",
+  "projectionColor": "#CCCCCC"
+}
