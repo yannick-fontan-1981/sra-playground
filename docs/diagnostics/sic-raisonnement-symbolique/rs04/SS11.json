@@ -1,0 +1,350 @@
+{
+  "jeu": "SS11",
+  "entrée": "01033a7389b14c59",
+  "préfixe": "1f4785507876cd47d7f3e7bd2472f5c04a673947ed55f87d09a04daece31050e",
+  "analyse": [
+    {
+      "mode": "A",
+      "niveaux": [
+        63,
+        29,
+        17,
+        31,
+        40
+      ],
+      "crédit": true,
+      "total": 180,
+      "reprises": 0,
+      "continus": 27,
+      "recherches": [
+        433
+      ],
+      "empreinte": "2834a16885c6fa399f6c49a73ad8a2d4350ec0bec236f87772d8cf51e9263a15",
+      "contrôle": "OK",
+      "physique": {
+        "reflection": 2,
+        "new support": 2,
+        "piston": 3,
+        "crossing": 2
+      }
+    },
+    {
+      "mode": "B",
+      "niveaux": [
+        63,
+        29,
+        17,
+        31,
+        40
+      ],
+      "crédit": true,
+      "total": 180,
+      "reprises": 0,
+      "continus": 24,
+      "recherches": [
+        174
+      ],
+      "empreinte": "ec22b6565a82a1b302d236474660a946ad5ce1aac3b682c169c88fd9e808102c",
+      "contrôle": "SS11 lost guarded preparation at L5",
+      "physique": {
+        "reflection": 2,
+        "new support": 2,
+        "piston": 3,
+        "crossing": 2
+      }
+    },
+    {
+      "mode": "C",
+      "niveaux": [
+        63,
+        29,
+        17,
+        31,
+        40
+      ],
+      "crédit": true,
+      "total": 180,
+      "reprises": 0,
+      "continus": 24,
+      "recherches": [
+        174
+      ],
+      "suppositions": 41,
+      "empreinte": "ec22b6565a82a1b302d236474660a946ad5ce1aac3b682c169c88fd9e808102c",
+      "contrôle": "SS11 lost guarded preparation at L5",
+      "physique": {
+        "reflection": 2,
+        "new support": 2,
+        "piston": 3,
+        "crossing": 2
+      }
+    },
+    {
+      "mode": "D",
+      "niveaux": [
+        63,
+        29,
+        17,
+        31,
+        40
+      ],
+      "crédit": true,
+      "total": 180,
+      "reprises": 0,
+      "continus": 24,
+      "recherches": [
+        174
+      ],
+      "suppositions": 41,
+      "empreinte": "ec22b6565a82a1b302d236474660a946ad5ce1aac3b682c169c88fd9e808102c",
+      "contrôle": "SS11 lost guarded preparation at L5",
+      "physique": {
+        "reflection": 2,
+        "new support": 2,
+        "piston": 3,
+        "crossing": 2
+      },
+      "signaux": [
+        {
+          "geste": 1,
+          "commande": "ACTION5",
+          "acteur": 0,
+          "vue": "359e2a5e34569e86",
+          "rule": "C19",
+          "sites": [
+            713,
+            265
+          ]
+        },
+        {
+          "geste": 1,
+          "commande": "ACTION5",
+          "acteur": 0,
+          "vue": "359e2a5e34569e86",
+          "rule": "C19",
+          "sites": [
+            388,
+            266
+          ]
+        },
+        {
+          "geste": 3,
+          "commande": "ACTION4",
+          "acteur": 1,
+          "vue": "15b0055bf6bdadd5",
+          "rule": "C19",
+          "sites": [
+            718,
+            264
+          ]
+        },
+        {
+          "geste": 3,
+          "commande": "ACTION4",
+          "acteur": 1,
+          "vue": "15b0055bf6bdadd5",
+          "rule": "C19",
+          "sites": [
+            713,
+            265
+          ]
+        },
+        {
+          "geste": 8,
+          "commande": "ACTION2",
+          "acteur": 0,
+          "vue": "58e6d64077031295",
+          "rule": "C19",
+          "sites": [
+            388,
+            266
+          ]
+        },
+        {
+          "geste": 9,
+          "commande": "ACTION5",
+          "acteur": 0,
+          "vue": "9577c342d26c579e",
+          "rule": "C19",
+          "sites": [
+            713,
+            265
+          ]
+        },
+        {
+          "geste": 9,
+          "commande": "ACTION5",
+          "acteur": 0,
+          "vue": "9577c342d26c579e",
+          "rule": "C19",
+          "sites": [
+            388,
+            266
+          ]
+        },
+        {
+          "geste": 12,
+          "commande": "ACTION5",
+          "acteur": 0,
+          "vue": "3af31a90ca5b2db6",
+          "rule": "C22",
+          "sites": [
+            266,
+            265
+          ]
+        },
+        {
+          "geste": 14,
+          "commande": "ACTION2",
+          "acteur": 0,
+          "vue": "20e3c45dd3e55a13",
+          "rule": "C19",
+          "sites": [
+            713,
+            265
+          ]
+        },
+        {
+          "geste": 18,
+          "commande": "ACTION1",
+          "acteur": 0,
+          "vue": "065c5f0c74dd5545",
+          "rule": "C22",
+          "sites": [
+            265,
+            264
+          ]
+        },
+        {
+          "geste": 20,
+          "commande": "ACTION4",
+          "acteur": 1,
+          "vue": "edbfd36bdf097c2e",
+          "rule": "C22",
+          "sites": [
+            264,
+            263
+          ]
+        },
+        {
+          "geste": 20,
+          "commande": "ACTION4",
+          "acteur": 1,
+          "vue": "edbfd36bdf097c2e",
+          "rule": "C08",
+          "sites": [
+            263
+          ]
+        },
+        {
+          "geste": 21,
+          "commande": "ACTION4",
+          "acteur": 1,
+          "vue": "b777ce1846e03370",
+          "rule": "C26",
+          "sites": [
+            263,
+            720
+          ]
+        },
+        {
+          "geste": 37,
+          "commande": "ACTION4",
+          "acteur": 0,
+          "vue": "2a457550fd4ad90f",
+          "rule": "C26",
+          "sites": [
+            263,
+            720
+          ]
+        }
+      ],
+      "résultats": [
+        {
+          "geste": 1,
+          "site": "case(4,6)",
+          "attendu": [
+            "fonctionMaintenue",
+            "case(4,6)"
+          ],
+          "verdicts": {
+            "mouvement": "confirmed",
+            "contact": "confirmed",
+            "fonction": "confirmed",
+            "traversée": "not-tested"
+          }
+        }
+      ],
+      "pousséesSuivies": 0,
+      "prédictionsContrôléesParIV": 1
+    },
+    {
+      "mode": "E",
+      "niveaux": [
+        63,
+        29,
+        17,
+        31,
+        40
+      ],
+      "crédit": true,
+      "total": 180,
+      "reprises": 0,
+      "continus": 24,
+      "recherches": [
+        174
+      ],
+      "suppositions": 41,
+      "empreinte": "ec22b6565a82a1b302d236474660a946ad5ce1aac3b682c169c88fd9e808102c",
+      "contrôle": "SS11 lost guarded preparation at L5",
+      "physique": {
+        "reflection": 2,
+        "new support": 2,
+        "piston": 3,
+        "crossing": 2
+      }
+    }
+  ],
+  "écarts": {
+    "A": {
+      "geste": 11,
+      "D": [
+        5,
+        "ACTION3",
+        null,
+        0,
+        "7b21842cf128dfd4",
+        true
+      ],
+      "autre": [
+        5,
+        "ACTION1",
+        null,
+        0,
+        "d177f4e7156f19f8",
+        true
+      ]
+    },
+    "B": null,
+    "E": null
+  },
+  "choix": {
+    "type": "relève",
+    "contact": 388,
+    "action": "ACTION5"
+  },
+  "projections": [
+    {
+      "essai": "ACTION5",
+      "candidates": 3,
+      "compatibles": [
+        [
+          "remplacer",
+          "acteur@case(4,6)",
+          "charge@case(9,11)",
+          "case(4,6)"
+        ]
+      ]
+    }
+  ]
+}

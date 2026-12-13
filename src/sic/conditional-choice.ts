@@ -1,0 +1,270 @@
+import type { NativeRows, NativeBox } from '../logos-engine/v6-native-types.ts';
+import { rasterComponents } from '../logos-engine/v6-native-observer.ts';
+import { weighUndo, reviewUndo } from './inner-voice-undo.ts';
+import { review } from './inner-voice-common.ts';
+import { discriminatingTests } from './coherence-probe.ts';
+
+export type Offer = { box: NativeBox; effects: [number[], number[]] };
+export type Scene = { ink: number[]; capacity: number[]; values: number[]; offers: Offer[]; energy: number };
+export type Policy = 'adaptive' | 'direct' | 'explore' | 'fixed' | 'reversible';
+export type Model = 0 | 1;
+export type Belief = { models: Model[]; proof: string[] };
+
+// Public pictograms only. Match by geometry, multiplicity and colour equality.
+// The screen origin, palette indices, level, title and generator are unknown.
+export function readChoices(rows: NativeRows): Scene | undefined {
+  if (!rows.length || !rows[0]?.length) return;
+  const width = ([x, , r]: NativeBox) => r - x + 1;
+  const height = ([, y, , b]: NativeBox) => b - y + 1;
+
+  const shells: { bbox: NativeBox }[] = [];
+  // A wire may touch the rim, so a whole connected component is not the key.
+  for (let y = 0; y + 11 < rows.length; y++)
+    for (let x = 0; x + 12 < rows[y]!.length; x++) {
+      const rim = rows[y]![x]!;
+      if (rows[y + 1]![x + 1] === rim || rows[y + 1]![x + 6] === rows[y + 1]![x + 1]) continue;
+      let closed = true;
+      for (let k = 0; k < 13 && closed; k++) closed = rows[y]![x + k] === rim && rows[y + 11]![x + k] === rim;
+      for (let k = 1; k < 11 && closed; k++)
+        closed =
+          rows[y + k]![x] === rim &&
+          rows[y + k]![x + 12] === rim &&
+          rows[y + k]![x + 1] === rows[y + 1]![x + 1] &&
+          rows[y + k]![x + 6] === rows[y + 1]![x + 6];
+      if (closed) shells.push({ bbox: [x, y, x + 12, y + 11] });
+    }
+  if (!shells.length || shells.length > 10) return;
+  const parts = rasterComponents(rows);
+  const dimension = (w: number, h: number) =>
+    parts.filter((p) => width(p.bbox) === w && height(p.bbox) === h);
+  const labels = dimension(7, 5).filter((p) => p.pixels.length === 20 || p.pixels.length === 33);
+  const ink = [...new Set(labels.map((p) => p.color))].sort((a, b) => a - b);
+  if (ink.length < 2 || ink.length > 8) return;
+  const capacity = ink.map((c) => labels.filter((p) => p.color === c).length);
+  const values = ink.map((c) => labels.filter((p) => p.color === c && p.pixels.length === 33).length);
+  // A lead can also touch a battery cell. Check its inner bar and all
+  // surrounding pixels instead of assuming a detached border component.
+  const background = parts.reduce((a, b) => (a.pixels.length > b.pixels.length ? a : b)).color;
+  const cells = dimension(2, 4).filter(({ bbox: [l, t, r, b], pixels, color }) => {
+    if (pixels.length !== 8 || !l || !t || !rows[b + 1] || r + 1 >= rows[t]!.length || color === background)
+      return false;
+    const border = rows[t - 1]![l]!;
+    if (border === background) return false;
+    for (let x = l - 1; x <= r + 1; x++)
+      if (rows[t - 1]![x] !== border || rows[b + 1]![x] !== border) return false;
+    for (let y = t; y <= b; y++) if (rows[y]![l - 1] !== border || rows[y]![r + 1] !== border) return false;
+    return true;
+  });
+  const energy = cells.length;
+  if (!energy || energy > shells.length || energy > 8) return;
+  const markers = dimension(3, 3).filter((p) => p.pixels.length === 9 && ink.includes(p.color));
+  const offers: Offer[] = [];
+  for (const { bbox: box } of shells) {
+    const [l, t, r, b] = box;
+    const groups: [number[], number[]] = [[], []];
+    for (const {
+      bbox: [x, y, right, bottom],
+      color,
+    } of markers) {
+      if (x <= l || right >= r || y <= t || bottom >= b) continue;
+      const side = right < (l + r) / 2 ? 0 : x > (l + r) / 2 ? 1 : null;
+      if (side === null) return;
+      groups[side].push(ink.indexOf(color));
+    }
+    if (!groups.every((g) => g.length && g.length <= 2)) return;
+    offers.push({ box, effects: groups });
+  }
+  offers.sort((a, b) => a.box[1] - b.box[1] || a.box[0] - b.box[0]);
+  return { ink, capacity, values, offers, energy };
+}
+
+const same = (a: readonly number[], b: readonly number[]) =>
+  a.length === b.length && a.every((x, i) => x === b[i]);
+const goal = (scene: Scene, v: number[]) => same(scene.capacity, v);
+function advance(scene: Scene, v: number[], index: number, m: Model) {
+  const result = v.slice();
+  for (const i of scene.offers[index]!.effects[m]) result[i] = (result[i]! + 1) % (scene.capacity[i]! + 1);
+  return result;
+}
+const sum = (v: number[]) => v.reduce((a, b) => a + b, 0);
+export function compareReturns(
+  scene: Scene,
+  index: number,
+  prior: Belief,
+  returned: Scene | undefined,
+  ref: string,
+  after: string,
+) {
+  const readable =
+    !!returned &&
+    returned.energy === scene.energy - 1 &&
+    same(returned.capacity, scene.capacity) &&
+    same(returned.ink, scene.ink) &&
+    returned.offers.length === scene.offers.length - 1 &&
+    scene.offers
+      .filter((_, i) => i !== index)
+      .every((o, i) => {
+        const n = returned.offers[i]!;
+        return same(o.box, n.box) && same(o.effects[0], n.effects[0]) && same(o.effects[1], n.effects[1]);
+      });
+  const checked = review({
+    premises: { readable, linked: !!ref && !!after && ref !== after },
+    goal: String(prior.models[0]),
+    boundary: true,
+    handled: false,
+    claims: prior.models.map((m) => ({
+      id: String(m),
+      needs: ['readable', 'linked'],
+      tested: true,
+      witness: !!returned && same(advance(scene, scene.values, index, m), returned.values),
+    })),
+  });
+  const kept = prior.models.filter((m) => checked.propose.keep.includes(String(m)));
+  return {
+    belief: kept.length ? { models: kept, proof: [...new Set([...prior.proof, ref, after])] } : undefined,
+    verdicts: checked.verdicts,
+  };
+}
+export const freshBelief = (): Belief => ({ models: [0, 1], proof: [] });
+type Value = { wins: number; cost: number };
+const better = (a: Value, b: Value) => a.wins > b.wins || (a.wins === b.wins && a.cost < b.cost);
+
+// At a fixed horizon, a node contains the worlds that share its action.
+// The fixed control plans a common suffix. The adaptive control separates
+// the suffixes only after a visible result would distinguish them.
+export function rankChoices(scene: Scene, belief: Belief, policy: Policy = 'adaptive', budget = Infinity) {
+  const { models } = belief;
+  const memo = new Map<string, Value>();
+  type World = { model: Model; v: number[] };
+  function project(worlds: World[], remaining: number, energy: number): Value {
+    if (!energy || !remaining || !worlds.length) return { wins: 0, cost: 0 };
+    const key = JSON.stringify([worlds, remaining, energy]);
+    const known = memo.get(key);
+    if (known) return known;
+    let best: Value | undefined;
+    for (let i = 0; i < scene.offers.length; i++)
+      if (remaining & (1 << i)) {
+        const value = tryChoice(worlds, i, remaining, energy);
+        if (!best || better(value, best)) best = value;
+      }
+    memo.set(key, best!);
+    return best!;
+  }
+  function tryChoice(worlds: World[], index: number, remaining: number, energy: number) {
+    const next = worlds.map((w) => ({ model: w.model, v: advance(scene, w.v, index, w.model) }));
+    const live = next.filter((w) => !goal(scene, w.v));
+    const result = { wins: next.length - live.length, cost: worlds.length };
+    const split =
+      (policy === 'adaptive' || policy === 'reversible') &&
+      live.length === 2 &&
+      distinguish(
+        index,
+        live.map((w) => w.v),
+      ).rule !== null;
+    for (const branch of split ? live.map((w) => [w]) : [live]) {
+      const child = project(branch, remaining & ~(1 << index), energy - 1);
+      result.wins += child.wins;
+      result.cost += child.cost;
+    }
+    return result;
+  }
+  const root = models.map((model) => ({ model, v: scene.values }));
+  function distinguish(index: number, predictions: number[][]) {
+    const id = String(index);
+    // Test whether the value stays at the first forecast or departs from it.
+    const pivot = predictions[0]!.findIndex((x, j) => predictions.some((p) => p[j] !== x));
+    const test =
+      pivot < 0
+        ? undefined
+        : discriminatingTests(
+            [id],
+            models.map((m, j) => ({
+              model: String(m),
+              action: id,
+              outcome:
+                predictions[j]![pivot] === predictions[0]![pivot]
+                  ? ('stable' as const)
+                  : ('changed' as const),
+            })),
+          )[0];
+    return { pivot, rule: test?.rule ?? null };
+  }
+  const options = scene.offers.map((offer, index) => {
+    const predictions = models.map((model) => advance(scene, scene.values, index, model));
+    const { pivot, rule } = distinguish(index, predictions);
+    const progress = sum(predictions.map(sum)) - sum(scene.values) * models.length;
+    const all = (1 << scene.offers.length) - 1;
+    const value = tryChoice(root, index, all, scene.energy);
+    // Only the first discriminating click can buy new information. Once
+    // separated the worlds never need another diagnostic undo.
+    let undos = 0;
+    if (policy === 'reversible' && rule && scene.energy > 1 && budget >= 3) {
+      root.forEach((world, j) => {
+        const v = predictions[j]!;
+        if (goal(scene, v)) return;
+        const keep = project([{ ...world, v }], all & ~(1 << index), scene.energy - 1);
+        const restored = project([world], all, Math.min(scene.energy, budget - 2));
+        const choice = weighUndo(keep, restored, budget - 1);
+        if (choice.undo) {
+          value.wins += 1 - keep.wins;
+          value.cost += choice.undoCost! - keep.cost;
+          undos++;
+        }
+      });
+    }
+    return {
+      index,
+      box: offer.box,
+      progress,
+      predictions,
+      pivot,
+      rule,
+      informative: !!rule,
+      ...value,
+      ...(undos ? { undos } : {}),
+    };
+  });
+  options.sort((a, b) => {
+    if (policy === 'explore' && a.informative !== b.informative)
+      return Number(b.informative) - Number(a.informative);
+    if (policy === 'fixed' || policy === 'adaptive' || policy === 'reversible') {
+      if (a.wins !== b.wins) return b.wins - a.wins;
+      if (a.cost !== b.cost) return a.cost - b.cost;
+      if (a.undos !== b.undos) return (a.undos ?? 0) - (b.undos ?? 0);
+    }
+    return b.progress - a.progress || a.index - b.index;
+  });
+  return { chosen: options[0]!, options };
+}
+
+// Resolve the two counterfactuals from the observed return, independently
+// of which option scored best before the test. No simulator or hidden side.
+export function assessExperiment(
+  scene: Scene,
+  index: number,
+  prior: Belief,
+  next: Scene | undefined,
+  before: string,
+  after: string,
+  budget: number,
+  available: boolean,
+  sameEpisode: boolean,
+) {
+  const { belief, verdicts } = compareReturns(scene, index, prior, next, before, after);
+  const route = (s: Scene | undefined, n: number) => {
+    if (!s || !sameEpisode || !belief || belief.models.length !== 1 || n < 1 || !s.offers.length)
+      return { wins: 0, cost: 0 };
+    const { wins, cost } = rankChoices({ ...s, energy: Math.min(s.energy, n) }, belief).chosen;
+    return { wins, cost };
+  };
+  return reviewUndo({
+    available,
+    sameEpisode,
+    before,
+    after,
+    budget,
+    verdicts,
+    keep: route(next, budget),
+    restored: route(scene, budget - 1),
+  });
+}

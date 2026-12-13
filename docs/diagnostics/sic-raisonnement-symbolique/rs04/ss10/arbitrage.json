@@ -1,0 +1,80 @@
+[
+  {
+    "lot": 1,
+    "condition": "commandes déplacées",
+    "crédits": 41,
+    "extractions": 1267813,
+    "gestes": 2979,
+    "continus": 2100,
+    "secondesTentatives": 12,
+    "auDelà": [
+      [
+        "72dc6ef13d601c38",
+        67339
+      ]
+    ],
+    "identiques": 12,
+    "gestesD": 2794,
+    "extractionsD": 941686,
+    "continusD": 1892
+  },
+  {
+    "lot": 2,
+    "condition": "deux charges",
+    "crédits": 41,
+    "extractions": 923660,
+    "gestes": 2803,
+    "continus": 1891,
+    "secondesTentatives": 0,
+    "auDelà": [],
+    "identiques": 41,
+    "gestesD": 2803,
+    "extractionsD": 923660,
+    "continusD": 1891
+  },
+  {
+    "lot": 3,
+    "condition": "rive élargie",
+    "crédits": 41,
+    "extractions": 1232571,
+    "gestes": 3019,
+    "continus": 2125,
+    "secondesTentatives": 9,
+    "auDelà": [
+      [
+        "adf5fe95831fb338",
+        66361
+      ],
+      [
+        "cbf6e0b25178df10",
+        66246
+      ],
+      [
+        "a54f2ea6da0404e1",
+        67943
+      ],
+      [
+        "589efa09e99f4b55",
+        65897
+      ]
+    ],
+    "identiques": 9,
+    "gestesD": 2781,
+    "extractionsD": 1066022,
+    "continusD": 1874
+  },
+  {
+    "lot": 4,
+    "condition": "deux charges et rive élargie",
+    "crédits": 41,
+    "extractions": 1044489,
+    "gestes": 2788,
+    "continus": 1874,
+    "secondesTentatives": 0,
+    "auDelà": [],
+    "identiques": 41,
+    "gestesD": 2788,
+    "extractionsD": 1044489,
+    "continusD": 1874
+  }
+]

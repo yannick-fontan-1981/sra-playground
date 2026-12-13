@@ -1,0 +1,408 @@
+{
+  "strict": [
+    {
+      "version": "RS-05C",
+      "jeu": "LP85",
+      "gestes": 189,
+      "crédits": 8,
+      "trace": "81489e6173ef277917d6facc42d8a08a11c33db880ce90638d47a7fb04e1469b",
+      "niveaux": [
+        {
+          "niveau": 1,
+          "actions": 5,
+          "plafond": 10,
+          "ms": 1539,
+          "plafondMs": 9000,
+          "préfixe": "5fd87809ca31d185f273cae83fa67b11a89ceaa30ada9d48143e1bc5374e9eb2"
+        },
+        {
+          "niveau": 2,
+          "actions": 20,
+          "plafond": 25,
+          "ms": 4098,
+          "plafondMs": 13000,
+          "préfixe": "bea227afb52808b7f792bf0fd5d7ed290a69dc4e0ad48420f290cb4842cc2de8"
+        },
+        {
+          "niveau": 3,
+          "actions": 18,
+          "plafond": 23,
+          "ms": 2277,
+          "plafondMs": 10000,
+          "préfixe": "c12f9e793e639725712e4c48236375e23d7c3d6268061daebf798a14ad25cbba"
+        },
+        {
+          "niveau": 4,
+          "actions": 13,
+          "plafond": 18,
+          "ms": 1829,
+          "plafondMs": 9000,
+          "préfixe": "6ff208ee7a85bb9964b9c9f532c999ce0511edefbb508d0f45abaae34cf89129"
+        },
+        {
+          "niveau": 5,
+          "actions": 18,
+          "plafond": 23,
+          "ms": 1824,
+          "plafondMs": 10000,
+          "préfixe": "fc8681ef397db75c1f3421e4b61bc60df2ec40ad4104420f9c63ed8c9b5ef6bb"
+        },
+        {
+          "niveau": 6,
+          "actions": 20,
+          "plafond": 25,
+          "ms": 5415,
+          "plafondMs": 13000,
+          "préfixe": "4ad804933315cc6f4a02e13a870507fe4fe735e676a5c527765a8e5b732219de"
+        },
+        {
+          "niveau": 7,
+          "actions": 13,
+          "plafond": 18,
+          "ms": 2636,
+          "plafondMs": 9000,
+          "préfixe": "f0d21ea155e19b3ffd354463aba91674e2fe421457bc5c50b954f5e25f16af3d"
+        },
+        {
+          "niveau": 8,
+          "actions": 82,
+          "plafond": 99,
+          "ms": 36417,
+          "plafondMs": 48000,
+          "préfixe": "81489e6173ef277917d6facc42d8a08a11c33db880ce90638d47a7fb04e1469b"
+        }
+      ]
+    },
+    {
+      "version": "RS-05D",
+      "jeu": "LP85",
+      "gestes": 154,
+      "crédits": 8,
+      "trace": "da481ae562cf45ac8221d7eaaea57dd79bed80332f901a411fd6cd57db0dd2d5",
+      "niveaux": [
+        {
+          "niveau": 1,
+          "actions": 5,
+          "plafond": 10,
+          "ms": 2004,
+          "plafondMs": 9000,
+          "préfixe": "5fd87809ca31d185f273cae83fa67b11a89ceaa30ada9d48143e1bc5374e9eb2"
+        },
+        {
+          "niveau": 2,
+          "actions": 20,
+          "plafond": 25,
+          "ms": 4325,
+          "plafondMs": 13000,
+          "préfixe": "bea227afb52808b7f792bf0fd5d7ed290a69dc4e0ad48420f290cb4842cc2de8"
+        },
+        {
+          "niveau": 3,
+          "actions": 18,
+          "plafond": 23,
+          "ms": 2590,
+          "plafondMs": 10000,
+          "préfixe": "c12f9e793e639725712e4c48236375e23d7c3d6268061daebf798a14ad25cbba"
+        },
+        {
+          "niveau": 4,
+          "actions": 13,
+          "plafond": 18,
+          "ms": 1927,
+          "plafondMs": 9000,
+          "préfixe": "6ff208ee7a85bb9964b9c9f532c999ce0511edefbb508d0f45abaae34cf89129"
+        },
+        {
+          "niveau": 5,
+          "actions": 18,
+          "plafond": 23,
+          "ms": 1865,
+          "plafondMs": 10000,
+          "préfixe": "fc8681ef397db75c1f3421e4b61bc60df2ec40ad4104420f9c63ed8c9b5ef6bb"
+        },
+        {
+          "niveau": 6,
+          "actions": 20,
+          "plafond": 25,
+          "ms": 6299,
+          "plafondMs": 13000,
+          "préfixe": "4ad804933315cc6f4a02e13a870507fe4fe735e676a5c527765a8e5b732219de"
+        },
+        {
+          "niveau": 7,
+          "actions": 13,
+          "plafond": 18,
+          "ms": 2942,
+          "plafondMs": 9000,
+          "préfixe": "f0d21ea155e19b3ffd354463aba91674e2fe421457bc5c50b954f5e25f16af3d"
+        },
+        {
+          "niveau": 8,
+          "actions": 47,
+          "plafond": 99,
+          "ms": 24797,
+          "plafondMs": 48000,
+          "préfixe": "da481ae562cf45ac8221d7eaaea57dd79bed80332f901a411fd6cd57db0dd2d5"
+        }
+      ]
+    },
+    {
+      "version": "RS-05D",
+      "jeu": "CONN",
+      "gestes": 45,
+      "crédits": 6,
+      "trace": "75d2f8b8467978b84db961f070e9d6d9bdea19e769735cf0f7d9e0eb3fcc3895",
+      "niveaux": [
+        {
+          "niveau": 1,
+          "actions": 8,
+          "plafond": 80,
+          "ms": 8711,
+          "plafondMs": 90000,
+          "préfixe": "2defa1d30eb4cf6a75433f78ddd650dd7b07f9103727741e3b683473269813dc"
+        },
+        {
+          "niveau": 2,
+          "actions": 5,
+          "plafond": 80,
+          "ms": 4880,
+          "plafondMs": 90000,
+          "préfixe": "7895427666264e9b3faed5c654b8ed36bb1c72d8c844a1927165d3589841bd5a"
+        },
+        {
+          "niveau": 3,
+          "actions": 10,
+          "plafond": 80,
+          "ms": 5729,
+          "plafondMs": 90000,
+          "préfixe": "cac438acfe2c7f31e2c118fa2428c19fd1d5d1c2e976accc876c201465f9a9dd"
+        },
+        {
+          "niveau": 4,
+          "actions": 4,
+          "plafond": 80,
+          "ms": 1923,
+          "plafondMs": 90000,
+          "préfixe": "4109e1c84cb3aeb1d7cafce84124d6dabf62acb50e1d7aadfb5491408bcc75ed"
+        },
+        {
+          "niveau": 5,
+          "actions": 9,
+          "plafond": 80,
+          "ms": 4793,
+          "plafondMs": 90000,
+          "préfixe": "da9881b65d5593eea72548d9a5537dd6f250e7506b8d68bed36f15972eb95906"
+        },
+        {
+          "niveau": 6,
+          "actions": 9,
+          "plafond": 80,
+          "ms": 5039,
+          "plafondMs": 90000,
+          "préfixe": "75d2f8b8467978b84db961f070e9d6d9bdea19e769735cf0f7d9e0eb3fcc3895"
+        }
+      ]
+    }
+  ],
+  "essais": [
+    {
+      "jeu": "LP85",
+      "mode": "direct",
+      "variant": "",
+      "gestes": 189,
+      "niveaux": [
+        5,
+        20,
+        18,
+        13,
+        18,
+        20,
+        13,
+        82
+      ],
+      "empreinte": "dbdd7f8d58cb58deb74b6c73e6330403ddf57385fe55e2cbc766e055eede5b0e"
+    },
+    {
+      "jeu": "LP85",
+      "mode": "exact",
+      "variant": "",
+      "gestes": 189,
+      "niveaux": [
+        5,
+        20,
+        18,
+        13,
+        18,
+        20,
+        13,
+        82
+      ],
+      "empreinte": "12b566640eb5dfc3de2b98cbdad333e13f8577e0f8661844906bf4cfedd5faf2"
+    },
+    {
+      "jeu": "LP85",
+      "mode": "sans-memoire",
+      "variant": "",
+      "gestes": 189,
+      "niveaux": [
+        5,
+        20,
+        18,
+        13,
+        18,
+        20,
+        13,
+        82
+      ],
+      "empreinte": "dbdd7f8d58cb58deb74b6c73e6330403ddf57385fe55e2cbc766e055eede5b0e"
+    },
+    {
+      "jeu": "LP85",
+      "mode": "sans-bca",
+      "variant": "",
+      "gestes": 189,
+      "niveaux": [
+        5,
+        20,
+        18,
+        13,
+        18,
+        20,
+        13,
+        82
+      ],
+      "empreinte": "dbdd7f8d58cb58deb74b6c73e6330403ddf57385fe55e2cbc766e055eede5b0e"
+    },
+    {
+      "jeu": "LP85",
+      "mode": "sans-voix",
+      "variant": "",
+      "gestes": 189,
+      "niveaux": [
+        5,
+        20,
+        18,
+        13,
+        18,
+        20,
+        13,
+        82
+      ],
+      "empreinte": "12b566640eb5dfc3de2b98cbdad333e13f8577e0f8661844906bf4cfedd5faf2"
+    },
+    {
+      "jeu": "LP85",
+      "mode": "complet",
+      "variant": "",
+      "gestes": 154,
+      "niveaux": [
+        5,
+        20,
+        18,
+        13,
+        18,
+        20,
+        13,
+        47
+      ],
+      "empreinte": "79d1ca29fa4d95d0fe74b9bf44bdea886bb7ec330100a1bbc60ce545a433a121"
+    },
+    {
+      "jeu": "LP85",
+      "mode": "projection",
+      "variant": "",
+      "gestes": 154,
+      "niveaux": [
+        5,
+        20,
+        18,
+        13,
+        18,
+        20,
+        13,
+        47
+      ],
+      "empreinte": "79d1ca29fa4d95d0fe74b9bf44bdea886bb7ec330100a1bbc60ce545a433a121"
+    },
+    {
+      "jeu": "CONN",
+      "mode": "complet",
+      "variant": "",
+      "gestes": 8,
+      "niveaux": [
+        8
+      ],
+      "empreinte": "70f2faa6687158193f69fe23083b372000d33cbd72bf48afbb220f87cf11ee70"
+    },
+    {
+      "jeu": "CONN",
+      "mode": "complet",
+      "variant": "formes",
+      "gestes": 19,
+      "niveaux": [
+        19
+      ],
+      "empreinte": "4780ec9dacfaa2f2358f8657f95b9ecec393f585f5144e29acee6c59c1e51052"
+    },
+    {
+      "jeu": "CONN",
+      "mode": "sans-memoire",
+      "variant": "formes",
+      "gestes": 42,
+      "niveaux": [
+        42
+      ],
+      "empreinte": "c4de132581ea95f2d83166fec4bb41b628dfff0b6aa29f8509e5f5a847c6059a"
+    },
+    {
+      "jeu": "CONN",
+      "mode": "complet",
+      "variant": "transpose",
+      "gestes": 9,
+      "niveaux": [
+        9
+      ],
+      "empreinte": "ae7f8fea53ca4261a48adae488eec446f2d77d301f65cd65b3dbe8812c61517e"
+    },
+    {
+      "jeu": "CONN",
+      "mode": "sans-memoire",
+      "variant": "transpose",
+      "gestes": 25,
+      "niveaux": [
+        25
+      ],
+      "empreinte": "109d4e64e74bbaf1e1125719987f92cf19e05825c73fca388c3d9fcdaabf892e"
+    },
+    {
+      "jeu": "CONN",
+      "mode": "sans-revision",
+      "variant": "transpose",
+      "gestes": 26,
+      "niveaux": [
+        26
+      ],
+      "empreinte": "785984563ae23422ad976244dc9bffc1277535b41c9e324b8424f5b835072b29"
+    },
+    {
+      "jeu": "CONN",
+      "mode": "appui",
+      "variant": "transpose",
+      "gestes": 26,
+      "niveaux": [
+        26
+      ],
+      "empreinte": "785984563ae23422ad976244dc9bffc1277535b41c9e324b8424f5b835072b29"
+    },
+    {
+      "jeu": "CONN",
+      "mode": "projection",
+      "variant": "transpose",
+      "gestes": 9,
+      "niveaux": [
+        9
+      ],
+      "empreinte": "ae7f8fea53ca4261a48adae488eec446f2d77d301f65cd65b3dbe8812c61517e"
+    }
+  ]
+}

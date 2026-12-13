@@ -212,7 +212,7 @@ const nounPlurals: Partial<Record<keyof typeof nouns, string>> = {
 const pluralNoun = (head: keyof typeof nouns) => nounPlurals[head] ?? nouns[head] + 's';
 
 type Noun = keyof typeof nouns;
-type Modifier = 'single' | 'board-wide' | 'first untested' | 'last untested' | 'post-click' | 'same-sized' | 'ready' | 'cooling' | 'linked' | 'upper left' | 'upper right' | 'lower left' | 'lower right' | 'active' | 'adjacent' | 'brightest' | 'closed' | 'expected' | 'marked' | 'matching' | 'movable'
+type Modifier = 'rail' | 'auxiliary' | 'lowest-cost' | 'single' | 'board-wide' | 'first untested' | 'last untested' | 'post-click' | 'same-sized' | 'ready' | 'cooling' | 'linked' | 'upper left' | 'upper right' | 'lower left' | 'lower right' | 'active' | 'adjacent' | 'brightest' | 'closed' | 'expected' | 'marked' | 'matching' | 'movable'
   | 'nearby' | 'open' | 'paired' | 'planned' | 'repeated' | 'reserved' | 'selected' | 'visible' | 'highlighted'
   | 'both' | 'all' | 'upper-right' | 'verified' | 'earlier' | 'lost' | 'preparatory' | 'new' | 'unmeasured' | 'first' | 'projected'
   | 'available' | 'compatible' | 'connected' | 'distinctive' | 'empty' | 'filled' | 'fitted' | 'intermediate'
@@ -253,7 +253,7 @@ export type Term = { kind: 'noun'; head: Noun; article?: 'the' | 'a' | 'this' | 
 
 type Action = {
   kind: 'action'; afterMoves?: { moves: number; anchor: Term }; inMoves?: number; subject?: Term; verb: keyof typeof verbs; object?: Term;
-  manner?: 'alone' | 'each' | 'up and right' | 'up and left' | 'down and right' | 'down and left' | 'up' | 'down' | 'left' | 'right' | 'in place' | 'one cell' | 'elsewhere' | 'away' | 'temporarily' | 'clockwise' | 'counterclockwise';
+  manner?: 'one cell right' | 'one cell left' | 'one cell down' | 'one cell up' | 'alone' | 'each' | 'up and right' | 'up and left' | 'down and right' | 'down and left' | 'up' | 'down' | 'left' | 'right' | 'in place' | 'one cell' | 'elsewhere' | 'away' | 'temporarily' | 'clockwise' | 'counterclockwise';
   state?: 'ready' | 'cooling' | 'dark' | 'held' | 'together' | 'open' | 'closed' | 'unclear' | 'active' | 'inactive' | 'complete' | 'visible' | 'first' | 'empty' | 'filled' | 'unchanged' | 'occupied' | 'unknown' | 'known' | 'unmatched' | 'farther' | 'unconfirmed' | 'vertical' | 'horizontal';
   before?: Term;
   origin?: Term;

@@ -47,6 +47,7 @@ import type { AgendaEntry } from './strategy-agenda.ts';
 import { frontierInputOrders } from './frontier-configuration.ts';
 import { orderedContactStrategies } from './ordered-contact.ts';
 import { cavityStrategies } from './cavity-access.ts';
+import { conditionalStrategies } from './conditional-experiment.ts';
 import { publicInputStrategies } from './public-input-exploration.ts';
 import { compareAvailableControlsStrategies } from './compare-available-controls.ts';
 import { framedContactStrategies } from './framed-contact.ts';
@@ -1909,7 +1910,7 @@ function followsContradiction(item: ReturnType<typeof strategyTimeline>[number])
 
 function renderSituationCards(container: Element, returns: readonly DirectionalReturn[], pending: NativeResolution | null | undefined,
   palette: readonly string[], openRankings: ReadonlySet<string | undefined>) {
-  const labels = { ...orderedContactStrategies, ...cavityStrategies, ...publicInputStrategies, ...compareAvailableControlsStrategies, ...framedContactStrategies,
+  const labels = { ...conditionalStrategies, ...orderedContactStrategies, ...cavityStrategies, ...publicInputStrategies, ...compareAvailableControlsStrategies, ...framedContactStrategies,
     ...transportContactStrategies, ...bandAlignmentStrategies, ...sharedArrivalStrategies, ...outlineServiceStrategies,
     ...labeledSequenceStrategies, ...markedCollectionStrategies, ...slotTransferStrategies, ...remoteSupportRouteStrategies,
     ...occurrenceRecallStrategies, ...slotPermutationStrategies, ...surfaceCopyStrategies, ...codeRouteStrategies, ...profileTransferStrategies,
@@ -2876,7 +2877,15 @@ export function renderResolutionSummary(panel: HTMLElement, levels: readonly Res
       actionNumber.setCustomValidity('');
     }
     const title = document.createElement('h4'), list = document.createElement('ol');
-    title.textContent = `Level ${level.level} · ${level.completedAt ? 'Completed' : level.stop ? 'Stopped' : 'In progress'} · ${level.actions} action${level.actions === 1 ? '' : 's'}`;
+    const controls = level.timeline.flatMap(step => step.recoveryEvents ?? []).filter(event => event.returnClause);
+    const total = level.actions + controls.length;
+    title.textContent = `Level ${level.level} · ${level.completedAt ? 'Completed' : level.stop ? 'Stopped' : 'In progress'} · ${total} action${total === 1 ? '' : 's'}`;
+    if (controls.length) {
+      const undo = controls.filter(event => event.method === 'undo').length;
+      const reset = controls.length - undo;
+      title.textContent += ' · ' + [`${level.actions} command${level.actions === 1 ? '' : 's'}`,
+        undo && `${undo} Undo`, reset && `${reset} Reset`].filter(Boolean).join(' + ');
+    }
     list.className = 'sic-discovery-list sic-resolution-actions';
     const composed = level.timeline.filter(step => step.reasoning).length;
     content.replaceChildren(title);
@@ -3129,9 +3138,21 @@ export function renderResolutionSummary(panel: HTMLElement, levels: readonly Res
           row.append(recovery);
           showMetadata(recovery, 'Recovery', event.method === 'undo' ? 'Undo' : 'Reset level');
           showField(recovery, 'Recovery plan', event.choice?.goal, event.choice);
-          showExplanation(recovery, 'Recovery why', 'reason', event.choice?.clause, event.rationale ?? phase.recovery, event.choice);
-          showExplanation(recovery, 'Recovery check', 'expectation', event.choice?.expected, undefined, event.choice);
-          showExplanation(recovery, 'Recovery observed', 'result', event.resultClause, undefined, event.choice);
+          if (event.returnClause) showField(recovery, 'Recovery why', event.returnClause);
+          else showExplanation(recovery, 'Recovery why', 'reason', event.choice?.clause, event.rationale ?? phase.recovery, event.choice);
+          if (event.returnReview) {
+            const labels = {continue:'Continue',inverse:'Inverse',route:'Physical route',undo:'Undo',reset:'Reset and replay'};
+            for(const option of event.returnReview.options) {
+              if(option.cost!==null&&!option.missing.length)showMetadata(recovery,labels[option.method],String(option.cost));
+            }
+          }
+          if (event.returnClause) {
+            showField(recovery, 'Recovery check', event.returnExpected);
+            showField(recovery, 'Recovery observed', event.resultClause);
+          } else {
+            showExplanation(recovery, 'Recovery check', 'expectation', event.choice?.expected, undefined, event.choice);
+            showExplanation(recovery, 'Recovery observed', 'result', event.resultClause, undefined, event.choice);
+          }
           if (full && event.board) {
             const focus = recoveryBoardFocus(event.choice, event.board, knownExplanationEvidence);
             if (focus.length) {

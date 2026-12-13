@@ -1,0 +1,355 @@
+{
+  "depuisL1": [
+    {
+      "mode": "base",
+      "crédit": false,
+      "gestes": [
+        63,
+        29,
+        17,
+        31,
+        40,
+        34,
+        240
+      ],
+      "cumul": 454,
+      "reprises": 1,
+      "préfixe": "0f0e840feb3ccb8b34ad470b5f806e10139cd3471b577019104226c25e120819",
+      "empreinte": "2513d526e532cc4a26ea8c4bb2e0d0cbf5d12ba3e2a7158e592aef3502adf956",
+      "entrée": "2cb8e31b59ec8e4d",
+      "premier": "ACTION2",
+      "continus": 98,
+      "sélections": 24,
+      "écarts": 18,
+      "sortie": "ff5b49f52db4586f"
+    },
+    {
+      "mode": "complet",
+      "crédit": true,
+      "gestes": [
+        63,
+        29,
+        17,
+        31,
+        40,
+        34,
+        44
+      ],
+      "cumul": 258,
+      "reprises": 0,
+      "préfixe": "0f0e840feb3ccb8b34ad470b5f806e10139cd3471b577019104226c25e120819",
+      "empreinte": "3d40f163fc8174fd8ecb76da5a09d649a6c776d47a02f18849123d861764518e",
+      "entrée": "2cb8e31b59ec8e4d",
+      "premier": "ACTION4",
+      "continus": 29,
+      "sélections": 5,
+      "écarts": 0,
+      "recherches": 5214,
+      "sortie": "7b746ffc6129d61b",
+      "comparaison": {
+        "sonde": 33,
+        "empreinte": "9e29535aa2f645338ac50c036d9e14844be36f78c2747339a3dec56d8e59acdd",
+        "après": [
+          {
+            "id": "ouverture",
+            "verdict": "confirmed",
+            "manque": [],
+            "rouvrir": false
+          },
+          {
+            "id": "essai",
+            "verdict": "confirmed",
+            "manque": [],
+            "rouvrir": false
+          },
+          {
+            "id": "pont",
+            "verdict": "confirmed",
+            "manque": [],
+            "rouvrir": false
+          },
+          {
+            "id": "commandeNécessaire",
+            "verdict": "contradicted",
+            "manque": [],
+            "rouvrir": true
+          },
+          {
+            "id": "maintenir",
+            "verdict": "suspended",
+            "manque": [
+              "commandeNécessaire"
+            ],
+            "rouvrir": true
+          },
+          {
+            "id": "réaffecter",
+            "verdict": "confirmed",
+            "manque": [],
+            "rouvrir": false
+          }
+        ],
+        "actionSuivante": "ACTION1"
+      },
+      "preuves": {
+        "échange": "epoch:1:revision:37:frame:e5716e4daf2cf2e2",
+        "liaison": "epoch:1:revision:14:frame:15a4cfc759a821b2",
+        "sol": "epoch:5:revision:149:frame:58e6d64077031295",
+        "reflet": "epoch:4:revision:121:frame:cf8a64f4a6101977",
+        "acteurs": "epoch:6:revision:214:frame:ac8d6647e006ab15"
+      },
+      "terrain": {
+        "contact": 30,
+        "pont": 33,
+        "perte": 37,
+        "appui": 37,
+        "états": [
+          [
+            "707050777",
+            "707030737",
+            "707050777"
+          ],
+          [
+            "777050707",
+            "737030707",
+            "777050707"
+          ]
+        ]
+      }
+    },
+    {
+      "mode": "libre",
+      "crédit": true,
+      "gestes": [
+        63,
+        29,
+        17,
+        31,
+        40,
+        34,
+        44
+      ],
+      "cumul": 258,
+      "reprises": 0,
+      "préfixe": "0f0e840feb3ccb8b34ad470b5f806e10139cd3471b577019104226c25e120819",
+      "empreinte": "3d40f163fc8174fd8ecb76da5a09d649a6c776d47a02f18849123d861764518e",
+      "entrée": "2cb8e31b59ec8e4d",
+      "premier": "ACTION4",
+      "continus": 29,
+      "sélections": 5,
+      "écarts": 0,
+      "recherches": 5214,
+      "sortie": "7b746ffc6129d61b",
+      "comparaison": {
+        "sonde": 33,
+        "empreinte": "9e29535aa2f645338ac50c036d9e14844be36f78c2747339a3dec56d8e59acdd",
+        "après": [
+          {
+            "id": "ouverture",
+            "verdict": "confirmed",
+            "manque": [],
+            "rouvrir": false
+          },
+          {
+            "id": "essai",
+            "verdict": "confirmed",
+            "manque": [],
+            "rouvrir": false
+          },
+          {
+            "id": "pont",
+            "verdict": "confirmed",
+            "manque": [],
+            "rouvrir": false
+          },
+          {
+            "id": "commandeNécessaire",
+            "verdict": "contradicted",
+            "manque": [],
+            "rouvrir": true
+          },
+          {
+            "id": "maintenir",
+            "verdict": "suspended",
+            "manque": [
+              "commandeNécessaire"
+            ],
+            "rouvrir": true
+          },
+          {
+            "id": "réaffecter",
+            "verdict": "confirmed",
+            "manque": [],
+            "rouvrir": false
+          }
+        ],
+        "actionSuivante": "ACTION1"
+      },
+      "preuves": {
+        "échange": "epoch:1:revision:37:frame:e5716e4daf2cf2e2",
+        "liaison": "epoch:1:revision:14:frame:15a4cfc759a821b2",
+        "sol": "epoch:5:revision:149:frame:58e6d64077031295",
+        "reflet": "epoch:4:revision:121:frame:cf8a64f4a6101977",
+        "acteurs": "epoch:6:revision:214:frame:ac8d6647e006ab15"
+      },
+      "terrain": {
+        "contact": 30,
+        "pont": 33,
+        "perte": 37,
+        "appui": 37,
+        "états": [
+          [
+            "707050777",
+            "707030737",
+            "707050777"
+          ],
+          [
+            "777050707",
+            "737030707",
+            "777050707"
+          ]
+        ]
+      }
+    },
+    {
+      "mode": "sans-révision",
+      "crédit": false,
+      "gestes": [
+        63,
+        29,
+        17,
+        31,
+        40,
+        34,
+        240
+      ],
+      "cumul": 454,
+      "reprises": 0,
+      "préfixe": "0f0e840feb3ccb8b34ad470b5f806e10139cd3471b577019104226c25e120819",
+      "empreinte": "acb1aebdfeaff4c387489eda7117d4a536b55f98453abebc5ac501c6658ab2b9",
+      "entrée": "2cb8e31b59ec8e4d",
+      "premier": "ACTION4",
+      "continus": 194,
+      "sélections": 11,
+      "écarts": 6,
+      "recherches": 14483,
+      "sortie": "2f99e324b2bdfde7",
+      "comparaison": {
+        "sonde": 33,
+        "empreinte": "9e29535aa2f645338ac50c036d9e14844be36f78c2747339a3dec56d8e59acdd",
+        "après": [
+          {
+            "id": "ouverture",
+            "verdict": "confirmed",
+            "manque": [],
+            "rouvrir": false
+          },
+          {
+            "id": "essai",
+            "verdict": "confirmed",
+            "manque": [],
+            "rouvrir": false
+          },
+          {
+            "id": "pont",
+            "verdict": "confirmed",
+            "manque": [],
+            "rouvrir": false
+          },
+          {
+            "id": "commandeNécessaire",
+            "verdict": "confirmed",
+            "manque": [],
+            "rouvrir": false
+          },
+          {
+            "id": "maintenir",
+            "verdict": "confirmed",
+            "manque": [],
+            "rouvrir": false
+          },
+          {
+            "id": "réaffecter",
+            "verdict": "suspended",
+            "manque": [
+              "révoqué"
+            ],
+            "rouvrir": true
+          }
+        ],
+        "actionSuivante": "ACTION6"
+      }
+    },
+    {
+      "mode": "sans-réaffectation",
+      "crédit": false,
+      "gestes": [
+        63,
+        29,
+        17,
+        31,
+        40,
+        34,
+        240
+      ],
+      "cumul": 454,
+      "reprises": 0,
+      "préfixe": "0f0e840feb3ccb8b34ad470b5f806e10139cd3471b577019104226c25e120819",
+      "empreinte": "acb1aebdfeaff4c387489eda7117d4a536b55f98453abebc5ac501c6658ab2b9",
+      "entrée": "2cb8e31b59ec8e4d",
+      "premier": "ACTION4",
+      "continus": 194,
+      "sélections": 11,
+      "écarts": 6,
+      "recherches": 14674,
+      "sortie": "2f99e324b2bdfde7",
+      "comparaison": {
+        "sonde": 33,
+        "empreinte": "9e29535aa2f645338ac50c036d9e14844be36f78c2747339a3dec56d8e59acdd",
+        "après": [
+          {
+            "id": "ouverture",
+            "verdict": "confirmed",
+            "manque": [],
+            "rouvrir": false
+          },
+          {
+            "id": "essai",
+            "verdict": "confirmed",
+            "manque": [],
+            "rouvrir": false
+          },
+          {
+            "id": "pont",
+            "verdict": "confirmed",
+            "manque": [],
+            "rouvrir": false
+          },
+          {
+            "id": "commandeNécessaire",
+            "verdict": "contradicted",
+            "manque": [],
+            "rouvrir": true
+          },
+          {
+            "id": "maintenir",
+            "verdict": "suspended",
+            "manque": [
+              "commandeNécessaire"
+            ],
+            "rouvrir": true
+          },
+          {
+            "id": "réaffecter",
+            "verdict": "suspended",
+            "manque": [
+              "successif"
+            ],
+            "rouvrir": true
+          }
+        ],
+        "actionSuivante": "ACTION6"
+      }
+    }
+  ]
+}

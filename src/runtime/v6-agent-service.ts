@@ -66,6 +66,7 @@ function commandFromNative(command: NativeCommand): V6Command {
  */
 export class V6AgentService {
   private readonly factory: NativeBackendFactory;
+  private supportsUndo = false;
   private backend: NativeV6Backend | null = null;
   private sessionId: string | null = null;
   private sequence = 0;
@@ -86,6 +87,7 @@ export class V6AgentService {
   private execution(signal?: AbortSignal): NativeExecution {
     return {
       signal,
+      supportsUndo: this.supportsUndo,
       yieldControl: () => new Promise<void>(resolve => setTimeout(resolve, 0)),
     };
   }
@@ -201,6 +203,7 @@ export class V6AgentService {
           throw new V6AgentError('invalid', 'The native V6 run must begin at level 1 with zero completed levels.');
         }
         const limits = budgets(operation.budgets);
+        this.supportsUndo = operation.supportsUndo === true;
         const observation = await nativeObservation(publicPacket);
         this.checkSignal(signal);
         let recovery;
@@ -247,7 +250,9 @@ export class V6AgentService {
         this.usedTickets.add(operation.ticketId); this.pending = null;
         this.current = observation; this.sequence = operation.sequence;
         backendWork = true;
-        const yielded = await this.backend.advance({ command: pending.command, observation, executionMs: operation.executionMs }, this.execution(signal));
+        const yielded = await this.backend.advance({ command: pending.command, observation, executionMs: operation.executionMs,
+          ...(operation.resetAvailable===true ? {resetAvailable:true} : {}),
+          ...(this.supportsUndo && operation.undoAvailable === true ? {undoAvailable:true} : {}) }, this.execution(signal));
         this.checkSignal(signal);
         return this.accept(yielded);
       }

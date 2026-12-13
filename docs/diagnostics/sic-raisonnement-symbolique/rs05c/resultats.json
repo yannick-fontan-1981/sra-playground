@@ -1,0 +1,261 @@
+{
+  "chronologie": {
+    "avant": {
+      "actions": 66,
+      "crédits": 6,
+      "trace": "8e8cf2b2c5d6f9dc7036537baaadefd931ba012d7f41d0fd069bf3ac2f17252e",
+      "niveaux": [
+        {
+          "niveau": 1,
+          "gestes": 29,
+          "plafond": 80,
+          "ms": 23350,
+          "plafondMs": 90000,
+          "empreinteEffets": "fdecb4ea8a280cb90ed8b18d73fbe0056d12f6672999fc6ef39d9e6bd1b16082",
+          "prefixe": "eac0731740c690900c61e4c3416c6d9d98a94f82423eea5810cd1a5a963e86f1"
+        },
+        {
+          "niveau": 2,
+          "gestes": 5,
+          "plafond": 80,
+          "ms": 4105,
+          "plafondMs": 90000,
+          "empreinteEffets": "f525c7020197f7c5cc8e9657890c49c7e98025925e1abe2740d84510cc2d0a8e",
+          "prefixe": "99fa2d438251299c14ce4da1d91f4d6ae37e35b49e4152df6ffa4664a4c494c5"
+        },
+        {
+          "niveau": 3,
+          "gestes": 10,
+          "plafond": 80,
+          "ms": 5151,
+          "plafondMs": 90000,
+          "empreinteEffets": "d5c0d5dbbb63bafe2c6dcaec0e3c3d2df4443f31fbf4a4f08582f298793ac2bd",
+          "prefixe": "67ac565b175e22b5e4aa08dd6968fecfa12b8cc9b9b846316bc1ba49d8488767"
+        },
+        {
+          "niveau": 4,
+          "gestes": 4,
+          "plafond": 80,
+          "ms": 2034,
+          "plafondMs": 90000,
+          "empreinteEffets": "1d7c4774be72fc2c6024241a52a7260bd0dfebfd5e9df5d56792424f9732016a",
+          "prefixe": "779401dd419bc3ef383a98aede62611dd7252fbe897a860a805b37933eb6c497"
+        },
+        {
+          "niveau": 5,
+          "gestes": 9,
+          "plafond": 80,
+          "ms": 5136,
+          "plafondMs": 90000,
+          "empreinteEffets": "5a71ff4d081d23ab62425a6d2490eb88c7c9831a797623ddcacfbb7835da45e3",
+          "prefixe": "923786ee52dc22216d8408bacbcb2ecdf8261f7245bc7d84781f1662e4070fba"
+        },
+        {
+          "niveau": 6,
+          "gestes": 9,
+          "plafond": 80,
+          "ms": 4944,
+          "plafondMs": 90000,
+          "empreinteEffets": "a4617108bbcce90fdb50fb31a5aea8c72f6697d10f435fad73c4707d57823c76",
+          "prefixe": "8e8cf2b2c5d6f9dc7036537baaadefd931ba012d7f41d0fd069bf3ac2f17252e"
+        }
+      ]
+    },
+    "après": {
+      "actions": 45,
+      "crédits": 6,
+      "trace": "75d2f8b8467978b84db961f070e9d6d9bdea19e769735cf0f7d9e0eb3fcc3895",
+      "niveaux": [
+        {
+          "niveau": 1,
+          "gestes": 8,
+          "plafond": 80,
+          "ms": 8792,
+          "plafondMs": 90000,
+          "empreinteEffets": "eccb70ccda6908e4e9cef5b69fe37fe603649c06399b05fc058e8365095d742d",
+          "prefixe": "2defa1d30eb4cf6a75433f78ddd650dd7b07f9103727741e3b683473269813dc"
+        },
+        {
+          "niveau": 2,
+          "gestes": 5,
+          "plafond": 80,
+          "ms": 4584,
+          "plafondMs": 90000,
+          "empreinteEffets": "f525c7020197f7c5cc8e9657890c49c7e98025925e1abe2740d84510cc2d0a8e",
+          "prefixe": "7895427666264e9b3faed5c654b8ed36bb1c72d8c844a1927165d3589841bd5a"
+        },
+        {
+          "niveau": 3,
+          "gestes": 10,
+          "plafond": 80,
+          "ms": 7240,
+          "plafondMs": 90000,
+          "empreinteEffets": "d5c0d5dbbb63bafe2c6dcaec0e3c3d2df4443f31fbf4a4f08582f298793ac2bd",
+          "prefixe": "cac438acfe2c7f31e2c118fa2428c19fd1d5d1c2e976accc876c201465f9a9dd"
+        },
+        {
+          "niveau": 4,
+          "gestes": 4,
+          "plafond": 80,
+          "ms": 2734,
+          "plafondMs": 90000,
+          "empreinteEffets": "1d7c4774be72fc2c6024241a52a7260bd0dfebfd5e9df5d56792424f9732016a",
+          "prefixe": "4109e1c84cb3aeb1d7cafce84124d6dabf62acb50e1d7aadfb5491408bcc75ed"
+        },
+        {
+          "niveau": 5,
+          "gestes": 9,
+          "plafond": 80,
+          "ms": 6512,
+          "plafondMs": 90000,
+          "empreinteEffets": "5a71ff4d081d23ab62425a6d2490eb88c7c9831a797623ddcacfbb7835da45e3",
+          "prefixe": "da9881b65d5593eea72548d9a5537dd6f250e7506b8d68bed36f15972eb95906"
+        },
+        {
+          "niveau": 6,
+          "gestes": 9,
+          "plafond": 80,
+          "ms": 6316,
+          "plafondMs": 90000,
+          "empreinteEffets": "a4617108bbcce90fdb50fb31a5aea8c72f6697d10f435fad73c4707d57823c76",
+          "prefixe": "75d2f8b8467978b84db961f070e9d6d9bdea19e769735cf0f7d9e0eb3fcc3895"
+        }
+      ]
+    }
+  },
+  "essais": [
+    {
+      "variation": "origine",
+      "mode": "base",
+      "gestes": 29,
+      "interventions": 0,
+      "empreinte": "d87db71ff872bc86ccbca6b82e9bdb124bf2f02faadb4ee8fb150dc4d82470c8"
+    },
+    {
+      "variation": "origine",
+      "mode": "forme",
+      "gestes": 29,
+      "interventions": 0,
+      "empreinte": "d87db71ff872bc86ccbca6b82e9bdb124bf2f02faadb4ee8fb150dc4d82470c8"
+    },
+    {
+      "variation": "origine",
+      "mode": "ligne",
+      "gestes": 10,
+      "interventions": 4,
+      "empreinte": "2ca015036d8bb58afe1b8d1c3f32d4a64fe62a39248a785264a76316efe1fc57"
+    },
+    {
+      "variation": "origine",
+      "mode": "sans-bca",
+      "gestes": 29,
+      "interventions": 0,
+      "empreinte": "d87db71ff872bc86ccbca6b82e9bdb124bf2f02faadb4ee8fb150dc4d82470c8"
+    },
+    {
+      "variation": "origine",
+      "mode": "sans-voix",
+      "gestes": 10,
+      "interventions": 4,
+      "empreinte": "2ca015036d8bb58afe1b8d1c3f32d4a64fe62a39248a785264a76316efe1fc57"
+    },
+    {
+      "variation": "origine",
+      "mode": "complet",
+      "gestes": 8,
+      "interventions": 3,
+      "empreinte": "70f2faa6687158193f69fe23083b372000d33cbd72bf48afbb220f87cf11ee70"
+    },
+    {
+      "variation": "origine",
+      "mode": "direct",
+      "gestes": 8,
+      "interventions": 3,
+      "empreinte": "70f2faa6687158193f69fe23083b372000d33cbd72bf48afbb220f87cf11ee70"
+    },
+    {
+      "variation": "reflection",
+      "mode": "base",
+      "gestes": 26,
+      "interventions": 0,
+      "empreinte": "f045c7fbdb2e8040cca4e5e096044d5548f3a498f5acd4073d341cbf8053eb67"
+    },
+    {
+      "variation": "reflection",
+      "mode": "complet",
+      "gestes": 12,
+      "interventions": 2,
+      "empreinte": "34d6fe8c24f0b744fd2075cb22e770e1e48611de0f5da7f2406a92000128371a"
+    },
+    {
+      "variation": "palette",
+      "mode": "base",
+      "gestes": 29,
+      "interventions": 0,
+      "empreinte": "4d1203b874004a9042cdd967f041b094b6b37279ab514277e8b7aaecd65f1451"
+    },
+    {
+      "variation": "palette",
+      "mode": "complet",
+      "gestes": 8,
+      "interventions": 3,
+      "empreinte": "f3472f9a4993944200b6ce311392157834de5cc92898cae33d513a1964ca1d72"
+    },
+    {
+      "variation": "longueurs",
+      "mode": "base",
+      "gestes": 29,
+      "interventions": 0,
+      "empreinte": "bd40931f8ce6ccd02675407478f790a5dbc0eaaa3a8d60919590105b00f27297"
+    },
+    {
+      "variation": "longueurs",
+      "mode": "complet",
+      "gestes": 8,
+      "interventions": 3,
+      "empreinte": "79fb55e529e7d68c64d68ee75b608ebb34689f9c6994ba200f4e775e40a8e210"
+    },
+    {
+      "variation": "pivot",
+      "mode": "base",
+      "gestes": 27,
+      "interventions": 0,
+      "empreinte": "12f218db40a1bc0ed698a421009fa669d7c290a328b8485081eb25be80f898a6"
+    },
+    {
+      "variation": "pivot",
+      "mode": "complet",
+      "gestes": 11,
+      "interventions": 3,
+      "empreinte": "41e32f6209ed37119ff59b271db1ea3802d2ed1bdfd71b1775f834d976f1ba9f"
+    },
+    {
+      "variation": "formes",
+      "mode": "base",
+      "gestes": 42,
+      "interventions": 0,
+      "empreinte": "c4de132581ea95f2d83166fec4bb41b628dfff0b6aa29f8509e5f5a847c6059a"
+    },
+    {
+      "variation": "formes",
+      "mode": "complet",
+      "gestes": 42,
+      "interventions": 0,
+      "empreinte": "c4de132581ea95f2d83166fec4bb41b628dfff0b6aa29f8509e5f5a847c6059a"
+    },
+    {
+      "variation": "transpose",
+      "mode": "base",
+      "gestes": 25,
+      "interventions": 0,
+      "empreinte": "109d4e64e74bbaf1e1125719987f92cf19e05825c73fca388c3d9fcdaabf892e"
+    },
+    {
+      "variation": "transpose",
+      "mode": "complet",
+      "gestes": 25,
+      "interventions": 0,
+      "empreinte": "109d4e64e74bbaf1e1125719987f92cf19e05825c73fca388c3d9fcdaabf892e"
+    }
+  ]
+}

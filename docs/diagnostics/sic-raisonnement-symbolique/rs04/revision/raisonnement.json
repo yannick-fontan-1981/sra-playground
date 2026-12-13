@@ -1,0 +1,522 @@
+{
+  "avant": {
+    "base": {
+      "expérience": true,
+      "liens": true,
+      "préserve": true,
+      "relève": true
+    },
+    "charge": 970,
+    "commande": "contact@528",
+    "journal": [
+      {
+        "id": "ouverture",
+        "manque": [],
+        "rouvrir": false,
+        "verdict": "confirmed"
+      },
+      {
+        "id": "essai",
+        "manque": [],
+        "rouvrir": false,
+        "verdict": "confirmed"
+      },
+      {
+        "id": "pont",
+        "manque": [],
+        "rouvrir": true,
+        "verdict": "not-tested"
+      },
+      {
+        "id": "commandeNécessaire",
+        "manque": [],
+        "rouvrir": false,
+        "verdict": "confirmed"
+      },
+      {
+        "id": "maintenir",
+        "manque": [],
+        "rouvrir": false,
+        "verdict": "confirmed"
+      }
+    ],
+    "propositions": [
+      {
+        "besoins": [
+          "liens",
+          "relève"
+        ],
+        "essai": true,
+        "id": "ouverture",
+        "témoin": true
+      },
+      {
+        "besoins": [
+          "ouverture",
+          "expérience"
+        ],
+        "essai": true,
+        "id": "essai",
+        "témoin": true
+      },
+      {
+        "besoins": [
+          "essai"
+        ],
+        "essai": false,
+        "id": "pont",
+        "témoin": null
+      },
+      {
+        "besoins": [
+          "ouverture",
+          "préserve"
+        ],
+        "essai": true,
+        "id": "commandeNécessaire",
+        "témoin": true
+      },
+      {
+        "besoins": [
+          "commandeNécessaire"
+        ],
+        "essai": true,
+        "id": "maintenir",
+        "témoin": true
+      }
+    ],
+    "échange": 24
+  },
+  "extractions": 5214,
+  "mode": "complet",
+  "options": [
+    {
+      "appui": 906,
+      "axe": -1,
+      "bloc": 841,
+      "but": 774,
+      "charge": 970,
+      "g": 74,
+      "pivot": 522,
+      "pont": 840,
+      "sonde": 1036,
+      "w": 0,
+      "z": 1
+    }
+  ],
+  "p": {
+    "appui": 906,
+    "axe": -1,
+    "bloc": 841,
+    "but": 774,
+    "charge": 970,
+    "g": 74,
+    "pivot": 522,
+    "pont": 840,
+    "sonde": 1036,
+    "w": 0,
+    "z": 1
+  },
+  "preuve": {
+    "acteurs": "sra-v6-ca65ad29-91c9-45a6-bdbd-8bcaac701da6:epoch:6:revision:214:frame:ac8d6647e006ab15",
+    "liaison": "sra-v6-ca65ad29-91c9-45a6-bdbd-8bcaac701da6:epoch:1:revision:14:frame:15a4cfc759a821b2",
+    "reflet": "sra-v6-ca65ad29-91c9-45a6-bdbd-8bcaac701da6:epoch:4:revision:121:frame:cf8a64f4a6101977",
+    "sol": "sra-v6-ca65ad29-91c9-45a6-bdbd-8bcaac701da6:epoch:5:revision:149:frame:58e6d64077031295",
+    "source": "sra-v6-ca65ad29-91c9-45a6-bdbd-8bcaac701da6:epoch:7:revision:215:frame:2cb8e31b59ec8e4d",
+    "teinte": 0,
+    "échange": "sra-v6-ca65ad29-91c9-45a6-bdbd-8bcaac701da6:epoch:1:revision:37:frame:e5716e4daf2cf2e2"
+  },
+  "règles": [
+    {
+      "attendu": [
+        "actifSousAppui",
+        "porte@266"
+      ],
+      "concurrent": "inhibition ou indépendance",
+      "faits": [
+        [
+          "commande",
+          "contact@528"
+        ],
+        [
+          "variable",
+          "porte@266"
+        ],
+        [
+          "marque",
+          "contact@528",
+          0
+        ],
+        [
+          "marque",
+          "porte@266",
+          0
+        ]
+      ],
+      "id": "C08",
+      "source": "sra-v6-ca65ad29-91c9-45a6-bdbd-8bcaac701da6:epoch:7:revision:215:frame:2cb8e31b59ec8e4d"
+    },
+    {
+      "attendu": [
+        "actifSousAppui",
+        "porte@714"
+      ],
+      "concurrent": "inhibition ou indépendance",
+      "faits": [
+        [
+          "commande",
+          "contact@528"
+        ],
+        [
+          "variable",
+          "porte@714"
+        ],
+        [
+          "marque",
+          "contact@528",
+          0
+        ],
+        [
+          "marque",
+          "porte@714",
+          0
+        ]
+      ],
+      "id": "C08",
+      "source": "sra-v6-ca65ad29-91c9-45a6-bdbd-8bcaac701da6:epoch:7:revision:215:frame:2cb8e31b59ec8e4d"
+    },
+    {
+      "attendu": [
+        "fonctionMaintenue",
+        "contact@528"
+      ],
+      "concurrent": "effet propre au premier occupant",
+      "faits": [
+        [
+          "contact",
+          "contact@528"
+        ],
+        [
+          "occupe",
+          "acteur@1",
+          "contact@528"
+        ],
+        [
+          "compatible",
+          "charge@970",
+          "contact@528"
+        ]
+      ],
+      "id": "C19",
+      "source": "sra-v6-ca65ad29-91c9-45a6-bdbd-8bcaac701da6:epoch:7:revision:215:frame:2cb8e31b59ec8e4d"
+    },
+    {
+      "attendu": [
+        "départage",
+        "impulsion",
+        "inerte",
+        "1036"
+      ],
+      "concurrent": "résultat illisible ou commun",
+      "faits": [
+        [
+          "prévoit",
+          "impulsion",
+          1036,
+          "appui@840"
+        ],
+        [
+          "prévoit",
+          "inerte",
+          1036,
+          "charge@841"
+        ],
+        [
+          "disponible",
+          1036
+        ]
+      ],
+      "id": "C13",
+      "source": "sra-v6-ca65ad29-91c9-45a6-bdbd-8bcaac701da6:epoch:7:revision:215:frame:2cb8e31b59ec8e4d"
+    },
+    {
+      "attendu": [
+        "préserve",
+        "contact@528"
+      ],
+      "concurrent": "réorganisation globale nécessaire",
+      "faits": [
+        [
+          "satisfaite",
+          "accès",
+          "contact@528"
+        ],
+        [
+          "insatisfaite",
+          "accès",
+          "but@774"
+        ]
+      ],
+      "id": "C27",
+      "source": "sra-v6-ca65ad29-91c9-45a6-bdbd-8bcaac701da6:epoch:7:revision:215:frame:2cb8e31b59ec8e4d"
+    },
+    {
+      "id": "C25",
+      "source": "sra-v6-ca65ad29-91c9-45a6-bdbd-8bcaac701da6:epoch:7:revision:248:frame:234dfbea83a4de47",
+      "faits": [
+        [
+          "actif",
+          "porte@266"
+        ],
+        [
+          "actif",
+          "contact@528"
+        ],
+        [
+          "libérable",
+          "contact@528"
+        ],
+        [
+          "indiceLien",
+          "contact@528",
+          "porte@266"
+        ]
+      ],
+      "attendu": [
+        "désactivation",
+        "porte@266"
+      ],
+      "concurrent": "effet mémorisé ou retardé"
+    },
+    {
+      "id": "C25",
+      "source": "sra-v6-ca65ad29-91c9-45a6-bdbd-8bcaac701da6:epoch:7:revision:248:frame:234dfbea83a4de47",
+      "faits": [
+        [
+          "actif",
+          "porte@714"
+        ],
+        [
+          "actif",
+          "contact@528"
+        ],
+        [
+          "libérable",
+          "contact@528"
+        ],
+        [
+          "indiceLien",
+          "contact@528",
+          "porte@714"
+        ]
+      ],
+      "attendu": [
+        "désactivation",
+        "porte@714"
+      ],
+      "concurrent": "effet mémorisé ou retardé"
+    },
+    {
+      "id": "C28",
+      "source": "sra-v6-ca65ad29-91c9-45a6-bdbd-8bcaac701da6:epoch:7:revision:248:frame:234dfbea83a4de47",
+      "faits": [
+        [
+          "requiert",
+          "franchir@774",
+          "appui@906"
+        ],
+        [
+          "manque",
+          "appui@906"
+        ],
+        [
+          "produit",
+          "transférer@528",
+          "appui@906"
+        ]
+      ],
+      "attendu": [
+        "admisAprès",
+        "franchir@774",
+        "transférer@528"
+      ],
+      "concurrent": "ordre indifférent ou autre voie"
+    }
+  ],
+  "sonde": 33,
+  "source": "sra-v6-ca65ad29-91c9-45a6-bdbd-8bcaac701da6:epoch:7:revision:215:frame:2cb8e31b59ec8e4d",
+  "après": {
+    "source": "sra-v6-ca65ad29-91c9-45a6-bdbd-8bcaac701da6:epoch:7:revision:248:frame:234dfbea83a4de47",
+    "retrait": {
+      "depuis": 1036,
+      "conserver": false,
+      "retirer": true,
+      "butsConservés": true,
+      "fermetures": [
+        266,
+        714
+      ]
+    },
+    "hypothèses": [
+      {
+        "besoins": [
+          "liens",
+          "relève"
+        ],
+        "essai": true,
+        "id": "ouverture",
+        "témoin": true
+      },
+      {
+        "besoins": [
+          "ouverture",
+          "expérience"
+        ],
+        "essai": true,
+        "id": "essai",
+        "témoin": true
+      },
+      {
+        "besoins": [
+          "essai"
+        ],
+        "essai": true,
+        "id": "pont",
+        "témoin": true
+      },
+      {
+        "besoins": [
+          "ouverture",
+          "préserve"
+        ],
+        "essai": true,
+        "id": "commandeNécessaire",
+        "témoin": false
+      },
+      {
+        "besoins": [
+          "commandeNécessaire"
+        ],
+        "essai": true,
+        "id": "maintenir",
+        "témoin": true
+      }
+    ],
+    "ressources": {
+      "expérience": true,
+      "liens": true,
+      "préserve": true,
+      "relève": true,
+      "ouverture": true,
+      "essai": true,
+      "pont": true,
+      "commandeNécessaire": false,
+      "maintenir": false,
+      "révoqué": true,
+      "lien": true,
+      "moyen": true,
+      "successif": true
+    },
+    "suite": [
+      {
+        "id": "réaffecter",
+        "besoins": [
+          "pont",
+          "révoqué",
+          "lien",
+          "moyen",
+          "successif"
+        ],
+        "essai": true,
+        "témoin": true
+      }
+    ],
+    "journal": [
+      {
+        "id": "ouverture",
+        "verdict": "confirmed",
+        "manque": [],
+        "rouvrir": false
+      },
+      {
+        "id": "essai",
+        "verdict": "confirmed",
+        "manque": [],
+        "rouvrir": false
+      },
+      {
+        "id": "pont",
+        "verdict": "confirmed",
+        "manque": [],
+        "rouvrir": false
+      },
+      {
+        "id": "commandeNécessaire",
+        "verdict": "contradicted",
+        "manque": [],
+        "rouvrir": true
+      },
+      {
+        "id": "maintenir",
+        "verdict": "suspended",
+        "manque": [
+          "commandeNécessaire"
+        ],
+        "rouvrir": true
+      },
+      {
+        "id": "réaffecter",
+        "verdict": "confirmed",
+        "manque": [],
+        "rouvrir": false
+      }
+    ]
+  },
+  "suite": [
+    [
+      1,
+      "ACTION1"
+    ],
+    [
+      1,
+      "ACTION3"
+    ],
+    [
+      1,
+      "ACTION3"
+    ],
+    [
+      1,
+      "ACTION5"
+    ],
+    [
+      1,
+      "ACTION1"
+    ],
+    [
+      1,
+      "ACTION3"
+    ],
+    [
+      1,
+      "ACTION1"
+    ],
+    [
+      1,
+      "ACTION3"
+    ],
+    [
+      1,
+      "ACTION3"
+    ],
+    [
+      1,
+      "ACTION1"
+    ],
+    [
+      1,
+      "ACTION3"
+    ]
+  ],
+  "gestes": 44
+}

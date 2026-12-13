@@ -1,0 +1,181 @@
+[
+  {
+    "cas": "plafond",
+    "bras": "complet",
+    "candidats": 24,
+    "issue": "abstention",
+    "j": 1
+  },
+  {
+    "cas": "étroit",
+    "bras": "complet",
+    "issue": "crédit",
+    "stratégie": "ordonnée",
+    "gestes": 12,
+    "continus": 7,
+    "appuis": [
+      5
+    ],
+    "candidats": 1
+  },
+  {
+    "cas": "étroit",
+    "bras": "sans-bca",
+    "issue": "crédit",
+    "stratégie": "libre",
+    "gestes": 12,
+    "continus": 7,
+    "appuis": [
+      5
+    ]
+  },
+  {
+    "cas": "étroit",
+    "bras": "sans-iv",
+    "issue": "crédit",
+    "stratégie": "ordonnée",
+    "gestes": 12,
+    "continus": 7,
+    "appuis": [
+      5
+    ],
+    "candidats": 1
+  },
+  {
+    "cas": "double",
+    "bras": "complet",
+    "issue": "crédit",
+    "stratégie": "libre",
+    "ambigu": true,
+    "gestes": 12,
+    "continus": 6,
+    "appuis": [
+      5,
+      7
+    ],
+    "candidats": 2
+  },
+  {
+    "cas": "double",
+    "bras": "sans-bca",
+    "issue": "crédit",
+    "stratégie": "libre",
+    "gestes": 12,
+    "continus": 6,
+    "appuis": [
+      5,
+      7
+    ]
+  },
+  {
+    "cas": "double",
+    "bras": "sans-iv",
+    "issue": "crédit",
+    "stratégie": "ordonnée",
+    "gestes": 12,
+    "continus": 6,
+    "appuis": [
+      5,
+      7
+    ],
+    "candidats": 2
+  },
+  {
+    "cas": "ambigu",
+    "bras": "complet",
+    "issue": "crédit",
+    "stratégie": "libre",
+    "ambigu": true,
+    "gestes": 13,
+    "continus": 7,
+    "appuis": [
+      6
+    ],
+    "candidats": 2
+  },
+  {
+    "cas": "contradiction",
+    "bras": "complet",
+    "issue": "actor_outcome_contradicted",
+    "geste": 2
+  },
+  {
+    "cas": "modifié",
+    "bras": "complet",
+    "candidats": 264,
+    "ambigu": true,
+    "issue": "abstention",
+    "j": 1
+  },
+  {
+    "cas": "modifié",
+    "bras": "sans-bca",
+    "issue": "abstention",
+    "j": 1
+  },
+  {
+    "cas": "modifié",
+    "bras": "sans-iv",
+    "candidats": 264,
+    "issue": "abstention",
+    "j": 1
+  },
+  {
+    "cas": "autre",
+    "bras": "complet",
+    "issue": "crédit",
+    "stratégie": "ordonnée",
+    "gestes": 153,
+    "continus": 97,
+    "appuis": [
+      18,
+      35,
+      58,
+      98,
+      145
+    ],
+    "candidats": 23
+  },
+  {
+    "cas": "autre",
+    "bras": "sans-bca",
+    "issue": "abstention",
+    "j": 1
+  },
+  {
+    "cas": "autre",
+    "bras": "sans-iv",
+    "candidats": 23,
+    "issue": "abstention",
+    "j": 1
+  },
+  {
+    "cas": "miroir",
+    "bras": "complet",
+    "issue": "crédit",
+    "stratégie": "ordonnée",
+    "gestes": 153,
+    "continus": 96,
+    "appuis": [
+      17,
+      35,
+      58,
+      98,
+      145
+    ],
+    "candidats": 24
+  },
+  {
+    "cas": "miroir",
+    "bras": "sans-bca",
+    "issue": "abstention",
+    "j": 1
+  },
+  {
+    "cas": "miroir",
+    "bras": "sans-iv",
+    "candidats": 24,
+    "issue": "abstention",
+    "j": 1
+  }
+]

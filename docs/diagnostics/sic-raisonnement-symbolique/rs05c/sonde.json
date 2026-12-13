@@ -1,0 +1,41 @@
+{
+  "jeux": 109,
+  "gestes": 19768,
+  "clicsExploration": 552,
+  "changementsMêmeNiveau": 186,
+  "acquisitionsPossibles": [
+    {
+      "code": "CONN",
+      "niveau": 1,
+      "gesteDansPartie": 5,
+      "role": {
+        "ref": "obs5",
+        "evidence": "obs6",
+        "before": "before",
+        "after": "after",
+        "actionTested": "ACTION6:17,15",
+        "width": 2,
+        "height": 2,
+        "vertical": true,
+        "empty": 5,
+        "ink": 11,
+        "side": -1,
+        "pitch": 3,
+        "support": 1,
+        "length": 3,
+        "origin": {
+          "x": 15,
+          "y": 13
+        },
+        "direction": {
+          "x": 0,
+          "y": 1
+        },
+        "verdicts": {
+          "replaces": "contradicted",
+          "extends": "confirmed"
+        }
+      }
+    }
+  ]
+}

@@ -1,5 +1,37 @@
 # Lecture des 21 jeux du lot 3
 
+## Série 26
+
+Projection avant qualification stricte sur les 21 jeux. Le [bilan](series-26.md) explique chaque variation de note. Le [détail](series-26-results.json) conserve les deux grilles, les fractions et les comptes par champ.
+
+Les cinq axes ont le même poids. Les quatre premiers portent sur la lecture du parcours. La couverture vaut cinq fois la part des moments complets. Sa mesure porte sur les candidats, les faits et les preuves. Un moment peut être complet et présenter un texte orange. Chaque moyenne est calculée avant l’arrondi au dixième.
+
+| Jeu | Gestes / niveaux | Moyenne S25 | Publiée S25 | Clarté | Fidélité | Enchaînement | Preuves | Couverture | Moyenne S26 | Publiée S26 | Blancs | Orange |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [AMZE](series-26.md#amze) | 34 / 6 | 4,12 | 4,1 | 3,9 | 4,5 | 3,1 | 4,4 | 5,0 (12/12) | 4,18 | **4,2** | 96 (94,1 %) | 6 (5,9 %) |
+| [CAVA](series-26.md#cava) | 83 / 6 | 3,78 | 3,8 | 3,5 | 3,9 | 3,2 | 3,3 | 5,0 (27/27) | 3,78 | **3,8** | 26 (10,4 %) | 223 (89,6 %) |
+| [CLRS](series-26.md#clrs) | 84 / 6 | 3,70 | 3,7 | 3,5 | 3,0 | 3,0 | 4,0 | 5,0 (26/26) | 3,70 | **3,7** | 156 (61,9 %) | 96 (38,1 %) |
+| [DAME](series-26.md#dame) | 65 / 6 | 3,72 | 3,7 | 3,2 | 4,0 | 3,1 | 3,4 | 5,0 (25/25) | 3,74 | **3,7** | 59 (30,3 %) | 136 (69,7 %) |
+| [ELAS](series-26.md#elas) | 268 / 6 | 3,56 | 3,6 | 3,2 | 3,9 | 2,9 | 3,4 | 5,0 (31/31) | 3,68 | **3,7** | 288 (35,8 %) | 516 (64,2 %) |
+| [KA59](series-26.md#ka59) | 311 / 7 | 3,56 | 3,6 | 3,1 | 3,6 | 3,0 | 3,4 | 5,0 (33/33) | 3,62 | **3,6** | 106 (11,4 %) | 827 (88,6 %) |
+| [LF52](series-26.md#lf52) | 713 / 10 | 3,70 | 3,7 | 3,5 | 3,9 | 3,0 | 3,5 | 5,0 (72/72) | 3,78 | **3,8** | 409 (19,1 %) | 1730 (80,9 %) |
+| [LIFE](series-26.md#life) | 139 / 6 | 3,60 | 3,6 | 3,2 | 3,7 | 3,0 | 3,1 | 5,0 (27/27) | 3,60 | **3,6** | 77 (18,5 %) | 340 (81,5 %) |
+| [LKEY](series-26.md#lkey) | 119 / 6 | 3,62 | 3,6 | 3,4 | 3,7 | 2,9 | 3,2 | 5,0 (37/37) | 3,64 | **3,6** | 122 (34,2 %) | 235 (65,8 %) |
+| [LP85](series-26.md#lp85) | 189 / 8 | 3,82 | 3,8 | 3,6 | 4,1 | 3,2 | 3,5 | 5,0 (34/34) | 3,88 | **3,9** | 134 (23,6 %) | 433 (76,4 %) |
+| [POLA](series-26.md#pola) | 40 / 6 | 4,06 | 4,1 | 3,6 | 4,0 | 3,7 | 4,0 | 5,0 (22/22) | 4,06 | **4,1** | 49 (40,8 %) | 71 (59,2 %) |
+| [PRTL](series-26.md#prtl) | 108 / 6 | 3,60 | 3,6 | 3,1 | 3,9 | 2,8 | 3,2 | 5,0 (58/58) | 3,60 | **3,6** | 73 (22,5 %) | 251 (77,5 %) |
+| [SIGN](series-26.md#sign) | 271 / 6 | 3,76 | 3,8 | 3,6 | 3,8 | 3,6 | 3,3 | 5,0 (26/26) | 3,86 | **3,9** | 338 (41,6 %) | 475 (58,4 %) |
+| [SMLP](series-26.md#smlp) | 59 / 6 | 4,40 | 4,4 | 4,0 | 4,5 | 4,0 | 4,5 | 5,0 (27/27) | 4,40 | **4,4** | 22 (12,4 %) | 155 (87,6 %) |
+| [SS01](series-26.md#ss01) | 444 / 8 | 4,76 | 4,8 | 4,8 | 4,6 | 4,8 | 4,6 | 5,0 (101/101) | 4,76 | **4,8** | 1260 (94,6 %) | 72 (5,4 %) |
+| [SS05](series-26.md#ss05) | 393 / 8 | 4,76 | 4,8 | 4,6 | 4,7 | 4,8 | 4,7 | 5,0 (89/89) | 4,76 | **4,8** | 1103 (93,6 %) | 76 (6,4 %) |
+| [STCK](series-26.md#stck) | 52 / 6 | 4,00 | 4,0 | 3,6 | 4,2 | 3,3 | 3,9 | 5,0 (30/30) | 4,00 | **4,0** | 25 (16,0 %) | 131 (84,0 %) |
+| [SU15](series-26.md#su15) | 122 / 9 | 3,58 | 3,6 | 3,4 | 3,5 | 3,0 | 3,2 | 5,0 (50/50) | 3,62 | **3,6** | 108 (29,5 %) | 258 (70,5 %) |
+| [SYME](series-26.md#syme) | 78 / 6 | 4,60 | 4,6 | 4,2 | 4,7 | 4,3 | 4,8 | 5,0 (29/29) | 4,60 | **4,6** | 195 (83,3 %) | 39 (16,7 %) |
+| [TN36](series-26.md#tn36) | 138 / 7 | 4,02 | 4,0 | 3,7 | 4,1 | 3,6 | 3,9 | 5,0 (53/53) | 4,06 | **4,1** | 225 (54,3 %) | 189 (45,7 %) |
+| [WEAV](series-26.md#weav) | 199 / 6 | 4,40 | 4,4 | 4,0 | 4,6 | 4,0 | 4,5 | 5,0 (38/38) | 4,42 | **4,4** | 155 (26,0 %) | 442 (74,0 %) |
+
+SS01 et SS05 conservent chacun 4,76. Les retouches lèvent des ambiguïtés locales. Leurs effets sur la compréhension de l’ensemble du parcours sont trop limités pour justifier 4,85 ou davantage.
+
 ## Série 25
 
 Les 21 parcours sont rejoués depuis L1 sur le même SHA. Ils totalisent 141 niveaux et 3 909 gestes. Le reset historique de SS01 L6 reste décrit séparément.

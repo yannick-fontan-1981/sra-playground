@@ -1,0 +1,75 @@
+name: SIC RS-05 109
+on:
+  workflow_dispatch:
+  push:
+    branches: [experiment/sic-rs05b-selection, integration/sic-rs05d]
+    paths: [.github/workflows/sic-rs05b.yml]
+permissions:
+  contents: read
+env:
+  RS: docs/diagnostics/sic-raisonnement-symbolique/rs05b
+  SIC_REPLAY_REFERENCES: docs/architecture/sic-replay-reference-levels-20261126.json
+jobs:
+  catalogue:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.inventory.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - id: inventory
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          lots="$(node "$RS/campagne.mjs")"
+          echo "matrix=$lots" >> "$GITHUB_OUTPUT"
+  replay:
+    needs: catalogue
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    name: SIC / ${{ matrix.label }}
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJSON(needs.catalogue.outputs.matrix) }}
+    env:
+      CODES: ${{ matrix.codes }}
+      LOT: ${{ matrix.label }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          npm ci
+          node scripts/prepare-python.mjs
+      - name: Rejeu
+        run: |
+          mkdir receipts
+          git rev-parse HEAD > receipts/source.sha
+          node scripts/check-sic-chronological.mjs "$CODES" auto receipts/strict.jsonl 1 sic
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rs05b-${{ matrix.label }}
+          path: receipts/
+          overwrite: true
+          retention-days: 30
+      - run: node "$RS/campagne.mjs" receipts "$LOT" "$GITHUB_SHA"
+  bilan:
+    needs: replay
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: rs05b-*
+          path: parts
+      - run: node "$RS/campagne.mjs" parts all "$GITHUB_SHA"

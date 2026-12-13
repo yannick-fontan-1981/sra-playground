@@ -15,6 +15,8 @@ export interface GameObservation {
   frame: number[][];
   frames: number[][][];
   frameDurationsMs?: number[];
+  /** Use native frames and timings in all playback modes, with no victory overlay. */
+  framesOnly?: boolean;
   state: string;
   availableActionIds: number[];
   canUndo: boolean;

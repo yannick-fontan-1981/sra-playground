@@ -1,0 +1,3895 @@
+{
+  "code": "RSRV",
+  "events": [
+    {
+      "level": 1,
+      "action": {
+        "x": 40,
+        "y": 8
+      },
+      "family": "sic_compare_conditional_effects",
+      "ref": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:1:revision:1:frame:cea6491e9b6fb420",
+      "id": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:native:1",
+      "index": 0,
+      "plan": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:1:revision:1:frame:cea6491e9b6fb420",
+      "digest": "fd22e8ff2d479a14d86e871eb08535e5547dac9e15925f677a38c09b3ecc540e",
+      "before": "cea6491e9b6fb420fde6e43b350734c81b430d0096d9674f18c836f411d375b1",
+      "after": "87d3a9b3f673cb6721d8eb3acb8d35b17906f42250ae2ab67ea2da6e288b4615",
+      "credit": 0,
+      "review": {
+        "before": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:1:revision:1:frame:cea6491e9b6fb420",
+        "after": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:1:revision:2:frame:87d3a9b3f673cb67",
+        "energy": 2,
+        "values": [
+          1,
+          2,
+          0
+        ],
+        "capacity": [
+          2,
+          3,
+          2
+        ],
+        "models": [
+          0,
+          1
+        ],
+        "evidence": [],
+        "candidates": [
+          {
+            "index": 0,
+            "box": [
+              34,
+              3,
+              46,
+              14
+            ],
+            "progress": 4,
+            "predictions": [
+              [
+                2,
+                3,
+                0
+              ],
+              [
+                2,
+                3,
+                0
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 2,
+            "cost": 4
+          },
+          {
+            "index": 1,
+            "box": [
+              49,
+              3,
+              61,
+              14
+            ],
+            "progress": 4,
+            "predictions": [
+              [
+                2,
+                2,
+                1
+              ],
+              [
+                2,
+                2,
+                1
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 2,
+            "cost": 4
+          },
+          {
+            "index": 2,
+            "box": [
+              34,
+              18,
+              46,
+              29
+            ],
+            "progress": 4,
+            "predictions": [
+              [
+                1,
+                2,
+                2
+              ],
+              [
+                1,
+                2,
+                2
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 2,
+            "cost": 4
+          },
+          {
+            "index": 3,
+            "box": [
+              49,
+              18,
+              61,
+              29
+            ],
+            "progress": 4,
+            "predictions": [
+              [
+                1,
+                3,
+                1
+              ],
+              [
+                1,
+                3,
+                1
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 2,
+            "cost": 4
+          },
+          {
+            "index": 4,
+            "box": [
+              34,
+              33,
+              46,
+              44
+            ],
+            "progress": 2,
+            "predictions": [
+              [
+                2,
+                2,
+                0
+              ],
+              [
+                2,
+                2,
+                0
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 0,
+            "cost": 4
+          },
+          {
+            "index": 5,
+            "box": [
+              49,
+              33,
+              61,
+              44
+            ],
+            "progress": 2,
+            "predictions": [
+              [
+                1,
+                3,
+                0
+              ],
+              [
+                1,
+                3,
+                0
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 0,
+            "cost": 4
+          },
+          {
+            "index": 6,
+            "box": [
+              34,
+              48,
+              46,
+              59
+            ],
+            "progress": 2,
+            "predictions": [
+              [
+                1,
+                2,
+                1
+              ],
+              [
+                1,
+                2,
+                1
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 0,
+            "cost": 4
+          },
+          {
+            "index": 7,
+            "box": [
+              49,
+              48,
+              61,
+              59
+            ],
+            "progress": 2,
+            "predictions": [
+              [
+                2,
+                2,
+                0
+              ],
+              [
+                2,
+                2,
+                0
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 0,
+            "cost": 4
+          }
+        ],
+        "returned": [
+          2,
+          3,
+          0
+        ],
+        "verdicts": {
+          "0": "confirmed",
+          "1": "confirmed"
+        },
+        "boundary": false
+      }
+    },
+    {
+      "level": 1,
+      "action": {
+        "x": 40,
+        "y": 23
+      },
+      "family": "sic_compare_conditional_effects",
+      "ref": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:1:revision:2:frame:87d3a9b3f673cb67",
+      "id": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:native:2",
+      "index": 1,
+      "plan": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:1:revision:1:frame:cea6491e9b6fb420",
+      "digest": "fd22e8ff2d479a14d86e871eb08535e5547dac9e15925f677a38c09b3ecc540e",
+      "before": "87d3a9b3f673cb6721d8eb3acb8d35b17906f42250ae2ab67ea2da6e288b4615",
+      "after": "fedc9b9a9a79ac5afadbc01bd2132f15b108c862f7986320394b87bd7321f29a",
+      "credit": 1,
+      "review": {
+        "before": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:1:revision:2:frame:87d3a9b3f673cb67",
+        "after": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:2:revision:3:frame:fedc9b9a9a79ac5a",
+        "energy": 1,
+        "values": [
+          2,
+          3,
+          0
+        ],
+        "capacity": [
+          2,
+          3,
+          2
+        ],
+        "models": [
+          0,
+          1
+        ],
+        "evidence": [],
+        "candidates": [
+          {
+            "index": 1,
+            "box": [
+              34,
+              18,
+              46,
+              29
+            ],
+            "progress": 4,
+            "predictions": [
+              [
+                2,
+                3,
+                2
+              ],
+              [
+                2,
+                3,
+                2
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 2,
+            "cost": 2
+          },
+          {
+            "index": 5,
+            "box": [
+              34,
+              48,
+              46,
+              59
+            ],
+            "progress": 2,
+            "predictions": [
+              [
+                2,
+                3,
+                1
+              ],
+              [
+                2,
+                3,
+                1
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 0,
+            "cost": 2
+          },
+          {
+            "index": 0,
+            "box": [
+              49,
+              3,
+              61,
+              14
+            ],
+            "progress": -2,
+            "predictions": [
+              [
+                0,
+                3,
+                1
+              ],
+              [
+                0,
+                3,
+                1
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 0,
+            "cost": 2
+          },
+          {
+            "index": 2,
+            "box": [
+              49,
+              18,
+              61,
+              29
+            ],
+            "progress": -4,
+            "predictions": [
+              [
+                2,
+                0,
+                1
+              ],
+              [
+                2,
+                0,
+                1
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 0,
+            "cost": 2
+          },
+          {
+            "index": 3,
+            "box": [
+              34,
+              33,
+              46,
+              44
+            ],
+            "progress": -4,
+            "predictions": [
+              [
+                0,
+                3,
+                0
+              ],
+              [
+                0,
+                3,
+                0
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 0,
+            "cost": 2
+          },
+          {
+            "index": 6,
+            "box": [
+              49,
+              48,
+              61,
+              59
+            ],
+            "progress": -4,
+            "predictions": [
+              [
+                0,
+                3,
+                0
+              ],
+              [
+                0,
+                3,
+                0
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 0,
+            "cost": 2
+          },
+          {
+            "index": 4,
+            "box": [
+              49,
+              33,
+              61,
+              44
+            ],
+            "progress": -6,
+            "predictions": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 0,
+            "cost": 2
+          }
+        ],
+        "returned": null,
+        "verdicts": {
+          "0": "suspended",
+          "1": "suspended"
+        },
+        "boundary": true
+      }
+    },
+    {
+      "level": 2,
+      "action": {
+        "x": 40,
+        "y": 23
+      },
+      "family": "sic_compare_conditional_effects",
+      "ref": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:2:revision:3:frame:fedc9b9a9a79ac5a",
+      "id": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:native:3",
+      "index": 0,
+      "plan": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:2:revision:3:frame:fedc9b9a9a79ac5a",
+      "digest": "fd22e8ff2d479a14d86e871eb08535e5547dac9e15925f677a38c09b3ecc540e",
+      "before": "fedc9b9a9a79ac5afadbc01bd2132f15b108c862f7986320394b87bd7321f29a",
+      "after": "dfb2d1b6c00f05033fd1cc16277adf1f80c27e9f181c2e8a3958ef0d4de8452a",
+      "credit": 1,
+      "review": {
+        "before": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:2:revision:3:frame:fedc9b9a9a79ac5a",
+        "after": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:2:revision:4:frame:dfb2d1b6c00f0503",
+        "energy": 2,
+        "values": [
+          0,
+          2,
+          1
+        ],
+        "capacity": [
+          2,
+          3,
+          2
+        ],
+        "models": [
+          0,
+          1
+        ],
+        "evidence": [],
+        "candidates": [
+          {
+            "index": 2,
+            "box": [
+              34,
+              18,
+              46,
+              29
+            ],
+            "progress": 4,
+            "predictions": [
+              [
+                2,
+                2,
+                1
+              ],
+              [
+                1,
+                3,
+                1
+              ]
+            ],
+            "pivot": 0,
+            "rule": "C13",
+            "informative": true,
+            "wins": 2,
+            "cost": 4
+          },
+          {
+            "index": 3,
+            "box": [
+              49,
+              18,
+              61,
+              29
+            ],
+            "progress": 4,
+            "predictions": [
+              [
+                1,
+                2,
+                2
+              ],
+              [
+                0,
+                3,
+                2
+              ]
+            ],
+            "pivot": 0,
+            "rule": "C13",
+            "informative": true,
+            "wins": 2,
+            "cost": 4
+          },
+          {
+            "index": 4,
+            "box": [
+              34,
+              33,
+              46,
+              44
+            ],
+            "progress": 4,
+            "predictions": [
+              [
+                0,
+                3,
+                2
+              ],
+              [
+                1,
+                2,
+                2
+              ]
+            ],
+            "pivot": 0,
+            "rule": "C13",
+            "informative": true,
+            "wins": 2,
+            "cost": 4
+          },
+          {
+            "index": 6,
+            "box": [
+              34,
+              48,
+              46,
+              59
+            ],
+            "progress": 4,
+            "predictions": [
+              [
+                0,
+                3,
+                2
+              ],
+              [
+                2,
+                2,
+                1
+              ]
+            ],
+            "pivot": 0,
+            "rule": "C13",
+            "informative": true,
+            "wins": 2,
+            "cost": 4
+          },
+          {
+            "index": 1,
+            "box": [
+              49,
+              3,
+              61,
+              14
+            ],
+            "progress": 3,
+            "predictions": [
+              [
+                1,
+                2,
+                2
+              ],
+              [
+                0,
+                2,
+                2
+              ]
+            ],
+            "pivot": 0,
+            "rule": "C13",
+            "informative": true,
+            "wins": 1,
+            "cost": 4
+          },
+          {
+            "index": 5,
+            "box": [
+              49,
+              33,
+              61,
+              44
+            ],
+            "progress": 1,
+            "predictions": [
+              [
+                1,
+                3,
+                1
+              ],
+              [
+                0,
+                2,
+                0
+              ]
+            ],
+            "pivot": 0,
+            "rule": "C13",
+            "informative": true,
+            "wins": 1,
+            "cost": 4
+          },
+          {
+            "index": 7,
+            "box": [
+              49,
+              48,
+              61,
+              59
+            ],
+            "progress": 0,
+            "predictions": [
+              [
+                0,
+                0,
+                1
+              ],
+              [
+                2,
+                2,
+                1
+              ]
+            ],
+            "pivot": 0,
+            "rule": "C13",
+            "informative": true,
+            "wins": 1,
+            "cost": 4
+          },
+          {
+            "index": 0,
+            "box": [
+              34,
+              3,
+              46,
+              14
+            ],
+            "progress": 0,
+            "predictions": [
+              [
+                0,
+                3,
+                1
+              ],
+              [
+                0,
+                2,
+                0
+              ]
+            ],
+            "pivot": 1,
+            "rule": "C13",
+            "informative": true,
+            "wins": 0,
+            "cost": 4
+          }
+        ],
+        "returned": [
+          1,
+          3,
+          1
+        ],
+        "verdicts": {
+          "0": "contradicted",
+          "1": "confirmed"
+        },
+        "boundary": false
+      }
+    },
+    {
+      "level": 2,
+      "action": {
+        "x": 40,
+        "y": 38
+      },
+      "family": "sic_compare_conditional_effects",
+      "ref": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:2:revision:4:frame:dfb2d1b6c00f0503",
+      "id": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:native:4",
+      "index": 0,
+      "plan": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:2:revision:4:frame:dfb2d1b6c00f0503",
+      "digest": "fd22e8ff2d479a14d86e871eb08535e5547dac9e15925f677a38c09b3ecc540e",
+      "before": "dfb2d1b6c00f05033fd1cc16277adf1f80c27e9f181c2e8a3958ef0d4de8452a",
+      "after": "a35ef652f73a7c9fd52836a0f688d2e591ad95d633a109fd81b8ef55d0e40c7e",
+      "credit": 2,
+      "review": {
+        "before": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:2:revision:4:frame:dfb2d1b6c00f0503",
+        "after": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:3:revision:5:frame:a35ef652f73a7c9f",
+        "energy": 1,
+        "values": [
+          1,
+          3,
+          1
+        ],
+        "capacity": [
+          2,
+          3,
+          2
+        ],
+        "models": [
+          1
+        ],
+        "evidence": [
+          "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:2:revision:3:frame:fedc9b9a9a79ac5a",
+          "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:2:revision:4:frame:dfb2d1b6c00f0503"
+        ],
+        "candidates": [
+          {
+            "index": 3,
+            "box": [
+              34,
+              33,
+              46,
+              44
+            ],
+            "progress": 2,
+            "predictions": [
+              [
+                2,
+                3,
+                2
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 1,
+            "cost": 1
+          },
+          {
+            "index": 1,
+            "box": [
+              49,
+              3,
+              61,
+              14
+            ],
+            "progress": 1,
+            "predictions": [
+              [
+                1,
+                3,
+                2
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 0,
+            "cost": 1
+          },
+          {
+            "index": 0,
+            "box": [
+              34,
+              3,
+              46,
+              14
+            ],
+            "progress": -1,
+            "predictions": [
+              [
+                1,
+                3,
+                0
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 0,
+            "cost": 1
+          },
+          {
+            "index": 4,
+            "box": [
+              49,
+              33,
+              61,
+              44
+            ],
+            "progress": -1,
+            "predictions": [
+              [
+                1,
+                3,
+                0
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 0,
+            "cost": 1
+          },
+          {
+            "index": 5,
+            "box": [
+              34,
+              48,
+              46,
+              59
+            ],
+            "progress": -1,
+            "predictions": [
+              [
+                0,
+                3,
+                1
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 0,
+            "cost": 1
+          },
+          {
+            "index": 6,
+            "box": [
+              49,
+              48,
+              61,
+              59
+            ],
+            "progress": -1,
+            "predictions": [
+              [
+                0,
+                3,
+                1
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 0,
+            "cost": 1
+          },
+          {
+            "index": 2,
+            "box": [
+              49,
+              18,
+              61,
+              29
+            ],
+            "progress": -2,
+            "predictions": [
+              [
+                1,
+                0,
+                2
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 0,
+            "cost": 1
+          }
+        ],
+        "returned": null,
+        "verdicts": {
+          "1": "suspended"
+        },
+        "boundary": true
+      }
+    },
+    {
+      "level": 3,
+      "action": {
+        "x": 40,
+        "y": 8
+      },
+      "family": "sic_compare_conditional_effects",
+      "ref": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:3:revision:5:frame:a35ef652f73a7c9f",
+      "id": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:native:5",
+      "index": 0,
+      "plan": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:3:revision:5:frame:a35ef652f73a7c9f",
+      "digest": "fd22e8ff2d479a14d86e871eb08535e5547dac9e15925f677a38c09b3ecc540e",
+      "before": "a35ef652f73a7c9fd52836a0f688d2e591ad95d633a109fd81b8ef55d0e40c7e",
+      "after": "abd652feea2583a3edf54c3352aae3f46674f7efac424deea73ee03a3021bf48",
+      "credit": 2,
+      "review": {
+        "before": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:3:revision:5:frame:a35ef652f73a7c9f",
+        "after": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:3:revision:6:frame:abd652feea2583a3",
+        "energy": 3,
+        "values": [
+          0,
+          0,
+          1
+        ],
+        "capacity": [
+          2,
+          2,
+          3
+        ],
+        "models": [
+          0,
+          1
+        ],
+        "evidence": [],
+        "candidates": [
+          {
+            "index": 0,
+            "box": [
+              34,
+              3,
+              46,
+              14
+            ],
+            "progress": 4,
+            "predictions": [
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                0,
+                2,
+                1
+              ]
+            ],
+            "pivot": 1,
+            "rule": "C13",
+            "informative": true,
+            "wins": 2,
+            "cost": 6
+          },
+          {
+            "index": 4,
+            "box": [
+              34,
+              33,
+              46,
+              44
+            ],
+            "progress": 4,
+            "predictions": [
+              [
+                1,
+                1,
+                1
+              ],
+              [
+                0,
+                1,
+                2
+              ]
+            ],
+            "pivot": 0,
+            "rule": "C13",
+            "informative": true,
+            "wins": 2,
+            "cost": 6
+          },
+          {
+            "index": 5,
+            "box": [
+              49,
+              33,
+              61,
+              44
+            ],
+            "progress": 4,
+            "predictions": [
+              [
+                1,
+                0,
+                2
+              ],
+              [
+                0,
+                2,
+                1
+              ]
+            ],
+            "pivot": 0,
+            "rule": "C13",
+            "informative": true,
+            "wins": 2,
+            "cost": 6
+          },
+          {
+            "index": 6,
+            "box": [
+              34,
+              48,
+              46,
+              59
+            ],
+            "progress": 4,
+            "predictions": [
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                1,
+                0,
+                2
+              ]
+            ],
+            "pivot": 0,
+            "rule": "C13",
+            "informative": true,
+            "wins": 2,
+            "cost": 6
+          },
+          {
+            "index": 7,
+            "box": [
+              49,
+              48,
+              61,
+              59
+            ],
+            "progress": 4,
+            "predictions": [
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                0,
+                1,
+                2
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 1,
+            "cost": 6
+          },
+          {
+            "index": 1,
+            "box": [
+              49,
+              3,
+              61,
+              14
+            ],
+            "progress": 3,
+            "predictions": [
+              [
+                0,
+                1,
+                1
+              ],
+              [
+                1,
+                0,
+                2
+              ]
+            ],
+            "pivot": 0,
+            "rule": "C13",
+            "informative": true,
+            "wins": 1,
+            "cost": 6
+          },
+          {
+            "index": 2,
+            "box": [
+              34,
+              18,
+              46,
+              29
+            ],
+            "progress": 3,
+            "predictions": [
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "pivot": 2,
+            "rule": "C13",
+            "informative": true,
+            "wins": 1,
+            "cost": 6
+          },
+          {
+            "index": 3,
+            "box": [
+              49,
+              18,
+              61,
+              29
+            ],
+            "progress": 3,
+            "predictions": [
+              [
+                0,
+                0,
+                2
+              ],
+              [
+                1,
+                1,
+                1
+              ]
+            ],
+            "pivot": 0,
+            "rule": "C13",
+            "informative": true,
+            "wins": 1,
+            "cost": 6
+          }
+        ],
+        "returned": [
+          0,
+          2,
+          1
+        ],
+        "verdicts": {
+          "0": "contradicted",
+          "1": "confirmed"
+        },
+        "boundary": false
+      }
+    },
+    {
+      "level": 3,
+      "action": {
+        "x": 55,
+        "y": 8
+      },
+      "family": "sic_compare_conditional_effects",
+      "ref": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:3:revision:6:frame:abd652feea2583a3",
+      "id": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:native:6",
+      "index": 0,
+      "plan": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:3:revision:6:frame:abd652feea2583a3",
+      "digest": "fd22e8ff2d479a14d86e871eb08535e5547dac9e15925f677a38c09b3ecc540e",
+      "before": "abd652feea2583a3edf54c3352aae3f46674f7efac424deea73ee03a3021bf48",
+      "after": "7003f6136caa88bd485fefe725321624c402c5ecef639eac3753ded19a2fbfca",
+      "credit": 2,
+      "review": {
+        "before": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:3:revision:6:frame:abd652feea2583a3",
+        "after": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:3:revision:7:frame:7003f6136caa88bd",
+        "energy": 2,
+        "values": [
+          0,
+          2,
+          1
+        ],
+        "capacity": [
+          2,
+          2,
+          3
+        ],
+        "models": [
+          1
+        ],
+        "evidence": [
+          "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:3:revision:5:frame:a35ef652f73a7c9f",
+          "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:3:revision:6:frame:abd652feea2583a3"
+        ],
+        "candidates": [
+          {
+            "index": 0,
+            "box": [
+              49,
+              3,
+              61,
+              14
+            ],
+            "progress": 2,
+            "predictions": [
+              [
+                1,
+                2,
+                2
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 1,
+            "cost": 2
+          },
+          {
+            "index": 5,
+            "box": [
+              34,
+              48,
+              46,
+              59
+            ],
+            "progress": 2,
+            "predictions": [
+              [
+                1,
+                2,
+                2
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 1,
+            "cost": 2
+          },
+          {
+            "index": 2,
+            "box": [
+              49,
+              18,
+              61,
+              29
+            ],
+            "progress": -1,
+            "predictions": [
+              [
+                1,
+                0,
+                1
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 0,
+            "cost": 2
+          },
+          {
+            "index": 3,
+            "box": [
+              34,
+              33,
+              46,
+              44
+            ],
+            "progress": -1,
+            "predictions": [
+              [
+                0,
+                0,
+                2
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 0,
+            "cost": 2
+          },
+          {
+            "index": 4,
+            "box": [
+              49,
+              33,
+              61,
+              44
+            ],
+            "progress": -1,
+            "predictions": [
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 0,
+            "cost": 2
+          },
+          {
+            "index": 6,
+            "box": [
+              49,
+              48,
+              61,
+              59
+            ],
+            "progress": -1,
+            "predictions": [
+              [
+                0,
+                0,
+                2
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 0,
+            "cost": 2
+          },
+          {
+            "index": 1,
+            "box": [
+              34,
+              18,
+              46,
+              29
+            ],
+            "progress": -2,
+            "predictions": [
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 0,
+            "cost": 2
+          }
+        ],
+        "returned": [
+          1,
+          2,
+          2
+        ],
+        "verdicts": {
+          "1": "confirmed"
+        },
+        "boundary": false
+      }
+    },
+    {
+      "level": 3,
+      "action": {
+        "x": 40,
+        "y": 53
+      },
+      "family": "sic_compare_conditional_effects",
+      "ref": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:3:revision:7:frame:7003f6136caa88bd",
+      "id": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:native:7",
+      "index": 1,
+      "plan": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:3:revision:6:frame:abd652feea2583a3",
+      "digest": "fd22e8ff2d479a14d86e871eb08535e5547dac9e15925f677a38c09b3ecc540e",
+      "before": "7003f6136caa88bd485fefe725321624c402c5ecef639eac3753ded19a2fbfca",
+      "after": "6f2d6787bfd470f3f03783ba3e0244bbcbbd72a9e29735b61e0d6e75cdc729b7",
+      "credit": 3,
+      "review": {
+        "before": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:3:revision:7:frame:7003f6136caa88bd",
+        "after": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:4:revision:8:frame:6f2d6787bfd470f3",
+        "energy": 1,
+        "values": [
+          1,
+          2,
+          2
+        ],
+        "capacity": [
+          2,
+          2,
+          3
+        ],
+        "models": [
+          1
+        ],
+        "evidence": [
+          "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:3:revision:5:frame:a35ef652f73a7c9f",
+          "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:3:revision:6:frame:abd652feea2583a3"
+        ],
+        "candidates": [
+          {
+            "index": 4,
+            "box": [
+              34,
+              48,
+              46,
+              59
+            ],
+            "progress": 2,
+            "predictions": [
+              [
+                2,
+                2,
+                3
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 1,
+            "cost": 1
+          },
+          {
+            "index": 1,
+            "box": [
+              49,
+              18,
+              61,
+              29
+            ],
+            "progress": -1,
+            "predictions": [
+              [
+                2,
+                0,
+                2
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 0,
+            "cost": 1
+          },
+          {
+            "index": 2,
+            "box": [
+              34,
+              33,
+              46,
+              44
+            ],
+            "progress": -1,
+            "predictions": [
+              [
+                1,
+                0,
+                3
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 0,
+            "cost": 1
+          },
+          {
+            "index": 3,
+            "box": [
+              49,
+              33,
+              61,
+              44
+            ],
+            "progress": -1,
+            "predictions": [
+              [
+                1,
+                1,
+                2
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 0,
+            "cost": 1
+          },
+          {
+            "index": 5,
+            "box": [
+              49,
+              48,
+              61,
+              59
+            ],
+            "progress": -1,
+            "predictions": [
+              [
+                1,
+                0,
+                3
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 0,
+            "cost": 1
+          },
+          {
+            "index": 0,
+            "box": [
+              34,
+              18,
+              46,
+              29
+            ],
+            "progress": -2,
+            "predictions": [
+              [
+                1,
+                0,
+                2
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 0,
+            "cost": 1
+          }
+        ],
+        "returned": null,
+        "verdicts": {
+          "1": "suspended"
+        },
+        "boundary": true
+      }
+    },
+    {
+      "level": 4,
+      "action": {
+        "x": 40,
+        "y": 23
+      },
+      "family": "sic_compare_conditional_effects",
+      "ref": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:4:revision:8:frame:6f2d6787bfd470f3",
+      "id": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:native:8",
+      "index": 0,
+      "plan": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:4:revision:8:frame:6f2d6787bfd470f3",
+      "digest": "fd22e8ff2d479a14d86e871eb08535e5547dac9e15925f677a38c09b3ecc540e",
+      "before": "6f2d6787bfd470f3f03783ba3e0244bbcbbd72a9e29735b61e0d6e75cdc729b7",
+      "after": "db879ae97cb561d79894ddb1df7e3aa530d77b78479fe538acd791722fbe5791",
+      "credit": 3,
+      "review": {
+        "before": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:4:revision:8:frame:6f2d6787bfd470f3",
+        "after": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:4:revision:9:frame:db879ae97cb561d7",
+        "energy": 4,
+        "values": [
+          0,
+          1,
+          0
+        ],
+        "capacity": [
+          2,
+          3,
+          2
+        ],
+        "models": [
+          0,
+          1
+        ],
+        "evidence": [],
+        "candidates": [
+          {
+            "index": 2,
+            "box": [
+              34,
+              18,
+              46,
+              29
+            ],
+            "progress": 4,
+            "predictions": [
+              [
+                1,
+                2,
+                0
+              ],
+              [
+                1,
+                1,
+                1
+              ]
+            ],
+            "pivot": 1,
+            "rule": "C13",
+            "informative": true,
+            "wins": 2,
+            "cost": 6
+          },
+          {
+            "index": 4,
+            "box": [
+              34,
+              33,
+              46,
+              44
+            ],
+            "progress": 4,
+            "predictions": [
+              [
+                0,
+                2,
+                1
+              ],
+              [
+                0,
+                2,
+                1
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 2,
+            "cost": 6
+          },
+          {
+            "index": 7,
+            "box": [
+              49,
+              48,
+              61,
+              59
+            ],
+            "progress": 4,
+            "predictions": [
+              [
+                0,
+                2,
+                1
+              ],
+              [
+                0,
+                2,
+                1
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 2,
+            "cost": 6
+          },
+          {
+            "index": 3,
+            "box": [
+              49,
+              18,
+              61,
+              29
+            ],
+            "progress": 4,
+            "predictions": [
+              [
+                1,
+                2,
+                0
+              ],
+              [
+                0,
+                3,
+                0
+              ]
+            ],
+            "pivot": 0,
+            "rule": "C13",
+            "informative": true,
+            "wins": 2,
+            "cost": 7
+          },
+          {
+            "index": 1,
+            "box": [
+              49,
+              3,
+              61,
+              14
+            ],
+            "progress": 3,
+            "predictions": [
+              [
+                0,
+                1,
+                1
+              ],
+              [
+                1,
+                2,
+                0
+              ]
+            ],
+            "pivot": 0,
+            "rule": "C13",
+            "informative": true,
+            "wins": 2,
+            "cost": 7
+          },
+          {
+            "index": 6,
+            "box": [
+              34,
+              48,
+              46,
+              59
+            ],
+            "progress": 3,
+            "predictions": [
+              [
+                1,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                0
+              ]
+            ],
+            "pivot": 2,
+            "rule": "C13",
+            "informative": true,
+            "wins": 2,
+            "cost": 7
+          },
+          {
+            "index": 0,
+            "box": [
+              34,
+              3,
+              46,
+              14
+            ],
+            "progress": 2,
+            "predictions": [
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "pivot": 1,
+            "rule": "C13",
+            "informative": true,
+            "wins": 2,
+            "cost": 8
+          },
+          {
+            "index": 5,
+            "box": [
+              49,
+              33,
+              61,
+              44
+            ],
+            "progress": 2,
+            "predictions": [
+              [
+                1,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "pivot": 0,
+            "rule": "C13",
+            "informative": true,
+            "wins": 2,
+            "cost": 8
+          }
+        ],
+        "returned": [
+          1,
+          2,
+          0
+        ],
+        "verdicts": {
+          "0": "confirmed",
+          "1": "contradicted"
+        },
+        "boundary": false
+      }
+    },
+    {
+      "level": 4,
+      "action": {
+        "x": 40,
+        "y": 38
+      },
+      "family": "sic_compare_conditional_effects",
+      "ref": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:4:revision:9:frame:db879ae97cb561d7",
+      "id": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:native:9",
+      "index": 0,
+      "plan": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:4:revision:9:frame:db879ae97cb561d7",
+      "digest": "fd22e8ff2d479a14d86e871eb08535e5547dac9e15925f677a38c09b3ecc540e",
+      "before": "db879ae97cb561d79894ddb1df7e3aa530d77b78479fe538acd791722fbe5791",
+      "after": "121078e525b8f6d78cdc0d6e38fb2b612f5ba6bc8b374685e770e6a7470de60c",
+      "credit": 3,
+      "review": {
+        "before": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:4:revision:9:frame:db879ae97cb561d7",
+        "after": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:4:revision:10:frame:121078e525b8f6d7",
+        "energy": 3,
+        "values": [
+          1,
+          2,
+          0
+        ],
+        "capacity": [
+          2,
+          3,
+          2
+        ],
+        "models": [
+          0
+        ],
+        "evidence": [
+          "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:4:revision:8:frame:6f2d6787bfd470f3",
+          "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:4:revision:9:frame:db879ae97cb561d7"
+        ],
+        "candidates": [
+          {
+            "index": 3,
+            "box": [
+              34,
+              33,
+              46,
+              44
+            ],
+            "progress": 2,
+            "predictions": [
+              [
+                1,
+                3,
+                1
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 1,
+            "cost": 2
+          },
+          {
+            "index": 5,
+            "box": [
+              34,
+              48,
+              46,
+              59
+            ],
+            "progress": 2,
+            "predictions": [
+              [
+                2,
+                2,
+                1
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 1,
+            "cost": 2
+          },
+          {
+            "index": 6,
+            "box": [
+              49,
+              48,
+              61,
+              59
+            ],
+            "progress": 2,
+            "predictions": [
+              [
+                1,
+                3,
+                1
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 1,
+            "cost": 2
+          },
+          {
+            "index": 0,
+            "box": [
+              34,
+              3,
+              46,
+              14
+            ],
+            "progress": 1,
+            "predictions": [
+              [
+                1,
+                3,
+                0
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 1,
+            "cost": 3
+          },
+          {
+            "index": 1,
+            "box": [
+              49,
+              3,
+              61,
+              14
+            ],
+            "progress": 1,
+            "predictions": [
+              [
+                1,
+                2,
+                1
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 1,
+            "cost": 3
+          },
+          {
+            "index": 4,
+            "box": [
+              49,
+              33,
+              61,
+              44
+            ],
+            "progress": 1,
+            "predictions": [
+              [
+                2,
+                2,
+                0
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 1,
+            "cost": 3
+          },
+          {
+            "index": 2,
+            "box": [
+              49,
+              18,
+              61,
+              29
+            ],
+            "progress": 2,
+            "predictions": [
+              [
+                2,
+                3,
+                0
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 0,
+            "cost": 3
+          }
+        ],
+        "returned": [
+          1,
+          3,
+          1
+        ],
+        "verdicts": {
+          "0": "confirmed"
+        },
+        "boundary": false
+      }
+    },
+    {
+      "level": 4,
+      "action": {
+        "x": 40,
+        "y": 53
+      },
+      "family": "sic_compare_conditional_effects",
+      "ref": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:4:revision:10:frame:121078e525b8f6d7",
+      "id": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:native:10",
+      "index": 1,
+      "plan": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:4:revision:9:frame:db879ae97cb561d7",
+      "digest": "fd22e8ff2d479a14d86e871eb08535e5547dac9e15925f677a38c09b3ecc540e",
+      "before": "121078e525b8f6d78cdc0d6e38fb2b612f5ba6bc8b374685e770e6a7470de60c",
+      "after": "b15c3e66e2ab993a8cec9475c915a5a03d10fd06e3233a7391d8a6f5cc7684fd",
+      "credit": 4,
+      "review": {
+        "before": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:4:revision:10:frame:121078e525b8f6d7",
+        "after": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:5:revision:11:frame:b15c3e66e2ab993a",
+        "energy": 2,
+        "values": [
+          1,
+          3,
+          1
+        ],
+        "capacity": [
+          2,
+          3,
+          2
+        ],
+        "models": [
+          0
+        ],
+        "evidence": [
+          "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:4:revision:8:frame:6f2d6787bfd470f3",
+          "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:4:revision:9:frame:db879ae97cb561d7"
+        ],
+        "candidates": [
+          {
+            "index": 4,
+            "box": [
+              34,
+              48,
+              46,
+              59
+            ],
+            "progress": 2,
+            "predictions": [
+              [
+                2,
+                3,
+                2
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 1,
+            "cost": 1
+          },
+          {
+            "index": 1,
+            "box": [
+              49,
+              3,
+              61,
+              14
+            ],
+            "progress": 1,
+            "predictions": [
+              [
+                1,
+                3,
+                2
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 1,
+            "cost": 2
+          },
+          {
+            "index": 3,
+            "box": [
+              49,
+              33,
+              61,
+              44
+            ],
+            "progress": 1,
+            "predictions": [
+              [
+                2,
+                3,
+                1
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 1,
+            "cost": 2
+          },
+          {
+            "index": 2,
+            "box": [
+              49,
+              18,
+              61,
+              29
+            ],
+            "progress": -2,
+            "predictions": [
+              [
+                2,
+                0,
+                1
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 0,
+            "cost": 2
+          },
+          {
+            "index": 5,
+            "box": [
+              49,
+              48,
+              61,
+              59
+            ],
+            "progress": -2,
+            "predictions": [
+              [
+                1,
+                0,
+                2
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 0,
+            "cost": 2
+          },
+          {
+            "index": 0,
+            "box": [
+              34,
+              3,
+              46,
+              14
+            ],
+            "progress": -3,
+            "predictions": [
+              [
+                1,
+                0,
+                1
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 0,
+            "cost": 2
+          }
+        ],
+        "returned": null,
+        "verdicts": {
+          "0": "suspended"
+        },
+        "boundary": true
+      }
+    },
+    {
+      "level": 5,
+      "action": {
+        "x": 40,
+        "y": 8
+      },
+      "family": "sic_compare_conditional_effects",
+      "ref": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:5:revision:11:frame:b15c3e66e2ab993a",
+      "id": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:native:11",
+      "index": 0,
+      "plan": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:5:revision:11:frame:b15c3e66e2ab993a",
+      "digest": "fd22e8ff2d479a14d86e871eb08535e5547dac9e15925f677a38c09b3ecc540e",
+      "before": "b15c3e66e2ab993a8cec9475c915a5a03d10fd06e3233a7391d8a6f5cc7684fd",
+      "after": "be74f3688b01938d686ab4a521d095a6911ee44fba91e7644ad22af8fccc9520",
+      "credit": 4,
+      "review": {
+        "before": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:5:revision:11:frame:b15c3e66e2ab993a",
+        "after": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:5:revision:12:frame:be74f3688b01938d",
+        "energy": 4,
+        "values": [
+          0,
+          0,
+          0
+        ],
+        "capacity": [
+          2,
+          3,
+          2
+        ],
+        "models": [
+          0,
+          1
+        ],
+        "evidence": [],
+        "candidates": [
+          {
+            "index": 0,
+            "box": [
+              34,
+              3,
+              46,
+              14
+            ],
+            "progress": 4,
+            "predictions": [
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                1,
+                0,
+                1
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 2,
+            "cost": 8
+          },
+          {
+            "index": 3,
+            "box": [
+              49,
+              18,
+              61,
+              29
+            ],
+            "progress": 4,
+            "predictions": [
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "pivot": 0,
+            "rule": "C13",
+            "informative": true,
+            "wins": 2,
+            "cost": 8
+          },
+          {
+            "index": 4,
+            "box": [
+              34,
+              33,
+              46,
+              44
+            ],
+            "progress": 4,
+            "predictions": [
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                1,
+                0,
+                1
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 2,
+            "cost": 8
+          },
+          {
+            "index": 7,
+            "box": [
+              49,
+              48,
+              61,
+              59
+            ],
+            "progress": 4,
+            "predictions": [
+              [
+                0,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                0
+              ]
+            ],
+            "pivot": 0,
+            "rule": "C13",
+            "informative": true,
+            "wins": 1,
+            "cost": 8
+          },
+          {
+            "index": 2,
+            "box": [
+              34,
+              18,
+              46,
+              29
+            ],
+            "progress": 3,
+            "predictions": [
+              [
+                0,
+                1,
+                1
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "pivot": 2,
+            "rule": "C13",
+            "informative": true,
+            "wins": 1,
+            "cost": 8
+          },
+          {
+            "index": 5,
+            "box": [
+              49,
+              33,
+              61,
+              44
+            ],
+            "progress": 3,
+            "predictions": [
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "pivot": 1,
+            "rule": "C13",
+            "informative": true,
+            "wins": 1,
+            "cost": 8
+          },
+          {
+            "index": 6,
+            "box": [
+              34,
+              48,
+              46,
+              59
+            ],
+            "progress": 3,
+            "predictions": [
+              [
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                0,
+                1
+              ]
+            ],
+            "pivot": 0,
+            "rule": "C13",
+            "informative": true,
+            "wins": 1,
+            "cost": 8
+          },
+          {
+            "index": 1,
+            "box": [
+              49,
+              3,
+              61,
+              14
+            ],
+            "progress": 2,
+            "predictions": [
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "pivot": 1,
+            "rule": "C13",
+            "informative": true,
+            "wins": 1,
+            "cost": 8
+          }
+        ],
+        "returned": [
+          1,
+          0,
+          1
+        ],
+        "verdicts": {
+          "0": "confirmed",
+          "1": "confirmed"
+        },
+        "boundary": false
+      }
+    },
+    {
+      "level": 5,
+      "action": {
+        "x": 55,
+        "y": 23
+      },
+      "family": "sic_compare_conditional_effects",
+      "ref": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:5:revision:12:frame:be74f3688b01938d",
+      "id": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:native:12",
+      "index": 1,
+      "plan": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:5:revision:11:frame:b15c3e66e2ab993a",
+      "digest": "fd22e8ff2d479a14d86e871eb08535e5547dac9e15925f677a38c09b3ecc540e",
+      "before": "be74f3688b01938d686ab4a521d095a6911ee44fba91e7644ad22af8fccc9520",
+      "after": "c647bd291cb88cbb41b97382424b47ef9acb2fb8e6e1e31dc0f9925435e4f371",
+      "credit": 4,
+      "review": {
+        "before": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:5:revision:12:frame:be74f3688b01938d",
+        "after": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:5:revision:13:frame:c647bd291cb88cbb",
+        "energy": 3,
+        "values": [
+          1,
+          0,
+          1
+        ],
+        "capacity": [
+          2,
+          3,
+          2
+        ],
+        "models": [
+          0,
+          1
+        ],
+        "evidence": [],
+        "candidates": [
+          {
+            "index": 2,
+            "box": [
+              49,
+              18,
+              61,
+              29
+            ],
+            "progress": 4,
+            "predictions": [
+              [
+                2,
+                0,
+                2
+              ],
+              [
+                1,
+                1,
+                2
+              ]
+            ],
+            "pivot": 0,
+            "rule": "C13",
+            "informative": true,
+            "wins": 2,
+            "cost": 6
+          },
+          {
+            "index": 3,
+            "box": [
+              34,
+              33,
+              46,
+              44
+            ],
+            "progress": 4,
+            "predictions": [
+              [
+                2,
+                0,
+                2
+              ],
+              [
+                2,
+                0,
+                2
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 1,
+            "cost": 6
+          },
+          {
+            "index": 6,
+            "box": [
+              49,
+              48,
+              61,
+              59
+            ],
+            "progress": 4,
+            "predictions": [
+              [
+                1,
+                1,
+                2
+              ],
+              [
+                2,
+                1,
+                1
+              ]
+            ],
+            "pivot": 0,
+            "rule": "C13",
+            "informative": true,
+            "wins": 1,
+            "cost": 6
+          },
+          {
+            "index": 1,
+            "box": [
+              34,
+              18,
+              46,
+              29
+            ],
+            "progress": 3,
+            "predictions": [
+              [
+                1,
+                1,
+                2
+              ],
+              [
+                1,
+                1,
+                1
+              ]
+            ],
+            "pivot": 2,
+            "rule": "C13",
+            "informative": true,
+            "wins": 1,
+            "cost": 6
+          },
+          {
+            "index": 4,
+            "box": [
+              49,
+              33,
+              61,
+              44
+            ],
+            "progress": 3,
+            "predictions": [
+              [
+                1,
+                2,
+                1
+              ],
+              [
+                1,
+                0,
+                2
+              ]
+            ],
+            "pivot": 1,
+            "rule": "C13",
+            "informative": true,
+            "wins": 1,
+            "cost": 6
+          },
+          {
+            "index": 0,
+            "box": [
+              49,
+              3,
+              61,
+              14
+            ],
+            "progress": 2,
+            "predictions": [
+              [
+                1,
+                1,
+                1
+              ],
+              [
+                1,
+                0,
+                2
+              ]
+            ],
+            "pivot": 1,
+            "rule": "C13",
+            "informative": true,
+            "wins": 1,
+            "cost": 6
+          },
+          {
+            "index": 5,
+            "box": [
+              34,
+              48,
+              46,
+              59
+            ],
+            "progress": 3,
+            "predictions": [
+              [
+                1,
+                0,
+                2
+              ],
+              [
+                2,
+                0,
+                2
+              ]
+            ],
+            "pivot": 0,
+            "rule": "C13",
+            "informative": true,
+            "wins": 0,
+            "cost": 6
+          }
+        ],
+        "returned": [
+          2,
+          0,
+          2
+        ],
+        "verdicts": {
+          "0": "confirmed",
+          "1": "contradicted"
+        },
+        "boundary": false
+      }
+    },
+    {
+      "level": 5,
+      "action": {
+        "x": 55,
+        "y": 38
+      },
+      "family": "sic_compare_conditional_effects",
+      "ref": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:5:revision:13:frame:c647bd291cb88cbb",
+      "id": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:native:13",
+      "index": 0,
+      "plan": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:5:revision:13:frame:c647bd291cb88cbb",
+      "digest": "fd22e8ff2d479a14d86e871eb08535e5547dac9e15925f677a38c09b3ecc540e",
+      "before": "c647bd291cb88cbb41b97382424b47ef9acb2fb8e6e1e31dc0f9925435e4f371",
+      "after": "666ba24c29ad0b3c9a9d27d3d7c9f79e2efcfb351e42fc34f3406cf5c69fccf7",
+      "credit": 4,
+      "review": {
+        "before": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:5:revision:13:frame:c647bd291cb88cbb",
+        "after": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:5:revision:14:frame:666ba24c29ad0b3c",
+        "energy": 2,
+        "values": [
+          2,
+          0,
+          2
+        ],
+        "capacity": [
+          2,
+          3,
+          2
+        ],
+        "models": [
+          0
+        ],
+        "evidence": [
+          "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:5:revision:12:frame:be74f3688b01938d",
+          "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:5:revision:13:frame:c647bd291cb88cbb"
+        ],
+        "candidates": [
+          {
+            "index": 3,
+            "box": [
+              49,
+              33,
+              61,
+              44
+            ],
+            "progress": 2,
+            "predictions": [
+              [
+                2,
+                2,
+                2
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 1,
+            "cost": 2
+          },
+          {
+            "index": 0,
+            "box": [
+              49,
+              3,
+              61,
+              14
+            ],
+            "progress": 1,
+            "predictions": [
+              [
+                2,
+                1,
+                2
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 1,
+            "cost": 2
+          },
+          {
+            "index": 1,
+            "box": [
+              34,
+              18,
+              46,
+              29
+            ],
+            "progress": -1,
+            "predictions": [
+              [
+                2,
+                1,
+                0
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 0,
+            "cost": 2
+          },
+          {
+            "index": 5,
+            "box": [
+              49,
+              48,
+              61,
+              59
+            ],
+            "progress": -1,
+            "predictions": [
+              [
+                2,
+                1,
+                0
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 0,
+            "cost": 2
+          },
+          {
+            "index": 4,
+            "box": [
+              34,
+              48,
+              46,
+              59
+            ],
+            "progress": -2,
+            "predictions": [
+              [
+                2,
+                0,
+                0
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 0,
+            "cost": 2
+          },
+          {
+            "index": 2,
+            "box": [
+              34,
+              33,
+              46,
+              44
+            ],
+            "progress": -4,
+            "predictions": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 0,
+            "cost": 2
+          }
+        ],
+        "returned": [
+          2,
+          2,
+          2
+        ],
+        "verdicts": {
+          "0": "confirmed"
+        },
+        "boundary": false
+      }
+    },
+    {
+      "level": 5,
+      "action": {
+        "x": 55,
+        "y": 8
+      },
+      "family": "sic_compare_conditional_effects",
+      "ref": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:5:revision:14:frame:666ba24c29ad0b3c",
+      "id": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:native:14",
+      "index": 1,
+      "plan": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:5:revision:13:frame:c647bd291cb88cbb",
+      "digest": "fd22e8ff2d479a14d86e871eb08535e5547dac9e15925f677a38c09b3ecc540e",
+      "before": "666ba24c29ad0b3c9a9d27d3d7c9f79e2efcfb351e42fc34f3406cf5c69fccf7",
+      "after": "1d10c1dae39a91d9f16b2a53c9ae424c19697c70054e6e956597730d4b5a72b8",
+      "credit": 5,
+      "review": {
+        "before": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:5:revision:14:frame:666ba24c29ad0b3c",
+        "after": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:6:revision:15:frame:1d10c1dae39a91d9",
+        "energy": 1,
+        "values": [
+          2,
+          2,
+          2
+        ],
+        "capacity": [
+          2,
+          3,
+          2
+        ],
+        "models": [
+          0
+        ],
+        "evidence": [
+          "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:5:revision:12:frame:be74f3688b01938d",
+          "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:5:revision:13:frame:c647bd291cb88cbb"
+        ],
+        "candidates": [
+          {
+            "index": 0,
+            "box": [
+              49,
+              3,
+              61,
+              14
+            ],
+            "progress": 1,
+            "predictions": [
+              [
+                2,
+                3,
+                2
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 1,
+            "cost": 1
+          },
+          {
+            "index": 1,
+            "box": [
+              34,
+              18,
+              46,
+              29
+            ],
+            "progress": -1,
+            "predictions": [
+              [
+                2,
+                3,
+                0
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 0,
+            "cost": 1
+          },
+          {
+            "index": 4,
+            "box": [
+              49,
+              48,
+              61,
+              59
+            ],
+            "progress": -1,
+            "predictions": [
+              [
+                2,
+                3,
+                0
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 0,
+            "cost": 1
+          },
+          {
+            "index": 3,
+            "box": [
+              34,
+              48,
+              46,
+              59
+            ],
+            "progress": -2,
+            "predictions": [
+              [
+                2,
+                2,
+                0
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 0,
+            "cost": 1
+          },
+          {
+            "index": 2,
+            "box": [
+              34,
+              33,
+              46,
+              44
+            ],
+            "progress": -4,
+            "predictions": [
+              [
+                0,
+                2,
+                0
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 0,
+            "cost": 1
+          }
+        ],
+        "returned": null,
+        "verdicts": {
+          "0": "suspended"
+        },
+        "boundary": true
+      }
+    },
+    {
+      "level": 6,
+      "action": {
+        "x": 40,
+        "y": 8
+      },
+      "family": "sic_compare_conditional_effects",
+      "ref": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:6:revision:15:frame:1d10c1dae39a91d9",
+      "id": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:native:15",
+      "index": 0,
+      "plan": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:6:revision:15:frame:1d10c1dae39a91d9",
+      "digest": "fd22e8ff2d479a14d86e871eb08535e5547dac9e15925f677a38c09b3ecc540e",
+      "before": "1d10c1dae39a91d9f16b2a53c9ae424c19697c70054e6e956597730d4b5a72b8",
+      "after": "174d590434b8ce0fca9802d5f33b28b9c30673865f44d7de27b42a42d3a85c5b",
+      "credit": 5,
+      "review": {
+        "before": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:6:revision:15:frame:1d10c1dae39a91d9",
+        "after": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:6:revision:16:frame:174d590434b8ce0f",
+        "energy": 5,
+        "values": [
+          0,
+          0,
+          0
+        ],
+        "capacity": [
+          3,
+          2,
+          2
+        ],
+        "models": [
+          0,
+          1
+        ],
+        "evidence": [],
+        "candidates": [
+          {
+            "index": 0,
+            "box": [
+              34,
+              3,
+              46,
+              14
+            ],
+            "progress": 4,
+            "predictions": [
+              [
+                0,
+                0,
+                2
+              ],
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "pivot": 1,
+            "rule": "C13",
+            "informative": true,
+            "wins": 2,
+            "cost": 8
+          },
+          {
+            "index": 5,
+            "box": [
+              49,
+              33,
+              61,
+              44
+            ],
+            "progress": 4,
+            "predictions": [
+              [
+                1,
+                1,
+                0
+              ],
+              [
+                1,
+                1,
+                0
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 2,
+            "cost": 8
+          },
+          {
+            "index": 6,
+            "box": [
+              34,
+              48,
+              46,
+              59
+            ],
+            "progress": 4,
+            "predictions": [
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                2,
+                0,
+                0
+              ]
+            ],
+            "pivot": 0,
+            "rule": "C13",
+            "informative": true,
+            "wins": 2,
+            "cost": 8
+          },
+          {
+            "index": 1,
+            "box": [
+              49,
+              3,
+              61,
+              14
+            ],
+            "progress": 3,
+            "predictions": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                1
+              ]
+            ],
+            "pivot": 2,
+            "rule": "C13",
+            "informative": true,
+            "wins": 2,
+            "cost": 8
+          },
+          {
+            "index": 2,
+            "box": [
+              34,
+              18,
+              46,
+              29
+            ],
+            "progress": 3,
+            "predictions": [
+              [
+                1,
+                1,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ]
+            ],
+            "pivot": 1,
+            "rule": "C13",
+            "informative": true,
+            "wins": 2,
+            "cost": 8
+          },
+          {
+            "index": 3,
+            "box": [
+              49,
+              18,
+              61,
+              29
+            ],
+            "progress": 3,
+            "predictions": [
+              [
+                0,
+                1,
+                1
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "pivot": 2,
+            "rule": "C13",
+            "informative": true,
+            "wins": 2,
+            "cost": 8
+          },
+          {
+            "index": 4,
+            "box": [
+              34,
+              33,
+              46,
+              44
+            ],
+            "progress": 3,
+            "predictions": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                0
+              ]
+            ],
+            "pivot": 1,
+            "rule": "C13",
+            "informative": true,
+            "wins": 2,
+            "cost": 8
+          },
+          {
+            "index": 7,
+            "box": [
+              49,
+              48,
+              61,
+              59
+            ],
+            "progress": 3,
+            "predictions": [
+              [
+                0,
+                1,
+                1
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "pivot": 2,
+            "rule": "C13",
+            "informative": true,
+            "wins": 2,
+            "cost": 8
+          }
+        ],
+        "returned": [
+          0,
+          0,
+          2
+        ],
+        "verdicts": {
+          "0": "confirmed",
+          "1": "contradicted"
+        },
+        "boundary": false
+      }
+    },
+    {
+      "level": 6,
+      "action": {
+        "x": 40,
+        "y": 23
+      },
+      "family": "sic_compare_conditional_effects",
+      "ref": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:6:revision:16:frame:174d590434b8ce0f",
+      "id": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:native:16",
+      "index": 0,
+      "plan": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:6:revision:16:frame:174d590434b8ce0f",
+      "digest": "fd22e8ff2d479a14d86e871eb08535e5547dac9e15925f677a38c09b3ecc540e",
+      "before": "174d590434b8ce0fca9802d5f33b28b9c30673865f44d7de27b42a42d3a85c5b",
+      "after": "d33414ac4168054ce1ac8ddee2ebd442705a49ddf93a230794daa557f5af1a86",
+      "credit": 5,
+      "review": {
+        "before": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:6:revision:16:frame:174d590434b8ce0f",
+        "after": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:6:revision:17:frame:d33414ac4168054c",
+        "energy": 4,
+        "values": [
+          0,
+          0,
+          2
+        ],
+        "capacity": [
+          3,
+          2,
+          2
+        ],
+        "models": [
+          0
+        ],
+        "evidence": [
+          "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:6:revision:15:frame:1d10c1dae39a91d9",
+          "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:6:revision:16:frame:174d590434b8ce0f"
+        ],
+        "candidates": [
+          {
+            "index": 1,
+            "box": [
+              34,
+              18,
+              46,
+              29
+            ],
+            "progress": 2,
+            "predictions": [
+              [
+                1,
+                1,
+                2
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 1,
+            "cost": 3
+          },
+          {
+            "index": 4,
+            "box": [
+              49,
+              33,
+              61,
+              44
+            ],
+            "progress": 2,
+            "predictions": [
+              [
+                1,
+                1,
+                2
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 1,
+            "cost": 3
+          },
+          {
+            "index": 0,
+            "box": [
+              49,
+              3,
+              61,
+              14
+            ],
+            "progress": 1,
+            "predictions": [
+              [
+                1,
+                0,
+                2
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 1,
+            "cost": 3
+          },
+          {
+            "index": 3,
+            "box": [
+              34,
+              33,
+              46,
+              44
+            ],
+            "progress": 1,
+            "predictions": [
+              [
+                1,
+                0,
+                2
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 1,
+            "cost": 3
+          },
+          {
+            "index": 2,
+            "box": [
+              49,
+              18,
+              61,
+              29
+            ],
+            "progress": -1,
+            "predictions": [
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 0,
+            "cost": 4
+          },
+          {
+            "index": 5,
+            "box": [
+              34,
+              48,
+              46,
+              59
+            ],
+            "progress": -1,
+            "predictions": [
+              [
+                1,
+                0,
+                0
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 0,
+            "cost": 4
+          },
+          {
+            "index": 6,
+            "box": [
+              49,
+              48,
+              61,
+              59
+            ],
+            "progress": -1,
+            "predictions": [
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 0,
+            "cost": 4
+          }
+        ],
+        "returned": [
+          1,
+          1,
+          2
+        ],
+        "verdicts": {
+          "0": "confirmed"
+        },
+        "boundary": false
+      }
+    },
+    {
+      "level": 6,
+      "action": {
+        "x": 55,
+        "y": 38
+      },
+      "family": "sic_compare_conditional_effects",
+      "ref": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:6:revision:17:frame:d33414ac4168054c",
+      "id": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:native:17",
+      "index": 1,
+      "plan": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:6:revision:16:frame:174d590434b8ce0f",
+      "digest": "fd22e8ff2d479a14d86e871eb08535e5547dac9e15925f677a38c09b3ecc540e",
+      "before": "d33414ac4168054ce1ac8ddee2ebd442705a49ddf93a230794daa557f5af1a86",
+      "after": "81aa67568af90be6ee0305837f3e0cd8e290fd347bfe55eb9ef6648276e31f5a",
+      "credit": 5,
+      "review": {
+        "before": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:6:revision:17:frame:d33414ac4168054c",
+        "after": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:6:revision:18:frame:81aa67568af90be6",
+        "energy": 3,
+        "values": [
+          1,
+          1,
+          2
+        ],
+        "capacity": [
+          3,
+          2,
+          2
+        ],
+        "models": [
+          0
+        ],
+        "evidence": [
+          "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:6:revision:15:frame:1d10c1dae39a91d9",
+          "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:6:revision:16:frame:174d590434b8ce0f"
+        ],
+        "candidates": [
+          {
+            "index": 3,
+            "box": [
+              49,
+              33,
+              61,
+              44
+            ],
+            "progress": 2,
+            "predictions": [
+              [
+                2,
+                2,
+                2
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 1,
+            "cost": 2
+          },
+          {
+            "index": 0,
+            "box": [
+              49,
+              3,
+              61,
+              14
+            ],
+            "progress": 1,
+            "predictions": [
+              [
+                2,
+                1,
+                2
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 1,
+            "cost": 2
+          },
+          {
+            "index": 2,
+            "box": [
+              34,
+              33,
+              46,
+              44
+            ],
+            "progress": 1,
+            "predictions": [
+              [
+                2,
+                1,
+                2
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 1,
+            "cost": 2
+          },
+          {
+            "index": 1,
+            "box": [
+              49,
+              18,
+              61,
+              29
+            ],
+            "progress": -1,
+            "predictions": [
+              [
+                1,
+                2,
+                0
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 0,
+            "cost": 3
+          },
+          {
+            "index": 4,
+            "box": [
+              34,
+              48,
+              46,
+              59
+            ],
+            "progress": -1,
+            "predictions": [
+              [
+                2,
+                1,
+                0
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 0,
+            "cost": 3
+          },
+          {
+            "index": 5,
+            "box": [
+              49,
+              48,
+              61,
+              59
+            ],
+            "progress": -1,
+            "predictions": [
+              [
+                1,
+                2,
+                0
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 0,
+            "cost": 3
+          }
+        ],
+        "returned": [
+          2,
+          2,
+          2
+        ],
+        "verdicts": {
+          "0": "confirmed"
+        },
+        "boundary": false
+      }
+    },
+    {
+      "level": 6,
+      "action": {
+        "x": 55,
+        "y": 8
+      },
+      "family": "sic_compare_conditional_effects",
+      "ref": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:6:revision:18:frame:81aa67568af90be6",
+      "id": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:native:18",
+      "index": 2,
+      "plan": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:6:revision:16:frame:174d590434b8ce0f",
+      "digest": "fd22e8ff2d479a14d86e871eb08535e5547dac9e15925f677a38c09b3ecc540e",
+      "before": "81aa67568af90be6ee0305837f3e0cd8e290fd347bfe55eb9ef6648276e31f5a",
+      "after": "e754cee10e45e39f051c33c89c6c5f371d6ed1fcdfa18ccfd652f8175fc6045e",
+      "credit": 6,
+      "review": {
+        "before": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:6:revision:18:frame:81aa67568af90be6",
+        "after": "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:6:revision:19:frame:e754cee10e45e39f",
+        "energy": 2,
+        "values": [
+          2,
+          2,
+          2
+        ],
+        "capacity": [
+          3,
+          2,
+          2
+        ],
+        "models": [
+          0
+        ],
+        "evidence": [
+          "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:6:revision:15:frame:1d10c1dae39a91d9",
+          "sra-v6-b0cd1816-04f0-45bf-9003-806f7b942855:epoch:6:revision:16:frame:174d590434b8ce0f"
+        ],
+        "candidates": [
+          {
+            "index": 0,
+            "box": [
+              49,
+              3,
+              61,
+              14
+            ],
+            "progress": 1,
+            "predictions": [
+              [
+                3,
+                2,
+                2
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 1,
+            "cost": 1
+          },
+          {
+            "index": 2,
+            "box": [
+              34,
+              33,
+              46,
+              44
+            ],
+            "progress": 1,
+            "predictions": [
+              [
+                3,
+                2,
+                2
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 1,
+            "cost": 1
+          },
+          {
+            "index": 3,
+            "box": [
+              34,
+              48,
+              46,
+              59
+            ],
+            "progress": -1,
+            "predictions": [
+              [
+                3,
+                2,
+                0
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 0,
+            "cost": 2
+          },
+          {
+            "index": 1,
+            "box": [
+              49,
+              18,
+              61,
+              29
+            ],
+            "progress": -4,
+            "predictions": [
+              [
+                2,
+                0,
+                0
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 0,
+            "cost": 2
+          },
+          {
+            "index": 4,
+            "box": [
+              49,
+              48,
+              61,
+              59
+            ],
+            "progress": -4,
+            "predictions": [
+              [
+                2,
+                0,
+                0
+              ]
+            ],
+            "pivot": -1,
+            "rule": null,
+            "informative": false,
+            "wins": 0,
+            "cost": 2
+          }
+        ],
+        "returned": null,
+        "verdicts": {
+          "0": "suspended"
+        },
+        "boundary": true
+      }
+    }
+  ],
+  "levelsCompleted": 6,
+  "state": "WIN"
+}

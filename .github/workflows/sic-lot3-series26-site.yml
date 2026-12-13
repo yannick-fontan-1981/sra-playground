@@ -1,0 +1,42 @@
+name: SIC lot 3 · S26 · Construire le site intégré
+on:
+  push:
+    branches: [main]
+    paths: ['docs/diagnostics/sic-clarity-lot-3/deliver-26.json']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Verify runtime and build the integrated commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NODE_OPTIONS: --max-old-space-size=6144
+        run: |
+          set -eo pipefail
+          if gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16624563242/zip" > "$RUNNER_TEMP/runtime.zip"; then
+            echo "92cbe691dc92e3005a4fdf13c3cafde5d2f9927395a9657f6a9ca5dba7a533a1  $RUNNER_TEMP/runtime.zip" | sha256sum -c -
+            unzip -p "$RUNNER_TEMP/runtime.zip" site.tar | tar xf - --strip-components=1 -C public dist/vendor/pyodide
+          fi
+          npm run build
+          git diff --exit-code --stat
+          test -s dist/index.html
+          git rev-parse HEAD 'HEAD^{tree}' | tee "$RUNNER_TEMP/source.txt"
+          tar cf "$RUNNER_TEMP/site.tar" dist
+          cd "$RUNNER_TEMP"
+          sha256sum site.tar | tee -a source.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: s26-site
+          path: |
+            ${{ runner.temp }}/site.tar
+            ${{ runner.temp }}/source.txt
+          retention-days: 14

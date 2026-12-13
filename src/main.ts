@@ -2247,7 +2247,7 @@ async function presentAgentRecovery(recover:()=>Promise<GameObservation>, method
     await present(next,generation);
     if (generation===selectionGeneration && state?.sessionId && state.reason) {
       innerVoice?.reset();
-      resolutionHistory.recordRecovery(state.sessionId, state.level, state.sequence, method, state.reason, state.recoveryChoice, recoveryBoard, next);
+      resolutionHistory.recordRecovery(state.sessionId, state.level, state.sequence, method, state.reason, state.recoveryChoice, recoveryBoard, next, state.trace);
     }
     return next;
   }catch(error){
@@ -2700,18 +2700,19 @@ function updateInterface(): void {
   element<HTMLButtonElement>('#reset-button').disabled = !canNavigate;
   element<HTMLButtonElement>('#restart-button').disabled = !canNavigate;
   const levelSelect = element<HTMLSelectElement>('#level-select');
-  const levelCount = observation?.canSelectLevel ? observation.levelCount : 0;
+  const fixedLevel = observation?.framesOnly && !observation.canSelectLevel;
+  const levelCount = observation && (observation.canSelectLevel || fixedLevel) ? observation.levelCount : 0;
   if (levelCount !== renderedLevelCount) {
     renderedLevelCount = levelCount;
     levelSelect.innerHTML = levelCount ? Array.from({ length: levelCount }, (_, index) =>
       `<option value="${index + 1}">Level ${index + 1}</option>`,
     ).join('') : '<option value="">Loading…</option>';
   }
-  levelSelect.disabled = !canNavigate || levelCount < 2;
+  levelSelect.disabled = !canNavigate || fixedLevel || levelCount < 2;
   if (levelCount && observation) levelSelect.value = String(observation.level);
   const nextLevel = Boolean(observation && hasNextLevel(observation));
   const victory = complete && !nextLevel;
-  element('#win-overlay').hidden = !ready() || !complete || (mode === 'agent' && !victory);
+  element('#win-overlay').hidden = Boolean(observation?.framesOnly) || !ready() || !complete || (mode === 'agent' && !victory);
   const gameCode = selectedGame.code;
   const multiHero = isMultiHeroNativeGame(gameCode);
   const solo = selectedGame.code === 'SS06' && ss06Solo;
@@ -2720,7 +2721,7 @@ function updateInterface(): void {
     : victory ? 'VICTORY' : 'Level complete';
   element('#win-continue-label').textContent = nextLevel ? 'Next level' : 'Restart from level 1';
   element<HTMLButtonElement>('#win-continue').disabled = !ready() || Boolean(agentState?.busy);
-  element('#runtime-overlay').hidden = !failed && (!loading || gameCode === 'PRSM');
+  element('#runtime-overlay').hidden = !failed && (!loading || gameCode === 'PRSM' || gameCode === 'RLAI' || gameCode === 'RSRV');
   element('#runtime-spinner').hidden = !loading;
   element<HTMLButtonElement>('#retry-button').hidden = !failed;
   element('#game-availability').textContent = loading ? 'Loading' : failed ? 'Unavailable' : 'Ready';
@@ -2773,10 +2774,10 @@ async function present(next: GameObservation, selectedGeneration: number, manual
   });
   // Keep a visible beat per committed command without stacking all authored phase delays.
   const animationBudget = 48;
-  const scale = continuous ? Math.min(1, animationBudget / Math.max(1, durations.reduce((total, value) => total + value, 0))) : 1;
+  const scale = continuous && !next.framesOnly ? Math.min(1, animationBudget / Math.max(1, durations.reduce((total, value) => total + value, 0))) : 1;
   const started = performance.now();
   let scheduled = 0;
-  const reducedMotion = (next.gameCode === 'SS11' || next.gameCode === 'SS12' || next.gameCode === 'SS13' || next.gameCode === 'SS14' || next.gameCode === 'SS15' || next.gameCode === 'SS16' || next.gameCode === 'SS17' || next.gameCode === 'SS18' || next.gameCode === 'SS19' || next.gameCode === 'SS20' || next.gameCode === 'SS21' || next.gameCode === 'SS22' || next.gameCode === 'SS23' || next.gameCode === 'SS24' || next.gameCode === 'SS25') && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reducedMotion = (next.framesOnly || next.gameCode === 'SS11' || next.gameCode === 'SS12' || next.gameCode === 'SS13' || next.gameCode === 'SS14' || next.gameCode === 'SS15' || next.gameCode === 'SS16' || next.gameCode === 'SS17' || next.gameCode === 'SS18' || next.gameCode === 'SS19' || next.gameCode === 'SS20' || next.gameCode === 'SS21' || next.gameCode === 'SS22' || next.gameCode === 'SS23' || next.gameCode === 'SS24' || next.gameCode === 'SS25') && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   for (let i = 0; i < frames.length; i += 1) {
     if (generation !== presentationGeneration || selectedGeneration !== selectionGeneration) return;
     paint(frames[i]!, next.palette ?? fallbackPalette);
@@ -3039,7 +3040,8 @@ async function selectGame(code: string, historyMode: 'push' | 'replace' | 'none'
     'ss05-piston-help', 'ss05-mirror-help', 'ss05-monster-help', 'ss06-room-help', 'ss06-role-controls',
     'ss07-room-help', 'ss07-role-controls', 'ss08-room-help', 'ss08-role-controls', 'ss09-room-help',
     'ss09-role-controls', 'ss10-room-help', 'ss10-role-controls', 'ss11-room-help', 'ss11-role-controls', 'ss12-room-help', 'ss12-role-controls', 'ss13-room-help', 'ss13-role-controls', 'ss14-room-help', 'ss14-role-controls', 'ss15-room-help', 'ss15-role-controls', 'ss16-room-help', 'ss16-role-controls', 'ss17-room-help', 'ss17-role-controls', 'ss18-room-help', 'ss18-role-controls', 'ss19-room-help', 'ss19-role-controls', 'ss20-room-help', 'ss20-role-controls', 'ss21-room-help', 'ss21-role-controls', 'ss22-room-help', 'ss22-role-controls', 'ss23-room-help', 'ss23-role-controls', 'ss24-room-help', 'ss24-role-controls', 'ss25-room-help', 'ss25-role-controls', 'native-defeat']) element(`#${id}`).hidden = true;
-  const inFrench = game.code === 'SS12' || game.code === 'SS13' || game.code === 'SS14' || game.code === 'SS15' || game.code === 'SS16' || game.code === 'SS17' || game.code === 'SS18' || game.code === 'SS19' || game.code === 'SS20' || game.code === 'SS21' || game.code === 'SS22' || game.code === 'SS23' || game.code === 'SS24' || game.code === 'SS25';
+  const signal = game.code === 'RLAI' || game.code === 'RSRV';
+  const inFrench = signal || game.code === 'SS12' || game.code === 'SS13' || game.code === 'SS14' || game.code === 'SS15' || game.code === 'SS16' || game.code === 'SS17' || game.code === 'SS18' || game.code === 'SS19' || game.code === 'SS20' || game.code === 'SS21' || game.code === 'SS22' || game.code === 'SS23' || game.code === 'SS24' || game.code === 'SS25';
   for (const [id, french, english] of [
     ['undo-button', 'Annuler', 'Undo'],
     ['reset-button', 'Recommencer', 'Reset'],
@@ -3085,6 +3087,11 @@ async function selectGame(code: string, historyMode: 'push' | 'replace' | 'none'
     : directional
     ? `Use the arrow keys to ${movement}. Z or Control Z to undo. R to reset the level.`
     : 'Arrow keys and Space for actions. Click the board to interact. Z or Control Z to undo. R to reset the level. In SS01, C or a click selects a Merchant.';
+  element('.player').classList.toggle('signal-game', signal);
+  if (signal) {
+    canvas.setAttribute('aria-label', game.name);
+    element('#keyboard-help').textContent = '';
+  }
   if (prismes) {
     canvas.setAttribute('aria-label', 'Prismes. Click the controls on the board.');
     element('#keyboard-help').textContent = 'Click the controls on the board.';
