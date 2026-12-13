@@ -193,6 +193,8 @@ export interface NativeGroundedInquiryWitness {
 
 /** Cooperative scheduling does not authorize extra actions or clear memory. */
 export interface NativeExecution {
+  /** Host supports a reversible control. Availability is checked again after a real action. */
+  readonly supportsUndo?: boolean;
   readonly readFunctionalMemory?: () => import('../sic/functional-memory.ts').FunctionalView | undefined;
   readonly knownFatalCommand?: (command: NativeCommand) => number | undefined;
   readonly signal?: AbortSignal;
@@ -267,6 +269,7 @@ export const sicObservedGameOver = 'sic_observed_game_over';
 export const sicObservedRecoverableSupportRoute = 'sic_observed_recoverable_support_route';
 export const sicObservedControlRecovery = 'sic_observed_control_recovery';
 export const sicObservedMotionCycle = 'sic_observed_motion_cycle';
+export const sicReversibleProbe = 'sic_reversible_probe';
 export const sicObservedUnplannedMaterialLoss = 'sic_observed_unplanned_material_loss';
 export const isSicLevelRecovery = (reason: string | null) =>
   reason === sicObservedCoverageDeadlock || reason === sicObservedWeightShortage || reason === sicObservedTransportDeadlock
@@ -298,7 +301,7 @@ export interface NativeFamily<P extends NativeProposal = NativeProposal> {
   before(proposal: P, index: number, publicPacket: NativePublicObservation, observation: NativeObservation,
     execution?: NativeExecution): NativeMaybePromise<NativeBeforeResult>;
   after(proposal: P, index: number, before: NativeObservation, after: NativeObservation,
-    firstRows: NativeRows, secondRows: NativeRows, frames?: readonly NativeRows[]): NativeMaybePromise<NativeAfterResult>;
+    firstRows: NativeRows, secondRows: NativeRows, frames?: readonly NativeRows[], undoAvailable?: boolean): NativeMaybePromise<NativeAfterResult>;
   record(before: NativeObservation, after: NativeObservation, command: NativeCommand,
     firstRows: NativeRows, secondRows: NativeRows, proposal: P, index: number,
     frames: readonly NativeRows[], execution?: NativeExecution): NativeMaybePromise<NativeRecordResult>;
@@ -312,7 +315,7 @@ export interface NativeFamily<P extends NativeProposal = NativeProposal> {
   requestedStopRationale?(observation: NativeObservation, reason: string): unknown;
   /** Transfer measured rules and recovery exclusions to an actual reset of this level. */
   stateAfterLevelReset?(observation: NativeObservation, rows: NativeRows, entry?: NativeRecord, cause?: string): NativeRecord | undefined;
-  stateAfterActionUndo?(entry:NativeRecord):NativeRecord|undefined;
+  stateAfterActionUndo?(entry:NativeRecord, context:{cause:string; observed:NativeObservation; restored:NativeObservation}):NativeRecord|undefined;
   /** Read-only: proves acquisition separately from the current before-action guard. */
   learnedPreparationWitness?(proposal: P, observation: NativeObservation): NativeMaybePromise<NativeLearnedPreparationWitness | null>;
   groundedInquiryWitness?(proposal: P, observation: NativeObservation): NativeMaybePromise<NativeGroundedInquiryWitness | null>;
@@ -411,6 +414,7 @@ export interface NativeInitialize {
 }
 
 export interface NativeOutcome {
+  readonly undoAvailable?: boolean;
   /** The service supplies the exact pending command, never a host substitute. */
   readonly command: NativeCommand;
   readonly observation: NativePublicObservation;
