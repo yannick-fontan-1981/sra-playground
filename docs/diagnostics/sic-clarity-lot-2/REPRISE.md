@@ -1,3 +1,9 @@
+# C15 · Synchronisation finale de la PR #339 avec HANO
+
+- La PR #338 a livré le lot 4 en v399 pendant la qualification. Main `86d017595074beaf93dee3e555c12a16639c9ad1` et la source Sites `26d301ba913635811116e76fbf7569f1699e7c48` partagent l'arbre `61b1c163f767a3df2853ce6d5297c34718e8bc80`. Les 21 fichiers intégrés sont disjoints du lot 2. Les 180 admissions HANO sont conservées, sans gain pour le lot 2.
+- Le contrôle des producteurs et des registres utilise ce main sur la branche et le parent réel de la fusion sur main, afin de contrôler les nouveaux registres installés. Les empreintes historiques de C14 demeurent celles de la source qualifiée. Réutiliser les propositions abbfdd63 et les preuves de provenance 49063358253.
+- Le contrôle de navigation sur `07ffe67b` inclut tous les niveaux. Dans le premier contrôle inter-niveaux, le retour vers A101 après la consultation du niveau 1 échoue, car le contrôle n'a pas envoyé l'événement de changement du niveau qui met à jour la plage des actions. Voir 49064113153, archive 16655681184. Déclencher les événements du formulaire, contrôler chaque destination et, si le panneau est en reconstruction, reprendre la navigation par les contrôles visibles. Vérifier le nouveau rendu de la même façon sur les sources combinées. Réserver la publication au paquet intégré signé par source.txt et files.sha256.
+
 # C15 · PR #339 · Liens entre les niveaux
 
 Les contrôles C15 sur 620ddb96 ont réussi (49063358253, archive 16654862744). 63 comparaisons de producteurs, dont 12 écarts historiques, aucun écart entre main et le candidat. Les registres suivis, leur régénération et les différences binaires sont identiques entre les deux branches. Le témoin historique est 16634537584.

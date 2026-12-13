@@ -1,3 +1,23 @@
+# P13 · HANO · qualification des 180 paires exactes
+
+[Relecture et preuves](pass-13/review.md). 30 transferts reconstruits et 180 textes relus par canal. Le diagnostic Chromium isole la profondeur de recherche. Les signatures complètes natives et ordinaires restent distinctes. Le candidat doit passer les contrôles natifs, négatifs et Chromium, puis les contrôles d’intégration avant publication.
+
+# P13 · premier refus isolé, avant admission
+
+[Rejeu 49060960472](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49060960472) · les 60 commandes, effets et 180 textes candidats concordent. A1 Why a pour empreinte d817b0e6… face à 74be3c60… dans le registre historique. L’interface ordinaire montre 180 héritages. La visite des liens a arrêté le diagnostic sur le cadre initial, numéroté 0 par les preuves et affiché « Board before action 1 ». Mesurer séparément les empreintes puis contrôler explicitement cette correspondance lors de la navigation finale.
+
+# SIC · lot 4 · P13 · diagnostic HANO
+
+Synchronisation `e047d3db5ed3c0687a49b4c84936ad5833e836eb` sur main `d4ea40169ff5b5bba31714f8d91048ad0f0aa6f3` après #337. Les dix fichiers documentaires P12 sont préservés. Première passe depuis L1 pour mesurer le refus sur la version ordinaire, puis comparer les choix complets sur une copie instrumentée. Aucune admission ajoutée à cette étape.
+
+# SIC · lot 4 · P12 livrée sur la v395
+
+[PR #330](https://github.com/yannick-fontan-1981/sra-playground/pull/330) fusionnée sur main `d36ce50e8978a898c4e5e0e3ce7e0e3ceec5e462`. Branche qualifiée `367b3205d3baaa64fd227c25272276c52d6f851f`. Source du site `54e969a0722452aee7cc918ad81ec84a23ecf216`. Arbre commun `8f08dcb0b87b8068cb8b82263afb49071b1e960f`. Accès privé inchangé.
+
+**331 champs orange remplacés sur 384**. GRIL 185 blancs / 37 orange. SERI 146 / 16. Lot 4 par report des 19 autres jeux · 2 070 / 9 576. [Bilan, preuves, notes et limites](pass-12/delivery.md) · [Relecture](pass-12/review.md) · [Comptages](pass-12/ordinary.json) · [Contrôle HTTP](pass-12/live.json). La lecture Chromium porte sur le build vérifié. Le domaine privé a refusé les requêtes automatisées paramétrées.
+
+Proposition de reprise · HANO uniquement. Vérifier la première divergence entre preuve, empreinte du choix et texte visible, sans ouvrir un troisième chantier. La branche porte ce dernier compte rendu après la fusion. Synchroniser à nouveau avec main.
+
 # SIC · lot 4 · P12 · GRIL et SERI
 
 Synchronisation de `80a428a08cab41b47b8974761b4aec9cdeeded55` avec `405f7fb9a28a0383ff344d6c6210d88adfc98b79` après contrôle des 18 fichiers du lot depuis 0831c47d. Site observé v390, source fb4887dedcbdcac4ee15caa81985ccb423637e5d. Référence ordinaire v389 · GRIL 222 orange et SERI 162 orange. Requalifier les candidats actuels et leurs preuves indépendamment du registre de P11. Contrôler A48 et A62 avant les 33 motifs modifiés de SERI.

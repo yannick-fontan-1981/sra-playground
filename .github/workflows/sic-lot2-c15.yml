@@ -24,7 +24,7 @@ jobs:
         with:
           persist-credentials: false
           path: baseline
-          ref: d4ea40169ff5b5bba31714f8d91048ad0f0aa6f3
+          ref: ${{ github.ref_name == 'main' && github.event.before || '86d017595074beaf93dee3e555c12a16639c9ad1' }}
       - uses: actions/checkout@v4
         with:
           persist-credentials: false

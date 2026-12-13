@@ -309,11 +309,17 @@ async function transportProof(page,report) {
         const [, ,target,level]=expected.find(([label,ref])=>label===link.label&&ref===link.ref);
         assert.equal(report.rows[target-1]?.level,level,link.label);
         const fromLevel=report.rows[n-1].level;
-        const found=await pane.evaluate((host,{n,fromLevel,link})=>{
+        let found=await pane.evaluate((host,{n,fromLevel,link})=>{
           const select=host.querySelector('select.sic-resolution-level');
-          select.value=String(fromLevel);
+          if(select.value!==String(fromLevel)){
+            select.value=String(fromLevel);
+            // The change event refreshes the action range before validation.
+            select.dispatchEvent(new Event('change',{bubbles:true}));
+          }
           const form=host.querySelector('.sic-resolution-jump');
-          form.querySelector('input').value=String(n);
+          const input=form.querySelector('input');
+          input.value=String(n);
+          input.dispatchEvent(new Event('input',{bubbles:true}));
           form.requestSubmit();
           const source=host.querySelector('[data-sic-resolution-action="'+n+'"]');
           if(!source||source!==document.activeElement)return;
@@ -323,6 +329,16 @@ async function transportProof(page,report) {
           button.click();
           return [Number(document.activeElement?.dataset.sicResolutionAction),Number(select.value)];
         },{n,fromLevel,link});
+        if(!found){
+          const reopened=await jump(n);
+          const button=reopened.getByRole('button',{name:link.label,exact:true}).first();
+          assert.ok((await button.getAttribute('title'))?.endsWith(link.ref));
+          await button.click();
+          const dest=row(target);
+          await dest.waitFor({state:'visible'});
+          assert.ok(await dest.evaluate(el=>document.activeElement===el));
+          found=[target,Number(await levels.inputValue())];
+        }
         assert.deepEqual(found,[target,level],n+' → '+link.label);
         link.focus=true;
       }
