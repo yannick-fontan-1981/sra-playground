@@ -14,7 +14,7 @@ export function valide(p,actuel){
 
 // Même classement de production dans les deux bras. Le rappel ne change que la priorité
 // des états où une charge alimente le passage tant qu'un acteur en dépend.
-export function rappeler(scene,input,origine,preuve,actif,branches,options={}){
+export function rappeler(scene,input,origine,preuve,actif,branches,ordinaire,options={}){
   const {model:m,start}=scene;
   const local=preparer(scene,input,origine,'C',options);
   const {choix,projections}=local.trace;
@@ -29,22 +29,34 @@ export function rappeler(scene,input,origine,preuve,actif,branches,options={}){
   const avis=review({premises:besoin,claims:[{id:'lier',needs:Object.keys(besoin),tested:true,
     witness:!!local.traverséeEnCours}],boundary:false,handled:false,goal:'lier'});
   const lié=avis.propose.keep.includes('lier');
-  const motif=accord?'relève déjà prioritaire':!passage?'passage à établir':!actif?'rappel retiré':
+  // Une charge pour maintenir le passage et une pour chaque commande distincte
+  // qui isole les buts. L'égalité exprime un risque de concurrence, sans interdire
+  // un autre ordre d'exécution ou une relève par un acteur.
+  const commandes=passage?[...new Set([choix.contact,...choix.portes.map(g=>g.control)])]:[];
+  const marge=start.loads.length-commandes.length;
+  const partager=lié&&commandes.length>1&&marge===0;
+  const réemploi=partager?preparer(scene,input,ordinaire,'D',options).rank:undefined;
+  const motif=partager?'réemploi après activation':accord?'relève déjà prioritaire':!passage?'passage à établir':!actif?'rappel retiré':
     !preuveValide?'preuve inapplicable':'maintien sous charge';
-  const trace={source:input.evidence,motif,besoin,accord,projections,premier:cmd[0],manque:avis.missing.lier,
+  const trace={source:input.evidence,motif,commandes,marge,besoin,accord,projections,premier:cmd[0],manque:avis.missing.lier,
     liaison:passage?{commande:choix.contact,traversée:choix.pont,transmission:choix.axe}:undefined,
     preuve:lié?preuve:undefined,extractions:0,changements:0};
   function avantage(s){
     return passage&&local.traverséeEnCours(s)&&s.loads.includes(choix.contact)?choix.pont.length:0;
   }
   const rank=s=>{
+    if(réemploi){
+      const autre=réemploi(s);
+      if(autre!==origine(s))trace.changements++;
+      return autre;
+    }
     const gain=lié?avantage(s):0;
     if(gain)trace.changements++;
     return origine(s)-gain;
   };
   rank.inspect=(i,q)=>{
     trace.extractions=i+1;
-    if(!lié||trace.écart||!avantage(q[0].branch.state))return;
+    if(réemploi||!lié||trace.écart||!avantage(q[0].branch.state))return;
     const premier=q[0],sans=premier.cost+origine(premier.branch.state);
     const rival=q.find(n=>n.priority<sans&&n.priority>premier.priority&&!avantage(n.branch.state));
     if(rival){

@@ -8,7 +8,7 @@ import {measureNativeObservation,publicFrameHash} from '../../../../../src/logos
 import {DuoPuzzleSession} from '../../../../../experiments/sinking-star-ss10/src/core.ts';
 import {SS10_LEVELS} from '../../../../../experiments/sinking-star-ss10/src/levels.ts';
 
-const [, ,mode,,sortie]=process.argv;
+const [, ,mode,jeuDeTest,sortie]=process.argv;
 const spec=SS10_LEVELS[6];
 const {x,y}=spec.circuits.find(c=>c.id==='sortie').buttons[0];
 const key=(x,y)=>x+64*y;
@@ -73,9 +73,19 @@ async function tester(niveau,num){
   return {vue,issue:'plafond',gestes:série.length};
 }
 
-console.log('Positions à comparer',sites.length);
-for(const [num,v] of sites.entries()){
+
+if(jeuDeTest==='ressources'){
+  // Deux situations contraires. Le corps de réserve manque ou le couloir est coupé.
+  for(const [num,condition] of ['sans réserve','couloir coupé'].entries()){
+    const niveau=structuredClone(spec);
+    if(!num)niveau.rows[1]=niveau.rows[1].replace('o','.');
+    else niveau.rows[4]=niveau.rows[4].replace('T.','T~');
+    const r=await tester(niveau,num);
+    appendFileSync(sortie,JSON.stringify({condition,...r})+'\n');
+  }
+}else for(const [num,v] of sites.entries()){
   const niveau=structuredClone(spec);
+  if(jeuDeTest==='pénurie')niveau.rows[1]=niveau.rows[1].replace('o','.');
   const cible={x:v%64,y:v>>6};
   niveau.circuits.find(c=>c.id==='sortie').buttons=[cible];
   const r=await tester(niveau,num);

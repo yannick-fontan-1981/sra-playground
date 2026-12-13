@@ -3,7 +3,7 @@ import {registerHooks} from 'node:module';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync,writeFileSync} from 'node:fs';
 const [mode,jeu,sortie]=process.argv.slice(2);
-assert.ok(['avec','sans'].includes(mode)&&['10','11','variantes'].includes(jeu));
+assert.ok(['avec','sans'].includes(mode)&&['10','11','variantes','ressources','transfert','pénurie'].includes(jeu));
 assert.ok(sortie&&!existsSync(sortie)&&!existsSync(sortie+'.json'));
 const traces=[];
 const précédents=new Map();
@@ -15,6 +15,7 @@ const pilote=registerHooks({load(url,ctx,next){
     r.source=String(r.source).replace(c,d);
   };
   if(url.endsWith('/sic/observed-relay-plan.ts')){
+    edit('function ordering(model:', 'export function ordering(model:');
     edit('function branches(model:', 'export function branches(model:');
     edit('    const node=dequeue(queue);','    rank.inspect?.(read,queue);const node=dequeue(queue);');
   }
@@ -30,19 +31,20 @@ const pilote=registerHooks({load(url,ctx,next){
   }
   return r;
 }});
-const {branches}=await import('../../../../../src/sic/observed-relay-plan.ts');
+const {branches,ordering}=await import('../../../../../src/sic/observed-relay-plan.ts');
 const {rappeler}=await import('./rappel.mjs');
 globalThis.précédents=source=>précédents.get(source)??[];
 const preuve=charge(jeu==='11'?'10':'11');
 globalThis.rs04b=(scene,input,origine)=>{
-  const {rank,trace}=rappeler(scene,input,origine,preuve,mode==='avec',branches);
+  const {rank,trace}=rappeler(scene,input,origine,preuve,mode==='avec',branches,ordering(scene.model,19));
   if(trace.preuve)précédents.set(input.evidence,[trace.preuve]);
   traces.push(trace);
   rank.fin=line=>{trace.physiques=line?.length??0};
   return rank;
 };
 try{
-  if(jeu==='variantes')await import('./variantes.mjs');
+  if(jeu==='transfert')await import('../../../sic-bca-experiment/bca28/transfert.mjs');
+  else if(jeu==='variantes'||jeu==='ressources'||jeu==='pénurie')await import('./variantes.mjs');
   else{
     const [depth,cap]=jeu==='10'?['7','150']:['5','240'];
     Object.assign(process.env,{SIC_STUDY_CONTINUITY:'1',SIC_STUDY_WORKERS:'1',SIC_STUDY_SOLVER:'sic'});
