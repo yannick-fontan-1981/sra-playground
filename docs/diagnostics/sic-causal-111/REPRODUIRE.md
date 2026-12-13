@@ -81,6 +81,8 @@ Pour confronter un résultat, retrouver la ligne du jeu dans jeux.csv, le niveau
 
 [Campagne des retraits](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49176118010) · [Reçus](retraits-l1.json.gz) · [Correspondances entre fichiers](provenance-familles.csv) · [Manifeste des lots](lots-l1.json)
 
+Les 30 tâches de cette campagne ont abouti. Les 28 lots ont mobilisé simultanément jusqu’à 19 exécutants. Durée murale au dernier contrôle de 16 min 09 s et durée cumulée des étapes de rejeu de 36 min 24 s. La synthèse GitHub et celle recalculée localement donnent le même SHA-256, 54459e2c11fa4b880267d3089db7dd02d998f264a36eca94b5a853d8dd6206e8.
+
 Sur le SHA 9be67ce3c8882b9c814c5ed2b6eb657e5c8a9b35, les lots répartissent les jeux d’après la durée historique du premier niveau. Les deux bras reprennent le catalogue et les budgets de RS-05I, avec un seul worker par jeu, un départ L1 et un arrêt du diagnostic après ce niveau. Le retrait intervient après la première proposition et avant son exécution. Il désactive cette famille et répète la sélection, sans changer les priorités initiales. Cette intervention ne doit pas être interprétée comme une nouvelle exécution de SIC sur les 720 niveaux.
 
 Les 111 références reproduisent les empreintes attendues. Pour MIND, l’arrêt au plafond de temps mural a empêché la collecte du reçu complet du retrait. L’essai local a également atteint ce plafond. La contribution reste indéterminée. Les traces compactes permettent de revoir les autres interventions indépendamment de la disponibilité des artefacts GitHub.

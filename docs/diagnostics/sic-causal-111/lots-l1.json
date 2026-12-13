@@ -2,9 +2,9 @@
   "metrics": {
     "run": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49176118010",
     "source": "9be67ce3c8882b9c814c5ed2b6eb657e5c8a9b35",
-    "conclusion": null,
-    "wall": null,
-    "until_check": 756.0,
+    "conclusion": "success",
+    "wall": 969.0,
+    "until_check": 969.0,
     "peak": 19,
     "playback": 2184.0
   },
