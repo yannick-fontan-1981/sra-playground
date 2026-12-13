@@ -253,3 +253,7 @@ Pour la prochaine reprise, vérifier les têtes distantes et la version publiée
 ### C13 · REGN seul · témoin depuis L1
 
 Branche synchronisée à 7fd5d0d6 sur main 49a59e1a (#347), v407 déployée, source 1f2e2f66. Les huit fichiers de livraison C12 sont conservés. Archive 16548220317 retrouvée, 132 gestes et 361 replis à confronter au navigateur ordinaire. Mesurer les six niveaux, classer les décisions et isoler les effets réellement prouvés avant toute modification de production. Les deux échecs input restent suivis par comparaison exacte. Voir [la demande de contrôle](campaign-13/request.json).
+
+### C13 · Relecture des essais et transferts
+
+Le témoin 9f45ac11 est lancé sous 49157043823. Le rapprochement des deux arbres de départ donne e474846fc01803c90612ba77665bd5e51a5b92d8. Les 361 textes historiques sont identiques au calcul ordinaire sur la preuve scellée. Les essais directs, les retours et les indicateurs produisent 276 propositions avant relecture. Aucune signature ajoutée. Contrôler la grammaire et la projection des décisions actuelles sur la même suite de retours, puis les refus et les signatures avant Chromium.

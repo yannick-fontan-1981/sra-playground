@@ -1,9 +1,1 @@
-{
-  "phase": "baseline",
-  "orange": [
-    130,
-    113,
-    118
-  ],
-  "signed": 0
-}
+{"phase":"proposals","orange":[130,113,118],"signed":0}

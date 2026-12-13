@@ -7,6 +7,7 @@ import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { gunzipSync } from 'node:zlib';
+import { symbolicDigest } from '../src/logos-engine/v6-hash.ts';
 import { applyReading } from '../src/sic-lot-1-projection.ts';
 
 const [task, directory, assignment] = process.argv.slice(2);
@@ -166,49 +167,73 @@ async function inspectSpatialProof(page, data, report, level) {
   report.links.push({level,from:source.sequence,to:source.sequence+1,frames});
 }
 
-// EVAS fits on one Full timeline page per level. Compare the rendered pixels,
-// including animation crops, to the sealed native viewer. Follow every link
-// through the UI, even when several observations cite the same action.
-async function inspectTemporalProof(page, data, report, level) {
+// Compare every displayed board and crop against the sealed native viewer.
+// A link can change both the level and the page within it. Use the public jump
+// control to return to its source, including across a Full timeline page break.
+async function inspectTimelineProof(page, data, report, level, probe) {
   const timeline = data.levels.find(entry=>entry.level===level).timeline;
   const row = n=>page.locator('[data-sic-resolution-action="'+n+'"]');
   const phase = (n,suffix)=>row(n).locator('[data-sic-phase="'+level+':'+n+suffix+'"]');
+  const select = page.locator('.sic-resolution-level');
+  const jump = page.locator('#sic-summary-pane .sic-resolution-jump');
+  const locate = async n => {
+    if (Number(await select.inputValue())!==level) await select.selectOption(String(level));
+    if (!await row(n).count()) {
+      await jump.locator('input').fill(String(n));
+      await jump.locator('button').click();
+      assert.equal(await page.evaluate(()=>document.activeElement.dataset.sicResolutionAction),String(n));
+    }
+    assert.equal(await row(n).count(),1,'timeline A'+n);
+  };
+  const links=[];
   report.visual ??= [];
-  for (const {action:n,proof} of timeline) {
+  for (const {action:n,proof,decisionBoard} of timeline) {
+    await locate(n);
+    links.push(...await row(n).locator('.sic-resolution-evidence-link').evaluateAll(nodes=>
+      nodes.map(b=>({from:Number(b.closest('[data-sic-resolution-action]').dataset.sicResolutionAction),
+        label:b.textContent,title:b.title}))));
     const op=data.actions[n-1];
     const decision=phase(n,':decision-board');
     const observation=await phase(n,':observation').count() ? phase(n,':observation') : phase(n,'');
     const before=await images(decision.locator('canvas'));
     const crop=await images(observation.locator('canvas'));
-    assert.deepEqual(before,[rgba(op.before,data.palette)],'decision A'+n);
-    assert.deepEqual(crop,[proof.before,proof.after].map(x=>rgba(x,data.palette)),'animation A'+n);
+    if (probe && !decisionBoard && !before.length) {
+      // The original trace lacks captured choices on these two returns.
+      assert.ok(n===83 || n===84,'unexplained missing board A'+n);
+    } else assert.deepEqual(before,[rgba(op.before,data.palette)],'decision A'+n);
+    if (probe && !proof) {
+      assert.equal(n,32);
+      assert.deepEqual(op.before,op.after);
+      assert.deepEqual(crop,[],'no changed patch on a stationary board');
+    } else assert.deepEqual(crop,[proof.before,proof.after].map(x=>rgba(x,data.palette)),'animation A'+n);
     const pair=phase(n,':comparison');
     const comparison=await images(pair.locator('canvas'));
     if (await pair.count()) {
       assert.deepEqual(comparison,[op.before,op.after].map(x=>rgba(x,data.palette)),'comparison A'+n);
     }
-    report.visual.push({action:n,before:before[0],crop,comparison});
-    if(n===63) {
+    report.visual.push({action:n,before:before[0]??null,crop,comparison});
+    if(probe ? n===16 || n===47 : n===63) {
       await openDetails(decision);
       await openDetails(observation);
       if (await pair.count()) await openDetails(pair);
-      await row(n).screenshot({path:join(directory,'EVAS-A63.png')});
+      await row(n).screenshot({path:join(directory,report.game+'-A'+n+'.png')});
     }
   }
-  const links=await page.locator('[data-sic-resolution-action] .sic-resolution-evidence-link').evaluateAll(nodes=>nodes.map(b=>({
-    from:Number(b.closest('[data-sic-resolution-action]').dataset.sicResolutionAction),
-    label:b.textContent,title:b.title,
-  })));
   for (const {from,label,title} of links) {
     const next=label==='See what SIC tried next';
     const to=next ? from+1 : Number(/action (\d+)/i.exec(label)?.[1]);
     const target=data.actions[to-1];
     assert.ok(target,'target of '+label);
-    const forward=label.startsWith('Compare the next change');
+    const forward=/^(Compare the next change|See the movement test)/.test(label);
     if (forward || next) assert.equal(to,from+1);
     if (title) assert.ok(to<=from,'future evidence A'+from);
-    if (Number(await page.locator('.sic-resolution-level').inputValue())!==level)
-      await page.locator('.sic-resolution-level').selectOption(String(level));
+    if (probe && title) {
+      const prior=label.startsWith('Board before action ');
+      if (!prior) assert.ok(to<from,'return used before command A'+from);
+      const fingerprint=symbolicDigest(prior ? target.before : target.after).slice(0,16);
+      assert.ok(title.endsWith(':frame:'+fingerprint),'evidence pixels A'+from+' → A'+to);
+    }
+    await locate(from);
     const button=row(from).getByRole('button',{name:label,exact:true});
     assert.equal(await button.count(),1,label+' A'+from);
     // Exercise every listener. Use pointer activation for each level's first
@@ -229,7 +254,9 @@ async function inspect(page, game, report) {
   const session=pinned(game), data=reference(game);
   const reviewedDigests=new Set([...read('src/sic/decision-reading-reviews.json'),...read('src/sic/spatial-reading-reviews.json')]);
   const temporal = game==='EVAS' ? read(root+'campaign-12/request.json') : null;
-  const signatures = temporal?.signed ? read('src/sic/temporal-reading-reviews.json') : [];
+  const probe = game==='REGN' ? read(root+'campaign-13/request.json') : null;
+  const signatures = temporal?.signed ? read('src/sic/temporal-reading-reviews.json')
+    : probe?.signed ? read('src/sic/probe-reading-reviews.json') : [];
   for (const digest of signatures) reviewedDigests.add(digest);
   assert.equal(data.sourceSha,session.sourceSha);
   report.start=Date.now();
@@ -303,7 +330,7 @@ async function inspect(page, game, report) {
       await next.click();
     }
     assert.equal(report.rows.length-initial,actions,game+' L'+level);
-    if (temporal) await inspectTemporalProof(page,data,report,level);
+    if (temporal || probe) await inspectTimelineProof(page,data,report,level,probe);
     if (game==='DC22' && level===5) await proof(page,data,report);
     if (['ISOS','GIGO'].includes(game)) await inspectSpatialProof(page,data,report,level);
   }
@@ -326,7 +353,7 @@ async function inspect(page, game, report) {
       assert.equal(span.composed,white,at);
       assert.equal(span.orange,!white,at);
       assert.equal(span.color==='rgb(232, 149, 56)',!white,at);
-      if (temporal) {
+      if (temporal || probe) {
         if (white) assert.equal(span.color,'rgb(227, 225, 223)',at);
         else assert.match(span.text,/^Prewritten explanation · .+/,at);
       }
@@ -357,14 +384,20 @@ async function inspect(page, game, report) {
   }
   assert.deepEqual(coverage,channels.map(k=>[k,...counts[k]]));
   const expectedCounts=read(root+'ordinary-admissions.json').find(x=>x.game===game);
-  const target = temporal ?? read(root+'campaign-11/qualified.json')[game];
-  if (temporal) {
+  const target = temporal ?? probe ?? read(root+'campaign-11/qualified.json')[game];
+  if (temporal || probe) {
     assert.equal(report.visual.length,session.actions);
-    assert.ok(report.links.some(x=>x.from===63 && x.to===59));
+    if (temporal) assert.ok(report.links.some(x=>x.from===63 && x.to===59));
+    if (probe) {
+      assert.ok(report.links.some(x=>x.from===47 && x.to===7 && x.title));
+      assert.ok(report.links.some(x=>x.from===16 && x.to===12 && x.title));
+      assert.ok(report.links.some(x=>x.from>=60 && x.from<=78 && x.to>=20 && x.to<60));
+      if (probe.signed) assert.ok(report.links.some(x=>x.label.startsWith('Compare the next change')));
+    }
     const bound=report.rows.flatMap(x=>x.fields.filter(f=>signatures.includes(f.variant?.replace(/^reading-/,''))));
-    assert.equal(bound.length,temporal.signed);
+    assert.equal(bound.length,target.signed);
     assert.deepEqual(bound.map(f=>f.variant.slice(8)).sort(),[...signatures].sort());
-    console.log('TEMPORAL',game,bound.length,report.links.length);
+    console.log(probe ? 'PROBE' : 'TEMPORAL',game,bound.length,report.links.length);
   } else if (target) {
     assert.ok(report.links.length>0,game+' comparison links');
     const spatial = new Set(read('src/sic/spatial-reading-reviews.json'));
@@ -466,7 +499,7 @@ if (task==='plan') {
   assert.deepEqual([total.levels,total.actions,total.reset,total.composed+total.orange,total.absent],
     request.mode==='pilot'?[6,630,0,1890,0]:[136,3886,1,11661,0]);
   if(request.mode==='all') {
-    const gain=read(root+'campaign-12/request.json').signed;
+    const gain=read(root+'campaign-12/request.json').signed+read(root+'campaign-13/request.json').signed;
     assert.deepEqual([total.composed,total.orange],[6868+gain,4793-gain]);
   }
   const output={sha,request,total,peak,replayMs,wallMs:Math.max(...results.map(x=>x.end))-Math.min(...results.map(x=>x.start)),results};

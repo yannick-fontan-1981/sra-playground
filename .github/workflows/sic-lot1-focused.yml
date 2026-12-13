@@ -23,6 +23,7 @@ jobs:
           set -euo pipefail
           dir="$RUNNER_TEMP/summary"
           mkdir -p "$dir"
+          node scripts/review-sic-lot1-probe.mjs "$dir" > "$dir/probe.log"
           if test -f scripts/review-sic-lot1-temporal.mjs; then
             node scripts/review-sic-lot1-temporal.mjs "$dir" > "$dir/temporal.log"
           fi
@@ -35,7 +36,7 @@ jobs:
           dir="$RUNNER_TEMP/summary"
           npm ci > "$dir/install.log" 2>&1
           npm run typecheck > "$dir/types.log" 2>&1 || { head -30 "$dir/types.log" | cut -c1-320; exit 1; }
-          node --test tests/sic-{facet-growth,nested-passage}-reading.test.ts $(find tests -name sic-temporal-reading.test.ts) > "$dir/transfer.log" 2>&1 || { head -65 "$dir/transfer.log"; exit 1; }
+          node --test tests/sic-{facet-growth,nested-passage}-reading.test.ts tests/sic-temporal-reading.test.ts tests/sic-indicator-trial.test.ts $(find tests -name sic-directional-trial.test.ts) > "$dir/transfer.log" 2>&1 || { head -65 "$dir/transfer.log"; exit 1; }
           tail -10 "$dir/transfer.log"
       - name: Build and replay the ordinary SIC timeline from L1
         if: ${{ !contains(github.event.head_commit.message, '[proposals]') }}
