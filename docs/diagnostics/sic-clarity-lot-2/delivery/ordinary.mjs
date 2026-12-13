@@ -554,6 +554,7 @@ async function inspect(page,base,report,prior) {
         const f=report.rows[x.sequence-1].fields[2];
         assert.equal(f.status,'composed_qualified',game+' '+x.sequence);
         assert.equal(f.variant,'reading-'+x.digest);
+        assert.equal(f.text,x.text,game+" A"+x.sequence+" signed Observed");
         reviewed.push(x);
       }
       reviewed.sort((a,b)=>a.sequence-b.sequence||channels.indexOf(a.field)-channels.indexOf(b.field));
