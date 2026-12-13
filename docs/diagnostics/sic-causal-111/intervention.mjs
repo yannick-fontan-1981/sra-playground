@@ -1,7 +1,7 @@
 import {registerHooks} from 'node:module';
 import assert from 'node:assert/strict';
 const off=process.env.RETIRE;
-assert.ok(['oui','non','deux','long','longOff','longFirst','longLater'].includes(off));
+assert.ok(['oui','non','deux','long','longOff','longFirst','longLater','longNoCredit'].includes(off));
 globalThis.removed=[];
 if(process.env.SIC_REPLAY_CHILD==='1') registerHooks({
   load(url,ctx,next){
@@ -11,7 +11,14 @@ if(process.env.SIC_REPLAY_CHILD==='1') registerHooks({
       assert.equal(s.split(key).length,2,key);
       r.source=s.replace(key,value);
     };
-    if(url.endsWith('/logos-engine/v6-native-runtime.ts') && !['non','long'].includes(off)){
+    if(url.endsWith('/sic/visible-relations.ts') && off==='longNoCredit'){
+      edit('const fact = credit',`if (credit && source && before.levels_completed===0) {
+        globalThis.removed.push({role:source.key,command,ref});
+        return;
+      }
+      const fact = credit`);
+    }
+    if(url.endsWith('/logos-engine/v6-native-runtime.ts') && !['non','long','longNoCredit'].includes(off)){
       if(off==='longFirst') edit('let selected = await this.selectAdmittedFamily(execution, inputs);',`
       if(this.current.level>1 && this.withdrawnPrimaryFamily){
         const family=this.withdrawnPrimaryFamily;

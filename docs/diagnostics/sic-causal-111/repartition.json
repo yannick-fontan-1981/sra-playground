@@ -1,0 +1,1441 @@
+{
+  "include": [
+    {
+      "label": "01",
+      "codes": "SS09",
+      "ms": 43823
+    },
+    {
+      "label": "02",
+      "codes": "TRIA,TICT,LP85",
+      "ms": 26261
+    },
+    {
+      "label": "03",
+      "codes": "G50T,KATA,DAME,RSRV",
+      "ms": 28596
+    },
+    {
+      "label": "04",
+      "codes": "KEYD,PRTL,FT09,AMZE",
+      "ms": 28513
+    },
+    {
+      "label": "05",
+      "codes": "SS04,S5I5,CWSE,LOGI",
+      "ms": 28262
+    },
+    {
+      "label": "06",
+      "codes": "SS01,SKBN,TN36,ELAS",
+      "ms": 28275
+    },
+    {
+      "label": "07",
+      "codes": "SS07,PORT,LF52,RLAI",
+      "ms": 28290
+    },
+    {
+      "label": "08",
+      "codes": "CATR,FITE,HPDL,PIPE",
+      "ms": 26948
+    },
+    {
+      "label": "09",
+      "codes": "THER,VOIS,TEQU,STCK",
+      "ms": 26876
+    },
+    {
+      "label": "10",
+      "codes": "SS03,LKEY,AR25,LS19",
+      "ms": 26508
+    },
+    {
+      "label": "11",
+      "codes": "SELE,CGWL,ISOS,EVAS",
+      "ms": 26374
+    },
+    {
+      "label": "12",
+      "codes": "SS02,RE86,SU15,VC33",
+      "ms": 26262
+    },
+    {
+      "label": "13",
+      "codes": "TRCP,MEMO,MIND,RSWP",
+      "ms": 26283
+    },
+    {
+      "label": "14",
+      "codes": "UPST,CD82,SERI,ETAG",
+      "ms": 25291
+    },
+    {
+      "label": "15",
+      "codes": "SS08,KLOT,RECR,MOTO",
+      "ms": 25268
+    },
+    {
+      "label": "16",
+      "codes": "DC22,FOGW,GORI,SYME",
+      "ms": 25302
+    },
+    {
+      "label": "17",
+      "codes": "TR87,WEAV,CASC,REWI",
+      "ms": 25259
+    },
+    {
+      "label": "18",
+      "codes": "SS05,COLM,CLRS,GMAP",
+      "ms": 25284
+    },
+    {
+      "label": "19",
+      "codes": "SS06,CRAF,LS20,CAVA",
+      "ms": 25210
+    },
+    {
+      "label": "20",
+      "codes": "GABA,SC25,COMB,SP80",
+      "ms": 25294
+    },
+    {
+      "label": "21",
+      "codes": "FUIT,BP35,DICO,HANO",
+      "ms": 25291
+    },
+    {
+      "label": "22",
+      "codes": "SPOR,ESCT,GIGO,SEQN",
+      "ms": 25225
+    },
+    {
+      "label": "23",
+      "codes": "LIFE,CONN,CATL,AS66,POLA",
+      "ms": 28459
+    },
+    {
+      "label": "24",
+      "codes": "VALV,SK48,GARE,DNOI,R11L",
+      "ms": 28730
+    },
+    {
+      "label": "25",
+      "codes": "SWCH,SNAR,ONDE,SMLP",
+      "ms": 25144
+    },
+    {
+      "label": "26",
+      "codes": "CN04,KA59,GLOB,ZIPP",
+      "ms": 25270
+    },
+    {
+      "label": "27",
+      "codes": "WA30,GRAV,SB26,GRIL,REGN",
+      "ms": 28586
+    },
+    {
+      "label": "28",
+      "codes": "SIGN,TU93,M0R0,HOLE",
+      "ms": 25281
+    }
+  ],
+  "reference": {
+    "BP35": {
+      "ms": 4625,
+      "actions": 16,
+      "prefix": "6cd6f471367923f3ff3b8e3aef1c81905067c25dbdb9a7dbdc19474469fb7984",
+      "budget": {
+        "actions": 21,
+        "activeTimeMs": 15000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=BP35; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_verify_removable_support"
+    },
+    "DAME": {
+      "ms": 1989,
+      "actions": 7,
+      "prefix": "cc8a46aa966f6d1bcccf601d1d6eda435a22d2c802a9a6f8355a572e088dbb92",
+      "budget": {
+        "actions": 12,
+        "activeTimeMs": 9000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=DAME; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_verify_capture_route"
+    },
+    "SEQN": {
+      "ms": 1743,
+      "actions": 4,
+      "prefix": "5283d0eab00c72914b5720848cfaa52b5586e52c632e4c8eb9639f4b9df5b2a1",
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "primary": "sic_public_input_exploration"
+    },
+    "DC22": {
+      "ms": 7045,
+      "actions": 22,
+      "prefix": "b1b5c16f11a012560f0638c481b4b7d346e4fa119ef5fb943357f3185d5e0c8e",
+      "budget": {
+        "actions": 27,
+        "activeTimeMs": 18000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=DC22; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_remote_support_route"
+    },
+    "ELAS": {
+      "ms": 1231,
+      "actions": 2,
+      "prefix": "6d296fc8fc160465abc625e1791e05ed5bd1c686595dab0256cbd239f2992c15",
+      "budget": {
+        "actions": 7,
+        "activeTimeMs": 8000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=ELAS; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_compose_measured_supports"
+    },
+    "LKEY": {
+      "ms": 3499,
+      "actions": 8,
+      "prefix": "45eacf89a9b32e59f2a3d45d51b33f1ff42d3128a6bff46fd7646f7304294c2b",
+      "budget": {
+        "actions": 13,
+        "activeTimeMs": 12000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=LKEY; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_verify_profile_transfer"
+    },
+    "TN36": {
+      "ms": 2057,
+      "actions": 8,
+      "prefix": "845a346dfa829f2a5b5692d46b19062379aec2e179bb14ea5e147f2b2a83d141",
+      "budget": {
+        "actions": 13,
+        "activeTimeMs": 10000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=TN36; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_verify_program_configuration"
+    },
+    "GMAP": {
+      "ms": 1844,
+      "actions": 5,
+      "prefix": "2965646b168ce1b7f5b9723472b246d71d61d09e1782ba63c58793fa3ca11ef3",
+      "budget": {
+        "actions": 10,
+        "activeTimeMs": 10000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=GMAP; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_chart_route"
+    },
+    "THER": {
+      "ms": 9969,
+      "actions": 25,
+      "prefix": "4a30b3d9ed344cc3e67c989728a733fd88729729c63f4ea7b9ee46587d14eb49",
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "primary": "sic_cavity_access"
+    },
+    "LS20": {
+      "ms": 2805,
+      "actions": 15,
+      "prefix": "eab5c5ece8ff78982cdfb2f38b8f7767352f841cb73e0c9f845b6296b26c7601",
+      "budget": {
+        "actions": 20,
+        "activeTimeMs": 12000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=LS20; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_framed_contact"
+    },
+    "M0R0": {
+      "ms": 2884,
+      "actions": 19,
+      "prefix": "7a4a5f9132ebaf038bf0ec96697749301b7c1e1b65ac0388de0925b0cfb94e98",
+      "budget": {
+        "actions": 24,
+        "activeTimeMs": 11000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=M0R0; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_verify_coupled_route"
+    },
+    "SU15": {
+      "ms": 2230,
+      "actions": 7,
+      "prefix": "02db3e592a953091af8ea3da275535063b5d28496e8dc5c403294544f23723fe",
+      "budget": {
+        "actions": 12,
+        "activeTimeMs": 12000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=SU15; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_verify_measured_point_access"
+    },
+    "COMB": {
+      "ms": 2880,
+      "actions": 8,
+      "prefix": "20b99f9a68d710d8c7bc0927b2b8b9eecc20f6b7f05a8047181dfc9e03e09fdc",
+      "budget": {
+        "actions": 13,
+        "activeTimeMs": 13000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=COMB; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_public_input_exploration"
+    },
+    "ONDE": {
+      "ms": 2842,
+      "actions": 7,
+      "prefix": "ed596954104e490a2902ebed569251be05b10a68a53334cb5ef055156ea67e10",
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "primary": "sic_public_input_exploration"
+    },
+    "WA30": {
+      "ms": 5580,
+      "actions": 26,
+      "prefix": "b8590d9cd1f336a57ab225ee2221c5dad1bb5bc156b281cd9fce79e6b4889dd0",
+      "budget": {
+        "actions": 32,
+        "activeTimeMs": 18000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=WA30; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_verify_oriented_delivery"
+    },
+    "SS09": {
+      "ms": 41323,
+      "actions": 133,
+      "prefix": "408aad38593337ff7a9d364fa608020173e0f6e8dfd6cdc2c8099679e9926abc",
+      "budget": {
+        "actions": 184,
+        "activeTimeMs": 312000,
+        "source": "v503_browser_and_chronological_ss09_level_1",
+        "timeBasis": "estimated_from_actions"
+      },
+      "primary": "sic_observed_actor_composition"
+    },
+    "CAVA": {
+      "ms": 1726,
+      "actions": 7,
+      "prefix": "0fbbe16a8f1b47ec732708f4ab9132037bcc972efb781160f952d2143f34a1ad",
+      "budget": {
+        "actions": 12,
+        "activeTimeMs": 9000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=CAVA; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_highlighted_route"
+    },
+    "GARE": {
+      "ms": 2802,
+      "actions": 7,
+      "prefix": "c552c7455c13620e07510ea9b520e28aee3e34823a6eeef2376655b72897ba09",
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "primary": "sic_framed_reception"
+    },
+    "SS07": {
+      "ms": 11663,
+      "actions": 54,
+      "prefix": "c121bd4eb3393fe8cdd66311d018520af89f3fbae2790466ff8c61fa45412440",
+      "budget": {
+        "actions": 71,
+        "activeTimeMs": 120000,
+        "source": "author_oracle :: experiments/sinking-star-ss07/validation/levels-report.json; level=1; solved=true; witnessSha256=6214f898a618df2153bb32bddc4bd3289ea075347cb45ba65b4f65fa6377914d; not a SIC timing measurement",
+        "timeBasis": "estimated_from_actions"
+      },
+      "primary": "sic_observed_actor_composition"
+    },
+    "PRTL": {
+      "ms": 2954,
+      "actions": 6,
+      "prefix": "2d4f52bd81c100ce13b0cafc0e2ee2561d106f0a78bef9b84468d3d4b3ef5682",
+      "budget": {
+        "actions": 11,
+        "activeTimeMs": 11000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=PRTL; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_link_openings"
+    },
+    "SERI": {
+      "ms": 2311,
+      "actions": 4,
+      "prefix": "e327a63ace9a61f555be390a32afada20bce326a81e975542d70fc383278e13a",
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "primary": "sic_verify_pattern_choice"
+    },
+    "GORI": {
+      "ms": 2234,
+      "actions": 2,
+      "prefix": "b03757ae1681ccd7ccf6514e46069834c1296cd2563203fe8cd4b4b484909385",
+      "budget": {
+        "actions": 7,
+        "activeTimeMs": 10000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=GORI; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_animation_contact"
+    },
+    "SS08": {
+      "ms": 7109,
+      "actions": 42,
+      "prefix": "b861da554924c9c77fbe3fbd8b6651f6987604657ced8f6b8090138c14a399af",
+      "budget": {
+        "actions": 51,
+        "activeTimeMs": 86000,
+        "source": "browser_win_7e4217be",
+        "timeBasis": "estimated_from_actions"
+      },
+      "primary": "sic_observed_actor_composition"
+    },
+    "CASC": {
+      "ms": 2341,
+      "actions": 6,
+      "prefix": "63fea697ab7a9cf49ec307c8e414721b652088f33255fb132c6a7a600579e1e8",
+      "budget": {
+        "actions": 11,
+        "activeTimeMs": 11000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=CASC; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_gated_cascade"
+    },
+    "MOTO": {
+      "ms": 1972,
+      "actions": 6,
+      "prefix": "f1b25c0dc6a07cdb445d0f68b3e29242b52ca6483076b16fb165b88c6355f7d7",
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "primary": "sic_arrange_turn_posts"
+    },
+    "ETAG": {
+      "ms": 1875,
+      "actions": 7,
+      "prefix": "fa59891322e73aeb1069b27230f36be95d4245bd53e3f195965b5f93c5ec4eaf",
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "primary": "sic_switched_surface"
+    },
+    "SMLP": {
+      "ms": 1660,
+      "actions": 3,
+      "prefix": "98b11e4a22d936380c77194c26216bd0de53cc574f53053b0cce682508625582",
+      "budget": {
+        "actions": 8,
+        "activeTimeMs": 10000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=SMLP; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_verify_shared_arrival_configuration"
+    },
+    "ZIPP": {
+      "ms": 1912,
+      "actions": 8,
+      "prefix": "7c92860e00cbd14f4a72df8223947e8fb000259a4aa84526f9908bade20d2dd0",
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "primary": "sic_verify_trace_coverage"
+    },
+    "SPOR": {
+      "ms": 6157,
+      "actions": 14,
+      "prefix": "e00e189c359a7ae72c9f5a38f69c53daac3ef3b6c48b73eca423d6783531e8e1",
+      "budget": {
+        "actions": 23,
+        "activeTimeMs": 26000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=SPOR; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_public_input_exploration"
+    },
+    "G50T": {
+      "ms": 12529,
+      "actions": 27,
+      "prefix": "39d192be6d253d0c6bf1dc86b618dcd286f068fed5f926d6f6e45a3b9ef2d05b",
+      "budget": {
+        "actions": 33,
+        "activeTimeMs": 28000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=G50T; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_verify_remote_replay"
+    },
+    "HPDL": {
+      "ms": 2106,
+      "actions": 3,
+      "prefix": "f7846b0ca5124e398aaf804a8cfd7ae2087694da1576a9cc12f7c5f9248db9cf",
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "primary": "sic_window_coverage"
+    },
+    "MEMO": {
+      "ms": 3798,
+      "actions": 10,
+      "prefix": "40ac77f931014315cdeb289b623e971f165ce7962801671d5b2bda66f288e482",
+      "budget": {
+        "actions": 15,
+        "activeTimeMs": 12000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=MEMO; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_verify_occurrence_from_feedback"
+    },
+    "VOIS": {
+      "ms": 3459,
+      "actions": 14,
+      "prefix": "cbba416cc9be373a894c1ee08324922d8c0eb71a7dcad2c551a2593bee83f186",
+      "budget": {
+        "actions": 19,
+        "activeTimeMs": 15000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=VOIS; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_verify_reference_placement"
+    },
+    "SS06": {
+      "ms": 6391,
+      "actions": 36,
+      "prefix": "4506778bbf1f45803b15e6d90083a2b3c6209eea76e0b7a4caf29de0210d29a0",
+      "budget": {
+        "actions": 42,
+        "activeTimeMs": 71000,
+        "source": "author_oracle :: experiments/sinking-star-ss06/validation/levels-report.json; level=1; solved=true; witnessSha256=8bd7acdda6591832aec24f1e7ccb27164f1e53b52d558fe3f355f5f89f05c6ed; not a SIC timing measurement",
+        "timeBasis": "estimated_from_actions"
+      },
+      "primary": "sic_observed_actor_composition"
+    },
+    "TEQU": {
+      "ms": 2127,
+      "actions": 8,
+      "prefix": "28eaa8b1bcea3ccb1d747b2b70fb48aa3ad6475f1af0934e7e0d8e112163612d",
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "primary": "sic_verify_combined_marks"
+    },
+    "EVAS": {
+      "ms": 1343,
+      "actions": 3,
+      "prefix": "af6c7c4e88a7628f637a7aa7e2159823b27d8659c74864042c2ad51c92cda947",
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "primary": "sic_lit_route"
+    },
+    "STCK": {
+      "ms": 1321,
+      "actions": 3,
+      "prefix": "f9726f143394f14c8e9b761ac54f0a956db11222209e899d938afcdb117e6b97",
+      "budget": {
+        "actions": 8,
+        "activeTimeMs": 8000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=STCK; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_marked_collection"
+    },
+    "FOGW": {
+      "ms": 4159,
+      "actions": 18,
+      "prefix": "4711a8652d6ce194b1d75befd4d2a1bd814000e0ffabe9a2540c9452257e9e8e",
+      "budget": {
+        "actions": 23,
+        "activeTimeMs": 13000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=FOGW; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_reception_access"
+    },
+    "LF52": {
+      "ms": 2042,
+      "actions": 8,
+      "prefix": "d5f788ca4f78836561e17b22df0987134be65edcb6afbf5daacc4c0fa449fd00",
+      "budget": {
+        "actions": 13,
+        "activeTimeMs": 8000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=LF52; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_compose_visible_reductions"
+    },
+    "GLOB": {
+      "ms": 2921,
+      "actions": 4,
+      "prefix": "54d50a3885a54b0b067441a982bb6174afec6c8114d0c84053e5bc15467f336b",
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "primary": "sic_program_origin"
+    },
+    "SKBN": {
+      "ms": 3191,
+      "actions": 22,
+      "prefix": "a1324d7a36761a108de431167b117c4134826347377f447efcdbfef65dafedc0",
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "primary": "sic_transport_contact"
+    },
+    "SS02": {
+      "ms": 8868,
+      "actions": 40,
+      "prefix": "aed70eb75daa6261992987c5810ac830dc6eab41d85721f63b02fa1f899ca349",
+      "budget": {
+        "actions": 48,
+        "activeTimeMs": 81000,
+        "source": "docs/migration/ss22-evidence/sic-continuity.txt :: successful executed-ticket continuity table; game=SS02; level=1; commands=40; no measured time",
+        "timeBasis": "estimated_from_actions"
+      },
+      "primary": "sic_public_input_exploration"
+    },
+    "REGN": {
+      "ms": 954,
+      "actions": 2,
+      "prefix": "b00a56adad8180b9427c0ca84381383b025d051ab96a5c8ec1e9f01a1090c26c",
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "primary": "sic_compare_available_controls"
+    },
+    "R11L": {
+      "ms": 1125,
+      "actions": 3,
+      "prefix": "7a045be75e5463cf6aa21e377e59d236b94250d5b5eecaec29251b0f9851bcd9",
+      "budget": {
+        "actions": 8,
+        "activeTimeMs": 8000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=R11L; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_verify_linked_motion"
+    },
+    "LOGI": {
+      "ms": 1194,
+      "actions": 2,
+      "prefix": "0c17416166b238ffbc85a3364d55de6a9bf8a92d9dacafd6236d63aa9cdcae53",
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "primary": "sic_display_coupling"
+    },
+    "SS01": {
+      "ms": 11796,
+      "actions": 36,
+      "prefix": "8c3b44dc69ee37c7eaccdec679323d3c862d14bda80b61aaaa08e4017e5fbe40",
+      "budget": {
+        "actions": 44,
+        "activeTimeMs": 73000,
+        "source": "docs/migration/ss22-evidence/sic-continuity.txt :: successful executed-ticket continuity table; game=SS01; level=1; commands=36; no measured time",
+        "timeBasis": "estimated_from_actions"
+      },
+      "primary": "sic_test_prepared_effects"
+    },
+    "TR87": {
+      "ms": 6774,
+      "actions": 26,
+      "prefix": "c3949e5f90cec59eeedb15838f1549a6abdc6129ead20cc909bc33aca3d8d708",
+      "budget": {
+        "actions": 32,
+        "activeTimeMs": 16000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=TR87; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_framed_contact"
+    },
+    "GRAV": {
+      "ms": 5083,
+      "actions": 11,
+      "prefix": "f3330d8522da2fe8685ba3455147104d7e453800590d69d67ed4cd449f84f3fa",
+      "budget": {
+        "actions": 16,
+        "activeTimeMs": 15000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=GRAV; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_public_input_exploration"
+    },
+    "REWI": {
+      "ms": 1960,
+      "actions": 3,
+      "prefix": "9a758416241620fd41236df69fbde31454b3b418d370b8159e8f6a1ce34b2c52",
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "primary": "sic_follow_stable_reference"
+    },
+    "RE86": {
+      "ms": 3763,
+      "actions": 26,
+      "prefix": "2e761f7e86ac527a3257dbdc72d5a86342d33c00ea1a92dce2bc7951bfbbfc61",
+      "budget": {
+        "actions": 32,
+        "activeTimeMs": 14000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=RE86; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_verify_marker_placement"
+    },
+    "LP85": {
+      "ms": 1368,
+      "actions": 5,
+      "prefix": "5fd87809ca31d185f273cae83fa67b11a89ceaa30ada9d48143e1bc5374e9eb2",
+      "budget": {
+        "actions": 10,
+        "activeTimeMs": 9000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=LP85; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_verify_slot_permutation"
+    },
+    "SYME": {
+      "ms": 1864,
+      "actions": 9,
+      "prefix": "7e7a9f390451b705beac8689a7a20c396a6d1870888aa07c73bdc57e17dc8f86",
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "primary": "sic_field_repair"
+    },
+    "COLM": {
+      "ms": 4253,
+      "actions": 17,
+      "prefix": "1dbbb65241430c64134960b0a70ad39aac6906237a00cf441772360bd4d40fb5",
+      "budget": {
+        "actions": 22,
+        "activeTimeMs": 20000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=COLM; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_queued_placement"
+    },
+    "RECR": {
+      "ms": 2315,
+      "actions": 3,
+      "prefix": "0c70c2e4be3f093b06a78b8b6bc9aa1724f5a9faaf826143c6d620c3029325a8",
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "primary": "sic_ordered_replenishment"
+    },
+    "CGWL": {
+      "ms": 3599,
+      "actions": 15,
+      "prefix": "5220df2eaf6f89a0e088ad929d4b80e941c428fae787b8d81da5447d3b8c00ab",
+      "budget": {
+        "actions": 20,
+        "activeTimeMs": 12000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=CGWL; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_carry_to_frame"
+    },
+    "VC33": {
+      "ms": 1401,
+      "actions": 5,
+      "prefix": "f63879ed7ec99ac7338beb9f1c4f8a3edf8cecbf395aa6ae741e32bc344f99da",
+      "budget": {
+        "actions": 10,
+        "activeTimeMs": 8000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=VC33; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_verify_band_transfer"
+    },
+    "ISOS": {
+      "ms": 2190,
+      "actions": 3,
+      "prefix": "cfa123ebda88519e2a5678023784a2449be6381ccec41e40b4ade48ef515d39a",
+      "budget": {
+        "actions": 8,
+        "activeTimeMs": 10000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=ISOS; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_facet_growth"
+    },
+    "DNOI": {
+      "ms": 1516,
+      "actions": 3,
+      "prefix": "014592cae2a8177663fa4474781f23120894cac027a7feee97f62639a67d8cf9",
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "primary": "sic_field_repair"
+    },
+    "RLAI": {
+      "ms": 1179,
+      "actions": 2,
+      "prefix": "cefb86b9c3703a7ed330ed9541385a1618389f115612a75c220cf031770d490a",
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "primary": "sic_compare_conditional_effects"
+    },
+    "RSRV": {
+      "ms": 1132,
+      "actions": 2,
+      "prefix": "e780f64e770dd1ec11586d558b94f9eabecc12960f3ab4532f0f9879a09d1d7d",
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "primary": "sic_compare_conditional_effects"
+    },
+    "TU93": {
+      "ms": 5224,
+      "actions": 30,
+      "prefix": "e58c1f6d1b8809ff3ee0f739703b06e7e30fdccc2182d968b603a05cdab4f569",
+      "budget": {
+        "actions": 36,
+        "activeTimeMs": 16000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=TU93; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_verify_connected_route"
+    },
+    "CATR": {
+      "ms": 10114,
+      "actions": 30,
+      "prefix": "199eba5648a28fad770d72b57d692a9789eb85bbb7fca3b2b06d793947229cf7",
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "primary": "sic_public_input_exploration"
+    },
+    "FUIT": {
+      "ms": 6247,
+      "actions": 48,
+      "prefix": "024f524e1ff75538451186ea6f347e475892376b4eea9c821e68219d2173623f",
+      "budget": {
+        "actions": 58,
+        "activeTimeMs": 18000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=FUIT; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_verify_reactive_motion"
+    },
+    "KLOT": {
+      "ms": 3872,
+      "actions": 14,
+      "prefix": "dc4a9799c3c3d1f25446955162c206dbfde15290e5f5e694e8d969fcb61174f3",
+      "budget": {
+        "actions": 19,
+        "activeTimeMs": 15000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=KLOT; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_move_masked_pieces"
+    },
+    "AMZE": {
+      "ms": 1145,
+      "actions": 3,
+      "prefix": "db4094d0ff20d649c2877073e36ae0aa7be871f4a140e53509627af3801dfd69",
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "primary": "sic_indicated_jump"
+    },
+    "SIGN": {
+      "ms": 5270,
+      "actions": 15,
+      "prefix": "cf397945e80fdf9236f0e861512b29325c2314d928fb4231d2a1ba4ce06883b8",
+      "budget": {
+        "actions": 20,
+        "activeTimeMs": 19000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=SIGN; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_verify_marked_lattice"
+    },
+    "SWCH": {
+      "ms": 5835,
+      "actions": 25,
+      "prefix": "c73007473fee951eb29663e83927e436f8c26b83c12e2fd88c90da2979355d07",
+      "budget": {
+        "actions": 30,
+        "activeTimeMs": 17000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=SWCH; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_verify_frame_contact"
+    },
+    "SC25": {
+      "ms": 4296,
+      "actions": 17,
+      "prefix": "899f9857e7f597a81d5e01597818e973f420a9b178315717b582e35b4bfde1b9",
+      "budget": {
+        "actions": 22,
+        "activeTimeMs": 15000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=SC25; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_reproduce_cue"
+    },
+    "CONN": {
+      "ms": 4722,
+      "actions": 8,
+      "prefix": "2defa1d30eb4cf6a75433f78ddd650dd7b07f9103727741e3b683473269813dc",
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "primary": "sic_public_input_exploration"
+    },
+    "ESCT": {
+      "ms": 4710,
+      "actions": 16,
+      "prefix": "9861fc98ec4274351a8b2e035076a5356bd18a012440ce37a5933a6800e8357e",
+      "budget": {
+        "actions": 21,
+        "activeTimeMs": 14000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=ESCT; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_outline_service"
+    },
+    "KA59": {
+      "ms": 4816,
+      "actions": 15,
+      "prefix": "69617fabeca88d0e43c7e143e2470084e66fd2b0f31139262983666b393f98c7",
+      "budget": {
+        "actions": 20,
+        "activeTimeMs": 16000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=KA59; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_translate_coupled_pieces"
+    },
+    "SK48": {
+      "ms": 4741,
+      "actions": 19,
+      "prefix": "99b977093936446832060fad6f5abf416beaa1a2f13630c98f9a6e21046daa5a",
+      "budget": {
+        "actions": 24,
+        "activeTimeMs": 15000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=SK48; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_verify_contact_order"
+    },
+    "GIGO": {
+      "ms": 2615,
+      "actions": 6,
+      "prefix": "15b0d65c05018848267cb86c623ca7cd94fb1c1fb6a901a27af99c1b1c5deb7e",
+      "budget": {
+        "actions": 11,
+        "activeTimeMs": 11000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=GIGO; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_nested_passage"
+    },
+    "SP80": {
+      "ms": 1831,
+      "actions": 8,
+      "prefix": "e4630c05f5e67cf69c8fbb86c694ee9209ef16d8f0a48e008821003769c18e6d",
+      "budget": {
+        "actions": 13,
+        "activeTimeMs": 10000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=SP80; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_verify_branch_alignment"
+    },
+    "HANO": {
+      "ms": 1831,
+      "actions": 6,
+      "prefix": "408b29ae198b9fb6c4cd85cff5958c67637634e7ace5c7207b1e5c7f7aac367e",
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "primary": "sic_ordered_support_transfer"
+    },
+    "SS04": {
+      "ms": 11932,
+      "actions": 51,
+      "prefix": "1fdb82c07f95814b578a2ba55359bf617fc8be67b0264eac8067ab5a1e3a4a99",
+      "budget": {
+        "actions": 62,
+        "activeTimeMs": 104000,
+        "source": "docs/migration/ss22-evidence/sic-continuity.txt :: successful executed-ticket continuity table; game=SS04; level=1; commands=51; no measured time",
+        "timeBasis": "estimated_from_actions"
+      },
+      "primary": "sic_public_input_exploration"
+    },
+    "CRAF": {
+      "ms": 4288,
+      "actions": 9,
+      "prefix": "7c16581499aadaa9539c60d2d6a687e5fd72adc937576a4011ef7380c991a331",
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "primary": "sic_follow_and_verify_visible_instruction"
+    },
+    "SS05": {
+      "ms": 6677,
+      "actions": 36,
+      "prefix": "dc8e6b703554964fe38ce6ffd12e38be25c6b4390f6e7e0ea6c65dc0662894fb",
+      "budget": {
+        "actions": 44,
+        "activeTimeMs": 73000,
+        "source": "docs/migration/ss22-evidence/sic-continuity.txt :: successful executed-ticket continuity table; game=SS05; level=1; commands=36; no measured time",
+        "timeBasis": "estimated_from_actions"
+      },
+      "primary": "sic_public_input_exploration"
+    },
+    "KATA": {
+      "ms": 2946,
+      "actions": 8,
+      "prefix": "cce7cd4d173da4bd2f683c32d9d6ea147073a58eb1b7b202e6b64a483a8e7109",
+      "budget": {
+        "actions": 13,
+        "activeTimeMs": 13000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=KATA; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_verify_preview_placement"
+    },
+    "UPST": {
+      "ms": 7305,
+      "actions": 18,
+      "prefix": "9e67c4eaf123d84beec65df9c2001f8d6b4acb70b8a0f9bce3eeb9a1a2e78f43",
+      "budget": {
+        "actions": 36,
+        "activeTimeMs": 38000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=UPST; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_public_input_exploration"
+    },
+    "CN04": {
+      "ms": 5621,
+      "actions": 18,
+      "prefix": "2ca5cca4d493d40e38003380887a1cb178c887d645fdde548434b2a37b708205",
+      "budget": {
+        "actions": 23,
+        "activeTimeMs": 14000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=CN04; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_port_pairing"
+    },
+    "KEYD": {
+      "ms": 12422,
+      "actions": 34,
+      "prefix": "6ee4ae61454cadfc972c34a77b81f66985e06bdb52ffe00d9dc045b0351059bb",
+      "budget": {
+        "actions": 41,
+        "activeTimeMs": 27000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=KEYD; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_verify_inventory_transfer"
+    },
+    "CD82": {
+      "ms": 3800,
+      "actions": 9,
+      "prefix": "10cfd4ca1bd7a8fbd1ef29cd82b4c79f7724ef3a742cf0e0a40666657de739cd",
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "primary": "sic_surface_copy"
+    },
+    "DICO": {
+      "ms": 2588,
+      "actions": 5,
+      "prefix": "935fd2f68db9be830769323777f4ba80424a0c356ff25877816bc6d990acaad7",
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "primary": "sic_subset_experiment"
+    },
+    "FT09": {
+      "ms": 1992,
+      "actions": 4,
+      "prefix": "aad75de79d835cace7021e511a80b8cfed9f1b3b1f5d32013ae43d3898be8940",
+      "budget": {
+        "actions": 9,
+        "activeTimeMs": 9000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=FT09; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_reconcile_observed_fields"
+    },
+    "LS19": {
+      "ms": 1332,
+      "actions": 5,
+      "prefix": "873ad01cc34d5b61e4b7435c6da535142bb5a7c785a4a97d88d548b252313c6c",
+      "budget": {
+        "actions": 10,
+        "activeTimeMs": 8000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=LS19; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_framed_contact"
+    },
+    "SB26": {
+      "ms": 2834,
+      "actions": 9,
+      "prefix": "f8a01c6e6c57dab7a60bd01309dfbef6df4743c5de8c9869ed4ea2dfa4cdb326",
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "primary": "sic_verify_matching_slot_transfers"
+    },
+    "AR25": {
+      "ms": 2178,
+      "actions": 17,
+      "prefix": "79a55cb7b2a69f8c21b10535cf8c671246e17841b1ff5f295bff30039653817b",
+      "budget": {
+        "actions": 22,
+        "activeTimeMs": 11000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=AR25; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_reflected_placement"
+    },
+    "FITE": {
+      "ms": 3443,
+      "actions": 12,
+      "prefix": "4639ce723ae50e827c1f8adc49b7afcdfcde0b303aa56184e03553a978bf447b",
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "primary": "sic_public_input_exploration"
+    },
+    "CATL": {
+      "ms": 2665,
+      "actions": 8,
+      "prefix": "7d52d817584ee80c6a9228ec50c442c86f2a695bf11c020b56a9926b3df29996",
+      "budget": {
+        "actions": 13,
+        "activeTimeMs": 12000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=CATL; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_labeled_sequence"
+    },
+    "TRCP": {
+      "ms": 8803,
+      "actions": 24,
+      "prefix": "c4d142041c4232e1450fba1dd7cb84369a50cdfe0429ec34645db062c4a71cfd",
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "primary": "sic_public_input_exploration"
+    },
+    "TRIA": {
+      "ms": 15195,
+      "actions": 15,
+      "prefix": "143f8d35f8ce3e84a9a2e283d23fe60eed868189040699b6dda9531b97bb8a69",
+      "budget": {
+        "actions": 19,
+        "activeTimeMs": 31000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=TRIA; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_field_repair"
+    },
+    "SELE": {
+      "ms": 9242,
+      "actions": 36,
+      "prefix": "c2b966f26aefa785ae346b0fd9184c0a736546a4d5efbd3e9e25c4814f175284",
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "primary": "sic_public_input_exploration"
+    },
+    "PIPE": {
+      "ms": 1285,
+      "actions": 4,
+      "prefix": "9537f4eff9c22c027b3376d3a93cf17b4eb40cbbcb908ddecf23691b0d277c0a",
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "primary": "sic_radial_connection"
+    },
+    "WEAV": {
+      "ms": 4184,
+      "actions": 27,
+      "prefix": "db33112f07ff753fb2ac8ed65958948d68395c7614070387a2293a5ca1fedff8",
+      "budget": {
+        "actions": 33,
+        "activeTimeMs": 16000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=WEAV; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_verify_crossing_rows"
+    },
+    "GRIL": {
+      "ms": 1635,
+      "actions": 5,
+      "prefix": "49a513dfb37eaa93918ae558e9f58e8805c02ba465d111877b1c5b9d49e4290e",
+      "budget": {
+        "actions": 10,
+        "activeTimeMs": 10000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=GRIL; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_catalogue_comparison"
+    },
+    "SS03": {
+      "ms": 9499,
+      "actions": 47,
+      "prefix": "219be742ac721423e39da339feddc026a98627f2d9a5d4d90020a9710db30fd3",
+      "budget": {
+        "actions": 57,
+        "activeTimeMs": 96000,
+        "source": "docs/migration/ss22-evidence/sic-continuity.txt :: successful executed-ticket continuity table; game=SS03; level=1; commands=47; no measured time",
+        "timeBasis": "estimated_from_actions"
+      },
+      "primary": "sic_public_input_exploration"
+    },
+    "LIFE": {
+      "ms": 6127,
+      "actions": 14,
+      "prefix": "78034ebe7e2c26f78d17b6ad1037ab4c463e72fa9718171658cbf68efae8a056",
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "primary": "sic_material_assembly"
+    },
+    "CWSE": {
+      "ms": 2046,
+      "actions": 4,
+      "prefix": "6412510b07fe092c32bb728a4cec22b6cbc452c1d9a9584d5e5d40f72600a7aa",
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "primary": "sic_directional_reception"
+    },
+    "VALV": {
+      "ms": 6046,
+      "actions": 10,
+      "prefix": "d278e7e63c20f293bc809c8a59674e3e9e08dd518a76d76217b477ee71af8947",
+      "budget": {
+        "actions": 15,
+        "activeTimeMs": 17000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=VALV; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_field_isolation"
+    },
+    "TICT": {
+      "ms": 2198,
+      "actions": 3,
+      "prefix": "fdd12e1cb499184936f154ba6885433e3b1255752669a2bbe35c2898196236c3",
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "primary": "sic_probe_control_grid"
+    },
+    "GABA": {
+      "ms": 6287,
+      "actions": 47,
+      "prefix": "0d8e377ccf65a5dba2b576f1d917a66478ccc0d59a03c6be1ae81550d1ea9a7d",
+      "budget": {
+        "actions": 57,
+        "activeTimeMs": 20000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=GABA; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_pivot_cargo"
+    },
+    "PORT": {
+      "ms": 3406,
+      "actions": 16,
+      "prefix": "e98e2dedd56d2d3ccd3342bdfb540d587d480b26de079f771e319927b6347d0f",
+      "budget": {
+        "actions": 21,
+        "activeTimeMs": 12000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=PORT; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_paired_passage"
+    },
+    "SNAR": {
+      "ms": 4807,
+      "actions": 16,
+      "prefix": "b9af930c627d06ddb5ecfa96d1425cd5ce3c10e8e5660d9bdf6b16afbd2cd121",
+      "budget": {
+        "actions": 21,
+        "activeTimeMs": 16000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=SNAR; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_navigate_revealed_grid"
+    },
+    "RSWP": {
+      "ms": 1452,
+      "actions": 3,
+      "prefix": "53e34526abf02d4311004a9ad726c131b277a7e995f552afc95913845d7fbecf",
+      "budget": {
+        "actions": 8,
+        "activeTimeMs": 9000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=RSWP; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_verify_matching_panel_configuration"
+    },
+    "MIND": {
+      "ms": 2230,
+      "actions": 8,
+      "prefix": "d2af6be8e55804dace772b7227f902dc86056bea5dedae2a4b1532f3c0c87a50",
+      "budget": {
+        "actions": 13,
+        "activeTimeMs": 11000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=MIND; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_verify_ordered_feedback"
+    },
+    "S5I5": {
+      "ms": 3090,
+      "actions": 13,
+      "prefix": "bc37bd77e2785e79ed09898b6cbd5ed4d1ca8af1c4ef012b778864a6ded27e85",
+      "budget": {
+        "actions": 18,
+        "activeTimeMs": 13000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=S5I5; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_verify_gauge_effect"
+    },
+    "AS66": {
+      "ms": 1627,
+      "actions": 4,
+      "prefix": "a38968129cecd82671b64f3deca60344be725979cc1c6cbad0a924273088c07e",
+      "budget": {
+        "actions": 80,
+        "activeTimeMs": 90000,
+        "source": "no_level_reference"
+      },
+      "primary": "sic_cavity_access"
+    },
+    "HOLE": {
+      "ms": 1903,
+      "actions": 5,
+      "prefix": "012c8aaf2cae6c42b84cff41bc39f11d4d9a76d61fdd2817e600c406ea372ebb",
+      "budget": {
+        "actions": 10,
+        "activeTimeMs": 11000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=HOLE; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_legend_recolor"
+    },
+    "CLRS": {
+      "ms": 2510,
+      "actions": 8,
+      "prefix": "86d909e16abb259b7090e5019dae013e82361b6218c6e4063c52fcd7a21d31e3",
+      "budget": {
+        "actions": 13,
+        "activeTimeMs": 12000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=CLRS; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_layered_fit"
+    },
+    "POLA": {
+      "ms": 818,
+      "actions": 2,
+      "prefix": "1d64f28c143e952927547d46ea69eda61ff387b2d82c035b2bcaddeca8ac9a0c",
+      "budget": {
+        "actions": 7,
+        "activeTimeMs": 7000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=POLA; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "primary": "sic_align_opposing_faces"
+    }
+  }
+}
