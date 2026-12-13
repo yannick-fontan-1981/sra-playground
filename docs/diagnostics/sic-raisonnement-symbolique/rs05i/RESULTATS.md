@@ -61,6 +61,8 @@ Le détecteur indépendant relève 107 déplacements de cadre sur six jeux. COMB
 
 La [campagne GitHub Actions](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49166905045) est verte, 29 tâches sur 29. Les [27 lots](lots.json) rejouent chaque jeu depuis le L1, avec un seul worker et les plafonds historiques. Le temps mural du déclenchement au dernier contrôle de cette campagne est de 28 min 33 s. Le pic est de 12 lots simultanés, pour 2 h 31 min 06 s cumulées. Les seules étapes de rejeu représentent 1 h 55 min 55 s, avec un pic de 10. Les empreintes SHA-256 des deux fichiers audit reconstruits localement sont identiques à celles des fichiers agrégés par GitHub. Les [retraits complets](withdrawals.json), les contrôles natifs et les refus isolés sont des mesures locales complémentaires.
 
+Le [contrôle de continuité](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49166904515) a réussi sur le même SHA, 31 tâches sur 31, y compris la réconciliation finale par `npm run test:sic-continuity`. Les deux campagnes ont été lancées en parallèle. Le dernier contrôle a terminé après 34 min 15 s au total.
+
 Le premier lancement sur `853a761b8` a été annulé quand cinq tests ont révélé une commande de déplacement sans données de clic. La lecture accepte désormais cette absence. Les huit tests de routage et le contrôle TypeScript sont passés sur la correction. Toutes les mesures consolidées se rapportent au moteur corrigé.
 
 Pour reproduire les tableaux depuis la racine du dépôt avec Node 24, les données compactes sont incluses. Les reçus complets sont dans les artefacts de chaque lot sur Actions, avec une rétention de 30 jours.
