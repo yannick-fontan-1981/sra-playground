@@ -2,7 +2,7 @@ name: SIC lot 1 · focused ordinary review
 on:
   push:
     branches: [codex/sic-clarity-lot-1]
-    paths: [docs/diagnostics/sic-clarity-lot-1/campaign-11/request.json]
+    paths: [docs/diagnostics/sic-clarity-lot-1/campaign-12/request.json]
 permissions:
   contents: read
 jobs:
@@ -23,8 +23,11 @@ jobs:
           set -euo pipefail
           dir="$RUNNER_TEMP/summary"
           mkdir -p "$dir"
+          if test -f scripts/review-sic-lot1-temporal.mjs; then
+            node scripts/review-sic-lot1-temporal.mjs "$dir" > "$dir/temporal.log"
+          fi
           if test -f scripts/review-sic-lot1-focused.mjs; then
-            node scripts/review-sic-lot1-focused.mjs "$dir"
+            node scripts/review-sic-lot1-focused.mjs "$dir" > "$dir/spatial.log"
           fi
       - name: Check types and synthetic transfers
         run: |
@@ -32,7 +35,7 @@ jobs:
           dir="$RUNNER_TEMP/summary"
           npm ci > "$dir/install.log" 2>&1
           npm run typecheck > "$dir/types.log" 2>&1 || { head -30 "$dir/types.log" | cut -c1-320; exit 1; }
-          node --test tests/sic-{facet-growth,nested-passage}-reading.test.ts > "$dir/transfer.log" 2>&1 || { head -65 "$dir/transfer.log"; exit 1; }
+          node --test tests/sic-{facet-growth,nested-passage}-reading.test.ts $(find tests -name sic-temporal-reading.test.ts) > "$dir/transfer.log" 2>&1 || { head -65 "$dir/transfer.log"; exit 1; }
           tail -10 "$dir/transfer.log"
       - name: Build and replay the ordinary SIC timeline from L1
         if: ${{ !contains(github.event.head_commit.message, '[proposals]') }}
@@ -45,7 +48,7 @@ jobs:
           "$RUNNER_TEMP/browser-runtime/node_modules/.bin/playwright" install chromium >> "$dir/playwright.log" 2>&1
           npm run build > "$dir/build.log" 2>&1 || { tail -32 "$dir/build.log" | cut -c1-260; exit 1; }
           sha256sum dist/index.html dist/assets/*js > "$dir/bundle.sha256"
-          node scripts/verify-sic-lot1-ordinary.mjs browser "$dir" ISOS,GIGO
+          node scripts/verify-sic-lot1-ordinary.mjs browser "$dir" EVAS
       - name: Check shared admissions and retained witnesses
         if: ${{ always() && !contains(github.event.head_commit.message, '[proposals]') }}
         run: |
@@ -55,7 +58,7 @@ jobs:
           node scripts/verify-sic-integration-retained.mjs > "$dir/integration.json"
           node scripts/validate-sic-clarity-lot-3-admissions.mjs > "$dir/lot3.log"
           shopt -s nullglob
-          node --test --test-concurrency=1 tests/sic-exact-field-{catalogue,reviews}.test.mjs tests/sic-lot1-grip.test.* tests/sic-clarity-lot-1-recovery.test.mjs > "$dir/protected.log" 2>&1 || { tail -50 "$dir/protected.log" | cut -c1-250; exit 1; }
+          node --test --test-concurrency=1 tests/sic-exact-field-{catalogue,reviews}.test.mjs tests/sic-lot1-grip.test.* tests/sic-clarity-lot-1-recovery.test.mjs tests/sic-esct-g-escort-admission.test.mjs > "$dir/protected.log" 2>&1 || { tail -50 "$dir/protected.log" | cut -c1-250; exit 1; }
           tail -10 "$dir/protected.log"
       - name: Compare ordinary tests against the unchanged production baseline
         if: ${{ always() && !contains(github.event.head_commit.message, '[proposals]') }}

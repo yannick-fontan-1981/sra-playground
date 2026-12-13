@@ -2,7 +2,7 @@ name: SIC lot 3 · S26 · Intégration des producteurs
 on:
   push:
     branches: [codex/sic-clarity-lot-3]
-    paths: ['docs/diagnostics/sic-clarity-lot-3/integrate-26.json']
+    paths: ['docs/diagnostics/sic-clarity-lot-3/integrate-26.json', 'scripts/verify-sic-integration-retained.mjs']
 permissions:
   contents: read
   actions: read
@@ -50,6 +50,7 @@ jobs:
           name: s26-contracts
           path: ${{ runner.temp }}/sic-clarity-lot-3/validation
   basis:
+    if: ${{ !contains(github.event.head_commit.message, '[catalogues-only]') }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4

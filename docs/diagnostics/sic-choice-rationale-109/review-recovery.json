@@ -29,7 +29,7 @@
     },
     {
       "path": "src/sic/observed-actor-composition.ts",
-      "sha256": "e4b50bec176f0418004ea0c65cec192fe54a5e38da8d1a32e88ed7776ac5a2d2"
+      "sha256": "96d978a7caf92e6d078ce5de9ca9f8160b23029f1057411aed1549fc5dcbbbbe"
     },
     {
       "path": "src/sic/test-prepared-effects.ts",
@@ -41,7 +41,7 @@
     },
     {
       "path": "src/sic/reasoning-english.ts",
-      "sha256": "c37876ad2d6c869fad822e045ac5525d136c85d6d98ea50ab89ecb1794c3c02d"
+      "sha256": "a1fe80fd660b810537bb2261bc4c249cd5d2d129b6d4ec7935a3057472a3c0d2"
     },
     {
       "path": "src/sic/resolution-language-en.ts",
@@ -49,7 +49,7 @@
     },
     {
       "path": "src/sic/resolution-summary.ts",
-      "sha256": "d1059563c221c9aee2734c94638ad52f7d24203771740b6fdb86e7280fc8947d"
+      "sha256": "6f73914287d508baa3cee7a751e93ca8468ba27c4c111d072eb8a4dd1286f682"
     },
     {
       "path": "src/sic/recovery-return.ts",

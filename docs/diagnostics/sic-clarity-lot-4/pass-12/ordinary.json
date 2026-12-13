@@ -1,0 +1,192 @@
+{
+  "sha": "367b3205d3baaa64fd227c25272276c52d6f851f",
+  "entryScripts": [
+    "/assets/index-Dg9G2xtu.js"
+  ],
+  "rows": [
+    {
+      "game": "GRIL",
+      "levels": 6,
+      "actions": 74,
+      "actionCounts": [
+        5,
+        5,
+        8,
+        8,
+        13,
+        35
+      ],
+      "composed": 185,
+      "orange": 37,
+      "absent": 0,
+      "counts": {
+        "reason": [
+          56,
+          18,
+          0
+        ],
+        "expectation": [
+          69,
+          5,
+          0
+        ],
+        "result": [
+          60,
+          14,
+          0
+        ]
+      },
+      "changes": 185,
+      "lost": 0,
+      "gained": 185,
+      "links": 12,
+      "proofs": 14,
+      "certified": 185,
+      "certifiedRendered": 185,
+      "otherComposed": 0,
+      "otherPrewritten": 0,
+      "verdict": "VICTORY",
+      "orangeActions": {
+        "Why": [
+          3,
+          4,
+          8,
+          9,
+          13,
+          14,
+          16,
+          21,
+          22,
+          24,
+          29,
+          30,
+          32,
+          35,
+          67,
+          69,
+          71,
+          73
+        ],
+        "Check": [
+          5,
+          10,
+          18,
+          26,
+          39
+        ],
+        "Observed": [
+          2,
+          5,
+          7,
+          10,
+          12,
+          15,
+          18,
+          20,
+          23,
+          26,
+          28,
+          31,
+          34,
+          39
+        ]
+      },
+      "fullyComposed": 42,
+      "P11": 4.5,
+      "P12": 4.5
+    },
+    {
+      "game": "SERI",
+      "levels": 6,
+      "actions": 54,
+      "actionCounts": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        34
+      ],
+      "composed": 146,
+      "orange": 16,
+      "absent": 0,
+      "counts": {
+        "reason": [
+          54,
+          0,
+          0
+        ],
+        "expectation": [
+          54,
+          0,
+          0
+        ],
+        "result": [
+          38,
+          16,
+          0
+        ]
+      },
+      "changes": 146,
+      "lost": 0,
+      "gained": 146,
+      "links": 3,
+      "proofs": 5,
+      "certified": 142,
+      "certifiedRendered": 108,
+      "otherComposed": 38,
+      "otherPrewritten": 0,
+      "verdict": "VICTORY",
+      "orangeActions": {
+        "Why": [],
+        "Check": [],
+        "Observed": [
+          28,
+          31,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          45,
+          50,
+          51,
+          52,
+          53,
+          54
+        ]
+      },
+      "fullyComposed": 38,
+      "P11": 4.5,
+      "P12": 4.3
+    }
+  ],
+  "totals": {
+    "levels": 12,
+    "actions": 128,
+    "composed": 331,
+    "orange": 53,
+    "absent": 0,
+    "changes": 331,
+    "lost": 0,
+    "gained": 331,
+    "links": 15,
+    "proofs": 19,
+    "certified": 327,
+    "certifiedRendered": 293,
+    "otherComposed": 38,
+    "otherPrewritten": 0
+  },
+  "timing": {
+    "parallel": 1,
+    "replayMs": 77305,
+    "elapsedMs": 160219
+  },
+  "merged": "d36ce50e8978a898c4e5e0e3ce7e0e3ceec5e462",
+  "tree": "8f08dcb0b87b8068cb8b82263afb49071b1e960f",
+  "version": 395,
+  "source": "54e969a0722452aee7cc918ad81ec84a23ecf216"
+}

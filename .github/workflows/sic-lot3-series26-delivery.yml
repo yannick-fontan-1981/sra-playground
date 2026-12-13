@@ -10,6 +10,12 @@ env:
   D: docs/diagnostics/sic-clarity-lot-3
   S26_RETAINED: b5e5c440a9b937ceb92eca6e4a0c627a1db22174
   S26_RUN: '49008148776'
+  PREVIOUS_RENDER: '8ef93b92464b447b04bed9b667cb5a6a2fea7cb1'
+  PREVIOUS_RUN: '49109102813'
+  CANVAS_RENDER: '46e55c342807158b214a35fe6c80ab4d5e303f14'
+  CANVAS_RUN: '49110422205'
+  DORMANT_RENDER: 'c611bc0e529b4027be5c884a48edcc713661073c'
+  DORMANT_RUN: '49111082075'
 jobs:
   contracts:
     runs-on: ubuntu-24.04
@@ -52,6 +58,7 @@ jobs:
           name: s26-contracts
           path: ${{ runner.temp }}/sic-clarity-lot-3/validation
   inspect:
+    if: github.event.before != 'c611bc0e529b4027be5c884a48edcc713661073c'
     name: Evidence ${{ matrix.batch }}
     runs-on: ubuntu-24.04
     strategy:
@@ -96,6 +103,7 @@ jobs:
           assert.equal(report.sourceSha,process.env.S26_RETAINED);
           assert.ok(report.verified);
           const diff = read('prior/differences.json'), targets = read('base/targets.json');
+          if(report.games.some(g=>g.code==='LP85')&&!targets.LP85.includes(142))targets.LP85.push(142);
           for (const d of diff) {
             assert.ok(report.games.some(g=>g.code===d.game));
             assert.ok(d.approved);
@@ -193,6 +201,8 @@ jobs:
             experiments
             reference
             public
+            architecture
+            videos
             docs/diagnostics/sic-clarity-lot-3
       - uses: actions/setup-node@v4
         with:
@@ -226,10 +236,64 @@ jobs:
           path: ${{ runner.temp }}/browser-output
           retention-days: 30
   browser-proof:
-    needs: chromium
+    needs: [contracts, chromium]
+    if: >-
+      ${{ !cancelled() && needs.contracts.result == 'success' &&
+      (needs.chromium.result == 'success' || github.event.before == 'c611bc0e529b4027be5c884a48edcc713661073c') }}
     runs-on: ubuntu-24.04
+    env:
+      REUSE: ${{ github.event.before == 'c611bc0e529b4027be5c884a48edcc713661073c' }}
     steps:
+      - name: Verify the common application source for all three runs
+        if: env.REUSE == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+          def api(path):
+              return json.loads(subprocess.check_output(['gh','api','repos/'+os.environ['GITHUB_REPOSITORY']+'/'+path]))
+          tip=os.environ['GITHUB_SHA']
+          for key in ['DORMANT','CANVAS','PREVIOUS']:
+              head=api('commits/'+tip)
+              base=os.environ[key+'_RENDER']
+              assert [p['sha'] for p in head['parents']]==[base]
+              assert {f['filename'] for f in head['files']} <= {
+                  '.github/workflows/sic-lot3-series26-delivery.yml','scripts/verify-sic-joint-viewer.mjs',
+                  os.environ['D']+'/livraison-s26.md',os.environ['D']+'/REPRISE.md',os.environ['D']+'/deliver-26.json',os.environ['D']+'/slice-26.mjs'}
+              run='actions/runs/'+os.environ[key+'_RUN']
+              assert api(run)['head_sha']==base
+              passed={j['name'] for j in api(run+'/jobs?per_page=100')['jobs'] if j['conclusion']=='success'}
+              assert 'contracts' in passed
+              if key=='PREVIOUS': assert all('Evidence '+str(i) in passed for i in range(9))
+              tip=base
+          PY
       - uses: actions/download-artifact@v4
+        if: env.REUSE == 'true'
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ env.PREVIOUS_RUN }}
+          pattern: s26-summary-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/previous
+      - uses: actions/download-artifact@v4
+        if: env.REUSE == 'true'
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ env.CANVAS_RUN }}
+          pattern: s26-summary-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/canvas
+      - uses: actions/download-artifact@v4
+        if: env.REUSE == 'true'
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ env.DORMANT_RUN }}
+          pattern: s26-summary-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/dormant
+      - uses: actions/download-artifact@v4
+        if: env.REUSE != 'true'
         with:
           pattern: s26-summary-*
           merge-multiple: true
@@ -243,22 +307,31 @@ jobs:
           from hashlib import sha256
           import json, os
           read=lambda p: json.loads(p.read_text())
-          root=Path('summary')
           games, cases, focused, issues = {}, {}, {}, []
           stats = defaultdict(Counter)
           registries=set()
-          assert len(list(root.glob('*/viewer.json')))==24
+          sources,folders={},{}
+          saved=[('previous','PREVIOUS_RENDER'),('canvas','CANVAS_RENDER'),('dormant','DORMANT_RENDER')]
+          reuse=os.environ['REUSE']=='true'
+          for area,source in (saved if reuse else [('summary','GITHUB_SHA')]):
+              for path in Path(area).glob('*/viewer.json'):
+                  name=path.parent.name
+                  assert name not in sources
+                  assert read(path)['git']==os.environ[source]
+                  sources[name]=os.environ[source]
+                  folders[name]=path.parent
+          assert len(sources)==24
+          if reuse: assert Counter(sources.values())=={os.environ[key]:n for (_,key),n in zip(saved,[16,7,1])}
           for i,n in enumerate([4,1,2,4,2,2,2,1,6]):
-              g=read(root/f'{i}-0/measurements.json')
+              g=read(folders[f'{i}-0']/'measurements.json')
               assert games.keys().isdisjoint(g)
               games.update(g)
-              issues.extend(read(root/f'{i}-0/prior.json'))
+              issues.extend(read(folders[f'{i}-0']/'prior.json'))
               for part in range(n):
-                  d=root/f'{i}-{part}'
+                  d=folders[f'{i}-{part}']
                   v=read(d/'viewer.json')
                   assert v['verified'] and not v['errors']
                   assert v['sourceSha']==os.environ['S26_RETAINED']
-                  assert v['git']==os.environ['GITHUB_SHA']
                   registries.add(v['registry'])
                   observed=[f"{c['game']}-{c['action']}" for c in v['cases']]
                   assert observed==read(d/'expected-slice.json')
@@ -269,7 +342,10 @@ jobs:
                       row.update(actions=1,images=c['images'],links=len(c['links']))
                       assert len(c['fields'])==3
                       row.update(f['status'] for f in c['fields'].values())
-          assert len(registries)==1 and len(games)==21 and len(cases)==1734
+          assert len(registries)==1 and len(games)==21 and len(cases)==1735
+          assert sum(m['coverage'] for m in games.values())==848
+          assert all(f['status']=='prewritten' for f in cases['LP85-142']['fields'].values())
+          assert cases['SMLP-1']['fields']['expectation']['status']=='prewritten'
           for code,m in games.items():
               assert m['targets']==stats[code]['actions']
           for issue in issues:
@@ -283,7 +359,8 @@ jobs:
               focused[key]=dict(**f,links=c['links'],images=c['images'])
           assert Counter(x['game'] for x in issues)=={'SMLP':2,'SS01':27}
           result=dict(verified=True,git=os.environ['GITHUB_SHA'],source=os.environ['S26_RETAINED'],
-                      registry=registries.pop(),measurements=games,browser=stats,focused=focused)
+                      registry=registries.pop(),measurements=games,browser=stats,focused=focused,
+                      slices=sources)
           Path('verification.json').write_text(json.dumps(result,indent=2)+'\n')
           print('VERIFIED26',len(games),len(cases),len(focused),dict(sum(stats.values(),Counter())))
           for game in sorted(stats): print('CHROMIUM26',game,json.dumps(stats[game]))

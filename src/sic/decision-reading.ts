@@ -1,3 +1,5 @@
+import { captureContact, contactCandidate } from './contact-observation.ts';
+import reviewedContacts from './contact-observation-reviews.json' with { type: 'json' };
 import { restoredReading } from './load-join.ts';
 import { priorPreviewForm } from './preview-compatibility.ts';
 import { captureLoad, loadCandidate, type LoadProof } from './load-reading.ts';
@@ -19,9 +21,13 @@ import certificates from './decision-reading-reviews.json' with { type: 'json' }
 
 import { facetGrowthReading } from './facet-growth-reading.ts';
 import { nestedPassageReading } from './nested-passage-reading.ts';
+import { temporalReading } from './temporal-reading.ts';
+import temporalReviews from './temporal-reading-reviews.json' with { type: 'json' };
 import spatialReviews from './spatial-reading-reviews.json' with { type: 'json' };
 
+const contacts = new Set<string>(reviewedContacts);
 const loads = new Set<string>(reviewedLoads);
+const temporal = new Set<string>(temporalReviews);
 const spatial = new Set<string>(spatialReviews);
 const signed = new Set<string>(certificates);
 type Command = { id: number; data?: { x: number; y: number } };
@@ -29,6 +35,7 @@ type Fields = Partial<Record<FieldInput['field'], Clause>>;
 export type DecisionReading = {
   readonly command: Command;
   readonly fields: Fields;
+  readonly contact?: ReturnType<typeof captureContact>;
   readonly load?: LoadProof;
   readonly comparison?: { readonly before: NativeRows; readonly after: NativeRows; readonly spatial?: boolean };
 };
@@ -37,7 +44,7 @@ const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b)
 
 // No return, verdict or later action can enter either intent channel.
 function intention(choice: CapturedChoiceRationale, command: Command, before: NativeRows) {
-  return facetGrowthReading(choice, command, before) ?? nestedPassageReading(choice, command, before)
+  return temporalReading(choice, command, before) ?? facetGrowthReading(choice, command, before) ?? nestedPassageReading(choice, command, before)
     ?? gripReading(choice, command, before) ?? circuitReading(choice, command, before) ?? remoteIntent(choice, command, { frame: before });
 }
 
@@ -45,12 +52,17 @@ function intention(choice: CapturedChoiceRationale, command: Command, before: Na
  * A crop around the button cannot establish a change in the tool's outline. */
 export function captureReading(choice: CapturedChoiceRationale | undefined, receipt: DirectionalReturn,
   before?: NativeRows, after?: NativeRows, frames?: readonly NativeRows[]): DecisionReading | undefined {
+  if (choice && before?.length && choice.criterion.startsWith('ordered_contact.')) {
+    const contact = captureContact(choice, receipt, before, after, frames);
+    if (contact) return { command: { id: receipt.command }, fields: {}, contact };
+    return;
+  }
   if (choice && before?.length && choice.criterion.startsWith('sequential_carry_detail.')) {
     const load = captureLoad(choice, receipt, before, after, frames);
     if (load) return { command: { id: receipt.command }, fields: {}, load };
     return;
   }
-  if (!choice || !before?.length || !/^(remote|panel|input|prepared|replay|circuit|coverage|exchange|facets|nested-passage)\./.test(choice.criterion)) return;
+  if (!choice || !before?.length || !/^(remote|panel|input|prepared|replay|circuit|coverage|exchange|facets|nested-passage|lit-route)\./.test(choice.criterion)) return;
   const at = choice.capturedAt, click = receipt.clickPosition;
   if (!at || at.sequence + 1 !== receipt.sequence || at.level !== receipt.fromLevel
     || !at.observationRef.startsWith(receipt.sessionId + ':epoch:' + at.level + ':revision:')
@@ -67,7 +79,8 @@ export function captureReading(choice: CapturedChoiceRationale | undefined, rece
     && returned === receipt.sessionId + ':epoch:' + at.level + ':revision:' +
       (Number(at.observationRef.split(':revision:').at(-1)?.split(':')[0]) + 1) + ':frame:' + fingerprint(after)) {
     const grip = gripReading(choice, command, before, after)?.result;
-    const geometry = facetGrowthReading(choice, command, before, after)?.result
+    const geometry = temporalReading(choice, command, before, after, frames)?.result
+      ?? facetGrowthReading(choice, command, before, after)?.result
       ?? nestedPassageReading(choice, command, before, after)?.result;
     if (grip) comparison = { before, after };
     else if (geometry) comparison = { before, after, spatial: true };
@@ -126,7 +139,7 @@ function presentCaptured(input: FieldInput, reading?: DecisionReading): Explanat
   if (digest && signed.has(digest)) return { status: 'composed_qualified', text: renderSentence(input.clause!, input.palette ?? []),
     variant: 'exact-' + digest };
   const candidate = readingCandidate(input, reading);
-  return candidate && (signed.has(candidate.digest) || spatial.has(candidate.digest))
+  return candidate && (signed.has(candidate.digest) || spatial.has(candidate.digest) || temporal.has(candidate.digest))
     ? { status: 'composed_qualified', text: candidate.text, variant: 'reading-' + candidate.digest } : first;
 }
 
@@ -134,6 +147,12 @@ function presentCaptured(input: FieldInput, reading?: DecisionReading): Explanat
 // signed check over the original typed choice. No fallback prose can qualify.
 export function ordinaryPresentation(input: FieldInput, reading?: DecisionReading): ExplanationPresentation {
   const first = presentCaptured(input,reading), choice = input.choice;
+  if (reading?.contact && reading.command.id === reading.contact.command) {
+    const proposal = contactCandidate(input, reading.contact, first);
+    if (proposal && contacts.has(proposal.digest)) return {
+      status: 'composed_qualified', text: proposal.text, variant: 'reading-' + proposal.digest
+    };
+  }
   if (reading?.load && choice?.facts.command === 'ACTION' + reading.command.id) {
     const proposal = loadCandidate(input,reading.load,first);
     if (proposal && loads.has(proposal.digest)) return {
