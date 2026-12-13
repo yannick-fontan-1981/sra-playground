@@ -36,7 +36,7 @@ export function preparer(scene,input,base,mode,{memoire=[],omettre=()=>false}={}
     return avis.propose.keep.includes('compatible');
   });
   trace.projections.push({essai:reflet?.action,candidates:substitutions.length,compatibles:possibles.map(h=>h.essai)});
-  let aide=()=>0,cible=()=>0;
+  let aide=()=>0,cible=()=>0,traverséeEnCours;
   const passage=[];
   for(const control of new Set(m.platforms.map(p=>p.control))){
     const pont=m.platforms.filter(p=>p.control===control).map(p=>p.cell);
@@ -84,6 +84,7 @@ export function preparer(scene,input,base,mode,{memoire=[],omettre=()=>false}={}
   }else if(!possibles.length&&passage.length===1){
     const {i,rive,pont,axe,control,portes,liens}=passage[0];
     const attente=s=>rive.has(s.actors[i])||pont.includes(s.actors[i]);
+    traverséeEnCours=attente;
     trace.choix={type:'passage',contact:control,axe,pont,portes,liens:liens.map(h=>h.cle)};
     // Coût relatif en cellules à préparer × cellules à franchir. Les deux obligations
     // en aval sont l'activation et la traversée. Une fois la rive quittée, relâcher.
@@ -112,5 +113,5 @@ export function preparer(scene,input,base,mode,{memoire=[],omettre=()=>false}={}
       if(rival.avec>retenu.avec){trace.inversion={extraction:n+1,retenu,rival};break}
     }
   }
-  return {rank,trace,inspect};
+  return {rank,trace,inspect,traverséeEnCours};
 }
