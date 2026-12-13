@@ -109,7 +109,7 @@ export function selectionShift(
   command: NativeCommand,
   peers: NativeBox[] = [],
 ) {
-  const { x, y } = command.data;
+  const { x, y } = command.data ?? {};
   if (
     command.action_ref !== 'ACTION6' ||
     x === undefined ||
@@ -129,7 +129,7 @@ export function observeRole(
   rows: NativeRows,
   next: NativeRows,
 ): VisibleRole | undefined {
-  const { x, y } = command.data;
+  const { x, y } = command.data ?? {};
   const click = command.action_ref === 'ACTION6' && x !== undefined && y !== undefined;
   const credit = after.levels_completed === before.levels_completed + 1;
   const ref = before.observation_ref,

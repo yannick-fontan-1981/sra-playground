@@ -76,10 +76,13 @@ jobs:
           pattern: rs05b-*
           path: parts
       - run: node "$I/campaign.mjs" parts all "$GITHUB_SHA"
+      - run: node "$I/compare.mjs" "$I/reference.json" audit.json . "$GITHUB_SHA"
       - uses: actions/upload-artifact@v4
         with:
           name: audit111
           path: |
             audit.json
             audit.csv
+            decisions.csv
+            coherences.csv
       - run: node "$RS/campagne.mjs" parts all "$GITHUB_SHA"

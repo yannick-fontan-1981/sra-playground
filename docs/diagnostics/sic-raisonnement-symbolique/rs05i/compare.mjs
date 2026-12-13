@@ -1,12 +1,13 @@
-// node compare.mjs H/audit.json I/audit.json <output folder>
+// node compare.mjs H/audit.json I/audit.json <output folder> <source SHA>
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { coherences } from '../../../../src/sic/coherence-library.ts';
-const [h, i, out] = process.argv.slice(2);
+const [h, i, out, sha] = process.argv.slice(2);
 const [previous, current] = [h, i].map((p) => JSON.parse(readFileSync(p)));
 assert.equal(previous.sha, '7b40db50fb4c7bd44126341d73e89d85453608d3');
-assert.equal(current.sha, '853a761b8006096af8e83026baff807f1b4ab45e');
+assert.match(sha, /^[a-f0-9]{40}$/);
+assert.equal(current.sha, sha);
 const base = new Map(previous.report.map((r) => [r.code, r]));
 const { report } = current;
 assert.equal(report.length, 111);
