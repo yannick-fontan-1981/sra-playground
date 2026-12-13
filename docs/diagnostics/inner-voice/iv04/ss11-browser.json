@@ -1,0 +1,625 @@
+{
+ "sessions": [
+  {
+   "game": "SS11",
+   "mode": "dialogue",
+   "chromium": "141.0.7390.37",
+   "budget": {
+    "targetLevels": 8,
+    "levelActionCaps": [
+     600,
+     600,
+     600,
+     600,
+     600,
+     600,
+     600,
+     600
+    ]
+   },
+   "source": "3afcb44669c400545fa3089e8a96a1c84aaa62169c88824d924089f7cbeb5758",
+   "trace": "19b509c5d7cc32e8d75fe4d20ea87fc6d87be381cdedf12d32fa7679aefe098f",
+   "observations": "0822930bc6ca1cd4ff99e130b2f36455f81cf7e2bb2b411795e113a48744b0a9",
+   "actions": 80,
+   "credits": 0,
+   "prefixes": 20,
+   "closures": [
+    1,
+    2,
+    3,
+    4,
+    10,
+    11,
+    12,
+    13,
+    16,
+    17,
+    25,
+    27,
+    35,
+    43,
+    51,
+    53,
+    61,
+    62,
+    70,
+    71
+   ],
+   "errors": [],
+   "executionMs": 23680,
+   "prepared": [
+    {
+     "n": 18,
+     "ms": 169,
+     "fields": [
+      "Prewritten explanation · What would I try from row 15, column 13?",
+      "Prewritten explanation · The plan includes 8 commands. The intended test is Left from row 15, column 13."
+     ],
+     "selected": [
+      "Prewritten explanation · The click confirmed which piece receives the controls. Continue the intended test with that piece. The measured route next reaches row 15, column 7 on the way to row 15, column 14. It has 8 commands remaining.",
+      "Prewritten explanation · Check the purple piece at row 15, column 7 before continuing to the interaction."
+     ]
+    },
+    {
+     "n": 36,
+     "ms": 399,
+     "fields": [
+      "Prewritten explanation · I have taken this route before. What would I try from row 15, column 13?",
+      "Prewritten explanation · The plan ends with Right. I tried Left at A25 as a contact test. At A27, Right already took this piece onto the mark from the same view under a different goal.",
+      "Prewritten explanation · Check what a contact test could reveal beyond that earlier entry."
+     ],
+     "selected": [
+      "Prewritten explanation · The measured route next reaches row 15, column 7 on the way to row 15, column 14. It has 8 commands remaining.",
+      "Prewritten explanation · Check the purple piece at row 15, column 7 before continuing to the interaction."
+     ]
+    },
+    {
+     "n": 54,
+     "ms": 507,
+     "fields": [
+      "Prewritten explanation · I have taken this route before. What would I try from row 15, column 13?",
+      "Prewritten explanation · I tried Left at A25 and Right at A43. The plan now ends with Space, a command I have not tried from that view.",
+      "Prewritten explanation · Keep the approach. Wait for the final command before judging the test."
+     ],
+     "selected": [
+      "Prewritten explanation · The measured route next reaches row 15, column 7 on the way to row 15, column 14. It has 8 commands remaining.",
+      "Prewritten explanation · Check the purple piece at row 15, column 7 before continuing to the interaction."
+     ]
+    }
+   ],
+   "approachPlans": 21,
+   "voiceCoverage": {
+    "question": "Question · 11 prewritten · 69 absent",
+    "answer": "Answer · 11 prewritten · 69 absent",
+    "revision": "Proposed revision · 7 prewritten · 73 absent",
+    "usedAt": "Used at · 1 prewritten · 79 absent"
+   },
+   "coverage": [
+    [
+     "Why",
+     "0",
+     "80",
+     "0"
+    ],
+    [
+     "Check",
+     "0",
+     "80",
+     "0"
+    ],
+    [
+     "Observed",
+     "0",
+     "80",
+     "0"
+    ]
+   ],
+   "frozenChecked": 160,
+   "openMs": 164,
+   "fields": "03fed6f73dc65e4b7b5d36649a2cf7202ef3e2cf8f078f039739e1b67ba5e8e3",
+   "originalChecked": 240,
+   "voice": {
+    "question": 11,
+    "answer": 11,
+    "revision": 7,
+    "usedAt": 1
+   },
+   "keyboard": [
+    [
+     17,
+     "Used at A18",
+     18
+    ],
+    [
+     18,
+     "Evidence · A17",
+     17
+    ]
+   ]
+  },
+  {
+   "game": "SS11",
+   "mode": "plain",
+   "chromium": "141.0.7390.37",
+   "budget": {
+    "targetLevels": 8,
+    "levelActionCaps": [
+     600,
+     600,
+     600,
+     600,
+     600,
+     600,
+     600,
+     600
+    ]
+   },
+   "source": "3afcb44669c400545fa3089e8a96a1c84aaa62169c88824d924089f7cbeb5758",
+   "trace": "19b509c5d7cc32e8d75fe4d20ea87fc6d87be381cdedf12d32fa7679aefe098f",
+   "observations": "0822930bc6ca1cd4ff99e130b2f36455f81cf7e2bb2b411795e113a48744b0a9",
+   "actions": 80,
+   "credits": 0,
+   "prefixes": 20,
+   "closures": [
+    1,
+    2,
+    3,
+    4,
+    10,
+    11,
+    12,
+    13,
+    16,
+    17,
+    25,
+    27,
+    35,
+    43,
+    51,
+    53,
+    61,
+    62,
+    70,
+    71
+   ],
+   "errors": [],
+   "executionMs": 23203,
+   "prepared": [
+    {
+     "n": 18,
+     "ms": 165,
+     "fields": [],
+     "selected": []
+    },
+    {
+     "n": 36,
+     "ms": 258,
+     "fields": [],
+     "selected": []
+    },
+    {
+     "n": 54,
+     "ms": 310,
+     "fields": [],
+     "selected": []
+    }
+   ],
+   "approachPlans": 21,
+   "voiceCoverage": {},
+   "coverage": [
+    [
+     "Why",
+     "0",
+     "80",
+     "0"
+    ],
+    [
+     "Check",
+     "0",
+     "80",
+     "0"
+    ],
+    [
+     "Observed",
+     "0",
+     "80",
+     "0"
+    ]
+   ],
+   "frozenChecked": 160,
+   "openMs": 152,
+   "fields": "03fed6f73dc65e4b7b5d36649a2cf7202ef3e2cf8f078f039739e1b67ba5e8e3",
+   "originalChecked": 240,
+   "voice": {},
+   "keyboard": []
+  },
+  {
+   "game": "SS11",
+   "mode": "closed",
+   "chromium": "141.0.7390.37",
+   "budget": {
+    "targetLevels": 8,
+    "levelActionCaps": [
+     600,
+     600,
+     600,
+     600,
+     600,
+     600,
+     600,
+     600
+    ]
+   },
+   "source": "3afcb44669c400545fa3089e8a96a1c84aaa62169c88824d924089f7cbeb5758",
+   "trace": "19b509c5d7cc32e8d75fe4d20ea87fc6d87be381cdedf12d32fa7679aefe098f",
+   "observations": "0822930bc6ca1cd4ff99e130b2f36455f81cf7e2bb2b411795e113a48744b0a9",
+   "actions": 80,
+   "credits": 0,
+   "prefixes": 20,
+   "closures": [
+    1,
+    2,
+    3,
+    4,
+    10,
+    11,
+    12,
+    13,
+    16,
+    17,
+    25,
+    27,
+    35,
+    43,
+    51,
+    53,
+    61,
+    62,
+    70,
+    71
+   ],
+   "errors": [],
+   "executionMs": 20618,
+   "prepared": [
+    {
+     "n": 18,
+     "ms": 149,
+     "fields": [],
+     "selected": []
+    },
+    {
+     "n": 36,
+     "ms": 152,
+     "fields": [],
+     "selected": []
+    },
+    {
+     "n": 54,
+     "ms": 268,
+     "fields": [],
+     "selected": []
+    }
+   ]
+  }
+ ],
+ "entries": [
+  {
+   "n": 16,
+   "voice": [
+    [
+     "after",
+     "question",
+     "prewritten",
+     "Prewritten explanation · Did this stop disprove the entire route?"
+    ],
+    [
+     "after",
+     "answer",
+     "prewritten",
+     "Prewritten explanation · Down left the piece at row 9, column 10. It did not reach row 10, column 10. The remaining steps are still untested in this plan."
+    ],
+    [
+     "after",
+     "revision",
+     "prewritten",
+     "Prewritten explanation · Reconsider this step and leave the destination open."
+    ]
+   ],
+   "links": [],
+   "order": [
+    "reason",
+    "expectation",
+    "result",
+    "after"
+   ]
+  },
+  {
+   "n": 17,
+   "voice": [
+    [
+     "before",
+     "question",
+     "prewritten",
+     "Prewritten explanation · What would I try from row 15, column 13?"
+    ],
+    [
+     "before",
+     "answer",
+     "prewritten",
+     "Prewritten explanation · Only the selection is authorized now. The offer includes a later test of Left from row 15, column 13."
+    ],
+    [
+     "used",
+     "usedAt",
+     "prewritten",
+     "Prewritten explanation · Used at A18 · The next plan resumes the test with the selected piece."
+    ]
+   ],
+   "links": [
+    "Used at A18"
+   ],
+   "order": [
+    "reason",
+    "before",
+    "expectation",
+    "result",
+    "used"
+   ]
+  },
+  {
+   "n": 18,
+   "voice": [
+    [
+     "before",
+     "question",
+     "prewritten",
+     "Prewritten explanation · What would I try from row 15, column 13?"
+    ],
+    [
+     "before",
+     "answer",
+     "prewritten",
+     "Prewritten explanation · The plan includes 8 commands. The intended test is Left from row 15, column 13."
+    ]
+   ],
+   "links": [
+    "Evidence · A17"
+   ],
+   "order": [
+    "reason",
+    "source",
+    "before",
+    "expectation",
+    "result"
+   ]
+  },
+  {
+   "n": 28,
+   "voice": [
+    [
+     "before",
+     "question",
+     "prewritten",
+     "Prewritten explanation · What would I try from row 15, column 7?"
+    ],
+    [
+     "before",
+     "answer",
+     "prewritten",
+     "Prewritten explanation · The plan includes 8 commands. The intended test is Left from row 15, column 7."
+    ]
+   ],
+   "links": [],
+   "order": [
+    "reason",
+    "before",
+    "expectation",
+    "result"
+   ]
+  },
+  {
+   "n": 36,
+   "voice": [
+    [
+     "before",
+     "question",
+     "prewritten",
+     "Prewritten explanation · I have taken this route before. What would I try from row 15, column 13?"
+    ],
+    [
+     "before",
+     "answer",
+     "prewritten",
+     "Prewritten explanation · The plan ends with Right. I tried Left at A25 as a contact test. At A27, Right already took this piece onto the mark from the same view under a different goal."
+    ],
+    [
+     "before",
+     "revision",
+     "prewritten",
+     "Prewritten explanation · Check what a contact test could reveal beyond that earlier entry."
+    ]
+   ],
+   "links": [],
+   "order": [
+    "reason",
+    "before",
+    "expectation",
+    "result"
+   ]
+  },
+  {
+   "n": 44,
+   "voice": [
+    [
+     "before",
+     "question",
+     "prewritten",
+     "Prewritten explanation · I have taken this route before. What would I try from row 15, column 7?"
+    ],
+    [
+     "before",
+     "answer",
+     "prewritten",
+     "Prewritten explanation · I tried Left at A35. The plan now ends with Right, a command I have not tried from that view."
+    ],
+    [
+     "before",
+     "revision",
+     "prewritten",
+     "Prewritten explanation · Keep the approach. Wait for the final command before judging the test."
+    ]
+   ],
+   "links": [],
+   "order": [
+    "reason",
+    "before",
+    "expectation",
+    "result"
+   ]
+  },
+  {
+   "n": 54,
+   "voice": [
+    [
+     "before",
+     "question",
+     "prewritten",
+     "Prewritten explanation · I have taken this route before. What would I try from row 15, column 13?"
+    ],
+    [
+     "before",
+     "answer",
+     "prewritten",
+     "Prewritten explanation · I tried Left at A25 and Right at A43. The plan now ends with Space, a command I have not tried from that view."
+    ],
+    [
+     "before",
+     "revision",
+     "prewritten",
+     "Prewritten explanation · Keep the approach. Wait for the final command before judging the test."
+    ]
+   ],
+   "links": [],
+   "order": [
+    "reason",
+    "before",
+    "expectation",
+    "result"
+   ]
+  },
+  {
+   "n": 61,
+   "voice": [
+    [
+     "after",
+     "question",
+     "prewritten",
+     "Prewritten explanation · Does staying here rule out reaching the mark?"
+    ],
+    [
+     "after",
+     "answer",
+     "prewritten",
+     "Prewritten explanation · Space left the piece at row 15, column 13. At A43, Right took the piece onto the mark from this same view."
+    ],
+    [
+     "after",
+     "revision",
+     "prewritten",
+     "Prewritten explanation · Keep the result specific to this command and position. Leave access to the mark open."
+    ]
+   ],
+   "links": [],
+   "order": [
+    "reason",
+    "expectation",
+    "result",
+    "after"
+   ]
+  },
+  {
+   "n": 63,
+   "voice": [
+    [
+     "before",
+     "question",
+     "prewritten",
+     "Prewritten explanation · I have taken this route before. What would I try from row 15, column 7?"
+    ],
+    [
+     "before",
+     "answer",
+     "prewritten",
+     "Prewritten explanation · I tried Left at A35 and Right at A51. The plan now ends with Space, a command I have not tried from that view."
+    ],
+    [
+     "before",
+     "revision",
+     "prewritten",
+     "Prewritten explanation · Keep the approach. Wait for the final command before judging the test."
+    ]
+   ],
+   "links": [],
+   "order": [
+    "reason",
+    "before",
+    "expectation",
+    "result"
+   ]
+  },
+  {
+   "n": 70,
+   "voice": [
+    [
+     "after",
+     "question",
+     "prewritten",
+     "Prewritten explanation · Does staying here rule out reaching the mark?"
+    ],
+    [
+     "after",
+     "answer",
+     "prewritten",
+     "Prewritten explanation · Space left the piece at row 15, column 7. At A53, Left took the piece onto the mark from this same view."
+    ],
+    [
+     "after",
+     "revision",
+     "prewritten",
+     "Prewritten explanation · Keep the result specific to this command and position. Leave access to the mark open."
+    ]
+   ],
+   "links": [],
+   "order": [
+    "reason",
+    "expectation",
+    "result",
+    "after"
+   ]
+  },
+  {
+   "n": 72,
+   "voice": [
+    [
+     "before",
+     "question",
+     "prewritten",
+     "Prewritten explanation · What would I try from row 14, column 14?"
+    ],
+    [
+     "before",
+     "answer",
+     "prewritten",
+     "Prewritten explanation · The plan includes 10 commands. The intended test is Up from row 14, column 14."
+    ]
+   ],
+   "links": [],
+   "order": [
+    "reason",
+    "before",
+    "expectation",
+    "result"
+   ]
+  }
+ ]
+}

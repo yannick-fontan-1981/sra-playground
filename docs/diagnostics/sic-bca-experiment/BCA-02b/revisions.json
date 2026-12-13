@@ -1,0 +1,126 @@
+[
+  {
+    "page": true,
+    "cue": "rim",
+    "linkReversal": true,
+    "commandReused": "15,54",
+    "brokenLink": "suspended",
+    "conflict": "conflict",
+    "preserved": 1,
+    "missingOther": "abstain",
+    "nextAfterInert": "48,54",
+    "framedMark": {
+      "localFalsePositive": true,
+      "matches": [
+        0,
+        1
+      ],
+      "reply": null
+    },
+    "absentUnrequestedValue": {
+      "withoutCheck": "48,40",
+      "withCheck": null,
+      "expected": "48,40"
+    },
+    "incompatibleConvention": {
+      "selected": "15,40",
+      "expected": "48,40",
+      "falseReply": true,
+      "repeatedAfterNoChange": false,
+      "otherDemandPreserved": true
+    }
+  },
+  {
+    "page": true,
+    "cue": "inset",
+    "linkReversal": true,
+    "commandReused": "15,54",
+    "brokenLink": "suspended",
+    "conflict": "conflict",
+    "preserved": 1,
+    "missingOther": "abstain",
+    "nextAfterInert": "48,54",
+    "framedMark": {
+      "localFalsePositive": true,
+      "matches": [
+        0,
+        1
+      ],
+      "reply": null
+    },
+    "absentUnrequestedValue": {
+      "withoutCheck": "48,40",
+      "withCheck": null,
+      "expected": "48,40"
+    },
+    "incompatibleConvention": {
+      "selected": "15,40",
+      "expected": "48,40",
+      "falseReply": true,
+      "repeatedAfterNoChange": false,
+      "otherDemandPreserved": true
+    }
+  },
+  {
+    "page": false,
+    "cue": "rim",
+    "linkReversal": true,
+    "commandReused": "15,54",
+    "brokenLink": "suspended",
+    "conflict": "conflict",
+    "preserved": 1,
+    "missingOther": "abstain",
+    "nextAfterInert": "48,54",
+    "framedMark": {
+      "localFalsePositive": true,
+      "matches": [
+        0,
+        1
+      ],
+      "reply": null
+    },
+    "absentUnrequestedValue": {
+      "withoutCheck": "48,40",
+      "withCheck": null,
+      "expected": "48,40"
+    },
+    "incompatibleConvention": {
+      "selected": "15,40",
+      "expected": "48,40",
+      "falseReply": true,
+      "repeatedAfterNoChange": false,
+      "otherDemandPreserved": true
+    }
+  },
+  {
+    "page": false,
+    "cue": "inset",
+    "linkReversal": true,
+    "commandReused": "15,54",
+    "brokenLink": "suspended",
+    "conflict": "conflict",
+    "preserved": 1,
+    "missingOther": "abstain",
+    "nextAfterInert": "48,54",
+    "framedMark": {
+      "localFalsePositive": true,
+      "matches": [
+        0,
+        1
+      ],
+      "reply": null
+    },
+    "absentUnrequestedValue": {
+      "withoutCheck": "48,40",
+      "withCheck": null,
+      "expected": "48,40"
+    },
+    "incompatibleConvention": {
+      "selected": "15,40",
+      "expected": "48,40",
+      "falseReply": true,
+      "repeatedAfterNoChange": false,
+      "otherDemandPreserved": true
+    }
+  }
+]

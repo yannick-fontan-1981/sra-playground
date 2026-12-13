@@ -1,0 +1,13 @@
+# IV-07 · Frontière de niveau et expérience supplémentaire
+
+**Constat postérieur au gel initial.** La session locale complète à e515c3e3 dépasse le geste 80. Le collecteur hérité d'IV-05 supposait un delta de pixels puis un verdict de contrôle dans le même niveau. Ces deux objets peuvent manquer au crédit. Deux tentatives interrompues, d'abord sur totalPixels puis sur matched. Dans la copie jetable, laisser le delta absent, ne pas rechercher l'arrivée sur le nouveau plateau et accepter une absence de contrôle uniquement au crédit officiel. Tous les autres contrôles et le compteur de niveaux natif demeurent. Repartie à froid, la session locale reçoit un crédit au geste 82 en 30 séries, empreinte 1d13ad90a422b6bee1ea86b01aa64a38fd465cdb671be3e412ef308f03aaa37f. Le journal consigne désormais aussi, hors décision, la case modifiée à distance et le support.
+
+**Qualification technique.** Relancer les vingt bras complets sur un SHA unique. Conserver à part [le lancement incomplet](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48994555415). Aucun changement des prévisions ou du comportement des vingt bras. Le coût réalisé de la suite est 29, supérieur à la prévision de 27. La projection du motif à la sortie du contrôle échoue sur les coins, ce qui limite la portée du prédicteur.
+
+**Gel de trois diagnostics supplémentaires après découverte du crédit, avant leur exécution.** Même autorité, mêmes preuves, plafond et mécanismes de contrôle. Ils ne comptent pas comme validations indépendantes du premier pronostic.
+
+- defer suspend la première priorité une seule fois. Laisser le geste ordinaire défaire spontanément l'échange, puis employer à nouveau le même classement. Si l'inversion a seulement coûté un aller-retour, prévoir un crédit en 84 gestes, avec un risque d'inaccessibilité dû au pas contredit. Comparer à 82. Une égalité ou une amélioration réfute le gain de conservation immédiate sur ce critère.
+- once relâche la priorité après sa première application. Attendu que la simple conservation pendant un geste ne suffise pas au crédit.
+- handoff rend la main dès qu'un échange entre les acteurs a amené le second sur le contrôle. Mesurer si le spécialiste peut terminer seul. Crédit plausible si l'autre acteur est déjà disponible pour rejoindre sa marque, incertain si le second libère le contrôle avant le dépôt de l'objet. Séparer le maintien utile et la nécessité de chaque intervention.
+
+Aucun rejeu actif de la réserve. Mesurer la première décision différente, les deux extrémités et le reste de l'image, le maintien, le déplacement du premier acteur de l'autre côté, le coût de la fin et le crédit. Ne pas déduire la nécessité du maintien final de sa seule présence.

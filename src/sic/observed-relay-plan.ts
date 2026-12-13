@@ -32,6 +32,7 @@ export type RelayModel = {
   keepSubjectOnControl?: boolean;
   activeActor?: number;
   linkedControls?: boolean;
+  actorPiston?:boolean;
   observedPistons?: Readonly<Record<number,number>>;
   sinkingSubjects?:boolean;
   observedLoadSupport?:boolean;
@@ -112,9 +113,19 @@ function shift(m:RelayModel,before:RelayState,moves:ReadonlyMap<number,number>,s
   for(const gate of closing){
     const axis=m.observedPistons?.[gate.cell];
     if(axis===undefined)return;
-    // A piston hypothesis can move a verified load. Other struck bodies
-    // require a separate contact model and cannot authorize this projection.
-    if(!after.loads.includes(gate.cell))return;
+    // An actor can relay the same impulse to an adjacent chain only in a
+    // field which explicitly hypothesizes that coupling. Check its return.
+    if(!after.loads.includes(gate.cell)){
+      const index=after.actors.indexOf(gate.cell);
+      if(!m.actorPiston||index<0)return;
+      const next=gate.cell+axis;
+      let end=next;
+      while(after.loads.includes(end))end+=axis;
+      if(blocked(m,after,end)||occupied(after,end)||!stands(m,after,end))return;
+      if(next!==end)after.loads[after.loads.indexOf(next)]=end;
+      after.actors[index]=next;
+      continue;
+    }
     let destination=gate.cell+axis;
     while(after.loads.includes(destination))destination+=axis;
     if(blocked(m,after,destination)||occupied(after,destination))return;

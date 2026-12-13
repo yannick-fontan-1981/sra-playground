@@ -1,0 +1,197 @@
+{
+ "schema": "iv04.life.v1",
+ "palette": [
+  "#FFFFFF",
+  "#CCCCCC",
+  "#999999",
+  "#666666",
+  "#333333",
+  "#000000",
+  "#E53AA3",
+  "#FF7BCC",
+  "#F93C31",
+  "#1E93FF",
+  "#88D8F1",
+  "#FFDC00",
+  "#FF851B",
+  "#921231",
+  "#4FCC30",
+  "#A356D6"
+ ],
+ "actions": 46,
+ "byLevel": [
+  14,
+  14,
+  18
+ ],
+ "credits": 3,
+ "trajectory": "a95a75d767fde4337cf208a25fbe1cf30741394e1bf8362ff3966b09e229771b",
+ "acquired": 6,
+ "attached": 6,
+ "links": [
+  [
+   37,
+   38
+  ],
+  [
+   45,
+   46
+  ]
+ ],
+ "additions": {
+  "question": {
+   "prewritten": 2,
+   "absent": 44
+  },
+  "answer": {
+   "prewritten": 2,
+   "absent": 44
+  },
+  "revision": {
+   "prewritten": 2,
+   "absent": 44
+  },
+  "usedAt": {
+   "prewritten": 2,
+   "absent": 44
+  }
+ },
+ "series": [
+  {
+   "actions": 14,
+   "hash": "78034ebe7e2c26f78d17b6ad1037ab4c463e72fa9718171658cbf68efae8a056"
+  },
+  {
+   "actions": 14,
+   "hash": "022523ef2dc5ca0e6aea1fd108a53a60aea9568c5c986ef322d8d6d8c99a60ef"
+  },
+  {
+   "actions": 18,
+   "hash": "a95a75d767fde4337cf208a25fbe1cf30741394e1bf8362ff3966b09e229771b"
+  }
+ ],
+ "plans": "7a4b6dac322a876dc37657381044e4445a22b3c4b44e05b771365044f2cc246d",
+ "fields": "828a37dfb1fd0ac6de4b54fde0032c9bf4128bedef3c3bdf95ee18c147294374",
+ "moments": [
+  {
+   "action": 35,
+   "why": "An earlier delivery matched these marks in a different orientation. Test the separate control to see if it turns the selected piece’s marks.",
+   "check": "Look for the same marks at rotated positions within the piece.",
+   "verdicts": {
+    "turn": "confirmed",
+    "fit": "contradicted",
+    "delivery": "not-tested"
+   }
+  },
+  {
+   "action": 36,
+   "why": "The current orientation misses a match already observed. Use the control that was seen turning the marks to bring them toward that orientation.",
+   "check": "The same piece should stay in place while its marks make a quarter turn clockwise.",
+   "verdicts": {
+    "turn": "confirmed",
+    "fit": "contradicted",
+    "delivery": "not-tested"
+   }
+  },
+  {
+   "action": 37,
+   "why": "The current orientation misses a match already observed. Use the control that was seen turning the marks to bring them toward that orientation.",
+   "check": "The same piece should stay in place while its marks make a quarter turn clockwise.",
+   "after": {
+    "question": "The marks now fit. Have I filled the original frame?",
+    "answer": "The piece is still where I selected it. The original frame is still open.",
+    "revision": "Keep the match. Check for the marks inside that frame when I deliver the piece."
+   },
+   "verdicts": {
+    "turn": "confirmed",
+    "fit": "confirmed",
+    "delivery": "not-tested"
+   },
+   "usedAt": [
+    {
+     "level": 3,
+     "action": 38,
+     "use": "The delivery compares these marks with the model for the original frame."
+    }
+   ]
+  },
+  {
+   "action": 38,
+   "why": "An earlier delivery linked this arrangement of internal marks to this type of frame. The candidate frame is at row 8, column 40.",
+   "check": "Check whether the piece’s marks leave its original position and appear inside the selected frame.",
+   "verdicts": {
+    "fit": "confirmed",
+    "delivery": "confirmed"
+   },
+   "source": {
+    "level": 3,
+    "action": 37
+   }
+  },
+  {
+   "action": 45,
+   "why": "The current orientation misses a match already observed. Use the control that was seen turning the marks to bring them toward that orientation.",
+   "check": "The same piece should stay in place while its marks make a quarter turn clockwise.",
+   "after": {
+    "question": "The marks now fit. Have I filled the original frame?",
+    "answer": "The piece is still where I selected it. The original frame is still open.",
+    "revision": "Keep the match. Check for the marks inside that frame when I deliver the piece."
+   },
+   "verdicts": {
+    "turn": "confirmed",
+    "fit": "confirmed",
+    "delivery": "not-tested"
+   },
+   "usedAt": [
+    {
+     "level": 3,
+     "action": 46,
+     "use": "The delivery compares these marks with the model for the original frame."
+    }
+   ]
+  },
+  {
+   "action": 46,
+   "why": "An earlier delivery linked this arrangement of internal marks to this type of frame. The candidate frame is at row 8, column 58.",
+   "check": "Check whether the piece’s marks leave its original position and appear inside the selected frame.",
+   "verdicts": {
+    "fit": "confirmed",
+    "delivery": "confirmed"
+   },
+   "source": {
+    "level": 3,
+    "action": 45
+   }
+  }
+ ],
+ "withoutAction": [
+  {
+   "constructed": true,
+   "frame": "81031a30f6b15dfc51cc6e85ef625328fd63e7fffa7e4dfcef70db3201dd1452",
+   "matches": 1,
+   "dialogue": {
+    "suspended": true,
+    "question": "Is this still the frame I chose?",
+    "answer": "The matching pattern is visible elsewhere. The original frame is gone.",
+    "revision": "Suspend delivery until I can identify the original frame."
+   }
+  },
+  {
+   "constructed": true,
+   "frame": "017f448d3d22d1de7b67f05553dcc442fc8a5d4b3960d2e82ebeac38a06196c2",
+   "matches": 2,
+   "dialogue": {
+    "suspended": true,
+    "question": "Is this still the frame I chose?",
+    "answer": "Several frames match the pattern. None is the original frame.",
+    "revision": "Suspend delivery until I can identify the original frame."
+   }
+  }
+ ],
+ "timing": {
+  "node": "v24.22.3",
+  "elapsedMs": 14778,
+  "prepareMs": 101.744,
+  "acquireMs": 34.703
+ }
+}

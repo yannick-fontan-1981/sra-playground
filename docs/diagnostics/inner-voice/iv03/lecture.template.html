@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inner Voice · IV-03</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:960px;padding:1.5rem;color:#f5f6f7;background:#10191e;font:16px/1.5 system-ui,sans-serif}
+header,nav,.row,.group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,.row{justify-content:space-between}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.55rem,4vw,2.35rem);letter-spacing:-.04em}h2{font-size:1.5rem}
+header small,summary{color:#81e1d2}header{border-bottom:1px solid #42545b;padding-bottom:1rem;margin-bottom:1.25rem}
+nav,.row{margin-block:1rem}button,select{background:#1b2a32;color:#d8e7ee;border:1px solid #45585f;padding:.46rem .72rem;border-radius:.45rem;font:inherit;cursor:pointer}
+button[aria-pressed=true]{background:#93e7d5;border-color:#93e7d5;color:#0c2827}
+button:hover{border-color:#a9e7f1}button:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #fff}
+button:disabled{opacity:.45;cursor:default}section{padding:1rem 1.25rem;background:#17242b;border-radius:.8rem}
+dl{display:grid;grid-template-columns:10rem minmax(0,1fr);margin:0}
+dt,dd{padding:.9rem .25rem;border-bottom:1px solid #35444c;margin:0}
+dt{font-weight:600}dt small{display:block;font-weight:400;font-size:.74rem}dd{line-height:1.6}
+.orange{color:#ffbd79}.white{color:#fff}.iv{background:#21353b}
+.muted,footer{font-size:.9rem;color:#b2c2cc}.plan{margin:.35rem 0 1rem;color:#98e8d7}
+details,footer{margin-top:1rem;overflow-wrap:anywhere}summary{cursor:pointer}code{color:#d9e8ee}
+#milestones button{padding:.35rem .65rem;font-size:.9rem}#jump{max-width:100%}
+@media(max-width:620px){body{padding:.9rem}section{padding:.8rem}dl{display:block}dt{padding-bottom:0;border:0}dd{padding-top:.35rem}dt small{display:inline;padding-left:.5rem}button,select{font-size:.92rem}}
+</style>
+<header><div><small>SRA PLAYGROUND　/　LABORATOIRE IV-03</small><h1>Inner Voice</h1></div><p class="muted">Resolution Summary · relecture expérimentale</p></header>
+<nav id="games" aria-label="Session"></nav>
+<div class="row"><div class="group"><button id="prev" aria-label="Précédent">←</button><select id="jump" aria-label="Geste"></select><button id="next" aria-label="Suivant">→</button></div><div class="group" id="phase"></div></div>
+<nav id="milestones" aria-label="Repères"></nav>
+<section id="panel" aria-live="polite"></section>
+<footer>Les phrases orange sont préécrites. Seules les admissions existantes sont en blanc. « Avant » montre l’offre et les éléments disponibles au choix. « Après » ajoute le retour. « Réemploi » consulte les décisions ultérieures de la même session. Les liens portent sur le fait utilisé, sans attribuer le choix à la lecture du texte.</footer>
+<script>
+const sessions=/*RECEIPTS*/;
+const el=id=>document.getElementById(id);
+function add(parent,tag,text,cls){
+  const node=document.createElement(tag);node.textContent=text;if(cls)node.className=cls;parent.append(node);return node;
+}
+function button(parent,text,fn,active){
+  const b=add(parent,'button',text);b.onclick=fn;
+  if(active!==undefined)b.setAttribute('aria-pressed',active);return b;
+}
+let g=0,i=0,phase=0;
+function choose(index,n,when=0){
+  const data=sessions[index];
+  g=index;i=data.rows.findIndex(row=>row.n===(n??data.focus));phase=when;paint();
+}
+function paint(){
+  const data=sessions[g],r=data.rows[i],ref=data.unit+r.n;
+  el('games').replaceChildren();
+  sessions.forEach((s,k)=>button(el('games'),s.name,()=>choose(k,[1,2].includes(k)&&[1,2].includes(g)&&s.rows[i]?r.n:undefined,0),k===g));
+  const select=el('jump');select.replaceChildren();
+  data.rows.forEach((x,j)=>{const opt=add(select,'option',data.unit+x.n);opt.selected=j===i;});
+  select.onchange=()=>{i=select.selectedIndex;phase=0;paint()};
+  for(const [id,direction] of [['prev',-1],['next',1]]){
+    el(id).disabled=!data.rows[i+direction];el(id).onclick=()=>{i+=direction;phase=0;paint()};
+  }
+  el('phase').replaceChildren();
+  ['Avant','Après','Réemploi'].forEach((s,k)=>button(el('phase'),s,()=>{phase=k;paint()},k===phase));
+  el('milestones').replaceChildren();
+  data.landmarks.forEach(n=>button(el('milestones'),data.unit+n,()=>choose(g,n),n===r.n));
+  const node=el('panel');node.replaceChildren();
+  const top=add(node,'div','','row');add(top,'h2',ref+(r.command?' · '+r.command:''));
+  add(top,'span',data.name,'muted');
+  if(r.offer)add(node,'p','Offre conditionnelle · '+r.offer.join(' → '),'plan');
+  if(r.approach){
+    const moves=r.approach.slice(0,-1);
+    const route=new Set(moves).size===1?moves.length+' × '+moves[0]:moves.join(' → ');
+    add(node,'p','Trajet prévu · '+route+'　 Essai prévu · '+r.approach.at(-1),'plan');
+  }else if(r.release)add(node,'p','Séquence proposée · '+r.release.join(' → '),'plan');
+  const list=add(node,'dl','');list.lang='en';
+  function field(title,x,iv=false){
+    if(!x?.text)return;
+    const color=x.status==='orange'?'orange':'white';
+    const dt=add(list,'dt',title,color+(iv?' iv':''));
+    add(dt,'small',color==='orange'?'Prewritten explanation':'Qualified');
+    add(list,'dd',x.text,color+(iv?' iv':''));
+  }
+  function dialogue(f){
+    field('Question',f.question,true);field('Answer',f.answer,true);
+    field(r.revision==='applied'?'Revision':'Proposed revision',f.revision,true);
+  }
+  field('Why',r.f.why);
+  if(r.phase==='before')dialogue(r.f);
+  if(r.alsoBefore)dialogue(r.alsoBefore);
+  field('Check',r.f.check);
+  if(phase>0){
+    field('Observed',r.f.observed);
+    if(r.onRequest&&r.f.question.text){
+      const aside=add(node,'details','');add(aside,'summary','Silence du contrôleur · lire la distinction sur demande');
+      for(const k of ['question','answer'])add(aside,'p',(k==='question'?'Question · ':'Answer · ')+r.f[k].text,'orange').lang='en';
+    }else if(r.phase==='after')dialogue(r.f);
+  }
+  if(phase>0 && r.variants?.length) {
+    for(const v of r.variants) {
+      const details=add(node,'details','');
+      add(details,'summary','Expérience distincte · '+v.label);
+      for(const k of ['question','answer','revision',...(phase===2?['usedAt']:[])]){
+        if(v.fields[k].text)add(details,'p',v.fields[k].text,'orange').lang='en';
+      }
+    }
+  }
+  if(phase===2){
+    field('Used at',r.f.usedAt,true);
+    if(r.used)button(node,'Aller à '+data.unit+r.used,()=>choose(g,r.used));
+    else add(node,'p','Aucun réemploi ultérieur attesté dans cette vue.','muted');
+  }
+  for(const x of data.rows.filter(x=>x.used===r.n))button(node,'Preuve · '+data.unit+x.n,()=>choose(g,x.n,2));
+  const details=add(node,'details','');add(details,'summary','Sources et verdicts');
+  add(details,'p','Avant · '+r.before);
+  if(phase>0){
+    add(details,'p','Retour · '+r.after);
+    for(const [k,v] of Object.entries(r.verdicts??{}))add(details,'p',k+' · '+v);
+  }
+}
+choose(0);
+</script>
+</html>

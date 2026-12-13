@@ -1,0 +1,150 @@
+{
+ "SS11": {
+  "reason": {
+   "occurrences": 80,
+   "absentActions": 0,
+   "sha256": "3d94b60f968e41ad1af57eb010215b25ac52c5af53c83d12dbbb4aaa9dbaaacc"
+  },
+  "expectation": {
+   "occurrences": 80,
+   "absentActions": 0,
+   "sha256": "ba96bdc9b192d95fce31ae23345cb890fee91bf3f8b78fa46f8390012b84ec41"
+  },
+  "result": {
+   "occurrences": 80,
+   "absentActions": 0,
+   "sha256": "886954ddeddb19df0e99f386d250cfb2fa40915be9848247001eccb262cb84d6"
+  },
+  "question": {
+   "occurrences": 11,
+   "absentActions": 69,
+   "sha256": "420dfbc68b4ca021e09bfff439d3640c98a5059752f3965160950adb17d65ef8"
+  },
+  "answer": {
+   "occurrences": 11,
+   "absentActions": 69,
+   "sha256": "b19dc12cdc114c18a6a86b68e8b1ce45bba8896b4ad46d1c8a36f6a98bfeaf8c"
+  },
+  "revision": {
+   "occurrences": 7,
+   "absentActions": 73,
+   "sha256": "650ae654cdf4ed048d1876be1fb0e87a10712146a94850c974a11dd425f8c3b7"
+  },
+  "usedAt": {
+   "occurrences": 1,
+   "absentActions": 79,
+   "sha256": "59e6f20e88875c984fca0aab248a3cce77e7f6ff9ac3aa7692a13ebf2b85030d"
+  }
+ },
+ "PRSM": {
+  "reason": {
+   "occurrences": 29,
+   "absentActions": 0,
+   "sha256": "a5e29854d41f080f9a74572c10a7e6c692105ec6e138c92a27eeb13e9ce454aa"
+  },
+  "expectation": {
+   "occurrences": 29,
+   "absentActions": 0,
+   "sha256": "e67e708c1bbf3a03c37486eb4c9bc9e502b45059f6272ed90f36780d94a06d35"
+  },
+  "result": {
+   "occurrences": 29,
+   "absentActions": 0,
+   "sha256": "c9473359ccdee316f1cd138fe9c829779619692b8e51d2af78da81f623ee0b01"
+  },
+  "question": {
+   "occurrences": 13,
+   "absentActions": 17,
+   "sha256": "1fc30180b4dd2040062661be50443d6cb48fac13df33f5b0c85d041959cd5d1b"
+  },
+  "answer": {
+   "occurrences": 13,
+   "absentActions": 17,
+   "sha256": "bb9f7d51522d47cbc3b9608fe670b127da82a612d351414bed7de0ad3c5e76c9"
+  },
+  "revision": {
+   "occurrences": 3,
+   "absentActions": 26,
+   "sha256": "486a13caa1e9d674da8d938cf128ceec0155e992c429d41be9b70c73d9712ad8"
+  },
+  "usedAt": {
+   "occurrences": 4,
+   "absentActions": 25,
+   "sha256": "3f2143f0ce3c586a4fc995ab56e24951fd12cbe6a1634d7dd437cb651a87c021"
+  }
+ },
+ "LIFE": {
+  "reason": {
+   "occurrences": 46,
+   "absentActions": 0,
+   "sha256": "1102ba9521aa352c176213b7461a29be4678a584ddfd8a90596f61890bc72c50"
+  },
+  "expectation": {
+   "occurrences": 46,
+   "absentActions": 0,
+   "sha256": "d89ddeae159c625e2ad65963e1c2bc032dfb75a33afbd3fb4ee58e37b9abb072"
+  },
+  "result": {
+   "occurrences": 46,
+   "absentActions": 0,
+   "sha256": "8638134252b8079d35d1bdf9eb436b1288fcecd47b0d4f68ed25635aa490d5e9"
+  },
+  "question": {
+   "occurrences": 2,
+   "absentActions": 44,
+   "sha256": "d204006f9e1540d65937acea95dd3576b74459b7fdb85cbd2573cbf1270a5bf6"
+  },
+  "answer": {
+   "occurrences": 2,
+   "absentActions": 44,
+   "sha256": "4234d651d7815b3b7325da25defbf37bac613d0002422b154d3aa091c59766bc"
+  },
+  "revision": {
+   "occurrences": 2,
+   "absentActions": 44,
+   "sha256": "8dfbf2a3f27de2c8aae4cccaf5d13fd84a39680fba5ea72c63ab9a972aa11217"
+  },
+  "usedAt": {
+   "occurrences": 2,
+   "absentActions": 44,
+   "sha256": "26efe6b56e5347e9ea033646f3048479a21858161729f1e8fae95675a1c24ce5"
+  }
+ },
+ "SS10": {
+  "reason": {
+   "occurrences": 308,
+   "absentActions": 0,
+   "sha256": "046bc909804dd21418b84c004cc26522886c51fac8726baccc48710696cd25ea"
+  },
+  "expectation": {
+   "occurrences": 247,
+   "absentActions": 61,
+   "sha256": "e8c2ab96b9dada27e5a0f20226ec65043cae77ecad3709ede2e87ff0061eca2d"
+  },
+  "result": {
+   "occurrences": 308,
+   "absentActions": 0,
+   "sha256": "25058f4f5d3716c49f6b20177ece99f58044452b6fe63b149f3a46a2d40b4eb8"
+  },
+  "question": {
+   "occurrences": 63,
+   "absentActions": 245,
+   "sha256": "17fbc1ef6209c3af5f6220cb6346e7c483976fc94f3bae4de7c5b2ee1b8dd192"
+  },
+  "answer": {
+   "occurrences": 63,
+   "absentActions": 245,
+   "sha256": "8d2d01970d334c392ccd03adfdc63522189645772c0c9ee5a6bdc9174ff8891d"
+  },
+  "revision": {
+   "occurrences": 0,
+   "absentActions": 307,
+   "sha256": "5dfd96b90748c021090680046e00a447771338058b9f3dc568d2c9547eef3634"
+  },
+  "usedAt": {
+   "occurrences": 2,
+   "absentActions": 305,
+   "sha256": "d3f057b84a3f4f5ae0810ecb4b302de25eb05574c33e7c885e943aa19af1c4e5"
+  }
+ }
+}

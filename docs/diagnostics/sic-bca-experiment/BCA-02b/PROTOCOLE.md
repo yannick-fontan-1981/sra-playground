@@ -1,0 +1,30 @@
+# BCA-02b · Quel fait conserver quand la page disparaît ?
+
+Étude hors ligne sur matériel connu. Branche `experiment/sic-bca-02b-provenance-20261212`, créée depuis [e5333fd2](https://github.com/yannick-fontan-1981/sra-playground/commit/e5333fd2d06c0948c789a1431dfbe174c89083ae). Aucun réglage du moteur, aucune session autonome nouvelle. [Consigne](../BCA-02/PROMPT-BCA-02b.md) · [Observations de départ](../BCA-02/README.md) · [Cas indépendant](../BCA-02/A17.md).
+
+## Reproduction avant de coder
+
+Le 12 décembre 2026, Node 24.24.0. La tête de départ a pour parent les reçus `9f409d7c`, eux-mêmes issus du banc `ae1fd08d`. Le moteur est celui de `e2b16336`. Les arbres Git de src, scripts, tests, experiments, reference et .github sont identiques aux quatre références. Comparaison git diff --exit-code sur les objets arbres de la référence et de la tête. Main est à `0831c47d`, hors expérience.
+
+Les [contrôles de reprise](../BCA-02/README.md#provenance-et-reproduction) passent. Quatre empreintes, 90 112 transitions de la cible, 220 tickets avec retours, compteurs V8, journal et planche à l’octet. Les neuf tests de cohérence et de transfert construits passent. Le contrôle de livraison retrouve 29 Why, 29 Check, 29 Observed et refuse les quatre altérations. Ces lectures portent sur les archives. Aucune visite ni nouvelle livraison du site.
+
+- A1. Parmi 137 composantes, P05 rattache l’œil gauche aux segments supérieur et inférieur du cadre droit. Même densité des deux yeux. Le clic ouvre un écran de mesure mais l’hypothèse du ticket concerne une réaction de groupe. Zéro cavité admissible pour la famille de mesure, aucune liaison formulée, aucun appel du comparateur.
+- A28. Les deux paires de centres diffèrent, le geste de retour reste le même. Aucun fait attribué. Le bandeau de la goutte est également visible pendant la lecture du soleil, piège pour une attribution par identité simplement présente.
+- A55. Paquet identique avant le geste. Quatre préparations à gauche. A gagne, B perd. Les deux ablations répliquent ces deux histoires. Une bonne réponse peut provenir d’une mauvaise hypothèse.
+
+## Prédictions de développement, avant implémentation
+
+| Hypothèse en concurrence | Prévision vérifiable | Limite ou réfutation |
+| --- | --- | --- |
+| Navigation seule, la vue courante suffit | Si l’écran et les commandes sont identiques, même choix possible sans mémoire | Deux bonnes réponses opposées à écran identique réfutent la suffisance. Le changement de page lui-même reste compatible avec une lecture. |
+| Une liaison visible prédit le sujet d’une lecture | Avant le clic, proposer le sujet désigné par la liaison, y compris si elle traverse l’écran. Au retour immédiat, chercher un témoin local de ce sujet et un motif attribuable. | Un autre sujet observable contredit la liaison prédite. Une liaison multiple ou un témoin masqué ne justifie aucune inscription. Une marque seule ne suffit pas. |
+| Le motif renseigne ce sujet au-delà de la page | Conserver sa provenance après disparition. À demande et choix lisibles, comparer seulement la mesure de ce sujet. La réponse devrait changer en changeant sa valeur, à écran final identique. | Signature incompatible, conflit local, demande non unique, mesure absente ou deux réponses équivalentes empêchent la conclusion. Un refus du jeu après une réponse met en cause le modèle. |
+| Premier, dernier ou même côté | Le rang d’acquisition ou la position de la commande suffit à retrouver la valeur | Inverser ordre, destinataire et demande séparément. Des valeurs égales ne départagent aucun raccourci sur le choix seul. |
+
+## Critères et frontière des preuves
+
+1. Réutiliser les primitives morphologiques publiques et, si les rôles le permettent, le comparateur existant. L’observateur ne reçoit que la vue courante et la commande réellement envoyée pour prévoir l’effet. Les préférences sont produites avant communication de cette commande. Évaluer ensuite sur le seul retour immédiat. Aucun ticket explicatif, nom de jeu, index, solution, couleur absolue, point fixe, cible ou annotation dans la décision. Vérifier l’invariance au suffixe et rendre consultables les preuves antérieures. Les ordres et les noms servent au dépouillement.
+2. Distinguer perception, expérience proposée, attribution, mémoire et comparaison. Compter les occasions, faux déclenchements, omissions et abstentions à chaque étape. Distinguer répétitions et premiers choix. À A1 prévoir la goutte, à la première occasion après retour préférer le sujet manquant. À ouverture, attendre des choix opposés sur la paire et leur disparition sans mémoire ou sans comparaison. Une proposition hors ligne ne reçoit aucun crédit du jeu.
+3. Croiser liaison visuelle et transition de page à relation constante, puis permuter les destinataires. Croiser aussi ordre, demande tardive, affectation des valeurs, égalité et ordre des réponses. Tester particulièrement un sujet de retour incompatible à prédiction fixée, un lien ambigu, une marque sans valeur, un conflit de valeur, des réponses ambiguës et des distracteurs. Mesurer les erreurs même si le résultat est défavorable. Les scènes fabriquées restent des contrôles de développement.
+4. Prismes. Rejouer les tickets archivés et contrôler A13, A17, A19–21 et A25. Séparer le fait local de séparation, le fait de valeur et la conjecture de réemploi de la silhouette. La prédiction conditionnelle ne s’applique qu’à des lecteurs confondus, sans valeur connue, à signature unique. Examiner aussi la prédiction sans cette restriction. Sur deux copies identiques au premier départage ultérieur, retirer ou conserver la seule preuve de séparation et comparer proposition, effet et coût local. Le repérage préalable suggère A24. Une anticipation de la séparation sans confirmation n’est pas une mesure. Aucune extrapolation au coût de la session.
+5. Limiter les écritures à ce dossier et à REPRISE.md. Avant toute évolution du moteur, nouveau gel et contrôles de généricité et continuité d’AGENTS.md. Un futur essai en aveugle exige une cible neuve conçue indépendamment après gel, avec ordre et demande permutés.
