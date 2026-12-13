@@ -2,7 +2,9 @@
 
 **Pilotage du 12 décembre 2026 · [RS-04 — Faire intervenir les cohérences avant le choix](RS-04.md)**
 
-**[Verdict RS-04B](rs04/transfert/README.md).** La priorité locale avec décomposition d’une entrée suivie d’une poussée passe de 156 à 164 crédits sur 164 variantes de SS10 L7. Sur les niveaux officiels, le bras de secours maintient 82 gestes dont 59 continus au L7 et 40 dont 27 continus sur SS11 L5. Ces résultats concernent deux configurations distinctes. Étudier leur arbitrage avant d’ouvrir SS10 L8 et SS11 L6. La version 398 reste publiée.
+**[RS-04C · SS10 terminé sur le banc](rs04/ss10/README.md)** — Les huit crédits depuis L1 coûtent 615 gestes. Le L8 en demande 153 sous plafond expérimental de 160. Deux retraits échouent. Les hypothèses se transfèrent à deux variantes proches et une autre géométrie reste sans plan. L’arbitrage sur le L7 retrouve les 164 variantes avec cinq dépassements de budget de recherche. SS11 conserve ses cinq crédits. Le site reste inchangé.
+
+**[Verdict RS-04B](rs04/transfert/README.md).** La priorité locale avec décomposition d’une entrée suivie d’une poussée passe de 156 à 164 crédits sur 164 variantes de SS10 L7. Sur les niveaux officiels, le bras de secours maintient 82 gestes dont 59 continus au L7 et 40 dont 27 continus sur SS11 L5. Ces résultats concernent deux configurations distinctes. Leur arbitrage est étudié dans RS-04C. La version 398 reste publiée.
 
 [Suivi des seize niveaux](niveaux.csv) · [Journal des essais](essais.csv) · [Protocole de départ](RS-04.md#premiere-experience) · [Résultats des retraits](https://github.com/yannick-fontan-1981/sra-playground/tree/b517768192e4f9e7980222d586035142fde92205/docs/diagnostics/sic-bca-experiment/bca28/attribution)
 
