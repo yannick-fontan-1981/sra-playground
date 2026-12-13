@@ -1,3 +1,9 @@
+# C15 · Synchronisation et mesure avant modification
+
+- Fusion de main `d4ea40169ff5b5bba31714f8d91048ad0f0aa6f3` dans le lot 2 à `438037fda6e402e9d275f8f7cca2da5dec1d002f`. Les douze fichiers propres à la livraison v392 sont conservés. Site v398 à l’ouverture, source `f062fb4cf4c17b1a9814a6c83b1815f394f3b070`.
+- Mesure initiale ordinaire et stricte des 22 jeux 49060880900, contrôles de conservation 49060880872 et preuves C14 49060881007 en cours. Comparer à l’archive 16636106339 avant de compter les gains. Aucun changement de production dans cette étape.
+- Étude ciblée du seul Observed de l’ordre des contacts. Sur les reçus 16460451199, le contrôle natif confirme A105 et A112–115. L’encre absente des destinations exige de recouper les pièces avec les images. A124, A157 et A158 ne confirment pas ces positions.
+
 # SIC lot 2 · C14 terminée · Site v392
 
 [PR #333](https://github.com/yannick-fontan-1981/sra-playground/pull/333) · [Bilan](campaign-14/BILAN.md) · [Compteurs et durées](campaign-14/qualification.json) · [Livraison, captures et limite de vérification](delivery/site-392/README.md).
