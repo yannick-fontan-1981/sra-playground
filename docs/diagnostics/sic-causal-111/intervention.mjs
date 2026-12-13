@@ -46,4 +46,3 @@ if(process.env.SIC_REPLAY_CHILD==='1') registerHooks({
     return r;
   }
 });
-

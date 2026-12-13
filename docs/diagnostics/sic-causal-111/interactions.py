@@ -26,4 +26,3 @@ assert len(cuts)==7 and len(subs['result'])==111
 compress('interactions.json.gz',dict(handoffs=h,cuts=cuts,substitution=subs))
 emit('relais.csv',[dict(jeu=p['code'],niveau=p['level'],premiere=p['first'],suivante=p['second'],longueur=p['stop']-p['start'],
     gestes_avec_changement=sum(bool(x) for x in p['delta']),credit_sans_bloc=int(p['credit']),empreinte=p['trace']) for p in h])
-

@@ -1,0 +1,293 @@
+{
+  "metrics": {
+    "run": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49176118010",
+    "source": "9be67ce3c8882b9c814c5ed2b6eb657e5c8a9b35",
+    "conclusion": null,
+    "wall": null,
+    "until_check": 756.0,
+    "peak": 19,
+    "playback": 2184.0
+  },
+  "parts": [
+    {
+      "lot": "08",
+      "id": 151278301602,
+      "start": "2026-12-13T23:03:03Z",
+      "end": "2026-12-13T23:05:00Z",
+      "replayStart": "2026-12-13T23:04:00Z",
+      "replayEnd": "2026-12-13T23:04:57Z",
+      "non": "c6e7f879dccde1e900c29eb8c2b593abc49dc0244b6e78d059acd1c846fe1210",
+      "oui": "3f3bc8cb5fb6d64ba318bef87e01117124561a3597ff1e0f58704ac339fb318c"
+    },
+    {
+      "lot": "05",
+      "id": 151278301614,
+      "start": "2026-12-13T23:03:03Z",
+      "end": "2026-12-13T23:05:46Z",
+      "replayStart": "2026-12-13T23:04:00Z",
+      "replayEnd": "2026-12-13T23:05:44Z",
+      "non": "9eab9bd93b3318c7f3bf05569f4dab54feadbab7944c35bde460492dae67ad98",
+      "oui": "3c329b3619b1920fa4bfd5b409a3cc0d279961b3e58d5283a3b594efab5f557e"
+    },
+    {
+      "lot": "12",
+      "id": 151278301616,
+      "start": "2026-12-13T23:03:03Z",
+      "end": "2026-12-13T23:05:36Z",
+      "replayStart": "2026-12-13T23:04:15Z",
+      "replayEnd": "2026-12-13T23:05:33Z",
+      "non": "b61bb3f9cfdc234592df55ce42f64f2a5453de84e875da035ccbe4c7a38859fa",
+      "oui": "ce2588d7ad0e2c79363790e4535b1a9595a64555817b28266ccc2f16f0fcbd64"
+    },
+    {
+      "lot": "23",
+      "id": 151278301627,
+      "start": "2026-12-13T23:07:09Z",
+      "end": "2026-12-13T23:10:13Z",
+      "replayStart": "2026-12-13T23:08:12Z",
+      "replayEnd": "2026-12-13T23:10:11Z",
+      "non": "16c0698b5df274c3e324add8850be097b560ccef000f65ac74b079771a3285d2",
+      "oui": "7bc7f1fc2a7186cd60b7d130e02713f4c5ead8a447a429332153c4c1a106775f"
+    },
+    {
+      "lot": "17",
+      "id": 151278301634,
+      "start": "2026-12-13T23:03:03Z",
+      "end": "2026-12-13T23:05:04Z",
+      "replayStart": "2026-12-13T23:03:59Z",
+      "replayEnd": "2026-12-13T23:05:01Z",
+      "non": "17c6c10868b0ed062d870c4a5198d3942b445d8a6be482f6f68263a900708be7",
+      "oui": "373995054e138dbe69906dea5a4db8d0158b684a1205a0b32564e0f8313a382e"
+    },
+    {
+      "lot": "06",
+      "id": 151278301637,
+      "start": "2026-12-13T23:03:03Z",
+      "end": "2026-12-13T23:04:53Z",
+      "replayStart": "2026-12-13T23:03:54Z",
+      "replayEnd": "2026-12-13T23:04:49Z",
+      "non": "c222722d4546a3ab425000f62853ac41a8ac9a5fe91f964978fb0f10508c1ff2",
+      "oui": "068b146460fa41dd2f85e4a4f6738a99e33992a553722a3564f21e3f8c76e4b2"
+    },
+    {
+      "lot": "07",
+      "id": 151278301647,
+      "start": "2026-12-13T23:03:03Z",
+      "end": "2026-12-13T23:06:00Z",
+      "replayStart": "2026-12-13T23:04:08Z",
+      "replayEnd": "2026-12-13T23:05:57Z",
+      "non": "c5392b4bf70200694fb1bbbd43e7253917bd5a1e58ffa7e93fe4cc579dc94b44",
+      "oui": "22d1fbfb103d2c8ec1581a25b920bac3075490386265bc8fb609b81876da23a8"
+    },
+    {
+      "lot": "15",
+      "id": 151278301651,
+      "start": "2026-12-13T23:03:03Z",
+      "end": "2026-12-13T23:05:25Z",
+      "replayStart": "2026-12-13T23:04:04Z",
+      "replayEnd": "2026-12-13T23:05:23Z",
+      "non": "00d3df9ee7dc3556956cd346995a40923369f6c63f2c4ecabfb7c29d0f45ca5c",
+      "oui": "f3aa79a0acb9ebb5c3664a67580ebe450b165643eb196e91918a2a3afe18676c"
+    },
+    {
+      "lot": "22",
+      "id": 151278301661,
+      "start": "2026-12-13T23:06:09Z",
+      "end": "2026-12-13T23:08:30Z",
+      "replayStart": "2026-12-13T23:07:16Z",
+      "replayEnd": "2026-12-13T23:08:26Z",
+      "non": "63171957051428f1f0dfdd8767b61552c96333307da10598839032de4bcea781",
+      "oui": "5fae9868d40e1f20f0a4ae746d20dbf2fe81e4da5db4d028659f60f63d55b5f1"
+    },
+    {
+      "lot": "14",
+      "id": 151278301662,
+      "start": "2026-12-13T23:03:03Z",
+      "end": "2026-12-13T23:04:49Z",
+      "replayStart": "2026-12-13T23:03:57Z",
+      "replayEnd": "2026-12-13T23:04:44Z",
+      "non": "debe9427c5fe1c8890a1547854b59971a98972e7af9ab99c304eac461a6708bc",
+      "oui": "25b23aa42b552c3ba0fe49577fd409ebd64ee72889fa67e06a4cc05d14424ee2"
+    },
+    {
+      "lot": "04",
+      "id": 151278301675,
+      "start": "2026-12-13T23:03:03Z",
+      "end": "2026-12-13T23:05:02Z",
+      "replayStart": "2026-12-13T23:03:58Z",
+      "replayEnd": "2026-12-13T23:05:00Z",
+      "non": "8deeef9017bd10a756ac6e3f691eb6d7e90b3ed453de595992d4f4c1d757b7e1",
+      "oui": "bbacff092675c0228b030a11d813271a48bd45a94f121ffa42d4c79d1c1974b8"
+    },
+    {
+      "lot": "24",
+      "id": 151278301679,
+      "start": "2026-12-13T23:08:43Z",
+      "end": "2026-12-13T23:11:28Z",
+      "replayStart": "2026-12-13T23:09:42Z",
+      "replayEnd": "2026-12-13T23:11:24Z",
+      "non": "bf64ec367fc9828fd69b9be35d47ec7568d95747ffc7abe6e7f912a71c90b1d4",
+      "oui": "2f081e27644ccb04583ee7f405e69259cb4dda4a7031b5e0221d9be9925bc8b5"
+    },
+    {
+      "lot": "03",
+      "id": 151278301686,
+      "start": "2026-12-13T23:03:03Z",
+      "end": "2026-12-13T23:06:06Z",
+      "replayStart": "2026-12-13T23:04:28Z",
+      "replayEnd": "2026-12-13T23:06:02Z",
+      "non": "916f9a2746fae8a9e68ff9598f39f6214894f4eafae3ac2947e034f2d5721189",
+      "oui": "28daf835eabd9a3d23c791d1fdb361b62f80cbfd1231e7473be22cbb890bafed"
+    },
+    {
+      "lot": "16",
+      "id": 151278301692,
+      "start": "2026-12-13T23:03:04Z",
+      "end": "2026-12-13T23:05:41Z",
+      "replayStart": "2026-12-13T23:04:36Z",
+      "replayEnd": "2026-12-13T23:05:35Z",
+      "non": "5dd21ae1c91657c9b86489579346318fa2426ee4fd16cc248539029245609605",
+      "oui": "fa1393c18c0d4f294891510cea140de9766c9e6c63a13c2cb098bd8cc520dc84"
+    },
+    {
+      "lot": "09",
+      "id": 151278301699,
+      "start": "2026-12-13T23:03:03Z",
+      "end": "2026-12-13T23:05:42Z",
+      "replayStart": "2026-12-13T23:04:00Z",
+      "replayEnd": "2026-12-13T23:05:39Z",
+      "non": "6f8b83c5c5f633549776f681834cbb3f7604d3becf0278ee0ceba28730d72aa9",
+      "oui": "83f0e1e10b97a288a271cd493c89e8a40f23e9cfb20a4bbb938a59740eaa4f46"
+    },
+    {
+      "lot": "18",
+      "id": 151278301700,
+      "start": "2026-12-13T23:03:03Z",
+      "end": "2026-12-13T23:05:11Z",
+      "replayStart": "2026-12-13T23:03:58Z",
+      "replayEnd": "2026-12-13T23:05:08Z",
+      "non": "02fe82c8363884c8d9fa3f22daa6b1c812cf3d86010e0822c407e28abbfe8941",
+      "oui": "56208b1d4b0bdf38b446949a349e6c12378c4684ea223ec1f03d139965d3ccc5"
+    },
+    {
+      "lot": "10",
+      "id": 151278301704,
+      "start": "2026-12-13T23:03:03Z",
+      "end": "2026-12-13T23:04:51Z",
+      "replayStart": "2026-12-13T23:03:53Z",
+      "replayEnd": "2026-12-13T23:04:49Z",
+      "non": "354f90ecfe37c38e357db6c4797cdb6e1107307b7da69be2032b632c222e59fc",
+      "oui": "78fba3bd888155ff76d08be225515c7e7ad9b05ebe392bd11321a37a5310ecad"
+    },
+    {
+      "lot": "02",
+      "id": 151278301707,
+      "start": "2026-12-13T23:03:03Z",
+      "end": "2026-12-13T23:05:33Z",
+      "replayStart": "2026-12-13T23:03:58Z",
+      "replayEnd": "2026-12-13T23:05:30Z",
+      "non": "c8968732717ad874685d0457ce8e1906f6472836651b4d60e28d456d5557d9fd",
+      "oui": "62e0c0fe76db33a74d639789d85e3a0e221abd19da90877cae7b666e7def0044"
+    },
+    {
+      "lot": "20",
+      "id": 151278301710,
+      "start": "2026-12-13T23:03:03Z",
+      "end": "2026-12-13T23:05:35Z",
+      "replayStart": "2026-12-13T23:04:27Z",
+      "replayEnd": "2026-12-13T23:05:30Z",
+      "non": "ddd8bb26bc6a94396bd547a011d45145a47350d887f0f961e8a4c8f7fb52bdad",
+      "oui": "18dc781e7c266f22e681b7cac92828194e4e955787ae6c987ce05fb335ff4bc1"
+    },
+    {
+      "lot": "01",
+      "id": 151278301715,
+      "start": "2026-12-13T23:03:03Z",
+      "end": "2026-12-13T23:06:31Z",
+      "replayStart": "2026-12-13T23:04:29Z",
+      "replayEnd": "2026-12-13T23:06:26Z",
+      "non": "ed861521edd7fd8580ab923e8d4749854379c620adaef1f2bc7136b01abe65bf",
+      "oui": "347e412082a1bd2e2f67d97cf1926245a1770aedf83db6d589baf4f1eb1130f4"
+    },
+    {
+      "lot": "25",
+      "id": 151278301744,
+      "start": "2026-12-13T23:09:12Z",
+      "end": "2026-12-13T23:11:18Z",
+      "replayStart": "2026-12-13T23:10:11Z",
+      "replayEnd": "2026-12-13T23:11:15Z",
+      "non": "78c64832266e3f31d2b3dcf4c3ad094dcc713e0a2cf95454a9285a94bcfe861e",
+      "oui": "d82a4d177cefcfd47b364f074e2fdcd010fdc7076392b0b673315a45c318cae7"
+    },
+    {
+      "lot": "21",
+      "id": 151278301755,
+      "start": "2026-12-13T23:05:45Z",
+      "end": "2026-12-13T23:08:58Z",
+      "replayStart": "2026-12-13T23:07:47Z",
+      "replayEnd": "2026-12-13T23:08:55Z",
+      "non": "b2ebea57154ff5c8312fae5f47be9bed4490b5b9b77f87c78a564b0cb8d531d3",
+      "oui": "1aa761c7d3c34dfc4b5f02a62d4c49d3321bddd2fbf61d3590a2040a3cf3a01e"
+    },
+    {
+      "lot": "26",
+      "id": 151278301757,
+      "start": "2026-12-13T23:10:00Z",
+      "end": "2026-12-13T23:12:33Z",
+      "replayStart": "2026-12-13T23:11:02Z",
+      "replayEnd": "2026-12-13T23:12:29Z",
+      "non": "7a31b4491668336eec4233b4c8791c05d4d50bcb507164a98758dd17a2cf80fa",
+      "oui": "20790f5abbd11810aca48bd7db3ceed983cdbb263a83b49afc6ff2be9db19569"
+    },
+    {
+      "lot": "13",
+      "id": 151278301780,
+      "start": "2026-12-13T23:04:02Z",
+      "end": "2026-12-13T23:06:22Z",
+      "replayStart": "2026-12-13T23:05:03Z",
+      "replayEnd": "2026-12-13T23:06:19Z",
+      "non": "9a3f96464172f7407d26d018d56e5d65d0833f1d566188ae554f3264cd0d0c5c",
+      "oui": "82c0cb08b459c1ffd7474536fb62b177ec1d19723b5147600bff1ab6daf27ee3"
+    },
+    {
+      "lot": "19",
+      "id": 151278301805,
+      "start": "2026-12-13T23:03:04Z",
+      "end": "2026-12-13T23:05:17Z",
+      "replayStart": "2026-12-13T23:04:05Z",
+      "replayEnd": "2026-12-13T23:05:12Z",
+      "non": "f764894d4bc0b85478799c25d5fd697faeb476d0ffad3dd447928a4c836d1e5d",
+      "oui": "98089cc10e58175e272fb0d6b0ec6972eee99eadd09a2cc1eee0ec71aff35ae0"
+    },
+    {
+      "lot": "11",
+      "id": 151278301813,
+      "start": "2026-12-13T23:04:53Z",
+      "end": "2026-12-13T23:07:11Z",
+      "replayStart": "2026-12-13T23:05:59Z",
+      "replayEnd": "2026-12-13T23:07:08Z",
+      "non": "7616ae3747667097a423d5870b2fee0260ce139224030c133a1c1500c690c783",
+      "oui": "538d8ab7f5d69efd63f5f9fa09d035038485610ae3b92954629eeda22d0fb4c1"
+    },
+    {
+      "lot": "27",
+      "id": 151278301872,
+      "start": "2026-12-13T23:11:31Z",
+      "end": "2026-12-13T23:14:19Z",
+      "replayStart": "2026-12-13T23:12:47Z",
+      "replayEnd": "2026-12-13T23:14:15Z",
+      "non": "37280cf021d6b4217a19dbfb008cee8d3342de5aac4025690e4ce2eea8bf9196",
+      "oui": "f180bc0a9f3f5d1f0233d9df2378dc82026ee4a36fbc63c55fc70b4aa2547051"
+    },
+    {
+      "lot": "28",
+      "id": 151278301883,
+      "start": "2026-12-13T23:12:12Z",
+      "end": "2026-12-13T23:14:28Z",
+      "replayStart": "2026-12-13T23:13:15Z",
+      "replayEnd": "2026-12-13T23:14:26Z",
+      "non": "09829dfe82385ded3ef1d53bd214a4be2ca27fcc788cc3afe48a429b220089b1",
+      "oui": "6ad64221c8754d73210ebc173b678039f771d3174c04c7a1fc3424c46a1880f6"
+    }
+  ]
+}

@@ -38,5 +38,28 @@ def check():
     assert relation(synthetic,[1,2])['status']=='deletion_preserves_suffix'
     for x in classify(p):
         print(x['jeu'],x['status'],x['alternatives'])
+    inter=json.loads(gzip.decompress((here/'interactions.json.gz').read_bytes()))
+    blocks=inter['handoffs']
+    assert len(blocks)==107 and len({x['code'] for x in blocks})==49
+    assert sum(not x['credit'] for x in blocks)==53
+    assert len(inter['cuts'])==7
+    for t in inter['cuts']:
+        x=next(b for b in blocks if b['code']==t['code'] and b['level']==t['level'])
+        assert t['answers'][0][2]==x['prefix'] and t['answers'][-1][2]==x['trace']
+        assert len(t['answers'])==x['stop']-x['start']+1
+    from compensations import recoveries
+    inferred={(x['code'],x['level'],*v) for x in inter['cuts'] for v in recoveries(x['answers'])}
+    confirmed=json.loads((here/'compensations.json').read_text())
+    assert inferred=={(x['game'],x['level'],x['i'],x['k'],x['j']) for x in confirmed}
+    assert len(inferred)==5
+    arms=json.loads(gzip.decompress((here/'retraits-l1.json.gz').read_bytes()))
+    assert set(arms)==set(p['replay'])
+    ref=json.loads((here/'repartition.json').read_bytes())['reference']
+    assert all(x['non']['trace']==ref[c]['prefix'] for c,x in arms.items())
+    assert all(len(x['oui']['removed'])==1 and x['oui']['removed'][0]['id']==ref[c]['primary']
+               for c,x in arms.items() if c!='MIND')
+    assert arms['MIND']['oui']['reason']=='level_wall_time_budget'
+    assert sum(x['non']['trace']==x['oui'].get('trace') for x in arms.values())==42
+    assert len({x.split('|')[0] for x in (here/'lectures.psv').read_text('utf8').splitlines()})==111
     print('Verified',len(games),len(levels),sum(int(x['retires']) for x in games))
 if __name__=='__main__':check()

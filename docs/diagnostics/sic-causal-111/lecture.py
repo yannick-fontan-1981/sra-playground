@@ -37,7 +37,7 @@ def card(code,theme,idea,challenge):
         obs.append(f'<li>L{n} · Retrait des gestes 1 à {count} avant le premier relais · <b>{verdict}</b></li>' if count>1 else f'<li>L{n} · Retrait du premier geste avant le relais · <b>{verdict}</b></li>')
         if (code,n) in cuts:
             t=cuts[code,n]
-            obs.append('<li>Longueurs de début retirables avec crédit · '+', '.join(str(i) for i,v,_ in t['answers'] if v)+'</li>')
+            obs.append(f'<li>L{n} · Nombre de gestes initiaux qu’on peut retirer en gardant le crédit · '+', '.join(str(i) for i,v,_ in t['answers'] if v)+'</li>')
     c=cases[code]
     if c['status'] in ('verified','rejected'):
         test='même retour et même suite visible' if c['status']=='verified' else 'retour différent, substitution écartée'
@@ -57,11 +57,18 @@ doc="""<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport
 <h1>Pourquoi les parcours réussissent</h1>
 <p>111 jeux · 720 niveaux. Chaque fiche propose une explication à éprouver. Le détail indique quelles stratégies ont effectivement choisi les gestes et renvoie à leurs fichiers sources.</p>
 <p>Un retrait conserve le reste du parcours tel quel. Il teste si une action était nécessaire à cette exécution. SIC pouvait en avoir besoin pour découvrir la suite. Les essais proposés restent des hypothèses sauf quand leur résultat est donné séparément.</p></header>
-<nav><input id="query" type="search" aria-label="Filtrer" placeholder="Jeu, objet, relation…"><select id="theme" aria-label="Principe"><option value="">Tous les principes</option>"""+options+"""</select><button id="clear">Tout voir</button><strong id="total" aria-live="polite">111 / 111</strong></nav>"""+cards+"""
+<section style="background:#e3eeea;padding:1rem 1.35rem;margin-top:1.4rem;border-radius:6px">
+<h2>Trois mécanismes à examiner</h2>
+<p><b>Une exploration peut déjà préparer la solution.</b> Sur <a href="#FITE">FITE</a>, les trois premiers essais peuvent disparaître. Le quatrième réalise le mouvement dont la suite dépend. Sur <a href="#UPST">UPST</a>, la même frontière se situe après quatorze essais.</p>
+<p><b>Des gestes peuvent devenir nécessaires les uns à cause des autres.</b> Sur <a href="#AS66">AS66</a>, enlever les gestes 2 à 6 ensemble préserve le niveau 5 après retrait du premier geste. En garder uniquement le geste 2, ou uniquement les gestes 3 à 6, fait échouer la suite. Sur <a href="#CATR">CATR</a>, l’effet dépend de la moitié que l’on garde.</p>
+<p><b>Revenir à la même image peut faire avancer le jeu.</b> Sur <a href="#SIGN">SIGN</a>, quatre paires différentes préparent la même suite. Les supprimer fait perdre le dernier niveau. Sur <a href="#TEQU">TEQU</a>, une autre paire supposée équivalente ne ramène même pas au même état visible.</p>
+<p><small>Ces mécanismes ont été étudiés sur des parcours connus. Leur utilisation autonome dans une partie inédite reste à démontrer.</small></p></section>
+<nav><input id="query"  type="search" aria-label="Filtrer" placeholder="Jeu, objet, relation…"><select id="theme" aria-label="Principe"><option value="">Tous les principes</option>"""+options+"""</select><button id="clear">Tout voir</button><strong id="total" aria-live="polite">111 / 111</strong></nav>"""+cards+"""
 <script>
 const by=id=>document.getElementById(id),q=by('query'),choice=by('theme'),items=Array.from(document.querySelectorAll('article'));
 const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function apply(){let n=0;for(const item of items){item.hidden=!!((choice.value&&item.dataset.theme!==choice.value)||!norm(item.textContent).includes(norm(q.value.trim())));if(!item.hidden)n++;}by('total').textContent=n+' / '+items.length;}
+document.querySelectorAll('section a').forEach(a=>a.onclick=()=>{q.value=choice.value='';apply()});
 q.oninput=choice.onchange=apply;by('clear').onclick=()=>{q.value=choice.value='';apply();q.focus()};
 </script></main></html>"""
 (here/'lecture.html').write_text(doc,encoding='utf8')

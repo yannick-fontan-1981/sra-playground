@@ -64,4 +64,3 @@ for(const name of process.argv.slice(2)){
   writeFileSync(name+'.test',JSON.stringify({code,control,tests,loops,joint}));
   console.log(code,tests.length,loops.length,joint?.result);
 }
-
