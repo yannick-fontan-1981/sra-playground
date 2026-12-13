@@ -1,3 +1,7 @@
+# SIC · lot 4 · P13 · diagnostic HANO
+
+Synchronisation `e047d3db5ed3c0687a49b4c84936ad5833e836eb` sur main `d4ea40169ff5b5bba31714f8d91048ad0f0aa6f3` après #337. Les dix fichiers documentaires P12 sont préservés. Première passe depuis L1 pour mesurer le refus sur la version ordinaire, puis comparer les choix complets sur une copie instrumentée. Aucune admission ajoutée à cette étape.
+
 # SIC · lot 4 · P12 livrée sur la v395
 
 [PR #330](https://github.com/yannick-fontan-1981/sra-playground/pull/330) fusionnée sur main `d36ce50e8978a898c4e5e0e3ce7e0e3ceec5e462`. Branche qualifiée `367b3205d3baaa64fd227c25272276c52d6f851f`. Source du site `54e969a0722452aee7cc918ad81ec84a23ecf216`. Arbre commun `8f08dcb0b87b8068cb8b82263afb49071b1e960f`. Accès privé inchangé.

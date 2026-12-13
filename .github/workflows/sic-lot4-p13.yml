@@ -1,0 +1,68 @@
+name: SIC lot 4 P13 · HANO
+on:
+  push:
+    branches: [codex/sic-clarity-lot-4]
+    paths:
+      - '.github/workflows/sic-lot4-p13.yml'
+permissions:
+  contents: read
+env:
+  D: docs/diagnostics/sic-clarity-lot-4
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Test admission isolation
+        run: |
+          npm ci >/tmp/npm.log
+          node --test tests/sic-series{18,19,20,21,22,23,24}*.test.ts tests/sic-exact-field-{catalogue,reviews,lot4}.test.mjs tests/sic-prepared-physical-return.test.ts tests/sic-measured-positions.test.ts > /tmp/tests.log 2>&1 || { grep -A 8 -E '^✖|^not ok' /tmp/tests.log | cut -c1-160 | head -30; exit 1; }
+          tail -8 /tmp/tests.log
+      - name: Replay HANO from L1
+        env:
+          SIC_REPLAY_REFERENCES: docs/architecture/sic-replay-reference-levels-20261126.json
+        run: |
+          mkdir /tmp/original
+          cp /tmp/tests.log /tmp/original/
+          node scripts/prepare-python.mjs >/tmp/python.log
+          node scripts/check-sic-choice-rationale.mjs HANO auto /tmp/original/native.jsonl 1 sic > /tmp/original/run.log || { tail -c 600 /tmp/original/run.log; exit 1; }
+          git diff --exit-code --stat
+      - name: Compare current clauses with the P11 readings and historical tokens
+        run: |
+          sed '/^if (task===/,$d' "$D/delivery/ordinary.mjs" > /tmp/original/reference.mjs
+          echo 'export { reference, previous };' >> /tmp/original/reference.mjs
+          node "$D/pass-12/audit.mjs" /tmp/original/native.jsonl > /tmp/original/audit.log
+      - name: Observe the first refusal in the actual ordinary summary
+        env:
+          PLAYWRIGHT_MODULE: /tmp/pw/node_modules/playwright/index.mjs
+        run: |
+          git rev-parse HEAD HEAD^{tree} d4ea40169ff5b5bba31714f8d91048ad0f0aa6f3^{tree} | tee /tmp/original/source
+          npm run build >/tmp/original/build.log 2>&1 || { tail -n 10 /tmp/original/build.log | cut -c1-220; exit 1; }
+          sha256sum scripts/sic-choice-rationale-reviewed.json src/sic/choice-rationale-reviewed.json > /tmp/original/registries
+          find dist -type f -print0 | sort -z | xargs -0 sha256sum > /tmp/original/checksums
+          npm install --prefix /tmp/pw --no-save --package-lock=false playwright@1.56.1 > /tmp/pw.log
+          /tmp/pw/node_modules/.bin/playwright install chromium >> /tmp/pw.log
+          sed 's/^const focus=.*/const focus={HANO:[1,2,34,42]};/' "$D/delivery/ordinary.mjs" > /tmp/original/viewer.mjs
+          node /tmp/original/viewer.mjs run /tmp/original HANO
+          node /tmp/original/viewer.mjs collect /tmp/original HANO
+          mkdir /tmp/debug
+          node "$D/pass-13/compare.mjs" prepare
+          npm run build >/tmp/debug/build.log 2>&1
+          node /tmp/inspect.mjs run /tmp/debug HANO
+          node "$D/pass-13/compare.mjs" diff
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lot4-HANO-first-refusal
+          path: |
+            /tmp/original
+            /tmp/debug
+          retention-days: 30
