@@ -1,0 +1,31 @@
+{
+  "game": "REGN",
+  "sha": "541bf7ef5f0c1d083e292a9677411e41ca8e88b4",
+  "start": 1797196810139,
+  "replayEnd": 1797197661121,
+  "end": 1797197872818,
+  "chromium": "141.0.7390.37",
+  "verdict": "VICTORY",
+  "levels": 6,
+  "actions": 132,
+  "counts": {
+    "reason": [
+      110,
+      22,
+      0
+    ],
+    "expectation": [
+      109,
+      23,
+      0
+    ],
+    "result": [
+      92,
+      40,
+      0
+    ]
+  },
+  "variants": 301,
+  "links": 564,
+  "reset": false
+}

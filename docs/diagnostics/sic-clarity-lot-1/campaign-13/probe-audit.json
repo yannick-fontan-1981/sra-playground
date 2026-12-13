@@ -1,0 +1,2824 @@
+{
+  "gameCode": "REGN",
+  "before": [
+    130,
+    131,
+    125
+  ],
+  "candidates": [
+    108,
+    108,
+    85
+  ],
+  "after": [
+    22,
+    23,
+    40
+  ],
+  "classes": {
+    "controls.first_unmeasured": [
+      5,
+      5,
+      5
+    ],
+    "controls.compare_observed_motion": [
+      4,
+      4,
+      4
+    ],
+    "prepared.recheck_witnessed_preview": [
+      25,
+      25,
+      25
+    ],
+    "input.encounter_order.input_order": [
+      19,
+      19,
+      19
+    ],
+    "input.fewer_returns": [
+      9,
+      9,
+      7
+    ],
+    "input.only": [
+      15,
+      15,
+      10
+    ],
+    "input.only.route": [
+      23,
+      23,
+      23
+    ],
+    "prepared.comparison_confirmControl": [
+      2,
+      2,
+      2
+    ],
+    "prepared.probe_known_arrangement": [
+      1,
+      1,
+      1
+    ],
+    "prepared.return_to_open_experiment": [
+      10,
+      10,
+      10
+    ],
+    "prepared.measure_untried_mobility": [
+      5,
+      5,
+      5
+    ],
+    "composition.fewer_matching_suffix_trials.route": [
+      3,
+      3,
+      3
+    ],
+    "prepared.approach_mechanism_test": [
+      2,
+      2,
+      2
+    ],
+    "prepared.compare_visible_indicator": [
+      2,
+      2,
+      2
+    ],
+    "prepared.comparison_confirmA": [
+      0,
+      1,
+      1
+    ],
+    "prepared.comparison_confirmB": [
+      1,
+      1,
+      1
+    ],
+    "undefined": [
+      2,
+      2,
+      2
+    ],
+    "prepared.boundary_interact": [
+      1,
+      1,
+      1
+    ],
+    "prepared.boundary_land": [
+      1,
+      1,
+      1
+    ],
+    "prepared.transfer_approach": [
+      0,
+      0,
+      1
+    ]
+  },
+  "outcomes": [
+    {
+      "action": 1,
+      "field": "reason",
+      "group": "controls.first_unmeasured",
+      "legacy": "SIC is checking which visible shape each direction can move. Left comes first in the available control order. Its return gives SIC an observation to compare with Right.",
+      "display": "The test order ranks Left first, so test Left to compare the response with the effect of Right."
+    },
+    {
+      "action": 1,
+      "field": "expectation",
+      "group": "controls.first_unmeasured",
+      "legacy": "Compare shape positions in the returned images. Check which shape moves and by how much, or whether the shapes stay in place.",
+      "display": "Watch the red shape at pixel (57, 57) and the green shape at pixel (61, 58). Check whether an outline shifts after Left or the appearance of a shape changes. Check whether the available commands change."
+    },
+    {
+      "action": 1,
+      "field": "result",
+      "group": "controls.first_unmeasured",
+      "legacy": "The return shows a matching red outline 16 pixels right and 54 pixels up from its earlier position.",
+      "display": "A red shape at pixel (57, 61) matched the red shape at pixel (57, 57). A red shape at pixel (22, 8) matched the red shape at pixel (6, 62). Direct control remains unconfirmed."
+    },
+    {
+      "action": 2,
+      "field": "reason",
+      "group": "controls.compare_observed_motion",
+      "legacy": "After Left, SIC found the same red outline 16 pixels right and 54 pixels up from its earlier position. Test Right to see whether the same outline shifts again or a different shape responds.",
+      "display": "A matching red shape appeared after Left at pixel (22, 7). Use Right to compare the response with the earlier shift at pixel (6, 61)."
+    },
+    {
+      "action": 2,
+      "field": "expectation",
+      "group": "controls.compare_observed_motion",
+      "legacy": "Compare the returned position of each shape and check whether the command moved the same shape, moved another, or had no visible effect.",
+      "display": "Watch the red shape at pixel (57, 61) and the green shape at pixel (61, 62). Check whether an outline shifts after Right or the appearance of a shape changes. Check whether the available commands change."
+    },
+    {
+      "action": 2,
+      "field": "result",
+      "group": "controls.compare_observed_motion",
+      "legacy": "From left to right, the bar heights changed from 34, 22, 22 pixels to 34, 34, 16 pixels before the level completed. The area occupied by the red shape at column 22, row 7 became white across its full outline in two consecutive frames. The exact winning condition remains open. The game recorded another completed level.",
+      "display": "From left to right, the bar heights changed from 34, 22, 22 pixels to 34, 34, 16 pixels before the level completed. The area occupied by the red shape at column 22, row 7 became white across its full outline in two consecutive frames. The exact winning condition remains open. The game recorded another completed level."
+    },
+    {
+      "action": 3,
+      "field": "reason",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "The same kind of marker predicted an arrival in an earlier level. This marker points to column 7, row 58. Left produced the earlier arrival and can test whether the marker still works here.",
+      "display": "Level 1 showed that Left moved a matching shape to the marker at pixel (7, 62). SIC repeats Left to check whether the red shape at pixel (54, 54) reaches the center of the red marker at pixel (7, 58)."
+    },
+    {
+      "action": 3,
+      "field": "expectation",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "Check whether the piece at column 54, row 54 covers column 7, row 58 while the matching pieces stay in place.",
+      "display": "Follow the red shape at pixel (54, 54) after Left. Check whether it covers the center of the red marker at pixel (7, 58) while the count of the matching shapes stays unchanged."
+    },
+    {
+      "action": 3,
+      "field": "result",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "The tracked piece was at column 54, row 58 after the command. The marker at column 7, row 58 did not predict a new arrival for it.",
+      "display": "The red shape at pixel (54, 58) matched the red shape at pixel (54, 54). It did not reach the predicted position at pixel (7, 58). This return contradicted the prediction."
+    },
+    {
+      "action": 4,
+      "field": "reason",
+      "group": "controls.compare_observed_motion",
+      "legacy": "After Left, SIC found the same red outline 12 pixels right and 54 pixels up from its earlier position. Test Right to see whether the same outline shifts again or a different shape responds.",
+      "display": "A matching red shape appeared after Left at pixel (22, 7). Use Right to compare the response with the earlier shift at pixel (10, 61)."
+    },
+    {
+      "action": 4,
+      "field": "expectation",
+      "group": "controls.compare_observed_motion",
+      "legacy": "Compare the returned position of each shape and check whether the command moved the same shape, moved another, or had no visible effect.",
+      "display": "Watch the green shape at pixel (53, 61) and the red shape at pixel (53, 58). Check whether an outline shifts after Right or the appearance of a shape changes. Check whether the available commands change."
+    },
+    {
+      "action": 4,
+      "field": "result",
+      "group": "controls.compare_observed_motion",
+      "legacy": "The matching red outline shifted 12 pixels left and 54 pixels down and returned to its position before Left.",
+      "display": "A red shape at pixel (53, 54) matched the red shape at pixel (53, 58). A red shape at pixel (10, 61) matched the red shape at pixel (22, 7). Direct control remains unconfirmed."
+    },
+    {
+      "action": 5,
+      "field": "reason",
+      "group": "input.encounter_order.input_order",
+      "legacy": "SIC is checking which visible shape, if any, Left can move in this arrangement. This comparison has no recorded tests of Left or Right. The test order breaks the tie by putting Left first.",
+      "display": "Left and Right have no recorded tests, so the test order ranks Left first. Check whether Left moves a shape in this arrangement."
+    },
+    {
+      "action": 5,
+      "field": "expectation",
+      "group": "input.encounter_order.input_order",
+      "legacy": "Compare the positions of visible shapes. Check whether the input moves a shape, changes its appearance, or changes the available commands.",
+      "display": "Watch the green shape at pixel (53, 57) and the red shape at pixel (53, 54). Check whether an outline shifts after Left or the appearance of a shape changes. Check whether the available commands change."
+    },
+    {
+      "action": 5,
+      "field": "result",
+      "group": "input.encounter_order.input_order",
+      "legacy": "A matching red shape appears 12 pixels right and 54 pixels up from its previous position. 3 other matched shapes share a shift of 4 pixels down. Which shape responds directly to the command remains open.",
+      "display": "A red shape at pixel (53, 58) matched the red shape at pixel (53, 54). A red shape at pixel (22, 7) matched the red shape at pixel (10, 61). Direct control remains unconfirmed."
+    },
+    {
+      "action": 6,
+      "field": "reason",
+      "group": "input.fewer_returns",
+      "legacy": "SIC is checking which visible shape, if any, Right can move in this arrangement. This comparison has counted fewer tests of Right than Left (0 vs 1).",
+      "display": "Right has no recorded test, while Left has 1 recorded test. Use Right to test the response in this arrangement."
+    },
+    {
+      "action": 6,
+      "field": "expectation",
+      "group": "input.fewer_returns",
+      "legacy": "Compare the positions of visible shapes. Check whether the input moves a shape, changes its appearance, or changes the available commands.",
+      "display": "Watch the green shape at pixel (53, 61) and the red shape at pixel (53, 58). Check whether an outline shifts after Right or the appearance of a shape changes. Check whether the available commands change."
+    },
+    {
+      "action": 6,
+      "field": "result",
+      "group": "input.fewer_returns",
+      "legacy": "A matching red shape appears 12 pixels left and 54 pixels down from its previous position. 3 other matched shapes share a shift of 4 pixels up. Which shape responds directly to the command remains open.",
+      "display": "A red shape at pixel (53, 54) matched the red shape at pixel (53, 58). A red shape at pixel (10, 61) matched the red shape at pixel (22, 7). Direct control remains unconfirmed."
+    },
+    {
+      "action": 7,
+      "field": "reason",
+      "group": "input.only",
+      "legacy": "SIC is checking which visible shape, if any, Right can move in this arrangement. Right is the only remaining input in this comparison at that distance.",
+      "display": "1 untested direction remains in this arrangement, so use Right to check whether a shape moves."
+    },
+    {
+      "action": 7,
+      "field": "expectation",
+      "group": "input.only",
+      "legacy": "Compare the positions of visible shapes. Check whether the input moves a shape, changes its appearance, or changes the available commands.",
+      "display": "Watch the green shape at pixel (53, 57) and the red shape at pixel (53, 54). Check whether an outline shifts after Right or the appearance of a shape changes. Check whether the available commands change."
+    },
+    {
+      "action": 7,
+      "field": "result",
+      "group": "input.only",
+      "legacy": "A matching blue shape appears 15 pixels left and 54 pixels up from its previous position. 3 other matched shapes share a shift of 4 pixels down. Which shape responds directly to the command remains open.",
+      "display": "A red shape at pixel (53, 58) matched the red shape at pixel (53, 54). A blue shape at pixel (46, 8) matched the blue shape at pixel (61, 62). Direct control remains unconfirmed."
+    },
+    {
+      "action": 8,
+      "field": "reason",
+      "group": "input.fewer_returns",
+      "legacy": "SIC is checking which visible shape, if any, Left can move in this arrangement. This comparison has counted fewer tests of Left than Right (1 vs 2).",
+      "display": "Left has 1 recorded test, while Right has 2 recorded tests. Use Left to test the response in this arrangement."
+    },
+    {
+      "action": 8,
+      "field": "expectation",
+      "group": "input.fewer_returns",
+      "legacy": "Compare the positions of visible shapes. Check whether the input moves a shape, changes its appearance, or changes the available commands.",
+      "display": "Watch the green shape at pixel (53, 61) and the red shape at pixel (53, 58). Check whether an outline shifts after Left or the appearance of a shape changes. Check whether the available commands change."
+    },
+    {
+      "action": 8,
+      "field": "result",
+      "group": "input.fewer_returns",
+      "legacy": "SIC matched 6 shapes with 5 different shifts. The black shape at row 6, column 15 has a match 12 pixels right from that position. The black shape at row 6, column 27 has a match 12 pixels left from that position. Which shape responds directly to the command remains open.",
+      "display": "A red shape at pixel (53, 62) matched the red shape at pixel (53, 58). A black shape at pixel (27, 6) matched the black shape at pixel (15, 6). Direct control remains unconfirmed."
+    },
+    {
+      "action": 9,
+      "field": "reason",
+      "group": "input.encounter_order.input_order",
+      "legacy": "SIC is checking which visible shape, if any, Left can move in this arrangement. This comparison has counted the same number of tests for Left and Right (2 each). The test order breaks the tie by putting Left first.",
+      "display": "Left and Right have 2 recorded tests each, so the test order ranks Left first. Check whether Left moves a shape in this arrangement."
+    },
+    {
+      "action": 9,
+      "field": "expectation",
+      "group": "input.encounter_order.input_order",
+      "legacy": "Compare the positions of visible shapes. Check whether the input moves a shape, changes its appearance, or changes the available commands.",
+      "display": "Watch the red shape at pixel (53, 62) and the blue shape at pixel (57, 62). Check whether an outline shifts after Left or the appearance of a shape changes. Check whether the available commands change."
+    },
+    {
+      "action": 9,
+      "field": "result",
+      "group": "input.encounter_order.input_order",
+      "legacy": "One of the 3 vertical bars became shorter by 6 pixels before the level completed. The other bars ended at their previous heights. The area occupied by the red shape at column 22, row 7 became white across its full outline in two consecutive frames. The exact winning condition remains open. The game recorded another completed level.",
+      "display": "One of the 3 vertical bars became shorter by 6 pixels before the level completed. The other bars ended at their previous heights. The area occupied by the red shape at column 22, row 7 became white across its full outline in two consecutive frames. The exact winning condition remains open. The game recorded another completed level."
+    },
+    {
+      "action": 10,
+      "field": "reason",
+      "group": "controls.first_unmeasured",
+      "legacy": "SIC is checking which visible shape each direction can move. Left comes first in the available control order. Its return gives SIC an observation to compare with Right.",
+      "display": "The test order ranks Left first, so test Left to compare the response with the effect of Right."
+    },
+    {
+      "action": 10,
+      "field": "expectation",
+      "group": "controls.first_unmeasured",
+      "legacy": "Compare shape positions in the returned images. Check which shape moves and by how much, or whether the shapes stay in place.",
+      "display": "Watch the blue shape at pixel (53, 49) and the green shape at pixel (61, 57). Check whether an outline shifts after Left or the appearance of a shape changes. Check whether the available commands change."
+    },
+    {
+      "action": 10,
+      "field": "result",
+      "group": "controls.first_unmeasured",
+      "legacy": "The change in animation frame 1 was temporary. A patch of 32 connected pixels changed from one color to another between row 60, column 52 and row 64, column 64. 5 other regions changed. After Left in this arrangement, the final board and available inputs matched those before the test.",
+      "display": "The settled board remained unchanged. Direct control remains unconfirmed."
+    },
+    {
+      "action": 11,
+      "field": "reason",
+      "group": "input.encounter_order.input_order",
+      "legacy": "The preceding Left returned to the same visible board with the same commands. That command came from a separate control test. SIC ranks inputs using this comparison’s own test record. SIC is checking which visible shape, if any, Left can move in this arrangement. This comparison has no recorded tests of Left or Right. The test order breaks the tie by putting Left first.",
+      "display": "Left and Right have no recorded tests, so the test order ranks Left first. Check whether Left moves a shape in this arrangement."
+    },
+    {
+      "action": 11,
+      "field": "expectation",
+      "group": "input.encounter_order.input_order",
+      "legacy": "Compare the positions of visible shapes. Check whether the input moves a shape, changes its appearance, or changes the available commands.",
+      "display": "Watch the blue shape at pixel (53, 49) and the green shape at pixel (61, 57). Check whether an outline shifts after Left or the appearance of a shape changes. Check whether the available commands change."
+    },
+    {
+      "action": 11,
+      "field": "result",
+      "group": "input.encounter_order.input_order",
+      "legacy": "The change in animation frame 1 was temporary. A patch of 32 connected pixels changed from one color to another between row 60, column 52 and row 64, column 64. 5 other regions changed. After Left in this arrangement, the final board and available inputs matched those before the test.",
+      "display": "The settled board remained unchanged. Direct control remains unconfirmed."
+    },
+    {
+      "action": 12,
+      "field": "reason",
+      "group": "input.only",
+      "legacy": "SIC is checking which visible shape, if any, Right can move in this arrangement. Right is the only remaining input in this comparison at that distance.",
+      "display": "1 untested direction remains in this arrangement, so use Right to check whether a shape moves."
+    },
+    {
+      "action": 12,
+      "field": "expectation",
+      "group": "input.only",
+      "legacy": "Compare the positions of visible shapes. Check whether the input moves a shape, changes its appearance, or changes the available commands.",
+      "display": "Watch the blue shape at pixel (53, 49) and the green shape at pixel (61, 57). Check whether an outline shifts after Right or the appearance of a shape changes. Check whether the available commands change."
+    },
+    {
+      "action": 13,
+      "field": "reason",
+      "group": "input.encounter_order.input_order",
+      "legacy": "SIC is checking which visible shape, if any, Left can move in this arrangement. This comparison has counted the same number of tests for Left and Right (1 each). The test order breaks the tie by putting Left first.",
+      "display": "Left and Right have 1 recorded test each, so the test order ranks Left first. Check whether Left moves a shape in this arrangement."
+    },
+    {
+      "action": 13,
+      "field": "expectation",
+      "group": "input.encounter_order.input_order",
+      "legacy": "Compare the positions of visible shapes. Check whether the input moves a shape, changes its appearance, or changes the available commands.",
+      "display": "Watch the blue shape at pixel (2, 54) and the red shape at pixel (22, 7). Check whether an outline shifts after Left or the appearance of a shape changes. Check whether the available commands change."
+    },
+    {
+      "action": 13,
+      "field": "result",
+      "group": "input.encounter_order.input_order",
+      "legacy": "SIC matched 4 shapes with 3 different shifts. The black shape at row 6, column 15 has a match 24 pixels right from that position. The black shape at row 6, column 39 has a match 24 pixels left from that position. Which shape responds directly to the command remains open.",
+      "display": "A blue shape at pixel (2, 58) matched the blue shape at pixel (2, 54). A black shape at pixel (39, 6) matched the black shape at pixel (15, 6). Direct control remains unconfirmed."
+    },
+    {
+      "action": 14,
+      "field": "reason",
+      "group": "input.fewer_returns",
+      "legacy": "SIC is checking which visible shape, if any, Right can move in this arrangement. This comparison has counted fewer tests of Right than Left (1 vs 2).",
+      "display": "Right has 1 recorded test, while Left has 2 recorded tests. Use Right to test the response in this arrangement."
+    },
+    {
+      "action": 14,
+      "field": "expectation",
+      "group": "input.fewer_returns",
+      "legacy": "Compare the positions of visible shapes. Check whether the input moves a shape, changes its appearance, or changes the available commands.",
+      "display": "Watch the blue shape at pixel (2, 58) and the red shape at pixel (22, 7). Check whether an outline shifts after Right or the appearance of a shape changes. Check whether the available commands change."
+    },
+    {
+      "action": 15,
+      "field": "reason",
+      "group": "input.encounter_order.input_order",
+      "legacy": "SIC is checking which visible shape, if any, Left can move in this arrangement. This comparison has counted the same number of tests for Left and Right (2 each). The test order breaks the tie by putting Left first.",
+      "display": "Left and Right have 2 recorded tests each, so the test order ranks Left first. Check whether Left moves a shape in this arrangement."
+    },
+    {
+      "action": 15,
+      "field": "expectation",
+      "group": "input.encounter_order.input_order",
+      "legacy": "Compare the positions of visible shapes. Check whether the input moves a shape, changes its appearance, or changes the available commands.",
+      "display": "Watch the blue shape at pixel (2, 62) and the red shape at pixel (22, 7). Check whether an outline shifts after Left or the appearance of a shape changes. Check whether the available commands change."
+    },
+    {
+      "action": 15,
+      "field": "result",
+      "group": "input.encounter_order.input_order",
+      "legacy": "A matching blue shape appears 12 pixels up from its previous position. Whether this command directly controls the shape remains open.",
+      "display": "A blue shape at pixel (53, 49) matched the blue shape at pixel (53, 61). Direct control remains unconfirmed."
+    },
+    {
+      "action": 16,
+      "field": "reason",
+      "group": "input.only.route",
+      "legacy": "The closest known board with a pending test of Right is one known step away. Right is the only remaining input in this comparison at that distance.",
+      "display": "1 known step remains before the test of Right, so use Right to restore the required layout."
+    },
+    {
+      "action": 16,
+      "field": "expectation",
+      "group": "input.only.route",
+      "legacy": "Match the board and available commands from the earlier return of this command.",
+      "display": "Watch the blue shape at pixel (53, 49) and the green shape at pixel (61, 57). Check whether Right restores the earlier layout and the available commands."
+    },
+    {
+      "action": 16,
+      "field": "result",
+      "group": "input.only.route",
+      "legacy": "The board and available commands match the earlier return. Right remains pending in this comparison. SIC matched 2 shapes that all shifted 4 pixels down. Which shape responds directly to the command remains open in this return.",
+      "display": "A blue shape at pixel (53, 53) matched the blue shape at pixel (53, 49). The board and the available commands matched the earlier return of Right. SIC can test Right in this arrangement."
+    },
+    {
+      "action": 17,
+      "field": "reason",
+      "group": "input.only",
+      "legacy": "SIC is checking which visible shape, if any, Right can move in this arrangement. Right is the only remaining input in this comparison at that distance.",
+      "display": "1 untested direction remains in this arrangement, so use Right to check whether a shape moves."
+    },
+    {
+      "action": 17,
+      "field": "expectation",
+      "group": "input.only",
+      "legacy": "Compare the positions of visible shapes. Check whether the input moves a shape, changes its appearance, or changes the available commands.",
+      "display": "Watch the blue shape at pixel (2, 54) and the red shape at pixel (22, 7). Check whether an outline shifts after Right or the appearance of a shape changes. Check whether the available commands change."
+    },
+    {
+      "action": 17,
+      "field": "result",
+      "group": "input.only",
+      "legacy": "SIC matched 4 shapes with 3 different shifts. The black shape at row 6, column 15 has a match 24 pixels right from that position. The blue shape at row 53, column 2 has a match 4 pixels down from that position. Which shape responds directly to the command remains open.",
+      "display": "A blue shape at pixel (2, 58) matched the blue shape at pixel (2, 54). A black shape at pixel (39, 6) matched the black shape at pixel (15, 6). Direct control remains unconfirmed."
+    },
+    {
+      "action": 18,
+      "field": "reason",
+      "group": "controls.compare_observed_motion",
+      "legacy": "After Right, SIC found the same green outline 27 pixels left and 54 pixels up from its earlier position. Test Left to see whether the same outline shifts again or a different shape responds.",
+      "display": "A matching green shape appeared after Right at pixel (34, 7). Use Left to compare the response with the earlier shift at pixel (61, 61)."
+    },
+    {
+      "action": 18,
+      "field": "expectation",
+      "group": "controls.compare_observed_motion",
+      "legacy": "Compare the returned position of each shape and check whether the command moved the same shape, moved another, or had no visible effect.",
+      "display": "Watch the green shape at pixel (57, 57) and the blue shape at pixel (2, 58). Check whether an outline shifts after Left or the appearance of a shape changes. Check whether the available commands change."
+    },
+    {
+      "action": 18,
+      "field": "result",
+      "group": "controls.compare_observed_motion",
+      "legacy": "A patch of 9 connected pixels changed between row 61, column 53 and row 63, column 55. 16 other regions changed.",
+      "display": "A blue shape at pixel (2, 62) matched the blue shape at pixel (2, 58). Direct control remains unconfirmed."
+    },
+    {
+      "action": 19,
+      "field": "reason",
+      "group": "input.encounter_order.input_order",
+      "legacy": "SIC is checking which visible shape, if any, Left can move in this arrangement. This comparison has counted the same number of tests for Left and Right (3 each). The test order breaks the tie by putting Left first.",
+      "display": "Left and Right have 3 recorded tests each, so the test order ranks Left first. Check whether Left moves a shape in this arrangement."
+    },
+    {
+      "action": 19,
+      "field": "expectation",
+      "group": "input.encounter_order.input_order",
+      "legacy": "Compare the positions of visible shapes. Check whether the input moves a shape, changes its appearance, or changes the available commands.",
+      "display": "Watch the green shape at pixel (57, 61) and the blue shape at pixel (2, 62). Check whether an outline shifts after Left or the appearance of a shape changes. Check whether the available commands change."
+    },
+    {
+      "action": 19,
+      "field": "result",
+      "group": "input.encounter_order.input_order",
+      "legacy": "From left to right, the bar heights changed from 27, 27, 21 pixels to 27, 33, 27 pixels before the level completed. The area occupied by the red shape at column 22, row 7 became white across its full outline in two consecutive frames. The exact winning condition remains open. The game recorded another completed level.",
+      "display": "From left to right, the bar heights changed from 27, 27, 21 pixels to 27, 33, 27 pixels before the level completed. The area occupied by the red shape at column 22, row 7 became white across its full outline in two consecutive frames. The exact winning condition remains open. The game recorded another completed level."
+    },
+    {
+      "action": 20,
+      "field": "reason",
+      "group": "controls.first_unmeasured",
+      "legacy": "SIC is checking which visible shape each direction can move. Left comes first in the available control order. Its return gives SIC an observation to compare with Right.",
+      "display": "The test order ranks Left first, so test Left to compare the response with the effect of Right."
+    },
+    {
+      "action": 20,
+      "field": "expectation",
+      "group": "controls.first_unmeasured",
+      "legacy": "Compare shape positions in the returned images. Check which shape moves and by how much, or whether the shapes stay in place.",
+      "display": "Watch the red shape at pixel (15, 37) and the green shape at pixel (27, 37). Check whether an outline shifts after Left or the appearance of a shape changes. Check whether the available commands change."
+    },
+    {
+      "action": 20,
+      "field": "result",
+      "group": "controls.first_unmeasured",
+      "legacy": "The change in animation frame 1 was temporary. A patch of 32 connected pixels changed from one color to another between row 60, column 52 and row 64, column 64. 8 other regions changed. After Left in this arrangement, the final board and available inputs matched those before the test.",
+      "display": "The settled board remained unchanged. Direct control remains unconfirmed."
+    },
+    {
+      "action": 21,
+      "field": "reason",
+      "group": "input.encounter_order.input_order",
+      "legacy": "The preceding Left returned to the same visible board with the same commands. That command came from a separate control test. SIC ranks inputs using this comparison’s own test record. SIC is checking which visible shape, if any, Left can move in this arrangement. This comparison has no recorded tests of Left or Right. The test order breaks the tie by putting Left first.",
+      "display": "Left and Right have no recorded tests, so the test order ranks Left first. Check whether Left moves a shape in this arrangement."
+    },
+    {
+      "action": 21,
+      "field": "expectation",
+      "group": "input.encounter_order.input_order",
+      "legacy": "Compare the positions of visible shapes. Check whether the input moves a shape, changes its appearance, or changes the available commands.",
+      "display": "Watch the red shape at pixel (15, 37) and the green shape at pixel (27, 37). Check whether an outline shifts after Left or the appearance of a shape changes. Check whether the available commands change."
+    },
+    {
+      "action": 21,
+      "field": "result",
+      "group": "input.encounter_order.input_order",
+      "legacy": "The change in animation frame 1 was temporary. A patch of 32 connected pixels changed from one color to another between row 60, column 52 and row 64, column 64. 8 other regions changed. After Left in this arrangement, the final board and available inputs matched those before the test.",
+      "display": "The settled board remained unchanged. Direct control remains unconfirmed."
+    },
+    {
+      "action": 22,
+      "field": "reason",
+      "group": "input.only",
+      "legacy": "SIC is checking which visible shape, if any, Right can move in this arrangement. Right is the only remaining input in this comparison at that distance.",
+      "display": "1 untested direction remains in this arrangement, so use Right to check whether a shape moves."
+    },
+    {
+      "action": 22,
+      "field": "expectation",
+      "group": "input.only",
+      "legacy": "Compare the positions of visible shapes. Check whether the input moves a shape, changes its appearance, or changes the available commands.",
+      "display": "Watch the red shape at pixel (15, 37) and the green shape at pixel (27, 37). Check whether an outline shifts after Right or the appearance of a shape changes. Check whether the available commands change."
+    },
+    {
+      "action": 22,
+      "field": "result",
+      "group": "input.only",
+      "legacy": "A visible shape moved from row 61, column 10 to row 61, column 53. A patch of 30 connected pixels changed from one color to another between row 31, column 39 and row 36, column 43. 36 other regions changed.",
+      "display": "A visible shape moved from row 61, column 10 to row 61, column 53. A patch of 30 connected pixels changed from one color to another between row 31, column 39 and row 36, column 43. 36 other regions changed."
+    },
+    {
+      "action": 23,
+      "field": "reason",
+      "group": "input.encounter_order.input_order",
+      "legacy": "SIC is checking which visible shape, if any, Left can move in this arrangement. This comparison has counted the same number of tests for Left and Right (1 each). The test order breaks the tie by putting Left first.",
+      "display": "Left and Right have 1 recorded test each, so the test order ranks Left first. Check whether Left moves a shape in this arrangement."
+    },
+    {
+      "action": 23,
+      "field": "expectation",
+      "group": "input.encounter_order.input_order",
+      "legacy": "Compare the positions of visible shapes. Check whether the input moves a shape, changes its appearance, or changes the available commands.",
+      "display": "Watch the blue shape at pixel (53, 50) and the red shape at pixel (53, 62). Check whether an outline shifts after Left or the appearance of a shape changes. Check whether the available commands change."
+    },
+    {
+      "action": 23,
+      "field": "result",
+      "group": "input.encounter_order.input_order",
+      "legacy": "A matching blue shape appears 4 pixels down from its previous position. Whether this command directly controls the shape remains open.",
+      "display": "A blue shape at pixel (53, 54) matched the blue shape at pixel (53, 50). Direct control remains unconfirmed."
+    },
+    {
+      "action": 24,
+      "field": "reason",
+      "group": "input.fewer_returns",
+      "legacy": "SIC is checking which visible shape, if any, Right can move in this arrangement. This comparison has counted fewer tests of Right than Left (1 vs 2).",
+      "display": "Right has 1 recorded test, while Left has 2 recorded tests. Use Right to test the response in this arrangement."
+    },
+    {
+      "action": 24,
+      "field": "expectation",
+      "group": "input.fewer_returns",
+      "legacy": "Compare the positions of visible shapes. Check whether the input moves a shape, changes its appearance, or changes the available commands.",
+      "display": "Watch the blue shape at pixel (53, 54) and the red shape at pixel (15, 37). Check whether an outline shifts after Right or the appearance of a shape changes. Check whether the available commands change."
+    },
+    {
+      "action": 24,
+      "field": "result",
+      "group": "input.fewer_returns",
+      "legacy": "A visible shape moved from row 53, column 2 to row 53, column 10. A patch of 30 connected pixels changed from one color to another between row 31, column 39 and row 36, column 43. 38 other regions changed.",
+      "display": "A visible shape moved from row 53, column 2 to row 53, column 10. A patch of 30 connected pixels changed from one color to another between row 31, column 39 and row 36, column 43. 38 other regions changed."
+    },
+    {
+      "action": 25,
+      "field": "reason",
+      "group": "input.only.route",
+      "legacy": "The closest known board with a pending test of Right is one known step away. Right is the only remaining input in this comparison at that distance.",
+      "display": "1 known step remains before the test of Right, so use Right to restore the required layout."
+    },
+    {
+      "action": 25,
+      "field": "expectation",
+      "group": "input.only.route",
+      "legacy": "Match the board and available commands from the earlier return of this command.",
+      "display": "Watch the red shape at pixel (15, 37) and the green shape at pixel (27, 37). Check whether Right restores the earlier layout and the available commands."
+    },
+    {
+      "action": 25,
+      "field": "result",
+      "group": "input.only.route",
+      "legacy": "The board and available commands match the earlier return. Right remains pending in this comparison.",
+      "display": "The board and the available commands matched the earlier return of Right. SIC can test Right in this arrangement."
+    },
+    {
+      "action": 26,
+      "field": "reason",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "The same kind of marker predicted an arrival in an earlier level. This marker points to column 34.5, row 8. Left produced the earlier arrival and can test whether the marker still works here.",
+      "display": "A matching marker predicted the landing in level 2. SIC repeats Left to check whether the red shape at pixel (54, 62) reaches the center of the green marker containing pixel (34, 7)."
+    },
+    {
+      "action": 26,
+      "field": "expectation",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "Check whether the piece at column 54, row 62 covers column 34.5, row 8 while the matching pieces stay in place.",
+      "display": "Follow the red shape at pixel (54, 62) after Left. Check whether it covers the center of the green marker containing pixel (34, 7) while the count of the matching shapes stays unchanged."
+    },
+    {
+      "action": 26,
+      "field": "result",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "5 of the 5 pixels in the piece’s starting silhouette differ in the settled return. The original marker pixels are still visible at the indicated position. SIC could not match the tracked piece in this return. Its arrival at column 34.5, row 8 remains open.",
+      "display": "All 5 pixels changed color in the red outline at pixel (54, 62). All 4 pixels kept the same color in the green marker containing pixel (34, 7). The settled board shows no matching shape, so the predicted arrival remains unconfirmed."
+    },
+    {
+      "action": 27,
+      "field": "reason",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "The same kind of marker predicted an arrival in an earlier level. This marker points to column 3, row 59. Left produced the earlier arrival and can test whether the marker still works here.",
+      "display": "A matching marker predicted the landing in level 3. SIC repeats Left to check whether the blue shape at pixel (54, 54) reaches the center of the black marker at pixel (3, 59)."
+    },
+    {
+      "action": 27,
+      "field": "expectation",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "Check whether the piece at column 54, row 54 covers column 3, row 59 while the matching pieces stay in place.",
+      "display": "Follow the blue shape at pixel (54, 54) after Left. Check whether it covers the center of the black marker at pixel (3, 59) while the count of the matching shapes stays unchanged."
+    },
+    {
+      "action": 27,
+      "field": "result",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "All 5 pixels of the tracked silhouette are still visible at its starting position. The original marker pixels are still visible at the indicated position. SIC could not match the tracked piece in this return. Its arrival at column 3, row 59 remains open.",
+      "display": "All 5 pixels kept the same color in the blue outline at pixel (54, 54). The black marker at pixel (3, 59) kept the same color. The settled board shows 2 matching shapes, so the predicted arrival remains unconfirmed."
+    },
+    {
+      "action": 28,
+      "field": "reason",
+      "group": "input.only.route",
+      "legacy": "The closest known board with a pending test of Right is one known step away. Right is the only remaining input in this comparison at that distance.",
+      "display": "1 known step remains before the test of Right, so use Right to restore the required layout."
+    },
+    {
+      "action": 28,
+      "field": "expectation",
+      "group": "input.only.route",
+      "legacy": "Match the board and available commands from the earlier return of this command.",
+      "display": "Watch the red shape at pixel (15, 37) and the green shape at pixel (27, 37). Check whether Right restores the earlier layout and the available commands."
+    },
+    {
+      "action": 28,
+      "field": "result",
+      "group": "input.only.route",
+      "legacy": "The board and available commands match the earlier return. Right remains pending in this comparison.",
+      "display": "The board and the available commands matched the earlier return of Right. SIC can test Right in this arrangement."
+    },
+    {
+      "action": 29,
+      "field": "reason",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "The same kind of marker predicted an arrival in an earlier level. This marker points to column 6.5, row 50. Left produced the earlier arrival and can test whether the marker still works here.",
+      "display": "A matching marker predicted the landing in level 2. SIC repeats Left to check whether the red shape at pixel (54, 62) reaches the center of the green marker containing pixel (6, 49)."
+    },
+    {
+      "action": 29,
+      "field": "expectation",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "Check whether the piece at column 54, row 62 covers column 6.5, row 50 while the matching pieces stay in place.",
+      "display": "Follow the red shape at pixel (54, 62) after Left. Check whether it covers the center of the green marker containing pixel (6, 49) while the count of the matching shapes stays unchanged."
+    },
+    {
+      "action": 29,
+      "field": "result",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "5 of the 5 pixels in the piece’s starting silhouette differ in the settled return. All 4 pixels of the arrival marker changed to black. SIC could not match the tracked piece in this return. Its arrival at column 6.5, row 50 remains open.",
+      "display": "All 5 pixels changed color in the red outline at pixel (54, 62). All 4 pixels changed color in the green marker containing pixel (6, 49). The settled board shows no matching shape, so the predicted arrival remains unconfirmed."
+    },
+    {
+      "action": 30,
+      "field": "reason",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "The same kind of marker predicted an arrival in an earlier level. This marker points to column 54, row 59. Left produced the earlier arrival and can test whether the marker still works here.",
+      "display": "A matching marker predicted the landing in level 3. SIC repeats Left to check whether the blue shape at pixel (54, 54) reaches the center of the black marker at pixel (54, 59)."
+    },
+    {
+      "action": 30,
+      "field": "expectation",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "Check whether the piece at column 54, row 54 covers column 54, row 59 while the matching pieces stay in place.",
+      "display": "Follow the blue shape at pixel (54, 54) after Left. Check whether it covers the center of the black marker at pixel (54, 59) while the count of the matching shapes stays unchanged."
+    },
+    {
+      "action": 30,
+      "field": "result",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "All 5 pixels of the tracked silhouette are still visible at its starting position. The single pixel of the arrival marker changed to red. SIC could not match the tracked piece in this return. Its arrival at column 54, row 59 remains open.",
+      "display": "All 5 pixels kept the same color in the blue outline at pixel (54, 54). The black marker at pixel (54, 59) changed color. The settled board shows 2 matching shapes, so the predicted arrival remains unconfirmed."
+    },
+    {
+      "action": 31,
+      "field": "reason",
+      "group": "prepared.comparison_confirmControl",
+      "legacy": "The earlier comparison depends on reproducing the result of Left on its own.",
+      "display": "The earlier comparison depends on reproducing the result of Left on its own."
+    },
+    {
+      "action": 31,
+      "field": "expectation",
+      "group": "prepared.comparison_confirmControl",
+      "legacy": "Check that the same effect appears again before comparing it with a prepared attempt.",
+      "display": "Check that the same effect appears again before comparing it with a prepared attempt."
+    },
+    {
+      "action": 31,
+      "field": "result",
+      "group": "prepared.comparison_confirmControl",
+      "legacy": "The command left the settled board unchanged, matching the earlier test from the starting arrangement. The change in animation frame 1 was temporary. A patch of 32 connected pixels changed from one color to another between row 60, column 52 and row 64, column 64. 8 other regions changed.",
+      "display": "The command left the settled board unchanged, matching the earlier test from the starting arrangement. The change in animation frame 1 was temporary. A patch of 32 connected pixels changed from one color to another between row 60, column 52 and row 64, column 64. 8 other regions changed."
+    },
+    {
+      "action": 32,
+      "field": "reason",
+      "group": "prepared.probe_known_arrangement",
+      "legacy": "The board is in an arrangement SIC knows how to reach. This control has yet to be measured in this arrangement.",
+      "display": "The board is in an arrangement SIC knows how to reach. This control has yet to be measured in this arrangement."
+    },
+    {
+      "action": 32,
+      "field": "expectation",
+      "group": "prepared.probe_known_arrangement",
+      "legacy": "Check which pieces and controls change after the input.",
+      "display": "Check which pieces and controls change after the input."
+    },
+    {
+      "action": 32,
+      "field": "result",
+      "group": "prepared.probe_known_arrangement",
+      "legacy": "The before and after boards match in the settled images. The same 3 commands are available. The settled return leaves the effect of this input open.",
+      "display": "The before and after boards match in the settled images. The same 3 commands are available. The settled return leaves the effect of this input open."
+    },
+    {
+      "action": 33,
+      "field": "reason",
+      "group": "prepared.return_to_open_experiment",
+      "legacy": "The open experiment is reachable by a command that previously led toward it. SIC checks that earlier step before running the experiment.",
+      "display": "The effect of Action 7 remains unknown in the required arrangement. Repeat Right to restore the known arrangement before the test of Action 7."
+    },
+    {
+      "action": 33,
+      "field": "expectation",
+      "group": "prepared.return_to_open_experiment",
+      "legacy": "Look for the previously reached board arrangement and the controls it made available.",
+      "display": "Watch the red shape at pixel (15, 37) and the green shape at pixel (27, 37). Check whether Right restores the earlier layout."
+    },
+    {
+      "action": 33,
+      "field": "result",
+      "group": "prepared.return_to_open_experiment",
+      "legacy": "A visible shape moved from (9, 60) to (52, 60) in board pixels. A patch of 30 connected pixels changed from one color to another between row 31, column 39 and row 36, column 43. 36 other regions changed.",
+      "display": "The board matched the earlier return of Right. The effect of Action 7 remains unconfirmed."
+    },
+    {
+      "action": 34,
+      "field": "reason",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "The same kind of marker predicted an arrival in an earlier level. This marker points to column 57.5, row 54. Left produced the earlier arrival and can test whether the marker still works here.",
+      "display": "A matching marker predicted the landing in level 2. SIC repeats Left to check whether the red shape at pixel (54, 62) reaches the center of the green marker containing pixel (57, 53)."
+    },
+    {
+      "action": 34,
+      "field": "expectation",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "Check whether the piece at column 54, row 62 covers column 57.5, row 54 while the matching pieces stay in place.",
+      "display": "Follow the red shape at pixel (54, 62) after Left. Check whether it covers the center of the green marker containing pixel (57, 53) while the count of the matching shapes stays unchanged."
+    },
+    {
+      "action": 34,
+      "field": "result",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "5 of the 5 pixels in the piece’s starting silhouette differ in the settled return. All 4 pixels of the arrival marker changed. SIC could not match the tracked piece in this return. Its arrival at column 57.5, row 54 remains open.",
+      "display": "All 5 pixels changed color in the red outline at pixel (54, 62). All 4 pixels changed color in the green marker containing pixel (57, 53). The settled board shows no matching shape, so the predicted arrival remains unconfirmed."
+    },
+    {
+      "action": 35,
+      "field": "reason",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "The same kind of marker predicted an arrival in an earlier level. This marker points to column 58, row 59. Left produced the earlier arrival and can test whether the marker still works here.",
+      "display": "A matching marker predicted the landing in level 3. SIC repeats Left to check whether the blue shape at pixel (54, 54) reaches the center of the black marker at pixel (58, 59)."
+    },
+    {
+      "action": 35,
+      "field": "expectation",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "Check whether the piece at column 54, row 54 covers column 58, row 59 while the matching pieces stay in place.",
+      "display": "Follow the blue shape at pixel (54, 54) after Left. Check whether it covers the center of the black marker at pixel (58, 59) while the count of the matching shapes stays unchanged."
+    },
+    {
+      "action": 35,
+      "field": "result",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "All 5 pixels of the tracked silhouette are still visible at its starting position. The single pixel of the arrival marker changed to green. SIC could not match the tracked piece in this return. Its arrival at column 58, row 59 remains open.",
+      "display": "All 5 pixels kept the same color in the blue outline at pixel (54, 54). The black marker at pixel (58, 59) changed color. The settled board shows 2 matching shapes, so the predicted arrival remains unconfirmed."
+    },
+    {
+      "action": 36,
+      "field": "reason",
+      "group": "prepared.return_to_open_experiment",
+      "legacy": "The open experiment is reachable by a command that previously led toward it. SIC checks that earlier step before running the experiment.",
+      "display": "The effect of Action 7 remains unknown in the required arrangement. Repeat Right to restore the known arrangement before the test of Action 7."
+    },
+    {
+      "action": 36,
+      "field": "expectation",
+      "group": "prepared.return_to_open_experiment",
+      "legacy": "Look for the previously reached board arrangement and the controls it made available.",
+      "display": "Watch the red shape at pixel (15, 37) and the green shape at pixel (27, 37). Check whether Right restores the earlier layout."
+    },
+    {
+      "action": 36,
+      "field": "result",
+      "group": "prepared.return_to_open_experiment",
+      "legacy": "A visible shape moved from (9, 60) to (52, 60) in board pixels. A patch of 30 connected pixels changed from one color to another between row 31, column 39 and row 36, column 43. 36 other regions changed.",
+      "display": "The board matched the earlier return of Right. The effect of Action 7 remains unconfirmed."
+    },
+    {
+      "action": 37,
+      "field": "reason",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "The same kind of marker predicted an arrival in an earlier level. This marker points to column 10.5, row 62. Left produced the earlier arrival and can test whether the marker still works here.",
+      "display": "A matching marker predicted the landing in level 2. SIC repeats Left to check whether the red shape at pixel (54, 62) reaches the center of the green marker containing pixel (10, 61)."
+    },
+    {
+      "action": 37,
+      "field": "expectation",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "Check whether the piece at column 54, row 62 covers column 10.5, row 62 while the matching pieces stay in place.",
+      "display": "Follow the red shape at pixel (54, 62) after Left. Check whether it covers the center of the green marker containing pixel (10, 61) while the count of the matching shapes stays unchanged."
+    },
+    {
+      "action": 37,
+      "field": "result",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "5 of the 5 pixels in the piece’s starting silhouette differ in the settled return. All 4 pixels of the arrival marker changed. SIC could not match the tracked piece in this return. Its arrival at column 10.5, row 62 remains open.",
+      "display": "All 5 pixels changed color in the red outline at pixel (54, 62). All 4 pixels changed color in the green marker containing pixel (10, 61). The settled board shows no matching shape, so the predicted arrival remains unconfirmed."
+    },
+    {
+      "action": 38,
+      "field": "reason",
+      "group": "prepared.measure_untried_mobility",
+      "legacy": "The previous sequence brought the piece back to the same local arrangement. Action 7 remains untested from this arrangement. It has no measured walking direction, so SIC checks whether it affects the nearby parts.",
+      "display": "The previous sequence brought the piece back to the same local arrangement. Action 7 remains untested from this arrangement. It has no measured walking direction, so SIC checks whether it affects the nearby parts."
+    },
+    {
+      "action": 38,
+      "field": "expectation",
+      "group": "prepared.measure_untried_mobility",
+      "legacy": "Compare the part at column 18, row 2.5 and 4 other tracked parts with their starting positions.",
+      "display": "Compare the part at column 18, row 2.5 and 4 other tracked parts with their starting positions."
+    },
+    {
+      "action": 38,
+      "field": "result",
+      "group": "prepared.measure_untried_mobility",
+      "legacy": "2 tracked parts stayed in place. SIC could not follow the green part from column 18, row 2.5. Across the tracked board, the count of parts with its color and outline changed from 2 to 0. The comparison accepts rotated or reflected copies.",
+      "display": "2 tracked parts stayed in place. SIC could not follow the green part from column 18, row 2.5. Across the tracked board, the count of parts with its color and outline changed from 2 to 0. The comparison accepts rotated or reflected copies."
+    },
+    {
+      "action": 39,
+      "field": "reason",
+      "group": "prepared.return_to_open_experiment",
+      "legacy": "The open experiment is reachable by a command that previously led toward it. SIC checks that earlier step before running the experiment.",
+      "display": "The effect of Right remains unknown in the required arrangement. Repeat Right to restore the known arrangement before the test of Right."
+    },
+    {
+      "action": 39,
+      "field": "expectation",
+      "group": "prepared.return_to_open_experiment",
+      "legacy": "Look for the previously reached board arrangement and the controls it made available.",
+      "display": "Watch the red shape at pixel (15, 37) and the green shape at pixel (27, 37). Check whether Right restores the earlier layout."
+    },
+    {
+      "action": 39,
+      "field": "result",
+      "group": "prepared.return_to_open_experiment",
+      "legacy": "A visible shape moved from (9, 60) to (52, 60) in board pixels. A patch of 30 connected pixels changed from one color to another between row 31, column 39 and row 36, column 43. 36 other regions changed.",
+      "display": "The board matched the earlier return of Right. The effect of Right remains unconfirmed."
+    },
+    {
+      "action": 40,
+      "field": "reason",
+      "group": "prepared.measure_untried_mobility",
+      "legacy": "The previous sequence brought the piece back to the same local arrangement. Right remains untested from this arrangement. It has no measured walking direction, so SIC checks whether it affects the nearby parts.",
+      "display": "The previous sequence brought the piece back to the same local arrangement. Right remains untested from this arrangement. It has no measured walking direction, so SIC checks whether it affects the nearby parts."
+    },
+    {
+      "action": 40,
+      "field": "expectation",
+      "group": "prepared.measure_untried_mobility",
+      "legacy": "Compare the part at column 18, row 2.5 and 5 other tracked parts with their starting positions.",
+      "display": "Compare the part at column 18, row 2.5 and 5 other tracked parts with their starting positions."
+    },
+    {
+      "action": 40,
+      "field": "result",
+      "group": "prepared.measure_untried_mobility",
+      "legacy": "2 tracked parts stayed in place. SIC could not follow the green part from column 18, row 2.5. Across the tracked board, the count of parts with its color and outline changed from 1 to 2. The comparison accepts rotated or reflected copies.",
+      "display": "2 tracked parts stayed in place. SIC could not follow the green part from column 18, row 2.5. Across the tracked board, the count of parts with its color and outline changed from 1 to 2. The comparison accepts rotated or reflected copies."
+    },
+    {
+      "action": 41,
+      "field": "reason",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "The same kind of marker predicted an arrival in an earlier level. This marker points to column 12, row 61. Left produced the earlier arrival and can test whether the marker still works here.",
+      "display": "A matching marker predicted the landing in level 3. SIC repeats Left to check whether the blue shape at pixel (54, 54) reaches the center of the black marker at pixel (12, 61)."
+    },
+    {
+      "action": 41,
+      "field": "expectation",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "Check whether the piece at column 54, row 54 covers column 12, row 61 while the matching pieces stay in place.",
+      "display": "Follow the blue shape at pixel (54, 54) after Left. Check whether it covers the center of the black marker at pixel (12, 61) while the count of the matching shapes stays unchanged."
+    },
+    {
+      "action": 41,
+      "field": "result",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "The tracked piece was at column 54, row 58 after the command. The marker at column 12, row 61 did not predict a new arrival for it.",
+      "display": "The blue shape at pixel (54, 58) matched the blue shape at pixel (54, 54). It did not reach the predicted position at pixel (12, 61). This return contradicted the prediction."
+    },
+    {
+      "action": 42,
+      "field": "reason",
+      "group": "composition.fewer_matching_suffix_trials.route",
+      "legacy": "After the same preceding command, SIC has fewer returns for Right than for Left.",
+      "display": "After the same preceding command, SIC has fewer returns for Right than for Left."
+    },
+    {
+      "action": 42,
+      "field": "expectation",
+      "group": "composition.fewer_matching_suffix_trials.route",
+      "legacy": "Compare the visible pieces and controls with their state after the preceding command.",
+      "display": "Compare the visible pieces and controls with their state after the preceding command."
+    },
+    {
+      "action": 42,
+      "field": "result",
+      "group": "composition.fewer_matching_suffix_trials.route",
+      "legacy": "A visible shape moved from row 61, column 10 to row 61, column 61. A patch of 30 connected pixels changed from one color to another between row 37, column 15 and row 42, column 19. 19 other regions changed.",
+      "display": "A visible shape moved from row 61, column 10 to row 61, column 61. A patch of 30 connected pixels changed from one color to another between row 37, column 15 and row 42, column 19. 19 other regions changed."
+    },
+    {
+      "action": 43,
+      "field": "reason",
+      "group": "composition.fewer_matching_suffix_trials.route",
+      "legacy": "After the same preceding command, SIC has fewer returns for Right than for Left.",
+      "display": "After the same preceding command, SIC has fewer returns for Right than for Left."
+    },
+    {
+      "action": 43,
+      "field": "expectation",
+      "group": "composition.fewer_matching_suffix_trials.route",
+      "legacy": "Compare the visible pieces and controls with their state after the preceding command.",
+      "display": "Compare the visible pieces and controls with their state after the preceding command."
+    },
+    {
+      "action": 43,
+      "field": "result",
+      "group": "composition.fewer_matching_suffix_trials.route",
+      "legacy": "A patch of 30 connected pixels changed from one color to another between row 37, column 15 and row 42, column 19. 46 other regions changed.",
+      "display": "A patch of 30 connected pixels changed from one color to another between row 37, column 15 and row 42, column 19. 46 other regions changed."
+    },
+    {
+      "action": 44,
+      "field": "reason",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "The same kind of marker predicted an arrival in an earlier level. This marker points to column 7, row 62. Right produced the earlier arrival and can test whether the marker still works here.",
+      "display": "Level 2 showed that Right moved a matching shape to the marker at pixel (58, 62). SIC repeats Right to check whether the blue shape at pixel (8, 62) reaches the center of the white marker at pixel (7, 62)."
+    },
+    {
+      "action": 44,
+      "field": "expectation",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "Check whether the piece at column 8, row 62 covers column 7, row 62 while the matching pieces stay in place.",
+      "display": "Follow the blue shape at pixel (8, 62) after Right. Check whether it covers the center of the white marker at pixel (7, 62) while 3 other shapes stay in place."
+    },
+    {
+      "action": 44,
+      "field": "result",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "All 3 pixels of the tracked silhouette are still visible at its starting position. The original marker pixels are still visible at the indicated position. 0 of 3 matching shapes kept their visible patterns at their earlier positions. SIC could not match the tracked piece in this return. Its arrival at column 7, row 62 remains open.",
+      "display": "All 3 pixels kept the same color in the blue outline at pixel (8, 62). All 9 pixels changed color across 3 other outlines. All 32 pixels kept the same color in the white marker at pixel (7, 62). SIC lost track of the piece, so the predicted arrival remains unconfirmed."
+    },
+    {
+      "action": 45,
+      "field": "reason",
+      "group": "prepared.approach_mechanism_test",
+      "legacy": "Approach column 54, row 54 to test moving the part at column 54, row 58 to column 54, row 62. This is the first of 1 remaining approach move before the test.",
+      "display": "Approach column 54, row 54 to test moving the part at column 54, row 58 to column 54, row 62. This is the first of 1 remaining approach move before the test."
+    },
+    {
+      "action": 45,
+      "field": "expectation",
+      "group": "prepared.approach_mechanism_test",
+      "legacy": "Check whether the controlled piece reaches column 54, row 54 and the part stays at column 54, row 58.",
+      "display": "Check whether the controlled piece reaches column 54, row 54 and the part stays at column 54, row 58."
+    },
+    {
+      "action": 45,
+      "field": "result",
+      "group": "prepared.approach_mechanism_test",
+      "legacy": "The controlled piece moved 4 pixels down to column 54, row 54. The projection placed the part at column 54, row 58 and the controlled piece at column 54, row 54.",
+      "display": "The controlled piece moved 4 pixels down to column 54, row 54. The projection placed the part at column 54, row 58 and the controlled piece at column 54, row 54."
+    },
+    {
+      "action": 46,
+      "field": "reason",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "The same kind of marker predicted an arrival earlier in this level. This marker points to column 24, row 12. Left produced the earlier arrival and can test whether the marker still works here.",
+      "display": "A matching marker predicted the landing in level 4. SIC repeats Left to check whether the blue shape at pixel (54, 54) reaches the center of the green marker at pixel (24, 12)."
+    },
+    {
+      "action": 46,
+      "field": "expectation",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "Check whether the piece at column 54, row 54 covers column 24, row 12 while the matching pieces stay in place.",
+      "display": "Follow the blue shape at pixel (54, 54) after Left. Check whether it covers the center of the green marker at pixel (24, 12) while the count of the matching shapes stays unchanged."
+    },
+    {
+      "action": 46,
+      "field": "result",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "All 5 pixels of the tracked silhouette are still visible at its starting position. All 3 pixels of the arrival marker changed to black. SIC could not match the tracked piece in this return. Its arrival at column 24, row 12 remains open.",
+      "display": "All 5 pixels kept the same color in the blue outline at pixel (54, 54). All 3 pixels changed color in the green marker at pixel (24, 12). The settled board shows 2 matching shapes, so the predicted arrival remains unconfirmed."
+    },
+    {
+      "action": 47,
+      "field": "reason",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "The same kind of marker predicted an arrival in an earlier level. This marker points to column 58, row 62. Right produced the earlier arrival and can test whether the marker still works here.",
+      "display": "Level 2 showed that Right moved a matching shape to the marker at pixel (58, 62). SIC repeats Right to check whether the blue shape at pixel (8, 62) reaches the center of the white marker at pixel (58, 62)."
+    },
+    {
+      "action": 47,
+      "field": "expectation",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "Check whether the piece at column 8, row 62 covers column 58, row 62 while the matching pieces stay in place.",
+      "display": "Follow the blue shape at pixel (8, 62) after Right. Check whether it covers the center of the white marker at pixel (58, 62) while 3 other shapes stay in place."
+    },
+    {
+      "action": 47,
+      "field": "result",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "All 3 pixels of the tracked silhouette are still visible at its starting position. The original marker pixels are still visible at the indicated position. 0 of 3 matching shapes kept their visible patterns at their earlier positions. SIC could not match the tracked piece in this return. Its arrival at column 58, row 62 remains open.",
+      "display": "All 3 pixels kept the same color in the blue outline at pixel (8, 62). All 9 pixels changed color across 3 other outlines. All 32 pixels kept the same color in the white marker at pixel (58, 62). SIC lost track of the piece, so the predicted arrival remains unconfirmed."
+    },
+    {
+      "action": 48,
+      "field": "reason",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "The same kind of marker predicted an arrival in an earlier level. This marker points to column 3, row 61. Left produced the earlier arrival and can test whether the marker still works here.",
+      "display": "A matching marker predicted the landing in level 2. SIC repeats Left to check whether the red shape at pixel (54, 62) reaches the center of the black marker at pixel (3, 61)."
+    },
+    {
+      "action": 48,
+      "field": "expectation",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "Check whether the piece at column 54, row 62 covers column 3, row 61 while the matching pieces stay in place.",
+      "display": "Follow the red shape at pixel (54, 62) after Left. Check whether it covers the center of the black marker at pixel (3, 61) while the count of the matching shapes stays unchanged."
+    },
+    {
+      "action": 48,
+      "field": "result",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "5 of the 5 pixels in the piece’s starting silhouette differ in the settled return. The single pixel of the arrival marker changed to red. SIC could not match the tracked piece in this return. Its arrival at column 3, row 61 remains open.",
+      "display": "All 5 pixels changed color in the red outline at pixel (54, 62). The black marker at pixel (3, 61) changed color. The settled board shows no matching shape, so the predicted arrival remains unconfirmed."
+    },
+    {
+      "action": 49,
+      "field": "reason",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "The same kind of marker predicted an arrival earlier in this level. This marker points to column 48, row 12. Left produced the earlier arrival and can test whether the marker still works here.",
+      "display": "A matching marker predicted the landing in level 4. SIC repeats Left to check whether the blue shape at pixel (54, 54) reaches the center of the green marker at pixel (48, 12)."
+    },
+    {
+      "action": 49,
+      "field": "expectation",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "Check whether the piece at column 54, row 54 covers column 48, row 12 while the matching pieces stay in place.",
+      "display": "Follow the blue shape at pixel (54, 54) after Left. Check whether it covers the center of the green marker at pixel (48, 12) while the count of the matching shapes stays unchanged."
+    },
+    {
+      "action": 49,
+      "field": "result",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "All 5 pixels of the tracked silhouette are still visible at its starting position. All 3 pixels of the arrival marker changed to black. SIC could not match the tracked piece in this return. Its arrival at column 48, row 12 remains open.",
+      "display": "All 5 pixels kept the same color in the blue outline at pixel (54, 54). All 3 pixels changed color in the green marker at pixel (48, 12). The settled board shows 2 matching shapes, so the predicted arrival remains unconfirmed."
+    },
+    {
+      "action": 50,
+      "field": "reason",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "The same kind of marker predicted an arrival in an earlier level. This marker points to column 54, row 46. Right produced the earlier arrival and can test whether the marker still works here.",
+      "display": "Level 2 showed that Right moved a matching shape to the marker at pixel (58, 58). SIC repeats Right to check whether the blue shape at pixel (8, 62) reaches the center of the blue marker at pixel (54, 46)."
+    },
+    {
+      "action": 50,
+      "field": "expectation",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "Check whether the piece at column 8, row 62 covers column 54, row 46 while the matching pieces stay in place.",
+      "display": "Follow the blue shape at pixel (8, 62) after Right. Check whether it covers the center of the blue marker at pixel (54, 46) while 3 other shapes stay in place."
+    },
+    {
+      "action": 50,
+      "field": "result",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "All 3 pixels of the tracked silhouette are still visible at its starting position. All 5 pixels of the arrival marker changed to black. 0 of 3 matching shapes kept their visible patterns at their earlier positions. SIC could not match the tracked piece in this return. Its arrival at column 54, row 46 remains open.",
+      "display": "All 3 pixels kept the same color in the blue outline at pixel (8, 62). All 9 pixels changed color across 3 other outlines. All 5 pixels changed color in the blue marker at pixel (54, 46). SIC lost track of the piece, so the predicted arrival remains unconfirmed."
+    },
+    {
+      "action": 51,
+      "field": "reason",
+      "group": "prepared.approach_mechanism_test",
+      "legacy": "Approach column 54, row 54 to test moving the part at column 54, row 58 to column 54, row 62. This is the first of 1 remaining approach move before the test.",
+      "display": "Approach column 54, row 54 to test moving the part at column 54, row 58 to column 54, row 62. This is the first of 1 remaining approach move before the test."
+    },
+    {
+      "action": 51,
+      "field": "expectation",
+      "group": "prepared.approach_mechanism_test",
+      "legacy": "Check whether the controlled piece reaches column 54, row 54 and the part stays at column 54, row 58.",
+      "display": "Check whether the controlled piece reaches column 54, row 54 and the part stays at column 54, row 58."
+    },
+    {
+      "action": 51,
+      "field": "result",
+      "group": "prepared.approach_mechanism_test",
+      "legacy": "The controlled piece moved 4 pixels down to column 54, row 54. The projection placed the part at column 54, row 58 and the controlled piece at column 54, row 54.",
+      "display": "The controlled piece moved 4 pixels down to column 54, row 54. The projection placed the part at column 54, row 58 and the controlled piece at column 54, row 54."
+    },
+    {
+      "action": 52,
+      "field": "reason",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "The same kind of marker predicted an arrival earlier in this level. This marker points to column 12, row 54. Left produced the earlier arrival and can test whether the marker still works here.",
+      "display": "A matching marker predicted the landing in level 4. SIC repeats Left to check whether the blue shape at pixel (54, 54) reaches the center of the green marker at pixel (12, 54)."
+    },
+    {
+      "action": 52,
+      "field": "expectation",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "Check whether the piece at column 54, row 54 covers column 12, row 54 while the matching pieces stay in place.",
+      "display": "Follow the blue shape at pixel (54, 54) after Left. Check whether it covers the center of the green marker at pixel (12, 54) while the count of the matching shapes stays unchanged."
+    },
+    {
+      "action": 52,
+      "field": "result",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "All 5 pixels of the tracked silhouette are still visible at its starting position. All 3 pixels of the arrival marker changed. SIC could not match the tracked piece in this return. Its arrival at column 12, row 54 remains open.",
+      "display": "All 5 pixels kept the same color in the blue outline at pixel (54, 54). All 3 pixels changed color in the green marker at pixel (12, 54). The settled board shows 2 matching shapes, so the predicted arrival remains unconfirmed."
+    },
+    {
+      "action": 53,
+      "field": "reason",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "The same kind of marker predicted an arrival in an earlier level. This marker points to column 62, row 62. Right produced the earlier arrival and can test whether the marker still works here.",
+      "display": "Level 2 showed that Right moved a matching shape to the marker at pixel (58, 58). SIC repeats Right to check whether the blue shape at pixel (8, 62) reaches the center of the blue marker at pixel (62, 62)."
+    },
+    {
+      "action": 53,
+      "field": "expectation",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "Check whether the piece at column 8, row 62 covers column 62, row 62 while the matching pieces stay in place.",
+      "display": "Follow the blue shape at pixel (8, 62) after Right. Check whether it covers the center of the blue marker at pixel (62, 62) while 3 other shapes stay in place."
+    },
+    {
+      "action": 53,
+      "field": "result",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "All 3 pixels of the tracked silhouette are still visible at its starting position. The original marker pixels are still visible at the indicated position. 0 of 3 matching shapes kept their visible patterns at their earlier positions. SIC could not match the tracked piece in this return. Its arrival at column 62, row 62 remains open.",
+      "display": "All 3 pixels kept the same color in the blue outline at pixel (8, 62). All 9 pixels changed color across 3 other outlines. All 5 pixels kept the same color in the blue marker at pixel (62, 62). SIC lost track of the piece, so the predicted arrival remains unconfirmed."
+    },
+    {
+      "action": 54,
+      "field": "reason",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "The same kind of marker predicted an arrival in an earlier level. This marker points to column 7, row 61. Left produced the earlier arrival and can test whether the marker still works here.",
+      "display": "A matching marker predicted the landing in level 2. SIC repeats Left to check whether the red shape at pixel (54, 62) reaches the center of the black marker at pixel (7, 61)."
+    },
+    {
+      "action": 54,
+      "field": "expectation",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "Check whether the piece at column 54, row 62 covers column 7, row 61 while the matching pieces stay in place.",
+      "display": "Follow the red shape at pixel (54, 62) after Left. Check whether it covers the center of the black marker at pixel (7, 61) while the count of the matching shapes stays unchanged."
+    },
+    {
+      "action": 54,
+      "field": "result",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "5 of the 5 pixels in the piece’s starting silhouette differ in the settled return. The single pixel of the arrival marker changed to green. SIC could not match the tracked piece in this return. Its arrival at column 7, row 61 remains open.",
+      "display": "All 5 pixels changed color in the red outline at pixel (54, 62). The black marker at pixel (7, 61) changed color. The settled board shows no matching shape, so the predicted arrival remains unconfirmed."
+    },
+    {
+      "action": 55,
+      "field": "reason",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "The same kind of marker predicted an arrival earlier in this level. This marker points to column 46.5, row 12. Left produced the earlier arrival and can test whether the marker still works here.",
+      "display": "A matching marker predicted the landing in level 4. SIC repeats Left to check whether the blue shape at pixel (54, 54) reaches the center of the blue marker containing pixel (46, 11)."
+    },
+    {
+      "action": 55,
+      "field": "expectation",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "Check whether the piece at column 54, row 54 covers column 46.5, row 12 while the matching pieces stay in place.",
+      "display": "Follow the blue shape at pixel (54, 54) after Left. Check whether it covers the center of the blue marker containing pixel (46, 11) while the count of the matching shapes stays unchanged."
+    },
+    {
+      "action": 55,
+      "field": "result",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "All 5 pixels of the tracked silhouette are still visible at its starting position. All 4 pixels of the arrival marker changed to black. SIC could not match the tracked piece in this return. Its arrival at column 46.5, row 12 remains open.",
+      "display": "All 5 pixels kept the same color in the blue outline at pixel (54, 54). All 4 pixels changed color in the blue marker containing pixel (46, 11). The settled board shows 2 matching shapes, so the predicted arrival remains unconfirmed."
+    },
+    {
+      "action": 56,
+      "field": "reason",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "The same kind of marker predicted an arrival in an earlier level. This marker points to column 7, row 62. Left produced the earlier arrival and can test whether the marker still works here.",
+      "display": "Level 2 showed that Left moved a matching shape to the marker at pixel (58, 62). SIC repeats Left to check whether the blue shape at pixel (8, 62) reaches the center of the white marker at pixel (7, 62)."
+    },
+    {
+      "action": 56,
+      "field": "expectation",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "Check whether the piece at column 8, row 62 covers column 7, row 62 while the matching pieces stay in place.",
+      "display": "Follow the blue shape at pixel (8, 62) after Left. Check whether it covers the center of the white marker at pixel (7, 62) while 3 other shapes stay in place."
+    },
+    {
+      "action": 56,
+      "field": "result",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "The tracked piece was at column 8, row 62 after the command. The marker at column 7, row 62 did not predict a new arrival for it. The change in animation frame 1 was temporary. A patch of 32 connected pixels changed from one color to another between row 60, column 52 and row 64, column 64. 8 other regions changed.",
+      "display": "The blue shape at pixel (8, 62) stayed in place. It did not reach the predicted position at pixel (7, 62). This return contradicted the prediction."
+    },
+    {
+      "action": 57,
+      "field": "reason",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "The same kind of marker predicted an arrival in an earlier level. This marker points to column 58, row 62. Left produced the earlier arrival and can test whether the marker still works here.",
+      "display": "Level 2 showed that Left moved a matching shape to the marker at pixel (58, 62). SIC repeats Left to check whether the blue shape at pixel (8, 62) reaches the center of the white marker at pixel (58, 62)."
+    },
+    {
+      "action": 57,
+      "field": "expectation",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "Check whether the piece at column 8, row 62 covers column 58, row 62 while the matching pieces stay in place.",
+      "display": "Follow the blue shape at pixel (8, 62) after Left. Check whether it covers the center of the white marker at pixel (58, 62) while 3 other shapes stay in place."
+    },
+    {
+      "action": 57,
+      "field": "result",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "The tracked piece was at column 8, row 62 after the command. The marker at column 58, row 62 did not predict a new arrival for it. The change in animation frame 1 was temporary. A patch of 32 connected pixels changed from one color to another between row 60, column 52 and row 64, column 64. 8 other regions changed.",
+      "display": "The blue shape at pixel (8, 62) stayed in place. It did not reach the predicted position at pixel (58, 62). This return contradicted the prediction."
+    },
+    {
+      "action": 58,
+      "field": "reason",
+      "group": "prepared.return_to_open_experiment",
+      "legacy": "The open experiment is reachable by a command that previously led toward it. SIC checks that earlier step before running the experiment.",
+      "display": "The effect of Action 7 remains unknown in the required arrangement. Repeat Right to restore the known arrangement before the test of Action 7."
+    },
+    {
+      "action": 58,
+      "field": "expectation",
+      "group": "prepared.return_to_open_experiment",
+      "legacy": "Look for the previously reached board arrangement and the controls it made available.",
+      "display": "Watch the red shape at pixel (15, 37) and the green shape at pixel (27, 37). Check whether Right restores the earlier layout."
+    },
+    {
+      "action": 58,
+      "field": "result",
+      "group": "prepared.return_to_open_experiment",
+      "legacy": "A visible shape moved from (9, 60) to (52, 60) in board pixels. A patch of 30 connected pixels changed from one color to another between row 31, column 39 and row 36, column 43. 36 other regions changed.",
+      "display": "The board matched the earlier return of Right. The effect of Action 7 remains unconfirmed."
+    },
+    {
+      "action": 59,
+      "field": "reason",
+      "group": "prepared.measure_untried_mobility",
+      "legacy": "The previous moves kept the piece in the same region. Action 7 remains untested from this arrangement. It has no measured walking direction, so SIC checks whether it affects the nearby parts.",
+      "display": "The previous moves kept the piece in the same region. Action 7 remains untested from this arrangement. It has no measured walking direction, so SIC checks whether it affects the nearby parts."
+    },
+    {
+      "action": 59,
+      "field": "expectation",
+      "group": "prepared.measure_untried_mobility",
+      "legacy": "Compare the part at column 18, row 2.5 and 5 other tracked parts with their starting positions.",
+      "display": "Compare the part at column 18, row 2.5 and 5 other tracked parts with their starting positions."
+    },
+    {
+      "action": 59,
+      "field": "result",
+      "group": "prepared.measure_untried_mobility",
+      "legacy": "One tracked part stayed in place. SIC could not follow the green part from column 18, row 2.5. Across the tracked board, the count of parts with its color and outline changed from 1 to 0. The comparison accepts rotated or reflected copies.",
+      "display": "One tracked part stayed in place. SIC could not follow the green part from column 18, row 2.5. Across the tracked board, the count of parts with its color and outline changed from 1 to 0. The comparison accepts rotated or reflected copies."
+    },
+    {
+      "action": 60,
+      "field": "reason",
+      "group": "prepared.return_to_open_experiment",
+      "legacy": "The open experiment is reachable by a command that previously led toward it. SIC checks that earlier step before running the experiment.",
+      "display": "The effect of Action 7 remains unknown in the required arrangement. Repeat Right to restore the intermediate arrangement before the test of Action 7."
+    },
+    {
+      "action": 60,
+      "field": "expectation",
+      "group": "prepared.return_to_open_experiment",
+      "legacy": "Look for the previously reached board arrangement and the controls it made available.",
+      "display": "Watch the red shape at pixel (15, 37) and the green shape at pixel (27, 37). Check whether Right restores the earlier layout."
+    },
+    {
+      "action": 60,
+      "field": "result",
+      "group": "prepared.return_to_open_experiment",
+      "legacy": "A visible shape moved from (9, 60) to (52, 60) in board pixels. A patch of 30 connected pixels changed from one color to another between row 31, column 39 and row 36, column 43. 36 other regions changed.",
+      "display": "The board matched the earlier return of Right. The effect of Action 7 remains unconfirmed."
+    },
+    {
+      "action": 61,
+      "field": "reason",
+      "group": "prepared.return_to_open_experiment",
+      "legacy": "The open experiment is reachable by a command that previously led toward it. SIC checks that earlier step before running the experiment.",
+      "display": "The effect of Action 7 remains unknown in the required arrangement. Repeat Right to restore the known arrangement before the test of Action 7."
+    },
+    {
+      "action": 61,
+      "field": "expectation",
+      "group": "prepared.return_to_open_experiment",
+      "legacy": "Look for the previously reached board arrangement and the controls it made available.",
+      "display": "Watch the blue shape at pixel (53, 50) and the red shape at pixel (53, 62). Check whether Right restores the earlier layout."
+    },
+    {
+      "action": 61,
+      "field": "result",
+      "group": "prepared.return_to_open_experiment",
+      "legacy": "A visible shape moved from (9, 52) to (60, 52) in board pixels. A patch of 30 connected pixels changed from one color to another between row 31, column 15 and row 36, column 19. 30 other regions changed.",
+      "display": "A blue shape at pixel (53, 54) matched the blue shape at pixel (53, 50). The board matched the earlier return of Right. The effect of Action 7 remains unconfirmed."
+    },
+    {
+      "action": 62,
+      "field": "reason",
+      "group": "prepared.compare_visible_indicator",
+      "legacy": "The piece has moved before without an indicator. The indicator is now visible at (8, 122). SIC has yet to measure this input with the indicator in this arrangement.",
+      "display": "The piece has moved before without an indicator. The indicator is now visible at (8, 122). SIC has yet to measure this input with the indicator in this arrangement."
+    },
+    {
+      "action": 62,
+      "field": "expectation",
+      "group": "prepared.compare_visible_indicator",
+      "legacy": "Check whether the piece at (106, 106) arrives at the indicator or responds somewhere else.",
+      "display": "Check whether the piece at (106, 106) arrives at the indicator or responds somewhere else."
+    },
+    {
+      "action": 62,
+      "field": "result",
+      "group": "prepared.compare_visible_indicator",
+      "legacy": "SIC could not locate the piece in this return, so the indicated arrival remains unverified.",
+      "display": "SIC could not locate the piece in this return, so the indicated arrival remains unverified."
+    },
+    {
+      "action": 63,
+      "field": "reason",
+      "group": "prepared.return_to_open_experiment",
+      "legacy": "The open experiment is reachable by a command that previously led toward it. SIC checks that earlier step before running the experiment.",
+      "display": "The open experiment is reachable by a command that previously led toward it. SIC checks that earlier step before running the experiment."
+    },
+    {
+      "action": 63,
+      "field": "expectation",
+      "group": "prepared.return_to_open_experiment",
+      "legacy": "Look for the previously reached board arrangement and the controls it made available.",
+      "display": "Look for the previously reached board arrangement and the controls it made available."
+    },
+    {
+      "action": 63,
+      "field": "result",
+      "group": "prepared.return_to_open_experiment",
+      "legacy": "A visible shape moved from (9, 60) to (52, 60) in board pixels. A patch of 30 connected pixels changed from one color to another between row 31, column 39 and row 36, column 43. 36 other regions changed.",
+      "display": "A visible shape moved from (9, 60) to (52, 60) in board pixels. A patch of 30 connected pixels changed from one color to another between row 31, column 39 and row 36, column 43. 36 other regions changed."
+    },
+    {
+      "action": 64,
+      "field": "reason",
+      "group": "prepared.return_to_open_experiment",
+      "legacy": "The open experiment is reachable by a command that previously led toward it. SIC checks that earlier step before running the experiment.",
+      "display": "The open experiment is reachable by a command that previously led toward it. SIC checks that earlier step before running the experiment."
+    },
+    {
+      "action": 64,
+      "field": "expectation",
+      "group": "prepared.return_to_open_experiment",
+      "legacy": "Look for the previously reached board arrangement and the controls it made available.",
+      "display": "Look for the previously reached board arrangement and the controls it made available."
+    },
+    {
+      "action": 64,
+      "field": "result",
+      "group": "prepared.return_to_open_experiment",
+      "legacy": "A visible shape moved from (9, 52) to (60, 52) in board pixels. A patch of 30 connected pixels changed from one color to another between row 31, column 15 and row 36, column 19. 30 other regions changed.",
+      "display": "A visible shape moved from (9, 52) to (60, 52) in board pixels. A patch of 30 connected pixels changed from one color to another between row 31, column 15 and row 36, column 19. 30 other regions changed."
+    },
+    {
+      "action": 65,
+      "field": "reason",
+      "group": "prepared.compare_visible_indicator",
+      "legacy": "The piece has moved before without an indicator. The indicator is now visible at (8, 122). SIC has yet to measure this input with the indicator in this arrangement.",
+      "display": "The piece has moved before without an indicator. The indicator is now visible at (8, 122). SIC has yet to measure this input with the indicator in this arrangement."
+    },
+    {
+      "action": 65,
+      "field": "expectation",
+      "group": "prepared.compare_visible_indicator",
+      "legacy": "Check whether the piece at (106, 106) arrives at the indicator or responds somewhere else.",
+      "display": "Check whether the piece at (106, 106) arrives at the indicator or responds somewhere else."
+    },
+    {
+      "action": 65,
+      "field": "result",
+      "group": "prepared.compare_visible_indicator",
+      "legacy": "The piece was at (106, 114) after this command. The indicated arrival was (8, 122).",
+      "display": "The piece was at (106, 114) after this command. The indicated arrival was (8, 122)."
+    },
+    {
+      "action": 66,
+      "field": "reason",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "The same kind of marker predicted an arrival in an earlier level. This marker points to column 54, row 58. Left produced the earlier arrival and can test whether the marker still works here.",
+      "display": "A matching marker predicted the landing in level 1. SIC repeats Left to check whether the red shape containing pixel (10, 57) reaches the center of the blue marker at pixel (54, 58)."
+    },
+    {
+      "action": 66,
+      "field": "expectation",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "Check whether the piece at column 10.5, row 58 covers column 54, row 58 while the matching pieces stay in place.",
+      "display": "Follow the red shape containing pixel (10, 57) after Left. Check whether it covers the center of the blue marker at pixel (54, 58) while 1 other shape stays in place."
+    },
+    {
+      "action": 66,
+      "field": "result",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "4 of the 4 pixels in the piece’s starting silhouette differ in the settled return. All 5 pixels of the arrival marker changed to red. The other matching shape’s original pixels are no longer intact at its earlier position. SIC could not match the tracked piece in this return. Its arrival at column 54, row 58 remains open.",
+      "display": "All 4 pixels changed color in the red outline containing pixel (10, 57). All 4 pixels changed color in 1 other outline. All 5 pixels changed color in the blue marker at pixel (54, 58). SIC lost track of the piece, so the predicted arrival remains unconfirmed."
+    },
+    {
+      "action": 67,
+      "field": "expectation",
+      "group": "prepared.comparison_confirmA",
+      "legacy": "Check that the earlier preparation effect appears again.",
+      "display": "Check that the earlier preparation effect appears again."
+    },
+    {
+      "action": 67,
+      "field": "result",
+      "group": "prepared.comparison_confirmA",
+      "legacy": "A visible shape moved from (9, 60) to (52, 60) in board pixels. A patch of 30 connected pixels changed from one color to another between row 31, column 39 and row 36, column 43. 36 other regions changed.",
+      "display": "A visible shape moved from (9, 60) to (52, 60) in board pixels. A patch of 30 connected pixels changed from one color to another between row 31, column 39 and row 36, column 43. 36 other regions changed."
+    },
+    {
+      "action": 68,
+      "field": "reason",
+      "group": "prepared.comparison_confirmB",
+      "legacy": "The preparation has been applied. The earlier trial gives SIC an effect to check in this arrangement.",
+      "display": "The preparation has been applied. The earlier trial gives SIC an effect to check in this arrangement."
+    },
+    {
+      "action": 68,
+      "field": "expectation",
+      "group": "prepared.comparison_confirmB",
+      "legacy": "Look for the change observed on the earlier prepared attempt.",
+      "display": "Look for the change observed on the earlier prepared attempt."
+    },
+    {
+      "action": 68,
+      "field": "result",
+      "group": "prepared.comparison_confirmB",
+      "legacy": "A patch of 9 connected pixels changed between row 53, column 6 and row 55, column 8. 31 other regions changed.",
+      "display": "A patch of 9 connected pixels changed between row 53, column 6 and row 55, column 8. 31 other regions changed."
+    },
+    {
+      "action": 69,
+      "field": "reason",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "The same kind of marker predicted an arrival earlier in this level. This marker points to column 2.5, row 58. Left produced the earlier arrival and can test whether the marker still works here.",
+      "display": "A matching marker predicted the landing in level 4. SIC repeats Left to check whether the blue shape at pixel (54, 54) reaches the center of the blue marker containing pixel (2, 57)."
+    },
+    {
+      "action": 69,
+      "field": "expectation",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "Check whether the piece at column 54, row 54 covers column 2.5, row 58 while the matching pieces stay in place.",
+      "display": "Follow the blue shape at pixel (54, 54) after Left. Check whether it covers the center of the blue marker containing pixel (2, 57) while the count of the matching shapes stays unchanged."
+    },
+    {
+      "action": 69,
+      "field": "result",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "All 5 pixels of the tracked silhouette are still visible at its starting position. The original marker pixels are still visible at the indicated position. SIC could not match the tracked piece in this return. Its arrival at column 2.5, row 58 remains open.",
+      "display": "All 5 pixels kept the same color in the blue outline at pixel (54, 54). All 4 pixels kept the same color in the blue marker containing pixel (2, 57). The settled board shows 2 matching shapes, so the predicted arrival remains unconfirmed."
+    },
+    {
+      "action": 70,
+      "field": "reason",
+      "group": "prepared.comparison_confirmControl",
+      "legacy": "The earlier comparison depends on reproducing the result of Action 7 on its own.",
+      "display": "The earlier comparison depends on reproducing the result of Action 7 on its own."
+    },
+    {
+      "action": 70,
+      "field": "expectation",
+      "group": "prepared.comparison_confirmControl",
+      "legacy": "Check that the same effect appears again before comparing it with a prepared attempt.",
+      "display": "Check that the same effect appears again before comparing it with a prepared attempt."
+    },
+    {
+      "action": 70,
+      "field": "result",
+      "group": "prepared.comparison_confirmControl",
+      "legacy": "The command left the settled board unchanged, matching the earlier test from the starting arrangement.",
+      "display": "The command left the settled board unchanged, matching the earlier test from the starting arrangement."
+    },
+    {
+      "action": 71,
+      "field": "reason",
+      "group": "prepared.return_to_open_experiment",
+      "legacy": "The open experiment is reachable by a command that previously led toward it. SIC checks that earlier step before running the experiment.",
+      "display": "The effect of Action 7 remains unknown in the required arrangement. Repeat Right to restore the intermediate arrangement before the test of Action 7."
+    },
+    {
+      "action": 71,
+      "field": "expectation",
+      "group": "prepared.return_to_open_experiment",
+      "legacy": "Look for the previously reached board arrangement and the controls it made available.",
+      "display": "Watch the red shape at pixel (15, 37) and the green shape at pixel (27, 37). Check whether Right restores the earlier layout."
+    },
+    {
+      "action": 71,
+      "field": "result",
+      "group": "prepared.return_to_open_experiment",
+      "legacy": "A visible shape moved from (9, 60) to (52, 60) in board pixels. A patch of 30 connected pixels changed from one color to another between row 31, column 39 and row 36, column 43. 36 other regions changed.",
+      "display": "The board matched the earlier return of Right. The effect of Action 7 remains unconfirmed."
+    },
+    {
+      "action": 72,
+      "field": "reason",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "The same kind of marker predicted an arrival in an earlier level. This marker points to column 11, row 61. Left produced the earlier arrival and can test whether the marker still works here.",
+      "display": "A matching marker predicted the landing in level 2. SIC repeats Left to check whether the red shape at pixel (54, 62) reaches the center of the black marker at pixel (11, 61)."
+    },
+    {
+      "action": 72,
+      "field": "expectation",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "Check whether the piece at column 54, row 62 covers column 11, row 61 while the matching pieces stay in place.",
+      "display": "Follow the red shape at pixel (54, 62) after Left. Check whether it covers the center of the black marker at pixel (11, 61) while the count of the matching shapes stays unchanged."
+    },
+    {
+      "action": 72,
+      "field": "result",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "5 of the 5 pixels in the piece’s starting silhouette differ in the settled return. The single pixel of the arrival marker changed to blue. SIC could not match the tracked piece in this return. Its arrival at column 11, row 61 remains open.",
+      "display": "All 5 pixels changed color in the red outline at pixel (54, 62). The black marker at pixel (11, 61) changed color. The settled board shows no matching shape, so the predicted arrival remains unconfirmed."
+    },
+    {
+      "action": 73,
+      "field": "reason",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "The same kind of marker predicted an arrival earlier in this level. This marker points to column 53, row 61. Left produced the earlier arrival and can test whether the marker still works here.",
+      "display": "A matching marker predicted the landing in level 4. SIC repeats Left to check whether the blue shape at pixel (54, 54) reaches the center of the black marker at pixel (53, 61)."
+    },
+    {
+      "action": 73,
+      "field": "expectation",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "Check whether the piece at column 54, row 54 covers column 53, row 61 while the matching pieces stay in place.",
+      "display": "Follow the blue shape at pixel (54, 54) after Left. Check whether it covers the center of the black marker at pixel (53, 61) while the count of the matching shapes stays unchanged."
+    },
+    {
+      "action": 73,
+      "field": "result",
+      "group": "prepared.recheck_witnessed_preview",
+      "legacy": "All 5 pixels of the tracked silhouette are still visible at its starting position. The single pixel of the arrival marker changed to green. SIC could not match the tracked piece in this return. Its arrival at column 53, row 61 remains open.",
+      "display": "All 5 pixels kept the same color in the blue outline at pixel (54, 54). The black marker at pixel (53, 61) changed color. The settled board shows 2 matching shapes, so the predicted arrival remains unconfirmed."
+    },
+    {
+      "action": 74,
+      "field": "reason",
+      "group": "prepared.return_to_open_experiment",
+      "legacy": "The open experiment is reachable by a command that previously led toward it. SIC checks that earlier step before running the experiment.",
+      "display": "The effect of Action 7 remains unknown in the required arrangement. Repeat Right to restore the intermediate arrangement before the test of Action 7."
+    },
+    {
+      "action": 74,
+      "field": "expectation",
+      "group": "prepared.return_to_open_experiment",
+      "legacy": "Look for the previously reached board arrangement and the controls it made available.",
+      "display": "Watch the red shape at pixel (15, 37) and the green shape at pixel (27, 37). Check whether Right restores the earlier layout."
+    },
+    {
+      "action": 74,
+      "field": "result",
+      "group": "prepared.return_to_open_experiment",
+      "legacy": "A visible shape moved from (9, 60) to (52, 60) in board pixels. A patch of 30 connected pixels changed from one color to another between row 31, column 39 and row 36, column 43. 36 other regions changed.",
+      "display": "The board matched the earlier return of Right. The effect of Action 7 remains unconfirmed."
+    },
+    {
+      "action": 75,
+      "field": "reason",
+      "group": "input.only",
+      "legacy": "SIC is checking which visible shape, if any, Right can move in this arrangement. Right is the only remaining input in this comparison at that distance.",
+      "display": "1 untested direction remains in this arrangement, so use Right to check whether a shape moves."
+    },
+    {
+      "action": 75,
+      "field": "expectation",
+      "group": "input.only",
+      "legacy": "Compare the positions of visible shapes. Check whether the input moves a shape, changes its appearance, or changes the available commands.",
+      "display": "Watch the blue shape at pixel (53, 50) and the red shape at pixel (53, 62). Check whether an outline shifts after Right or the appearance of a shape changes. Check whether the available commands change."
+    },
+    {
+      "action": 76,
+      "field": "reason",
+      "group": "input.fewer_returns",
+      "legacy": "SIC is checking which visible shape, if any, Left can move in this arrangement. This comparison has counted fewer tests of Left than Right (2 vs 3).",
+      "display": "Left has 2 recorded tests, while Right has 3 recorded tests. Use Left to test the response in this arrangement."
+    },
+    {
+      "action": 76,
+      "field": "expectation",
+      "group": "input.fewer_returns",
+      "legacy": "Compare the positions of visible shapes. Check whether the input moves a shape, changes its appearance, or changes the available commands.",
+      "display": "Watch the blue shape at pixel (53, 54) and the red shape at pixel (15, 31). Check whether an outline shifts after Left or the appearance of a shape changes. Check whether the available commands change."
+    },
+    {
+      "action": 77,
+      "field": "reason",
+      "group": "input.encounter_order.input_order",
+      "legacy": "SIC is checking which visible shape, if any, Left can move in this arrangement. This comparison has counted the same number of tests for Left and Right (3 each). The test order breaks the tie by putting Left first.",
+      "display": "Left and Right have 3 recorded tests each, so the test order ranks Left first. Check whether Left moves a shape in this arrangement."
+    },
+    {
+      "action": 77,
+      "field": "expectation",
+      "group": "input.encounter_order.input_order",
+      "legacy": "Compare the positions of visible shapes. Check whether the input moves a shape, changes its appearance, or changes the available commands.",
+      "display": "Watch the blue shape at pixel (53, 58) and the green shape at pixel (34, 7). Check whether an outline shifts after Left or the appearance of a shape changes. Check whether the available commands change."
+    },
+    {
+      "action": 77,
+      "field": "result",
+      "group": "input.encounter_order.input_order",
+      "legacy": "A matching blue shape appears 4 pixels down from its previous position. Whether this command directly controls the shape remains open.",
+      "display": "A blue shape at pixel (53, 62) matched the blue shape at pixel (53, 58). Direct control remains unconfirmed."
+    },
+    {
+      "action": 78,
+      "field": "reason",
+      "group": "input.fewer_returns",
+      "legacy": "SIC is checking which visible shape, if any, Right can move in this arrangement. This comparison has counted fewer tests of Right than Left (3 vs 4).",
+      "display": "Right has 3 recorded tests, while Left has 4 recorded tests. Use Right to test the response in this arrangement."
+    },
+    {
+      "action": 78,
+      "field": "expectation",
+      "group": "input.fewer_returns",
+      "legacy": "Compare the positions of visible shapes. Check whether the input moves a shape, changes its appearance, or changes the available commands.",
+      "display": "Watch the blue shape at pixel (46, 19) and the green shape at pixel (61, 62). Check whether an outline shifts after Right or the appearance of a shape changes. Check whether the available commands change."
+    },
+    {
+      "action": 78,
+      "field": "result",
+      "group": "input.fewer_returns",
+      "legacy": "The area occupied by the red shape at column 22, row 7 became white across its full outline in two consecutive frames. The exact winning condition remains open. The game recorded another completed level.",
+      "display": "The area occupied by the red shape at column 22, row 7 became white across its full outline in two consecutive frames. The exact winning condition remains open. The game recorded another completed level."
+    },
+    {
+      "action": 79,
+      "field": "reason",
+      "group": "controls.first_unmeasured",
+      "legacy": "SIC is checking which visible shape each direction can move. Left comes first in the available control order. Its return gives SIC an observation to compare with Right.",
+      "display": "The test order ranks Left first, so test Left to compare the response with the effect of Right."
+    },
+    {
+      "action": 79,
+      "field": "expectation",
+      "group": "controls.first_unmeasured",
+      "legacy": "Compare shape positions in the returned images. Check which shape moves and by how much, or whether the shapes stay in place.",
+      "display": "Watch the blue shape at pixel (10, 46) and the red shape at pixel (57, 61). Check whether an outline shifts after Left or the appearance of a shape changes. Check whether the available commands change."
+    },
+    {
+      "action": 79,
+      "field": "result",
+      "group": "controls.first_unmeasured",
+      "legacy": "The change in animation frame 1 was temporary. A patch of 32 connected pixels changed from one color to another between row 60, column 52 and row 64, column 64. 6 other regions changed. After Left in this arrangement, the final board and available inputs matched those before the test.",
+      "display": "The settled board remained unchanged. Direct control remains unconfirmed."
+    },
+    {
+      "action": 80,
+      "field": "reason",
+      "group": "input.encounter_order.input_order",
+      "legacy": "The preceding Left returned to the same visible board with the same commands. That command came from a separate control test. SIC ranks inputs using this comparison’s own test record. SIC is checking which visible shape, if any, Left can move in this arrangement. This comparison has no recorded tests of Left or Right. The test order breaks the tie by putting Left first.",
+      "display": "Left and Right have no recorded tests, so the test order ranks Left first. Check whether Left moves a shape in this arrangement."
+    },
+    {
+      "action": 80,
+      "field": "expectation",
+      "group": "input.encounter_order.input_order",
+      "legacy": "Compare the positions of visible shapes. Check whether the input moves a shape, changes its appearance, or changes the available commands.",
+      "display": "Watch the blue shape at pixel (10, 46) and the red shape at pixel (57, 61). Check whether an outline shifts after Left or the appearance of a shape changes. Check whether the available commands change."
+    },
+    {
+      "action": 80,
+      "field": "result",
+      "group": "input.encounter_order.input_order",
+      "legacy": "The change in animation frame 1 was temporary. A patch of 32 connected pixels changed from one color to another between row 60, column 52 and row 64, column 64. 6 other regions changed. After Left in this arrangement, the final board and available inputs matched those before the test.",
+      "display": "The settled board remained unchanged. Direct control remains unconfirmed."
+    },
+    {
+      "action": 81,
+      "field": "reason",
+      "group": "input.only",
+      "legacy": "SIC is checking which visible shape, if any, Right can move in this arrangement. Right is the only remaining input in this comparison at that distance.",
+      "display": "1 untested direction remains in this arrangement, so use Right to check whether a shape moves."
+    },
+    {
+      "action": 81,
+      "field": "expectation",
+      "group": "input.only",
+      "legacy": "Compare the positions of visible shapes. Check whether the input moves a shape, changes its appearance, or changes the available commands.",
+      "display": "Watch the blue shape at pixel (10, 46) and the red shape at pixel (57, 61). Check whether an outline shifts after Right or the appearance of a shape changes. Check whether the available commands change."
+    },
+    {
+      "action": 81,
+      "field": "result",
+      "group": "input.only",
+      "legacy": "SIC matched 2 shapes with 2 different shifts. The blue shape at row 45, column 10 has a match 4 pixels down from that position. The red shape at row 61, column 57 has a match 35 pixels left and 50 pixels up from that position. Which shape responds directly to the command remains open.",
+      "display": "A blue shape at pixel (10, 50) matched the blue shape at pixel (10, 46). A red shape at pixel (22, 11) matched the red shape at pixel (57, 61). Direct control remains unconfirmed."
+    },
+    {
+      "action": 82,
+      "field": "reason",
+      "group": "controls.compare_observed_motion",
+      "legacy": "After Right, SIC found the same red outline 35 pixels left and 50 pixels up from its earlier position. Test Left to see whether the same outline shifts again or a different shape responds.",
+      "display": "A matching red shape appeared after Right at pixel (22, 11). Use Left to compare the response with the earlier shift at pixel (57, 61)."
+    },
+    {
+      "action": 82,
+      "field": "expectation",
+      "group": "controls.compare_observed_motion",
+      "legacy": "Compare the returned position of each shape and check whether the command moved the same shape, moved another, or had no visible effect.",
+      "display": "Watch the red shape at pixel (22, 11) and the blue shape at pixel (10, 50). Check whether an outline shifts after Left or the appearance of a shape changes. Check whether the available commands change."
+    },
+    {
+      "action": 82,
+      "field": "result",
+      "group": "controls.compare_observed_motion",
+      "legacy": "The matching red outline shifted 35 pixels right and 50 pixels down and returned to its position before Right.",
+      "display": "A red shape at pixel (57, 61) matched the red shape at pixel (22, 11). A blue shape at pixel (10, 46) matched the blue shape at pixel (10, 50). Direct control remains unconfirmed."
+    },
+    {
+      "action": 83,
+      "field": "reason",
+      "group": "undefined",
+      "legacy": "SIC is checking which visible shape, if any, Left can move in this arrangement. This comparison has no recorded tests of Left or Right. The test order breaks the tie by putting Left first.",
+      "display": "SIC is checking which visible shape, if any, Left can move in this arrangement. This comparison has no recorded tests of Left or Right. The test order breaks the tie by putting Left first."
+    },
+    {
+      "action": 83,
+      "field": "expectation",
+      "group": "undefined",
+      "legacy": "Compare the positions of visible shapes. Check whether the input moves a shape, changes its appearance, or changes the available commands.",
+      "display": "Compare the positions of visible shapes. Check whether the input moves a shape, changes its appearance, or changes the available commands."
+    },
+    {
+      "action": 83,
+      "field": "result",
+      "group": "undefined",
+      "legacy": "The change in animation frame 1 was temporary. A patch of 32 connected pixels changed from one color to another between row 60, column 52 and row 64, column 64. 6 other regions changed. The settled image and the available commands stayed the same.",
+      "display": "The change in animation frame 1 was temporary. A patch of 32 connected pixels changed from one color to another between row 60, column 52 and row 64, column 64. 6 other regions changed. The settled image and the available commands stayed the same."
+    },
+    {
+      "action": 84,
+      "field": "reason",
+      "group": "undefined",
+      "legacy": "SIC is checking which visible shape, if any, Right can move in this arrangement. Right is the only remaining input in this comparison at that distance.",
+      "display": "SIC is checking which visible shape, if any, Right can move in this arrangement. Right is the only remaining input in this comparison at that distance."
+    },
+    {
+      "action": 84,
+      "field": "expectation",
+      "group": "undefined",
+      "legacy": "Compare the positions of visible shapes. Check whether the input moves a shape, changes its appearance, or changes the available commands.",
+      "display": "Compare the positions of visible shapes. Check whether the input moves a shape, changes its appearance, or changes the available commands."
+    },
+    {
+      "action": 84,
+      "field": "result",
+      "group": "undefined",
+      "legacy": "A patch of 30 connected pixels changed from one color to another between row 38, column 39 and row 43, column 43. 51 other regions changed.",
+      "display": "A patch of 30 connected pixels changed from one color to another between row 38, column 39 and row 43, column 43. 51 other regions changed."
+    },
+    {
+      "action": 85,
+      "field": "reason",
+      "group": "input.encounter_order.input_order",
+      "legacy": "SIC is checking which visible shape, if any, Left can move in this arrangement. This comparison has counted the same number of tests for Left and Right (1 each). The test order breaks the tie by putting Left first.",
+      "display": "Left and Right have 1 recorded test each, so the test order ranks Left first. Check whether Left moves a shape in this arrangement."
+    },
+    {
+      "action": 85,
+      "field": "expectation",
+      "group": "input.encounter_order.input_order",
+      "legacy": "Compare the positions of visible shapes. Check whether the input moves a shape, changes its appearance, or changes the available commands.",
+      "display": "Watch the red shape at pixel (22, 11) and the blue shape at pixel (10, 50). Check whether an outline shifts after Left or the appearance of a shape changes. Check whether the available commands change."
+    },
+    {
+      "action": 85,
+      "field": "result",
+      "group": "input.encounter_order.input_order",
+      "legacy": "SIC matched 2 shapes with 2 different shifts. The red shape at row 11, column 22 has a match 35 pixels right and 50 pixels down from that position. The blue shape at row 49, column 10 has a match 4 pixels up from that position. Which shape responds directly to the command remains open.",
+      "display": "A red shape at pixel (57, 61) matched the red shape at pixel (22, 11). A blue shape at pixel (10, 46) matched the blue shape at pixel (10, 50). Direct control remains unconfirmed."
+    },
+    {
+      "action": 86,
+      "field": "reason",
+      "group": "input.only.route",
+      "legacy": "The closest known board with a pending test of Right is one known step away. Right is the only remaining input in this comparison at that distance.",
+      "display": "1 known step remains before the test of Right, so use Right to restore the required layout."
+    },
+    {
+      "action": 86,
+      "field": "expectation",
+      "group": "input.only.route",
+      "legacy": "Match the board and available commands from the earlier return of this command.",
+      "display": "Watch the blue shape at pixel (10, 46) and the red shape at pixel (57, 61). Check whether Right restores the earlier layout and the available commands."
+    },
+    {
+      "action": 86,
+      "field": "result",
+      "group": "input.only.route",
+      "legacy": "The board and available commands match the earlier return. Right remains pending in this comparison. SIC matched 2 shapes with 2 different shifts. The blue shape at row 45, column 10 has a match 4 pixels down from that position. The red shape at row 61, column 57 has a match 35 pixels left and 50 pixels up from that position. Which shape responds directly to the command remains open.",
+      "display": "A blue shape at pixel (10, 50) matched the blue shape at pixel (10, 46). The board and the available commands matched the earlier return of Right. SIC can test Right in this arrangement."
+    },
+    {
+      "action": 87,
+      "field": "reason",
+      "group": "prepared.measure_untried_mobility",
+      "legacy": "The previous sequence brought the piece back to the same local arrangement. Right remains untested from this arrangement. SIC checks whether it changes the positions of the nearby parts.",
+      "display": "The previous sequence brought the piece back to the same local arrangement. Right remains untested from this arrangement. SIC checks whether it changes the positions of the nearby parts."
+    },
+    {
+      "action": 87,
+      "field": "expectation",
+      "group": "prepared.measure_untried_mobility",
+      "legacy": "Compare the part at column 18, row 2.5 and 5 other tracked parts with their starting positions.",
+      "display": "Compare the part at column 18, row 2.5 and 5 other tracked parts with their starting positions."
+    },
+    {
+      "action": 87,
+      "field": "result",
+      "group": "prepared.measure_untried_mobility",
+      "legacy": "One tracked part stayed in place. SIC could not follow the green part from column 18, row 2.5. Across the tracked board, the count of parts with its color and outline changed from 1 to 2. The comparison accepts rotated or reflected copies.",
+      "display": "One tracked part stayed in place. SIC could not follow the green part from column 18, row 2.5. Across the tracked board, the count of parts with its color and outline changed from 1 to 2. The comparison accepts rotated or reflected copies."
+    },
+    {
+      "action": 88,
+      "field": "reason",
+      "group": "composition.fewer_matching_suffix_trials.route",
+      "legacy": "After the same preceding command, SIC has fewer returns for Right than for Left.",
+      "display": "After the same preceding command, SIC has fewer returns for Right than for Left."
+    },
+    {
+      "action": 88,
+      "field": "expectation",
+      "group": "composition.fewer_matching_suffix_trials.route",
+      "legacy": "Compare the visible pieces and controls with their state after the preceding command.",
+      "display": "Compare the visible pieces and controls with their state after the preceding command."
+    },
+    {
+      "action": 88,
+      "field": "result",
+      "group": "composition.fewer_matching_suffix_trials.route",
+      "legacy": "A patch of 30 connected pixels changed from one color to another between row 32, column 15 and row 37, column 19. 51 other regions changed.",
+      "display": "A patch of 30 connected pixels changed from one color to another between row 32, column 15 and row 37, column 19. 51 other regions changed."
+    },
+    {
+      "action": 89,
+      "field": "reason",
+      "group": "prepared.measure_untried_mobility",
+      "legacy": "The previous moves kept the piece in the same region. Action 7 remains untested from this arrangement. It has no measured walking direction, so SIC checks whether it affects the nearby parts.",
+      "display": "The previous moves kept the piece in the same region. Action 7 remains untested from this arrangement. It has no measured walking direction, so SIC checks whether it affects the nearby parts."
+    },
+    {
+      "action": 89,
+      "field": "expectation",
+      "group": "prepared.measure_untried_mobility",
+      "legacy": "Compare the part at column 23, row 35 and 5 other tracked parts with their starting positions.",
+      "display": "Compare the part at column 23, row 35 and 5 other tracked parts with their starting positions."
+    },
+    {
+      "action": 89,
+      "field": "result",
+      "group": "prepared.measure_untried_mobility",
+      "legacy": "All tracked parts stayed in place after this command.",
+      "display": "All tracked parts stayed in place after this command."
+    },
+    {
+      "action": 90,
+      "field": "reason",
+      "group": "prepared.boundary_interact",
+      "legacy": "SIC is looking for access beyond the measured walking boundary near (9, 44). The piece is in position to test whether this interaction changes access.",
+      "display": "SIC is looking for access beyond the measured walking boundary near (9, 44). The piece is in position to test whether this interaction changes access."
+    },
+    {
+      "action": 90,
+      "field": "expectation",
+      "group": "prepared.boundary_interact",
+      "legacy": "Check whether the piece reaches the contact, the nearby part moves, or the new region becomes reachable.",
+      "display": "Check whether the piece reaches the contact, the nearby part moves, or the new region becomes reachable."
+    },
+    {
+      "action": 90,
+      "field": "result",
+      "group": "prepared.boundary_interact",
+      "legacy": "A patch of 30 connected pixels changed from one color to another between row 38, column 39 and row 43, column 43. 51 other regions changed.",
+      "display": "A patch of 30 connected pixels changed from one color to another between row 38, column 39 and row 43, column 43. 51 other regions changed."
+    },
+    {
+      "action": 91,
+      "field": "reason",
+      "group": "prepared.boundary_land",
+      "legacy": "SIC is looking for access beyond the measured walking boundary near (9, 44). The route projects an arrival near (56, 48). This input tests that crossing.",
+      "display": "SIC is looking for access beyond the measured walking boundary near (9, 44). The route projects an arrival near (56, 48). This input tests that crossing."
+    },
+    {
+      "action": 91,
+      "field": "expectation",
+      "group": "prepared.boundary_land",
+      "legacy": "Check whether the piece enters the region beyond the old boundary.",
+      "display": "Check whether the piece enters the region beyond the old boundary."
+    },
+    {
+      "action": 91,
+      "field": "result",
+      "group": "prepared.boundary_land",
+      "legacy": "The piece was at (9, 44) after the command, outside the region being tested.",
+      "display": "The piece was at (9, 44) after the command, outside the region being tested."
+    },
+    {
+      "action": 92,
+      "field": "result",
+      "group": "prepared.transfer_approach",
+      "legacy": "SIC could not identify the piece after this command. Its projected arrival remains unverified.",
+      "display": "SIC could not identify the piece after this command. Its projected arrival remains unverified."
+    },
+    {
+      "action": 93,
+      "field": "reason",
+      "group": "input.only",
+      "legacy": "SIC is checking which visible shape, if any, Right can move in this arrangement. Right is the only remaining input in this comparison at that distance.",
+      "display": "1 untested direction remains in this arrangement, so use Right to check whether a shape moves."
+    },
+    {
+      "action": 93,
+      "field": "expectation",
+      "group": "input.only",
+      "legacy": "Compare the positions of visible shapes. Check whether the input moves a shape, changes its appearance, or changes the available commands.",
+      "display": "Watch the red shape at pixel (22, 11) and the blue shape at pixel (10, 50). Check whether an outline shifts after Right or the appearance of a shape changes. Check whether the available commands change."
+    },
+    {
+      "action": 94,
+      "field": "reason",
+      "group": "input.encounter_order.input_order",
+      "legacy": "SIC is checking which visible shape, if any, Left can move in this arrangement. This comparison has counted the same number of tests for Left and Right (2 each). The test order breaks the tie by putting Left first.",
+      "display": "Left and Right have 2 recorded tests each, so the test order ranks Left first. Check whether Left moves a shape in this arrangement."
+    },
+    {
+      "action": 94,
+      "field": "expectation",
+      "group": "input.encounter_order.input_order",
+      "legacy": "Compare the positions of visible shapes. Check whether the input moves a shape, changes its appearance, or changes the available commands.",
+      "display": "Watch the red shape at pixel (22, 11) and the blue shape at pixel (10, 54). Check whether an outline shifts after Left or the appearance of a shape changes. Check whether the available commands change."
+    },
+    {
+      "action": 94,
+      "field": "result",
+      "group": "input.encounter_order.input_order",
+      "legacy": "SIC matched 2 shapes with 2 different shifts. The black shape at row 6, column 15 has a match 12 pixels right from that position. The blue shape at row 53, column 10 has a match 4 pixels down from that position. Which shape responds directly to the command remains open.",
+      "display": "A blue shape at pixel (10, 58) matched the blue shape at pixel (10, 54). A black shape at pixel (27, 6) matched the black shape at pixel (15, 6). Direct control remains unconfirmed."
+    },
+    {
+      "action": 95,
+      "field": "reason",
+      "group": "input.fewer_returns",
+      "legacy": "SIC is checking which visible shape, if any, Right can move in this arrangement. This comparison has counted fewer tests of Right than Left (2 vs 3).",
+      "display": "Right has 2 recorded tests, while Left has 3 recorded tests. Use Right to test the response in this arrangement."
+    },
+    {
+      "action": 95,
+      "field": "expectation",
+      "group": "input.fewer_returns",
+      "legacy": "Compare the positions of visible shapes. Check whether the input moves a shape, changes its appearance, or changes the available commands.",
+      "display": "Watch the red shape at pixel (22, 11) and the blue shape at pixel (10, 58). Check whether an outline shifts after Right or the appearance of a shape changes. Check whether the available commands change."
+    },
+    {
+      "action": 95,
+      "field": "result",
+      "group": "input.fewer_returns",
+      "legacy": "SIC matched 2 shapes with 2 different shifts. The red shape at row 11, column 22 has a match 35 pixels right and 50 pixels down from that position. The blue shape at row 57, column 10 has a match 12 pixels up from that position. Which shape responds directly to the command remains open.",
+      "display": "A red shape at pixel (57, 61) matched the red shape at pixel (22, 11). A blue shape at pixel (10, 46) matched the blue shape at pixel (10, 58). Direct control remains unconfirmed."
+    },
+    {
+      "action": 96,
+      "field": "reason",
+      "group": "input.only.route",
+      "legacy": "The closest known board with a pending test of Right is 2 known steps away. Right is the only remaining input in this comparison at that distance.",
+      "display": "2 known steps remain before the test of Right, so use Right to restore the next layout."
+    },
+    {
+      "action": 96,
+      "field": "expectation",
+      "group": "input.only.route",
+      "legacy": "Match the board and available commands from the earlier return of this command.",
+      "display": "Watch the blue shape at pixel (10, 46) and the red shape at pixel (57, 61). Check whether Right restores the earlier layout and the available commands."
+    },
+    {
+      "action": 96,
+      "field": "result",
+      "group": "input.only.route",
+      "legacy": "The board and available commands match the earlier return. The route to test Right has 1 known step left. SIC matched 2 shapes with 2 different shifts. The blue shape at row 45, column 10 has a match 4 pixels down from that position. The red shape at row 61, column 57 has a match 35 pixels left and 50 pixels up from that position. Which shape responds directly to the command remains open.",
+      "display": "A blue shape at pixel (10, 50) matched the blue shape at pixel (10, 46). The board and the available commands matched the earlier return of Right. 1 known step remains before the test of Right."
+    },
+    {
+      "action": 97,
+      "field": "reason",
+      "group": "input.only.route",
+      "legacy": "The closest known board with a pending test of Right is one known step away. Right is the only remaining input in this comparison at that distance.",
+      "display": "1 known step remains before the test of Right, so use Right to restore the required layout."
+    },
+    {
+      "action": 97,
+      "field": "expectation",
+      "group": "input.only.route",
+      "legacy": "Match the board and available commands from the earlier return of this command.",
+      "display": "Watch the red shape at pixel (22, 11) and the blue shape at pixel (10, 50). Check whether Right restores the earlier layout and the available commands."
+    },
+    {
+      "action": 97,
+      "field": "result",
+      "group": "input.only.route",
+      "legacy": "The board and available commands match the earlier return. Right remains pending in this comparison. A matching blue shape appears 4 pixels down from its previous position. Whether this command directly controls the shape remains open.",
+      "display": "A blue shape at pixel (10, 54) matched the blue shape at pixel (10, 50). The board and the available commands matched the earlier return of Right. SIC can test Right in this arrangement."
+    },
+    {
+      "action": 98,
+      "field": "reason",
+      "group": "input.only",
+      "legacy": "SIC is checking which visible shape, if any, Right can move in this arrangement. Right is the only remaining input in this comparison at that distance.",
+      "display": "1 untested direction remains in this arrangement, so use Right to check whether a shape moves."
+    },
+    {
+      "action": 98,
+      "field": "expectation",
+      "group": "input.only",
+      "legacy": "Compare the positions of visible shapes. Check whether the input moves a shape, changes its appearance, or changes the available commands.",
+      "display": "Watch the red shape at pixel (22, 11) and the blue shape at pixel (10, 54). Check whether an outline shifts after Right or the appearance of a shape changes. Check whether the available commands change."
+    },
+    {
+      "action": 98,
+      "field": "result",
+      "group": "input.only",
+      "legacy": "SIC matched 3 shapes with 3 different shifts. The red shape at row 11, column 22 has a match 35 pixels right and 50 pixels down from that position. The blue shape at row 53, column 10 has a match 8 pixels up from that position. Which shape responds directly to the command remains open.",
+      "display": "A red shape at pixel (57, 61) matched the red shape at pixel (22, 11). A blue shape at pixel (10, 46) matched the blue shape at pixel (10, 54). Direct control remains unconfirmed."
+    },
+    {
+      "action": 99,
+      "field": "reason",
+      "group": "input.only.route",
+      "legacy": "The closest known board with a pending test of Left is 3 known steps away. Left is the only remaining input in this comparison at that distance.",
+      "display": "3 known steps remain before the test of Left, so use Right to restore the next layout."
+    },
+    {
+      "action": 99,
+      "field": "expectation",
+      "group": "input.only.route",
+      "legacy": "Match the board and available commands from the earlier return of this command.",
+      "display": "Watch the blue shape at pixel (10, 46) and the red shape at pixel (57, 61). Check whether Right restores the earlier layout and the available commands."
+    },
+    {
+      "action": 99,
+      "field": "result",
+      "group": "input.only.route",
+      "legacy": "The board and available commands match the earlier return. The route to test Left has 2 known steps left. SIC matched 2 shapes with 2 different shifts. The blue shape at row 45, column 10 has a match 4 pixels down from that position. The red shape at row 61, column 57 has a match 35 pixels left and 50 pixels up from that position. Which shape responds directly to the command remains open.",
+      "display": "A blue shape at pixel (10, 50) matched the blue shape at pixel (10, 46). The board and the available commands matched the earlier return of Right. 2 known steps remain before the test of Left."
+    },
+    {
+      "action": 100,
+      "field": "reason",
+      "group": "input.only.route",
+      "legacy": "The closest known board with a pending test of Left is 2 known steps away. Left is the only remaining input in this comparison at that distance.",
+      "display": "2 known steps remain before the test of Left, so use Right to restore the next layout."
+    },
+    {
+      "action": 100,
+      "field": "expectation",
+      "group": "input.only.route",
+      "legacy": "Match the board and available commands from the earlier return of this command.",
+      "display": "Watch the red shape at pixel (22, 11) and the blue shape at pixel (10, 50). Check whether Right restores the earlier layout and the available commands."
+    },
+    {
+      "action": 100,
+      "field": "result",
+      "group": "input.only.route",
+      "legacy": "The board and available commands match the earlier return. The route to test Left has 1 known step left. A matching blue shape appears 4 pixels down from its previous position. Whether this command directly controls the shape remains open.",
+      "display": "A blue shape at pixel (10, 54) matched the blue shape at pixel (10, 50). The board and the available commands matched the earlier return of Right. 1 known step remains before the test of Left."
+    },
+    {
+      "action": 101,
+      "field": "reason",
+      "group": "input.only.route",
+      "legacy": "The closest known board with a pending test of Left is one known step away. Left is the only remaining input in this comparison at that distance.",
+      "display": "1 known step remains before the test of Left, so use Left to restore the required layout."
+    },
+    {
+      "action": 101,
+      "field": "expectation",
+      "group": "input.only.route",
+      "legacy": "Match the board and available commands from the earlier return of this command.",
+      "display": "Watch the red shape at pixel (22, 11) and the blue shape at pixel (10, 54). Check whether Left restores the earlier layout and the available commands."
+    },
+    {
+      "action": 101,
+      "field": "result",
+      "group": "input.only.route",
+      "legacy": "The board and available commands match the earlier return. Left remains pending in this comparison. SIC matched 2 shapes with 2 different shifts. The black shape at row 6, column 15 has a match 12 pixels right from that position. The blue shape at row 53, column 10 has a match 4 pixels down from that position. Which shape responds directly to the command remains open.",
+      "display": "A blue shape at pixel (10, 58) matched the blue shape at pixel (10, 54). The board and the available commands matched the earlier return of Left. SIC can test Left in this arrangement."
+    },
+    {
+      "action": 102,
+      "field": "reason",
+      "group": "input.only",
+      "legacy": "SIC is checking which visible shape, if any, Left can move in this arrangement. Left is the only remaining input in this comparison at that distance.",
+      "display": "1 untested direction remains in this arrangement, so use Left to check whether a shape moves."
+    },
+    {
+      "action": 102,
+      "field": "expectation",
+      "group": "input.only",
+      "legacy": "Compare the positions of visible shapes. Check whether the input moves a shape, changes its appearance, or changes the available commands.",
+      "display": "Watch the red shape at pixel (22, 11) and the blue shape at pixel (10, 58). Check whether an outline shifts after Left or the appearance of a shape changes. Check whether the available commands change."
+    },
+    {
+      "action": 102,
+      "field": "result",
+      "group": "input.only",
+      "legacy": "SIC matched 2 shapes with 2 different shifts. The black shape at row 6, column 15 has a match 12 pixels right from that position. The blue shape at row 57, column 10 has a match 4 pixels down from that position. Which shape responds directly to the command remains open.",
+      "display": "A blue shape at pixel (10, 62) matched the blue shape at pixel (10, 58). A black shape at pixel (27, 6) matched the black shape at pixel (15, 6). Direct control remains unconfirmed."
+    },
+    {
+      "action": 103,
+      "field": "reason",
+      "group": "input.encounter_order.input_order",
+      "legacy": "SIC is checking which visible shape, if any, Left can move in this arrangement. This comparison has counted the same number of tests for Left and Right (4 each). The test order breaks the tie by putting Left first.",
+      "display": "Left and Right have 4 recorded tests each, so the test order ranks Left first. Check whether Left moves a shape in this arrangement."
+    },
+    {
+      "action": 103,
+      "field": "expectation",
+      "group": "input.encounter_order.input_order",
+      "legacy": "Compare the positions of visible shapes. Check whether the input moves a shape, changes its appearance, or changes the available commands.",
+      "display": "Watch the red shape at pixel (22, 11) and the blue shape at pixel (10, 62). Check whether an outline shifts after Left or the appearance of a shape changes. Check whether the available commands change."
+    },
+    {
+      "action": 103,
+      "field": "result",
+      "group": "input.encounter_order.input_order",
+      "legacy": "SIC matched 2 shapes with 2 different shifts. The black shape at row 6, column 27 has a match 12 pixels right from that position. The blue shape at row 61, column 10 has a match 36 pixels right and 50 pixels up from that position. Which shape responds directly to the command remains open.",
+      "display": "A blue shape at pixel (46, 12) matched the blue shape at pixel (10, 62). A black shape at pixel (39, 6) matched the black shape at pixel (27, 6). Direct control remains unconfirmed."
+    },
+    {
+      "action": 104,
+      "field": "reason",
+      "group": "input.fewer_returns",
+      "legacy": "SIC is checking which visible shape, if any, Right can move in this arrangement. This comparison has counted fewer tests of Right than Left (4 vs 5).",
+      "display": "Right has 4 recorded tests, while Left has 5 recorded tests. Use Right to test the response in this arrangement."
+    },
+    {
+      "action": 104,
+      "field": "expectation",
+      "group": "input.fewer_returns",
+      "legacy": "Compare the positions of visible shapes. Check whether the input moves a shape, changes its appearance, or changes the available commands.",
+      "display": "Watch the red shape at pixel (22, 15) and the blue shape at pixel (46, 12). Check whether an outline shifts after Right or the appearance of a shape changes. Check whether the available commands change."
+    },
+    {
+      "action": 104,
+      "field": "result",
+      "group": "input.fewer_returns",
+      "legacy": "One of the 3 vertical bars became taller by 6 pixels before the level completed. The other bars ended at their previous heights. The area occupied by the red shape at column 22, row 7 became white across its full outline in two consecutive frames. The exact winning condition remains open. The game recorded another completed level.",
+      "display": "One of the 3 vertical bars became taller by 6 pixels before the level completed. The other bars ended at their previous heights. The area occupied by the red shape at column 22, row 7 became white across its full outline in two consecutive frames. The exact winning condition remains open. The game recorded another completed level."
+    },
+    {
+      "action": 105,
+      "field": "reason",
+      "group": "controls.first_unmeasured",
+      "legacy": "SIC is checking which visible shape each direction can move. Left comes first in the available control order. Its return gives SIC an observation to compare with Right.",
+      "display": "The test order ranks Left first, so test Left to compare the response with the effect of Right."
+    },
+    {
+      "action": 105,
+      "field": "expectation",
+      "group": "controls.first_unmeasured",
+      "legacy": "Compare shape positions in the returned images. Check which shape moves and by how much, or whether the shapes stay in place.",
+      "display": "Watch the red shape at pixel (15, 37) and the green shape at pixel (27, 37). Check whether an outline shifts after Left or the appearance of a shape changes. Check whether the available commands change."
+    },
+    {
+      "action": 105,
+      "field": "result",
+      "group": "controls.first_unmeasured",
+      "legacy": "The return shows a matching green outline 4 pixels down from its earlier position.",
+      "display": "The return shows a matching green outline 4 pixels down from its earlier position."
+    },
+    {
+      "action": 106,
+      "field": "reason",
+      "group": "input.encounter_order.input_order",
+      "legacy": "SIC is checking which visible shape, if any, Left can move in this arrangement. This comparison has no recorded tests of Left or Right. The test order breaks the tie by putting Left first.",
+      "display": "Left and Right have no recorded tests, so the test order ranks Left first. Check whether Left moves a shape in this arrangement."
+    },
+    {
+      "action": 106,
+      "field": "expectation",
+      "group": "input.encounter_order.input_order",
+      "legacy": "Compare the positions of visible shapes. Check whether the input moves a shape, changes its appearance, or changes the available commands.",
+      "display": "Watch the blue shape at pixel (39, 44) and the red shape at pixel (15, 32). Check whether an outline shifts after Left or the appearance of a shape changes. Check whether the available commands change."
+    },
+    {
+      "action": 106,
+      "field": "result",
+      "group": "input.encounter_order.input_order",
+      "legacy": "A patch of 30 connected pixels changed from one color to another between row 37, column 39 and row 42, column 43. 52 other regions changed.",
+      "display": "A patch of 30 connected pixels changed from one color to another between row 37, column 39 and row 42, column 43. 52 other regions changed."
+    },
+    {
+      "action": 107,
+      "field": "reason",
+      "group": "input.fewer_returns",
+      "legacy": "SIC is checking which visible shape, if any, Right can move in this arrangement. This comparison has counted fewer tests of Right than Left (0 vs 1).",
+      "display": "Right has no recorded test, while Left has 1 recorded test. Use Right to test the response in this arrangement."
+    },
+    {
+      "action": 107,
+      "field": "expectation",
+      "group": "input.fewer_returns",
+      "legacy": "Compare the positions of visible shapes. Check whether the input moves a shape, changes its appearance, or changes the available commands.",
+      "display": "Watch the red shape at pixel (15, 37) and the green shape at pixel (27, 37). Check whether an outline shifts after Right or the appearance of a shape changes. Check whether the available commands change."
+    },
+    {
+      "action": 107,
+      "field": "result",
+      "group": "input.fewer_returns",
+      "legacy": "The change in animation frame 1 was temporary. A patch of 32 connected pixels changed from one color to another between row 60, column 1 and row 64, column 13. 2 other regions changed. After Right in this arrangement, the final board and available inputs matched those before the test.",
+      "display": "The settled board remained unchanged. Direct control remains unconfirmed."
+    },
+    {
+      "action": 108,
+      "field": "reason",
+      "group": "input.only",
+      "legacy": "SIC is checking which visible shape, if any, Left can move in this arrangement. Left is the only remaining input in this comparison at that distance.",
+      "display": "1 untested direction remains in this arrangement, so use Left to check whether a shape moves."
+    },
+    {
+      "action": 108,
+      "field": "expectation",
+      "group": "input.only",
+      "legacy": "Compare the positions of visible shapes. Check whether the input moves a shape, changes its appearance, or changes the available commands.",
+      "display": "Watch the red shape at pixel (15, 37) and the green shape at pixel (27, 37). Check whether an outline shifts after Left or the appearance of a shape changes. Check whether the available commands change."
+    },
+    {
+      "action": 108,
+      "field": "result",
+      "group": "input.only",
+      "legacy": "A patch of 30 connected pixels changed from one color to another between row 37, column 39 and row 42, column 43. 52 other regions changed.",
+      "display": "A patch of 30 connected pixels changed from one color to another between row 37, column 39 and row 42, column 43. 52 other regions changed."
+    },
+    {
+      "action": 109,
+      "field": "reason",
+      "group": "input.only",
+      "legacy": "SIC is checking which visible shape, if any, Right can move in this arrangement. Right is the only remaining input in this comparison at that distance.",
+      "display": "1 untested direction remains in this arrangement, so use Right to check whether a shape moves."
+    },
+    {
+      "action": 109,
+      "field": "expectation",
+      "group": "input.only",
+      "legacy": "Compare the positions of visible shapes. Check whether the input moves a shape, changes its appearance, or changes the available commands.",
+      "display": "Watch the blue shape at pixel (39, 44) and the red shape at pixel (15, 32). Check whether an outline shifts after Right or the appearance of a shape changes. Check whether the available commands change."
+    },
+    {
+      "action": 109,
+      "field": "result",
+      "group": "input.only",
+      "legacy": "A patch of 57 connected pixels changed from one color to another between row 31, column 39 and row 42, column 43. 44 other regions changed.",
+      "display": "A patch of 57 connected pixels changed from one color to another between row 31, column 39 and row 42, column 43. 44 other regions changed."
+    },
+    {
+      "action": 110,
+      "field": "reason",
+      "group": "input.encounter_order.input_order",
+      "legacy": "SIC is checking which visible shape, if any, Left can move in this arrangement. This comparison has counted the same number of tests for Left and Right (2 each). The test order breaks the tie by putting Left first.",
+      "display": "Left and Right have 2 recorded tests each, so the test order ranks Left first. Check whether Left moves a shape in this arrangement."
+    },
+    {
+      "action": 110,
+      "field": "expectation",
+      "group": "input.encounter_order.input_order",
+      "legacy": "Compare the positions of visible shapes. Check whether the input moves a shape, changes its appearance, or changes the available commands.",
+      "display": "Watch the blue shape at pixel (57, 54) and the red shape at pixel (15, 32). Check whether an outline shifts after Left or the appearance of a shape changes. Check whether the available commands change."
+    },
+    {
+      "action": 110,
+      "field": "result",
+      "group": "input.encounter_order.input_order",
+      "legacy": "A patch of 27 connected pixels changed from one color to another between row 31, column 15 and row 36, column 19. 57 other regions changed.",
+      "display": "A patch of 27 connected pixels changed from one color to another between row 31, column 15 and row 36, column 19. 57 other regions changed."
+    },
+    {
+      "action": 111,
+      "field": "reason",
+      "group": "input.only.route",
+      "legacy": "The closest known board with a pending test of Right is 2 known steps away. Right is the only remaining input in this comparison at that distance.",
+      "display": "2 known steps remain before the test of Right, so use Left to restore the next layout."
+    },
+    {
+      "action": 111,
+      "field": "expectation",
+      "group": "input.only.route",
+      "legacy": "Match the board and available commands from the earlier return of this command.",
+      "display": "Watch the red shape at pixel (15, 37) and the green shape at pixel (27, 37). Check whether Left restores the earlier layout and the available commands."
+    },
+    {
+      "action": 111,
+      "field": "result",
+      "group": "input.only.route",
+      "legacy": "The board and available commands match the earlier return. The route to test Right has 1 known step left.",
+      "display": "The board and the available commands matched the earlier return of Left. 1 known step remains before the test of Right."
+    },
+    {
+      "action": 112,
+      "field": "reason",
+      "group": "input.only.route",
+      "legacy": "The closest known board with a pending test of Right is one known step away. Right is the only remaining input in this comparison at that distance.",
+      "display": "1 known step remains before the test of Right, so use Right to restore the required layout."
+    },
+    {
+      "action": 112,
+      "field": "expectation",
+      "group": "input.only.route",
+      "legacy": "Match the board and available commands from the earlier return of this command.",
+      "display": "Watch the blue shape at pixel (39, 44) and the red shape at pixel (15, 32). Check whether Right restores the earlier layout and the available commands."
+    },
+    {
+      "action": 112,
+      "field": "result",
+      "group": "input.only.route",
+      "legacy": "The board and available commands match the earlier return. Right remains pending in this comparison.",
+      "display": "The board and the available commands matched the earlier return of Right. SIC can test Right in this arrangement."
+    },
+    {
+      "action": 113,
+      "field": "reason",
+      "group": "input.only",
+      "legacy": "SIC is checking which visible shape, if any, Right can move in this arrangement. Right is the only remaining input in this comparison at that distance.",
+      "display": "1 untested direction remains in this arrangement, so use Right to check whether a shape moves."
+    },
+    {
+      "action": 113,
+      "field": "expectation",
+      "group": "input.only",
+      "legacy": "Compare the positions of visible shapes. Check whether the input moves a shape, changes its appearance, or changes the available commands.",
+      "display": "Watch the blue shape at pixel (57, 54) and the red shape at pixel (15, 32). Check whether an outline shifts after Right or the appearance of a shape changes. Check whether the available commands change."
+    },
+    {
+      "action": 113,
+      "field": "result",
+      "group": "input.only",
+      "legacy": "SIC matched 2 shapes with 2 different shifts. The blue shape at row 53, column 57 has a match 4 pixels down from that position. The black shape at row 61, column 59 has a match 55 pixels left from that position. Which shape responds directly to the command remains open.",
+      "display": "A blue shape at pixel (57, 58) matched the blue shape at pixel (57, 54). A black shape at pixel (4, 63) matched the black shape at pixel (59, 63). Direct control remains unconfirmed."
+    },
+    {
+      "action": 114,
+      "field": "reason",
+      "group": "input.encounter_order.input_order",
+      "legacy": "SIC is checking which visible shape, if any, Left can move in this arrangement. This comparison has counted the same number of tests for Left and Right (3 each). The test order breaks the tie by putting Left first.",
+      "display": "Left and Right have 3 recorded tests each, so the test order ranks Left first. Check whether Left moves a shape in this arrangement."
+    },
+    {
+      "action": 114,
+      "field": "expectation",
+      "group": "input.encounter_order.input_order",
+      "legacy": "Compare the positions of visible shapes. Check whether the input moves a shape, changes its appearance, or changes the available commands.",
+      "display": "Watch the blue shape at pixel (57, 58) and the red shape at pixel (15, 32). Check whether an outline shifts after Left or the appearance of a shape changes. Check whether the available commands change."
+    },
+    {
+      "action": 114,
+      "field": "result",
+      "group": "input.encounter_order.input_order",
+      "legacy": "A visible shape moved from row 61, column 10 to row 61, column 2. A patch of 27 connected pixels changed from one color to another between row 31, column 15 and row 36, column 19. 54 other regions changed.",
+      "display": "A visible shape moved from row 61, column 10 to row 61, column 2. A patch of 27 connected pixels changed from one color to another between row 31, column 15 and row 36, column 19. 54 other regions changed."
+    },
+    {
+      "action": 115,
+      "field": "reason",
+      "group": "input.only.route",
+      "legacy": "The closest known board with a pending test of Right is 3 known steps away. Right is the only remaining input in this comparison at that distance.",
+      "display": "3 known steps remain before the test of Right, so use Left to restore the next layout."
+    },
+    {
+      "action": 115,
+      "field": "expectation",
+      "group": "input.only.route",
+      "legacy": "Match the board and available commands from the earlier return of this command.",
+      "display": "Watch the red shape at pixel (15, 37) and the green shape at pixel (27, 37). Check whether Left restores the earlier layout and the available commands."
+    },
+    {
+      "action": 115,
+      "field": "result",
+      "group": "input.only.route",
+      "legacy": "The board and available commands match the earlier return. The route to test Right has 2 known steps left.",
+      "display": "The board and the available commands matched the earlier return of Left. 2 known steps remain before the test of Right."
+    },
+    {
+      "action": 116,
+      "field": "reason",
+      "group": "input.only.route",
+      "legacy": "The closest known board with a pending test of Right is 2 known steps away. Right is the only remaining input in this comparison at that distance.",
+      "display": "2 known steps remain before the test of Right, so use Right to restore the next layout."
+    },
+    {
+      "action": 116,
+      "field": "expectation",
+      "group": "input.only.route",
+      "legacy": "Match the board and available commands from the earlier return of this command.",
+      "display": "Watch the blue shape at pixel (39, 44) and the red shape at pixel (15, 32). Check whether Right restores the earlier layout and the available commands."
+    },
+    {
+      "action": 116,
+      "field": "result",
+      "group": "input.only.route",
+      "legacy": "The board and available commands match the earlier return. The route to test Right has 1 known step left.",
+      "display": "The board and the available commands matched the earlier return of Right. 1 known step remains before the test of Right."
+    },
+    {
+      "action": 117,
+      "field": "reason",
+      "group": "input.only.route",
+      "legacy": "The closest known board with a pending test of Right is one known step away. Right is the only remaining input in this comparison at that distance.",
+      "display": "1 known step remains before the test of Right, so use Right to restore the required layout."
+    },
+    {
+      "action": 117,
+      "field": "expectation",
+      "group": "input.only.route",
+      "legacy": "Match the board and available commands from the earlier return of this command.",
+      "display": "Watch the blue shape at pixel (57, 54) and the red shape at pixel (15, 32). Check whether Right restores the earlier layout and the available commands."
+    },
+    {
+      "action": 117,
+      "field": "result",
+      "group": "input.only.route",
+      "legacy": "The board and available commands match the earlier return. Right remains pending in this comparison. SIC matched 2 shapes with 2 different shifts. The blue shape at row 53, column 57 has a match 4 pixels down from that position. The black shape at row 61, column 59 has a match 55 pixels left from that position. Which shape responds directly to the command remains open.",
+      "display": "A blue shape at pixel (57, 58) matched the blue shape at pixel (57, 54). The board and the available commands matched the earlier return of Right. SIC can test Right in this arrangement."
+    },
+    {
+      "action": 118,
+      "field": "reason",
+      "group": "input.only",
+      "legacy": "SIC is checking which visible shape, if any, Right can move in this arrangement. Right is the only remaining input in this comparison at that distance.",
+      "display": "1 untested direction remains in this arrangement, so use Right to check whether a shape moves."
+    },
+    {
+      "action": 118,
+      "field": "expectation",
+      "group": "input.only",
+      "legacy": "Compare the positions of visible shapes. Check whether the input moves a shape, changes its appearance, or changes the available commands.",
+      "display": "Watch the blue shape at pixel (57, 58) and the red shape at pixel (15, 32). Check whether an outline shifts after Right or the appearance of a shape changes. Check whether the available commands change."
+    },
+    {
+      "action": 119,
+      "field": "reason",
+      "group": "input.encounter_order.input_order",
+      "legacy": "SIC is checking which visible shape, if any, Left can move in this arrangement. This comparison has counted the same number of tests for Left and Right (4 each). The test order breaks the tie by putting Left first.",
+      "display": "Left and Right have 4 recorded tests each, so the test order ranks Left first. Check whether Left moves a shape in this arrangement."
+    },
+    {
+      "action": 119,
+      "field": "expectation",
+      "group": "input.encounter_order.input_order",
+      "legacy": "Compare the positions of visible shapes. Check whether the input moves a shape, changes its appearance, or changes the available commands.",
+      "display": "Watch the blue shape at pixel (57, 62) and the red shape at pixel (15, 37). Check whether an outline shifts after Left or the appearance of a shape changes. Check whether the available commands change."
+    },
+    {
+      "action": 119,
+      "field": "result",
+      "group": "input.encounter_order.input_order",
+      "legacy": "A patch of 9 connected pixels changed between row 61, column 2 and row 63, column 4. 58 other regions changed.",
+      "display": "A patch of 9 connected pixels changed between row 61, column 2 and row 63, column 4. 58 other regions changed."
+    },
+    {
+      "action": 120,
+      "field": "reason",
+      "group": "input.only.route",
+      "legacy": "The closest known board with a pending test of Right is 4 known steps away. Right is the only remaining input in this comparison at that distance.",
+      "display": "4 known steps remain before the test of Right, so use Left to restore the next layout."
+    },
+    {
+      "action": 120,
+      "field": "expectation",
+      "group": "input.only.route",
+      "legacy": "Match the board and available commands from the earlier return of this command.",
+      "display": "Watch the red shape at pixel (15, 37) and the green shape at pixel (27, 37). Check whether Left restores the earlier layout and the available commands."
+    },
+    {
+      "action": 120,
+      "field": "result",
+      "group": "input.only.route",
+      "legacy": "The board and available commands match the earlier return. The route to test Right has 3 known steps left.",
+      "display": "The board and the available commands matched the earlier return of Left. 3 known steps remain before the test of Right."
+    },
+    {
+      "action": 121,
+      "field": "reason",
+      "group": "input.only.route",
+      "legacy": "The closest known board with a pending test of Right is 3 known steps away. Right is the only remaining input in this comparison at that distance.",
+      "display": "3 known steps remain before the test of Right, so use Right to restore the next layout."
+    },
+    {
+      "action": 121,
+      "field": "expectation",
+      "group": "input.only.route",
+      "legacy": "Match the board and available commands from the earlier return of this command.",
+      "display": "Watch the blue shape at pixel (39, 44) and the red shape at pixel (15, 32). Check whether Right restores the earlier layout and the available commands."
+    },
+    {
+      "action": 121,
+      "field": "result",
+      "group": "input.only.route",
+      "legacy": "The board and available commands match the earlier return. The route to test Right has 2 known steps left.",
+      "display": "The board and the available commands matched the earlier return of Right. 2 known steps remain before the test of Right."
+    },
+    {
+      "action": 122,
+      "field": "reason",
+      "group": "input.only.route",
+      "legacy": "The closest known board with a pending test of Right is 2 known steps away. Right is the only remaining input in this comparison at that distance.",
+      "display": "2 known steps remain before the test of Right, so use Right to restore the next layout."
+    },
+    {
+      "action": 122,
+      "field": "expectation",
+      "group": "input.only.route",
+      "legacy": "Match the board and available commands from the earlier return of this command.",
+      "display": "Watch the blue shape at pixel (57, 54) and the red shape at pixel (15, 32). Check whether Right restores the earlier layout and the available commands."
+    },
+    {
+      "action": 122,
+      "field": "result",
+      "group": "input.only.route",
+      "legacy": "The board and available commands match the earlier return. The route to test Right has 1 known step left. SIC matched 2 shapes with 2 different shifts. The blue shape at row 53, column 57 has a match 4 pixels down from that position. The black shape at row 61, column 59 has a match 55 pixels left from that position. Which shape responds directly to the command remains open.",
+      "display": "A blue shape at pixel (57, 58) matched the blue shape at pixel (57, 54). The board and the available commands matched the earlier return of Right. 1 known step remains before the test of Right."
+    },
+    {
+      "action": 123,
+      "field": "reason",
+      "group": "input.only.route",
+      "legacy": "The closest known board with a pending test of Right is one known step away. Right is the only remaining input in this comparison at that distance.",
+      "display": "1 known step remains before the test of Right, so use Right to restore the required layout."
+    },
+    {
+      "action": 123,
+      "field": "expectation",
+      "group": "input.only.route",
+      "legacy": "Match the board and available commands from the earlier return of this command.",
+      "display": "Watch the blue shape at pixel (57, 58) and the red shape at pixel (15, 32). Check whether Right restores the earlier layout and the available commands."
+    },
+    {
+      "action": 123,
+      "field": "result",
+      "group": "input.only.route",
+      "legacy": "The board and available commands match the earlier return. Right remains pending in this comparison. A matching blue shape appears 4 pixels down from its previous position. Whether this command directly controls the shape remains open.",
+      "display": "A blue shape at pixel (57, 62) matched the blue shape at pixel (57, 58). The board and the available commands matched the earlier return of Right. SIC can test Right in this arrangement."
+    },
+    {
+      "action": 124,
+      "field": "reason",
+      "group": "input.only",
+      "legacy": "SIC is checking which visible shape, if any, Right can move in this arrangement. Right is the only remaining input in this comparison at that distance.",
+      "display": "1 untested direction remains in this arrangement, so use Right to check whether a shape moves."
+    },
+    {
+      "action": 124,
+      "field": "expectation",
+      "group": "input.only",
+      "legacy": "Compare the positions of visible shapes. Check whether the input moves a shape, changes its appearance, or changes the available commands.",
+      "display": "Watch the blue shape at pixel (57, 62) and the red shape at pixel (15, 37). Check whether an outline shifts after Right or the appearance of a shape changes. Check whether the available commands change."
+    },
+    {
+      "action": 124,
+      "field": "result",
+      "group": "input.only",
+      "legacy": "A visible shape moved from row 61, column 6 to row 61, column 57. A patch of 9 connected pixels changed between row 61, column 61 and row 63, column 63. 21 other regions changed.",
+      "display": "A visible shape moved from row 61, column 6 to row 61, column 57. A patch of 9 connected pixels changed between row 61, column 61 and row 63, column 63. 21 other regions changed."
+    },
+    {
+      "action": 125,
+      "field": "reason",
+      "group": "input.encounter_order.input_order",
+      "legacy": "SIC is checking which visible shape, if any, Left can move in this arrangement. This comparison has counted the same number of tests for Left and Right (5 each). The test order breaks the tie by putting Left first.",
+      "display": "Left and Right have 5 recorded tests each, so the test order ranks Left first. Check whether Left moves a shape in this arrangement."
+    },
+    {
+      "action": 125,
+      "field": "expectation",
+      "group": "input.encounter_order.input_order",
+      "legacy": "Compare the positions of visible shapes. Check whether the input moves a shape, changes its appearance, or changes the available commands.",
+      "display": "Watch the red shape at pixel (2, 58) and the green shape at pixel (10, 58). Check whether an outline shifts after Left or the appearance of a shape changes. Check whether the available commands change."
+    },
+    {
+      "action": 125,
+      "field": "result",
+      "group": "input.encounter_order.input_order",
+      "legacy": "SIC matched 2 shapes with 2 different shifts. The black shape at row 61, column 8 has a match 51 pixels right from that position. The black shape at row 61, column 55 has a match 51 pixels left from that position. Which shape responds directly to the command remains open.",
+      "display": "A black shape at pixel (59, 61) matched the black shape at pixel (8, 61). A black shape at pixel (4, 61) matched the black shape at pixel (55, 61). Direct control remains unconfirmed."
+    },
+    {
+      "action": 126,
+      "field": "reason",
+      "group": "input.only.route",
+      "legacy": "The closest known board with a pending test of Right is 5 known steps away. Right is the only remaining input in this comparison at that distance.",
+      "display": "5 known steps remain before the test of Right, so use Left to restore the next layout."
+    },
+    {
+      "action": 126,
+      "field": "expectation",
+      "group": "input.only.route",
+      "legacy": "Match the board and available commands from the earlier return of this command.",
+      "display": "Watch the red shape at pixel (15, 37) and the green shape at pixel (27, 37). Check whether Left restores the earlier layout and the available commands."
+    },
+    {
+      "action": 126,
+      "field": "result",
+      "group": "input.only.route",
+      "legacy": "The board and available commands match the earlier return. The route to test Right has 4 known steps left.",
+      "display": "The board and the available commands matched the earlier return of Left. 4 known steps remain before the test of Right."
+    },
+    {
+      "action": 127,
+      "field": "reason",
+      "group": "input.only.route",
+      "legacy": "The closest known board with a pending test of Right is 4 known steps away. Right is the only remaining input in this comparison at that distance.",
+      "display": "4 known steps remain before the test of Right, so use Right to restore the next layout."
+    },
+    {
+      "action": 127,
+      "field": "expectation",
+      "group": "input.only.route",
+      "legacy": "Match the board and available commands from the earlier return of this command.",
+      "display": "Watch the blue shape at pixel (39, 44) and the red shape at pixel (15, 32). Check whether Right restores the earlier layout and the available commands."
+    },
+    {
+      "action": 127,
+      "field": "result",
+      "group": "input.only.route",
+      "legacy": "The board and available commands match the earlier return. The route to test Right has 3 known steps left.",
+      "display": "The board and the available commands matched the earlier return of Right. 3 known steps remain before the test of Right."
+    },
+    {
+      "action": 128,
+      "field": "reason",
+      "group": "input.only.route",
+      "legacy": "The closest known board with a pending test of Right is 3 known steps away. Right is the only remaining input in this comparison at that distance.",
+      "display": "3 known steps remain before the test of Right, so use Right to restore the next layout."
+    },
+    {
+      "action": 128,
+      "field": "expectation",
+      "group": "input.only.route",
+      "legacy": "Match the board and available commands from the earlier return of this command.",
+      "display": "Watch the blue shape at pixel (57, 54) and the red shape at pixel (15, 32). Check whether Right restores the earlier layout and the available commands."
+    },
+    {
+      "action": 128,
+      "field": "result",
+      "group": "input.only.route",
+      "legacy": "The board and available commands match the earlier return. The route to test Right has 2 known steps left. SIC matched 2 shapes with 2 different shifts. The blue shape at row 53, column 57 has a match 4 pixels down from that position. The black shape at row 61, column 59 has a match 55 pixels left from that position. Which shape responds directly to the command remains open.",
+      "display": "A blue shape at pixel (57, 58) matched the blue shape at pixel (57, 54). The board and the available commands matched the earlier return of Right. 2 known steps remain before the test of Right."
+    },
+    {
+      "action": 129,
+      "field": "reason",
+      "group": "input.only.route",
+      "legacy": "The closest known board with a pending test of Right is 2 known steps away. Right is the only remaining input in this comparison at that distance.",
+      "display": "2 known steps remain before the test of Right, so use Right to restore the next layout."
+    },
+    {
+      "action": 129,
+      "field": "expectation",
+      "group": "input.only.route",
+      "legacy": "Match the board and available commands from the earlier return of this command.",
+      "display": "Watch the blue shape at pixel (57, 58) and the red shape at pixel (15, 32). Check whether Right restores the earlier layout and the available commands."
+    },
+    {
+      "action": 129,
+      "field": "result",
+      "group": "input.only.route",
+      "legacy": "The board and available commands match the earlier return. The route to test Right has 1 known step left. A matching blue shape appears 4 pixels down from its previous position. Whether this command directly controls the shape remains open.",
+      "display": "A blue shape at pixel (57, 62) matched the blue shape at pixel (57, 58). The board and the available commands matched the earlier return of Right. 1 known step remains before the test of Right."
+    },
+    {
+      "action": 130,
+      "field": "reason",
+      "group": "input.only.route",
+      "legacy": "The closest known board with a pending test of Right is one known step away. Right is the only remaining input in this comparison at that distance.",
+      "display": "1 known step remains before the test of Right, so use Right to restore the required layout."
+    },
+    {
+      "action": 130,
+      "field": "expectation",
+      "group": "input.only.route",
+      "legacy": "Match the board and available commands from the earlier return of this command.",
+      "display": "Watch the blue shape at pixel (57, 62) and the red shape at pixel (15, 37). Check whether Right restores the earlier layout and the available commands."
+    },
+    {
+      "action": 130,
+      "field": "result",
+      "group": "input.only.route",
+      "legacy": "The board and available commands match the earlier return. Right remains pending in this comparison.",
+      "display": "The board and the available commands matched the earlier return of Right. SIC can test Right in this arrangement."
+    },
+    {
+      "action": 131,
+      "field": "reason",
+      "group": "input.only",
+      "legacy": "SIC is checking which visible shape, if any, Right can move in this arrangement. Right is the only remaining input in this comparison at that distance.",
+      "display": "1 untested direction remains in this arrangement, so use Right to check whether a shape moves."
+    },
+    {
+      "action": 131,
+      "field": "expectation",
+      "group": "input.only",
+      "legacy": "Compare the positions of visible shapes. Check whether the input moves a shape, changes its appearance, or changes the available commands.",
+      "display": "Watch the red shape at pixel (2, 58) and the green shape at pixel (10, 58). Check whether an outline shifts after Right or the appearance of a shape changes. Check whether the available commands change."
+    },
+    {
+      "action": 132,
+      "field": "reason",
+      "group": "input.encounter_order.input_order",
+      "legacy": "SIC is checking which visible shape, if any, Left can move in this arrangement. This comparison has counted the same number of tests for Left and Right (6 each). The test order breaks the tie by putting Left first.",
+      "display": "Left and Right have 6 recorded tests each, so the test order ranks Left first. Check whether Left moves a shape in this arrangement."
+    },
+    {
+      "action": 132,
+      "field": "expectation",
+      "group": "input.encounter_order.input_order",
+      "legacy": "Compare the positions of visible shapes. Check whether the input moves a shape, changes its appearance, or changes the available commands.",
+      "display": "Watch the red shape at pixel (2, 62) and the green shape at pixel (10, 62). Check whether an outline shifts after Left or the appearance of a shape changes. Check whether the available commands change."
+    },
+    {
+      "action": 132,
+      "field": "result",
+      "group": "input.encounter_order.input_order",
+      "legacy": "One of the 3 vertical bars became taller by 6 pixels before the level completed. The other bars ended at their previous heights. The area occupied by the red shape at column 22, row 7 became white across its full outline in two consecutive frames. The exact winning condition remains open. The game recorded another completed level.",
+      "display": "One of the 3 vertical bars became taller by 6 pixels before the level completed. The other bars ended at their previous heights. The area occupied by the red shape at column 22, row 7 became white across its full outline in two consecutive frames. The exact winning condition remains open. The game recorded another completed level."
+    }
+  ]
+}

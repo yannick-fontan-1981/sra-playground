@@ -1,0 +1,169 @@
+{
+  "url": "https://sra-playground.yannick-fontan.chatgpt.site/?game=REGN&runThrough=6#playground",
+  "version": 409,
+  "source": "704f0954f7236f99fcc628e645dec0eb3084f6a5",
+  "integrated": "de98078520e6f097c1e9edcd7dafca1942df3e04",
+  "tree": "e47357202961ce7c5b8679ce2febc29e06f10aa9",
+  "accessUnchanged": true,
+  "distribution": "sha256:64eec8c6e5e734b62ef09061458522f394b53875285de32ab901002ebfd02bf6",
+  "qualification": {
+    "sha": "541bf7ef5f0c1d083e292a9677411e41ca8e88b4",
+    "run": 49165010533,
+    "archives": [
+      {
+        "id": 16698701053,
+        "digest": "sha256:7e78f45d635f01156bb4e680ca53902c5429d9a3197efccf055cd277946a9be8"
+      },
+      {
+        "id": 16698118999,
+        "digest": "sha256:32b6e2991dccbb43c3cc442c12f745c994e6207bc67fa0b3619db330546da76c"
+      }
+    ],
+    "strict": 49165015816,
+    "continuity": 49165015780
+  },
+  "privateDomain": {
+    "observed": "Second run in a fresh tab after a browser renderer crash in L3. Regular Current decision > Resolution summary > Full timeline. Checked the rendered fields at all six levels, including both pages of L4.",
+    "game": "REGN",
+    "planning": "sic",
+    "firstLevel": 1,
+    "verdict": "VICTORY",
+    "message": "The game reports WIN.",
+    "levels": 6,
+    "actions": 132,
+    "completedPlans": 132,
+    "recoveries": 0,
+    "coverage": {
+      "columns": [
+        "composed",
+        "prewritten",
+        "absent"
+      ],
+      "Why": [
+        110,
+        22,
+        0
+      ],
+      "Check": [
+        109,
+        23,
+        0
+      ],
+      "Observed": [
+        92,
+        40,
+        0
+      ]
+    },
+    "colors": {
+      "rgb(227, 225, 223)": 311,
+      "rgb(232, 149, 56)": 85
+    },
+    "orangeWithPrewrittenLabel": 85,
+    "timeline": {
+      "fields": 396,
+      "uniqueActions": 132,
+      "actionsPerLevel": [
+        2,
+        7,
+        10,
+        59,
+        26,
+        28
+      ],
+      "pages": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          10,
+          19
+        ],
+        [
+          20,
+          59
+        ],
+        [
+          60,
+          78
+        ],
+        [
+          79,
+          104
+        ],
+        [
+          105,
+          132
+        ]
+      ],
+      "orangeByLevel": [
+        1,
+        1,
+        1,
+        50,
+        23,
+        9
+      ],
+      "rowFormat": "[sequence, field, status, textContent normalized for whitespace, computed CSS color]",
+      "algorithm": "FNV-1a 32 over the UTF-16 code units of JSON.stringify(rows) in reading order per level",
+      "fnv": [
+        3616050137,
+        298824746,
+        2241889963,
+        3652908497,
+        1063959075,
+        1075652230
+      ],
+      "matchesChromium": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "followedLinks": [
+      [
+        16,
+        17
+      ],
+      [
+        16,
+        12
+      ],
+      [
+        60,
+        22
+      ],
+      [
+        47,
+        7
+      ],
+      [
+        126,
+        108
+      ],
+      [
+        47,
+        48
+      ]
+    ],
+    "visualChecks": [
+      "A18 Before/After boards and 3 by 3 crop dimensions",
+      "A47 Before/After boards and observed comparison of two 57 by 5 regions against animation frame 34, marked starting and arrival positions",
+      "A32 three labeled prewritten fields"
+    ],
+    "displayedRating": "Dynamic explanation quality · 2.0/5 · provisional · candidate F",
+    "editorialReviewC13": 4.5
+  },
+  "postMerge": {
+    "continuity": 49169753109,
+    "strict": 49169753087
+  }
+}

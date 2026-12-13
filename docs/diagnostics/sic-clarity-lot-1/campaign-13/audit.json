@@ -1,0 +1,96 @@
+{
+  "levels": [
+    {
+      "level": 1,
+      "actions": 2,
+      "white": 5,
+      "orange": 1,
+      "restored": 0,
+      "converted": 5,
+      "fnv": 3616050137,
+      "sha256": "314ba516dc49c3a532ce697b920a800ecdbab65a37509fd8c7c190db1ee15035"
+    },
+    {
+      "level": 2,
+      "actions": 7,
+      "white": 20,
+      "orange": 1,
+      "restored": 2,
+      "converted": 18,
+      "fnv": 298824746,
+      "sha256": "e762633a5403a93c2f3899ddfa203e693c5c97b941e5b62f63c7f63335d7e16f"
+    },
+    {
+      "level": 3,
+      "actions": 10,
+      "white": 29,
+      "orange": 1,
+      "restored": 1,
+      "converted": 26,
+      "fnv": 2241889963,
+      "sha256": "81a985beb9ad1fb9128817c9ddacd75e61ddb9cce3699c76d7cf737f4875a840"
+    },
+    {
+      "level": 4,
+      "actions": 59,
+      "white": 127,
+      "orange": 50,
+      "restored": 22,
+      "converted": 102,
+      "fnv": 3652908497,
+      "sha256": "343d3271e71290436a81584a8a45592f10fbc2f64de0fe0ff4c5e79dc6b78284"
+    },
+    {
+      "level": 5,
+      "actions": 26,
+      "white": 55,
+      "orange": 23,
+      "restored": 0,
+      "converted": 52,
+      "fnv": 1063959075,
+      "sha256": "5a7fe14b92a54c8a3cf89d27f4c18acc078b7df5aa28f9d4a84ee7c8ef526ed2"
+    },
+    {
+      "level": 6,
+      "actions": 28,
+      "white": 75,
+      "orange": 9,
+      "restored": 0,
+      "converted": 73,
+      "fnv": 1075652230,
+      "sha256": "d78124ae4f847b60c192ff10fbd74490cb2396f707e9c0cd138d0f6d29429c93"
+    }
+  ],
+  "fields": {
+    "reason": {
+      "before": 130,
+      "after": 22,
+      "restored": 0,
+      "converted": 108
+    },
+    "expectation": {
+      "before": 131,
+      "after": 23,
+      "restored": 18,
+      "converted": 90
+    },
+    "result": {
+      "before": 125,
+      "after": 40,
+      "restored": 7,
+      "converted": 78
+    }
+  },
+  "converted": 276,
+  "restored": 25,
+  "retained": 10,
+  "prewritten": 85,
+  "composed": 311,
+  "visual": {
+    "boards": 132,
+    "crops": 262,
+    "pairs": 92,
+    "links": 564,
+    "comparisons": 68
+  }
+}

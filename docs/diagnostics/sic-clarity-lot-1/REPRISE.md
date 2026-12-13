@@ -277,3 +277,7 @@ La tête 5259c6d1 est qualifiée par Chromium 141 (49161205654, archive 16697365
 ### C13 · Publication v409 · contrôle privé en cours
 
 PR #352 fusionnée au de98078520e6f097c1e9edcd7dafca1942df3e04 sur main après #350. Candidat 541bf7ef5f0c1d083e292a9677411e41ca8e88b4 contrôlé par Chromium 141, 49165010533 et archive 16698701053. Les 396 champs correspondent à 5259c6d1, couleurs et statuts compris. Les rejeux stricts 49165015816 et la continuité 49165015780 ont réussi. Publication privée v409 réussie avec accès identiques, source 704f0954f7236f99fcc628e645dec0eb3084f6a5, arbre e47357202961ce7c5b8679ce2febc29e06f10aa9 commun à la production et à GitHub. Vérifier sur le domaine privé le parcours de L1 à L6 et sa chronologie complète, puis contrôler les exécutions postfusion 49169753109 et 49169753087.
+
+### C13 · Victoire sur le domaine privé
+
+v409 vérifiée depuis L1 en SIC. Après interruption du premier onglet au niveau 3, le second parcours aboutit à VICTORY, 132 gestes et 6 niveaux, aucune récupération. Dans Full timeline, les six empreintes des 396 champs, y compris les couleurs calculées, correspondent à Chromium. Renvois testés A16→17, A16→12, A60→22, A47→7, A126→108 et A47→48. Images A18 et A47, dont la comparaison avec l’image 34. Consulter campaign-13/served.json et audit.json. Rejeux stricts postfusion 49169753087 réussis. Attendre le verdict global de la continuité 49169753109 avant de clore.
