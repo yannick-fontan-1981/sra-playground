@@ -1,0 +1,595 @@
+{
+  "url": "https://sra-playground.yannick-fontan.chatgpt.site/?game=SK48&runThrough=8#playground",
+  "github": "d1d623beb6d42fd407e46dc4c655a24e5fe2fdc1",
+  "site": 400,
+  "siteSource": "f284eb108b69bdce86ac5a36ddf338b8eb15160f",
+  "tree": "9825324def5409b55956411d8c3715beb794eb31",
+  "direct": {
+    "browser": "Chrome on the private domain, SIC full timeline",
+    "start": 1,
+    "solved": 8,
+    "actions": 348,
+    "counts": [
+      19,
+      39,
+      33,
+      33,
+      33,
+      69,
+      80,
+      42
+    ],
+    "official": "The game reports WIN.",
+    "completedPlans": 51,
+    "recoveries": 0,
+    "qualityDisplayed": "Dynamic explanation quality · 1.8/5 · provisional · candidate F",
+    "countsByField": {
+      "Why": [
+        336,
+        12
+      ],
+      "Check": [
+        344,
+        4
+      ],
+      "Observed": [
+        283,
+        65
+      ]
+    },
+    "colors": [
+      "rgb(227, 225, 223)",
+      "rgb(232, 149, 56)"
+    ],
+    "allFieldsChecksum": "226fd7c4",
+    "evidenceChecksum": "5cf8dea7",
+    "visibleCanvases": 117,
+    "citedLinks": 436,
+    "confirmedFocusAfterScroll": [
+      [
+        105,
+        104
+      ],
+      [
+        112,
+        111
+      ],
+      [
+        113,
+        112
+      ],
+      [
+        114,
+        113
+      ],
+      [
+        115,
+        114
+      ],
+      [
+        118,
+        117
+      ],
+      [
+        119,
+        118
+      ],
+      [
+        121,
+        120
+      ],
+      [
+        122,
+        121
+      ],
+      [
+        124,
+        123
+      ],
+      [
+        193,
+        192
+      ],
+      [
+        261,
+        260
+      ],
+      [
+        158,
+        157
+      ],
+      [
+        158,
+        1
+      ]
+    ],
+    "knownPrewritten": [
+      124,
+      157,
+      158,
+      261
+    ]
+  },
+  "qualification": {
+    "sha": "61d42d23e0190ee709e592e76747c68f32ce8a7a",
+    "run": 49064935010,
+    "archive": 16656413737,
+    "singleGroup": 16656309196,
+    "verifiedFocus": 436,
+    "nonuniformCanvases": 117,
+    "selected": [
+      {
+        "action": 101,
+        "level": 4,
+        "result": "composed_qualified",
+        "links": 9,
+        "qualifiedImageHashes": [
+          "d19c25dd3e9e058db089febc592116598b2d9b903ef8a9782d17f5f1bed1e3c6",
+          "b101e85844967e624e48074ce857418b1ea304490eceeb7f160b083cb1ce898e",
+          "8b1ea30613d1e1645935cfb0ba5f22efaebea31087475e5b11f564646388ae9e"
+        ]
+      },
+      {
+        "action": 105,
+        "level": 4,
+        "result": "composed_qualified",
+        "links": 9,
+        "qualifiedImageHashes": [
+          "fd8b20c7df7b170630249c290711d315a1d5988c2ee7b244a95031125b3c2dae",
+          "b03099cf3203368cf7540d1401af979a02b1e78da93de98ba04f5c1c4a952e8e",
+          "15631a949eac0d55d6aab9ab0426e0a0bafd3ea6e2faf67d15e4a05cb0ebd2a9"
+        ]
+      },
+      {
+        "action": 112,
+        "level": 4,
+        "result": "composed_qualified",
+        "links": 9,
+        "qualifiedImageHashes": [
+          "bdd9d0571773482d5d4bd10bcb9a7f754aab1148eda9514b9cb28b1de736d210",
+          "06893c2b56497b4e0cfc2a23853c683c0424291ae22c110fcbbdb6dba4c14067",
+          "f51fa58ea604052e0e8fa10f12da736ca1e159710ed4c1fac57aff1bd5c04dbc"
+        ]
+      },
+      {
+        "action": 113,
+        "level": 4,
+        "result": "composed_qualified",
+        "links": 9,
+        "qualifiedImageHashes": [
+          "9623eb06cbeed0690ed3892c99e5b961720f31a58be20692241d6efd581915e0",
+          "f51fa58ea604052e0e8fa10f12da736ca1e159710ed4c1fac57aff1bd5c04dbc",
+          "393696c0f5ee3d7b68df463855e3407134db70772753e148b53ceefc46de32b1"
+        ]
+      },
+      {
+        "action": 114,
+        "level": 4,
+        "result": "composed_qualified",
+        "links": 8,
+        "qualifiedImageHashes": [
+          "7f67f36ea55fe7970a93f5ed2752e71df2205032552e7d6326cc10e86335a5a0",
+          "393696c0f5ee3d7b68df463855e3407134db70772753e148b53ceefc46de32b1",
+          "287f28049e6a563636e3c3f49c3cbddb0bb90329fb57f48f1429779a0dde5baa"
+        ]
+      },
+      {
+        "action": 115,
+        "level": 4,
+        "result": "composed_qualified",
+        "links": 9,
+        "qualifiedImageHashes": [
+          "d63cbfd23117f051c5b5bb338836d9ffa70eeee1523975dd0876bced12a46ac3",
+          "287f28049e6a563636e3c3f49c3cbddb0bb90329fb57f48f1429779a0dde5baa",
+          "de68ce60303844fca55aeb1af1bdba0f9a678e02633001f0c9eb69992677f1be"
+        ]
+      },
+      {
+        "action": 116,
+        "level": 4,
+        "result": "composed_qualified",
+        "links": 9,
+        "qualifiedImageHashes": [
+          "594ac62cdf690be63842b249c9f0d420faa8d5d8a54c3de16322a6b45c847db5",
+          "de68ce60303844fca55aeb1af1bdba0f9a678e02633001f0c9eb69992677f1be",
+          "62a46436955735d8c0f4c5917da92e92720bb3fd3a3f7367faca3a131e2dff3b"
+        ]
+      },
+      {
+        "action": 117,
+        "level": 4,
+        "result": "composed_qualified",
+        "links": 9,
+        "qualifiedImageHashes": [
+          "3f18ea66a7ba3b93b39215f07e31e389be6c03c12cff9ad6db64d93fa63b6fbf",
+          "62a46436955735d8c0f4c5917da92e92720bb3fd3a3f7367faca3a131e2dff3b",
+          "18619f6099fcd96983d4ed2b451abda5452853cde6825c287f6bb7dca0f60b13"
+        ]
+      },
+      {
+        "action": 118,
+        "level": 4,
+        "result": "composed_qualified",
+        "links": 9,
+        "qualifiedImageHashes": [
+          "afd3fe90e9f7496da6f688eca6fef8868df0b929a246843bda7125f3702b16d4",
+          "18619f6099fcd96983d4ed2b451abda5452853cde6825c287f6bb7dca0f60b13",
+          "0212c4ccf6996aea5f973fbc24f540d41af1659074cebf7f34c9f9f0be664db5"
+        ]
+      },
+      {
+        "action": 119,
+        "level": 4,
+        "result": "composed_qualified",
+        "links": 9,
+        "qualifiedImageHashes": [
+          "7ead941ce8ead828a259f6f9866513eb7710c6b2b2f059cd6ce7ea640946b9c9",
+          "0212c4ccf6996aea5f973fbc24f540d41af1659074cebf7f34c9f9f0be664db5",
+          "0d3f8a4967eac6d437a6254d2abe071adf88cc2b690646e58d6372d3dc4bc822"
+        ]
+      },
+      {
+        "action": 120,
+        "level": 4,
+        "result": "composed_qualified",
+        "links": 9,
+        "qualifiedImageHashes": [
+          "9b1aca2a2990858e6ccee812385eee3a93d1c0e6ccbf98f553d67e52fd3eb400",
+          "0d3f8a4967eac6d437a6254d2abe071adf88cc2b690646e58d6372d3dc4bc822",
+          "877dc0a263c2af66d38bf0b90fef3bd8b9530a4678f8acf14d652afd0e438b72"
+        ]
+      },
+      {
+        "action": 121,
+        "level": 4,
+        "result": "composed_qualified",
+        "links": 9,
+        "qualifiedImageHashes": [
+          "63ccb7d4e577b66e721470669987b957069e05fc4a013b17c2de8178684ceaec",
+          "877dc0a263c2af66d38bf0b90fef3bd8b9530a4678f8acf14d652afd0e438b72",
+          "5c7a7507fc75738ac727994df76e51bbae744912becb1ccbf79d79c3669dcce4"
+        ]
+      },
+      {
+        "action": 122,
+        "level": 4,
+        "result": "composed_qualified",
+        "links": 9,
+        "qualifiedImageHashes": [
+          "2eab621f9dc947f33e0891da8dd16db623db1dee8985be873ef2fd46ec8616dc",
+          "5c7a7507fc75738ac727994df76e51bbae744912becb1ccbf79d79c3669dcce4",
+          "68d8a515d338fc7e4ba8897deefb7e4f49a62cc7b526ee6334513c4ba73fccfb"
+        ]
+      },
+      {
+        "action": 123,
+        "level": 4,
+        "result": "composed_qualified",
+        "links": 9,
+        "qualifiedImageHashes": [
+          "b221e21e5f2ee801252bc3c158034ea7448037160b4d7d46aeab87c363782352",
+          "68d8a515d338fc7e4ba8897deefb7e4f49a62cc7b526ee6334513c4ba73fccfb",
+          "a908c55762e9f7f219d97626e5429f74d472863d07262b5903086764df6672e7"
+        ]
+      },
+      {
+        "action": 178,
+        "level": 6,
+        "result": "composed_qualified",
+        "links": 12,
+        "qualifiedImageHashes": [
+          "2d75e164ff57220d14fe4fb45aab1437d62f0187c559268289a3063e9158bd8d",
+          "b56d7cac2fadb0e6b8447b0671a88f2cee903ed5078a36c105c1edf4de74524e",
+          "74382bc65b27be69a829f14929a11ed437d6399936124b82cbf9d2d0276dc6e2"
+        ]
+      },
+      {
+        "action": 180,
+        "level": 6,
+        "result": "composed_qualified",
+        "links": 12,
+        "qualifiedImageHashes": [
+          "a887188d8e17dd1686f416b9874917179e11265bc306d4cbff0e9087b0ff3021",
+          "8fb827cd7604d145940bb27f69b420c9b4ba7f3e9bd7b40aded188716b65ada0",
+          "b38340fa3fdc3c32fbceffecd1ac803e8141b4bf6c54587753cd307328e51cec"
+        ]
+      },
+      {
+        "action": 184,
+        "level": 6,
+        "result": "composed_qualified",
+        "links": 12,
+        "qualifiedImageHashes": [
+          "98a7f47edb9c653b967912af6bb9cea96c0693dd1f902296cbb686a659aa9c29",
+          "5ce5bb2d3145706810eb7a511196a6419e1896c2dcede1a2c5e7b4ae5481e226",
+          "19e2d1e7258f8fc41cab7391d177ee545b16021884260745f02d9a30c7817edf"
+        ]
+      },
+      {
+        "action": 193,
+        "level": 6,
+        "result": "composed_qualified",
+        "links": 12,
+        "qualifiedImageHashes": [
+          "c2ec03490999ef17e506927dfbbfb587b90c95410a0bc5c766f8f99521dc9500",
+          "729e013d6dfdfa96ad95d1b4741a7beba131525483603f9b21ecda99601b8ded",
+          "581d3e3f67afa9eb4857bc5624594e9efc2618c96573edb139c99dd33e33af9c"
+        ]
+      },
+      {
+        "action": 215,
+        "level": 6,
+        "result": "composed_qualified",
+        "links": 11,
+        "qualifiedImageHashes": [
+          "0e7613528e4680e878a95c04841f7351685574ce4c0784fa92509ae7b028e95e",
+          "38d981f5e2fdead1c19b59edec6d5c8372d2b4e5f750a7da50f484750c0c8c03",
+          "71763e724baf4d5d2711d40d61691a4d5c985aaec31a73f36deaa9d6813f702f"
+        ]
+      },
+      {
+        "action": 237,
+        "level": 7,
+        "result": "composed_qualified",
+        "links": 11,
+        "qualifiedImageHashes": [
+          "73da796007a20fb4e0820a6d300076b47f195bba77d57f7b47dc8dc10e942db4",
+          "7ad07e6ee18fc5da5f6fdf5940f9b20c5f59e6f4f03f35e2af724b8cd965e4e9",
+          "29c83c4df883fa70ab9ce4c1207f17df37bfdd597901ae1974e64184aa4aa9a3"
+        ]
+      },
+      {
+        "action": 240,
+        "level": 7,
+        "result": "composed_qualified",
+        "links": 12,
+        "qualifiedImageHashes": [
+          "dc653ff837ba6c1da28c8a120dae06ee0accc744f150c5f016ad1fd7a47fba0e",
+          "4560e8c7b7378bf1daa1dc250afd024b10789ba4b610b244795160deccb17d4d",
+          "3ea8abd6d041c41e30aa55d031aae4a4f8504c6d9ca7683e7c021b2cd1d28a57"
+        ]
+      },
+      {
+        "action": 250,
+        "level": 7,
+        "result": "composed_qualified",
+        "links": 12,
+        "qualifiedImageHashes": [
+          "15faebe21275a1cf42ba61d43eb857122af40ba65ec43887b840009f52bd22fe",
+          "737d335b5e82b4276a3ffa730ecadbcd2cdc8c72d53728051613d1cb6a0d52a3",
+          "cf4c16dfa37254f37329fe80ff8e71dd765c979a770e0e510ab3c02b4bc57806"
+        ]
+      },
+      {
+        "action": 251,
+        "level": 7,
+        "result": "composed_qualified",
+        "links": 12,
+        "qualifiedImageHashes": [
+          "99f03e25778fb72dfd3850f763cbeef07e954da7c50b22ec82b81d172f140b3a",
+          "cf4c16dfa37254f37329fe80ff8e71dd765c979a770e0e510ab3c02b4bc57806",
+          "0754ecad17d4f258b49bfc86833b1c65f19b517ca6189fe47cb5dc6ba6b20a0c"
+        ]
+      },
+      {
+        "action": 255,
+        "level": 7,
+        "result": "composed_qualified",
+        "links": 14,
+        "qualifiedImageHashes": [
+          "832b92a91f0186fb06c544c08924dd016a664376bbe6cf295276014c6959f084",
+          "2f979ed3c2a9fb180e30c9a6498e8361d20fdcd4cdfa802ffba0d85c2178b62a",
+          "c79b99f546bd8c893fd3784ab25c02d40dc139692974606ba277b520cfc09548"
+        ]
+      },
+      {
+        "action": 256,
+        "level": 7,
+        "result": "composed_qualified",
+        "links": 14,
+        "qualifiedImageHashes": [
+          "b2c08d88f3b91da6e9ab4c70430e525cbd396d5332447e7c4ffefa2c98d4b3be",
+          "c79b99f546bd8c893fd3784ab25c02d40dc139692974606ba277b520cfc09548",
+          "c1e3c10abd0e4794e80ab7df32b739a672ed467852245adf82d9644c686ed980"
+        ]
+      },
+      {
+        "action": 263,
+        "level": 7,
+        "result": "composed_qualified",
+        "links": 14,
+        "qualifiedImageHashes": [
+          "174c9a2a8ee6fb7085381259639054ef98ff6e9e69291d5fdf4ebc22ecaf4f1a",
+          "6ca404b452e31553d4622c45d0ef060ababc0cf11f6f5290dd149c74e97823f0",
+          "23357742217f813f1789258818bd2d34b0bd2d99f324a6a8def9d653921094ea"
+        ]
+      },
+      {
+        "action": 265,
+        "level": 7,
+        "result": "composed_qualified",
+        "links": 14,
+        "qualifiedImageHashes": [
+          "7875ba81bb2b745e9a3cd8f6c3b4fc944798819900ce6ed7edc4aac90e574125",
+          "a00fda225ff27bd7cbfe921ddc2b63b461a3b4ba3f4b14983d7fc5e22011b659",
+          "d6f7a30cec0ec03630db3314212eb05ab7e6b19ac4092ffbc9cf4f9074baa94d"
+        ]
+      },
+      {
+        "action": 266,
+        "level": 7,
+        "result": "composed_qualified",
+        "links": 14,
+        "qualifiedImageHashes": [
+          "e72116533c91a6a60b3850062032cb620cad39c2c00c765a3dffc66e8cf0a745",
+          "d6f7a30cec0ec03630db3314212eb05ab7e6b19ac4092ffbc9cf4f9074baa94d",
+          "4dfbb01579be6c7c267cafecc4db5bea177f0372037afa6ba9baa5f87d347881"
+        ]
+      },
+      {
+        "action": 268,
+        "level": 7,
+        "result": "composed_qualified",
+        "links": 14,
+        "qualifiedImageHashes": [
+          "7831ba0b0870bf6d97f0adaa801d544cf9c0ea972c9b01edcce5c7f37875edc7",
+          "f5f69c37459784ac04d12f75304c6075957dd110ad9e1677d7bb269f2af84368",
+          "eb21354692cfbb6fbbb50a03b82d85d3fbffb4f44a0d444a11074bb77b01fa2e"
+        ]
+      },
+      {
+        "action": 270,
+        "level": 7,
+        "result": "composed_qualified",
+        "links": 14,
+        "qualifiedImageHashes": [
+          "223e4e8f07d7c5e51c7e755929e814acf8fdf4fa9c3917edf1258c6d42dbe237",
+          "c574c55d8c39d5a485a03610f440d04f620f94e0fdf5db3843eec92e752e64e7",
+          "80157120734711f68729b082b41f0d6ea0ea96cf5f666aa91dbffd99c6b268b6"
+        ]
+      },
+      {
+        "action": 272,
+        "level": 7,
+        "result": "composed_qualified",
+        "links": 14,
+        "qualifiedImageHashes": [
+          "9f4aece22c5bd8279be5e1c80b17fe418abfe8a16a686e7f9cd15dbbe9b40d13",
+          "7bb437e7873d9086cfa910dab25e7f49b5ff3c4a538018f635c2628cf1a6d32c",
+          "323c5a22a948ab08d4c4d798b967a231b179169c6f241b2f954010dc3d2994fc"
+        ]
+      },
+      {
+        "action": 273,
+        "level": 7,
+        "result": "composed_qualified",
+        "links": 14,
+        "qualifiedImageHashes": [
+          "7c8cbe82da89a40cfbced4d197c057c0042c1572d4d92f4ee79506c82aba90c8",
+          "323c5a22a948ab08d4c4d798b967a231b179169c6f241b2f954010dc3d2994fc",
+          "43aacf132dc0fdc01ba16414f89e55fd233e3a0f8fedca266cf2dc01aa9784f5"
+        ]
+      },
+      {
+        "action": 274,
+        "level": 7,
+        "result": "composed_qualified",
+        "links": 14,
+        "qualifiedImageHashes": [
+          "250f71086fe1be6e9e4dfa9ce2fb1872eebb7eecdb1e6fc2bbf757d78eac5250",
+          "43aacf132dc0fdc01ba16414f89e55fd233e3a0f8fedca266cf2dc01aa9784f5",
+          "30b011ad87e68bd91e7841800fcf4a135a4bccbd35a8e1803654ba48eae64af4"
+        ]
+      },
+      {
+        "action": 275,
+        "level": 7,
+        "result": "composed_qualified",
+        "links": 14,
+        "qualifiedImageHashes": [
+          "9880cf1ae3dc387304da2909914b3aeae7d7a748a8baea72a31a3a1f05660ad8",
+          "30b011ad87e68bd91e7841800fcf4a135a4bccbd35a8e1803654ba48eae64af4",
+          "2a28c93dd3e92e2987c5dc18d6a447a39d3a8e7ad125fc492145c368c9672f02"
+        ]
+      },
+      {
+        "action": 333,
+        "level": 8,
+        "result": "composed_qualified",
+        "links": 14,
+        "qualifiedImageHashes": [
+          "dc3582f7175e6cc7b858eb1273b00e6ac4ea57a17da999cd27ea046d37a2c836",
+          "79f468d69deae98711620bbdfeb2bf9a41e4a803126f899936275fa0a77d19f5",
+          "1302bd694f2c0799c74d11be70a8ffe31f9fe566bb5b69d7668ff001b92b015e"
+        ]
+      },
+      {
+        "action": 124,
+        "level": 4,
+        "result": "prewritten",
+        "links": 9,
+        "qualifiedImageHashes": [
+          "bac14124bd1de9ddacc269e50b2d040594d3345698d278767335e51df1f6ea7f",
+          "129db0209eb37af8f2104ebb35c5b0b1683b1ac42d8fb4bf88feb9d8b0aee8f8",
+          "9b471a7c299d8b691e8dcce2c37d445335b3a2046fd43865636d12f5942e1a4e"
+        ]
+      },
+      {
+        "action": 157,
+        "level": 5,
+        "result": "prewritten",
+        "links": 8,
+        "qualifiedImageHashes": [
+          "361a4f630426f1d59e57ec736947dbb29b47cd880ea01b36ff173773d8a83770",
+          "1aa5023e5c2c65c511359fdd1d22944dbac4f10e0adac49ea652e99ebca6d07c",
+          "faf8bf59ef5d29150597502d531a9a2c6d9d6d3f9115cf68e57b27b55050ae20"
+        ]
+      },
+      {
+        "action": 158,
+        "level": 6,
+        "result": "prewritten",
+        "links": 6,
+        "qualifiedImageHashes": [
+          "312d2ddbe46fe45134c3d67e5ce2bfd5b550e1fee7fef21f697513a7d553fe28",
+          "58b12e95f5fe96fd655fd6cfede1a2faeb95278e92f73b60368c7656baeb5eca",
+          "35ba7d016edbf5630601f49a9cc2ba0817dc50647dc1196707ea63b4eb8a3c4f"
+        ]
+      },
+      {
+        "action": 261,
+        "level": 7,
+        "result": "prewritten",
+        "links": 14,
+        "qualifiedImageHashes": [
+          "e8833240b8c9b4dcbb9d6bd5d8de771fd8236a2fd768c2d77ba4d7a911260380",
+          "2317e7548a5b66f697a418ad568933cad52b1a507666b72ac9b10858a50a8b61",
+          "fad5c80482a1880f7657f2c139dd7439c04d946eb9cecbbb9cb64788a5395e1a"
+        ]
+      }
+    ]
+  },
+  "integrated": {
+    "rebuild": 49068268420,
+    "archive": 16656019903,
+    "files": 512,
+    "sha256": "5941b3f5f645bf25511450618feaadf50cea1eac9c39cf282d461834a47a37c8",
+    "continuity": 49068268450,
+    "strict": 49068268446,
+    "strictArchive": 16657173150,
+    "strictArchiveSha256": "1fa7a95881f84622bb8c31012cf186386327314fc3db80d8ee25f784c293ce3c",
+    "games": 10,
+    "levels": 69,
+    "actions": 3308,
+    "overBudget": 0,
+    "attemptsEach": 1,
+    "elapsedMs": 547040,
+    "peak": 5,
+    "nativeMs": 1451617,
+    "scoredMs": 1414819
+  },
+  "subsequentLiveCheck": {
+    "version": 401,
+    "source": "5f7259cf31437ff830a35265fb4c9160bd074096",
+    "deployment": "appgdep_6b1e2973a5708191a50424c27935baa3",
+    "newSession": true,
+    "start": 1,
+    "mode": "SIC",
+    "game": "SK48",
+    "official": "The game reports WIN.",
+    "actions": 348,
+    "solved": 8,
+    "plans": 51,
+    "recoveries": 0,
+    "changedFieldRows": 0,
+    "changedReferenceLists": 0,
+    "allFieldsChecksum": "226fd7c4",
+    "evidenceChecksum": "5cf8dea7",
+    "witness": [
+      112,
+      111
+    ],
+    "visibleCanvasesA112": 3,
+    "prewrittenOrange": 124
+  }
+}

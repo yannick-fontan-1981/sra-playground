@@ -1,0 +1,84 @@
+{
+  "id": 49068268446,
+  "wallMs": 547040,
+  "peak": 5,
+  "spans": [
+    {
+      "job": 150935603295,
+      "group": "Strict replay / DC22",
+      "start": "2026-12-13T04:46:22.5630137Z",
+      "end": "2026-12-13T04:53:09.3578260Z",
+      "result": "success"
+    },
+    {
+      "job": 150935603648,
+      "group": "Strict replay / CGWL",
+      "start": "2026-12-13T04:46:22.8354018Z",
+      "end": "2026-12-13T04:49:00.0606035Z",
+      "result": "success"
+    },
+    {
+      "job": 150935603496,
+      "group": "Strict replay / ETAG",
+      "start": "2026-12-13T04:46:22.9058402Z",
+      "end": "2026-12-13T04:48:58.0111933Z",
+      "result": "success"
+    },
+    {
+      "job": 150935603634,
+      "group": "Strict replay / WA30",
+      "start": "2026-12-13T04:46:23.3060984Z",
+      "end": "2026-12-13T04:51:35.1272054Z",
+      "result": "success"
+    },
+    {
+      "job": 150935603660,
+      "group": "Strict replay / LF52",
+      "start": "2026-12-13T04:46:23.9984947Z",
+      "end": "2026-12-13T04:55:11.4973525Z",
+      "result": "success"
+    },
+    {
+      "job": 150935603546,
+      "group": "Strict replay / GRAV",
+      "start": "2026-12-13T04:49:02.6624995Z",
+      "end": "2026-12-13T04:50:25.3057218Z",
+      "result": "success"
+    },
+    {
+      "job": 150935603553,
+      "group": "Strict replay / SK48",
+      "start": "2026-12-13T04:49:04.7593632Z",
+      "end": "2026-12-13T04:51:24.0514943Z",
+      "result": "success"
+    },
+    {
+      "job": 150935603647,
+      "group": "Strict replay / SNAR",
+      "start": "2026-12-13T04:50:30.2768962Z",
+      "end": "2026-12-13T04:52:41.2581021Z",
+      "result": "success"
+    },
+    {
+      "job": 150935603550,
+      "group": "Strict replay / SPOR",
+      "start": "2026-12-13T04:51:28.4579524Z",
+      "end": "2026-12-13T04:54:14.9751043Z",
+      "result": "success"
+    },
+    {
+      "job": 150935603541,
+      "group": "Strict replay / WEAV",
+      "start": "2026-12-13T04:51:39.8931934Z",
+      "end": "2026-12-13T04:54:10.5519183Z",
+      "result": "success"
+    },
+    {
+      "job": 150937942902,
+      "group": "Original budgets on the combined source",
+      "start": "2026-12-13T04:55:25.9648625Z",
+      "end": "2026-12-13T04:55:29.6034785Z",
+      "result": "success"
+    }
+  ]
+}

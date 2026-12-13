@@ -1,3 +1,11 @@
+# C15 · Livrée et vérifiée sur le domaine privé en v400
+
+[Livraison](delivery/site-400/README.md) · [Bilan](campaign-15/BILAN.md) · [Scores](campaign-15/qualification.json) · [Contrôles](delivery/site-400/controls.json).
+
+- #339, tête 61d42d23e0190ee709e592e76747c68f32ce8a7a, intégration d1d623beb6d42fd407e46dc4c655a24e5fe2fdc1, source privée f284eb108b69bdce86ac5a36ddf338b8eb15160f, arbre 9825324def5409b55956411d8c3715beb794eb31. Rebuild 49068268420 / 16656019903, continuité 49068268450, strict 49068268446 / 16657173150 réussis.
+- 22 jeux, 143 niveaux, 3 888 actions, 10 455 composés et 1 209 orange, dont 398 Why, 109 Check et 702 Observed. Seul gain C15, 35 Observed SK48. Chrome sur le domaine privé depuis L1, WIN 8/8, 348 gestes, 963 composés, 81 orange, 4,6/5 après réévaluation. Les 21 autres notes sont reconduites.
+- Repartir de la branche documentaire et recontrôler main et Sites. #341 intégrée après v400 à d6afd73d8bf48a63f8d5073f11db4c74e11eb332. Préserver les ajouts temporels et rebaser les mesures sans toucher aux signatures historiques. Prochaine cible proposée, SK48 L8, 28 Observed de connexions de rails, d’abord A311, A312 et A318–321. La v401, source 5f7259cf31437ff830a35265fb4c9160bd074096, a ensuite été vérifiée directement pour SK48, aucun écart sur les 348 triplets ni leurs références. Aucun travail C16 engagé.
+
 # C15 · PR #339 fusionnée · Reconstruction après intégration
 
 [Bilan](campaign-15/BILAN.md) · [Contrôles et scores](campaign-15/qualification.json).
