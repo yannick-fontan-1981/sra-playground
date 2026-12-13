@@ -37,6 +37,7 @@ import { navigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
 import { measureComponentTranslations } from './observed-translation.ts';
 import { componentCenterPoint } from './interior-shape-targets.ts';
+import { compareProbeClasses, visibleControl, type ResponseSource, type Control } from './coherence-probe.ts';
 import { observedCommandFrontier, observedCommandKey as commandKey, observedCommandState as interfaceKey, oppositeDirection, rememberCommandReturn,
   stationaryCommandEvidence, type ObservedCommandChoice, type ObservedCommandGraph } from './observed-command-frontier.ts';
 import { addressedCommandLabel, boardPixelLocation, stationaryInputReport } from './public-command-label.ts';
@@ -171,7 +172,7 @@ type State = { epoch: number; experiments: number; transitions: ObservedCommandG
   fieldLoss?: FieldResourceLoss & { ref: string };
   fieldRecovered?: string[];
   fieldRefutedLoss?: { source: string; action: string };
-  lastChange: { destination: string; action: string; evidence: string; clickEffect?: string } | null;
+  lastChange: { destination: string; action: string; evidence: string; clickEffect?: string; response?: ResponseSource } | null;
   clickedControl?: ClickedControl;
   controlledPiece?: ControlledMotion;
   directionHadLocalEffect?: true;
@@ -244,7 +245,7 @@ type State = { epoch: number; experiments: number; transitions: ObservedCommandG
   orderedEntry?: OrderedEntry;
   slotTransfer?: { layout: VisibleSlotLayout; ref: string };
   recheck: { until: number; evidence: readonly string[] } | null };
-type Proposal = NativeProposal & { walkingSeries?:BoundWalkingStep[]; walkingMark?: NativePoint; source: string; candidates: string[]; expected?: string; selectedBox?: NativeBox;
+type Proposal = NativeProposal & { testedControl?: Control; walkingSeries?:BoundWalkingStep[]; walkingMark?: NativePoint; source: string; candidates: string[]; expected?: string; selectedBox?: NativeBox;
   replayedInput?: { test: string; setupCommands: number };
   rankedTravel?: { grid: ObservedTravel['grid']; actor: string; target: NativePoint; test?: 'control' | 'direction'; projectedLanding?: NativePoint };
   repeatedProbe?: { target: NativeBox; kind: 'marker' | 'rectangle'; comparison?: NativeBox };
@@ -1363,7 +1364,9 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
           ?? travelFrontier
           ?? panelProbe ?? directionalProbe
           ?? observedCommandFrontier(local.transitions, source, keys, budget,
-          board => board === source ? keys : local.options[board] ?? [], deferred, choice => { inputChoice = choice; }));
+          board => board === source ? keys : local.options[board] ?? [], deferred, choice => { inputChoice = choice; },
+          !panel && source === interfaceKey(observation)
+            ? tied => compareProbeClasses(tied, candidates, local.transitions, source, lastChange) : undefined));
       const offer = frontier && candidates.get(frontier.action);
       if (!offer) return null;
       const selectedOutline = frontier === outlineProbe ? outline : undefined;
@@ -1405,7 +1408,8 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const stationaryClickRefs = recalledDirection && !panelBounds && !changedByClick
         ? stationaryClicks.slice(-2).map(edge => edge.evidence) : [];
       const priorDirectionEvidence = recalledDirection?.refs[recalledDirection.inputs.indexOf(frontier.action)];
-      const proof: [string, ...string[]] = [ref, ...(selectedOutline ? [selectedOutline.evidence] : []), ...(frontier.first ? [frontier.first.evidence] : []),
+      const proof: [string, ...string[]] = [ref, ...(inputChoice?.discrimination ? [inputChoice.discrimination.ref] : []),
+        ...(selectedOutline ? [selectedOutline.evidence] : []), ...(frontier.first ? [frontier.first.evidence] : []),
         ...(support ? [support.mechanism.evidence] : []),
         ...(selectedPeer ? [selectedPeer.evidence] : []),
         ...(recalledDirection && changedByClick ? [changedByClick.evidence] : []),
@@ -1820,6 +1824,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         ...(panelBounds ? { panel: panelBounds } : {}), ...(panelTest ? { panelTest: testKey(frontier.action) } : {}),
         ...(contextualCommand && (walk || comparison || revealedControl || mechanism || programming || terrainStep)
           ? { panelContinuation: true as const } : {}),
+        ...(inputChoice && !frontier.depth && !panel && visibleControl(offer) ? { testedControl: visibleControl(offer) } : {}),
         ...(clickedControl && probe ? { clickedControl } : {}), ...(box && !offer.marker ? { selectedBox: box } : {}),
         ...(repeatedProbe ? { repeatedProbe: { ...repeatedProbe, ...(matchingAlternative ? { comparison: matchingAlternative } : {}) } } : {}),
         ...(collectionTrial ? { collectionTrial } : {}),
@@ -2576,7 +2581,9 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         && (panel || state.directionTransfer?.epoch === before.level_epoch - 1)
         ? describeContextClick(rows, afterRows, panel, state.panelWalker) : undefined;
       state.lastChange = destination === source ? null : { destination, action, evidence: after.observation_ref,
-        ...(clickEffect ? { clickEffect } : {}) };
+        ...(clickEffect ? { clickEffect } : {}),
+        ...(index === 0 && proposal.testedControl && proposal.selectedBox && changedWithin(rows, afterRows, proposal.selectedBox)
+          ? { response: { before: source, ref: before.observation_ref, control: proposal.testedControl } } : {}) };
       const events: NativeRecord[] = motionReceipt ? [{ kind: 'sic_selected_piece_motion', ...motionReceipt }] : [];
       const reflected = command.action_ref === 'ACTION5' && before.frame_hash !== after.frame_hash && !proposal.landingOutline
         ? measureReflectedSupport(rows, afterRows, before.palette ?? []) : undefined;
