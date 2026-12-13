@@ -73,7 +73,7 @@ La PR #341 est fusionnée sur `d6afd73d8bf48a63f8d5073f11db4c74e11eb332`. La ver
 
 La Full timeline a été lue aux six niveaux. Les six sommes de contrôle par niveau coïncident avec celles de l’archive de qualification pour la suite des numéros, champs, statuts, textes normalisés et couleurs calculées. Les 219 compositions et les 39 replis sont visibles. Les 39 replis portent la mention attendue. Le parcours privé a vérifié les deux paires d’images A17 et A18, le bouton de comparaison entre ces deux gestes, le lien de A63 à A59 (181 observations pour 160 intervalles) et le retour par numéro à A63. Le plateau de décision est affiché et les deux vues de fin montrent les rayures horizontales passant du bas à gauche à la sortie en haut à droite à l’image 61. Les 504 liens ont été suivis dans Chromium de qualification. Sur le domaine, la vérification des liens est ciblée.
 
-Les deux contrôles postfusion de C11 ont réussi, [continuité](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49023270787) et [strict](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49023270804). Suivi de C12 après fusion sur le même arbre dans [continuité](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49070436867) et [strict](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49070436897).
+Les deux contrôles postfusion de C11 ont réussi, [continuité](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49023270787) et [strict](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49023270804). Les deux contrôles de C12 ont aussi réussi après fusion sur le même arbre. La [continuité](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49070436867) valide les 30 contrôles et la réconciliation finale. Les [rejeux stricts](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49070436897) valident 11 contrôles sur 11.
 
 ## Note de lecture
 
@@ -81,7 +81,7 @@ Les deux contrôles postfusion de C11 ont réussi, [continuité](https://github.
 
 ## Lot 1
 
-Projection mixte de 21 jeux, 136 niveaux, 3 886 commandes et une récupération. Les 11 661 champs se répartissent en 7 047 composés et 4 614 orange (39,57 %). Les colonnes C11 et C12 ne contiennent que les notes du résumé ordinaire effectivement relu.
+Projection mixte de 21 jeux, 136 niveaux, 3 886 commandes et une récupération. Sur 11 661 champs, le lot passe de 6 868 composés et 4 793 orange (41,10 %) à 7 047 composés et 4 614 orange (39,57 %). Les dix-huit jeux sans nouvelle note conservent leur dernière mesure historique. Les colonnes C11 et C12 ne contiennent que les notes du résumé ordinaire effectivement relu.
 
 | Jeu | C10 | C11 | C12 | Composés / orange v384 | Derniers composés / orange |
 |---|---:|---:|---:|---:|---:|

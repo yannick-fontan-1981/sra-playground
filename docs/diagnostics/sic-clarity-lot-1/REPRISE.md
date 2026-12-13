@@ -238,3 +238,13 @@ La PR #339 a intégré 35 retours de contact supplémentaires sur d1d623beb6d42f
 ### C12 · Livraison et vérification directe
 
 [PR #341](https://github.com/yannick-fontan-1981/sra-playground/pull/341) intégrée dans d6afd73d8bf48a63f8d5073f11db4c74e11eb332 après #338 et #339. Source Sites v401 5f7259cf31437ff830a35265fb4c9160bd074096, arbre commun 15c9f65adf272460d52e83291208ee72c39e65f6. Couverture du résumé, couleurs et textes contrôlés sur le [domaine privé](https://sra-playground.yannick-fontan.chatgpt.site/?game=EVAS&runThrough=6#playground). Les [preuves](campaign-12/served.json) concordent avec [Chromium](campaign-12/EVAS-browser.json). La qualification avant fusion est complète. Les rejeux stricts postfusion 49070436897 sont terminés. Suivre la réconciliation de 49070436867 sans relancer de partie.
+
+### Bilan final C12 · EVAS
+
+[Rapport et tableau des 21 jeux](campaign-12/BILAN.md) · [preuve sur le site privé](campaign-12/served.json) · [rejouer EVAS depuis L1](https://sra-playground.yannick-fontan.chatgpt.site/?game=EVAS&runThrough=6#playground).
+
+[PR #341](https://github.com/yannick-fontan-1981/sra-playground/pull/341), tête qualifiée 9fd27bf75539b34b6dbcc46f05ec85aad390bcd4, intégrée sur main d6afd73d8bf48a63f8d5073f11db4c74e11eb332. Site privé v401, source 5f7259cf31437ff830a35265fb4c9160bd074096, arbre commun 15c9f65adf272460d52e83291208ee72c39e65f6. Les contrôles postfusion sont terminés avec succès, [continuité et réconciliation](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49070436867) et [rejeux stricts](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49070436897).
+
+[Chromium 49068928466](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49068928466), archive 16657253841, continuité 49068932473, strict 49068932559. WIN en SIC depuis L1 sur le domaine privé, 3 + 4 + 13 + 16 + 27 + 23 = 86 actions. Full timeline et couverture actualisée identiques sur les six niveaux. A63 distingue 60 intervalles et l’image 61. Sur 258 champs, 40 → 219 composés, 218 → 39 orange (10 Why, 4 Check, 25 Observed). 179 conversions, 82,11 %. Note ordinaire 4,5/5, distincte de C10 et de l’indication provisoire F. Lot mixte 7 047 composés et 4 614 orange sur 11 661. Les deux échecs historiques de grammaire input restent visibles. Les témoins DC22 L5 A195–196 et SS04 L4 reset A130 → A120 restent protégés. Les contrôles privés résiduels de C11 ont été achevés sur la v398.
+
+Pour la prochaine reprise, vérifier les têtes distantes et la version publiée avant de synchroniser. C13 proposée sur REGN seul, sans mesure nouvelle dans cette campagne. Conserver les lecteurs de C11 et C12 ainsi que les livraisons concurrentes.
