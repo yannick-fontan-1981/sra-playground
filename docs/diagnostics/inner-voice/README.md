@@ -1,5 +1,7 @@
 # Inner Voice · Quand une explication change la décision suivante
 
+**Chantier commun du 12 décembre 2026** · [RS-04 · Formuler une supposition avant la recherche](../sic-raisonnement-symbolique/RS-04.md) · [Les 28 conditions de départ](../sic-raisonnement-symbolique/rs04/README.md). Les lots ci-dessous gardent leur valeur historique.
+
 **Question directrice.** Le SRA peut-il relire ce qu’il s’était engagé à vérifier, découvrir qu’il a tiré une conclusion trop large et corriger son prochain choix ?
 
 [Essai et résultats](BILAN.md) · [Relecture interactive](Inner-Voice.html) · [12 cohérences du raisonnement](COHERENCES.md) · [Resolution Summary](RESOLUTION-SUMMARY.md) · [Transformation](TRANSFORMATION.md) · [Témoins SS10 et SS11](SS10-SS11.md) · [Bilan IV-03](iv03/README.md) · [Relecture IV-03](iv03/IV-03.html) · [Bilan IV-04](iv04/README.md) · [Bilan IV-05](iv05/README.md) · [Relecture IV-05](iv05/IV-05.html) · [Bilan IV-06](iv06/README.md) · [Relecture IV-06](iv06/IV-06.html) · [Bilan IV-07](iv07/README.md) · [Relecture IV-07](iv07/IV-07.html) · [Reprise IV-08](REPRISE.md)
