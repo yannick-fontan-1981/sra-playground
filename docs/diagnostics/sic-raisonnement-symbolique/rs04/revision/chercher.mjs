@@ -74,7 +74,7 @@ export function relations(m, s, commandes) {
             if (!m.water.has(appui)) continue;
             // Une commande sans correspondant visible justifie un essai. L'effet
             // local est une prédiction révocable à la frontière de la zone à rejoindre.
-            for (const bloc of s.loads.filter((c) => !ouvert.has(c) && !île.has(c))) {
+            for (const bloc of s.loads.filter((c) => !ouvert.has(c) && c !== charge)) {
               for (const axe of axes) {
                 const pont = bloc + axe;
                 if (!m.water.has(pont)) continue;
@@ -84,7 +84,7 @@ export function relations(m, s, commandes) {
                     sonde,
                     sites.map((cell) => ({ cell })),
                   ).has(but);
-                if (!rejoint([appui, pont]) || rejoint([pont]) || rejoint([appui])) continue;
+                if (!rejoint([appui, pont]) || rejoint([appui])) continue;
                 candidats.push({ z, w, g, but, pivot, sonde, charge, bloc, axe, pont, appui });
               }
             }

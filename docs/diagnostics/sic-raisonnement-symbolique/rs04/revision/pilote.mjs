@@ -1,5 +1,5 @@
 import { reconnaître } from '../ss11/adaptateur.mjs';
-import { distance } from '../ss11/arbitrer.mjs';
+import { distance, zone } from '../ss11/arbitrer.mjs';
 import { anticiper, réexaminer } from './propositions.mjs';
 import { chercher, préparer, relations, coût } from './chercher.mjs';
 
@@ -10,7 +10,35 @@ export function proposer(input, mode, journal) {
   const commandes = input.scene.plates.filter((c) => input.encode(c) !== m.plate);
   const options = relations(m, start, commandes.map(input.encode));
   const trace = { source: preuve.source, mode, preuve, options, règles: [], extractions: 0 };
-  if (!options.length) return;
+  if (!options.length) {
+    const ouvert = zone(m, start.actors[0], m.gates);
+    if (!m.goals.every((c) => ouvert.has(c)) || !ouvert.has(m.plate)) return;
+    // Une voie terrestre existe déjà sous commande. La sonde éloignée
+    // n'est pas nécessaire pour demander un essai de cette voie.
+    const line = chercher(
+      m,
+      start,
+      input.remaining,
+      (q) => m.goals.every((g) => q.actors.includes(g)),
+      (q) => {
+        const [a, b] = q.actors,
+          [u, v] = m.goals;
+        const fin = Math.min(distance(a, u) + distance(b, v), distance(a, v) + distance(b, u));
+        return fin + Math.min(...[...q.actors, ...q.loads, ...q.reflectors].map((c) => distance(c, m.plate)));
+      },
+      trace,
+      (t) =>
+        !t.after.reflectors.includes(m.plate) && !commandes.some((k) => t.after.actors.includes(input.encode(k))),
+    );
+    if (line?.length) {
+      trace.direct = true;
+      trace.gestes = coût(line, m.activeActor);
+      journal(trace);
+      return { field, inks, start, line };
+    }
+    journal(trace);
+    return;
+  }
   for (const p of options) {
     const line = préparer(m, start, p, input.remaining, trace);
     if (!line?.length || !anticiper(m, p, line, trace)) continue;
@@ -27,7 +55,14 @@ export function proposer(input, mode, journal) {
     trace.sonde = coût(line, m.activeActor);
     trace.p = p;
     const { controls, trigger, capacity, exchanges, nearestReflection, allowIntermediatePeerPush } = m;
-    field.mobilité = { controls, trigger, capacity, exchanges, nearestReflection, allowIntermediatePeerPush };
+    field.mobilité = {
+      controls,
+      trigger,
+      capacity,
+      exchanges: exchanges.map((e) => e ?? null),
+      nearestReflection,
+      allowIntermediatePeerPush,
+    };
     field.question = { p, accent, trace };
     journal(trace);
     return { field, inks, start, line };

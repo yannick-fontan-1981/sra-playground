@@ -141,6 +141,7 @@ export function réexaminer(m, s, p, trace, source, mode) {
     );
   const moyen =
     réemploi &&
+    !libre(s) &&
     hypothèse(trace, source, 'C28', 'admisAprès', [
       ['requiert', 'franchir@' + p.but, 'appui@' + p.appui],
       ['manque', 'appui@' + p.appui],
