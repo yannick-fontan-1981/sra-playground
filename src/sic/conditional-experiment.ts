@@ -1,0 +1,199 @@
+import type { NativeFamily, NativeProposal } from '../logos-engine/v6-native-types.ts';
+import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
+import { sicNeedId } from './need-identity.ts';
+import {
+  readChoices,
+  rankChoices,
+  compareReturns,
+  freshBelief,
+  type Belief,
+  type Scene,
+} from './conditional-choice.ts';
+
+export const conditionalId = 'sic_compare_conditional_effects';
+export const conditionalStrategies = {
+  distinguish_effects: 'Test which of two visible effects applies',
+  use_effects: 'Use the remaining charges to fill the visible targets',
+} as const;
+type Leg = { scene: Scene; ranking: ReturnType<typeof rankChoices> };
+type Trial = NativeProposal & { legs: Leg[]; belief: Belief; needId: string };
+function sameScene(a: Scene | undefined, b: Scene) {
+  return !!a && JSON.stringify(a) === JSON.stringify(b);
+}
+export function createConditionalExperiment(): NativeFamily<Trial> {
+  let memory: { at: string; epoch: number; belief?: Belief } | undefined;
+  return {
+    id: conditionalId,
+    state: () => ({ memory: memory ?? null }),
+    restore(value) {
+      memory = value.memory ? structuredClone(value.memory as NonNullable<typeof memory>) : undefined;
+    },
+    async propose(observation, rows, _inputs, remaining) {
+      if (
+        remaining < 1 ||
+        !observation.available_action_refs.includes('ACTION6') ||
+        observation.available_action_refs.some((a) => /^ACTION[1-5]$/.test(a))
+      )
+        return null;
+      const scene = readChoices(rows);
+      if (!scene) return null;
+      const ref = observation.observation_ref;
+      const belief =
+        memory?.at === ref && memory.epoch === observation.level_epoch ? memory.belief : freshBelief();
+      if (!belief) return null;
+      const ranking = rankChoices({ ...scene, energy: Math.min(scene.energy, remaining) }, belief);
+      const { chosen } = ranking;
+      const strategy = chosen.informative ? 'distinguish_effects' : 'use_effects';
+      const purpose = conditionalStrategies[strategy];
+      const evidence: [string, ...string[]] = [ref, ...belief.proof.filter((p) => p !== ref)];
+      const steps = [],
+        legs: Leg[] = [];
+      let visible = scene,
+        plan = ranking;
+      for (let i = 0; i < Math.min(remaining, scene.energy, 16); i++) {
+        const {
+          box: [x, y, right, bottom],
+          index,
+          predictions,
+          informative,
+        } = plan.chosen;
+        const px = Math.floor((x + right) / 2),
+          py = Math.floor((y + bottom) / 2);
+        const witness = await ObservedInputDomain.makeLocusWitness(observation, rows, [px, py], {
+          reason: purpose,
+          evidence,
+        });
+        if (!witness) return null;
+        steps.push({
+          action: { action_ref: 'ACTION6', data: { x: px, y: py } },
+          point_binding: witness,
+          expected_after: informative ? null : predictions[0]!,
+        });
+        legs.push({ scene: visible, ranking: plan });
+        if (
+          informative ||
+          predictions[0]!.every((v, j) => v === scene.capacity[j]) ||
+          i + 1 >= Math.min(remaining, scene.energy, 16)
+        )
+          break;
+        visible = {
+          ...visible,
+          energy: visible.energy - 1,
+          values: predictions[0]!,
+          offers: visible.offers.filter((_, k) => k !== index),
+        };
+        plan = rankChoices({ ...visible, energy: Math.min(visible.energy, remaining - i - 1) }, belief);
+      }
+      const actions = steps.map((step) => step.action);
+      const parent = 'G_official_completion';
+      const goal = {
+        kind: strategy,
+        scope: ref.split(':revision:', 1)[0]!,
+        subjects: scene.ink.map(String),
+        parentObjective: parent,
+        satisfactionContract: 'measure_target_counts_against_prediction',
+      };
+      const need = { ...goal, id: sicNeedId(goal), status: 'assigned', evidence };
+      const id = conditionalId + ':' + need.id;
+      return {
+        status: 'proposed',
+        kind: conditionalId,
+        legs,
+        belief,
+        needId: need.id,
+        binding: { observation_ref: ref, level_epoch: observation.level_epoch },
+        actions,
+        steps,
+        sicSituationCard: {
+          strategy,
+          mode: chosen.informative ? 'exploration' : 'solving',
+          need: purpose,
+          situation: purpose,
+          target: chosen.box,
+          evidence,
+          agenda: [],
+        },
+        question: { reason: purpose, hypothesis_refs: evidence },
+        route_refs: evidence,
+        compositions: [{ id, observed: false, open_question: purpose, relations: ['contributes_to:' + parent] }],
+        sicLocalDecision: { strategy, objective: { id, label: purpose, parent }, need },
+        bundle_template: {
+          operation_key: 'OP18',
+          composition_ref: id,
+          objective_ref: parent,
+          purpose,
+          preconditions: {},
+          preserve_refs: [],
+          evidence,
+          actions,
+          outcome_guard: { path: ['value'], contains: id },
+        },
+      };
+    },
+    before(p, i, packet, current) {
+      const admitted =
+        i === 0
+          ? p.binding?.observation_ref === current.observation_ref
+          : current.level_epoch === p.binding?.level_epoch &&
+            !!p.legs[i] &&
+            sameScene(readChoices(packet.frame_rows), p.legs[i]!.scene);
+      return { admitted, reason: admitted ? 'choice_bound' : 'choice_changed' };
+    },
+    after(p, i, before, after, _rows, returned) {
+      if (after.levels_completed > before.levels_completed)
+        return {
+          matched: true,
+          seal_prefix: true,
+          reason: 'official_boundary',
+          sic_need: { id: p.needId, status: 'satisfied' },
+        };
+      const next = p.legs[i + 1];
+      const matched = next ? sameScene(readChoices(returned), next.scene) : null;
+      return {
+        matched,
+        seal_prefix: !matched,
+        reason: matched ? 'confirmed_conditional_path' : 'reassess_observed_effects',
+      };
+    },
+    record(before, after, _command, _rows, returned, trial, index) {
+      const p = { ...trial.legs[index]!, belief: trial.belief };
+      const boundary =
+        before.level_epoch !== after.level_epoch ||
+        before.levels_completed !== after.levels_completed ||
+        before.state !== after.state;
+      const next = boundary ? undefined : readChoices(returned);
+      const checked = compareReturns(
+        p.scene,
+        p.ranking.chosen.index,
+        p.belief,
+        next,
+        before.observation_ref,
+        after.observation_ref,
+      );
+      memory = boundary
+        ? undefined
+        : {
+            at: after.observation_ref,
+            epoch: after.level_epoch,
+            ...(checked.belief ? { belief: checked.belief } : {}),
+          };
+      const decision = {
+        before: before.observation_ref,
+        after: after.observation_ref,
+        energy: p.scene.energy,
+        values: p.scene.values,
+        capacity: p.scene.capacity,
+        models: p.belief.models,
+        evidence: p.belief.proof,
+        candidates: p.ranking.options,
+        returned: next?.values ?? null,
+        verdicts: checked.verdicts,
+        boundary,
+      };
+      return {
+        events: [{ kind: 'sic_conditional_effects', ...decision }],
+        resolutionObservation: { conditional: decision },
+      };
+    },
+  };
+}

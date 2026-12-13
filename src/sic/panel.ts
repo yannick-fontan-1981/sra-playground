@@ -47,6 +47,7 @@ import type { AgendaEntry } from './strategy-agenda.ts';
 import { frontierInputOrders } from './frontier-configuration.ts';
 import { orderedContactStrategies } from './ordered-contact.ts';
 import { cavityStrategies } from './cavity-access.ts';
+import { conditionalStrategies } from './conditional-experiment.ts';
 import { publicInputStrategies } from './public-input-exploration.ts';
 import { compareAvailableControlsStrategies } from './compare-available-controls.ts';
 import { framedContactStrategies } from './framed-contact.ts';
@@ -1909,7 +1910,7 @@ function followsContradiction(item: ReturnType<typeof strategyTimeline>[number])
 
 function renderSituationCards(container: Element, returns: readonly DirectionalReturn[], pending: NativeResolution | null | undefined,
   palette: readonly string[], openRankings: ReadonlySet<string | undefined>) {
-  const labels = { ...orderedContactStrategies, ...cavityStrategies, ...publicInputStrategies, ...compareAvailableControlsStrategies, ...framedContactStrategies,
+  const labels = { ...conditionalStrategies, ...orderedContactStrategies, ...cavityStrategies, ...publicInputStrategies, ...compareAvailableControlsStrategies, ...framedContactStrategies,
     ...transportContactStrategies, ...bandAlignmentStrategies, ...sharedArrivalStrategies, ...outlineServiceStrategies,
     ...labeledSequenceStrategies, ...markedCollectionStrategies, ...slotTransferStrategies, ...remoteSupportRouteStrategies,
     ...occurrenceRecallStrategies, ...slotPermutationStrategies, ...surfaceCopyStrategies, ...codeRouteStrategies, ...profileTransferStrategies,

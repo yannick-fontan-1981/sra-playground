@@ -41,6 +41,7 @@ import { createSicFieldRepair } from '../sic/field-repair.ts';
 import { createSicVerifyContactOrder, learnContactOrderId } from '../sic/ordered-contact.ts';
 import { createSicSupportTransfer } from '../sic/support-transfer.ts';
 import { createSicLearnSupportMoves, learnObservedSupportsId } from '../sic/learn-support-moves.ts';
+import { createConditionalExperiment } from '../sic/conditional-experiment.ts';
 import { createSicSubsetExperiment } from '../sic/subset-experiment.ts';
 import { createSicLearnScopeEffects, learnVisibleGroupEffectsId } from '../sic/learn-scope-effects.ts';
 import { createSicCavityAccess } from '../sic/cavity-access.ts';
@@ -3039,7 +3040,7 @@ export async function createNativeV6Runtime(declarations?: NativeV6Declarations,
       createSicFieldRepair(symmetry), createSicVerifyContactOrder(policy, recovery), createSicVerifyContactOrder(policy, recovery, learnContactOrderId), createSicSupportTransfer(support), createSicLearnSupportMoves(), createSicLearnSupportMoves(learnObservedSupportsId),
       createSicVerifyParallelSymbolPrefixes(), createSicPeriodicProfileAlignment(),
       createSicLearnGridAccess(), createSicMoveMaskedPieces(learnSelectedAccessId), createSicTranslateCoupledPieces(learnContactAccessId),
-      createSicSubsetExperiment(), createSicLearnScopeEffects(), createSicLearnScopeEffects(learnVisibleGroupEffectsId), createSicFramedContact(), createSicFramedContact(learnPatternAccessId), createSicReceptionAccess(learnReceptionAccessId), transportContacts.learned, createSicVerifyCombinedMarks(), transportContacts.direct, createSicVerifyBandTransfer(), createSicVerifyBandTransfer(learnBandTransferId),
+      createConditionalExperiment(), createSicSubsetExperiment(), createSicLearnScopeEffects(), createSicLearnScopeEffects(learnVisibleGroupEffectsId), createSicFramedContact(), createSicFramedContact(learnPatternAccessId), createSicReceptionAccess(learnReceptionAccessId), transportContacts.learned, createSicVerifyCombinedMarks(), transportContacts.direct, createSicVerifyBandTransfer(), createSicVerifyBandTransfer(learnBandTransferId),
       createSicVerifySharedArrival(), createSicOutlineService(outlineServiceId, routeIntervention.learn),
       createSicOutlineService(learnOutlineServiceId, routeIntervention.learn), routeIntervention, createSicObservedSurvival(), createSicObservedSurvival(learnCorridorAdvanceId), createSicMetricComposition(), createSicMetricComposition(learnMetricCompositionId), createSicVisibleReduction(), createSicVisibleReduction(learnVisibleReductionId), createSicPairedReorientation(), createSicPairedReorientation(learnPairedReorientationId), createSicObservedRailTransfers(),
       createSicSettleMatchingEdges(), createSicColumnAlignment(),
