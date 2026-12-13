@@ -1,3 +1,7 @@
+# P14 · Vérification du candidat caa8f22d8294a711ecdc91bdb0a1cdeac2a8c1f3 après les 540 liens MIND
+
+Le run 49157951823 a atteint la limite du job dans HANO. MIND terminé, 279 sur 279, archive 16695628609. Les archives et l’arbre sont vérifiés avant réutilisation des mesures. Ce workflow vérifie uniquement la tête de PR et ne modifie aucun fichier de sa production.
+
 # SIC · lot 4 · P14 · MIND en qualification
 
 [Diagnostic v407](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49157022093) · archive 16694950478, SHA 4ce33c6f. MIND reproduit les 279 refus. Les deux captures indépendantes concordent pour chaque position. Les 186 signatures historiques ne correspondent plus et les 93 retours n’en avaient aucune. Les 61 Why portant une borne conditionnelle sont raccourcis. [Relecture et bilan des preuves](pass-14/review.md). Vérification locale sur les 93 reçus, 279 lectures et 2 550 rejets. Qualification demandée sur les quatre résumés ordinaires avant fusion.

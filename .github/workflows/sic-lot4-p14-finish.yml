@@ -1,0 +1,84 @@
+name: SIC P14 · finish verified MIND release on the pinned PR head
+on:
+  push:
+    branches: [codex/sic-lot4-p14-verify-caa8f22d]
+    paths: ['.github/workflows/sic-lot4-p14-finish.yml']
+permissions:
+  contents: read
+  actions: read
+env:
+  D: docs/diagnostics/sic-clarity-lot-4
+  QUALIFIED: caa8f22d8294a711ecdc91bdb0a1cdeac2a8c1f3
+  PLAYWRIGHT_MODULE: /tmp/pw/node_modules/playwright/index.mjs
+jobs:
+  finish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: caa8f22d8294a711ecdc91bdb0a1cdeac2a8c1f3
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Recover native and MIND evidence from this exact tree
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$QUALIFIED"
+          test "$(git rev-parse HEAD^{tree})" = "4d0586f8490df574687030c4498242c408241bb9"
+          gh api repos/"$GITHUB_REPOSITORY"/actions/artifacts/16695628609/zip > /tmp/native.zip
+          echo 'd7839e78a70ad98aa4b300b3b5393bbf921fef26a858aa6a6bddab5d277586dd  /tmp/native.zip' | sha256sum -c
+          unzip -q /tmp/native.zip -d /tmp/p14
+          diff /tmp/p14/source <(git rev-parse HEAD HEAD^{tree})
+          echo 'cb0c24195dca3aa20f0efd901df380e0ef7b9ec738c33843c427584c2b98c467  /tmp/p14/checksums' | sha256sum -c
+          node "$D/pass-14/proof-check.mjs" check /tmp/p14
+          node "$D/pass-14/negative.mjs" /tmp/p14/native.jsonl
+      - name: Require byte-identical build and both generated registries
+        run: |
+          npm ci > /tmp/npm.log
+          node scripts/prepare-python.mjs > /tmp/python.log
+          npm run build > /tmp/p14/rebuild.log 2>&1 || { tail -n 15 /tmp/p14/rebuild.log | cut -c1-220; exit 1; }
+          sha256sum -c /tmp/p14/registries
+          git restore --worktree -- src/sic/choice-rationale-reviewed.json scripts/sic-choice-rationale-reviewed.json
+          git diff --exit-code --stat
+          find dist -type f -print0 | sort -z | xargs -0 sha256sum | diff /tmp/p14/checksums -
+          sha256sum --quiet --check /tmp/p14/checksums
+      - name: Ordinary Chromium witnesses and all DOM comparisons
+        run: |
+          npm install --prefix /tmp/pw --no-save --package-lock=false playwright@1.56.1 > /tmp/pw.log
+          /tmp/pw/node_modules/.bin/playwright install chromium >> /tmp/pw.log
+          node "$D/pass-14/proof-check.mjs" viewer "$D/delivery/ordinary.mjs" /tmp/p14/viewer.mjs
+          # GITHUB_SHA identifies the independent workflow here. The checked-out
+          # application, every report and the rebuilt files must be the PR head.
+          sed -i "s/if (process.env.GITHUB_SHA) assert.equal(sha,process.env.GITHUB_SHA);/assert.equal(sha,process.env.QUALIFIED);/" /tmp/p14/viewer.mjs
+          node /tmp/p14/viewer.mjs run /tmp/p14 HANO,GRIL,SERI
+          node /tmp/p14/viewer.mjs collect /tmp/p14 MIND,HANO,GRIL,SERI
+          sed 's@/tmp/p12/@/tmp/p14/@g' "$D/pass-12/check-dom.mjs" > "$D/pass-14/check-dom.mjs"
+          node "$D/pass-14/check-dom.mjs"
+          rm "$D/pass-14/check-dom.mjs"
+          node "$D/pass-13/links.mjs" /tmp/p14
+          node "$D/pass-14/proof-check.mjs" check /tmp/p14
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lot4-P14-native-${{ env.QUALIFIED }}
+          path: /tmp/p14
+          retention-days: 30
+      - name: Package the checked files unchanged
+        run: |
+          mkdir -p /tmp/release/.openai
+          cp .openai/hosting.json /tmp/release/.openai/
+          cp /tmp/p14/{source,checksums} /tmp/release
+          sha256sum --quiet --check /tmp/release/checksums
+          test -s dist/index.html
+          mv dist /tmp/release/dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lot4-P14-integrated-${{ env.QUALIFIED }}
+          path: /tmp/release/
+          include-hidden-files: true
