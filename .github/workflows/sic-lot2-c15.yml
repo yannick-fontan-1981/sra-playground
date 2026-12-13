@@ -25,6 +25,15 @@ jobs:
           persist-credentials: false
           path: baseline
           ref: d4ea40169ff5b5bba31714f8d91048ad0f0aa6f3
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          path: historical
+          ref: bdfae73ab332371d27bad1bd07a42b97ff8cc111
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/**/*.ts
+            /scripts/*.ts
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -39,7 +48,7 @@ jobs:
         run: |
           set -eo pipefail
           mkdir -p /tmp/test /tmp/bundle
-          for spec in 16460451199:ca1b3fe4624558e4245842af82490ab0bfc57d53839085be5ab3c7ea0c01a3c3 16539490157:4e790c51279b39d21496fdf700db785de55e9d3541b0e5701d41c9e6a5a24a02 16654456361:26885a0c1896e2a5f52be455cf4116c5b56ff25fa9548d4031e8d8906b022421; do
+          for spec in 16634537584:e00e320f3afc1016834a1255b93b7a2eb6bca0ef081245d9badb8e48c82d4d08 16460451199:ca1b3fe4624558e4245842af82490ab0bfc57d53839085be5ab3c7ea0c01a3c3 16539490157:4e790c51279b39d21496fdf700db785de55e9d3541b0e5701d41c9e6a5a24a02 16654456361:26885a0c1896e2a5f52be455cf4116c5b56ff25fa9548d4031e8d8906b022421; do
             archive="/tmp/${spec%:*}.zip"
             gh api "repos/{owner}/{repo}/actions/artifacts/${spec%:*}/zip" > "$archive"
             echo "${spec#*:}  $archive" | sha256sum -c -
@@ -49,7 +58,9 @@ jobs:
           unzip -q /tmp/16654456361.zip SK48-ordinary.json -d /tmp/test
           node --test "$D/campaign-15/contact.test.mjs" | tee /tmp/bundle/contact.log
           node "$D/campaign-13/supplement/retention.mjs" | tee /tmp/bundle/c13.json
-          node scripts/verify-sic-integration-retained.mjs | tee /tmp/bundle/retained.json
+          unzip -q /tmp/16634537584.zip decisions.json source.sha -d /tmp/test
+          test "$(cat /tmp/test/source.sha)" = bdfae73ab332371d27bad1bd07a42b97ff8cc111
+          node "$D/campaign-15/parents.mjs" 2> >(tee /tmp/bundle/producer-comparison.jsonl >&2) | tee /tmp/bundle/retained.json
       - name: Compare tracked registries and two independent regenerations against main
         run: |
           set -eo pipefail
@@ -65,7 +76,7 @@ jobs:
              node scripts/build-sic-choice-rationale-registry.mjs > "/tmp/bundle/$part-index.log"
              sha256sum "${files[@]}" > "/tmp/bundle/$part-regenerated.sha256"
              git diff --stat -- "${files[@]}" > "/tmp/bundle/$part-delta.txt"
-             git diff --binary -- "${files[@]}" | sha256sum > "/tmp/bundle/$part-delta.sha256")
+             git diff --no-ext-diff --binary -- "${files[@]}" | sha256sum > "/tmp/bundle/$part-delta.sha256")
           done
           for suffix in tracked.sha256 regenerated.sha256 delta.sha256; do
             cmp /tmp/bundle/{baseline,candidate}-$suffix

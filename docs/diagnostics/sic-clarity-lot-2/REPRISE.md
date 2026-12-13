@@ -1,3 +1,9 @@
+# C15 · PR #339 · Point de contrôle avant intégration
+
+La v398 `f062fb4cf4c17b1a9814a6c83b1815f394f3b070` et le main de synchronisation ont le même arbre `0de6050a74e7400c498414e8ee6a364917e573e6`. Les 22 fichiers de la PR sont confirmés à la première tête `8e003f21`. La production reste celle de `abbfdd63`. Reprendre les contrôles de la dernière tête de PR.
+
+Le premier passage C15 49062430689 valide les propositions, les retraits et les positions partagées. Le contrôle de provenance s'arrête sur resolution-reasoning.ts. Après C14, main précise le titre d'une étape d’approche avant une interaction. L’empreinte de ce producteur passe de ecc12635 à 280d5ba4. [Contrôle des parents](campaign-15/parents.mjs) exige l'empreinte de main pour chacun des producteurs actuels comparés et l'empreinte C14 sur sa source originale. Il conserve tous les tests, les imports et les résultats du moteur courant. Le résultat doit correspondre au certificat archivé 16634537584. Les signatures historiques et les fichiers exécutés ne sont pas modifiés.
+
 # C15 · Contrôles avant fusion
 
 - Production `abbfdd633e980757a704dd7aec67b2304f3b9d1f`. Comparaison sur le SHA synchronisé `438037fda6e402e9d275f8f7cca2da5dec1d002f` réussie dans 49060880900, archive 16654456361. Les 3 888 lignes du résumé ordinaire concordent intégralement avec la v392. 10 420 composés et 1 244 orange. Aucun gain, aucune régression imputable à main sur les 22 jeux.
