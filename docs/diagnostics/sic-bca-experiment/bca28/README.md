@@ -73,3 +73,13 @@ Les tests GitHub de la PR sur l’arbre `0de6050a74e7400c498414e8ee6a364917e573e
 
 - SS10 · `e3443d79b679b121b012872e858d196b96fc47e165e88fdc7eae51943347b5ef`
 - SS11 · `f7d1f631944c046528e69753bcad6e880d8515d09f4b2b6f125d36126a81bc4a`
+
+## Livraison et contrôles
+
+- Branche de travail `experiment/sic-bca28-memoire`, dernier commit local et poussé sur GitHub `56339c3cebafa9f08b0f69f7c990b9036f27df69`.
+- PR 337, 42 contrôles réussis. Commit de fusion sur `main` [d4ea40169](https://github.com/yannick-fontan-1981/sra-playground/commit/d4ea40169ff5b5bba31714f8d91048ad0f0aa6f3).
+- Version Sites 398, source `f062fb4cf4c17b1a9814a6c83b1815f394f3b070`. Le contenu source est identique à celui de GitHub, arbre `0de6050a74e7400c498414e8ee6a364917e573e6`. Les 512 fichiers servis par l'application correspondent à ceux du build vérifié.
+- Parcours en mode SIC depuis le L1. [SS10 jusqu’au L7](https://sra-playground.yannick-fontan.chatgpt.site/?game=SS10&runThrough=7&v=398#playground) · [SS11 jusqu’au L5](https://sra-playground.yannick-fontan.chatgpt.site/?game=SS11&runThrough=5&v=398#playground) · [PRSM](https://sra-playground.yannick-fontan.chatgpt.site/?game=PRSM&v=398#playground).
+- Le rapport et les tableaux sont archivés dans `measurements/sic-bca28`. Cette branche ajoute uniquement les pièces de mesure au code de la PR.
+
+Chrome a confirmé sur la version locale et sur la version 398 les 462 gestes et retours de SS10, les 180 de SS11 et les 28 de PRSM. L'interface a été vérifiée en ouvrant le résumé complet des deux nouveaux niveaux. Les trois pages de SS10 et la page de SS11 présentent les mêmes décomptes sur les deux versions.
