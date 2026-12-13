@@ -1,0 +1,4992 @@
+[
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 1,
+    "commande": "ACTION6",
+    "donnees": {
+      "x": 33,
+      "y": 21
+    },
+    "suite": false,
+    "retour": "7:revision:383:frame:85c3c09d74c2f995",
+    "verdict": "actor_outcome_observed",
+    "attentes": []
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 2,
+    "commande": "ACTION2",
+    "donnees": null,
+    "suite": false,
+    "retour": "7:revision:384:frame:b7cb9aaffa127e88",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C01",
+        "sites": [
+          709,
+          526
+        ]
+      },
+      {
+        "rule": "C02",
+        "sites": [
+          394
+        ]
+      },
+      {
+        "rule": "C24",
+        "sites": []
+      },
+      {
+        "rule": "C15",
+        "sites": [
+          394
+        ]
+      },
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          394,
+          458
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          394,
+          458
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 3,
+    "commande": "ACTION6",
+    "donnees": {
+      "x": 18,
+      "y": 36
+    },
+    "suite": false,
+    "retour": "7:revision:385:frame:53f5f8549ee2f069",
+    "verdict": "actor_outcome_observed",
+    "attentes": []
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 4,
+    "commande": "ACTION4",
+    "donnees": null,
+    "suite": false,
+    "retour": "7:revision:386:frame:bf518e902afb3077",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C13",
+        "sites": [
+          394
+        ]
+      },
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          709,
+          710
+        ]
+      },
+      {
+        "rule": "C11",
+        "sites": [
+          709,
+          394
+        ]
+      },
+      {
+        "rule": "C22",
+        "sites": [
+          394,
+          393
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 5,
+    "commande": "ACTION3",
+    "donnees": null,
+    "suite": true,
+    "retour": "7:revision:387:frame:58d59ff7563819e6",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          710,
+          709
+        ]
+      },
+      {
+        "rule": "C11",
+        "sites": [
+          709,
+          394
+        ]
+      },
+      {
+        "rule": "C17",
+        "sites": [
+          709,
+          394
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 6,
+    "commande": "ACTION6",
+    "donnees": {
+      "x": 33,
+      "y": 24
+    },
+    "suite": false,
+    "retour": "7:revision:388:frame:c1b6f64ffb473ecc",
+    "verdict": "actor_outcome_observed",
+    "attentes": []
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 7,
+    "commande": "ACTION1",
+    "donnees": null,
+    "suite": false,
+    "retour": "7:revision:389:frame:39a8496ca1133467",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          458,
+          394
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          458,
+          394
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 8,
+    "commande": "ACTION1",
+    "donnees": null,
+    "suite": true,
+    "retour": "7:revision:390:frame:381dda15cbd82339",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          394,
+          330
+        ]
+      },
+      {
+        "rule": "C12",
+        "sites": [
+          394,
+          330
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          394,
+          330
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 9,
+    "commande": "ACTION2",
+    "donnees": null,
+    "suite": true,
+    "retour": "7:revision:391:frame:c81bf969c8b400ab",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          330,
+          394
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          330,
+          394
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 10,
+    "commande": "ACTION2",
+    "donnees": null,
+    "suite": true,
+    "retour": "7:revision:392:frame:6119f001ea1a15a5",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          394,
+          458
+        ]
+      },
+      {
+        "rule": "C12",
+        "sites": [
+          394,
+          458
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          394,
+          458
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 11,
+    "commande": "ACTION6",
+    "donnees": {
+      "x": 18,
+      "y": 36
+    },
+    "suite": false,
+    "retour": "7:revision:393:frame:0b1395dbcc460ed8",
+    "verdict": "actor_outcome_observed",
+    "attentes": []
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 12,
+    "commande": "ACTION4",
+    "donnees": null,
+    "suite": false,
+    "retour": "7:revision:394:frame:4b8bbc83d70d1cd2",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          709,
+          710
+        ]
+      },
+      {
+        "rule": "C11",
+        "sites": [
+          709,
+          394
+        ]
+      },
+      {
+        "rule": "C22",
+        "sites": [
+          394,
+          392
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 13,
+    "commande": "ACTION3",
+    "donnees": null,
+    "suite": true,
+    "retour": "7:revision:395:frame:c87e724c102a0e4f",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          710,
+          709
+        ]
+      },
+      {
+        "rule": "C11",
+        "sites": [
+          709,
+          394
+        ]
+      },
+      {
+        "rule": "C17",
+        "sites": [
+          709,
+          394
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 14,
+    "commande": "ACTION6",
+    "donnees": {
+      "x": 33,
+      "y": 24
+    },
+    "suite": false,
+    "retour": "7:revision:396:frame:df6d4564c9aebae7",
+    "verdict": "actor_outcome_observed",
+    "attentes": []
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 15,
+    "commande": "ACTION1",
+    "donnees": null,
+    "suite": false,
+    "retour": "7:revision:397:frame:0d6efed0b7313353",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          458,
+          394
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          458,
+          394
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 16,
+    "commande": "ACTION6",
+    "donnees": {
+      "x": 18,
+      "y": 36
+    },
+    "suite": false,
+    "retour": "7:revision:398:frame:de1bd2ac357afadb",
+    "verdict": "actor_outcome_observed",
+    "attentes": []
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 17,
+    "commande": "ACTION4",
+    "donnees": null,
+    "suite": false,
+    "retour": "7:revision:399:frame:cfb2afcc2a100279",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          709,
+          710
+        ]
+      },
+      {
+        "rule": "C23",
+        "sites": [
+          710,
+          393
+        ]
+      },
+      {
+        "rule": "C11",
+        "sites": [
+          709,
+          394
+        ]
+      },
+      {
+        "rule": "C22",
+        "sites": [
+          394,
+          391
+        ]
+      },
+      {
+        "rule": "C18",
+        "sites": [
+          393,
+          391
+        ]
+      },
+      {
+        "rule": "C08",
+        "sites": [
+          391
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 18,
+    "commande": "ACTION3",
+    "donnees": null,
+    "suite": true,
+    "retour": "7:revision:400:frame:cceeff1f5e5f0422",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          710,
+          709
+        ]
+      },
+      {
+        "rule": "C11",
+        "sites": [
+          709,
+          394
+        ]
+      },
+      {
+        "rule": "C17",
+        "sites": [
+          709,
+          394
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 19,
+    "commande": "ACTION6",
+    "donnees": {
+      "x": 30,
+      "y": 21
+    },
+    "suite": false,
+    "retour": "7:revision:401:frame:78197fd61d4928ad",
+    "verdict": "actor_outcome_observed",
+    "attentes": []
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 20,
+    "commande": "ACTION4",
+    "donnees": null,
+    "suite": false,
+    "retour": "7:revision:402:frame:409e2d59a020d23e",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          393,
+          394
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          393,
+          394
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 21,
+    "commande": "ACTION2",
+    "donnees": null,
+    "suite": true,
+    "retour": "7:revision:403:frame:43c899c624c31065",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          394,
+          458
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          394,
+          458
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 22,
+    "commande": "ACTION4",
+    "donnees": null,
+    "suite": true,
+    "retour": "7:revision:404:frame:a31d2cb6bfc37dca",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          458,
+          459
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          458,
+          459
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 23,
+    "commande": "ACTION4",
+    "donnees": null,
+    "suite": true,
+    "retour": "7:revision:405:frame:0b5603b9ce3ac771",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          459,
+          460
+        ]
+      },
+      {
+        "rule": "C12",
+        "sites": [
+          459,
+          460
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          459,
+          460
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 24,
+    "commande": "ACTION2",
+    "donnees": null,
+    "suite": true,
+    "retour": "7:revision:406:frame:8cb92d03f9a512ba",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          460,
+          524
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          460,
+          524
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 25,
+    "commande": "ACTION2",
+    "donnees": null,
+    "suite": true,
+    "retour": "7:revision:407:frame:7faaec2514b3c77d",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          524,
+          588
+        ]
+      },
+      {
+        "rule": "C12",
+        "sites": [
+          524,
+          588
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          524,
+          588
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 26,
+    "commande": "ACTION2",
+    "donnees": null,
+    "suite": true,
+    "retour": "7:revision:408:frame:3cb3d8c58e5f38fb",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          588,
+          652
+        ]
+      },
+      {
+        "rule": "C12",
+        "sites": [
+          588,
+          652
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          588,
+          652
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 27,
+    "commande": "ACTION2",
+    "donnees": null,
+    "suite": true,
+    "retour": "7:revision:409:frame:a76d519418dac6c2",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          652,
+          716
+        ]
+      },
+      {
+        "rule": "C12",
+        "sites": [
+          652,
+          716
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          652,
+          716
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 28,
+    "commande": "ACTION2",
+    "donnees": null,
+    "suite": true,
+    "retour": "7:revision:410:frame:a7212ef39cf7842f",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          716,
+          780
+        ]
+      },
+      {
+        "rule": "C12",
+        "sites": [
+          716,
+          780
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          716,
+          780
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 29,
+    "commande": "ACTION6",
+    "donnees": {
+      "x": 18,
+      "y": 36
+    },
+    "suite": false,
+    "retour": "7:revision:411:frame:14150bb1147241e9",
+    "verdict": "actor_outcome_observed",
+    "attentes": []
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 30,
+    "commande": "ACTION4",
+    "donnees": null,
+    "suite": false,
+    "retour": "7:revision:412:frame:cf3d0604ea20b973",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          709,
+          710
+        ]
+      },
+      {
+        "rule": "C11",
+        "sites": [
+          709,
+          394
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 31,
+    "commande": "ACTION1",
+    "donnees": null,
+    "suite": true,
+    "retour": "7:revision:413:frame:802335b44b3c9771",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          710,
+          646
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          710,
+          646
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 32,
+    "commande": "ACTION4",
+    "donnees": null,
+    "suite": true,
+    "retour": "7:revision:414:frame:94724a58a42a87d7",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          646,
+          647
+        ]
+      },
+      {
+        "rule": "C25",
+        "sites": [
+          391,
+          647
+        ]
+      },
+      {
+        "rule": "C05",
+        "sites": [
+          647
+        ]
+      },
+      {
+        "rule": "C26",
+        "sites": [
+          391,
+          647
+        ]
+      },
+      {
+        "rule": "C28",
+        "sites": [
+          391,
+          647
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          646,
+          647
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 33,
+    "commande": "ACTION4",
+    "donnees": null,
+    "suite": true,
+    "retour": "7:revision:415:frame:8cc83ae7911757d7",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          647,
+          648
+        ]
+      },
+      {
+        "rule": "C12",
+        "sites": [
+          647,
+          648
+        ]
+      },
+      {
+        "rule": "C25",
+        "sites": [
+          391,
+          648
+        ]
+      },
+      {
+        "rule": "C05",
+        "sites": [
+          648
+        ]
+      },
+      {
+        "rule": "C26",
+        "sites": [
+          391,
+          648
+        ]
+      },
+      {
+        "rule": "C28",
+        "sites": [
+          391,
+          648
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          647,
+          648
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 34,
+    "commande": "ACTION4",
+    "donnees": null,
+    "suite": true,
+    "retour": "7:revision:416:frame:97aac023ea67b7a8",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          648,
+          649
+        ]
+      },
+      {
+        "rule": "C12",
+        "sites": [
+          648,
+          649
+        ]
+      },
+      {
+        "rule": "C25",
+        "sites": [
+          391,
+          649
+        ]
+      },
+      {
+        "rule": "C05",
+        "sites": [
+          649
+        ]
+      },
+      {
+        "rule": "C26",
+        "sites": [
+          391,
+          649
+        ]
+      },
+      {
+        "rule": "C28",
+        "sites": [
+          391,
+          649
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          648,
+          649
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 35,
+    "commande": "ACTION4",
+    "donnees": null,
+    "suite": true,
+    "retour": "7:revision:417:frame:40e5a5a3058e4cf3",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          649,
+          650
+        ]
+      },
+      {
+        "rule": "C12",
+        "sites": [
+          649,
+          650
+        ]
+      },
+      {
+        "rule": "C25",
+        "sites": [
+          391,
+          650
+        ]
+      },
+      {
+        "rule": "C05",
+        "sites": [
+          650
+        ]
+      },
+      {
+        "rule": "C26",
+        "sites": [
+          391,
+          650
+        ]
+      },
+      {
+        "rule": "C28",
+        "sites": [
+          391,
+          650
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          649,
+          650
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 36,
+    "commande": "ACTION4",
+    "donnees": null,
+    "suite": true,
+    "retour": "7:revision:418:frame:6ec1dd36420be39f",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          650,
+          651
+        ]
+      },
+      {
+        "rule": "C12",
+        "sites": [
+          650,
+          651
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          650,
+          651
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 37,
+    "commande": "ACTION2",
+    "donnees": null,
+    "suite": true,
+    "retour": "7:revision:419:frame:a805a82e3f840166",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          651,
+          715
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          651,
+          715
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 38,
+    "commande": "ACTION6",
+    "donnees": {
+      "x": 39,
+      "y": 39
+    },
+    "suite": false,
+    "retour": "7:revision:420:frame:e8dd1a8e3683971e",
+    "verdict": "actor_outcome_observed",
+    "attentes": []
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 39,
+    "commande": "ACTION1",
+    "donnees": null,
+    "suite": false,
+    "retour": "7:revision:421:frame:87d96743e5032734",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          780,
+          716
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          780,
+          716
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 40,
+    "commande": "ACTION1",
+    "donnees": null,
+    "suite": true,
+    "retour": "7:revision:422:frame:dd5edac68cb950e8",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          716,
+          652
+        ]
+      },
+      {
+        "rule": "C12",
+        "sites": [
+          716,
+          652
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          716,
+          652
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 41,
+    "commande": "ACTION1",
+    "donnees": null,
+    "suite": true,
+    "retour": "7:revision:423:frame:053d92232f32d0c7",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          652,
+          588
+        ]
+      },
+      {
+        "rule": "C12",
+        "sites": [
+          652,
+          588
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          652,
+          588
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 42,
+    "commande": "ACTION1",
+    "donnees": null,
+    "suite": true,
+    "retour": "7:revision:424:frame:6c06b585234bc20e",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          588,
+          524
+        ]
+      },
+      {
+        "rule": "C12",
+        "sites": [
+          588,
+          524
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          588,
+          524
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 43,
+    "commande": "ACTION1",
+    "donnees": null,
+    "suite": true,
+    "retour": "7:revision:425:frame:2756a90cc3e5f6ae",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          524,
+          460
+        ]
+      },
+      {
+        "rule": "C12",
+        "sites": [
+          524,
+          460
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          524,
+          460
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 44,
+    "commande": "ACTION1",
+    "donnees": null,
+    "suite": true,
+    "retour": "7:revision:426:frame:b5e94ee4a379af09",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          460,
+          396
+        ]
+      },
+      {
+        "rule": "C12",
+        "sites": [
+          460,
+          396
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          460,
+          396
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 45,
+    "commande": "ACTION1",
+    "donnees": null,
+    "suite": true,
+    "retour": "7:revision:427:frame:c68c458d7c7ef394",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          396,
+          332
+        ]
+      },
+      {
+        "rule": "C12",
+        "sites": [
+          396,
+          332
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          396,
+          332
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 46,
+    "commande": "ACTION1",
+    "donnees": null,
+    "suite": true,
+    "retour": "7:revision:428:frame:0986e65b82ec7796",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          332,
+          268
+        ]
+      },
+      {
+        "rule": "C12",
+        "sites": [
+          332,
+          268
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          332,
+          268
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 47,
+    "commande": "ACTION1",
+    "donnees": null,
+    "suite": true,
+    "retour": "7:revision:429:frame:6da41b87ed7913ca",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          268,
+          204
+        ]
+      },
+      {
+        "rule": "C12",
+        "sites": [
+          268,
+          204
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          268,
+          204
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 48,
+    "commande": "ACTION3",
+    "donnees": null,
+    "suite": true,
+    "retour": "7:revision:430:frame:00f81fef8e38727c",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          204,
+          203
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          204,
+          203
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 49,
+    "commande": "ACTION4",
+    "donnees": null,
+    "suite": true,
+    "retour": "7:revision:431:frame:6427d27a8bcd3fe7",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          203,
+          204
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          203,
+          204
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 50,
+    "commande": "ACTION4",
+    "donnees": null,
+    "suite": true,
+    "retour": "7:revision:432:frame:81a33dea9403c479",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          204,
+          205
+        ]
+      },
+      {
+        "rule": "C12",
+        "sites": [
+          204,
+          205
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          204,
+          205
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 51,
+    "commande": "ACTION2",
+    "donnees": null,
+    "suite": true,
+    "retour": "7:revision:433:frame:a73388c6563411a2",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          205,
+          269
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          205,
+          269
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 52,
+    "commande": "ACTION3",
+    "donnees": null,
+    "suite": true,
+    "retour": "7:revision:434:frame:cadc0f2a105ba51c",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          269,
+          268
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          269,
+          268
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 53,
+    "commande": "ACTION2",
+    "donnees": null,
+    "suite": true,
+    "retour": "7:revision:435:frame:44268a34650266e5",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          268,
+          332
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          268,
+          332
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 54,
+    "commande": "ACTION2",
+    "donnees": null,
+    "suite": true,
+    "retour": "7:revision:436:frame:ed0daa986b0978b1",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          332,
+          396
+        ]
+      },
+      {
+        "rule": "C12",
+        "sites": [
+          332,
+          396
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          332,
+          396
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 55,
+    "commande": "ACTION2",
+    "donnees": null,
+    "suite": false,
+    "retour": "7:revision:437:frame:8e8fc3af2b575fa8",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          396,
+          460
+        ]
+      },
+      {
+        "rule": "C12",
+        "sites": [
+          396,
+          460
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          396,
+          460
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 56,
+    "commande": "ACTION2",
+    "donnees": null,
+    "suite": true,
+    "retour": "7:revision:438:frame:5d0e28a3c301a094",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          460,
+          524
+        ]
+      },
+      {
+        "rule": "C12",
+        "sites": [
+          460,
+          524
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          460,
+          524
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 57,
+    "commande": "ACTION2",
+    "donnees": null,
+    "suite": true,
+    "retour": "7:revision:439:frame:e056d7fcf9eca127",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          524,
+          588
+        ]
+      },
+      {
+        "rule": "C12",
+        "sites": [
+          524,
+          588
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          524,
+          588
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 58,
+    "commande": "ACTION2",
+    "donnees": null,
+    "suite": true,
+    "retour": "7:revision:440:frame:4377261b94a5cc10",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          588,
+          652
+        ]
+      },
+      {
+        "rule": "C12",
+        "sites": [
+          588,
+          652
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          588,
+          652
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 59,
+    "commande": "ACTION2",
+    "donnees": null,
+    "suite": true,
+    "retour": "7:revision:441:frame:14490ca6d1c460f2",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          652,
+          716
+        ]
+      },
+      {
+        "rule": "C12",
+        "sites": [
+          652,
+          716
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          652,
+          716
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 60,
+    "commande": "ACTION2",
+    "donnees": null,
+    "suite": true,
+    "retour": "7:revision:442:frame:3e0e6b508357d358",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          716,
+          780
+        ]
+      },
+      {
+        "rule": "C12",
+        "sites": [
+          716,
+          780
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          716,
+          780
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 61,
+    "commande": "ACTION6",
+    "donnees": {
+      "x": 36,
+      "y": 36
+    },
+    "suite": false,
+    "retour": "7:revision:443:frame:4b243d3f1a1b09e1",
+    "verdict": "actor_outcome_observed",
+    "attentes": []
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 62,
+    "commande": "ACTION4",
+    "donnees": null,
+    "suite": false,
+    "retour": "7:revision:444:frame:376c14876471df3b",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          715,
+          716
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          715,
+          716
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 63,
+    "commande": "ACTION4",
+    "donnees": null,
+    "suite": true,
+    "retour": "7:revision:445:frame:b6d020cb9f0629a0",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          716,
+          717
+        ]
+      },
+      {
+        "rule": "C12",
+        "sites": [
+          716,
+          717
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          716,
+          717
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 64,
+    "commande": "ACTION2",
+    "donnees": null,
+    "suite": true,
+    "retour": "7:revision:446:frame:cb3bbdc57396e431",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          717,
+          781
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          717,
+          781
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 65,
+    "commande": "ACTION4",
+    "donnees": null,
+    "suite": true,
+    "retour": "7:revision:447:frame:03f33f03e77efa9e",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          781,
+          782
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          781,
+          782
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 66,
+    "commande": "ACTION1",
+    "donnees": null,
+    "suite": true,
+    "retour": "7:revision:448:frame:3ce2b2d9475a5448",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          782,
+          718
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          782,
+          718
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 67,
+    "commande": "ACTION1",
+    "donnees": null,
+    "suite": true,
+    "retour": "7:revision:449:frame:f71c10073620ee58",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          718,
+          654
+        ]
+      },
+      {
+        "rule": "C12",
+        "sites": [
+          718,
+          654
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          718,
+          654
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 68,
+    "commande": "ACTION1",
+    "donnees": null,
+    "suite": true,
+    "retour": "7:revision:450:frame:d887bfa2c070f36d",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          654,
+          590
+        ]
+      },
+      {
+        "rule": "C12",
+        "sites": [
+          654,
+          590
+        ]
+      },
+      {
+        "rule": "C11",
+        "sites": [
+          526,
+          845
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 69,
+    "commande": "ACTION2",
+    "donnees": null,
+    "suite": true,
+    "retour": "7:revision:451:frame:7576ca46c1844671",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          590,
+          654
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          590,
+          654
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 70,
+    "commande": "ACTION2",
+    "donnees": null,
+    "suite": true,
+    "retour": "7:revision:452:frame:4814fcb245ca0512",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          654,
+          718
+        ]
+      },
+      {
+        "rule": "C12",
+        "sites": [
+          654,
+          718
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          654,
+          718
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 71,
+    "commande": "ACTION2",
+    "donnees": null,
+    "suite": true,
+    "retour": "7:revision:453:frame:042fc228d21e0b47",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          718,
+          782
+        ]
+      },
+      {
+        "rule": "C12",
+        "sites": [
+          718,
+          782
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          718,
+          782
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 72,
+    "commande": "ACTION3",
+    "donnees": null,
+    "suite": true,
+    "retour": "7:revision:454:frame:dd48cb364c496c13",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          782,
+          781
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          782,
+          781
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 73,
+    "commande": "ACTION2",
+    "donnees": null,
+    "suite": true,
+    "retour": "7:revision:455:frame:17bb2abbb5fede79",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          781,
+          845
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          781,
+          845
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 74,
+    "commande": "ACTION2",
+    "donnees": null,
+    "suite": true,
+    "retour": "7:revision:456:frame:571d27a257e1e6fe",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          845,
+          909
+        ]
+      },
+      {
+        "rule": "C12",
+        "sites": [
+          845,
+          909
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          845,
+          909
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 75,
+    "commande": "ACTION4",
+    "donnees": null,
+    "suite": true,
+    "retour": "7:revision:457:frame:6e91372f2b43b597",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          909,
+          910
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          909,
+          910
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 76,
+    "commande": "ACTION2",
+    "donnees": null,
+    "suite": true,
+    "retour": "7:revision:458:frame:2dcec3a915ab6020",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          910,
+          974
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          910,
+          974
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 77,
+    "commande": "ACTION6",
+    "donnees": {
+      "x": 39,
+      "y": 39
+    },
+    "suite": false,
+    "retour": "7:revision:459:frame:2366b012d124b918",
+    "verdict": "actor_outcome_observed",
+    "attentes": []
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 78,
+    "commande": "ACTION4",
+    "donnees": null,
+    "suite": false,
+    "retour": "7:revision:460:frame:cf6f4d101320833e",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          780,
+          781
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          780,
+          781
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 79,
+    "commande": "ACTION2",
+    "donnees": null,
+    "suite": true,
+    "retour": "7:revision:461:frame:bb5f794342975817",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          781,
+          845
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          781,
+          845
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 80,
+    "commande": "ACTION2",
+    "donnees": null,
+    "suite": true,
+    "retour": "7:revision:462:frame:9d277802672939fa",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          845,
+          909
+        ]
+      },
+      {
+        "rule": "C12",
+        "sites": [
+          845,
+          909
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          845,
+          909
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 81,
+    "commande": "ACTION3",
+    "donnees": null,
+    "suite": true,
+    "retour": "7:revision:463:frame:aca29976fe4cdc4f",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          909,
+          908
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          909,
+          908
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS10",
+    "niveau": 7,
+    "geste": 82,
+    "commande": "ACTION2",
+    "donnees": null,
+    "suite": true,
+    "retour": "8:revision:464:frame:5042a44f3c04fe5e",
+    "verdict": "official_boundary",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          908,
+          972
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          908,
+          972
+        ]
+      },
+      {
+        "rule": "C07",
+        "sites": [
+          709,
+          394
+        ]
+      },
+      {
+        "rule": "C09",
+        "sites": [
+          647,
+          648,
+          649,
+          650
+        ]
+      },
+      {
+        "rule": "C14",
+        "sites": [
+          972,
+          974
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS11",
+    "niveau": 5,
+    "geste": 1,
+    "commande": "ACTION5",
+    "donnees": null,
+    "suite": false,
+    "retour": "5:revision:142:frame:359e2a5e34569e86",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C01",
+        "sites": [
+          718,
+          713,
+          388
+        ]
+      },
+      {
+        "rule": "C02",
+        "sites": [
+          266
+        ]
+      },
+      {
+        "rule": "C24",
+        "sites": []
+      },
+      {
+        "rule": "C15",
+        "sites": [
+          266
+        ]
+      },
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          259,
+          259
+        ]
+      },
+      {
+        "rule": "C03",
+        "sites": [
+          713
+        ]
+      },
+      {
+        "rule": "C03",
+        "sites": [
+          388
+        ]
+      },
+      {
+        "rule": "C19",
+        "sites": [
+          713,
+          265
+        ]
+      },
+      {
+        "rule": "C19",
+        "sites": [
+          388,
+          266
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS11",
+    "niveau": 5,
+    "geste": 2,
+    "commande": "ACTION6",
+    "donnees": {
+      "x": 30,
+      "y": 36
+    },
+    "suite": false,
+    "retour": "5:revision:143:frame:2ca1459de7b8aa3d",
+    "verdict": "actor_outcome_observed",
+    "attentes": []
+  },
+  {
+    "jeu": "SS11",
+    "niveau": 5,
+    "geste": 3,
+    "commande": "ACTION4",
+    "donnees": null,
+    "suite": false,
+    "retour": "5:revision:144:frame:15b0055bf6bdadd5",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          713,
+          718
+        ]
+      },
+      {
+        "rule": "C16",
+        "sites": [
+          713,
+          718
+        ]
+      },
+      {
+        "rule": "C19",
+        "sites": [
+          718,
+          264
+        ]
+      },
+      {
+        "rule": "C19",
+        "sites": [
+          713,
+          265
+        ]
+      },
+      {
+        "rule": "C20",
+        "sites": [
+          718,
+          264
+        ]
+      },
+      {
+        "rule": "C20",
+        "sites": [
+          713,
+          265
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          713,
+          718
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS11",
+    "niveau": 5,
+    "geste": 4,
+    "commande": "ACTION2",
+    "donnees": null,
+    "suite": true,
+    "retour": "5:revision:145:frame:272193a12c467790",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          718,
+          782
+        ]
+      },
+      {
+        "rule": "C11",
+        "sites": [
+          718,
+          264
+        ]
+      },
+      {
+        "rule": "C20",
+        "sites": [
+          713,
+          265
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS11",
+    "niveau": 5,
+    "geste": 5,
+    "commande": "ACTION6",
+    "donnees": {
+      "x": 12,
+      "y": 15
+    },
+    "suite": false,
+    "retour": "5:revision:146:frame:03163e9d634ca28c",
+    "verdict": "actor_outcome_observed",
+    "attentes": []
+  },
+  {
+    "jeu": "SS11",
+    "niveau": 5,
+    "geste": 6,
+    "commande": "ACTION2",
+    "donnees": null,
+    "suite": false,
+    "retour": "5:revision:147:frame:dfbd069e2ac4dbc5",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          259,
+          323
+        ]
+      },
+      {
+        "rule": "C12",
+        "sites": [
+          259,
+          323
+        ]
+      },
+      {
+        "rule": "C20",
+        "sites": [
+          713,
+          265
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          259,
+          323
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS11",
+    "niveau": 5,
+    "geste": 7,
+    "commande": "ACTION4",
+    "donnees": null,
+    "suite": true,
+    "retour": "5:revision:148:frame:33f7bbc1ed8f444e",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          323,
+          324
+        ]
+      },
+      {
+        "rule": "C20",
+        "sites": [
+          713,
+          265
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          323,
+          324
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS11",
+    "niveau": 5,
+    "geste": 8,
+    "commande": "ACTION2",
+    "donnees": null,
+    "suite": true,
+    "retour": "5:revision:149:frame:58e6d64077031295",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          324,
+          388
+        ]
+      },
+      {
+        "rule": "C19",
+        "sites": [
+          388,
+          266
+        ]
+      },
+      {
+        "rule": "C20",
+        "sites": [
+          713,
+          265
+        ]
+      },
+      {
+        "rule": "C20",
+        "sites": [
+          388,
+          266
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          324,
+          388
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS11",
+    "niveau": 5,
+    "geste": 9,
+    "commande": "ACTION5",
+    "donnees": null,
+    "suite": false,
+    "retour": "5:revision:150:frame:9577c342d26c579e",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          388,
+          713
+        ]
+      },
+      {
+        "rule": "C10",
+        "sites": [
+          452
+        ]
+      },
+      {
+        "rule": "C03",
+        "sites": [
+          713
+        ]
+      },
+      {
+        "rule": "C03",
+        "sites": [
+          388
+        ]
+      },
+      {
+        "rule": "C19",
+        "sites": [
+          713,
+          265
+        ]
+      },
+      {
+        "rule": "C19",
+        "sites": [
+          388,
+          266
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS11",
+    "niveau": 5,
+    "geste": 10,
+    "commande": "ACTION1",
+    "donnees": null,
+    "suite": false,
+    "retour": "5:revision:151:frame:bc1f0be5cc020f81",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          713,
+          649
+        ]
+      },
+      {
+        "rule": "C10",
+        "sites": [
+          452
+        ]
+      },
+      {
+        "rule": "C11",
+        "sites": [
+          713,
+          265
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS11",
+    "niveau": 5,
+    "geste": 11,
+    "commande": "ACTION1",
+    "donnees": null,
+    "suite": true,
+    "retour": "5:revision:152:frame:d177f4e7156f19f8",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          649,
+          585
+        ]
+      },
+      {
+        "rule": "C12",
+        "sites": [
+          649,
+          585
+        ]
+      },
+      {
+        "rule": "C10",
+        "sites": [
+          452
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          649,
+          585
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS11",
+    "niveau": 5,
+    "geste": 12,
+    "commande": "ACTION3",
+    "donnees": null,
+    "suite": true,
+    "retour": "5:revision:153:frame:ab811c31cd5db9dd",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          585,
+          584
+        ]
+      },
+      {
+        "rule": "C10",
+        "sites": [
+          452
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          585,
+          584
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS11",
+    "niveau": 5,
+    "geste": 13,
+    "commande": "ACTION5",
+    "donnees": null,
+    "suite": true,
+    "retour": "5:revision:154:frame:acb55c87c5db3f3c",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C13",
+        "sites": [
+          266
+        ]
+      },
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          584,
+          584
+        ]
+      },
+      {
+        "rule": "C10",
+        "sites": [
+          452
+        ]
+      },
+      {
+        "rule": "C03",
+        "sites": [
+          713
+        ]
+      },
+      {
+        "rule": "C11",
+        "sites": [
+          713,
+          265
+        ]
+      },
+      {
+        "rule": "C17",
+        "sites": [
+          713,
+          265
+        ]
+      },
+      {
+        "rule": "C11",
+        "sites": [
+          388,
+          266
+        ]
+      },
+      {
+        "rule": "C22",
+        "sites": [
+          266,
+          265
+        ]
+      },
+      {
+        "rule": "C20",
+        "sites": [
+          713,
+          265
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS11",
+    "niveau": 5,
+    "geste": 14,
+    "commande": "ACTION6",
+    "donnees": {
+      "x": 45,
+      "y": 39
+    },
+    "suite": false,
+    "retour": "5:revision:155:frame:11390fab8e0a4e74",
+    "verdict": "actor_outcome_observed",
+    "attentes": []
+  },
+  {
+    "jeu": "SS11",
+    "niveau": 5,
+    "geste": 15,
+    "commande": "ACTION1",
+    "donnees": null,
+    "suite": false,
+    "retour": "5:revision:156:frame:ad2dc23351d835c8",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          782,
+          718
+        ]
+      },
+      {
+        "rule": "C10",
+        "sites": [
+          452
+        ]
+      },
+      {
+        "rule": "C11",
+        "sites": [
+          718,
+          264
+        ]
+      },
+      {
+        "rule": "C17",
+        "sites": [
+          718,
+          264
+        ]
+      },
+      {
+        "rule": "C20",
+        "sites": [
+          718,
+          264
+        ]
+      },
+      {
+        "rule": "C20",
+        "sites": [
+          713,
+          265
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS11",
+    "niveau": 5,
+    "geste": 16,
+    "commande": "ACTION5",
+    "donnees": null,
+    "suite": true,
+    "retour": "5:revision:157:frame:b5f95425fd6645d1",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          718,
+          718
+        ]
+      },
+      {
+        "rule": "C10",
+        "sites": [
+          452
+        ]
+      },
+      {
+        "rule": "C03",
+        "sites": [
+          388
+        ]
+      },
+      {
+        "rule": "C11",
+        "sites": [
+          713,
+          265
+        ]
+      },
+      {
+        "rule": "C22",
+        "sites": [
+          265,
+          264
+        ]
+      },
+      {
+        "rule": "C11",
+        "sites": [
+          388,
+          266
+        ]
+      },
+      {
+        "rule": "C17",
+        "sites": [
+          388,
+          266
+        ]
+      },
+      {
+        "rule": "C20",
+        "sites": [
+          718,
+          264
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS11",
+    "niveau": 5,
+    "geste": 17,
+    "commande": "ACTION4",
+    "donnees": null,
+    "suite": false,
+    "retour": "5:revision:158:frame:c502ea0803c13e6a",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          718,
+          719
+        ]
+      },
+      {
+        "rule": "C10",
+        "sites": [
+          452
+        ]
+      },
+      {
+        "rule": "C11",
+        "sites": [
+          718,
+          264
+        ]
+      },
+      {
+        "rule": "C22",
+        "sites": [
+          264,
+          263
+        ]
+      },
+      {
+        "rule": "C08",
+        "sites": [
+          263
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS11",
+    "niveau": 5,
+    "geste": 18,
+    "commande": "ACTION4",
+    "donnees": null,
+    "suite": true,
+    "retour": "5:revision:159:frame:f58173582a80e5a1",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          719,
+          720
+        ]
+      },
+      {
+        "rule": "C12",
+        "sites": [
+          719,
+          720
+        ]
+      },
+      {
+        "rule": "C10",
+        "sites": [
+          452
+        ]
+      },
+      {
+        "rule": "C25",
+        "sites": [
+          263,
+          720
+        ]
+      },
+      {
+        "rule": "C05",
+        "sites": [
+          720
+        ]
+      },
+      {
+        "rule": "C26",
+        "sites": [
+          263,
+          720
+        ]
+      },
+      {
+        "rule": "C28",
+        "sites": [
+          263,
+          720
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          719,
+          720
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS11",
+    "niveau": 5,
+    "geste": 19,
+    "commande": "ACTION4",
+    "donnees": null,
+    "suite": true,
+    "retour": "5:revision:160:frame:5ab24c4d8bf83fe8",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          720,
+          721
+        ]
+      },
+      {
+        "rule": "C12",
+        "sites": [
+          720,
+          721
+        ]
+      },
+      {
+        "rule": "C10",
+        "sites": [
+          452
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          720,
+          721
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS11",
+    "niveau": 5,
+    "geste": 20,
+    "commande": "ACTION1",
+    "donnees": null,
+    "suite": true,
+    "retour": "5:revision:161:frame:ffa6c96657974d8b",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          721,
+          657
+        ]
+      },
+      {
+        "rule": "C10",
+        "sites": [
+          452
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          721,
+          657
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS11",
+    "niveau": 5,
+    "geste": 21,
+    "commande": "ACTION1",
+    "donnees": null,
+    "suite": true,
+    "retour": "5:revision:162:frame:7d66b82de2d97d81",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          657,
+          593
+        ]
+      },
+      {
+        "rule": "C12",
+        "sites": [
+          657,
+          593
+        ]
+      },
+      {
+        "rule": "C10",
+        "sites": [
+          452
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          657,
+          593
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS11",
+    "niveau": 5,
+    "geste": 22,
+    "commande": "ACTION5",
+    "donnees": null,
+    "suite": true,
+    "retour": "5:revision:163:frame:7b35dad4f1dca3bc",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          593,
+          593
+        ]
+      },
+      {
+        "rule": "C10",
+        "sites": [
+          452
+        ]
+      },
+      {
+        "rule": "C03",
+        "sites": [
+          713
+        ]
+      },
+      {
+        "rule": "C11",
+        "sites": [
+          713,
+          265
+        ]
+      },
+      {
+        "rule": "C17",
+        "sites": [
+          713,
+          265
+        ]
+      },
+      {
+        "rule": "C11",
+        "sites": [
+          388,
+          266
+        ]
+      },
+      {
+        "rule": "C20",
+        "sites": [
+          713,
+          265
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS11",
+    "niveau": 5,
+    "geste": 23,
+    "commande": "ACTION6",
+    "donnees": {
+      "x": 27,
+      "y": 30
+    },
+    "suite": false,
+    "retour": "5:revision:164:frame:f2e74286e24380ae",
+    "verdict": "actor_outcome_observed",
+    "attentes": []
+  },
+  {
+    "jeu": "SS11",
+    "niveau": 5,
+    "geste": 24,
+    "commande": "ACTION4",
+    "donnees": null,
+    "suite": false,
+    "retour": "5:revision:165:frame:e7581d48e8070da2",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          584,
+          585
+        ]
+      },
+      {
+        "rule": "C10",
+        "sites": [
+          452
+        ]
+      },
+      {
+        "rule": "C20",
+        "sites": [
+          713,
+          265
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          584,
+          585
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS11",
+    "niveau": 5,
+    "geste": 25,
+    "commande": "ACTION2",
+    "donnees": null,
+    "suite": true,
+    "retour": "5:revision:166:frame:bef2c0d98dbf0ede",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          585,
+          649
+        ]
+      },
+      {
+        "rule": "C10",
+        "sites": [
+          452
+        ]
+      },
+      {
+        "rule": "C20",
+        "sites": [
+          713,
+          265
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          585,
+          649
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS11",
+    "niveau": 5,
+    "geste": 26,
+    "commande": "ACTION2",
+    "donnees": null,
+    "suite": true,
+    "retour": "5:revision:167:frame:cb7c92c19b8ff53b",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          649,
+          713
+        ]
+      },
+      {
+        "rule": "C12",
+        "sites": [
+          649,
+          713
+        ]
+      },
+      {
+        "rule": "C10",
+        "sites": [
+          452
+        ]
+      },
+      {
+        "rule": "C19",
+        "sites": [
+          713,
+          265
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          649,
+          713
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS11",
+    "niveau": 5,
+    "geste": 27,
+    "commande": "ACTION2",
+    "donnees": null,
+    "suite": false,
+    "retour": "5:revision:168:frame:dff112431f37dd54",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          713,
+          777
+        ]
+      },
+      {
+        "rule": "C12",
+        "sites": [
+          713,
+          777
+        ]
+      },
+      {
+        "rule": "C10",
+        "sites": [
+          452,
+          777
+        ]
+      },
+      {
+        "rule": "C11",
+        "sites": [
+          713,
+          265
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS11",
+    "niveau": 5,
+    "geste": 28,
+    "commande": "ACTION2",
+    "donnees": null,
+    "suite": true,
+    "retour": "5:revision:169:frame:b2530c15aa1a619b",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          777,
+          841
+        ]
+      },
+      {
+        "rule": "C12",
+        "sites": [
+          777,
+          841
+        ]
+      },
+      {
+        "rule": "C10",
+        "sites": [
+          452,
+          777
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          777,
+          841
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS11",
+    "niveau": 5,
+    "geste": 29,
+    "commande": "ACTION4",
+    "donnees": null,
+    "suite": true,
+    "retour": "5:revision:170:frame:8c480ea398788fad",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          841,
+          842
+        ]
+      },
+      {
+        "rule": "C10",
+        "sites": [
+          452,
+          777
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          841,
+          842
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS11",
+    "niveau": 5,
+    "geste": 30,
+    "commande": "ACTION4",
+    "donnees": null,
+    "suite": true,
+    "retour": "5:revision:171:frame:a70cf816f4dcdfb9",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          842,
+          843
+        ]
+      },
+      {
+        "rule": "C12",
+        "sites": [
+          842,
+          843
+        ]
+      },
+      {
+        "rule": "C10",
+        "sites": [
+          452,
+          777
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          842,
+          843
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS11",
+    "niveau": 5,
+    "geste": 31,
+    "commande": "ACTION4",
+    "donnees": null,
+    "suite": true,
+    "retour": "5:revision:172:frame:36ad8a9417e92377",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          843,
+          844
+        ]
+      },
+      {
+        "rule": "C12",
+        "sites": [
+          843,
+          844
+        ]
+      },
+      {
+        "rule": "C10",
+        "sites": [
+          452,
+          777
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          843,
+          844
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS11",
+    "niveau": 5,
+    "geste": 32,
+    "commande": "ACTION4",
+    "donnees": null,
+    "suite": true,
+    "retour": "5:revision:173:frame:1eb5bd742e839a7f",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          844,
+          845
+        ]
+      },
+      {
+        "rule": "C12",
+        "sites": [
+          844,
+          845
+        ]
+      },
+      {
+        "rule": "C10",
+        "sites": [
+          452,
+          777
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          844,
+          845
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS11",
+    "niveau": 5,
+    "geste": 33,
+    "commande": "ACTION4",
+    "donnees": null,
+    "suite": true,
+    "retour": "5:revision:174:frame:745ec280cc902c66",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          845,
+          846
+        ]
+      },
+      {
+        "rule": "C12",
+        "sites": [
+          845,
+          846
+        ]
+      },
+      {
+        "rule": "C10",
+        "sites": [
+          452,
+          777
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          845,
+          846
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS11",
+    "niveau": 5,
+    "geste": 34,
+    "commande": "ACTION1",
+    "donnees": null,
+    "suite": true,
+    "retour": "5:revision:175:frame:92078021393bbd8e",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          846,
+          782
+        ]
+      },
+      {
+        "rule": "C10",
+        "sites": [
+          452,
+          777
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          846,
+          782
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS11",
+    "niveau": 5,
+    "geste": 35,
+    "commande": "ACTION1",
+    "donnees": null,
+    "suite": true,
+    "retour": "5:revision:176:frame:cb2e19180d2c8806",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          782,
+          718
+        ]
+      },
+      {
+        "rule": "C12",
+        "sites": [
+          782,
+          718
+        ]
+      },
+      {
+        "rule": "C10",
+        "sites": [
+          452,
+          777
+        ]
+      },
+      {
+        "rule": "C11",
+        "sites": [
+          718,
+          264
+        ]
+      },
+      {
+        "rule": "C17",
+        "sites": [
+          718,
+          264
+        ]
+      },
+      {
+        "rule": "C20",
+        "sites": [
+          718,
+          264
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS11",
+    "niveau": 5,
+    "geste": 36,
+    "commande": "ACTION4",
+    "donnees": null,
+    "suite": true,
+    "retour": "5:revision:177:frame:9a03189aa238d17f",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          718,
+          719
+        ]
+      },
+      {
+        "rule": "C10",
+        "sites": [
+          452,
+          777
+        ]
+      },
+      {
+        "rule": "C11",
+        "sites": [
+          718,
+          264
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS11",
+    "niveau": 5,
+    "geste": 37,
+    "commande": "ACTION4",
+    "donnees": null,
+    "suite": true,
+    "retour": "5:revision:178:frame:2a457550fd4ad90f",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          719,
+          720
+        ]
+      },
+      {
+        "rule": "C12",
+        "sites": [
+          719,
+          720
+        ]
+      },
+      {
+        "rule": "C10",
+        "sites": [
+          452,
+          777
+        ]
+      },
+      {
+        "rule": "C25",
+        "sites": [
+          263,
+          720
+        ]
+      },
+      {
+        "rule": "C05",
+        "sites": [
+          720
+        ]
+      },
+      {
+        "rule": "C26",
+        "sites": [
+          263,
+          720
+        ]
+      },
+      {
+        "rule": "C28",
+        "sites": [
+          263,
+          720
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          719,
+          720
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS11",
+    "niveau": 5,
+    "geste": 38,
+    "commande": "ACTION4",
+    "donnees": null,
+    "suite": true,
+    "retour": "5:revision:179:frame:31e99c556e49278a",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          720,
+          721
+        ]
+      },
+      {
+        "rule": "C12",
+        "sites": [
+          720,
+          721
+        ]
+      },
+      {
+        "rule": "C10",
+        "sites": [
+          452,
+          777
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          720,
+          721
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS11",
+    "niveau": 5,
+    "geste": 39,
+    "commande": "ACTION2",
+    "donnees": null,
+    "suite": true,
+    "retour": "5:revision:180:frame:5834c239bd6dd2d1",
+    "verdict": "actor_outcome_observed",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          721,
+          785
+        ]
+      },
+      {
+        "rule": "C10",
+        "sites": [
+          452,
+          777
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          721,
+          785
+        ]
+      }
+    ]
+  },
+  {
+    "jeu": "SS11",
+    "niveau": 5,
+    "geste": 40,
+    "commande": "ACTION4",
+    "donnees": null,
+    "suite": true,
+    "retour": "6:revision:181:frame:e28dd7d860494a1a",
+    "verdict": "official_boundary",
+    "attentes": [
+      {
+        "rule": "C04",
+        "sites": []
+      },
+      {
+        "rule": "C06",
+        "sites": []
+      },
+      {
+        "rule": "C21",
+        "sites": [
+          785,
+          786
+        ]
+      },
+      {
+        "rule": "C10",
+        "sites": [
+          452,
+          777
+        ]
+      },
+      {
+        "rule": "C27",
+        "sites": [
+          785,
+          786
+        ]
+      },
+      {
+        "rule": "C07",
+        "sites": [
+          259,
+          388
+        ]
+      },
+      {
+        "rule": "C09",
+        "sites": [
+          720
+        ]
+      },
+      {
+        "rule": "C14",
+        "sites": [
+          593,
+          786
+        ]
+      }
+    ]
+  }
+]
