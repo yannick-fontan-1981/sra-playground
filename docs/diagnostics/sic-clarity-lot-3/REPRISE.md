@@ -1,6 +1,8 @@
 # Reprise — SIC explicabilité, lot 3
 ## Série 26 · Cartographie et reprise
 
+**PR [#340](https://github.com/yannick-fontan-1981/sra-playground/pull/340).** Code synchronisé `36b3f74c7a9498c2fdf22e0146a9d9c683310572` sur `d4ea4016`. Les runs PR initiaux 49062582980 et 49062582982 ne valent pas certificat final. Relance ciblée depuis `49008148776` avec les [29 liaisons](bindings-26.json) et les cinq gestes manquants. Valider 1 734 gestes en 24 tranches, contrats et contrôles PR de la dernière tête, puis fusionner et publier le build du SHA intégré. Les contrôles de continuité et les rejeux qualifiés se lancent déjà sur la PR.
+
 **Contrôle de livraison du 13 décembre.** Tête `b5e5c440a9b937ceb92eca6e4a0c627a1db22174`, main `d4ea40169ff5b5bba31714f8d91048ad0f0aa6f3`, site v398. Reçus conservés du [run 49008148776](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49008148776), neuf groupes natifs et neuf rapprochements. Le run 49004898849 reste partiel. Les 27 écarts de SS01 correspondent aux revalidations du lot 5. SMLP A4 exige de restituer le départage de deux entrées sans essai et de signer ses deux champs sur la décision native. Prochaine étape, conserver LS20 et SS09 de main, relier ces preuves puis exécuter les neuf rapprochements, Chromium et la continuité avant fusion.
 
 Branche `codex/sic-clarity-lot-3` à `e11361ea`. Dernier main observé `405f7fb9`, après les lots 2, 4, 5 et Prismes. Avant tout rejeu, [baseline-26.py](baseline-26.py) rapproche les 18 archives du manifeste S25, les lectures appariées, le préfixe Chromium, ses 12 témoins et les 62 compléments. [Référence](series-26-baseline.json) des 3 583 blancs. Les candidats restent orange tant que leur preuve et leur lecture ne sont pas toutes deux qualifiées.

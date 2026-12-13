@@ -296,29 +296,3 @@ jobs:
           name: s26-verification
           path: ${{ runner.temp }}/verification.json
           retention-days: 30
-
-  continuity:
-    uses: ./.github/workflows/sic-continuity.yml
-  continuity-proof:
-    needs: continuity
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: npm
-      - run: npm ci
-      - env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          dir="$RUNNER_TEMP/receipts"
-          mkdir -p "$dir"
-          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" --jq .artifacts | jq -s add > "$dir/artifacts.json"
-          jq -r '.[] | select(.name | test("^(sic-continuity-|observed-actor-)")) | .id' "$dir/artifacts.json" |
-          while read id; do gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$dir/$id.zip"; done
-          python3 "$D/verify-25-continuity.py" "$dir" --sha "$GITHUB_SHA" --run "$GITHUB_RUN_ID" --output "$dir/continuity.json"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: s26-continuity
-          path: ${{ runner.temp }}/receipts/continuity.json
