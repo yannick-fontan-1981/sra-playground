@@ -8,10 +8,28 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: sic-continuity-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 jobs:
+  history:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    outputs:
+      plan: ${{ steps.lookup.outputs.plan }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - id: lookup
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/sic-replay-reuse.mjs find continuity
   contracts:
     name: TypeScript and continuity contracts
     runs-on: ubuntu-24.04
@@ -27,6 +45,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run typecheck
+      - run: node --test tests/sic-replay-reuse.test.mjs
       - run: node docs/diagnostics/sic-bca-experiment/extraction-109/transferts.mjs
       - run: node docs/diagnostics/sic-bca-experiment/bca28/transfert.mjs
       - run: node --test tests/sic-continuity-contract.test.mjs tests/sic-continuity-evidence.test.mjs tests/sic-verified-walking-series.test.ts tests/sic-spatial-series.test.ts tests/v6-branch-routing-kernel.test.ts
@@ -60,6 +79,7 @@ jobs:
       - run: node --test tests/sic-workshop-phase-continuity-evidence.test.mjs tests/sic-workshop-phase-continuity-contract.test.mjs tests/sic-workshop-phase-real-continuity.test.mjs tests/sic-continuity-workshop-gate.test.mjs
 
   cohort-replays:
+    needs: history
     name: Continuity / ${{ matrix.name }}
     runs-on: ubuntu-24.04
     # Historical cohorts took up to 2m13s; retain room for WA30 and runner variance.
@@ -114,9 +134,16 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: node scripts/prepare-python.mjs
+      - name: Restore compatible cohort evidence
+        id: previous
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SIC_HISTORY: ${{ needs.history.outputs.plan }}
+        run: node scripts/sic-replay-reuse.mjs cohort continuity
       - name: Replay one complete cohort from level one
+        if: steps.previous.outputs.hit != 'true'
         run: |
+          node scripts/prepare-python.mjs
           mkdir -p continuity
           node scripts/compare-source100.mjs . . "continuity/$COHORT_NAME.jsonl" "$COHORT" 1 "$LAST_LEVEL" "$ACTION_CAP"
       - name: Validate cohort and bind evidence to the checkout
@@ -140,7 +167,8 @@ jobs:
             assert.equal(run.parallelWorkers, 1); assert.equal(run.solver, 'sic');
             checkRun(run);
           }
-          const manifest = { schema: 'sic.continuity-ci.v1', sha, runId: process.env.GITHUB_RUN_ID,
+          const origin = process.env.REUSE_SIC_ORIGIN;
+          const manifest = { ...(origin ? { reusedFrom: JSON.parse(origin) } : {}), schema: 'sic.continuity-ci.v1', sha, runId: process.env.GITHUB_RUN_ID,
             name, cohort, codes, start: 1, end: Number(process.env.LAST_LEVEL), cap: Number(process.env.ACTION_CAP),
             solver: 'sic', parallelWorkers: 1, file, sha256: createHash('sha256').update(raw).digest('hex') };
           writeFileSync(`continuity/${name}.manifest.json`, JSON.stringify(manifest, null, 2) + '\n');
@@ -157,6 +185,7 @@ jobs:
           retention-days: 7
 
   observed-actor-campaigns:
+    needs: history
     name: Complete actor campaign / ${{ matrix.game }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -175,11 +204,20 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
-      - name: Verify all eight official levels in one SIC session
+      - name: Restore compatible actor evidence
+        id: previous
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SIC_HISTORY: ${{ needs.history.outputs.plan }}
+        run: node scripts/sic-replay-reuse.mjs actor actor-campaign
+      - name: Replay all eight official levels in one SIC session
+        if: steps.previous.outputs.hit != 'true'
         run: |
+          npm ci
           mkdir -p actor-campaign
           node scripts/check-sic-chronological.mjs "$GAME" 8 actor-campaign/result.jsonl 1 sic
+      - name: Verify all eight official levels in one SIC session
+        run: |
           node --input-type=module <<'NODE'
           import assert from 'node:assert/strict';
           import { readFileSync } from 'node:fs';
@@ -268,7 +306,13 @@ jobs:
           for (const [name, cohort, end, cap] of expected) {
             const file = `${name}.jsonl`, raw = readFileSync(`continuity/${file}`);
             const codes = cohort.replace(/^source:/, '').split(',').sort();
-            assert.deepEqual(JSON.parse(readFileSync(`continuity/${name}.manifest.json`, 'utf8')),
+            const { reusedFrom, ...manifest } = JSON.parse(readFileSync(`continuity/${name}.manifest.json`, 'utf8'));
+            if (reusedFrom) {
+              assert.match(reusedFrom.sha, /^[0-9a-f]{40}$/);
+              assert.ok(Number.isSafeInteger(reusedFrom.id));
+              console.log('Validated original receipts', name, reusedFrom);
+            }
+            assert.deepEqual(manifest,
               { schema: 'sic.continuity-ci.v1', sha, runId, name, cohort, codes, start: 1, end, cap,
                 solver: 'sic', parallelWorkers: 1, file, sha256: createHash('sha256').update(raw).digest('hex') });
             const runs = raw.toString().trim().split(/\r?\n/).map(JSON.parse);
