@@ -1,0 +1,606 @@
+{
+  "run": 49020298049,
+  "archive": 16636232812,
+  "browser": "141.0.7390.37",
+  "site": false,
+  "entryScripts": [
+    "/assets/index-BHJlSv6m.js"
+  ],
+  "CGWL": {
+    "counts": {
+      "reason": [
+        161,
+        6,
+        0
+      ],
+      "expectation": [
+        167,
+        0,
+        0
+      ],
+      "result": [
+        120,
+        47,
+        0
+      ]
+    },
+    "readings": [
+      {
+        "action": 21,
+        "images": [
+          {
+            "width": 64,
+            "height": 64,
+            "visible": true,
+            "nonuniform": true,
+            "digest": "6d3e4d31cd6eae419760d4cbedfa1cc3c90da503c733dc2d79e0a61aedee8798"
+          },
+          {
+            "width": 12,
+            "height": 16,
+            "visible": true,
+            "nonuniform": true,
+            "digest": "a7b96a5213a8e4d76e277da61cc67e28f99c2aba1e98af62122dabe0543b14e1"
+          },
+          {
+            "width": 12,
+            "height": 16,
+            "visible": true,
+            "nonuniform": true,
+            "digest": "383b69a0f40c0e17757203835a9eb10951cf2e636fb67155efbdb399c0a1ab58"
+          }
+        ],
+        "filename": "CGWL-A21.png",
+        "links": [
+          {
+            "label": "Action 20",
+            "ref": ":epoch:2:revision:21:frame:743a5382bc17fc40",
+            "focus": true
+          },
+          {
+            "label": "Action 19",
+            "ref": ":epoch:2:revision:20:frame:d4abda752e9c09b0",
+            "focus": true
+          },
+          {
+            "label": "Action 18",
+            "ref": ":epoch:2:revision:19:frame:7f7e4edf784b5db9",
+            "focus": true
+          },
+          {
+            "label": "Action 17",
+            "ref": ":epoch:2:revision:18:frame:23a79d053cfc3d34",
+            "focus": true
+          },
+          {
+            "label": "Action 16",
+            "ref": ":epoch:2:revision:17:frame:d7f1eb195c659976",
+            "focus": true
+          }
+        ],
+        "sequence": 21,
+        "command": "Action 21 · Down",
+        "fields": [
+          {
+            "field": "reason",
+            "status": "composed_qualified",
+            "caption": "Why",
+            "variant": "reading-d227beaed96a90bccd7d6518ebcea9758ef3d774c0f540c2fa3458e5fe25deba",
+            "text": "The carrier is 8 pixels above row 38. Move the light gray shape down toward it before crossing. Returning at that height should put the carrier within reach of the green shape at (10, 42).",
+            "color": "rgb(227, 225, 223)",
+            "visible": true,
+            "composed": true,
+            "orange": false
+          },
+          {
+            "field": "expectation",
+            "status": "composed_qualified",
+            "caption": "Check",
+            "variant": "exact-0298e42b98a9184bedcc29bf61ba34499f5dd9343bcfb53d4ed4d815d3643f46",
+            "text": "Check whether the carrier reaches pixel (14, 34). Check whether the carrier and the light gray object move together.",
+            "color": "rgb(227, 225, 223)",
+            "visible": true,
+            "composed": true,
+            "orange": false
+          },
+          {
+            "field": "result",
+            "status": "composed_qualified",
+            "caption": "Observed",
+            "variant": "reading-36bd707e2a351181b2a8efa8573f32eb4e3833c98d05438f77472c253f8705d1",
+            "text": "The carrier and the light gray shape moved down together by 4 pixels. The shape is now at (9, 29). The carrier is still 4 pixels above row 38, the planned crossing height.",
+            "color": "rgb(227, 225, 223)",
+            "visible": true,
+            "composed": true,
+            "orange": false
+          }
+        ],
+        "level": 2
+      },
+      {
+        "action": 25,
+        "images": [
+          {
+            "width": 64,
+            "height": 64,
+            "visible": true,
+            "nonuniform": true,
+            "digest": "11294945883f42e7879ba8dbc92923c32d637a9e52acd57a1b236978bafe9a8e"
+          },
+          {
+            "width": 20,
+            "height": 20,
+            "visible": true,
+            "nonuniform": true,
+            "digest": "449fbf1738967e7e38ebedfbf9fb02bab923c89fb6c94040ae53cb7d47eb8749"
+          },
+          {
+            "width": 20,
+            "height": 20,
+            "visible": true,
+            "nonuniform": true,
+            "digest": "947bac2ed9336ab3a2b81978ef2c1e6c8e2cb2bd5868cbb75db6a417df66fdd3"
+          }
+        ],
+        "filename": "CGWL-A25.png",
+        "links": [
+          {
+            "label": "Action 24",
+            "ref": ":epoch:2:revision:25:frame:dfb281526d6622a9",
+            "focus": true
+          },
+          {
+            "label": "Action 23",
+            "ref": ":epoch:2:revision:24:frame:bbddf2f98cf0ea06",
+            "focus": true
+          },
+          {
+            "label": "Action 22",
+            "ref": ":epoch:2:revision:23:frame:d78eaa390d045038",
+            "focus": true
+          },
+          {
+            "label": "Action 21",
+            "ref": ":epoch:2:revision:22:frame:7c1b6cbdadc3f64b",
+            "focus": true
+          },
+          {
+            "label": "Action 20",
+            "ref": ":epoch:2:revision:21:frame:743a5382bc17fc40",
+            "focus": true
+          },
+          {
+            "label": "Action 19",
+            "ref": ":epoch:2:revision:20:frame:d4abda752e9c09b0",
+            "focus": true
+          }
+        ],
+        "sequence": 25,
+        "command": "Action 25 · Space",
+        "fields": [
+          {
+            "field": "reason",
+            "status": "composed_qualified",
+            "caption": "Why",
+            "variant": "reading-605019670239e9852c9ebacf2a128b9fb05f1fea66ffc3354b7bd6ad47de0499",
+            "text": "The light gray shape touches the lower left edge of the light gray frame at (48, 24), but part of it still sticks out. Try Space to release it and free the carrier for the green shape at (10, 42).",
+            "color": "rgb(227, 225, 223)",
+            "visible": true,
+            "composed": true,
+            "orange": false
+          },
+          {
+            "field": "expectation",
+            "status": "composed_qualified",
+            "caption": "Check",
+            "variant": "reading-7c7b1a6bd493d682ab4d057393f8d3e0d364ca24d04146509f7cce00445b0701",
+            "text": "Watch the lower left edge of the frame at (48, 24). Check that the protruding light gray pixels disappear and the whole shape appears inside, separate from the carrier at (38, 38).",
+            "color": "rgb(227, 225, 223)",
+            "visible": true,
+            "composed": true,
+            "orange": false
+          },
+          {
+            "field": "result",
+            "status": "composed_qualified",
+            "caption": "Observed",
+            "variant": "reading-a025113ac7718b680ebad9258998af9807fd172f312a5e9ffda3c6d10d7bca0c",
+            "text": "The light gray shape now fits entirely inside the frame at (48, 24). Its top left corner is at (50, 27). The part that stuck out disappeared while the carrier stayed at (38, 38), confirming the release.",
+            "color": "rgb(227, 225, 223)",
+            "visible": true,
+            "composed": true,
+            "orange": false
+          }
+        ],
+        "level": 2
+      },
+      {
+        "action": 26,
+        "images": [
+          {
+            "width": 64,
+            "height": 64,
+            "visible": true,
+            "nonuniform": true,
+            "digest": "29305dc3e2e4096d2be34d5cd4237e470b715643ac5f9c55bdd9052081197e19"
+          },
+          {
+            "width": 27,
+            "height": 7,
+            "visible": true,
+            "nonuniform": true,
+            "digest": "a7f80957bca0c3043e64e84cd29131f22b87456b7c0c90924e405155cdb66971"
+          },
+          {
+            "width": 27,
+            "height": 7,
+            "visible": true,
+            "nonuniform": true,
+            "digest": "4ad70baac17a957be3c1f984d55b50d0ce3e19b74a1d2dc71d524c0b80672645"
+          }
+        ],
+        "filename": "CGWL-A26.png",
+        "links": [
+          {
+            "label": "Action 25",
+            "ref": ":epoch:2:revision:26:frame:780f67809197ffe4",
+            "focus": true
+          },
+          {
+            "label": "Action 24",
+            "ref": ":epoch:2:revision:25:frame:dfb281526d6622a9",
+            "focus": true
+          },
+          {
+            "label": "Action 23",
+            "ref": ":epoch:2:revision:24:frame:bbddf2f98cf0ea06",
+            "focus": true
+          },
+          {
+            "label": "Action 22",
+            "ref": ":epoch:2:revision:23:frame:d78eaa390d045038",
+            "focus": true
+          },
+          {
+            "label": "Action 21",
+            "ref": ":epoch:2:revision:22:frame:7c1b6cbdadc3f64b",
+            "focus": true
+          },
+          {
+            "label": "Action 20",
+            "ref": ":epoch:2:revision:21:frame:743a5382bc17fc40",
+            "focus": true
+          }
+        ],
+        "sequence": 26,
+        "command": "Action 26 · Left",
+        "fields": [
+          {
+            "field": "reason",
+            "status": "composed_qualified",
+            "caption": "Why",
+            "variant": "exact-148950ec4394c77ffd938d78969d52b847e88879e8baccac936a9903c03241ed",
+            "text": "1 delivery remains complete. 1 remaining object needs the pickup from the initial region. The observed crossing connects 2 regions. The pickup of the green object at pixel (10, 42) requires the return of the carrier to the initial region.",
+            "color": "rgb(227, 225, 223)",
+            "visible": true,
+            "composed": true,
+            "orange": false
+          },
+          {
+            "field": "expectation",
+            "status": "composed_qualified",
+            "caption": "Check",
+            "variant": "exact-29daab2da9eabaa5e9c7d71bcc8d996b02c42a750a56d32a38b0d1954eb2ece8",
+            "text": "Check whether the carrier reaches pixel (18, 38). Check whether 1 delivery remains complete.",
+            "color": "rgb(227, 225, 223)",
+            "visible": true,
+            "composed": true,
+            "orange": false
+          },
+          {
+            "field": "result",
+            "status": "prewritten",
+            "caption": "Observed",
+            "text": "Prewritten explanation · The controlled piece came back to row 38, column 18. The previously delivered objects remained in their receivers.",
+            "color": "rgb(232, 149, 56)",
+            "visible": true,
+            "composed": false,
+            "orange": true
+          }
+        ],
+        "level": 2
+      },
+      {
+        "action": 29,
+        "images": [
+          {
+            "width": 64,
+            "height": 64,
+            "visible": true,
+            "nonuniform": true,
+            "digest": "05c687687c157859c6f940aeca69082c520955f3a43d1c9b3c6c8819ca2dbb10"
+          },
+          {
+            "width": 16,
+            "height": 13,
+            "visible": true,
+            "nonuniform": true,
+            "digest": "59fef3f917d5d63d1dac4546ef95b14b989e83ba3404f380fe542f457b0b6999"
+          },
+          {
+            "width": 16,
+            "height": 13,
+            "visible": true,
+            "nonuniform": true,
+            "digest": "394b23024ff0c47416b6862d6703eabf17df0aafce2d622188283daa091a4b1f"
+          }
+        ],
+        "filename": "CGWL-A29.png",
+        "links": [
+          {
+            "label": "Action 28",
+            "ref": ":epoch:2:revision:29:frame:2902566bc04b0871",
+            "focus": true
+          },
+          {
+            "label": "Action 27",
+            "ref": ":epoch:2:revision:28:frame:27e36e2e8c9e31f5",
+            "focus": true
+          },
+          {
+            "label": "Action 26",
+            "ref": ":epoch:2:revision:27:frame:3cffc9a6a34a992e",
+            "focus": true
+          },
+          {
+            "label": "Action 25",
+            "ref": ":epoch:2:revision:26:frame:780f67809197ffe4",
+            "focus": true
+          },
+          {
+            "label": "Action 24",
+            "ref": ":epoch:2:revision:25:frame:dfb281526d6622a9",
+            "focus": true
+          },
+          {
+            "label": "Action 23",
+            "ref": ":epoch:2:revision:24:frame:bbddf2f98cf0ea06",
+            "focus": true
+          }
+        ],
+        "sequence": 29,
+        "command": "Action 29 · Right",
+        "fields": [
+          {
+            "field": "reason",
+            "status": "composed_qualified",
+            "caption": "Why",
+            "variant": "reading-f041324f5c59f7ce0ae26c7956487dac2748b7ac96d153b607a3c3ba02c3b94d",
+            "text": "The carrier is at the right height with the green shape. Right takes it to (18, 38), the departure point for crossing to the green frame at (48, 40).",
+            "color": "rgb(227, 225, 223)",
+            "visible": true,
+            "composed": true,
+            "orange": false
+          },
+          {
+            "field": "expectation",
+            "status": "composed_qualified",
+            "caption": "Check",
+            "variant": "exact-527537570a4279957789d1483fba5e771c538039c23ea511a9efe1bc3e0b19e9",
+            "text": "Check whether the carrier reaches pixel (18, 38). Check whether the carrier and the green object move together.",
+            "color": "rgb(227, 225, 223)",
+            "visible": true,
+            "composed": true,
+            "orange": false
+          },
+          {
+            "field": "result",
+            "status": "composed_qualified",
+            "caption": "Observed",
+            "variant": "reading-317f7ff214a055c38878d8e1efea69f3c65b50f2d39eb8a861954cb84aa77104",
+            "text": "The carrier and the green shape moved right together by 4 pixels. The shape is now at (13, 32). The carrier reached (18, 38), ready to cross.",
+            "color": "rgb(227, 225, 223)",
+            "visible": true,
+            "composed": true,
+            "orange": false
+          }
+        ],
+        "level": 2
+      },
+      {
+        "action": 55,
+        "images": [
+          {
+            "width": 64,
+            "height": 64,
+            "visible": true,
+            "nonuniform": true,
+            "digest": "673d4b64cf22698e95d259ea38898f2d6519619fa791da46bbd1b3527de5004b"
+          },
+          {
+            "width": 12,
+            "height": 16,
+            "visible": true,
+            "nonuniform": true,
+            "digest": "5b92ba5fb6245253371b82b124e11e804365346e75a6a0dbc6619b743fdcb713"
+          },
+          {
+            "width": 12,
+            "height": 16,
+            "visible": true,
+            "nonuniform": true,
+            "digest": "4efa67c665c73d62e02458049aa65e5e1ee3c7c2ceba7f2aa3513ca325e47198"
+          }
+        ],
+        "filename": "CGWL-A55.png",
+        "links": [
+          {
+            "label": "Action 54",
+            "ref": ":epoch:4:revision:55:frame:b337cd24790fec03",
+            "focus": true
+          },
+          {
+            "label": "Action 53",
+            "ref": ":epoch:4:revision:54:frame:5396cf5f107cb69b",
+            "focus": true
+          },
+          {
+            "label": "Action 52",
+            "ref": ":epoch:4:revision:53:frame:ab0e0948d6c7acd3",
+            "focus": true
+          },
+          {
+            "label": "Action 51",
+            "ref": ":epoch:4:revision:52:frame:b26fdbb29a25fc0d",
+            "focus": true
+          },
+          {
+            "label": "Action 50",
+            "ref": ":epoch:4:revision:51:frame:31f9c9888a3b7005",
+            "focus": true
+          },
+          {
+            "label": "Action 49",
+            "ref": ":epoch:4:revision:50:frame:d5aa261611f5039e",
+            "focus": true
+          }
+        ],
+        "sequence": 55,
+        "command": "Action 55 · Down",
+        "fields": [
+          {
+            "field": "reason",
+            "status": "composed_qualified",
+            "caption": "Why",
+            "variant": "reading-4ae1432d379c10114f2a89d7cb1f6cc3473608d80d5c3d9e790117e58e64cf5c",
+            "text": "The carrier is 4 pixels above row 38. Move the dark gray shape down to that row before crossing. Returning at that height should put the carrier within reach of the green shape at (10, 42).",
+            "color": "rgb(227, 225, 223)",
+            "visible": true,
+            "composed": true,
+            "orange": false
+          },
+          {
+            "field": "expectation",
+            "status": "composed_qualified",
+            "caption": "Check",
+            "variant": "exact-d5d53b313d940c1e5126d96dece556d5e5e601569061201fa03c94b0969afaf2",
+            "text": "Check whether the carrier reaches pixel (14, 38). Check whether the carrier and the dark gray object move together.",
+            "color": "rgb(227, 225, 223)",
+            "visible": true,
+            "composed": true,
+            "orange": false
+          },
+          {
+            "field": "result",
+            "status": "composed_qualified",
+            "caption": "Observed",
+            "variant": "reading-a84b247f992601586a02ea39465fb7ab9721725465c92c235579412eb9ea4375",
+            "text": "The carrier and the dark gray shape moved down together by 4 pixels. The shape is now at (9, 33). The carrier reached row 38 and can now move toward the crossing point.",
+            "color": "rgb(227, 225, 223)",
+            "visible": true,
+            "composed": true,
+            "orange": false
+          }
+        ],
+        "level": 4
+      }
+    ]
+  },
+  "UPST": {
+    "counts": {
+      "reason": [
+        72,
+        0,
+        0
+      ],
+      "expectation": [
+        70,
+        2,
+        0
+      ],
+      "result": [
+        65,
+        7,
+        0
+      ]
+    },
+    "readings": [
+      {
+        "sequence": 26,
+        "command": "Action 26 · Click",
+        "fields": [
+          {
+            "field": "reason",
+            "status": "composed_qualified",
+            "caption": "Why",
+            "variant": "exact-ff511914665c1227fb1371b7d4811c3c04286d13d0fd8e3933c8845a65593250",
+            "text": "The passage at pixel (36, 35) can connect 1 small piece and 2 green resources. This passage keeps the reference outside the group.",
+            "color": "rgb(227, 225, 223)",
+            "visible": true,
+            "composed": true,
+            "orange": false
+          },
+          {
+            "field": "expectation",
+            "status": "prewritten",
+            "caption": "Check",
+            "text": "Prewritten explanation · Check whether the passage at column 36, row 35 opens and the small pieces use any of the reachable resources.",
+            "color": "rgb(232, 149, 56)",
+            "visible": true,
+            "composed": false,
+            "orange": true
+          },
+          {
+            "field": "result",
+            "status": "prewritten",
+            "caption": "Observed",
+            "text": "Prewritten explanation · The passage opened and the number of visible resources decreased.",
+            "color": "rgb(232, 149, 56)",
+            "visible": true,
+            "composed": false,
+            "orange": true
+          }
+        ],
+        "level": 3
+      },
+      {
+        "sequence": 43,
+        "command": "Action 43 · Click",
+        "fields": [
+          {
+            "field": "reason",
+            "status": "composed_qualified",
+            "caption": "Why",
+            "variant": "exact-cfe1b47f0bc53653e14e75295fbea41343d226a6d968da84e550cd429d0de051",
+            "text": "The passage at pixel (29, 49) can connect 2 small pieces and 1 green resource. This passage keeps the reference outside the group.",
+            "color": "rgb(227, 225, 223)",
+            "visible": true,
+            "composed": true,
+            "orange": false
+          },
+          {
+            "field": "expectation",
+            "status": "prewritten",
+            "caption": "Check",
+            "text": "Prewritten explanation · Check whether the passage at column 29, row 49 opens and the small pieces use any of the reachable resources.",
+            "color": "rgb(232, 149, 56)",
+            "visible": true,
+            "composed": false,
+            "orange": true
+          },
+          {
+            "field": "result",
+            "status": "prewritten",
+            "caption": "Observed",
+            "text": "Prewritten explanation · The passage opened and the number of visible resources decreased.",
+            "color": "rgb(232, 149, 56)",
+            "visible": true,
+            "composed": false,
+            "orange": true
+          }
+        ],
+        "level": 5
+      }
+    ]
+  }
+}
