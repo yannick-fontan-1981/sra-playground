@@ -5,6 +5,7 @@ import type { NativeBoardFocus, NativeBox, NativeFamily, NativeObservation, Nati
 import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts';
 import { sicNeedId } from './need-identity.ts';
 import { publicCompletionFrames } from './observed-role-completion.ts';
+import { scopeQuestion } from './functional-memory.ts';
 import { exhaustedGroupTests } from './group-test-exhaustion.ts';
 import { describeUnresolvedScopeReturn } from './observed-group-effects.ts';
 import { scopeChoiceRationale, scopeOptionFacts, type ScopeChoiceBasis } from './choice-scope-rationale.ts';
@@ -160,7 +161,7 @@ export function createSicSubsetExperiment(): NativeFamily<SubsetProposal> {
       const sourceChoice = scopeChoiceRationale({ basis, objective: 'find_global_response_member', hypothesis: 'one_member_causes_global_response', selected: describe(choice), compared,
         possible: current.possible, focus: scene.focus, totalSites: scene.boxes.length, knownSplits: rankedSplits.length,
         ...(narrowing && narrowingRef ? { posterior: { ...narrowing, ref: narrowingRef } } : {}) }, sourceEvidence);
-      return { status: 'proposed', kind: subsetExperimentId, choice, domain: current, key: attempt(scene.focus, choice.point),
+      return { status: 'proposed', kind: subsetExperimentId, choice, scopeQuestion:scopeQuestion(scene,choice,rows), domain: current, key: attempt(scene.focus, choice.point),
         actions: [command], steps: [{ action: command, point_binding: witness, expected_after: null,
           resolutionExplanation: { why, expected: reasons[strategy].expected, evidence: proof, choice: sourceChoice,
             ...(narrowingRef ? { primaryEvidence: narrowingRef } : {}), ...(revision ? { revision } : {}),

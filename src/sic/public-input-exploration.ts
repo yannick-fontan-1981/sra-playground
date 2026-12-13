@@ -37,6 +37,7 @@ import { navigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
 import { measureComponentTranslations } from './observed-translation.ts';
 import { componentCenterPoint } from './interior-shape-targets.ts';
+import type { SeriesSource } from './functional-memory.ts';
 import { checkSeries, compareSeries, learnSeries, type SeriesEvidence, type SeriesTest } from './series-effect.ts';
 import { compareProbeClasses, visibleControl, type ResponseSource, type Control } from './coherence-probe.ts';
 import { observedCommandFrontier, observedCommandKey as commandKey, observedCommandState as interfaceKey, oppositeDirection, rememberCommandReturn,
@@ -717,6 +718,27 @@ function visibleInputs(observation: NativeObservation, rows: NativeRows, inputs:
   return candidates;
 }
 
+function sharedSeriesTest(shared:SeriesSource, keys:readonly string[],targets:ReadonlyMap<string,VisibleInput>,
+  source:string,rows:NativeRows) {
+  const {role,owner,alternative,objection}=shared;
+  const graph={ [role.before]:[{action:role.actionTested,destination:role.after,evidence:role.evidence}] };
+  const trial=compareSeries(keys,targets,graph,source,rows,role);
+  const rival=alternative && compareSeries(keys,targets,graph,source,rows,alternative);
+  if (trial && rival && trial.action===rival.action)return;
+  const choice=trial??rival;
+  if(choice)return {...choice,producer:owner,...(objection?{objection}:{}),
+    ...(trial&&rival?{rival:rival.action}:{})};
+}
+
+// A group reader may leave the turn to an immediately available discriminating
+// trial. The public input planner must independently bind the actual command.
+export function hasSeriesAlternative(shared:SeriesSource,observation:NativeObservation,rows:NativeRows,
+  inputs:readonly NativeCommand[]) {
+  if(observation.available_action_refs.some(a=>/^ACTION[1-5]$/.test(a)))return false;
+  const targets=visibleInputs(observation,rows,inputs,false);
+  return !!sharedSeriesTest(shared,[...targets.keys()],targets,interfaceKey(observation),rows);
+}
+
 function explorationKey(observation: NativeObservation, rows: NativeRows, panel?: Proposal['panel']) {
   return panel ? commandPanelState(rows, panel, observation.available_action_refs) : interfaceKey(observation);
 }
@@ -1353,6 +1375,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         }
       }
       const peerFrontier = peerProbe ? { action: peerProbe.action, probe: peerProbe.action, depth: 0, first: null } : null;
+      const foreign=execution?.readFunctionalMemory?.()?.series;
       let inputChoice: ObservedCommandChoice | undefined;
       const frontier = projectionOnly
         ? projected ?? (recalledJoint && jointKey ? { action: jointKey, probe: jointKey, depth: 0, first: null } : null)
@@ -1369,6 +1392,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
           board => board === source ? keys : local.options[board] ?? [], deferred, choice => { inputChoice = choice; },
           !panel && source === interfaceKey(observation)
             ? tied => compareSeries(tied, candidates, local.transitions, source, rows, local.seriesEffect)
+              ?? (foreign && foreign.owner!==publicInputExplorationId ? sharedSeriesTest(foreign,tied,candidates,source,rows) : undefined)
               ?? compareProbeClasses(tied, candidates, local.transitions, source, lastChange) : undefined));
       const offer = frontier && candidates.get(frontier.action);
       if (!offer) return null;

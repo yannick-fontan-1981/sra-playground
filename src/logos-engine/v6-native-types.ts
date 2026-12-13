@@ -77,6 +77,8 @@ export interface NativeCommand {
 
 /** Family-specific witnesses remain in their original JSON fields. */
 export interface NativeProposal extends NativeRecord {
+  readonly seriesTest?: import('../sic/series-effect.ts').SeriesTest;
+  readonly scopeQuestion?: import('../sic/functional-memory.ts').ScopeQuestion;
   readonly status: string;
   readonly kind: string;
   readonly actions: readonly NativeCommand[];
@@ -191,6 +193,7 @@ export interface NativeGroundedInquiryWitness {
 
 /** Cooperative scheduling does not authorize extra actions or clear memory. */
 export interface NativeExecution {
+  readonly readFunctionalMemory?: () => import('../sic/functional-memory.ts').FunctionalView | undefined;
   readonly knownFatalCommand?: (command: NativeCommand) => number | undefined;
   readonly signal?: AbortSignal;
   readonly yieldControl: () => Promise<void>;
