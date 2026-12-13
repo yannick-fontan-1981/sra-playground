@@ -263,6 +263,22 @@ export function readFieldReviews() {
     assert.equal(seen.size,29);
   }
 
+  // S27 signs one Why at a time. A later import must preserve every existing vote.
+  const bindings27=join(three,'bindings-27.json');
+  if (existsSync(bindings27)) {
+    const review=read(bindings27);
+    assert.equal(review.schema,'sic.lot3.selected-alignment.v1');
+    for (const row of review.reviews) {
+      const id=address(row.game,row.action,'reason');
+      assert.equal(row.channel,'Why');
+      assert.ok(!records.has(id),id);
+      assert.match(row.signature,/^[a-f0-9]{64}$/);
+      put(3,bindings27,row.game,row,review.sourceSha,'why',true,row.legacy,row.text,
+        {digest:hash(row.text),signature:row.signature});
+      assert.ok(records.has(id),id);
+    }
+  }
+
   // Same independent decisions as sic-clarity-lot-4/check-review.py.
   const four=folder(4);
   const positive4=new Set(['pass','white','eligible_white','eligible_white_after_integration','candidate_white']);

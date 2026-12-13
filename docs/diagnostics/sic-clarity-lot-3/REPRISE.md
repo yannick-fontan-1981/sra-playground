@@ -2,7 +2,7 @@
 
 ## Série 27 · ELAS
 
-Base GitHub 49a59e1ad77339e3e983338f3fdd2001610330c3, site privé v407 (1f2e2f66), arbre commun e474846fc01803c90612ba77665bd5e51a5b92d8. S26 livrée par #340, bilan sur docs/sic-lot-3-livraison-s26-20261213 à 5de9c616. Reçu ELAS 49008148776, s26-native-2. Un seul Why étudié, la poursuite directe de l’alignement avec une autre sélection possible. 61 candidats sur 516 champs orange. Prochaine étape, valider chaque signature et le rendu avant intégration.
+Base GitHub 49a59e1ad77339e3e983338f3fdd2001610330c3, site privé v407 (1f2e2f66), arbre commun e474846fc01803c90612ba77665bd5e51a5b92d8. S26 livrée par #340, bilan sur docs/sic-lot-3-livraison-s26-20261213 à 5de9c616. Reçu ELAS 49008148776, s26-native-2. Un seul Why étudié, la poursuite directe de l’alignement avec une autre sélection possible. Lecteur ec49d25967bde650f3a113603797135b9de2dcf5. Le contrôle local du reçu 49008148776 vérifie 61 Why, les 804 champs et les retraits de preuves. ELAS passe à 349 blancs et 455 orange. Prochaine étape, contrôler le rendu Chromium déclenché par bindings-27.json, la continuité et les rejeux de la PR, puis intégrer et publier.
 
 ## Série 26 · Cartographie et reprise
 
