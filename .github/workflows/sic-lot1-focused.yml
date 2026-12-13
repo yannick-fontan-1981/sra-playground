@@ -49,7 +49,18 @@ jobs:
           "$RUNNER_TEMP/browser-runtime/node_modules/.bin/playwright" install chromium >> "$dir/playwright.log" 2>&1
           npm run build > "$dir/build.log" 2>&1 || { tail -32 "$dir/build.log" | cut -c1-260; exit 1; }
           sha256sum dist/index.html dist/assets/*js > "$dir/bundle.sha256"
+          git rev-parse HEAD 'HEAD^{tree}' > "$RUNNER_TEMP/site-source.txt"
+          tar cf "$RUNNER_TEMP/site.tar" dist
+          (cd "$RUNNER_TEMP" && sha256sum site.tar >> site-source.txt)
           node scripts/verify-sic-lot1-ordinary.mjs browser "$dir" REGN
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && !contains(github.event.head_commit.message, '[proposals]') }}
+        with:
+          name: lot1-verified-site-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/site-source.txt
+            ${{ runner.temp }}/site.tar
+          retention-days: 14
       - name: Check shared admissions and retained witnesses
         if: ${{ always() && !contains(github.event.head_commit.message, '[proposals]') }}
         run: |

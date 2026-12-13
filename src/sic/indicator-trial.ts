@@ -72,16 +72,32 @@ function trial(c: CapturedChoiceRationale, command: number, before: NativeRows) 
 function reading(c: CapturedChoiceRationale, t: NonNullable<ReturnType<typeof trial>>, after: NativeRows, r: DirectionalReturn) {
   const {p,source,marker,peers}=t, at=c.capturedAt, g=r.nativeCheck;
   if (g?.family!=='sic_test_prepared_effects' || g.matched!==null || g.reason!=='measure_prepared_return'
-    || g.experimentVerdict!=='undecided' || r.command!==Number(p.command.slice(6)) || r.sessionId!==t.session
+    || r.command!==Number(p.command.slice(6)) || r.sessionId!==t.session
     || r.publicBoundary?.fromState!=='NOT_FINISHED' || r.publicBoundary.state!=='NOT_FINISHED'
     || r.publicBoundary.completed!==r.publicBoundary.total || r.clickPosition
     || r.sequence!==at.sequence+1 || r.fromLevel!==at.level || r.toLevel!==at.level || r.gameOver || r.restart
     || g.observationRef!==t.session+':epoch:'+at.level+':revision:'+(t.revision+1)+':frame:'+symbolicDigest(after).slice(0,16)) return;
   const f=readPreparedReturn(g.observationFacts,at.observationRef,g.observationRef);
-  if (f?.schema!=='sic.preview-return.v1' || f.status!=='unobserved' || f.actual!==null || f.counts
+  if (f?.schema!=='sic.preview-return.v1'
     || !same(f.from,p.from) || !same(f.indicated,p.indicated) || f.peers!==peers.length) return;
   const matches=geometricComponents(after).filter(v=>v.color===source.color && v.area===source.area && role(v)===role(source));
-  if (matches.length===1+peers.length) return;
+  // A measured miss and a loss of identity have different consequences.
+  if (g.experimentVerdict==='refuted' && f.status==='contradicted' && f.actual && !same(f.actual,p.indicated)) {
+    const actual=f.actual;
+    const atReturn=matches.filter(v=>same(center(v),actual));
+    if (atReturn.length!==1 || matches.length!==peers.length+1) return;
+    const observed=atReturn[0]!;
+    if (covers(observed.bbox,p.indicated)) return;
+    const unchanged=same(p.from,actual);
+    if (unchanged && (r.changes?.totalPixels!==0 || !same(observed.mask,source.mask))) return;
+    return sentences(unchanged
+      ? action('stay',{subject:locate(source,'shape'),manner:'in place',tense:'past'})
+      : action('match',{subject:locate(observed,'shape'),object:locate(source,'shape'),tense:'past'}),
+      action('reach',{subject:such('it'),object:noun('position',{modifier:'predicted',location:pixel(p.indicated)}),negative:true,tense:'past'}),
+      action('contradict',{subject:noun('return',{article:'this'}),object:noun('prediction'),tense:'past'}));
+  }
+  if (g.experimentVerdict!=='undecided' || f.status!=='unobserved' || f.actual!==null || f.counts ||
+    matches.length===1+peers.length) return;
   const changed=(v:Part)=>v.mask.filter(([dx,dy])=>after[v.bbox[1]+dy]![v.bbox[0]+dx]!==v.color).length;
   const measurements:Clause[]=[];
   const compare=(v:Part,where:Term)=>{

@@ -257,3 +257,7 @@ Branche synchronisée à 7fd5d0d6 sur main 49a59e1a (#347), v407 déployée, sou
 ### C13 · Relecture des essais et transferts
 
 Le témoin 9f45ac11 est lancé sous 49157043823. Le rapprochement des deux arbres de départ donne e474846fc01803c90612ba77665bd5e51a5b92d8. Les 361 textes historiques sont identiques au calcul ordinaire sur la preuve scellée. Les essais directs, les retours et les indicateurs produisent 276 propositions avant relecture. Aucune signature ajoutée. Contrôler la grammaire et la projection des décisions actuelles sur la même suite de retours, puis les refus et les signatures avant Chromium.
+
+### C13 · Candidat et vérification navigateur
+
+Le témoin actif de décision distingue 25 pertes historiques (18 Check et 7 Observed). Reconstruction des producteurs avec les mêmes faits, comparée à 130 décisions du moteur courant sur les retours publics. A83 et A84 n’ont pas de décision dans le reçu initial et ne sont pas signées. Les neuf tests des deux lecteurs passent, y compris le transfert sur deux scènes, la réfutation et la perte du suivi. Cible Chromium 301 signatures, 22/23/40 replis. La qualification doit confirmer les 132 gestes, les pages L4, les images, les liens et les compteurs. Le job de propositions 49158160591 a validé les types avant les derniers ajustements.

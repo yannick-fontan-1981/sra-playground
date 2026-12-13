@@ -60,3 +60,12 @@ test('A mismatched verdict or a substituted image cannot be used as an unobserve
     assert.equal(inspect(x)!.result,undefined);
   }
 });
+
+test('A refutation requires the measured outline away from the predicted position',()=>{
+  for (const n of [3,41,56,57]) {
+    const x=sample(n);
+    assert.match(renderSentence(inspect(x).result,x.publicBefore.palette),/contradicted the prediction/);
+    x.receipt.nativeCheck.observationFacts.actual=x.choice.facts.preview.indicated;
+    assert.equal(inspect(x).result,undefined);
+  }
+});

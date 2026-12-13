@@ -23,7 +23,10 @@ const within = (rows:Rows) => (p:Part) => p.area>=4 && p.area*4<rows.length*rows
 // An anchor is a place to look, never a claim of control. Prefer distinctive
 // masks over a repeated indicator or an enclosing rectangular background.
 function anchors(before:Rows) {
-  const parts=geometricComponents(before).filter(within(before));
+  const areaByInk = new Map<number,number>();
+  for (const row of before) for (const ink of row) areaByInk.set(ink,(areaByInk.get(ink)??0)+1);
+  const parts=geometricComponents(before).filter(within(before))
+    .filter(p=>(areaByInk.get(p.color)??0)*4<before.length*before[0]!.length);
   const unique=parts.filter(a=>!a.rectangular && parts.filter(b=>matches(a,b)).length===1)
     .sort((a,b)=>a.area-b.area);
   const first=unique[0];
@@ -36,7 +39,7 @@ function purpose(c:Choice,id:number,before:Rows):Trial|undefined {
   if (!Number.isInteger(id) || id<1 || id>4 || c.continuation || c.capturedAt.stepIndex!==0
     || c.evidence[0]!==c.capturedAt.observationRef) return;
   const press=input(id), op='ACTION'+id, f=c.facts;
-  const learn=action('test',{object:press,purpose:check(action('move',{subject:press,object:noun('shape',{article:'a'})}))});
+  const learn=action('use',{object:press,purpose:check(action('move',{subject:noun('shape',{article:'a'})}))});
   const witness=c.evidence[1];
   const earlier=witness && witness.split(':revision:')[0]===c.capturedAt.observationRef.split(':revision:')[0]
     && Number(witness.split(':revision:')[1]?.split(':')[0]) < Number(c.capturedAt.observationRef.split(':revision:')[1]?.split(':')[0]);
@@ -47,7 +50,7 @@ function purpose(c:Choice,id:number,before:Rows):Trial|undefined {
     const other=key(available.find(a=>a!==op)!)!;
     if (c.criterion==='controls.first_unmeasured' && !prior && available[0]===op) {
       return {reason:relate('so',action('rank',{subject:noun('testOrder'),object:press,state:'first'}),
-        action('record',{object:noun('response'),purpose:action('compare',{object:pair(effect(press),effect(other))})}),'comma')};
+        action('test',{object:press,purpose:action('compare',{object:noun('response'),destination:{preposition:'with',term:effect(other)}})}),'comma')};
     }
     if (c.criterion!=='controls.compare_observed_motion' || !earlier || !prior || prior.command===op ||
       !available.includes(prior.command) || prior.from?.length!==4 || prior.to?.length!==4 ||
@@ -63,7 +66,7 @@ function purpose(c:Choice,id:number,before:Rows):Trial|undefined {
   if (c.criterion==='prepared.return_to_open_experiment') {
     const route=f.frontier as {question?:{probe:string;target:number;arrival?:unknown;use?:unknown};next:number;use:boolean;after:boolean}|undefined;
     const q=route?.question, pending=q && key(q.probe);
-    if (!q || !pending || q.arrival || q.use || !earlier || f.phase!=='frontierRoute' || f.offset!==0 ||
+    if (!route || !q || !pending || q.arrival || q.use || !earlier || f.phase!=='frontierRoute' || f.offset!==0 ||
       f.rule!=='unmeasured_control_at_reachable_configuration' || f.a!==op || f.b!==op ||
       !natural(q.target) || !natural(route.next) || route.use!==false || route.after!==false) return;
     const end=q.target===route.next;
@@ -86,14 +89,13 @@ function purpose(c:Choice,id:number,before:Rows):Trial|undefined {
       destination:{preposition:'in',term:here}}),learn,'comma')};
     if (!earlier || target) return;
     const pending=key(q.probe)!;
-    const first=action('require',{subject:noun('route',{modifier:'known'}),
-      object:count('step',depth,undefined,'known'),destination:{preposition:'before',term:test(pending)}});
-    return {depth,witness,pending,reason:sentences(first,action('use',{object:press,
-      purpose:action('restore',{object:noun('arrangement',{modifier:depth===1?'required':'next'})})}))};
+    const restore=action('use',{object:press,purpose:action('restore',{object:noun('layout',{modifier:depth===1?'required':'next'})})});
+    const legs=action('remain',{subject:count('step',depth,undefined,'known'),destination:{preposition:'before',term:test(pending)}});
+    return {depth,witness,pending,reason:relate('so',legs,restore,'comma')};
   }
   const alt=q.alternative && key(q.alternative), next=q.nearestAlternatives[0];
   if (depth || !alt || q.alternative===op || q.otherInputs!==1 || q.nearestAlternatives.length!==1
-    || peer?.command?.action_ref!==q.alternative || peer?.box || next?.action!==q.alternative
+    || peer?.command?.action_ref!==q.alternative || peer?.box || !next || next.action!==q.alternative
     || next.returns!==q.alternativeReturns || next.deferred!==false) return;
   const tests=(n:number)=>n?count('test',n,undefined,'recorded'):noun('test',{article:'no',modifier:'recorded'});
   if (c.criterion==='input.fewer_returns' && q.criterion==='fewer_returns' && q.witnessedReturns<q.alternativeReturns) {
@@ -102,13 +104,14 @@ function purpose(c:Choice,id:number,before:Rows):Trial|undefined {
       action('use',{object:press,purpose:action('test',{object:noun('response'),destination:{preposition:'in',term:here}})}))};
   }
   if (c.criterion==='input.encounter_order.input_order' && q.criterion==='encounter_order' && q.witnessedReturns===q.alternativeReturns) {
-    const tied=action('have',{subject:pair(press,alt),object:tests(q.witnessedReturns),...(q.witnessedReturns?{manner:'each' as const}:{})});
+    const tied=action('have',{subject:pair(press,alt),object:q.witnessedReturns?tests(q.witnessedReturns):noun('test',{article:'no',modifier:'recorded',plural:true}),...(q.witnessedReturns?{manner:'each' as const}:{})});
     return {reason:sentences(relate('so',tied,action('rank',{subject:noun('testOrder'),object:press,state:'first'}),'comma'),
       check(action('move',{subject:press,object:noun('shape',{article:'a'}),destination:{preposition:'in',term:here}})))};
   }
 }
 
 export function directionalTrial(c:Choice,cmd:{id:number},before:Rows,after?:Rows,r?:DirectionalReturn) {
+  if (!c.capturedAt || !c.evidence?.length || !before[0]?.length || before.some(row=>row.length!==before[0]!.length)) return;
   if (!/^(input\.|controls\.|prepared\.return_to_open_experiment$)/.test(c.criterion)) return;
   const trial=purpose(c,cmd.id,before);
   if (!trial) return;
@@ -124,7 +127,10 @@ export function directionalTrial(c:Choice,cmd:{id:number},before:Rows,after?:Row
     ...(!pending ? [check(action('change',{subject:noun('command',{plural:true,modifier:'available'})}))] : []));
   const intent={reason,expectation,result:undefined as Clause|undefined};
   const g=r?.nativeCheck;
-  if (!after || !g || !first || r?.command!==cmd.id || g.matched===false || !g.boardFingerprint ||
+  if (!after || !g || !first || r?.command!==cmd.id || r.restart || r.gameOver || r.clickPosition ||
+    r.fromLevel!==r.toLevel || r.fromLevel!==c.capturedAt.level || r.sequence!==c.capturedAt.sequence+1 ||
+    g.family!==(prepared?'sic_test_prepared_effects':c.criterion.startsWith('controls.')?'sic_compare_available_controls':'sic_public_input_exploration') ||
+    g.matched===false || !g.boardFingerprint ||
     !g.observationRef?.endsWith(':frame:'+g.boardFingerprint) ||
     g.reason!==(prepared?'measure_prepared_return':c.criterion.startsWith('controls.')?'observe_response_to_available_input':'observed_public_input_return')) return intent;
   if (pending && (!witness?.endsWith(':frame:'+g.boardFingerprint) || (depth && g.matched!==true))) return intent;

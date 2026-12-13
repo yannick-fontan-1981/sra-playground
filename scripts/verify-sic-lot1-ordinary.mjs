@@ -499,7 +499,7 @@ if (task==='plan') {
   assert.deepEqual([total.levels,total.actions,total.reset,total.composed+total.orange,total.absent],
     request.mode==='pilot'?[6,630,0,1890,0]:[136,3886,1,11661,0]);
   if(request.mode==='all') {
-    const gain=read(root+'campaign-12/request.json').signed+read(root+'campaign-13/request.json').signed;
+    const gain=read(root+'campaign-12/request.json').signed+read(root+'campaign-13/request.json').historicalGain;
     assert.deepEqual([total.composed,total.orange],[6868+gain,4793-gain]);
   }
   const output={sha,request,total,peak,replayMs,wallMs:Math.max(...results.map(x=>x.end))-Math.min(...results.map(x=>x.start)),results};

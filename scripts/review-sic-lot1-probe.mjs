@@ -10,6 +10,33 @@ import { captureReading, ordinaryPresentation, trialCandidate } from '../src/sic
 import { resultClauses } from '../src/sic/resolution-language-en.ts';
 import { controlHoldingClause } from '../src/sic/control-language-en.ts';
 
+import { preparedChoiceRationale } from '../src/sic/choice-prepared-rationale.ts';
+import { inputChoiceRationale } from '../src/sic/choice-input-rationale.ts';
+import { selectorChoice } from '../src/sic/selector-evidence.ts';
+import { captureChoiceRationale } from '../src/sic/choice-rationale.ts';
+
+// Regenerate only the two producers that evolved since the retained native run.
+// Facts, ordering, landmarks and the original decision image precede the command.
+function live(c,before,palette) {
+  if (!c) return c;
+  const at=c.capturedAt,f=c.facts;
+  let produced;
+  if (c.criterion.startsWith('input.')) {
+    const q=f.comparison, candidates=new Map();
+    if (f.target) candidates.set(q.probe,f.target);
+    if (f.peer) candidates.set(q.alternative,f.peer);
+    produced=inputChoiceRationale(q,f.depth,f.previousChange,candidates,c.evidence,'current',palette,before);
+  } else if (c.criterion==='prepared.recheck_witnessed_preview') {
+    const p={...f.preview,gesture:{op:f.preview.command},before:at.observationRef};
+    produced=selectorChoice(preparedChoiceRationale({...f,witnessedPreview:p},0,c.evidence,undefined,before),before,at.observationRef);
+  } else return c;
+  const captured=captureChoiceRationale(produced,at,c.continuation);
+  assert.ok(captured);
+  assert.deepEqual(captured.evidence,c.evidence);
+  assert.equal(captured.criterion,c.criterion);
+  return captured;
+}
+
 const dir = process.argv[2];
 const base = 'public/sic-lot-1-review/campaign-2/';
 const hash = data => createHash('sha256').update(data).digest('hex');
@@ -19,7 +46,7 @@ const fields = ['reason','expectation','result'];
 const reviewed = load('src/sic/probe-reading-reviews.json');
 const used = new Set(), rows = [];
 assert.deepEqual([...new Set(reviewed)].sort(), reviewed);
-for (const [gameCode,expected] of Object.entries({REGN:[130,113,118]})) {
+for (const [gameCode,expected] of Object.entries({REGN:[130,131,125]})) {
   const raw = unpack('viewer/' + gameCode.toLowerCase()), v = JSON.parse(raw);
   const patch = unpack('tenth/' + gameCode), seal = JSON.parse(patch);
   assert.equal(hash(patch), load('src/sic-lot-1-tenth-seals.json')[gameCode]);
@@ -32,14 +59,15 @@ for (const [gameCode,expected] of Object.entries({REGN:[130,113,118]})) {
   const classes = {}, outcomes = [];
   const knownEvidence = new Set(), before = [0,0,0], after = [0,0,0], candidates = [0,0,0];
   for (const step of v.levels.flatMap(l=>l.timeline)) {
-    const action=step.action, i=action-1, x=proof.examples[i], choice=step.choice;
+    const action=step.action, i=action-1, x=proof.examples[i], choice=live(step.choice,x.publicBefore.frame,v.palette);
     assert.equal(x.sequence,action);
     assert.deepEqual(x.command,v.actions[i].command);
     assert.deepEqual(x.publicBefore.frame,v.actions[i].before);
     assert.deepEqual(x.publicAfter.frame,v.actions[i].after);
     if (choice) assert.ok(x.machineChecks.capturedBeforeCommand && x.machineChecks.evidenceAvailableBeforeCommand);
-    assert.deepEqual(x.choice??null,choice??null);
+    assert.deepEqual(x.choice??null,step.choice??null);
     assert.equal(!!step.decisionBoard,!!choice);
+    if (choice && process.env.C13_CHECK) assert.equal(JSON.stringify(choice??null),JSON.stringify(load(process.env.C13_CHECK)[i]?.choice??null),'live '+action);
     if (choice) knownEvidence.add(choice.capturedAt.observationRef);
     const intent = captureReading(choice,x.receipt,x.publicBefore.frame);
     const full = captureReading(choice,x.receipt,x.publicBefore.frame,x.publicAfter.frame,x.publicAfter.frames);
