@@ -273,3 +273,7 @@ Les passages 49158737757 et 49159111670 ont obtenu WIN et 110/22, 109/23 et 92/4
 ### C13 · Qualification et intégration de #350
 
 La tête 5259c6d1 est qualifiée par Chromium 141 (49161205654, archive 16697365144). WIN depuis L1, 132 gestes, 311 champs composés et 85 orange, 564 liens suivis, 301 changements dont 25 réadmissions historiques. Les 11 tâches de rejeu strict 49161209991 passent. La fusion concurrente #350 avance main à b070125c21fde42742e332a56dfaf4891d00baa9. Ses 26 fichiers sont disjoints des 27 de la PR #352. Recompiler et vérifier le parcours sur cet ensemble avant livraison. Les contrôles de continuité et de rejeux du nouveau candidat feront foi.
+
+### C13 · Publication v409 · contrôle privé en cours
+
+PR #352 fusionnée au de98078520e6f097c1e9edcd7dafca1942df3e04 sur main après #350. Candidat 541bf7ef5f0c1d083e292a9677411e41ca8e88b4 contrôlé par Chromium 141, 49165010533 et archive 16698701053. Les 396 champs correspondent à 5259c6d1, couleurs et statuts compris. Les rejeux stricts 49165015816 et la continuité 49165015780 ont réussi. Publication privée v409 réussie avec accès identiques, source 704f0954f7236f99fcc628e645dec0eb3084f6a5, arbre e47357202961ce7c5b8679ce2febc29e06f10aa9 commun à la production et à GitHub. Vérifier sur le domaine privé le parcours de L1 à L6 et sa chronologie complète, puis contrôler les exécutions postfusion 49169753109 et 49169753087.
