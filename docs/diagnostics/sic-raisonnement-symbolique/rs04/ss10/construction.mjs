@@ -81,7 +81,9 @@ export function construire({ scene, shape, memory, o, encode, toAxis, remaining 
   };
   const order = choisir(m, start, trace, { bca: mode !== 'sans-bca', voix: mode !== 'sans-iv' });
   trace.ordre = order;
-  if (trace.ambigu || trace.limite) {
+  // En cas d'égalité, aucune contrainte d'ordre. Le même moteur physique
+  // peut toujours trouver une solution sans trancher entre les hypothèses.
+  if (trace.limite) {
     signaler(trace);
     return;
   }

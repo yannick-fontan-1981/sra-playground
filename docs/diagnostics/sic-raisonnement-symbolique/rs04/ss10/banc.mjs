@@ -2,7 +2,7 @@
 import { registerHooks } from 'node:module';
 import { writeFileSync, existsSync } from 'node:fs';
 import assert from 'node:assert/strict';
-const [bras, sortie, cap = '150', jeu = '10'] = process.argv.slice(2);
+const [bras, sortie, cap = '150', jeu = '10', partage = 'strict'] = process.argv.slice(2);
 assert.ok(['150', '160'].includes(cap));
 assert.ok(['publié', 'pilote', 'complet', 'sans-bca', 'sans-iv'].includes(bras) && sortie && !existsSync(sortie));
 const expérience = !['publié', 'pilote'].includes(bras);
@@ -10,6 +10,7 @@ assert.ok(
   jeu === '10' ||
     (expérience && ['11', 'variantes', 'pénurie', 'extension', 'combiné', 'transfert'].includes(jeu)),
 );
+assert.ok(['strict', 'égal'].includes(partage));
 const traces = [];
 const entrées = new Set();
 globalThis.départ = (o, h) => {
@@ -47,6 +48,8 @@ const hook = registerHooks({
     }
     if (url === new URL('../transfert/banc.mjs', import.meta.url).href) {
       edit("['7','150']", "['8','" + cap + "']");
+      // Seule la seconde tentative dispose du même quota que la première.
+      if (expérience && partage === 'égal') edit('maxNodes:options.maxNodes-premier,', 'maxNodes:premier,');
       if (expérience) edit('const {preparer}=', 'await globalThis.brancher();const {preparer}=');
     }
     return r;
