@@ -7,6 +7,8 @@ import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-
 import { sicNeedId } from './need-identity.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { describeUnresolvedScopeReturn, measureGroupResponse, observeVisibleScope, type VisibleScope } from './observed-group-effects.ts';
+import { hasSeriesAlternative } from './public-input-exploration.ts';
+import { scopeQuestion, reuseScope } from './functional-memory.ts';
 import { exhaustedGroupTests } from './group-test-exhaustion.ts';
 import { scopeChoiceRationale, scopeOptionFacts, type ScopeChoiceBasis, type ScopeChoiceFacts } from './choice-scope-rationale.ts';
 
@@ -108,7 +110,7 @@ export function createSicLearnScopeEffects(family = learnScopeEffectsId): Native
   const readScene = (rows: NativeRows): Scene | null => fromVisibleGroups
     ? observeVisibleScope(rows) : measureSubsetScene(rows) as Scene | null;
   let memory: State | null = null;
-  let exhausted: ReturnType<typeof exhaustedGroupTests> = null;
+  let exhausted: NativeRecord | null = null;
   let decide: NativeProgramHandle | undefined;
   return {
     id: family,
@@ -128,13 +130,31 @@ export function createSicLearnScopeEffects(family = learnScopeEffectsId): Native
       };
       if (local.hypothesisRefuted) return null;
       let sourceFacts: ScopeChoiceFacts | undefined;
-      const choice = choose(scene, local, facts => { sourceFacts = facts; });
+      const shared = execution?.readFunctionalMemory?.();
+      if(shared?.series && hasSeriesAlternative(shared.series,observation,rows,_inputs))return null;
+      const transfers = [];
+      let choice = choose(scene, local, facts => { sourceFacts = facts; });
+      // Consult the other strategy only for actual, otherwise eligible probes.
+      // The original tried list stays owned by this family.
+      const tried = local.tried.slice();
+      while (choice && shared?.tests.length && !choice.mode) {
+        const receipt = reuseScope(shared,family,scopeQuestion(scene,choice,rows));
+        if (!receipt) break;
+        transfers.push(receipt);
+        tried.push(choice.key);
+        choice = choose(scene, {...local,tried}, facts => { sourceFacts = facts; });
+      }
+      if (!choice && transfers.length) {
+        exhausted = { reason:'shared_scope_receipts', observation_ref:observation.observation_ref,
+          frame_hash:observation.frame_hash, level_epoch:observation.level_epoch, release_authority:false, transfers };
+        return null;
+      }
       if (!choice) {
         exhausted = exhaustedGroupTests(observation, local.tried.length, local.possible.length, local.lastAttemptRef);
         return null;
       }
       const ref = observation.observation_ref;
-      const prior = [...new Set([choice.support, ...local.refs].filter((value): value is string => !!value && value !== ref))];
+      const prior = [...new Set([choice.support, ...local.refs, ...transfers.flatMap(t=>[t.before,t.after])].filter((value): value is string => !!value && value !== ref))];
       const evidence: [string, ...string[]] = [ref, ...prior];
       const mode = execution?.reasoningMode ?? 'exploration';
       const offer = { input: 'ACTION6', expected: choice.point, evidence };
@@ -160,6 +180,7 @@ export function createSicLearnScopeEffects(family = learnScopeEffectsId): Native
       const sourceChoice = scopeChoiceRationale(sourceFacts!, sourceEvidence);
       return {
         status: 'proposed', kind: family, local, scene, choice, needId: need.id,
+        scopeQuestion:scopeQuestion(scene,choice,rows), ...(transfers.length ? {functionalTransfers:transfers} : {}),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions: [action],
         steps: [{ action, point_binding: witness, expected_after: null, resolutionExplanation: {
           ...explainScopeChoice(choice, local.possible),

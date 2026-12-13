@@ -1,0 +1,40 @@
+{
+  "niveaux": 708,
+  "changements": [
+    {
+      "jeu": "CATR",
+      "niveau": 1,
+      "avant": 32,
+      "apres": 30,
+      "empreinteAvant": "d6f100c323f97338891f97083e36710126100e1b47f4f8001afc8f43fb464113",
+      "empreinteApres": "d8ad58ebd7b211ac37260bb22cb6c1918cfab163184ed746dd6165ab32217f04"
+    },
+    {
+      "jeu": "UPST",
+      "niveau": 1,
+      "avant": 19,
+      "apres": 18,
+      "empreinteAvant": "322b254726094963602be61039fa08dbe58ec9a27e63160d33d3a65c37265447",
+      "empreinteApres": "e1431e8d8db991bd774afbdcfadf00a5dea63bca1eee6df269460933c4105668"
+    }
+  ],
+  "reprises": {
+    "SS01": {
+      "reset": 1,
+      "undo": 0
+    },
+    "SS04": {
+      "reset": 1,
+      "undo": 0
+    },
+    "SS08": {
+      "reset": 1,
+      "undo": 0
+    },
+    "SS09": {
+      "reset": 2,
+      "undo": 0
+    }
+  },
+  "jeuxIdentiques": 107
+}

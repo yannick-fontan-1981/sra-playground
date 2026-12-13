@@ -1,0 +1,766 @@
+{
+  "cas": [
+    {
+      "nom": "horizontal",
+      "masque": [
+        1,
+        2,
+        4,
+        6,
+        7
+      ],
+      "décalage": 3,
+      "h": true,
+      "v": false,
+      "interfaceJeu": [
+        1,
+        2,
+        4,
+        3,
+        5
+      ],
+      "crédit": 1,
+      "gestes": 47,
+      "réorientations": 0,
+      "preuves": [
+        {
+          "retour": "horizontal:epoch:1:revision:3:frame:8bd21e99018a74f0",
+          "retenus": [
+            "champ-collectif",
+            "champ"
+          ]
+        },
+        {
+          "retour": "horizontal:epoch:1:revision:18:frame:f715f055f5332158",
+          "retenus": [
+            "marche",
+            "poussée",
+            "traction",
+            "échange",
+            "champ-court"
+          ]
+        },
+        {
+          "retour": "horizontal:epoch:1:revision:19:frame:4913ada25a86b028",
+          "retenus": [
+            "marche",
+            "poussée",
+            "traction",
+            "échange"
+          ]
+        },
+        {
+          "retour": "horizontal:epoch:1:revision:20:frame:9cf8286c9af82567",
+          "retenus": [
+            "échange"
+          ]
+        },
+        {
+          "retour": "horizontal:epoch:1:revision:30:frame:70405d0932116d0c",
+          "retenus": [
+            "champ-collectif"
+          ]
+        }
+      ],
+      "tickets": [
+        {
+          "actionId": 6,
+          "data": {
+            "x": 18,
+            "y": 21
+          },
+          "hash": "e807f387b0f685ff",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 4,
+          "data": {},
+          "hash": "8bd21e99018a74f0",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 4,
+          "data": {},
+          "hash": "fd4b78fd91cd7442",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 4,
+          "data": {},
+          "hash": "7813cdd89f57e6f5",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 4,
+          "data": {},
+          "hash": "bdb92e40bd419af8",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 2,
+          "data": {},
+          "hash": "747a18a2c6f49e35",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 2,
+          "data": {},
+          "hash": "1d28f96abc6abb40",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 6,
+          "data": {
+            "x": 9,
+            "y": 12
+          },
+          "hash": "ce73b5f4ca065ed0",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 4,
+          "data": {},
+          "hash": "a54b5c19b798820c",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 4,
+          "data": {},
+          "hash": "08c122275ae91d50",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 4,
+          "data": {},
+          "hash": "bb8010995ffc7e97",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 4,
+          "data": {},
+          "hash": "8927570e8b3d2173",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 4,
+          "data": {},
+          "hash": "e6a3be4be1d6473a",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 2,
+          "data": {},
+          "hash": "21f357bb70f37b4d",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 2,
+          "data": {},
+          "hash": "28f7d77ddd2ce44d",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 2,
+          "data": {},
+          "hash": "0120a7792a7e0a6b",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 2,
+          "data": {},
+          "hash": "f715f055f5332158",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 2,
+          "data": {},
+          "hash": "4913ada25a86b028",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 4,
+          "data": {},
+          "hash": "9cf8286c9af82567",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 2,
+          "data": {},
+          "hash": "eb739dafd2878f2d",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 2,
+          "data": {},
+          "hash": "5c18f44f6eef4a4e",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 2,
+          "data": {},
+          "hash": "e36e8f5aa8d964f3",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 2,
+          "data": {},
+          "hash": "ae81a562d943de7f",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 6,
+          "data": {
+            "x": 24,
+            "y": 27
+          },
+          "hash": "72ae0db919888092",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 4,
+          "data": {},
+          "hash": "131535def6964d6c",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 4,
+          "data": {},
+          "hash": "1e8f737c241f3977",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 2,
+          "data": {},
+          "hash": "7ccb1f6257296d1c",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 2,
+          "data": {},
+          "hash": "9fc76ffdb38857de",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 2,
+          "data": {},
+          "hash": "70405d0932116d0c",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 3,
+          "data": {},
+          "hash": "792359f00d09c446",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 3,
+          "data": {},
+          "hash": "ebefd710b5258116",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 3,
+          "data": {},
+          "hash": "0875bbab9d8cc45c",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 3,
+          "data": {},
+          "hash": "733890eca50d7086",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 3,
+          "data": {},
+          "hash": "fa9dd1b8b0719eb9",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 2,
+          "data": {},
+          "hash": "2a3c74ccc40d25bf",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 2,
+          "data": {},
+          "hash": "d7afd4eb44b5c95a",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 2,
+          "data": {},
+          "hash": "6198b8846358e0b3",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 6,
+          "data": {
+            "x": 30,
+            "y": 42
+          },
+          "hash": "a021c660d953063e",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 1,
+          "data": {},
+          "hash": "a0ab11ceb0f3c252",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 1,
+          "data": {},
+          "hash": "7d3a5bd16f563be1",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 3,
+          "data": {},
+          "hash": "b0d626134e04974a",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 3,
+          "data": {},
+          "hash": "7563ee3049d63ada",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 3,
+          "data": {},
+          "hash": "9147d86bec8f10ec",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 3,
+          "data": {},
+          "hash": "73b3f84df94e6241",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 2,
+          "data": {},
+          "hash": "0ca2896895bfc3cb",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 2,
+          "data": {},
+          "hash": "38590ef7a0359565",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 3,
+          "data": {},
+          "hash": "a258bcf172965fc8",
+          "verdict": "official_boundary"
+        }
+      ]
+    },
+    {
+      "nom": "vertical",
+      "masque": [
+        0,
+        1,
+        4,
+        7,
+        8
+      ],
+      "décalage": 5,
+      "h": false,
+      "v": true,
+      "interfaceJeu": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "crédit": 1,
+      "gestes": 49,
+      "réorientations": 1,
+      "preuves": [
+        {
+          "retour": "vertical:epoch:1:revision:3:frame:29c826d8a8c7b593",
+          "retenus": [
+            "champ-collectif",
+            "champ"
+          ]
+        },
+        {
+          "retour": "vertical:epoch:1:revision:20:frame:70d4b3a104a03e4c",
+          "retenus": [
+            "marche",
+            "poussée",
+            "traction",
+            "échange",
+            "champ-court"
+          ]
+        },
+        {
+          "retour": "vertical:epoch:1:revision:21:frame:d21531cb10f245a5",
+          "retenus": [
+            "marche",
+            "poussée",
+            "traction",
+            "échange"
+          ]
+        },
+        {
+          "retour": "vertical:epoch:1:revision:22:frame:85c806c38b98e71b",
+          "retenus": [
+            "échange"
+          ]
+        },
+        {
+          "retour": "vertical:epoch:1:revision:32:frame:d6442a8279503638",
+          "retenus": [
+            "champ-collectif"
+          ]
+        }
+      ],
+      "tickets": [
+        {
+          "actionId": 6,
+          "data": {
+            "x": 18,
+            "y": 21
+          },
+          "hash": "a7905b5b6a94fef8",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 4,
+          "data": {},
+          "hash": "29c826d8a8c7b593",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 4,
+          "data": {},
+          "hash": "474dbec57f27bade",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 4,
+          "data": {},
+          "hash": "eade1e99e9dfc5ae",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 4,
+          "data": {},
+          "hash": "9718af03d858f30d",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 1,
+          "data": {},
+          "hash": "1be04c4d09db5478",
+          "verdict": "motion_contradicted"
+        },
+        {
+          "actionId": 2,
+          "data": {},
+          "hash": "6cb1f5ad393b5123",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 2,
+          "data": {},
+          "hash": "be76c0a6d21b0fd3",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 2,
+          "data": {},
+          "hash": "90a278f31f64036c",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 6,
+          "data": {
+            "x": 9,
+            "y": 12
+          },
+          "hash": "73e49cf50b76c9cf",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 4,
+          "data": {},
+          "hash": "1c70cc5f9c758f97",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 4,
+          "data": {},
+          "hash": "f93a5f59ed6466ab",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 4,
+          "data": {},
+          "hash": "77d70cb6c0d9ad75",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 4,
+          "data": {},
+          "hash": "71c026aa2fd6f140",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 4,
+          "data": {},
+          "hash": "52431cf0d8c86172",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 2,
+          "data": {},
+          "hash": "8153a04c19559114",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 2,
+          "data": {},
+          "hash": "7f87db7598e8ad58",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 2,
+          "data": {},
+          "hash": "ef56e1ab02075437",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 2,
+          "data": {},
+          "hash": "70d4b3a104a03e4c",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 2,
+          "data": {},
+          "hash": "d21531cb10f245a5",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 4,
+          "data": {},
+          "hash": "85c806c38b98e71b",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 2,
+          "data": {},
+          "hash": "9b7ed4e87dc3fbbc",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 2,
+          "data": {},
+          "hash": "4c8f890bc4f4d412",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 2,
+          "data": {},
+          "hash": "f6d55f74fbdbcef9",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 2,
+          "data": {},
+          "hash": "e6b8e3ee2ae59fdd",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 6,
+          "data": {
+            "x": 24,
+            "y": 27
+          },
+          "hash": "afbda3abfbfe98d9",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 4,
+          "data": {},
+          "hash": "4dcff5fec90f1955",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 4,
+          "data": {},
+          "hash": "366d52bd94ef6e8c",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 2,
+          "data": {},
+          "hash": "f578441c8b4dda87",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 2,
+          "data": {},
+          "hash": "4221e9073961068b",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 2,
+          "data": {},
+          "hash": "d6442a8279503638",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 3,
+          "data": {},
+          "hash": "5522d33f231fe575",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 3,
+          "data": {},
+          "hash": "8611ff50bac36258",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 3,
+          "data": {},
+          "hash": "c800e64d30160263",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 3,
+          "data": {},
+          "hash": "6154f98eac3b456a",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 3,
+          "data": {},
+          "hash": "211df50780d4a0ba",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 2,
+          "data": {},
+          "hash": "02f88f1ba106f18b",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 2,
+          "data": {},
+          "hash": "d291b168376fe435",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 2,
+          "data": {},
+          "hash": "38e05d47c2feff6a",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 6,
+          "data": {
+            "x": 30,
+            "y": 42
+          },
+          "hash": "7e4bb64ececf47a7",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 1,
+          "data": {},
+          "hash": "9da0cc37b917b17c",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 1,
+          "data": {},
+          "hash": "519aaaf67aeafbd4",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 3,
+          "data": {},
+          "hash": "0b24d8b66d5bbc12",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 3,
+          "data": {},
+          "hash": "02e6c68f9a10fe50",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 3,
+          "data": {},
+          "hash": "7a3b139123b6685a",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 3,
+          "data": {},
+          "hash": "5758b3f3024865e6",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 2,
+          "data": {},
+          "hash": "45488c7c3d7a87fa",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 2,
+          "data": {},
+          "hash": "cd5c317b258c4777",
+          "verdict": "motion_observed"
+        },
+        {
+          "actionId": 3,
+          "data": {},
+          "hash": "7d9ec1d8282a2e7c",
+          "verdict": "official_boundary"
+        }
+      ]
+    }
+  ],
+  "ambigu": {
+    "verdicts": {
+      "liaison": "suspended",
+      "indépendant": "suspended"
+    },
+    "retenus": [],
+    "suspendus": [
+      "liaison",
+      "indépendant"
+    ]
+  },
+  "contredit": {
+    "verdicts": {
+      "liaison": "contradicted",
+      "indépendant": "confirmed"
+    },
+    "retenus": [
+      "indépendant"
+    ],
+    "suspendus": []
+  },
+  "nonDiscriminant": {
+    "verdicts": {
+      "a": "confirmed",
+      "b": "confirmed"
+    },
+    "retenus": [
+      "a",
+      "b"
+    ],
+    "suspendus": []
+  }
+}

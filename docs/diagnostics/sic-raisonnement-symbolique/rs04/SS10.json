@@ -1,0 +1,586 @@
+{
+  "jeu": "SS10",
+  "entrée": "d48c20eb8f7c23be",
+  "préfixe": "e6e9bb49fefbe6c6e2693a71f09f93a666f9ecaca5d78b86b230fb0df274b2fa",
+  "analyse": [
+    {
+      "mode": "A",
+      "niveaux": [
+        73,
+        114,
+        62,
+        40,
+        18,
+        73,
+        82
+      ],
+      "crédit": true,
+      "total": 462,
+      "reprises": 1,
+      "continus": 59,
+      "recherches": [
+        45926
+      ],
+      "empreinte": "83806fa196b056857cb385911c4edb01ef88ab7dc88f811887a2a698ce39a4ff",
+      "contrôle": "OK",
+      "physique": {
+        "piston": 3,
+        "crossing": 4,
+        "stone push": 3
+      },
+      "aprèsActivation": [
+        [
+          20,
+          1,
+          "pull",
+          "case(8,6)",
+          "case(9,6)"
+        ],
+        [
+          49,
+          1,
+          "pull",
+          "case(10,3)",
+          "case(11,3)"
+        ],
+        [
+          50,
+          1,
+          "pull",
+          "case(11,3)",
+          "case(12,3)"
+        ],
+        [
+          53,
+          1,
+          "pull",
+          "case(12,3)",
+          "case(12,4)"
+        ],
+        [
+          54,
+          1,
+          "pull",
+          "case(12,4)",
+          "case(12,5)"
+        ],
+        [
+          55,
+          1,
+          "pull",
+          "case(12,5)",
+          "case(12,6)"
+        ],
+        [
+          56,
+          1,
+          "pull",
+          "case(12,6)",
+          "case(12,7)"
+        ],
+        [
+          57,
+          1,
+          "pull",
+          "case(12,7)",
+          "case(12,8)"
+        ],
+        [
+          58,
+          1,
+          "pull",
+          "case(12,8)",
+          "case(12,9)"
+        ],
+        [
+          59,
+          1,
+          "pull",
+          "case(12,9)",
+          "case(12,10)"
+        ],
+        [
+          60,
+          1,
+          "pull",
+          "case(12,10)",
+          "case(12,11)"
+        ],
+        [
+          62,
+          0,
+          "push",
+          "case(12,11)",
+          "case(13,11)"
+        ],
+        [
+          63,
+          0,
+          "push",
+          "case(13,11)",
+          "case(14,11)"
+        ],
+        [
+          66,
+          0,
+          "push",
+          "case(14,11)",
+          "case(14,10)"
+        ],
+        [
+          67,
+          0,
+          "push",
+          "case(14,10)",
+          "case(14,9)"
+        ],
+        [
+          68,
+          0,
+          "push",
+          "case(14,9)",
+          "case(14,8)"
+        ]
+      ]
+    },
+    {
+      "mode": "B",
+      "niveaux": [
+        73,
+        114,
+        62,
+        40,
+        18,
+        73,
+        150
+      ],
+      "crédit": false,
+      "total": 530,
+      "reprises": 1,
+      "continus": 0,
+      "recherches": [
+        65000
+      ],
+      "empreinte": "5798cf9e971264c6cd0a21e23b213ed6321bf489e97bcc224e1972231cb54c37",
+      "contrôle": "SS10 L7 failed to win\n\nfalse !== true\n"
+    },
+    {
+      "mode": "C",
+      "niveaux": [
+        73,
+        114,
+        62,
+        40,
+        18,
+        73,
+        150
+      ],
+      "crédit": false,
+      "total": 530,
+      "reprises": 1,
+      "continus": 0,
+      "recherches": [
+        65000
+      ],
+      "suppositions": 58,
+      "empreinte": "5798cf9e971264c6cd0a21e23b213ed6321bf489e97bcc224e1972231cb54c37",
+      "contrôle": "SS10 L7 failed to win\n\nfalse !== true\n"
+    },
+    {
+      "mode": "D",
+      "niveaux": [
+        73,
+        114,
+        62,
+        40,
+        18,
+        73,
+        76
+      ],
+      "crédit": true,
+      "total": 456,
+      "reprises": 1,
+      "continus": 54,
+      "recherches": [
+        24543
+      ],
+      "suppositions": 58,
+      "empreinte": "0c8c1904b19710b59d25a075d1c399d981a2152789cfc7ca32db4c8ee1159cab",
+      "contrôle": "SS10 lost its guarded preparation routes",
+      "physique": {
+        "échec": "The expression evaluated to a falsy value:\n\n  assert.ok(count('stone push')>=3)"
+      },
+      "aprèsActivation": [
+        [
+          20,
+          1,
+          "pull",
+          "case(8,6)",
+          "case(9,6)"
+        ],
+        [
+          21,
+          1,
+          "pull",
+          "case(9,6)",
+          "case(10,6)"
+        ],
+        [
+          22,
+          1,
+          "pull",
+          "case(10,6)",
+          "case(11,6)"
+        ],
+        [
+          23,
+          1,
+          "pull",
+          "case(11,6)",
+          "case(12,6)"
+        ],
+        [
+          24,
+          1,
+          "pull",
+          "case(12,6)",
+          "case(13,6)"
+        ],
+        [
+          49,
+          1,
+          "pull",
+          "case(13,6)",
+          "case(13,7)"
+        ],
+        [
+          50,
+          1,
+          "pull",
+          "case(13,7)",
+          "case(13,8)"
+        ],
+        [
+          60,
+          0,
+          "push",
+          "case(13,8)",
+          "case(14,8)"
+        ]
+      ],
+      "signaux": [
+        {
+          "geste": 4,
+          "commande": "ACTION4",
+          "acteur": 0,
+          "vue": "bf518e902afb3077",
+          "rule": "C22",
+          "sites": [
+            394,
+            393
+          ]
+        },
+        {
+          "geste": 12,
+          "commande": "ACTION4",
+          "acteur": 0,
+          "vue": "4b8bbc83d70d1cd2",
+          "rule": "C22",
+          "sites": [
+            394,
+            392
+          ]
+        },
+        {
+          "geste": 17,
+          "commande": "ACTION4",
+          "acteur": 0,
+          "vue": "cfb2afcc2a100279",
+          "rule": "C22",
+          "sites": [
+            394,
+            391
+          ]
+        },
+        {
+          "geste": 17,
+          "commande": "ACTION4",
+          "acteur": 0,
+          "vue": "cfb2afcc2a100279",
+          "rule": "C08",
+          "sites": [
+            391
+          ]
+        },
+        {
+          "geste": 34,
+          "commande": "ACTION4",
+          "acteur": 0,
+          "vue": "79453361024877dc",
+          "rule": "C26",
+          "sites": [
+            391,
+            647
+          ]
+        },
+        {
+          "geste": 35,
+          "commande": "ACTION4",
+          "acteur": 0,
+          "vue": "52d3ec95f6e7d90d",
+          "rule": "C26",
+          "sites": [
+            391,
+            648
+          ]
+        },
+        {
+          "geste": 36,
+          "commande": "ACTION4",
+          "acteur": 0,
+          "vue": "a6c32d030048e083",
+          "rule": "C26",
+          "sites": [
+            391,
+            649
+          ]
+        },
+        {
+          "geste": 37,
+          "commande": "ACTION4",
+          "acteur": 0,
+          "vue": "1e153ebb687b3b8c",
+          "rule": "C26",
+          "sites": [
+            391,
+            650
+          ]
+        }
+      ],
+      "résultats": [
+        {
+          "geste": 17,
+          "site": "case(7,10)",
+          "attendu": [
+            "actifSousAppui",
+            "case(7,10)"
+          ],
+          "verdicts": {
+            "mouvement": "confirmed",
+            "contact": "confirmed",
+            "fonction": "confirmed",
+            "traversée": "not-tested"
+          }
+        },
+        {
+          "geste": 17,
+          "site": "case(8,10)",
+          "attendu": [
+            "actifSousAppui",
+            "case(8,10)"
+          ],
+          "verdicts": {
+            "mouvement": "confirmed",
+            "contact": "confirmed",
+            "fonction": "confirmed",
+            "traversée": "not-tested"
+          }
+        },
+        {
+          "geste": 17,
+          "site": "case(9,10)",
+          "attendu": [
+            "actifSousAppui",
+            "case(9,10)"
+          ],
+          "verdicts": {
+            "mouvement": "confirmed",
+            "contact": "confirmed",
+            "fonction": "confirmed",
+            "traversée": "not-tested"
+          }
+        },
+        {
+          "geste": 17,
+          "site": "case(10,10)",
+          "attendu": [
+            "actifSousAppui",
+            "case(10,10)"
+          ],
+          "verdicts": {
+            "mouvement": "confirmed",
+            "contact": "confirmed",
+            "fonction": "confirmed",
+            "traversée": "not-tested"
+          }
+        }
+      ],
+      "pousséesSuivies": 0,
+      "prédictionsContrôléesParIV": 4
+    },
+    {
+      "mode": "E",
+      "niveaux": [
+        73,
+        114,
+        62,
+        40,
+        18,
+        73,
+        150
+      ],
+      "crédit": false,
+      "total": 530,
+      "reprises": 1,
+      "continus": 0,
+      "recherches": [
+        65000
+      ],
+      "suppositions": 58,
+      "empreinte": "5798cf9e971264c6cd0a21e23b213ed6321bf489e97bcc224e1972231cb54c37",
+      "contrôle": "SS10 L7 failed to win\n\nfalse !== true\n"
+    }
+  ],
+  "écarts": {
+    "A": {
+      "geste": 21,
+      "D": [
+        7,
+        "ACTION4",
+        null,
+        1,
+        "ad02f34715bbb350",
+        true
+      ],
+      "autre": [
+        7,
+        "ACTION2",
+        null,
+        1,
+        "43c899c624c31065",
+        true
+      ]
+    },
+    "B": {
+      "geste": 1,
+      "D": [
+        7,
+        "ACTION6",
+        {
+          "x": 33,
+          "y": 21
+        },
+        1,
+        "85c3c09d74c2f995",
+        true
+      ],
+      "autre": [
+        7,
+        "ACTION5",
+        null,
+        1,
+        "d48c20eb8f7c23be",
+        false
+      ]
+    },
+    "E": {
+      "geste": 1,
+      "D": [
+        7,
+        "ACTION6",
+        {
+          "x": 33,
+          "y": 21
+        },
+        1,
+        "85c3c09d74c2f995",
+        true
+      ],
+      "autre": [
+        7,
+        "ACTION5",
+        null,
+        1,
+        "d48c20eb8f7c23be",
+        false
+      ]
+    }
+  },
+  "choix": {
+    "type": "passage",
+    "contact": 391,
+    "axe": [
+      393,
+      392,
+      391
+    ],
+    "pont": [
+      647,
+      648,
+      649,
+      650
+    ],
+    "portes": [
+      {
+        "cell": 845,
+        "control": 526,
+        "closedWhenPressed": false
+      }
+    ]
+  },
+  "projections": [
+    {
+      "candidates": 3,
+      "compatibles": []
+    }
+  ],
+  "inversion": {
+    "extraction": 771,
+    "retenu": {
+      "état": {
+        "actors": [
+          710,
+          458
+        ],
+        "loads": [
+          202,
+          266,
+          393
+        ],
+        "reflectors": [],
+        "supports": []
+      },
+      "acteur": 0,
+      "action": "ACTION4",
+      "coût": 4,
+      "usuel": 57.2,
+      "autre": 12,
+      "contribution": 48,
+      "avec": 121.2,
+      "sans": 73.2
+    },
+    "rival": {
+      "état": {
+        "actors": [
+          709,
+          459
+        ],
+        "loads": [
+          202,
+          266,
+          394
+        ],
+        "reflectors": [],
+        "supports": []
+      },
+      "acteur": 1,
+      "action": "ACTION4",
+      "coût": 3,
+      "usuel": 57.2,
+      "autre": 12,
+      "contribution": 60,
+      "avec": 132.2,
+      "sans": 72.2
+    }
+  }
+}

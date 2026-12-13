@@ -169,6 +169,7 @@ import { createCompositionTrials, compositionFamily, compositionPrior, cycleGrou
 import { createPreparedEffects, preparedEffectsId } from '../sic/test-prepared-effects.ts';
 import { preparationReturns } from '../sic/preparation-experiments.ts';
 import { decidePlanContinuation, maximumCommittedActions } from '../sic/plan-step.ts';
+import { FunctionalMemory } from '../sic/functional-memory.ts';
 import { groupTestsExhausted } from '../sic/group-test-exhaustion.ts';
 import { planningGroupsWithExperiments } from '../sic/experiment-selection-groups.ts';
 import { continuePreparedControlGroup, recurrentExperimentGroup } from '../sic/experiment-arbitration.ts';
@@ -413,6 +414,7 @@ export class NativeV6Runtime implements NativeV6Backend {
   private kind: NativeRuntimeYield['kind'] = 'boundary';
   private reason: string | null = null;
   private closed = false;
+  private readonly functionalMemory = new FunctionalMemory();
   private initialized = false;
   private editing = false;
   private trace: NativeRecord[] = [];
@@ -869,6 +871,7 @@ export class NativeV6Runtime implements NativeV6Backend {
     let controlledClickRegions: readonly NativeBox[] | undefined;
     this.planning = { execution: { ...this.currentExecution(execution), ...(reasoning ? { reasoningMode: reasoning.mode } : {}),
       ...(motion ? { observedControlledMotion: motion } : {}),
+      readFunctionalMemory: () => this.functionalMemory.read(observation),
       readObservedMechanisms: () => this.families.flatMap(family => family.observedMechanisms?.() ?? []),
       ...(retainedCursorRoles?.length ? { retainedCursorRoles } : {}),
       ...(panelFrontier ? { panelFrontier } : {}),
@@ -1837,6 +1840,11 @@ export class NativeV6Runtime implements NativeV6Backend {
           transition.first.frame_rows, transition.second.frame_rows, prefix.proposal, transition.index, transition.second.frame_packet, acquisitionExecution)
         : await selectedFamily.record(transition.before, transition.after, transition.command,
           transition.first.frame_rows, transition.second.frame_rows, prefix.proposal, transition.index, transition.second.frame_packet);
+      if (transition.index === 0 || this.functionalMemory.read(transition.before)) {
+        this.functionalMemory.record(selectedFamily.id, transition.index === 0 ? prefix.proposal.scopeQuestion : undefined,
+          transition.command,transition.before,transition.after,transition.first.frame_rows,transition.second.frame_rows,
+          transition.second.frame_packet, transition.index === 0 ? prefix.proposal.seriesTest : undefined);
+      }
       // Preserve the former detached-record validation, but release that copy
       // immediately: this collection was read only for its cumulative count.
       freeze(structuredClone(record));

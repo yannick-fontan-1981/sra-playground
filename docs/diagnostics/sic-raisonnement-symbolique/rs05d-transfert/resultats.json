@@ -1,0 +1,451 @@
+{
+  "strict": [
+    {
+      "version": "bb6e96387",
+      "gestes": 134,
+      "crédits": 6,
+      "trace": "4be4de76c6c24bedf078832d5615149b4a0558ee6783abaa817c8b349eaf6b04",
+      "niveaux": [
+        {
+          "niveau": 1,
+          "gestes": 3,
+          "ms": 2615,
+          "plafonds": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          },
+          "empreinte": "0c70c2e4be3f093b06a78b8b6bc9aa1724f5a9faaf826143c6d620c3029325a8"
+        },
+        {
+          "niveau": 2,
+          "gestes": 29,
+          "ms": 48246,
+          "plafonds": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          },
+          "empreinte": "b997d70bdded819110468c9fd9a8f47fe82c8168b4c66340f377923e8f170616"
+        },
+        {
+          "niveau": 3,
+          "gestes": 31,
+          "ms": 32674,
+          "plafonds": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          },
+          "empreinte": "ee4cb93a1b476a915f8e9fbdc5eb763a0a744e1e3d3d71d2f927ca138eb3fae1"
+        },
+        {
+          "niveau": 4,
+          "gestes": 11,
+          "ms": 9649,
+          "plafonds": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          },
+          "empreinte": "dfe0c239816ea6f0fadd27ab188fab620076a93735e8ec2e101be9343baee61d"
+        },
+        {
+          "niveau": 5,
+          "gestes": 15,
+          "ms": 13477,
+          "plafonds": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          },
+          "empreinte": "e217292f2d701c06afade4f62a718436b20faf583e212a87cbfed88c2d0999f3"
+        },
+        {
+          "niveau": 6,
+          "gestes": 45,
+          "ms": 52427,
+          "plafonds": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          },
+          "empreinte": "4be4de76c6c24bedf078832d5615149b4a0558ee6783abaa817c8b349eaf6b04"
+        }
+      ]
+    },
+    {
+      "version": "c03a02658",
+      "gestes": 55,
+      "crédits": 6,
+      "trace": "eac380323cbea86cc9363ba878eb8540c7c09c304d9a55e290b68e33f26aa815",
+      "niveaux": [
+        {
+          "niveau": 1,
+          "gestes": 3,
+          "ms": 3301,
+          "plafonds": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          },
+          "empreinte": "0c70c2e4be3f093b06a78b8b6bc9aa1724f5a9faaf826143c6d620c3029325a8"
+        },
+        {
+          "niveau": 2,
+          "gestes": 6,
+          "ms": 8018,
+          "plafonds": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          },
+          "empreinte": "edfbb85c6fdb8e6916b883a8067c908cfb7dfbf409bb34ef0a74379cd222f460"
+        },
+        {
+          "niveau": 3,
+          "gestes": 8,
+          "ms": 6563,
+          "plafonds": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          },
+          "empreinte": "89b85f0bf6ba2d02ad1ef39ea05ea0bd8497d2aa2913dc57d58ceaf25d5798f2"
+        },
+        {
+          "niveau": 4,
+          "gestes": 9,
+          "ms": 8358,
+          "plafonds": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          },
+          "empreinte": "2f946d172e4828092e6c0c551a3e2529b5604f71b4fc87b581007ac00d80f112"
+        },
+        {
+          "niveau": 5,
+          "gestes": 12,
+          "ms": 12166,
+          "plafonds": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          },
+          "empreinte": "2522b9c6ba670dd89b5694c2eb33340b260ab4699130336e31ac8d4d1e51f4b7"
+        },
+        {
+          "niveau": 6,
+          "gestes": 17,
+          "ms": 24522,
+          "plafonds": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          },
+          "empreinte": "eac380323cbea86cc9363ba878eb8540c7c09c304d9a55e290b68e33f26aa815"
+        }
+      ]
+    },
+    {
+      "version": "52ab5c689",
+      "gestes": 53,
+      "crédits": 6,
+      "trace": "aa43fc6ae9b66bdfe96da6764f6bf4790e1ad7542678fbda3c8474f4adfb9935",
+      "niveaux": [
+        {
+          "niveau": 1,
+          "gestes": 3,
+          "ms": 3573,
+          "plafonds": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          },
+          "empreinte": "0c70c2e4be3f093b06a78b8b6bc9aa1724f5a9faaf826143c6d620c3029325a8"
+        },
+        {
+          "niveau": 2,
+          "gestes": 6,
+          "ms": 8550,
+          "plafonds": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          },
+          "empreinte": "edfbb85c6fdb8e6916b883a8067c908cfb7dfbf409bb34ef0a74379cd222f460"
+        },
+        {
+          "niveau": 3,
+          "gestes": 8,
+          "ms": 8088,
+          "plafonds": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          },
+          "empreinte": "89b85f0bf6ba2d02ad1ef39ea05ea0bd8497d2aa2913dc57d58ceaf25d5798f2"
+        },
+        {
+          "niveau": 4,
+          "gestes": 9,
+          "ms": 9542,
+          "plafonds": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          },
+          "empreinte": "2f946d172e4828092e6c0c551a3e2529b5604f71b4fc87b581007ac00d80f112"
+        },
+        {
+          "niveau": 5,
+          "gestes": 12,
+          "ms": 14227,
+          "plafonds": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          },
+          "empreinte": "2522b9c6ba670dd89b5694c2eb33340b260ab4699130336e31ac8d4d1e51f4b7"
+        },
+        {
+          "niveau": 6,
+          "gestes": 15,
+          "ms": 23241,
+          "plafonds": {
+            "actions": 80,
+            "activeTimeMs": 90000,
+            "source": "no_level_reference"
+          },
+          "empreinte": "aa43fc6ae9b66bdfe96da6764f6bf4790e1ad7542678fbda3c8474f4adfb9935"
+        }
+      ]
+    }
+  ],
+  "comparaisons": [
+    {
+      "essai": "direct",
+      "interface": "originale",
+      "crédits": 6,
+      "gestes": 134,
+      "niveaux": [
+        3,
+        29,
+        31,
+        11,
+        15,
+        45
+      ],
+      "réinitialisations": 0,
+      "transferts": 0,
+      "empreinte": "eaadf13aa6ac934c48d678faef13bfcf499e01b17092f8c8f9ee7cf3a8b98043"
+    },
+    {
+      "essai": "essai",
+      "interface": "originale",
+      "crédits": 6,
+      "gestes": 55,
+      "niveaux": [
+        3,
+        6,
+        8,
+        9,
+        12,
+        17
+      ],
+      "réinitialisations": 0,
+      "transferts": 11,
+      "empreinte": "4845c72049c1c04691356ee5fa42a2ae8fedf3f41a653eb45559cd2f9b3c7566"
+    },
+    {
+      "essai": "final",
+      "interface": "originale",
+      "crédits": 6,
+      "gestes": 53,
+      "niveaux": [
+        3,
+        6,
+        8,
+        9,
+        12,
+        15
+      ],
+      "réinitialisations": 0,
+      "transferts": 12,
+      "empreinte": "da6454810f489dafd1deec10c67ef332c0a10f72343243c48465a6058f540462"
+    },
+    {
+      "essai": "final-premier",
+      "interface": "originale",
+      "crédits": 6,
+      "gestes": 53,
+      "niveaux": [
+        3,
+        6,
+        8,
+        9,
+        12,
+        15
+      ],
+      "réinitialisations": 0,
+      "transferts": 12,
+      "empreinte": "da6454810f489dafd1deec10c67ef332c0a10f72343243c48465a6058f540462"
+    },
+    {
+      "essai": "final-imitation",
+      "interface": "originale",
+      "crédits": 6,
+      "gestes": 124,
+      "niveaux": [
+        3,
+        6,
+        8,
+        9,
+        12,
+        86
+      ],
+      "réinitialisations": 0,
+      "transferts": 10,
+      "empreinte": "07f499381e34a9883277ff72a7b5f151b0e0810f040bc8f3d44f8e205ea72f78"
+    },
+    {
+      "essai": "final-sans-bca",
+      "interface": "originale",
+      "crédits": 6,
+      "gestes": 134,
+      "niveaux": [
+        3,
+        29,
+        31,
+        11,
+        15,
+        45
+      ],
+      "réinitialisations": 0,
+      "transferts": 0,
+      "empreinte": "eaadf13aa6ac934c48d678faef13bfcf499e01b17092f8c8f9ee7cf3a8b98043"
+    },
+    {
+      "essai": "final-sans-voix",
+      "interface": "originale",
+      "crédits": 6,
+      "gestes": 134,
+      "niveaux": [
+        3,
+        29,
+        31,
+        11,
+        15,
+        45
+      ],
+      "réinitialisations": 0,
+      "transferts": 0,
+      "empreinte": "eaadf13aa6ac934c48d678faef13bfcf499e01b17092f8c8f9ee7cf3a8b98043"
+    },
+    {
+      "essai": "final-palette",
+      "interface": "palette",
+      "crédits": 2,
+      "gestes": 9,
+      "niveaux": [
+        3,
+        6
+      ],
+      "réinitialisations": 0,
+      "transferts": 2,
+      "empreinte": "82e12ace90decd207885147acc3e323fef8c507070c736379bde3885d9b6b1aa"
+    },
+    {
+      "essai": "final-panneau",
+      "interface": "panneau",
+      "crédits": 2,
+      "gestes": 13,
+      "niveaux": [
+        3,
+        10
+      ],
+      "réinitialisations": 0,
+      "transferts": 4,
+      "empreinte": "dd551b369d8bceab4f2381250421e5ea2b1b1d1c28fed85cca0433a69bd171a9"
+    },
+    {
+      "essai": "final-panneau-simple",
+      "interface": "panneau",
+      "crédits": 2,
+      "gestes": 9,
+      "niveaux": [
+        3,
+        6
+      ],
+      "réinitialisations": 0,
+      "transferts": 2,
+      "empreinte": "65ebe0262cdd67f50e07b20c4275705c5bf0ed10ba1f0d16caaca8decb5cb419"
+    }
+  ],
+  "contrôle": {
+    "jeu": "S5I5",
+    "version": "52ab5c689",
+    "gestes": 252,
+    "crédits": 8,
+    "exploration": 0,
+    "niveaux": [
+      {
+        "niveau": 1,
+        "gestes": 13,
+        "référence": 13,
+        "identique": true,
+        "empreinte": "bc37bd77e2785e79ed09898b6cbd5ed4d1ca8af1c4ef012b778864a6ded27e85"
+      },
+      {
+        "niveau": 2,
+        "gestes": 38,
+        "référence": 38,
+        "identique": true,
+        "empreinte": "72f263562720f010b6d92a84a082190fa9022851a76a0ac05cf2019f8fc753f6"
+      },
+      {
+        "niveau": 3,
+        "gestes": 37,
+        "référence": 37,
+        "identique": true,
+        "empreinte": "a6010a708cdf84ce6d48763b0a4794da843ce790f9c43494f09838cabe6f8353"
+      },
+      {
+        "niveau": 4,
+        "gestes": 30,
+        "référence": 30,
+        "identique": true,
+        "empreinte": "0751ad81d69b8883187f4e582420af16ce5921421a670e859d524615da8656ec"
+      },
+      {
+        "niveau": 5,
+        "gestes": 28,
+        "référence": 28,
+        "identique": true,
+        "empreinte": "1f465776d7f30821752d18bacda8980a1c6b1870a4586918dd1ae07240c50250"
+      },
+      {
+        "niveau": 6,
+        "gestes": 25,
+        "référence": 25,
+        "identique": true,
+        "empreinte": "ad4b5d82d846d1921737515849c9fa6a25afe621fd560025ccf612f1fdf9cf6f"
+      },
+      {
+        "niveau": 7,
+        "gestes": 45,
+        "référence": 45,
+        "identique": true,
+        "empreinte": "61e5d6c45346872cd67dfdba5dc7782a48ff949b0a55668341a05cc56f55db50"
+      },
+      {
+        "niveau": 8,
+        "gestes": 36,
+        "référence": 36,
+        "identique": true,
+        "empreinte": "c722a6f5f89b9ae5ad6dcf31ae248dd7bf78f2e9ef515f37ff7709999d74db37"
+      }
+    ]
+  }
+}

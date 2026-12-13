@@ -1,3 +1,6 @@
+import type { ControlTest } from './control-memory.ts';
+import type { SeriesTest } from './series-effect.ts';
+import type { ProbeComparison } from './coherence-probe.ts';
 import type { NativeCommand, NativeObservation } from '../logos-engine/v6-native-types.ts';
 
 type Transition = { action: string; destination: string | null; evidence: string };
@@ -7,6 +10,7 @@ export type ProbeOrder = {
 };
 export interface ObservedCommandChoice {
   readonly probe: string;
+  readonly discrimination?: ProbeComparison | SeriesTest | ControlTest;
   readonly evidence?: readonly string[];
   readonly alternative?: string;
   readonly criterion: 'only' | 'deferred' | 'fewer_returns' | 'encounter_order';
@@ -46,7 +50,8 @@ export function rememberCommandReturn(graph: ObservedCommandGraph, source: strin
 /** Follow only witnessed transitions to a state with an untried command. */
 export function observedCommandFrontier(graph: ObservedCommandGraph, current: string, actions: readonly string[], budget: number,
   actionsAt: (state: string) => readonly string[] = () => actions, deferProbe?: string,
-  reportChoice?: (choice: ObservedCommandChoice, order: ProbeOrder) => void) {
+  reportChoice?: (choice: ObservedCommandChoice, order: ProbeOrder) => void,
+  discriminate?: (tied: string[]) => ProbeComparison | SeriesTest | ControlTest | undefined) {
   type Route = { state: string; first: Transition | null; depth: number };
   const queue: Route[] = [{ state: current, first: null, depth: 0 }];
   const seen = new Set([current]);
@@ -75,13 +80,20 @@ export function observedCommandFrontier(graph: ObservedCommandGraph, current: st
     }
   }
   if (best && considered && reportChoice) {
-    const ranked = [...considered].filter(probe => probe !== best.probe).sort(compareProbes);
+    const original = best.probe;
+    const tied = discriminate && !best.depth && !attempts.get(original) && original !== deferProbe
+      ? [...considered].filter(action => !compareProbes(action,original)) : [];
+    const discrimination = tied.length > 1 ? discriminate?.(tied) : undefined;
+    if (discrimination && tied.includes(discrimination.action)) {
+      best = { ...best, action: discrimination.action, probe: discrimination.action };
+    }
+    const ranked = [...considered].filter(probe => probe !== best!.probe).sort(compareProbes);
     const alternative = ranked[0];
     const witnessedReturns = attempts.get(best.probe) ?? 0;
     const alternativeReturns = alternative ? attempts.get(alternative) ?? 0 : 0;
     const nearestAlternatives = ranked.slice(0, 3).map(action => ({ action, returns: attempts.get(action) ?? 0, deferred: action === deferProbe }));
     const evidence = Object.values(graph).flatMap(edges => edges.filter(edge => edge.action === best!.probe || edge.action === alternative).map(edge => edge.evidence));
-    reportChoice({ probe: best.probe, alternative, witnessedReturns, alternativeReturns, otherInputs: ranked.length, nearestAlternatives, evidence,
+    reportChoice({ probe: best.probe, ...(discrimination ? { discrimination } : {}), alternative, witnessedReturns, alternativeReturns, otherInputs: ranked.length, nearestAlternatives, evidence,
       criterion: !alternative ? 'only' : alternative === deferProbe ? 'deferred'
         : witnessedReturns < alternativeReturns ? 'fewer_returns' : 'encounter_order' }, {
       probes: [...considered].map(action => ({ action, returns: attempts.get(action) ?? 0, deferred: action === deferProbe })),
