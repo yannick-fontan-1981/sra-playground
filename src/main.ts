@@ -359,6 +359,13 @@ app.innerHTML = `
                 <button type="button" class="utility-button" data-hero-slot="2" data-ss20-hero="thief" aria-pressed="false">Voleur · 2</button>
                 <button type="button" class="utility-button" data-hero-slot="3" data-ss20-hero="bard" aria-pressed="false">Barde · 3</button>
               </div>
+              <details id="signal-rules" lang="fr" class="native-game-tutorial" open hidden>
+                <summary id="signal-goal"></summary>
+                <div class="native-game-tutorial-content">
+                  <p>Chaque touche sert une fois et coûte une charge jaune. Cliquez sur la touche entière. Une seule des deux colonnes agit, la même pour tout le niveau. Observez le premier effet pour la retrouver.</p>
+                  <p id="signal-rule"></p>
+                </div>
+              </details>
               <p id="keyboard-help" class="sr-only">Arrow keys and Space for actions. Click the board to interact. Z or Control Z to undo. R to reset the level. In SS01, C or a click selects a Merchant.</p>
               <p id="ss02-level-info" class="native-game-level-info" lang="fr" hidden></p>
               <details id="ss02-tutorial" class="native-game-tutorial" lang="fr" open hidden>
@@ -3085,6 +3092,16 @@ async function selectGame(code: string, historyMode: 'push' | 'replace' | 'none'
     : directional
     ? `Use the arrow keys to ${movement}. Z or Control Z to undo. R to reset the level.`
     : 'Arrow keys and Space for actions. Click the board to interact. Z or Control Z to undo. R to reset the level. In SS01, C or a click selects a Merchant.';
+  const signal = game.code === 'RLAI' || game.code === 'RSRV';
+  element('#signal-rules').hidden = !signal;
+  if (signal) {
+    const goal=game.code==='RLAI'?'Allumer tous les relais':'Remplir les trois cuves';
+    const rule=game.code==='RLAI'?'Chaque carré inverse le relais de sa couleur. Deux impulsions identiques s’annulent.':'Chaque carré verse une dose de sa couleur. Une dose au-delà du maximum vide la cuve.';
+    element('#signal-goal').textContent=goal;
+    element('#signal-rule').textContent=rule;
+    canvas.setAttribute('aria-label',game.name+' · '+goal);
+    element('#keyboard-help').textContent=element('#signal-rules').textContent??'';
+  }
   if (prismes) {
     canvas.setAttribute('aria-label', 'Prismes. Click the controls on the board.');
     element('#keyboard-help').textContent = 'Click the controls on the board.';
