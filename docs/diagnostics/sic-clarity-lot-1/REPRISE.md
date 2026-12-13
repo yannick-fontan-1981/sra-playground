@@ -261,3 +261,7 @@ Le témoin 9f45ac11 est lancé sous 49157043823. Le rapprochement des deux arbre
 ### C13 · Candidat et vérification navigateur
 
 Le témoin actif de décision distingue 25 pertes historiques (18 Check et 7 Observed). Reconstruction des producteurs avec les mêmes faits, comparée à 130 décisions du moteur courant sur les retours publics. A83 et A84 n’ont pas de décision dans le reçu initial et ne sont pas signées. Les neuf tests des deux lecteurs passent, y compris le transfert sur deux scènes, la réfutation et la perte du suivi. Cible Chromium 301 signatures, 22/23/40 replis. La qualification doit confirmer les 132 gestes, les pages L4, les images, les liens et les compteurs. Le job de propositions 49158160591 a validé les types avant les derniers ajustements.
+
+### C13 · PR #352 · rétablissement des admissions partagées
+
+Le témoin Chromium 49157043823 (archive 16695087119) confirme WIN en 132 gestes et 386 replis, dont 25 pertes depuis v384. Le contrôle historique échoue sur cet écart et le registre commun perd les admissions de récupération après compilation. Sur la tête 26096fbb, le contrôle du registre doit encore échouer. Les sept producteurs ont évolué depuis #341. Les douze substitutions d’empreintes restaurent intégralement les quatre catalogues après inversion et le registre navigateur 838d5d8b. Les contrôles locaux valident 957 champs, les 132 champs du lot 3 et 21 tests protégés. Il ne reste que les deux échecs de grammaire identifiés par leur libellé. Nouvelle qualification sur l’arbre réconcilié, sans modification des lecteurs.
