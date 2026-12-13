@@ -62,7 +62,7 @@ async function tester(niveau,num){
       }
       if(result.levelsCompleted){
         assert.ok(reçus.some(t=>t[1]==='C08')&&reçus.some(t=>t[1]==='C26'));
-        assert.equal(applications>0,mode==='avec');
+        assert.equal(applications>0,['avec','secours'].includes(mode));
         return {vue,issue:'crédit',gestes:série.length,continus,applications,reçus,
           empreinte:createHash('sha256').update(JSON.stringify(série)).digest('hex')};
       }
@@ -86,6 +86,9 @@ if(jeuDeTest==='ressources'){
 }else for(const [num,v] of sites.entries()){
   const niveau=structuredClone(spec);
   if(jeuDeTest==='pénurie')niveau.rows[1]=niveau.rows[1].replace('o','.');
+  // Extension de la rive en amont de la dernière plateforme.
+  // Même liste de commandes que sur la grille initiale.
+  if(jeuDeTest==='extension')niveau.rows[7]=niveau.rows[7].replace('~~~~~~~~.','~~~~~~~..');
   const cible={x:v%64,y:v>>6};
   niveau.circuits.find(c=>c.id==='sortie').buttons=[cible];
   const r=await tester(niveau,num);

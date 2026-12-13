@@ -42,7 +42,9 @@ export function rappeler(scene,input,origine,preuve,actif,branches,ordinaire,opt
     liaison:passage?{commande:choix.contact,traversée:choix.pont,transmission:choix.axe}:undefined,
     preuve:lié?preuve:undefined,extractions:0,changements:0};
   function avantage(s){
-    return passage&&local.traverséeEnCours(s)&&s.loads.includes(choix.contact)?choix.pont.length:0;
+    // Dans le bras de secours, compter les deux effets (activation et passage),
+    // indépendamment de la longueur du pont.
+    return passage&&local.traverséeEnCours(s)&&s.loads.includes(choix.contact)?(options.secours?2:choix.pont.length):0;
   }
   const rank=s=>{
     if(réemploi){
