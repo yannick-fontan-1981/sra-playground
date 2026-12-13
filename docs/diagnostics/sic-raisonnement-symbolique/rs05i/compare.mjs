@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { coherences } from '../../../../src/sic/coherence-library.ts';
-const [h, i, out, sha] = process.argv.slice(2);
+const [h, i, out, sha, extra] = process.argv.slice(2);
 const [previous, current] = [h, i].map((p) => JSON.parse(readFileSync(p)));
 assert.equal(previous.sha, '7b40db50fb4c7bd44126341d73e89d85453608d3');
 assert.match(sha, /^[a-f0-9]{40}$/);
@@ -50,6 +50,21 @@ for (const r of report) {
     events.push({ ...d, code: r.code, gesture: d.order - offset });
   }
 }
+if (extra) {
+  const veto = JSON.parse(readFileSync(extra));
+  const sources = report.filter((r) => r.discarded);
+  assert.deepEqual(
+    sources.map((r) => r.code),
+    [veto.code],
+  );
+  assert.equal(sources[0].trace, veto.trace);
+  assert.equal(sources[0].discarded, veto.decisions.length);
+  for (const d of veto.decisions) {
+    assert.equal(d.code, veto.code);
+    assert.ok(!events.some((e) => e.code === d.code && e.order === d.order));
+    events.push(d);
+  }
+}
 for (const [id, label] of Object.entries(coherences)) {
   const cited = events.filter((d) => d.rules.includes(id));
   const changed = cited.filter((d) => d.changes.includes(id));
@@ -57,7 +72,7 @@ for (const [id, label] of Object.entries(coherences)) {
   const checked = report.filter((r) => r.checks[id]);
   const positive = report.filter((r) => r.positive[id]);
   assert.equal(
-    changed.length,
+    changed.filter((d) => !d.detail?.veto).length,
     report.reduce((n, r) => n + (r.decisive[id] || 0), 0),
   );
   rows.push([
@@ -65,7 +80,8 @@ for (const [id, label] of Object.entries(coherences)) {
     label,
     checked.length,
     positive.length,
-    cited.length,
+    cited.filter((d) => !d.detail?.veto).length,
+    cited.filter((d) => d.detail?.veto).length,
     changed.length,
     names(changed).join(' '),
   ]);
@@ -83,7 +99,8 @@ csv(
     'cohérence',
     'jeux examinés',
     'jeux positifs',
-    'décisions avec appui',
+    'comparaisons directes',
+    'refus rejoués',
     'gestes changés par retrait',
     'jeux concernés',
   ],
@@ -97,6 +114,7 @@ csv(
     'niveau',
     'geste du niveau',
     'commande exécutée',
+    'mécanisme',
     'sans appuis',
     'choix H au même état',
     ...ids.map((id) => 'sans ' + id),
@@ -108,6 +126,7 @@ csv(
     d.level,
     d.gesture,
     d.actual,
+    d.detail?.veto ? 'refus de stratégie' : 'classement',
     d.without.none,
     d.without.H,
     ...ids.map((id) => d.without[id]),
@@ -124,7 +143,7 @@ console.log({
   events: events.length,
   changed: changed.length,
   affected: [...new Set(changed.map((d) => d.code))],
-  new: events.filter((d) => d.without.H !== d.actual).map((d) => [d.code, d.level, d.gesture]),
+  new: events.filter((d) => d.without.H && d.without.H !== d.actual).map((d) => [d.code, d.level, d.gesture]),
   withoutUndo: events.filter((d) => d.detail?.withoutUndo && d.detail.withoutUndo !== d.actual).length,
   discarded: report.filter((r) => r.discarded).map((r) => [r.code, r.discarded]),
   shifts: report.filter((r) => r.shifts.length).map((r) => [r.code, r.shifts.length]),
