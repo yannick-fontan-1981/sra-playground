@@ -1,3 +1,4 @@
+import type { SeriesTest } from './series-effect.ts';
 import type { ProbeComparison } from './coherence-probe.ts';
 import type { NativeCommand, NativeObservation } from '../logos-engine/v6-native-types.ts';
 
@@ -8,7 +9,7 @@ export type ProbeOrder = {
 };
 export interface ObservedCommandChoice {
   readonly probe: string;
-  readonly discrimination?: ProbeComparison;
+  readonly discrimination?: ProbeComparison | SeriesTest;
   readonly evidence?: readonly string[];
   readonly alternative?: string;
   readonly criterion: 'only' | 'deferred' | 'fewer_returns' | 'encounter_order';
@@ -49,7 +50,7 @@ export function rememberCommandReturn(graph: ObservedCommandGraph, source: strin
 export function observedCommandFrontier(graph: ObservedCommandGraph, current: string, actions: readonly string[], budget: number,
   actionsAt: (state: string) => readonly string[] = () => actions, deferProbe?: string,
   reportChoice?: (choice: ObservedCommandChoice, order: ProbeOrder) => void,
-  discriminate?: (tied: string[]) => ProbeComparison | undefined) {
+  discriminate?: (tied: string[]) => ProbeComparison | SeriesTest | undefined) {
   type Route = { state: string; first: Transition | null; depth: number };
   const queue: Route[] = [{ state: current, first: null, depth: 0 }];
   const seen = new Set([current]);

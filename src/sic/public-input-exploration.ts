@@ -37,6 +37,7 @@ import { navigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
 import { measureComponentTranslations } from './observed-translation.ts';
 import { componentCenterPoint } from './interior-shape-targets.ts';
+import { checkSeries, compareSeries, learnSeries, type SeriesEvidence, type SeriesTest } from './series-effect.ts';
 import { compareProbeClasses, visibleControl, type ResponseSource, type Control } from './coherence-probe.ts';
 import { observedCommandFrontier, observedCommandKey as commandKey, observedCommandState as interfaceKey, oppositeDirection, rememberCommandReturn,
   stationaryCommandEvidence, type ObservedCommandChoice, type ObservedCommandGraph } from './observed-command-frontier.ts';
@@ -172,6 +173,7 @@ type State = { epoch: number; experiments: number; transitions: ObservedCommandG
   fieldLoss?: FieldResourceLoss & { ref: string };
   fieldRecovered?: string[];
   fieldRefutedLoss?: { source: string; action: string };
+  seriesEffect?: SeriesEvidence;
   lastChange: { destination: string; action: string; evidence: string; clickEffect?: string; response?: ResponseSource } | null;
   clickedControl?: ClickedControl;
   controlledPiece?: ControlledMotion;
@@ -245,7 +247,7 @@ type State = { epoch: number; experiments: number; transitions: ObservedCommandG
   orderedEntry?: OrderedEntry;
   slotTransfer?: { layout: VisibleSlotLayout; ref: string };
   recheck: { until: number; evidence: readonly string[] } | null };
-type Proposal = NativeProposal & { testedControl?: Control; walkingSeries?:BoundWalkingStep[]; walkingMark?: NativePoint; source: string; candidates: string[]; expected?: string; selectedBox?: NativeBox;
+type Proposal = NativeProposal & { seriesTest?: SeriesTest; testedControl?: Control; walkingSeries?:BoundWalkingStep[]; walkingMark?: NativePoint; source: string; candidates: string[]; expected?: string; selectedBox?: NativeBox;
   replayedInput?: { test: string; setupCommands: number };
   rankedTravel?: { grid: ObservedTravel['grid']; actor: string; target: NativePoint; test?: 'control' | 'direction'; projectedLanding?: NativePoint };
   repeatedProbe?: { target: NativeBox; kind: 'marker' | 'rectangle'; comparison?: NativeBox };
@@ -1366,7 +1368,8 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
           ?? observedCommandFrontier(local.transitions, source, keys, budget,
           board => board === source ? keys : local.options[board] ?? [], deferred, choice => { inputChoice = choice; },
           !panel && source === interfaceKey(observation)
-            ? tied => compareProbeClasses(tied, candidates, local.transitions, source, lastChange) : undefined));
+            ? tied => compareSeries(tied, candidates, local.transitions, source, rows, local.seriesEffect)
+              ?? compareProbeClasses(tied, candidates, local.transitions, source, lastChange) : undefined));
       const offer = frontier && candidates.get(frontier.action);
       if (!offer) return null;
       const selectedOutline = frontier === outlineProbe ? outline : undefined;
@@ -1408,7 +1411,8 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const stationaryClickRefs = recalledDirection && !panelBounds && !changedByClick
         ? stationaryClicks.slice(-2).map(edge => edge.evidence) : [];
       const priorDirectionEvidence = recalledDirection?.refs[recalledDirection.inputs.indexOf(frontier.action)];
-      const proof: [string, ...string[]] = [ref, ...(inputChoice?.discrimination ? [inputChoice.discrimination.ref] : []),
+      const proof: [string, ...string[]] = [ref, ...(inputChoice?.discrimination
+          ? [inputChoice.discrimination.ref, inputChoice.discrimination.evidence].filter(item=>item!==ref) : []),
         ...(selectedOutline ? [selectedOutline.evidence] : []), ...(frontier.first ? [frontier.first.evidence] : []),
         ...(support ? [support.mechanism.evidence] : []),
         ...(selectedPeer ? [selectedPeer.evidence] : []),
@@ -1824,6 +1828,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         ...(panelBounds ? { panel: panelBounds } : {}), ...(panelTest ? { panelTest: testKey(frontier.action) } : {}),
         ...(contextualCommand && (walk || comparison || revealedControl || mechanism || programming || terrainStep)
           ? { panelContinuation: true as const } : {}),
+        ...(inputChoice?.discrimination && 'extension' in inputChoice.discrimination ? { seriesTest: inputChoice.discrimination } : {}),
         ...(inputChoice && !frontier.depth && !panel && visibleControl(offer) ? { testedControl: visibleControl(offer) } : {}),
         ...(clickedControl && probe ? { clickedControl } : {}), ...(box && !offer.marker ? { selectedBox: box } : {}),
         ...(repeatedProbe ? { repeatedProbe: { ...repeatedProbe, ...(matchingAlternative ? { comparison: matchingAlternative } : {}) } } : {}),
@@ -2577,6 +2582,21 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         };
       }
       rememberCommandReturn(state.transitions, source, destination, action, after.observation_ref, proposal.panel ? null : undefined);
+      const trial = index === 0 && proposal.seriesTest;
+      const result = trial ? checkSeries(trial, rows, afterRows) : undefined;
+      // A stationary failure rejects just that command. The graph now excludes
+      // it, while the original witnessed effect still applies to the same frame.
+      if (!trial || source !== destination || result?.verdicts.extend !== 'contradicted') delete state.seriesEffect;
+      if (index === 0 && (trial || proposal.testedControl) && proposal.selectedBox && source !== destination && !proposal.panel) {
+        const receipt = { before:source, after:destination, actionTested:action, ref:before.observation_ref, evidence:after.observation_ref };
+        if (trial && result?.propose.keep.includes('extend')) {
+          const {role,chosen} = trial.extension;
+          state.seriesEffect = { ...role, ...receipt, origin:chosen.cell, direction:chosen.direction, verdicts:result.verdicts };
+        } else if (!trial) {
+          const effect = learnSeries(rows,afterRows,proposal.selectedBox,receipt);
+          if (effect) state.seriesEffect = effect;
+        }
+      }
       const clickEffect = destination !== source && command.action_ref === 'ACTION6'
         && (panel || state.directionTransfer?.epoch === before.level_epoch - 1)
         ? describeContextClick(rows, afterRows, panel, state.panelWalker) : undefined;

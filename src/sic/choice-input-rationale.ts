@@ -135,7 +135,7 @@ export function inputChoiceRationale(choice: ObservedCommandChoice, depth: numbe
     const test = choice.discrimination;
     if (depth || test.action !== choice.probe || test.original !== choice.alternative ||
         !evidence.includes(test.ref) || !evidence.includes(test.evidence)) return;
-    criterion = 'input.discriminate_shape';
+    criterion = 'extension' in test ? 'input.discriminate_series' : 'input.discriminate_shape';
     rank = relate('so', action('change', { subject: commandTerm(test.actionTested),
       object: noun('board', { article: 'this' }), tense: 'past' }),
       action('test', { subject: such('SIC'), object: shape(target,probe),
