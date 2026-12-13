@@ -1,0 +1,1578 @@
+{
+  "gameCode": "EVAS",
+  "before": [
+    70,
+    67,
+    81
+  ],
+  "candidates": [
+    60,
+    63,
+    56
+  ],
+  "after": [
+    10,
+    4,
+    25
+  ],
+  "classes": {
+    "ranked": [
+      2,
+      0,
+      4
+    ],
+    "finish": [
+      1,
+      1,
+      0
+    ],
+    "direct": [
+      2,
+      2,
+      1
+    ],
+    "sample": [
+      60,
+      60,
+      60
+    ],
+    "timed_route": [
+      0,
+      4,
+      11
+    ],
+    "refuge": [
+      5,
+      0,
+      5
+    ]
+  },
+  "outcomes": [
+    {
+      "action": 1,
+      "field": "result",
+      "group": "ranked",
+      "legacy": "The striped piece moved from row 43, column 11 to row 23, column 35.",
+      "display": "The striped piece moved from row 43, column 11 to row 23, column 35."
+    },
+    {
+      "action": 2,
+      "field": "result",
+      "group": "ranked",
+      "legacy": "The striped piece moved from row 23, column 35 to row 15, column 39.",
+      "display": "The striped piece moved from row 23, column 35 to row 15, column 39."
+    },
+    {
+      "action": 3,
+      "field": "reason",
+      "group": "finish",
+      "legacy": "Use the rest of the route once the new view confirms that each tile on the corridor is unlit.",
+      "display": "Use the rest of the route once the new view confirms that each tile on the corridor is unlit."
+    },
+    {
+      "action": 3,
+      "field": "expectation",
+      "group": "finish",
+      "legacy": "Check whether the controlled piece reaches the striped exit and the game advances.",
+      "display": "Check whether the controlled piece reaches the striped exit and the game advances."
+    },
+    {
+      "action": 4,
+      "field": "reason",
+      "group": "direct",
+      "legacy": "SIC can try to reach the exit directly because all 19 tiles on the shortest mapped route are unlit in the current view.",
+      "display": "SIC can try to reach the exit directly because all 19 tiles on the shortest mapped route are unlit in the current view."
+    },
+    {
+      "action": 4,
+      "field": "expectation",
+      "group": "direct",
+      "legacy": "Check whether the controlled piece reaches the striped exit at row 11, column 51 as the lighting changes.",
+      "display": "Check whether the controlled piece reaches the striped exit at row 11, column 51 as the lighting changes."
+    },
+    {
+      "action": 4,
+      "field": "result",
+      "group": "direct",
+      "legacy": "The change in animation frame 2 was temporary. A patch of 4 connected pixels changed between row 47, column 11 and row 50, column 11. 1 other region changed. The striped piece was still at row 47, column 11 in the return. The planned stopping tile was at row 11, column 51.",
+      "display": "The change in animation frame 2 was temporary. A patch of 4 connected pixels changed between row 47, column 11 and row 50, column 11. 1 other region changed. The striped piece was still at row 47, column 11 in the return. The planned stopping tile was at row 11, column 51."
+    },
+    {
+      "action": 5,
+      "field": "reason",
+      "group": "ranked",
+      "legacy": "The route to this stopping tile has the least visible exposure among the routes found that get closer to the exit. 1 tile remains from there.",
+      "display": "The route to this stopping tile has the least visible exposure among the routes found that get closer to the exit. 1 tile remains from there."
+    },
+    {
+      "action": 5,
+      "field": "result",
+      "group": "ranked",
+      "legacy": "The change in animation frame 2 was temporary. A patch of 4 connected pixels changed between row 47, column 11 and row 50, column 11. 1 other region changed. The striped piece was still at row 47, column 11 in the return. The planned stopping tile was at row 15, column 51.",
+      "display": "The change in animation frame 2 was temporary. A patch of 4 connected pixels changed between row 47, column 11 and row 50, column 11. 1 other region changed. The striped piece was still at row 47, column 11 in the return. The planned stopping tile was at row 15, column 51."
+    },
+    {
+      "action": 6,
+      "field": "reason",
+      "group": "ranked",
+      "legacy": "The route to this stopping tile has the least visible exposure among the routes found that get closer to the exit. 1 tile remains from there.",
+      "display": "The route to this stopping tile has the least visible exposure among the routes found that get closer to the exit. 1 tile remains from there."
+    },
+    {
+      "action": 6,
+      "field": "result",
+      "group": "ranked",
+      "legacy": "The striped piece moved from row 47, column 11 to row 11, column 47.",
+      "display": "The striped piece moved from row 47, column 11 to row 11, column 47."
+    },
+    {
+      "action": 7,
+      "field": "reason",
+      "group": "direct",
+      "legacy": "SIC can try to reach the exit directly because the only tile on the route is unlit in the current view.",
+      "display": "SIC can try to reach the exit directly because the only tile on the route is unlit in the current view."
+    },
+    {
+      "action": 7,
+      "field": "expectation",
+      "group": "direct",
+      "legacy": "Check whether the controlled piece reaches the striped exit at row 11, column 51 as the lighting changes.",
+      "display": "Check whether the controlled piece reaches the striped exit at row 11, column 51 as the lighting changes."
+    },
+    {
+      "action": 8,
+      "field": "reason",
+      "group": "sample",
+      "legacy": "The tile at row 47, column 11 is away from the visible light and patrols. SIC starts measuring how they move while the piece stays there, so it can look for a window to cross.",
+      "display": "The current tile shows no light. Press Space to watch the light and the patrols from pixel (11, 47) so SIC can time the crossing."
+    },
+    {
+      "action": 8,
+      "field": "expectation",
+      "group": "sample",
+      "legacy": "Watch how the light and patrols move while the controlled piece stays on its tile.",
+      "display": "Check whether the horizontal stripes stay at pixel (11, 47). Follow the light at pixel (56, 43) and the patrols."
+    },
+    {
+      "action": 8,
+      "field": "result",
+      "group": "sample",
+      "legacy": "The striped piece was still at row 47, column 11 in the return. SIC now has 21 consecutive observations of the light and patrol positions. A repeat is still unconfirmed.",
+      "display": "The horizontal stripes stayed at pixel (11, 47) while the light changed in frame 2. SIC recorded 21 consecutive observations, but the timing of the crossing remains unconfirmed."
+    },
+    {
+      "action": 9,
+      "field": "reason",
+      "group": "sample",
+      "legacy": "SIC has 21 consecutive observations of the light and patrol positions with no confirmed repeat yet. It waits on the same tile at row 47, column 11 to extend that sequence.",
+      "display": "21 consecutive observations did not establish a cycle. Press Space to watch the light and the patrols from pixel (11, 47) so SIC can time the crossing."
+    },
+    {
+      "action": 9,
+      "field": "expectation",
+      "group": "sample",
+      "legacy": "Watch how the light and patrols move while the controlled piece stays on its tile.",
+      "display": "Check whether the horizontal stripes stay at pixel (11, 47). Follow the light at pixel (7, 10) and the patrols over 20 frame intervals."
+    },
+    {
+      "action": 9,
+      "field": "result",
+      "group": "sample",
+      "legacy": "The striped piece was still at row 47, column 11 in the return. SIC now has 41 consecutive observations of the light and patrol positions. A repeat is still unconfirmed.",
+      "display": "The horizontal stripes stayed at pixel (11, 47) while the light changed in frame 3. SIC recorded 41 consecutive observations, but the timing of the crossing remains unconfirmed."
+    },
+    {
+      "action": 10,
+      "field": "reason",
+      "group": "sample",
+      "legacy": "SIC has 41 consecutive observations of the light and patrol positions with no confirmed repeat yet. It waits on the same tile at row 47, column 11 to extend that sequence.",
+      "display": "41 consecutive observations did not establish a cycle. Press Space to watch the light and the patrols from pixel (11, 47) so SIC can time the crossing."
+    },
+    {
+      "action": 10,
+      "field": "expectation",
+      "group": "sample",
+      "legacy": "Watch how the light and patrols move while the controlled piece stays on its tile.",
+      "display": "Check whether the horizontal stripes stay at pixel (11, 47). Follow the light at pixel (27, 42) and the patrols over 20 frame intervals."
+    },
+    {
+      "action": 10,
+      "field": "result",
+      "group": "sample",
+      "legacy": "The striped piece was still at row 47, column 11 in the return. SIC now has 61 consecutive observations of the light and patrol positions. A repeat is still unconfirmed.",
+      "display": "The horizontal stripes stayed at pixel (11, 47) while the light changed in frame 2. SIC recorded 61 consecutive observations, but the timing of the crossing remains unconfirmed."
+    },
+    {
+      "action": 11,
+      "field": "reason",
+      "group": "sample",
+      "legacy": "SIC has 61 consecutive observations of the light and patrol positions with no confirmed repeat yet. It waits on the same tile at row 47, column 11 to extend that sequence.",
+      "display": "61 consecutive observations did not establish a cycle. Press Space to watch the light and the patrols from pixel (11, 47) so SIC can time the crossing."
+    },
+    {
+      "action": 11,
+      "field": "expectation",
+      "group": "sample",
+      "legacy": "Watch how the light and patrols move while the controlled piece stays on its tile.",
+      "display": "Check whether the horizontal stripes stay at pixel (11, 47). Follow the light at pixel (9, 9) and the patrols over 20 frame intervals."
+    },
+    {
+      "action": 11,
+      "field": "result",
+      "group": "sample",
+      "legacy": "The striped piece was still at row 47, column 11 in the return. SIC now has 81 consecutive observations of the light and patrol positions. A repeat is still unconfirmed.",
+      "display": "The horizontal stripes stayed at pixel (11, 47) while the light changed in frame 3. SIC recorded 81 consecutive observations, but the timing of the crossing remains unconfirmed."
+    },
+    {
+      "action": 12,
+      "field": "reason",
+      "group": "sample",
+      "legacy": "SIC has 81 consecutive observations of the light and patrol positions with no confirmed repeat yet. It waits on the same tile at row 47, column 11 to extend that sequence.",
+      "display": "81 consecutive observations did not establish a cycle. Press Space to watch the light and the patrols from pixel (11, 47) so SIC can time the crossing."
+    },
+    {
+      "action": 12,
+      "field": "expectation",
+      "group": "sample",
+      "legacy": "Watch how the light and patrols move while the controlled piece stays on its tile.",
+      "display": "Check whether the horizontal stripes stay at pixel (11, 47). Follow the light at pixel (21, 26) and the patrols over 20 frame intervals."
+    },
+    {
+      "action": 12,
+      "field": "result",
+      "group": "sample",
+      "legacy": "The striped piece was still at row 47, column 11 in the return. SIC now has 101 consecutive observations of the light and patrol positions. A repeat is still unconfirmed.",
+      "display": "The horizontal stripes stayed at pixel (11, 47) while the light changed in frame 3. SIC recorded 101 consecutive observations, but the timing of the crossing remains unconfirmed."
+    },
+    {
+      "action": 13,
+      "field": "reason",
+      "group": "sample",
+      "legacy": "SIC has 101 consecutive observations of the light and patrol positions with no confirmed repeat yet. It waits on the same tile at row 47, column 11 to extend that sequence.",
+      "display": "101 consecutive observations did not establish a cycle. Press Space to watch the light and the patrols from pixel (11, 47) so SIC can time the crossing."
+    },
+    {
+      "action": 13,
+      "field": "expectation",
+      "group": "sample",
+      "legacy": "Watch how the light and patrols move while the controlled piece stays on its tile.",
+      "display": "Check whether the horizontal stripes stay at pixel (11, 47). Follow the light at pixel (29, 42) and the patrols over 20 frame intervals."
+    },
+    {
+      "action": 13,
+      "field": "result",
+      "group": "sample",
+      "legacy": "The striped piece was still at row 47, column 11 in the return. SIC now has 121 consecutive observations of the light and patrol positions. A repeat is still unconfirmed.",
+      "display": "The horizontal stripes stayed at pixel (11, 47) while the light changed in frame 2. SIC recorded 121 consecutive observations, but the timing of the crossing remains unconfirmed."
+    },
+    {
+      "action": 14,
+      "field": "reason",
+      "group": "sample",
+      "legacy": "SIC has 121 consecutive observations of the light and patrol positions with no confirmed repeat yet. It waits on the same tile at row 47, column 11 to extend that sequence.",
+      "display": "121 consecutive observations did not establish a cycle. Press Space to watch the light and the patrols from pixel (11, 47) so SIC can time the crossing."
+    },
+    {
+      "action": 14,
+      "field": "expectation",
+      "group": "sample",
+      "legacy": "Watch how the light and patrols move while the controlled piece stays on its tile.",
+      "display": "Check whether the horizontal stripes stay at pixel (11, 47). Follow the light at pixel (52, 43) and the patrols over 20 frame intervals."
+    },
+    {
+      "action": 14,
+      "field": "result",
+      "group": "sample",
+      "legacy": "The striped piece was still at row 47, column 11 in the return. SIC now has 141 consecutive observations of the light and patrol positions. A repeat is still unconfirmed.",
+      "display": "The horizontal stripes stayed at pixel (11, 47) while the light changed in frame 2. SIC recorded 141 consecutive observations, but the timing of the crossing remains unconfirmed."
+    },
+    {
+      "action": 15,
+      "field": "reason",
+      "group": "sample",
+      "legacy": "SIC has 141 consecutive observations of the light and patrol positions with no confirmed repeat yet. It waits on the same tile at row 47, column 11 to extend that sequence.",
+      "display": "141 consecutive observations did not establish a cycle. Press Space to watch the light and the patrols from pixel (11, 47) so SIC can time the crossing."
+    },
+    {
+      "action": 15,
+      "field": "expectation",
+      "group": "sample",
+      "legacy": "Watch how the light and patrols move while the controlled piece stays on its tile.",
+      "display": "Check whether the horizontal stripes stay at pixel (11, 47). Follow the light at pixel (22, 27) and the patrols over 20 frame intervals."
+    },
+    {
+      "action": 15,
+      "field": "result",
+      "group": "sample",
+      "legacy": "The striped piece was still at row 47, column 11 in the return. SIC now has 161 consecutive observations of the light and patrol positions. A repeat is still unconfirmed.",
+      "display": "The horizontal stripes stayed at pixel (11, 47) while the light changed in frame 3. SIC recorded 161 consecutive observations, but the timing of the crossing remains unconfirmed."
+    },
+    {
+      "action": 16,
+      "field": "reason",
+      "group": "sample",
+      "legacy": "SIC has 161 consecutive observations of the light and patrol positions with no confirmed repeat yet. It waits on the same tile at row 47, column 11 to extend that sequence.",
+      "display": "161 consecutive observations did not establish a cycle. Press Space to watch the light and the patrols from pixel (11, 47) so SIC can time the crossing."
+    },
+    {
+      "action": 16,
+      "field": "expectation",
+      "group": "sample",
+      "legacy": "Watch how the light and patrols move while the controlled piece stays on its tile.",
+      "display": "Check whether the horizontal stripes stay at pixel (11, 47). Follow the light at pixel (7, 9) and the patrols over 20 frame intervals."
+    },
+    {
+      "action": 16,
+      "field": "result",
+      "group": "sample",
+      "legacy": "The striped piece was still at row 47, column 11 in the return. SIC now has 181 consecutive observations of the light and patrol positions. A repeat is still unconfirmed.",
+      "display": "The horizontal stripes stayed at pixel (11, 47) while the light changed in frame 3. SIC recorded 181 consecutive observations, but the timing of the crossing remains unconfirmed."
+    },
+    {
+      "action": 17,
+      "field": "reason",
+      "group": "sample",
+      "legacy": "SIC has 181 consecutive observations of the light and patrol positions with no confirmed repeat yet. It waits on the same tile at row 47, column 11 to extend that sequence.",
+      "display": "181 consecutive observations did not establish a cycle. Press Space to watch the light and the patrols from pixel (11, 47) so SIC can time the crossing."
+    },
+    {
+      "action": 17,
+      "field": "expectation",
+      "group": "sample",
+      "legacy": "Watch how the light and patrols move while the controlled piece stays on its tile.",
+      "display": "Check whether the horizontal stripes stay at pixel (11, 47). Follow the light at pixel (20, 43) and the patrols over 20 frame intervals."
+    },
+    {
+      "action": 17,
+      "field": "result",
+      "group": "sample",
+      "legacy": "The striped piece was still at row 47, column 11 in the return. The sequence now supports a light and patrol pattern that repeats every 192 sampled frames. SIC can use it to predict when a path stays clear.",
+      "display": "The horizontal stripes stayed at pixel (11, 47) while the light changed in frame 2. 201 consecutive observations support a cycle of 192 frame intervals, so SIC can test a route with the measured cycle."
+    },
+    {
+      "action": 18,
+      "field": "result",
+      "group": "timed_route",
+      "legacy": "The striped piece moved from row 47, column 11 to row 47, column 27. The light matched the next state predicted by the measured cycle.",
+      "display": "The horizontal stripes reached the tile at pixel (27, 47) in frame 17. The light and the patrols matched the prediction, so SIC can use the measured cycle to prepare the next crossing."
+    },
+    {
+      "action": 19,
+      "field": "result",
+      "group": "timed_route",
+      "legacy": "The striped piece moved from row 47, column 27 to row 51, column 7. The light matched the next state predicted by the measured cycle.",
+      "display": "The horizontal stripes reached the tile at pixel (7, 51) in frame 25. The light and the patrols matched the prediction, so SIC can use the measured cycle to prepare the next crossing."
+    },
+    {
+      "action": 20,
+      "field": "expectation",
+      "group": "timed_route",
+      "legacy": "Check whether the controlled piece reaches the striped exit at row 11, column 51 as the lighting changes.",
+      "display": "Follow the horizontal stripes from pixel (7, 51) over 84 frame intervals. Check whether the horizontal stripes cover the vertical stripes at pixel (51, 11) in frame 85 if frame 1 shows the initial position."
+    },
+    {
+      "action": 21,
+      "field": "reason",
+      "group": "sample",
+      "legacy": "The tile at row 47, column 7 is away from the visible light and patrols. SIC starts measuring how they move while the piece stays there, so it can look for a window to cross.",
+      "display": "The current tile shows no light. Press Space to watch the light and the patrols from pixel (7, 47) so SIC can time the crossing."
+    },
+    {
+      "action": 21,
+      "field": "expectation",
+      "group": "sample",
+      "legacy": "Watch how the light and patrols move while the controlled piece stays on its tile.",
+      "display": "Check whether the horizontal stripes stay at pixel (7, 47). Follow the light at pixel (42, 7) and the patrols."
+    },
+    {
+      "action": 21,
+      "field": "result",
+      "group": "sample",
+      "legacy": "The striped piece was still at row 47, column 7 in the return. SIC now has 21 consecutive observations of the light and patrol positions. A repeat is still unconfirmed.",
+      "display": "The horizontal stripes stayed at pixel (7, 47) while the light changed in frame 3. SIC recorded 21 consecutive observations, but the timing of the crossing remains unconfirmed."
+    },
+    {
+      "action": 22,
+      "field": "reason",
+      "group": "sample",
+      "legacy": "SIC has 21 consecutive observations of the light and patrol positions with no confirmed repeat yet. It waits on the same tile at row 47, column 7 to extend that sequence.",
+      "display": "21 consecutive observations did not establish a cycle. Press Space to watch the light and the patrols from pixel (7, 47) so SIC can time the crossing."
+    },
+    {
+      "action": 22,
+      "field": "expectation",
+      "group": "sample",
+      "legacy": "Watch how the light and patrols move while the controlled piece stays on its tile.",
+      "display": "Check whether the horizontal stripes stay at pixel (7, 47). Follow the light at pixel (33, 19) and the patrols over 20 frame intervals."
+    },
+    {
+      "action": 22,
+      "field": "result",
+      "group": "sample",
+      "legacy": "The striped piece was still at row 47, column 7 in the return. SIC now has 41 consecutive observations of the light and patrol positions. A repeat is still unconfirmed.",
+      "display": "The horizontal stripes stayed at pixel (7, 47) while the light changed in frame 3. SIC recorded 41 consecutive observations, but the timing of the crossing remains unconfirmed."
+    },
+    {
+      "action": 23,
+      "field": "reason",
+      "group": "sample",
+      "legacy": "SIC has 41 consecutive observations of the light and patrol positions with no confirmed repeat yet. It waits on the same tile at row 47, column 7 to extend that sequence.",
+      "display": "41 consecutive observations did not establish a cycle. Press Space to watch the light and the patrols from pixel (7, 47) so SIC can time the crossing."
+    },
+    {
+      "action": 23,
+      "field": "expectation",
+      "group": "sample",
+      "legacy": "Watch how the light and patrols move while the controlled piece stays on its tile.",
+      "display": "Check whether the horizontal stripes stay at pixel (7, 47). Follow the light at pixel (12, 47) and the patrols over 20 frame intervals."
+    },
+    {
+      "action": 23,
+      "field": "result",
+      "group": "sample",
+      "legacy": "The wait interrupted the sequence of patrol observations. Measure again from another stopping point.",
+      "display": "The wait interrupted the sequence of patrol observations. Measure again from another stopping point."
+    },
+    {
+      "action": 24,
+      "field": "reason",
+      "group": "refuge",
+      "legacy": "The route to this tile is unlit in the current view and the tile has not been exposed during the earlier observations.",
+      "display": "The route to this tile is unlit in the current view and the tile has not been exposed during the earlier observations."
+    },
+    {
+      "action": 24,
+      "field": "result",
+      "group": "refuge",
+      "legacy": "The striped piece moved from row 47, column 7 to row 39, column 7.",
+      "display": "The striped piece moved from row 47, column 7 to row 39, column 7."
+    },
+    {
+      "action": 25,
+      "field": "reason",
+      "group": "sample",
+      "legacy": "The piece has reached an unlit stopping tile at row 39, column 7. SIC waits there to start a fresh sequence of patrol observations after the interruption.",
+      "display": "Begin a new measurement after the interruption. Press Space to watch the light and the patrols from pixel (7, 39) so SIC can time the crossing."
+    },
+    {
+      "action": 25,
+      "field": "expectation",
+      "group": "sample",
+      "legacy": "Watch how the light and patrols move while the controlled piece stays on its tile.",
+      "display": "Check whether the horizontal stripes stay at pixel (7, 39). Follow the light at pixel (46, 7) and the patrols."
+    },
+    {
+      "action": 25,
+      "field": "result",
+      "group": "sample",
+      "legacy": "The striped piece was still at row 39, column 7 in the return. SIC now has 21 consecutive observations of the light and patrol positions. A repeat is still unconfirmed.",
+      "display": "The horizontal stripes stayed at pixel (7, 39) while the light changed in frame 3. SIC recorded 21 consecutive observations, but the timing of the crossing remains unconfirmed."
+    },
+    {
+      "action": 26,
+      "field": "reason",
+      "group": "sample",
+      "legacy": "SIC has 21 consecutive observations of the light and patrol positions with no confirmed repeat yet. It waits on the same tile at row 39, column 7 to extend that sequence.",
+      "display": "21 consecutive observations did not establish a cycle. Press Space to watch the light and the patrols from pixel (7, 39) so SIC can time the crossing."
+    },
+    {
+      "action": 26,
+      "field": "expectation",
+      "group": "sample",
+      "legacy": "Watch how the light and patrols move while the controlled piece stays on its tile.",
+      "display": "Check whether the horizontal stripes stay at pixel (7, 39). Follow the light at pixel (23, 46) and the patrols over 20 frame intervals."
+    },
+    {
+      "action": 26,
+      "field": "result",
+      "group": "sample",
+      "legacy": "The striped piece was still at row 39, column 7 in the return. SIC now has 41 consecutive observations of the light and patrol positions. A repeat is still unconfirmed.",
+      "display": "The horizontal stripes stayed at pixel (7, 39) while the light changed in frame 3. SIC recorded 41 consecutive observations, but the timing of the crossing remains unconfirmed."
+    },
+    {
+      "action": 27,
+      "field": "reason",
+      "group": "sample",
+      "legacy": "SIC has 41 consecutive observations of the light and patrol positions with no confirmed repeat yet. It waits on the same tile at row 39, column 7 to extend that sequence.",
+      "display": "41 consecutive observations did not establish a cycle. Press Space to watch the light and the patrols from pixel (7, 39) so SIC can time the crossing."
+    },
+    {
+      "action": 27,
+      "field": "expectation",
+      "group": "sample",
+      "legacy": "Watch how the light and patrols move while the controlled piece stays on its tile.",
+      "display": "Check whether the horizontal stripes stay at pixel (7, 39). Follow the light at pixel (11, 22) and the patrols over 20 frame intervals."
+    },
+    {
+      "action": 27,
+      "field": "result",
+      "group": "sample",
+      "legacy": "The striped piece was still at row 39, column 7 in the return. SIC now has 61 consecutive observations of the light and patrol positions. A repeat is still unconfirmed.",
+      "display": "The horizontal stripes stayed at pixel (7, 39) while the light changed in frame 3. SIC recorded 61 consecutive observations, but the timing of the crossing remains unconfirmed."
+    },
+    {
+      "action": 28,
+      "field": "reason",
+      "group": "sample",
+      "legacy": "SIC has 61 consecutive observations of the light and patrol positions with no confirmed repeat yet. It waits on the same tile at row 39, column 7 to extend that sequence.",
+      "display": "61 consecutive observations did not establish a cycle. Press Space to watch the light and the patrols from pixel (7, 39) so SIC can time the crossing."
+    },
+    {
+      "action": 28,
+      "field": "expectation",
+      "group": "sample",
+      "legacy": "Watch how the light and patrols move while the controlled piece stays on its tile.",
+      "display": "Check whether the horizontal stripes stay at pixel (7, 39). Follow the light at pixel (7, 24) and the patrols over 20 frame intervals."
+    },
+    {
+      "action": 28,
+      "field": "result",
+      "group": "sample",
+      "legacy": "The striped piece was still at row 39, column 7 in the return. SIC now has 81 consecutive observations of the light and patrol positions. A repeat is still unconfirmed.",
+      "display": "The horizontal stripes stayed at pixel (7, 39) while the light changed in frame 3. SIC recorded 81 consecutive observations, but the timing of the crossing remains unconfirmed."
+    },
+    {
+      "action": 29,
+      "field": "reason",
+      "group": "sample",
+      "legacy": "SIC has 81 consecutive observations of the light and patrol positions with no confirmed repeat yet. It waits on the same tile at row 39, column 7 to extend that sequence.",
+      "display": "81 consecutive observations did not establish a cycle. Press Space to watch the light and the patrols from pixel (7, 39) so SIC can time the crossing."
+    },
+    {
+      "action": 29,
+      "field": "expectation",
+      "group": "sample",
+      "legacy": "Watch how the light and patrols move while the controlled piece stays on its tile.",
+      "display": "Check whether the horizontal stripes stay at pixel (7, 39). Follow the light at pixel (47, 36) and the patrols over 20 frame intervals."
+    },
+    {
+      "action": 29,
+      "field": "result",
+      "group": "sample",
+      "legacy": "The striped piece was still at row 39, column 7 in the return. SIC now has 101 consecutive observations of the light and patrol positions. A repeat is still unconfirmed.",
+      "display": "The striped piece was still at row 39, column 7 in the return. SIC now has 101 consecutive observations of the light and patrol positions. A repeat is still unconfirmed."
+    },
+    {
+      "action": 30,
+      "field": "reason",
+      "group": "sample",
+      "legacy": "SIC has 101 consecutive observations of the light and patrol positions with no confirmed repeat yet. It waits on the same tile at row 39, column 7 to extend that sequence.",
+      "display": "101 consecutive observations did not establish a cycle. Press Space to watch the light and the patrols from pixel (7, 39) so SIC can time the crossing."
+    },
+    {
+      "action": 30,
+      "field": "expectation",
+      "group": "sample",
+      "legacy": "Watch how the light and patrols move while the controlled piece stays on its tile.",
+      "display": "Check whether the horizontal stripes stay at pixel (7, 39). Follow the light at pixel (47, 36) and the patrols over 20 frame intervals."
+    },
+    {
+      "action": 30,
+      "field": "result",
+      "group": "sample",
+      "legacy": "The striped piece was still at row 39, column 7 in the return. SIC now has 121 consecutive observations of the light and patrol positions. A repeat is still unconfirmed.",
+      "display": "The striped piece was still at row 39, column 7 in the return. SIC now has 121 consecutive observations of the light and patrol positions. A repeat is still unconfirmed."
+    },
+    {
+      "action": 31,
+      "field": "reason",
+      "group": "sample",
+      "legacy": "SIC has 121 consecutive observations of the light and patrol positions with no confirmed repeat yet. It waits on the same tile at row 39, column 7 to extend that sequence.",
+      "display": "121 consecutive observations did not establish a cycle. Press Space to watch the light and the patrols from pixel (7, 39) so SIC can time the crossing."
+    },
+    {
+      "action": 31,
+      "field": "expectation",
+      "group": "sample",
+      "legacy": "Watch how the light and patrols move while the controlled piece stays on its tile.",
+      "display": "Check whether the horizontal stripes stay at pixel (7, 39). Follow the light at pixel (47, 36) and the patrols over 20 frame intervals."
+    },
+    {
+      "action": 31,
+      "field": "result",
+      "group": "sample",
+      "legacy": "The striped piece was still at row 39, column 7 in the return. SIC now has 141 consecutive observations of the light and patrol positions. A repeat is still unconfirmed.",
+      "display": "The horizontal stripes stayed at pixel (7, 39) while the light changed in frame 15. SIC recorded 141 consecutive observations, but the timing of the crossing remains unconfirmed."
+    },
+    {
+      "action": 32,
+      "field": "reason",
+      "group": "sample",
+      "legacy": "SIC has 141 consecutive observations of the light and patrol positions with no confirmed repeat yet. It waits on the same tile at row 39, column 7 to extend that sequence.",
+      "display": "141 consecutive observations did not establish a cycle. Press Space to watch the light and the patrols from pixel (7, 39) so SIC can time the crossing."
+    },
+    {
+      "action": 32,
+      "field": "expectation",
+      "group": "sample",
+      "legacy": "Watch how the light and patrols move while the controlled piece stays on its tile.",
+      "display": "Check whether the horizontal stripes stay at pixel (7, 39). Follow the light at pixel (57, 20) and the patrols over 20 frame intervals."
+    },
+    {
+      "action": 32,
+      "field": "result",
+      "group": "sample",
+      "legacy": "The striped piece was still at row 39, column 7 in the return. SIC now has 161 consecutive observations of the light and patrol positions. A repeat is still unconfirmed.",
+      "display": "The horizontal stripes stayed at pixel (7, 39) while the light changed in frame 3. SIC recorded 161 consecutive observations, but the timing of the crossing remains unconfirmed."
+    },
+    {
+      "action": 33,
+      "field": "reason",
+      "group": "sample",
+      "legacy": "SIC has 161 consecutive observations of the light and patrol positions with no confirmed repeat yet. It waits on the same tile at row 39, column 7 to extend that sequence.",
+      "display": "161 consecutive observations did not establish a cycle. Press Space to watch the light and the patrols from pixel (7, 39) so SIC can time the crossing."
+    },
+    {
+      "action": 33,
+      "field": "expectation",
+      "group": "sample",
+      "legacy": "Watch how the light and patrols move while the controlled piece stays on its tile.",
+      "display": "Check whether the horizontal stripes stay at pixel (7, 39). Follow the light at pixel (46, 7) and the patrols over 20 frame intervals."
+    },
+    {
+      "action": 33,
+      "field": "result",
+      "group": "sample",
+      "legacy": "The striped piece was still at row 39, column 7 in the return. The sequence now supports a light and patrol pattern that repeats every 160 sampled frames. SIC can use it to predict when a path stays clear.",
+      "display": "The horizontal stripes stayed at pixel (7, 39) while the light changed in frame 3. 181 consecutive observations support a cycle of 160 frame intervals, so SIC can test a route with the measured cycle."
+    },
+    {
+      "action": 34,
+      "field": "result",
+      "group": "timed_route",
+      "legacy": "The striped piece moved from row 39, column 7 to row 19, column 55. The light matched the next state predicted by the measured cycle.",
+      "display": "The horizontal stripes reached the tile at pixel (55, 19) in frame 69. The light and the patrols matched the prediction, so SIC can use the measured cycle to prepare the next crossing."
+    },
+    {
+      "action": 35,
+      "field": "result",
+      "group": "timed_route",
+      "legacy": "The striped piece moved from row 19, column 55 to row 23, column 19. The light matched the next state predicted by the measured cycle.",
+      "display": "The horizontal stripes reached the tile at pixel (19, 23) in frame 41. The light and the patrols matched the prediction, so SIC can use the measured cycle to prepare the next crossing."
+    },
+    {
+      "action": 36,
+      "field": "expectation",
+      "group": "timed_route",
+      "legacy": "Check whether the controlled piece reaches the striped exit at row 11, column 55 as the lighting changes.",
+      "display": "Check whether the controlled piece reaches the striped exit at row 11, column 55 as the lighting changes."
+    },
+    {
+      "action": 36,
+      "field": "result",
+      "group": "timed_route",
+      "legacy": "The horizontal stripes of the controlled piece take the place of the vertical exit stripes in the winning animation. The game recorded another completed level.",
+      "display": "The horizontal stripes of the controlled piece take the place of the vertical exit stripes in the winning animation. The game recorded another completed level."
+    },
+    {
+      "action": 37,
+      "field": "reason",
+      "group": "sample",
+      "legacy": "The tile at row 47, column 11 is away from the visible light and patrols. SIC starts measuring how they move while the piece stays there, so it can look for a window to cross.",
+      "display": "The current tile shows no light. Press Space to watch the light and the patrols from pixel (11, 47) so SIC can time the crossing."
+    },
+    {
+      "action": 37,
+      "field": "expectation",
+      "group": "sample",
+      "legacy": "Watch how the light and patrols move while the controlled piece stays on its tile.",
+      "display": "Check whether the horizontal stripes stay at pixel (11, 47). Follow the light at pixel (13, 12) and the patrols."
+    },
+    {
+      "action": 37,
+      "field": "result",
+      "group": "sample",
+      "legacy": "The striped piece was still at row 47, column 11 in the return. SIC now has 21 consecutive observations of the light and patrol positions. A repeat is still unconfirmed.",
+      "display": "The horizontal stripes stayed at pixel (11, 47) while the light changed in frame 3. SIC recorded 21 consecutive observations, but the timing of the crossing remains unconfirmed."
+    },
+    {
+      "action": 38,
+      "field": "reason",
+      "group": "sample",
+      "legacy": "SIC has 21 consecutive observations of the light and patrol positions with no confirmed repeat yet. It waits on the same tile at row 47, column 11 to extend that sequence.",
+      "display": "21 consecutive observations did not establish a cycle. Press Space to watch the light and the patrols from pixel (11, 47) so SIC can time the crossing."
+    },
+    {
+      "action": 38,
+      "field": "expectation",
+      "group": "sample",
+      "legacy": "Watch how the light and patrols move while the controlled piece stays on its tile.",
+      "display": "Check whether the horizontal stripes stay at pixel (11, 47). Follow the light at pixel (57, 25) and the patrols over 20 frame intervals."
+    },
+    {
+      "action": 38,
+      "field": "result",
+      "group": "sample",
+      "legacy": "The striped piece was still at row 47, column 11 in the return. SIC now has 41 consecutive observations of the light and patrol positions. A repeat is still unconfirmed.",
+      "display": "The horizontal stripes stayed at pixel (11, 47) while the light changed in frame 3. SIC recorded 41 consecutive observations, but the timing of the crossing remains unconfirmed."
+    },
+    {
+      "action": 39,
+      "field": "reason",
+      "group": "sample",
+      "legacy": "SIC has 41 consecutive observations of the light and patrol positions with no confirmed repeat yet. It waits on the same tile at row 47, column 11 to extend that sequence.",
+      "display": "41 consecutive observations did not establish a cycle. Press Space to watch the light and the patrols from pixel (11, 47) so SIC can time the crossing."
+    },
+    {
+      "action": 39,
+      "field": "expectation",
+      "group": "sample",
+      "legacy": "Watch how the light and patrols move while the controlled piece stays on its tile.",
+      "display": "Check whether the horizontal stripes stay at pixel (11, 47). Follow the light at pixel (13, 15) and the patrols over 20 frame intervals."
+    },
+    {
+      "action": 39,
+      "field": "result",
+      "group": "sample",
+      "legacy": "The striped piece was still at row 47, column 11 in the return. SIC now has 61 consecutive observations of the light and patrol positions. A repeat is still unconfirmed.",
+      "display": "The striped piece was still at row 47, column 11 in the return. SIC now has 61 consecutive observations of the light and patrol positions. A repeat is still unconfirmed."
+    },
+    {
+      "action": 40,
+      "field": "reason",
+      "group": "sample",
+      "legacy": "SIC has 61 consecutive observations of the light and patrol positions with no confirmed repeat yet. It waits on the same tile at row 47, column 11 to extend that sequence.",
+      "display": "61 consecutive observations did not establish a cycle. Press Space to watch the light and the patrols from pixel (11, 47) so SIC can time the crossing."
+    },
+    {
+      "action": 40,
+      "field": "expectation",
+      "group": "sample",
+      "legacy": "Watch how the light and patrols move while the controlled piece stays on its tile.",
+      "display": "Check whether the horizontal stripes stay at pixel (11, 47). Follow the light at pixel (13, 15) and the patrols over 20 frame intervals."
+    },
+    {
+      "action": 40,
+      "field": "result",
+      "group": "sample",
+      "legacy": "The striped piece was still at row 47, column 11 in the return. SIC now has 81 consecutive observations of the light and patrol positions. A repeat is still unconfirmed.",
+      "display": "The striped piece was still at row 47, column 11 in the return. SIC now has 81 consecutive observations of the light and patrol positions. A repeat is still unconfirmed."
+    },
+    {
+      "action": 41,
+      "field": "reason",
+      "group": "sample",
+      "legacy": "SIC has 81 consecutive observations of the light and patrol positions with no confirmed repeat yet. It waits on the same tile at row 47, column 11 to extend that sequence.",
+      "display": "81 consecutive observations did not establish a cycle. Press Space to watch the light and the patrols from pixel (11, 47) so SIC can time the crossing."
+    },
+    {
+      "action": 41,
+      "field": "expectation",
+      "group": "sample",
+      "legacy": "Watch how the light and patrols move while the controlled piece stays on its tile.",
+      "display": "Check whether the horizontal stripes stay at pixel (11, 47). Follow the light at pixel (49, 24) and the patrols over 20 frame intervals."
+    },
+    {
+      "action": 41,
+      "field": "result",
+      "group": "sample",
+      "legacy": "The striped piece was still at row 47, column 11 in the return. SIC now has 101 consecutive observations of the light and patrol positions. A repeat is still unconfirmed.",
+      "display": "The horizontal stripes stayed at pixel (11, 47) while the light changed in frame 2. SIC recorded 101 consecutive observations, but the timing of the crossing remains unconfirmed."
+    },
+    {
+      "action": 42,
+      "field": "reason",
+      "group": "sample",
+      "legacy": "SIC has 101 consecutive observations of the light and patrol positions with no confirmed repeat yet. It waits on the same tile at row 47, column 11 to extend that sequence.",
+      "display": "101 consecutive observations did not establish a cycle. Press Space to watch the light and the patrols from pixel (11, 47) so SIC can time the crossing."
+    },
+    {
+      "action": 42,
+      "field": "expectation",
+      "group": "sample",
+      "legacy": "Watch how the light and patrols move while the controlled piece stays on its tile.",
+      "display": "Check whether the horizontal stripes stay at pixel (11, 47). Follow the light at pixel (49, 14) and the patrols over 20 frame intervals."
+    },
+    {
+      "action": 42,
+      "field": "result",
+      "group": "sample",
+      "legacy": "The wait interrupted the sequence of patrol observations. Measure again from another stopping point.",
+      "display": "The wait interrupted the sequence of patrol observations. Measure again from another stopping point."
+    },
+    {
+      "action": 43,
+      "field": "reason",
+      "group": "refuge",
+      "legacy": "The route to this tile is unlit in the current view and the tile has not been exposed during the earlier observations.",
+      "display": "The route to this tile is unlit in the current view and the tile has not been exposed during the earlier observations."
+    },
+    {
+      "action": 43,
+      "field": "result",
+      "group": "refuge",
+      "legacy": "The striped piece moved from row 47, column 11 to row 51, column 15.",
+      "display": "The striped piece moved from row 47, column 11 to row 51, column 15."
+    },
+    {
+      "action": 44,
+      "field": "reason",
+      "group": "sample",
+      "legacy": "The piece has reached an unlit stopping tile at row 51, column 15. SIC waits there to start a fresh sequence of patrol observations after the interruption.",
+      "display": "Begin a new measurement after the interruption. Press Space to watch the light and the patrols from pixel (15, 51) so SIC can time the crossing."
+    },
+    {
+      "action": 44,
+      "field": "expectation",
+      "group": "sample",
+      "legacy": "Watch how the light and patrols move while the controlled piece stays on its tile.",
+      "display": "Check whether the horizontal stripes stay at pixel (15, 51). Follow the light at pixel (13, 8) and the patrols."
+    },
+    {
+      "action": 44,
+      "field": "result",
+      "group": "sample",
+      "legacy": "The striped piece was still at row 51, column 15 in the return. SIC now has 21 consecutive observations of the light and patrol positions. A repeat is still unconfirmed.",
+      "display": "The horizontal stripes stayed at pixel (15, 51) while the light changed in frame 3. SIC recorded 21 consecutive observations, but the timing of the crossing remains unconfirmed."
+    },
+    {
+      "action": 45,
+      "field": "reason",
+      "group": "sample",
+      "legacy": "SIC has 21 consecutive observations of the light and patrol positions with no confirmed repeat yet. It waits on the same tile at row 51, column 15 to extend that sequence.",
+      "display": "21 consecutive observations did not establish a cycle. Press Space to watch the light and the patrols from pixel (15, 51) so SIC can time the crossing."
+    },
+    {
+      "action": 45,
+      "field": "expectation",
+      "group": "sample",
+      "legacy": "Watch how the light and patrols move while the controlled piece stays on its tile.",
+      "display": "Check whether the horizontal stripes stay at pixel (15, 51). Follow the light at pixel (57, 29) and the patrols over 20 frame intervals."
+    },
+    {
+      "action": 45,
+      "field": "result",
+      "group": "sample",
+      "legacy": "The striped piece was still at row 51, column 15 in the return. SIC now has 41 consecutive observations of the light and patrol positions. A repeat is still unconfirmed.",
+      "display": "The horizontal stripes stayed at pixel (15, 51) while the light changed in frame 3. SIC recorded 41 consecutive observations, but the timing of the crossing remains unconfirmed."
+    },
+    {
+      "action": 46,
+      "field": "reason",
+      "group": "sample",
+      "legacy": "SIC has 41 consecutive observations of the light and patrol positions with no confirmed repeat yet. It waits on the same tile at row 51, column 15 to extend that sequence.",
+      "display": "41 consecutive observations did not establish a cycle. Press Space to watch the light and the patrols from pixel (15, 51) so SIC can time the crossing."
+    },
+    {
+      "action": 46,
+      "field": "expectation",
+      "group": "sample",
+      "legacy": "Watch how the light and patrols move while the controlled piece stays on its tile.",
+      "display": "Check whether the horizontal stripes stay at pixel (15, 51). Follow the light at pixel (13, 15) and the patrols over 20 frame intervals."
+    },
+    {
+      "action": 46,
+      "field": "result",
+      "group": "sample",
+      "legacy": "The striped piece was still at row 51, column 15 in the return. SIC now has 61 consecutive observations of the light and patrol positions. A repeat is still unconfirmed.",
+      "display": "The striped piece was still at row 51, column 15 in the return. SIC now has 61 consecutive observations of the light and patrol positions. A repeat is still unconfirmed."
+    },
+    {
+      "action": 47,
+      "field": "reason",
+      "group": "sample",
+      "legacy": "SIC has 61 consecutive observations of the light and patrol positions with no confirmed repeat yet. It waits on the same tile at row 51, column 15 to extend that sequence.",
+      "display": "61 consecutive observations did not establish a cycle. Press Space to watch the light and the patrols from pixel (15, 51) so SIC can time the crossing."
+    },
+    {
+      "action": 47,
+      "field": "expectation",
+      "group": "sample",
+      "legacy": "Watch how the light and patrols move while the controlled piece stays on its tile.",
+      "display": "Check whether the horizontal stripes stay at pixel (15, 51). Follow the light at pixel (13, 15) and the patrols over 20 frame intervals."
+    },
+    {
+      "action": 47,
+      "field": "result",
+      "group": "sample",
+      "legacy": "The striped piece was still at row 51, column 15 in the return. SIC now has 81 consecutive observations of the light and patrol positions. A repeat is still unconfirmed.",
+      "display": "The striped piece was still at row 51, column 15 in the return. SIC now has 81 consecutive observations of the light and patrol positions. A repeat is still unconfirmed."
+    },
+    {
+      "action": 48,
+      "field": "reason",
+      "group": "sample",
+      "legacy": "SIC has 81 consecutive observations of the light and patrol positions with no confirmed repeat yet. It waits on the same tile at row 51, column 15 to extend that sequence.",
+      "display": "81 consecutive observations did not establish a cycle. Press Space to watch the light and the patrols from pixel (15, 51) so SIC can time the crossing."
+    },
+    {
+      "action": 48,
+      "field": "expectation",
+      "group": "sample",
+      "legacy": "Watch how the light and patrols move while the controlled piece stays on its tile.",
+      "display": "Check whether the horizontal stripes stay at pixel (15, 51). Follow the light at pixel (49, 20) and the patrols over 20 frame intervals."
+    },
+    {
+      "action": 48,
+      "field": "result",
+      "group": "sample",
+      "legacy": "The striped piece was still at row 51, column 15 in the return. SIC now has 101 consecutive observations of the light and patrol positions. A repeat is still unconfirmed.",
+      "display": "The horizontal stripes stayed at pixel (15, 51) while the light changed in frame 3. SIC recorded 101 consecutive observations, but the timing of the crossing remains unconfirmed."
+    },
+    {
+      "action": 49,
+      "field": "reason",
+      "group": "sample",
+      "legacy": "SIC has 101 consecutive observations of the light and patrol positions with no confirmed repeat yet. It waits on the same tile at row 51, column 15 to extend that sequence.",
+      "display": "101 consecutive observations did not establish a cycle. Press Space to watch the light and the patrols from pixel (15, 51) so SIC can time the crossing."
+    },
+    {
+      "action": 49,
+      "field": "expectation",
+      "group": "sample",
+      "legacy": "Watch how the light and patrols move while the controlled piece stays on its tile.",
+      "display": "Check whether the horizontal stripes stay at pixel (15, 51). Follow the light at pixel (13, 25) and the patrols over 20 frame intervals."
+    },
+    {
+      "action": 49,
+      "field": "result",
+      "group": "sample",
+      "legacy": "The wait interrupted the sequence of patrol observations. Measure again from another stopping point.",
+      "display": "The wait interrupted the sequence of patrol observations. Measure again from another stopping point."
+    },
+    {
+      "action": 50,
+      "field": "reason",
+      "group": "refuge",
+      "legacy": "The route to this tile is unlit in the current view and the tile has not been exposed during the earlier observations.",
+      "display": "The route to this tile is unlit in the current view and the tile has not been exposed during the earlier observations."
+    },
+    {
+      "action": 50,
+      "field": "result",
+      "group": "refuge",
+      "legacy": "The striped piece moved from row 47, column 11 to row 39, column 23.",
+      "display": "The striped piece moved from row 47, column 11 to row 39, column 23."
+    },
+    {
+      "action": 51,
+      "field": "reason",
+      "group": "sample",
+      "legacy": "The piece has reached an unlit stopping tile at row 39, column 23. SIC waits there to start a fresh sequence of patrol observations after the interruption.",
+      "display": "Begin a new measurement after the interruption. Press Space to watch the light and the patrols from pixel (23, 39) so SIC can time the crossing."
+    },
+    {
+      "action": 51,
+      "field": "expectation",
+      "group": "sample",
+      "legacy": "Watch how the light and patrols move while the controlled piece stays on its tile.",
+      "display": "Check whether the horizontal stripes stay at pixel (23, 39). Follow the light at pixel (57, 25) and the patrols."
+    },
+    {
+      "action": 51,
+      "field": "result",
+      "group": "sample",
+      "legacy": "The striped piece was still at row 39, column 23 in the return. SIC now has 21 consecutive observations of the light and patrol positions. A repeat is still unconfirmed.",
+      "display": "The horizontal stripes stayed at pixel (23, 39) while the light changed in frame 3. SIC recorded 21 consecutive observations, but the timing of the crossing remains unconfirmed."
+    },
+    {
+      "action": 52,
+      "field": "reason",
+      "group": "sample",
+      "legacy": "SIC has 21 consecutive observations of the light and patrol positions with no confirmed repeat yet. It waits on the same tile at row 39, column 23 to extend that sequence.",
+      "display": "21 consecutive observations did not establish a cycle. Press Space to watch the light and the patrols from pixel (23, 39) so SIC can time the crossing."
+    },
+    {
+      "action": 52,
+      "field": "expectation",
+      "group": "sample",
+      "legacy": "Watch how the light and patrols move while the controlled piece stays on its tile.",
+      "display": "Check whether the horizontal stripes stay at pixel (23, 39). Follow the light at pixel (13, 15) and the patrols over 20 frame intervals."
+    },
+    {
+      "action": 52,
+      "field": "result",
+      "group": "sample",
+      "legacy": "The striped piece was still at row 39, column 23 in the return. SIC now has 41 consecutive observations of the light and patrol positions. A repeat is still unconfirmed.",
+      "display": "The striped piece was still at row 39, column 23 in the return. SIC now has 41 consecutive observations of the light and patrol positions. A repeat is still unconfirmed."
+    },
+    {
+      "action": 53,
+      "field": "reason",
+      "group": "sample",
+      "legacy": "SIC has 41 consecutive observations of the light and patrol positions with no confirmed repeat yet. It waits on the same tile at row 39, column 23 to extend that sequence.",
+      "display": "41 consecutive observations did not establish a cycle. Press Space to watch the light and the patrols from pixel (23, 39) so SIC can time the crossing."
+    },
+    {
+      "action": 53,
+      "field": "expectation",
+      "group": "sample",
+      "legacy": "Watch how the light and patrols move while the controlled piece stays on its tile.",
+      "display": "Check whether the horizontal stripes stay at pixel (23, 39). Follow the light at pixel (13, 15) and the patrols over 20 frame intervals."
+    },
+    {
+      "action": 53,
+      "field": "result",
+      "group": "sample",
+      "legacy": "The striped piece was still at row 39, column 23 in the return. SIC now has 61 consecutive observations of the light and patrol positions. A repeat is still unconfirmed.",
+      "display": "The striped piece was still at row 39, column 23 in the return. SIC now has 61 consecutive observations of the light and patrol positions. A repeat is still unconfirmed."
+    },
+    {
+      "action": 54,
+      "field": "reason",
+      "group": "sample",
+      "legacy": "SIC has 61 consecutive observations of the light and patrol positions with no confirmed repeat yet. It waits on the same tile at row 39, column 23 to extend that sequence.",
+      "display": "61 consecutive observations did not establish a cycle. Press Space to watch the light and the patrols from pixel (23, 39) so SIC can time the crossing."
+    },
+    {
+      "action": 54,
+      "field": "expectation",
+      "group": "sample",
+      "legacy": "Watch how the light and patrols move while the controlled piece stays on its tile.",
+      "display": "Check whether the horizontal stripes stay at pixel (23, 39). Follow the light at pixel (49, 24) and the patrols over 20 frame intervals."
+    },
+    {
+      "action": 54,
+      "field": "result",
+      "group": "sample",
+      "legacy": "The striped piece was still at row 39, column 23 in the return. SIC now has 81 consecutive observations of the light and patrol positions. A repeat is still unconfirmed.",
+      "display": "The horizontal stripes stayed at pixel (23, 39) while the light changed in frame 2. SIC recorded 81 consecutive observations, but the timing of the crossing remains unconfirmed."
+    },
+    {
+      "action": 55,
+      "field": "reason",
+      "group": "sample",
+      "legacy": "SIC has 81 consecutive observations of the light and patrol positions with no confirmed repeat yet. It waits on the same tile at row 39, column 23 to extend that sequence.",
+      "display": "81 consecutive observations did not establish a cycle. Press Space to watch the light and the patrols from pixel (23, 39) so SIC can time the crossing."
+    },
+    {
+      "action": 55,
+      "field": "expectation",
+      "group": "sample",
+      "legacy": "Watch how the light and patrols move while the controlled piece stays on its tile.",
+      "display": "Check whether the horizontal stripes stay at pixel (23, 39). Follow the light at pixel (49, 14) and the patrols over 20 frame intervals."
+    },
+    {
+      "action": 55,
+      "field": "result",
+      "group": "sample",
+      "legacy": "The striped piece was still at row 39, column 23 in the return. SIC now has 101 consecutive observations of the light and patrol positions. A repeat is still unconfirmed.",
+      "display": "The horizontal stripes stayed at pixel (23, 39) while the light changed in frame 3. SIC recorded 101 consecutive observations, but the timing of the crossing remains unconfirmed."
+    },
+    {
+      "action": 56,
+      "field": "reason",
+      "group": "sample",
+      "legacy": "SIC has 101 consecutive observations of the light and patrol positions with no confirmed repeat yet. It waits on the same tile at row 39, column 23 to extend that sequence.",
+      "display": "101 consecutive observations did not establish a cycle. Press Space to watch the light and the patrols from pixel (23, 39) so SIC can time the crossing."
+    },
+    {
+      "action": 56,
+      "field": "expectation",
+      "group": "sample",
+      "legacy": "Watch how the light and patrols move while the controlled piece stays on its tile.",
+      "display": "Check whether the horizontal stripes stay at pixel (23, 39). Follow the light at pixel (13, 31) and the patrols over 20 frame intervals."
+    },
+    {
+      "action": 56,
+      "field": "result",
+      "group": "sample",
+      "legacy": "The striped piece was still at row 39, column 23 in the return. SIC now has 121 consecutive observations of the light and patrol positions. A repeat is still unconfirmed.",
+      "display": "The horizontal stripes stayed at pixel (23, 39) while the light changed in frame 3. SIC recorded 121 consecutive observations, but the timing of the crossing remains unconfirmed."
+    },
+    {
+      "action": 57,
+      "field": "reason",
+      "group": "sample",
+      "legacy": "SIC has 121 consecutive observations of the light and patrol positions with no confirmed repeat yet. It waits on the same tile at row 39, column 23 to extend that sequence.",
+      "display": "121 consecutive observations did not establish a cycle. Press Space to watch the light and the patrols from pixel (23, 39) so SIC can time the crossing."
+    },
+    {
+      "action": 57,
+      "field": "expectation",
+      "group": "sample",
+      "legacy": "Watch how the light and patrols move while the controlled piece stays on its tile.",
+      "display": "Check whether the horizontal stripes stay at pixel (23, 39). Follow the light at pixel (13, 41) and the patrols over 20 frame intervals."
+    },
+    {
+      "action": 57,
+      "field": "result",
+      "group": "sample",
+      "legacy": "The striped piece was still at row 39, column 23 in the return. SIC now has 141 consecutive observations of the light and patrol positions. A repeat is still unconfirmed.",
+      "display": "The horizontal stripes stayed at pixel (23, 39) while the light changed in frame 3. SIC recorded 141 consecutive observations, but the timing of the crossing remains unconfirmed."
+    },
+    {
+      "action": 58,
+      "field": "reason",
+      "group": "sample",
+      "legacy": "SIC has 141 consecutive observations of the light and patrol positions with no confirmed repeat yet. It waits on the same tile at row 39, column 23 to extend that sequence.",
+      "display": "141 consecutive observations did not establish a cycle. Press Space to watch the light and the patrols from pixel (23, 39) so SIC can time the crossing."
+    },
+    {
+      "action": 58,
+      "field": "expectation",
+      "group": "sample",
+      "legacy": "Watch how the light and patrols move while the controlled piece stays on its tile.",
+      "display": "Check whether the horizontal stripes stay at pixel (23, 39). Follow the light at pixel (13, 12) and the patrols over 20 frame intervals."
+    },
+    {
+      "action": 58,
+      "field": "result",
+      "group": "sample",
+      "legacy": "The striped piece was still at row 39, column 23 in the return. SIC now has 161 consecutive observations of the light and patrol positions. A repeat is still unconfirmed.",
+      "display": "The horizontal stripes stayed at pixel (23, 39) while the light changed in frame 3. SIC recorded 161 consecutive observations, but the timing of the crossing remains unconfirmed."
+    },
+    {
+      "action": 59,
+      "field": "reason",
+      "group": "sample",
+      "legacy": "SIC has 161 consecutive observations of the light and patrol positions with no confirmed repeat yet. It waits on the same tile at row 39, column 23 to extend that sequence.",
+      "display": "161 consecutive observations did not establish a cycle. Press Space to watch the light and the patrols from pixel (23, 39) so SIC can time the crossing."
+    },
+    {
+      "action": 59,
+      "field": "expectation",
+      "group": "sample",
+      "legacy": "Watch how the light and patrols move while the controlled piece stays on its tile.",
+      "display": "Check whether the horizontal stripes stay at pixel (23, 39). Follow the light at pixel (57, 25) and the patrols over 20 frame intervals."
+    },
+    {
+      "action": 59,
+      "field": "result",
+      "group": "sample",
+      "legacy": "The striped piece was still at row 39, column 23 in the return. The sequence now supports a light and patrol pattern that repeats every 160 sampled frames. SIC can use it to predict when a path stays clear.",
+      "display": "The horizontal stripes stayed at pixel (23, 39) while the light changed in frame 3. 181 consecutive observations support a cycle of 160 frame intervals, so SIC can test a route with the measured cycle."
+    },
+    {
+      "action": 60,
+      "field": "result",
+      "group": "timed_route",
+      "legacy": "The striped piece moved from row 39, column 23 to row 19, column 19. The light matched the next state predicted by the measured cycle.",
+      "display": "The horizontal stripes reached the tile at pixel (19, 19) in frame 25. The light and the patrols matched the prediction, so SIC can use the measured cycle to prepare the next crossing."
+    },
+    {
+      "action": 61,
+      "field": "result",
+      "group": "timed_route",
+      "legacy": "The striped piece moved from row 19, column 19 to row 31, column 35. The light matched the next state predicted by the measured cycle.",
+      "display": "The horizontal stripes reached the tile at pixel (35, 31) in frame 29. The light and the patrols matched the prediction, so SIC can use the measured cycle to prepare the next crossing."
+    },
+    {
+      "action": 62,
+      "field": "result",
+      "group": "timed_route",
+      "legacy": "The striped piece moved from row 31, column 35 to row 27, column 15. The light matched the next state predicted by the measured cycle.",
+      "display": "The horizontal stripes reached the tile at pixel (15, 27) in frame 41. The light and the patrols matched the prediction, so SIC can use the measured cycle to prepare the next crossing."
+    },
+    {
+      "action": 63,
+      "field": "expectation",
+      "group": "timed_route",
+      "legacy": "Check whether the controlled piece reaches the striped exit at row 11, column 51 as the lighting changes.",
+      "display": "Follow the horizontal stripes from pixel (15, 27) over 60 frame intervals. Check whether the horizontal stripes cover the vertical stripes at pixel (51, 11) in frame 61 if frame 1 shows the initial position."
+    },
+    {
+      "action": 64,
+      "field": "reason",
+      "group": "sample",
+      "legacy": "The tile at row 51, column 7 is away from the visible light and patrols. SIC starts measuring how they move while the piece stays there, so it can look for a window to cross.",
+      "display": "The current tile shows no light. Press Space to watch the light and the patrols from pixel (7, 51) so SIC can time the crossing."
+    },
+    {
+      "action": 64,
+      "field": "expectation",
+      "group": "sample",
+      "legacy": "Watch how the light and patrols move while the controlled piece stays on its tile.",
+      "display": "Check whether the horizontal stripes stay at pixel (7, 51). Follow the light at pixel (48, 31) and the patrols."
+    },
+    {
+      "action": 64,
+      "field": "result",
+      "group": "sample",
+      "legacy": "The striped piece was still at row 51, column 7 in the return. SIC now has 21 consecutive observations of the light and patrol positions. A repeat is still unconfirmed.",
+      "display": "The horizontal stripes stayed at pixel (7, 51) while the light changed in frame 3. SIC recorded 21 consecutive observations, but the timing of the crossing remains unconfirmed."
+    },
+    {
+      "action": 65,
+      "field": "reason",
+      "group": "sample",
+      "legacy": "SIC has 21 consecutive observations of the light and patrol positions with no confirmed repeat yet. It waits on the same tile at row 51, column 7 to extend that sequence.",
+      "display": "21 consecutive observations did not establish a cycle. Press Space to watch the light and the patrols from pixel (7, 51) so SIC can time the crossing."
+    },
+    {
+      "action": 65,
+      "field": "expectation",
+      "group": "sample",
+      "legacy": "Watch how the light and patrols move while the controlled piece stays on its tile.",
+      "display": "Check whether the horizontal stripes stay at pixel (7, 51). Follow the light at pixel (45, 27) and the patrols over 20 frame intervals."
+    },
+    {
+      "action": 65,
+      "field": "result",
+      "group": "sample",
+      "legacy": "The striped piece was still at row 51, column 7 in the return. SIC now has 41 consecutive observations of the light and patrol positions. A repeat is still unconfirmed.",
+      "display": "The horizontal stripes stayed at pixel (7, 51) while the light changed in frame 3. SIC recorded 41 consecutive observations, but the timing of the crossing remains unconfirmed."
+    },
+    {
+      "action": 66,
+      "field": "reason",
+      "group": "sample",
+      "legacy": "SIC has 41 consecutive observations of the light and patrol positions with no confirmed repeat yet. It waits on the same tile at row 51, column 7 to extend that sequence.",
+      "display": "41 consecutive observations did not establish a cycle. Press Space to watch the light and the patrols from pixel (7, 51) so SIC can time the crossing."
+    },
+    {
+      "action": 66,
+      "field": "expectation",
+      "group": "sample",
+      "legacy": "Watch how the light and patrols move while the controlled piece stays on its tile.",
+      "display": "Check whether the horizontal stripes stay at pixel (7, 51). Follow the light at pixel (23, 17) and the patrols over 20 frame intervals."
+    },
+    {
+      "action": 66,
+      "field": "result",
+      "group": "sample",
+      "legacy": "The striped piece was still at row 51, column 7 in the return. SIC now has 61 consecutive observations of the light and patrol positions. A repeat is still unconfirmed.",
+      "display": "The horizontal stripes stayed at pixel (7, 51) while the light changed in frame 3. SIC recorded 61 consecutive observations, but the timing of the crossing remains unconfirmed."
+    },
+    {
+      "action": 67,
+      "field": "reason",
+      "group": "sample",
+      "legacy": "SIC has 61 consecutive observations of the light and patrol positions with no confirmed repeat yet. It waits on the same tile at row 51, column 7 to extend that sequence.",
+      "display": "61 consecutive observations did not establish a cycle. Press Space to watch the light and the patrols from pixel (7, 51) so SIC can time the crossing."
+    },
+    {
+      "action": 67,
+      "field": "expectation",
+      "group": "sample",
+      "legacy": "Watch how the light and patrols move while the controlled piece stays on its tile.",
+      "display": "Check whether the horizontal stripes stay at pixel (7, 51). Follow the light at pixel (12, 47) and the patrols over 20 frame intervals."
+    },
+    {
+      "action": 67,
+      "field": "result",
+      "group": "sample",
+      "legacy": "The wait interrupted the sequence of patrol observations. Measure again from another stopping point.",
+      "display": "The wait interrupted the sequence of patrol observations. Measure again from another stopping point."
+    },
+    {
+      "action": 68,
+      "field": "reason",
+      "group": "refuge",
+      "legacy": "The route to this tile is unlit in the current view and the tile has not been exposed during the earlier observations.",
+      "display": "The route to this tile is unlit in the current view and the tile has not been exposed during the earlier observations."
+    },
+    {
+      "action": 68,
+      "field": "result",
+      "group": "refuge",
+      "legacy": "The striped piece moved from row 51, column 7 to row 43, column 23.",
+      "display": "The striped piece moved from row 51, column 7 to row 43, column 23."
+    },
+    {
+      "action": 69,
+      "field": "reason",
+      "group": "sample",
+      "legacy": "The piece has reached an unlit stopping tile at row 43, column 23. SIC waits there to start a fresh sequence of patrol observations after the interruption.",
+      "display": "Begin a new measurement after the interruption. Press Space to watch the light and the patrols from pixel (23, 43) so SIC can time the crossing."
+    },
+    {
+      "action": 69,
+      "field": "expectation",
+      "group": "sample",
+      "legacy": "Watch how the light and patrols move while the controlled piece stays on its tile.",
+      "display": "Check whether the horizontal stripes stay at pixel (23, 43). Follow the light at pixel (7, 21) and the patrols."
+    },
+    {
+      "action": 69,
+      "field": "result",
+      "group": "sample",
+      "legacy": "The striped piece was still at row 43, column 23 in the return. SIC now has 21 consecutive observations of the light and patrol positions. A repeat is still unconfirmed.",
+      "display": "The horizontal stripes stayed at pixel (23, 43) while the light changed in frame 3. SIC recorded 21 consecutive observations, but the timing of the crossing remains unconfirmed."
+    },
+    {
+      "action": 70,
+      "field": "reason",
+      "group": "sample",
+      "legacy": "SIC has 21 consecutive observations of the light and patrol positions with no confirmed repeat yet. It waits on the same tile at row 43, column 23 to extend that sequence.",
+      "display": "21 consecutive observations did not establish a cycle. Press Space to watch the light and the patrols from pixel (23, 43) so SIC can time the crossing."
+    },
+    {
+      "action": 70,
+      "field": "expectation",
+      "group": "sample",
+      "legacy": "Watch how the light and patrols move while the controlled piece stays on its tile.",
+      "display": "Check whether the horizontal stripes stay at pixel (23, 43). Follow the light at pixel (23, 16) and the patrols over 20 frame intervals."
+    },
+    {
+      "action": 70,
+      "field": "result",
+      "group": "sample",
+      "legacy": "The striped piece was still at row 43, column 23 in the return. SIC now has 41 consecutive observations of the light and patrol positions. A repeat is still unconfirmed.",
+      "display": "The horizontal stripes stayed at pixel (23, 43) while the light changed in frame 3. SIC recorded 41 consecutive observations, but the timing of the crossing remains unconfirmed."
+    },
+    {
+      "action": 71,
+      "field": "reason",
+      "group": "sample",
+      "legacy": "SIC has 41 consecutive observations of the light and patrol positions with no confirmed repeat yet. It waits on the same tile at row 43, column 23 to extend that sequence.",
+      "display": "41 consecutive observations did not establish a cycle. Press Space to watch the light and the patrols from pixel (23, 43) so SIC can time the crossing."
+    },
+    {
+      "action": 71,
+      "field": "expectation",
+      "group": "sample",
+      "legacy": "Watch how the light and patrols move while the controlled piece stays on its tile.",
+      "display": "Check whether the horizontal stripes stay at pixel (23, 43). Follow the light at pixel (9, 31) and the patrols over 20 frame intervals."
+    },
+    {
+      "action": 71,
+      "field": "result",
+      "group": "sample",
+      "legacy": "The striped piece was still at row 43, column 23 in the return. SIC now has 61 consecutive observations of the light and patrol positions. A repeat is still unconfirmed.",
+      "display": "The horizontal stripes stayed at pixel (23, 43) while the light changed in frame 3. SIC recorded 61 consecutive observations, but the timing of the crossing remains unconfirmed."
+    },
+    {
+      "action": 72,
+      "field": "reason",
+      "group": "sample",
+      "legacy": "SIC has 61 consecutive observations of the light and patrol positions with no confirmed repeat yet. It waits on the same tile at row 43, column 23 to extend that sequence.",
+      "display": "61 consecutive observations did not establish a cycle. Press Space to watch the light and the patrols from pixel (23, 43) so SIC can time the crossing."
+    },
+    {
+      "action": 72,
+      "field": "expectation",
+      "group": "sample",
+      "legacy": "Watch how the light and patrols move while the controlled piece stays on its tile.",
+      "display": "Check whether the horizontal stripes stay at pixel (23, 43). Follow the light at pixel (9, 31) and the patrols over 20 frame intervals."
+    },
+    {
+      "action": 72,
+      "field": "result",
+      "group": "sample",
+      "legacy": "The wait interrupted the sequence of patrol observations. Measure again from another stopping point.",
+      "display": "The wait interrupted the sequence of patrol observations. Measure again from another stopping point."
+    },
+    {
+      "action": 73,
+      "field": "reason",
+      "group": "refuge",
+      "legacy": "The route to this tile is unlit in the current view and the tile has not been exposed during the earlier observations.",
+      "display": "The route to this tile is unlit in the current view and the tile has not been exposed during the earlier observations."
+    },
+    {
+      "action": 73,
+      "field": "result",
+      "group": "refuge",
+      "legacy": "The striped piece moved from row 51, column 7 to row 43, column 27.",
+      "display": "The striped piece moved from row 51, column 7 to row 43, column 27."
+    },
+    {
+      "action": 74,
+      "field": "reason",
+      "group": "sample",
+      "legacy": "The piece has reached an unlit stopping tile at row 43, column 27. SIC waits there to start a fresh sequence of patrol observations after the interruption.",
+      "display": "Begin a new measurement after the interruption. Press Space to watch the light and the patrols from pixel (27, 43) so SIC can time the crossing."
+    },
+    {
+      "action": 74,
+      "field": "expectation",
+      "group": "sample",
+      "legacy": "Watch how the light and patrols move while the controlled piece stays on its tile.",
+      "display": "Check whether the horizontal stripes stay at pixel (27, 43). Follow the light at pixel (7, 21) and the patrols."
+    },
+    {
+      "action": 74,
+      "field": "result",
+      "group": "sample",
+      "legacy": "The striped piece was still at row 43, column 27 in the return. SIC now has 21 consecutive observations of the light and patrol positions. A repeat is still unconfirmed.",
+      "display": "The horizontal stripes stayed at pixel (27, 43) while the light changed in frame 3. SIC recorded 21 consecutive observations, but the timing of the crossing remains unconfirmed."
+    },
+    {
+      "action": 75,
+      "field": "reason",
+      "group": "sample",
+      "legacy": "SIC has 21 consecutive observations of the light and patrol positions with no confirmed repeat yet. It waits on the same tile at row 43, column 27 to extend that sequence.",
+      "display": "21 consecutive observations did not establish a cycle. Press Space to watch the light and the patrols from pixel (27, 43) so SIC can time the crossing."
+    },
+    {
+      "action": 75,
+      "field": "expectation",
+      "group": "sample",
+      "legacy": "Watch how the light and patrols move while the controlled piece stays on its tile.",
+      "display": "Check whether the horizontal stripes stay at pixel (27, 43). Follow the light at pixel (23, 15) and the patrols over 20 frame intervals."
+    },
+    {
+      "action": 75,
+      "field": "result",
+      "group": "sample",
+      "legacy": "The striped piece was still at row 43, column 27 in the return. SIC now has 41 consecutive observations of the light and patrol positions. A repeat is still unconfirmed.",
+      "display": "The horizontal stripes stayed at pixel (27, 43) while the light changed in frame 3. SIC recorded 41 consecutive observations, but the timing of the crossing remains unconfirmed."
+    },
+    {
+      "action": 76,
+      "field": "reason",
+      "group": "sample",
+      "legacy": "SIC has 41 consecutive observations of the light and patrol positions with no confirmed repeat yet. It waits on the same tile at row 43, column 27 to extend that sequence.",
+      "display": "41 consecutive observations did not establish a cycle. Press Space to watch the light and the patrols from pixel (27, 43) so SIC can time the crossing."
+    },
+    {
+      "action": 76,
+      "field": "expectation",
+      "group": "sample",
+      "legacy": "Watch how the light and patrols move while the controlled piece stays on its tile.",
+      "display": "Check whether the horizontal stripes stay at pixel (27, 43). Follow the light at pixel (9, 31) and the patrols over 20 frame intervals."
+    },
+    {
+      "action": 76,
+      "field": "result",
+      "group": "sample",
+      "legacy": "The striped piece was still at row 43, column 27 in the return. SIC now has 61 consecutive observations of the light and patrol positions. A repeat is still unconfirmed.",
+      "display": "The horizontal stripes stayed at pixel (27, 43) while the light changed in frame 3. SIC recorded 61 consecutive observations, but the timing of the crossing remains unconfirmed."
+    },
+    {
+      "action": 77,
+      "field": "reason",
+      "group": "sample",
+      "legacy": "SIC has 61 consecutive observations of the light and patrol positions with no confirmed repeat yet. It waits on the same tile at row 43, column 27 to extend that sequence.",
+      "display": "61 consecutive observations did not establish a cycle. Press Space to watch the light and the patrols from pixel (27, 43) so SIC can time the crossing."
+    },
+    {
+      "action": 77,
+      "field": "expectation",
+      "group": "sample",
+      "legacy": "Watch how the light and patrols move while the controlled piece stays on its tile.",
+      "display": "Check whether the horizontal stripes stay at pixel (27, 43). Follow the light at pixel (21, 29) and the patrols over 20 frame intervals."
+    },
+    {
+      "action": 77,
+      "field": "result",
+      "group": "sample",
+      "legacy": "The striped piece was still at row 43, column 27 in the return. SIC now has 81 consecutive observations of the light and patrol positions. A repeat is still unconfirmed.",
+      "display": "The horizontal stripes stayed at pixel (27, 43) while the light changed in frame 3. SIC recorded 81 consecutive observations, but the timing of the crossing remains unconfirmed."
+    },
+    {
+      "action": 78,
+      "field": "reason",
+      "group": "sample",
+      "legacy": "SIC has 81 consecutive observations of the light and patrol positions with no confirmed repeat yet. It waits on the same tile at row 43, column 27 to extend that sequence.",
+      "display": "81 consecutive observations did not establish a cycle. Press Space to watch the light and the patrols from pixel (27, 43) so SIC can time the crossing."
+    },
+    {
+      "action": 78,
+      "field": "expectation",
+      "group": "sample",
+      "legacy": "Watch how the light and patrols move while the controlled piece stays on its tile.",
+      "display": "Check whether the horizontal stripes stay at pixel (27, 43). Follow the light at pixel (12, 21) and the patrols over 20 frame intervals."
+    },
+    {
+      "action": 78,
+      "field": "result",
+      "group": "sample",
+      "legacy": "The striped piece was still at row 43, column 27 in the return. SIC now has 101 consecutive observations of the light and patrol positions. A repeat is still unconfirmed.",
+      "display": "The horizontal stripes stayed at pixel (27, 43) while the light changed in frame 3. SIC recorded 101 consecutive observations, but the timing of the crossing remains unconfirmed."
+    },
+    {
+      "action": 79,
+      "field": "reason",
+      "group": "sample",
+      "legacy": "SIC has 101 consecutive observations of the light and patrol positions with no confirmed repeat yet. It waits on the same tile at row 43, column 27 to extend that sequence.",
+      "display": "101 consecutive observations did not establish a cycle. Press Space to watch the light and the patrols from pixel (27, 43) so SIC can time the crossing."
+    },
+    {
+      "action": 79,
+      "field": "expectation",
+      "group": "sample",
+      "legacy": "Watch how the light and patrols move while the controlled piece stays on its tile.",
+      "display": "Check whether the horizontal stripes stay at pixel (27, 43). Follow the light at pixel (43, 33) and the patrols over 20 frame intervals."
+    },
+    {
+      "action": 79,
+      "field": "result",
+      "group": "sample",
+      "legacy": "The striped piece was still at row 43, column 27 in the return. SIC now has 121 consecutive observations of the light and patrol positions. A repeat is still unconfirmed.",
+      "display": "The striped piece was still at row 43, column 27 in the return. SIC now has 121 consecutive observations of the light and patrol positions. A repeat is still unconfirmed."
+    },
+    {
+      "action": 80,
+      "field": "reason",
+      "group": "sample",
+      "legacy": "SIC has 121 consecutive observations of the light and patrol positions with no confirmed repeat yet. It waits on the same tile at row 43, column 27 to extend that sequence.",
+      "display": "121 consecutive observations did not establish a cycle. Press Space to watch the light and the patrols from pixel (27, 43) so SIC can time the crossing."
+    },
+    {
+      "action": 80,
+      "field": "expectation",
+      "group": "sample",
+      "legacy": "Watch how the light and patrols move while the controlled piece stays on its tile.",
+      "display": "Check whether the horizontal stripes stay at pixel (27, 43). Follow the light at pixel (43, 33) and the patrols over 20 frame intervals."
+    },
+    {
+      "action": 80,
+      "field": "result",
+      "group": "sample",
+      "legacy": "The striped piece was still at row 43, column 27 in the return. SIC now has 141 consecutive observations of the light and patrol positions. A repeat is still unconfirmed.",
+      "display": "The horizontal stripes stayed at pixel (27, 43) while the light changed in frame 3. SIC recorded 141 consecutive observations, but the timing of the crossing remains unconfirmed."
+    },
+    {
+      "action": 81,
+      "field": "reason",
+      "group": "sample",
+      "legacy": "SIC has 141 consecutive observations of the light and patrol positions with no confirmed repeat yet. It waits on the same tile at row 43, column 27 to extend that sequence.",
+      "display": "141 consecutive observations did not establish a cycle. Press Space to watch the light and the patrols from pixel (27, 43) so SIC can time the crossing."
+    },
+    {
+      "action": 81,
+      "field": "expectation",
+      "group": "sample",
+      "legacy": "Watch how the light and patrols move while the controlled piece stays on its tile.",
+      "display": "Check whether the horizontal stripes stay at pixel (27, 43). Follow the light at pixel (57, 18) and the patrols over 20 frame intervals."
+    },
+    {
+      "action": 81,
+      "field": "result",
+      "group": "sample",
+      "legacy": "The striped piece was still at row 43, column 27 in the return. SIC now has 161 consecutive observations of the light and patrol positions. A repeat is still unconfirmed.",
+      "display": "The horizontal stripes stayed at pixel (27, 43) while the light changed in frame 3. SIC recorded 161 consecutive observations, but the timing of the crossing remains unconfirmed."
+    },
+    {
+      "action": 82,
+      "field": "reason",
+      "group": "sample",
+      "legacy": "SIC has 161 consecutive observations of the light and patrol positions with no confirmed repeat yet. It waits on the same tile at row 43, column 27 to extend that sequence.",
+      "display": "161 consecutive observations did not establish a cycle. Press Space to watch the light and the patrols from pixel (27, 43) so SIC can time the crossing."
+    },
+    {
+      "action": 82,
+      "field": "expectation",
+      "group": "sample",
+      "legacy": "Watch how the light and patrols move while the controlled piece stays on its tile.",
+      "display": "Check whether the horizontal stripes stay at pixel (27, 43). Follow the light at pixel (7, 21) and the patrols over 20 frame intervals."
+    },
+    {
+      "action": 82,
+      "field": "result",
+      "group": "sample",
+      "legacy": "The striped piece was still at row 43, column 27 in the return. The sequence now supports a light and patrol pattern that repeats every 160 sampled frames. SIC can use it to predict when a path stays clear.",
+      "display": "The horizontal stripes stayed at pixel (27, 43) while the light changed in frame 3. 181 consecutive observations support a cycle of 160 frame intervals, so SIC can test a route with the measured cycle."
+    },
+    {
+      "action": 83,
+      "field": "result",
+      "group": "timed_route",
+      "legacy": "The striped piece moved from row 43, column 27 to row 19, column 51. The light matched the next state predicted by the measured cycle.",
+      "display": "The horizontal stripes reached the tile at pixel (51, 19) in frame 49. The light and the patrols matched the prediction, so SIC can use the measured cycle to prepare the next crossing."
+    },
+    {
+      "action": 84,
+      "field": "result",
+      "group": "timed_route",
+      "legacy": "The striped piece moved from row 19, column 51 to row 27, column 35. The light matched the next state predicted by the measured cycle.",
+      "display": "The horizontal stripes reached the tile at pixel (35, 27) in frame 25. The light and the patrols matched the prediction, so SIC can use the measured cycle to prepare the next crossing."
+    },
+    {
+      "action": 85,
+      "field": "result",
+      "group": "timed_route",
+      "legacy": "The striped piece moved from row 27, column 35 to row 7, column 39. The light matched the next state predicted by the measured cycle.",
+      "display": "The horizontal stripes reached the tile at pixel (39, 7) in frame 25. The light and the patrols matched the prediction, so SIC can use the measured cycle to prepare the next crossing."
+    },
+    {
+      "action": 86,
+      "field": "expectation",
+      "group": "timed_route",
+      "legacy": "Check whether the controlled piece reaches the striped exit at row 7, column 55 as the lighting changes.",
+      "display": "Follow the horizontal stripes from pixel (39, 7) over 16 frame intervals. Check whether the horizontal stripes cover the vertical stripes at pixel (55, 7) in frame 17 if frame 1 shows the initial position."
+    }
+  ]
+}

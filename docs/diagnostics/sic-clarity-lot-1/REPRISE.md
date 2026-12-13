@@ -234,3 +234,7 @@ Le candidat f5af6c0c est vert en [continuité](https://github.com/yannick-fontan
 ### C12 · Intégration des contacts du lot 2
 
 La PR #339 a intégré 35 retours de contact supplémentaires sur d1d623beb6d42fd407e46dc4c655a24e5fe2fdc1. Fusion des deux lecteurs dans decision-reading.ts sans conflit. Le contact ordered_contact conserve sa branche dédiée, les lectures temporelles restent réservées aux décisions lit-route. Rejouer Chromium sur la source commune avec les 179 signatures inchangées et les contrôles des quatre catalogues avant de publier.
+
+### C12 · Livraison et vérification directe
+
+[PR #341](https://github.com/yannick-fontan-1981/sra-playground/pull/341) intégrée dans d6afd73d8bf48a63f8d5073f11db4c74e11eb332 après #338 et #339. Source Sites v401 5f7259cf31437ff830a35265fb4c9160bd074096, arbre commun 15c9f65adf272460d52e83291208ee72c39e65f6. Couverture du résumé, couleurs et textes contrôlés sur le [domaine privé](https://sra-playground.yannick-fontan.chatgpt.site/?game=EVAS&runThrough=6#playground). Les [preuves](campaign-12/served.json) concordent avec [Chromium](campaign-12/EVAS-browser.json). La qualification avant fusion est complète. Les rejeux stricts postfusion 49070436897 sont terminés. Suivre la réconciliation de 49070436867 sans relancer de partie.
