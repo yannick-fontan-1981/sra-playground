@@ -26,7 +26,7 @@ type State = { epoch: number; model: Model; refs: string[]; resizeRef: string | 
 type Choice = { input: string; reason: string; target: NativeBox; click?: NativePoint; prepared?: true; why?: string; expected?: string;
   selectedMark?: NativeBox; otherMarks?: readonly NativeBox[]; alternatives?: readonly AgendaEntry[]; choiceFacts?: StagedMarkFacts };
 type MarksProposal = NativeProposal & { local: State; scene: Scene; choice: Choice; needId: string };
-type SpanState = { intervention?:Intervention; suspended?:boolean; epoch: number; layout: SpanLayout; plan: NonNullable<ReturnType<typeof planSpan>>; placed: number;
+type SpanState = { intervention?: Intervention | null; suspended?:boolean; epoch: number; layout: SpanLayout; plan: NonNullable<ReturnType<typeof planSpan>>; placed: number;
   refs: string[]; refused: boolean; stopped: boolean; distributed?: true; alignedAt?: { box: NativeBox; ref: string } | null };
 type SpanProposal = NativeProposal & { dependence?: PersistenceTest; span: SpanState; pose: SpanPose; step: SpanStep; needId: string };
 type Proposal = MarksProposal | SpanProposal;
@@ -412,7 +412,7 @@ export function createSicVerifyCombinedMarks(): NativeFamily<Proposal> {
             ? observeIntervention(before.observation_ref,after.observation_ref,
               step.point ? 'ACTION6:'+step.point.join(',') : step.action,[pose.x,pose.w,units(first)],actual)
             : undefined;
-          planning = { ...span, intervention,suspended,placed: span.placed + Number(step.kind === 'place' && !!confirmed),
+          planning = { ...span, intervention: intervention ?? null, suspended, placed: span.placed + Number(step.kind === 'place' && !!confirmed),
             refused: !!step.point && !confirmed, stopped: !confirmed && !step.point,
             refs: [...span.refs.slice(-5), after.observation_ref], alignedAt };
           if (confirmed && after.levels_completed === before.levels_completed) {

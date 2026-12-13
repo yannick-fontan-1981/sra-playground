@@ -1,6 +1,11 @@
 name: SIC RS-05J selective dependence
 on:
   workflow_dispatch:
+    inputs:
+      games:
+        description: JSON list of witnesses
+        default: '["COMB","TEQU","RSWP"]'
+        type: string
   push:
     branches: [feat/rs-05j-observed-dependence]
     paths: [.github/workflows/sic-rs05j.yml]
@@ -16,7 +21,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        game: [COMB, TEQU, RSWP]
+        # The branch push repairs only the interrupted span replay.
+        game: ${{ fromJSON(inputs.games || '["TEQU"]') }}
     env:
       GAME: ${{ matrix.game }}
     steps:
