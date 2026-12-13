@@ -64,3 +64,12 @@ Les 109 jeux historiques conservent les 708 crédits et les 19 768 gestes. Toute
 Les jeux de développement SS10, SS11 et PRSM sont hors de la série historique. Le comparatif historique ne permet donc pas de mesurer leurs gains. Les deux nouveaux niveaux font désormais partie du contrôle de continuité.
 
 [Exécution GitHub](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49044831295) · [Empreintes avant et après](controle-109.csv) · [Temps](temps.json) · [Reçus des 109 jeux](tentatives-109.csv) · [PR 337](https://github.com/yannick-fontan-1981/sra-playground/pull/337)
+
+## Ce qui s'affiche dans le navigateur
+
+Les 82 lignes de SS10 L7 et les 40 lignes de SS11 L5 ont été lues dans la chronologie complète. Les 366 champs de raison, d’attente et de résultat portent le statut `prewritten`. Les deux seules interventions Inner Voice visibles sont les questions et réponses de fin de niveau. Les 28 contrôles ne sont donc pas encore traduits en formulations dynamiques. La priorité linguistique est d'exprimer à partir des témoins du geste la condition, l'effet observé et, en cas d'écart, l'association à réviser.
+
+Les tests GitHub de la PR sur l’arbre `0de6050a74e7400c498414e8ee6a364917e573e6` reproduisent les 642 commandes locales, leurs données, leurs verdicts, leurs empreintes de retour et leurs attentes. Les reçus de continuité utilisés par `mesurer.py` portent les empreintes SHA-256 suivantes.
+
+- SS10 · `e3443d79b679b121b012872e858d196b96fc47e165e88fdc7eae51943347b5ef`
+- SS11 · `f7d1f631944c046528e69753bcad6e880d8515d09f4b2b6f125d36126a81bc4a`
