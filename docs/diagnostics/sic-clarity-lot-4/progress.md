@@ -1,3 +1,7 @@
+# P13 · HANO · qualification des 180 paires exactes
+
+[Relecture et preuves](pass-13/review.md). 30 transferts reconstruits et 180 textes relus par canal. Le diagnostic Chromium isole la profondeur de recherche. Les signatures complètes natives et ordinaires restent distinctes. Le candidat doit passer les contrôles natifs, négatifs et Chromium, puis les contrôles d’intégration avant publication.
+
 # P13 · premier refus isolé, avant admission
 
 [Rejeu 49060960472](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49060960472) · les 60 commandes, effets et 180 textes candidats concordent. A1 Why a pour empreinte d817b0e6… face à 74be3c60… dans le registre historique. L’interface ordinaire montre 180 héritages. La visite des liens a arrêté le diagnostic sur le cadre initial, numéroté 0 par les preuves et affiché « Board before action 1 ». Mesurer séparément les empreintes puis contrôler explicitement cette correspondance lors de la navigation finale.
