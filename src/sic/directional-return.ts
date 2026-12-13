@@ -1,4 +1,4 @@
-import { cropReturn, measureChangedRegions, previewChangedRegions } from '../logos-engine/v6-public-return-visuals.ts';
+import { cropReturn, encloseReturnRegions, measureChangedRegions, previewChangedRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import type { NativeBox, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 import type { DecisionSprites, NativeResolution } from './native-resolution.ts';
 import type { RestartWitness } from './recovery.ts';
@@ -192,12 +192,33 @@ export function observeDirectionalReturn(
   // No subject crop was supplied. Retain both full public frames only for
   // an independently measured still return. A match does not prove contact.
   const decision = scope.decision;
+  // An ordered trial may fill a slot without consuming its palette tile.
+  // Keep all original sprites and lead with the full measured change. Boundaries
+  // and incomparable frames already returned above. No command is chosen here.
+  let illustrated: DecisionSprites | undefined;
+  if (decision?.family === 'sic_verify_ordered_feedback' && measured.regions.length
+    && !scope.restart && scope.fromLevel === scope.toLevel) {
+    const boxes = measured.regions.map(region => region.box);
+    if (scope.clickPosition) {
+      const [cx, cy] = scope.clickPosition;
+      if (Number.isSafeInteger(cx) && Number.isSafeInteger(cy) && cx >= 0 && cy >= 0
+        && cx < width && cy < before.length) boxes.push([cx, cy, cx, cy]);
+    }
+    const [left, top, right, bottom] = encloseReturnRegions(boxes[0]!, boxes.slice(1));
+    const area: NativeBox = [Math.max(0, left - 2), Math.max(0, top - 2),
+      Math.min(width - 1, right + 2), Math.min(before.length - 1, bottom + 2)];
+    illustrated = { ...decision, sprites: [
+      { label: 'Measured area', before: cropReturn(before, area, 1), after: cropReturn(after, area, 1) },
+      ...decision.sprites,
+    ] };
+  }
   const same = decision && !decision.sprites.length && commandsUnchanged && !transient
     && scope.fromLevel === scope.toLevel && !scope.restart && scope.frameCount === 1
     && signals.after.frames.length === 1 && signals.before.state === signals.after.state
     && signals.after.frames[0]?.length === after.length && after.every((row,y) =>
       signals.after.frames[0]![y]?.length === width && row.every((v,x) => v === signals.after.frames[0]![y]![x]));
   return { ...scope, changes: previewChangedRegions(before, after, remaining), translation, stationary,
+    ...(illustrated ? { decision: illustrated } : {}),
     ...(same ? { decision: { ...decision, sprites: [{ label: 'Unchanged board', before, after }] } } : {}),
     ...(publicResponse ? { publicResponse } : {}) };
 }
