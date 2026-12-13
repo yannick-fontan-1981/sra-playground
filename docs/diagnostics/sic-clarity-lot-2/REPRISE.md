@@ -1,3 +1,9 @@
+# C15 · Contrôles avant fusion
+
+- Production `abbfdd633e980757a704dd7aec67b2304f3b9d1f`. Comparaison sur le SHA synchronisé `438037fda6e402e9d275f8f7cca2da5dec1d002f` réussie dans 49060880900, archive 16654456361. Les 3 888 lignes du résumé ordinaire concordent intégralement avec la v392. 10 420 composés et 1 244 orange. Aucun gain, aucune régression imputable à main sur les 22 jeux.
+- Contrôle ordinaire et strict 49061984329 en cours. C14 49061984340 réussi. Même dérive du générateur dans 49061984352 que dans 49060880872, 85 145 insertions et 150 822 suppressions sur deux fichiers. Le workflow C15 compare les produits de deux reconstructions indépendantes ainsi que les registres suivis et leurs écarts binaires. Seules les admissions suivies dans Git sont utilisées dans le build.
+- Relecture native des 100 replis et tests négatifs réussis localement. Le script [compare.mjs](campaign-15/compare.mjs) compare les deux archives ordinaires, en exigeant la conservation de chaque champ non ciblé.
+
 # C15 · Candidat à contrôler depuis L1
 
 Sur les 100 Observed orange de SK48, les deux lectures de la comparaison de contact produisent 14 + 21 propositions. Le garde natif et les deux observations sont nécessaires. Les couleurs sont retrouvées par position unique. Les copies ne sont jamais appariées individuellement sur les supports croisés. Les gestes A124, A157, A158 et A261 restent préécrits. A291 et A302 ne passent pas la relecture. [Propositions](campaign-15/verdicts.json).

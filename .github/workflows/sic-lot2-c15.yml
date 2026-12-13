@@ -1,0 +1,103 @@
+name: SIC lot 2 · C15 contact evidence and integrated package
+on:
+  push:
+    branches: [codex/sic-clarity-lot-2, main]
+    paths:
+      - '.github/workflows/sic-lot2-c15.yml'
+      - 'docs/diagnostics/sic-clarity-lot-2/campaign-15/*.mjs'
+      - 'src/sic/contact-observation*'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  contact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      D: docs/diagnostics/sic-clarity-lot-2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          path: candidate
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          path: baseline
+          ref: d4ea40169ff5b5bba31714f8d91048ad0f0aa6f3
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - name: Check matched frames, withdrawals and unsupported returns
+        working-directory: candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          CONTACT_ARCHIVES: /tmp/test
+        run: |
+          set -eo pipefail
+          mkdir -p /tmp/test /tmp/bundle
+          for spec in 16460451199:ca1b3fe4624558e4245842af82490ab0bfc57d53839085be5ab3c7ea0c01a3c3 16539490157:4e790c51279b39d21496fdf700db785de55e9d3541b0e5701d41c9e6a5a24a02 16654456361:26885a0c1896e2a5f52be455cf4116c5b56ff25fa9548d4031e8d8906b022421; do
+            archive="/tmp/${spec%:*}.zip"
+            gh api "repos/{owner}/{repo}/actions/artifacts/${spec%:*}/zip" > "$archive"
+            echo "${spec#*:}  $archive" | sha256sum -c -
+          done
+          unzip -q /tmp/16460451199.zip SK48/native.jsonl.audit.jsonl.gz -d /tmp/test
+          unzip -q /tmp/16539490157.zip field-review-viewer/SK48.json.gz -d /tmp/test
+          unzip -q /tmp/16654456361.zip SK48-ordinary.json -d /tmp/test
+          node --test "$D/campaign-15/contact.test.mjs" | tee /tmp/bundle/contact.log
+          node "$D/campaign-13/supplement/retention.mjs" | tee /tmp/bundle/c13.json
+          node scripts/verify-sic-integration-retained.mjs | tee /tmp/bundle/retained.json
+      - name: Compare tracked registries and two independent regenerations against main
+        run: |
+          set -eo pipefail
+          files=(scripts/sic-choice-rationale-reviewed.json src/sic/choice-rationale-reviewed.json src/sic/exact-field-reviews.json)
+          for f in "${files[@]}" candidate/src/sic/*reviews.json; do
+            f=${f#candidate/}
+            if [[ "$f" = src/sic/contact-observation-reviews.json ]]; then continue; fi
+            cmp "baseline/$f" "candidate/$f"
+          done
+          for part in baseline candidate; do
+            (cd "$part"
+             sha256sum "${files[@]}" > "/tmp/bundle/$part-tracked.sha256"
+             node scripts/build-sic-choice-rationale-registry.mjs > "/tmp/bundle/$part-index.log"
+             sha256sum "${files[@]}" > "/tmp/bundle/$part-regenerated.sha256"
+             git diff --stat -- "${files[@]}" > "/tmp/bundle/$part-delta.txt"
+             git diff --binary -- "${files[@]}" | sha256sum > "/tmp/bundle/$part-delta.sha256")
+          done
+          for suffix in tracked.sha256 regenerated.sha256 delta.sha256; do
+            cmp /tmp/bundle/{baseline,candidate}-$suffix
+          done
+          cd candidate
+          git restore --worktree -- "${files[@]}"
+          git diff --exit-code --stat
+          node - <<'NODE'
+          const list=require('./docs/diagnostics/sic-clarity-lot-5/c10/fields.json'), registry=require('./src/sic/exact-field-reviews.json');
+          const assert=require('node:assert/strict');
+          assert.equal(list.length,15);
+          for(const x of list)assert.equal(registry[x.game][x.field][x.n-1],x.signature);
+          NODE
+      - name: Typecheck and build with the exact tracked admissions used in ordinary play
+        working-directory: candidate
+        run: |
+          set -eo pipefail
+          npm ci > /tmp/npm.log
+          for i in 1 2 3; do node scripts/prepare-python.mjs > /tmp/python.log && break; sleep 5; done
+          node scripts/prepare-python.mjs >> /tmp/python.log
+          node scripts/generate-content-pages.mjs
+          node scripts/generate-game-gallery.mjs
+          npm run typecheck
+          node_modules/.bin/vite build >/tmp/vite.log
+          git diff --exit-code --stat
+          git rev-parse HEAD HEAD^{tree} > /tmp/bundle/source.txt
+          find dist -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum > /tmp/bundle/files.sha256
+          tar cf /tmp/bundle/dist.tar dist
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lot2-C15-site-${{ github.sha }}
+          path: /tmp/bundle/
+          retention-days: 30
+          overwrite: true
