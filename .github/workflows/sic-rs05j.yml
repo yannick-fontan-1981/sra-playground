@@ -1,0 +1,52 @@
+name: SIC RS-05J selective dependence
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/rs-05j-observed-dependence]
+    paths: [.github/workflows/sic-rs05j.yml]
+permissions:
+  contents: read
+env:
+  J: docs/diagnostics/sic-raisonnement-symbolique/rs05j
+  SIC_REPLAY_REFERENCES: docs/architecture/sic-replay-reference-levels-20261126.json
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        game: [COMB, TEQU, RSWP]
+    env:
+      GAME: ${{ matrix.game }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          npm ci
+          node scripts/prepare-python.mjs
+      - name: Chronological replay and targeted controls
+        run: |
+          mkdir receipts
+          git rev-parse HEAD > receipts/source.sha
+          function replay() {
+            SIC_J_OFF="$1" node --import "./$J/trace.mjs" scripts/check-sic-chronological.mjs "$GAME" "$2" "receipts/${1:-strict}.jsonl" 1 sic
+          }
+          replay "" auto
+          if [[ "$GAME" == COMB ]]; then
+            for rule in C08 C25 C13; do replay "$rule" 1; done
+          elif grep -q '"trials":\[{' receipts/strict.jsonl; then
+            replay all auto
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rs05j-${{ matrix.game }}
+          path: receipts/
+          retention-days: 30
+      - run: |
+          node -e "const a=require('assert/strict'),fs=require('fs');for(const f of fs.readdirSync('receipts').filter(n=>n.endsWith('.jsonl'))){const r=JSON.parse(fs.readFileSync('receipts/'+f));a.equal(r.code,process.env.GAME);a.equal(r.levels,f==='strict.jsonl'||f==='all.jsonl'?6:1);a.equal(r.parallelWorkers,1);a.ok(r.levelStats.every(s=>s.won));console.log(f,r.actions,r.trials.length,r.trace);}"

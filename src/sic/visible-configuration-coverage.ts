@@ -1,3 +1,4 @@
+import { observeIntervention, testPersistence, assessPersistence, type Intervention, type PersistenceTest } from './selective-dependence.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
@@ -16,10 +17,10 @@ type Factor = { box: NativeBox; values: number[]; active: number; swatches: { bo
 type Card = { box: NativeBox; values: number[]; border: number };
 type Catalogue = { factors: Factor[]; cards: Card[]; current: number[]; visited: string[] };
 type FactorEvidence = { values: number[]; input: string; ref: string };
-type Calibration = { epoch: number; factors: FactorEvidence[]; visitedBorder: number };
+type Calibration = { intervention?:Intervention; epoch: number; factors: FactorEvidence[]; visitedBorder: number };
 type Witness = { epoch: number; factors: FactorEvidence[]; visitedBorder: number; boundary: string };
 type Choice = { factor: number; expected: number[]; target: Card; distance: number; nearestCards: number };
-type Proposal = NativeProposal & { choice: Choice; current: Catalogue; needId: string };
+type Proposal = NativeProposal & { dependence?:PersistenceTest; choice: Choice; current: Catalogue; needId: string };
 
 const key = (values: readonly number[]) => values.join(',');
 const width = (box: NativeBox) => box[2] - box[0] + 1;
@@ -230,7 +231,9 @@ export function acquireCatalogueReturn(previousState: CatalogueAcquisition | und
   if (!next) return previousState;
   const index = differences[0]!, factor = current.factors[index]!;
   if (next.current[index] !== nextValue(factor, factor.active) || !verifyChange(current, next, next.current)) return previousState;
-  return { ...previousState, learned: { epoch: before.level_epoch, visitedBorder: border, factors: [...previous.filter(entry => key(entry.values) !== key(factor.values)),
+  const intervention = observeIntervention(before.observation_ref,after.observation_ref,
+    command.action_ref==='ACTION6'?'ACTION6:'+command.data.x+','+command.data.y:command.action_ref,current.current,next.current);
+  return { ...previousState, learned: { intervention, epoch: before.level_epoch, visitedBorder: border, factors: [...previous.filter(entry => key(entry.values) !== key(factor.values)),
     { values: factor.values, input: command.action_ref, ref: after.observation_ref }] } };
 }
 
@@ -275,24 +278,33 @@ export function createSicVisibleConfigurationCoverage(): NativeFamily<Proposal> 
       witness = retained?.witness ?? null;
     },
     async propose(observation, rows, _inputs, remaining) {
-      if (remaining < 1 || witness?.epoch !== observation.level_epoch || stopped === observation.level_epoch) return null;
-      const current = readCatalogue(observation, rows, witness.visitedBorder);
+      if (remaining < 1 || stopped === observation.level_epoch) return null;
+      const recalled = witness?.epoch === observation.level_epoch ? witness : null;
+      const local = learned?.epoch === observation.level_epoch ? learned : null;
+      const border = recalled?.visitedBorder ?? local?.visitedBorder;
+      if(border===undefined)return null;
+      const current = readCatalogue(observation, rows, border);
       if (!current) return null;
-      const transferable = witness.factors.filter(known => current.factors.some(factor => key(factor.values) === key(known.values)));
-      const clickEvidence = witness.factors.filter(known => known.input === 'ACTION6');
-      if (transferable.length < 2 && clickEvidence.length < 2) return null;
+      const transferable = (recalled?.factors??[]).filter(known => current.factors.some(factor => key(factor.values) === key(known.values)));
+      const clickEvidence = (recalled?.factors??[]).filter(known => known.input === 'ACTION6');
+      const established = !!recalled && (transferable.length>=2||clickEvidence.length>=2);
       if (current.cards.length - current.visited.length > remaining) return null;
       const choice = chooseConfiguration(current);
       if (!choice) return null;
       const factor = current.factors[choice.factor]!;
-      const learnedHere = learned?.epoch === observation.level_epoch ? learned.factors : [];
+      const fact=local?.intervention;
+      const dependence = !established && fact && choice.distance===1 && choice.factor!==fact.axis
+        ? testPersistence(fact,observation.observation_ref,current.current,'ACTION6:'+center(factor.box).join(','),fact.axis)
+        : undefined;
+      if (!established && !dependence)return null;
+      const learnedHere = local?.factors ?? [];
       const observations = [...transferable, ...learnedHere];
       const cycleSupport = observations.find(entry => key(entry.values) === key(factor.values)) ?? null;
       const known = cycleSupport !== null;
       const strategy = known ? 'cover_next_configuration' : 'test_visible_factor_cycle', label = visibleConfigurationStrategies[strategy];
       const ref = observation.observation_ref, parent = 'G_official_completion';
       const support = transferable.length >= 2 ? observations : [...clickEvidence, ...observations];
-      const evidence: [string, ...string[]] = [ref, ...new Set([witness.boundary, ...support.map(entry => entry.ref)].filter(item => item !== ref))];
+      const evidence: [string, ...string[]] = [ref, ...new Set([...(established ? [recalled!.boundary] : [dependence!.fact.before,dependence!.fact.after]), ...support.map(entry => entry.ref)].filter(item => item !== ref))];
       const [x, y] = center(factor.box), action = { action_ref: 'ACTION6', data: { x, y } }, actions = [action];
       const pointBinding = await ObservedInputDomain.makeLocusWitness(observation, rows, [x, y], { reason: label, evidence });
       const goal = { kind: 'cover_displayed_tuple_catalogue', scope: ref.split(':revision:', 1)[0]!,
@@ -300,7 +312,7 @@ export function createSicVisibleConfigurationCoverage(): NativeFamily<Proposal> 
         satisfactionContract: 'displayed_tuples_acquired_and_official_progress' };
       const need = { ...goal, id: sicNeedId(goal), status: 'assigned', evidence };
       const id = `configuration-coverage:${need.id}`;
-      return { status: 'proposed', kind: visibleConfigurationCoverageId, actions, choice, current, needId: need.id,
+      return { status: 'proposed', kind: visibleConfigurationCoverageId, actions, choice, current, needId: need.id, ...(dependence?{dependence}:{}),
         steps: [{ action, point_binding: pointBinding, expected_after: choice.expected,
           resolutionExplanation: { ...explainCatalogueChoice(current, choice, cycleSupport, evidence), evidence } }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
@@ -321,12 +333,12 @@ export function createSicVisibleConfigurationCoverage(): NativeFamily<Proposal> 
       if (after.levels_completed > before.levels_completed) {
         return { matched: true, seal_prefix: true, reason: 'official_boundary', sic_need: { id: proposal.needId, status: 'satisfied' } };
       }
-      const next = readCatalogue(after, second, witness?.visitedBorder);
+      const next = readCatalogue(after, second, witness?.epoch===before.level_epoch ? witness.visitedBorder : learned?.visitedBorder);
       const matched = !!next && verifyChange(proposal.current, next, proposal.choice.expected);
       return { matched, seal_prefix: true, reason: matched ? 'configuration_and_visit_confirmed' : 'visible_factor_prediction_contradicted' };
     },
     record(before, after, command, first, second, proposal, _index, frames) {
-      const border = witness?.visitedBorder;
+      const border = witness?.epoch===before.level_epoch ? witness.visitedBorder : learned?.visitedBorder;
       this.observePublicOutcome!(before, after, command, first, second, frames);
       const proof = border !== undefined && after.levels_completed > before.levels_completed
         ? catalogueCompletion(proposal.current, proposal.choice, border, frames) : undefined;
@@ -336,13 +348,18 @@ export function createSicVisibleConfigurationCoverage(): NativeFamily<Proposal> 
         visited: proposal.current.visited.length, expected: proposal.choice.expected, factor: proposal.choice.factor,
       } };
       if (before.level_epoch === after.level_epoch) {
-        const next = readCatalogue(after, second, witness?.visitedBorder);
-        if (!next || !verifyChange(proposal.current, next, proposal.choice.expected)) stopped = before.level_epoch;
+        const next = readCatalogue(after, second, border);
+        const verdicts=proposal.dependence && assessPersistence(proposal.dependence,next?.current,
+          next?.current[proposal.choice.factor]===proposal.choice.expected[proposal.choice.factor]);
+        if ((verdicts && verdicts.selective !== 'confirmed') || !next || !verifyChange(proposal.current, next, proposal.choice.expected)) {
+          stopped = before.level_epoch;
+          return {events:[],...(verdicts?{dependenceVerdicts:verdicts}:{})};
+        }
         else {
           if (completion) return completion;
           const focus = catalogueFocus(proposal.current, proposal.choice);
           const animation = observedTrackedRegions(frames ?? [], second, focus) ?? observedSettledRegions(first, second, focus);
-          return { events: [], reviewEvidence: catalogueReturn(proposal.current, next, proposal.choice),
+          return { events: [], ...(verdicts?{dependenceVerdicts:verdicts}:{}),reviewEvidence: catalogueReturn(proposal.current, next, proposal.choice),
             ...(animation ? { resolutionAnimation: animation } : {}) };
         }
       }

@@ -1,3 +1,5 @@
+import { settingOrder } from './setting-order.ts';
+import type { Intervention } from './selective-dependence.ts';
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 
@@ -257,6 +259,63 @@ export function planSpan(layout: SpanLayout, pose: SpanPose, distribute = false)
     }
   }
   return (result as { poses: Beam[] } | null)?.poses ?? null;
+}
+
+// Preserve each support stack's internal order and the entire upper structure.
+// Never exchange two placements whose footprint or consumed stock conflicts.
+export function reconsiderSpan(
+  layout: SpanLayout,
+  pose: SpanPose,
+  plan: Beam[],
+  placed: number,
+  fact: Intervention,
+  ref: string,
+  stock: number,
+) {
+  const bridge = plan.findIndex((b) => b.y + layout.h === layout.fixture.y);
+  if (placed < 0 || bridge - placed < 2 || bridge - placed > 6) return;
+  const paths = [plan.slice(placed)];
+  const base = plan.slice(0, placed);
+  const walk = (done: Beam[], pending: Beam[]) => {
+    if (!pending.length) {
+      paths.push([...done, ...plan.slice(bridge)]);
+      return;
+    }
+    for (const [j, candidate] of pending.entries()) {
+      if (pending.slice(0, j).some((other) => touchesX(candidate, other))) continue;
+      const built = [...base, ...done];
+      const landed = drop(layout, candidate.x, candidate.w, built);
+      if (
+        !landed ||
+        landed.y !== candidate.y ||
+        stocksAfter(layout, [...built, candidate]).some((n) => n < 0)
+      )
+        continue;
+      walk(
+        [...done, candidate],
+        pending.filter((_, i) => i !== j),
+      );
+    }
+  };
+  walk([], plan.slice(placed, bridge));
+  const widths = layout.slots.map((s) => s.width);
+  if (!widths.includes(pose.w) || !plan.every((b) => widths.includes(b.w))) return;
+  const order = settingOrder(
+    fact,
+    ref,
+    [pose.x, pose.w, stock],
+    paths,
+    (b) => [b.x, b.w],
+    (beam) => {
+      const step = nextSpanStep(layout, pose, beam, false);
+      return {
+        key: step?.point ? 'ACTION6:' + step.point.join(',') : (step?.action ?? ''),
+        changes: step?.kind === 'resize' ? 1 : step?.kind === 'align' ? 0 : 2,
+      };
+    },
+    (i, a, b) => (i === 0 ? Number(a !== b) : Math.abs(widths.indexOf(a) - widths.indexOf(b))),
+  );
+  return order && { plan: [...base, ...order.chosen], trial: order.trial };
 }
 
 export function nextSpanStep(layout: SpanLayout, pose: SpanPose, beam: Beam, clickRefused: boolean): SpanStep | null {
