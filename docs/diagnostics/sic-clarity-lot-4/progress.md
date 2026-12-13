@@ -1,14 +1,10 @@
-# P13 · HANO · qualification des 180 paires exactes
+# SIC · lot 4 · P13 livrée sur la v399
 
-[Relecture et preuves](pass-13/review.md). 30 transferts reconstruits et 180 textes relus par canal. Le diagnostic Chromium isole la profondeur de recherche. Les signatures complètes natives et ordinaires restent distinctes. Le candidat doit passer les contrôles natifs, négatifs et Chromium, puis les contrôles d’intégration avant publication.
+[PR #338](https://github.com/yannick-fontan-1981/sra-playground/pull/338) fusionnée sur main `86d017595074beaf93dee3e555c12a16639c9ad1`. Candidat qualifié `0a25b0b6add9754f19918cb365c170c170845751`. Source privée `26d301ba913635811116e76fbf7569f1699e7c48`. Arbre commun `61b1c163f767a3df2853ce6d5297c34718e8bc80`. Accès inchangé à la révision 3.
 
-# P13 · premier refus isolé, avant admission
+**HANO · 180 blancs / 0 orange** contre 0 / 180. Parcours depuis L1 de 6 / 10 / 14 / 30 gestes, contrôlé aussi en direct sur le domaine privé. GRIL et SERI conservent leurs 331 champs blancs. Lot 4 par report des 18 autres jeux · 2 250 blancs / 9 396 orange. [Livraison, tableau et notes](pass-13/delivery.md) · [Relecture](pass-13/review.md) · [Chromium](pass-13/ordinary.json) · [Vérification directe](pass-13/live.json).
 
-[Rejeu 49060960472](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49060960472) · les 60 commandes, effets et 180 textes candidats concordent. A1 Why a pour empreinte d817b0e6… face à 74be3c60… dans le registre historique. L’interface ordinaire montre 180 héritages. La visite des liens a arrêté le diagnostic sur le cadre initial, numéroté 0 par les preuves et affiché « Board before action 1 ». Mesurer séparément les empreintes puis contrôler explicitement cette correspondance lors de la navigation finale.
-
-# SIC · lot 4 · P13 · diagnostic HANO
-
-Synchronisation `e047d3db5ed3c0687a49b4c84936ad5833e836eb` sur main `d4ea40169ff5b5bba31714f8d91048ad0f0aa6f3` après #337. Les dix fichiers documentaires P12 sont préservés. Première passe depuis L1 pour mesurer le refus sur la version ordinaire, puis comparer les choix complets sur une copie instrumentée. Aucune admission ajoutée à cette étape.
+P14 proposée · MIND seul. Réévaluer le premier refus sur la source synchronisée. Ne pas reprendre les anciennes constantes de build, ni supposer un écart de profondeur. Le contrôle P13 est historique et figé sur d4ea4016. Pour Sites, la récupération limitée avec `--depth=1 --filter=blob:none` puis extraction ciblée a évité de saturer le disque. Le bandeau de notation du candidat F et le cadrage des supports sur HANO restent deux limites du rendu.
 
 # SIC · lot 4 · P12 livrée sur la v395
 

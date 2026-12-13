@@ -1,0 +1,216 @@
+{
+  "version": 399,
+  "source": "26d301ba913635811116e76fbf7569f1699e7c48",
+  "tree": "61b1c163f767a3df2853ce6d5297c34718e8bc80",
+  "main": "86d017595074beaf93dee3e555c12a16639c9ad1",
+  "deploymentId": "appgdep_6b1e184d2364819193582b040f845ec7",
+  "accessRevision": 3,
+  "files": 512,
+  "manifestSHA256": "f00b522566b1dab1d94eb0fd14151660ff46b585e1ac550a864d00698eb3735c",
+  "http": [
+    {
+      "path": "/",
+      "status": 200,
+      "bytes": 2238,
+      "raw": "f01f372d2949a0cb541fd9fe5cf3b5e40b81674c0a7a512b475774055566fc0c",
+      "addedScriptBytes": 1114,
+      "verified": "7935aba691afebf27649896a57836b9d01dbab18bb94acc954ef488dda7f0ff6",
+      "ok": true
+    },
+    {
+      "path": "/?game=HANO&runThrough=4",
+      "status": 403,
+      "ok": false,
+      "code1010": true
+    },
+    {
+      "path": "/assets/gallery-CWQ-8Wez.css",
+      "status": 200,
+      "bytes": 6217,
+      "raw": "b895b1668993f2644acac5b0a9c50f8eab5c5fe68019b48e46e5b31b5b4230a1",
+      "verified": "b895b1668993f2644acac5b0a9c50f8eab5c5fe68019b48e46e5b31b5b4230a1",
+      "ok": true
+    },
+    {
+      "path": "/assets/gallery-DjPDOT8T.js",
+      "status": 200,
+      "bytes": 1030,
+      "raw": "c466099753780f54529ca3beaefb9229c85503bebf8b0d568a1204357a487edd",
+      "verified": "c466099753780f54529ca3beaefb9229c85503bebf8b0d568a1204357a487edd",
+      "ok": true
+    },
+    {
+      "path": "/assets/game-worker-ZlvOBfkk.js",
+      "status": 200,
+      "bytes": 688497,
+      "raw": "43d6cae5954824998b45dcdd032fa28041fd7b6e897bd2cb08e8cf31b3492a71",
+      "verified": "43d6cae5954824998b45dcdd032fa28041fd7b6e897bd2cb08e8cf31b3492a71",
+      "ok": true
+    },
+    {
+      "path": "/assets/index-CnIFHNMt.js",
+      "status": 200,
+      "bytes": 791362,
+      "raw": "42845051e4ac478276f48ae30c8ff2e4c3c94c78cb98955e182e45d63ac38fc3",
+      "verified": "42845051e4ac478276f48ae30c8ff2e4c3c94c78cb98955e182e45d63ac38fc3",
+      "ok": true
+    },
+    {
+      "path": "/assets/lab-worker-kpp7HtEr.js",
+      "status": 200,
+      "bytes": 55227,
+      "raw": "b7a743124900cec416ddf3bce84421319763c25998180a79ab83da5cfbc40be0",
+      "verified": "b7a743124900cec416ddf3bce84421319763c25998180a79ab83da5cfbc40be0",
+      "ok": true
+    },
+    {
+      "path": "/assets/panel-D8zZo5mT.css",
+      "status": 200,
+      "bytes": 17920,
+      "raw": "f78a4f59e3be6dfeac98ed6fd0fec204b6aea970be70b4a78c10abdc6033026d",
+      "verified": "f78a4f59e3be6dfeac98ed6fd0fec204b6aea970be70b4a78c10abdc6033026d",
+      "ok": true
+    },
+    {
+      "path": "/assets/panel-DxWidxKl.js",
+      "status": 200,
+      "bytes": 7002795,
+      "raw": "4223a30668f3eda2e714873e7baa1e2b3bbb074eb1be9f2268f44a8031e8975e",
+      "verified": "4223a30668f3eda2e714873e7baa1e2b3bbb074eb1be9f2268f44a8031e8975e",
+      "ok": true
+    },
+    {
+      "path": "/assets/reading-VqtpKrJk.js",
+      "status": 200,
+      "bytes": 1474,
+      "raw": "8a117cd89981ba19bb9c9028744945c81e54161393d35fcbebf82fc688e494a4",
+      "verified": "8a117cd89981ba19bb9c9028744945c81e54161393d35fcbebf82fc688e494a4",
+      "ok": true
+    },
+    {
+      "path": "/assets/reading-n65TbKcd.css",
+      "status": 200,
+      "bytes": 27282,
+      "raw": "5bf2cc9ce52413a59ce96a866a7c665448f902091a00bed040aedfb124e04eb8",
+      "verified": "5bf2cc9ce52413a59ce96a866a7c665448f902091a00bed040aedfb124e04eb8",
+      "ok": true
+    },
+    {
+      "path": "/assets/reasoning-lab-C9mUbJAu.js",
+      "status": 200,
+      "bytes": 12725,
+      "raw": "c1e89f03573124f205eadd6a8b8c7c85dcb0cb4a937bcdbac23f7c17aacf95e2",
+      "verified": "c1e89f03573124f205eadd6a8b8c7c85dcb0cb4a937bcdbac23f7c17aacf95e2",
+      "ok": true
+    },
+    {
+      "path": "/assets/reasoning-lab-CsA8aTU7.css",
+      "status": 200,
+      "bytes": 9117,
+      "raw": "f0684f34208051cd0c3b826c3c8383a5c84b1c5a093e4c3f466edb1f1928dc7d",
+      "verified": "f0684f34208051cd0c3b826c3c8383a5c84b1c5a093e4c3f466edb1f1928dc7d",
+      "ok": true
+    },
+    {
+      "path": "/assets/sic-g-review-BRzgLH7c.js",
+      "status": 200,
+      "bytes": 11009,
+      "raw": "2aa08c227f92b6b3461d09a97951c2a05dfb47b7a396665e10dda4e7b369c167",
+      "verified": "2aa08c227f92b6b3461d09a97951c2a05dfb47b7a396665e10dda4e7b369c167",
+      "ok": true
+    },
+    {
+      "path": "/assets/sic-g-review-CMpZHJ-q.css",
+      "status": 200,
+      "bytes": 5095,
+      "raw": "4d5f160da5094d510ea62f4f00cd2d1748bcdb1e82a91c4add2b6c492f7647e9",
+      "verified": "4d5f160da5094d510ea62f4f00cd2d1748bcdb1e82a91c4add2b6c492f7647e9",
+      "ok": true
+    },
+    {
+      "path": "/assets/site-header-MleIjQYK.js",
+      "status": 200,
+      "bytes": 44169,
+      "raw": "d7f7a8622d0bbf840b33f79ea35646b08c9e86a8f5b2a95b072f7127859c28bb",
+      "verified": "d7f7a8622d0bbf840b33f79ea35646b08c9e86a8f5b2a95b072f7127859c28bb",
+      "ok": true
+    },
+    {
+      "path": "/assets/styles-Bh-xlXQh.js",
+      "status": 200,
+      "bytes": 698,
+      "raw": "785597bca2e7dd97a652a20a197c077079e635a5663433448e0e1d9fd8c98a64",
+      "verified": "785597bca2e7dd97a652a20a197c077079e635a5663433448e0e1d9fd8c98a64",
+      "ok": true
+    },
+    {
+      "path": "/assets/styles-DoItg0-o.css",
+      "status": 200,
+      "bytes": 50768,
+      "raw": "a7aa6886f8f940e69962a6b76a50a13895194e89efb8dff9ab5482fdc02acc10",
+      "verified": "a7aa6886f8f940e69962a6b76a50a13895194e89efb8dff9ab5482fdc02acc10",
+      "ok": true
+    },
+    {
+      "path": "/assets/symbolic-reasoning-CFoA_B22.js",
+      "status": 200,
+      "bytes": 4022,
+      "raw": "f6c457ce6a3e2a209bac5135de16ea25fd3b3b24497e4bdede64f885efb57c18",
+      "verified": "f6c457ce6a3e2a209bac5135de16ea25fd3b3b24497e4bdede64f885efb57c18",
+      "ok": true
+    },
+    {
+      "path": "/assets/symbolic-reasoning-ClXzdkf8.css",
+      "status": 200,
+      "bytes": 3419,
+      "raw": "8c2587aa54ade772063cf2ab6245e153587cd264c0fc07ca2a4918505a72eb45",
+      "verified": "8c2587aa54ade772063cf2ab6245e153587cd264c0fc07ca2a4918505a72eb45",
+      "ok": true
+    },
+    {
+      "path": "/assets/v6-agent-worker-B8yOZ6cu.js",
+      "status": 200,
+      "bytes": 12865037,
+      "raw": "311d88c4e5a230ea9c814dd2d9fc001618c07e947bc999b28abc899e40839520",
+      "verified": "311d88c4e5a230ea9c814dd2d9fc001618c07e947bc999b28abc899e40839520",
+      "ok": true
+    }
+  ],
+  "interactive": {
+    "site": "https://sra-playground.yannick-fontan.chatgpt.site/?game=HANO&runThrough=4#playground",
+    "verdict": "WIN",
+    "planning": "SIC",
+    "levels": [
+      6,
+      10,
+      14,
+      30
+    ],
+    "completedPlans": 30,
+    "recoveries": 0,
+    "coverage": {
+      "reason": [
+        60,
+        0,
+        0
+      ],
+      "expectation": [
+        60,
+        0,
+        0
+      ],
+      "result": [
+        60,
+        0,
+        0
+      ]
+    },
+    "visibleQualifiedWhite": 180,
+    "distinctVariants": 180,
+    "proofFollowed": "A34 to A33",
+    "order": "full timeline, levels 1 to 4, each field [field,status,variant,color,text], JSON.stringify, FNV-1a over UTF-16 code units",
+    "liveChecksum": "c66c46c4",
+    "artifactChecksum": "c66c46c4",
+    "qualityLabel": "Dynamic explanation quality · 2.0/5 · provisional · candidate F"
+  }
+}
