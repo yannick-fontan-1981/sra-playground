@@ -14,7 +14,7 @@ export type Application = Analogy & {proof:Explanation};
 
 function instances(steps:readonly CoherenceClaim[][]):Analogy[] {
   const found:Analogy[]=[];
-  const released=new Map<number,number>();
+  const released=new Map<string,number>();
   const powered=new Map<number,number>();
   for(const [i,claims] of steps.entries()){
     for(const {rule,sites} of claims){
@@ -23,7 +23,8 @@ function instances(steps:readonly CoherenceClaim[][]):Analogy[] {
       if(rule==='C08'&&claims.some(c=>c.rule==='C22'&&c.sites[1]===control))
         powered.set(control,i);
       if(target===undefined)continue;
-      const start=powered.get(control), prior=released.get(control);
+      const link=control+','+target;
+      const start=powered.get(control), prior=released.get(link);
       if(rule==='C26'&&start!==undefined&&start<i&&['C25','C28'].every(r=>
         claims.some(c=>c.rule===r&&c.sites[0]===control&&c.sites[1]===target))){
         found.push({relation:'impulse_holds_crossing',premises:['C22','C08','C25','C28','C26'],
@@ -32,10 +33,12 @@ function instances(steps:readonly CoherenceClaim[][]):Analogy[] {
       if(rule==='C17'&&prior!==undefined&&prior<i){
         found.push({relation:'restore_control',premises:['C11','C17'],control,target,start:prior,end:i});
       }
-      if(rule==='C11')released.set(control,i);
       if(rule==='C19'&&claims.some(c=>c.rule==='C20'&&c.sites[0]===control&&c.sites[1]===target))
         found.push({relation:'replace_holder',premises:['C19','C20'],control,target,start:i,end:i});
     }
+    // A reopening has both C11 and C17 on the same receipt. Read the
+    // previous change first, independently of the order of these claims.
+    for(const c of claims)if(c.rule==='C11')released.set(c.sites.join(','),i);
   }
   return found;
 }
