@@ -1,3 +1,5 @@
+import { captureRails, railCandidate } from './rail-reading.ts';
+import reviewedRails from './rail-reading-reviews.json' with { type: 'json' };
 import { captureContact, contactCandidate } from './contact-observation.ts';
 import reviewedContacts from './contact-observation-reviews.json' with { type: 'json' };
 import { restoredReading } from './load-join.ts';
@@ -25,6 +27,7 @@ import { temporalReading } from './temporal-reading.ts';
 import temporalReviews from './temporal-reading-reviews.json' with { type: 'json' };
 import spatialReviews from './spatial-reading-reviews.json' with { type: 'json' };
 
+const rails = new Set<string>(reviewedRails);
 const contacts = new Set<string>(reviewedContacts);
 const loads = new Set<string>(reviewedLoads);
 const temporal = new Set<string>(temporalReviews);
@@ -35,6 +38,7 @@ type Fields = Partial<Record<FieldInput['field'], Clause>>;
 export type DecisionReading = {
   readonly command: Command;
   readonly fields: Fields;
+  readonly rails?: ReturnType<typeof captureRails>;
   readonly contact?: ReturnType<typeof captureContact>;
   readonly load?: LoadProof;
   readonly comparison?: { readonly before: NativeRows; readonly after: NativeRows; readonly spatial?: boolean };
@@ -53,6 +57,8 @@ function intention(choice: CapturedChoiceRationale, command: Command, before: Na
 export function captureReading(choice: CapturedChoiceRationale | undefined, receipt: DirectionalReturn,
   before?: NativeRows, after?: NativeRows, frames?: readonly NativeRows[]): DecisionReading | undefined {
   if (choice && before?.length && choice.criterion.startsWith('ordered_contact.')) {
+    const rails = captureRails(choice, receipt, before, after, frames);
+    if (rails) return { command: { id: receipt.command }, fields: {}, rails };
     const contact = captureContact(choice, receipt, before, after, frames);
     if (contact) return { command: { id: receipt.command }, fields: {}, contact };
     return;
@@ -147,6 +153,12 @@ function presentCaptured(input: FieldInput, reading?: DecisionReading): Explanat
 // signed check over the original typed choice. No fallback prose can qualify.
 export function ordinaryPresentation(input: FieldInput, reading?: DecisionReading): ExplanationPresentation {
   const first = presentCaptured(input,reading), choice = input.choice;
+  if (reading?.rails && reading.command.id === reading.rails.command) {
+    const proposal = railCandidate(input, reading.rails, first);
+    if (proposal && rails.has(proposal.digest)) return {
+      status: 'composed_qualified', text: proposal.text, variant: 'reading-' + proposal.digest
+    };
+  }
   if (reading?.contact && reading.command.id === reading.contact.command) {
     const proposal = contactCandidate(input, reading.contact, first);
     if (proposal && contacts.has(proposal.digest)) return {

@@ -1,3 +1,9 @@
+# C16 · Deux séries SK48 soumises à qualification
+
+- Synchronisation 563bdab7d91f5842d562db03939baeca4e0ebb85, run 49157094641. Les reçus révèlent de nouveaux parcours de main. RECR 134 → 53, CATR 121 → 119, UPST 72 → 71. Comparer les rendus non alignables à un deuxième Chromium sur la source synchronisée. Conserver F pour les plafonds et les divergences historiques.
+- Sur 28 signaux, 6 gestes prioritaires et 20 autres déplacements sont justifiés par le même lecteur. A322 et A340 changent la sélection. Ils restent orange, comme A124/157/158/261. A333 reste qualifié. Contrôles locaux C15 et C16 réussis, typage réussi.
+- Valider les reçus, les témoins et les registres dans le workflow C16 et le navigateur dans le workflow ordinaire. Sur main, C16 doit produire un nouveau dist.tar et le contrôler en Chromium avant publication.
+
 # C16 · Synchronisation et mesure initiale
 
 Branche codex/sic-clarity-lot-2. Fusion de main 49a59e1ad77339e3e983338f3fdd2001610330c3 avec 1603b615. Les seuls écarts à main sont les sept fichiers documentaires C15. Site observé v407, source 1f2e2f66807f108048ad1d6deff7cb415832bb49. Mesurer les 22 jeux par rapport aux rendus 16656413737 avant de compter tout gain. Étudier uniquement les connexions SK48 L8. Le ticket compare à sa scène initiale, comparer aussi les deux images consécutives avant toute affirmation de changement.
