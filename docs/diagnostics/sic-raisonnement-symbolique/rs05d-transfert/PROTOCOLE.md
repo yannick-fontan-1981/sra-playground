@@ -14,3 +14,7 @@ Une famille de commandes visibles peut encore agir à distance. Réidentifier la
 - Règle directe avec appui et comparaison locale de LP85 figée avant la modification. Vérifier le préfixe commun, la première divergence et les crédits.
 - Ajouter des concurrents disposant aussi de la nouvelle mémoire. Tester la réutilisation de la même marque et le premier membre admissible dans l'ordre existant. Séparer le gain du transfert de celui du choix discriminant. Couper C13 puis la décision Inner Voice sur ce seul chemin.
 - Contrôler sur des scènes distinctes des déplacements, variations de couleur, géométrie et commandes, dont un démenti. Les distinguer des jeux réels. Une égalité à information égale ne permet pas de conclure à un avantage du sélecteur.
+
+## Seconde hypothèse après les premiers essais
+
+La version c03a02658 et les deux témoins avec la même mémoire font 55 gestes. À la fin de L5 les confirmations de l'exploration aux gestes 34, 36 et 37 remplacent les trois origines externes. L6 gestes 40 et 41, deux commandes sans effet précèdent une réacquisition. Conserver la dernière preuve positive par auteur et par marque tant qu'aucun démenti ne concerne la marque. Vérifier si une liaison externe devient réutilisable dès le geste 40. Rejouer aussi les témoins avec cette même conservation. Une première mesure et sa correction sur RECR ne constituent pas deux jeux différents.

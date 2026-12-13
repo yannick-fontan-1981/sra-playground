@@ -84,9 +84,12 @@ export class ControlMemory {
       claims:[{id:'remote',needs:['persists'],tested:true,witness:remote},
         {id:'local',needs:['persists'],tested:true,witness:!remote}]});
     const prior=this.roles.get(key);
-    const effects=prior?.effects.filter(e=>e.ink!==ink)??[];
+    // An independent confirmation must not erase the original producer.
+    // A failed binding, however, invalidates that label for every reader.
+    const confirmed=checked.propose.keep.includes('remote');
+    const effects=prior?.effects.filter(e=>e.ink!==ink||confirmed&&e.owner!==owner)??[];
     const rejected=prior?.rejected.filter(i=>i!==ink)??[];
-    if(checked.propose.keep.includes('remote')){
+    if(confirmed){
       effects.push({owner,ink,ref:before.observation_ref,evidence:after.observation_ref,actionTested:'ACTION6:'+x+','+y,verdicts:checked.verdicts});
     }else rejected.push(ink);
     if(effects.length)this.roles.set(key,{key,effects,rejected});
