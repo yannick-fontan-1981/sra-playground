@@ -1,0 +1,650 @@
+{
+  "full": {
+    "counts": [
+      73,
+      61,
+      62,
+      41,
+      18,
+      73,
+      82
+    ],
+    "credits": 7,
+    "continued": 40,
+    "checks": [
+      [
+        12,
+        "pressure_placement_1_1_closed_hypothesis"
+      ],
+      [
+        46,
+        "pressure_placement_2_2_open_supported"
+      ]
+    ],
+    "commands": [
+      [
+        6,
+        18,
+        24
+      ],
+      3,
+      2,
+      2,
+      2,
+      2,
+      2,
+      [
+        6,
+        18,
+        36
+      ],
+      3,
+      1,
+      3,
+      2,
+      [
+        6,
+        15,
+        39
+      ],
+      1,
+      1,
+      1,
+      4,
+      4,
+      4,
+      4,
+      1,
+      1,
+      4,
+      4,
+      4,
+      2,
+      2,
+      2,
+      2,
+      2,
+      [
+        6,
+        12,
+        36
+      ],
+      1,
+      1,
+      4,
+      4,
+      4,
+      4,
+      4,
+      2,
+      2,
+      4,
+      4,
+      4,
+      1,
+      4,
+      2,
+      1,
+      1,
+      4,
+      4,
+      1,
+      4,
+      [
+        6,
+        36,
+        39
+      ],
+      1,
+      1,
+      1,
+      4,
+      4,
+      4,
+      2,
+      4
+    ],
+    "information": {
+      "value": {
+        "worlds": 2,
+        "common": {
+          "wins": 2,
+          "cost": 0
+        },
+        "conditional": {
+          "wins": 2,
+          "cost": 30
+        },
+        "rescued": 0,
+        "saved": -30,
+        "decision": "common"
+      },
+      "exitSteps": 15,
+      "probeSteps": 15,
+      "evidence": [
+        "epoch:2:revision:74:frame:97b6b03984aedadd",
+        "epoch:2:revision:86:frame:689f06b102b9b488",
+        "epoch:2:revision:120:frame:f854757928b8bcbb"
+      ]
+    }
+  },
+  "manual": {
+    "counts": [
+      73,
+      61
+    ],
+    "credits": 2,
+    "continued": 40,
+    "checks": [
+      [
+        12,
+        "pressure_placement_1_1_closed_hypothesis"
+      ],
+      [
+        46,
+        "pressure_placement_2_2_open_supported"
+      ]
+    ],
+    "commands": [
+      [
+        6,
+        18,
+        24
+      ],
+      3,
+      2,
+      2,
+      2,
+      2,
+      2,
+      [
+        6,
+        18,
+        36
+      ],
+      3,
+      1,
+      3,
+      2,
+      [
+        6,
+        15,
+        39
+      ],
+      1,
+      1,
+      1,
+      4,
+      4,
+      4,
+      4,
+      1,
+      1,
+      4,
+      4,
+      4,
+      2,
+      2,
+      2,
+      2,
+      2,
+      [
+        6,
+        12,
+        36
+      ],
+      1,
+      1,
+      4,
+      4,
+      4,
+      4,
+      4,
+      2,
+      2,
+      4,
+      4,
+      4,
+      1,
+      4,
+      2,
+      1,
+      1,
+      4,
+      4,
+      1,
+      4,
+      [
+        6,
+        36,
+        39
+      ],
+      1,
+      1,
+      1,
+      4,
+      4,
+      4,
+      2,
+      4
+    ],
+    "information": {
+      "value": {
+        "worlds": 2,
+        "common": {
+          "wins": 2,
+          "cost": 0
+        },
+        "conditional": {
+          "wins": 2,
+          "cost": 30
+        },
+        "rescued": 0,
+        "saved": -30,
+        "decision": "common"
+      },
+      "exitSteps": 15,
+      "probeSteps": 15,
+      "evidence": [
+        "epoch:2:revision:74:frame:97b6b03984aedadd",
+        "epoch:2:revision:86:frame:689f06b102b9b488",
+        "epoch:2:revision:120:frame:f854757928b8bcbb"
+      ]
+    }
+  },
+  "mirror": {
+    "counts": [
+      73,
+      61
+    ],
+    "credits": 2,
+    "continued": 40,
+    "checks": [
+      [
+        12,
+        "pressure_placement_1_1_closed_hypothesis"
+      ],
+      [
+        46,
+        "pressure_placement_2_2_open_supported"
+      ]
+    ],
+    "commands": [
+      [
+        6,
+        45,
+        24
+      ],
+      4,
+      2,
+      2,
+      2,
+      2,
+      2,
+      [
+        6,
+        45,
+        36
+      ],
+      4,
+      1,
+      4,
+      2,
+      [
+        6,
+        48,
+        39
+      ],
+      1,
+      1,
+      1,
+      3,
+      3,
+      3,
+      3,
+      1,
+      1,
+      3,
+      3,
+      3,
+      2,
+      2,
+      2,
+      2,
+      2,
+      [
+        6,
+        51,
+        36
+      ],
+      1,
+      1,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2,
+      2,
+      3,
+      3,
+      3,
+      1,
+      3,
+      2,
+      1,
+      1,
+      3,
+      3,
+      1,
+      3,
+      [
+        6,
+        27,
+        39
+      ],
+      1,
+      1,
+      1,
+      3,
+      3,
+      3,
+      2,
+      3
+    ],
+    "information": {
+      "value": {
+        "worlds": 2,
+        "common": {
+          "wins": 2,
+          "cost": 0
+        },
+        "conditional": {
+          "wins": 2,
+          "cost": 30
+        },
+        "rescued": 0,
+        "saved": -30,
+        "decision": "common"
+      },
+      "exitSteps": 15,
+      "probeSteps": 15,
+      "evidence": [
+        "epoch:2:revision:74:frame:2db8a29fc4529651",
+        "epoch:2:revision:86:frame:8701e3cd81a1a5ff",
+        "epoch:2:revision:120:frame:fc761b8f6fe2dde5"
+      ]
+    }
+  },
+  "palette": {
+    "counts": [
+      73,
+      61
+    ],
+    "credits": 2,
+    "continued": 40,
+    "checks": [
+      [
+        12,
+        "pressure_placement_1_1_closed_hypothesis"
+      ],
+      [
+        46,
+        "pressure_placement_2_2_open_supported"
+      ]
+    ],
+    "commands": [
+      [
+        6,
+        18,
+        24
+      ],
+      3,
+      2,
+      2,
+      2,
+      2,
+      2,
+      [
+        6,
+        18,
+        36
+      ],
+      3,
+      1,
+      3,
+      2,
+      [
+        6,
+        15,
+        39
+      ],
+      1,
+      1,
+      1,
+      4,
+      4,
+      4,
+      4,
+      1,
+      1,
+      4,
+      4,
+      4,
+      2,
+      2,
+      2,
+      2,
+      2,
+      [
+        6,
+        12,
+        36
+      ],
+      1,
+      1,
+      4,
+      4,
+      4,
+      4,
+      4,
+      2,
+      2,
+      4,
+      4,
+      4,
+      1,
+      4,
+      2,
+      1,
+      1,
+      4,
+      4,
+      1,
+      4,
+      [
+        6,
+        36,
+        39
+      ],
+      1,
+      1,
+      1,
+      4,
+      4,
+      4,
+      2,
+      4
+    ],
+    "information": {
+      "value": {
+        "worlds": 2,
+        "common": {
+          "wins": 2,
+          "cost": 0
+        },
+        "conditional": {
+          "wins": 2,
+          "cost": 30
+        },
+        "rescued": 0,
+        "saved": -30,
+        "decision": "common"
+      },
+      "exitSteps": 15,
+      "probeSteps": 15,
+      "evidence": [
+        "epoch:2:revision:74:frame:b5db190b7cc9ca21",
+        "epoch:2:revision:86:frame:6018404bfd050c98",
+        "epoch:2:revision:120:frame:253faf9261ae8846"
+      ]
+    }
+  },
+  "contrast": {
+    "counts": [
+      73,
+      85
+    ],
+    "credits": 2,
+    "continued": 60,
+    "checks": [
+      [
+        12,
+        "pressure_placement_1_1_closed_hypothesis"
+      ],
+      [
+        46,
+        "pressure_placement_2_2_open_supported"
+      ],
+      [
+        61,
+        "pressure_contrast_1_1_closed_verified"
+      ]
+    ],
+    "commands": [
+      [
+        6,
+        18,
+        24
+      ],
+      3,
+      2,
+      2,
+      2,
+      2,
+      2,
+      [
+        6,
+        18,
+        36
+      ],
+      3,
+      1,
+      3,
+      2,
+      [
+        6,
+        15,
+        39
+      ],
+      1,
+      1,
+      1,
+      4,
+      4,
+      4,
+      4,
+      1,
+      1,
+      4,
+      4,
+      4,
+      2,
+      2,
+      2,
+      2,
+      2,
+      [
+        6,
+        12,
+        36
+      ],
+      1,
+      1,
+      4,
+      4,
+      4,
+      4,
+      4,
+      2,
+      2,
+      4,
+      4,
+      4,
+      1,
+      4,
+      2,
+      [
+        6,
+        36,
+        39
+      ],
+      1,
+      1,
+      1,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2,
+      2,
+      3,
+      3,
+      3,
+      1,
+      "undo",
+      [
+        6,
+        39,
+        36
+      ],
+      1,
+      1,
+      4,
+      4,
+      1,
+      4,
+      [
+        6,
+        12,
+        36
+      ],
+      4,
+      1,
+      1,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      2,
+      4
+    ]
+  },
+  "vertical": {
+    "counts": [
+      150,
+      0
+    ],
+    "credits": 0,
+    "continued": 0,
+    "checks": [],
+    "commands": []
+  }
+}
