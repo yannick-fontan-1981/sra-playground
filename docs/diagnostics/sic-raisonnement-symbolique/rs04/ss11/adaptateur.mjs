@@ -3,7 +3,7 @@ import { chercher } from './chercher.mjs';
 
 // Le modèle commun se charge des échanges, des rayons simultanés, des
 // collisions et de la transformation des charges. Aucune identité de niveau.
-export function reconnaître({ scene, shape, memory, o, encode, toAxis, reflectors }) {
+export function reconnaître({ scene, shape, memory, o, encode, toAxis, reflectors }, multiple = false) {
   const roster = memory.verifiedRoster,
     sol = memory.support;
   if (
@@ -15,7 +15,7 @@ export function reconnaître({ scene, shape, memory, o, encode, toAxis, reflecto
     !o.available_action_refs.includes('ACTION6') ||
     roster?.colors.length !== 2 ||
     scene.actors.length !== 2 ||
-    scene.plates.length !== 1 ||
+    (multiple ? scene.plates.length < 2 : scene.plates.length !== 1) ||
     scene.goals.length !== 2 ||
     !reflectors.length ||
     memory.motif !== JSON.stringify([shape.pitch, shape.mask])
@@ -36,8 +36,11 @@ export function reconnaître({ scene, shape, memory, o, encode, toAxis, reflecto
   const controls = dirs.map((ds) => ds.map((d) => ({ action: d.action, axis: toAxis(d.axis) })));
   const medium = pigment(sol.medium),
     projection = pigment(memory.projectionColor);
-  const plate = encode(scene.plates[0]),
-    teinte = scene.tiles.get(scene.plates[0]).plateAccent;
+  const marques = new Set([...scene.tiles.values()].filter((t) => t.gate).map((t) => t.gate.accent));
+  const liées = scene.plates.filter((k) => marques.has(scene.tiles.get(k).plateAccent));
+  if (liées.length !== 1) return;
+  const plate = encode(liées[0]),
+    teinte = scene.tiles.get(liées[0]).plateAccent;
   const floor = new Set(),
     water = new Set(),
     loads = [],
@@ -64,7 +67,7 @@ export function reconnaître({ scene, shape, memory, o, encode, toAxis, reflecto
     else if (!t.uniform || t.pixels[0] !== shape.floor) return;
     floor.add(n);
   }
-  if (gates.length !== 1 || !water.size || !loads.length || loads.length > 4) return;
+  if ((multiple ? !gates.length : gates.length !== 1) || !water.size || !loads.length || loads.length > 4) return;
   const start = {
     actors: actors.map(encode),
     loads: loads.sort((a, b) => a - b),
