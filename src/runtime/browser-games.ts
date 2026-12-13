@@ -1,6 +1,5 @@
 /** Browser-only bridge. Game state and history stay inside a dedicated worker. */
 export interface GameEnginePerceptions {
-  readonly signalSide?: 'unknown' | 'equal' | 'left' | 'right';
   readonly grid?: {
     readonly columns: number;
     readonly rows: number;
@@ -16,6 +15,8 @@ export interface GameObservation {
   frame: number[][];
   frames: number[][][];
   frameDurationsMs?: number[];
+  /** Use native frames and timings in all playback modes, with no victory overlay. */
+  framesOnly?: boolean;
   state: string;
   availableActionIds: number[];
   canUndo: boolean;
