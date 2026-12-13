@@ -1,0 +1,10 @@
+# RS-05I — Hypothèses et mesure avant campagne
+
+Point de départ RS-05H, main b070125c2. ONDE depuis L1, au L2 après les deux déplacements et le clic (18,35), une sélection distante change. Le rang de rencontre envoie ensuite le clic (45,35). La commande encadrée qui avait produit le premier crédit reste visible, puis elle est essayée au geste 16. Le lien avec la sélection est une hypothèse à tester.
+
+* C25. Un clic sur un motif encadré distinct de ses pairs précède un crédit public. Rechercher le rôle dans la nouvelle interface par les relations entre les pixels, sans reprendre la position. Exiger une liaison unique et la persistance de son contexte visuel.
+* C08. Après un clic indépendant, constater un changement à distance de la zone touchée et hors du groupe de commandes. Envisager que ce changement de contexte rende la commande utile.
+* C13. Départager « crédit dans ce contexte » et « effet limité au contexte antérieur » parmi les essais immédiats à égalité de coût. Un échec de la prédiction révoque son appui. Refuser les preuves discontinues ou ambiguës.
+* Conserver les départages existants et les plans prioritaires. Aucun identifiant, numéro de niveau, couleur ou point fixe dans les critères.
+
+Rejouer les 109 jeux de référence et les deux jeux de signal depuis L1, plafonds historiques. Sur la même décision, retirer séparément chaque appui et recalculer la commande, replis inclus. Comparer aussi au choix sans ces appuis et au chemin antérieur. Une proposition sans exécution, une mention ou un changement de justification à commande identique ne valent aucun geste changé. Compter les intersections une seule fois. Comparer séparément les parcours complets à H. Vérifier deux transferts, ambiguïté et contradiction. L'attribution locale ne prouve pas à elle seule le gain final.
