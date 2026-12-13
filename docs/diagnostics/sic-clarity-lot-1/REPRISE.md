@@ -281,3 +281,9 @@ PR #352 fusionnée au de98078520e6f097c1e9edcd7dafca1942df3e04 sur main après #
 ### C13 · Victoire sur le domaine privé
 
 v409 vérifiée depuis L1 en SIC. Après interruption du premier onglet au niveau 3, le second parcours aboutit à VICTORY, 132 gestes et 6 niveaux, aucune récupération. Dans Full timeline, les six empreintes des 396 champs, y compris les couleurs calculées, correspondent à Chromium. Renvois testés A16→17, A16→12, A60→22, A47→7, A126→108 et A47→48. Images A18 et A47, dont la comparaison avec l’image 34. Consulter campaign-13/served.json et audit.json. Rejeux stricts postfusion 49169753087 réussis. Attendre le verdict global de la continuité 49169753109 avant de clore.
+
+### C13 · Bilan final · REGN livré et vérifié
+
+[Bilan et tableau du lot](campaign-13/BILAN.md) · [Relevé privé](campaign-13/served.json) · [Audit](campaign-13/audit.json). Candidat 541bf7ef5f0c1d083e292a9677411e41ca8e88b4, PR #352 intégrée à main au de98078520e6f097c1e9edcd7dafca1942df3e04, v409 privée publiée et vérifiée, source 704f0954f7236f99fcc628e645dec0eb3084f6a5, arbre commun e47357202961ce7c5b8679ce2febc29e06f10aa9. Chromium final 49165010533, archive 16698701053. Les contrôles de continuité et rejeux stricts ont réussi avant fusion (49165015780, 49165015816) et après fusion (49169753109, 49169753087). Les deux échecs de grammaire input restent identifiés, aucun nouvel échec du panel.
+
+REGN depuis L1 en SIC, six niveaux, 132 actions. Témoin synchronisé 10/386, historique 35/361, résultat 311/85. Why 110/22, Check 109/23, Observed 92/40. Baisse de 301 sur 386 (77,98 %), dont 25 réadmissions. Gain historique 276 sur 361 (76,45 %). Note de lecture ordinaire REGN 4,5/5. C10 4,8/5 et estimation provisoire F 2,0/5 distinctes. ISOS 4,5, GIGO 4,6, EVAS 4,5. Bilan mixte 7 323 composés et 4 338 orange (37,20 %) sur 11 661. Les reçus et le bilan après publication restent sur la branche documentaire du lot. Aucun travail C14 engagé.
