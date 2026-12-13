@@ -262,7 +262,8 @@ function previous() {
 
 // Supplement the pinned C13 triplets with independent C14 board and navigation checks.
 async function transportProof(page,report) {
-  if(report.game!=='CGWL')return;
+  if(!['CGWL','SK48'].includes(report.game))return;
+  const contact=report.game==='SK48';
   const pane=page.locator('#sic-summary-pane'), levels=pane.locator('select.sic-resolution-level');
   const row=n=>pane.locator('[data-sic-resolution-action="'+n+'"]');
   const jump=async n=>{
@@ -274,7 +275,8 @@ async function transportProof(page,report) {
     return row(n);
   };
   report.transport=[];
-  for(const n of [21,25,26,29,55]){
+  const targets=contact ? [...json(fileURLToPath(new URL('../campaign-15/verdicts.json',import.meta.url))).map(x=>x.sequence),124,157,158,261] : [21,25,26,29,55];
+  for(const n of targets){
     const source=await jump(n);
     const panels=source.locator(':scope > details[data-sic-phase]').filter({has:page.locator('canvas')});
     for(const d of await panels.all()){
@@ -286,12 +288,62 @@ async function transportProof(page,report) {
         digest:Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),b=>b.toString(16).padStart(2,'0')).join('')};
     })));
     assert.ok(images.some(i=>i.visible&&i.nonuniform),'board '+n);
-    const filename='CGWL-A'+n+'.png';
+    const filename=report.game+'-A'+n+'.png';
     await source.screenshot({path:join(out,filename),timeout:30000});
-    const links=await source.locator('button[title]').evaluateAll(nodes=>nodes.map(el=>({label:el.textContent.trim(),
+    // Same-level, cross-level and initial-board citations use distinct captions.
+    const links=contact ? await source.locator('button.sic-resolution-evidence-link[title]').evaluateAll(nodes=>
+      nodes.map(el=>({label:el.textContent.trim(),ref:el.title.slice(el.title.lastIndexOf(':epoch:'))}))
+        .filter(x=>x.ref.includes(':frame:')&&/^(?:Action |Level [0-9]+, action |Board before action )[0-9]+/i.test(x.label)))
+      : await source.locator('button[title]').evaluateAll(nodes=>nodes.map(el=>({label:el.textContent.trim(),
       ref:el.title.slice(el.title.lastIndexOf(':epoch:'))})).filter(x=>/^Action [0-9]+$/.test(x.label)&&x.ref.includes(':frame:')));
     const receipt={action:n,images,filename,links};
     report.transport.push(receipt);
+    if(contact){
+      // Use the actual Go to action form and the rendered proof buttons. Each
+      // click must focus the right action on the level of the cited observation.
+      const expected=json(fileURLToPath(new URL('../campaign-15/links.json',import.meta.url)))[n];
+      assert.deepEqual(links.map(l=>[l.label,l.ref]).sort(),expected.map(x=>x.slice(0,2)).sort(),n+' cited observations');
+      for(const link of links){
+        // A transition belongs to the last action of its source level even
+        // when the resulting observation is the next level's opening frame.
+        const [, ,target,level]=expected.find(([label,ref])=>label===link.label&&ref===link.ref);
+        assert.equal(report.rows[target-1]?.level,level,link.label);
+        const fromLevel=report.rows[n-1].level;
+        let found=await pane.evaluate((host,{n,fromLevel,link})=>{
+          const select=host.querySelector('select.sic-resolution-level');
+          if(select.value!==String(fromLevel)){
+            select.value=String(fromLevel);
+            // The change event refreshes the action range before validation.
+            select.dispatchEvent(new Event('change',{bubbles:true}));
+          }
+          const form=host.querySelector('.sic-resolution-jump');
+          const input=form.querySelector('input');
+          input.value=String(n);
+          input.dispatchEvent(new Event('input',{bubbles:true}));
+          form.requestSubmit();
+          const source=host.querySelector('[data-sic-resolution-action="'+n+'"]');
+          if(!source||source!==document.activeElement)return;
+          const button=[...source.querySelectorAll('button.sic-resolution-evidence-link[title]')].find(el=>
+            el.textContent.trim()===link.label&&el.title.endsWith(link.ref));
+          if(!button||button.disabled||!button.checkVisibility())return;
+          button.click();
+          return [Number(document.activeElement?.dataset.sicResolutionAction),Number(select.value)];
+        },{n,fromLevel,link});
+        if(!found){
+          const reopened=await jump(n);
+          const button=reopened.getByRole('button',{name:link.label,exact:true}).first();
+          assert.ok((await button.getAttribute('title'))?.endsWith(link.ref));
+          await button.click();
+          const dest=row(target);
+          await dest.waitFor({state:'visible'});
+          assert.ok(await dest.evaluate(el=>document.activeElement===el));
+          found=[target,Number(await levels.inputValue())];
+        }
+        assert.deepEqual(found,[target,level],n+' → '+link.label);
+        link.focus=true;
+      }
+      continue;
+    }
     for(const link of links){
       const from=await jump(n), target=Number(link.label.split(' ')[1]);
       await from.getByRole('button',{name:link.label,exact:true}).first().click();
@@ -300,8 +352,15 @@ async function transportProof(page,report) {
       link.focus=true;
     }
   }
-  assert.ok(report.rows[25].fields[2].orange);
-  console.log('CGWL_PROOF',JSON.stringify(report.transport.map(r=>[r.action,r.images.length,r.links.length])));
+  if(contact){
+    for(const n of [124,157,158,261])assert.ok(report.rows[n-1].fields[2].orange);
+    assert.equal(report.transport.flatMap(p=>p.links).length,436);
+    assert.deepEqual(report.transport.find(p=>p.action===158).links.map(l=>l.label),
+      ['Level 5, action 157','Level 1, action 4','Level 1, action 3','Level 1, action 2','Level 1, action 1','Board before action 1 · level 1']);
+    assert.equal(report.transport.flatMap(p=>p.links).filter(l=>/^Action [0-9]+$/.test(l.label)).length,208);
+    for(const p of report.transport)assert.ok(p.images.length>=3&&p.images.every(i=>i.visible&&i.nonuniform)&&p.links.length&&p.links.every(l=>l.focus),'SK48 panels '+p.action);
+  }else assert.ok(report.rows[25].fields[2].orange);
+  console.log(report.game+'_PROOF',JSON.stringify(report.transport.map(r=>[r.action,r.images.length,r.links.length])));
 }
 
 async function triplet(page,report) {
@@ -489,6 +548,15 @@ async function inspect(page,base,report,prior) {
         assert.equal(span.variant,'reading-'+x.digest);
         reviewed.push(x);
       }
+    }
+    if (game==='SK48') {
+      for(const x of json(fileURLToPath(new URL('../campaign-15/verdicts.json',import.meta.url)))){
+        const f=report.rows[x.sequence-1].fields[2];
+        assert.equal(f.status,'composed_qualified',game+' '+x.sequence);
+        assert.equal(f.variant,'reading-'+x.digest);
+        reviewed.push(x);
+      }
+      reviewed.sort((a,b)=>a.sequence-b.sequence||channels.indexOf(a.field)-channels.indexOf(b.field));
     }
     assert.deepEqual(report.delta.map(x=>[x.at,x.level,x.before.text,x.after.text]),
       reviewed.map(x=>[game+'/'+x.sequence+'/'+x.field,x.level,x.previous,x.text]),game+' reviewed texts');

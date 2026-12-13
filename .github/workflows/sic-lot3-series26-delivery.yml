@@ -1,0 +1,375 @@
+name: SIC lot 3 · S26 · Livraison sur reçus conservés
+on:
+  push:
+    branches: [codex/sic-clarity-lot-3]
+    paths: ['docs/diagnostics/sic-clarity-lot-3/deliver-26.json']
+permissions:
+  contents: read
+  actions: read
+env:
+  D: docs/diagnostics/sic-clarity-lot-3
+  S26_RETAINED: b5e5c440a9b937ceb92eca6e4a0c627a1db22174
+  S26_RUN: '49008148776'
+  PREVIOUS_RENDER: '8ef93b92464b447b04bed9b667cb5a6a2fea7cb1'
+  PREVIOUS_RUN: '49109102813'
+  CANVAS_RENDER: '46e55c342807158b214a35fe6c80ab4d5e303f14'
+  CANVAS_RUN: '49110422205'
+  DORMANT_RENDER: 'c611bc0e529b4027be5c884a48edcc713661073c'
+  DORMANT_RUN: '49111082075'
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Check the source and targeted producer contracts
+        run: |
+          set -eo pipefail
+          mkdir -p "$RUNNER_TEMP/sic-clarity-lot-3/validation"
+          npm run typecheck |& tee "$RUNNER_TEMP/sic-clarity-lot-3/validation/typescript.log"
+          node --test tests/sic-measured-positions.test.ts tests/sic-prepared-physical-return.test.ts tests/sic-choice-prepared-physical-step.test.ts tests/sic-choice-contact-step-check.test.ts tests/sic-choice-field-carry-step.test.ts tests/sic-carry-contact-return.test.ts tests/sic-scoring-contact.test.ts |& tee "$RUNNER_TEMP/sic-clarity-lot-3/validation/physical-tests.log"
+          node --test tests/sic-choice-linked-opening-rationale.test.ts tests/sic-choice-basic-link-rationale.test.ts tests/sic-choice-support-link-rationale.test.ts tests/sic-visible-reduction-clarity.test.ts tests/sic-contact-prefix-causality.test.ts tests/sic-periodic-relay-dependency.test.ts tests/sic-choice-route-rationales.test.ts tests/sic-plate-link.test.ts tests/sic-choice-indicated-jump-rationale.test.ts tests/sic-highlighted-transfer-clarity.test.ts tests/sic-layered-fit-action-rationale.test.ts tests/sic-choice-relay-link-rationale.test.ts tests/sic-invited-capture-clarity.test.ts tests/sic-pattern-step-rationale.test.ts tests/sic-material-assembly-clarity.test.ts tests/sic-material-route-patrol.test.ts |& tee "$RUNNER_TEMP/sic-clarity-lot-3/validation/producer-tests.log"
+          node --test tests/sic-series18*.test.ts |& tee "$RUNNER_TEMP/sic-clarity-lot-3/validation/series-18-tests.log"
+          if [ -f tests/sic-exact-field-catalogue.test.mjs ]; then
+            node --test tests/sic-series19*.test.ts tests/sic-choice-prepared-physical-rationale.test.ts tests/sic-exact-field-catalogue.test.mjs tests/sic-exact-field-reviews.test.mjs |& tee "$RUNNER_TEMP/sic-clarity-lot-3/validation/series-19-tests.log"
+          fi
+          if compgen -G "tests/sic-series20*.test.ts" > /dev/null; then
+            node --test tests/sic-series20*.test.ts |& tee "$RUNNER_TEMP/sic-clarity-lot-3/validation/series-20-tests.log"
+          fi
+          node --test tests/sic-series21*.test.ts tests/sic-choice-recovery-rationale.test.ts tests/sic-choice-recovery-causality.test.ts |& tee "$RUNNER_TEMP/sic-clarity-lot-3/validation/series-21-tests.log"
+          node --test tests/sic-series22*.test.ts |& tee "$RUNNER_TEMP/sic-clarity-lot-3/validation/series-22-tests.log"
+          node --test tests/sic-series23*.test.ts tests/sic-choice-marked-collection-step.test.ts tests/sic-choice-load-link-rationale.test.ts docs/diagnostics/sic-clarity-lot-3/image-count-22.test.mjs |& tee "$RUNNER_TEMP/sic-clarity-lot-3/validation/series-23-tests.log"
+          node --test tests/sic-series24*.test.ts |& tee "$RUNNER_TEMP/sic-clarity-lot-3/validation/series-24-tests.log"
+          node --test tests/sic-series25*.test.ts |& tee "$RUNNER_TEMP/sic-clarity-lot-3/validation/series-25-tests.log"
+          node scripts/validate-sic-clarity-lot-3-admissions.mjs "$RUNNER_TEMP/sic-clarity-lot-3/validation/admission-validation.json" |& tee "$RUNNER_TEMP/sic-clarity-lot-3/validation/admission-validation.log"
+      - name: Inspect the reviewed catalogue without touching the replay tree
+        run: |
+          node scripts/build-sic-choice-rationale-registry.mjs > "$RUNNER_TEMP/sic-clarity-lot-3/validation/catalogue.log"
+          git diff --exit-code --stat -- scripts/sic-choice-rationale-reviewed.json src/sic/choice-rationale-reviewed.json
+          node scripts/verify-sic-integration-retained.mjs
+      - run: node --test tests/sic-series26*.test.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: s26-contracts
+          path: ${{ runner.temp }}/sic-clarity-lot-3/validation
+  inspect:
+    if: github.event.before != 'c611bc0e529b4027be5c884a48edcc713661073c'
+    name: Evidence ${{ matrix.batch }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        batch: [0,1,2,3,4,5,6,7,8]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ env.S26_RUN }}
+          name: s26-basis
+          path: ${{ runner.temp }}/base
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ env.S26_RUN }}
+          name: s26-native-${{ matrix.batch }}
+          path: ${{ runner.temp }}/replay
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ env.S26_RUN }}
+          name: s26-join-${{ matrix.batch }}
+          path: ${{ runner.temp }}/prior
+      - name: Include every original discrepancy and recompose SMLP from the retained decision
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync, writeFileSync} from 'node:fs';
+          import {readAuditJournal} from './scripts/sic-choice-rationale-audit.mjs';
+          import {projectResolutionReasoning} from './src/sic/resolution-reasoning.ts';
+          import {resolutionSentence} from './src/sic/resolution-language-en.ts';
+          const path = name => process.env.RUNNER_TEMP+'/'+name;
+          const read = name => JSON.parse(readFileSync(path(name)));
+          const report = read('replay/report.json');
+          assert.equal(report.sourceSha,process.env.S26_RETAINED);
+          assert.ok(report.verified);
+          const diff = read('prior/differences.json'), targets = read('base/targets.json');
+          if(report.games.some(g=>g.code==='LP85')&&!targets.LP85.includes(142))targets.LP85.push(142);
+          for (const d of diff) {
+            assert.ok(report.games.some(g=>g.code===d.game));
+            assert.ok(d.approved);
+            if(!targets[d.game].includes(d.action))targets[d.game].push(d.action);
+          }
+          writeFileSync(path('base/targets.json'),JSON.stringify(targets));
+          if(report.games.some(g=>g.code==='SMLP')){
+            const dir = 'replay/SMLP/', file = path(dir+'chronological-reading.jsonl');
+            const rows = readFileSync(file,'utf8').trim().split('\n').map(l=>JSON.parse(l));
+            const prior = read('base/SMLP.json')[3], row = rows[3];
+            assert.deepEqual(diff.map(d=>d.key),['SMLP/4/Why','SMLP/4/Check']);
+            assert.equal(row.action,4);
+            let previous, found = false;
+            for(const {event:e,error} of readAuditJournal(path(dir+'native.jsonl.audit.jsonl'))){
+              assert.ok(!error);
+              if(e.kind==='recovery'){previous=undefined;continue;}
+              if(e.kind!=='action')continue;
+              if(e.sequence===4){
+                const projected = projectResolutionReasoning(e.receipt,e.decision,!!e.summary.completed,
+                  {before:e.publicBefore.frame,after:e.publicAfter.frame,frames:e.publicAfter.frames,previous});
+                for(const d of diff){
+                  assert.equal(e.decisionRef,d.before);
+                  assert.equal(projected.evidenceRef,d.after);
+                  assert.equal(row.candidate[d.channel],d.candidate);
+                  assert.equal(d.previous,prior.candidate[d.channel]);
+                  const clause = d.channel==='Why' ? projected.why : projected.expected;
+                  const rendered = resolutionSentence(clause,e.publicBefore.palette,e.summary.choice);
+                  assert.equal(rendered,d.previous,d.key+' approved wording');
+                  row.candidate[d.channel]=rendered;
+                }
+                found=true;
+                break;
+              }
+              previous={board:e.publicBefore.frame,returnedRef:e.summary.reasoning?.evidenceRef,decisionRef:e.decisionRef};
+            }
+            assert.ok(found);
+            // Only the temporary reading changes. Both original journals are immutable.
+            writeFileSync(file,rows.map(r=>JSON.stringify(r)).join('\n')+'\n');
+          }
+          JS
+      - run: node "$D/join-26.mjs" "$RUNNER_TEMP/replay" "$RUNNER_TEMP/base" "$RUNNER_TEMP/join"
+      - name: Inspect combined wording and evidence
+        run: node "$D/inspect-26.mjs" "$RUNNER_TEMP/replay" "$RUNNER_TEMP/base" "$RUNNER_TEMP/view"
+      - if: matrix.batch == 8
+        run: python3 -B "$D/witnesses-26.py" "$RUNNER_TEMP/replay"
+      - run: cp "$RUNNER_TEMP/prior/differences.json" "$RUNNER_TEMP/view/prior.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: s26-view-${{ matrix.batch }}
+          path: ${{ runner.temp }}/view
+          retention-days: 30
+  chromium:
+    needs: inspect
+    name: Chromium ${{ matrix.batch }}.${{ matrix.part }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {batch: 0, part: 0, total: 4}
+          - {batch: 0, part: 1, total: 4}
+          - {batch: 0, part: 2, total: 4}
+          - {batch: 0, part: 3, total: 4}
+          - {batch: 1, part: 0, total: 1}
+          - {batch: 2, part: 0, total: 2}
+          - {batch: 2, part: 1, total: 2}
+          - {batch: 3, part: 0, total: 4}
+          - {batch: 3, part: 1, total: 4}
+          - {batch: 3, part: 2, total: 4}
+          - {batch: 3, part: 3, total: 4}
+          - {batch: 4, part: 0, total: 2}
+          - {batch: 4, part: 1, total: 2}
+          - {batch: 5, part: 0, total: 2}
+          - {batch: 5, part: 1, total: 2}
+          - {batch: 6, part: 0, total: 2}
+          - {batch: 6, part: 1, total: 2}
+          - {batch: 7, part: 0, total: 1}
+          - {batch: 8, part: 0, total: 6}
+          - {batch: 8, part: 1, total: 6}
+          - {batch: 8, part: 2, total: 6}
+          - {batch: 8, part: 3, total: 6}
+          - {batch: 8, part: 4, total: 6}
+          - {batch: 8, part: 5, total: 6}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: s26-view-${{ matrix.batch }}
+          path: ${{ runner.temp }}/view
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            src
+            scripts
+            experiments
+            reference
+            public
+            architecture
+            videos
+            docs/diagnostics/sic-clarity-lot-3
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/browser/node_modules/playwright/index.mjs
+        run: |
+          node "$D/slice-26.mjs" "$RUNNER_TEMP/view" ${{ matrix.part }} ${{ matrix.total }}
+          npm install --prefix "$RUNNER_TEMP/browser" --no-save --package-lock=false playwright@1.56.1
+          "$RUNNER_TEMP/browser/node_modules/.bin/playwright" install chromium --only-shell
+          node scripts/verify-sic-joint-viewer.mjs "$RUNNER_TEMP/view" "$RUNNER_TEMP/browser-output" --lot3-series26
+      - name: Retain a compact result for the cross-slice check
+        run: |
+          d="$RUNNER_TEMP/summary/${{ matrix.batch }}-${{ matrix.part }}"
+          mkdir -p "$d"
+          cp "$RUNNER_TEMP/browser-output/viewer.json" "$RUNNER_TEMP/view/expected-slice.json" "$d/"
+          if [ "${{ matrix.part }}" = 0 ]; then
+            cp "$RUNNER_TEMP/view/measurements.json" "$RUNNER_TEMP/view/prior.json" "$d/"
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: s26-summary-${{ matrix.batch }}-${{ matrix.part }}
+          path: ${{ runner.temp }}/summary
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: s26-browser-${{ matrix.batch }}-${{ matrix.part }}
+          path: ${{ runner.temp }}/browser-output
+          retention-days: 30
+  browser-proof:
+    needs: [contracts, chromium]
+    if: >-
+      ${{ !cancelled() && needs.contracts.result == 'success' &&
+      (needs.chromium.result == 'success' || github.event.before == 'c611bc0e529b4027be5c884a48edcc713661073c') }}
+    runs-on: ubuntu-24.04
+    env:
+      REUSE: ${{ github.event.before == 'c611bc0e529b4027be5c884a48edcc713661073c' }}
+    steps:
+      - name: Verify the common application source for all three runs
+        if: env.REUSE == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+          def api(path):
+              return json.loads(subprocess.check_output(['gh','api','repos/'+os.environ['GITHUB_REPOSITORY']+'/'+path]))
+          tip=os.environ['GITHUB_SHA']
+          for key in ['DORMANT','CANVAS','PREVIOUS']:
+              head=api('commits/'+tip)
+              base=os.environ[key+'_RENDER']
+              assert [p['sha'] for p in head['parents']]==[base]
+              assert {f['filename'] for f in head['files']} <= {
+                  '.github/workflows/sic-lot3-series26-delivery.yml','scripts/verify-sic-joint-viewer.mjs',
+                  os.environ['D']+'/livraison-s26.md',os.environ['D']+'/REPRISE.md',os.environ['D']+'/deliver-26.json',os.environ['D']+'/slice-26.mjs'}
+              run='actions/runs/'+os.environ[key+'_RUN']
+              assert api(run)['head_sha']==base
+              passed={j['name'] for j in api(run+'/jobs?per_page=100')['jobs'] if j['conclusion']=='success'}
+              assert 'contracts' in passed
+              if key=='PREVIOUS': assert all('Evidence '+str(i) in passed for i in range(9))
+              tip=base
+          PY
+      - uses: actions/download-artifact@v4
+        if: env.REUSE == 'true'
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ env.PREVIOUS_RUN }}
+          pattern: s26-summary-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/previous
+      - uses: actions/download-artifact@v4
+        if: env.REUSE == 'true'
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ env.CANVAS_RUN }}
+          pattern: s26-summary-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/canvas
+      - uses: actions/download-artifact@v4
+        if: env.REUSE == 'true'
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ env.DORMANT_RUN }}
+          pattern: s26-summary-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/dormant
+      - uses: actions/download-artifact@v4
+        if: env.REUSE != 'true'
+        with:
+          pattern: s26-summary-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/summary
+      - name: Check all 24 disjoint slices and the 29 reconciled fields
+        working-directory: ${{ runner.temp }}
+        run: |
+          python3 - <<'PY'
+          from collections import Counter, defaultdict
+          from pathlib import Path
+          from hashlib import sha256
+          import json, os
+          read=lambda p: json.loads(p.read_text())
+          games, cases, focused, issues = {}, {}, {}, []
+          stats = defaultdict(Counter)
+          registries=set()
+          sources,folders={},{}
+          saved=[('previous','PREVIOUS_RENDER'),('canvas','CANVAS_RENDER'),('dormant','DORMANT_RENDER')]
+          reuse=os.environ['REUSE']=='true'
+          for area,source in (saved if reuse else [('summary','GITHUB_SHA')]):
+              for path in Path(area).glob('*/viewer.json'):
+                  name=path.parent.name
+                  assert name not in sources
+                  assert read(path)['git']==os.environ[source]
+                  sources[name]=os.environ[source]
+                  folders[name]=path.parent
+          assert len(sources)==24
+          if reuse: assert Counter(sources.values())=={os.environ[key]:n for (_,key),n in zip(saved,[16,7,1])}
+          for i,n in enumerate([4,1,2,4,2,2,2,1,6]):
+              g=read(folders[f'{i}-0']/'measurements.json')
+              assert games.keys().isdisjoint(g)
+              games.update(g)
+              issues.extend(read(folders[f'{i}-0']/'prior.json'))
+              for part in range(n):
+                  d=folders[f'{i}-{part}']
+                  v=read(d/'viewer.json')
+                  assert v['verified'] and not v['errors']
+                  assert v['sourceSha']==os.environ['S26_RETAINED']
+                  registries.add(v['registry'])
+                  observed=[f"{c['game']}-{c['action']}" for c in v['cases']]
+                  assert observed==read(d/'expected-slice.json')
+                  for key,c in zip(observed,v['cases']):
+                      assert key not in cases and c['game'] in g
+                      cases[key]=c
+                      row=stats[c['game']]
+                      row.update(actions=1,images=c['images'],links=len(c['links']))
+                      assert len(c['fields'])==3
+                      row.update(f['status'] for f in c['fields'].values())
+          assert len(registries)==1 and len(games)==21 and len(cases)==1735
+          assert sum(m['coverage'] for m in games.values())==848
+          assert all(f['status']=='prewritten' for f in cases['LP85-142']['fields'].values())
+          assert cases['SMLP-1']['fields']['expectation']['status']=='prewritten'
+          for code,m in games.items():
+              assert m['targets']==stats[code]['actions']
+          for issue in issues:
+              game,key=issue['game'],issue['key']
+              assert key not in focused
+              c=cases[f"{game}-{issue['action']}"]
+              f=c['fields'][issue['field']]
+              assert f['status']=='composed_qualified' and f['color']=='rgb(227, 225, 223)',key
+              text=issue['previous'] if game=='SMLP' else issue['candidate']
+              assert sha256(text.encode()).hexdigest()==f['textSha256'],key
+              focused[key]=dict(**f,links=c['links'],images=c['images'])
+          assert Counter(x['game'] for x in issues)=={'SMLP':2,'SS01':27}
+          result=dict(verified=True,git=os.environ['GITHUB_SHA'],source=os.environ['S26_RETAINED'],
+                      registry=registries.pop(),measurements=games,browser=stats,focused=focused,
+                      slices=sources)
+          Path('verification.json').write_text(json.dumps(result,indent=2)+'\n')
+          print('VERIFIED26',len(games),len(cases),len(focused),dict(sum(stats.values(),Counter())))
+          for game in sorted(stats): print('CHROMIUM26',game,json.dumps(stats[game]))
+          for key,c in cases.items():
+              if any(k.startswith(key.replace('-','/')+'/') for k in focused):
+                  print('PROOF26',key,c['images'],[link['label'] for link in c['links']])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: s26-verification
+          path: ${{ runner.temp }}/verification.json
+          retention-days: 30

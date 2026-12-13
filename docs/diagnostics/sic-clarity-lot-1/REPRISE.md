@@ -204,3 +204,33 @@ Le [rejeu du candidat](https://github.com/yannick-fontan-1981/sra-playground/act
 Actualisation C11 après la PR #332. [Continuité 30/30](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49012827916) et [rejeux stricts 11/11](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49012827929) sur c5ecd323. Nouvelle combinaison avec le lot 5, main a89ff0b3177bc2a110f6f2897311c7a4fb417103, [Chromium complet et archive](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49016107951) réussis, arbre cf1860581089223135591b537e363d480fba799f avant ce seul ajout documentaire. Admissions communes vérifiées. GitHub exige de répéter la réconciliation sur la base qui incorpore aussi #332. Aucune modification de production du lot 1 depuis 1e98e07d.
 
 La PR #333 a intégré le transport des charges et la compatibilité des aperçus pendant la qualification de C11. Synchronisation avec a22b9f0d2ca7e84a5db92985772c2870cb44f06c dans le seul point de conflit, decision-reading.ts. Les deux chemins, les anciennes attestations et leurs priorités sont conservés. Rejouer les deux chronologies et contrôler le registre commun avant livraison. [Continuité 30/30](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49016529818), [strict 11/11](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49016529787) et [archive combinée avec #332](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49016107951) sur la base précédente.
+
+### Bilan final C11 · v393
+
+[PR #331](https://github.com/yannick-fontan-1981/sra-playground/pull/331) fusionnée, tête 5ec54adf, main 45afe381865d14532afbfdd7e483c92ddfa65c22, source Sites eac4960d462eca75c7faf8fea94677e44e7d2cfd, arbre commun 0ae4ddad458646dff7c2ff486b2bc2520344332d. Voir [le bilan de livraison, les preuves et les limites](campaign-11/BILAN.md). Deux victoires Chromium sur le paquet publié, 253 champs convertis sur 275, aucun champ absent. Sur le domaine privé, les deux entrées et 40 fichiers ont été vérifiés après publication. Reste à reproduire les deux parcours directement dans le navigateur du domaine privé. Pour C12, EVAS seul après ce contrôle.
+
+### C12 · EVAS seul · témoin ordinaire
+
+Branche synchronisée à abf68d81 avec main d4ea40169ff5b5bba31714f8d91048ad0f0aa6f3. Le site a avancé à la v398 (f062fb4cf4c17b1a9814a6c83b1815f394f3b070). Reçus C11 et contrôles postfusion 49023270787 et 49023270804 vérifiés. Avant toute évolution du rendu, mesurer les 86 gestes depuis L1 dans Chromium, comparer les 258 champs à la référence 40/218 et vérifier les images. Périmètre envisagé, les attentes de mesure et les traversées synchronisées. A63 doit distinguer l'image initiale des intervalles de déplacement.
+
+### C12 · Candidat temporel et réconciliation des admissions
+
+Le témoin [49061305550](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49061305550), archive 16654124804, et le domaine privé v398 donnent 6 niveaux, 86 gestes et 70/67/81 replis. Sur cette même version privée, ISOS et GIGO ont gagné en 33 et 70 gestes avec 89/10 et 198/12. Les 462 renvois EVAS du témoin Chromium ont abouti. Les deux exécutions du témoin précèdent tout changement du rendu.
+
+Le build de d4ea4016 écartait les 298 variantes du registre commun, ajoutant deux échecs de récupération aux deux tests input historiques. Vérification des empreintes des cinq producteurs et des quatre catalogues actifs. Identité binaire du registre navigateur 838d5d8b après recompilation et contrôle de 957 champs, dont cinq resets. Les protections de C11 restent actives. La qualification doit retrouver 179 phrases distinctes de leur repli dans la chronologie L1–6, 219 composés et 39 replis. Lancer admissions communes, continuité et strict sur ce candidat avant toute fusion.
+
+### C12 · Dernier contrôle des sources partagées
+
+Candidat de production 29f0ecc3078ddf8d5fc2dddc1cb41de745a28bc1, PR #341. Les 179 signatures et les 39 refus sont reproduits en local. L’essai isolé du catalogue G a aussi révélé un écart antérieur sur resolution-language-en.ts, déjà présent dans le catalogue de production. Le contrôle compare désormais les cinq producteurs modifiés depuis G avec les octets effectivement lus. Tous les termes et décisions du catalogue restent comparés au gel G. Test ESCT isolé vert. Refaire la qualification du paquet final après cet ajustement de test, sans modification applicative.
+
+### C12 · Rapprochement P13
+
+La PR #338 a livré HANO pendant la qualification. Contrôler l’arbre de fusion sans conflit avec 86d01759, les catalogues du lot 4 et les 179 propositions, sans rejouer HANO. Le parcours Chromium 49063375984 sur f5af6c0c donne 219 composés, 39 orange, 56 comparaisons et 504 liens. Recontrôler le paquet combiné sur le domaine privé.
+
+### C12 · Exigence de la base actualisée
+
+Le candidat f5af6c0c est vert en [continuité](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49063379885) et [strict](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49063379877). GitHub exige aussi la vérification du rapprochement sur la nouvelle base, depuis la livraison de la PR #338. Intégrer 86d017595074beaf93dee3e555c12a16639c9ad1, en conservant ses 180 admissions HANO et les 179 signatures EVAS recalculées sur l’arbre combiné fc38b0d0d6efea2f1dd37cccb95b960bcfbbe986. La seule différence supplémentaire est ce point de reprise. Reprendre la PR #341, sans écrasement du site v399.
+
+### C12 · Intégration des contacts du lot 2
+
+La PR #339 a intégré 35 retours de contact supplémentaires sur d1d623beb6d42fd407e46dc4c655a24e5fe2fdc1. Fusion des deux lecteurs dans decision-reading.ts sans conflit. Le contact ordered_contact conserve sa branche dédiée, les lectures temporelles restent réservées aux décisions lit-route. Rejouer Chromium sur la source commune avec les 179 signatures inchangées et les contrôles des quatre catalogues avant de publier.

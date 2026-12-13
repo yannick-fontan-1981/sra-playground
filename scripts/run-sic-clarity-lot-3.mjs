@@ -13,7 +13,14 @@ import { resolutionSentence, resultClauses } from '../src/sic/resolution-languag
 const requestPath = 'docs/diagnostics/sic-clarity-lot-3/replay-request.json';
 const request = JSON.parse(readFileSync(requestPath, 'utf8'));
 const panel = process.argv[3] === '--panel';
-const quiet = panel || ['series-17', 'series-18', 'series-19', 'series-20', 'series-21', 'series-22', 'series-23', 'series-24','series-25'].includes(request.series);
+const campaign=process.argv[3]==='--series26';
+if(campaign){
+  const {groups}=JSON.parse(readFileSync('docs/diagnostics/sic-clarity-lot-3/series-25-panel.json'));
+  const batch=[...groups,['SS01','SS05']];
+  assert.deepEqual(batch.flat().sort(),Object.keys(JSON.parse(readFileSync('docs/diagnostics/sic-clarity-lot-3/series-26-baseline.json'))).sort());
+  Object.assign(request,{series:'series-26',games:batch[Number(process.argv[4])],witnessGames:[],priorityActions:{}});
+}
+const quiet = campaign || panel || ['series-17', 'series-18', 'series-19', 'series-20', 'series-21', 'series-22', 'series-23', 'series-24','series-25'].includes(request.series);
 const allowed = ['PRTL', 'KA59', 'LF52', 'AMZE', 'CAVA', 'CLRS', 'DAME', 'ELAS', 'LIFE', 'LKEY', 'LP85', 'POLA', 'SIGN', 'SMLP', 'SS01', 'SS05', 'STCK', 'SU15', 'SYME', 'TN36', 'WEAV'];
 if (panel) {
   const {groups, phase} = JSON.parse(readFileSync('docs/diagnostics/sic-clarity-lot-3/series-25-panel.json'));
@@ -151,7 +158,7 @@ for (const code of scheduled) {
 report.finishedAt = new Date().toISOString();
 report.verified = !failed;
 save();
-if (!failed && quiet && !panel) {
+if (!failed && quiet && !panel && !campaign) {
   if (['series-17', 'series-18'].includes(request.series)) {
     const { verify } = await import('../docs/diagnostics/sic-clarity-lot-3/verify-17.mjs');
     verify(output,report);

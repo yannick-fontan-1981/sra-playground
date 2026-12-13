@@ -1,0 +1,92 @@
+{
+  "version": 395,
+  "source": "54e969a0722452aee7cc918ad81ec84a23ecf216",
+  "files": 512,
+  "manifestSHA256": "bfa786776c29fa20e231150b4678ac4b02ad74514a4df5381c024cf145bb2f92",
+  "http": [
+    {
+      "path": "/",
+      "status": 200,
+      "bytes": 1124,
+      "raw": "12f28d69e259bbcc64b926f5d1bb3743e119c8953616dc5ad385da9d2729327f",
+      "verified": "e726a91a8573c046959cee6f00afee2fb341a8bf1bf279c47ae2cae0ff658274",
+      "ok": true
+    },
+    {
+      "path": "/?game=GRIL&runThrough=6",
+      "ok": false,
+      "error": "HTTPError",
+      "status": 403
+    },
+    {
+      "path": "/?game=SERI&runThrough=6",
+      "ok": false,
+      "error": "HTTPError",
+      "status": 403
+    },
+    {
+      "path": "/assets/game-worker-ZlvOBfkk.js",
+      "status": 200,
+      "bytes": 688497,
+      "raw": "43d6cae5954824998b45dcdd032fa28041fd7b6e897bd2cb08e8cf31b3492a71",
+      "verified": "43d6cae5954824998b45dcdd032fa28041fd7b6e897bd2cb08e8cf31b3492a71",
+      "ok": true
+    },
+    {
+      "path": "/assets/index-Dg9G2xtu.js",
+      "status": 200,
+      "bytes": 791233,
+      "raw": "9d8ab562793dcba7f1f78837b80b789d32cb6a272a5d09505270dc1edc8487f7",
+      "verified": "9d8ab562793dcba7f1f78837b80b789d32cb6a272a5d09505270dc1edc8487f7",
+      "ok": true
+    },
+    {
+      "path": "/assets/panel-BF5jBiKE.js",
+      "status": 200,
+      "bytes": 6966682,
+      "raw": "5d4acf961cc0806f6dc4e156f4507fdae870d6b8b654eb9326987795c1a2fd7a",
+      "verified": "5d4acf961cc0806f6dc4e156f4507fdae870d6b8b654eb9326987795c1a2fd7a",
+      "ok": true
+    },
+    {
+      "path": "/assets/panel-D8zZo5mT.css",
+      "status": 200,
+      "bytes": 17920,
+      "raw": "f78a4f59e3be6dfeac98ed6fd0fec204b6aea970be70b4a78c10abdc6033026d",
+      "verified": "f78a4f59e3be6dfeac98ed6fd0fec204b6aea970be70b4a78c10abdc6033026d",
+      "ok": true
+    },
+    {
+      "path": "/assets/site-header-MleIjQYK.js",
+      "status": 200,
+      "bytes": 44169,
+      "raw": "d7f7a8622d0bbf840b33f79ea35646b08c9e86a8f5b2a95b072f7127859c28bb",
+      "verified": "d7f7a8622d0bbf840b33f79ea35646b08c9e86a8f5b2a95b072f7127859c28bb",
+      "ok": true
+    },
+    {
+      "path": "/assets/styles-Bh-xlXQh.js",
+      "status": 200,
+      "bytes": 698,
+      "raw": "785597bca2e7dd97a652a20a197c077079e635a5663433448e0e1d9fd8c98a64",
+      "verified": "785597bca2e7dd97a652a20a197c077079e635a5663433448e0e1d9fd8c98a64",
+      "ok": true
+    },
+    {
+      "path": "/assets/styles-DoItg0-o.css",
+      "status": 200,
+      "bytes": 50768,
+      "raw": "a7aa6886f8f940e69962a6b76a50a13895194e89efb8dff9ab5482fdc02acc10",
+      "verified": "a7aa6886f8f940e69962a6b76a50a13895194e89efb8dff9ab5482fdc02acc10",
+      "ok": true
+    },
+    {
+      "path": "/assets/v6-agent-worker-CbNTY0O0.js",
+      "status": 200,
+      "bytes": 12836200,
+      "raw": "fc445a61f1e742e00205436ff7eb95a596914664cfc604ae58c27d12e65a8158",
+      "verified": "fc445a61f1e742e00205436ff7eb95a596914664cfc604ae58c27d12e65a8158",
+      "ok": true
+    }
+  ]
+}

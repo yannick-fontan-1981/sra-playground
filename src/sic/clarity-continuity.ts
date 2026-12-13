@@ -54,6 +54,21 @@ function equalTrials(c: CapturedChoiceRationale): Clause | undefined {
     : part.kind === 'action' && part.verb === 'use' && part.object?.kind === 'input'
       && part.object.command === probe.command && part.purpose?.kind === 'test';
   if (!probe.point && c.clause && namesTest(c.clause)) return;
+  // A tie between a key and an untried site may already explain both
+  // the uncertainty and the order of tests. A Check would lose that Why.
+  if (!probe.point && alternate.point && rank.witnessedReturns === 0 && c.clause?.kind === 'sentences') {
+    const [opening, comparison] = c.clause.clauses;
+    const tied = comparison?.kind === 'sentences' ? comparison.clauses : [];
+    const pair = tied[0]?.kind === 'action' && tied[0].verb === 'have' ? tied[0].subject : undefined;
+    const order = tied[1];
+    if (opening?.kind === 'action' && opening.verb === 'be' && opening.state === 'unknown'
+      && opening.subject?.kind === 'noun' && opening.subject.head === 'effect'
+      && opening.subject.of?.kind === 'input' && opening.subject.of.command === probe.command
+      && pair?.kind === 'pair' && pair.left.kind === 'input' && pair.left.command === probe.command
+      && pair.right.kind === 'input' && pair.right.point?.[0] === alternate.point[0]
+      && pair.right.point[1] === alternate.point[1] && order?.kind === 'action' && order.verb === 'rank'
+      && order.state === 'first' && order.object?.kind === 'input' && order.object.command === probe.command) return;
+  }
   const stages: Clause[] = [];
   // A directed probe with four movement alternatives may defer the reverse
   // of the last observed change. Its producer already explains that evidence.
@@ -82,6 +97,29 @@ function equalTrials(c: CapturedChoiceRationale): Clause | undefined {
   } else stages.push(action('rank',{subject:noun('testOrder'),object:probe,state:'first'}));
   stages.push(action('have',{subject:noun('comparison',{article:'this'}),object:count('inputValue',rank.otherInputs,undefined,'other')}));
   return sentences(...stages);
+}
+
+/** A native probe may open with a test of the board or its animation.
+ * The uncertainty belongs in Why. Keep the separate Check intact and
+ * require both members and the ordering of the untried pair to agree. */
+export function untriedInputReason(c: CapturedChoiceRationale, clause: Clause): Clause | undefined {
+  if (c.criterion !== 'input.encounter_order.input_order' || c.continuation || c.facts.previousChange !== null
+    || c.clause.kind !== 'sentences' || clause.kind !== 'sentences') return;
+  const rank = record(c.facts.comparison);
+  if (!rank || rank.witnessedReturns !== 0 || rank.alternativeReturns !== 0) return;
+  const key = command(rank.probe), click = command(rank.alternative);
+  if (!key || key.point || !click?.point || !c.evidence.includes(c.capturedAt.observationRef)
+    || JSON.stringify(equalTrials(c)) !== JSON.stringify(clause)) return;
+  const [, trials, order, total] = clause.clauses;
+  if (!trials || order?.kind !== 'action' || total?.kind !== 'action') return;
+  const probe = check(relate('or', action('change',{subject:key,tense:'can',object:noun('board')}),
+    action('produce',{object:noun('response',{article:'a',modifier:'visible'}),
+      destination:{preposition:'during',term:noun('animation')}})));
+  const tie = sentences(trials,{...order,purpose:action('resolve',{object:noun('tie')})});
+  const remaining = {...total,purpose:action('test')};
+  if (JSON.stringify(c.clause) !== JSON.stringify(sentences(probe, tie, remaining))) return;
+  return sentences(action('be', {subject:noun('effect',{of:key}), state:'unknown',
+    destination:{preposition:'in',term:noun('arrangement',{article:'this'})}}), trials, order, remaining);
 }
 
 /** An alpha-beta bound is not an observed or exact score. In particular a

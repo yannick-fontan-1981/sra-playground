@@ -1,3 +1,6 @@
+import { routePurpose } from './visible-route-step.ts';
+import { approachReason } from './approach-reason.ts';
+import { measuredStepReason } from './measured-step-reason.ts';
 import { continuityReason } from './clarity-continuity.ts';
 import { action, count, input, isReasoningClause, noun, reference, sentences, type Clause } from './reasoning-english.ts';
 
@@ -102,6 +105,8 @@ export function captureChoiceRationale(value: unknown, at: CapturedChoiceRationa
 /** This uses only the retained pre-command certificate. Changing the current
  * command's return cannot rewrite the reason why it was selected. */
 export function choiceReasonClause(choice: CapturedChoiceRationale): Clause {
+  const step = approachReason(choice) ?? measuredStepReason(choice) ?? routePurpose(choice);
+  if (step) return step;
   const prior = choice.continuation;
   const reason = continuityReason(choice) ?? choice.clause;
   if (!prior) return reason;

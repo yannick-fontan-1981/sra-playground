@@ -1,0 +1,1441 @@
+{
+  "schema": "sic.lot3.series26-results.v1",
+  "source": "d75d1c04035d2855e897a3fd99e69b4bfd5d96a2",
+  "status": "projected",
+  "axes": [
+    "Clarté",
+    "Fidélité",
+    "Enchaînement",
+    "Preuves",
+    "Couverture"
+  ],
+  "totals": {
+    "prior": 3583,
+    "white": 5026,
+    "orange": 6701,
+    "added": 1443,
+    "newText": 843,
+    "existing": 600,
+    "renewed": 21,
+    "channels": [
+      1451,
+      1931,
+      1644
+    ],
+    "distribution": [
+      1354,
+      996,
+      647,
+      912
+    ],
+    "oldDistribution": [
+      2195,
+      552,
+      455,
+      707
+    ],
+    "decisive": 847,
+    "levels": 141,
+    "actions": 3909,
+    "resumes": 2546
+  },
+  "fields": [
+    {
+      "k": "Why",
+      "prior": 984,
+      "newText": 336,
+      "existing": 131,
+      "renewed": 18,
+      "changed": 18,
+      "white": 1451,
+      "orange": 2458
+    },
+    {
+      "k": "Check",
+      "prior": 1462,
+      "newText": 0,
+      "existing": 469,
+      "renewed": 2,
+      "changed": 2,
+      "white": 1931,
+      "orange": 1978
+    },
+    {
+      "k": "Observed",
+      "prior": 1137,
+      "newText": 507,
+      "existing": 0,
+      "renewed": 1,
+      "changed": 1,
+      "white": 1644,
+      "orange": 2265
+    }
+  ],
+  "games": [
+    {
+      "game": "AMZE",
+      "levels": 6,
+      "actions": 34,
+      "resumes": 27,
+      "coverage": {
+        "complete": 12,
+        "total": 12
+      },
+      "prior": 40,
+      "white": 96,
+      "orange": 6,
+      "added": 56,
+      "newText": 28,
+      "existing": 28,
+      "renewed": 0,
+      "oldDistribution": [
+        0,
+        28,
+        6,
+        0
+      ],
+      "distribution": [
+        0,
+        0,
+        6,
+        28
+      ],
+      "byChannel": [
+        {
+          "channel": "Why",
+          "prior": 34,
+          "white": 34
+        },
+        {
+          "channel": "Check",
+          "prior": 6,
+          "white": 34
+        },
+        {
+          "channel": "Observed",
+          "prior": 0,
+          "white": 28
+        }
+      ],
+      "previousAxes": [
+        3.8,
+        4.5,
+        3,
+        4.3,
+        5
+      ],
+      "previousMean": 4.12,
+      "previousPublished": 4.1,
+      "axes": [
+        3.9,
+        4.5,
+        3.1,
+        4.4,
+        5
+      ],
+      "mean": 4.18,
+      "published": 4.2,
+      "reading": "La flèche prise comme repère garde son orientation quand le contour change de case. Les 28 retours mesurés donnent le sens du prochain saut. Les six fins restent à examiner image par image."
+    },
+    {
+      "game": "CAVA",
+      "levels": 6,
+      "actions": 83,
+      "resumes": 77,
+      "coverage": {
+        "complete": 27,
+        "total": 27
+      },
+      "prior": 12,
+      "white": 26,
+      "orange": 223,
+      "added": 14,
+      "newText": 8,
+      "existing": 6,
+      "renewed": 0,
+      "oldDistribution": [
+        71,
+        12,
+        0,
+        0
+      ],
+      "distribution": [
+        65,
+        12,
+        4,
+        2
+      ],
+      "byChannel": [
+        {
+          "channel": "Why",
+          "prior": 0,
+          "white": 6
+        },
+        {
+          "channel": "Check",
+          "prior": 12,
+          "white": 18
+        },
+        {
+          "channel": "Observed",
+          "prior": 0,
+          "white": 2
+        }
+      ],
+      "previousAxes": [
+        3.5,
+        3.9,
+        3.2,
+        3.3,
+        5
+      ],
+      "previousMean": 3.78,
+      "previousPublished": 3.8,
+      "axes": [
+        3.5,
+        3.9,
+        3.2,
+        3.3,
+        5
+      ],
+      "mean": 3.78,
+      "published": 3.8,
+      "reading": "Le premier saut mène au pixel (22, 37). La surbrillance offre alors (29, 51) et (15, 51). Le lecteur peut vérifier deux choix dont un retour au point de départ. La mesure couvre seulement deux arrivées sans ambiguïté."
+    },
+    {
+      "game": "CLRS",
+      "levels": 6,
+      "actions": 84,
+      "resumes": 83,
+      "coverage": {
+        "complete": 26,
+        "total": 26
+      },
+      "prior": 144,
+      "white": 156,
+      "orange": 96,
+      "added": 12,
+      "newText": 6,
+      "existing": 6,
+      "renewed": 0,
+      "oldDistribution": [
+        10,
+        4,
+        70,
+        0
+      ],
+      "distribution": [
+        4,
+        10,
+        64,
+        6
+      ],
+      "byChannel": [
+        {
+          "channel": "Why",
+          "prior": 72,
+          "white": 72
+        },
+        {
+          "channel": "Check",
+          "prior": 72,
+          "white": 78
+        },
+        {
+          "channel": "Observed",
+          "prior": 0,
+          "white": 6
+        }
+      ],
+      "previousAxes": [
+        3.5,
+        3,
+        3,
+        4,
+        5
+      ],
+      "previousMean": 3.7,
+      "previousPublished": 3.7,
+      "axes": [
+        3.5,
+        3,
+        3,
+        4,
+        5
+      ],
+      "mean": 3.7,
+      "published": 3.7,
+      "reading": "La marque de sélection est isolée du mouvement de la couche. La mesure d’un pixel ne suffit pas à identifier les couleurs sous une superposition."
+    },
+    {
+      "game": "DAME",
+      "levels": 6,
+      "actions": 65,
+      "resumes": 48,
+      "coverage": {
+        "complete": 25,
+        "total": 25
+      },
+      "prior": 16,
+      "white": 59,
+      "orange": 136,
+      "added": 43,
+      "newText": 5,
+      "existing": 38,
+      "renewed": 0,
+      "oldDistribution": [
+        54,
+        6,
+        5,
+        0
+      ],
+      "distribution": [
+        12,
+        47,
+        6,
+        0
+      ],
+      "byChannel": [
+        {
+          "channel": "Why",
+          "prior": 5,
+          "white": 10
+        },
+        {
+          "channel": "Check",
+          "prior": 11,
+          "white": 49
+        },
+        {
+          "channel": "Observed",
+          "prior": 0,
+          "white": 0
+        }
+      ],
+      "previousAxes": [
+        3.1,
+        4,
+        3.1,
+        3.4,
+        5
+      ],
+      "previousMean": 3.72,
+      "previousPublished": 3.7,
+      "axes": [
+        3.2,
+        4,
+        3.1,
+        3.4,
+        5
+      ],
+      "mean": 3.74,
+      "published": 3.7,
+      "reading": "Les contrôles localisent le départ, le saut et la disparition à vérifier. Le motif de réduction à une pièce est réservé aux suites qui le prouvent. La transformation des survivants colorés reste à expliquer."
+    },
+    {
+      "game": "ELAS",
+      "levels": 6,
+      "actions": 268,
+      "resumes": 243,
+      "coverage": {
+        "complete": 31,
+        "total": 31
+      },
+      "prior": 18,
+      "white": 288,
+      "orange": 516,
+      "added": 270,
+      "newText": 114,
+      "existing": 156,
+      "renewed": 0,
+      "oldDistribution": [
+        251,
+        16,
+        1,
+        0
+      ],
+      "distribution": [
+        90,
+        68,
+        110,
+        0
+      ],
+      "byChannel": [
+        {
+          "channel": "Why",
+          "prior": 1,
+          "white": 1
+        },
+        {
+          "channel": "Check",
+          "prior": 17,
+          "white": 173
+        },
+        {
+          "channel": "Observed",
+          "prior": 0,
+          "white": 114
+        }
+      ],
+      "previousAxes": [
+        3,
+        3.8,
+        2.8,
+        3.2,
+        5
+      ],
+      "previousMean": 3.56,
+      "previousPublished": 3.6,
+      "axes": [
+        3.2,
+        3.9,
+        2.9,
+        3.4,
+        5
+      ],
+      "mean": 3.68,
+      "published": 3.7,
+      "reading": "A6 identifie la pièce jaune déplacée, la pièce bleue de la case quittée et la nouvelle lecture de la référence. Le lecteur sait pourquoi la série s’arrête. Un seul Why est qualifié et le choix de la référence reste difficile."
+    },
+    {
+      "game": "KA59",
+      "levels": 7,
+      "actions": 311,
+      "resumes": 190,
+      "coverage": {
+        "complete": 33,
+        "total": 33
+      },
+      "prior": 50,
+      "white": 106,
+      "orange": 827,
+      "added": 56,
+      "newText": 56,
+      "existing": 0,
+      "renewed": 0,
+      "oldDistribution": [
+        267,
+        41,
+        0,
+        3
+      ],
+      "distribution": [
+        220,
+        79,
+        9,
+        3
+      ],
+      "byChannel": [
+        {
+          "channel": "Why",
+          "prior": 5,
+          "white": 32
+        },
+        {
+          "channel": "Check",
+          "prior": 42,
+          "white": 42
+        },
+        {
+          "channel": "Observed",
+          "prior": 3,
+          "white": 32
+        }
+      ],
+      "previousAxes": [
+        3,
+        3.6,
+        2.9,
+        3.3,
+        5
+      ],
+      "previousMean": 3.56,
+      "previousPublished": 3.6,
+      "axes": [
+        3.1,
+        3.6,
+        3,
+        3.4,
+        5
+      ],
+      "mean": 3.62,
+      "published": 3.6,
+      "reading": "A4 sépare la première avance, les deux pas restants et l’effet possible du contact. L’observation de deux centres ne donne pas de fonction au troisième pixel. Les projections confondant deux emplacements restent en réserve."
+    },
+    {
+      "game": "LF52",
+      "levels": 10,
+      "actions": 713,
+      "resumes": 535,
+      "coverage": {
+        "complete": 72,
+        "total": 72
+      },
+      "prior": 230,
+      "white": 409,
+      "orange": 1730,
+      "added": 179,
+      "newText": 179,
+      "existing": 0,
+      "renewed": 0,
+      "oldDistribution": [
+        496,
+        205,
+        11,
+        1
+      ],
+      "distribution": [
+        333,
+        353,
+        25,
+        2
+      ],
+      "byChannel": [
+        {
+          "channel": "Why",
+          "prior": 9,
+          "white": 169
+        },
+        {
+          "channel": "Check",
+          "prior": 46,
+          "white": 46
+        },
+        {
+          "channel": "Observed",
+          "prior": 175,
+          "white": 194
+        }
+      ],
+      "previousAxes": [
+        3.4,
+        3.8,
+        2.9,
+        3.4,
+        5
+      ],
+      "previousMean": 3.7,
+      "previousPublished": 3.7,
+      "axes": [
+        3.5,
+        3.9,
+        3,
+        3.5,
+        5
+      ],
+      "mean": 3.78,
+      "published": 3.8,
+      "reading": "A29 distingue la pièce verte du rail, donne le sens, les deux positions et les 17 mouvements prévus avant le prochain saut. Les coûts sont relatifs au modèle, les destinations hors cadre restent limitées aux faits mesurés."
+    },
+    {
+      "game": "LIFE",
+      "levels": 6,
+      "actions": 139,
+      "resumes": 138,
+      "coverage": {
+        "complete": 27,
+        "total": 27
+      },
+      "prior": 39,
+      "white": 77,
+      "orange": 340,
+      "added": 38,
+      "newText": 0,
+      "existing": 38,
+      "renewed": 0,
+      "oldDistribution": [
+        113,
+        13,
+        13,
+        0
+      ],
+      "distribution": [
+        75,
+        51,
+        13,
+        0
+      ],
+      "byChannel": [
+        {
+          "channel": "Why",
+          "prior": 19,
+          "white": 34
+        },
+        {
+          "channel": "Check",
+          "prior": 20,
+          "white": 43
+        },
+        {
+          "channel": "Observed",
+          "prior": 0,
+          "white": 0
+        }
+      ],
+      "previousAxes": [
+        3.2,
+        3.7,
+        3,
+        3.1,
+        5
+      ],
+      "previousMean": 3.6,
+      "previousPublished": 3.6,
+      "axes": [
+        3.2,
+        3.7,
+        3,
+        3.1,
+        5
+      ],
+      "mean": 3.6,
+      "published": 3.6,
+      "reading": "Les Why relient la réapparition des marques à un essai de libération. Les Check situent la pièce et précisent le sens de rotation attendu. Aucun Observed nouveau n’établit le transfert de toutes les marques."
+    },
+    {
+      "game": "LKEY",
+      "levels": 6,
+      "actions": 119,
+      "resumes": 40,
+      "coverage": {
+        "complete": 37,
+        "total": 37
+      },
+      "prior": 32,
+      "white": 122,
+      "orange": 235,
+      "added": 90,
+      "newText": 0,
+      "existing": 90,
+      "renewed": 0,
+      "oldDistribution": [
+        95,
+        16,
+        8,
+        0
+      ],
+      "distribution": [
+        24,
+        68,
+        27,
+        0
+      ],
+      "byChannel": [
+        {
+          "channel": "Why",
+          "prior": 13,
+          "white": 29
+        },
+        {
+          "channel": "Check",
+          "prior": 19,
+          "white": 93
+        },
+        {
+          "channel": "Observed",
+          "prior": 0,
+          "white": 0
+        }
+      ],
+      "previousAxes": [
+        3.3,
+        3.7,
+        2.9,
+        3.2,
+        5
+      ],
+      "previousMean": 3.62,
+      "previousPublished": 3.6,
+      "axes": [
+        3.4,
+        3.7,
+        2.9,
+        3.2,
+        5
+      ],
+      "mean": 3.64,
+      "published": 3.6,
+      "reading": "Les hauteurs ordonnées distinguent la bonne rangée d’un simple voisinage. La sélection, le portage et l’insertion n’établissent pas à eux seuls un échange de profils."
+    },
+    {
+      "game": "LP85",
+      "levels": 8,
+      "actions": 189,
+      "resumes": 108,
+      "coverage": {
+        "complete": 34,
+        "total": 34
+      },
+      "prior": 44,
+      "white": 134,
+      "orange": 433,
+      "added": 90,
+      "newText": 69,
+      "existing": 21,
+      "renewed": 0,
+      "oldDistribution": [
+        160,
+        14,
+        15,
+        0
+      ],
+      "distribution": [
+        78,
+        93,
+        13,
+        5
+      ],
+      "byChannel": [
+        {
+          "channel": "Why",
+          "prior": 20,
+          "white": 37
+        },
+        {
+          "channel": "Check",
+          "prior": 24,
+          "white": 28
+        },
+        {
+          "channel": "Observed",
+          "prior": 0,
+          "white": 69
+        }
+      ],
+      "previousAxes": [
+        3.5,
+        4,
+        3.2,
+        3.4,
+        5
+      ],
+      "previousMean": 3.82,
+      "previousPublished": 3.8,
+      "axes": [
+        3.6,
+        4.1,
+        3.2,
+        3.5,
+        5
+      ],
+      "mean": 3.88,
+      "published": 3.9,
+      "reading": "Le contrôle d’une case et le décompte sur toutes les marques se lisent séparément. Le changement de couleur reste compatible avec plusieurs permutations. Les sondages denses et les comptes à une seule cible restent à préciser."
+    },
+    {
+      "game": "POLA",
+      "levels": 6,
+      "actions": 40,
+      "resumes": 38,
+      "coverage": {
+        "complete": 22,
+        "total": 22
+      },
+      "prior": 9,
+      "white": 49,
+      "orange": 71,
+      "added": 40,
+      "newText": 1,
+      "existing": 39,
+      "renewed": 0,
+      "oldDistribution": [
+        35,
+        1,
+        4,
+        0
+      ],
+      "distribution": [
+        7,
+        18,
+        14,
+        1
+      ],
+      "byChannel": [
+        {
+          "channel": "Why",
+          "prior": 4,
+          "white": 32
+        },
+        {
+          "channel": "Check",
+          "prior": 4,
+          "white": 15
+        },
+        {
+          "channel": "Observed",
+          "prior": 1,
+          "white": 2
+        }
+      ],
+      "previousAxes": [
+        3.6,
+        4,
+        3.7,
+        4,
+        5
+      ],
+      "previousMean": 4.06,
+      "previousPublished": 4.1,
+      "axes": [
+        3.6,
+        4,
+        3.7,
+        4,
+        5
+      ],
+      "mean": 4.06,
+      "published": 4.1,
+      "reading": "Le plan annonce le sens du quart de tour et le contrôle de sélection conserve les orientations. Les essais qui cherchent encore le sens de rotation ne disposent pas tous d’une hypothèse assez précise."
+    },
+    {
+      "game": "PRTL",
+      "levels": 6,
+      "actions": 108,
+      "resumes": 107,
+      "coverage": {
+        "complete": 58,
+        "total": 58
+      },
+      "prior": 73,
+      "white": 73,
+      "orange": 251,
+      "added": 0,
+      "newText": 0,
+      "existing": 0,
+      "renewed": 0,
+      "oldDistribution": [
+        59,
+        25,
+        24,
+        0
+      ],
+      "distribution": [
+        59,
+        25,
+        24,
+        0
+      ],
+      "byChannel": [
+        {
+          "channel": "Why",
+          "prior": 24,
+          "white": 24
+        },
+        {
+          "channel": "Check",
+          "prior": 39,
+          "white": 39
+        },
+        {
+          "channel": "Observed",
+          "prior": 10,
+          "white": 10
+        }
+      ],
+      "previousAxes": [
+        3.1,
+        3.9,
+        2.8,
+        3.2,
+        5
+      ],
+      "previousMean": 3.6,
+      "previousPublished": 3.6,
+      "axes": [
+        3.1,
+        3.9,
+        2.8,
+        3.2,
+        5
+      ],
+      "mean": 3.6,
+      "published": 3.6,
+      "reading": "Conserver la charge, la plaque, l’ouverture A102, le maintien A103 et l’occlusion A107. Un contrôle qui oublie le passage ne remplace pas le texte hérité."
+    },
+    {
+      "game": "SIGN",
+      "levels": 6,
+      "actions": 271,
+      "resumes": 153,
+      "coverage": {
+        "complete": 26,
+        "total": 26
+      },
+      "prior": 51,
+      "white": 338,
+      "orange": 475,
+      "added": 287,
+      "newText": 120,
+      "existing": 167,
+      "renewed": 0,
+      "oldDistribution": [
+        238,
+        15,
+        18,
+        0
+      ],
+      "distribution": [
+        105,
+        34,
+        92,
+        40
+      ],
+      "byChannel": [
+        {
+          "channel": "Why",
+          "prior": 18,
+          "white": 73
+        },
+        {
+          "channel": "Check",
+          "prior": 33,
+          "white": 145
+        },
+        {
+          "channel": "Observed",
+          "prior": 0,
+          "white": 120
+        }
+      ],
+      "previousAxes": [
+        3.5,
+        3.7,
+        3.4,
+        3.2,
+        5
+      ],
+      "previousMean": 3.76,
+      "previousPublished": 3.8,
+      "axes": [
+        3.6,
+        3.8,
+        3.6,
+        3.3,
+        5
+      ],
+      "mean": 3.86,
+      "published": 3.9,
+      "reading": "A25 sépare arrivée et activation. A29 relie le passage à une place remplie sur trois à la pression sur la marque en ligne 30, colonne 16. Les hypothèses sur les marques mobiles ne sont pas étendues aux autres phases."
+    },
+    {
+      "game": "SMLP",
+      "levels": 6,
+      "actions": 59,
+      "resumes": 58,
+      "coverage": {
+        "complete": 27,
+        "total": 27
+      },
+      "prior": 22,
+      "white": 22,
+      "orange": 155,
+      "added": 0,
+      "newText": 0,
+      "existing": 0,
+      "renewed": 0,
+      "oldDistribution": [
+        48,
+        1,
+        9,
+        1
+      ],
+      "distribution": [
+        48,
+        1,
+        9,
+        1
+      ],
+      "byChannel": [
+        {
+          "channel": "Why",
+          "prior": 10,
+          "white": 10
+        },
+        {
+          "channel": "Check",
+          "prior": 10,
+          "white": 10
+        },
+        {
+          "channel": "Observed",
+          "prior": 2,
+          "white": 2
+        }
+      ],
+      "previousAxes": [
+        4,
+        4.5,
+        4,
+        4.5,
+        5
+      ],
+      "previousMean": 4.4,
+      "previousPublished": 4.4,
+      "axes": [
+        4,
+        4.5,
+        4,
+        4.5,
+        5
+      ],
+      "mean": 4.4,
+      "published": 4.4,
+      "reading": "Les correspondances entre pièces, récepteurs et images demeurent liées à leurs observations respectives. Les signatures historiques incompatibles restent inactives."
+    },
+    {
+      "game": "SS01",
+      "levels": 8,
+      "actions": 444,
+      "resumes": 200,
+      "coverage": {
+        "complete": 101,
+        "total": 101
+      },
+      "prior": 1227,
+      "white": 1260,
+      "orange": 72,
+      "added": 33,
+      "newText": 33,
+      "existing": 0,
+      "renewed": 2,
+      "oldDistribution": [
+        0,
+        24,
+        57,
+        363
+      ],
+      "distribution": [
+        0,
+        11,
+        50,
+        383
+      ],
+      "byChannel": [
+        {
+          "channel": "Why",
+          "prior": 387,
+          "white": 402
+        },
+        {
+          "channel": "Check",
+          "prior": 444,
+          "white": 444
+        },
+        {
+          "channel": "Observed",
+          "prior": 396,
+          "white": 414
+        }
+      ],
+      "previousAxes": [
+        4.8,
+        4.6,
+        4.8,
+        4.6,
+        5
+      ],
+      "previousMean": 4.76,
+      "previousPublished": 4.8,
+      "axes": [
+        4.8,
+        4.6,
+        4.8,
+        4.6,
+        5
+      ],
+      "mean": 4.76,
+      "published": 4.8,
+      "reading": "A434 et A440 passent de 52 et 48 mots à 44 chacun. Le partenaire, la poussée et le transfert conditionnel sont conservés. La précision gagnée sur les approches est locale."
+    },
+    {
+      "game": "SS05",
+      "levels": 8,
+      "actions": 393,
+      "resumes": 41,
+      "coverage": {
+        "complete": 89,
+        "total": 89
+      },
+      "prior": 1102,
+      "white": 1103,
+      "orange": 76,
+      "added": 1,
+      "newText": 1,
+      "existing": 0,
+      "renewed": 18,
+      "oldDistribution": [
+        0,
+        6,
+        65,
+        322
+      ],
+      "distribution": [
+        0,
+        6,
+        64,
+        323
+      ],
+      "byChannel": [
+        {
+          "channel": "Why",
+          "prior": 346,
+          "white": 346
+        },
+        {
+          "channel": "Check",
+          "prior": 392,
+          "white": 392
+        },
+        {
+          "channel": "Observed",
+          "prior": 364,
+          "white": 365
+        }
+      ],
+      "previousAxes": [
+        4.6,
+        4.7,
+        4.8,
+        4.7,
+        5
+      ],
+      "previousMean": 4.76,
+      "previousPublished": 4.8,
+      "axes": [
+        4.6,
+        4.7,
+        4.8,
+        4.7,
+        5
+      ],
+      "mean": 4.76,
+      "published": 4.8,
+      "reading": "Les 13 Why de plus de 45 mots passent de 628 à 559 mots, tous à 45 mots ou moins. A320 distingue la libération temporaire des trois marques libres au retour. Les deux contrôles A383 et A388 demandent encore une lecture attentive."
+    },
+    {
+      "game": "STCK",
+      "levels": 6,
+      "actions": 52,
+      "resumes": 51,
+      "coverage": {
+        "complete": 30,
+        "total": 30
+      },
+      "prior": 23,
+      "white": 25,
+      "orange": 131,
+      "added": 2,
+      "newText": 0,
+      "existing": 2,
+      "renewed": 0,
+      "oldDistribution": [
+        37,
+        7,
+        8,
+        0
+      ],
+      "distribution": [
+        35,
+        9,
+        8,
+        0
+      ],
+      "byChannel": [
+        {
+          "channel": "Why",
+          "prior": 0,
+          "white": 0
+        },
+        {
+          "channel": "Check",
+          "prior": 15,
+          "white": 17
+        },
+        {
+          "channel": "Observed",
+          "prior": 8,
+          "white": 8
+        }
+      ],
+      "previousAxes": [
+        3.6,
+        4.2,
+        3.3,
+        3.9,
+        5
+      ],
+      "previousMean": 4,
+      "previousPublished": 4,
+      "axes": [
+        3.6,
+        4.2,
+        3.3,
+        3.9,
+        5
+      ],
+      "mean": 4,
+      "published": 4,
+      "reading": "Les deux premiers contrôles donnent les couleurs dans l’ordre et le nombre de couches. Les sept contrôles antérieurs et les effets multi-images restent protégés."
+    },
+    {
+      "game": "SU15",
+      "levels": 9,
+      "actions": 122,
+      "resumes": 121,
+      "coverage": {
+        "complete": 50,
+        "total": 50
+      },
+      "prior": 49,
+      "white": 108,
+      "orange": 258,
+      "added": 59,
+      "newText": 50,
+      "existing": 9,
+      "renewed": 0,
+      "oldDistribution": [
+        100,
+        1,
+        15,
+        6
+      ],
+      "distribution": [
+        59,
+        33,
+        15,
+        15
+      ],
+      "byChannel": [
+        {
+          "channel": "Why",
+          "prior": 6,
+          "white": 35
+        },
+        {
+          "channel": "Check",
+          "prior": 22,
+          "white": 31
+        },
+        {
+          "channel": "Observed",
+          "prior": 21,
+          "white": 42
+        }
+      ],
+      "previousAxes": [
+        3.3,
+        3.5,
+        3,
+        3.1,
+        5
+      ],
+      "previousMean": 3.58,
+      "previousPublished": 3.6,
+      "axes": [
+        3.4,
+        3.5,
+        3,
+        3.2,
+        5
+      ],
+      "mean": 3.62,
+      "published": 3.6,
+      "reading": "Le choix de la paire, les positions des deux entrées, la largeur du carré et l’écart mesuré aident à distinguer rapprochement et fusion. Les livraisons ambiguës restent orange."
+    },
+    {
+      "game": "SYME",
+      "levels": 6,
+      "actions": 78,
+      "resumes": 55,
+      "coverage": {
+        "complete": 29,
+        "total": 29
+      },
+      "prior": 161,
+      "white": 195,
+      "orange": 39,
+      "added": 34,
+      "newText": 34,
+      "existing": 0,
+      "renewed": 0,
+      "oldDistribution": [
+        0,
+        0,
+        73,
+        5
+      ],
+      "distribution": [
+        0,
+        0,
+        39,
+        39
+      ],
+      "byChannel": [
+        {
+          "channel": "Why",
+          "prior": 5,
+          "white": 39
+        },
+        {
+          "channel": "Check",
+          "prior": 78,
+          "white": 78
+        },
+        {
+          "channel": "Observed",
+          "prior": 78,
+          "white": 78
+        }
+      ],
+      "previousAxes": [
+        4.2,
+        4.7,
+        4.3,
+        4.8,
+        5
+      ],
+      "previousMean": 4.6,
+      "previousPublished": 4.6,
+      "axes": [
+        4.2,
+        4.7,
+        4.3,
+        4.8,
+        5
+      ],
+      "mean": 4.6,
+      "published": 4.6,
+      "reading": "Le lecteur voit l’accord des modèles puis le critère de départage. Le compte des essais antérieurs ne garantit pas que chaque autre cellule réagira de même."
+    },
+    {
+      "game": "TN36",
+      "levels": 7,
+      "actions": 138,
+      "resumes": 45,
+      "coverage": {
+        "complete": 53,
+        "total": 53
+      },
+      "prior": 105,
+      "white": 225,
+      "orange": 189,
+      "added": 120,
+      "newText": 120,
+      "existing": 0,
+      "renewed": 0,
+      "oldDistribution": [
+        37,
+        97,
+        4,
+        0
+      ],
+      "distribution": [
+        35,
+        39,
+        6,
+        58
+      ],
+      "byChannel": [
+        {
+          "channel": "Why",
+          "prior": 0,
+          "white": 60
+        },
+        {
+          "channel": "Check",
+          "prior": 101,
+          "white": 101
+        },
+        {
+          "channel": "Observed",
+          "prior": 4,
+          "white": 64
+        }
+      ],
+      "previousAxes": [
+        3.6,
+        4.1,
+        3.5,
+        3.9,
+        5
+      ],
+      "previousMean": 4.02,
+      "previousPublished": 4,
+      "axes": [
+        3.7,
+        4.1,
+        3.6,
+        3.9,
+        5
+      ],
+      "mean": 4.06,
+      "published": 4.1,
+      "reading": "Le numéro de l’instruction, le réglage visé et la mesure après chaque clic se suivent. Le contrôle qui perd le numéro reste en réserve."
+    },
+    {
+      "game": "WEAV",
+      "levels": 6,
+      "actions": 199,
+      "resumes": 188,
+      "coverage": {
+        "complete": 38,
+        "total": 38
+      },
+      "prior": 136,
+      "white": 155,
+      "orange": 442,
+      "added": 19,
+      "newText": 19,
+      "existing": 0,
+      "renewed": 1,
+      "oldDistribution": [
+        124,
+        20,
+        49,
+        6
+      ],
+      "distribution": [
+        105,
+        39,
+        49,
+        6
+      ],
+      "byChannel": [
+        {
+          "channel": "Why",
+          "prior": 6,
+          "white": 6
+        },
+        {
+          "channel": "Check",
+          "prior": 55,
+          "white": 55
+        },
+        {
+          "channel": "Observed",
+          "prior": 75,
+          "white": 94
+        }
+      ],
+      "previousAxes": [
+        4,
+        4.5,
+        4,
+        4.5,
+        5
+      ],
+      "previousMean": 4.4,
+      "previousPublished": 4.4,
+      "axes": [
+        4,
+        4.6,
+        4,
+        4.5,
+        5
+      ],
+      "mean": 4.42,
+      "published": 4.4,
+      "reading": "A79 précise pourquoi deux traits verts ne permettent pas d’attribuer la couleur du centre. L’accord des neuf centres à l’image 1 et la validation du niveau restent deux faits différents."
+    }
+  ]
+}
