@@ -1,8 +1,8 @@
-name: SIC RS-05B 109
+name: SIC RS-05 109
 on:
   workflow_dispatch:
   push:
-    branches: [experiment/sic-rs05b-selection]
+    branches: [experiment/sic-rs05b-selection, integration/sic-rs05d]
     paths: [.github/workflows/sic-rs05b.yml]
 permissions:
   contents: read
