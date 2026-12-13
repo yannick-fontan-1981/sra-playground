@@ -21,10 +21,13 @@ import certificates from './decision-reading-reviews.json' with { type: 'json' }
 
 import { facetGrowthReading } from './facet-growth-reading.ts';
 import { nestedPassageReading } from './nested-passage-reading.ts';
+import { temporalReading } from './temporal-reading.ts';
+import temporalReviews from './temporal-reading-reviews.json' with { type: 'json' };
 import spatialReviews from './spatial-reading-reviews.json' with { type: 'json' };
 
 const contacts = new Set<string>(reviewedContacts);
 const loads = new Set<string>(reviewedLoads);
+const temporal = new Set<string>(temporalReviews);
 const spatial = new Set<string>(spatialReviews);
 const signed = new Set<string>(certificates);
 type Command = { id: number; data?: { x: number; y: number } };
@@ -41,7 +44,7 @@ const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b)
 
 // No return, verdict or later action can enter either intent channel.
 function intention(choice: CapturedChoiceRationale, command: Command, before: NativeRows) {
-  return facetGrowthReading(choice, command, before) ?? nestedPassageReading(choice, command, before)
+  return temporalReading(choice, command, before) ?? facetGrowthReading(choice, command, before) ?? nestedPassageReading(choice, command, before)
     ?? gripReading(choice, command, before) ?? circuitReading(choice, command, before) ?? remoteIntent(choice, command, { frame: before });
 }
 
@@ -59,7 +62,7 @@ export function captureReading(choice: CapturedChoiceRationale | undefined, rece
     if (load) return { command: { id: receipt.command }, fields: {}, load };
     return;
   }
-  if (!choice || !before?.length || !/^(remote|panel|input|prepared|replay|circuit|coverage|exchange|facets|nested-passage)\./.test(choice.criterion)) return;
+  if (!choice || !before?.length || !/^(remote|panel|input|prepared|replay|circuit|coverage|exchange|facets|nested-passage|lit-route)\./.test(choice.criterion)) return;
   const at = choice.capturedAt, click = receipt.clickPosition;
   if (!at || at.sequence + 1 !== receipt.sequence || at.level !== receipt.fromLevel
     || !at.observationRef.startsWith(receipt.sessionId + ':epoch:' + at.level + ':revision:')
@@ -76,7 +79,8 @@ export function captureReading(choice: CapturedChoiceRationale | undefined, rece
     && returned === receipt.sessionId + ':epoch:' + at.level + ':revision:' +
       (Number(at.observationRef.split(':revision:').at(-1)?.split(':')[0]) + 1) + ':frame:' + fingerprint(after)) {
     const grip = gripReading(choice, command, before, after)?.result;
-    const geometry = facetGrowthReading(choice, command, before, after)?.result
+    const geometry = temporalReading(choice, command, before, after, frames)?.result
+      ?? facetGrowthReading(choice, command, before, after)?.result
       ?? nestedPassageReading(choice, command, before, after)?.result;
     if (grip) comparison = { before, after };
     else if (geometry) comparison = { before, after, spatial: true };
@@ -135,7 +139,7 @@ function presentCaptured(input: FieldInput, reading?: DecisionReading): Explanat
   if (digest && signed.has(digest)) return { status: 'composed_qualified', text: renderSentence(input.clause!, input.palette ?? []),
     variant: 'exact-' + digest };
   const candidate = readingCandidate(input, reading);
-  return candidate && (signed.has(candidate.digest) || spatial.has(candidate.digest))
+  return candidate && (signed.has(candidate.digest) || spatial.has(candidate.digest) || temporal.has(candidate.digest))
     ? { status: 'composed_qualified', text: candidate.text, variant: 'reading-' + candidate.digest } : first;
 }
 
