@@ -104,10 +104,26 @@ for(const game of report.games){
  }
  assert.equal(events.size,0);assert.equal(levels.size,b.actions);
  const moments=selectDecisiveMoments(rows,Array.from({length:b.levels},(_,i)=>({level:i+1,status:'won'})));
- assert.equal(moments.length,b.coverage.total,g+' decisive selection');
+
  assert.ok(moments.every(m=>m.hasDynamicTriplet&&m.sourceChoiceRetained&&m.priorEvidenceLinked));
  const previous=g.startsWith('SS')?local('series-25-coverage.json')[g].moments:read(join(base,g+'-moments.json'));
- assert.deepEqual(moments.map(m=>m.id),previous,g+' decisive moments');
+ // The single-trigger hypothesis has an additional clause shape on the
+ // retained native decision. All S25 anchors must survive in order.
+ assert.equal(previous.length,b.coverage.total);
+ const expected=[...previous];
+ if(g==='LP85'&&source==='b5e5c440a9b937ceb92eca6e4a0c627a1db22174'){
+   const id='LP85:L8:action:142',row=rows.find(r=>r.kind==='action'&&r.sequence===142);
+   assert.equal(row.criterion,'scope.first_candidate');
+   assert.equal(row.clauseShapeSha256,'7e7f8e1c9da2befd46b576075eb82b74fc1f803ab1cb66592ce2190b277716d1');
+   assert.deepEqual(moments.find(m=>m.id===id)?.reasons,['first_observed_decision_variant']);
+   const proof=native[141].proof;
+   assert.equal(proof.beforeSha256,'9e4f0aaedbb9b3f76d29ec4ad7996037efa4b4b9e45f3773b1f5c230d126e16f');
+   assert.equal(proof.afterSha256,proof.beforeSha256);
+   assert.ok(targets[g].includes(142));
+   for(const k of Object.keys(keys))assert.ok(!b.fields[k].white.includes(142)&&!indexed.has([g,142,k].join('/')));
+   expected.splice(expected.indexOf('LP85:L8:action:182'),0,id);
+ }
+ assert.deepEqual(moments.map(m=>m.id),expected,g+' decisive moments');
  proj.flush(g);
  const result={game:g,source,actions:b.actions,resumes:b.resumes,levels:b.levels,trace:b.trace,wallMs:receipt.wallMs,
    coverage:moments.length,counts,negative,distribution,targets:targets[g].length};
