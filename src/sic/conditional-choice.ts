@@ -1,11 +1,12 @@
 import type { NativeRows, NativeBox } from '../logos-engine/v6-native-types.ts';
 import { rasterComponents } from '../logos-engine/v6-native-observer.ts';
+import { weighUndo, reviewUndo } from './inner-voice-undo.ts';
 import { review } from './inner-voice-common.ts';
 import { discriminatingTests } from './coherence-probe.ts';
 
 export type Offer = { box: NativeBox; effects: [number[], number[]] };
 export type Scene = { ink: number[]; capacity: number[]; values: number[]; offers: Offer[]; energy: number };
-export type Policy = 'adaptive' | 'direct' | 'explore' | 'fixed';
+export type Policy = 'adaptive' | 'direct' | 'explore' | 'fixed' | 'reversible';
 export type Model = 0 | 1;
 export type Belief = { models: Model[]; proof: string[] };
 
@@ -34,7 +35,8 @@ export function readChoices(rows: NativeRows): Scene | undefined {
     }
   if (!shells.length || shells.length > 10) return;
   const parts = rasterComponents(rows);
-  const dimension = (w: number, h: number) => parts.filter((p) => width(p.bbox) === w && height(p.bbox) === h);
+  const dimension = (w: number, h: number) =>
+    parts.filter((p) => width(p.bbox) === w && height(p.bbox) === h);
   const labels = dimension(7, 5).filter((p) => p.pixels.length === 20 || p.pixels.length === 33);
   const ink = [...new Set(labels.map((p) => p.color))].sort((a, b) => a - b);
   if (ink.length < 2 || ink.length > 8) return;
@@ -130,7 +132,7 @@ const better = (a: Value, b: Value) => a.wins > b.wins || (a.wins === b.wins && 
 // At a fixed horizon, a node contains the worlds that share its action.
 // The fixed control plans a common suffix. The adaptive control separates
 // the suffixes only after a visible result would distinguish them.
-export function rankChoices(scene: Scene, belief: Belief, policy: Policy = 'adaptive') {
+export function rankChoices(scene: Scene, belief: Belief, policy: Policy = 'adaptive', budget = Infinity) {
   const { models } = belief;
   const memo = new Map<string, Value>();
   type World = { model: Model; v: number[] };
@@ -153,7 +155,7 @@ export function rankChoices(scene: Scene, belief: Belief, policy: Policy = 'adap
     const live = next.filter((w) => !goal(scene, w.v));
     const result = { wins: next.length - live.length, cost: worlds.length };
     const split =
-      policy === 'adaptive' &&
+      (policy === 'adaptive' || policy === 'reversible') &&
       live.length === 2 &&
       distinguish(
         index,
@@ -180,7 +182,9 @@ export function rankChoices(scene: Scene, belief: Belief, policy: Policy = 'adap
               model: String(m),
               action: id,
               outcome:
-                predictions[j]![pivot] === predictions[0]![pivot] ? ('stable' as const) : ('changed' as const),
+                predictions[j]![pivot] === predictions[0]![pivot]
+                  ? ('stable' as const)
+                  : ('changed' as const),
             })),
           )[0];
     return { pivot, rule: test?.rule ?? null };
@@ -189,17 +193,78 @@ export function rankChoices(scene: Scene, belief: Belief, policy: Policy = 'adap
     const predictions = models.map((model) => advance(scene, scene.values, index, model));
     const { pivot, rule } = distinguish(index, predictions);
     const progress = sum(predictions.map(sum)) - sum(scene.values) * models.length;
-    const value = tryChoice(root, index, (1 << scene.offers.length) - 1, scene.energy);
-    return { index, box: offer.box, progress, predictions, pivot, rule, informative: !!rule, ...value };
+    const all = (1 << scene.offers.length) - 1;
+    const value = tryChoice(root, index, all, scene.energy);
+    // Only the first discriminating click can buy new information. Once
+    // separated the worlds never need another diagnostic undo.
+    let undos = 0;
+    if (policy === 'reversible' && rule && scene.energy > 1 && budget >= 3) {
+      root.forEach((world, j) => {
+        const v = predictions[j]!;
+        if (goal(scene, v)) return;
+        const keep = project([{ ...world, v }], all & ~(1 << index), scene.energy - 1);
+        const restored = project([world], all, Math.min(scene.energy, budget - 2));
+        const choice = weighUndo(keep, restored, budget - 1);
+        if (choice.undo) {
+          value.wins += 1 - keep.wins;
+          value.cost += choice.undoCost! - keep.cost;
+          undos++;
+        }
+      });
+    }
+    return {
+      index,
+      box: offer.box,
+      progress,
+      predictions,
+      pivot,
+      rule,
+      informative: !!rule,
+      ...value,
+      ...(undos ? { undos } : {}),
+    };
   });
   options.sort((a, b) => {
     if (policy === 'explore' && a.informative !== b.informative)
       return Number(b.informative) - Number(a.informative);
-    if (policy === 'fixed' || policy === 'adaptive') {
+    if (policy === 'fixed' || policy === 'adaptive' || policy === 'reversible') {
       if (a.wins !== b.wins) return b.wins - a.wins;
       if (a.cost !== b.cost) return a.cost - b.cost;
+      if (a.undos !== b.undos) return (a.undos ?? 0) - (b.undos ?? 0);
     }
     return b.progress - a.progress || a.index - b.index;
   });
   return { chosen: options[0]!, options };
+}
+
+// Resolve the two counterfactuals from the observed return, independently
+// of which option scored best before the test. No simulator or hidden side.
+export function assessExperiment(
+  scene: Scene,
+  index: number,
+  prior: Belief,
+  next: Scene | undefined,
+  before: string,
+  after: string,
+  budget: number,
+  available: boolean,
+  sameEpisode: boolean,
+) {
+  const { belief, verdicts } = compareReturns(scene, index, prior, next, before, after);
+  const route = (s: Scene | undefined, n: number) => {
+    if (!s || !sameEpisode || !belief || belief.models.length !== 1 || n < 1 || !s.offers.length)
+      return { wins: 0, cost: 0 };
+    const { wins, cost } = rankChoices({ ...s, energy: Math.min(s.energy, n) }, belief).chosen;
+    return { wins, cost };
+  };
+  return reviewUndo({
+    available,
+    sameEpisode,
+    before,
+    after,
+    budget,
+    verdicts,
+    keep: route(next, budget),
+    restored: route(scene, budget - 1),
+  });
 }
