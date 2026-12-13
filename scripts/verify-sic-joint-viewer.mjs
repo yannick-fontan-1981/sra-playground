@@ -92,8 +92,16 @@ try {
           const fields=[...row.querySelectorAll('[data-sic-explanation-field]')].slice(0,3).map(s=>({
             name:s.dataset.sicExplanationField, status:s.dataset.sicExplanation, text:s.textContent,
             color:getComputedStyle(s).color, variant:s.dataset.sicReviewVariant}));
-          const images=[...row.querySelectorAll('canvas')].map(c=>({w:c.width,h:c.height,
-            rgba:btoa(String.fromCharCode(...c.getContext('2d').getImageData(0,0,c.width,c.height).data))}));
+          const images=[...row.querySelectorAll('canvas')].map(c=>{
+            // A large comparison canvas can exceed Chromium's argument limit.
+            // Encode once, after concatenating the bytes, to avoid padding between blocks.
+            const bytes=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
+            let binary='';
+            for(let start=0;start<bytes.length;start+=8192) {
+              binary+=String.fromCharCode(...bytes.subarray(start,start+8192));
+            }
+            return {w:c.width,h:c.height,rgba:btoa(binary)};
+          });
           const links=[...row.querySelectorAll('button.sic-resolution-evidence-link')].map(b=>b.textContent);
           return {fields,images,links};
         });
