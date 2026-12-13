@@ -7,7 +7,7 @@ export const palette = [
   '#d4e8eb',
   '#ffcb59',
   '#4fe1c0',
-  '#ff737d',
+  '#ff4858',
   '#60b4ff',
   '#d6a2ff',
   '#ffae56',
@@ -17,7 +17,7 @@ export const palette = [
   '#e396db',
   '#60efbd',
 ];
-export function draw(l: Layout, r: Round, active = -1, flash = false) {
+export function draw(l: Layout, r: Round, active = -1, flash = false, cleared = 0, total = 6) {
   const rows = Array.from({ length: 64 }, () => Array<number>(64).fill(0));
   function box(x: number, y: number, w: number, h: number, v: number) {
     for (let j = y; j < y + h; j++) rows[j]!.fill(v, x, x + w);
@@ -25,16 +25,17 @@ export function draw(l: Layout, r: Round, active = -1, flash = false) {
   const dot = (x: number, y: number, v: number) => box(x, y, 1, 1, v);
   const tanks = l.kind === 'RSRV';
   for (let y = 1; y < 64; y += 4) for (let x = 1; x < 64; x += 4) dot(x, y, 1);
-  // A segmented battery and a bolt. Segment outlines remain after use.
+  // Distinct tracks for remaining clicks and completed boards.
   const bx = tanks ? 3 : 4,
     by = tanks ? 55 : 3;
-  box(bx, by, 3, 7, 1);
-  box(bx + 1, by, 2, 2, 5);
-  box(bx, by + 2, 2, 2, 5);
-  box(bx + 1, by + 3, 2, 2, 5);
-  dot(bx + 1, by + 5, 5);
+  for (let i = 0; i < total; i++) {
+    const x = (tanks ? 3 : 37) + i * 4;
+    const y = tanks ? 7 : 4;
+    box(x, y, 3, 4, i < cleared ? 4 : 2);
+    if (i === cleared) box(x, y + 5, 3, 1, 4);
+  }
   for (let i = 0; i < l.cost; i++) {
-    const x = bx + 5 + i * (tanks ? 5 : 6);
+    const x = bx + i * (tanks ? 5 : 6);
     box(x, by, 4, 6, 3);
     box(x + 1, by + 1, 2, 4, i < r.energy ? 5 : 0);
   }
@@ -95,10 +96,6 @@ export function draw(l: Layout, r: Round, active = -1, flash = false) {
     if (!on && !r.available[i]) {
       box(x, y, 13, 12, 1);
       box(x + 1, y + 1, 11, 10, 0);
-      for (let k = 0; k < 4; k++) {
-        dot(x + 4 + k, y + 4 + k, 2);
-        dot(x + 7 - k, y + 4 + k, 2);
-      }
       continue;
     }
     box(x, y, 13, 12, on ? 5 : 3);
@@ -120,6 +117,16 @@ export function draw(l: Layout, r: Round, active = -1, flash = false) {
           v = y + (items.length === 1 ? 4 : 2 + j * 5);
         box(u, v, 3, 3, tint);
       }
+    }
+  }
+  // The completed last board remains visible without a browser overlay.
+  if (cleared === total) {
+    for (let i = 0; i < 64; i++) {
+      const colour = l.colors[Math.floor(i * l.colors.length / 64)]!;
+      dot(i, 0, colour);
+      dot(i, 63, colour);
+      dot(0, i, colour);
+      dot(63, i, colour);
     }
   }
   return rows;

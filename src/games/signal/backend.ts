@@ -1,6 +1,7 @@
 import type { GameBackend } from '../../runtime/native-game-dispatcher.ts';
-import { apply, begin, campaign, complete, layout, signalSide, type Kind, type Round } from './round.ts';
+import { apply, begin, campaign, complete, layout, type Kind, type Round } from './round.ts';
 import { draw, palette } from './draw.ts';
+import { advanceFrames, depletedFrames, type Beat } from './animation.ts';
 
 // The optional single-room configuration is for paired laboratory trials.
 // The production dispatcher always starts a complete game.
@@ -18,15 +19,17 @@ export function createSignalBackend(kind: Kind, room?: { level: number; seed: nu
     current = begin(board);
     history = [];
   }
-  function observe(animation: number[][][] = []) {
-    const frame = draw(board, current),
-      done = cleared === size;
+  function render(active = -1, flash = false) {
+    return draw(board, current, active, flash, cleared, size);
+  }
+  function observe(animation: Beat[] = []) {
+    const frame = render(), done = cleared === size;
     const state = done ? 'WIN' : current.energy ? 'NOT_FINISHED' : 'GAME_OVER';
     return {
       frame,
-      enginePerceptions: { signalSide: signalSide(board, current) } as const,
-      frames: [...animation, frame],
-      frameDurationsMs: [...animation.map((_, i) => (i ? 380 : 130)), 0],
+      framesOnly: true,
+      frames: [...animation.map(beat => beat.frame), frame],
+      frameDurationsMs: [...animation.map(beat => beat.ms), 0],
       gameCode: kind,
       availableActionIds: state === 'NOT_FINISHED' ? [6] : [],
       state,
@@ -70,15 +73,28 @@ export function createSignalBackend(kind: Kind, room?: { level: number; seed: nu
         throw Error('Outside the board.');
       const index = board.points.findIndex(([l, t]) => x >= l && x < l + 13 && y >= t && y < t + 12);
       if (!current.available[index] || !current.energy || cleared === size) return observe();
-      const before = current;
-      history.push(before);
+      const animation: Beat[] = [{ frame: render(index), ms: 120 }];
+      history.push(current);
       current = apply(board, current, index);
-      const animation = [draw(board, before, index), draw(board, current, index, true)];
+      animation.push({frame: render(index, true), ms: 320});
       if (complete(board, current)) {
+        const previous = board;
         cleared = level;
+        const solved = render();
         if (level < size) {
           level++;
           reset();
+        }
+        animation.push(...advanceFrames(previous, solved, render(), cleared === size));
+      } else if (!current.energy) {
+        const empty = render();
+        // Laboratory rooms measure a single attempt. In the playable
+        // campaign a depleted relay board restarts for every controller.
+        if (kind === 'RLAI' && !room) {
+          reset();
+          animation.push(...depletedFrames(empty, render()));
+        } else {
+          animation.push(...depletedFrames(empty));
         }
       }
       return observe(animation);
