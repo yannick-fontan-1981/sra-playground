@@ -9,8 +9,10 @@ const dry = sha === 'development';
 assert.ok(dry ? code === 'RLAI' : /^[a-f0-9]{40}$/.test(sha));
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim();
 if (!dry) {
-  git('diff', '--exit-code', sha, '--', 'src');
-  git('diff', '--exit-code', 'ceee824cdb5e7df6437b0e262669d1c6de82a1fb', '--', 'src/games/signal');
+  assert.ok(['e8a4066a231b385ebe5bf7465cb7c35f050ae2ec','aaf1721e41efb2dc537ef673316ecb5e9c1617c6'].includes(sha));
+  git('diff','--exit-code','e8a4066a231b385ebe5bf7465cb7c35f050ae2ec','--','src',':(exclude)src/games/signal/draw.ts');
+  git('diff','--exit-code',process.argv[5]==='original'?'e8a4066a231b385ebe5bf7465cb7c35f050ae2ec':'aaf1721e41efb2dc537ef673316ecb5e9c1617c6','--','src/games/signal/draw.ts');
+  git('diff', '--exit-code', 'ceee824cdb5e7df6437b0e262669d1c6de82a1fb', '--', 'src/games/signal/round.ts','src/games/signal/backend.ts');
 }
 const digest = (x) => createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const modes = ['adaptive', 'direct', 'explore', 'fixed'];
@@ -44,7 +46,10 @@ async function run(room, policy) {
     assert.notEqual(ref, next);
     if (board.state === 'NOT_FINISHED') {
       const result = compareReturns(scene, a.index, belief, readChoices(board.frame), ref, next);
-      assert.ok(result.belief, JSON.stringify({ room, entry, verdicts: result.verdicts }));
+      if(!result.belief){
+        actions.push(entry);
+        return {initial,won:false,unreadable:true,actions};
+      }
       belief = result.belief;
       entry.retained = belief.models;
       if (a.informative) assert.equal(belief.models.length, 1);
@@ -87,6 +92,7 @@ const summary = {};
 for (const p of modes) {
   const stats = {
     wins: 0,
+    unreadable: 0,
     losses: 0,
     moves: 0,
     information: 0,
@@ -100,6 +106,7 @@ for (const p of modes) {
   for (const [i, { results: r }] of games.entries()) {
     const v = r[p],
       a = r.adaptive;
+    if(v.unreadable)stats.unreadable++;
     if (v.won) stats.wins++;
     else stats.losses++;
     stats.moves += v.actions.length;

@@ -129,7 +129,8 @@ for (const [i, ticket] of events.entries()) {
   const outcome = outcomes[i];
   assert.equal(outcome.sic_plan, 'sic-plan:' + ticket.plan);
   assert.equal(outcome.index, ticket.index);
-  const decision = outcome.resolutionObservation?.conditional;
+  const decision = agent.snapshot.trace.find(e=>e.kind==='sic_resolution_observation'&&e.observation_ref===outcome.observation_ref)?.facts?.conditional;
+  if(!decision)console.log('trace events', [...new Set(agent.snapshot.trace.map(t=>t.kind))].join(','));
   assert.equal(decision?.before, ticket.ref);
   assert.equal(decision?.after, outcome.observation_ref);
   if (!decision.boundary) assert.ok(Object.values(decision.verdicts).includes('confirmed'));
