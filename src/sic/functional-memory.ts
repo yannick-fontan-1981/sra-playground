@@ -5,6 +5,7 @@ import { checkSeries, learnSeries, type SeriesEvidence, type SeriesTest } from '
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 
 import { observeRole, type VisibleRole } from './visible-relations.ts';
+import { observeBoundary, type BoundaryMemory } from './boundary-test.ts';
 import { ControlMemory } from './control-memory.ts';
 
 type Scope = {universe_ref:string; focus:readonly number[]; boxes:readonly NativeBox[]};
@@ -20,7 +21,7 @@ export type ScopeQuestion = ReturnType<typeof scopeQuestion>;
 type Fact={owner:string;before:string;after:string;question:ScopeQuestion;frame:string;
   settled:boolean; frames:number; transient:boolean};
 export type SeriesSource={owner:string;role:SeriesEvidence;alternative?:SeriesEvidence;objection?:string};
-export type FunctionalView={role?:VisibleRole;controls?:ReturnType<ControlMemory['snapshot']>;tests:readonly Fact[];series?:SeriesSource;frame:string};
+export type FunctionalView={boundary?:BoundaryMemory;role?:VisibleRole;controls?:ReturnType<ControlMemory['snapshot']>;tests:readonly Fact[];series?:SeriesSource;frame:string};
 const same=(a:NativeRows,b:NativeRows)=>a.length===b.length&&a.every((row,y)=>
   row.length===b[y]!.length&&row.every((v,x)=>v===b[y]![x]));
 const state=(o:NativeObservation)=>JSON.stringify([o.level_epoch,o.levels_completed,o.state,o.frame_hash,
@@ -35,17 +36,19 @@ export class FunctionalMemory {
   private facts=new Map<string,Fact>();
   private series?:SeriesSource;
   private role?:VisibleRole;
+  private boundary?:BoundaryMemory;
   private controls=new ControlMemory();
   read(o:NativeObservation):FunctionalView|undefined{
     if(this.ref!==o.observation_ref||this.context!==state(o))return;
-    if(this.facts.size||this.series||this.controls.present||this.role)return {...(this.role?{role:this.role}:{}),controls:this.controls.snapshot(),tests:[...this.facts.values()],series:this.series,frame:o.frame_hash};
+    if(this.facts.size||this.series||this.controls.present||this.role||this.boundary)return {...(this.boundary?{boundary:{...this.boundary}}:{}),...(this.role?{role:this.role}:{}),controls:this.controls.snapshot(),tests:[...this.facts.values()],series:this.series,frame:o.frame_hash};
   }
   record(owner:string,question:ScopeQuestion|undefined,command:NativeCommand,
     before:NativeObservation,after:NativeObservation,rows:NativeRows,next:NativeRows,frames:readonly NativeRows[],trial?:SeriesTest){
     const prior=this.ref===before.observation_ref&&this.context===state(before);
+    this.boundary=observeBoundary(prior?this.boundary:undefined,command,before,after,rows,next);
     this.role=observeRole(prior?this.role:undefined,command,before,after,rows,next);
     this.controls.observe(prior,owner,command,before,after,rows,next,frames);
-    if(!this.role&&!question&&!trial&&!this.facts.size&&!this.series&&!this.controls.present)return;
+    if(!this.boundary&&!this.role&&!question&&!trial&&!this.facts.size&&!this.series&&!this.controls.present)return;
     this.ref=after.observation_ref;
     this.context=state(after);
     const priorSeries=prior?this.series:undefined;

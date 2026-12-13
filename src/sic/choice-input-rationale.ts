@@ -135,11 +135,23 @@ export function inputChoiceRationale(choice: ObservedCommandChoice, depth: numbe
     const test = choice.discrimination;
     if (depth || test.action !== choice.probe || test.original !== choice.alternative ||
         !evidence.includes(test.ref) || !evidence.includes(test.evidence)) return;
-    criterion = 'extension' in test ? 'input.discriminate_series' : 'input.discriminate_shape';
-    rank = relate('so', action('change', { subject: commandTerm(test.actionTested),
-      object: noun('board', { article: 'this' }), tense: 'past' }),
-      action('test', { subject: such('SIC'), object: shape(target,probe),
-        destination: { preposition: 'before', term: shape(peer,alternate) } }), 'comma');
+    if ('boundary' in test) {
+      const prior = commandTerm(test.actionTested);
+      const other = test.boundary.otherTest && commandTerm(test.boundary.otherTest);
+      if (!prior || (test.boundary.mode === 'probe' && !other)) return;
+      criterion = 'input.boundary_' + test.boundary.mode;
+      const regions = count('region', 2);
+      const fact = other ? action('leave', { subject: pair(prior,other), object: noun('board', { modifier:'settled' }),
+        state:'unchanged', tense:'past' }) : action('connect', { subject:prior, object:regions, tense:'past' });
+      rank = relate('so', fact, action('test', { subject:such('SIC'), object:shape(target,probe),
+        purpose:check(action('connect',{subject:probe, object:regions, tense:'can'})) }), 'comma');
+    } else {
+      criterion = 'extension' in test ? 'input.discriminate_series' : 'input.discriminate_shape';
+      rank = relate('so', action('change', { subject: commandTerm(test.actionTested),
+        object: noun('board', { article: 'this' }), tense: 'past' }),
+        action('test', { subject: such('SIC'), object: shape(target,probe),
+          destination: { preposition: 'before', term: shape(peer,alternate) } }), 'comma');
+    }
   } else if (choice.criterion === 'only') {
     rank = action('have', { subject: noun('comparison'), object: count('inputValue', 1, undefined, 'remaining') });
   } else if (choice.criterion === 'deferred') {
@@ -330,7 +342,8 @@ export function inputChoiceRationale(choice: ObservedCommandChoice, depth: numbe
         action('rank', { subject: noun('testOrder'), object: probe, state: 'first' }), 'comma');
     remaining = undefined;
   }
-  const expected = mixed ? sentences(
+  const expected = choice.discrimination && 'boundary' in choice.discrimination
+    ? check(action('connect',{subject:probe, object:count('region',2)})) : mixed ? sentences(
     action('compare',{object:pair(noun('position',{plural:true}),noun('appearance',{of:noun('shape',{modifier:'visible',plural:true})})),
       destination:{preposition:'after',term:probe}}),
     action('compare',{object:noun('animation'),destination:{preposition:'with',term:noun('board',{modifier:'settled'})}}),

@@ -59,7 +59,9 @@ export function explainInputChoice(choice: ObservedCommandChoice, depth: number,
     ? `The test order puts the larger visible shape first (${target.shape.area} versus ${peer.shape.area} pixels).`
     : `The test order breaks the tie by putting ${probe} first.`;
   const prior = change && addressedCommandLabel(change.action);
-  const comparison = choice.criterion === 'only' ? `${probe} is the only remaining input in this comparison at that distance.`
+  const testBoundary = choice.discrimination && 'boundary' in choice.discrimination;
+  const comparison = testBoundary ? `${probe} tests whether the mark between two separate regions can connect them.`
+    : choice.criterion === 'only' ? `${probe} is the only remaining input in this comparison at that distance.`
     : choice.criterion === 'deferred' && prior ? `${prior} changed the board. ${alternate} might undo that change, so SIC tests ${probe} first.`
     : choice.criterion === 'fewer_returns' ? `This comparison has counted fewer tests of ${probe} than ${alternate} (${choice.witnessedReturns} vs ${choice.alternativeReturns}).`
     : `${tied} ${visibleOrder}`;

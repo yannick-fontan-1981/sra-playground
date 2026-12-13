@@ -1,3 +1,4 @@
+import type { BoundaryTest } from './boundary-test.ts';
 import type { RoleTest } from './visible-relations.ts';
 import type { ControlTest } from './control-memory.ts';
 import type { SeriesTest } from './series-effect.ts';
@@ -11,7 +12,7 @@ export type ProbeOrder = {
 };
 export interface ObservedCommandChoice {
   readonly probe: string;
-  readonly discrimination?: ProbeComparison | SeriesTest | ControlTest | RoleTest;
+  readonly discrimination?: ProbeComparison | SeriesTest | ControlTest | RoleTest | BoundaryTest;
   readonly evidence?: readonly string[];
   readonly alternative?: string;
   readonly criterion: 'only' | 'deferred' | 'fewer_returns' | 'encounter_order';
@@ -52,7 +53,7 @@ export function rememberCommandReturn(graph: ObservedCommandGraph, source: strin
 export function observedCommandFrontier(graph: ObservedCommandGraph, current: string, actions: readonly string[], budget: number,
   actionsAt: (state: string) => readonly string[] = () => actions, deferProbe?: string,
   reportChoice?: (choice: ObservedCommandChoice, order: ProbeOrder) => void,
-  discriminate?: (tied: string[]) => ProbeComparison | SeriesTest | ControlTest | RoleTest | undefined) {
+  discriminate?: (tied: string[]) => ProbeComparison | SeriesTest | ControlTest | RoleTest | BoundaryTest | undefined) {
   type Route = { state: string; first: Transition | null; depth: number };
   const queue: Route[] = [{ state: current, first: null, depth: 0 }];
   const seen = new Set([current]);

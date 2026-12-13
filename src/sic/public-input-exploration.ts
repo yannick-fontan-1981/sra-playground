@@ -37,6 +37,7 @@ import { navigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
 import { measureComponentTranslations } from './observed-translation.ts';
 import { componentCenterPoint } from './interior-shape-targets.ts';
+import { testBoundary } from './boundary-test.ts';
 import { compareControls } from './control-memory.ts';
 import type { SeriesSource } from './functional-memory.ts';
 import { checkSeries, compareSeries, learnSeries, type SeriesEvidence, type SeriesTest } from './series-effect.ts';
@@ -1398,7 +1399,9 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
               ?? (foreign && foreign.owner!==publicInputExplorationId ? sharedSeriesTest(foreign,tied,candidates,source,rows) : undefined)
               ?? compareProbeClasses(tied, candidates, local.transitions, source, lastChange)
               ?? compareControls(memory?.controls, publicInputExplorationId, rows, tied, candidates)
-              ?? compareVisibleRole(memory?.role, tied, candidates) : undefined));
+              ?? compareVisibleRole(memory?.role, tied, candidates)
+              ?? (observation.available_action_refs.every(k => k === 'ACTION6' || k === 'ACTION7')
+                ? testBoundary(memory?.boundary, tied, local.transitions, source, rows) : undefined) : undefined));
       const offer = frontier && candidates.get(frontier.action);
       if (!offer) return null;
       const selectedOutline = frontier === outlineProbe ? outline : undefined;
@@ -1858,6 +1861,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         ...(panelBounds ? { panel: panelBounds } : {}), ...(panelTest ? { panelTest: testKey(frontier.action) } : {}),
         ...(contextualCommand && (walk || comparison || revealedControl || mechanism || programming || terrainStep)
           ? { panelContinuation: true as const } : {}),
+        ...(inputChoice?.discrimination && 'boundary' in inputChoice.discrimination ? { boundaryTest:inputChoice.discrimination } : {}),
         ...(inputChoice?.discrimination && 'shift' in inputChoice.discrimination ? {roleTest:inputChoice.discrimination} : {}),
         ...(inputChoice?.discrimination && 'extension' in inputChoice.discrimination ? { seriesTest: inputChoice.discrimination } : {}),
         ...(inputChoice && !frontier.depth && !panel && visibleControl(offer) ? { testedControl: visibleControl(offer) } : {}),
