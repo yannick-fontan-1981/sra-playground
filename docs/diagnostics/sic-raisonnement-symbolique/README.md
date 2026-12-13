@@ -2,6 +2,8 @@
 
 **Pilotage du 12 décembre 2026 · [RS-04 — Faire intervenir les cohérences avant le choix](RS-04.md)**
 
+**[RS-04D · SS11 L6 depuis L1](rs04/ss11/README.md)** — Le pilote obtient six crédits en 214 gestes. Les effets isolés coûtent 69 gestes au L6, leur arbitrage conjoint en coûte 34. Les neuf variantes sont créditées, dont une sans plan avec les effets isolés. Le lecteur, les limites du transfert et les preuves sont décrits dans le bilan. Le site reste inchangé.
+
 **[RS-04C · SS10 terminé sur le banc](rs04/ss10/README.md)** — Les huit crédits depuis L1 coûtent 615 gestes. Le L8 en demande 153 sous plafond expérimental de 160. Deux retraits échouent. Les hypothèses se transfèrent à deux variantes proches et une autre géométrie reste sans plan. L’arbitrage sur le L7 retrouve les 164 variantes avec cinq dépassements de budget de recherche. SS11 conserve ses cinq crédits. Le site reste inchangé.
 
 **[Verdict RS-04B](rs04/transfert/README.md).** La priorité locale avec décomposition d’une entrée suivie d’une poussée passe de 156 à 164 crédits sur 164 variantes de SS10 L7. Sur les niveaux officiels, le bras de secours maintient 82 gestes dont 59 continus au L7 et 40 dont 27 continus sur SS11 L5. Ces résultats concernent deux configurations distinctes. Leur arbitrage est étudié dans RS-04C. La version 398 reste publiée.
