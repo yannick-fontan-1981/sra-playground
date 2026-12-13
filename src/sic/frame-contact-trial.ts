@@ -212,7 +212,7 @@ export function createFrameContactTrial(): NativeFamily<ContactProposal> {
       const ref = observation.observation_ref;
       if (next) {
         const choice = next.choice;
-        const evidence = [...new Set([ref, ...(choice.pressure?.roleRefs ?? []), ...(choice.pressure?.returnRefs??[])])];
+        const evidence = [...new Set([ref, ...(choice.pressure?.roleRefs ?? []), ...(choice.pressure?.returnRefs??[]), ...(choice.pressure?.information?.evidence ?? [])])];
         const pointBinding = choice.point ? await ObservedInputDomain.makeLocusWitness(observation, rows, choice.point,
           { reason: choice.question, evidence: [ref] }) : null;
         const data: NativeCommand['data'] = choice.point ? { x: choice.point[0], y: choice.point[1] } : {};

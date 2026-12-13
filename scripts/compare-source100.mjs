@@ -356,7 +356,7 @@ async function run(code, games) {
         dispatchedGrid = captureGridContinuity(agent.snapshot.proposal, pendingTicket, previous.frame);
       if (executedTickets && pendingPlan?.family === 'sic_test_opening_sprite_contact') {
         const pressure = agent.snapshot.proposal?.discoveryFollowUp?.choice?.pressure;
-        if (pressure) dispatchedPressure = { kind: pressure.kind, role: pressure.role, roleRefs: pressure.roleRefs, plates: pressure.plates.length };
+        if (pressure) dispatchedPressure = { kind: pressure.kind, role: pressure.role, roleRefs: pressure.roleRefs, plates: pressure.plates.length, ...(pressure.information ? {information: pressure.information} : {}) };
       }
       if (executedTickets && plan?.family==='sic_observed_actor_composition') {
         const proposal = agent.snapshot.proposal;
