@@ -1,0 +1,210 @@
+[
+  {
+    "sequence": 311,
+    "level": 8,
+    "field": "result",
+    "previous": "Prewritten explanation · The visible rail connections changed. The next move is checked against the new connections.",
+    "text": "The vertical support slid from (32, 5) to (38, 5). Its tip moved from (32, 17) to (38, 17). The handle now covers (41, 5), so its edge alone cannot confirm a new connection. As predicted, all the cubes and the horizontal support stayed in place. The vertical support still lacks the required first cube (red).",
+    "digest": "a0bbe49cc86a5e8a1d01e9d90594c23fbadc5f49dd4e4f4344267b8151324b74"
+  },
+  {
+    "sequence": 312,
+    "level": 8,
+    "field": "result",
+    "previous": "Prewritten explanation · The visible rail connections changed. The next move is checked against the new connections.",
+    "text": "The vertical support stayed anchored at (38, 5). Its tip moved from (38, 17) to (38, 23). The rail marks stayed the same, including the one at (35, 5). As predicted, all the cubes and the horizontal support stayed in place. The vertical support still lacks the required first cube (red).",
+    "digest": "f3c90ec1482e1a2e44b0dc4b8d906dae7ae1f87d383dfe8a2ffa7fd573b0b474"
+  },
+  {
+    "sequence": 318,
+    "level": 8,
+    "field": "result",
+    "previous": "Prewritten explanation · The visible rail connections changed. The next move is checked against the new connections.",
+    "text": "The horizontal support slid from (8, 29) to (8, 35). Its tip moved from (14, 29) to (14, 35). The handle now covers (8, 38), so its edge alone cannot confirm a new connection. As predicted, the blue cube landed at (14, 35). The vertical support and the other 3 cubes stayed in place. From the horizontal base, only the first cube matches the target order (blue then green).",
+    "digest": "256a683de690550f39cec8c9b24f21d44b221c59359584d365df02ef2b1dd828"
+  },
+  {
+    "sequence": 319,
+    "level": 8,
+    "field": "result",
+    "previous": "Prewritten explanation · The visible rail connections changed. The next move is checked against the new connections.",
+    "text": "The horizontal support stayed anchored at (8, 35). Its tip moved from (14, 35) to (20, 35). The rail marks stayed the same, including the one at (8, 32). The cubes landed as predicted — blue at (20, 35) and red at (26, 35). The vertical support and the other 2 cubes stayed in place. From the horizontal base, only the first cube matches the target order (blue then green).",
+    "digest": "0252abdbf7ac4c431f584e95e43842a4b86778706b2b960f419df11fba8f1439"
+  },
+  {
+    "sequence": 320,
+    "level": 8,
+    "field": "result",
+    "previous": "Prewritten explanation · The visible rail connections changed. The next move is checked against the new connections.",
+    "text": "The horizontal support stayed anchored at (8, 35). Its tip moved from (20, 35) to (26, 35). The rail marks stayed the same, including the one at (8, 32). The cubes landed as predicted — blue at (26, 35) and red at (32, 35). The vertical support and the other 2 cubes stayed in place. From the horizontal base, only the first cube matches the target order (blue then green).",
+    "digest": "7efd861970edf24c8c0bfda29e0f97aa02ce4a29235cb0da1ae0e9d10fb4b19a"
+  },
+  {
+    "sequence": 321,
+    "level": 8,
+    "field": "result",
+    "previous": "Prewritten explanation · The visible rail connections changed. The next move is checked against the new connections.",
+    "text": "The horizontal support stayed anchored at (8, 35). Its tip moved from (26, 35) to (32, 35). The rail marks stayed the same, including the one at (8, 32). The cubes landed as predicted — blue at (32, 35) and red at (38, 35). The vertical support and the other 2 cubes stayed in place. From the horizontal base, only the first cube matches the target order (blue then green).",
+    "digest": "052e31c7a7fe1e2239723de9e5d779416253dc4de40371c0268ac8f7b54e458b"
+  },
+  {
+    "sequence": 323,
+    "level": 8,
+    "field": "result",
+    "previous": "Prewritten explanation · The visible rail connections changed. The next move is checked against the new connections.",
+    "text": "The vertical support slid from (26, 5) to (32, 5). Its tip moved from (26, 23) to (32, 23). The rail marks stayed the same, including the one at (29, 5). As predicted, all the cubes and the horizontal support stayed in place. The vertical support still lacks the required first cube (red).",
+    "digest": "47dcbdf6fa65ab0632adcd13524c43fa0c198fb86859fc73d30f55b252d56e37"
+  },
+  {
+    "sequence": 324,
+    "level": 8,
+    "field": "result",
+    "previous": "Prewritten explanation · The visible rail connections changed. The next move is checked against the new connections.",
+    "text": "The vertical support slid from (32, 5) to (38, 5). Its tip moved from (32, 23) to (38, 23). The handle now covers (41, 5), so its edge alone cannot confirm a new connection. As predicted, all the cubes and the horizontal support stayed in place. The vertical support still lacks the required first cube (red).",
+    "digest": "d3a4f6b5aedc504dff36ecf25750b2253099e05fac7ecd1f7553b418a688af84"
+  },
+  {
+    "sequence": 325,
+    "level": 8,
+    "field": "result",
+    "previous": "Prewritten explanation · The visible rail connections changed. The next move is checked against the new connections.",
+    "text": "The vertical support stayed anchored at (38, 5). Its tip moved from (38, 23) to (38, 29). The rail marks stayed the same, including the one at (35, 5). As predicted, all the cubes and the horizontal support stayed in place. The vertical support still lacks the required first cube (red).",
+    "digest": "ef9dae62afd6e1ab290451e4d6644767bd0269d3b1d7ca21dc50c2ee67a915ee"
+  },
+  {
+    "sequence": 326,
+    "level": 8,
+    "field": "result",
+    "previous": "Prewritten explanation · The visible rail connections changed. The next move is checked against the new connections.",
+    "text": "The vertical support stayed anchored at (38, 5). Its tip moved from (38, 29) to (38, 35). The rail marks stayed the same, including the one at (35, 5). As predicted, the red cube landed at (38, 41). The horizontal support and the other 3 cubes stayed in place. The vertical support still lacks the required first cube (red).",
+    "digest": "ca7319eaa7c3c6d8e2c66597f99058f47a54ca37a45e2a8e100fcc1bb49bd24c"
+  },
+  {
+    "sequence": 327,
+    "level": 8,
+    "field": "result",
+    "previous": "Prewritten explanation · The visible rail connections changed. The next move is checked against the new connections.",
+    "text": "The vertical support stayed anchored at (38, 5). Its tip moved from (38, 35) to (38, 41). The rail marks stayed the same, including the one at (35, 5). As predicted, the red cube landed at (38, 47). The horizontal support and the other 3 cubes stayed in place. The vertical support still lacks the required first cube (red).",
+    "digest": "e8c4e7d155579fdeca17e48fc36d0f6a0c3ec1dfda94a663b28512c18696167c"
+  },
+  {
+    "sequence": 328,
+    "level": 8,
+    "field": "result",
+    "previous": "Prewritten explanation · The visible rail connections changed. The next move is checked against the new connections.",
+    "text": "The vertical support stayed anchored at (38, 5). Its tip moved from (38, 41) to (38, 47). The rail marks stayed the same, including the one at (35, 5). As predicted, all the cubes and the horizontal support stayed in place. From the vertical base, only the first cube matches the target order (red then orange).",
+    "digest": "57f691831f16b9ecc0233d18055863b2da7de271d3220b2f01ea0560c13aa643"
+  },
+  {
+    "sequence": 329,
+    "level": 8,
+    "field": "result",
+    "previous": "Prewritten explanation · The visible rail connections changed. The next move is checked against the new connections.",
+    "text": "The vertical support stayed anchored at (38, 5). Its tip moved from (38, 47) to (38, 41). The rail marks stayed the same, including the one at (35, 5). As predicted, the red cube landed at (38, 41). The horizontal support and the other 3 cubes stayed in place. From the vertical base, only the first cube matches the target order (red then orange).",
+    "digest": "6220f8e4a1eefed1017dc74291166a6dffde64257fefb4fbfd30b4e7febbb80e"
+  },
+  {
+    "sequence": 330,
+    "level": 8,
+    "field": "result",
+    "previous": "Prewritten explanation · The visible rail connections changed. The next move is checked against the new connections.",
+    "text": "The vertical support stayed anchored at (38, 5). Its tip moved from (38, 41) to (38, 35). The rail marks stayed the same, including the one at (35, 5). As predicted, the red cube landed at (38, 35). The horizontal support and the other 3 cubes stayed in place. From the vertical base, only the first cube matches the target order (red then orange).",
+    "digest": "90d47de19cde69df4333559216f50a0f038da7bd41c3f00eda01bc0173d988ee"
+  },
+  {
+    "sequence": 331,
+    "level": 8,
+    "field": "result",
+    "previous": "Prewritten explanation · The visible rail connections changed. The next move is checked against the new connections.",
+    "text": "The vertical support slid from (38, 5) to (32, 5). Its tip moved from (38, 35) to (32, 35). When the handle moved away, no rail mark remained at (41, 5). The cubes landed as predicted — blue at (26, 35) and red at (32, 35). The horizontal support and the other 2 cubes stayed in place. From the vertical base, only the first cube matches the target order (red then orange).",
+    "digest": "cb7503623bcadaabeb64015d360de4912e8ba4ec94044e2fd5dcbe8c6476a72e"
+  },
+  {
+    "sequence": 334,
+    "level": 8,
+    "field": "result",
+    "previous": "Prewritten explanation · The visible rail connections changed. The next move is checked against the new connections.",
+    "text": "The vertical support slid from (32, 5) to (38, 5). Its tip moved from (32, 47) to (38, 47). The handle now covers (41, 5), so its edge alone cannot confirm a new connection. The cubes landed as predicted — green at (38, 47) and red at (38, 35). The horizontal support and the other 2 cubes stayed in place. From the vertical base, only the first cube matches the target order (red then orange).",
+    "digest": "2630d1b659188640b5d9f5072e3d06359bd737bcadddad7d601b7eb6a25943a0"
+  },
+  {
+    "sequence": 335,
+    "level": 8,
+    "field": "result",
+    "previous": "Prewritten explanation · The visible rail connections changed. The next move is checked against the new connections.",
+    "text": "The vertical support stayed anchored at (38, 5). Its tip moved from (38, 47) to (38, 41). The rail marks stayed the same, including the one at (35, 5). The cubes landed as predicted — green at (38, 41) and red at (38, 29). The horizontal support and the other 2 cubes stayed in place. From the vertical base, only the first cube matches the target order (red then orange).",
+    "digest": "983d6a52ba4cefb78bcf2c4279cea506a4bbfd577be9ca62aabeffcdc67b0423"
+  },
+  {
+    "sequence": 336,
+    "level": 8,
+    "field": "result",
+    "previous": "Prewritten explanation · The visible rail connections changed. The next move is checked against the new connections.",
+    "text": "The vertical support stayed anchored at (38, 5). Its tip moved from (38, 41) to (38, 35). The rail marks stayed the same, including the one at (35, 5). The cubes landed as predicted — green at (38, 35) and red at (38, 23). The horizontal support and the other 2 cubes stayed in place. From the vertical base, only the first cube matches the target order (red then orange).",
+    "digest": "8b68c1403bdff2f57fcffe0e55e873a6033428b016aad000dd9347b9692f558a"
+  },
+  {
+    "sequence": 339,
+    "level": 8,
+    "field": "result",
+    "previous": "Prewritten explanation · The visible rail connections changed. The next move is checked against the new connections.",
+    "text": "The vertical support slid from (32, 5) to (38, 5). Its tip moved from (32, 29) to (38, 29). The handle now covers (41, 5), so its edge alone cannot confirm a new connection. As predicted, the red cube landed at (38, 17). The horizontal support and the other 3 cubes stayed in place. From the vertical base, only the first cube matches the target order (red then orange).",
+    "digest": "fdba8a16690ad72f9c3fd5c6fc651ca9303dbefa5faed42bc0ee8e50b8fb7eeb"
+  },
+  {
+    "sequence": 341,
+    "level": 8,
+    "field": "result",
+    "previous": "Prewritten explanation · The visible rail connections changed. The next move is checked against the new connections.",
+    "text": "The horizontal support slid from (8, 35) to (8, 29). Its tip moved from (32, 35) to (32, 29). When the handle moved away, no rail mark remained at (8, 38). The cubes landed as predicted — blue at (26, 29) and green at (32, 29). The vertical support and the other 2 cubes stayed in place. From the horizontal base, the full sequence matches the target order (blue then green).",
+    "digest": "56cf35a198c25271d8f126d23e1a21d4da031dcf6e55457e6094ab86905dc98c"
+  },
+  {
+    "sequence": 342,
+    "level": 8,
+    "field": "result",
+    "previous": "Prewritten explanation · The visible rail connections changed. The next move is checked against the new connections.",
+    "text": "The horizontal support stayed anchored at (8, 29). Its tip moved from (32, 29) to (38, 29). The rail marks stayed the same, including the one at (8, 26). As predicted, all the cubes and the vertical support stayed in place. From the horizontal base, the full sequence matches the target order (blue then green).",
+    "digest": "fb1f1c2f3f988244b65bd5517ac894b3ca3ea1b8cc70050b9071ef5a2a7e1d0a"
+  },
+  {
+    "sequence": 343,
+    "level": 8,
+    "field": "result",
+    "previous": "Prewritten explanation · The visible rail connections changed. The next move is checked against the new connections.",
+    "text": "The horizontal support stayed anchored at (8, 29). Its tip moved from (38, 29) to (44, 29). The rail marks stayed the same, including the one at (8, 26). As predicted, the orange cube landed at (50, 29). The vertical support and the other 3 cubes stayed in place. From the horizontal base, the full sequence matches the target order (blue then green).",
+    "digest": "836e04c8c980fc2c06e4cb2fdfd4e129027c3e54896476a1123e9f7c2bbacd05"
+  },
+  {
+    "sequence": 344,
+    "level": 8,
+    "field": "result",
+    "previous": "Prewritten explanation · The visible rail connections changed. The next move is checked against the new connections.",
+    "text": "The horizontal support stayed anchored at (8, 29). Its tip moved from (44, 29) to (50, 29). The rail marks stayed the same, including the one at (8, 26). As predicted, all the cubes and the vertical support stayed in place. From the horizontal base, the full sequence matches the target order (blue then green).",
+    "digest": "2d2e89d9705c2055797a50a3b971db9dab27af934a7c2108f8cfd0c6706e3320"
+  },
+  {
+    "sequence": 345,
+    "level": 8,
+    "field": "result",
+    "previous": "Prewritten explanation · The visible rail connections changed. The next move is checked against the new connections.",
+    "text": "The horizontal support stayed anchored at (8, 29). Its tip moved from (50, 29) to (44, 29). The rail marks stayed the same, including the one at (8, 26). The cubes landed as predicted — blue at (20, 29), green at (26, 29), and orange at (44, 29). The vertical support and the remaining cube stayed in place. From the horizontal base, the full sequence matches the target order (blue then green).",
+    "digest": "369944da65ba1a6537e91c11c8c9be70c53522cbe397d2b7417a9b601f48c2ba"
+  },
+  {
+    "sequence": 346,
+    "level": 8,
+    "field": "result",
+    "previous": "Prewritten explanation · The visible rail connections changed. The next move is checked against the new connections.",
+    "text": "The horizontal support slid from (8, 29) to (8, 35). Its tip moved from (44, 29) to (44, 35). The handle now covers (8, 38), so its edge alone cannot confirm a new connection. The cubes landed as predicted — blue at (20, 35), green at (26, 35), and orange at (44, 35). The vertical support and the remaining cube stayed in place. From the horizontal base, the full sequence matches the target order (blue then green).",
+    "digest": "f55f23bd85ed08b1dc3e7cebcef3b35a8306ee72b6524b42162097e0b1609fcc"
+  },
+  {
+    "sequence": 347,
+    "level": 8,
+    "field": "result",
+    "previous": "Prewritten explanation · The visible rail connections changed. The next move is checked against the new connections.",
+    "text": "The horizontal support stayed anchored at (8, 35). Its tip moved from (44, 35) to (38, 35). The rail marks stayed the same, including the one at (8, 32). The cubes landed as predicted — blue at (14, 35), green at (20, 35), and orange at (38, 35). The vertical support and the remaining cube stayed in place. From the horizontal base, the full sequence matches the target order (blue then green).",
+    "digest": "b14e15a6fd68e9f904daf8c0e2e554ddbe72b9212c118fa4bb7ec02a66a0041d"
+  }
+]

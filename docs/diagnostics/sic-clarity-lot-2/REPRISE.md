@@ -1,3 +1,35 @@
+# C16 · PR #351, vérification des parcours et du résumé
+
+Le candidat de production 3871742648dfc2fdc4c14528bc12e6dd99a7178e a passé 49158309347, archive 16694892182. Source et signatures identiques pour la suite. Les contrôles historiques C13/C14 avaient déjà échoué sur la synchronisation (registre exact 4bbcdcaf, ancien verrou 45fca624). La vérification en deux temps de C16 passe sur les sources historiques et contemporaines, dont 56 contrôles de producteurs. Aucun registre existant modifié.
+
+- Base 563bdab7d91f5842d562db03939baeca4e0ebb85, 49157094641 / 16695721167. 143 victoires, 3 783 gestes. Les 18 parcours stables reproduisent exactement C15. Quatre parcours ont changé sur main, dont CONN 66 → 45. Le test F historique les refuse. La nouvelle comparaison vérifie chaque plafond F et exige les mêmes décisions, commandes, effets et preuves que sur le parcours synchronisé.
+- Dans 49158309266, groupe 5, les 159 champs RECR sont identiques une fois sérialisés. Le navigateur expose une propriété variant indéfinie pour les 147 champs préécrits et JSON l’omet. Le collecteur conserve désormais cette propriété uniquement si l’attribut existe. Les valeurs présentes, y compris vides, restent comparées exactement. Relancer le collecteur corrigé avant intégration. Ne créditer à C16 que les changements à trajectoire constante.
+
+# C16 · Deux séries SK48 soumises à qualification
+
+- Synchronisation 563bdab7d91f5842d562db03939baeca4e0ebb85, run 49157094641. Les reçus révèlent de nouveaux parcours de main. RECR 134 → 53, CATR 121 → 119, UPST 72 → 71. Comparer les rendus non alignables à un deuxième Chromium sur la source synchronisée. Conserver F pour les plafonds et les divergences historiques.
+- Sur 28 signaux, 6 gestes prioritaires et 20 autres déplacements sont justifiés par le même lecteur. A322 et A340 changent la sélection. Ils restent orange, comme A124/157/158/261. A333 reste qualifié. Contrôles locaux C15 et C16 réussis, typage réussi.
+- Valider les reçus, les témoins et les registres dans le workflow C16 et le navigateur dans le workflow ordinaire. Sur main, C16 doit produire un nouveau dist.tar et le contrôler en Chromium avant publication.
+
+# C16 · Synchronisation et mesure initiale
+
+Branche codex/sic-clarity-lot-2. Fusion de main 49a59e1ad77339e3e983338f3fdd2001610330c3 avec 1603b615. Les seuls écarts à main sont les sept fichiers documentaires C15. Site observé v407, source 1f2e2f66807f108048ad1d6deff7cb415832bb49. Mesurer les 22 jeux par rapport aux rendus 16656413737 avant de compter tout gain. Étudier uniquement les connexions SK48 L8. Le ticket compare à sa scène initiale, comparer aussi les deux images consécutives avant toute affirmation de changement.
+
+# C15 · Livrée et vérifiée sur le domaine privé en v400
+
+[Livraison](delivery/site-400/README.md) · [Bilan](campaign-15/BILAN.md) · [Scores](campaign-15/qualification.json) · [Contrôles](delivery/site-400/controls.json).
+
+- #339, tête 61d42d23e0190ee709e592e76747c68f32ce8a7a, intégration d1d623beb6d42fd407e46dc4c655a24e5fe2fdc1, source privée f284eb108b69bdce86ac5a36ddf338b8eb15160f, arbre 9825324def5409b55956411d8c3715beb794eb31. Rebuild 49068268420 / 16656019903, continuité 49068268450, strict 49068268446 / 16657173150 réussis.
+- 22 jeux, 143 niveaux, 3 888 actions, 10 455 composés et 1 209 orange, dont 398 Why, 109 Check et 702 Observed. Seul gain C15, 35 Observed SK48. Chrome sur le domaine privé depuis L1, WIN 8/8, 348 gestes, 963 composés, 81 orange, 4,6/5 après réévaluation. Les 21 autres notes sont reconduites.
+- Repartir de la branche documentaire et recontrôler main et Sites. #341 intégrée après v400 à d6afd73d8bf48a63f8d5073f11db4c74e11eb332. Préserver les ajouts temporels et rebaser les mesures sans toucher aux signatures historiques. Prochaine cible proposée, SK48 L8, 28 Observed de connexions de rails, d’abord A311, A312 et A318–321. La v401, source 5f7259cf31437ff830a35265fb4c9160bd074096, a ensuite été vérifiée directement pour SK48, aucun écart sur les 348 triplets ni leurs références. Aucun travail C16 engagé.
+
+# C15 · PR #339 fusionnée · Reconstruction après intégration
+
+[Bilan](campaign-15/BILAN.md) · [Contrôles et scores](campaign-15/qualification.json).
+
+- Main d1d623beb6d42fd407e46dc4c655a24e5fe2fdc1, tête 61d42d23e0190ee709e592e76747c68f32ce8a7a, même arbre 9825324def5409b55956411d8c3715beb794eb31. 10 455 composés, 1 209 orange. SK48 963 composés et 81 orange. Aucun autre changement d’affichage.
+- Reconstruction intégrée 49068268420, rejeux 49068268446 et continuité 49068268450. Comparer les 512 fichiers à l’archive 16655592100 avant de publier avec les mêmes droits. Vérifier le résumé SK48 sur le site et conserver séparément les reçus HTTP et Chromium.
+
 # C15 · Synchronisation finale de la PR #339 avec HANO
 
 - La PR #338 a livré le lot 4 en v399 pendant la qualification. Main `86d017595074beaf93dee3e555c12a16639c9ad1` et la source Sites `26d301ba913635811116e76fbf7569f1699e7c48` partagent l'arbre `61b1c163f767a3df2853ce6d5297c34718e8bc80`. Les 21 fichiers intégrés sont disjoints du lot 2. Les 180 admissions HANO sont conservées, sans gain pour le lot 2.

@@ -1,6 +1,7 @@
 // Live ordinary SIC, independently of the historical review routes.
 // Usage: node ordinary.mjs plan [10] | run OUT [all|CODE,CODE] [--site [--auth-stdin]] | collect OUT [all|CODE,CODE]
 // Optional C13_DIR contains browser/viewer.json and field-review-viewer.json from artifact 16539490157.
+import { synchronized, head as syncHead } from '../campaign-16/synced.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
@@ -19,6 +20,8 @@ const json = file => JSON.parse(readFileSync(file));
 const write = (name, data) => writeFileSync(join(out,name+'.json'),JSON.stringify(data,null,2)+'\n');
 const file = path => existsSync(path) ? json(path) :
   JSON.parse(execFileSync('git',['show','HEAD:'+path],{maxBuffer:8*1024*1024}));
+const contacts = [15,16].flatMap(n=>json(fileURLToPath(new URL('../campaign-'+n+'/verdicts.json',import.meta.url))));
+const railLinks = json(fileURLToPath(new URL('../campaign-16/links.json',import.meta.url)));
 const baseline = file('docs/diagnostics/sic-clarity-lot-2/campaign-2/baseline.json').rows;
 const games = baseline.map(x => x.game).sort();
 const scope = csv==='all' ? games : csv.split(',');
@@ -275,7 +278,7 @@ async function transportProof(page,report) {
     return row(n);
   };
   report.transport=[];
-  const targets=contact ? [...json(fileURLToPath(new URL('../campaign-15/verdicts.json',import.meta.url))).map(x=>x.sequence),124,157,158,261] : [21,25,26,29,55];
+  const targets=contact ? [...contacts.map(x=>x.sequence),124,157,158,261,322,340] : [21,25,26,29,55];
   for(const n of targets){
     const source=await jump(n);
     const panels=source.locator(':scope > details[data-sic-phase]').filter({has:page.locator('canvas')});
@@ -301,7 +304,7 @@ async function transportProof(page,report) {
     if(contact){
       // Use the actual Go to action form and the rendered proof buttons. Each
       // click must focus the right action on the level of the cited observation.
-      const expected=json(fileURLToPath(new URL('../campaign-15/links.json',import.meta.url)))[n];
+      const expected=railLinks[n]??json(fileURLToPath(new URL('../campaign-15/links.json',import.meta.url)))[n];
       assert.deepEqual(links.map(l=>[l.label,l.ref]).sort(),expected.map(x=>x.slice(0,2)).sort(),n+' cited observations');
       for(const link of links){
         // A transition belongs to the last action of its source level even
@@ -353,11 +356,14 @@ async function transportProof(page,report) {
     }
   }
   if(contact){
-    for(const n of [124,157,158,261])assert.ok(report.rows[n-1].fields[2].orange);
-    assert.equal(report.transport.flatMap(p=>p.links).length,436);
+    for(const n of [124,157,158,261,322,340])assert.ok(report.rows[n-1].fields[2].orange);
+    const previous=report.transport.filter(p=>!railLinks[p.action]);
+    assert.equal(previous.flatMap(p=>p.links).length,436);
+    assert.equal(report.transport.flatMap(p=>p.links).length,436+356);
     assert.deepEqual(report.transport.find(p=>p.action===158).links.map(l=>l.label),
       ['Level 5, action 157','Level 1, action 4','Level 1, action 3','Level 1, action 2','Level 1, action 1','Board before action 1 · level 1']);
-    assert.equal(report.transport.flatMap(p=>p.links).filter(l=>/^Action [0-9]+$/.test(l.label)).length,208);
+    assert.equal(previous.flatMap(p=>p.links).filter(l=>/^Action [0-9]+$/.test(l.label)).length,208);
+    assert.equal(report.transport.flatMap(p=>p.links).filter(l=>/^Action [0-9]+$/.test(l.label)).length,208+214);
     for(const p of report.transport)assert.ok(p.images.length>=3&&p.images.every(i=>i.visible&&i.nonuniform)&&p.links.length&&p.links.every(l=>l.focus),'SK48 panels '+p.action);
   }else assert.ok(report.rows[25].fields[2].orange);
   console.log(report.game+'_PROOF',JSON.stringify(report.transport.map(r=>[r.action,r.images.length,r.links.length])));
@@ -434,7 +440,14 @@ async function triplet(page,report) {
 // Active and scored milliseconds are from the F native run. The ordinary UI
 // exposes commands, completions and display counts, not the native scoring clock.
 async function inspect(page,base,report,prior) {
-  const game=report.game, f=reference(game);
+  const game=report.game, f=synchronized(reference(game),process.env.C16_BASE);
+  if (f.previousTrace) {
+    report.changedFromF=f.previousTrace;
+    report.c13Compared=false;
+    // There is no C13 action-by-action alignment for a different path.
+    // Compare the full triplets to a second browser on the synchronized source.
+    prior=undefined;
+  }
   report.reference={sourceSha:f.sourceSha,trace:f.trace,
     levels:f.levelStats.map(({level,actions,activeMs,scoredMs,budget,prefixHash})=>
       ({level,actions,activeMs,scoredMs,budget,prefixHash}))};
@@ -483,7 +496,10 @@ async function inspect(page,base,report,prior) {
         fields:Array.from(row.querySelectorAll('[data-sic-explanation-field]'),node=>({
           field:node.dataset.sicExplanationField,status:node.dataset.sicExplanation,
           caption:node.parentElement.querySelector('.sic-resolution-field')?.textContent,
-          variant:node.dataset.sicReviewVariant,text:node.textContent,color:getComputedStyle(node).color,
+          // Match JSON's representation of a missing optional variant.
+          // Keep even an empty attribute distinct from an absent attribute.
+          ...(node.hasAttribute('data-sic-review-variant') ? {variant:node.dataset.sicReviewVariant} : {}),
+          text:node.textContent,color:getComputedStyle(node).color,
           visible:node.getClientRects().length>0&&node.checkVisibility(),
           composed:node.dataset.sicComposition==='clause',orange:node.classList.contains('sic-prewritten-explanation')
         }))
@@ -550,16 +566,23 @@ async function inspect(page,base,report,prior) {
       }
     }
     if (game==='SK48') {
-      for(const x of json(fileURLToPath(new URL('../campaign-15/verdicts.json',import.meta.url)))){
+      for(const x of contacts){
         const f=report.rows[x.sequence-1].fields[2];
         assert.equal(f.status,'composed_qualified',game+' '+x.sequence);
         assert.equal(f.variant,'reading-'+x.digest);
+        assert.equal(f.text,x.text,game+" A"+x.sequence+" signed Observed");
         reviewed.push(x);
       }
       reviewed.sort((a,b)=>a.sequence-b.sequence||channels.indexOf(a.field)-channels.indexOf(b.field));
     }
     assert.deepEqual(report.delta.map(x=>[x.at,x.level,x.before.text,x.after.text]),
       reviewed.map(x=>[game+'/'+x.sequence+'/'+x.field,x.level,x.previous,x.text]),game+' reviewed texts');
+  }
+  if (f.previousTrace && sha!==syncHead) {
+    const base=json(join(process.env.C16_BASE,game+'-synced.json'));
+    assert.ok(base.verified && base.sha===syncHead && base.reference.trace===f.trace);
+    assert.deepEqual(report.rows,base.rows,game+' changed on the synchronized path');
+    report.syncedCompared=true;
   }
   await triplet(page,report);
   await transportProof(page,report);
@@ -665,7 +688,8 @@ function collect() {
     assert.ok(r.verified && r.game===scope[i] && r.sha===sha && !r.errors.length,r.game+' status / checkout');
     assert.equal(r.site,reports[0].site);
     assert.deepEqual(r.entryScripts,reports[0].entryScripts);
-    assert.equal(r.c13Compared,reports[0].c13Compared);
+    if (r.changedFromF) assert.ok(r.syncedCompared && r.reference.sourceSha===syncHead);
+    else assert.equal(r.c13Compared,reports.find(v=>!v.changedFromF).c13Compared);
     assert.equal(r.links.filter(l=>l.verified).length,evidence[r.game]?.links.length??0);
     assert.equal(r.composed+r.orange,3*r.actions);
     events.push([r.start,1],[r.end,-1]);
@@ -678,12 +702,18 @@ function collect() {
   const totals=Object.fromEntries(['levels','actions','composed','orange','absent','changes','lost','gained','links','proofs']
     .map(k=>[k,rows.reduce((v,r)=>v+r[k],0)]));
   if (scope.length===22) {
-    assert.deepEqual([totals.levels,totals.actions,totals.absent,totals.links,totals.proofs],[143,3888,0,9,11]);
-    if (reports[0].c13Compared) assert.equal(totals.composed,10369+totals.gained-totals.lost);
+    const expected=games.map(g=>synchronized(reference(g),process.env.C16_BASE));
+    const actions=expected.reduce((sum,f)=>sum+f.actions,0);
+    assert.deepEqual([totals.levels,totals.actions,totals.absent,totals.links,totals.proofs],[143,actions,0,9,11]);
+    if (reports.every(r=>r.c13Compared)) assert.equal(totals.composed,10369+totals.gained-totals.lost);
+    else if (process.env.C16_BASE) assert.equal(totals.composed,26+games.reduce((sum,g)=>{
+      const file=g+(reports.find(r=>r.game===g).changedFromF?'-synced':'-ordinary')+'.json';
+      return sum+json(join(process.env.C16_BASE,file)).composed;
+    },0));
   }
   const timing={parallel:peak,replayMs:totalMs,elapsedMs:events.at(-1)[0]-events[0][0]};
   write('ordinary-summary',{sha,site:reports[0].site,entryScripts:reports[0].entryScripts,
-    c13Compared:reports[0].c13Compared,rows,totals,timing});
+    c13Compared:reports.every(r=>r.c13Compared),rows,totals,timing});
   console.log('LOT2 TOTAL',JSON.stringify({totals,timing}));
 }
 

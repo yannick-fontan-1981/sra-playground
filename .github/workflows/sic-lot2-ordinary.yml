@@ -12,6 +12,7 @@ permissions:
   actions: read
 env:
   D: docs/diagnostics/sic-clarity-lot-2/delivery
+  C16_BASE: /tmp/synchronized
   SIC_REPLAY_REFERENCES: docs/architecture/sic-replay-reference-levels-20261126.json
 jobs:
   plan:
@@ -67,14 +68,57 @@ jobs:
           node scripts/prepare-python.mjs >> /tmp/python.log
           node_modules/.bin/vite build > /tmp/vite.log
           git diff --exit-code --stat
+      - name: Load the independent synchronized trace for this group
+        id: reference
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -eo pipefail
+          name="lot2-ordinary-563bdab7d91f5842d562db03939baeca4e0ebb85-$GROUP"
+          for i in {1..90}; do
+            id=$(gh api "repos/{owner}/{repo}/actions/runs/49157094641/artifacts?per_page=100" --jq ".artifacts[]|select(.name==\"$name\")|.id")
+            if [[ -n "$id" ]]; then break; fi
+            sleep 15
+          done
+          test -n "$id"
+          gh api "repos/{owner}/{repo}/actions/artifacts/$id/zip" > /tmp/ref.zip
+          unzip -q /tmp/ref.zip -d "$C16_BASE"
+          echo "$id" > "/tmp/results/base-$GROUP.id"
+          node - <<'NODE' >> "$GITHUB_OUTPUT"
+          const {C16_BASE:dir,GAMES}=process.env;
+          console.log('changed='+GAMES.split(',').filter(g=>!require(dir+'/'+g+'-ordinary.json').verified).join(','));
+          NODE
+      - uses: actions/checkout@v4
+        if: steps.reference.outputs.changed != ''
+        with:
+          persist-credentials: false
+          path: synced-source
+          ref: 563bdab7d91f5842d562db03939baeca4e0ebb85
       - name: Verify the ordinary Summary from L1 without campaign mode
         env:
+          CHANGED: ${{ steps.reference.outputs.changed }}
           PLAYWRIGHT_MODULE: /tmp/pw/node_modules/playwright/index.mjs
           C13_DIR: /tmp/c13
         run: |
           npm install --prefix /tmp/pw --no-save --package-lock=false playwright@1.56.1 > /tmp/pw.log
           /tmp/pw/node_modules/.bin/playwright install chromium >> /tmp/pw.log
+          if [[ -n "$CHANGED" ]]; then
+            (cd synced-source
+              npm ci > /tmp/sync-install.log
+              for i in 1 2 3; do node scripts/prepare-python.mjs > /tmp/sync-python.log && break; sleep 5; done
+              node scripts/prepare-python.mjs >> /tmp/sync-python.log
+              node_modules/.bin/vite build > /tmp/sync-build.log
+              git diff --exit-code --stat
+              node "$GITHUB_WORKSPACE/$D/ordinary.mjs" run /tmp/rebase "$CHANGED")
+            for g in ${CHANGED//,/ }; do
+              cp "/tmp/rebase/$g-ordinary.json" "$C16_BASE/$g-synced.json"
+              cp "$C16_BASE/$g-synced.json" /tmp/results/
+            done
+            mv synced-source "$RUNNER_TEMP/synced-source"
+          fi
           node "$D/ordinary.mjs" run /tmp/results "$GAMES"
+          cp "$C16_BASE/strict-$GROUP.jsonl" "/tmp/results/base-$GROUP.jsonl"
       - name: Replay in sequence with the original native deadlines
         if: ${{ !cancelled() }}
         run: |
@@ -103,11 +147,27 @@ jobs:
           pattern: lot2-ordinary-${{ github.sha }}-*
           path: /tmp/results
           merge-multiple: true
-      - run: node "$D/strict.mjs" /tmp/results
+      - name: Compare official receipts and F budgets on both commits
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -eo pipefail
+          for group in {1..10}; do
+            id=$(cat "/tmp/results/base-$group.id")
+            gh api "repos/{owner}/{repo}/actions/artifacts/$id/zip" > /tmp/ref.zip
+            unzip -qo /tmp/ref.zip -d "$C16_BASE"
+            cmp "/tmp/results/base-$group.jsonl" "$C16_BASE/strict-$group.jsonl"
+          done
+          cp /tmp/results/*-synced.json "$C16_BASE/"
+          gh api "repos/{owner}/{repo}/actions/artifacts/16656413737/zip" > /tmp/c15.zip
+          echo 'eea0bafd6b1ded2660bd74e4316d768b9de6fbb8f2640d40f328bbbdadaa98ed  /tmp/c15.zip' | sha256sum -c -
+          unzip -q /tmp/c15.zip '*-ordinary.json' -d /tmp/c15
+          node "$D/../campaign-16/strict.mjs" /tmp/results "$C16_BASE"
       - if: ${{ !cancelled() }}
         run: node "$D/ordinary.mjs" collect /tmp/results
       - if: ${{ !cancelled() }}
-        run: node "$D/../campaign-15/counts.mjs" /tmp/results
+        run: node "$D/../campaign-16/counts.mjs" /tmp/results "$C16_BASE" /tmp/c15
       - uses: actions/upload-artifact@v4
         if: always()
         with:

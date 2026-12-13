@@ -1,0 +1,155 @@
+name: SIC lot 2 · C16 rail evidence and integrated package
+on:
+  push:
+    branches: [codex/sic-clarity-lot-2, main]
+    paths:
+      - '.github/workflows/sic-lot2-c16.yml'
+      - 'docs/diagnostics/sic-clarity-lot-2/campaign-16/*.mjs'
+      - 'docs/diagnostics/sic-clarity-lot-2/campaign-16/verdicts.json'
+      - 'src/sic/rail-reading*'
+      - 'src/sic/decision-reading.ts'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  rails:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      D: docs/diagnostics/sic-clarity-lot-2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          path: candidate
+          ref: ${{ github.sha }}
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          path: baseline
+          ref: ${{ github.ref_name == 'main' && github.event.before || '49a59e1ad77339e3e983338f3fdd2001610330c3' }}
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          # S26 signed the current parent catalogues. parents.mjs reads only their
+          # producers here. All rendering imports and decisions use candidate.
+          path: historical
+          ref: d44db7f335d3b0aa759b667b8825c348045d39f9
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/**/*.ts
+            /scripts/*.ts
+      - uses: actions/checkout@v4
+        with:
+          # C13 projects the pre-S26 registry. Reproduce its checks on the
+          # integrated C15 tree without replacing a single current signature.
+          persist-credentials: false
+          path: c15
+          ref: d1d623beb6d42fd407e46dc4c655a24e5fe2fdc1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/
+            /src/sic/exact-field-reviews.json
+            /docs/diagnostics/sic-clarity-lot-2/
+            /docs/diagnostics/sic-clarity-lot-5/c10/fields.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - name: Verify the frozen C13 projection and current admissions separately
+        run: |
+          set -eo pipefail
+          mkdir -p /tmp/test /tmp/bundle
+          (cd c15 && node "$D/campaign-13/supplement/retention.mjs") | tee /tmp/bundle/c13-on-c15.json
+          cd candidate
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git -C ../baseline rev-parse HEAD > /tmp/bundle/baseline.txt
+          node scripts/review-sic-lot1-temporal.mjs /tmp/bundle | tee /tmp/bundle/temporal.log
+          node --test tests/sic-temporal-reading.test.ts tests/sic-exact-field-lot4.test.mjs | tee /tmp/bundle/controls.log
+      - name: Recompose both series from the native frames and verified C15 display
+        working-directory: candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          CONTACT_ARCHIVES: /tmp/test
+        run: |
+          set -eo pipefail
+          for spec in 16656413737:eea0bafd6b1ded2660bd74e4316d768b9de6fbb8f2640d40f328bbbdadaa98ed 16634537584:e00e320f3afc1016834a1255b93b7a2eb6bca0ef081245d9badb8e48c82d4d08 16460451199:ca1b3fe4624558e4245842af82490ab0bfc57d53839085be5ab3c7ea0c01a3c3 16539490157:4e790c51279b39d21496fdf700db785de55e9d3541b0e5701d41c9e6a5a24a02 16654456361:26885a0c1896e2a5f52be455cf4116c5b56ff25fa9548d4031e8d8906b022421; do
+            archive="/tmp/${spec%:*}.zip"
+            gh api "repos/{owner}/{repo}/actions/artifacts/${spec%:*}/zip" > "$archive"
+            echo "${spec#*:}  $archive" | sha256sum -c -
+          done
+          unzip -q /tmp/16460451199.zip SK48/native.jsonl.audit.jsonl.gz -d /tmp/test
+          unzip -q /tmp/16539490157.zip field-review-viewer/SK48.json.gz -d /tmp/test
+          unzip -q /tmp/16654456361.zip SK48-ordinary.json -d /tmp/test
+          unzip -p /tmp/16656413737.zip SK48-ordinary.json > /tmp/test/C15-ordinary.json
+          unzip -q /tmp/16656413737.zip '*-ordinary.json' -d /tmp/test/c15
+          node --test "$D/campaign-15/contact.test.mjs" | tee /tmp/bundle/contact.log
+          node --test "$D/campaign-16/rails.test.mjs" | tee /tmp/bundle/rails.log
+          node "$D/campaign-16/temoins.mjs" /tmp/test/c15 | tee /tmp/bundle/witnesses.log
+          unzip -q /tmp/16634537584.zip decisions.json source.sha -d /tmp/test
+          test "$(cat /tmp/test/source.sha)" = bdfae73ab332371d27bad1bd07a42b97ff8cc111
+          node "$D/campaign-15/parents.mjs" 2> >(tee /tmp/bundle/producer-comparison.jsonl >&2) | tee /tmp/bundle/retained.json
+      - name: Compare tracked registries and two independent regenerations against main
+        run: |
+          set -eo pipefail
+          files=(scripts/sic-choice-rationale-reviewed.json src/sic/choice-rationale-reviewed.json src/sic/exact-field-reviews.json)
+          for f in "${files[@]}" baseline/src/sic/*reviews.json candidate/src/sic/*reviews.json; do
+            f=${f#baseline/}
+            f=${f#candidate/}
+            if [[ "$f" = src/sic/rail-reading-reviews.json ]]; then continue; fi
+            cmp "baseline/$f" "candidate/$f"
+          done
+          for part in baseline candidate; do
+            (cd "$part"
+             sha256sum "${files[@]}" > "/tmp/bundle/$part-tracked.sha256"
+             node scripts/build-sic-choice-rationale-registry.mjs > "/tmp/bundle/$part-index.log"
+             sha256sum "${files[@]}" > "/tmp/bundle/$part-regenerated.sha256"
+             git diff --stat -- "${files[@]}" > "/tmp/bundle/$part-delta.txt"
+             git diff --no-ext-diff --binary -- "${files[@]}" | sha256sum > "/tmp/bundle/$part-delta.sha256")
+          done
+          for suffix in tracked.sha256 regenerated.sha256 delta.sha256; do
+            cmp /tmp/bundle/{baseline,candidate}-$suffix
+          done
+          cd candidate
+          git restore --worktree -- "${files[@]}"
+          git diff --exit-code --stat
+      - name: Typecheck and build with the exact tracked admissions used in ordinary play
+        working-directory: candidate
+        run: |
+          set -eo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          npm ci > /tmp/npm.log
+          for i in 1 2 3; do node scripts/prepare-python.mjs > /tmp/python.log && break; sleep 5; done
+          node scripts/prepare-python.mjs >> /tmp/python.log
+          node scripts/generate-content-pages.mjs
+          node scripts/generate-game-gallery.mjs
+          npm run typecheck
+          node_modules/.bin/vite build --emptyOutDir >/tmp/vite.log
+          test -s dist/index.html
+          git diff --exit-code --stat
+          git rev-parse HEAD HEAD^{tree} > /tmp/bundle/source.txt
+          find dist -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum > /tmp/bundle/files.sha256
+          tar cf /tmp/bundle/dist.tar dist
+      - name: Verify SK48 in Chromium on the rebuilt integrated package
+        if: github.ref_name == 'main'
+        working-directory: candidate
+        env:
+          PLAYWRIGHT_MODULE: /tmp/pw/node_modules/playwright/index.mjs
+          C13_DIR: /tmp/c13
+        run: |
+          set -eo pipefail
+          unzip -q /tmp/16539490157.zip browser/viewer.json field-review-viewer.json -d /tmp/c13
+          npm install --prefix /tmp/pw --no-save --package-lock=false playwright@1.56.1 > /tmp/pw.log
+          /tmp/pw/node_modules/.bin/playwright install chromium >> /tmp/pw.log
+          mkdir -p /tmp/bundle/chromium
+          node "$D/delivery/ordinary.mjs" run /tmp/bundle/chromium SK48
+          sha256sum --quiet -c /tmp/bundle/files.sha256
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lot2-C16-site-${{ github.sha }}
+          path: /tmp/bundle/
+          retention-days: 30
+          overwrite: true

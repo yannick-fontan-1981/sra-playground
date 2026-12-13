@@ -1,0 +1,779 @@
+{
+  "sha": "61d42d23e0190ee709e592e76747c68f32ce8a7a",
+  "orange": [
+    398,
+    109,
+    702
+  ],
+  "composed": 10455,
+  "games": [
+    {
+      "game": "SS07",
+      "previous": 4.7,
+      "composed": 1329,
+      "orange": 318,
+      "gain": 0,
+      "byField": {
+        "reason": [
+          314,
+          235,
+          0
+        ],
+        "expectation": [
+          508,
+          41,
+          0
+        ],
+        "result": [
+          507,
+          42,
+          0
+        ]
+      },
+      "scoreC15": 4.7,
+      "reviewed": false
+    },
+    {
+      "game": "M0R0",
+      "previous": 4.6,
+      "composed": 494,
+      "orange": 136,
+      "gain": 0,
+      "byField": {
+        "reason": [
+          137,
+          73,
+          0
+        ],
+        "expectation": [
+          210,
+          0,
+          0
+        ],
+        "result": [
+          147,
+          63,
+          0
+        ]
+      },
+      "scoreC15": 4.6,
+      "reviewed": false
+    },
+    {
+      "game": "BP35",
+      "previous": 4.6,
+      "composed": 1005,
+      "orange": 186,
+      "gain": 0,
+      "byField": {
+        "reason": [
+          352,
+          45,
+          0
+        ],
+        "expectation": [
+          345,
+          52,
+          0
+        ],
+        "result": [
+          308,
+          89,
+          0
+        ]
+      },
+      "scoreC15": 4.6,
+      "reviewed": false
+    },
+    {
+      "game": "RE86",
+      "previous": 4.8,
+      "composed": 1450,
+      "orange": 233,
+      "gain": 0,
+      "byField": {
+        "reason": [
+          561,
+          0,
+          0
+        ],
+        "expectation": [
+          561,
+          0,
+          0
+        ],
+        "result": [
+          328,
+          233,
+          0
+        ]
+      },
+      "scoreC15": 4.8,
+      "reviewed": false
+    },
+    {
+      "game": "SK48",
+      "previous": 4.6,
+      "composed": 963,
+      "orange": 81,
+      "gain": 35,
+      "byField": {
+        "reason": [
+          336,
+          12,
+          0
+        ],
+        "expectation": [
+          344,
+          4,
+          0
+        ],
+        "result": [
+          283,
+          65,
+          0
+        ]
+      },
+      "scoreC15": 4.6,
+      "reviewed": true
+    },
+    {
+      "game": "CGWL",
+      "previous": 4.7,
+      "composed": 448,
+      "orange": 53,
+      "gain": 0,
+      "byField": {
+        "reason": [
+          161,
+          6,
+          0
+        ],
+        "expectation": [
+          167,
+          0,
+          0
+        ],
+        "result": [
+          120,
+          47,
+          0
+        ]
+      },
+      "scoreC15": 4.7,
+      "reviewed": false
+    },
+    {
+      "game": "AR25",
+      "previous": 4.6,
+      "composed": 718,
+      "orange": 47,
+      "gain": 0,
+      "byField": {
+        "reason": [
+          255,
+          0,
+          0
+        ],
+        "expectation": [
+          255,
+          0,
+          0
+        ],
+        "result": [
+          208,
+          47,
+          0
+        ]
+      },
+      "scoreC15": 4.6,
+      "reviewed": false
+    },
+    {
+      "game": "DNOI",
+      "previous": 4.3,
+      "composed": 177,
+      "orange": 0,
+      "gain": 0,
+      "byField": {
+        "reason": [
+          59,
+          0,
+          0
+        ],
+        "expectation": [
+          59,
+          0,
+          0
+        ],
+        "result": [
+          59,
+          0,
+          0
+        ]
+      },
+      "scoreC15": 4.3,
+      "reviewed": false
+    },
+    {
+      "game": "SNAR",
+      "previous": 4.6,
+      "composed": 489,
+      "orange": 0,
+      "gain": 0,
+      "byField": {
+        "reason": [
+          163,
+          0,
+          0
+        ],
+        "expectation": [
+          163,
+          0,
+          0
+        ],
+        "result": [
+          163,
+          0,
+          0
+        ]
+      },
+      "scoreC15": 4.6,
+      "reviewed": false
+    },
+    {
+      "game": "COMB",
+      "previous": 4.4,
+      "composed": 268,
+      "orange": 2,
+      "gain": 0,
+      "byField": {
+        "reason": [
+          90,
+          0,
+          0
+        ],
+        "expectation": [
+          90,
+          0,
+          0
+        ],
+        "result": [
+          88,
+          2,
+          0
+        ]
+      },
+      "scoreC15": 4.4,
+      "reviewed": false
+    },
+    {
+      "game": "CWSE",
+      "previous": 4.7,
+      "composed": 571,
+      "orange": 14,
+      "gain": 0,
+      "byField": {
+        "reason": [
+          186,
+          9,
+          0
+        ],
+        "expectation": [
+          195,
+          0,
+          0
+        ],
+        "result": [
+          190,
+          5,
+          0
+        ]
+      },
+      "scoreC15": 4.7,
+      "reviewed": false
+    },
+    {
+      "game": "CATL",
+      "previous": 4.4,
+      "composed": 144,
+      "orange": 0,
+      "gain": 0,
+      "byField": {
+        "reason": [
+          48,
+          0,
+          0
+        ],
+        "expectation": [
+          48,
+          0,
+          0
+        ],
+        "result": [
+          48,
+          0,
+          0
+        ]
+      },
+      "scoreC15": 4.4,
+      "reviewed": false
+    },
+    {
+      "game": "UPST",
+      "previous": 4.5,
+      "composed": 207,
+      "orange": 9,
+      "gain": 0,
+      "byField": {
+        "reason": [
+          72,
+          0,
+          0
+        ],
+        "expectation": [
+          70,
+          2,
+          0
+        ],
+        "result": [
+          65,
+          7,
+          0
+        ]
+      },
+      "scoreC15": 4.5,
+      "reviewed": false
+    },
+    {
+      "game": "CATR",
+      "previous": 4.4,
+      "composed": 343,
+      "orange": 20,
+      "gain": 0,
+      "byField": {
+        "reason": [
+          114,
+          7,
+          0
+        ],
+        "expectation": [
+          121,
+          0,
+          0
+        ],
+        "result": [
+          108,
+          13,
+          0
+        ]
+      },
+      "scoreC15": 4.4,
+      "reviewed": false
+    },
+    {
+      "game": "COLM",
+      "previous": 4.5,
+      "composed": 266,
+      "orange": 43,
+      "gain": 0,
+      "byField": {
+        "reason": [
+          101,
+          2,
+          0
+        ],
+        "expectation": [
+          103,
+          0,
+          0
+        ],
+        "result": [
+          62,
+          41,
+          0
+        ]
+      },
+      "scoreC15": 4.5,
+      "reviewed": false
+    },
+    {
+      "game": "SELE",
+      "previous": 4.2,
+      "composed": 335,
+      "orange": 16,
+      "gain": 0,
+      "byField": {
+        "reason": [
+          117,
+          0,
+          0
+        ],
+        "expectation": [
+          107,
+          10,
+          0
+        ],
+        "result": [
+          111,
+          6,
+          0
+        ]
+      },
+      "scoreC15": 4.2,
+      "reviewed": false
+    },
+    {
+      "game": "CONN",
+      "previous": 4.1,
+      "composed": 171,
+      "orange": 27,
+      "gain": 0,
+      "byField": {
+        "reason": [
+          61,
+          5,
+          0
+        ],
+        "expectation": [
+          66,
+          0,
+          0
+        ],
+        "result": [
+          44,
+          22,
+          0
+        ]
+      },
+      "scoreC15": 4.1,
+      "reviewed": false
+    },
+    {
+      "game": "RECR",
+      "previous": 4.6,
+      "composed": 378,
+      "orange": 24,
+      "gain": 0,
+      "byField": {
+        "reason": [
+          130,
+          4,
+          0
+        ],
+        "expectation": [
+          134,
+          0,
+          0
+        ],
+        "result": [
+          114,
+          20,
+          0
+        ]
+      },
+      "scoreC15": 4.6,
+      "reviewed": false
+    },
+    {
+      "game": "MEMO",
+      "previous": 4.5,
+      "composed": 180,
+      "orange": 0,
+      "gain": 0,
+      "byField": {
+        "reason": [
+          60,
+          0,
+          0
+        ],
+        "expectation": [
+          60,
+          0,
+          0
+        ],
+        "result": [
+          60,
+          0,
+          0
+        ]
+      },
+      "scoreC15": 4.5,
+      "reviewed": false
+    },
+    {
+      "game": "LOGI",
+      "previous": 4.4,
+      "composed": 90,
+      "orange": 0,
+      "gain": 0,
+      "byField": {
+        "reason": [
+          30,
+          0,
+          0
+        ],
+        "expectation": [
+          30,
+          0,
+          0
+        ],
+        "result": [
+          30,
+          0,
+          0
+        ]
+      },
+      "scoreC15": 4.4,
+      "reviewed": false
+    },
+    {
+      "game": "SEQN",
+      "previous": 4.6,
+      "composed": 138,
+      "orange": 0,
+      "gain": 0,
+      "byField": {
+        "reason": [
+          46,
+          0,
+          0
+        ],
+        "expectation": [
+          46,
+          0,
+          0
+        ],
+        "result": [
+          46,
+          0,
+          0
+        ]
+      },
+      "scoreC15": 4.6,
+      "reviewed": false
+    },
+    {
+      "game": "R11L",
+      "previous": 4.5,
+      "composed": 291,
+      "orange": 0,
+      "gain": 0,
+      "byField": {
+        "reason": [
+          97,
+          0,
+          0
+        ],
+        "expectation": [
+          97,
+          0,
+          0
+        ],
+        "result": [
+          97,
+          0,
+          0
+        ]
+      },
+      "scoreC15": 4.5,
+      "reviewed": false
+    }
+  ],
+  "ratings": {
+    "SK48": [
+      4.3,
+      4.7,
+      4.5,
+      4.7,
+      5.0
+    ]
+  },
+  "timings": [
+    {
+      "id": 49064935010,
+      "wallMs": 1644523,
+      "peak": 9,
+      "spans": [
+        {
+          "job": 150924910908,
+          "group": "plan",
+          "start": "2026-12-13T04:16:28.0141122Z",
+          "end": "2026-12-13T04:17:37.4789631Z",
+          "result": "success"
+        },
+        {
+          "job": 150927907632,
+          "group": "Strict and Chromium / M0R0,UPST,SEQN",
+          "start": "2026-12-13T04:18:28.3166586Z",
+          "end": "2026-12-13T04:23:46.5834876Z",
+          "result": "success"
+        },
+        {
+          "job": 150927907622,
+          "group": "Strict and Chromium / RE86",
+          "start": "2026-12-13T04:23:52.2638666Z",
+          "end": "2026-12-13T04:33:19.9270874Z",
+          "result": "success"
+        },
+        {
+          "job": 150927907625,
+          "group": "Strict and Chromium / SNAR,R11L,MEMO",
+          "start": "2026-12-13T04:25:24.1857783Z",
+          "end": "2026-12-13T04:33:17.2161916Z",
+          "result": "success"
+        },
+        {
+          "job": 150927907660,
+          "group": "Strict and Chromium / RECR,COMB",
+          "start": "2026-12-13T04:25:55.9791254Z",
+          "end": "2026-12-13T04:32:41.9036774Z",
+          "result": "success"
+        },
+        {
+          "job": 150927907644,
+          "group": "Strict and Chromium / SK48,CATL",
+          "start": "2026-12-13T04:26:26.6270846Z",
+          "end": "2026-12-13T04:38:02.0274846Z",
+          "result": "success"
+        },
+        {
+          "job": 150927907629,
+          "group": "Strict and Chromium / CGWL,AR25,LOGI",
+          "start": "2026-12-13T04:27:06.5954660Z",
+          "end": "2026-12-13T04:34:13.7978926Z",
+          "result": "success"
+        },
+        {
+          "job": 150927907727,
+          "group": "Strict and Chromium / CWSE,CONN,DNOI",
+          "start": "2026-12-13T04:27:17.8163420Z",
+          "end": "2026-12-13T04:38:39.9291132Z",
+          "result": "success"
+        },
+        {
+          "job": 150927907700,
+          "group": "Strict and Chromium / CATR,SELE,COLM",
+          "start": "2026-12-13T04:29:24.5698986Z",
+          "end": "2026-12-13T04:36:37.2139265Z",
+          "result": "success"
+        },
+        {
+          "job": 150927907659,
+          "group": "Strict and Chromium / BP35",
+          "start": "2026-12-13T04:29:55.3826399Z",
+          "end": "2026-12-13T04:42:30.5444692Z",
+          "result": "success"
+        },
+        {
+          "job": 150927907688,
+          "group": "Strict and Chromium / SS07",
+          "start": "2026-12-13T04:30:02.1080623Z",
+          "end": "2026-12-13T04:36:02.6023784Z",
+          "result": "success"
+        },
+        {
+          "job": 150934595732,
+          "group": "combine",
+          "start": "2026-12-13T04:42:36.7319670Z",
+          "end": "2026-12-13T04:43:52.5370192Z",
+          "result": "success"
+        }
+      ],
+      "archive": 16656413737,
+      "ms": 1293350,
+      "scoredMs": 1241013,
+      "browser": {
+        "parallel": 6,
+        "replayMs": 2026096
+      }
+    },
+    {
+      "id": 49064938164,
+      "wallMs": 1905350,
+      "peak": 2,
+      "spans": [
+        {
+          "job": 150932169143,
+          "group": "Strict replay / DC22",
+          "start": "2026-12-13T04:08:36.0573831Z",
+          "end": "2026-12-13T04:15:58.5797700Z",
+          "result": "success"
+        },
+        {
+          "job": 150932141790,
+          "group": "Strict replay / LF52",
+          "start": "2026-12-13T04:08:36.4256252Z",
+          "end": "2026-12-13T04:19:24.6673256Z",
+          "result": "success"
+        },
+        {
+          "job": 150932168179,
+          "group": "Strict replay / CGWL",
+          "start": "2026-12-13T04:16:49.5169858Z",
+          "end": "2026-12-13T04:19:07.5055522Z",
+          "result": "success"
+        },
+        {
+          "job": 150932142119,
+          "group": "Strict replay / ETAG",
+          "start": "2026-12-13T04:20:38.5094344Z",
+          "end": "2026-12-13T04:23:09.4021744Z",
+          "result": "success"
+        },
+        {
+          "job": 150932143119,
+          "group": "Strict replay / GRAV",
+          "start": "2026-12-13T04:20:48.5310596Z",
+          "end": "2026-12-13T04:22:15.7607932Z",
+          "result": "success"
+        },
+        {
+          "job": 150932142352,
+          "group": "Strict replay / SK48",
+          "start": "2026-12-13T04:22:40.2975481Z",
+          "end": "2026-12-13T04:24:47.0187470Z",
+          "result": "success"
+        },
+        {
+          "job": 150932143676,
+          "group": "Strict replay / SNAR",
+          "start": "2026-12-13T04:24:52.1444929Z",
+          "end": "2026-12-13T04:27:06.2005478Z",
+          "result": "success"
+        },
+        {
+          "job": 150932143611,
+          "group": "Strict replay / SPOR",
+          "start": "2026-12-13T04:26:34.4406342Z",
+          "end": "2026-12-13T04:29:16.1522394Z",
+          "result": "success"
+        },
+        {
+          "job": 150932143156,
+          "group": "Strict replay / WEAV",
+          "start": "2026-12-13T04:27:17.1576414Z",
+          "end": "2026-12-13T04:29:49.7826759Z",
+          "result": "success"
+        },
+        {
+          "job": 150932142173,
+          "group": "Strict replay / WA30",
+          "start": "2026-12-13T04:34:27.5625224Z",
+          "end": "2026-12-13T04:39:37.0518056Z",
+          "result": "success"
+        },
+        {
+          "job": 150933824017,
+          "group": "Original budgets on the combined source",
+          "start": "2026-12-13T04:40:16.6853226Z",
+          "end": "2026-12-13T04:40:21.4073203Z",
+          "result": "success"
+        }
+      ],
+      "archive": 16656349141,
+      "ms": 1554076,
+      "retry": "WA30 L9 scored 41171 / 51000 ms on the second attempt."
+    }
+  ]
+}
