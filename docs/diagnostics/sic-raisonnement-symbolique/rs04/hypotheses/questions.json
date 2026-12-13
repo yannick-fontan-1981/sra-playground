@@ -1,0 +1,1122 @@
+{
+  "alternatives": [
+    {
+      "cible": 913,
+      "pont": 397,
+      "site": 896
+    },
+    {
+      "cible": 913,
+      "pont": 397,
+      "site": 897
+    },
+    {
+      "cible": 913,
+      "pont": 397,
+      "site": 898
+    },
+    {
+      "cible": 913,
+      "pont": 397,
+      "site": 899
+    },
+    {
+      "cible": 913,
+      "pont": 397,
+      "site": 900
+    },
+    {
+      "cible": 913,
+      "pont": 397,
+      "site": 901
+    }
+  ],
+  "coûtTests": 10,
+  "extractions": 24152,
+  "mode": "complet",
+  "modèles": [
+    {
+      "id": "contact+charge",
+      "pair": false,
+      "portée": "contact"
+    },
+    {
+      "id": "contact+pair",
+      "pair": true,
+      "portée": "contact"
+    },
+    {
+      "id": "sol+charge",
+      "pair": false,
+      "portée": "sol"
+    },
+    {
+      "id": "sol+pair",
+      "pair": true,
+      "portée": "sol"
+    },
+    {
+      "id": "rayon+charge",
+      "pair": false,
+      "portée": "rayon"
+    },
+    {
+      "id": "rayon+pair",
+      "pair": true,
+      "portée": "rayon"
+    }
+  ],
+  "preuve": {
+    "acteurs": "sra-v6-6037e8a7-5249-4440-bb66-0b3edac8e9db:epoch:7:revision:258:frame:e58d4722b0f8991e",
+    "sol": "sra-v6-6037e8a7-5249-4440-bb66-0b3edac8e9db:epoch:5:revision:149:frame:58e6d64077031295",
+    "source": "sra-v6-6037e8a7-5249-4440-bb66-0b3edac8e9db:epoch:8:revision:259:frame:7b746ffc6129d61b",
+    "échange": "sra-v6-6037e8a7-5249-4440-bb66-0b3edac8e9db:epoch:1:revision:37:frame:e5716e4daf2cf2e2"
+  },
+  "questions": [
+    {
+      "candidats": [
+        {
+          "action": "ACTION3",
+          "cible": 704,
+          "coût": 3,
+          "distance": 3,
+          "gain": 8,
+          "non": [
+            "contact+charge",
+            "contact+pair"
+          ],
+          "origine": 707,
+          "oui": [
+            "sol+charge",
+            "sol+pair",
+            "rayon+charge",
+            "rayon+pair"
+          ],
+          "pair": false,
+          "traverse": false
+        },
+        {
+          "action": "ACTION3",
+          "cible": 641,
+          "coût": 4,
+          "distance": 2,
+          "gain": 8,
+          "non": [
+            "contact+charge",
+            "contact+pair"
+          ],
+          "origine": 643,
+          "oui": [
+            "sol+charge",
+            "sol+pair",
+            "rayon+charge",
+            "rayon+pair"
+          ],
+          "pair": false,
+          "traverse": false
+        },
+        {
+          "action": "ACTION3",
+          "cible": 704,
+          "coût": 4,
+          "distance": 4,
+          "gain": 8,
+          "non": [
+            "contact+charge",
+            "contact+pair"
+          ],
+          "origine": 708,
+          "oui": [
+            "sol+charge",
+            "sol+pair",
+            "rayon+charge",
+            "rayon+pair"
+          ],
+          "pair": false,
+          "traverse": false
+        },
+        {
+          "action": "ACTION3",
+          "cible": 704,
+          "coût": 4,
+          "distance": 2,
+          "gain": 8,
+          "non": [
+            "contact+charge",
+            "contact+pair"
+          ],
+          "origine": 706,
+          "oui": [
+            "sol+charge",
+            "sol+pair",
+            "rayon+charge",
+            "rayon+pair"
+          ],
+          "pair": false,
+          "traverse": false
+        },
+        {
+          "action": "ACTION1",
+          "cible": 641,
+          "coût": 4,
+          "distance": 2,
+          "gain": 8,
+          "non": [
+            "contact+charge",
+            "contact+pair"
+          ],
+          "origine": 769,
+          "oui": [
+            "sol+charge",
+            "sol+pair",
+            "rayon+charge",
+            "rayon+pair"
+          ],
+          "pair": false,
+          "traverse": false
+        },
+        {
+          "action": "ACTION1",
+          "cible": 69,
+          "coût": 4,
+          "distance": 11,
+          "gain": 5,
+          "non": [
+            "contact+charge",
+            "contact+pair",
+            "sol+charge",
+            "sol+pair",
+            "rayon+charge"
+          ],
+          "origine": 773,
+          "oui": [
+            "rayon+pair"
+          ],
+          "pair": true,
+          "traverse": true
+        },
+        {
+          "action": "ACTION3",
+          "cible": 641,
+          "coût": 5,
+          "distance": 3,
+          "gain": 8,
+          "non": [
+            "contact+charge",
+            "contact+pair"
+          ],
+          "origine": 644,
+          "oui": [
+            "sol+charge",
+            "sol+pair",
+            "rayon+charge",
+            "rayon+pair"
+          ],
+          "pair": false,
+          "traverse": false
+        },
+        {
+          "action": "ACTION1",
+          "cible": 69,
+          "coût": 5,
+          "distance": 10,
+          "gain": 5,
+          "non": [
+            "contact+charge",
+            "contact+pair",
+            "sol+charge",
+            "sol+pair",
+            "rayon+charge"
+          ],
+          "origine": 709,
+          "oui": [
+            "rayon+pair"
+          ],
+          "pair": true,
+          "traverse": true
+        },
+        {
+          "action": "ACTION3",
+          "cible": 704,
+          "coût": 5,
+          "distance": 5,
+          "gain": 8,
+          "non": [
+            "contact+charge",
+            "contact+pair"
+          ],
+          "origine": 709,
+          "oui": [
+            "sol+charge",
+            "sol+pair",
+            "rayon+charge",
+            "rayon+pair"
+          ],
+          "pair": false,
+          "traverse": false
+        },
+        {
+          "action": "ACTION1",
+          "cible": 641,
+          "coût": 5,
+          "distance": 3,
+          "gain": 8,
+          "non": [
+            "contact+charge",
+            "contact+pair"
+          ],
+          "origine": 833,
+          "oui": [
+            "sol+charge",
+            "sol+pair",
+            "rayon+charge",
+            "rayon+pair"
+          ],
+          "pair": false,
+          "traverse": false
+        },
+        {
+          "action": "ACTION1",
+          "cible": 69,
+          "coût": 5,
+          "distance": 12,
+          "gain": 5,
+          "non": [
+            "contact+charge",
+            "contact+pair",
+            "sol+charge",
+            "sol+pair",
+            "rayon+charge"
+          ],
+          "origine": 837,
+          "oui": [
+            "rayon+pair"
+          ],
+          "pair": true,
+          "traverse": true
+        },
+        {
+          "action": "ACTION3",
+          "cible": 641,
+          "coût": 5,
+          "distance": 1,
+          "gain": 0,
+          "non": [],
+          "origine": 642,
+          "oui": [
+            "contact+charge",
+            "contact+pair",
+            "sol+charge",
+            "sol+pair",
+            "rayon+charge",
+            "rayon+pair"
+          ],
+          "pair": false,
+          "traverse": false
+        },
+        {
+          "action": "ACTION1",
+          "cible": 704,
+          "coût": 5,
+          "distance": 1,
+          "gain": 0,
+          "non": [],
+          "origine": 768,
+          "oui": [
+            "contact+charge",
+            "contact+pair",
+            "sol+charge",
+            "sol+pair",
+            "rayon+charge",
+            "rayon+pair"
+          ],
+          "pair": false,
+          "traverse": false
+        },
+        {
+          "action": "ACTION1",
+          "cible": 69,
+          "coût": 6,
+          "distance": 9,
+          "gain": 5,
+          "non": [
+            "contact+charge",
+            "contact+pair",
+            "sol+charge",
+            "sol+pair",
+            "rayon+charge"
+          ],
+          "origine": 645,
+          "oui": [
+            "rayon+pair"
+          ],
+          "pair": true,
+          "traverse": true
+        },
+        {
+          "action": "ACTION3",
+          "cible": 641,
+          "coût": 6,
+          "distance": 4,
+          "gain": 8,
+          "non": [
+            "contact+charge",
+            "contact+pair"
+          ],
+          "origine": 645,
+          "oui": [
+            "sol+charge",
+            "sol+pair",
+            "rayon+charge",
+            "rayon+pair"
+          ],
+          "pair": false,
+          "traverse": false
+        },
+        {
+          "action": "ACTION1",
+          "cible": 704,
+          "coût": 6,
+          "distance": 2,
+          "gain": 8,
+          "non": [
+            "contact+charge",
+            "contact+pair"
+          ],
+          "origine": 832,
+          "oui": [
+            "sol+charge",
+            "sol+pair",
+            "rayon+charge",
+            "rayon+pair"
+          ],
+          "pair": false,
+          "traverse": false
+        }
+      ],
+      "choix": {
+        "action": "ACTION3",
+        "cible": 704,
+        "coût": 3,
+        "distance": 3,
+        "gain": 8,
+        "non": [
+          "contact+charge",
+          "contact+pair"
+        ],
+        "origine": 707,
+        "oui": [
+          "sol+charge",
+          "sol+pair",
+          "rayon+charge",
+          "rayon+pair"
+        ],
+        "pair": false,
+        "traverse": false
+      },
+      "liens": [
+        [
+          "départage",
+          "sol+charge",
+          "contact+charge",
+          "[707,\"ACTION3\",704]"
+        ],
+        [
+          "départage",
+          "sol+charge",
+          "contact+pair",
+          "[707,\"ACTION3\",704]"
+        ],
+        [
+          "départage",
+          "sol+pair",
+          "contact+charge",
+          "[707,\"ACTION3\",704]"
+        ],
+        [
+          "départage",
+          "sol+pair",
+          "contact+pair",
+          "[707,\"ACTION3\",704]"
+        ],
+        [
+          "départage",
+          "rayon+charge",
+          "contact+charge",
+          "[707,\"ACTION3\",704]"
+        ],
+        [
+          "départage",
+          "rayon+charge",
+          "contact+pair",
+          "[707,\"ACTION3\",704]"
+        ],
+        [
+          "départage",
+          "rayon+pair",
+          "contact+charge",
+          "[707,\"ACTION3\",704]"
+        ],
+        [
+          "départage",
+          "rayon+pair",
+          "contact+pair",
+          "[707,\"ACTION3\",704]"
+        ]
+      ],
+      "résultat": {
+        "restants": [
+          {
+            "id": "sol+charge",
+            "pair": false,
+            "portée": "sol"
+          },
+          {
+            "id": "sol+pair",
+            "pair": true,
+            "portée": "sol"
+          },
+          {
+            "id": "rayon+charge",
+            "pair": false,
+            "portée": "rayon"
+          },
+          {
+            "id": "rayon+pair",
+            "pair": true,
+            "portée": "rayon"
+          }
+        ],
+        "retour": "sra-v6-6037e8a7-5249-4440-bb66-0b3edac8e9db:epoch:8:revision:262:frame:0b4a9393170827d9",
+        "verdicts": {
+          "contact+charge": "contradicted",
+          "contact+pair": "contradicted",
+          "rayon+charge": "confirmed",
+          "rayon+pair": "confirmed",
+          "sol+charge": "confirmed",
+          "sol+pair": "confirmed"
+        },
+        "échange": true
+      },
+      "source": "sra-v6-6037e8a7-5249-4440-bb66-0b3edac8e9db:epoch:8:revision:259:frame:7b746ffc6129d61b"
+    },
+    {
+      "candidats": [
+        {
+          "action": "ACTION4",
+          "cible": 707,
+          "coût": 1,
+          "distance": 3,
+          "gain": 0,
+          "non": [],
+          "origine": 704,
+          "oui": [
+            "sol+charge",
+            "sol+pair",
+            "rayon+charge",
+            "rayon+pair"
+          ],
+          "pair": false,
+          "traverse": false
+        },
+        {
+          "action": "ACTION4",
+          "cible": 641,
+          "coût": 2,
+          "distance": 1,
+          "gain": 0,
+          "non": [],
+          "origine": 640,
+          "oui": [
+            "sol+charge",
+            "sol+pair",
+            "rayon+charge",
+            "rayon+pair"
+          ],
+          "pair": false,
+          "traverse": false
+        },
+        {
+          "action": "ACTION1",
+          "cible": 641,
+          "coût": 3,
+          "distance": 2,
+          "gain": 0,
+          "non": [],
+          "origine": 769,
+          "oui": [
+            "sol+charge",
+            "sol+pair",
+            "rayon+charge",
+            "rayon+pair"
+          ],
+          "pair": false,
+          "traverse": false
+        },
+        {
+          "action": "ACTION1",
+          "cible": 641,
+          "coût": 4,
+          "distance": 3,
+          "gain": 0,
+          "non": [],
+          "origine": 833,
+          "oui": [
+            "sol+charge",
+            "sol+pair",
+            "rayon+charge",
+            "rayon+pair"
+          ],
+          "pair": false,
+          "traverse": false
+        },
+        {
+          "action": "ACTION4",
+          "cible": 707,
+          "coût": 5,
+          "distance": 1,
+          "gain": 0,
+          "non": [],
+          "origine": 706,
+          "oui": [
+            "sol+charge",
+            "sol+pair",
+            "rayon+charge",
+            "rayon+pair"
+          ],
+          "pair": false,
+          "traverse": false
+        },
+        {
+          "action": "ACTION1",
+          "cible": 707,
+          "coût": 5,
+          "distance": 1,
+          "gain": 0,
+          "non": [],
+          "origine": 771,
+          "oui": [
+            "sol+charge",
+            "sol+pair",
+            "rayon+charge",
+            "rayon+pair"
+          ],
+          "pair": false,
+          "traverse": false
+        },
+        {
+          "action": "ACTION1",
+          "cible": 707,
+          "coût": 6,
+          "distance": 2,
+          "gain": 0,
+          "non": [],
+          "origine": 835,
+          "oui": [
+            "sol+charge",
+            "sol+pair",
+            "rayon+charge",
+            "rayon+pair"
+          ],
+          "pair": false,
+          "traverse": false
+        },
+        {
+          "action": "ACTION3",
+          "cible": 641,
+          "coût": 6,
+          "distance": 1,
+          "gain": 0,
+          "non": [],
+          "origine": 642,
+          "oui": [
+            "sol+charge",
+            "sol+pair",
+            "rayon+charge",
+            "rayon+pair"
+          ],
+          "pair": false,
+          "traverse": false
+        },
+        {
+          "action": "ACTION1",
+          "cible": 641,
+          "coût": 6,
+          "distance": 1,
+          "gain": 0,
+          "non": [],
+          "origine": 705,
+          "oui": [
+            "sol+charge",
+            "sol+pair",
+            "rayon+charge",
+            "rayon+pair"
+          ],
+          "pair": false,
+          "traverse": false
+        },
+        {
+          "action": "ACTION4",
+          "cible": 707,
+          "coût": 6,
+          "distance": 2,
+          "gain": 0,
+          "non": [],
+          "origine": 705,
+          "oui": [
+            "sol+charge",
+            "sol+pair",
+            "rayon+charge",
+            "rayon+pair"
+          ],
+          "pair": false,
+          "traverse": false
+        },
+        {
+          "action": "ACTION2",
+          "cible": 707,
+          "coût": 7,
+          "distance": 1,
+          "gain": 0,
+          "non": [],
+          "origine": 643,
+          "oui": [
+            "sol+charge",
+            "sol+pair",
+            "rayon+charge",
+            "rayon+pair"
+          ],
+          "pair": false,
+          "traverse": false
+        },
+        {
+          "action": "ACTION3",
+          "cible": 641,
+          "coût": 7,
+          "distance": 2,
+          "gain": 0,
+          "non": [],
+          "origine": 643,
+          "oui": [
+            "sol+charge",
+            "sol+pair",
+            "rayon+charge",
+            "rayon+pair"
+          ],
+          "pair": false,
+          "traverse": false
+        },
+        {
+          "action": "ACTION3",
+          "cible": 707,
+          "coût": 7,
+          "distance": 1,
+          "gain": 0,
+          "non": [],
+          "origine": 708,
+          "oui": [
+            "sol+charge",
+            "sol+pair",
+            "rayon+charge",
+            "rayon+pair"
+          ],
+          "pair": false,
+          "traverse": false
+        },
+        {
+          "action": "ACTION1",
+          "cible": 69,
+          "coût": 7,
+          "distance": 11,
+          "gain": 3,
+          "non": [
+            "sol+charge",
+            "sol+pair",
+            "rayon+charge"
+          ],
+          "origine": 773,
+          "oui": [
+            "rayon+pair"
+          ],
+          "pair": true,
+          "traverse": true
+        },
+        {
+          "action": "ACTION1",
+          "cible": 69,
+          "coût": 8,
+          "distance": 12,
+          "gain": 3,
+          "non": [
+            "sol+charge",
+            "sol+pair",
+            "rayon+charge"
+          ],
+          "origine": 837,
+          "oui": [
+            "rayon+pair"
+          ],
+          "pair": true,
+          "traverse": true
+        },
+        {
+          "action": "ACTION3",
+          "cible": 641,
+          "coût": 8,
+          "distance": 3,
+          "gain": 0,
+          "non": [],
+          "origine": 644,
+          "oui": [
+            "sol+charge",
+            "sol+pair",
+            "rayon+charge",
+            "rayon+pair"
+          ],
+          "pair": false,
+          "traverse": false
+        },
+        {
+          "action": "ACTION1",
+          "cible": 69,
+          "coût": 8,
+          "distance": 10,
+          "gain": 3,
+          "non": [
+            "sol+charge",
+            "sol+pair",
+            "rayon+charge"
+          ],
+          "origine": 709,
+          "oui": [
+            "rayon+pair"
+          ],
+          "pair": true,
+          "traverse": true
+        },
+        {
+          "action": "ACTION3",
+          "cible": 707,
+          "coût": 8,
+          "distance": 2,
+          "gain": 0,
+          "non": [],
+          "origine": 709,
+          "oui": [
+            "sol+charge",
+            "sol+pair",
+            "rayon+charge",
+            "rayon+pair"
+          ],
+          "pair": false,
+          "traverse": false
+        },
+        {
+          "action": "ACTION1",
+          "cible": 69,
+          "coût": 9,
+          "distance": 9,
+          "gain": 3,
+          "non": [
+            "sol+charge",
+            "sol+pair",
+            "rayon+charge"
+          ],
+          "origine": 645,
+          "oui": [
+            "rayon+pair"
+          ],
+          "pair": true,
+          "traverse": true
+        },
+        {
+          "action": "ACTION3",
+          "cible": 641,
+          "coût": 9,
+          "distance": 4,
+          "gain": 0,
+          "non": [],
+          "origine": 645,
+          "oui": [
+            "sol+charge",
+            "sol+pair",
+            "rayon+charge",
+            "rayon+pair"
+          ],
+          "pair": false,
+          "traverse": false
+        }
+      ],
+      "choix": {
+        "action": "ACTION1",
+        "cible": 69,
+        "coût": 7,
+        "distance": 11,
+        "gain": 3,
+        "non": [
+          "sol+charge",
+          "sol+pair",
+          "rayon+charge"
+        ],
+        "origine": 773,
+        "oui": [
+          "rayon+pair"
+        ],
+        "pair": true,
+        "traverse": true
+      },
+      "liens": [
+        [
+          "départage",
+          "rayon+pair",
+          "sol+charge",
+          "[773,\"ACTION1\",69]"
+        ],
+        [
+          "départage",
+          "rayon+pair",
+          "sol+pair",
+          "[773,\"ACTION1\",69]"
+        ],
+        [
+          "départage",
+          "rayon+pair",
+          "rayon+charge",
+          "[773,\"ACTION1\",69]"
+        ]
+      ],
+      "résultat": {
+        "restants": [
+          {
+            "id": "rayon+pair",
+            "pair": true,
+            "portée": "rayon"
+          }
+        ],
+        "retour": "sra-v6-6037e8a7-5249-4440-bb66-0b3edac8e9db:epoch:8:revision:269:frame:4c5d1cdec7e75b42",
+        "verdicts": {
+          "rayon+charge": "contradicted",
+          "rayon+pair": "confirmed",
+          "sol+charge": "contradicted",
+          "sol+pair": "contradicted"
+        },
+        "échange": true
+      },
+      "source": "sra-v6-6037e8a7-5249-4440-bb66-0b3edac8e9db:epoch:8:revision:262:frame:0b4a9393170827d9"
+    }
+  ],
+  "décision": "sra-v6-6037e8a7-5249-4440-bb66-0b3edac8e9db:epoch:8:revision:269:frame:4c5d1cdec7e75b42",
+  "essais": [
+    {
+      "site": 896,
+      "cible": 913,
+      "pont": 397,
+      "étapes": [
+        [
+          "ouvrir un axe",
+          15
+        ],
+        [
+          "préserver un retour indépendant",
+          null
+        ]
+      ]
+    },
+    {
+      "site": 897,
+      "cible": 913,
+      "pont": 397,
+      "étapes": [
+        [
+          "ouvrir un axe",
+          10
+        ],
+        [
+          "préserver un retour indépendant",
+          null
+        ]
+      ]
+    },
+    {
+      "site": 898,
+      "cible": 913,
+      "pont": 397,
+      "étapes": [
+        [
+          "ouvrir un axe",
+          9
+        ],
+        [
+          "préserver un retour indépendant",
+          7
+        ],
+        [
+          "rendre les rôles",
+          5
+        ],
+        [
+          "accéder au chantier et revenir",
+          15
+        ],
+        [
+          "combler la coupure",
+          11
+        ],
+        [
+          "aligner la réception",
+          10
+        ],
+        [
+          "occuper les buts",
+          4
+        ]
+      ],
+      "gestes": 61
+    },
+    {
+      "site": 899,
+      "cible": 913,
+      "pont": 397,
+      "étapes": [
+        [
+          "ouvrir un axe",
+          8
+        ],
+        [
+          "préserver un retour indépendant",
+          8
+        ],
+        [
+          "rendre les rôles",
+          5
+        ],
+        [
+          "accéder au chantier et revenir",
+          13
+        ],
+        [
+          "combler la coupure",
+          11
+        ],
+        [
+          "aligner la réception",
+          13
+        ],
+        [
+          "occuper les buts",
+          4
+        ]
+      ],
+      "gestes": 62
+    },
+    {
+      "site": 900,
+      "cible": 913,
+      "pont": 397,
+      "étapes": [
+        [
+          "ouvrir un axe",
+          11
+        ],
+        [
+          "préserver un retour indépendant",
+          9
+        ],
+        [
+          "rendre les rôles",
+          5
+        ],
+        [
+          "accéder au chantier et revenir",
+          13
+        ],
+        [
+          "combler la coupure",
+          11
+        ],
+        [
+          "aligner la réception",
+          13
+        ],
+        [
+          "occuper les buts",
+          4
+        ]
+      ],
+      "gestes": 66
+    },
+    {
+      "site": 901,
+      "cible": 913,
+      "pont": 397,
+      "étapes": [
+        [
+          "ouvrir un axe",
+          12
+        ],
+        [
+          "préserver un retour indépendant",
+          10
+        ],
+        [
+          "rendre les rôles",
+          5
+        ],
+        [
+          "accéder au chantier et revenir",
+          14
+        ],
+        [
+          "combler la coupure",
+          11
+        ],
+        [
+          "aligner la réception",
+          10
+        ],
+        [
+          "occuper les buts",
+          4
+        ]
+      ],
+      "gestes": 66
+    }
+  ],
+  "retenu": {
+    "site": 898,
+    "cible": 913,
+    "pont": 397,
+    "étapes": [
+      [
+        "ouvrir un axe",
+        9
+      ],
+      [
+        "préserver un retour indépendant",
+        7
+      ],
+      [
+        "rendre les rôles",
+        5
+      ],
+      [
+        "accéder au chantier et revenir",
+        15
+      ],
+      [
+        "combler la coupure",
+        11
+      ],
+      [
+        "aligner la réception",
+        10
+      ],
+      [
+        "occuper les buts",
+        4
+      ]
+    ],
+    "gestes": 61
+  },
+  "gestes": 71
+}

@@ -1,0 +1,200 @@
+{
+  "depuisL1": [
+    {
+      "mode": "base",
+      "crédit": false,
+      "gestes": [
+        63,
+        29,
+        17,
+        31,
+        40,
+        34,
+        44,
+        240
+      ],
+      "cumul": 498,
+      "reprises": 1,
+      "préfixe": "1c03aaccb8df389e9c1789e86529ea3f2c9f3d6d94407b5b62a39ea3db252799",
+      "empreinte": "4eaea28e3e0b43c84e93ce7c38e01444d44713a7e601902e1fd00a4bf9a70a35",
+      "entrée": "7b746ffc6129d61b",
+      "premier": "ACTION6",
+      "continus": 66,
+      "sélections": 33,
+      "écarts": 54,
+      "sortie": "6c5f28fefbfd6b38"
+    },
+    {
+      "mode": "complet",
+      "crédit": true,
+      "gestes": [
+        63,
+        29,
+        17,
+        31,
+        40,
+        34,
+        44,
+        71
+      ],
+      "cumul": 329,
+      "reprises": 0,
+      "préfixe": "1c03aaccb8df389e9c1789e86529ea3f2c9f3d6d94407b5b62a39ea3db252799",
+      "empreinte": "9719f8e1204589d68918cdb1c490954b45fd42d55653f619eebbe4bb8fadedee",
+      "entrée": "7b746ffc6129d61b",
+      "premier": "ACTION6",
+      "continus": 47,
+      "sélections": 8,
+      "écarts": 0,
+      "recherches": 24152,
+      "sortie": "16b05ab2947c123c",
+      "tests": [
+        {
+          "geste": 3,
+          "reste": 4,
+          "image": "0b4a9393170827d9"
+        },
+        {
+          "geste": 10,
+          "reste": 1,
+          "image": "4c5d1cdec7e75b42"
+        }
+      ],
+      "preuves": {
+        "échange": "epoch:1:revision:37:frame:e5716e4daf2cf2e2",
+        "sol": "epoch:5:revision:149:frame:58e6d64077031295",
+        "acteurs": "epoch:7:revision:258:frame:e58d4722b0f8991e"
+      },
+      "état": "WIN",
+      "transitions": [
+        19,
+        57
+      ]
+    },
+    {
+      "mode": "sans-sonde",
+      "crédit": true,
+      "gestes": [
+        63,
+        29,
+        17,
+        31,
+        40,
+        34,
+        44,
+        65
+      ],
+      "cumul": 323,
+      "reprises": 0,
+      "préfixe": "1c03aaccb8df389e9c1789e86529ea3f2c9f3d6d94407b5b62a39ea3db252799",
+      "empreinte": "172020076ab95aeba04f48125e6822332394a1cbc67014439ef935d4494ac1a1",
+      "entrée": "7b746ffc6129d61b",
+      "premier": "ACTION3",
+      "continus": 40,
+      "sélections": 8,
+      "écarts": 0,
+      "recherches": 34025,
+      "sortie": "3dce35563825280c",
+      "tests": [],
+      "preuves": {
+        "échange": "epoch:1:revision:37:frame:e5716e4daf2cf2e2",
+        "sol": "epoch:5:revision:149:frame:58e6d64077031295",
+        "acteurs": "epoch:7:revision:258:frame:e58d4722b0f8991e"
+      },
+      "état": "WIN",
+      "transitions": [
+        16,
+        48
+      ]
+    },
+    {
+      "mode": "pair-prioritaire",
+      "crédit": true,
+      "gestes": [
+        63,
+        29,
+        17,
+        31,
+        40,
+        34,
+        44,
+        69
+      ],
+      "cumul": 327,
+      "reprises": 0,
+      "préfixe": "1c03aaccb8df389e9c1789e86529ea3f2c9f3d6d94407b5b62a39ea3db252799",
+      "empreinte": "ab2ccf944ec91af40ce2763d61191f5e73c6c622e1c010eb42cf3363315efb10",
+      "entrée": "7b746ffc6129d61b",
+      "premier": "ACTION6",
+      "continus": 40,
+      "sélections": 10,
+      "écarts": 0,
+      "recherches": 35554,
+      "sortie": "d011e00bba6ba1f8",
+      "tests": [
+        {
+          "geste": 4,
+          "reste": 1,
+          "image": "87742844a5d95d93"
+        }
+      ],
+      "preuves": {
+        "échange": "epoch:1:revision:37:frame:e5716e4daf2cf2e2",
+        "sol": "epoch:5:revision:149:frame:58e6d64077031295",
+        "acteurs": "epoch:7:revision:258:frame:e58d4722b0f8991e"
+      },
+      "état": "WIN",
+      "transitions": [
+        24,
+        55
+      ]
+    },
+    {
+      "mode": "sans-retour",
+      "crédit": true,
+      "gestes": [
+        63,
+        29,
+        17,
+        31,
+        40,
+        34,
+        44,
+        78
+      ],
+      "cumul": 336,
+      "reprises": 0,
+      "préfixe": "1c03aaccb8df389e9c1789e86529ea3f2c9f3d6d94407b5b62a39ea3db252799",
+      "empreinte": "d9157f5c0688d9474b3da550fa3d3678a78602e1b61a4874046affb7c1d205cd",
+      "entrée": "7b746ffc6129d61b",
+      "premier": "ACTION6",
+      "continus": 54,
+      "sélections": 8,
+      "écarts": 0,
+      "recherches": 173833,
+      "sortie": "db034f4695fd6800",
+      "tests": [
+        {
+          "geste": 3,
+          "reste": 4,
+          "image": "0b4a9393170827d9"
+        },
+        {
+          "geste": 10,
+          "reste": 1,
+          "image": "4c5d1cdec7e75b42"
+        }
+      ],
+      "preuves": {
+        "échange": "epoch:1:revision:37:frame:e5716e4daf2cf2e2",
+        "sol": "epoch:5:revision:149:frame:58e6d64077031295",
+        "acteurs": "epoch:7:revision:258:frame:e58d4722b0f8991e"
+      },
+      "état": "WIN",
+      "transitions": [
+        25,
+        64
+      ]
+    }
+  ]
+}
