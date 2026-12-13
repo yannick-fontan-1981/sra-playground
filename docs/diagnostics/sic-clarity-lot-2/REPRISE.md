@@ -1,3 +1,11 @@
+# C15 · PR #339 · Liens entre les niveaux
+
+Les contrôles C15 sur 620ddb96 ont réussi (49063358253, archive 16654862744). 63 comparaisons de producteurs, dont 12 écarts historiques, aucun écart entre main et le candidat. Les registres suivis, leur régénération et les différences binaires sont identiques entre les deux branches. Le témoin historique est 16634537584.
+
+La première exécution 49061984329, archive 16655365643, donne 143 niveaux et 3 888 actions aux budgets initiaux sur abbfdd63. Les 11 629 champs hors cible sont identiques. 35 Observed SK48 changent, les 35 passent de préécrit à composé. Le contrôle du navigateur a échoué sur A158 après avoir examiné 117 images et 208 liens du niveau courant. La capture montre six liens vers d'autres niveaux. L'origine de A158 est le retour de A157, action du niveau 5 dont l'observation ouvre le niveau 6.
+
+Le nouveau contrôle du résumé ordinaire vérifie 436 références tirées du reçu de lecture 16539490157, y compris les liens vers un autre niveau et les plateaux initiaux. Il impose le libellé, l'empreinte publique, le niveau source et le focus de destination après activation. Les assertions sur les couleurs, images et 208 liens locaux sont conservées. Seul le contrôle évolue. Attendre le passage de cette version et les contrôles de PR avant fusion.
+
 # C15 · PR #339 · Point de contrôle avant intégration
 
 La v398 `f062fb4cf4c17b1a9814a6c83b1815f394f3b070` et le main de synchronisation ont le même arbre `0de6050a74e7400c498414e8ee6a364917e573e6`. Les 22 fichiers de la PR sont confirmés à la première tête `8e003f21`. La production reste celle de `abbfdd63`. Reprendre les contrôles de la dernière tête de PR.
