@@ -1,0 +1,2744 @@
+{
+  "sha": "7b40db50fb4c7bd44126341d73e89d85453608d3",
+  "coverage": {
+    "C01": {
+      "checks": [],
+      "positive": [],
+      "tickets": []
+    },
+    "C02": {
+      "checks": [
+        "CONN"
+      ],
+      "positive": [
+        "CONN"
+      ],
+      "tickets": [
+        "CONN"
+      ]
+    },
+    "C03": {
+      "checks": [],
+      "positive": [],
+      "tickets": []
+    },
+    "C04": {
+      "checks": [],
+      "positive": [],
+      "tickets": []
+    },
+    "C05": {
+      "checks": [],
+      "positive": [],
+      "tickets": []
+    },
+    "C06": {
+      "checks": [],
+      "positive": [],
+      "tickets": []
+    },
+    "C07": {
+      "checks": [],
+      "positive": [],
+      "tickets": []
+    },
+    "C08": {
+      "checks": [],
+      "positive": [],
+      "tickets": []
+    },
+    "C09": {
+      "checks": [],
+      "positive": [],
+      "tickets": []
+    },
+    "C10": {
+      "checks": [],
+      "positive": [],
+      "tickets": []
+    },
+    "C11": {
+      "checks": [],
+      "positive": [],
+      "tickets": []
+    },
+    "C12": {
+      "checks": [],
+      "positive": [],
+      "tickets": []
+    },
+    "C13": {
+      "checks": [
+        "LP85",
+        "SMLP",
+        "THER",
+        "RECR",
+        "UPST",
+        "CATR",
+        "CONN",
+        "RLAI",
+        "RSRV"
+      ],
+      "positive": [
+        "LP85",
+        "RECR",
+        "UPST",
+        "CATR",
+        "CONN",
+        "RLAI",
+        "RSRV"
+      ],
+      "tickets": [
+        "RECR",
+        "UPST",
+        "CATR",
+        "CONN",
+        "RLAI",
+        "RSRV"
+      ]
+    },
+    "C14": {
+      "checks": [],
+      "positive": [],
+      "tickets": []
+    },
+    "C15": {
+      "checks": [],
+      "positive": [],
+      "tickets": []
+    },
+    "C16": {
+      "checks": [],
+      "positive": [],
+      "tickets": []
+    },
+    "C17": {
+      "checks": [],
+      "positive": [],
+      "tickets": []
+    },
+    "C18": {
+      "checks": [],
+      "positive": [],
+      "tickets": []
+    },
+    "C19": {
+      "checks": [],
+      "positive": [],
+      "tickets": []
+    },
+    "C20": {
+      "checks": [
+        "SMLP",
+        "THER",
+        "UPST",
+        "CATR"
+      ],
+      "positive": [
+        "UPST",
+        "CATR"
+      ],
+      "tickets": [
+        "UPST",
+        "CATR"
+      ]
+    },
+    "C21": {
+      "checks": [],
+      "positive": [],
+      "tickets": []
+    },
+    "C22": {
+      "checks": [],
+      "positive": [],
+      "tickets": []
+    },
+    "C23": {
+      "checks": [],
+      "positive": [],
+      "tickets": []
+    },
+    "C24": {
+      "checks": [],
+      "positive": [],
+      "tickets": []
+    },
+    "C25": {
+      "checks": [],
+      "positive": [],
+      "tickets": []
+    },
+    "C26": {
+      "checks": [],
+      "positive": [],
+      "tickets": []
+    },
+    "C27": {
+      "checks": [],
+      "positive": [],
+      "tickets": []
+    },
+    "C28": {
+      "checks": [],
+      "positive": [],
+      "tickets": []
+    }
+  },
+  "report": [
+    {
+      "code": "DC22",
+      "actions": 630,
+      "levels": 6,
+      "trace": "854ad877ba896c78a9a63fb3e30bf49d1a8778c164861f1fb935abce3c706e36",
+      "perLevel": [
+        22,
+        44,
+        45,
+        76,
+        185,
+        258
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 630
+    },
+    {
+      "code": "WA30",
+      "actions": 613,
+      "levels": 9,
+      "trace": "b66300dd5d4096e5a33d3facc34ff9f5ff21fcd6d2238d60f5f69b93a8c9add9",
+      "perLevel": [
+        26,
+        59,
+        76,
+        48,
+        113,
+        48,
+        42,
+        135,
+        66
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 613
+    },
+    {
+      "code": "BP35",
+      "actions": 397,
+      "levels": 9,
+      "trace": "2bb8a8821410f494a366540b02717f15aa4324f6038e8440742ed5a748419735",
+      "perLevel": [
+        16,
+        47,
+        34,
+        19,
+        32,
+        42,
+        46,
+        51,
+        110
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 397
+    },
+    {
+      "code": "DAME",
+      "actions": 65,
+      "levels": 6,
+      "trace": "d256314cd4cc2950e999bc9204ea6e35e5eacca329b6f80e70ed069c3cad3156",
+      "perLevel": [
+        7,
+        11,
+        12,
+        10,
+        11,
+        14
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 65
+    },
+    {
+      "code": "SEQN",
+      "actions": 46,
+      "levels": 6,
+      "trace": "01c45fc26789501146653109c428564964299ce525dbf0e0e36c9f68eedf838e",
+      "perLevel": [
+        4,
+        7,
+        7,
+        9,
+        10,
+        9
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 46
+    },
+    {
+      "code": "LF52",
+      "actions": 713,
+      "levels": 10,
+      "trace": "d19704a5589bbb009ece09a686749e27eecc63e027cbe3061566c6c34c779e5a",
+      "perLevel": [
+        8,
+        40,
+        46,
+        54,
+        99,
+        91,
+        148,
+        68,
+        112,
+        47
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 713
+    },
+    {
+      "code": "GLOB",
+      "actions": 79,
+      "levels": 6,
+      "trace": "6fb3f6be470fc772e2ab9adb751ef63530045c3a49b67df2889a7b82ef2ae382",
+      "perLevel": [
+        4,
+        2,
+        4,
+        2,
+        19,
+        48
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 79
+    },
+    {
+      "code": "SKBN",
+      "actions": 109,
+      "levels": 6,
+      "trace": "565301a06ad3bcdbbb7e80fb789ae1ef23e34a95d9bb18d62b199f9d33145bf8",
+      "perLevel": [
+        22,
+        10,
+        19,
+        18,
+        21,
+        19
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 109
+    },
+    {
+      "code": "SS08",
+      "actions": 463,
+      "levels": 8,
+      "trace": "78bba79ca683fe26b117822ad63735f36ca79a9bb037578fefec0a39dcb8b8fb",
+      "perLevel": [
+        42,
+        51,
+        59,
+        66,
+        95,
+        46,
+        66,
+        38
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 463
+    },
+    {
+      "code": "CASC",
+      "actions": 95,
+      "levels": 6,
+      "trace": "d760eeb17cd88c742dcb734046aa5be55463a407446f777ad0d33f4e61c03814",
+      "perLevel": [
+        6,
+        14,
+        22,
+        20,
+        11,
+        22
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 95
+    },
+    {
+      "code": "MOTO",
+      "actions": 57,
+      "levels": 6,
+      "trace": "2088630b2dbb2bf2d98549f296398d2054914f72066a87380313db3f30e7bf77",
+      "perLevel": [
+        6,
+        7,
+        9,
+        11,
+        11,
+        13
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 57
+    },
+    {
+      "code": "SS09",
+      "actions": 739,
+      "levels": 8,
+      "trace": "aef28ecd11837bac3bbf7fffb606906de16e0b9f2f80908e4379f9007f178eb9",
+      "perLevel": [
+        133,
+        35,
+        49,
+        117,
+        22,
+        120,
+        128,
+        135
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 739
+    },
+    {
+      "code": "CAVA",
+      "actions": 83,
+      "levels": 6,
+      "trace": "187b30b40a315747fbaa5fd9ea2dc4d346e831d15b5d2a8fa7fa0e3a70be8955",
+      "perLevel": [
+        7,
+        12,
+        17,
+        12,
+        15,
+        20
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 83
+    },
+    {
+      "code": "GARE",
+      "actions": 56,
+      "levels": 6,
+      "trace": "ed547a8b2551602137ca68a2415a851f6c5866d8a0c26626e94729d71ab00d7d",
+      "perLevel": [
+        7,
+        9,
+        2,
+        16,
+        16,
+        6
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 56
+    },
+    {
+      "code": "G50T",
+      "actions": 301,
+      "levels": 7,
+      "trace": "3439182e859d557cbabe18d6955270bde6036bf1ad888c418617571f827f182c",
+      "perLevel": [
+        27,
+        32,
+        65,
+        32,
+        51,
+        50,
+        44
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 301
+    },
+    {
+      "code": "HPDL",
+      "actions": 54,
+      "levels": 6,
+      "trace": "08163cf885f8d1190aff44dc452a0371fe491974fd30a56fba9abae96c1b2e65",
+      "perLevel": [
+        3,
+        6,
+        7,
+        7,
+        11,
+        20
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 54
+    },
+    {
+      "code": "MEMO",
+      "actions": 60,
+      "levels": 6,
+      "trace": "07bdf38a8695e76c7c529246c227239f9bd089dfe53b732945fe94f8823d4968",
+      "perLevel": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 60
+    },
+    {
+      "code": "VOIS",
+      "actions": 196,
+      "levels": 6,
+      "trace": "8324e6a9e34907ce62fe0b49a7ec8453fddd36705ad9309f756dedd3f3aff4bd",
+      "perLevel": [
+        14,
+        18,
+        34,
+        23,
+        36,
+        71
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 196
+    },
+    {
+      "code": "SS07",
+      "actions": 549,
+      "levels": 8,
+      "trace": "879a8eef9f3b634269c66d60adca7315bbda3a150ae483bea13c0cf4e2e54e69",
+      "perLevel": [
+        54,
+        59,
+        28,
+        73,
+        69,
+        45,
+        87,
+        134
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 549
+    },
+    {
+      "code": "PRTL",
+      "actions": 108,
+      "levels": 6,
+      "trace": "471de06c8cf7d194607e2215f6fa4cd79a875489175e2b2da61dfbd439d0bf55",
+      "perLevel": [
+        6,
+        19,
+        13,
+        15,
+        21,
+        34
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 108
+    },
+    {
+      "code": "SERI",
+      "actions": 54,
+      "levels": 6,
+      "trace": "3e865b1df0dff88893c6d06110b7e75feddb88fda39f83a40e9955c1e5210529",
+      "perLevel": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        34
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 54
+    },
+    {
+      "code": "GORI",
+      "actions": 46,
+      "levels": 6,
+      "trace": "42300732e791649c4f0644baa828503be1239d5129dd795174dd6f85f6617639",
+      "perLevel": [
+        2,
+        6,
+        7,
+        3,
+        25,
+        3
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 46
+    },
+    {
+      "code": "RE86",
+      "actions": 561,
+      "levels": 8,
+      "trace": "84051177248408ec33e9ec8107c0a602f3edc80c418aeed0548ea4849b080963",
+      "perLevel": [
+        26,
+        47,
+        61,
+        52,
+        76,
+        46,
+        98,
+        155
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 561
+    },
+    {
+      "code": "LP85",
+      "actions": 154,
+      "levels": 8,
+      "trace": "da481ae562cf45ac8221d7eaaea57dd79bed80332f901a411fd6cd57db0dd2d5",
+      "perLevel": [
+        5,
+        20,
+        18,
+        13,
+        18,
+        20,
+        13,
+        47
+      ],
+      "checks": {
+        "C13": 105
+      },
+      "positive": {
+        "C13": 105
+      },
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 154
+    },
+    {
+      "code": "SYME",
+      "actions": 78,
+      "levels": 6,
+      "trace": "fa06e863b485f5697beb26da591eadedc4886cfb9ee6215532b6a3fcdf35c45a",
+      "perLevel": [
+        9,
+        12,
+        15,
+        8,
+        14,
+        20
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 78
+    },
+    {
+      "code": "COLM",
+      "actions": 103,
+      "levels": 6,
+      "trace": "96fa4f9de4fa3bdd962b528ee2cd5b87cb45f32b373cc4545c3aa208986102db",
+      "perLevel": [
+        17,
+        17,
+        20,
+        23,
+        10,
+        16
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 103
+    },
+    {
+      "code": "SS01",
+      "actions": 444,
+      "levels": 8,
+      "trace": "fa0a9473ed9bc3257f157ef41ff5e5bd9399cdc5d74807407fca0530c0498044",
+      "perLevel": [
+        36,
+        32,
+        42,
+        79,
+        61,
+        116,
+        37,
+        41
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 444
+    },
+    {
+      "code": "TR87",
+      "actions": 199,
+      "levels": 6,
+      "trace": "da1a1431f1d20b498106ee42a92a3aaef12ac2d2b10c1b90a8475209f4e27628",
+      "perLevel": [
+        26,
+        37,
+        28,
+        30,
+        29,
+        49
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 199
+    },
+    {
+      "code": "GRAV",
+      "actions": 80,
+      "levels": 6,
+      "trace": "7c68292ee088c2255825aed1532df38862bce5d42b83ec83c50ae4001d27226e",
+      "perLevel": [
+        11,
+        32,
+        6,
+        8,
+        13,
+        10
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 80
+    },
+    {
+      "code": "REWI",
+      "actions": 31,
+      "levels": 6,
+      "trace": "4d436c65678db38e0ab4a753940ddfba737cecd3e9a68c69898bd6d42c021044",
+      "perLevel": [
+        3,
+        5,
+        3,
+        8,
+        7,
+        5
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 31
+    },
+    {
+      "code": "ETAG",
+      "actions": 274,
+      "levels": 6,
+      "trace": "07b73e6e24a00c5f06ad367675c145e59bac9681d2e1911becb12e7dfb537baa",
+      "perLevel": [
+        7,
+        35,
+        40,
+        46,
+        66,
+        80
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 274
+    },
+    {
+      "code": "SMLP",
+      "actions": 59,
+      "levels": 6,
+      "trace": "33d7136b5bea083f7c96ea319990fa6a64258eb902eaf9b583cc658a47719d24",
+      "perLevel": [
+        3,
+        28,
+        6,
+        7,
+        6,
+        9
+      ],
+      "checks": {
+        "C13": 2,
+        "C20": 2
+      },
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 59
+    },
+    {
+      "code": "ZIPP",
+      "actions": 101,
+      "levels": 6,
+      "trace": "8f725af33c34c91c07b8e5142e80682200e882c2c0d2ddc8e3f9bc782c4d5d94",
+      "perLevel": [
+        8,
+        15,
+        15,
+        15,
+        24,
+        24
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 101
+    },
+    {
+      "code": "SPOR",
+      "actions": 121,
+      "levels": 6,
+      "trace": "e9d1391feb5cbfccc0f1cd6136478a63542de64eb85fc8e6e71fdb94aa0b55ac",
+      "perLevel": [
+        14,
+        14,
+        17,
+        17,
+        29,
+        30
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 121
+    },
+    {
+      "code": "SS02",
+      "actions": 546,
+      "levels": 8,
+      "trace": "2931b7f4370ac9ea22385ded59f95e9febb9ac3f155094aaade9aca105e58eef",
+      "perLevel": [
+        40,
+        27,
+        39,
+        80,
+        126,
+        96,
+        54,
+        84
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 546
+    },
+    {
+      "code": "REGN",
+      "actions": 132,
+      "levels": 6,
+      "trace": "da4ea6f5c5907f172d7ba57c080bb7ba44d6cad3bed85579c19a7808e0885807",
+      "perLevel": [
+        2,
+        7,
+        10,
+        59,
+        26,
+        28
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 132
+    },
+    {
+      "code": "R11L",
+      "actions": 97,
+      "levels": 6,
+      "trace": "9d722ffd662f7dafcbf0182fcc14344246915ade70812874646a1385c02a9092",
+      "perLevel": [
+        3,
+        12,
+        20,
+        17,
+        19,
+        26
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 97
+    },
+    {
+      "code": "LOGI",
+      "actions": 30,
+      "levels": 6,
+      "trace": "b3c796ba0d1d3c7a9659ee41229cdc7ec884885648bbc94d30b63c228f4cda3d",
+      "perLevel": [
+        2,
+        2,
+        3,
+        9,
+        5,
+        9
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 30
+    },
+    {
+      "code": "SS06",
+      "actions": 405,
+      "levels": 8,
+      "trace": "e7b6540731de85c2552ca5b3a3f37f19f8106ea8dd68bf49572a11a245cf9760",
+      "perLevel": [
+        36,
+        41,
+        89,
+        37,
+        45,
+        33,
+        63,
+        61
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 405
+    },
+    {
+      "code": "TEQU",
+      "actions": 106,
+      "levels": 6,
+      "trace": "de2b362c8144006f6f8b20bd60621e8280933e58c594c573ff6e5ebbbd7139b9",
+      "perLevel": [
+        8,
+        18,
+        23,
+        22,
+        15,
+        20
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 106
+    },
+    {
+      "code": "EVAS",
+      "actions": 86,
+      "levels": 6,
+      "trace": "46369580aed408e434b5d9e617dc67ae556fc5bbe4775f56d7c03630f5657dfc",
+      "perLevel": [
+        3,
+        4,
+        13,
+        16,
+        27,
+        23
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 86
+    },
+    {
+      "code": "STCK",
+      "actions": 52,
+      "levels": 6,
+      "trace": "0bd97295549c6521a5970dbc1d6122867f9f05b210abe05d4fb3487e4c64761e",
+      "perLevel": [
+        3,
+        7,
+        18,
+        5,
+        6,
+        13
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 52
+    },
+    {
+      "code": "FOGW",
+      "actions": 173,
+      "levels": 6,
+      "trace": "3cf90da4101acf07b405e5550bbbb21497aac5aff132425eb53e75212c23c7dd",
+      "perLevel": [
+        18,
+        7,
+        18,
+        29,
+        38,
+        63
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 173
+    },
+    {
+      "code": "ELAS",
+      "actions": 268,
+      "levels": 6,
+      "trace": "60f1961c0557e740671c286ea1fac6f4c1ffb8f48e41cdaa71d9737fd0303782",
+      "perLevel": [
+        2,
+        9,
+        22,
+        46,
+        82,
+        107
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 268
+    },
+    {
+      "code": "LKEY",
+      "actions": 119,
+      "levels": 6,
+      "trace": "3f50d25d81af73c6f4f1c523f037de1cac53f3974558751f7182e87b071c300c",
+      "perLevel": [
+        8,
+        8,
+        20,
+        29,
+        24,
+        30
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 119
+    },
+    {
+      "code": "TN36",
+      "actions": 138,
+      "levels": 7,
+      "trace": "24bdab1f44a5b22adf32d0a61510d9dac3e5da707ce389aa04989c77db885e57",
+      "perLevel": [
+        8,
+        11,
+        14,
+        16,
+        22,
+        26,
+        41
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 138
+    },
+    {
+      "code": "GMAP",
+      "actions": 69,
+      "levels": 6,
+      "trace": "cea526e2d85a7b93147a0de7ade55c55814344b4a069ca0921edb143ee4683f2",
+      "perLevel": [
+        5,
+        7,
+        17,
+        9,
+        14,
+        17
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 69
+    },
+    {
+      "code": "THER",
+      "actions": 47,
+      "levels": 6,
+      "trace": "66111506c0d9f385cd78a979aed9b75cdb85dfaab7ea09bdcf334143af74cd16",
+      "perLevel": [
+        25,
+        3,
+        4,
+        4,
+        5,
+        6
+      ],
+      "checks": {
+        "C13": 5,
+        "C20": 5
+      },
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 47
+    },
+    {
+      "code": "TRCP",
+      "actions": 240,
+      "levels": 6,
+      "trace": "b5a80210ff4c118daa17bc9c3135b033d3ffecd28aae393f4cbf982d01f41bac",
+      "perLevel": [
+        24,
+        30,
+        37,
+        46,
+        54,
+        49
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 240
+    },
+    {
+      "code": "TRIA",
+      "actions": 119,
+      "levels": 6,
+      "trace": "a9caf95fb7ff83ca12b79cd6cec12221b434193de9fbbe1c3106a6c144f145b6",
+      "perLevel": [
+        15,
+        14,
+        4,
+        31,
+        23,
+        32
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 119
+    },
+    {
+      "code": "SELE",
+      "actions": 117,
+      "levels": 6,
+      "trace": "6aff4e85b7cebed8180d46dd14bdb1ce481d4afc3887f83b37e8435787f69022",
+      "perLevel": [
+        36,
+        11,
+        23,
+        12,
+        14,
+        21
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 117
+    },
+    {
+      "code": "PIPE",
+      "actions": 84,
+      "levels": 6,
+      "trace": "daf90fdb077f94f49d6845e5789191a2d28fb188c1e829d8aeb99cb69ab4c6d9",
+      "perLevel": [
+        4,
+        8,
+        15,
+        14,
+        19,
+        24
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 84
+    },
+    {
+      "code": "WEAV",
+      "actions": 199,
+      "levels": 6,
+      "trace": "edfe272676670067ceab7237f32bad22a26aa779a47be0b2e6733c650682595f",
+      "perLevel": [
+        27,
+        28,
+        24,
+        40,
+        40,
+        40
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 199
+    },
+    {
+      "code": "GRIL",
+      "actions": 74,
+      "levels": 6,
+      "trace": "dcd42dfed5d6c41635dfc75f4d738474033d15c316844fec2afd4ef1a3350256",
+      "perLevel": [
+        5,
+        5,
+        8,
+        8,
+        13,
+        35
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 74
+    },
+    {
+      "code": "SS03",
+      "actions": 491,
+      "levels": 8,
+      "trace": "e06f94f8470254872b27af9d412318d13f21207938841c94e5976fed8cba791f",
+      "perLevel": [
+        47,
+        27,
+        63,
+        40,
+        38,
+        56,
+        60,
+        160
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 491
+    },
+    {
+      "code": "LIFE",
+      "actions": 139,
+      "levels": 6,
+      "trace": "f6d4ec9344d935799f55cf0744e3bed192b78145afe8b6847aaac6b4eb7db477",
+      "perLevel": [
+        14,
+        14,
+        18,
+        27,
+        33,
+        33
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 139
+    },
+    {
+      "code": "CWSE",
+      "actions": 195,
+      "levels": 6,
+      "trace": "6c91655b9494547ad9303fcb7e0199842229e8d173816885f4ad25bef53f4682",
+      "perLevel": [
+        4,
+        5,
+        40,
+        31,
+        36,
+        79
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 195
+    },
+    {
+      "code": "VALV",
+      "actions": 57,
+      "levels": 6,
+      "trace": "3679e26e7b98a7acd4abd3f322750cad1dc5acec61550673ee1fc829ae1da50a",
+      "perLevel": [
+        10,
+        8,
+        8,
+        3,
+        13,
+        15
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 57
+    },
+    {
+      "code": "TICT",
+      "actions": 58,
+      "levels": 6,
+      "trace": "9dd90aac62f0b1f1797982f78c6bd955b2a4553cdd5c7ad766c6a8993762f3ff",
+      "perLevel": [
+        3,
+        12,
+        7,
+        10,
+        12,
+        14
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 58
+    },
+    {
+      "code": "LS20",
+      "actions": 393,
+      "levels": 7,
+      "trace": "6541166c4d64796d06e108954750d594316b53e70ce94d0f11001fadce5d2eb7",
+      "perLevel": [
+        15,
+        45,
+        41,
+        43,
+        48,
+        94,
+        107
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 393
+    },
+    {
+      "code": "M0R0",
+      "actions": 210,
+      "levels": 6,
+      "trace": "d52f4f1d457c15cef26f2e207f68d5aa33b6df93ca2d756f9a095580200dfa53",
+      "perLevel": [
+        19,
+        27,
+        57,
+        11,
+        49,
+        47
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 210
+    },
+    {
+      "code": "SU15",
+      "actions": 122,
+      "levels": 9,
+      "trace": "15d4a8112cb0740d8c577a67880b25e4573119ebfd868b79578bf0ce77ba1a86",
+      "perLevel": [
+        7,
+        15,
+        19,
+        16,
+        20,
+        11,
+        6,
+        15,
+        13
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 122
+    },
+    {
+      "code": "COMB",
+      "actions": 90,
+      "levels": 6,
+      "trace": "80c6811d4aa24dc191d81b44e45949e23dea345b57f40eb5d3ff846703cad585",
+      "perLevel": [
+        8,
+        7,
+        11,
+        15,
+        23,
+        26
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 90
+    },
+    {
+      "code": "ONDE",
+      "actions": 44,
+      "levels": 6,
+      "trace": "4726ae331e4ae3dfb7a0e084d8b4577e2754384724a1f191fa507b56b79afc59",
+      "perLevel": [
+        7,
+        16,
+        3,
+        6,
+        6,
+        6
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 44
+    },
+    {
+      "code": "RECR",
+      "actions": 53,
+      "levels": 6,
+      "trace": "aa43fc6ae9b66bdfe96da6764f6bf4790e1ad7542678fbda3c8474f4adfb9935",
+      "perLevel": [
+        3,
+        6,
+        8,
+        9,
+        12,
+        15
+      ],
+      "checks": {
+        "C13": 12
+      },
+      "positive": {
+        "C13": 12
+      },
+      "tickets": {
+        "C13": 12
+      },
+      "families": {
+        "sic_public_input_exploration/C13": 12
+      },
+      "information": [],
+      "returns": 53
+    },
+    {
+      "code": "CGWL",
+      "actions": 167,
+      "levels": 6,
+      "trace": "e3419ba179db97e57c5b63bb515e7d7abca1991678dda6866b40201496c43a99",
+      "perLevel": [
+        15,
+        16,
+        15,
+        18,
+        61,
+        42
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 167
+    },
+    {
+      "code": "VC33",
+      "actions": 192,
+      "levels": 7,
+      "trace": "e12ebb632fd8ac8edf61338c721aa5cf37f52f4b9fdbbf0cd4ec7f82d90518e9",
+      "perLevel": [
+        5,
+        9,
+        23,
+        21,
+        65,
+        20,
+        49
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 192
+    },
+    {
+      "code": "ISOS",
+      "actions": 33,
+      "levels": 6,
+      "trace": "ea3baf915647f9f03c096f4dc90706a06966ef7307f462bd4b9c1263796db9b8",
+      "perLevel": [
+        3,
+        4,
+        5,
+        5,
+        7,
+        9
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 33
+    },
+    {
+      "code": "DNOI",
+      "actions": 59,
+      "levels": 6,
+      "trace": "2dfa31a94e2f96e98a18a2c7434ce9c5eb308fd3cf0ff4174bf5f5365d1b0393",
+      "perLevel": [
+        3,
+        6,
+        8,
+        12,
+        18,
+        12
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 59
+    },
+    {
+      "code": "KA59",
+      "actions": 311,
+      "levels": 7,
+      "trace": "bbe0c97e3aa2f1df0a8f12dea8dd970fcd84b0559b8ee275df8f53a9c58c5c70",
+      "perLevel": [
+        15,
+        43,
+        37,
+        38,
+        20,
+        51,
+        107
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 311
+    },
+    {
+      "code": "SK48",
+      "actions": 348,
+      "levels": 8,
+      "trace": "8a2de5509a5edd2f058a373dfd64b55a0e6434524d53d36e4c5cdcfd385ddf21",
+      "perLevel": [
+        19,
+        39,
+        33,
+        33,
+        33,
+        69,
+        80,
+        42
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 348
+    },
+    {
+      "code": "GIGO",
+      "actions": 70,
+      "levels": 6,
+      "trace": "7e2a8b61573d7cab9b0aaa41bf8d2dc815c5ad194f672221f6ba4fd1fb7d58c3",
+      "perLevel": [
+        6,
+        9,
+        9,
+        13,
+        19,
+        14
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 70
+    },
+    {
+      "code": "SP80",
+      "actions": 110,
+      "levels": 6,
+      "trace": "afe10293f9b166c9dcbfb7803e8418cbc55082c4ef99fdc5b37d7ae9384f9153",
+      "perLevel": [
+        8,
+        11,
+        10,
+        25,
+        21,
+        35
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 110
+    },
+    {
+      "code": "HANO",
+      "actions": 60,
+      "levels": 4,
+      "trace": "3a543fb12eab86430572d635d4ae17daa7d702b6137b58dfaea981b5946707fb",
+      "perLevel": [
+        6,
+        10,
+        14,
+        30
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 60
+    },
+    {
+      "code": "GABA",
+      "actions": 447,
+      "levels": 6,
+      "trace": "6e150708fd23daf07480d4e310a4fe9855659861132d179b26a9a9822cc412cc",
+      "perLevel": [
+        47,
+        37,
+        67,
+        88,
+        106,
+        102
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 447
+    },
+    {
+      "code": "PORT",
+      "actions": 116,
+      "levels": 6,
+      "trace": "6ac0996092896e035f77015d8a6f76a5aaba6857ca936c6af7832723877834e1",
+      "perLevel": [
+        16,
+        18,
+        26,
+        19,
+        19,
+        18
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 116
+    },
+    {
+      "code": "SNAR",
+      "actions": 163,
+      "levels": 6,
+      "trace": "40b06f85374db265048d2038dc306694100f2092255abc2059fea4e09f79169b",
+      "perLevel": [
+        16,
+        24,
+        23,
+        36,
+        35,
+        29
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 163
+    },
+    {
+      "code": "RSWP",
+      "actions": 110,
+      "levels": 6,
+      "trace": "4fb20580a611b668663c3bac9fdb83ffb0454a6541c53edb59572be442d5659d",
+      "perLevel": [
+        3,
+        8,
+        8,
+        11,
+        30,
+        50
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 110
+    },
+    {
+      "code": "MIND",
+      "actions": 93,
+      "levels": 6,
+      "trace": "7a9cac0f1e17d2904152b04479b45764a0834dff75c3426db1e90333f2785001",
+      "perLevel": [
+        8,
+        8,
+        15,
+        20,
+        18,
+        24
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 93
+    },
+    {
+      "code": "SS04",
+      "actions": 443,
+      "levels": 8,
+      "trace": "edd2a72881e8a3ceb9ef474839491ececb9198884912422803ec2adda1e33340",
+      "perLevel": [
+        51,
+        54,
+        14,
+        47,
+        79,
+        35,
+        82,
+        81
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 443
+    },
+    {
+      "code": "CRAF",
+      "actions": 106,
+      "levels": 6,
+      "trace": "35ede3d950cc656d021d22f93eee9d75aafd29b6cbff327f1c993883bea7da58",
+      "perLevel": [
+        9,
+        11,
+        16,
+        19,
+        24,
+        27
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 106
+    },
+    {
+      "code": "SS05",
+      "actions": 393,
+      "levels": 8,
+      "trace": "abc0ae249bc5b543b5b608f8c4fad4c3ec85050825580fd5eae64045ca5c0aa7",
+      "perLevel": [
+        36,
+        65,
+        51,
+        87,
+        31,
+        26,
+        59,
+        38
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 393
+    },
+    {
+      "code": "KATA",
+      "actions": 144,
+      "levels": 6,
+      "trace": "3051eefe0e4d0e49933a6b78fa99a43d3872fb20b931fedb3e4652db6c2cc101",
+      "perLevel": [
+        8,
+        11,
+        17,
+        33,
+        34,
+        41
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 144
+    },
+    {
+      "code": "UPST",
+      "actions": 71,
+      "levels": 6,
+      "trace": "3a84d5107d985b867c3fa63ef4cd661caf41a9e5a96f6ea6ca99e9fd002da8a0",
+      "perLevel": [
+        18,
+        4,
+        11,
+        7,
+        14,
+        17
+      ],
+      "checks": {
+        "C13": 2,
+        "C20": 2
+      },
+      "positive": {
+        "C13": 2,
+        "C20": 2
+      },
+      "tickets": {
+        "C13": 2,
+        "C20": 2
+      },
+      "families": {
+        "sic_public_input_exploration/C13": 2,
+        "sic_public_input_exploration/C20": 2
+      },
+      "information": [],
+      "returns": 71
+    },
+    {
+      "code": "LS19",
+      "actions": 332,
+      "levels": 8,
+      "trace": "04353a68c6e193db09d36d861d7dcf6bfe6c6dd8e92cf61b53f8316b84f2ee3c",
+      "perLevel": [
+        5,
+        31,
+        42,
+        65,
+        30,
+        47,
+        58,
+        54
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 332
+    },
+    {
+      "code": "SB26",
+      "actions": 124,
+      "levels": 8,
+      "trace": "f3277035290297a66c05ed209b7b84e743dc9c06ef151bb27ff3dd5c058dfe8c",
+      "perLevel": [
+        9,
+        15,
+        15,
+        15,
+        17,
+        19,
+        17,
+        17
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 124
+    },
+    {
+      "code": "AR25",
+      "actions": 255,
+      "levels": 8,
+      "trace": "943997fc739b7cbe9c9361daacf563489df89aebd5ac2ed638de23a1d57a7a90",
+      "perLevel": [
+        17,
+        11,
+        40,
+        22,
+        28,
+        53,
+        37,
+        47
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 255
+    },
+    {
+      "code": "FITE",
+      "actions": 64,
+      "levels": 6,
+      "trace": "623e7c0db78064539acc56ef34b4c86e39fb3b2ee4ed8ce246d8baba76c1e0f6",
+      "perLevel": [
+        12,
+        20,
+        6,
+        9,
+        10,
+        7
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 64
+    },
+    {
+      "code": "CATL",
+      "actions": 48,
+      "levels": 6,
+      "trace": "af1f95da9d4c8f1b78b2fd1124321b7dddf89c7e5296a10ccb11a94e49f17bd4",
+      "perLevel": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 48
+    },
+    {
+      "code": "CN04",
+      "actions": 240,
+      "levels": 6,
+      "trace": "9e71d73eb2dbe22346cc0c9e2837c16d83a75ffabffff44046682f5f2bac8965",
+      "perLevel": [
+        18,
+        43,
+        32,
+        43,
+        55,
+        49
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 240
+    },
+    {
+      "code": "KEYD",
+      "actions": 153,
+      "levels": 6,
+      "trace": "c62b1a59130ce9841ca5237b33b1925c56e4cfbaf7aee8de293f6e2608542514",
+      "perLevel": [
+        34,
+        6,
+        30,
+        26,
+        26,
+        31
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 153
+    },
+    {
+      "code": "CD82",
+      "actions": 111,
+      "levels": 6,
+      "trace": "c57275d5e07b7b408beed7eef9ad330ad6d1081e23dddb6022394c9c1d534380",
+      "perLevel": [
+        9,
+        12,
+        22,
+        27,
+        19,
+        22
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 111
+    },
+    {
+      "code": "DICO",
+      "actions": 71,
+      "levels": 6,
+      "trace": "c4db97549bee424946d6c9d03e8f4a0b70011f823ba85dc75bafa53943fcbc0c",
+      "perLevel": [
+        5,
+        6,
+        8,
+        8,
+        7,
+        37
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 71
+    },
+    {
+      "code": "FT09",
+      "actions": 75,
+      "levels": 6,
+      "trace": "40f02e926de47cbfa120ca39d0e78c4c0a51de0ae9dfa039389564be36d8dbb9",
+      "perLevel": [
+        4,
+        7,
+        14,
+        16,
+        21,
+        13
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 75
+    },
+    {
+      "code": "TU93",
+      "actions": 205,
+      "levels": 9,
+      "trace": "13696000201593c382a25091dfeaa3f4ccf1ba6a08cd92c06ea440f14de2a292",
+      "perLevel": [
+        30,
+        15,
+        19,
+        20,
+        29,
+        28,
+        14,
+        21,
+        29
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 205
+    },
+    {
+      "code": "CATR",
+      "actions": 119,
+      "levels": 6,
+      "trace": "e1bcbfc7efbc5b20cfb085958fb37bc319221c8bcddc3f9d955ea43cc835f25a",
+      "perLevel": [
+        30,
+        4,
+        5,
+        6,
+        66,
+        8
+      ],
+      "checks": {
+        "C13": 3,
+        "C20": 3
+      },
+      "positive": {
+        "C13": 1,
+        "C20": 1
+      },
+      "tickets": {
+        "C13": 1,
+        "C20": 1
+      },
+      "families": {
+        "sic_public_input_exploration/C13": 1,
+        "sic_public_input_exploration/C20": 1
+      },
+      "information": [],
+      "returns": 119
+    },
+    {
+      "code": "FUIT",
+      "actions": 190,
+      "levels": 6,
+      "trace": "09f84326619a118550f6deca315697fdae7aa11ed64998dfb9d162c4cd9c99ab",
+      "perLevel": [
+        48,
+        18,
+        25,
+        47,
+        26,
+        26
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 190
+    },
+    {
+      "code": "KLOT",
+      "actions": 100,
+      "levels": 6,
+      "trace": "807f9bf3b61077499cc88a3bece0298d9b5cdd920dfbbc04f08848dbc556639c",
+      "perLevel": [
+        14,
+        16,
+        17,
+        16,
+        18,
+        19
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 100
+    },
+    {
+      "code": "AMZE",
+      "actions": 34,
+      "levels": 6,
+      "trace": "cca080cbe2380941325904a54e94477be6ed4de604e461c99d255538276cd159",
+      "perLevel": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        9
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 34
+    },
+    {
+      "code": "S5I5",
+      "actions": 252,
+      "levels": 8,
+      "trace": "c722a6f5f89b9ae5ad6dcf31ae248dd7bf78f2e9ef515f37ff7709999d74db37",
+      "perLevel": [
+        13,
+        38,
+        37,
+        30,
+        28,
+        25,
+        45,
+        36
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 252
+    },
+    {
+      "code": "AS66",
+      "actions": 161,
+      "levels": 9,
+      "trace": "c6127bbfc62744eb0d3f2ea55cd17c0bcde795b35c2aec23ee377497e521bd33",
+      "perLevel": [
+        4,
+        9,
+        16,
+        31,
+        19,
+        37,
+        13,
+        17,
+        15
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 161
+    },
+    {
+      "code": "HOLE",
+      "actions": 78,
+      "levels": 6,
+      "trace": "f243570d5075a0824ceb6586edcdcefa8690a9ac50a199cff3add98642185902",
+      "perLevel": [
+        5,
+        6,
+        10,
+        9,
+        21,
+        27
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 78
+    },
+    {
+      "code": "CLRS",
+      "actions": 84,
+      "levels": 6,
+      "trace": "4aed1452c9c8ed2fa5d672736b94ccffb12119ad625fb66cfe31d25692ad00ea",
+      "perLevel": [
+        8,
+        10,
+        13,
+        15,
+        14,
+        24
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 84
+    },
+    {
+      "code": "POLA",
+      "actions": 40,
+      "levels": 6,
+      "trace": "3e6790dc0350e699729577d778dc31011e019d86014f086f9b67bc47b429e472",
+      "perLevel": [
+        2,
+        3,
+        4,
+        7,
+        9,
+        15
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 40
+    },
+    {
+      "code": "SIGN",
+      "actions": 271,
+      "levels": 6,
+      "trace": "896620cdb06459d7d13b2f3f0f53060869bbc929cf850bf22b9b2c78e99dafd7",
+      "perLevel": [
+        15,
+        44,
+        56,
+        22,
+        53,
+        81
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 271
+    },
+    {
+      "code": "SWCH",
+      "actions": 198,
+      "levels": 6,
+      "trace": "f56ccebadc1cf91f371ed680b44e7075a52447e40c4cd38fee9c10405ada7b77",
+      "perLevel": [
+        25,
+        20,
+        30,
+        28,
+        48,
+        47
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 198
+    },
+    {
+      "code": "SC25",
+      "actions": 153,
+      "levels": 6,
+      "trace": "6743f1973788f1eede609cadb43601837687215dfa6f384f2158dfe5aa7d05fd",
+      "perLevel": [
+        17,
+        5,
+        12,
+        27,
+        45,
+        47
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 153
+    },
+    {
+      "code": "CONN",
+      "actions": 45,
+      "levels": 6,
+      "trace": "75d2f8b8467978b84db961f070e9d6d9bdea19e769735cf0f7d9e0eb3fcc3895",
+      "perLevel": [
+        8,
+        5,
+        10,
+        4,
+        9,
+        9
+      ],
+      "checks": {
+        "C02": 3,
+        "C13": 3
+      },
+      "positive": {
+        "C02": 3,
+        "C13": 3
+      },
+      "tickets": {
+        "C13": 3,
+        "C02": 3
+      },
+      "families": {
+        "sic_public_input_exploration/C13": 3,
+        "sic_public_input_exploration/C02": 3
+      },
+      "information": [],
+      "returns": 45
+    },
+    {
+      "code": "ESCT",
+      "actions": 118,
+      "levels": 6,
+      "trace": "59f699cae3803de03a511ccd66d05bc71ae5df61e2dcdcfb7e869ab0b8f06ef8",
+      "perLevel": [
+        16,
+        17,
+        21,
+        22,
+        17,
+        25
+      ],
+      "checks": {},
+      "positive": {},
+      "tickets": {},
+      "families": {},
+      "information": [],
+      "returns": 118
+    },
+    {
+      "code": "RLAI",
+      "actions": 16,
+      "levels": 6,
+      "trace": "ddff954db4ce6fdc020a151c6d2d047056cdb9e5bb7f5b015364345630022a67",
+      "perLevel": [
+        2,
+        2,
+        3,
+        3,
+        3,
+        3
+      ],
+      "checks": {
+        "C13": 139
+      },
+      "positive": {
+        "C13": 139
+      },
+      "tickets": {
+        "C13": 5
+      },
+      "families": {
+        "sic_compare_conditional_effects/C13": 5
+      },
+      "information": [
+        {
+          "level": 2,
+          "order": 3,
+          "worlds": 2,
+          "common": {
+            "wins": 1,
+            "cost": 4
+          },
+          "conditional": {
+            "wins": 2,
+            "cost": 4
+          },
+          "rescued": 1,
+          "saved": 0,
+          "decision": "invest",
+          "fixed": 4,
+          "adaptive": 4,
+          "chosen": 4
+        },
+        {
+          "level": 3,
+          "order": 5,
+          "worlds": 2,
+          "common": {
+            "wins": 2,
+            "cost": 6
+          },
+          "conditional": {
+            "wins": 2,
+            "cost": 6
+          },
+          "rescued": 0,
+          "saved": 0,
+          "decision": "common",
+          "fixed": 3,
+          "adaptive": 3,
+          "chosen": 3
+        },
+        {
+          "level": 4,
+          "order": 8,
+          "worlds": 2,
+          "common": {
+            "wins": 2,
+            "cost": 6
+          },
+          "conditional": {
+            "wins": 2,
+            "cost": 6
+          },
+          "rescued": 0,
+          "saved": 0,
+          "decision": "common",
+          "fixed": 6,
+          "adaptive": 6,
+          "chosen": 6
+        },
+        {
+          "level": 5,
+          "order": 11,
+          "worlds": 2,
+          "common": {
+            "wins": 1,
+            "cost": 6
+          },
+          "conditional": {
+            "wins": 2,
+            "cost": 6
+          },
+          "rescued": 1,
+          "saved": 0,
+          "decision": "invest",
+          "fixed": 1,
+          "adaptive": 1,
+          "chosen": 1
+        },
+        {
+          "level": 6,
+          "order": 14,
+          "worlds": 2,
+          "common": {
+            "wins": 1,
+            "cost": 7
+          },
+          "conditional": {
+            "wins": 2,
+            "cost": 6
+          },
+          "rescued": 1,
+          "saved": 1,
+          "decision": "invest",
+          "fixed": 3,
+          "adaptive": 3,
+          "chosen": 3
+        }
+      ],
+      "returns": 16
+    },
+    {
+      "code": "RSRV",
+      "actions": 18,
+      "levels": 6,
+      "trace": "19e785078048ac238488c77337e22a2cbbe0649b24e37ba75876b6f572e60ff5",
+      "perLevel": [
+        2,
+        2,
+        3,
+        3,
+        4,
+        4
+      ],
+      "checks": {
+        "C13": 176
+      },
+      "positive": {
+        "C13": 176
+      },
+      "tickets": {
+        "C13": 5
+      },
+      "families": {
+        "sic_compare_conditional_effects/C13": 5
+      },
+      "information": [
+        {
+          "level": 2,
+          "order": 3,
+          "worlds": 2,
+          "common": {
+            "wins": 2,
+            "cost": 4
+          },
+          "conditional": {
+            "wins": 2,
+            "cost": 4
+          },
+          "rescued": 0,
+          "saved": 0,
+          "decision": "common",
+          "fixed": 2,
+          "adaptive": 2,
+          "chosen": 2
+        },
+        {
+          "level": 3,
+          "order": 5,
+          "worlds": 2,
+          "common": {
+            "wins": 1,
+            "cost": 6
+          },
+          "conditional": {
+            "wins": 2,
+            "cost": 6
+          },
+          "rescued": 1,
+          "saved": 0,
+          "decision": "invest",
+          "fixed": 0,
+          "adaptive": 0,
+          "chosen": 0
+        },
+        {
+          "level": 4,
+          "order": 8,
+          "worlds": 2,
+          "common": {
+            "wins": 2,
+            "cost": 7
+          },
+          "conditional": {
+            "wins": 2,
+            "cost": 6
+          },
+          "rescued": 0,
+          "saved": 1,
+          "decision": "invest",
+          "fixed": 2,
+          "adaptive": 2,
+          "chosen": 2
+        },
+        {
+          "level": 5,
+          "order": 11,
+          "worlds": 2,
+          "common": {
+            "wins": 1,
+            "cost": 8
+          },
+          "conditional": {
+            "wins": 2,
+            "cost": 8
+          },
+          "rescued": 1,
+          "saved": 0,
+          "decision": "invest",
+          "fixed": 0,
+          "adaptive": 0,
+          "chosen": 0
+        },
+        {
+          "level": 5,
+          "order": 12,
+          "worlds": 2,
+          "common": {
+            "wins": 1,
+            "cost": 6
+          },
+          "conditional": {
+            "wins": 2,
+            "cost": 6
+          },
+          "rescued": 1,
+          "saved": 0,
+          "decision": "invest",
+          "fixed": 2,
+          "adaptive": 2,
+          "chosen": 2
+        },
+        {
+          "level": 6,
+          "order": 15,
+          "worlds": 2,
+          "common": {
+            "wins": 2,
+            "cost": 8
+          },
+          "conditional": {
+            "wins": 2,
+            "cost": 8
+          },
+          "rescued": 0,
+          "saved": 0,
+          "decision": "common",
+          "fixed": 0,
+          "adaptive": 0,
+          "chosen": 0
+        }
+      ],
+      "returns": 18
+    }
+  ]
+}
