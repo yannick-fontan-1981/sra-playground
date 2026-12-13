@@ -1,14 +1,42 @@
-# P13 · HANO · qualification des 180 paires exactes
+# P14 · synchronisation fdb46e3c
 
-[Relecture et preuves](pass-13/review.md). 30 transferts reconstruits et 180 textes relus par canal. Le diagnostic Chromium isole la profondeur de recherche. Les signatures complètes natives et ordinaires restent distinctes. Le candidat doit passer les contrôles natifs, négatifs et Chromium, puis les contrôles d’intégration avant publication.
+La PR #348 introduit le lecteur d’alignement de S27. Résolution du conflit d’imports en conservant le lecteur de S27 et le rendu des essais conditionnels. Sur b2bc388e, budgets 49170891649 réussis. Revoir sur cet arbre le rendu et la continuité. Le contrôle 49170887422 sur la base antérieure ne vaut pas admission sur la nouvelle base.
 
-# P13 · premier refus isolé, avant admission
+Base fdb46e3cd8d0992f42abb2b601365ab14ae73001, arbre 59880ea58a5f0f075a328c60317717496711b6c2. Les tests de la série 27 sont inclus dans les contrôles croisés. Aucun changement de plafond ni de registre historique.
 
-[Rejeu 49060960472](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49060960472) · les 60 commandes, effets et 180 textes candidats concordent. A1 Why a pour empreinte d817b0e6… face à 74be3c60… dans le registre historique. L’interface ordinaire montre 180 héritages. La visite des liens a arrêté le diagnostic sur le cadre initial, numéroté 0 par les preuves et affiché « Board before action 1 ». Mesurer séparément les empreintes puis contrôler explicitement cette correspondance lors de la navigation finale.
+# P14 · conservation des validations récentes de v409
 
-# SIC · lot 4 · P13 · diagnostic HANO
+Le contrôle 49169925710 a correctement bloqué les deux registres générés après la PR #352. Les catalogues courants lient 298 variantes à resolution-language-en.ts, dont 80 également à resolution-summary.ts. Ces deux fichiers reprennent exactement leur contenu de main. Le texte des seuls essais admissibles passe par la fonction commune de lecture des champs exacts. La preuve est préparée avec les autres images publiques au retour, sans toucher aux sprites originaux. Les 87 matrices avant/après sont identiques à celles déjà contrôlées sur 3d9a74d0. Les 2 550 rejets sont reproduits.
 
-Synchronisation `e047d3db5ed3c0687a49b4c84936ad5833e836eb` sur main `d4ea40169ff5b5bba31714f8d91048ad0f0aa6f3` après #337. Les dix fichiers documentaires P12 sont préservés. Première passe depuis L1 pour mesurer le refus sur la version ordinaire, puis comparer les choix complets sur une copie instrumentée. Aucune admission ajoutée à cette étape.
+Le contrôle historique P11 49169925718 déclenché lors de la synchronisation exige encore que le registre global de v388 soit intact. Cette condition n’était déjà plus vraie sur main. P14 vérifie explicitement sa conservation par rapport à la base actuelle et celle des deux registres produits au build. Aucun registre du lot 1 ne doit être rétabli à une version antérieure.
+
+# SIC · P14 · intégration v409
+
+Sur 3d9a74d0, qualification 49165128949, preuves 16699102520, build 16699256716, budgets 49165134095, continuité 49165134104 réussis. Les 279 champs, textes, couleurs et variantes sont identiques à caa8f22d. Zéro perte sur les 511 témoins. La PR #352 change le lecteur ordinaire avant la fusion de #349. GitHub exige la réconciliation sur la nouvelle base.
+
+Base de98078520e6f097c1e9edcd7dafca1942df3e04, arbre e47357202961ce7c5b8679ce2febc29e06f10aa9, source Sites 704f0954f7236f99fcc628e645dec0eb3084f6a5. Refaire les contrôles sur cet arbre avant publication.
+
+# SIC · P14 · MIND · resynchronisation après la PR #350
+
+[PR #349](https://github.com/yannick-fontan-1981/sra-playground/pull/349). Sur caa8f22d, 113 tests, 2 550 rejets pour MIND, 93 gestes. Chromium ordinaire confirme 279 champs dynamiques sur 279, 540 liens, 87 paires avant/après comprenant les 99 positions observées et six compositions soumises. HANO, GRIL et SERI restent à 511 champs dynamiques. Run 49157951823 interrompu pendant HANO après MIND. Reprise avec comparaison des 512 fichiers et des registres, succès 49161605864, preuves 16695794266, build 16696442692. Continuité 49157976497 et budgets 49157976487 réussis, WA30 L9 au second essai sans modification du plafond.
+
+La PR #350 modifie les sources SIC sans conflit. Nouvelle base `b070125c21fde42742e332a56dfaf4891d00baa9`, arbre `dd34cb19f295162063b76bf8528f1d1eb9668e9b`. Refaire la qualification et le build sur la base actualisée. Le délai du job de vérification du navigateur passe de 25 à 85 minutes, sans modification des plafonds de jeu.
+
+# SIC · lot 4 · P14 · MIND en qualification
+
+[Diagnostic v407](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49157022093) · archive 16694950478, SHA 4ce33c6f. MIND reproduit les 279 refus. Les deux captures indépendantes concordent pour chaque position. Les 186 signatures historiques ne correspondent plus et les 93 retours n’en avaient aucune. Les 61 Why portant une borne conditionnelle sont raccourcis. [Relecture et bilan des preuves](pass-14/review.md). Vérification locale sur les 93 reçus, 279 lectures et 2 550 rejets. Qualification demandée sur les quatre résumés ordinaires avant fusion.
+
+# SIC · lot 4 · P14 · MIND seul
+
+Synchronisation `c4830243c7c9c4f901ef85ab8227a8ee3f261269` avec main `49a59e1ad77339e3e983338f3fdd2001610330c3` et v407 privée `1f2e2f66807f108048ad1d6deff7cb415832bb49`, arbre commun `e474846fc01803c90612ba77665bd5e51a5b92d8`. La PR #338 et les dix fichiers de livraison P13 sont conservés. Première étape · vérifier les 279 refus dans Chromium sur la base ordinaire, puis comparer dans un build jetable les entrées natives et celles du navigateur. Aucun changement de production.
+
+# SIC · lot 4 · P13 livrée sur la v399
+
+[PR #338](https://github.com/yannick-fontan-1981/sra-playground/pull/338) fusionnée sur main `86d017595074beaf93dee3e555c12a16639c9ad1`. Candidat qualifié `0a25b0b6add9754f19918cb365c170c170845751`. Source privée `26d301ba913635811116e76fbf7569f1699e7c48`. Arbre commun `61b1c163f767a3df2853ce6d5297c34718e8bc80`. Accès inchangé à la révision 3.
+
+**HANO · 180 blancs / 0 orange** contre 0 / 180. Parcours depuis L1 de 6 / 10 / 14 / 30 gestes, contrôlé aussi en direct sur le domaine privé. GRIL et SERI conservent leurs 331 champs blancs. Lot 4 par report des 18 autres jeux · 2 250 blancs / 9 396 orange. [Livraison, tableau et notes](pass-13/delivery.md) · [Relecture](pass-13/review.md) · [Chromium](pass-13/ordinary.json) · [Vérification directe](pass-13/live.json).
+
+P14 proposée · MIND seul. Réévaluer le premier refus sur la source synchronisée. Ne pas reprendre les anciennes constantes de build, ni supposer un écart de profondeur. Le contrôle P13 est historique et figé sur d4ea4016. Pour Sites, la récupération limitée avec `--depth=1 --filter=blob:none` puis extraction ciblée a évité de saturer le disque. Le bandeau de notation du candidat F et le cadrage des supports sur HANO restent deux limites du rendu.
 
 # SIC · lot 4 · P12 livrée sur la v395
 
