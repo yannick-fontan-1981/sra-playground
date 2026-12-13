@@ -97,7 +97,7 @@ export function lire(m, rows) {
 export function distance(a, b) {
   return Math.max(Math.abs((a % 64) - (b % 64)), Math.abs((a >> 6) - (b >> 6)));
 }
-export const modèles = ['marche', 'poussée', 'traction', 'échange', 'champ', 'champ-court'];
+export const modèles = ['marche', 'poussée', 'traction', 'échange', 'champ-collectif', 'champ', 'champ-court'];
 export function prévoir(m, s, i, d, r) {
   const a = s.corps[i],
     b = a + d,
@@ -117,23 +117,49 @@ export function prévoir(m, s, i, d, r) {
       if (j >= 0) break;
     }
   }
+  if (r.startsWith('champ')) {
+    const rayon = r === 'champ-court' ? 1 : 2;
+    const mobiles = [...charges, ...(r === 'champ-collectif' ? corps : [])].filter(
+      (p) => p !== a && distance(a, p) <= rayon,
+    );
+    // Calcul simultané. Une place libérée par le premier mobile devient accessible au suivant.
+    mobiles.sort((x, y) => Math.sign(d) * (y - x));
+    const pris = (n) => corps.some((p, j) => j !== i && p === n) || charges.includes(n);
+    for (const p of mobiles) {
+      const j = corps.indexOf(p),
+        k = charges.indexOf(p),
+        n = p + d;
+      if (j >= 0) {
+        if (
+          (m.sol.has(n) || (m.eau.has(n) && charges.includes(n))) &&
+          (n === a || !corps.includes(n)) &&
+          (!charges.includes(n) || m.eau.has(n))
+        )
+          corps[j] = n;
+      } else if (p !== b || !m.eau.has(p)) {
+        if ((m.eau.has(n) || (!m.eau.has(p) && m.sol.has(n))) && !pris(n) && n !== b) charges[k] = n;
+      }
+    }
+    if (
+      corps.includes(b) ||
+      (!m.sol.has(b) && !(m.eau.has(b) && charges.includes(b))) ||
+      (m.sol.has(b) && charges.includes(b))
+    )
+      return { ...s, actif: i };
+    corps[i] = b;
+    return état();
+  }
   if (corps.includes(b) || (!m.sol.has(b) && !(m.eau.has(b) && charges.includes(b)))) return état();
   const libre = (n) => !corps.includes(n) && !charges.includes(n);
   const déplacer = (k, n) => {
     if (libre(n) && (m.eau.has(n) || (!m.eau.has(charges[k]) && m.sol.has(n)))) charges[k] = n;
   };
   if (charges.includes(b) && !m.eau.has(b)) {
-    if (r !== 'poussée' && !r.startsWith('champ')) return état();
+    if (r !== 'poussée') return état();
     déplacer(charges.indexOf(b), b + d);
     if (charges.includes(b)) return état();
   }
   corps[i] = b;
   if (r === 'traction' && charges.includes(a - d) && m.sol.has(a)) déplacer(charges.indexOf(a - d), a);
-  if (r.startsWith('champ')) {
-    const rayon = r === 'champ' ? 2 : 1;
-    for (const [k, p] of s.charges.entries()) {
-      if (p !== b && p !== a && !s.corps.includes(p) && distance(a, p) <= rayon) déplacer(k, p + d);
-    }
-  }
   return état();
 }
