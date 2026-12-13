@@ -23,7 +23,7 @@ const catalogue = JSON.parse(read('review-esct.json'));
 test('each reviewed G escort identifies its actual mark and a changed or missing mark does not inherit admission', () => {
   // The retained G projection is replayed below. Only these producers changed
   // since G. Require the active catalogue to identify their actual source bytes.
-  const shared = new Set(['src/sic/choice-rationale.ts', 'src/sic/reasoning-english.ts', 'src/sic/resolution-reasoning.ts', 'src/logos-engine/v6-native-runtime.ts']);
+  const shared = new Set(['src/sic/choice-rationale.ts', 'src/sic/reasoning-english.ts', 'src/sic/resolution-reasoning.ts', 'src/logos-engine/v6-native-runtime.ts', 'src/sic/resolution-language-en.ts']);
   const sourceFingerprints = frozen.sourceFingerprints.map(row => shared.has(row.path)
     ? { ...row, sha256: createHash('sha256').update(readFileSync(join(root, row.path))).digest('hex') }
     : row);
