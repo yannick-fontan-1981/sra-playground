@@ -1,3 +1,7 @@
+# SIC · lot 4 · P14 · MIND seul
+
+Synchronisation `c4830243c7c9c4f901ef85ab8227a8ee3f261269` avec main `49a59e1ad77339e3e983338f3fdd2001610330c3` et v407 privée `1f2e2f66807f108048ad1d6deff7cb415832bb49`, arbre commun `e474846fc01803c90612ba77665bd5e51a5b92d8`. La PR #338 et les dix fichiers de livraison P13 sont conservés. Première étape · vérifier les 279 refus dans Chromium sur la base ordinaire, puis comparer dans un build jetable les entrées natives et celles du navigateur. Aucun changement de production.
+
 # SIC · lot 4 · P13 livrée sur la v399
 
 [PR #338](https://github.com/yannick-fontan-1981/sra-playground/pull/338) fusionnée sur main `86d017595074beaf93dee3e555c12a16639c9ad1`. Candidat qualifié `0a25b0b6add9754f19918cb365c170c170845751`. Source privée `26d301ba913635811116e76fbf7569f1699e7c48`. Arbre commun `61b1c163f767a3df2853ce6d5297c34718e8bc80`. Accès inchangé à la révision 3.

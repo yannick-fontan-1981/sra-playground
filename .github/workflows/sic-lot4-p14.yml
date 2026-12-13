@@ -1,0 +1,124 @@
+name: SIC lot 4 P14 · MIND first refusal
+on:
+  push:
+    branches: [codex/sic-clarity-lot-4]
+    paths:
+      - '.github/workflows/sic-lot4-p14.yml'
+permissions:
+  contents: read
+env:
+  D: docs/diagnostics/sic-clarity-lot-4
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 12
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci > /tmp/npm.log
+      - name: Replay MIND from L1
+        env:
+          SIC_REPLAY_REFERENCES: docs/architecture/sic-replay-reference-levels-20261126.json
+        run: |
+          mkdir /tmp/p14
+          mkdir /tmp/debug
+          node scripts/prepare-python.mjs >/tmp/python.log
+          node scripts/check-sic-choice-rationale.mjs MIND auto /tmp/p14/native.jsonl 1 sic > /tmp/p14/run.log || { tail -c 600 /tmp/p14/run.log; exit 1; }
+          git diff --exit-code --stat
+      - name: Compare current clauses with the P11 readings and historical tokens
+        run: |
+          sed '/^if (task===/,$d' "$D/delivery/ordinary.mjs" > /tmp/p14/reference.mjs
+          echo 'export { reference, previous };' >> /tmp/p14/reference.mjs
+          node "$D/pass-12/audit.mjs" /tmp/p14/native.jsonl > /tmp/p14/audit.log
+          node "$D/pass-13/negative.mjs" /tmp/p14/native.jsonl
+          node "$D/pass-13/moves.mjs" /tmp/p14/native.jsonl.HANO.json
+          node "$D/pass-13/verify-ordinary.mjs" /tmp/p14/native.jsonl
+      - name: Build and inspect ordinary SIC summaries, with no injected journal
+        if: ${{ !cancelled() }}
+        env:
+          PLAYWRIGHT_MODULE: /tmp/pw/node_modules/playwright/index.mjs
+        run: |
+          # Build the synchronized reference and compare both generated registries.
+          base=d4ea40169ff5b5bba31714f8d91048ad0f0aa6f3
+          git rev-parse "$base^{tree}" | tee /tmp/p14/base-tree
+          test "$(git rev-parse "$base^{tree}")" = 0de6050a74e7400c498414e8ee6a364917e573e6
+          git diff --exit-code --stat "$base" HEAD -- scripts public package.json package-lock.json
+          git diff --name-only "$base" HEAD -- src | sort > /tmp/changed
+          printf '%s\n' src/sic/{exact-field-lot4-ordinary.json,exact-field-lot4-reviews.json} | diff - /tmp/changed
+          git restore --source="$base" --worktree -- src
+          git diff --exit-code "$base" -- src
+          npm run build > /tmp/p14/base-build.log 2>&1 || { tail -n 16 /tmp/p14/base-build.log | cut -c1-220; exit 1; }
+          sha256sum scripts/sic-choice-rationale-reviewed.json src/sic/choice-rationale-reviewed.json > /tmp/p14/registries
+          find dist -type f -print0 | sort -z | xargs -0 sha256sum > /tmp/p14/base-checksums
+          echo '5d4acf961cc0806f6dc4e156f4507fdae870d6b8b654eb9326987795c1a2fd7a  dist/assets/panel-BF5jBiKE.js' | sha256sum -c
+          echo '398308cb285c8f9908d35a5fb53ee1d1ae465d83afe6bddae112dd625530d7d3  dist/index.html' | sha256sum -c
+          git restore --worktree -- src scripts/sic-choice-rationale-reviewed.json
+          git diff --exit-code --stat
+          npm run build >/tmp/p14/build.log 2>&1 || { tail -n 18 /tmp/p14/build.log | cut -c1-240; exit 1; }
+          sha256sum --check /tmp/p14/registries
+          git restore --worktree -- src/sic/choice-rationale-reviewed.json scripts/sic-choice-rationale-reviewed.json
+          git diff --exit-code --stat
+          git rev-parse HEAD HEAD^{tree} | tee /tmp/p14/source
+          find dist -type f -print0 | sort -z | xargs -0 sha256sum > /tmp/p14/checksums
+          sha256sum /tmp/p14/checksums
+          npm install --prefix /tmp/pw --no-save --package-lock=false playwright@1.56.1 > /tmp/pw.log
+          /tmp/pw/node_modules/.bin/playwright install chromium >> /tmp/pw.log
+          node "$D/pass-13/viewer.mjs" "$D/delivery/ordinary.mjs" /tmp/p14/viewer.mjs
+          node /tmp/p14/viewer.mjs run /tmp/p14 MIND
+          node /tmp/p14/viewer.mjs collect /tmp/p14 MIND
+          sed 's@/tmp/p12/@/tmp/p14/@g' "$D/pass-12/check-dom.mjs" > "$D/pass-13/check-dom.mjs"
+          node "$D/pass-13/check-dom.mjs"
+          rm "$D/pass-13/check-dom.mjs"
+          node "$D/pass-13/links.mjs" /tmp/p14
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lot4-P14-native-${{ github.sha }}
+          path: /tmp/p14
+          retention-days: 30
+      - name: Package the checked files unchanged
+        run: |
+          mkdir -p /tmp/release/.openai
+          cp .openai/hosting.json /tmp/release/.openai/
+          cp /tmp/p14/{source,checksums} /tmp/release
+          sha256sum --quiet --check /tmp/release/checksums
+          test -s dist/index.html
+          mv dist /tmp/release/dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lot4-P14-integrated-${{ github.sha }}
+          path: /tmp/release/
+          include-hidden-files: true
+      - name: Observe ordinary MIND before tracing rejected inputs
+        env:
+          PLAYWRIGHT_MODULE: /tmp/pw/node_modules/playwright/index.mjs
+        run: |
+          test "$(git rev-parse 49a59e1ad77339e3e983338f3fdd2001610330c3^{tree})" = e474846fc01803c90612ba77665bd5e51a5b92d8
+          git diff --exit-code --stat 49a59e1ad77339e3e983338f3fdd2001610330c3 HEAD -- src scripts public package.json package-lock.json
+          npm run build > /tmp/p14/base-build.log 2>&1 || { tail -n 12 /tmp/p14/base-build.log | cut -c1-240; exit 1; }
+          sha256sum scripts/sic-choice-rationale-reviewed.json src/sic/choice-rationale-reviewed.json > /tmp/p14/registries
+          find dist -type f -print0 | sort -z | xargs -0 sha256sum > /tmp/p14/base-checksums
+          npm install --prefix /tmp/pw --no-save --package-lock=false playwright@1.56.1 > /tmp/pw.log
+          /tmp/pw/node_modules/.bin/playwright install chromium >> /tmp/pw.log
+          sed 's/await visit(page,report,prior);/\/\/ First refusal before visits/' "$D/delivery/ordinary.mjs" >/tmp/p14/viewer.mjs
+          node /tmp/p14/viewer.mjs run /tmp/p14 MIND
+          git restore --worktree -- src scripts/sic-choice-rationale-reviewed.json
+          node "$D/pass-14/compare.mjs" prepare
+          npm run build > /tmp/p14/trace-build.log 2>&1 || { tail -n 12 /tmp/p14/trace-build.log | cut -c1-240; exit 1; }
+          sha256sum --check /tmp/p14/registries
+          node /tmp/inspect.mjs run /tmp/debug MIND
+          node "$D/pass-14/compare.mjs" > /tmp/p14/diff.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: P14-diagnostic-${{ github.sha }}
+          path: |
+            /tmp/p14
+            /tmp/debug
+          retention-days: 30
