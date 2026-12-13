@@ -1,0 +1,1164 @@
+{
+  "SS11": {
+    "colonne-3-0": {
+      "complet": {
+        "issue": "crédit",
+        "premier": [
+          0,
+          "ACTION5"
+        ],
+        "extractions": 5856,
+        "gestes": 34,
+        "continus": 21,
+        "appuis": [
+          25
+        ]
+      },
+      "isolé": {
+        "issue": "crédit",
+        "premier": [
+          0,
+          "ACTION1"
+        ],
+        "extractions": 12576,
+        "gestes": 69,
+        "continus": 42,
+        "appuis": [
+          42
+        ]
+      },
+      "neutre": {
+        "issue": "abstention",
+        "j": 1,
+        "extractions": 45599
+      },
+      "tous": {
+        "issue": "crédit",
+        "premier": [
+          0,
+          "ACTION1"
+        ],
+        "extractions": 12576,
+        "gestes": 69,
+        "continus": 42,
+        "appuis": [
+          42
+        ]
+      },
+      "double-compte": {
+        "issue": "crédit",
+        "premier": [
+          0,
+          "ACTION1"
+        ],
+        "extractions": 7584,
+        "gestes": 43,
+        "continus": 33,
+        "appuis": [
+          34
+        ]
+      }
+    },
+    "colonne-3-1": {
+      "complet": {
+        "issue": "crédit",
+        "premier": [
+          0,
+          "ACTION5"
+        ],
+        "extractions": 5457,
+        "gestes": 32,
+        "continus": 22,
+        "appuis": [
+          23
+        ]
+      },
+      "isolé": {
+        "issue": "crédit",
+        "premier": [
+          0,
+          "ACTION3"
+        ],
+        "extractions": 12561,
+        "gestes": 69,
+        "continus": 46,
+        "appuis": [
+          42
+        ]
+      },
+      "neutre": {
+        "issue": "abstention",
+        "j": 1,
+        "extractions": 45584
+      },
+      "tous": {
+        "issue": "crédit",
+        "premier": [
+          0,
+          "ACTION3"
+        ],
+        "extractions": 12561,
+        "gestes": 69,
+        "continus": 46,
+        "appuis": [
+          42
+        ]
+      },
+      "double-compte": {
+        "issue": "crédit",
+        "premier": [
+          0,
+          "ACTION3"
+        ],
+        "extractions": 7569,
+        "gestes": 43,
+        "continus": 33,
+        "appuis": [
+          34
+        ]
+      }
+    },
+    "colonne-3-2": {
+      "complet": {
+        "issue": "crédit",
+        "premier": [
+          1,
+          "ACTION3"
+        ],
+        "extractions": 6031,
+        "gestes": 35,
+        "continus": 23,
+        "appuis": [
+          26
+        ]
+      },
+      "isolé": {
+        "issue": "crédit",
+        "premier": [
+          0,
+          "ACTION1"
+        ],
+        "extractions": 12369,
+        "gestes": 68,
+        "continus": 41,
+        "appuis": [
+          41
+        ]
+      },
+      "neutre": {
+        "issue": "abstention",
+        "j": 1,
+        "extractions": 45584
+      },
+      "tous": {
+        "issue": "crédit",
+        "premier": [
+          0,
+          "ACTION1"
+        ],
+        "extractions": 12369,
+        "gestes": 68,
+        "continus": 41,
+        "appuis": [
+          41
+        ]
+      },
+      "double-compte": {
+        "issue": "crédit",
+        "premier": [
+          0,
+          "ACTION1"
+        ],
+        "extractions": 7375,
+        "gestes": 42,
+        "continus": 32,
+        "appuis": [
+          33
+        ]
+      }
+    },
+    "colonne-4-0": {
+      "complet": {
+        "issue": "crédit",
+        "premier": [
+          0,
+          "ACTION5"
+        ],
+        "extractions": 5664,
+        "gestes": 33,
+        "continus": 20,
+        "appuis": [
+          24
+        ]
+      },
+      "isolé": {
+        "issue": "crédit",
+        "premier": [
+          0,
+          "ACTION1"
+        ],
+        "extractions": 17568,
+        "gestes": 95,
+        "continus": 54,
+        "appuis": [
+          81
+        ]
+      },
+      "neutre": {
+        "issue": "abstention",
+        "j": 1,
+        "extractions": 45599
+      },
+      "tous": {
+        "issue": "crédit",
+        "premier": [
+          0,
+          "ACTION1"
+        ],
+        "extractions": 17568,
+        "gestes": 95,
+        "continus": 54,
+        "appuis": [
+          81
+        ]
+      },
+      "double-compte": {
+        "issue": "crédit",
+        "premier": [
+          0,
+          "ACTION1"
+        ],
+        "extractions": 8352,
+        "gestes": 47,
+        "continus": 33,
+        "appuis": [
+          16
+        ]
+      }
+    },
+    "colonne-4-1": {
+      "complet": {
+        "issue": "crédit",
+        "premier": [
+          0,
+          "ACTION5"
+        ],
+        "extractions": 5841,
+        "gestes": 34,
+        "continus": 21,
+        "appuis": [
+          25
+        ]
+      },
+      "isolé": {
+        "issue": "crédit",
+        "premier": [
+          0,
+          "ACTION3"
+        ],
+        "extractions": 17169,
+        "gestes": 93,
+        "continus": 53,
+        "appuis": [
+          80
+        ]
+      },
+      "neutre": {
+        "issue": "abstention",
+        "j": 1,
+        "extractions": 45584
+      },
+      "tous": {
+        "issue": "crédit",
+        "premier": [
+          0,
+          "ACTION3"
+        ],
+        "extractions": 17169,
+        "gestes": 93,
+        "continus": 53,
+        "appuis": [
+          80
+        ]
+      },
+      "double-compte": {
+        "issue": "crédit",
+        "premier": [
+          0,
+          "ACTION3"
+        ],
+        "extractions": 8337,
+        "gestes": 47,
+        "continus": 29,
+        "appuis": [
+          16
+        ]
+      }
+    },
+    "colonne-4-2": {
+      "complet": {
+        "issue": "crédit",
+        "premier": [
+          0,
+          "ACTION5"
+        ],
+        "extractions": 5647,
+        "gestes": 33,
+        "continus": 23,
+        "appuis": [
+          24
+        ]
+      },
+      "isolé": {
+        "issue": "crédit",
+        "premier": [
+          0,
+          "ACTION1"
+        ],
+        "extractions": 17361,
+        "gestes": 94,
+        "continus": 53,
+        "appuis": [
+          80
+        ]
+      },
+      "neutre": {
+        "issue": "abstention",
+        "j": 1,
+        "extractions": 45584
+      },
+      "tous": {
+        "issue": "crédit",
+        "premier": [
+          0,
+          "ACTION1"
+        ],
+        "extractions": 17361,
+        "gestes": 94,
+        "continus": 53,
+        "appuis": [
+          80
+        ]
+      },
+      "double-compte": {
+        "issue": "crédit",
+        "premier": [
+          0,
+          "ACTION1"
+        ],
+        "extractions": 8143,
+        "gestes": 46,
+        "continus": 28,
+        "appuis": [
+          15
+        ]
+      }
+    },
+    "colonne-5-0": {
+      "complet": {
+        "issue": "crédit",
+        "premier": [
+          0,
+          "ACTION5"
+        ],
+        "extractions": 5856,
+        "gestes": 34,
+        "continus": 20,
+        "appuis": [
+          25
+        ]
+      },
+      "isolé": {
+        "issue": "crédit",
+        "premier": [
+          0,
+          "ACTION1"
+        ],
+        "extractions": 16416,
+        "gestes": 89,
+        "continus": 52,
+        "appuis": [
+          75
+        ]
+      },
+      "neutre": {
+        "issue": "abstention",
+        "j": 1,
+        "extractions": 45599
+      },
+      "tous": {
+        "issue": "crédit",
+        "premier": [
+          0,
+          "ACTION1"
+        ],
+        "extractions": 16416,
+        "gestes": 89,
+        "continus": 52,
+        "appuis": [
+          75
+        ]
+      },
+      "double-compte": {
+        "issue": "crédit",
+        "premier": [
+          0,
+          "ACTION1"
+        ],
+        "extractions": 7200,
+        "gestes": 41,
+        "continus": 28,
+        "appuis": [
+          13
+        ]
+      }
+    },
+    "colonne-5-1": {
+      "complet": {
+        "issue": "crédit",
+        "premier": [
+          0,
+          "ACTION5"
+        ],
+        "extractions": 6033,
+        "gestes": 35,
+        "continus": 21,
+        "appuis": [
+          26
+        ]
+      },
+      "isolé": {
+        "issue": "crédit",
+        "premier": [
+          0,
+          "ACTION3"
+        ],
+        "extractions": 16401,
+        "gestes": 89,
+        "continus": 52,
+        "appuis": [
+          75
+        ]
+      },
+      "neutre": {
+        "issue": "abstention",
+        "j": 1,
+        "extractions": 45584
+      },
+      "tous": {
+        "issue": "crédit",
+        "premier": [
+          0,
+          "ACTION3"
+        ],
+        "extractions": 16401,
+        "gestes": 89,
+        "continus": 52,
+        "appuis": [
+          75
+        ]
+      },
+      "double-compte": {
+        "issue": "crédit",
+        "premier": [
+          0,
+          "ACTION3"
+        ],
+        "extractions": 7185,
+        "gestes": 41,
+        "continus": 28,
+        "appuis": [
+          13
+        ]
+      }
+    },
+    "colonne-5-2": {
+      "complet": {
+        "issue": "crédit",
+        "premier": [
+          0,
+          "ACTION5"
+        ],
+        "extractions": 5839,
+        "gestes": 34,
+        "continus": 25,
+        "appuis": [
+          25
+        ]
+      },
+      "isolé": {
+        "issue": "abstention",
+        "j": 1,
+        "extractions": 45584
+      },
+      "neutre": {
+        "issue": "abstention",
+        "j": 1,
+        "extractions": 45584
+      },
+      "tous": {
+        "issue": "abstention",
+        "j": 1,
+        "extractions": 45584
+      },
+      "double-compte": {
+        "issue": "crédit",
+        "premier": [
+          0,
+          "ACTION1"
+        ],
+        "extractions": 6991,
+        "gestes": 40,
+        "continus": 27,
+        "appuis": [
+          12
+        ]
+      }
+    },
+    "ambigu": {
+      "complet": {
+        "issue": "liaison suspendue"
+      }
+    },
+    "contradiction": {
+      "complet": {
+        "issue": "actor_outcome_contradicted",
+        "geste": 1
+      }
+    },
+    "maintien": {
+      "complet": {
+        "issue": "crédit",
+        "premier": [
+          1,
+          "ACTION2"
+        ],
+        "extractions": 2395,
+        "gestes": 17,
+        "continus": 5,
+        "appuis": []
+      },
+      "isolé": {
+        "issue": "crédit",
+        "premier": [
+          1,
+          "ACTION2"
+        ],
+        "extractions": 2395,
+        "gestes": 17,
+        "continus": 5,
+        "appuis": []
+      },
+      "neutre": {
+        "issue": "crédit",
+        "premier": [
+          1,
+          "ACTION2"
+        ],
+        "extractions": 2205,
+        "gestes": 16,
+        "continus": 6,
+        "appuis": []
+      },
+      "tous": {
+        "issue": "crédit",
+        "premier": [
+          1,
+          "ACTION2"
+        ],
+        "extractions": 2395,
+        "gestes": 17,
+        "continus": 5,
+        "appuis": []
+      },
+      "double-compte": {
+        "issue": "crédit",
+        "premier": [
+          1,
+          "ACTION2"
+        ],
+        "extractions": 2395,
+        "gestes": 17,
+        "continus": 5,
+        "appuis": []
+      }
+    },
+    "détour": {
+      "complet": {
+        "issue": "crédit",
+        "premier": [
+          1,
+          "ACTION4"
+        ],
+        "extractions": 1190,
+        "gestes": 11,
+        "continus": 6,
+        "appuis": [
+          4
+        ]
+      },
+      "isolé": {
+        "issue": "crédit",
+        "premier": [
+          1,
+          "ACTION4"
+        ],
+        "extractions": 1190,
+        "gestes": 11,
+        "continus": 6,
+        "appuis": [
+          4
+        ]
+      },
+      "neutre": {
+        "issue": "crédit",
+        "premier": [
+          1,
+          "ACTION4"
+        ],
+        "extractions": 1191,
+        "gestes": 11,
+        "continus": 6,
+        "appuis": [
+          4
+        ]
+      },
+      "tous": {
+        "issue": "crédit",
+        "premier": [
+          1,
+          "ACTION4"
+        ],
+        "extractions": 1190,
+        "gestes": 11,
+        "continus": 6,
+        "appuis": [
+          4
+        ]
+      },
+      "double-compte": {
+        "issue": "crédit",
+        "premier": [
+          1,
+          "ACTION4"
+        ],
+        "extractions": 1190,
+        "gestes": 11,
+        "continus": 6,
+        "appuis": [
+          4
+        ]
+      }
+    },
+    "double-0": {
+      "complet": {
+        "issue": "crédit",
+        "premier": [
+          0,
+          "ACTION3"
+        ],
+        "extractions": 3633,
+        "gestes": 23,
+        "continus": 16,
+        "appuis": [
+          4
+        ]
+      },
+      "isolé": {
+        "issue": "crédit",
+        "premier": [
+          1,
+          "ACTION3"
+        ],
+        "extractions": 5746,
+        "gestes": 34,
+        "continus": 23,
+        "appuis": [
+          13
+        ]
+      },
+      "neutre": {
+        "issue": "crédit",
+        "premier": [
+          1,
+          "ACTION3"
+        ],
+        "extractions": 4594,
+        "gestes": 28,
+        "continus": 20,
+        "appuis": [
+          7
+        ]
+      },
+      "tous": {
+        "issue": "crédit",
+        "premier": [
+          1,
+          "ACTION3"
+        ],
+        "extractions": 5746,
+        "gestes": 34,
+        "continus": 23,
+        "appuis": [
+          13
+        ]
+      },
+      "double-compte": {
+        "issue": "crédit",
+        "premier": [
+          0,
+          "ACTION3"
+        ],
+        "extractions": 3633,
+        "gestes": 23,
+        "continus": 16,
+        "appuis": [
+          4
+        ]
+      }
+    },
+    "double-1": {
+      "complet": {
+        "issue": "crédit",
+        "premier": [
+          0,
+          "ACTION1"
+        ],
+        "extractions": 4001,
+        "gestes": 25,
+        "continus": 18,
+        "appuis": [
+          4
+        ]
+      },
+      "isolé": {
+        "issue": "crédit",
+        "premier": [
+          1,
+          "ACTION1"
+        ],
+        "extractions": 7858,
+        "gestes": 45,
+        "continus": 30,
+        "appuis": [
+          7
+        ]
+      },
+      "neutre": {
+        "issue": "crédit",
+        "premier": [
+          0,
+          "ACTION1"
+        ],
+        "extractions": 7858,
+        "gestes": 45,
+        "continus": 28,
+        "appuis": [
+          7,
+          29
+        ]
+      },
+      "tous": {
+        "issue": "crédit",
+        "premier": [
+          1,
+          "ACTION1"
+        ],
+        "extractions": 7858,
+        "gestes": 45,
+        "continus": 30,
+        "appuis": [
+          7
+        ]
+      },
+      "double-compte": {
+        "issue": "crédit",
+        "premier": [
+          0,
+          "ACTION1"
+        ],
+        "extractions": 4001,
+        "gestes": 25,
+        "continus": 18,
+        "appuis": [
+          4
+        ]
+      }
+    },
+    "double-2": {
+      "complet": {
+        "issue": "crédit",
+        "premier": [
+          1,
+          "ACTION3"
+        ],
+        "extractions": 4388,
+        "gestes": 27,
+        "continus": 19,
+        "appuis": [
+          7
+        ]
+      },
+      "isolé": {
+        "issue": "crédit",
+        "premier": [
+          0,
+          "ACTION3"
+        ],
+        "extractions": 6706,
+        "gestes": 39,
+        "continus": 22,
+        "appuis": [
+          7,
+          27
+        ]
+      },
+      "neutre": {
+        "issue": "crédit",
+        "premier": [
+          0,
+          "ACTION3"
+        ],
+        "extractions": 7276,
+        "gestes": 42,
+        "continus": 24,
+        "appuis": [
+          7,
+          29
+        ]
+      },
+      "tous": {
+        "issue": "crédit",
+        "premier": [
+          0,
+          "ACTION3"
+        ],
+        "extractions": 6706,
+        "gestes": 39,
+        "continus": 22,
+        "appuis": [
+          7,
+          27
+        ]
+      },
+      "double-compte": {
+        "issue": "crédit",
+        "premier": [
+          1,
+          "ACTION3"
+        ],
+        "extractions": 4388,
+        "gestes": 27,
+        "continus": 19,
+        "appuis": [
+          7
+        ]
+      }
+    }
+  },
+  "SS10": [
+    [
+      {
+        "mode": "coût",
+        "possibles": 25,
+        "utiles": [
+          {
+            "p": [
+              590,
+              525,
+              717,
+              782
+            ],
+            "coût": 104.25
+          },
+          {
+            "p": [
+              523,
+              524,
+              525,
+              717,
+              782
+            ],
+            "coût": 118.75
+          },
+          {
+            "p": [
+              523,
+              524,
+              652,
+              716,
+              782
+            ],
+            "coût": 118.75
+          }
+        ],
+        "premier": {
+          "p": [
+            590,
+            525,
+            717,
+            782
+          ],
+          "coût": 104.25
+        },
+        "courte": {
+          "p": [
+            590,
+            525,
+            717,
+            782
+          ],
+          "coût": 104.25
+        },
+        "décision": {
+          "p": [
+            590,
+            525,
+            717,
+            782
+          ],
+          "coût": 104.25
+        }
+      },
+      {
+        "cas": "modifié",
+        "bras": "complet",
+        "issue": "crédit",
+        "stratégie": "ordonnée",
+        "ambigu": true,
+        "gestes": 152,
+        "continus": 111,
+        "appuis": [
+          18,
+          65,
+          82,
+          145
+        ],
+        "candidats": 264
+      }
+    ],
+    [
+      {
+        "mode": "premier",
+        "possibles": 25,
+        "utiles": [
+          {
+            "p": [
+              590,
+              525,
+              717,
+              782
+            ],
+            "coût": 104.25
+          },
+          {
+            "p": [
+              523,
+              524,
+              525,
+              717,
+              782
+            ],
+            "coût": 118.75
+          },
+          {
+            "p": [
+              523,
+              524,
+              652,
+              716,
+              782
+            ],
+            "coût": 118.75
+          }
+        ],
+        "premier": {
+          "p": [
+            590,
+            525,
+            717,
+            782
+          ],
+          "coût": 104.25
+        },
+        "courte": {
+          "p": [
+            590,
+            525,
+            717,
+            782
+          ],
+          "coût": 104.25
+        },
+        "décision": {
+          "p": [
+            590,
+            525,
+            717,
+            782
+          ],
+          "coût": 104.25
+        }
+      },
+      {
+        "cas": "modifié",
+        "bras": "complet",
+        "issue": "crédit",
+        "stratégie": "ordonnée",
+        "ambigu": true,
+        "gestes": 152,
+        "continus": 111,
+        "appuis": [
+          18,
+          65,
+          82,
+          145
+        ],
+        "candidats": 264
+      }
+    ],
+    [
+      {
+        "mode": "court",
+        "possibles": 25,
+        "utiles": [
+          {
+            "p": [
+              590,
+              525,
+              717,
+              782
+            ],
+            "coût": 104.25
+          },
+          {
+            "p": [
+              523,
+              524,
+              525,
+              717,
+              782
+            ],
+            "coût": 118.75
+          },
+          {
+            "p": [
+              523,
+              524,
+              652,
+              716,
+              782
+            ],
+            "coût": 118.75
+          }
+        ],
+        "premier": {
+          "p": [
+            590,
+            525,
+            717,
+            782
+          ],
+          "coût": 104.25
+        },
+        "courte": {
+          "p": [
+            590,
+            525,
+            717,
+            782
+          ],
+          "coût": 104.25
+        },
+        "décision": {
+          "p": [
+            590,
+            525,
+            717,
+            782
+          ],
+          "coût": 104.25
+        }
+      },
+      {
+        "cas": "modifié",
+        "bras": "complet",
+        "issue": "crédit",
+        "stratégie": "ordonnée",
+        "ambigu": true,
+        "gestes": 152,
+        "continus": 111,
+        "appuis": [
+          18,
+          65,
+          82,
+          145
+        ],
+        "candidats": 264
+      }
+    ],
+    [
+      {
+        "mode": "témoin",
+        "possibles": 25,
+        "utiles": [
+          {
+            "p": [
+              590,
+              525,
+              717,
+              782
+            ],
+            "coût": 104.25
+          },
+          {
+            "p": [
+              523,
+              524,
+              525,
+              717,
+              782
+            ],
+            "coût": 118.75
+          },
+          {
+            "p": [
+              523,
+              524,
+              652,
+              716,
+              782
+            ],
+            "coût": 118.75
+          }
+        ],
+        "premier": {
+          "p": [
+            590,
+            525,
+            717,
+            782
+          ],
+          "coût": 104.25
+        },
+        "courte": {
+          "p": [
+            590,
+            525,
+            717,
+            782
+          ],
+          "coût": 104.25
+        }
+      },
+      {
+        "cas": "modifié",
+        "bras": "complet",
+        "candidats": 264,
+        "ambigu": true,
+        "issue": "abstention",
+        "j": 1
+      }
+    ]
+  ]
+}
