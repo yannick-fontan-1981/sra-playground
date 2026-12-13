@@ -1304,7 +1304,7 @@ export function checkRun(run) {
       if (row.level === 6) assert.ok(issued.length <= 73 && issued.every(t => t.resets === 1),
         'SS10 L6 exceeded its measured route or introduced another reset');
       if (row.level < 4) assert.ok(issued.every(ticket => ticket.resets === 0));
-      assert.ok(continued >= [30, 50, 28, 18, 5, 50, 59][row.level - 1], 'SS10 lost its guarded preparation routes');
+      assert.ok(continued >= [30, 40, 28, 18, 5, 50, 59][row.level - 1], 'SS10 lost its guarded preparation routes');
       if (row.level === 2) {
         assert.equal(issued[0]?.pressure?.kind, 'select');
         assert.equal(issued[0]?.pressure?.role, 'pull');
@@ -1312,8 +1312,17 @@ export function checkRun(run) {
         assert.ok(issued.some(ticket => ticket.pressure?.role === 'pull' && ticket.outcome?.reason === 'crate_followed_retreating_actor'));
         assert.ok(issued.some(ticket => ticket.pressure?.role === 'push' && ticket.outcome?.reason === 'crate_displaced_by_contact'));
         const checks = issued.map(ticket => ticket.outcome?.reason).filter(reason => reason?.startsWith('pressure_'));
-        assert.deepEqual(checks, ['pressure_placement_1_1_closed_hypothesis', 'pressure_placement_2_2_open_supported',
-          'pressure_contrast_1_1_closed_verified', 'pressure_placement_2_2_open_verified']);
+        assert.deepEqual(checks, ['pressure_placement_1_1_closed_hypothesis', 'pressure_placement_2_2_open_supported']);
+        // RS-05H skips 53 commands, including 20 continued commands on the detour.
+        const opened = issued.findIndex(t => t.outcome?.reason === checks[1]);
+        const exit = issued.slice(opened + 1);
+        const proof = exit[0]?.pressure?.information;
+        assert.ok(issued.length <= 61 && exit.length <= 15 && exit.length > 0);
+        assert.equal(proof?.value.decision, 'common');
+        assert.equal(proof?.value.rescued, 0);
+        assert.ok(proof?.evidence.length >= 2 && proof.probeSteps > 0 && proof.exitSteps === exit.length);
+        assert.ok(exit.every(t => ['exit', 'select'].includes(t.pressure?.kind)),
+          'SS10 must leave the held plates intact on the way to both goals');
       }
       if (row.level === 3) {
         const entry = issued[0]?.actorPlan?.access;

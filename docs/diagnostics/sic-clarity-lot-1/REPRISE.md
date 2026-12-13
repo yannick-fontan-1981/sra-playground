@@ -269,3 +269,7 @@ Le témoin Chromium 49157043823 (archive 16695087119) confirme WIN en 132 gestes
 ### C13 · Vérifier le retour public A18
 
 Les passages 49158737757 et 49159111670 ont obtenu WIN et 110/22, 109/23 et 92/40 mais se sont arrêtés au contrôle visuel A18. Le second a validé les admissions communes et isolé exactement les deux échecs input. A18 affiche la première zone modifiée, les neuf pixels du rectangle [52,60,54,62] en coordonnées internes, et non la vignette inchangée du contrôle précédent. Vérifier le masque recalculé et les deux grilles du reçu scellé. Contrôler aussi A32 immobile et confronter chaque phrase à la mesure initiale et aux propositions. Aucune modification de production depuis aed14be2.
+
+### C13 · Qualification et intégration de #350
+
+La tête 5259c6d1 est qualifiée par Chromium 141 (49161205654, archive 16697365144). WIN depuis L1, 132 gestes, 311 champs composés et 85 orange, 564 liens suivis, 301 changements dont 25 réadmissions historiques. Les 11 tâches de rejeu strict 49161209991 passent. La fusion concurrente #350 avance main à b070125c21fde42742e332a56dfaf4891d00baa9. Ses 26 fichiers sont disjoints des 27 de la PR #352. Recompiler et vérifier le parcours sur cet ensemble avant livraison. Les contrôles de continuité et de rejeux du nouveau candidat feront foi.

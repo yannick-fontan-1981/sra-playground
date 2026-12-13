@@ -1,0 +1,590 @@
+[
+  {
+    "code": "RLAI",
+    "config": [
+      2,
+      205,
+      0,
+      2
+    ],
+    "state": "WIN",
+    "credits": 1,
+    "count": 2,
+    "steps": [
+      {
+        "level": 1,
+        "xy": [
+          54,
+          39
+        ],
+        "index": 0,
+        "models": [
+          0,
+          1
+        ],
+        "information": {
+          "worlds": 2,
+          "common": {
+            "wins": 1,
+            "cost": 4
+          },
+          "conditional": {
+            "wins": 2,
+            "cost": 6
+          },
+          "rescued": 1,
+          "saved": -2,
+          "decision": "invest",
+          "fixed": 0,
+          "adaptive": 3
+        },
+        "review": {
+          "choice": "continue",
+          "keepCost": 1,
+          "undoCost": 3,
+          "undo": false,
+          "reason": "keep"
+        }
+      },
+      {
+        "level": 1,
+        "xy": [
+          9,
+          39
+        ],
+        "index": 0,
+        "models": [
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "code": "RLAI",
+    "config": [
+      2,
+      205,
+      1,
+      2
+    ],
+    "state": "WIN",
+    "credits": 1,
+    "count": 4,
+    "steps": [
+      {
+        "level": 1,
+        "xy": [
+          54,
+          39
+        ],
+        "index": 0,
+        "models": [
+          0,
+          1
+        ],
+        "information": {
+          "worlds": 2,
+          "common": {
+            "wins": 1,
+            "cost": 4
+          },
+          "conditional": {
+            "wins": 2,
+            "cost": 6
+          },
+          "rescued": 1,
+          "saved": -2,
+          "decision": "invest",
+          "fixed": 0,
+          "adaptive": 3
+        },
+        "review": {
+          "choice": "undo",
+          "keepCost": null,
+          "undoCost": 3,
+          "undo": true,
+          "reason": "rescue"
+        }
+      },
+      {
+        "undo": true,
+        "level": 1
+      },
+      {
+        "level": 1,
+        "xy": [
+          24,
+          39
+        ],
+        "index": 0,
+        "reused": true,
+        "models": [
+          1
+        ]
+      },
+      {
+        "level": 1,
+        "xy": [
+          54,
+          54
+        ],
+        "index": 1,
+        "models": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "code": "RLAI",
+    "config": [
+      4,
+      201,
+      0,
+      2
+    ],
+    "state": "WIN",
+    "credits": 1,
+    "count": 3,
+    "steps": [
+      {
+        "level": 1,
+        "xy": [
+          39,
+          54
+        ],
+        "index": 0,
+        "models": [
+          0,
+          1
+        ],
+        "information": {
+          "worlds": 2,
+          "common": {
+            "wins": 2,
+            "cost": 6
+          },
+          "conditional": {
+            "wins": 2,
+            "cost": 6
+          },
+          "rescued": 0,
+          "saved": 0,
+          "decision": "common",
+          "fixed": 6,
+          "adaptive": 2
+        }
+      },
+      {
+        "level": 1,
+        "xy": [
+          24,
+          39
+        ],
+        "index": 1,
+        "models": [
+          0,
+          1
+        ],
+        "information": {
+          "worlds": 2,
+          "common": {
+            "wins": 2,
+            "cost": 4
+          },
+          "conditional": {
+            "wins": 2,
+            "cost": 4
+          },
+          "rescued": 0,
+          "saved": 0,
+          "decision": "common",
+          "fixed": 1,
+          "adaptive": 1
+        },
+        "review": {
+          "choice": "continue",
+          "keepCost": 1,
+          "undoCost": 3,
+          "undo": false,
+          "reason": "keep"
+        }
+      },
+      {
+        "level": 1,
+        "xy": [
+          39,
+          39
+        ],
+        "index": 0,
+        "models": [
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "code": "RLAI",
+    "config": [
+      4,
+      201,
+      1,
+      2
+    ],
+    "state": "WIN",
+    "credits": 1,
+    "count": 3,
+    "steps": [
+      {
+        "level": 1,
+        "xy": [
+          39,
+          54
+        ],
+        "index": 0,
+        "models": [
+          0,
+          1
+        ],
+        "information": {
+          "worlds": 2,
+          "common": {
+            "wins": 2,
+            "cost": 6
+          },
+          "conditional": {
+            "wins": 2,
+            "cost": 6
+          },
+          "rescued": 0,
+          "saved": 0,
+          "decision": "common",
+          "fixed": 6,
+          "adaptive": 2
+        }
+      },
+      {
+        "level": 1,
+        "xy": [
+          24,
+          39
+        ],
+        "index": 1,
+        "models": [
+          0,
+          1
+        ],
+        "information": {
+          "worlds": 2,
+          "common": {
+            "wins": 2,
+            "cost": 4
+          },
+          "conditional": {
+            "wins": 2,
+            "cost": 4
+          },
+          "rescued": 0,
+          "saved": 0,
+          "decision": "common",
+          "fixed": 1,
+          "adaptive": 1
+        },
+        "review": {
+          "choice": "continue",
+          "keepCost": 1,
+          "undoCost": 3,
+          "undo": false,
+          "reason": "keep"
+        }
+      },
+      {
+        "level": 1,
+        "xy": [
+          9,
+          39
+        ],
+        "index": 0,
+        "models": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "code": "RSRV",
+    "config": [
+      2,
+      214,
+      0,
+      2
+    ],
+    "state": "WIN",
+    "credits": 1,
+    "count": 4,
+    "steps": [
+      {
+        "level": 1,
+        "xy": [
+          40,
+          23
+        ],
+        "index": 0,
+        "models": [
+          0,
+          1
+        ],
+        "information": {
+          "worlds": 2,
+          "common": {
+            "wins": 1,
+            "cost": 4
+          },
+          "conditional": {
+            "wins": 2,
+            "cost": 6
+          },
+          "rescued": 1,
+          "saved": -2,
+          "decision": "invest",
+          "fixed": 7,
+          "adaptive": 2
+        },
+        "review": {
+          "choice": "undo",
+          "keepCost": null,
+          "undoCost": 3,
+          "undo": true,
+          "reason": "rescue"
+        }
+      },
+      {
+        "undo": true,
+        "level": 1
+      },
+      {
+        "level": 1,
+        "xy": [
+          40,
+          38
+        ],
+        "index": 0,
+        "reused": true,
+        "models": [
+          0
+        ]
+      },
+      {
+        "level": 1,
+        "xy": [
+          55,
+          53
+        ],
+        "index": 0,
+        "models": [
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "code": "RSRV",
+    "config": [
+      2,
+      214,
+      1,
+      2
+    ],
+    "state": "WIN",
+    "credits": 1,
+    "count": 2,
+    "steps": [
+      {
+        "level": 1,
+        "xy": [
+          40,
+          23
+        ],
+        "index": 0,
+        "models": [
+          0,
+          1
+        ],
+        "information": {
+          "worlds": 2,
+          "common": {
+            "wins": 1,
+            "cost": 4
+          },
+          "conditional": {
+            "wins": 2,
+            "cost": 6
+          },
+          "rescued": 1,
+          "saved": -2,
+          "decision": "invest",
+          "fixed": 7,
+          "adaptive": 2
+        },
+        "review": {
+          "choice": "continue",
+          "keepCost": 1,
+          "undoCost": 3,
+          "undo": false,
+          "reason": "keep"
+        }
+      },
+      {
+        "level": 1,
+        "xy": [
+          40,
+          8
+        ],
+        "index": 0,
+        "models": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "code": "RSRV",
+    "config": [
+      2,
+      212,
+      0,
+      2
+    ],
+    "state": "WIN",
+    "credits": 1,
+    "count": 2,
+    "steps": [
+      {
+        "level": 1,
+        "xy": [
+          55,
+          38
+        ],
+        "index": 0,
+        "models": [
+          0,
+          1
+        ],
+        "information": {
+          "worlds": 2,
+          "common": {
+            "wins": 2,
+            "cost": 4
+          },
+          "conditional": {
+            "wins": 2,
+            "cost": 4
+          },
+          "rescued": 0,
+          "saved": 0,
+          "decision": "common",
+          "fixed": 5,
+          "adaptive": 2
+        }
+      },
+      {
+        "level": 1,
+        "xy": [
+          40,
+          53
+        ],
+        "index": 1,
+        "models": [
+          0,
+          1
+        ],
+        "information": {
+          "worlds": 2,
+          "common": {
+            "wins": 2,
+            "cost": 2
+          },
+          "conditional": {
+            "wins": 2,
+            "cost": 2
+          },
+          "rescued": 0,
+          "saved": 0,
+          "decision": "common",
+          "fixed": 5,
+          "adaptive": 5
+        }
+      }
+    ]
+  },
+  {
+    "code": "RSRV",
+    "config": [
+      2,
+      212,
+      1,
+      2
+    ],
+    "state": "WIN",
+    "credits": 1,
+    "count": 2,
+    "steps": [
+      {
+        "level": 1,
+        "xy": [
+          55,
+          38
+        ],
+        "index": 0,
+        "models": [
+          0,
+          1
+        ],
+        "information": {
+          "worlds": 2,
+          "common": {
+            "wins": 2,
+            "cost": 4
+          },
+          "conditional": {
+            "wins": 2,
+            "cost": 4
+          },
+          "rescued": 0,
+          "saved": 0,
+          "decision": "common",
+          "fixed": 5,
+          "adaptive": 2
+        }
+      },
+      {
+        "level": 1,
+        "xy": [
+          40,
+          53
+        ],
+        "index": 1,
+        "models": [
+          0,
+          1
+        ],
+        "information": {
+          "worlds": 2,
+          "common": {
+            "wins": 2,
+            "cost": 2
+          },
+          "conditional": {
+            "wins": 2,
+            "cost": 2
+          },
+          "rescued": 0,
+          "saved": 0,
+          "decision": "common",
+          "fixed": 5,
+          "adaptive": 5
+        }
+      }
+    ]
+  }
+]
