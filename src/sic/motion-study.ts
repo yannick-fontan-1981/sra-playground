@@ -54,6 +54,8 @@ export type MotionStudy = {
   floor: number[];
   water: number[];
   goals: number[];
+  plates: number[];
+  later?: NonNullable<ReturnType<typeof laterMotion>>;
   motif: number[];
   arms: number[][];
   contour: number | null;
@@ -191,6 +193,10 @@ export function startMotionStudy(
     latest: source,
     inks: scene.actors.map((a) => a.ink),
     goals: base.goals,
+    plates: [...scene.tiles].flatMap(([key, t]) => {
+      const [x, y] = key.split(',').map(Number);
+      return t.plate ? [x! + 64 * y!] : [];
+    }),
     floor: [...base.floor].filter((n) => !state.reflectors.includes(n)),
     water: [...base.water],
     motif: [...motif],
@@ -349,12 +355,70 @@ export function reviseMotion(forecasts: Forecast[], before: string, after: strin
     handled: false,
   });
 }
+// Preserve a previously measured motion when it is visible as a complete
+// intermediate pose and one separate response follows it. C11 opens a
+// question about the second change. It does not identify the cause.
+export function laterMotion(
+  m: MotionStudy,
+  s: MotionInstruction,
+  frames: readonly NativeRows[],
+  final: Position,
+  source: string,
+) {
+  if (s.selection || s.targets.length || s.contrast || final.active !== s.actor || frames.length < 2) return;
+  const occupied = (p: Position, n: number) => p.state.actors.includes(n) || p.state.loads.includes(n);
+  const changed = m.plates.filter((n) => occupied(m.position, n) !== occupied(final, n));
+  if (changed.length !== 1) return;
+  const site = changed[0]!;
+  for (const [index, rows] of frames.entries()) {
+    const stage = readMotion(m, rows);
+    if (
+      !stage ||
+      pose(stage) !== s.expected ||
+      stage.active !== final.active ||
+      stage.state.actors.join() !== final.state.actors.join() ||
+      stage.state.supports.join() !== final.state.supports.join() ||
+      occupied(stage, site) !== occupied(final, site)
+    )
+      continue;
+    const from = stage.state.loads.filter((n) => !final.state.loads.includes(n));
+    const to = final.state.loads.filter((n) => !stage.state.loads.includes(n));
+    if (
+      from.length !== 1 ||
+      to.length !== 1 ||
+      !axes.includes(to[0]! - from[0]!) ||
+      !m.position.state.loads.includes(from[0]!) ||
+      from.includes(site) ||
+      to.includes(site)
+    )
+      continue;
+    const interval = m.latest + '>' + source;
+    const q = expectationFor(
+      'C11',
+      source,
+      ['intervention', s.input + '@' + site, interval],
+      ['changement', from[0] + '>' + to[0], interval],
+    );
+    if (q)
+      return {
+        id: q.id,
+        source,
+        before: m.latest,
+        index,
+        site,
+        from: from[0]!,
+        to: to[0]!,
+        intermediate: pose(stage),
+      };
+  }
+}
 export function recordMotion(
   m: MotionStudy,
   s: MotionInstruction,
   b: NativeObservation,
   a: NativeObservation,
   rows: NativeRows,
+  frames: readonly NativeRows[] = [],
 ) {
   const before = b.observation_ref,
     after = a.observation_ref,
@@ -393,7 +457,9 @@ export function recordMotion(
       }
       m.verified.push(s.input);
     }
-    const decision = reviseMotion(forecasts, before, after, observed);
+    const later = !forecasts.some((f) => f.outcome === observed) && laterMotion(m, s, frames, p, after);
+    if (later) m.later = later;
+    const decision = reviseMotion(forecasts, before, after, later ? later.intermediate : observed);
     const kept = decision.propose.keep;
     if (s.targets.length) {
       if (kept.includes('reflect')) m.reflection = after;

@@ -16,6 +16,7 @@ globalThis.readStudy = (kind, o, m, step, prior, index) =>
     models: m?.candidates,
     suspended: m?.suspended,
     reflection: m?.reflection,
+    later: m?.later,
     verified: m?.verified,
   });
 registerHooks({
@@ -32,7 +33,7 @@ registerHooks({
       "if(admitted)globalThis.readStudy('guard',o,h.study,step.motion,null,index);",
     );
     add(
-      'recordMotion(h.study,instruction,b,a,second);',
+      'recordMotion(h.study,instruction,b,a,second,frames);',
       "\n      if(instruction)globalThis.readStudy('return',a,h.study,instruction,b,index);",
     );
     return { ...mod, source: src };

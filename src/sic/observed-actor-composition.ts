@@ -7179,7 +7179,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         const trial=await nextMotion(study,o,rows,remaining,execution);
         if(trial){
           const active=study.inks[study.position.active]!;
-          const evidence=[...new Set([o.observation_ref,study.initial,...study.proofs.flat(),...(study.reflection?[study.reflection]:[])])];
+          const evidence=[...new Set([o.observation_ref,study.initial,...study.proofs.flat(),...(study.later?[study.later.source]:[]),...(study.reflection?[study.reflection]:[])])];
           const kind=study.pending||trial[0]!.contrast?'compare_visible_motion_hypotheses':'bring_actors_to_joint_destinations';
           const steps:Step[]=[];
           for(const motion of trial){
@@ -7687,7 +7687,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
     record(b,a,action,first,second,p,index,frames=[]) {
       const instruction=p.steps[index]?.motion;
       if(instruction&&h.study&&a.level_epoch===b.level_epoch)
-        recordMotion(h.study,instruction,b,a,second);
+        recordMotion(h.study,instruction,b,a,second,frames);
       const pendingGate=h.pendingGate?.reference===b.observation_ref?h.pendingGate:undefined;
       if(pendingGate)delete h.pendingGate;
       if(h.shape&&h.transfer&&a.levels_completed>b.levels_completed){
