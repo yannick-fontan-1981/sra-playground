@@ -1,3 +1,4 @@
+import { diagonalAperture } from './visible-reflection.ts';
 import {composeAccess,carries,type Access} from './coherence-access.ts';
 import {explainSuccess,otherSituations,type Explanation,type Application} from './coherence-transfer.ts';
 import {disputeFor,type Dispute,type CoherenceClaim} from './coherence-library.ts';
@@ -1256,24 +1257,6 @@ function rebindKnownActors(o:NativeObservation,rows:NativeRows,previous:RoleTran
     shape.inks.sort((a,b)=>a-b);
     return shape;
   }
-}
-
-function diagonalAperture(pixels: number[], pitch: number, floor: number,
-  overlay: readonly number[] = [], pressureInk?:number): Point[] | null {
-  for (const side of [-1,1]) for (const reflection of [-1,1]) {
-    const groups = [new Set<number>(),new Set<number>(),new Set<number>()];
-    for (const [index,value] of pixels.entries()) {
-      if(overlay.includes(index))continue;
-      const x = index%pitch, y = Math.floor(index/pitch);
-      const signed = (reflection===1?x-y:pitch-1-x-y)*side;
-      groups[Math.sign(signed)+1]!.add(signed>0&&value===pressureInk?floor:value);
-    }
-    if (groups.some(group=>group.size!==1) || !groups[2]!.has(floor)
-      || groups[0]!.has(floor) || groups[1]!.has(floor) || pressureInk!==undefined&&(groups[0]!.has(pressureInk)||groups[1]!.has(pressureInk))
-      || [...groups[0]!].some(x=>groups[1]!.has(x))) continue;
-    return [[reflection*side,0],[0,-side]];
-  }
-  return null;
 }
 
 function decode(rows: NativeRows, shape: Shape, history: History, considerFramed=false): Scene | null {
@@ -7252,6 +7235,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         if(trial){
           const active=study.inks[study.position.active]!;
           const evidence=[...new Set([o.observation_ref,study.initial,...study.proofs.flat(),
+            ...(trial[0]?.corner?.refs??[]),...(study.corner?.tested?[study.corner.tested]:[]),
             ...(study.inherited?[study.inherited,...study.directions]:[]),
             ...(study.gates??[]).flatMap(g=>[...(g.group?.proofs??[]),...(g.opened?[g.opened]:[]),...(g.closed?[g.closed]:[])]),
             ...(study.surfaces??[]).flatMap(s=>s.crossed?[s.crossed]:[]),...(study.occluded?[study.occluded]:[]),...(study.later?[study.later.source]:[]),...(study.reflection?[study.reflection]:[])])];

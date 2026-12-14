@@ -3,6 +3,18 @@ import { inferFrameRoleGrid, proposeFrameRoles } from './frame-role-hypotheses.t
 
 export function diagonalAperture(pixels: readonly number[], pitch: number, floor: number,
   overlay: readonly number[] = [], pressureInk?: number): NativePoint[] | null {
+  return readAperture(pixels, pitch, floor, overlay, pressureInk, false);
+}
+
+// Only for a hypothesis with independent evidence on the two rays. A
+// partially painted triangle on its own must never create a reflector.
+export function outlinedAperture(pixels: readonly number[], pitch: number, floor: number) {
+  if(pitch<3 || pitch%2!==1 || pixels.length!==pitch*pitch) return null;
+  return readAperture(pixels,pitch,floor,[],undefined,true);
+}
+
+function readAperture(pixels: readonly number[], pitch: number, floor: number,
+  overlay: readonly number[], pressureInk: number | undefined, partial:boolean): NativePoint[] | null {
   for (const side of [-1, 1]) for (const reflection of [-1, 1]) {
     const groups = [new Set<number>(), new Set<number>(), new Set<number>()];
     for (const [index, value] of pixels.entries()) {
@@ -11,7 +23,7 @@ export function diagonalAperture(pixels: readonly number[], pitch: number, floor
       const signed = (reflection === 1 ? x - y : pitch - 1 - x - y) * side;
       groups[Math.sign(signed) + 1]!.add(signed > 0 && value === pressureInk ? floor : value);
     }
-    if (groups.some(group => group.size !== 1) || !groups[2]!.has(floor)
+    if (groups.some((group,i) => (!partial || i!==2) && group.size !== 1) || !groups[2]!.has(floor)
       || groups[0]!.has(floor) || groups[1]!.has(floor)
       || pressureInk !== undefined && (groups[0]!.has(pressureInk) || groups[1]!.has(pressureInk))
       || [...groups[0]!].some(ink => groups[1]!.has(ink))) continue;
@@ -41,7 +53,9 @@ export function reflectionBetween(rows: NativeRows, returned: NativeRows | undef
     const tile = pixelsAt(rows, pivot, pitch);
     const settled = returned && pixelsAt(returned, pivot, pitch);
     if (settled && !tile.every((ink, index) => settled[index] === ink)) return false;
-    const axes = diagonalAperture(tile, pitch, floor) ?? [];
+    const outline = outlinedCenter(pixelsAt(rows,[u,v],pitch),pitch);
+    const axes = diagonalAperture(tile, pitch, floor)
+      ?? (returned && outline !== undefined ? outlinedAperture(tile,pitch,floor) : null) ?? [];
     return ([source, landing] as const).every(([column, row]) => axes.some(([dx, dy]) =>
       column === pivot[0] + dx * span && row === pivot[1] + dy * span));
   });

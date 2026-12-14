@@ -1,3 +1,11 @@
+import {
+  challengeAccess,
+  challengeExchange,
+  sameCorner,
+  withBend,
+  type CornerStudy,
+  type CornerTest,
+} from './motion-corner.ts';
 import type { NativeExecution, NativeObservation, NativeRows } from '../logos-engine/v6-native-types.ts';
 import {
   coveredMotionSite,
@@ -8,7 +16,13 @@ import {
   type ReleaseTrial,
   type MotionGate,
 } from './motion-transfer.ts';
-import { crossingRoles, agreedOpen, pressureTest, pressureRoute, type PressureTest } from './pressure-hypotheses.ts';
+import {
+  crossingRoles,
+  agreedOpen,
+  pressureTest,
+  pressureRoute,
+  type PressureTest,
+} from './pressure-hypotheses.ts';
 import { expectationFor } from './expected-coherences.ts';
 import { review } from './inner-voice-common.ts';
 import type { Forecast } from './inner-voice-rivals.ts';
@@ -55,6 +69,7 @@ export type MotionInstruction = {
   selection: boolean;
   trial?: ReleaseTrial;
   pressure?: PressureTest;
+  corner?: CornerTest;
   from: number;
   to: number;
 };
@@ -84,6 +99,8 @@ export type MotionStudy = {
   rejected: string[];
   pending?: Intent;
   reflection?: string;
+  corner?: CornerStudy;
+  rejectedCorner?: string;
   occluded?: string;
   suspended?: true;
 };
@@ -134,6 +151,7 @@ export function readMotion(m: MotionStudy, rows: NativeRows) {
     loads.length + supports.length !== m.position.state.loads.length + m.position.state.supports.length
   )
     return;
+  if (m.corner && !sameCorner(m, rows, m.corner)) return;
   for (const s of m.surfaces ?? []) {
     if (!actors.includes(s.control) && !loads.includes(s.control)) return;
     if (
@@ -175,14 +193,15 @@ function modelFor(m: MotionStudy, roles: MotionModel[], actor?: number, input?: 
     controls,
     capacity: [],
     activeActor: m.position.active,
-    trigger: actor === undefined && m.reflection ? 'ACTION5' : '',
+    trigger: actor === undefined && m.reflection ? (m.corner?.trigger ?? 'ACTION5') : '',
     nearestReflection: true,
     requireExposedProjection: !!m.occluded,
     refuted: new Set(m.rejected),
   };
   for (const s of m.surfaces ?? [])
     base.gates.push({ cell: s.cell, control: s.control, closedWhenPressed: false });
-  return motionVariant(base, roles);
+  const variant = motionVariant(base, roles);
+  return m.corner?.exchange === undefined ? variant : withBend(variant, m.corner.exchange);
 }
 export function startMotionStudy(
   scene: MotionScene,
@@ -259,7 +278,12 @@ export function admitMotion(m: MotionStudy, s: MotionInstruction, rows: NativeRo
   const p = readMotion(m, rows);
   if (s.pressure && (s.pressure.source !== m.latest || s.pressure.input !== s.input)) return false;
   if (s.trial && (s.trial.question.source !== m.latest || s.trial.operation !== s.input)) return false;
-  return !!p && pose(p) === s.before && contours(m, rows, s.targets) && gateMatches(m, p.state, rows);
+  if (s.corner && !sameCorner(m, rows, s.corner.corner)) return false;
+  const visible =
+    s.corner?.kind === 'image'
+      ? contours({ ...m, contour: s.corner.corner.contour }, rows, s.targets)
+      : contours(m, rows, s.targets);
+  return !!p && pose(p) === s.before && visible && gateMatches(m, p.state, rows);
 }
 function forecast(m: MotionStudy, state: RelayState, actor: number, action: string) {
   const roles = m.candidates.map((cs) => cs[0]!);
@@ -277,7 +301,7 @@ function distinguish(source: string, input: string, forecasts: Forecast[]) {
     ...forecasts.map((f) => ['prévoit', f.model, input, f.outcome]),
   );
 }
-function frontier(m: RelayModel, s: RelayState, groups: MotionGate[], source:string) {
+function frontier(m: RelayModel, s: RelayState, groups: MotionGate[], source: string) {
   if (!groups.some((g) => g.group)) return;
   const dist = (a: number, b: number) => Math.abs((a % 64) - (b % 64)) + Math.abs((a >> 6) - (b >> 6));
   const across = (cell: number) => {
@@ -349,6 +373,8 @@ export async function nextMotion(
     m.candidates.map((cs) => cs[0]!),
   );
   if (model.gates.length > 1) model.guidingControls = model.gates.map((g) => g.control!);
+  const turn = !m.pending && challengeExchange(m, o, rows, model);
+  if (turn) return [turn];
   let route: RelayStep[] | undefined;
   if (!m.pending) {
     const search = () =>
@@ -393,7 +419,14 @@ export async function nextMotion(
       model.requireExposedProjection = true;
       route = await search();
     }
-    if (!route?.length) return;
+    if (!route?.length) {
+      const triggers = o.available_action_refs.filter(
+        (a) => a !== 'ACTION6' && !m.controls.some((c) => c.action === a),
+      );
+      const attempt =
+        triggers.length === 1 && !m.rejectedCorner && challengeAccess(m, o, rows, model, triggers[0]!);
+      return attempt ? [attempt] : undefined;
+    }
   }
   const actor = m.pending?.actor ?? route![0]!.actor;
   const steps: MotionInstruction[] = [];
@@ -420,8 +453,14 @@ export async function nextMotion(
       input = m.pending?.input ?? step!.action;
     if (!o.available_action_refs.includes(input)) break;
     const reflected =
-      input === 'ACTION5' ? projectRelayReflection({ ...model, trigger: input }, before, actor) : undefined;
-    if (input === 'ACTION5' && (!reflected || i || !contours(m, rows, reflected.projected))) break;
+      input === (m.corner?.trigger ?? 'ACTION5')
+        ? projectRelayReflection({ ...model, trigger: input }, before, actor)
+        : undefined;
+    if (
+      input === (m.corner?.trigger ?? 'ACTION5') &&
+      (!reflected || i || !contours(m, rows, reflected.projected))
+    )
+      break;
     const forecasts = reflected
       ? [
           { model: 'inert', outcome: motionOutcome(before, actor) },
@@ -476,12 +515,16 @@ export async function nextMotion(
   }
   return steps.length ? steps : undefined;
 }
+function testedPressure(s: MotionInstruction, observed: string) {
+  return s.corner && observed !== s.expected ? undefined : s.pressure;
+}
 export function checkMotion(m: MotionStudy, s: MotionInstruction, rows: NativeRows, won: boolean) {
   if (won) return { matched: true, seal_prefix: true, reason: 'official_boundary' };
   const p = readMotion(m, rows);
   const matched =
     !!p &&
-    gateMatches(m, p.state, rows, s.pressure) &&
+    (!s.corner || sameCorner(m, rows, s.corner.corner)) &&
+    gateMatches(m, p.state, rows, testedPressure(s, pose(p))) &&
     (s.selection ? pose(p) === s.expected : s.forecasts.some((f) => f.outcome === pose(p)));
   return {
     matched,
@@ -597,7 +640,8 @@ export function recordMotion(
     }
     m.release = answer;
   }
-  if (!gateMatches(m, p.state, rows, s.pressure)) {
+  const pressure = testedPressure(s, pose(p));
+  if ((s.corner && !sameCorner(m, rows, s.corner.corner)) || !gateMatches(m, p.state, rows, pressure)) {
     m.suspended = true;
     return;
   }
@@ -611,7 +655,7 @@ export function recordMotion(
     delete m.pending;
     let forecasts = s.forecasts;
     const moving = p.state.actors[s.actor] !== m.position.state.actors[s.actor];
-    if (!s.targets.length && moving && axes.includes(p.axis) && !m.verified.includes(s.input)) {
+    if (!s.corner && !s.targets.length && moving && axes.includes(p.axis) && !m.verified.includes(s.input)) {
       const current = m.controls.find((d) => d.action === s.input)!,
         other = m.controls.find((d) => d.axis === p.axis)!;
       if (current !== other) {
@@ -629,7 +673,25 @@ export function recordMotion(
     if (later) m.later = later;
     const decision = reviseMotion(forecasts, before, after, later ? later.intermediate : observed);
     const kept = decision.propose.keep;
-    if (s.targets.length) {
+    if (s.corner) {
+      if (kept.length !== 1) {
+        m.suspended = true;
+        return;
+      }
+      const c = s.corner.corner;
+      if (s.corner.kind === 'image') {
+        if (kept.includes('image')) {
+          m.corner = { ...c, observed: after };
+          m.reflection = after;
+          m.contour = c.contour;
+          m.arms = [c.arms];
+          p.state.reflectors = [c.pivot];
+        } else m.rejectedCorner = after;
+      } else if (m.corner) {
+        m.corner.tested = after;
+        if (kept.includes('turn')) m.corner.exchange = s.actor;
+      }
+    } else if (s.targets.length) {
       if (kept.includes('reflect')) m.reflection = after;
       else {
         delete m.reflection;
@@ -639,7 +701,7 @@ export function recordMotion(
       m.candidates[s.actor] = m.candidates[s.actor]!.filter((model) => kept.includes(model));
       m.proofs[s.actor]!.push(after);
     }
-    if (!kept.length || observed === s.before) {
+    if (!kept.length || (!s.corner && observed === s.before)) {
       m.rejected.push(relayTransitionKey(m.position.state, s.actor, s.input));
       // An unchanged pose rules out this local transition. It cannot
       // invalidate independently observed effects elsewhere.
@@ -656,7 +718,7 @@ export function recordMotion(
     for (const site of m.surfaces ?? []) {
       if (p.state.actors.includes(site.cell) && !site.crossed) site.crossed = after;
     }
-  if (!m.suspended && s.pressure && !recordPressure(m, s.pressure, p.state, rows, after)) m.suspended = true;
+  if (!m.suspended && pressure && !recordPressure(m, pressure, p.state, rows, after)) m.suspended = true;
   if (!m.suspended)
     for (const gate of m.gates ?? []) {
       if (gate.group) continue;
