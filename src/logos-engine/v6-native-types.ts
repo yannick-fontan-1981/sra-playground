@@ -194,6 +194,7 @@ export interface NativeGroundedInquiryWitness {
 
 /** Cooperative scheduling does not authorize extra actions or clear memory. */
 export interface NativeExecution {
+  readonly relations?: import('../sic/relation-engine.ts').RelationFrame;
   /** Host supports a reversible control. Availability is checked again after a real action. */
   readonly supportsUndo?: boolean;
   readonly readFunctionalMemory?: () => import('../sic/functional-memory.ts').FunctionalView | undefined;

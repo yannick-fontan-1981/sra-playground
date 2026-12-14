@@ -26,7 +26,7 @@ type State = { epoch: number; model: Model; refs: string[]; resizeRef: string | 
 type Choice = { input: string; reason: string; target: NativeBox; click?: NativePoint; prepared?: true; why?: string; expected?: string;
   selectedMark?: NativeBox; otherMarks?: readonly NativeBox[]; alternatives?: readonly AgendaEntry[]; choiceFacts?: StagedMarkFacts };
 type MarksProposal = NativeProposal & { local: State; scene: Scene; choice: Choice; needId: string };
-type SpanState = { intervention?: Intervention | null; suspended?:boolean; epoch: number; layout: SpanLayout; plan: NonNullable<ReturnType<typeof planSpan>>; placed: number;
+export type SpanState = { intervention?: Intervention | null; suspended?:boolean; epoch: number; layout: SpanLayout; plan: NonNullable<ReturnType<typeof planSpan>>; placed: number;
   refs: string[]; refused: boolean; stopped: boolean; distributed?: true; alignedAt?: { box: NativeBox; ref: string } | null };
 type SpanProposal = NativeProposal & { dependence?: PersistenceTest; span: SpanState; pose: SpanPose; step: SpanStep; needId: string };
 type Proposal = MarksProposal | SpanProposal;
@@ -202,7 +202,10 @@ async function spanProposal(
   span: SpanState, pose: SpanPose, observation: NativeObservation, rows: NativeRows,
   decide: NativeProgramHandle | undefined, execution?: NativeExecution,
 ): Promise<SpanProposal | null> {
-  const revised = span.intervention && !span.suspended && !span.stopped && !span.refused
+  const frame = execution?.relations;
+  const active = frame?.mode === 'active' && frame.ref === observation.observation_ref;
+  const revised = active ? (frame.span?.evaluation.selected ? frame.span.revised : undefined)
+    : span.intervention && !span.suspended && !span.stopped && !span.refused
     ? reconsiderSpan(span.layout,pose,span.plan,span.placed,span.intervention,observation.observation_ref,
       span.layout.slots.reduce((n,slot)=>n+spanStock(rows,slot),0)) : undefined;
   if(revised)span={...span,plan:revised.plan};
@@ -266,7 +269,7 @@ async function spanProposal(
         reason: span.refused ? 'The previous click failed to confirm the expected alignment.' : 'The outline only needs to move one grid unit.' });
     }
   }
-  return { status: 'proposed', kind: verifyCombinedMarksId, span, pose, step, ...(revised?{dependence:revised.trial}:{}), needId: need.id, actions: [action],
+  return { status: 'proposed', kind: verifyCombinedMarksId, span, pose, step, ...(revised?{dependence:revised.trial}:{}), ...(active && revised ? { relationSource: ref } : {}), needId: need.id, actions: [action],
     binding: { observation_ref: ref, level_epoch: observation.level_epoch },
     steps: [{ action, expected_after: target, ...(witness ? { point_binding: witness } : {}), resolutionExplanation: { why, expected, evidence,
       choice: locatedSpanChoice({ kind: step.kind, width: pose.w, targetWidth: step.beam.w, x: pose.x, targetX: step.beam.x,

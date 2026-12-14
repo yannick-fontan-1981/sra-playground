@@ -1790,7 +1790,7 @@ app.innerHTML = `
               <h3>Solve with SRA.</h3>
               <p id="agent-message" class="agent-message" role="status" aria-live="polite" aria-atomic="true" tabindex="0">Ready to run from level 1.</p>
               <label for="agent-planning">Planning</label>
-              <select id="agent-planning"><option value="sic">SIC</option><option value="sic-fallback">SIC Fallback</option></select>
+              <select id="agent-planning"><option value="sic">SIC</option><option value="sic-observe">SIC + BCA (observe)</option><option value="sic-relations">SIC + BCA (active)</option><option value="sic-fallback">SIC Fallback</option></select>
               <div class="agent-run-controls">
                 <button id="agent-run" type="button" class="primary-button">Run to next level</button>
                 <button id="agent-solve-all" type="button" class="primary-button">Solve All</button>
@@ -2266,8 +2266,10 @@ const agent = new BrowserV6Agent({
   undoAction:()=>presentAgentRecovery(()=>runtime.undo(),'undo'),
   recoveryConfiguration: () => {
     const { maxDepth, maxNodes, informationPreference } = recoveryConfiguration();
-    const solver = element<HTMLSelectElement>('#agent-planning').value === 'sic-fallback' ? 'sic-fallback' : 'sic';
-    return { ...defaultRecoveryPack, maxDepth, maxNodes, solver,
+    const selection = element<HTMLSelectElement>('#agent-planning').value;
+    const solver = selection === 'sic-fallback' ? 'sic-fallback' : 'sic';
+    const relationMode = selection === 'sic-observe' ? 'observe' as const : selection === 'sic-relations' ? 'active' as const : undefined;
+    return { ...defaultRecoveryPack, maxDepth, maxNodes, solver, ...(relationMode ? { relationMode } : {}),
       ...(informationPreference ? { informationPreference } : {}) };
   },
   dispatch: async (action, presentation) => {
@@ -2464,7 +2466,7 @@ function updateSicModeLabel(): void {
   const label = recoveryStop === 'sic_recovery_shadow' ? 'Contact recovery observed in shadow'
     : recoveryStop ? 'Contact recovery limited'
     : mode === 'agent' && selectedGame.code === 'AS66' && element<HTMLInputElement>('#agent-sic-pause').checked ? 'Pause for review enabled'
-    : mode === 'agent' ? (element<HTMLSelectElement>('#agent-planning').value === 'sic-fallback' ? 'SIC Fallback' : 'SIC')
+    : mode === 'agent' ? (element<HTMLSelectElement>('#agent-planning').selectedOptions[0]?.text ?? 'SIC')
     : 'Read-only preview';
   if (sicModeLabel.textContent !== label) sicModeLabel.textContent = label;
 }

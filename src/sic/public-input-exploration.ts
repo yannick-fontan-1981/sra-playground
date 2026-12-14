@@ -1253,7 +1253,11 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const canDiversifyDirection = keys.includes('ACTION5')
         || (keys.some(key => key === 'ACTION1' || key === 'ACTION2') && keys.some(key => key === 'ACTION3' || key === 'ACTION4'));
       const lastChange = local.lastChange?.destination === source ? local.lastChange : null;
-      const deferred = lastChange && canDiversifyDirection ? oppositeDirection[lastChange.action] : undefined;
+      const frame = execution?.relations;
+      const refusal = frame?.mode === 'active' && frame.ref === observation.observation_ref ? frame.defer : undefined;
+      const peer = frame?.mode === 'active' && frame.ref === observation.observation_ref ? frame.peer?.evaluation.selected : undefined;
+      const demoted = refusal && keys.includes(refusal.action) && keys.length > 1 ? refusal : undefined;
+      const deferred = demoted?.action ?? (lastChange && canDiversifyDirection ? oppositeDirection[lastChange.action] : undefined);
       const recheck = local.recheck && local.experiments < local.recheck.until ? local.recheck : null;
       const rememberedDirections = fallback && state.directionTransfer?.epoch === observation.level_epoch - 1
         && (stationaryClicks.length >= 2 || lastChange?.action.startsWith('ACTION6:'))
@@ -1398,7 +1402,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
               ?? (foreign && foreign.owner!==publicInputExplorationId ? sharedSeriesTest(foreign,tied,candidates,source,rows) : undefined)
               ?? compareProbeClasses(tied, candidates, local.transitions, source, lastChange)
               ?? compareControls(memory?.controls, publicInputExplorationId, rows, tied, candidates)
-              ?? compareVisibleRole(memory?.role, tied, candidates) : undefined));
+              ?? compareVisibleRole(memory?.role, tied, candidates) : undefined, peer?.edit.action));
       const offer = frontier && candidates.get(frontier.action);
       if (!offer) return null;
       const selectedOutline = frontier === outlineProbe ? outline : undefined;
@@ -1440,7 +1444,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const stationaryClickRefs = recalledDirection && !panelBounds && !changedByClick
         ? stationaryClicks.slice(-2).map(edge => edge.evidence) : [];
       const priorDirectionEvidence = recalledDirection?.refs[recalledDirection.inputs.indexOf(frontier.action)];
-      const proof: [string, ...string[]] = [ref, ...(inputChoice?.discrimination
+      const proof: [string, ...string[]] = [ref, ...(peer && inputChoice?.relationChoice ? [peer.trial.fact.before] : []), ...(demoted && inputChoice ? [demoted.before] : []), ...(inputChoice?.discrimination
           ? [inputChoice.discrimination.ref, inputChoice.discrimination.evidence,
              ...('shift' in inputChoice.discrimination ? [inputChoice.discrimination.shift.before, inputChoice.discrimination.shift.after] : [])].filter(item=>item!==ref) : []),
         ...(selectedOutline ? [selectedOutline.evidence] : []), ...(frontier.first ? [frontier.first.evidence] : []),
@@ -1634,7 +1638,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
           } : {}),
         }));
       const id = `public-input:${need.id}`, actions = steps?.map(step => step.action) ?? [command];
-      const inputExplanation = inputChoice &&
+      const inputExplanation = inputChoice && !inputChoice.relationChoice &&
         (selected.id === 'compare_public_input' || selected.id === 'revisit_input_frontier')
         ? explainInputChoice(inputChoice, frontier.depth, lastChange, candidates, observation.palette ?? []) : undefined;
       const previousDirection = inputExplanation && frontier.depth === 0 && command.action_ref === inputChoice?.probe
@@ -1858,6 +1862,8 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         ...(panelBounds ? { panel: panelBounds } : {}), ...(panelTest ? { panelTest: testKey(frontier.action) } : {}),
         ...(contextualCommand && (walk || comparison || revealedControl || mechanism || programming || terrainStep)
           ? { panelContinuation: true as const } : {}),
+        ...(peer && inputChoice?.relationChoice ? { relationSource: ref } : {}),
+        ...(demoted && inputChoice && !frontier.depth ? { relationDeferral: demoted.action } : {}),
         ...(inputChoice?.discrimination && 'shift' in inputChoice.discrimination ? {roleTest:inputChoice.discrimination} : {}),
         ...(inputChoice?.discrimination && 'extension' in inputChoice.discrimination ? { seriesTest: inputChoice.discrimination } : {}),
         ...(inputChoice && !frontier.depth && !panel && visibleControl(offer) ? { testedControl: visibleControl(offer) } : {}),

@@ -69,7 +69,8 @@ import { createSicColumnAlignment } from '../sic/column-alignment.ts';
 import { createSicSettleMatchingEdges } from '../sic/settle-matching-edges.ts';
 import { createSicLabeledSequence, learnLabeledSequenceId } from '../sic/labeled-sequence.ts';
 import { createSicMarkedCollection } from '../sic/marked-collection.ts';
-import { createSicVisibleConfigurationCoverage } from '../sic/visible-configuration-coverage.ts';
+import { RelationEngine, type RelationMode } from '../sic/relation-engine.ts';
+import { createSicVisibleConfigurationCoverage, visibleConfigurationCoverageId } from '../sic/visible-configuration-coverage.ts';
 import { createSicMarkedCompartmentFlow } from '../sic/marked-compartment-flow.ts';
 import { createSicObservedRelayRoute } from '../sic/observed-relay-route.ts';
 import { createSicObservedPrefixQuotas } from '../sic/observed-prefix-quotas.ts';
@@ -345,6 +346,7 @@ export interface NativeFeedbackFamily extends NativeFamily {
     frames?: readonly NativeRows[]): Promise<NativeRecordResult>;
 }
 export interface NativeV6RuntimeConfiguration {
+  relationMode?: RelationMode;
   sourceDigest: string; families: readonly NativeFamily[]; maxPointOccurrences: number; now?: () => number;
   /** Source DRM groups retain their order even while some implementations are pending. */
   groups?: readonly NativeSelectionGroup[];
@@ -416,6 +418,8 @@ export class NativeV6Runtime implements NativeV6Backend {
   private kind: NativeRuntimeYield['kind'] = 'boundary';
   private reason: string | null = null;
   private closed = false;
+  private readonly relations?: RelationEngine;
+  inspectRelations() { return this.relations?.report(); }
   private readonly functionalMemory = new FunctionalMemory();
   private initialized = false;
   private editing = false;
@@ -459,6 +463,7 @@ export class NativeV6Runtime implements NativeV6Backend {
       || new Set(configuration.families.map(f => f.id)).size !== configuration.families.length
       || configuration.families.some(f => typeof f.restore !== 'function')) throw new TypeError('A native implementation identity and distinct state-restorable families are required');
     this.sourceDigest = configuration.sourceDigest;
+    if (configuration.relationMode) this.relations = new RelationEngine(configuration.relationMode);
     this.callerStrategy = configuration.callerStrategy ? structuredClone(configuration.callerStrategy) : undefined;
     this.sicFrontier = configuration.sicFrontier;
     this.sicView = configuration.sicView;
@@ -861,6 +866,9 @@ export class NativeV6Runtime implements NativeV6Backend {
     const motion = exploration ? currentControlledMotion(exploration, this.observation) : undefined;
     const panelFrontier = exploration && currentPanelFrontier(exploration, this.observation);
     const observation = this.observation, rows = this.current.frame_rows;
+    const relations = this.relations?.prepare(observation, rows,
+      this.families.find(f => f.id === visibleConfigurationCoverageId)?.state() ?? {},
+      this.families.find(f => f.id === 'sic_verify_combined_marks')?.state().planning as import('../sic/staged-marks.ts').SpanState | undefined);
     let regulatedTrialRef: string | undefined;
     if (observation.available_action_refs.includes('ACTION6')) for (const family of this.families) {
       if (family.id !== animationContactId && family.id !== learnAnimationContactId) continue;
@@ -873,6 +881,7 @@ export class NativeV6Runtime implements NativeV6Backend {
     let controlledClickRegions: readonly NativeBox[] | undefined;
     this.planning = { execution: { ...this.currentExecution(execution), ...(reasoning ? { reasoningMode: reasoning.mode } : {}),
       ...(motion ? { observedControlledMotion: motion } : {}),
+      ...(relations ? { relations } : {}),
       readFunctionalMemory: () => this.functionalMemory.read(observation),
       readObservedMechanisms: () => this.families.flatMap(family => family.observedMechanisms?.() ?? []),
       ...(retainedCursorRoles?.length ? { retainedCursorRoles } : {}),
@@ -1844,6 +1853,8 @@ export class NativeV6Runtime implements NativeV6Backend {
           transition.first.frame_rows, transition.second.frame_rows, prefix.proposal, transition.index, transition.second.frame_packet, acquisitionExecution)
         : await selectedFamily.record(transition.before, transition.after, transition.command,
           transition.first.frame_rows, transition.second.frame_rows, prefix.proposal, transition.index, transition.second.frame_packet);
+      this.relations?.observe(transition.before, transition.after, transition.command, transition.first.frame_rows,
+        transition.second.frame_rows, prefix.proposal, transition.index);
       if (transition.index === 0 || this.functionalMemory.read(transition.before)) {
         this.functionalMemory.record(selectedFamily.id, transition.index === 0 ? prefix.proposal.scopeQuestion : undefined,
           transition.command,transition.before,transition.after,transition.first.frame_rows,transition.second.frame_rows,
@@ -3076,7 +3087,7 @@ export async function createNativeV6Runtime(declarations?: NativeV6Declarations,
       createSicOrderedReplenishment(), createSicOrderedReplenishment(learnOrderedReplenishmentId, true), createSicVerifyPreviewPlacement(), createSicVerifyPreviewPlacement(learnPreviewPlacementId), createSicSymbolContribution(), createSicVerifyMarkedLattice(), createSicVerifyMarkedLattice(learnMarkedLatticeId),
       createSicQueuedPlacement(), createSicQueuedPlacement(learnQueuedPlacementId), createSicLegendRecolor(), createSicLegendRecolor(matchExampleId), createSicVerifyPatternChoice(), createSicFacetGrowth(), createSicFacetGrowth(learnFacetGrowthId, true), createSicChartRoute(), createSicChartRoute(learnChartRouteId), createSicVerifyReferencePlacement(), createSicVerifyReferencePlacement(learnReferencePlacementId, true), createSicCarryToFrame(), createSicCarryToFrame(learnCarryToFrameId), createSicPortPairing(), createSicPortPairing(learnPortPairingId), createSicFollowStableReference(), createSicVerifySequenceEdits(), createSicDisplayCoupling(), createSicContrastControls(), createSicFieldIsolation(), createSicFieldIsolation(learnFieldIsolationId), createSicDirectionalReception(), createSicDirectionalReception(learnDirectionalReceptionId, true), createSicWindowCoverage(), createSicWindowCoverage(learnWindowCoverageId), createSicVerifyPanelConfiguration(), createSicVerifyCrossingRows(), createSicVerifyCrossingRows(learnCrossingRowsId, true), createSicVerifyTraceCoverage(), createSicRadialConnection(), createSicRadialConnection(learnRadialConnectionId), createSicVerifyCaptureRoute(), createSicVerifyCaptureRoute(learnCaptureRouteId), createSicVerifyBranchAlignment(), createSicVerifyBranchAlignment(learnBranchAlignmentId), createSicVerifyOrderedFeedback(), createSicCatalogueComparison(), createSicCatalogueComparison(revealedExampleId), createSicReceptionAccess(), createSicVerifyMarkerPlacement(), createSicFramedReception(), createSicFramedReception(learnFramedReceptionId), createSicWindowRelation(), createSicWindowRelation(learnWindowRelationId), createSicAnimationContact(), createSicAnimationContact(learnAnimationContactId, true), createSicReflectedPlacement(), createSicReflectedPlacement(coordinateObservedMotionId), createSicMaterialAssembly(), createSicMaterialAssembly(learnMaterialAssemblyId), createSicTranslateCoupledPieces(), createSicVerifyCoupledRoute(), createSicVerifyConnectedRoute(), createSicVerifyConnectedRoute(learnConnectedRouteId), createSicVerifyInventoryTransfer(), createSicVerifyInventoryTransfer(learnInventoryTransferId), createSicVerifyRemoteReplay(), createSicVerifyRemoteReplay(learnRemoteReplayId), createSicVerifyOrientedDelivery(), createSicVerifyOrientedDelivery(learnOrientedDeliveryId), createSicIndicatedJump(), createSicIndicatedJump(learnIndicatedJumpId), createSicHighlightedRoute(), createSicHighlightedRoute(learnHighlightedRouteId), createSicPairedPassage(), createSicPairedPassage(learnPairedPassageId, true), createSicVerifyFrameContact(), createSicVerifyFrameContact(learnFrameAccessId, true), createSicSwitchedSurface(), createSicSwitchedSurface(learnSwitchedSurfaceId, true), createSicVerifyGaugeEffect(), createSicVerifyGaugeEffect(learnGaugeEffectId), createSicCoupledGaugeRoute(), createSicVerifyReactiveMotion(), createSicVerifyReactiveMotion(learnReactiveMotionId), createSicVerifyChannelAccess(), createSicVerifyCompartmentGrowth(), createSicVerifyPointAccess(), createSicMergeForDemand(), createSicVerifyLinkedMotion(), createSicLinkedGroupRoute(), createSicVerifyRemovableSupport(), createSicVerifyRemovableSupport(learnRemovableSupportId), createSicProtectGravityRoute(), createSicGatedCascade(), createSicGatedCascade(learnCascadeId), createSicLayeredFit(), createSicLayeredFit(learnLayeredFitId), createSicLitRoute(), createSicLitRoute(learnLitRouteId), createSicPivotCargo(), createSicPivotCargo(learnPivotCargoId, true), createSicMoveMaskedPieces(), createSicNestedPassage(), createSicNestedPassage(learnNestedPassageId), createSicLinkOpenings(), createSicLinkOpenings(learnLinkOpeningsId), createSicReproduceCue(), createSicReproduceCue(learnAnimatedCueId, true), createSicNavigateRevealedGrid(), createSicArrangeTurnPosts(), createSicArrangeTurnPosts(learnTurnPostsId), createSicCavityAccess(), createSicLearnCorrespondence(), createSicLearnCorrespondence(learnRepeatedCellsId), createSicCompareAvailableControls(), createSicPublicInputExploration(true), createSicRecheckDirectionalControls(), createSicTrialRepeatedLinearControls(), createSicContrastControls(contrastProbeId),
     ],
-      authorityPolicy: loaded.common, familyAgenda: 'active', withdrawPrimaryFamily,
+      authorityPolicy: loaded.common, familyAgenda: 'active', withdrawPrimaryFamily, relationMode: recovery.relationMode,
       informationPreference: recovery.informationPreference,
       adaptiveReasoning: true, maxPointOccurrences: loaded.common.input_domain.max_point_occurrences,
       ...(options.now ? { now: options.now } : {}) });

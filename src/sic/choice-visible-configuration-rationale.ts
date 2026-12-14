@@ -18,6 +18,7 @@ export interface VisibleConfigurationChoiceFacts {
   readonly total: number;
   readonly distance: number;
   readonly ties: number;
+  readonly viaCoverage?: boolean;
   readonly factor: number;
   readonly from: number;
   readonly to: number;
@@ -83,7 +84,7 @@ export function visibleConfigurationChoiceRationale(facts: VisibleConfigurationC
     action('require', { subject: noun('route', { article: 'this' }), object: noun('click', { modifier: 'fewest', plural: true }),
       destination: { preposition: 'among', term: noun('route', { modifier: 'compared', plural: true }) } }),
   ];
-  if (facts.ties > 1) clauses.push(action('rank', {
+  if (facts.ties > 1 && !facts.viaCoverage) clauses.push(action('rank', {
     subject: noun('order', { modifier: 'rightward', of: noun('control', { plural: true }) }),
     object: noun('route', { modifier: 'selected' }), state: 'first', destination: { preposition: 'among', term: count('route', facts.ties, undefined, 'shortest') },
   }));

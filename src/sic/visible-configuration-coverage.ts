@@ -19,7 +19,7 @@ type Catalogue = { factors: Factor[]; cards: Card[]; current: number[]; visited:
 type FactorEvidence = { values: number[]; input: string; ref: string };
 type Calibration = { intervention?:Intervention; epoch: number; factors: FactorEvidence[]; visitedBorder: number };
 type Witness = { epoch: number; factors: FactorEvidence[]; visitedBorder: number; boundary: string };
-type Choice = { factor: number; expected: number[]; target: Card; distance: number; nearestCards: number };
+type Choice = { viaCoverage?: boolean; factor: number; expected: number[]; target: Card; distance: number; nearestCards: number };
 type Proposal = NativeProposal & { dependence?:PersistenceTest; choice: Choice; current: Catalogue; needId: string };
 
 const key = (values: readonly number[]) => values.join(',');
@@ -70,7 +70,7 @@ function readFactors(observation: NativeObservation, rows: NativeRows): Factor[]
     .map(group => group.sort((a, b) => a.box[0] - b.box[0]));
 }
 
-function readCatalogue(observation: NativeObservation, rows: NativeRows, visitedBorder: number | null = null): Catalogue | null {
+export function readCatalogue(observation: NativeObservation, rows: NativeRows, visitedBorder: number | null = null): Catalogue | null {
   if (!observation.available_action_refs.includes('ACTION6')) return null;
   const candidates = readFactors(observation, rows).flatMap(factors => {
     const count = factors.reduce((total, factor) => total * factor.values.length, 1);
@@ -108,7 +108,7 @@ function nextValue(factor: Factor, current: number): number {
   return factor.values[(factor.values.indexOf(current) + 1) % factor.values.length]!;
 }
 
-function chooseConfiguration(scene: Catalogue): Choice | null {
+export function chooseConfiguration(scene: Catalogue): Choice | null {
   const visited = new Set(scene.visited);
   const unvisited = new Map(scene.cards.filter(card => !visited.has(key(card.values))).map(card => [key(card.values), card]));
   const queue = [{ values: scene.current, first: null as Pick<Choice, 'factor' | 'expected'> | null, distance: 0 }];
@@ -130,7 +130,7 @@ function chooseConfiguration(scene: Catalogue): Choice | null {
   return null;
 }
 
-function verifyChange(previous: Catalogue, next: Catalogue, expected: readonly number[]): boolean {
+export function verifyChange(previous: Catalogue, next: Catalogue, expected: readonly number[]): boolean {
   return key(next.current) === key(expected)
     && previous.factors.every((factor, i) => key(next.factors[i]?.values ?? []) === key(factor.values))
     && next.visited.slice().sort().join(';') === [...new Set([...previous.visited, key(expected)])].sort().join(';');
@@ -157,10 +157,10 @@ function explainCatalogueChoice(scene: Catalogue, choice: Choice, cycleSupport: 
   const to = factor.values.indexOf(choice.expected[choice.factor]!) + 1;
   const unseen = scene.cards.length - scene.visited.length;
   const clicks = choice.distance === 1 ? 'only one click' : `${choice.distance} clicks`;
-  const distance = choice.nearestCards === 1 ? `The nearest unvisited card needs ${clicks}.`
+  const distance = choice.viaCoverage || choice.nearestCards === 1 ? `The nearest unvisited card needs ${clicks}.`
     : `${choice.nearestCards} unvisited cards need ${clicks}. SIC tries the controls from left to right to choose among equally short routes.`;
   const facts = { visited: scene.visited.length, total: scene.cards.length, distance: choice.distance,
-    ties: choice.nearestCards, factor: choice.factor, from: factor.active, to: choice.expected[choice.factor]!, cycle: factor.values,
+    ties: choice.nearestCards, ...(choice.viaCoverage ? { viaCoverage: true } : {}), factor: choice.factor, from: factor.active, to: choice.expected[choice.factor]!, cycle: factor.values,
     known, current: scene.current, expected: choice.expected, target: choice.target.values };
   return {
     choice: visibleConfigurationChoiceRationale({ ...facts, cycleSupport, controls: scene.factors, cards: scene.cards,
@@ -277,7 +277,7 @@ export function createSicVisibleConfigurationCoverage(): NativeFamily<Proposal> 
       learned = retained?.learned ?? null;
       witness = retained?.witness ?? null;
     },
-    async propose(observation, rows, _inputs, remaining) {
+    async propose(observation, rows, _inputs, remaining, execution) {
       if (remaining < 1 || stopped === observation.level_epoch) return null;
       const recalled = witness?.epoch === observation.level_epoch ? witness : null;
       const local = learned?.epoch === observation.level_epoch ? learned : null;
@@ -289,13 +289,21 @@ export function createSicVisibleConfigurationCoverage(): NativeFamily<Proposal> 
       const clickEvidence = (recalled?.factors??[]).filter(known => known.input === 'ACTION6');
       const established = !!recalled && (transferable.length>=2||clickEvidence.length>=2);
       if (current.cards.length - current.visited.length > remaining) return null;
-      const choice = chooseConfiguration(current);
+      const frame = execution?.relations;
+      const active = frame?.mode === 'active' && frame.ref === observation.observation_ref;
+      const selected = active ? frame.catalogue?.evaluation.selected : undefined;
+      const target = selected && current.cards.find(card => key(card.values) === key(selected.edit.expected));
+      const choice = selected && target
+        ? { viaCoverage: true, factor: selected.edit.axis, expected: selected.edit.expected, target,
+            distance: 1, nearestCards: frame!.catalogue!.evaluation.alternatives.length }
+        : chooseConfiguration(current);
       if (!choice) return null;
       const factor = current.factors[choice.factor]!;
       const fact=local?.intervention;
-      const dependence = !established && fact && choice.distance===1 && choice.factor!==fact.axis
+      const dependence = active ? selected?.trial : !established && fact && choice.distance===1 && choice.factor!==fact.axis
         ? testPersistence(fact,observation.observation_ref,current.current,'ACTION6:'+center(factor.box).join(','),fact.axis)
         : undefined;
+      if (selected && (!target || selected.edit.action !== 'ACTION6:'+center(factor.box).join(','))) return null;
       if (!established && !dependence)return null;
       const learnedHere = local?.factors ?? [];
       const observations = [...transferable, ...learnedHere];
@@ -304,7 +312,7 @@ export function createSicVisibleConfigurationCoverage(): NativeFamily<Proposal> 
       const strategy = known ? 'cover_next_configuration' : 'test_visible_factor_cycle', label = visibleConfigurationStrategies[strategy];
       const ref = observation.observation_ref, parent = 'G_official_completion';
       const support = transferable.length >= 2 ? observations : [...clickEvidence, ...observations];
-      const evidence: [string, ...string[]] = [ref, ...new Set([...(established ? [recalled!.boundary] : [dependence!.fact.before,dependence!.fact.after]), ...support.map(entry => entry.ref)].filter(item => item !== ref))];
+      const evidence: [string, ...string[]] = [ref, ...new Set([...(established ? [recalled!.boundary] : []), ...(dependence ? [dependence.fact.before,dependence.fact.after] : []), ...support.map(entry => entry.ref)].filter(item => item !== ref))];
       const [x, y] = center(factor.box), action = { action_ref: 'ACTION6', data: { x, y } }, actions = [action];
       const pointBinding = await ObservedInputDomain.makeLocusWitness(observation, rows, [x, y], { reason: label, evidence });
       const goal = { kind: 'cover_displayed_tuple_catalogue', scope: ref.split(':revision:', 1)[0]!,
@@ -312,7 +320,7 @@ export function createSicVisibleConfigurationCoverage(): NativeFamily<Proposal> 
         satisfactionContract: 'displayed_tuples_acquired_and_official_progress' };
       const need = { ...goal, id: sicNeedId(goal), status: 'assigned', evidence };
       const id = `configuration-coverage:${need.id}`;
-      return { status: 'proposed', kind: visibleConfigurationCoverageId, actions, choice, current, needId: need.id, ...(dependence?{dependence}:{}),
+      return { status: 'proposed', kind: visibleConfigurationCoverageId, actions, choice, current, needId: need.id, ...(dependence?{dependence}:{}), ...(selected ? { relationSource: ref } : {}),
         steps: [{ action, point_binding: pointBinding, expected_after: choice.expected,
           resolutionExplanation: { ...explainCatalogueChoice(current, choice, cycleSupport, evidence), evidence } }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
