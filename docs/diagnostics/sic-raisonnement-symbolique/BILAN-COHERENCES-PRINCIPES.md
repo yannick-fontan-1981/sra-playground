@@ -72,6 +72,8 @@ Une cohérence ouvre une question à partir de faits visibles. Un principe indiq
 
 [RS-08C](rs08c/README.md) · Sous le même retrait C26, KEYD retrouve le L3 en 70 gestes. Le parcours intact garde les six crédits en 153 gestes. Les marches successives utilisent désormais la dernière réserve vérifiée et les reprises passent de 135 à 90.
 
+[RS-08D](rs08d/README.md) · Depuis L1, SIC actif seul retrouve 19 des 31 crédits des pilotes sur SS10 à SS15 et PRSM. Les 19 trajectoires créditées coïncident. Sur SS14, erreur de persistance après 188 commandes au L1 et 56 au L2. Sur SS13 et SS15, aucune comparaison C13 au premier choix. À prévisions identiques hors jeu, Inner Voice et la règle directe retrouvent le premier essai. Les huit crédits manquants de ces deux jeux restent à transférer.
+
 ## Lecture rapide
 
 - [RS-06M](rs06m/README.md) mesure les 28 conditions codées sur les 111 jeux. Le suivi historique de M rattache 8 cohérences à 137 gestes sur 10 jeux. Le retrait local modifie 42 choix distincts sur 43 comparés dans 6 jeux. Aucun gain individuel ne peut être déduit pour les 20 autres cohérences.

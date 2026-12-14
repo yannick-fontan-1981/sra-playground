@@ -130,7 +130,9 @@
 
 **[RS-08C · Reprendre après un franchissement observé](rs08c/README.md)** · Sous le même retrait C26, KEYD retrouve le L3 en 70 gestes. Le parcours intact garde les six crédits en 153 gestes. Les marches successives utilisent désormais la dernière réserve vérifiée et les reprises passent de 135 à 90.
 
-**Priorité · RS-08D** · Figer la version de 08C et remettre à jour les témoins SS10 à SS15 et PRSM depuis L1. Retrouver pour chacun le chemin d’exécution du moteur commun, le premier écart face au pilote historique et les présuppositions réellement utilisées. Séparer les capacités encore propres aux pilotes et choisir la prochaine à transférer sans changer les plafonds.
+**[RS-08D · Mesurer le transfert des pilotes au moteur commun](rs08d/README.md)** · Depuis L1, SIC actif seul retrouve 19 des 31 crédits des pilotes sur SS10 à SS15 et PRSM. Les 19 trajectoires créditées coïncident. Sur SS14, erreur de persistance après 188 commandes au L1 et 56 au L2. Sur SS13 et SS15, aucune comparaison C13 au premier choix. À prévisions identiques hors jeu, Inner Voice et la règle directe retrouvent le premier essai. Les huit crédits manquants de ces deux jeux restent à transférer.
+
+**Priorité · RS-08E** · Rétablir la continuité de SS14 sans modifier les choix ni les plafonds. Vérifier le premier ticket qui manquait après la 244ᵉ commande. Puis produire les prévisions rivales à partir des relations visibles sur SS15 et SS13 dans le moteur commun.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 
