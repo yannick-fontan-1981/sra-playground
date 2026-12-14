@@ -1,6 +1,6 @@
 # SIC · Des relations visibles à une décision qui s’explique
 
-**Feuille de route commune mise à jour le 14 décembre 2026** · [Bilan RS-05K](rs05k/RESULTATS.md) · [28 cohérences](rs04/catalogue.json) · [26 opérations](../sic-causal-111/architecture/fiches.md) · [Expériences de raccordement](../sic-causal-111/architecture/raccordement.md)
+**Feuille de route commune mise à jour le 14 décembre 2026** · [Bilan des 28 cohérences et 32 principes](BILAN-COHERENCES-PRINCIPES.md) · [Bilan RS-05K](rs05k/RESULTATS.md) · [28 cohérences](rs04/catalogue.json) · [26 opérations](../sic-causal-111/architecture/fiches.md) · [Expériences de raccordement](../sic-causal-111/architecture/raccordement.md)
 
 **[RS-05O · Valeur du réemploi](rs05o/README.md)** · Les sept parcours passent de 26 à 28 crédits. SS13 L3 coûte 94 gestes après les 150 protégés. La prudence coûte un geste de plus et la recherche directe informée trouve aussi 94. SS15 L2 coûte 34 gestes après réajustement. [Mesures par niveau](rs05o/niveaux.csv) · [Vérification physique](rs05o/receipts.mjs) · [Interroger les preuves](rs05o/ask.mjs).
 
@@ -18,7 +18,9 @@
 
 **[RS-05W · Raccordement et premier refus](rs05w/README.md)** · Les onze journaux du contrôleur sont identiques après suppression de la réécriture du lecteur et du planificateur de O. SS13 L5 bloque sur l’exigence d’une porte reconnue et SS15 L4 sur trois destinations possibles pour deux acteurs.
 
-**Objectif suivant · RS-05X** · Distinguer les contraintes observées des conventions du lecteur. Comparer les groupes de destinations et les relations de contrôle encore plausibles. Demander quelle observation les départagerait et conserver les inconnues quand la trace ne tranche pas.
+**[RS-05X · Relations à plusieurs entrées](rs05x/README.md)** · Les 480 commandes déjà enregistrées aux deux plafonds ont été vérifiées. Sur SS15 L4 les quatre configurations de la première porte écartent les modèles à un seul contrôle. La seconde porte conserve 64 modèles. Sur SS13 L5, deux modèles demeurent possibles. Analyse rétrospective, sans crédit supplémentaire.
+
+**Objectif suivant · RS-05Y** · Faire choisir au pilote une expérience qui départage les modèles. Sur SS13 L5, viser l’occupation simultanée, mesurer le coût et vérifier quelle décision dépend du résultat. Comparer à une règle directe à connaissances égales. Transférer ensuite la méthode après gel.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 
