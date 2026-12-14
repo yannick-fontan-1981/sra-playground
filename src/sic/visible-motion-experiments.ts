@@ -10,7 +10,7 @@ import {
 
 // Public cell coordinates, using the stride of the shared relay planner.
 type Body = { cell: string; ink: number };
-type Tile = {
+export type MotionTile = {
   pixels: readonly number[];
   uniform: boolean;
   object: boolean;
@@ -22,7 +22,7 @@ export type MotionScene = {
   actors: readonly Body[];
   active: Body;
   goals: readonly string[];
-  tiles: ReadonlyMap<string, Tile>;
+  tiles: ReadonlyMap<string, MotionTile>;
 };
 type Geometry = { pitch: number; floor: number; backing: number };
 type Controls = { directions: readonly RelayMotion[]; select: string; project?: string };
@@ -35,7 +35,7 @@ export const motionOutcome = (s: RelayState, actor: number) =>
 export const motionModels = ['walk', 'push', 'pull', 'exchange', 'collective', 'field', 'near'] as const;
 export type MotionModel = (typeof motionModels)[number];
 
-export function motionBoard(scene: MotionScene, shape: Geometry) {
+export function motionBoard(scene: MotionScene, shape: Geometry, controlledGate?: string) {
   const actors = scene.actors.map((a) => cell(a.cell)),
     goals = scene.goals.map(cell);
   const active = scene.actors.findIndex((a) => a.cell === scene.active.cell && a.ink === scene.active.ink);
@@ -56,7 +56,11 @@ export function motionBoard(scene: MotionScene, shape: Geometry) {
   const mid = (shape.pitch ** 2 - 1) / 2;
   let motif: string | undefined;
   for (const [key, t] of scene.tiles) {
-    if (t.gate) return;
+    if (t.gate) {
+      if (key !== controlledGate) return;
+      floor.add(cell(key));
+      continue;
+    }
     const n = cell(key);
     if (floor.has(n)) continue;
     const rim = t.pixels[0];
@@ -84,7 +88,7 @@ export function motionBoard(scene: MotionScene, shape: Geometry) {
       state.loads.push(n);
     } else if (t.plate) floor.add(n);
   }
-  if (!state.loads.length || (!water.size && !state.reflectors.length)) return;
+  if (!state.loads.length || (!controlledGate && !water.size && !state.reflectors.length)) return;
   state.loads.sort((a, b) => a - b);
   const base: RelayModel = {
     floor,

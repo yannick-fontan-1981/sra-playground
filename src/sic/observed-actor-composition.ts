@@ -167,7 +167,9 @@ type SupportLaw = {
   evidence: string;
   subject?: readonly string[];
 };
+import { preserveMotion, transferMotion, type MotionTransfer } from './motion-transfer.ts';
 type RoleTransfer = {
+  motionRoles?:MotionTransfer;
   weightedAccess?: string;
   loadControlContour?:{appearance:string;evidence:string};
   interface: string;
@@ -4883,6 +4885,7 @@ function restoreRoles(h: History, shape: Shape, o: NativeObservation) {
   const rememberedTrigger=h.trigger??(compatible?previous.trigger:undefined);
   h.transfer={interface:compatible?previous.interface:commands,motif,
     roles:compatible?{...previous.roles,...roles}:roles,directions:h.directions,
+    ...(compatible&&previous.motionRoles?{motionRoles:previous.motionRoles}:{}),
     ...(compatible&&previous.explanations?{explanations:previous.explanations}:{}),
     ...(compatible&&previous.verifiedRoster?{verifiedRoster:previous.verifiedRoster}:{}),
     ...(compatible&&previous.loadControlContour?{loadControlContour:previous.loadControlContour}:{}),
@@ -7170,8 +7173,9 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         if(Number.isInteger(ink)&&ink>=0)h.goalInk=ink;
       }
       let scene=decode(rows,shape,h);
-      if(scene&&!h.shape&&!h.transfer&&!h.study){
-        const opened=startMotionStudy(scene,shape,o,rows,remaining);
+      if(scene&&!h.shape&&!h.study){
+        const opened=h.transfer?.motionRoles?transferMotion(h.transfer.motionRoles,scene,shape,o)
+          :!h.transfer?startMotionStudy(scene,shape,o,rows,remaining):undefined;
         if(opened){h.study=opened;restoreRoles(h,shape,o);}
       }
       if(h.study&&!h.study.suspended){
@@ -7179,7 +7183,10 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         const trial=await nextMotion(study,o,rows,remaining,execution);
         if(trial){
           const active=study.inks[study.position.active]!;
-          const evidence=[...new Set([o.observation_ref,study.initial,...study.proofs.flat(),...(study.occluded?[study.occluded]:[]),...(study.later?[study.later.source]:[]),...(study.reflection?[study.reflection]:[])])];
+          const evidence=[...new Set([o.observation_ref,study.initial,...study.proofs.flat(),
+            ...(study.inherited?[study.inherited,...study.directions]:[]),
+            ...(study.gate?.opened?[study.gate.opened]:[]),...(study.gate?.closed?[study.gate.closed]:[]),
+            ...(study.occluded?[study.occluded]:[]),...(study.later?[study.later.source]:[]),...(study.reflection?[study.reflection]:[])])];
           const kind=study.pending||trial[0]!.contrast?'compare_visible_motion_hypotheses':'bring_actors_to_joint_destinations';
           const steps:Step[]=[];
           for(const motion of trial){
@@ -7691,6 +7698,10 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       const pendingGate=h.pendingGate?.reference===b.observation_ref?h.pendingGate:undefined;
       if(pendingGate)delete h.pendingGate;
       if(h.shape&&h.transfer&&a.levels_completed>b.levels_completed){
+        if(instruction&&h.study){
+          const learned=preserveMotion(h.study,b,a);
+          if(learned)h.transfer.motionRoles=learned;
+        }
         const access=h.relayField?.access;
         if(access&&h.relay?.length===1&&p.steps[index]?.coherences?.some(c=>c.rule==='C14')){
           const proofs=explainSuccess(access.source,access.observations,a.observation_ref);

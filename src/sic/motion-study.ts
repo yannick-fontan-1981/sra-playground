@@ -1,4 +1,5 @@
 import type { NativeExecution, NativeObservation, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { coveredMotionSite, gateMatches, type MotionGate } from './motion-transfer.ts';
 import { expectationFor } from './expected-coherences.ts';
 import { review } from './inner-voice-common.ts';
 import type { Forecast } from './inner-voice-rivals.ts';
@@ -47,6 +48,9 @@ export type MotionInstruction = {
   to: number;
 };
 export type MotionStudy = {
+  gate?: MotionGate;
+  inherited?: string;
+  directions: string[];
   shape: Shape;
   inks: number[];
   initial: string;
@@ -138,7 +142,7 @@ function modelFor(m: MotionStudy, roles: MotionModel[], actor?: number, input?: 
     floor: new Set([...m.floor, ...m.position.state.reflectors]),
     water: new Set(m.water),
     goals: m.goals,
-    gates: [],
+    gates: m.gate ? [{ cell: m.gate.cell, control: m.gate.control, closedWhenPressed: false }] : [],
     plate: null,
     arms: m.arms,
     controls,
@@ -209,6 +213,7 @@ export function startMotionStudy(
     proofs: state.actors.map(() => []),
     controls,
     verified: [],
+    directions: [],
     rejected: [],
     pending: { actor, input, forecasts },
   };
@@ -223,7 +228,7 @@ const contours = (m: MotionStudy, rows: NativeRows, targets: number[]) =>
   );
 export function admitMotion(m: MotionStudy, s: MotionInstruction, rows: NativeRows) {
   const p = readMotion(m, rows);
-  return !!p && pose(p) === s.before && contours(m, rows, s.targets);
+  return !!p && pose(p) === s.before && contours(m, rows, s.targets) && gateMatches(m, p.state, rows);
 }
 function forecast(m: MotionStudy, state: RelayState, actor: number, action: string) {
   const roles = m.candidates.map((cs) => cs[0]!);
@@ -250,7 +255,7 @@ export async function nextMotion(
 ) {
   if (m.suspended || m.latest !== o.observation_ref || remaining < 1) return;
   const observed = readMotion(m, rows);
-  if (!observed || pose(observed) !== pose(m.position)) return;
+  if (!observed || pose(observed) !== pose(m.position) || !gateMatches(m, observed.state, rows)) return;
   const source = o.observation_ref,
     { active, state } = m.position;
   if (!expectationFor('C14', source, ...m.goals.map((n) => ['critère', 'occupation', String(n)]))) return;
@@ -334,7 +339,14 @@ export async function nextMotion(
       from,
       to,
     });
-    if (uncertain || !m.verified.includes(input)) break;
+    if (
+      uncertain ||
+      !m.verified.includes(input) ||
+      (m.gate &&
+        step &&
+        coveredMotionSite(before, m.gate.control) !== coveredMotionSite(step.after, m.gate.control))
+    )
+      break;
   }
   return steps.length ? steps : undefined;
 }
@@ -342,7 +354,9 @@ export function checkMotion(m: MotionStudy, s: MotionInstruction, rows: NativeRo
   if (won) return { matched: true, seal_prefix: true, reason: 'official_boundary' };
   const p = readMotion(m, rows);
   const matched =
-    !!p && (s.selection ? pose(p) === s.expected : s.forecasts.some((f) => f.outcome === pose(p)));
+    !!p &&
+    gateMatches(m, p.state, rows) &&
+    (s.selection ? pose(p) === s.expected : s.forecasts.some((f) => f.outcome === pose(p)));
   return {
     matched,
     seal_prefix: !matched || s.selection || s.contrast,
@@ -444,6 +458,7 @@ export function recordMotion(
     a.level_epoch !== b.level_epoch ||
     !p ||
     pose(m.position) !== s.before ||
+    !gateMatches(m, p.state, rows) ||
     p.active !== s.actor
   ) {
     m.suspended = true;
@@ -471,6 +486,7 @@ export function recordMotion(
         forecasts = forecast(m, m.position.state, s.actor, s.input);
       }
       m.verified.push(s.input);
+      m.directions.push(after);
     }
     const later = !forecasts.some((f) => f.outcome === observed) && laterMotion(m, s, frames, p, after);
     if (later) m.later = later;
@@ -488,7 +504,26 @@ export function recordMotion(
     }
     if (!kept.length || observed === s.before) {
       m.rejected.push(relayTransitionKey(m.position.state, s.actor, s.input));
-      if (!kept.length) m.suspended = true;
+      // An unchanged pose rules out this local transition. It cannot
+      // invalidate independently observed effects elsewhere.
+      if (
+        !kept.length &&
+        (observed !== s.before ||
+          !m.inherited ||
+          p.axis !== m.controls.find((d) => d.action === s.input)?.axis)
+      )
+        m.suspended = true;
+    }
+  }
+  if (
+    m.gate &&
+    !m.suspended &&
+    coveredMotionSite(p.state, m.gate.control) !== coveredMotionSite(m.position.state, m.gate.control)
+  ) {
+    if (coveredMotionSite(p.state, m.gate.control)) m.gate.opened = after;
+    else {
+      m.gate.closed = after;
+      delete m.gate.opened;
     }
   }
   m.position = { state: p.state, active: p.active };
