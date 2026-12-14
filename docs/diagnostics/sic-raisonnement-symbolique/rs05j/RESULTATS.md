@@ -42,6 +42,12 @@ Le choix d’une carte voisine et le calcul du coût sont des procédures exista
 
 Les trois parcours retenus représentent 127,947 s de temps cumulé par niveau, auxquels s’ajoutent 66,235 s de retraits. Le comparatif a pris 6 min 37 s entre la création du premier lancement et la fin du dernier lot, incident compris, avec un pic de trois lots. Les huit tests locaux et les huit scénarios natifs sont distincts.
 
+Le [contrôle de continuité](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49181962071) a réussi sur `2f57a8799`, 32 tâches sur 32, dont TypeScript, les parcours protégés de SS10 jusqu’au L7 et de SS11 jusqu’au L5, et la réconciliation finale par `npm run test:sic-continuity`. Le contrôle initial a été annulé après l’erreur de sérialisation. Le contrôle corrigé a pris 19 min 17 s. Il s’est écoulé 22 min 28 s entre le lancement du comparatif et la fin de la réconciliation. Aucun changement du moteur après le contrôle.
+
+## Suite proposée
+
+Pour RS-05K, transmettre les réfutations à l’exploration commune. Après une contradiction, écarter la répétition immédiate du même test si les faits pertinents sont inchangés. Rouvrir le choix si une condition a changé. Mesurer le premier choix après réfutation, les gestes redondants, les crédits et le coût. Comparer avec une règle directe disposant des mêmes observations, des mêmes ordres réalisables et du même budget. Conserver un témoin où une répétition devient utile.
+
 Pour une vérification à partir des artefacts GitHub avec Node 24, sans relancer de jeu, utiliser les commandes suivantes. Les artefacts sont conservés 30 jours.
 
 ```sh
