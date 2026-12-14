@@ -2,9 +2,9 @@
 
 **Feuille de route commune mise à jour le 14 décembre 2026** · [Bilan des 28 cohérences et 32 principes](BILAN-COHERENCES-PRINCIPES.md) · [Bilan RS-05K](rs05k/RESULTATS.md) · [28 cohérences](rs04/catalogue.json) · [32 principes](rs05k7/operations.md) · [Expériences de raccordement](../sic-causal-111/architecture/raccordement.md)
 
-## Cap de recherche après RS-08V
+## Cap de recherche après RS-08W
 
-Un niveau sert à éprouver une idée générale. [RS-08U](rs08u/README.md) montre comment conserver deux appuis tout en activant un troisième. [RS-08V](rs08v/README.md) transmet les directions mesurées et conserve l’ouverture pendant le franchissement de deux acteurs. Le transfert reste à vérifier dans une autre famille de jeux. Pour chaque expérience, documenter ce qui change dans la décision et dans son résultat.
+Un niveau sert à éprouver une idée générale. [RS-08U](rs08u/README.md) montre comment conserver deux appuis tout en activant un troisième. [RS-08V](rs08v/README.md) transmet les directions mesurées et conserve l’ouverture pendant le franchissement de deux acteurs. [RS-08W](rs08w/README.md) confronte trois effets à leurs alternatives avant le crédit L4 et révèle une hypothèse d’exclusivité au L5. Le transfert reste à vérifier dans une autre famille de jeux. Pour chaque expérience, documenter ce qui change dans la décision et dans son résultat.
 
 | Axe | Ce que l’expérience doit permettre de vérifier |
 | --- | --- |
@@ -182,7 +182,9 @@ Le bilan distingue les résultats sur traces, les parties autonomes depuis L1 et
 
 **[RS-08V · Transmettre les commandes et conserver l’ouverture pendant la traversée](rs08v/README.md)** · SS15 L4, une charge relève l’acteur au geste 66 et les deux acteurs sont sur la rive intermédiaire au 91. Défaite au 109. La reprise répète 108 commandes avant de modifier le choix. Aucun nouveau crédit. P12 et P14 restent à éprouver au-delà du cas actuel.
 
-**Priorité · RS-08W** · Expliquer les interactions avec les motifs non classés. Utiliser l’échange observé au geste 100 et le mouvement collectif des gestes suivants. Séparer un déplacement conjoint, un obstacle et une proximité dangereuse. Réviser une prédiction dès sa contradiction et mémoriser les conditions de reprise. Éviter la défaite et les allers-retours sans abandonner le franchissement. Tester la relation sur une autre disposition puis chercher comment atteindre la porte.
+**[RS-08W · Trois hypothèses vérifiées avant le passage](rs08w/README.md)** · SS15 L4 crédité en 155 gestes sur le banc natif depuis L1. C20 et C28 changent la proposition au geste 92. Trois essais distincts vérifient les effets. Le témoin direct aussi informé retrouve le trajet. L5 reste à 240 actions avec douze défaites.
+
+**Priorité · RS-08X** · Distinguer commande commune et liaisons distinctes pour plusieurs effets de même marque. Préserver les rôles indépendants, vérifier le premier geste utile et les retours simultanés. Mesurer le transfert sur SS15 L5 depuis L1, les répétitions et les défaites. Protéger les 299 gestes cumulés jusqu’au crédit L4 comme référence de comparaison.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

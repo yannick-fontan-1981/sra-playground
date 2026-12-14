@@ -1,0 +1,561 @@
+{
+  "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:236:frame:64069b93ca130c87",
+  "previous": {
+    "id": 1
+  },
+  "first": "ACTION2",
+  "cuts": [
+    "C24",
+    "C10",
+    "C20",
+    "C28"
+  ],
+  "tests": [
+    "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:370e6d21c1c9f0d0",
+    "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:55274ab008ab0c14",
+    "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:32:frame:ccae877ab9e5a276",
+    "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:40:frame:f2614aca4a80afa9",
+    "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:173:frame:217ab927c2d8eb6b",
+    "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:210:frame:b2da9a74c546947d"
+  ],
+  "cost": 64,
+  "directions": [
+    {
+      "action": "ACTION4",
+      "axis": 1,
+      "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:370e6d21c1c9f0d0"
+    },
+    {
+      "action": "ACTION2",
+      "axis": 64,
+      "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:55274ab008ab0c14"
+    },
+    {
+      "action": "ACTION3",
+      "axis": -1,
+      "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:32:frame:ccae877ab9e5a276"
+    },
+    {
+      "action": "ACTION1",
+      "axis": -64,
+      "evidence": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:40:frame:f2614aca4a80afa9"
+    }
+  ],
+  "cells": [
+    1034,
+    1037
+  ],
+  "target": 1038,
+  "common": [
+    [
+      0,
+      "ACTION2"
+    ],
+    [
+      0,
+      "ACTION2"
+    ],
+    [
+      0,
+      "ACTION4"
+    ],
+    [
+      0,
+      "ACTION4"
+    ],
+    [
+      0,
+      "ACTION2"
+    ],
+    [
+      0,
+      "ACTION2"
+    ],
+    [
+      1,
+      "ACTION2"
+    ],
+    [
+      1,
+      "ACTION2"
+    ],
+    [
+      1,
+      "ACTION3"
+    ],
+    [
+      1,
+      "ACTION1"
+    ],
+    [
+      1,
+      "ACTION4"
+    ],
+    [
+      1,
+      "ACTION2"
+    ],
+    [
+      1,
+      "ACTION3"
+    ],
+    [
+      1,
+      "ACTION1"
+    ],
+    [
+      1,
+      "ACTION4"
+    ],
+    [
+      1,
+      "ACTION2"
+    ],
+    [
+      1,
+      "ACTION3"
+    ],
+    [
+      1,
+      "ACTION1"
+    ],
+    [
+      1,
+      "ACTION4"
+    ],
+    [
+      1,
+      "ACTION2"
+    ],
+    [
+      1,
+      "ACTION3"
+    ],
+    [
+      1,
+      "ACTION2"
+    ],
+    [
+      0,
+      "ACTION2"
+    ],
+    [
+      1,
+      "ACTION2"
+    ],
+    [
+      1,
+      "ACTION3"
+    ],
+    [
+      1,
+      "ACTION2"
+    ],
+    [
+      0,
+      "ACTION1"
+    ],
+    [
+      0,
+      "ACTION3"
+    ],
+    [
+      1,
+      "ACTION4"
+    ],
+    [
+      1,
+      "ACTION1"
+    ],
+    [
+      1,
+      "ACTION2"
+    ],
+    [
+      0,
+      "ACTION1"
+    ],
+    [
+      0,
+      "ACTION3"
+    ],
+    [
+      0,
+      "ACTION1"
+    ],
+    [
+      1,
+      "ACTION2"
+    ],
+    [
+      1,
+      "ACTION3"
+    ],
+    [
+      1,
+      "ACTION2"
+    ],
+    [
+      1,
+      "ACTION4"
+    ],
+    [
+      0,
+      "ACTION4"
+    ],
+    [
+      0,
+      "ACTION1"
+    ],
+    [
+      0,
+      "ACTION2"
+    ],
+    [
+      0,
+      "ACTION3"
+    ],
+    [
+      1,
+      "ACTION4"
+    ],
+    [
+      0,
+      "ACTION1"
+    ],
+    [
+      0,
+      "ACTION1"
+    ],
+    [
+      1,
+      "ACTION4"
+    ],
+    [
+      1,
+      "ACTION4"
+    ],
+    [
+      1,
+      "ACTION4"
+    ],
+    [
+      1,
+      "ACTION2"
+    ],
+    [
+      0,
+      "ACTION4"
+    ],
+    [
+      1,
+      "ACTION4"
+    ]
+  ],
+  "direct": [
+    [
+      0,
+      "ACTION2"
+    ],
+    [
+      0,
+      "ACTION2"
+    ],
+    [
+      0,
+      "ACTION4"
+    ],
+    [
+      0,
+      "ACTION4"
+    ],
+    [
+      0,
+      "ACTION2"
+    ],
+    [
+      0,
+      "ACTION2"
+    ],
+    [
+      1,
+      "ACTION2"
+    ],
+    [
+      1,
+      "ACTION2"
+    ],
+    [
+      1,
+      "ACTION3"
+    ],
+    [
+      1,
+      "ACTION1"
+    ],
+    [
+      1,
+      "ACTION4"
+    ],
+    [
+      1,
+      "ACTION2"
+    ],
+    [
+      1,
+      "ACTION3"
+    ],
+    [
+      1,
+      "ACTION1"
+    ],
+    [
+      1,
+      "ACTION4"
+    ],
+    [
+      1,
+      "ACTION2"
+    ],
+    [
+      1,
+      "ACTION3"
+    ],
+    [
+      1,
+      "ACTION1"
+    ],
+    [
+      1,
+      "ACTION4"
+    ],
+    [
+      1,
+      "ACTION2"
+    ],
+    [
+      1,
+      "ACTION3"
+    ],
+    [
+      1,
+      "ACTION2"
+    ],
+    [
+      0,
+      "ACTION2"
+    ],
+    [
+      1,
+      "ACTION2"
+    ],
+    [
+      1,
+      "ACTION3"
+    ],
+    [
+      1,
+      "ACTION2"
+    ],
+    [
+      0,
+      "ACTION1"
+    ],
+    [
+      0,
+      "ACTION3"
+    ],
+    [
+      1,
+      "ACTION4"
+    ],
+    [
+      1,
+      "ACTION1"
+    ],
+    [
+      1,
+      "ACTION2"
+    ],
+    [
+      0,
+      "ACTION1"
+    ],
+    [
+      0,
+      "ACTION3"
+    ],
+    [
+      0,
+      "ACTION1"
+    ],
+    [
+      1,
+      "ACTION2"
+    ],
+    [
+      1,
+      "ACTION3"
+    ],
+    [
+      1,
+      "ACTION2"
+    ],
+    [
+      1,
+      "ACTION4"
+    ],
+    [
+      0,
+      "ACTION4"
+    ],
+    [
+      0,
+      "ACTION1"
+    ],
+    [
+      0,
+      "ACTION2"
+    ],
+    [
+      0,
+      "ACTION3"
+    ],
+    [
+      1,
+      "ACTION4"
+    ],
+    [
+      0,
+      "ACTION1"
+    ],
+    [
+      0,
+      "ACTION1"
+    ],
+    [
+      1,
+      "ACTION4"
+    ],
+    [
+      1,
+      "ACTION4"
+    ],
+    [
+      1,
+      "ACTION4"
+    ],
+    [
+      1,
+      "ACTION2"
+    ],
+    [
+      0,
+      "ACTION4"
+    ],
+    [
+      1,
+      "ACTION4"
+    ]
+  ],
+  "variants": {
+    "sinkingSubjects": {
+      "cost": 54,
+      "firstDifferent": 4
+    },
+    "trialSubjectMotion": {
+      "cost": 51,
+      "firstDifferent": 1
+    },
+    "cancelAdjacentSubjects": {
+      "cost": 69,
+      "firstDifferent": 36
+    }
+  },
+  "experiments": [
+    {
+      "gesture": 96,
+      "kind": "exchange",
+      "role": "exchange",
+      "input": "ACTION2",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:240:frame:3ae6dea060bbea49",
+      "prediction": [
+        845,
+        1034
+      ],
+      "alternative": [
+        1034,
+        1037
+      ],
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:241:frame:b298ba5b83ba1093"
+    },
+    {
+      "gesture": 99,
+      "kind": "joint",
+      "role": "collective",
+      "input": "ACTION2",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:243:frame:02dfbe5ea68d83d2",
+      "prediction": [
+        909,
+        1034
+      ],
+      "alternative": [
+        845,
+        1034
+      ],
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:244:frame:a0e61499e261258a"
+    },
+    {
+      "gesture": 134,
+      "kind": "disappearance",
+      "role": "collective",
+      "input": "ACTION3",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:278:frame:a3047e1211e89a67",
+      "prediction": [],
+      "alternative": [
+        1162,
+        1163
+      ],
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:279:frame:cd149cf6e2e38315"
+    }
+  ],
+  "syntheticStationary": {
+    "appearance": "[\"#EF4141\",\"#000000\",\"#EF4141\",\"#000000\",\"#EF4141\",\"#000000\",\"#EF4141\",\"#000000\",\"#EF4141\"]",
+    "proofs": [
+      {
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:241:frame:b298ba5b83ba1093",
+        "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:240:frame:3ae6dea060bbea49",
+        "input": "ACTION2",
+        "kind": "exchange",
+        "role": "exchange"
+      }
+    ]
+  },
+  "contacts": [
+    {
+      "id": 1,
+      "state": "NOT_FINISHED",
+      "changed": true
+    },
+    {
+      "id": 2,
+      "state": "NOT_FINISHED",
+      "changed": true
+    },
+    {
+      "id": 4,
+      "state": "NOT_FINISHED",
+      "changed": true
+    },
+    {
+      "id": 5,
+      "state": "NOT_FINISHED",
+      "changed": false
+    },
+    {
+      "id": 3,
+      "state": "GAME_OVER",
+      "changed": true
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:300:frame:bc35e06af047e13f",
+  "proofs": [
+    {
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:241:frame:b298ba5b83ba1093",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:240:frame:3ae6dea060bbea49",
+      "input": "ACTION2",
+      "kind": "exchange",
+      "role": "exchange"
+    },
+    {
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:244:frame:a0e61499e261258a",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:243:frame:02dfbe5ea68d83d2",
+      "input": "ACTION2",
+      "kind": "joint",
+      "role": "collective"
+    },
+    {
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:279:frame:cd149cf6e2e38315",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:278:frame:a3047e1211e89a67",
+      "input": "ACTION3",
+      "kind": "disappearance",
+      "role": "collective"
+    }
+  ],
+  "gates": [
+    {
+      "cell": "4,8",
+      "rim": 7,
+      "accent": 11,
+      "open": false
+    },
+    {
+      "cell": "13,10",
+      "rim": 7,
+      "accent": 11,
+      "open": false
+    },
+    {
+      "cell": "14,10",
+      "rim": 7,
+      "accent": 10,
+      "open": false
+    }
+  ],
+  "controls": [
+    {
+      "cell": "8,5",
+      "accent": 11
+    },
+    {
+      "cell": "10,5",
+      "accent": 11
+    },
+    {
+      "cell": "8,11",
+      "accent": 10
+    }
+  ],
+  "refused": {
+    "control": "8,5",
+    "gate": "13,10"
+  },
+  "strategies": {
+    "test_reachable_object_contact": 23,
+    "test_observed_object_interaction": 192,
+    "calibrate_actor_action": 2,
+    "test_reachable_pressure_composition": 23
+  },
+  "questions": [
+    "C01",
+    "C02",
+    "C08"
+  ]
+}

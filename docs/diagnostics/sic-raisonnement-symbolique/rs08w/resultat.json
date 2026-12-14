@@ -1,0 +1,217 @@
+[
+  {
+    "code": "SS15",
+    "credit": 4,
+    "revision": "5fe1c616bdeee0bfe370323470fb6c29a679eb23",
+    "baseline": "f9f20873f9c183680df115696bf9ed87724eaa2a",
+    "reason": "level_action_budget",
+    "levels": [
+      {
+        "level": 1,
+        "actions": 45,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "6f9e982c22e0ecd01b994211ea971ee6b8f779d15b53bce2b4626d9248fcb461",
+        "tickets": "6c8cde6749bdb33c601deb574bf863c9a6cb59c7892af33e9bdcd9efaedc696a",
+        "elapsedMs": 8497,
+        "cap": 240,
+        "continued": 29,
+        "repeats": 0,
+        "withinAttempts": 0,
+        "previous": 45,
+        "previousRepeats": 0,
+        "previousContinued": 29
+      },
+      {
+        "level": 2,
+        "actions": 31,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "0dc6c1c0eea501524e6e549e14b64d151e8bd161b40bcc988ea966b2d0464474",
+        "tickets": "773dd7f9299944fcde312c3f81ebaab1a5f27f0de938d3737bec6c8597a27975",
+        "elapsedMs": 26966,
+        "cap": 240,
+        "continued": 21,
+        "repeats": 0,
+        "withinAttempts": 0,
+        "previous": 31,
+        "previousRepeats": 0,
+        "previousContinued": 21
+      },
+      {
+        "level": 3,
+        "actions": 68,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "b618ed0a348700af1f50267e071f4706934a62cf879ff683b442831f938efa12",
+        "tickets": "b08c6579be8bebfbad7751f18619a107fc7b2e5cb41fa0d4e3860f4a91c4e422",
+        "elapsedMs": 43767,
+        "cap": 240,
+        "continued": 54,
+        "repeats": 0,
+        "withinAttempts": 0,
+        "previous": 68,
+        "previousRepeats": 0,
+        "previousContinued": 54
+      },
+      {
+        "level": 4,
+        "actions": 155,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "849619f294209061221558d3c3a5182ecc079f5202ad8df1f4dfe883941e7464",
+        "tickets": "a8eda47320a7706ae37b7ce598d74b873141a47d610bf6ce223a0030e363d3ca",
+        "elapsedMs": 194695,
+        "cap": 240,
+        "continued": 84,
+        "repeats": 0,
+        "withinAttempts": 0,
+        "previous": 240,
+        "previousRepeats": 128,
+        "previousContinued": 106
+      },
+      {
+        "level": 5,
+        "actions": 240,
+        "undo": 0,
+        "reset": 12,
+        "won": false,
+        "trace": "ea363761e1f27a46793658b73e943ac31a1c8c79a16c7bf95d5dadcc299f0a59",
+        "tickets": "dbd0f672e84afdfbf213e56de4d5e9d613b8ed7695285d2a790ec581619bc2c4",
+        "elapsedMs": 346436,
+        "cap": 240,
+        "continued": 75,
+        "repeats": 155,
+        "withinAttempts": 42
+      }
+    ],
+    "controls": [
+      {
+        "level": 5,
+        "after": 21,
+        "next": 22,
+        "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:322:frame:bc35e06af047e13f"
+      },
+      {
+        "level": 5,
+        "after": 28,
+        "next": 29,
+        "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:330:frame:bc35e06af047e13f"
+      },
+      {
+        "level": 5,
+        "after": 33,
+        "next": 34,
+        "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:336:frame:bc35e06af047e13f"
+      },
+      {
+        "level": 5,
+        "after": 38,
+        "next": 39,
+        "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:342:frame:bc35e06af047e13f"
+      },
+      {
+        "level": 5,
+        "after": 47,
+        "next": 48,
+        "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:352:frame:bc35e06af047e13f"
+      },
+      {
+        "level": 5,
+        "after": 56,
+        "next": 57,
+        "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:362:frame:bc35e06af047e13f"
+      },
+      {
+        "level": 5,
+        "after": 64,
+        "next": 65,
+        "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:371:frame:bc35e06af047e13f"
+      },
+      {
+        "level": 5,
+        "after": 74,
+        "next": 75,
+        "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:382:frame:bc35e06af047e13f"
+      },
+      {
+        "level": 5,
+        "after": 86,
+        "next": 87,
+        "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:395:frame:bc35e06af047e13f"
+      },
+      {
+        "level": 5,
+        "after": 99,
+        "next": 100,
+        "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:409:frame:bc35e06af047e13f"
+      },
+      {
+        "level": 5,
+        "after": 113,
+        "next": 114,
+        "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:424:frame:bc35e06af047e13f"
+      },
+      {
+        "level": 5,
+        "after": 179,
+        "next": 180,
+        "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:491:frame:bc35e06af047e13f"
+      }
+    ],
+    "terminal": [
+      {
+        "level": 5,
+        "gesture": 21
+      },
+      {
+        "level": 5,
+        "gesture": 28
+      },
+      {
+        "level": 5,
+        "gesture": 33
+      },
+      {
+        "level": 5,
+        "gesture": 38
+      },
+      {
+        "level": 5,
+        "gesture": 47
+      },
+      {
+        "level": 5,
+        "gesture": 56
+      },
+      {
+        "level": 5,
+        "gesture": 64
+      },
+      {
+        "level": 5,
+        "gesture": 74
+      },
+      {
+        "level": 5,
+        "gesture": 86
+      },
+      {
+        "level": 5,
+        "gesture": 99
+      },
+      {
+        "level": 5,
+        "gesture": 113
+      },
+      {
+        "level": 5,
+        "gesture": 179
+      }
+    ]
+  }
+]
