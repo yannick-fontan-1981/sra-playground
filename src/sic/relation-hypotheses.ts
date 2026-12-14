@@ -1,6 +1,6 @@
 import { cyclesAsChanges, possibleEdits } from './relation-transitions.ts';
 import type { Coherence } from './coherence-library.ts';
-import { review } from './inner-voice-common.ts';
+import { compilePremises } from './inner-voice-premises.ts';
 import { testPersistence, type Intervention } from './selective-dependence.ts';
 
 // Readers supply observations and possible edits, never game or strategy IDs.
@@ -24,17 +24,17 @@ export const triggers = {
   C25: ['linked', 'retained'],
 } as const satisfies Partial<Record<Coherence, readonly (keyof RelationFacts)[]>>;
 export type Rule = keyof typeof triggers;
-// Adding a detector should never change the contract of a previous experiment.
-const selectiveEdit: Rule[] = ['C01', 'C02', 'C08', 'C11', 'C13', 'C24', 'C25'];
+// Only predicates in this reader's local contract can constrain the probe.
+const selective = compilePremises(triggers);
 export const rules = Object.keys(triggers) as Rule[];
-export function inferRelations(facts: RelationFacts) {
-  return rules.filter((id) => triggers[id].every((condition) => facts[condition]));
-}
+export const inferRelations = selective.read;
 
 export type Reading = {
   reference: string;
   values: number[];
   source?: Intervention;
+  // A reader may explicitly suspend a conclusion without losing its raw observation.
+  withdrawn?: readonly Rule[];
   // The event comes from the executed ticket, independently of the suggested action.
   event?: { before: string; after: string; command: string };
   correspondence: boolean;
@@ -51,7 +51,7 @@ export function deliberate(reading: Reading, edits: Edit[]) {
   const cut = evaluate({...reading, source: undefined, event: undefined}, edits);
   const {edit, trial} = full.selected;
   return {...full, dependence:{
-    source:{before,after,command}, rules:full.active,
+    source:{before,after,command}, rules:full.active, premises:full.proof,
     supported:full.active.filter(id => !cut.active.includes(id)), independent:cut.active,
     withProof: edit.action, withoutProof: cut.selected?.edit.action ?? null,
     predicts:{axis:edit.axis,value:edit.expected[edit.axis]!,protect:trial.protect,retained:trial.retained},
@@ -99,7 +99,7 @@ function evaluate(reading: Reading, edits: Edit[]) {
     const trial = testPersistence(source, reference, values, edit.action, edit.protect);
     return trial ? [{ edit, trial }] : [];
   });
-  const active = inferRelations({
+  const { active, missing, admitted, proof } = selective.decide({
     correspondence: reading.correspondence,
     incomplete: reading.incomplete,
     linked,
@@ -107,21 +107,14 @@ function evaluate(reading: Reading, edits: Edit[]) {
     intervention: !!event && event.after === reference,
     retained,
     contrast: candidates.length > 0,
-  });
-  // Premises admit an experiment. Only its observed outcome can confirm a model.
-  const decision = review({
-    goal: 'probe',
-    boundary: true,
-    handled: false,
-    premises: Object.fromEntries(active.map((id) => [id, true])),
-    claims: [{ id: 'probe', needs: selectiveEdit, tested: true, witness: candidates.length > 0 }],
-  });
-  const selected = decision.propose.keep.includes('probe')
+  }, candidates.length > 0, reading.withdrawn);
+  const selected = admitted
     ? candidates.reduce((best, next) => (next.edit.cost < best.edit.cost ? next : best), candidates[0]!)
     : undefined;
   return {
     active,
-    missing: decision.missing.probe!,
+    missing,
+    proof,
     selected,
     alternatives: candidates.map(({ edit }) => ({ action: edit.action, cost: edit.cost })),
   };

@@ -4,6 +4,7 @@ import type { NativeObservation } from '../logos-engine/v6-native-types.ts';
 import { supportGraph, type ProofRoot, type Justification } from './inner-voice-support.ts';
 import type { Coherence as Rule } from './coherence-library.ts';
 import { validContrast, type ContrastAnswer, type ContrastTrial } from './contrast-trial.ts';
+import type { PremiseProof } from './inner-voice-premises.ts';
 import type { InputTrial } from './input-trial-evidence.ts';
 
 export type Origin = { before: string; after: string };
@@ -13,6 +14,7 @@ export type Finding = {
   source: Origin & { command: string };
   rules: Rule[];
   supported: Rule[];
+  premises?: PremiseProof<Rule>;
   independent: Rule[];
   withProof: string | null;
   withoutProof: string | null;
@@ -59,6 +61,22 @@ export function explainProofDraft(draft:ProofDraft) {
     const key=JSON.stringify([d.reader,d.withProof]);
     const premises=readers.get(key)??new Set<string>();
     readers.set(key,premises);
+    if (d.premises) {
+      // A claim may follow from several other claims but they still cite
+      // the same transition. Scene-only premises survive its withdrawal.
+      const node = (rule:Rule) => JSON.stringify([key,id,rule]);
+      for (const basis of d.premises.basis) {
+        const claim = node(basis.id);
+        const all = d.independent.includes(basis.id) ? ['scene'] : ['scene',id];
+        edges.push({claim,all,rule:basis.id,version:'premise-v1'});
+        premises.add(claim);
+      }
+      for (const derived of d.premises.derived) {
+        for (const parent of derived.from)
+          edges.push({claim:node(derived.id),all:[node(parent)],rule:derived.id,version:'implication-v1'});
+      }
+      continue;
+    }
     for(const rule of d.supported) {
       const claim=JSON.stringify([key,id,rule]);
       edges.push({claim,all:['scene',id],rule,version:'local-withdrawal-v1'});
