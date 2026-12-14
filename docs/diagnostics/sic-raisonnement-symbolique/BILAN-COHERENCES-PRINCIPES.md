@@ -7,7 +7,7 @@ Une cohérence ouvre une question à partir de faits visibles. Un principe indiq
 ## Lecture rapide
 
 - Sur 28 conditions minimales codées, sept ont une application enregistrée dans le suivi commun de RS-05P. Elles apparaissent sur les mêmes 84 essais. Les 21 autres restent à mesurer dans ce suivi.
-- Dans RS-05I, retirer C02, C08, C13, C20 ou C25 change au moins un geste. Sur ONDE L2, le même geste dépend de trois d’entre elles. Ces effets ne s’additionnent pas.
+- Dans RS-05I, retirer C02, C08, C13, C20 ou C25 change au moins un geste. Les [22 décisions distinctes sur six jeux](rs06j/README.md) font toutes intervenir C13. Quinze dépendent de C13 seule parmi les retraits mesurés et sept de plusieurs règles. Ces effets ne s’additionnent pas.
 - Sur 32 principes, six calculs sont partagés. Les 26 autres disposent d’une fiche avec preuve disponible et question à trancher. L’attribution dans le temps reste la moins éprouvée.
 - Le [contrôle du bilan](bilan.mjs) rapproche noms, conditions, mesures historiques et identifiants sans relancer un jeu. La portée causale des expériences reste à examiner séparément.
 
@@ -80,6 +80,8 @@ Les [expériences appariées](rs06a/README.md) de P29 et les révisions de P26 p
 [RS-06H](rs06h/README.md) départage les essais sans modèle par la position des marques. Les deux vues intégrales de LP85 obtiennent huit crédits en 109 gestes. La proximité améliore le coût total et dégrade L3 et L4. Ce test de robustesse géométrique ne prouve pas l’activation de C03.
 
 [RS-06I](rs06i/README.md) isole un cas où P26 devrait distinguer une observation inexpliquée d’une prédiction fausse. Sous l’ancien ordre, conserver la priorité quand le mouvement reste inexpliqué rétablit un crédit de laboratoire. Le maintien aveugle reste à départager. Le moteur conserve H.
+
+[RS-06J](rs06j/README.md) vérifie ONDE sur le moteur de H. Le geste 11 dépend du rôle acquis et du déplacement visible. Le journal de la stratégie atteste un choix commun à C08, C13 et C25 malgré trois compteurs d’application à zéro dans le suivi commun. Le retrait local suspend la préférence et son rétablissement la restaure. Les six crédits en 32 gestes restent inchangés.
 
 ## Critère de décision pour la suite
 

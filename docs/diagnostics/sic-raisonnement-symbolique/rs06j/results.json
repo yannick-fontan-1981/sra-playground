@@ -1,0 +1,87 @@
+{
+  "historical": {
+    "sharedTrajectories": 109,
+    "changed": [
+      "COMB",
+      "TEQU"
+    ],
+    "distinct": 22,
+    "group": {
+      "C08+C13+C25": 1,
+      "C13": 15,
+      "C13+C20": 3,
+      "C02+C13": 3
+    },
+    "games": [
+      "CATR",
+      "CONN",
+      "LP85",
+      "ONDE",
+      "RECR",
+      "UPST"
+    ]
+  },
+  "current": {
+    "code": "ONDE",
+    "trace": "acc772470f524cb43e32ee5c3872e58b2dfea3b236bc689558753cc5a073fb94",
+    "levels": 6,
+    "actions": 32,
+    "level": 2,
+    "step": 4,
+    "candidates": 29,
+    "executed": "ACTION6:47,1",
+    "withdraw": {
+      "prior": "ACTION6:45,35",
+      "shift": "ACTION6:45,35",
+      "credit": "ACTION6:45,35"
+    },
+    "restored": "ACTION6:47,1",
+    "policies": [
+      {
+        "policy": "forget",
+        "masked": "ACTION6:45,35",
+        "renewed": "ACTION6:45,35"
+      },
+      {
+        "policy": "local",
+        "masked": "ACTION6:45,35",
+        "renewed": "ACTION6:47,1"
+      },
+      {
+        "policy": "blind",
+        "masked": "ACTION6:47,1",
+        "renewed": "ACTION6:47,1"
+      }
+    ],
+    "applied": {
+      "C25": 0,
+      "C08": 0,
+      "C13": 0
+    },
+    "credit": true,
+    "shift": {
+      "from": [
+        2,
+        1,
+        6,
+        4
+      ],
+      "to": [
+        9,
+        1,
+        13,
+        4
+      ]
+    },
+    "priorWithdrawals": [
+      [
+        "C08",
+        44
+      ],
+      [
+        "C25",
+        44
+      ]
+    ]
+  }
+}

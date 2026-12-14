@@ -28,7 +28,7 @@ Cette revue porte sur les apports de K.2 à K.7. Elle distingue les mécanismes 
 | P23 · Réaction | [K.3c](../rs05k3/RESULTATS.md) · Réponse orientée sur CWSE. | Ne pas en déduire la prévision générale d’une réaction autonome. |
 | P24 · Histoires compatibles | [K.3d](../rs05k3/RESULTATS.md) · La politique garde les modèles encore possibles. | Mesure en simulation, à transférer. |
 | P25 · Effet tardif | [Qualification temporelle](../../../../src/sic/inner-voice-experiment.ts) · Contrats de réception. | Une observation immédiate n’exclut pas des effets ultérieurs. Raccordement actif ouvert. |
-| P26 · Réfutation locale | [LP85](../rs05k3/withdrawal.json) · Trois gestes deviennent quatre après retrait de la source utile. [06I](../rs06i/README.md) sépare absence de modèle et prédiction démentie. | Garder les contrôles avec une source étrangère et une source absente. |
+| P26 · Réfutation locale | [LP85](../rs05k3/withdrawal.json) · Trois gestes deviennent quatre après retrait de la source utile. [06I](../rs06i/README.md) sépare absence de modèle et prédiction démentie. [06J](../rs06j/README.md) suspend puis rétablit une préférence sur ONDE. | Garder les contrôles avec une source étrangère et une source absente. |
 | P27 · Option d’annulation | [SS10 L2](../rs05k5/README.md) · Après le test, l’annulation économise 29 gestes face à la réparation. | Séparer la valeur du retour de la valeur du test. |
 | P29 · Comparaison appariée | [RLAI, RSRV et WA30](../rs05k5/README.md) · Convention conservée ou inversée. | Garder les deux sens d’inversion et les observations inconnues. |
 | P31 · Progrès utile | [K.2](../rs05k2/README.md) · Effet et crédit séparés. | La valeur d’un progrès intermédiaire reste à démontrer. |
