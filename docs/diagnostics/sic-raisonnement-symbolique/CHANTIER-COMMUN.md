@@ -96,7 +96,9 @@
 
 **[RS-07L · Décisions liées aux ressources](rs07l/README.md)** · HANO L1 reste à six gestes sans la condition C04 du premier lecteur. Les deux recherches coïncident sur 95 couples configuration et destination. C06 et C19 ne classent pas les offres dans les lecteurs examinés. C18 contrôle le retour sur SB26.
 
-**Priorité · RS-07M** · Remplacer la seconde recherche de transferts par le calcul commun en préservant les contraintes de sélection, de refus et de budget. Comparer les résultats avant et après, y compris lorsque le premier déplacement est imposé ou interdit. Relier les deux prédictions de conservation à C04.
+**[RS-07M · Une seule recherche de transfert](rs07m/README.md)** · Les deux lecteurs partagent la recherche et la prévision C04. Les 1 143 résultats comparés, les quatre crédits de HANO en 60 gestes et le repli L1 en six gestes sont conservés.
+
+**Priorité · RS-07N** · Relier C06 et C19 à une décision sur les ressources. Avant un déplacement qui libère un contact, prévoir quelle fonction chaque remplaçant pourrait encore remplir. Rechercher dans HANO et SB26 une paire de gestes qui aboutissent au même contact avec des usages futurs différents. Comparer les prédictions à un simple choix par taille ou par marque et vérifier les retours contradictoires.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

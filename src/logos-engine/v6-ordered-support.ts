@@ -6,6 +6,7 @@
  * hollow reference's role remain hypotheses until actual responses are acquired.
  * No game name, engine object, level definition or solution enters this module.
  */
+import { searchOrderedSupports } from './ordered-support-search.ts';
 import { detectV5Components, rowsDigest, v6Canonical, v6Digest } from './v6-native-observer.ts';
 import type { V5Component, V5ComponentExtraction } from './v6-native-observer.ts';
 import type {
@@ -291,35 +292,14 @@ export function materializeOrderedSupportTransferWitnesses(value: OrderedSupport
     state_expansion_bound_reached: false, transfer_depth_bound_reached: false, failure_kinds: [],
     schema_version: 'yf_arc3_v5.ordered_support_transfer_result.v1' };
   if (same(initial, terminal)) { result.failure_kinds = ['already_at_declared_endpoint']; return result; }
-  type Path = [extent: number, source: number, destination: number][];
   const retainedPaths = new Set<string>();
   for (const [ordinal, order] of value.traversal_orders.entries()) {
-    const queue: { state: number[][]; path: Path }[] = [{ state: initial, path: [] }];
-    const visited = new Set([JSON.stringify(initial)]);
-    let cursor = 0, localExpanded = 0, firstPath: Path | null = null;
-    while (cursor < queue.length) {
-      if (result.total_expanded_state_count >= value.maximum_state_expansions) { result.state_expansion_bound_reached = true; break; }
-      const { state, path } = queue[cursor++]!;
-      result.total_expanded_state_count++; localExpanded++;
-      if (same(state, terminal)) { firstPath = path; break; }
-      if (path.length >= value.maximum_transfer_depth) { result.transfer_depth_bound_reached = true; continue; }
-      for (const sourceIndex of order) {
-        const source = state[sourceIndex]!;
-        if (!source.length) continue;
-        const extent = source.at(-1)!;
-        for (const destinationIndex of order) {
-          if (sourceIndex === destinationIndex) continue;
-          const destination = state[destinationIndex]!;
-          if (destination.length && destination.at(-1)! <= extent) continue;
-          const next = state.map(support => [...support]);
-          next[sourceIndex] = source.slice(0, -1); next[destinationIndex] = [...destination, extent];
-          const key = JSON.stringify(next);
-          if (visited.has(key)) continue;
-          visited.add(key); queue.push({ state: next, path: [...path, [extent, sourceIndex, destinationIndex]] });
-        }
-      }
-      if (result.witnesses.length >= 3) break;
-    }
+    const { path: firstPath, expanded: localExpanded, depthBound, stateBound } = searchOrderedSupports(
+      initial, order, state => same(state, terminal),
+      value.maximum_state_expansions - result.total_expanded_state_count, value.maximum_transfer_depth);
+    result.total_expanded_state_count += localExpanded;
+    result.transfer_depth_bound_reached ||= depthBound;
+    result.state_expansion_bound_reached ||= stateBound;
     if (result.state_expansion_bound_reached) break;
     if (firstPath === null || retainedPaths.has(JSON.stringify(firstPath))) continue;
     retainedPaths.add(JSON.stringify(firstPath));

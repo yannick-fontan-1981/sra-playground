@@ -1,4 +1,4 @@
-import { stackQuestions } from './resource-questions.ts';
+import { stackQuestions, conservedWidth } from './resource-questions.ts';
 import { declaredSupportOrders, materializeOrderedSupportTransferWitnesses, measureOrderedSupportScene, measureSupportBand,
   orderedSupportSelectionMatches, type OrderedSupportPolicy, type OrderedSupportScene, type MaterialBand } from '../logos-engine/v6-ordered-support.ts';
 import { ObservedInputDomain, v6Canonical } from '../logos-engine/v6-native-observer.ts';
@@ -79,9 +79,8 @@ export function createSicSupportTransfer(policy: OrderedSupportPolicy): NativeFa
       const member = await measureSupportBand(rows, scene, source, step.extent);
       if (!member) return null;
       const expected = scene.configuration.map(stack => [...stack]);
-      const conservation = resources.find(q => q.id === 'C04' && q.probe[1] === 'transfer/' + source);
       const extent = expected[source]!.pop();
-      if (!conservation || extent === undefined || extent !== Number(conservation.forecasts[0]![3])) return null;
+      if (extent === undefined || extent !== conservedWidth(resources, source)) return null;
       expected[destination]!.push(extent);
       const actions: NativeCommand[] = [source, destination].map(index => {
         const [y, x] = scene.geometry.supports[index]!.point;

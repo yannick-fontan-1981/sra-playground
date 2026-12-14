@@ -67,6 +67,11 @@ export function stackQuestions(source: string, stacks: readonly (readonly number
   return resourceQuestions(source, { measurements, places });
 }
 
+export function conservedWidth(questions: readonly ResourceQuestion[], source: number) {
+  const forecast = questions.find(q => q.id === 'C04' && q.probe[1] === 'transfer/' + source);
+  if (forecast) return Number(forecast.forecasts[0]![3]);
+}
+
 export function tokenQuestions(
   source: string,
   targets: readonly (string | number)[],

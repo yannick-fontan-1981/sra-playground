@@ -1,3 +1,5 @@
+import { applySupportStep, searchOrderedSupports } from '../logos-engine/ordered-support-search.ts';
+import { stackQuestions, conservedWidth } from './resource-questions.ts';
 import { measureOrderedSupportScene, measureSupportBand, orderedSupportSelectionMatches,
   type MaterialBand, type OrderedSupportScene } from '../logos-engine/v6-ordered-support.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
@@ -30,27 +32,12 @@ function nextTransfer(scene: Scene, local: State): Move | null {
   const total = configuration.flat().length;
   const key = signature(configuration);
   const selected = local.selected?.key === key ? local.selected.source : null;
-  const queue: { state: number[][]; first: Move | null }[] = [{ state: configuration, first: null }];
-  const seen = new Set([key]);
-  for (let cursor = 0; cursor < queue.length && cursor < 12000; cursor++) {
-    const { state, first } = queue[cursor]!;
-    if (state[target]!.length === total) return first;
-    for (const [source, stack] of state.entries()) {
-      if (!first && selected !== null && selected !== source) continue;
-      const piece = stack.at(-1);
-      if (piece === undefined) continue;
-      for (const [destination, receiver] of state.entries()) {
-        if (destination === source || (receiver.at(-1) ?? Infinity) <= piece) continue;
-        if (!first && local.refused.includes(JSON.stringify([key, source, destination]))) continue;
-        const expected = state.map((support, i) => i === source ? support.slice(0,-1) : i === destination ? [...support, piece] : support);
-        const id = signature(expected);
-        if (seen.has(id)) continue;
-        seen.add(id);
-        queue.push({ state: expected, first: first ?? { source, destination, expected } });
-      }
-    }
-  }
-  return null;
+  const { path } = searchOrderedSupports(configuration, [...configuration.keys()],
+    state => state[target]!.length === total, 12000, Infinity,
+    (source, destination) => (selected === null || source === selected)
+      && !local.refused.includes(JSON.stringify([key, source, destination])));
+  const step = path?.[0];
+  return step ? { source: step[1], destination: step[2], expected: applySupportStep(configuration, step) } : null;
 }
 
 export function createSicLearnSupportMoves(family = learnSupportMovesId): NativeFamily<Offer> {
@@ -78,6 +65,9 @@ export function createSicLearnSupportMoves(family = learnSupportMovesId): Native
       if (!scene) return null;
       const move = nextTransfer(scene, local);
       if (!move) return null;
+      const resources = stackQuestions(observation.observation_ref, scene.configuration);
+      const extent = conservedWidth(resources, move.source);
+      if (extent === undefined || extent !== move.expected[move.destination]!.at(-1)) return null;
       const layout = signature(scene.configuration);
       const phase = local.selected?.key === layout && local.selected.source === move.source ? 'deposit' : 'select';
       const member = phase === 'deposit' ? local.selected!.member
@@ -121,7 +111,7 @@ export function createSicLearnSupportMoves(family = learnSupportMovesId): Native
       const need = { ...objective, id: sicNeedId(objective), status: 'assigned', evidence };
       const id = family + ':' + need.id;
       return {
-        status: 'proposed', kind: family, local, move, member, phase, key: layout, needId: need.id,
+        status: 'proposed', kind: family, resources, local, move, member, phase, key: layout, needId: need.id,
         scene,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         actions, steps,
