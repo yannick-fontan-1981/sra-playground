@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import { registerHooks } from 'node:module';
 import { world } from '../rs05j/rooms.mjs';
-globalThis.world = world;
+import { peers } from './peers.mjs';
+const peerTest = process.argv.includes('--peers');
+globalThis.world = peerTest ? peers : world;
 // Reuse the browser transport harness, including ticket and settlement checks.
 // Instrumentation only records the native proposal that actually ran.
 const hook = registerHooks({
@@ -23,9 +25,9 @@ const hook = registerHooks({
 const { run } = await import('../rs05f/native.mjs');
 hook.deregister();
 for (const variant of [false, true]) {
-  for (const mode of ['refuted', 'normal', 'ambiguous']) {
+  for (const mode of peerTest ? ['peers'] : ['refuted', 'normal', 'ambiguous']) {
     let original;
-    for (const policy of mode === 'refuted' ? ['legacy', 'observe', 'active'] : ['active']) {
+    for (const policy of mode === 'refuted' || peerTest ? ['legacy', 'observe', 'active'] : ['active']) {
       const seen = [];
       let inspect;
       globalThis.engine = policy === 'legacy' ? {} : { relationMode: policy };
@@ -58,6 +60,19 @@ for (const variant of [false, true]) {
           results: report?.receipts.map((t) => t.result),
         }),
       );
+      if (peerTest) {
+        assert.equal(r.credits, 1);
+        if (policy === 'legacy') original = path;
+        if (policy === 'observe') assert.deepEqual(path, original);
+        if (policy === 'active') {
+          assert.equal(report.receipts[0].domain, 'peers');
+          assert.deepEqual(path[0], original[0]);
+          assert.equal(seen[1].source, seen[0].after);
+          assert.ok(seen[1].refs.includes(seen[0].at));
+          assert.ok(path.length < original.length);
+        }
+        continue;
+      }
       if (policy === 'legacy') {
         original = path;
         assert.deepEqual(path[1], path[2]);
