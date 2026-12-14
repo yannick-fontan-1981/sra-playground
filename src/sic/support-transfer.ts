@@ -1,3 +1,4 @@
+import { stackQuestions } from './resource-questions.ts';
 import { declaredSupportOrders, materializeOrderedSupportTransferWitnesses, measureOrderedSupportScene, measureSupportBand,
   orderedSupportSelectionMatches, type OrderedSupportPolicy, type OrderedSupportScene, type MaterialBand } from '../logos-engine/v6-ordered-support.ts';
 import { ObservedInputDomain, v6Canonical } from '../logos-engine/v6-native-observer.ts';
@@ -61,6 +62,7 @@ export function createSicSupportTransfer(policy: OrderedSupportPolicy): NativeFa
       const ref = observation.observation_ref;
       const key = v6Canonical([observation.level_epoch, scene.configuration, scene.target, scene.structural_supports]);
       if (refused.includes(key)) return null;
+      const resources = stackQuestions(ref, scene.configuration);
       const traversalOrders = declaredSupportOrders(scene.configuration.length, scene.target, policy.traversal_orders);
       const depthBound = Math.min(policy.maximum_transfer_depth, Math.floor(remaining / 2));
       const result = resolveStrategyGraph({ graph, mode: 'active',
@@ -77,7 +79,10 @@ export function createSicSupportTransfer(policy: OrderedSupportPolicy): NativeFa
       const member = await measureSupportBand(rows, scene, source, step.extent);
       if (!member) return null;
       const expected = scene.configuration.map(stack => [...stack]);
-      expected[destination]!.push(expected[source]!.pop()!);
+      const conservation = resources.find(q => q.id === 'C04' && q.probe[1] === 'transfer/' + source);
+      const extent = expected[source]!.pop();
+      if (!conservation || extent === undefined || extent !== Number(conservation.forecasts[0]![3])) return null;
+      expected[destination]!.push(extent);
       const actions: NativeCommand[] = [source, destination].map(index => {
         const [y, x] = scene.geometry.supports[index]!.point;
         return { action_ref: policy.point_action, data: { x, y } };
@@ -116,7 +121,7 @@ export function createSicSupportTransfer(policy: OrderedSupportPolicy): NativeFa
         point_binding: await ObservedInputDomain.makeLocusWitness(observation, rows, [action.data.x!, action.data.y!],
           { reason: label, evidence: proof }),
       })));
-      return { status: 'proposed', kind: supportTransferId, actions, steps, key, scene, before: rows, needId: need.id,
+      return { status: 'proposed', kind: supportTransferId, actions, steps, resources, key, scene, before: rows, needId: need.id,
         transfer: { source, destination, member, expected, remaining: transfers.length },
         support_plan: { member, destination: scene.structural_supports[destination], scene: { target: scene.target } },
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },

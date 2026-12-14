@@ -1,3 +1,4 @@
+import { queueQuestions } from './resource-questions.ts';
 import { sha256Bytes } from '../logos-engine/v6-hash.ts';
 import { measureOrderedRecruitment } from '../logos-engine/v6-ordered-recruitment-geometry.ts';
 import { orderedRecruitmentAlternativesCooperative, orderedRecruitmentSummary } from '../logos-engine/v6-ordered-recruitment-projection.ts';
@@ -105,6 +106,8 @@ export function createSicOrderedReplenishment(family = orderedReplenishmentId, t
       if (local.stopped || local.count >= 32) return null;
       const scene = measureOrderedRecruitment(rows, local.order);
       if (!scene) return null;
+      const resources = queueQuestions(observation.observation_ref, scene.quota,
+        (scene.buttons as Button[]).map(button => 'ACTION6/' + button.point.join(',')));
       const [candidates, result] = await orderedRecruitmentAlternativesCooperative(scene, hypotheses, observation,
         Math.min(remaining, 32 - local.count), execution);
       if (result.truncated || !candidates.length) return null;
@@ -196,7 +199,7 @@ export function createSicOrderedReplenishment(family = orderedReplenishmentId, t
       const choice = family === orderedReplenishmentId
         ? replenishmentClarityRationale({ ...choiceFacts, clarity: replenishmentClarityContext(scene as Parameters<typeof replenishmentClarityContext>[0], best, finalEncounter?.types) }, evidence)
         : replenishmentChoiceRationale(choiceFacts, evidence);
-      return { status: 'proposed', kind: family, actions, order: scene.order, prediction: move.projected_context, needId: need.id, local,
+      return { status: 'proposed', kind: family, actions, resources, order: scene.order, prediction: move.projected_context, needId: need.id, local,
         ...(finalEncounter ? { finalEncounter } : {}),
         ...(decision ? { engage, sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation } } : {}),

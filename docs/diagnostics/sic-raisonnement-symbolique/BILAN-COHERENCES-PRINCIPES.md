@@ -8,7 +8,7 @@ Une cohérence ouvre une question à partir de faits visibles. Un principe indiq
 
 [RS-06T](rs06t/README.md) ouvre une hypothèse dès que ses relations minimales sont disponibles. Les 28 conditions sont vérifiées sur des exemples symboliques et 75 retraits. Le premier lot relie C03, C10 et C27 au lecteur de correction. Le suivi historique M reste figé. Les [lots suivants](rs06t/LOTS.md) ciblent les relations à extraire des observations.
 
-[RS-06U](rs06u/README.md) ajoute C09, C21, C26 et C28 sur cinq jeux. T et U relient ainsi sept des vingt présuppositions hors suivi M à des observations ciblées. Les treize autres restent à examiner dans V, W et X. Ce décompte ne mesure ni les changements de décision ni les gains sur les 111 jeux.
+[RS-06U](rs06u/README.md) ajoute C09, C21, C26 et C28 sur cinq jeux. [RS-06V](rs06v/README.md) ajoute C04, C06, C18 et C19 sur trois jeux. T à V relient onze des vingt présuppositions hors suivi M à des observations ciblées. Les neuf autres restent à examiner dans W et X. Ce décompte ne mesure ni les changements de décision ni les gains sur les 111 jeux.
 
 ## Lecture rapide
 
@@ -32,9 +32,9 @@ Les [28 prédicats natifs](../../../src/sic/coherence-library.ts) existent. Les 
 | C01 · Correspondance | Deux éléments distincts portent un même signe discriminant. | Oui | — | 84 | — | — | Très fréquente. 12 069 lectures positives sur 111 jeux en observation. La ressemblance seule sélectionne peu. |
 | C02 · Complétude | Un motif se répète et une place attendue de ce motif est visible et vide. | Oui | 3 | 87 | 3 | 3 | 90 lectures positives sur deux jeux. Le retrait historique change trois gestes sur CONN. Aucun manque fonctionnel établi par le lecteur K.3 sur le catalogue. |
 | C03 · Symétrie | Un axe est repérable et un élément se trouve hors de cet axe. | — | — | — | — | — | [T](rs06t/README.md) · Axes envisagés avant la lecture des couleurs. Un clic différent sur DNOI et 63 suspensions locales sur SYME au retrait. |
-| C04 · Conservation | Une grandeur mesurable est attachée à une entité qui peut être transformée. | — | — | — | — | — | Stock et appuis représentés dans les projections. Loi de conservation à isoler. |
+| C04 · Conservation | Une grandeur mesurable est attachée à une entité qui peut être transformée. | — | — | — | — | — | V retrouve 30 largeurs sur HANO et 58 marques sur SB26 après déplacement. |
 | C05 · Continuité | Deux segments distincts présentent des extrémités en contact et compatibles. | — | — | — | — | — | Les suites sont contrôlées avant et après action. Reste à isoler le rôle de la continuité de la ressource. |
-| C06 · Exclusivité | Deux candidats distincts visent la même ressource délimitée. | — | — | — | — | — | Sur SS15 L1, retirer la réservation coûte 26 gestes dans le pilote M. Gain ciblé. |
+| C06 · Exclusivité | Deux candidats distincts visent la même ressource délimitée. | — | — | — | — | — | Sur SS15 L1, retirer la réservation coûte 26 gestes dans le pilote M. Gain ciblé. V relève 36 opérations visant une ressource disputée sur trois jeux. |
 | C07 · Complémentarité | Un résultat a deux composantes distinctes et deux contributions disponibles couvrent ces composantes. | — | — | — | — | — | Interventions appariées simulées. X observe une conjonction complète sur SS15. La comparabilité des interventions reste ouverte. |
 | C08 · Dépendance | Une commande variable et un élément à deux états partagent un indice. | Oui | 1 | 85 | 1 | 1 | Retrait historique sur ONDE. X retrouve une dépendance à deux entrées sur SS15 et deux modèles compatibles sur SS13. |
 | C09 · Utilité fonctionnelle | Un élément devient accessible et offre une interaction possible. | — | — | — | — | — | U distingue 40 suites et une impasse sur ETAG. Nécessité réelle à établir. |
@@ -46,8 +46,8 @@ Les [28 prédicats natifs](../../../src/sic/coherence-library.ts) existent. Les 
 | C15 · Consensus | Deux modèles encore possibles recommandent indépendamment le même geste. | — | — | — | — | — | [S](rs06s/README.md) · 18 accords de deux lois sur MIND, aucun choix différent. Les 40 paires de CATL sont équivalentes. |
 | C16 · Réciprocité | Un effet orienté de A vers B a été observé et B peut agir en retour. | — | — | — | — | — | Inversion des rôles en simulation. Asymétrie à tester sur un autre jeu. |
 | C17 · Réversibilité | Une transition est attestée et une opération de sens opposé est disponible. | — | — | — | — | — | Retour testé sur SS10 et WA30. Vérifier la restauration des capacités en plus de celle de l’image. |
-| C18 · Compensation | Deux contributions jouent sur une même grandeur bornée et l’une peut varier. | — | — | — | — | — | Autre ressource libérable dans les modèles. Retrait de la compensation seul à faire. |
-| C19 · Substitution | Un corps occupe un contact et un autre corps de gabarit compatible est visible. | — | — | — | — | — | La relève est observée. L’interchangeabilité au même coût et avec le même effet reste ouverte. |
+| C18 · Compensation | Deux contributions jouent sur une même grandeur bornée et l’une peut varier. | — | — | — | — | — | V mesure 58 compensations sur SB26 et six sur RECR. Onze retours indéterminés. |
+| C19 · Substitution | Un corps occupe un contact et un autre corps de gabarit compatible est visible. | — | — | — | — | — | V observe six substitutions sur HANO. Trois usages suivants distinguent les deux occupants dans le modèle. |
 | C20 · Équivalence fonctionnelle | Deux formes différentes offrent la même interface observable. | — | 3 | 3 | 3 | 3 | SS15 L3 en 49 gestes. Sans extension à la charge, aucun trajet trouvé. Une règle directe aussi informée égale le pilote. |
 | C21 · Composition | La sortie possible d’une opération correspond à l’entrée d’une autre. | — | — | — | — | — | U retrouve 30 préparations dépendantes de C21 et C28 sur HOLE et TEQU. Deux usages envisagés pour une clé dans KEYD. |
 | C22 · Propagation | Une impulsion est plausible et un chemin de contact prolonge sa direction vers une cible distincte. | — | — | — | — | — | La déviation est indispensable au premier échange de SS15 L3. Le rôle propre de C22 reste à isoler. |
