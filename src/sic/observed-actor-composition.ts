@@ -1193,6 +1193,20 @@ function compatibleRoles(o:NativeObservation,previous:RoleTransfer) {
     ||inputs.every(ref=>known.includes(ref))&&previous.directions.some(dir=>inputs.includes(dir.action));
 }
 
+// A visible, idle peer can be the only unoccluded member of a known
+// roster. Require the missing actor's own footprint on a marked control
+// and recheck the complete set of dependencies before adopting that view.
+function recoverCoveredMotion(o:NativeObservation,rows:NativeRows,h:History,shape:Shape,memory:MotionTransfer){
+  if(shape.inks.length>=memory.members.length)return;
+  const inks=memory.members.map(m=>o.palette?o.palette.indexOf(m.appearance):Number(m.appearance));
+  if(inks.some(n=>!Number.isInteger(n)||n<0)||!shape.inks.every(n=>inks.includes(n)))return;
+  const rebound={...shape,inks:inks.sort((a,b)=>a-b)};
+  const scene=decode(rows,rebound,h);
+  if(!scene||!scene.actors.every(a=>shape.inks.includes(a.ink)||scene.plates.includes(a.cell)))return;
+  const study=transferMotion(memory,scene,rebound,o);
+  if(study)return {scene,shape:rebound,study};
+}
+
 function rebindKnownActors(o:NativeObservation,rows:NativeRows,previous:RoleTransfer|undefined,current?:Shape,reviewLayered=false):Shape|undefined{
   if(!previous||!compatibleRoles(o,previous))return;
   const [pitch,mask]=JSON.parse(previous.motif) as [number,number[]];
@@ -7172,7 +7186,10 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         const ink=o.palette?o.palette.indexOf(h.transfer.goalColor):Number(h.transfer.goalColor);
         if(Number.isInteger(ink)&&ink>=0)h.goalInk=ink;
       }
-      let scene=decode(rows,shape,h);
+      const recovered=!h.shape&&!h.study&&h.transfer?.motionRoles
+        ? recoverCoveredMotion(o,rows,h,shape,h.transfer.motionRoles):undefined;
+      if(recovered){shape=recovered.shape;h.study=recovered.study;restoreRoles(h,shape,o);}
+      let scene=recovered?.scene??decode(rows,shape,h);
       if(scene&&!h.shape&&!h.study){
         const opened=h.transfer?.motionRoles?transferMotion(h.transfer.motionRoles,scene,shape,o)
           :!h.transfer?startMotionStudy(scene,shape,o,rows,remaining):undefined;

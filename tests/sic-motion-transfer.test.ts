@@ -1,12 +1,14 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { preserveMotion, transferMotion, gateMatches, type MotionTransfer } from '../src/sic/motion-transfer.ts';
 import {
-  checkMotion,
-  recordMotion,
-  readMotion,
-  type MotionInstruction,
-} from '../src/sic/motion-study.ts';
+  preserveMotion,
+  transferMotion,
+  gateMatches,
+  releaseTrial,
+  observeRelease,
+  type MotionTransfer,
+} from '../src/sic/motion-transfer.ts';
+import { checkMotion, recordMotion, readMotion, type MotionInstruction } from '../src/sic/motion-study.ts';
 import type { NativeObservation } from '../src/logos-engine/v6-native-types.ts';
 import type { MotionTile } from '../src/sic/visible-motion-experiments.ts';
 import { retainNativeJson } from '../src/logos-engine/v6-native-owned.ts';
@@ -163,5 +165,99 @@ for (const rotated of [false, true])
       assert.equal(m.gates![0]!.opened, frame(2).observation_ref);
       assert.equal(gateMatches(m, atGate, image(true)), true);
       assert.equal(preserveMotion(m, frame(1), frame(2)), undefined);
+      // A second visible pair is active already. Removing its actor
+      // distinguishes a held passage from a latch without touching the first.
+      const secondMark = rotated ? 9 : 3;
+      const occupied = tiles.get(label(7))!;
+      const gate = tiles.get(label(5))!;
+      const other = (open: boolean) => glyph(open).map((v) => (v === accent ? secondMark : v));
+      const corners = [0, pitch - 1, pitch * (pitch - 1), pitch * pitch - 1];
+      const under = Array<number>(pitch ** 2).fill(floor);
+      corners.forEach((i, k) => {
+        under[i] = k ? rim : secondMark;
+      });
+      shape.mask.forEach((k) => {
+        under[k] = second;
+      });
+      Object.assign(occupied, { plateAccent: secondMark, pixels: under, uniform: false });
+      Object.assign(gate, { gate: { open: true, accent: secondMark }, pixels: other(true), uniform: false });
+      const transferred = () => transferMotion(memory, { ...scene, active: actors[1]! }, shape, frame(1));
+      const pair = transferred()!;
+      assert.equal(pair.gates!.length, 2);
+      const initial = pair.gates!.find((g) => g.control === site(7))!;
+      assert.ok(initial.initiallyOpen);
+      assert.equal(initial.opened, undefined);
+      const release = releaseTrial(pair, initial, instruction.input)!;
+      assert.equal(release.question.id, 'C25');
+      assert.equal(
+        releaseTrial(pair, pair.gates!.find((g) => g.control === site(4))!, instruction.input),
+        undefined,
+      );
+      const changed = (open: boolean, otherOpen = false) => {
+        const rows = Array.from({ length: pitch * 11 }, () => Array<number>(pitch * 11).fill(floor));
+        const draw = (n: number, pixels: number[]) => {
+          const [x, y] = point(n);
+          pixels.forEach((v, i) => {
+            rows[y! * pitch + Math.floor(i / pitch)]![x! * pitch + (i % pitch)] = v;
+          });
+        };
+        const body = (ink: number, active: boolean) =>
+          Array.from({ length: pitch ** 2 }, (_, k) =>
+            shape.mask.includes(k) ? (active && k === mid + (rotated ? pitch : 1) ? 0 : ink) : floor,
+          );
+        draw(1, body(first, false));
+        draw(8, body(second, true));
+        draw(3, cargo);
+        draw(5, other(open));
+        draw(6, glyph(otherOpen));
+        return rows;
+      };
+      const goal = '1|' + site(1) + ',' + site(8) + '|' + site(3);
+      const move: MotionInstruction = {
+        ...instruction,
+        actor: 1,
+        trial: release,
+        from: site(7),
+        to: site(8),
+        before: '1|' + site(1) + ',' + site(7) + '|' + site(3),
+        expected: goal,
+        forecasts: [{ model: 'exchange', outcome: goal }],
+      };
+      for (const [open, unrelated] of [
+        [false, false],
+        [true, false],
+        [false, true],
+      ] as const) {
+        const snapshot = structuredClone(pair);
+        const rows = changed(open, unrelated);
+        assert.equal(checkMotion(snapshot, move, rows, false).matched, !open && !unrelated);
+        recordMotion(snapshot, move, frame(1), frame(2), rows);
+        assert.equal(!!snapshot.suspended, open || unrelated);
+        assert.equal(snapshot.release?.outcome, open ? 'maintien' : 'désactivation');
+        assert.deepEqual(snapshot.proofs, pair.proofs);
+        assert.equal(
+          snapshot.gates!.find((g) => g.control === site(7))!.closed,
+          open || unrelated ? undefined : frame(2).observation_ref,
+        );
+        assert.equal(snapshot.gates!.find((g) => g.control === site(4))!.opened, undefined);
+      }
+      const hidden = changed(false);
+      assert.equal(
+        observeRelease(pair, release, readMotion(pair, hidden)!.state, [], frame(2).observation_ref),
+        undefined,
+      );
+      const mixed = { ...readMotion(pair, hidden)!.state, loads: [site(4)] };
+      assert.equal(observeRelease(pair, release, mixed, hidden, frame(2).observation_ref), undefined);
+      const stale = structuredClone(pair);
+      stale.latest = 'unrelated';
+      assert.equal(
+        observeRelease(stale, release, readMotion(pair, hidden)!.state, hidden, frame(2).observation_ref),
+        undefined,
+      );
+      plate.plateAccent = secondMark;
+      assert.equal(transferred(), undefined);
+      plate.plateAccent = accent;
+      gate.gate!.open = false;
+      assert.equal(transferred(), undefined);
     },
   );
