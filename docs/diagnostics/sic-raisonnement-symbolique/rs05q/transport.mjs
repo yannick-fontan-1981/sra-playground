@@ -5,6 +5,7 @@ if (process.env.SIC_REPLAY_CHILD === '1') {
   const inputs = [],
     worlds = [],
     index = new Map();
+  globalThis.stagedMeasurements = () => ({ inputs, worlds });
   globalThis.recordSituation = (ref, g) => {
     if (!g) return;
     const { model, graph, cargo, pickup } = g.ferry;
@@ -41,7 +42,7 @@ if (process.env.SIC_REPLAY_CHILD === '1') {
             'const at = obs.observation_ref;',
             'const at = obs.observation_ref;globalThis.recordSituation(at,g);',
           ],
-          ['({ issued, consumed, rows })', '({ issued, consumed, rows,inputs,worlds })'],
+          ['({ issued, consumed, rows })', '({ issued, consumed, rows,...globalThis.stagedMeasurements() })'],
         ]) {
           assert.equal(s.split(token).length, 2);
           s = s.replace(token, replacement);
@@ -53,4 +54,5 @@ if (process.env.SIC_REPLAY_CHILD === '1') {
   });
   await import('../rs05l/transport.mjs');
   hook.deregister();
+  assert.deepEqual(globalThis.transportAudit().inputs, []);
 }
