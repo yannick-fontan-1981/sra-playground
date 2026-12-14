@@ -82,6 +82,7 @@ export type MotionInstruction = {
   selection: boolean;
   trial?: ReleaseTrial;
   pressure?: PressureTest;
+  tracked?: { before: number[]; after: number[]; kind?: ReturnType<typeof subjectChange> };
   corner?: CornerTest;
   contact?: ContactTrial;
   passage?: PassageUse;
@@ -120,6 +121,7 @@ export type MotionStudy = {
   rejectedCorner?: string;
   passage?: Passage;
   subjectMemory?: SubjectMemory;
+  rebound?: { pixels: number[]; cells: number[]; refs: string[] };
   contactResult?: {
     source: string;
     after: string;
@@ -148,10 +150,21 @@ export function readMotion(m: MotionStudy, rows: NativeRows) {
   let active = -1,
     axis = 0;
   const water = new Set(m.water);
-  const motifTrial = m.passage?.subjects;
+  const motifTrial = m.passage?.subjects ?? m.rebound;
   const subjects: number[] = [];
   for (const n of [...m.floor, ...m.water]) {
-    if (motifTrial && motifTrial.pixels.every((c, i) => pixel(rows, g, n, i) === c)) {
+    const plate =
+      m.rebound && m.plates.includes(n)
+        ? m.gates?.find((gate) => gate.group?.sites.includes(n) || gate.control === n)
+        : undefined;
+    const corners = plate ? [0, g.pitch - 1, g.pitch * (g.pitch - 1), g.pitch ** 2 - 1] : [];
+    if (
+      motifTrial &&
+      motifTrial.pixels.every((c, i) => corners.includes(i) || pixel(rows, g, n, i) === c) &&
+      (!plate ||
+        (corners.filter((i) => pixel(rows, g, n, i) === plate.rim).length === 3 &&
+          corners.some((i) => pixel(rows, g, n, i) === plate.accent)))
+    ) {
       subjects.push(n);
       continue;
     }
@@ -234,7 +247,7 @@ function modelFor(m: MotionStudy, roles: MotionModel[], actor?: number, input?: 
   };
   for (const s of m.surfaces ?? [])
     base.gates.push({ cell: s.cell, control: s.control, closedWhenPressed: false });
-  const mobile = m.passage?.subjects;
+  const mobile = m.passage?.subjects ?? m.rebound;
   const variant = motionVariant(mobile ? subjectModel(base, mobile.cells) : base, roles);
   return m.corner?.exchange === undefined ? variant : withBend(variant, m.corner.exchange);
 }
@@ -311,6 +324,7 @@ const contours = (m: MotionStudy, rows: NativeRows, targets: number[]) =>
   );
 export function admitMotion(m: MotionStudy, s: MotionInstruction, rows: NativeRows) {
   const p = readMotion(m, rows);
+  if (s.tracked && p?.state.subjects?.join() !== s.tracked.before.join()) return false;
   if (s.passage?.beforeSubjects && p?.state.subjects?.join() !== s.passage.beforeSubjects.join())
     return false;
   if (s.pressure && (s.pressure.source !== m.latest || s.pressure.input !== s.input)) return false;
@@ -366,6 +380,14 @@ function frontier(m: RelayModel, s: RelayState, groups: MotionGate[], source: st
   };
   for (const g of groups) {
     if (!g.group || g.group.live.length !== 1) continue;
+    // A shared opening held entirely by movable bodies no longer needs
+    // an actor to take over. Keep the destinations as the search objective.
+    if (
+      g.group.open &&
+      g.group.sites.every((c) => s.loads.includes(c) || s.subjects?.includes(c)) &&
+      groups.some((peer) => peer !== g && peer.group?.sites.join() === g.group!.sites.join())
+    )
+      continue;
     const other = across(g.cell);
     if (!axes.some((d) => other.has(g.cell + d)) || s.actors.every((n) => other.has(n))) continue;
     const sites = crossingRoles(g.group, g.cell, s, source);
@@ -410,7 +432,13 @@ export async function nextMotion(
 ) {
   if (m.suspended || m.latest !== o.observation_ref || remaining < 1) return;
   const observed = readMotion(m, rows);
-  if (!observed || pose(observed) !== pose(m.position) || !gateMatches(m, observed.state, rows)) return;
+  if (
+    !observed ||
+    pose(observed) !== pose(m.position) ||
+    !gateMatches(m, observed.state, rows) ||
+    (m.rebound && observed.state.subjects?.join() !== m.position.state.subjects?.join())
+  )
+    return;
   const source = o.observation_ref,
     { active, state } = m.position;
   if (!expectationFor('C14', source, ...m.goals.map((n) => ['critère', 'occupation', String(n)]))) return;
@@ -633,6 +661,7 @@ function issueMotion(
       input: 'ACTION6',
       before: pose(m.position),
       expected: motionOutcome(state, actor),
+      ...(m.rebound ? { tracked: { before: state.subjects!, after: state.subjects! } } : {}),
       selection: true,
       from: state.actors[active]!,
       to: state.actors[actor]!,
@@ -684,12 +713,21 @@ function issueMotion(
         )
       : [];
     const change = changes[0];
-    if (change?.group && (i || changes.length !== 1)) break;
-    const pressure =
-      change?.group && step ? pressureTest(change.group, change.cell, source, step) : undefined;
-    if (change?.group && !pressure) break;
+    if (changes.some((g) => g.group) && changes.some((g) => g.control !== change?.control)) break;
+    let pressure: PressureTest | undefined;
+    if (change?.group && step) {
+      if (i) break;
+      const tests: PressureTest[] = [];
+      for (const g of changes) {
+        const t = g.group && pressureTest(g.group, g.cell, source, step);
+        if (t) tests.push(t);
+      }
+      if (tests.length !== changes.length) break;
+      pressure = tests[0]!;
+      if (tests.length > 1) pressure.peers = tests.slice(1);
+    }
     const release = changes.find((g) => coveredMotionSite(before, g.control) && (!g.group || g.group.open));
-    if (release && (i || changes.length !== 1)) break;
+    if (release && (i || (changes.length !== 1 && !pressure))) break;
     const trial = release && releaseTrial(m, release, input);
     if (release && !trial) break;
     steps.push({
@@ -697,6 +735,15 @@ function issueMotion(
       input,
       ...(trial ? { trial } : {}),
       ...(pressure ? { pressure } : {}),
+      ...(m.rebound
+        ? {
+            tracked: {
+              before: before.subjects!,
+              after: (step?.after ?? before).subjects!,
+              kind: step && subjectChange(step),
+            },
+          }
+        : {}),
       ...(reuse ? { reuse: { reader: model ? ('motion' as const) : ('relay' as const), refs: reuse } } : {}),
       before: motionOutcome(before, actor),
       expected,
@@ -724,6 +771,7 @@ function readReturn(m: MotionStudy, s: MotionInstruction, rows: NativeRows) {
   const t = s.contact;
   if (!t || t.cost !== 1) {
     const p = readMotion(m, rows);
+    if (s.tracked && p?.state.subjects?.join() !== s.tracked.after.join()) return {};
     if (
       s.passage &&
       (!p ||
@@ -852,6 +900,29 @@ export function recordMotion(
   const before = b.observation_ref,
     after = a.observation_ref,
     { p, test, effect } = readReturn(m, s, rows);
+  if (
+    !p &&
+    m.rebound &&
+    s.tracked &&
+    !s.selection &&
+    m.latest === before &&
+    before !== after &&
+    b.level_epoch === a.level_epoch &&
+    pose(m.position) === s.before &&
+    s.tracked.before.join() !== s.tracked.after.join()
+  ) {
+    const seen = readMotion(m, rows);
+    if (seen?.active === s.actor && seen.state.subjects?.join() === s.tracked.before.join()) {
+      const role = m.candidates[s.actor]?.[0];
+      const kind = s.tracked.kind;
+      if (m.subjectMemory)
+        m.subjectMemory = {
+          ...m.subjectMemory,
+          proofs: m.subjectMemory.proofs.filter((t) => t.kind !== kind || t.role !== role),
+        };
+      delete m.rebound;
+    }
+  }
   // A legible stationary motif refutes the predicted displacement locally.
   // An unreadable frame or a different episode supplies no such evidence.
   if (

@@ -1,3 +1,4 @@
+import { expectationFor } from './expected-coherences.ts';
 import type { SubjectMemory } from './motion-subjects.ts';
 import {
   groupFor,
@@ -140,7 +141,6 @@ export function transferMotion(
           normalized.set(pad, { ...plate, pixels: cargo.pixels, object: true });
         }
       }
-      if (reserved.has(site(pad))) return;
       if (
         !dependencyQuestion(
           source,
@@ -153,6 +153,24 @@ export function transferMotion(
       controls.push(site(pad));
     }
     if (!controls.length) return;
+    // A common sign permits shared inputs. It says nothing yet about
+    // whether two outputs will agree after the next intervention.
+    for (const other of candidates) {
+      if (!controls.some((n) => other.controls.includes(n))) continue;
+      if (
+        controls.length < 2 ||
+        other.controls.join() !== controls.join() ||
+        !expectationFor(
+          'C23',
+          source,
+          ...controls.flatMap((n) => [
+            ['condition', key, String(n)],
+            ['variable', String(n)],
+          ]),
+        )
+      )
+        return;
+    }
     candidates.push({ controls, cell: site(key), rim, accent, open });
   }
   const surfaces: NonNullable<MotionStudy['surfaces']> = [];
@@ -201,6 +219,43 @@ export function transferMotion(
     });
   }
   const motif = [...cargo.pixels];
+  let rebound: MotionStudy['rebound'];
+  const memoryOfBodies = memory.subjects;
+  if (memoryOfBodies && !base.water.size) {
+    const bodies = tiles.filter(([, t]) => pattern(o, t.pixels) === memoryOfBodies.appearance);
+    if (bodies.length) {
+      const cells = bodies.map(([key]) => site(key));
+      if (cells.some((n) => base.floor.has(n))) return;
+      const proofs = memoryOfBodies.proofs.filter(
+        (t) =>
+          t.before &&
+          t.after &&
+          t.before !== t.after &&
+          o.available_action_refs.includes(t.input) &&
+          roles.some((rs) => rs[0]?.model === t.role),
+      );
+      const required = ['joint', 'exchange', 'disappearance'];
+      if (
+        !required.every((kind) =>
+          proofs.some(
+            (t) =>
+              t.kind === kind &&
+              [t.before, t.after].every((ref) =>
+                expectationFor('C24', source, ['origine', kind, ref], ['utilisation', t.input, kind]),
+              ),
+          ),
+        )
+      )
+        return;
+      rebound = {
+        pixels: [...bodies[0]![1].pixels],
+        cells,
+        refs: proofs.flatMap((t) => [t.before, t.after]),
+      };
+      for (const n of cells) base.floor.add(n);
+      state.subjects = [...cells].sort((a, b) => a - b);
+    }
+  }
   return {
     initial: source,
     latest: source,
@@ -224,6 +279,7 @@ export function transferMotion(
     ...(surfaces.length ? { surfaces } : {}),
     inherited: memory.boundary,
     ...(memory.subjects ? { subjectMemory: memory.subjects } : {}),
+    ...(rebound ? { rebound } : {}),
   };
 }
 export const coveredMotionSite = weighted;
@@ -231,22 +287,23 @@ export function gateMatches(m: MotionStudy, p: RelayState, rows: NativeRows, pro
   return (m.gates ?? []).every((gate) => {
     if (gate.group) {
       const g = gate.group;
+      const test = probe?.cell === gate.cell ? probe : probe?.peers?.find((t) => t.cell === gate.cell);
       const changed = g.sites.filter((n) => weighted(m.position.state, n) !== weighted(p, n));
       if (changed.length) {
         if (
           changed.length !== 1 ||
-          !probe ||
-          probe.site !== changed[0] ||
-          probe.cell !== gate.cell ||
-          probe.source !== m.latest ||
-          probe.active !== weighted(p, probe.site) ||
+          !test ||
+          test.site !== changed[0] ||
+          test.input !== probe?.input ||
+          test.source !== m.latest ||
+          test.active !== weighted(p, test.site) ||
           weighted(p, gate.cell)
         )
           return false;
         const open = visibleGate(m, gate, rows);
-        return open !== undefined && probe.forecasts.some((f) => f.outcome === (open ? 'open' : 'closed'));
+        return open !== undefined && test.forecasts.some((f) => f.outcome === (open ? 'open' : 'closed'));
       }
-      if (probe?.cell === gate.cell) return false;
+      if (test) return false;
       if (weighted(p, gate.cell)) return g.open && agreedOpen(g, p);
       return visibleGate(m, gate, rows) === g.open;
     }
@@ -263,15 +320,24 @@ export function recordPressure(
   rows: NativeRows,
   after: string,
 ) {
-  const gate = m.gates?.find((g) => g.cell === test.cell);
-  if (!gate?.group) return false;
-  const revised = revisePressure(gate.group, test, m.latest, after, p, visibleGate(m, gate, rows));
-  if (!revised || !revised.live.length) return false;
-  gate.group = revised;
-  if (revised.open) gate.opened = after;
-  else {
-    gate.closed = after;
-    delete gate.opened;
+  const tests = [test, ...(test.peers ?? [])];
+  const targets = m.gates?.filter((g) => g.group?.sites.includes(test.site)) ?? [];
+  if (!targets.length || targets.length !== tests.length) return false;
+  const pending = [];
+  for (const gate of targets) {
+    const t = tests.find((t) => t.cell === gate.cell);
+    if (!t || t.site !== test.site || t.input !== test.input) return false;
+    const revised = revisePressure(gate.group!, t, m.latest, after, p, visibleGate(m, gate, rows));
+    if (!revised?.live.length) return false;
+    pending.push({ gate, revised });
+  }
+  for (const { gate, revised } of pending) {
+    gate.group = revised;
+    if (revised.open) gate.opened = after;
+    else {
+      gate.closed = after;
+      delete gate.opened;
+    }
   }
   return true;
 }
@@ -298,7 +364,11 @@ export function observeRelease(
 ) {
   const gates = m.gates ?? [];
   const control = Number(trial.question.probe[1]);
-  const gate = gates.find((g) => (g.group ? g.group.sites.includes(control) : g.control === control));
+  const gate = gates.find(
+    (g) =>
+      String(g.cell) === trial.question.forecasts[0]?.[1] &&
+      (g.group ? g.group.sites.includes(control) : g.control === control),
+  );
   if (!gate || trial.question.source !== m.latest || coveredMotionSite(p, gate.cell)) return;
   const changed = m.plates.filter((n) => weighted(m.position.state, n) !== weighted(p, n));
   const measured = measureRelease(trial, {

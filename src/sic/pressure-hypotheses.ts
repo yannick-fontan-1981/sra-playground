@@ -15,7 +15,10 @@ export type PressureGroup = {
   samples: JointSample[];
 };
 export const weighted = (s: RelayState, c: number) =>
-  s.actors.includes(c) || s.loads.includes(c) || (s.seated === c && s.reflectors.includes(c));
+  s.actors.includes(c) ||
+  s.loads.includes(c) ||
+  !!s.subjects?.includes(c) ||
+  (s.seated === c && s.reflectors.includes(c));
 const holds = (rule: Rule, state: RelayState) =>
   rule.sites.filter((n) => weighted(state, n)).length >= rule.count;
 function sample(sites: number[], state: RelayState, open: boolean, ref: string): JointSample {
@@ -87,6 +90,7 @@ function predictions(group: PressureGroup, state: RelayState): Forecast[] {
   return group.live.map((r) => ({ model: r.id, outcome: holds(r, state) ? 'open' : 'closed' }));
 }
 export type PressureTest = {
+  peers?: PressureTest[];
   source: string;
   cell: number;
   site: number;
@@ -165,7 +169,7 @@ export function pressureRoute(
 ) {
   const pending = links.filter((g) => g.group && g.group.live.length > 1);
   if (!pending.length) return;
-  const controls = links.flatMap((g) => g.group?.sites ?? []);
+  const controls = [...new Set(links.flatMap((g) => g.group?.sites ?? []))];
   const bound = Math.min(remaining, 6);
   const queue = [{ steps: [] as RelayStep[], cost: 0, state: start, active: model.activeActor! }];
   const seen = new Map<string, number>();
@@ -190,17 +194,20 @@ export function pressureRoute(
       if (changed.length > 1) continue;
       const steps = [...here.steps, step],
         state = step.after;
-      const target = pending.find((g) => g.group!.sites.includes(changed[0]!));
-      if (target) {
-        const forecasts = predictions(target.group!, state);
-        if (new Set(forecasts.map((f) => f.outcome)).size > 1) {
-          if (weighted(state, target.cell) || weighted(step.before, target.cell)) continue;
+      if (changed.length) {
+        const outputs = links.filter((g) => g.group?.sites.includes(changed[0]!));
+        if (outputs.some((g) => weighted(state, g.cell) || weighted(step.before, g.cell))) continue;
+        let informative = false;
+        for (const target of outputs) {
+          const forecasts = predictions(target.group!, state);
+          if (new Set(forecasts.map((f) => f.outcome)).size <= 1) continue;
           const command = steps.map((s) => s.actor + '/' + s.action).join('>');
           if (!options.has(target)) options.set(target, new Map());
           options.get(target)!.set(command, { cost, command, forecasts, steps });
           best = cost;
-          continue;
+          informative = true;
         }
+        if (informative) continue;
       }
       if (cost >= bound) continue;
       const key = JSON.stringify([step.actor, state]);
