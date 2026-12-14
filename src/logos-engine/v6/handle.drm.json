@@ -1,0 +1,214 @@
+{
+  "module_id": "sic.handle",
+  "declarations": [
+    {
+      "id": "sic.handle.candidate",
+      "kind": "observed_semantic_predicate",
+      "declared_alternative_refs": ["handle_reading"],
+      "selection_required_fact_fields": ["predicate_ref", "body_cell", "site_cell", "evidence_ref"],
+      "fact_projections": [
+        {
+          "id": "sic.handle.candidate.visible",
+          "all_conditions": [
+            {
+              "field": "separate_cells",
+              "operator": "equals",
+              "expected": true
+            },
+            {
+              "field": "axial_contact",
+              "operator": "equals",
+              "expected": true
+            },
+            {
+              "field": "matching_mark",
+              "operator": "equals",
+              "expected": true
+            },
+            {
+              "field": "thin_attachment",
+              "operator": "equals",
+              "expected": true
+            },
+            {
+              "field": "unique_body",
+              "operator": "equals",
+              "expected": true
+            }
+          ],
+          "static_facts": {
+            "predicate_ref": "sic.handle.candidate"
+          },
+          "bound_facts": {
+            "body_cell": "observed_body",
+            "site_cell": "observed_site",
+            "evidence_ref": "observed_ref"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sic.handle.coupled",
+      "kind": "observed_semantic_predicate",
+      "declared_alternative_refs": ["handle_reading"],
+      "selection_required_fact_fields": ["predicate_ref", "body_cell", "site_cell", "evidence_ref"],
+      "fact_projections": [
+        {
+          "id": "sic.handle.coupled.visible",
+          "all_conditions": [
+            {
+              "field": "same_level",
+              "operator": "equals",
+              "expected": true
+            },
+            {
+              "field": "distinct_observations",
+              "operator": "equals",
+              "expected": true
+            },
+            {
+              "field": "confirmed_contact",
+              "operator": "equals",
+              "expected": true
+            },
+            {
+              "field": "actor_moved",
+              "operator": "equals",
+              "expected": true
+            },
+            {
+              "field": "body_moved",
+              "operator": "equals",
+              "expected": true
+            },
+            {
+              "field": "same_vector",
+              "operator": "equals",
+              "expected": true
+            },
+            {
+              "field": "unique_return",
+              "operator": "equals",
+              "expected": true
+            }
+          ],
+          "static_facts": {
+            "predicate_ref": "sic.handle.coupled"
+          },
+          "bound_facts": {
+            "body_cell": "observed_body",
+            "site_cell": "observed_site",
+            "evidence_ref": "observed_ref"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sic.handle.separated",
+      "kind": "observed_semantic_predicate",
+      "declared_alternative_refs": ["handle_reading"],
+      "selection_required_fact_fields": ["predicate_ref", "body_cell", "site_cell", "evidence_ref"],
+      "fact_projections": [
+        {
+          "id": "sic.handle.separated.visible",
+          "all_conditions": [
+            {
+              "field": "same_level",
+              "operator": "equals",
+              "expected": true
+            },
+            {
+              "field": "distinct_observations",
+              "operator": "equals",
+              "expected": true
+            },
+            {
+              "field": "confirmed_contact",
+              "operator": "equals",
+              "expected": true
+            },
+            {
+              "field": "actor_moved",
+              "operator": "equals",
+              "expected": true
+            },
+            {
+              "field": "body_moved",
+              "operator": "equals",
+              "expected": false
+            },
+            {
+              "field": "contact_after",
+              "operator": "equals",
+              "expected": false
+            },
+            {
+              "field": "unique_return",
+              "operator": "equals",
+              "expected": true
+            }
+          ],
+          "static_facts": {
+            "predicate_ref": "sic.handle.separated"
+          },
+          "bound_facts": {
+            "body_cell": "observed_body",
+            "site_cell": "observed_site",
+            "evidence_ref": "observed_ref"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sic.handle.stationary",
+      "kind": "observed_semantic_predicate",
+      "declared_alternative_refs": ["handle_reading"],
+      "selection_required_fact_fields": ["predicate_ref", "body_cell", "site_cell", "evidence_ref"],
+      "fact_projections": [
+        {
+          "id": "sic.handle.stationary.visible",
+          "all_conditions": [
+            {
+              "field": "same_level",
+              "operator": "equals",
+              "expected": true
+            },
+            {
+              "field": "distinct_observations",
+              "operator": "equals",
+              "expected": true
+            },
+            {
+              "field": "confirmed_contact",
+              "operator": "equals",
+              "expected": true
+            },
+            {
+              "field": "actor_moved",
+              "operator": "equals",
+              "expected": false
+            },
+            {
+              "field": "body_moved",
+              "operator": "equals",
+              "expected": false
+            },
+            {
+              "field": "unique_return",
+              "operator": "equals",
+              "expected": true
+            }
+          ],
+          "static_facts": {
+            "predicate_ref": "sic.handle.stationary"
+          },
+          "bound_facts": {
+            "body_cell": "observed_body",
+            "site_cell": "observed_site",
+            "evidence_ref": "observed_ref"
+          }
+        }
+      ]
+    }
+  ]
+}

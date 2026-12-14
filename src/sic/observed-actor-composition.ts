@@ -244,7 +244,12 @@ type LoadHeldGate = {
 };
 import { startMotionStudy, motionCell, nextMotion, admitMotion, checkMotion, recordMotion, type MotionInstruction, type MotionStudy } from './motion-study.ts';
 
+import {loadHandlePolicy,type HandlePolicy} from '../logos-engine/v6-handle.ts';
+import {startHandles,nextHandles,recordHandle,handleGuard,handleCheck,type HandleStep,type HandleStudy} from './handle-study.ts';
+import {handlePoint} from './handle-observations.ts';
 type History = {
+  handleChecked?:boolean;
+  handles?:HandleStudy;
   study?: MotionStudy;
   disputes?:Dispute[];
   accessChange?:{actor:number;control:Cell;site:Cell;opened:string;closed?:string;blocked?:string};
@@ -449,6 +454,7 @@ type ControlTransfer = {
   gates: Cell[];
 };
 type Step = {
+  handle?:HandleStep;
   motion?: MotionInstruction;
   coherences?:CoherenceClaim[];
   applications?:Application[];
@@ -7156,6 +7162,7 @@ function showObservedCells(shape: Shape, scene: Scene, cells: readonly Cell[], f
 
 export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy>=measuredPhasePolicy,handoff=true): NativeFamily<Proposal> {
   let h=fresh(-1);
+  let handlePolicy:HandlePolicy|undefined;
   // One observation can be read twice. Keep the failing guard separate
   // from learned history: earlier steps are recorded only after sealing.
   const missedSupports = new WeakMap<NativeObservation, { step: Step; before: NativeObservation; first: number[] }>();
@@ -7184,6 +7191,36 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       if(h.trigger&&!h.available.includes(h.trigger))delete h.trigger;
       if(!h.trigger&&h.shape&&h.transfer?.trigger&&compatibleRoles(o,h.transfer)
         && h.available.includes(h.transfer.trigger))h.trigger=h.transfer.trigger;
+      if(!h.shape&&!h.study&&!h.handleChecked&&o.available_action_refs.includes('ACTION6')){
+        h.handleChecked=true;
+        handlePolicy??=await loadHandlePolicy();
+        const binding=startHandles(rows,o,handlePolicy);
+        if(binding)h.handles=binding;
+      }
+      if(h.handles&&!h.handles.suspended){
+        handlePolicy??=await loadHandlePolicy();
+        const study=h.handles;
+        const trial=nextHandles(study,rows,o,remaining,handlePolicy);
+        if(trial){
+          const evidence=[...new Set([o.observation_ref,study.origin,...trial.flatMap(t=>t.proofs)])];
+          const steps:Step[]=[];
+          const kind=trial.some(t=>t.test&&!study.known[t.test])?'compare_contact_motion':'bring_objects_to_matching_outlines';
+          for(const handle of trial){
+            const from=motionCell(handle.before.actors[handle.before.active]!);
+            const to=motionCell(handle.after.actors[handle.actor]!);
+            const [x,y]=handlePoint(study.grid,handle.after.actors[handle.actor]!);
+            const action=handle.selection?{action_ref:'ACTION6',data:{x,y}}:command(handle.input);
+            const step: Step & {point_binding?:unknown}={handle,action,from,actor:study.ink,
+              ...(handle.selection?{select:study.ink}:{to})};
+            if(handle.selection)step.point_binding=await ObservedInputDomain.makeLocusWitness(o,rows,[x,y],{reason:kind,evidence});
+            steps.push(step);
+          }
+          const actors=study.pose.actors.map(n=>({ink:study.ink,cell:motionCell(n),marker:null}));
+          const view:Scene={active:actors[study.pose.active]!,actors,goals:study.goals.map(g=>motionCell(g.at)),plates:[],tiles:new Map(),destinationGroups:[]};
+          return proposed(o,{kind,steps,ink:study.ink,score:220,evidence,cargoDestinations:view.goals},steps,evidence,h,view);
+        }
+        study.suspended=true;
+      }
       // Re-enter a measured actor interface before extending it from geometry alone.
       let shape=h.shape??(h.transfer
         ? spotSelectableRoster(o,rows,false)??rebindKnownActors(o,rows,h.transfer)??spotSelectableRoster(o,rows,true)
@@ -7497,6 +7534,10 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       }
 
       const step=p.steps[index]!, scene=h.shape&&decode(packet.frame_rows,h.shape,h);
+      if(step.handle){
+        const admitted=!!h.handles&&!h.handles.suspended&&!!handlePolicy&&handleGuard(h.handles,step.handle,packet.frame_rows,o.observation_ref,handlePolicy);
+        return {admitted,reason:admitted?'visible_contact_pose':'contact_pose_changed'};
+      }
       if(step.motion){
         const admitted=!!h.study&&!h.study.suspended&&admitMotion(h.study,step.motion,packet.frame_rows);
         return {admitted,reason:admitted?'observed_actor_and_cargo_pose':'changed_actor_or_cargo_pose'};
@@ -7566,6 +7607,12 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       return {admitted:valid,reason:valid?'observed_actor_and_local_contact_preserved':'actor_or_contact_changed'};
     },
     after(p,index,b,a,first,second,frames=[]) {
+      const contact=p.steps[index]?.handle;
+      if(contact&&h.handles&&handlePolicy){
+        const boundary=a.levels_completed>b.levels_completed;
+        const matched=boundary||handleCheck(h.handles,contact,second,a.observation_ref,handlePolicy);
+        return {matched,seal_prefix:boundary||!matched||contact.selection,reason:boundary?'official_boundary':matched?'observed_contact_pose':'contact_prediction_revised'};
+      }
       const instruction=p.steps[index]?.motion;
       if(instruction&&h.study)return checkMotion(h.study,instruction,second,a.levels_completed>b.levels_completed);
       const step=p.steps[index]!;
@@ -7722,6 +7769,12 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
           ? 'reserved_access_reached' : matched?'actor_outcome_observed':'actor_outcome_contradicted'};
     },
     record(b,a,action,first,second,p,index,frames=[]) {
+      const contact=p.steps[index]?.handle;
+      if(contact&&h.handles&&handlePolicy){
+        if(a.level_epoch===b.level_epoch&&a.levels_completed===b.levels_completed)
+          recordHandle(h.handles,contact,first,second,b,a,handlePolicy);
+        return {events:[]};
+      }
       const instruction=p.steps[index]?.motion;
       if(instruction&&h.study&&a.level_epoch===b.level_epoch)
         recordMotion(h.study,instruction,b,a,second,frames);
