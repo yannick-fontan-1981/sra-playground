@@ -52,7 +52,9 @@
 
 **[RS-06P · Réessayer dans un autre état](rs06p/README.md)** · À égalité, la nouvelle preuve départage les commandes déjà tentées ailleurs. Quatre crédits de laboratoire contre zéro en six gestes au maximum. Sur les deux rangées à cinq cases, retirer C24 perd les crédits et la règle de la couleur minoritaire trouve le même dernier geste.
 
-**Objectif suivant · RS-06Q** · Chercher les limites de la règle « compléter la seule case différente ». Confronter deux historiques qui conduisent à la même image avec des effets différents après intervention. Comparer au témoin direct informé, distinguer les cas observables des cas indécidables et ne favoriser une expérience que si sa réponse peut changer la suite à budget égal.
+**[RS-06Q · Mémoire de l’effet à image identique](rs06q/README.md)** · Deux histoires conduisent à la même image et la prévision change le geste utile. En laboratoire, quatre crédits sur quatre contre deux avec P. Égalité avec le calcul direct informé. À histoire identique, un geste restant ne suffit pas à garantir deux lois concurrentes. Sur les parcours archivés de M, 22 clics possibles et aucun transfert admis.
+
+**Objectif suivant · RS-06R** · Départager l’hypothèse d’un effet lié à la position de la commande et celle d’un remplissage dans l’ordre. Sur MIND, les premières entrées de L4 concordent avec les deux. Construire les deux prédictions avant le geste qui les sépare, les réviser sur retour et vérifier le transfert sans déplacer le choix à l’aide du nom du jeu. Distinguer la preuve acquise pendant une action utile de la dépense d’un essai supplémentaire.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

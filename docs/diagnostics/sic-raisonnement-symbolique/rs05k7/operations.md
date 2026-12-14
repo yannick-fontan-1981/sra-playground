@@ -42,7 +42,7 @@ Cette revue porte sur les apports de K.2 à K.7. Elle distingue les mécanismes 
 | P17 · Composition | Une même recherche accepte plusieurs modèles. Les transitions dépendent toujours d’adaptateurs. |
 | P28 · Interruption | Une recherche interrompue avant sa solution laisse la question ouverte. Ce contrôle ne suffit pas à démontrer un arrêt opportun en cours de jeu. |
 | P30 · Qualification | Une lecture impossible reste indécidable. Un crédit terminal ne confirme pas automatiquement une prédiction locale. |
-| P32 · Valeur de l’information | La mémoire déplace le coût sous inversion de convention. [06E](../rs06e/README.md) économise quatre gestes sur DICO. Égalité avec la règle directe informée. |
+| P32 · Valeur de l’information | La mémoire déplace le coût sous inversion de convention. [06E](../rs06e/README.md) économise quatre gestes sur DICO. Égalité avec la règle directe informée. [06Q](../rs06q/README.md) sépare effet de la mémoire et gain propre d’une observation. |
 
 ## Prochaine expérience proposée
 

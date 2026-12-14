@@ -33,6 +33,21 @@ export function observeIntervention(
   return { before, after, command, from: from.slice(), to: to.slice(), axis: changed[0]! };
 }
 
+// In a regular sequence, transfer a measured input-to-effect displacement.
+// The new pair must have the same initial roles. The projection only proposes
+// an experiment. Neither cyclic order nor a law of motion is assumed.
+export function projectIntervention(fact: Intervention, input: number, target: number) {
+  const { before, after, command, from, to, axis } = fact;
+  const inside = (i: number) => Number.isInteger(i) && i >= 0 && i < from.length;
+  if (!inside(input) || !inside(target) || !inside(axis) || target === axis ||
+      observeIntervention(before, after, command, from, to)?.axis !== axis) return;
+  const offset = axis - input;
+  const nextInput = target - offset;
+  if (!inside(nextInput) || to[target] !== from[axis] || to[nextInput] !== from[input]) return;
+  return { input, effect: axis, offset, nextInput, target };
+}
+export type InterventionProjection = NonNullable<ReturnType<typeof projectIntervention>>;
+
 // Is the protected coordinate still present after the proposed edit?
 // The caller must independently check that the intended edit itself happened.
 export function testPersistence(

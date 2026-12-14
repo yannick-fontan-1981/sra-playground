@@ -15,6 +15,7 @@ export type Finding = {
   rules: Rule[];
   supported: Rule[];
   premises?: PremiseProof<Rule>;
+  projection?: import('./selective-dependence.ts').InterventionProjection;
   independent: Rule[];
   withProof: string | null;
   withoutProof: string | null;

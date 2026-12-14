@@ -1,0 +1,56 @@
+{
+  "games": 111,
+  "commands": 19568,
+  "sampled": [
+    {
+      "code": "DC22",
+      "commands": 630,
+      "candidates": [
+        457,
+        462,
+        574
+      ],
+      "matches": []
+    },
+    {
+      "code": "MIND",
+      "commands": 93,
+      "candidates": [
+        32,
+        33,
+        34,
+        52,
+        53,
+        54,
+        55,
+        60,
+        66,
+        70,
+        71,
+        72,
+        73
+      ],
+      "matches": []
+    },
+    {
+      "code": "S5I5",
+      "commands": 252,
+      "candidates": [
+        199,
+        239
+      ],
+      "matches": []
+    },
+    {
+      "code": "CLRS",
+      "commands": 84,
+      "candidates": [
+        1,
+        19,
+        32,
+        47
+      ],
+      "matches": []
+    }
+  ]
+}

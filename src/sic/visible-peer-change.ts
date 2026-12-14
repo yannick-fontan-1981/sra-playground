@@ -5,7 +5,7 @@ import type {
   NativeCommand,
 } from '../logos-engine/v6-native-types.ts';
 import { observedCommandKey } from './observed-command-frontier.ts';
-import { observeIntervention } from './selective-dependence.ts';
+import { observeIntervention, projectIntervention } from './selective-dependence.ts';
 import { deliberate, type Reading } from './relation-hypotheses.ts';
 
 const contains = ([l, t, r, b]: NativeBox, x: number, y: number) => x >= l && x <= r && y >= t && y <= b;
@@ -61,15 +61,17 @@ export function peerChange(
   const from = readPeers(first, boxes),
     to = readPeers(next, boxes);
   const source = observeIntervention(b.observation_ref, a.observation_ref, observedCommandKey(cmd), from, to);
-  if (!source || boxes[source.axis] !== hits[0]!.bbox || new Set(from).size !== 2) return;
+  if (!source || new Set(from).size !== 2) return;
   const outstanding = to.flatMap((v, i) => (v !== to[source.axis] ? [i] : []));
   if (outstanding.length !== 1) return;
+  const projection = projectIntervention(source, boxes.indexOf(hits[0]!.bbox), outstanding[0]!);
+  if (!projection) return;
   for (let y = 0; y < first.length; y++) {
     if (first[y]!.length !== next[y]?.length) return;
     for (let x = 0; x < first[y]!.length; x++)
-      if (first[y]![x] !== next[y]![x] && !contains(hits[0]!.bbox, x, y)) return;
+      if (first[y]![x] !== next[y]![x] && !contains(boxes[source.axis]!, x, y)) return;
   }
-  return { source, boxes, axis: outstanding[0]! };
+  return { source, boxes, projection };
 }
 export function peerExperiment(
   change: NonNullable<ReturnType<typeof peerChange>>,
@@ -77,13 +79,15 @@ export function peerExperiment(
   rows: NativeRows,
   event: Reading['event'],
 ) {
-  const { source, boxes, axis } = change;
+  const { source, boxes, projection } = change;
+  const { target: axis, nextInput } = projection;
   const values = readPeers(rows, boxes);
   const expected = values.slice();
   expected[axis] = source.to[source.axis]!;
   const evaluation = deliberate(
     { reference: o.observation_ref, values, source, event, correspondence: true, incomplete: true },
-    [{ action: center(boxes[axis]!), axis, protect: source.axis, expected, cost: 1 }],
+    [{ action: center(boxes[nextInput]!), axis, protect: source.axis, expected, cost: 1 }],
   );
-  return { boxes, evaluation };
+  const dependence = evaluation.dependence;
+  return { boxes, evaluation: { ...evaluation, dependence: dependence && { ...dependence, projection } } };
 }
