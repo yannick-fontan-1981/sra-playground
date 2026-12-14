@@ -138,7 +138,9 @@
 
 **[RS-08G · Éprouver les hypothèses dans le moteur natif](rs08g/README.md)** · Depuis L1, SS15 crédite un niveau en 45 gestes et SS13 deux en 49 puis 115 gestes. Retirer C13 ou C14 modifie le premier choix sur les deux scènes. Avec les mêmes prévisions, la comparaison directe reproduit les deux L1 à l’identique. Les trois crédits existaient dans les pilotes. Le L2 de SS13 relève des stratégies existantes.
 
-**Priorité · RS-08H** · Transférer les rôles appris au L1 vers les nouvelles scènes de SS15 et SS13. Sur SS15 L2, réduire les 152 répétitions de commande sur une même image. Envisager C08 sur la plaque et la porte, vérifier le retour puis tenter le passage. Comparer les coûts depuis L1, en acceptant les essais qui départagent les hypothèses.
+**[RS-08H · Réemployer un rôle pour éprouver un appui](rs08h/README.md)** · SS15 gagne son L2 en 31 gestes, soit 76 depuis L1. Le retrait de C08 ou d’une preuve de rôle retire la proposition initiale du nouveau lecteur. SS13 garde ses deux niveaux en 164 gestes. Les deux L3 atteignent le plafond.
+
+**Priorité · RS-08I** · Distinguer les appuis simultanés sur SS15 et SS13 L3 depuis L1. Tester une dépendance déjà active, mesurer l’effet de son relâchement et préserver les autres preuves. Accepter les gestes qui départagent des hypothèses et mesurer leur coût.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

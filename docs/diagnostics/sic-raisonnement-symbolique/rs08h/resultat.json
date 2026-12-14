@@ -1,0 +1,388 @@
+[
+  {
+    "code": "SS15",
+    "revision": "0283c84c077a8ab63086904c52b239e74a428e4b",
+    "credit": 2,
+    "reason": "level_action_budget",
+    "cap": 240,
+    "peakKiB": 2660160,
+    "levels": [
+      {
+        "level": 1,
+        "actions": 45,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "6f9e982c22e0ecd01b994211ea971ee6b8f779d15b53bce2b4626d9248fcb461",
+        "tickets": "6c8cde6749bdb33c601deb574bf863c9a6cb59c7892af33e9bdcd9efaedc696a",
+        "elapsedMs": 11612,
+        "states": 45,
+        "repeated": 0,
+        "continued": 29,
+        "maxPrefix": 9
+      },
+      {
+        "level": 2,
+        "actions": 31,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "0dc6c1c0eea501524e6e549e14b64d151e8bd161b40bcc988ea966b2d0464474",
+        "tickets": "773dd7f9299944fcde312c3f81ebaab1a5f27f0de938d3737bec6c8597a27975",
+        "elapsedMs": 31711,
+        "states": 31,
+        "repeated": 0,
+        "continued": 21,
+        "maxPrefix": 8
+      },
+      {
+        "level": 3,
+        "actions": 240,
+        "undo": 0,
+        "reset": 0,
+        "won": false,
+        "trace": "324aaeb2e6a89def7252fcf859942285cc193ae4653906022a6b8d558be513c5",
+        "tickets": "dded034818c77f9676cc328cdf5b89ebf914190d1c2be479771daf3347dbd47d",
+        "elapsedMs": 246687,
+        "states": 146,
+        "repeated": 70,
+        "continued": 61,
+        "maxPrefix": 15
+      }
+    ],
+    "first": {
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:46:frame:398e3ed79d87fa78",
+      "index": 0,
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "plan": "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:46:frame:398e3ed79d87fa78",
+      "family": "sic_observed_actor_composition",
+      "strategy": "bring_actors_to_joint_destinations",
+      "level": 2,
+      "action": {
+        "id": 2
+      },
+      "declared": "bring_actors_to_joint_destinations",
+      "questions": [
+        "C08",
+        "C14"
+      ]
+    },
+    "admission": {
+      "kind": "propose",
+      "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:46:frame:398e3ed79d87fa78",
+      "gate": {
+        "cell": 266,
+        "control": 390,
+        "rim": 7,
+        "accent": 10,
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:46:frame:398e3ed79d87fa78"
+      },
+      "from": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:46:frame:398e3ed79d87fa78",
+      "models": [
+        [
+          "exchange"
+        ],
+        [
+          "collective"
+        ]
+      ],
+      "proofs": [
+        [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:0ca4e2fc2842378d"
+        ],
+        [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:370e6d21c1c9f0d0",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:30:frame:3003867dbdcebc46"
+        ]
+      ],
+      "position": {
+        "active": 0,
+        "state": {
+          "actors": [
+            194,
+            516
+          ],
+          "reflectors": [],
+          "supports": [],
+          "loads": [
+            388
+          ]
+        }
+      }
+    },
+    "firstGuard": {
+      "kind": "guard",
+      "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:46:frame:398e3ed79d87fa78",
+      "gate": {
+        "cell": 266,
+        "control": 390,
+        "rim": 7,
+        "accent": 10,
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:46:frame:398e3ed79d87fa78"
+      },
+      "from": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:46:frame:398e3ed79d87fa78",
+      "models": [
+        [
+          "exchange"
+        ],
+        [
+          "collective"
+        ]
+      ],
+      "proofs": [
+        [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:0ca4e2fc2842378d"
+        ],
+        [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:370e6d21c1c9f0d0",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:30:frame:3003867dbdcebc46"
+        ]
+      ],
+      "position": {
+        "active": 0,
+        "state": {
+          "actors": [
+            194,
+            516
+          ],
+          "reflectors": [],
+          "supports": [],
+          "loads": [
+            388
+          ]
+        }
+      },
+      "refs": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:46:frame:398e3ed79d87fa78",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:0ca4e2fc2842378d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:370e6d21c1c9f0d0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:30:frame:3003867dbdcebc46",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:55274ab008ab0c14",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:32:frame:ccae877ab9e5a276",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:40:frame:f2614aca4a80afa9"
+      ]
+    },
+    "press": {
+      "kind": "return",
+      "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:65:frame:d6bd50e2da1e2d5e",
+      "gate": {
+        "accent": 10,
+        "cell": 266,
+        "control": 390,
+        "rim": 7,
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:46:frame:398e3ed79d87fa78",
+        "opened": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:65:frame:d6bd50e2da1e2d5e"
+      },
+      "from": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:46:frame:398e3ed79d87fa78",
+      "models": [
+        [
+          "exchange"
+        ],
+        [
+          "collective"
+        ]
+      ],
+      "proofs": [
+        [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:0ca4e2fc2842378d"
+        ],
+        [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:370e6d21c1c9f0d0",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:30:frame:3003867dbdcebc46"
+        ]
+      ],
+      "position": {
+        "state": {
+          "actors": [
+            390,
+            265
+          ],
+          "loads": [
+            198
+          ],
+          "supports": [],
+          "reflectors": []
+        },
+        "active": 0
+      }
+    },
+    "holding": {
+      "kind": "return",
+      "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:66:frame:f69e333db3fd4acd",
+      "gate": {
+        "accent": 10,
+        "cell": 266,
+        "control": 390,
+        "opened": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:65:frame:d6bd50e2da1e2d5e",
+        "rim": 7,
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:46:frame:398e3ed79d87fa78"
+      },
+      "from": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:46:frame:398e3ed79d87fa78",
+      "models": [
+        [
+          "exchange"
+        ],
+        [
+          "collective"
+        ]
+      ],
+      "proofs": [
+        [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:0ca4e2fc2842378d"
+        ],
+        [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:370e6d21c1c9f0d0",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:30:frame:3003867dbdcebc46"
+        ]
+      ],
+      "position": {
+        "state": {
+          "actors": [
+            198,
+            265
+          ],
+          "loads": [
+            390
+          ],
+          "supports": [],
+          "reflectors": []
+        },
+        "active": 0
+      }
+    },
+    "crossing": [
+      {
+        "at": 23,
+        "command": {
+          "id": 4
+        },
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:69:frame:d725d2e93253685c",
+        "actor": 1
+      },
+      {
+        "at": 26,
+        "command": {
+          "id": 4
+        },
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:72:frame:9864ed665fd69960",
+        "actor": 0
+      }
+    ],
+    "previousRepeated": 152
+  },
+  {
+    "code": "SS13",
+    "revision": "0283c84c077a8ab63086904c52b239e74a428e4b",
+    "credit": 2,
+    "reason": "level_action_budget",
+    "cap": 240,
+    "peakKiB": 2634752,
+    "levels": [
+      {
+        "level": 1,
+        "actions": 49,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "d4aadd2879749f6e97e2a43d637c65ed996d574d69277ab6c5a3895845ba295d",
+        "tickets": "43dfcfff457f8313cc779cbb1a3d9d10af52f05d6f22539ba509ced06c9edcfc",
+        "elapsedMs": 15553,
+        "states": 49,
+        "repeated": 0,
+        "continued": 29,
+        "maxPrefix": 12
+      },
+      {
+        "level": 2,
+        "actions": 115,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "3451e0b7ee33af767601814b2d9c99b45a97cc25004a611caf2bfe6736a58823",
+        "tickets": "bc37ebf28bfc52e143ceb238063fdce1fce4f7af30a47ff7ea801eed28cfed03",
+        "elapsedMs": 92494,
+        "states": 103,
+        "repeated": 2,
+        "continued": 55,
+        "maxPrefix": 10
+      },
+      {
+        "level": 3,
+        "actions": 240,
+        "undo": 0,
+        "reset": 0,
+        "won": false,
+        "trace": "ce645181a8247facb60844d21f0ab70d68f23308f430618ea50c07ba1a7d5445",
+        "tickets": "887254088fc5a50e11695bd8f090901ad5f339538f5780c3a3b6d76e0ccd6b45",
+        "elapsedMs": 246934,
+        "states": 161,
+        "repeated": 36,
+        "continued": 112,
+        "maxPrefix": 13
+      }
+    ],
+    "first": {
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:50:frame:30ee2eda47dd3bc4",
+      "index": 0,
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "plan": "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:50:frame:30ee2eda47dd3bc4",
+      "family": "sic_observed_actor_composition",
+      "strategy": "calibrate_actor_action",
+      "level": 2,
+      "action": {
+        "id": 1
+      },
+      "declared": "calibrate_actor_action",
+      "questions": [
+        "C08",
+        "C14"
+      ]
+    },
+    "admission": {
+      "kind": "failed",
+      "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:50:frame:30ee2eda47dd3bc4",
+      "gate": {
+        "cell": 652,
+        "control": 459,
+        "rim": 7,
+        "accent": 14,
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:50:frame:30ee2eda47dd3bc4"
+      },
+      "from": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:50:frame:30ee2eda47dd3bc4",
+      "models": [
+        [
+          "pull"
+        ],
+        [
+          "exchange"
+        ]
+      ],
+      "proofs": [
+        [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:fbe99a268e644147",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:7:frame:8de9860f0141f4ec",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:9:frame:da865332fd5d8176"
+        ],
+        [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:3d122f29d9bb1631"
+        ]
+      ],
+      "position": {
+        "active": 0,
+        "state": {
+          "actors": [
+            517,
+            582
+          ],
+          "reflectors": [
+            454
+          ],
+          "supports": [],
+          "loads": [
+            588
+          ]
+        }
+      }
+    }
+  }
+]

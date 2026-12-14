@@ -80,6 +80,8 @@ Une cohérence ouvre une question à partir de faits visibles. Un principe indiq
 
 [RS-08G](rs08g/README.md) · Depuis L1, SS15 crédite un niveau en 45 gestes et SS13 deux en 49 puis 115 gestes. Retirer C13 ou C14 modifie le premier choix sur les deux scènes. Avec les mêmes prévisions, la comparaison directe reproduit les deux L1 à l’identique. Les trois crédits existaient dans les pilotes. Le L2 de SS13 relève des stratégies existantes.
 
+[RS-08H](rs08h/README.md) · SS15 gagne son L2 en 31 gestes, soit 76 depuis L1. Le retrait de C08 ou d’une preuve de rôle retire la proposition initiale du nouveau lecteur. SS13 garde ses deux niveaux en 164 gestes. Les deux L3 atteignent le plafond.
+
 ## Lecture rapide
 
 - [RS-06M](rs06m/README.md) mesure les 28 conditions codées sur les 111 jeux. Le suivi historique de M rattache 8 cohérences à 137 gestes sur 10 jeux. Le retrait local modifie 42 choix distincts sur 43 comparés dans 6 jeux. Aucun gain individuel ne peut être déduit pour les 20 autres cohérences.
