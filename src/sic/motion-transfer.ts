@@ -222,7 +222,7 @@ export function transferMotion(
     inherited: memory.boundary,
   };
 }
-export const coveredMotionSite = (s: RelayState, n: number) => s.actors.includes(n) || s.loads.includes(n);
+export const coveredMotionSite = weighted;
 export function gateMatches(m: MotionStudy, p: RelayState, rows: NativeRows, probe?: PressureTest) {
   return (m.gates ?? []).every((gate) => {
     if (gate.group) {
@@ -307,7 +307,7 @@ export function observeRelease(
   });
   if (measured) return { before: m.latest, after, control, cell: gate.cell, outcome: measured[0]! };
 }
-function visibleGate(m: MotionStudy, gate: MotionGate, rows: NativeRows) {
+export function visibleGate(m: MotionStudy, gate: MotionGate, rows: NativeRows) {
   const { phase, pitch, floor } = m.shape;
   const x = phase[0] + (gate.cell % 64) * pitch,
     y = phase[1] + (gate.cell >> 6) * pitch;

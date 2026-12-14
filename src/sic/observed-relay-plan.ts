@@ -5,7 +5,7 @@ import { minimumAssignment } from './minimum-assignment.ts';
  * This module receives a visible scene and control hypotheses. Only the caller
  * can release a command, after binding it to a fresh observation. */
 export type RelayMotion = { action: string; axis: number };
-export type RelayState = { actors: number[]; loads: number[]; reflectors: number[]; supports: number[]; subjects?: number[] };
+export type RelayState = { actors: number[]; loads: number[]; reflectors: number[]; supports: number[]; seated?: number; subjects?: number[] };
 export type RelayStep = { actor: number; action: string; before: RelayState; after: RelayState; projected: number[] };
 export type RelayPlatform = { cell:number; control:number; activeWhenPressed:boolean };
 type Gate = { cell: number; closedWhenPressed: boolean; control?: number; opensWhen?:(s:RelayState)=>boolean };
@@ -71,7 +71,7 @@ export const relayPlatformAvailable=(mark:RelayPlatform,s:RelayState)=>occupied(
 const stands = (m:RelayModel,s:RelayState,p:number) => m.floor.has(p)||s.supports.includes(p)
   ||!!m.platforms?.some(mark=>mark.cell===p&&relayPlatformAvailable(mark,s));
 const sorted=(xs:number[])=>xs.sort((a,b)=>a-b);
-const signature=(s:RelayState)=>[...s.actors,-1,...s.reflectors,-1,...s.loads,-1,...s.supports,-1,...(s.subjects??[])].join(',');
+const signature=(s:RelayState)=>[...s.actors,-1,...s.reflectors,-1,...s.loads,-1,...s.supports,-1,...(s.subjects??[]),...(s.seated===undefined?[]:[-1,s.seated])].join(',');
 export function relayTransitionKey(state: RelayState, actor: number, action: string, after?: RelayState) {
   return JSON.stringify(after ? [signature(state), actor, action, signature(after)] : [signature(state), actor, action]);
 }
@@ -92,6 +92,7 @@ function shift(m:RelayModel,before:RelayState,moves:ReadonlyMap<number,number>,s
     first=end;
   }
   const after:RelayState={actors:before.actors.map(position),loads:before.loads.map(position),reflectors,
+    ...(before.seated!==undefined&&reflectors.includes(before.seated)?{seated:before.seated}:{}),
     supports:before.supports.map(cell=>supportMoves?.get(cell)??cell),
     ...(before.subjects?{subjects:sorted(before.subjects.map(position))}:{})};
   if(m.heldBy&&after.actors[m.heldBy.actor]!==m.heldBy.cell)return;

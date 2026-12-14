@@ -7307,6 +7307,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         if(sequence){
           const active=study.inks[study.position.active]!;
           const evidence=[...new Set([o.observation_ref,study.initial,...study.proofs.flat(),
+            ...(sequence[0]?.contact?.refs??[]),...(study.contactResult?[study.contactResult.source,study.contactResult.after]:[]),
             ...(sequence[0]?.reuse?.refs??[]),...(sequence[0]?.corner?.refs??[]),...(study.corner?.tested?[study.corner.tested]:[]),
             ...(study.inherited?[study.inherited,...study.directions]:[]),
             ...(study.gates??[]).flatMap(g=>[...(g.group?.proofs??[]),...(g.opened?[g.opened]:[]),...(g.closed?[g.closed]:[])]),

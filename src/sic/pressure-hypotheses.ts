@@ -14,7 +14,8 @@ export type PressureGroup = {
   proofs: string[];
   samples: JointSample[];
 };
-export const weighted = (s: RelayState, c: number) => s.actors.includes(c) || s.loads.includes(c);
+export const weighted = (s: RelayState, c: number) =>
+  s.actors.includes(c) || s.loads.includes(c) || (s.seated === c && s.reflectors.includes(c));
 const holds = (rule: Rule, state: RelayState) =>
   rule.sites.filter((n) => weighted(state, n)).length >= rule.count;
 function sample(sites: number[], state: RelayState, open: boolean, ref: string): JointSample {

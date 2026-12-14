@@ -27,7 +27,7 @@ export type CornerStudy = Corner & { observed: string; tested?: string; exchange
 export type CornerTest = { kind: 'image' | 'turn'; corner: Corner; refs: string[] };
 
 const neighbors = [-64, 64, -1, 1];
-function tile(m: MotionStudy, rows: NativeRows, n: number) {
+export function tile(m: MotionStudy, rows: NativeRows, n: number) {
   const { phase, pitch } = m.shape;
   const x = phase[0] + (n % 64) * pitch,
     y = phase[1] + (n >> 6) * pitch;

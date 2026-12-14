@@ -6,6 +6,15 @@ import {
   type CornerStudy,
   type CornerTest,
 } from './motion-corner.ts';
+import {
+  contactRoute,
+  stillAvailable,
+  contactOutcome,
+  contactPressure,
+  traceContact,
+  type ContactTrial,
+} from './motion-contact.ts';
+import { tile } from './motion-corner.ts';
 import { trackProjection, reuseProjection, type ProjectionMemory } from './inner-voice-projection.ts';
 import type { NativeExecution, NativeObservation, NativeRows } from '../logos-engine/v6-native-types.ts';
 import {
@@ -71,6 +80,7 @@ export type MotionInstruction = {
   trial?: ReleaseTrial;
   pressure?: PressureTest;
   corner?: CornerTest;
+  contact?: ContactTrial;
   reuse?: { reader: 'motion' | 'relay'; refs: string[] };
   from: number;
   to: number;
@@ -104,6 +114,13 @@ export type MotionStudy = {
   corner?: CornerStudy;
   projection?: ProjectionMemory;
   rejectedCorner?: string;
+  contactResult?: {
+    source: string;
+    after: string;
+    outcome: string;
+    gateOpened: boolean;
+    trace?: { index: number; steps: number };
+  };
   occluded?: string;
   suspended?: true;
 };
@@ -173,6 +190,7 @@ export function readMotion(m: MotionStudy, rows: NativeRows) {
       loads: loads.sort(sort),
       supports: supports.sort(sort),
       reflectors: m.position.state.reflectors,
+      ...(m.position.state.seated !== undefined ? { seated: m.position.state.seated } : {}),
     },
   };
 }
@@ -282,6 +300,15 @@ export function admitMotion(m: MotionStudy, s: MotionInstruction, rows: NativeRo
   if (s.pressure && (s.pressure.source !== m.latest || s.pressure.input !== s.input)) return false;
   if (s.trial && (s.trial.question.source !== m.latest || s.trial.operation !== s.input)) return false;
   if (s.corner && !sameCorner(m, rows, s.corner.corner)) return false;
+  if (
+    s.contact &&
+    (!stillAvailable(m, s.contact, rows) ||
+      (s.contact.cost === 1 &&
+        (s.contact.link.source !== m.latest ||
+          s.input !== s.contact.input ||
+          s.to !== s.contact.link.control.cell)))
+  )
+    return false;
   const visible =
     s.corner?.kind === 'image'
       ? contours({ ...m, contour: s.corner.corner.contour }, rows, s.targets)
@@ -423,6 +450,25 @@ export async function nextMotion(
       route = await search();
     }
     if (!route?.length) {
+      const probeContact = contactRoute(m, o, rows, model, remaining);
+      if (probeContact) {
+        const { route: steps, trial } = probeContact;
+        // Reopen the experiment at contact on a fresh observation.
+        const prefix = issueMotion(
+          m,
+          o,
+          rows,
+          remaining,
+          model,
+          steps.length > 1 ? steps.slice(0, -1) : steps,
+        );
+        if (prefix?.length)
+          return prefix.map((step) => ({
+            ...step,
+            contact: trial,
+            contrast: trial.cost === 1 || step.contrast,
+          }));
+      }
       const triggers = o.available_action_refs.filter(
         (a) => a !== 'ACTION6' && !m.controls.some((c) => c.action === a),
       );
@@ -564,13 +610,29 @@ function issueMotion(
 function testedPressure(s: MotionInstruction, observed: string) {
   return (s.corner || s.reuse) && observed !== s.expected ? undefined : s.pressure;
 }
+function readReturn(m: MotionStudy, s: MotionInstruction, rows: NativeRows) {
+  const t = s.contact;
+  if (!t || t.cost !== 1) return { p: readMotion(m, rows) };
+  if (t.input !== s.input || t.link.control.cell !== s.to) return {};
+  const p = readMotion({ ...m, corner: undefined }, rows);
+  if (!p || pose(p) !== s.expected) return {};
+  const effect = contactOutcome(m, t, p.state.actors[s.actor]!, rows);
+  if (effect === 'stationary') return { p, effect };
+  if (effect !== 'translation') return {};
+  const pressure = contactPressure(m, t, s.actor, rows, p.state);
+  return {
+    p: { ...p, state: pressure?.after ?? { ...p.state, reflectors: [t.link.gap.cell] } },
+    test: pressure?.test,
+    effect,
+  };
+}
 export function checkMotion(m: MotionStudy, s: MotionInstruction, rows: NativeRows, won: boolean) {
   if (won) return { matched: true, seal_prefix: true, reason: 'official_boundary' };
-  const p = readMotion(m, rows);
+  const { p, test } = readReturn(m, s, rows);
   const matched =
     !!p &&
     (!s.corner || sameCorner(m, rows, s.corner.corner)) &&
-    gateMatches(m, p.state, rows, testedPressure(s, pose(p))) &&
+    gateMatches(m, p.state, rows, test ?? testedPressure(s, pose(p))) &&
     (s.selection ? pose(p) === s.expected : s.forecasts.some((f) => f.outcome === pose(p)));
   return {
     matched,
@@ -666,7 +728,7 @@ export function recordMotion(
 ) {
   const before = b.observation_ref,
     after = a.observation_ref,
-    p = readMotion(m, rows);
+    { p, test, effect } = readReturn(m, s, rows);
   if (
     m.latest !== before ||
     before === after ||
@@ -686,7 +748,7 @@ export function recordMotion(
     }
     m.release = answer;
   }
-  const pressure = testedPressure(s, pose(p));
+  const pressure = test ?? testedPressure(s, pose(p));
   if ((s.corner && !sameCorner(m, rows, s.corner.corner)) || !gateMatches(m, p.state, rows, pressure)) {
     m.suspended = true;
     return;
@@ -765,6 +827,17 @@ export function recordMotion(
       if (p.state.actors.includes(site.cell) && !site.crossed) site.crossed = after;
     }
   if (!m.suspended && pressure && !recordPressure(m, pressure, p.state, rows, after)) m.suspended = true;
+  if (!m.suspended && s.contact && effect && m.corner) {
+    m.contactResult = { source: before, after, outcome: effect, gateOpened: !!test };
+    if (effect === 'translation') {
+      const trace = traceContact(m, s.contact, frames, after, rows);
+      if (trace) m.contactResult.trace = trace;
+      const pivot = s.contact.link.gap.cell;
+      m.corner = { ...m.corner, pivot, pixels: tile(m, rows, pivot) };
+      // The old footprint may have concealed an obstacle.
+      delete m.projection;
+    }
+  }
   if (!m.suspended)
     for (const gate of m.gates ?? []) {
       if (gate.group) continue;
