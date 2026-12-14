@@ -48,7 +48,9 @@
 
 **[RS-06N · La preuve change-t-elle la commande ?](rs06n/README.md)** · Retirer la transition source à la lecture de l’essai sélectif coûte cinq gestes sur COMB et treize sur TEQU. Les 18 gestes étaient acquis dans J. La première divergence survient dans les deux cas avec une seule option du lecteur. Quatre conditions suffisent à reproduire l’admission sur les faits de ce lecteur, avec sept contre-exemples si les règles peuvent être retirées indépendamment.
 
-**Objectif suivant · RS-06O** · Remplacer la liste fixe de sept conditions du lecteur sélectif par une justification calculée à partir des faits minimaux. Rendre visibles les conditions déduites d’une autre, préserver les explications indépendantes et les prédictions réfutables. Comparer au témoin informé, tester une source manquante ou étrangère et une troisième représentation. Préférer le calcul commun à égalité de coût et de protection.
+**[RS-06O · Justifier les conditions minimales](rs06o/README.md)** · Le moteur calcule les implications locales et respecte les retraits explicites. Accord sur 32 768 comparaisons. Sur COMB et TEQU, 12 crédits en 178 gestes. Sur deux rangées synthétiques, trois gestes avec preuve et quatre sans. Après un effet ambigu, une nouvelle proposition justifiée reste sans suite.
+
+**Objectif suivant · RS-06P** · Distinguer une commande déjà essayée sans effet d’une commande déjà essayée dans la scène actuelle. Sur le retour ambigu de O, expliquer pourquoi la preuve du geste 4 ne change pas le geste 5. Comparer au choix direct à coût égal, contrôler le refus après contradiction et vérifier sur une autre disposition.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

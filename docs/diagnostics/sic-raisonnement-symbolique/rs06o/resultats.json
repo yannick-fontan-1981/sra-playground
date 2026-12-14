@@ -1,0 +1,216 @@
+[
+  {
+    "code": "COMB",
+    "trace": "57da35f793e781db8ff5cfd7112d68d7b69de954b223c9dd79c8b82dba44899d",
+    "levels": [
+      3,
+      7,
+      11,
+      15,
+      23,
+      26
+    ],
+    "total": 85,
+    "proposals": 79,
+    "confirmed": 73,
+    "credits": 6,
+    "sample": {
+      "reader": "settings",
+      "source": {
+        "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:a188f019a6b99b2b",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:71b21a301a92f194",
+        "command": "ACTION1"
+      },
+      "rules": [
+        "C01",
+        "C02",
+        "C08",
+        "C11",
+        "C13",
+        "C24",
+        "C25"
+      ],
+      "premises": {
+        "basis": [
+          {
+            "id": "C02",
+            "facts": [
+              "correspondence",
+              "incomplete"
+            ]
+          },
+          {
+            "id": "C11",
+            "facts": [
+              "isolated",
+              "intervention",
+              "linked"
+            ]
+          },
+          {
+            "id": "C13",
+            "facts": [
+              "contrast"
+            ]
+          },
+          {
+            "id": "C25",
+            "facts": [
+              "linked",
+              "retained"
+            ]
+          }
+        ],
+        "derived": [
+          {
+            "id": "C01",
+            "from": [
+              "C02"
+            ]
+          },
+          {
+            "id": "C08",
+            "from": [
+              "C11"
+            ]
+          },
+          {
+            "id": "C24",
+            "from": [
+              "C11",
+              "C25"
+            ]
+          }
+        ]
+      },
+      "supported": [
+        "C08",
+        "C11",
+        "C13",
+        "C24",
+        "C25"
+      ],
+      "independent": [
+        "C01",
+        "C02"
+      ],
+      "withProof": "ACTION6:38,20",
+      "withoutProof": null,
+      "predicts": {
+        "axis": 1,
+        "value": 8,
+        "protect": 0,
+        "retained": 9
+      },
+      "from": 1,
+      "producer": "sic_public_input_exploration"
+    }
+  },
+  {
+    "code": "TEQU",
+    "trace": "3584371315064fd0b5c1f7e3a2602a91899c95198adcf56f396dd113f7bd6271",
+    "levels": [
+      8,
+      17,
+      19,
+      18,
+      13,
+      18
+    ],
+    "total": 93,
+    "proposals": 5,
+    "confirmed": 5,
+    "credits": 0,
+    "sample": {
+      "reader": "supports",
+      "source": {
+        "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:12:frame:7d36a9a80d09507c",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:13:frame:2ad83f72e867bd89",
+        "command": "ACTION2"
+      },
+      "rules": [
+        "C01",
+        "C02",
+        "C08",
+        "C11",
+        "C13",
+        "C24",
+        "C25"
+      ],
+      "premises": {
+        "basis": [
+          {
+            "id": "C02",
+            "facts": [
+              "correspondence",
+              "incomplete"
+            ]
+          },
+          {
+            "id": "C11",
+            "facts": [
+              "isolated",
+              "intervention",
+              "linked"
+            ]
+          },
+          {
+            "id": "C13",
+            "facts": [
+              "contrast"
+            ]
+          },
+          {
+            "id": "C25",
+            "facts": [
+              "linked",
+              "retained"
+            ]
+          }
+        ],
+        "derived": [
+          {
+            "id": "C01",
+            "from": [
+              "C02"
+            ]
+          },
+          {
+            "id": "C08",
+            "from": [
+              "C11"
+            ]
+          },
+          {
+            "id": "C24",
+            "from": [
+              "C11",
+              "C25"
+            ]
+          }
+        ]
+      },
+      "supported": [
+        "C08",
+        "C11",
+        "C13",
+        "C24",
+        "C25"
+      ],
+      "independent": [
+        "C01",
+        "C02"
+      ],
+      "withProof": "ACTION5",
+      "withoutProof": null,
+      "predicts": {
+        "axis": 2,
+        "value": 5,
+        "protect": 0,
+        "retained": 9
+      },
+      "from": 12,
+      "producer": "sic_verify_combined_marks"
+    }
+  }
+]
