@@ -1,0 +1,105 @@
+[
+  {
+    "game": "KEYD",
+    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:60:frame:8c863fe7d4af4494",
+    "at": 60,
+    "expected": [
+      1,
+      null
+    ],
+    "issued": [
+      1,
+      null
+    ],
+    "reader": "sic_verify_coupled_route",
+    "firstPhysicalChange": 62,
+    "levels": 2,
+    "actions": 72,
+    "reason": "level_wall_time_budget",
+    "stale": [
+      {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:60:frame:8c863fe7d4af4494",
+        "at": 10,
+        "actor": true,
+        "expectedEnergy": 13,
+        "reserve": 13,
+        "expected": "ACTION1"
+      },
+      {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:61:frame:634c4af3d181b44e",
+        "at": 10,
+        "actor": false,
+        "expectedEnergy": 13,
+        "reserve": 12,
+        "expected": "ACTION1"
+      }
+    ],
+    "firstCommands": {
+      "normal": [
+        1,
+        2,
+        5
+      ],
+      "without": [
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  {
+    "game": "TRCP",
+    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:55:frame:1835cc67effa5b1d",
+    "at": 55,
+    "expected": [
+      6,
+      {
+        "x": 24,
+        "y": 45
+      }
+    ],
+    "issued": [
+      6,
+      {
+        "x": 36,
+        "y": 25
+      }
+    ],
+    "reader": "sic_verify_channel_access",
+    "firstPhysicalChange": 55,
+    "levels": 3,
+    "actions": 91,
+    "reason": "target_levels_completed",
+    "full": {
+      "trace": "b5a80210ff4c118daa17bc9c3135b033d3ffecd28aae393f4cbf982d01f41bac",
+      "levels": 6,
+      "firstReader": {
+        "gestures": 54,
+        "boundaries": 2,
+        "changed": 52,
+        "colored": 52,
+        "connected": 52,
+        "sink": 4,
+        "reached": 4
+      },
+      "secondReader": {
+        "gestures": 186,
+        "boundaries": 4,
+        "changed": 182,
+        "colored": 182,
+        "connected": 182,
+        "sink": 15,
+        "reached": 15
+      },
+      "total": {
+        "gestures": 240,
+        "boundaries": 6,
+        "changed": 234,
+        "colored": 234,
+        "connected": 234,
+        "sink": 19,
+        "reached": 19
+      }
+    }
+  }
+]

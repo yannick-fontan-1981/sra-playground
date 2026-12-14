@@ -126,7 +126,9 @@
 
 **[RS-08A · Anticiper la compensation](rs08a/README.md)** · Sur SB26 et RECR, C18 prévoit les deux quantités avant le placement. 64 prévisions confirmées, 11 indéterminées. Les 23 décisions à plusieurs options donnent des bilans identiques. Les 14 niveaux conservent leurs 177 gestes.
 
-**Priorité · RS-08B** · C26, déblocage. Partir d’un accès indisponible et d’une commande qui lui paraît liée. Distinguer le changement d’aspect, l’accès devenu possible et le passage effectivement franchi. Sur TRCP et KEYD, comparer le premier choix et le repli quand on retire le lien. Vérifier si le moteur commun peut remplacer un calcul direct à coût égal.
+**[RS-08B · Faire dépendre les deux lecteurs de la question de déblocage](rs08b/README.md)** · TRCP conserve les 240 gestes de ses six niveaux. C26 couvre aussi les 54 premiers clics. Sur KEYD, retirer un lien laisse passer l’acteur par une autre stratégie, puis la mémoire d’inventaire devient périmée.
+
+**Priorité · RS-08C** · Réconcilier la position et l’inventaire après un geste effectué par une autre stratégie. Sur KEYD, reprendre après le même retrait au geste 60, contrôler la réserve, le contenu et la portée des preuves, puis vérifier le parcours intact.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

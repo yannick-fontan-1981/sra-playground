@@ -363,9 +363,9 @@ export async function chooseFallbackProjection(previous: FallbackProjectionMemor
       const plan = prior?.plan ?? (transfer?.kind === 'channel'
         ? await selectSeparatedLayout(rows, [], remaining, execution) : planDistinctChannels(rows, remaining));
       if (plan && (prior?.spent ?? 0) < plan.layout.reserve) {
-        const tile = nextChannelTile(rows, plan);
+        const tile = nextChannelTile(rows, plan, observation.observation_ref, center);
         const recalled = transfer?.kind === 'channel' && transfer.pitch === plan.layout.pitch ? transfer : null;
-        if (tile) return { command: click(center(tile.tile.box)), box: tile.tile.box, goal: tile.pair.to.box,
+        if (tile) return { command: click(tile.point), box: tile.tile.box, goal: tile.pair.to.box,
           label: evidence.length ? 'Open the next cell on the route to the matching endpoint' : 'Test whether selecting a closed cell opens a channel',
           explanation: explainChannelOpening(plan.layout, plan.threads, tile, rows, (prior?.spent ?? 0) > 0, observation.palette),
           choice: channelOpeningChoice(plan.layout, plan.threads, tile, rows, (prior?.spent ?? 0) > 0,
