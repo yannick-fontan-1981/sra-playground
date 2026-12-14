@@ -213,4 +213,6 @@ Les [expériences appariées](rs06a/README.md) de P29 et les révisions de P26 p
 
 ## Critère de décision pour la suite
 
+À connaissances et budget égaux, la parité suffit pour préférer une explication de portée plus générale. [08W](rs08w/README.md) atteint ce critère sur le trajet final de SS15 L4. La diversité des transferts et la couverture des usages à retirer restent des questions distinctes.
+
 Sur SS13 L5, le dessin change au geste 5. La branche expérimentale continue sur retour positif et suspend la suite sur retour masqué ou contraire. Le témoin direct atteint aussi le crédit en 38 gestes. Sur SS15 L4, la première porte écarte les modèles à un seul contrôle. La seconde laisse 64 explications. Tester le même raisonnement après gel sur un autre jeu est nécessaire pour parler de transfert indépendant. Comparer au témoin direct à connaissances et budget égaux. Préférer le calcul commun à égalité vérifiée.

@@ -14,6 +14,14 @@ Un niveau sert à éprouver une idée générale. [RS-08U](rs08u/README.md) mont
 | 32 principes | Quel calcul a été partagé par plusieurs usages ? Distinguer une fiche, un essai isolé et le remplacement effectif d’un calcul. |
 | Moteur commun | Quelle règle spécifique peut disparaître ? Comparer à connaissances et budget égaux. À performance égale, privilégier le calcul général et vérifier le retrait sur les parcours concernés. Signaler séparément le coût d’exploration et les répétitions sans information nouvelle. |
 
+### Quand remplacer une règle directe
+
+À connaissances, point de départ et budget égaux, **l’équivalence de résultat suffit** pour retenir une explication qui s’applique à davantage de situations. Le moteur commun n’a pas à battre une règle directe qui dispose déjà de la bonne explication. Une petite hausse du nombre de gestes peut se justifier par une expérience utile. La mesurer séparément et indiquer quel fait en est issu.
+
+1. Vérifier la parité sur les crédits et les effets attendus, puis comparer le coût. Deux trajets différents peuvent aboutir au même résultat.
+2. Éprouver la portée de la relation en changeant la disposition, les commandes et les signes. Vérifier la réaction aux contradictions.
+3. Distinguer une règle de production redondante d’un témoin de comparaison. Retirer le doublon après vérification des usages concernés. Conserver un témoin expérimental hors du chemin de décision quand il sert encore à contrôler l’équivalence.
+
 Le bilan distingue les résultats sur traces, les parties autonomes depuis L1 et les contrôles du catalogue. Une amélioration locale peut laisser le nombre de niveaux inchangé. Une explication formulée après le geste ne démontre pas qu’elle a servi au choix.
 
 **[RS-05O · Valeur du réemploi](rs05o/README.md)** · Les sept parcours passent de 26 à 28 crédits. SS13 L3 coûte 94 gestes après les 150 protégés. La prudence coûte un geste de plus et la recherche directe informée trouve aussi 94. SS15 L2 coûte 34 gestes après réajustement. [Mesures par niveau](rs05o/niveaux.csv) · [Vérification physique](rs05o/receipts.mjs) · [Interroger les preuves](rs05o/ask.mjs).
