@@ -28,6 +28,8 @@ Une cohérence ouvre une question à partir de faits visibles. Un principe indiq
 
 [RS-07G](rs07g/README.md) corrige le geste répété de HOLE. Avec la préparation habituelle suspendue, le relais revient à 5 gestes au lieu de 6. Le parcours normal garde ses 5 gestes. Le témoin en miroir contrôle aussi le rejet des sélections ambiguës ou périmées.
 
+[RS-07H](rs07h/README.md) · C01, C09 et C24 participent ensemble à une comparaison au geste 11 de SPOR. Une intervention indépendante départage question et priorité. Sur CATR cinq questions restent sans priorité. Les trois retraits de prémisses sont testés localement et le gain d’un geste sur SPOR est collectif.
+
 ## Lecture rapide
 
 - [RS-06M](rs06m/README.md) mesure les 28 conditions codées sur les 111 jeux. Le suivi historique de M rattache 8 cohérences à 137 gestes sur 10 jeux. Le retrait local modifie 42 choix distincts sur 43 comparés dans 6 jeux. Aucun gain individuel ne peut être déduit pour les 20 autres cohérences.

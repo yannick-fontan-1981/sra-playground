@@ -1,3 +1,4 @@
+import { effectHandoff } from './effect-handoff.ts';
 import { opportunity, type AccessQuestion } from './access-questions.ts';
 import { preparationOrder } from './preparation-order.ts';
 import { legendRecolorRegionChoice } from './choice-legend-recolor-rationale.ts';
@@ -238,11 +239,8 @@ export function createSicLegendRecolor(family = legendRecolorId): NativeFamily<P
     observePublicOutcome(before, after, command, first, second) {
       // A different planner can prepare our next action. Only reuse a
       // witnessed selection immediately following our own known scene.
-      if (!state || state.stopped || state.epoch !== before.level_epoch || before.level_epoch !== after.level_epoch
-        || before.state !== after.state || before.levels_completed !== after.levels_completed
-        || state.evidence.at(-1) !== before.observation_ref || !after.observation_ref
-        || before.observation_ref === after.observation_ref || command.action_ref !== 'ACTION6'
-        || !before.available_action_refs.includes('ACTION6') || !after.available_action_refs.includes('ACTION6')) return;
+      if (!state || state.stopped || state.epoch !== before.level_epoch
+        || state.evidence.at(-1) !== before.observation_ref || command.action_ref !== 'ACTION6') return;
       const { x, y } = command.data ?? {};
       if (x === undefined || y === undefined) return;
       const { scene } = state;
@@ -262,6 +260,11 @@ export function createSicLegendRecolor(family = legendRecolorId): NativeFamily<P
             && (i === l-1 || i === r+1 || j === t-1 || j === b+1))) return;
         }
       }
+      const selected = 'selection/' + to;
+      if (!scene.bodies.some(body => body.target === to && body.cells.some(p => at(second, p) !== body.target)
+        && effectHandoff(before, after, command.action_ref, selected,
+          { action: 'ACTION6', needs: 'selection/' + body.target, fact: selected },
+          { fact: selected, ref: after.observation_ref }))) return;
       state = { ...state, active: to, selectionRef: after.observation_ref,
         evidence: [...state.evidence.slice(-4), after.observation_ref] };
     },

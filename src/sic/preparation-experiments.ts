@@ -2,7 +2,7 @@ import { assessLocal, canCompareAnotherPreparation, continuationAt, demonstrated
 import { hasExperimentOpportunity, recordReturn, type ReturnHistory } from './experiment-arbitration.ts';
 import {newCursorMemory,recordCursorTrial,type CursorMemory,type CursorTrial} from './marked-cursor-selection.ts';
 
-import { nextConfiguration, newConfigurationMemory, observeConfiguration, type ConfigurationMemory, type ConfigurationTrial } from './configuration-trials.ts';
+import { prioritizeComparison, transferredComparison, nextConfiguration, newConfigurationMemory, observeConfiguration, type ConfigurationMemory, type ConfigurationTrial } from './configuration-trials.ts';
 import {searchForMissingCue,type CueTest} from './seek-missing-preview.ts';
 import {equalPose,readGroup,type RelativeMemory} from './relative-motion-learning.ts';
 import {continueRelativePlan,relativeReceipt,type RelativeTrial} from './relative-motion-plan.ts';
@@ -265,6 +265,7 @@ export type Memory = {
   relativeMotion?: RelativeMemory;
   configurations?: ConfigurationMemory;
   configurationOpportunity?: boolean;
+  comparison?: ConfigurationTrial;
   localCapacity?: LocalMemory;
   localCarry?: LocalMemory;
   returnHistory?: ReturnHistory;
@@ -906,7 +907,9 @@ export function selectExperiment(
   if (configurationOpportunity && rows && m.configurations && !m.pending && !m.space.active &&
       !m.equations.active && !m.occupancy?.active && !m.territory?.active && !m.frames?.active &&
       !established?.cue && !established?.mechanism && !established?.witnessedPreview && !established?.terminalContact) {
-    const plan = nextConfiguration(m.configurations, rows, o.available_action_refs);
+    const plan = m.comparison
+      ? (m.comparison.questions?.[0]?.source===o.observation_ref ? m.comparison : null)
+      : nextConfiguration(m.configurations, rows, o.available_action_refs);
     if (plan) return { phase:'testConfiguration', origin:m.scenes.indexOf(sceneKey(o)), a:plan.action, b:plan.action,
       rule:'test_an_unseen_configuration_of_observed_controls', configurationTrial:plan, refs:[] };
   }
@@ -963,10 +966,17 @@ export function recordExperiment(
   const sameBoard=b.level_epoch===a.level_epoch && a.levels_completed===b.levels_completed && b.state===a.state;
   const placementResult=m.landmarkMemory && sameBoard && (x?.landmark||x?.cursorTrial||m.landmarkMemory.handoff)
     ? observePlacement(m.landmarkMemory,x?.landmark,visualLayout(a,next),cursorResult,x?.cursorTrial,visualLayout(b,rows),m.cursorSelection?.pending,a.observation_ref,next):undefined;
+  delete m.comparison;
   if (sameBoard) {
     const configurations=m.configurations??=newConfigurationMemory();
     const trial=x?.configurationTrial;
+    const count=configurations.factors.length;
     observeConfiguration(configurations,rows,next,op,a.observation_ref,trial);
+    if(!x && configurations.factors.length>count) {
+      const comparison=transferredComparison(configurations,b,a,rows,next,op);
+      const priority=comparison && prioritizeComparison(comparison,op,b,local.steps.at(-1));
+      if(priority)m.comparison=priority;
+    }
     // Start searching after an observed failure to change the board. Continue
     // while successive commands implement the configuration being tested.
     m.configurationOpportunity=trial

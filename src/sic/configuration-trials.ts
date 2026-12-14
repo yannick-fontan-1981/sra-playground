@@ -1,9 +1,12 @@
-import type { NativeRows } from '../logos-engine/v6-native-types.ts';
+import { effectHandoff } from './effect-handoff.ts';
+import { expectationFor } from './expected-coherences.ts';
+import type { AccessQuestion } from './access-questions.ts';
+import type { NativeObservation, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { clickSite, type Site } from './local-response.ts';
 
 type Factor = { action: string; site: Site; values: [number,number]; forward: string; reverse?: string };
 export type ConfigurationMemory = { factors: Factor[]; visited: string[]; failures: string[] };
-export type ConfigurationTrial = { action: string; from: string; expected: string; target: string; evidence: string[] };
+export type ConfigurationTrial = { action: string; from: string; expected: string; target: string; evidence: string[]; questions?: AccessQuestion[] };
 export const newConfigurationMemory = (): ConfigurationMemory => ({factors:[],visited:[],failures:[]});
 const bitAt = (rows: NativeRows, factor: Factor) => factor.values.indexOf(rows[factor.site[1]]?.[factor.site[0]] ?? -1);
 function configuration(factors: Factor[], rows: NativeRows): string | null {
@@ -54,6 +57,40 @@ export function observeConfiguration(m: ConfigurationMemory, before: NativeRows,
     const mask=configuration(m.factors,rows);
     if(mask!==null)remember(m.visited,mask);
   }
+}
+
+// A second local change makes a comparison possible without first spending
+// a command on an unrelated failure. Require exactly one matching partner.
+// The reverse transition remains a hypothesis, even for identical marks.
+export function transferredComparison(m:ConfigurationMemory, before:NativeObservation, after:NativeObservation,
+  rows:NativeRows, next:NativeRows, action:string):ConfigurationTrial|undefined {
+  const last=m.factors.at(-1);
+  if (!last || m.factors.length<2 || last.action!==action || last.forward!==after.observation_ref ||
+      bitAt(rows,last)!==0 || bitAt(next,last)!==1) return;
+  const partners=m.factors.filter(f=>f!==last && bitAt(rows,f)===1 && bitAt(next,f)===1 &&
+    f.values[0]===last.values[0] && f.values[1]===last.values[1]);
+  const prior=partners[0];
+  if (partners.length!==1 || !prior || prior.forward===last.forward) return;
+  const plan=nextConfiguration(m,next,after.available_action_refs);
+  if (!plan || plan.action!==prior.action || plan.target!==plan.expected) return;
+  const match=expectationFor('C01',after.observation_ref,['marque',prior.site.join(','),prior.values.join('/')],
+    ['marque',last.site.join(','),last.values.join('/')]);
+  const questions=effectHandoff(before,after,action,'compare/'+configuration(m.factors,next),
+    {action:plan.action,needs:'compare/'+plan.from,fact:plan.action},
+    {fact:prior.action,ref:prior.forward});
+  if (match && questions) return {...plan, questions:[match,...questions]};
+}
+
+// A plausible pair alone does not justify interrupting a productive run.
+// Prefer the comparison only if another intervention left the first effect
+// intact on the scene immediately preceding the new opening.
+export function prioritizeComparison(plan: ConfigurationTrial, producer: string, before: NativeObservation,
+  control?: {from:string; to:string; op:string; ref:string}): ConfigurationTrial | undefined {
+  if (!control || !control.ref || control.ref!==before.observation_ref ||
+      control.from!==before.frame_hash || control.to!==before.frame_hash ||
+      control.op===producer || control.op===plan.action || control.op==='RESET' || control.op==='ACTION7' ||
+      plan.evidence.includes(control.ref)) return;
+  return {...plan,evidence:[...plan.evidence,control.ref]};
 }
 
 export function nextConfiguration(m:ConfigurationMemory, rows:NativeRows, available:readonly string[]):ConfigurationTrial|null {

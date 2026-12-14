@@ -86,7 +86,9 @@
 
 **[RS-07G · Sélection partagée](rs07g/README.md)** · La sélection du geste 4 est reconnue malgré le changement de stratégie. C09 peut proposer la peinture au geste 5. Le parcours de repli revient de 6 à 5 gestes et le moteur normal conserve son empreinte.
 
-**Priorité · RS-07H** · Isoler les conditions communes de reprise d’un effet entre lecteurs différents. Partir des preuves de HOLE, rechercher un second mécanisme où la préparation est attestée mais oubliée, vérifier le retrait de chaque preuve et comparer à une règle directe à information égale. Ne retirer un lecteur que si les chemins de repli et le résultat restent couverts.
+**[RS-07H · Quand avancer un essai](rs07h/README.md)** · La correspondance, le nouvel accès et sa source (C01, C09, C24) ouvrent une question. La priorité demande une intervention indépendante qui a préservé le premier effet. SPOR passe de 121 à 120 gestes, CATR conserve ses six niveaux en 119 gestes après correction. Même décision qu’une règle directe avec les mêmes indices.
+
+**Priorité · RS-07I** · Quand un essai contredit l’inversion annoncée tout en modifiant la scène, départager maintien et inversion sur le second site. Conserver les preuves indépendantes, vérifier la prévision sur le retour et comparer à la règle directe qui essaie l’autre commande. Contrôler SPOR en continu sans reprendre la priorité sur CATR.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 
