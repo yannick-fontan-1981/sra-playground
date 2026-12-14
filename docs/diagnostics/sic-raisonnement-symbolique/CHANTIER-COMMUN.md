@@ -140,7 +140,9 @@
 
 **[RS-08H · Réemployer un rôle pour éprouver un appui](rs08h/README.md)** · SS15 gagne son L2 en 31 gestes, soit 76 depuis L1. Le retrait de C08 ou d’une preuve de rôle retire la proposition initiale du nouveau lecteur. SS13 garde ses deux niveaux en 164 gestes. Les deux L3 atteignent le plafond.
 
-**Priorité · RS-08I** · Distinguer les appuis simultanés sur SS15 et SS13 L3 depuis L1. Tester une dépendance déjà active, mesurer l’effet de son relâchement et préserver les autres preuves. Accepter les gestes qui départagent des hypothèses et mesurer leur coût.
+**[RS-08I · Distinguer les appuis et tester leur relâchement](rs08i/README.md)** · SS15 et SS13 retrouvent leur L3 en 79 et 85 gestes. Cinq relâchements observés, dont le premier de chaque série est suspendu si C25 manque. Les L4 atteignent le plafond.
+
+**Priorité · RS-08J** · Évaluer en continu le coût de deux classements des trajets. Préserver les essais qui changent les connaissances et tester la préférence pour des appuis déjà tenus sur les deux L3, à observations et rôles identiques.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

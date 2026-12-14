@@ -1,0 +1,300 @@
+[
+  {
+    "code": "SS15",
+    "revision": "db50a16672d9505946e9e823885ab969a2d8079f",
+    "credit": 3,
+    "cap": 240,
+    "reason": "level_action_budget",
+    "levels": [
+      {
+        "level": 1,
+        "actions": 45,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "6f9e982c22e0ecd01b994211ea971ee6b8f779d15b53bce2b4626d9248fcb461",
+        "tickets": "6c8cde6749bdb33c601deb574bf863c9a6cb59c7892af33e9bdcd9efaedc696a",
+        "elapsedMs": 11112,
+        "states": 45,
+        "repeated": 0,
+        "continued": 29,
+        "maxPrefix": 9
+      },
+      {
+        "level": 2,
+        "actions": 31,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "0dc6c1c0eea501524e6e549e14b64d151e8bd161b40bcc988ea966b2d0464474",
+        "tickets": "773dd7f9299944fcde312c3f81ebaab1a5f27f0de938d3737bec6c8597a27975",
+        "elapsedMs": 30259,
+        "states": 31,
+        "repeated": 0,
+        "continued": 21,
+        "maxPrefix": 8
+      },
+      {
+        "level": 3,
+        "actions": 79,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "9f5bc78cb8e1753497264b230e86c12042f666fa6c3f8e6e78ed68231a204fe7",
+        "tickets": "b24025cb1da9163e2e624aa4258c8b14a301f5c112c713e19b9b87578b65292f",
+        "elapsedMs": 159235,
+        "states": 79,
+        "repeated": 0,
+        "continued": 59,
+        "maxPrefix": 16
+      },
+      {
+        "level": 4,
+        "actions": 240,
+        "undo": 0,
+        "reset": 0,
+        "won": false,
+        "trace": "b6370f977e7a57d8d88bd0e4322c0824bd88d6340778bbb255ba4d22ed1ba1cb",
+        "tickets": "46a8853ad45ee7b8334921d4c562dfa690dc4ecd914cd5f91bce85f695a6405b",
+        "elapsedMs": 373104,
+        "states": 156,
+        "repeated": 29,
+        "continued": 46,
+        "maxPrefix": 10
+      }
+    ],
+    "initialAttempt": {
+      "revision": "db50a16672d9505946e9e823885ab969a2d8079f",
+      "levels": [
+        45,
+        31,
+        79,
+        240
+      ],
+      "credit": 3
+    },
+    "simultaneous": [
+      {
+        "cell": 522,
+        "control": 199,
+        "rim": 7,
+        "accent": 15,
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:77:frame:950d4b1036b148da",
+        "initiallyOpen": true
+      },
+      {
+        "cell": 524,
+        "control": 709,
+        "rim": 7,
+        "accent": 10,
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:77:frame:950d4b1036b148da"
+      }
+    ],
+    "proofs": [
+      [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:370e6d21c1c9f0d0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:30:frame:3003867dbdcebc46"
+      ],
+      [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:0ca4e2fc2842378d"
+      ]
+    ],
+    "releases": [
+      {
+        "at": 59,
+        "action": {
+          "id": 1
+        },
+        "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:135:frame:aab3bc1cd2941bbe",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:136:frame:53d75a5b89b71057",
+        "control": 709,
+        "cell": 524,
+        "outcome": "désactivation"
+      }
+    ],
+    "cost": {
+      "historical": {
+        "gestures": 49,
+        "selections": 6,
+        "projections": 0,
+        "directions": 43,
+        "trace": "bb850c7baa348d457d2ef6150eb624c53d30b79dbe77087673e0f496aebf271d"
+      },
+      "current": {
+        "gestures": 79,
+        "selections": 8,
+        "projections": 0,
+        "directions": 71
+      }
+    }
+  },
+  {
+    "code": "SS13",
+    "revision": "cb4952289d8421c86c47820a3b0ec994590fe329",
+    "credit": 3,
+    "cap": 240,
+    "reason": "level_action_budget",
+    "levels": [
+      {
+        "level": 1,
+        "actions": 49,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "d4aadd2879749f6e97e2a43d637c65ed996d574d69277ab6c5a3895845ba295d",
+        "tickets": "43dfcfff457f8313cc779cbb1a3d9d10af52f05d6f22539ba509ced06c9edcfc",
+        "elapsedMs": 12459,
+        "states": 49,
+        "repeated": 0,
+        "continued": 29,
+        "maxPrefix": 12
+      },
+      {
+        "level": 2,
+        "actions": 115,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "3451e0b7ee33af767601814b2d9c99b45a97cc25004a611caf2bfe6736a58823",
+        "tickets": "bc37ebf28bfc52e143ceb238063fdce1fce4f7af30a47ff7ea801eed28cfed03",
+        "elapsedMs": 80153,
+        "states": 103,
+        "repeated": 2,
+        "continued": 55,
+        "maxPrefix": 10
+      },
+      {
+        "level": 3,
+        "actions": 85,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "6f8e0fe4d6bb61eb53f93057ce41828ac90d7c71f93b28e0bc3dc9c87847c93f",
+        "tickets": "c18d55cb5ca3fe451943d8121a25bd03ff4c015d7f7f9a40d3810a368a377649",
+        "elapsedMs": 136098,
+        "states": 85,
+        "repeated": 0,
+        "continued": 59,
+        "maxPrefix": 16
+      },
+      {
+        "level": 4,
+        "actions": 240,
+        "undo": 0,
+        "reset": 2,
+        "won": false,
+        "trace": "09b602cd7aa937d350555cfd8623de11d22d9e9c94d62a0187e8e8247426f1f3",
+        "tickets": "9ca1707365d0f2563d6bd0acf32e13b778192fb2df9d74e783fb0a961c2d3633",
+        "elapsedMs": 277772,
+        "states": 74,
+        "repeated": 87,
+        "continued": 41,
+        "maxPrefix": 8
+      }
+    ],
+    "initialAttempt": {
+      "revision": "db50a16672d9505946e9e823885ab969a2d8079f",
+      "levels": [
+        49,
+        115,
+        240
+      ],
+      "credit": 2
+    },
+    "simultaneous": [
+      {
+        "cell": 272,
+        "control": 333,
+        "rim": 7,
+        "accent": 11,
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:165:frame:067812d339b78a00"
+      },
+      {
+        "cell": 394,
+        "control": 399,
+        "rim": 7,
+        "accent": 14,
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:165:frame:067812d339b78a00"
+      },
+      {
+        "cell": 525,
+        "control": 195,
+        "rim": 7,
+        "accent": 9,
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:165:frame:067812d339b78a00",
+        "initiallyOpen": true
+      }
+    ],
+    "proofs": [
+      [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:fbe99a268e644147",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:7:frame:8de9860f0141f4ec",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:9:frame:da865332fd5d8176"
+      ],
+      [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:3d122f29d9bb1631"
+      ]
+    ],
+    "releases": [
+      {
+        "at": 35,
+        "action": {
+          "id": 4
+        },
+        "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:199:frame:07ff17a80b0f65ad",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:200:frame:446c693c1e872ce4",
+        "control": 333,
+        "cell": 272,
+        "outcome": "désactivation"
+      },
+      {
+        "at": 69,
+        "action": {
+          "id": 1
+        },
+        "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:233:frame:849f8c13e8461a0d",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:234:frame:6c07c792e52ac102",
+        "control": 399,
+        "cell": 394,
+        "outcome": "désactivation"
+      },
+      {
+        "at": 75,
+        "action": {
+          "id": 3
+        },
+        "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:239:frame:73c763f442e6eedc",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:240:frame:61de41d66283b7d2",
+        "control": 333,
+        "cell": 272,
+        "outcome": "désactivation"
+      },
+      {
+        "at": 82,
+        "action": {
+          "id": 1
+        },
+        "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:246:frame:73db77320a1beb5f",
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:247:frame:26b065d295d0f3ec",
+        "control": 399,
+        "cell": 394,
+        "outcome": "désactivation"
+      }
+    ],
+    "cost": {
+      "historical": {
+        "gestures": 94,
+        "selections": 11,
+        "projections": 0,
+        "directions": 83,
+        "trace": "c7f0788bd6699f43c414a5ad0a745aaba519d8f8f8255ab6709545ba5b03e430"
+      },
+      "current": {
+        "gestures": 85,
+        "selections": 8,
+        "projections": 0,
+        "directions": 77
+      }
+    }
+  }
+]
