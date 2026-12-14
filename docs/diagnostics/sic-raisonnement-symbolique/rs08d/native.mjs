@@ -38,13 +38,16 @@ registerHooks({
   load(url, ctx, next) {
     const mod = next(url, ctx);
     if (!url.endsWith('/rs05k3/levels.mjs') && !url.endsWith('/sic/expected-coherences.ts')) return mod;
-    let src = String(mod.source);
+    let src = String(mod.source).replaceAll('\r', '');
     const edit = (old, value) => {
       assert.equal(src.split(old).length, 2);
       src = src.replace(old, value);
     };
     if (url.endsWith('/sic/expected-coherences.ts'))
-      edit('yield {', 'globalThis.questionOpened(source,rule.id,evidence);yield {');
+      edit(
+        'yield {\n        id: rule.id,',
+        'globalThis.questionOpened(source,rule.id,evidence);yield {\n        id: rule.id,',
+      );
     else {
       edit("['SS10','PRSM'].includes(code)?150:240", "code==='SS10'?160:code==='PRSM'?150:240");
       edit('assert.ok(plan);', 'assert.ok(plan);globalThis.dispatched(ticket,plan,action,level,s.proposal);');
