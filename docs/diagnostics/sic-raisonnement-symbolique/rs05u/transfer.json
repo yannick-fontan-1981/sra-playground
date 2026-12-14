@@ -1,0 +1,118 @@
+[
+  {
+    "depth": 2,
+    "cases": 196,
+    "betterThanLocal": 21,
+    "betterThanDirect": 0
+  },
+  {
+    "depth": 3,
+    "cases": 1372,
+    "betterThanLocal": 265,
+    "betterThanDirect": 34,
+    "example": {
+      "initial": -1,
+      "stages": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "common": {
+        "changes": 3,
+        "order": [
+          1,
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "direct": {
+        "changes": 4,
+        "order": [
+          0,
+          1,
+          1,
+          0,
+          1
+        ]
+      },
+      "local": {
+        "changes": 4,
+        "order": [
+          0,
+          1,
+          1,
+          0,
+          1
+        ]
+      }
+    }
+  },
+  {
+    "depth": 4,
+    "cases": 9604,
+    "betterThanLocal": 2592,
+    "betterThanDirect": 428,
+    "example": {
+      "initial": -1,
+      "stages": [
+        [
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2
+        ]
+      ],
+      "common": {
+        "changes": 4,
+        "order": [
+          0,
+          2,
+          1,
+          1,
+          2,
+          2
+        ]
+      },
+      "direct": {
+        "changes": 5,
+        "order": [
+          0,
+          1,
+          2,
+          2,
+          1,
+          2
+        ]
+      },
+      "local": {
+        "changes": 5,
+        "order": [
+          0,
+          1,
+          2,
+          2,
+          1,
+          2
+        ]
+      }
+    }
+  }
+]

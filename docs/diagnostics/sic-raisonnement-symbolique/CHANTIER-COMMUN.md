@@ -12,7 +12,9 @@
 
 **[RS-05R · Relier une préparation à son usage](rs05r/README.md)** · Les conditions de C21 et C28 sont suivies sur les retours de CGWL et SS15. Sur HOLE après gel, 46 utilisations vérifiées, 16 attentes expirées, quatre indéterminées. Ce suivi est rétrospectif.
 
-**Objectif suivant · RS-05S** · [Arbitrer entre une expérience transférée et une opération prête](rs05s/PROTOCOLE.md). Comparer au témoin direct informé, retirer les preuves et mesurer le coût depuis L1.
+**[RS-05S](rs05s/README.md) · [T](rs05t/README.md) · [U](rs05u/README.md)** · HOLE garde six crédits en 75 gestes au lieu de 78. Deux changements de sélection évités au L5 et un au L6. Le témoin direct informé obtient aussi 75. La préférence commune conserve TEQU en 93 gestes. Les scénarios à trois et quatre étapes montrent où le calcul général prend l’avantage. Ces essais sont postérieurs aux 111 de P.
+
+**Objectif suivant · RS-05V** · [Raisonner malgré un élément inconnu](rs05v/PROTOCOLE.md). Protéger les préfixes SS13 et SS15, distinguer l’obstacle perceptif d’une impasse et réviser seulement les relations contredites.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 
