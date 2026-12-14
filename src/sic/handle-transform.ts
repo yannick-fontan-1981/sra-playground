@@ -159,11 +159,13 @@ function options(m: HandleStudy, index: number) {
           });
       }
     }
-    for (const mark of [...marks].sort(
-      (a, b) =>
-        Number(at + b.direction === m.pose.actors[m.pose.active]) -
-        Number(at + a.direction === m.pose.actors[m.pose.active]),
-    ))
+    for (const mark of moves.length || crew(m, m.pose, index).length !== marks.length
+      ? marks
+      : [...marks].sort(
+          (a, b) =>
+            Number(at + b.direction === m.pose.actors[m.pose.active]) -
+            Number(at + a.direction === m.pose.actors[m.pose.active]),
+        ))
       for (const delta of axes) {
         if (
           !floor.has(at + mark.direction) ||
@@ -314,7 +316,7 @@ export function changingRoute(m: HandleStudy, available: readonly string[], ref:
     const sites = local(m, index).map((t) => body + t.direction);
     const driver = body + move.mark!.direction;
     const required = Math.max(m.groups[index]?.count ?? 1, shared?.count ?? 1);
-    const preparing = actors.length < required;
+    const preparing = required > 1 && actors.length < required;
     const targets =
       preparing && pose.actors.includes(driver) ? sites.filter((n) => !pose.actors.includes(n)) : [driver];
     for (const target of targets) {
