@@ -10,7 +10,8 @@ import { commonRecommendation } from './inner-voice-rivals.ts';
 import { sicNeedId } from './need-identity.ts';
 import { chooseInteraction, interactionModule } from './observed-interaction-card.ts';
 import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts';
-import { explainLabeledRule, measureLabeledSequenceProgress } from './labeled-sequence-explanation.ts';
+import { action, count, noun, renderSentence } from './reasoning-english.ts';
+import { measureLabeledSequenceProgress } from './labeled-sequence-explanation.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
 import { labeledChoiceRationale } from './choice-family-rationales.ts';
 import { predicateKey } from './predicate-equivalence.ts';
@@ -144,8 +145,6 @@ export function createSicLabeledSequence(config: NativeRecord, now: () => number
       const color = colorName(control.label, observation.palette ?? []);
       const panels = scene.panels as ExamplePanel[], sequence = scene.query as ExamplePanel;
       const examples = panels.reduce((count, panel) => count + panel.words.length, 0);
-      const rule = explainLabeledRule(values.observation_compatible_version_space, result.grammar,
-        result.query_features.values.model_feature_rows[0]?.features ?? [], observation.palette ?? [], panels[0]?.label === control.label);
       const submitted = { color, ink: control.label, queryBounds: sequence.bbox,
         bounds: encloseReturnRegions(sequence.bbox, [control.bbox]), sequence: symbolicDigest(sequence.words[0]?.values ?? []) };
       const attempt = `${observation.frame_hash}:${x},${y}`;
@@ -176,28 +175,30 @@ export function createSicLabeledSequence(config: NativeRecord, now: () => number
       const id = `labeled-sequence:${need.id}`, actions = [command];
       const pointBinding = await ObservedInputDomain.makeLocusWitness(observation, rows, control.point, { reason: label, evidence });
       if (learns && !pointBinding) return null;
+      const choice = labeledRuleChoiceRationale({ models, examples, label: control.label, reused: result.training_reused,
+        domainComplete: induction.domain_complete, robustAgreement: values.robust_answer_and_submission_agreement,
+        compatible: values.observation_compatible_version_space, predictions: values.label_predictions,
+        grammar: result.grammar, features: result.query_features.values.model_feature_rows[0]?.features ?? [],
+        positiveLabel: panels[0]!.label, negativeLabel: panels[1]!.label,
+        controlPoint: control.point, queryValues: sequence.words[0]?.values ?? [], queryBounds: sequence.bbox,
+        ...(progress ? { progress } : {}),
+      }, evidence) ?? labeledChoiceRationale({ models: recommendation.supports, examples, label: control.label, reused: result.training_reused,
+        agreeingLabels: [String(control.label)], domainComplete: induction.domain_complete,
+        robustAgreement: values.robust_answer_and_submission_agreement,
+      }, evidence);
+      const palette = observation.palette ?? [];
+      const situation = action('select', {
+        subject: count('rule', recommendation.supports, undefined, 'compatible'),
+        object: noun('label', { ink: control.label }),
+        ...(result.native_composition ? { destination: { preposition: 'in' as const, term: noun('andOrGrammar', { modifier: 'tested' }) } } : {}),
+      });
       return { status: 'proposed', kind: family, actions, recommendation, attempt, cache: result.training_cache, needId: need.id, submitted,
         ...(query ? { query } : {}),
         steps: [{ action: command, expected_after: null, point_binding: pointBinding, resolutionExplanation: {
-          choice: labeledRuleChoiceRationale({ models, examples, label: control.label, reused: result.training_reused,
-            domainComplete: induction.domain_complete, robustAgreement: values.robust_answer_and_submission_agreement,
-            compatible: values.observation_compatible_version_space, predictions: values.label_predictions,
-            grammar: result.grammar, features: result.query_features.values.model_feature_rows[0]?.features ?? [],
-            positiveLabel: panels[0]!.label, negativeLabel: panels[1]!.label,
-            controlPoint: control.point, queryValues: sequence.words[0]?.values ?? [], queryBounds: sequence.bbox,
-            ...(progress ? { progress } : {}),
-          }, evidence) ?? labeledChoiceRationale({ models, examples, label: control.label, reused: result.training_reused,
-            agreeingLabels: [String(control.label)], domainComplete: induction.domain_complete,
-            robustAgreement: values.robust_answer_and_submission_agreement,
-          }, evidence),
-          purpose: `Test whether the ${color} group fits this sequence`,
-          why: `${result.training_reused ? 'The visible examples match the preceding round. ' : ''}${models === 1
-            ? `One tested rule fits all ${examples} examples and places this sequence in the ${color} group.`
-            : `All ${models} tested rules that fit the ${examples} examples place this sequence in the ${color} group.`}${rule ? ' ' + rule : ''}`,
-          expected: progress ? progress.filled + 1 === progress.marks
-            ? `The counter has ${progress.filled} of ${progress.marks} marks filled. Test whether this submission fills it and completes the level.`
-            : `Check for the next sequence and the next mark filled with ${color}, bringing the counter to ${progress.filled + 1} of ${progress.marks}.`
-            : `Submit the ${color} label. Check whether the game accepts it and shows the next sequence or completes the level.`,
+          choice,
+          purpose: renderSentence(action('test', { object: noun('label', { ink: control.label }) }), palette),
+          why: renderSentence(choice.clause, palette),
+          ...(choice.expected || choice.goal ? { expected: renderSentence((choice.expected ?? choice.goal)!, palette) } : {}),
           ...(progress ? { primaryEvidence: progress.observationRef } : {}),
         } }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
@@ -205,9 +206,7 @@ export function createSicLabeledSequence(config: NativeRecord, now: () => number
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts } } : {}),
         sicSituationCard: { strategy, need: 'Choose a label supported by the visible examples',
           mode: learns ? mode : result.training_reused ? 'assimilation' : 'solving',
-          situation: result.native_composition
-            ? `${models} compatible rules in the tested AND/OR grammar agree on this label. The submission still needs a return.`
-            : `${models} compatible rules agree on this label. The result of the submission is still open.`,
+          situation: renderSentence(situation, palette),
           agenda: agenda?.entries ?? [], evidence, examples: (scene.panels as Bounds[]).map(panel => panel.bbox),
           ...(decision ? { triggerCard: decision.receipt.workflow } : {}),
           query: (scene.query as Bounds).bbox, addressedRegion: control.bbox },

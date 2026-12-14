@@ -70,7 +70,8 @@ export interface LabeledChoiceFacts {
 export function labeledChoiceRationale(facts: LabeledChoiceFacts, evidence: readonly string[]) {
   const rules = count('rule', facts.models, undefined, 'compatible');
   let clause = relate('and', action('fit', { subject: rules, object: count('example', facts.examples, facts.examples) }),
-    action('agree', { subject: rules, destination: { preposition: 'on', term: noun('label', { ink: facts.label }) } }));
+    facts.models === 1 ? action('select', { subject: noun('rule', { article: 'this' }), object: noun('label', { ink: facts.label }) })
+      : action('agree', { subject: rules, destination: { preposition: 'on', term: noun('label', { ink: facts.label }) } }));
   if (facts.reused) clause = relate('and', action('stay', { subject: noun('example', { plural: true }), state: 'unchanged' }), clause);
   return choiceRationale('labels.model_consensus', clause, { ...facts }, evidence,
     { goal: check(action('classify', { subject: noun('label', { ink: facts.label }), object: noun('sequence'), tense: 'can' })) });

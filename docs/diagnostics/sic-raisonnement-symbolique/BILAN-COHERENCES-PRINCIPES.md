@@ -58,6 +58,8 @@ Une cohérence ouvre une question à partir de faits visibles. Un principe indiq
 
 [RS-07V](rs07v/README.md) · Après le premier clic d’un autre lecteur, la progression vérifiée permet de reprendre CATL dès le deuxième geste. Six niveaux en 48 gestes avec et sans retrait.
 
+[RS-07W](rs07w/README.md) · CATL conserve six crédits en 48 gestes. Les 40 paires équivalentes comptent chacune pour une seule loi dans le choix et la justification composée.
+
 ## Lecture rapide
 
 - [RS-06M](rs06m/README.md) mesure les 28 conditions codées sur les 111 jeux. Le suivi historique de M rattache 8 cohérences à 137 gestes sur 10 jeux. Le retrait local modifie 42 choix distincts sur 43 comparés dans 6 jeux. Aucun gain individuel ne peut être déduit pour les 20 autres cohérences.

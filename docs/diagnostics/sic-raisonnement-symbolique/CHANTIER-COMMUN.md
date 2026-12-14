@@ -116,7 +116,9 @@
 
 **[RS-07V · Reprise des commandes](rs07v/README.md)** · Après le premier clic d’un autre lecteur, la progression vérifiée permet de reprendre CATL dès le deuxième geste. Six niveaux en 48 gestes avec et sans retrait.
 
-**Priorité · RS-07W** · Donner au raisonnement et au Resolution Summary le même décompte des lois distinctes. Sur CATL, éviter de présenter deux écritures équivalentes comme un accord C15. Vérifier également le cas de deux lois réellement différentes qui proposent la même étiquette.
+**[RS-07W · Décompte des lois](rs07w/README.md)** · CATL conserve six crédits en 48 gestes. Les 40 paires équivalentes comptent chacune pour une seule loi dans le choix et la justification composée.
+
+**Priorité · RS-07X** · Transférer la distinction entre accord et écriture redondante aux corrections de grille. Vérifier sur SYME et DNOI dans quels cas plusieurs modèles proposent les mêmes corrections et dans quels cas leur intersection limite réellement les gestes. Rapprocher le calcul de C15 et celui des choix communs sans forcer un choix unique.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

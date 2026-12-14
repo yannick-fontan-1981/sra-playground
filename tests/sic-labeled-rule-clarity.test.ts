@@ -41,23 +41,38 @@ function conjunctionCase(equal: boolean, yellow: number): LabeledRuleChoiceFacts
   };
 }
 
-test('the label consensus includes the actual red-symbol predicate, its value and its label mapping', () => {
+test('equivalent red-count predicates support one rule with the measured value and label mapping', () => {
   const raw = labeledRuleChoiceRationale(countCase(1), [current]);
   assert.ok(raw);
   const choice = captureChoiceRationale(raw, { observationRef: current, sequence: 4, level: 1, stepIndex: 0 });
   assert.ok(choice?.expected);
   const why = renderSentence(choice.clause, palette), expected = renderSentence(choice.expected, palette);
-  assert.match(why, /2 compatible rules fit all 20 examples/);
+  assert.match(why, /1 compatible rule fits all 20 examples/);
   assert.match(why, /selects the purple label when the sequence contains a red symbol/);
   assert.match(why, /This sequence contains 1 red symbol/);
   assert.match(why, /condition holds, so this rule selects the purple label at pixel \(48, 56\)/);
-  assert.match(why, /Both rules agree on the purple label/);
+  assert.doesNotMatch(why, /rules agree/);
+  assert.equal(choice.facts.models, 2);
+  assert.equal(choice.facts.supports, 1);
+  assert.deepEqual(choice.facts.predicateGroups, [['some-red', 'at-least-one-red']]);
   assert.match(expected, /Select the purple label at pixel \(48, 56\)/);
   assert.match(expected, /next sequence.*or.*completes this level/);
   const witness = choice.facts.ruleWitness as { result: boolean; nodes: LabeledPredicate[]; positiveLabel: number };
   assert.equal(witness.result, true);
   assert.equal(witness.positiveLabel, 15);
   assert.deepEqual(witness.nodes.map(node => node.node_ref), ['some-red', 'no-red']);
+});
+
+test('two non-equivalent conditions can genuinely agree on the current label', () => {
+  const base = countCase(1);
+  const choice = labeledRuleChoiceRationale({ ...base,
+    grammar: [...base.grammar.slice(0, 2), atom('long', 'LENGTH', 'GE', 2)],
+    features: [...base.features, { feature_ref: 'LENGTH', value: 3 }],
+    compatible: [base.compatible[0]!, { model_ref: model, predicate_ref: 'long' }],
+    predictions: [base.predictions[0]!, prediction('long', 15)],
+  }, [current]);
+  assert.equal(choice?.facts.supports, 2);
+  assert.match(renderSentence(choice!.clause, palette), /Both rules agree on the purple label/);
 });
 
 test('removing red changes the measured condition and group without treating a prediction as an accepted answer', () => {

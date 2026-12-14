@@ -1,3 +1,4 @@
+import { predicateKey } from './predicate-equivalence.ts';
 import type { NativeBox, NativePoint } from '../logos-engine/v6-native-types.ts';
 import { choiceRationale } from './choice-rationale.ts';
 import { action, check, color, compareTerms, count, noun, pair, relate, sentences, site, type Clause, type Term } from './reasoning-english.ts';
@@ -158,6 +159,17 @@ export function labeledRuleChoiceRationale(facts: LabeledRuleChoiceFacts, eviden
     return prediction?.predicted_label_ref === String(facts.label) && prediction.submission_precondition === true;
   })) return;
   const grammar = new Map(facts.grammar.map(node => [node.node_ref, node]));
+  // Keep every required prediction in the receipt, but count logical
+  // supports using the same equivalence relation as the decision.
+  const classes = new Map<string, string[]>();
+  for (const { predicate_ref } of facts.compatible) {
+    const key = predicateKey(predicate_ref, grammar);
+    if (!key) return;
+    const group = classes.get(key) ?? [];
+    group.push(predicate_ref);
+    classes.set(key, group);
+  }
+  const supports = classes.size;
   const features = new Map(facts.features.map(feature => [feature.feature_ref, feature.value]));
   for (const selected of facts.compatible) {
     const rule = describe(selected.predicate_ref, grammar, features);
@@ -173,13 +185,13 @@ export function labeledRuleChoiceRationale(facts: LabeledRuleChoiceFacts, eviden
     const clauses: Clause[] = [];
     if (facts.reused) clauses.push(action('stay', { subject: noun('example', { plural: true }), state: 'unchanged' }));
     clauses.push(
-      action('fit', { subject: count('rule', facts.models, undefined, 'compatible'), object: count('example', facts.examples, facts.examples) }),
-      relate('when', action('select', { subject: exact.length && facts.models === 1 ? noun('rule') : noun('rule', { article: 'a', modifier: 'compatible' }),
+      action('fit', { subject: count('rule', supports, undefined, 'compatible'), object: count('example', facts.examples, facts.examples) }),
+      relate('when', action('select', { subject: exact.length && supports === 1 ? noun('rule') : noun('rule', { article: 'a', modifier: 'compatible' }),
         object: noun('label', { ink: facts.positiveLabel }) }), rule.condition),
       ...rule.measured,
       relate('so', action('hold', { subject: noun('condition', { article: 'this' }), ...(rule.truth ? {} : { negative: true as const }) }),
         action('select', { subject: noun('rule', { article: 'this' }), object: label }), 'comma'),
-      ...(facts.models > 1 ? [action('agree', { subject: count('rule', facts.models, facts.models),
+      ...(supports > 1 ? [action('agree', { subject: count('rule', supports, supports),
         destination: { preposition: 'on', term: noun('label', { ink: facts.label }) } })] : []),
     );
     const progress = facts.progress;
@@ -196,7 +208,7 @@ export function labeledRuleChoiceRationale(facts: LabeledRuleChoiceFacts, eviden
     ];
     const usedFeatures = new Set(rule.featureRefs);
     const measured = {
-      models: facts.models, examples: facts.examples, label: facts.label, reused: facts.reused,
+      models: facts.models, supports, predicateGroups: [...classes.values()], examples: facts.examples, label: facts.label, reused: facts.reused,
       domainComplete: facts.domainComplete, robustAgreement: facts.robustAgreement,
       compatible: facts.compatible, predictions: facts.predictions,
       ruleWitness: { selected, nodes: [...new Map(rule.nodes.map(node => [node.node_ref, node])).values()],
