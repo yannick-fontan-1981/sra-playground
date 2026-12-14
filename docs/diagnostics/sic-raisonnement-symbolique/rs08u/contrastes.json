@@ -1,0 +1,482 @@
+[
+  {
+    "gesture": 47,
+    "trial": {
+      "link": {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:191:frame:05ed3f8b3cd3f124",
+        "control": {
+          "cell": 588,
+          "pixels": [
+            3,
+            7,
+            3,
+            7,
+            15,
+            7,
+            3,
+            7,
+            3
+          ]
+        },
+        "body": {
+          "cell": 270,
+          "pixels": [
+            0,
+            3,
+            7,
+            5,
+            0,
+            15,
+            5,
+            5,
+            0
+          ]
+        },
+        "gap": {
+          "cell": 334,
+          "pixels": [
+            3,
+            7,
+            3,
+            7,
+            11,
+            7,
+            3,
+            7,
+            3
+          ],
+          "occupied": false
+        },
+        "mask": [
+          0,
+          3,
+          4,
+          6,
+          7,
+          8
+        ],
+        "preserved": [
+          272,
+          322
+        ],
+        "mark": 15
+      },
+      "refs": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:188:frame:c5faceb3922bebee",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:189:frame:87ffbb35af33bad4",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:191:frame:05ed3f8b3cd3f124",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:0ca4e2fc2842378d"
+      ],
+      "cost": 10,
+      "gate": 1039,
+      "input": "ACTION3"
+    },
+    "cuts": [
+      "C27",
+      "C04",
+      "C01",
+      "C13",
+      "C24"
+    ],
+    "direct": [
+      "ACTION2",
+      "ACTION2",
+      "ACTION2",
+      "ACTION2",
+      "ACTION2",
+      "ACTION3",
+      "ACTION3",
+      "ACTION3",
+      "ACTION3",
+      "ACTION3"
+    ],
+    "legs": [
+      {
+        "gesture": 47,
+        "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:191:frame:05ed3f8b3cd3f124",
+        "action": {
+          "id": 2
+        },
+        "index": 0,
+        "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+        "refs": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:191:frame:05ed3f8b3cd3f124",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:145:frame:799ddc15c3bddb5d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:0ca4e2fc2842378d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:370e6d21c1c9f0d0",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:30:frame:3003867dbdcebc46",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:188:frame:c5faceb3922bebee",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:189:frame:87ffbb35af33bad4",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:190:frame:9cfcd7c7364861f5",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:55274ab008ab0c14",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:32:frame:ccae877ab9e5a276",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:40:frame:f2614aca4a80afa9",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:146:frame:c06120d08b14ddf1",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:149:frame:c76519d20a675c2b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:151:frame:6ab886218a7c8a2f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:155:frame:08aa595c13dd04cb",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:164:frame:86f346ef08473906",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:173:frame:217ab927c2d8eb6b"
+        ]
+      },
+      {
+        "gesture": 48,
+        "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:192:frame:c305b7ef76eb32d3",
+        "action": {
+          "id": 2
+        },
+        "index": 1,
+        "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+        "refs": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:191:frame:05ed3f8b3cd3f124",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:145:frame:799ddc15c3bddb5d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:0ca4e2fc2842378d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:370e6d21c1c9f0d0",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:30:frame:3003867dbdcebc46",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:188:frame:c5faceb3922bebee",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:189:frame:87ffbb35af33bad4",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:190:frame:9cfcd7c7364861f5",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:55274ab008ab0c14",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:32:frame:ccae877ab9e5a276",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:40:frame:f2614aca4a80afa9",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:146:frame:c06120d08b14ddf1",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:149:frame:c76519d20a675c2b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:151:frame:6ab886218a7c8a2f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:155:frame:08aa595c13dd04cb",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:164:frame:86f346ef08473906",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:173:frame:217ab927c2d8eb6b"
+        ]
+      },
+      {
+        "gesture": 49,
+        "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:193:frame:1805e2c8edae0d45",
+        "action": {
+          "id": 2
+        },
+        "index": 2,
+        "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+        "refs": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:191:frame:05ed3f8b3cd3f124",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:145:frame:799ddc15c3bddb5d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:0ca4e2fc2842378d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:370e6d21c1c9f0d0",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:30:frame:3003867dbdcebc46",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:188:frame:c5faceb3922bebee",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:189:frame:87ffbb35af33bad4",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:190:frame:9cfcd7c7364861f5",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:55274ab008ab0c14",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:32:frame:ccae877ab9e5a276",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:40:frame:f2614aca4a80afa9",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:146:frame:c06120d08b14ddf1",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:149:frame:c76519d20a675c2b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:151:frame:6ab886218a7c8a2f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:155:frame:08aa595c13dd04cb",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:164:frame:86f346ef08473906",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:173:frame:217ab927c2d8eb6b"
+        ]
+      },
+      {
+        "gesture": 50,
+        "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:194:frame:95e674fccd40bc5c",
+        "action": {
+          "id": 2
+        },
+        "index": 3,
+        "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+        "refs": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:191:frame:05ed3f8b3cd3f124",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:145:frame:799ddc15c3bddb5d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:0ca4e2fc2842378d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:370e6d21c1c9f0d0",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:30:frame:3003867dbdcebc46",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:188:frame:c5faceb3922bebee",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:189:frame:87ffbb35af33bad4",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:190:frame:9cfcd7c7364861f5",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:55274ab008ab0c14",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:32:frame:ccae877ab9e5a276",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:40:frame:f2614aca4a80afa9",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:146:frame:c06120d08b14ddf1",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:149:frame:c76519d20a675c2b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:151:frame:6ab886218a7c8a2f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:155:frame:08aa595c13dd04cb",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:164:frame:86f346ef08473906",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:173:frame:217ab927c2d8eb6b"
+        ]
+      },
+      {
+        "gesture": 51,
+        "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:195:frame:a439b644e6731069",
+        "action": {
+          "id": 2
+        },
+        "index": 4,
+        "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+        "refs": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:191:frame:05ed3f8b3cd3f124",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:145:frame:799ddc15c3bddb5d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:0ca4e2fc2842378d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:370e6d21c1c9f0d0",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:30:frame:3003867dbdcebc46",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:188:frame:c5faceb3922bebee",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:189:frame:87ffbb35af33bad4",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:190:frame:9cfcd7c7364861f5",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:55274ab008ab0c14",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:32:frame:ccae877ab9e5a276",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:40:frame:f2614aca4a80afa9",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:146:frame:c06120d08b14ddf1",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:149:frame:c76519d20a675c2b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:151:frame:6ab886218a7c8a2f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:155:frame:08aa595c13dd04cb",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:164:frame:86f346ef08473906",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:173:frame:217ab927c2d8eb6b"
+        ]
+      },
+      {
+        "gesture": 52,
+        "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:196:frame:3737d558e5bfd800",
+        "action": {
+          "id": 3
+        },
+        "index": 5,
+        "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+        "refs": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:191:frame:05ed3f8b3cd3f124",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:145:frame:799ddc15c3bddb5d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:0ca4e2fc2842378d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:370e6d21c1c9f0d0",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:30:frame:3003867dbdcebc46",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:188:frame:c5faceb3922bebee",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:189:frame:87ffbb35af33bad4",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:190:frame:9cfcd7c7364861f5",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:55274ab008ab0c14",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:32:frame:ccae877ab9e5a276",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:40:frame:f2614aca4a80afa9",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:146:frame:c06120d08b14ddf1",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:149:frame:c76519d20a675c2b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:151:frame:6ab886218a7c8a2f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:155:frame:08aa595c13dd04cb",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:164:frame:86f346ef08473906",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:173:frame:217ab927c2d8eb6b"
+        ]
+      },
+      {
+        "gesture": 53,
+        "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:197:frame:cc22c5a7cb33ca19",
+        "action": {
+          "id": 3
+        },
+        "index": 6,
+        "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+        "refs": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:191:frame:05ed3f8b3cd3f124",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:145:frame:799ddc15c3bddb5d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:0ca4e2fc2842378d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:370e6d21c1c9f0d0",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:30:frame:3003867dbdcebc46",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:188:frame:c5faceb3922bebee",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:189:frame:87ffbb35af33bad4",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:190:frame:9cfcd7c7364861f5",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:55274ab008ab0c14",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:32:frame:ccae877ab9e5a276",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:40:frame:f2614aca4a80afa9",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:146:frame:c06120d08b14ddf1",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:149:frame:c76519d20a675c2b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:151:frame:6ab886218a7c8a2f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:155:frame:08aa595c13dd04cb",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:164:frame:86f346ef08473906",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:173:frame:217ab927c2d8eb6b"
+        ]
+      },
+      {
+        "gesture": 54,
+        "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:198:frame:a8ce2d7afb1e7300",
+        "action": {
+          "id": 3
+        },
+        "index": 7,
+        "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+        "refs": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:191:frame:05ed3f8b3cd3f124",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:145:frame:799ddc15c3bddb5d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:0ca4e2fc2842378d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:370e6d21c1c9f0d0",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:30:frame:3003867dbdcebc46",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:188:frame:c5faceb3922bebee",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:189:frame:87ffbb35af33bad4",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:190:frame:9cfcd7c7364861f5",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:55274ab008ab0c14",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:32:frame:ccae877ab9e5a276",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:40:frame:f2614aca4a80afa9",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:146:frame:c06120d08b14ddf1",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:149:frame:c76519d20a675c2b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:151:frame:6ab886218a7c8a2f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:155:frame:08aa595c13dd04cb",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:164:frame:86f346ef08473906",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:173:frame:217ab927c2d8eb6b"
+        ]
+      },
+      {
+        "gesture": 55,
+        "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:199:frame:9a57525db307a8fa",
+        "action": {
+          "id": 3
+        },
+        "index": 8,
+        "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+        "refs": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:191:frame:05ed3f8b3cd3f124",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:145:frame:799ddc15c3bddb5d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:0ca4e2fc2842378d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:370e6d21c1c9f0d0",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:30:frame:3003867dbdcebc46",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:188:frame:c5faceb3922bebee",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:189:frame:87ffbb35af33bad4",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:190:frame:9cfcd7c7364861f5",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:55274ab008ab0c14",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:32:frame:ccae877ab9e5a276",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:40:frame:f2614aca4a80afa9",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:146:frame:c06120d08b14ddf1",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:149:frame:c76519d20a675c2b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:151:frame:6ab886218a7c8a2f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:155:frame:08aa595c13dd04cb",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:164:frame:86f346ef08473906",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:173:frame:217ab927c2d8eb6b"
+        ]
+      }
+    ]
+  },
+  {
+    "gesture": 56,
+    "trial": {
+      "link": {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:200:frame:24eae231183d82c6",
+        "control": {
+          "cell": 588,
+          "pixels": [
+            3,
+            7,
+            3,
+            7,
+            15,
+            7,
+            3,
+            7,
+            3
+          ]
+        },
+        "body": {
+          "cell": 270,
+          "pixels": [
+            0,
+            3,
+            7,
+            5,
+            0,
+            15,
+            5,
+            5,
+            0
+          ]
+        },
+        "gap": {
+          "cell": 334,
+          "pixels": [
+            3,
+            7,
+            3,
+            7,
+            11,
+            7,
+            3,
+            7,
+            3
+          ],
+          "occupied": false
+        },
+        "mask": [
+          0,
+          3,
+          4,
+          6,
+          7,
+          8
+        ],
+        "preserved": [
+          272,
+          322
+        ],
+        "mark": 15
+      },
+      "refs": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:188:frame:c5faceb3922bebee",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:189:frame:87ffbb35af33bad4",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:191:frame:05ed3f8b3cd3f124",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:0ca4e2fc2842378d"
+      ],
+      "cost": 1,
+      "gate": 1039,
+      "input": "ACTION3"
+    },
+    "cuts": [
+      "C27",
+      "C04",
+      "C01",
+      "C13",
+      "C24"
+    ],
+    "direct": [
+      "ACTION3"
+    ],
+    "legs": [
+      {
+        "gesture": 56,
+        "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:200:frame:24eae231183d82c6",
+        "action": {
+          "id": 3
+        },
+        "index": 0,
+        "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+        "refs": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:200:frame:24eae231183d82c6",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:145:frame:799ddc15c3bddb5d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:0ca4e2fc2842378d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:370e6d21c1c9f0d0",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:30:frame:3003867dbdcebc46",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:188:frame:c5faceb3922bebee",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:189:frame:87ffbb35af33bad4",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:191:frame:05ed3f8b3cd3f124",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:190:frame:9cfcd7c7364861f5",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:55274ab008ab0c14",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:32:frame:ccae877ab9e5a276",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:40:frame:f2614aca4a80afa9",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:146:frame:c06120d08b14ddf1",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:149:frame:c76519d20a675c2b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:151:frame:6ab886218a7c8a2f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:155:frame:08aa595c13dd04cb",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:164:frame:86f346ef08473906",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:173:frame:217ab927c2d8eb6b"
+        ]
+      }
+    ],
+    "response": {
+      "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:200:frame:24eae231183d82c6",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:201:frame:86fee758a9154b65",
+      "outcome": "translation",
+      "gateOpened": true,
+      "trace": {
+        "index": 5,
+        "steps": 3
+      },
+      "frames": 7,
+      "group": {
+        "active": [
+          272,
+          322,
+          334
+        ],
+        "gate": "open",
+        "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:201:frame:86fee758a9154b65"
+      }
+    }
+  }
+]

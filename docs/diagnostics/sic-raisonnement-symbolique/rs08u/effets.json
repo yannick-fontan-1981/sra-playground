@@ -1,0 +1,679 @@
+{
+  "fallback": {
+    "gesture": 66,
+    "event": {
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:210:frame:b2da9a74c546947d",
+      "index": 0,
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "plan": "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:210:frame:b2da9a74c546947d",
+      "family": "sic_observed_actor_composition",
+      "strategy": "calibrate_actor_action",
+      "level": 4,
+      "action": {
+        "id": 1
+      },
+      "declared": "calibrate_actor_action",
+      "questions": [
+        "C01",
+        "C02",
+        "C14"
+      ]
+    },
+    "verified": [
+      "ACTION4",
+      "ACTION2",
+      "ACTION3",
+      "ACTION1"
+    ],
+    "directions": [
+      {
+        "action": "ACTION1",
+        "axis": -64
+      },
+      {
+        "action": "ACTION2",
+        "axis": 64
+      },
+      {
+        "action": "ACTION3",
+        "axis": -1
+      },
+      {
+        "action": "ACTION4",
+        "axis": 1
+      }
+    ],
+    "proofs": [
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:370e6d21c1c9f0d0",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:55274ab008ab0c14",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:32:frame:ccae877ab9e5a276",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:40:frame:f2614aca4a80afa9"
+    ]
+  },
+  "intervals": [
+    {
+      "tag": "S",
+      "arrivals": [
+        {
+          "gesture": 222,
+          "action": {
+            "id": 3
+          },
+          "sequence": [
+            {
+              "pivot": true,
+              "gap": false,
+              "contact": [
+                3,
+                7,
+                3,
+                7,
+                15,
+                0,
+                3,
+                7,
+                3
+              ],
+              "open": false
+            },
+            {
+              "pivot": true,
+              "gap": false,
+              "contact": [
+                3,
+                7,
+                15,
+                7,
+                0,
+                15,
+                3,
+                7,
+                15
+              ],
+              "open": false
+            },
+            {
+              "pivot": true,
+              "gap": false,
+              "contact": [
+                15,
+                15,
+                7,
+                0,
+                15,
+                15,
+                7,
+                15,
+                7
+              ],
+              "open": false
+            },
+            {
+              "pivot": false,
+              "gap": false,
+              "contact": [
+                15,
+                15,
+                7,
+                0,
+                15,
+                15,
+                7,
+                15,
+                7
+              ],
+              "open": false
+            },
+            {
+              "pivot": false,
+              "gap": false,
+              "contact": [
+                15,
+                15,
+                7,
+                0,
+                15,
+                15,
+                7,
+                15,
+                7
+              ],
+              "open": false
+            },
+            {
+              "pivot": false,
+              "gap": true,
+              "contact": [
+                15,
+                15,
+                7,
+                0,
+                15,
+                15,
+                7,
+                15,
+                7
+              ],
+              "open": false
+            }
+          ],
+          "sites": [
+            [
+              272,
+              [
+                11,
+                13,
+                7,
+                13,
+                5,
+                13,
+                7,
+                13,
+                7
+              ]
+            ],
+            [
+              322,
+              [
+                3,
+                7,
+                3,
+                7,
+                11,
+                7,
+                3,
+                7,
+                3
+              ]
+            ],
+            [
+              334,
+              [
+                0,
+                7,
+                7,
+                5,
+                0,
+                7,
+                5,
+                5,
+                0
+              ]
+            ]
+          ]
+        }
+      ],
+      "changes": []
+    },
+    {
+      "tag": "T",
+      "arrivals": [
+        {
+          "gesture": 158,
+          "action": {
+            "id": 3
+          },
+          "sequence": [
+            {
+              "pivot": true,
+              "gap": false,
+              "contact": [
+                3,
+                7,
+                3,
+                7,
+                15,
+                0,
+                3,
+                7,
+                3
+              ],
+              "open": false
+            },
+            {
+              "pivot": true,
+              "gap": false,
+              "contact": [
+                3,
+                7,
+                15,
+                7,
+                0,
+                15,
+                3,
+                7,
+                15
+              ],
+              "open": false
+            },
+            {
+              "pivot": true,
+              "gap": false,
+              "contact": [
+                15,
+                15,
+                7,
+                0,
+                15,
+                15,
+                7,
+                15,
+                7
+              ],
+              "open": false
+            },
+            {
+              "pivot": false,
+              "gap": false,
+              "contact": [
+                15,
+                15,
+                7,
+                0,
+                15,
+                15,
+                7,
+                15,
+                7
+              ],
+              "open": false
+            },
+            {
+              "pivot": false,
+              "gap": false,
+              "contact": [
+                15,
+                15,
+                7,
+                0,
+                15,
+                15,
+                7,
+                15,
+                7
+              ],
+              "open": false
+            },
+            {
+              "pivot": false,
+              "gap": true,
+              "contact": [
+                15,
+                15,
+                7,
+                0,
+                15,
+                15,
+                7,
+                15,
+                7
+              ],
+              "open": false
+            }
+          ],
+          "sites": [
+            [
+              272,
+              [
+                11,
+                13,
+                7,
+                13,
+                5,
+                13,
+                7,
+                13,
+                7
+              ]
+            ],
+            [
+              322,
+              [
+                3,
+                7,
+                3,
+                7,
+                11,
+                7,
+                3,
+                7,
+                3
+              ]
+            ],
+            [
+              334,
+              [
+                0,
+                7,
+                7,
+                5,
+                0,
+                7,
+                5,
+                5,
+                0
+              ]
+            ]
+          ]
+        }
+      ],
+      "changes": []
+    },
+    {
+      "tag": "U",
+      "arrivals": [
+        {
+          "gesture": 56,
+          "action": {
+            "id": 3
+          },
+          "sequence": [
+            {
+              "pivot": true,
+              "gap": false,
+              "contact": [
+                3,
+                7,
+                3,
+                7,
+                15,
+                0,
+                3,
+                7,
+                3
+              ],
+              "open": false
+            },
+            {
+              "pivot": true,
+              "gap": false,
+              "contact": [
+                3,
+                7,
+                15,
+                7,
+                0,
+                15,
+                3,
+                7,
+                15
+              ],
+              "open": false
+            },
+            {
+              "pivot": true,
+              "gap": false,
+              "contact": [
+                15,
+                15,
+                7,
+                0,
+                15,
+                15,
+                7,
+                15,
+                7
+              ],
+              "open": false
+            },
+            {
+              "pivot": false,
+              "gap": false,
+              "contact": [
+                15,
+                15,
+                7,
+                0,
+                15,
+                15,
+                7,
+                15,
+                7
+              ],
+              "open": false
+            },
+            {
+              "pivot": false,
+              "gap": false,
+              "contact": [
+                15,
+                15,
+                7,
+                0,
+                15,
+                15,
+                7,
+                15,
+                7
+              ],
+              "open": false
+            },
+            {
+              "pivot": false,
+              "gap": true,
+              "contact": [
+                15,
+                15,
+                7,
+                0,
+                15,
+                15,
+                7,
+                15,
+                7
+              ],
+              "open": false
+            },
+            {
+              "pivot": false,
+              "gap": true,
+              "contact": [
+                15,
+                15,
+                7,
+                0,
+                15,
+                15,
+                7,
+                15,
+                7
+              ],
+              "open": true
+            }
+          ],
+          "sites": [
+            [
+              272,
+              [
+                11,
+                13,
+                7,
+                13,
+                5,
+                13,
+                7,
+                13,
+                7
+              ]
+            ],
+            [
+              322,
+              [
+                11,
+                13,
+                7,
+                13,
+                5,
+                13,
+                7,
+                13,
+                7
+              ]
+            ],
+            [
+              334,
+              [
+                0,
+                7,
+                7,
+                5,
+                0,
+                7,
+                5,
+                5,
+                0
+              ]
+            ]
+          ]
+        }
+      ],
+      "changes": [
+        {
+          "gesture": 56,
+          "old": false,
+          "current": true
+        },
+        {
+          "gesture": 62,
+          "old": true,
+          "current": false
+        },
+        {
+          "gesture": 65,
+          "old": false,
+          "current": true
+        },
+        {
+          "gesture": 66,
+          "old": true,
+          "current": false
+        }
+      ]
+    }
+  ],
+  "frontier": [
+    {
+      "start": 272,
+      "paths": [
+        {
+          "goal": 1105,
+          "cost": 3,
+          "water": [
+            653,
+            974,
+            1038
+          ]
+        },
+        {
+          "goal": 1106,
+          "cost": 3,
+          "water": [
+            653,
+            974,
+            1038
+          ]
+        }
+      ]
+    },
+    {
+      "start": 394,
+      "paths": [
+        {
+          "goal": 1105,
+          "cost": 3,
+          "water": [
+            653,
+            974,
+            1038
+          ]
+        },
+        {
+          "goal": 1106,
+          "cost": 3,
+          "water": [
+            653,
+            974,
+            1038
+          ]
+        }
+      ]
+    }
+  ],
+  "samples": [
+    {
+      "active": [
+        322
+      ],
+      "gate": "closed",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:145:frame:799ddc15c3bddb5d"
+    },
+    {
+      "active": [
+        272,
+        322
+      ],
+      "gate": "closed",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:188:frame:c5faceb3922bebee"
+    },
+    {
+      "active": [
+        322
+      ],
+      "gate": "closed",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:189:frame:87ffbb35af33bad4"
+    },
+    {
+      "active": [
+        272,
+        322
+      ],
+      "gate": "closed",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:191:frame:05ed3f8b3cd3f124"
+    },
+    {
+      "active": [
+        272,
+        322,
+        334
+      ],
+      "gate": "open",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:201:frame:86fee758a9154b65"
+    },
+    {
+      "active": [
+        322,
+        334
+      ],
+      "gate": "closed",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:207:frame:e56101faf70ff38b"
+    },
+    {
+      "active": [
+        272,
+        322,
+        334
+      ],
+      "gate": "open",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:210:frame:b2da9a74c546947d"
+    }
+  ],
+  "remaining": [
+    {
+      "count": 2,
+      "id": "all/272/334",
+      "sites": [
+        272,
+        334
+      ]
+    },
+    {
+      "count": 3,
+      "id": "all/272/322/334",
+      "sites": [
+        272,
+        322,
+        334
+      ]
+    }
+  ]
+}

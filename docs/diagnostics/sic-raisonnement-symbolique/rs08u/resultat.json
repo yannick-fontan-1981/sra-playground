@@ -1,0 +1,82 @@
+[
+  {
+    "code": "SS15",
+    "revision": "9b7720ef69a0ce8db1c3e7d78d0a326eca2ebc72",
+    "baseline": "5c145501e48d7764737f6575fe994249804c401d",
+    "credit": 3,
+    "levels": [
+      {
+        "level": 1,
+        "actions": 45,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "6f9e982c22e0ecd01b994211ea971ee6b8f779d15b53bce2b4626d9248fcb461",
+        "tickets": "6c8cde6749bdb33c601deb574bf863c9a6cb59c7892af33e9bdcd9efaedc696a",
+        "elapsedMs": 8564,
+        "cap": 240,
+        "repeats": 0,
+        "continued": 29,
+        "previous": {
+          "actions": 45,
+          "repeats": 0,
+          "continued": 29
+        }
+      },
+      {
+        "level": 2,
+        "actions": 31,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "0dc6c1c0eea501524e6e549e14b64d151e8bd161b40bcc988ea966b2d0464474",
+        "tickets": "773dd7f9299944fcde312c3f81ebaab1a5f27f0de938d3737bec6c8597a27975",
+        "elapsedMs": 26445,
+        "cap": 240,
+        "repeats": 0,
+        "continued": 21,
+        "previous": {
+          "actions": 31,
+          "repeats": 0,
+          "continued": 21
+        }
+      },
+      {
+        "level": 3,
+        "actions": 68,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "b618ed0a348700af1f50267e071f4706934a62cf879ff683b442831f938efa12",
+        "tickets": "b08c6579be8bebfbad7751f18619a107fc7b2e5cb41fa0d4e3860f4a91c4e422",
+        "elapsedMs": 41906,
+        "cap": 240,
+        "repeats": 0,
+        "continued": 54,
+        "previous": {
+          "actions": 68,
+          "repeats": 0,
+          "continued": 54
+        }
+      },
+      {
+        "level": 4,
+        "actions": 240,
+        "undo": 0,
+        "reset": 0,
+        "won": false,
+        "trace": "50cfdf05b2818b30bc733c0bd2cb2941d34a327114639613e362680415361756",
+        "tickets": "fc08e35a0b8b733f2ceeece57169aed6c5b3e152c4d65293aca55bf899abc95a",
+        "elapsedMs": 251928,
+        "cap": 240,
+        "repeats": 18,
+        "continued": 111,
+        "previous": {
+          "actions": 240,
+          "repeats": 88,
+          "continued": 41
+        }
+      }
+    ]
+  }
+]

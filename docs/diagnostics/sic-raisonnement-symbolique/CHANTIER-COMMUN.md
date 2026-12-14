@@ -2,9 +2,9 @@
 
 **Feuille de route commune mise à jour le 14 décembre 2026** · [Bilan des 28 cohérences et 32 principes](BILAN-COHERENCES-PRINCIPES.md) · [Bilan RS-05K](rs05k/RESULTATS.md) · [28 cohérences](rs04/catalogue.json) · [32 principes](rs05k7/operations.md) · [Expériences de raccordement](../sic-causal-111/architecture/raccordement.md)
 
-## Cap de recherche après RS-08T
+## Cap de recherche après RS-08U
 
-Un niveau sert à éprouver une idée générale. La [dernière mesure](rs08t/README.md) conserve les crédits et réduit une cause de répétition, mais le total des répétitions augmente. La prochaine expérience RS-08U doit rendre compte du transfert, y compris lorsqu’il échoue.
+Un niveau sert à éprouver une idée générale. [RS-08U](rs08u/README.md) montre comment conserver deux appuis tout en activant un troisième. Le transfert reste à vérifier dans une autre famille de jeux. Pour chaque expérience, documenter ce qui change dans la décision et dans son résultat.
 
 | Axe | Ce que l’expérience doit permettre de vérifier |
 | --- | --- |
@@ -178,7 +178,9 @@ Le bilan distingue les résultats sur traces, les parties autonomes depuis L1 et
 
 **[RS-08T · Quelle mesure restera possible après la sélection ?](rs08t/README.md)** · C13 et P32 conservent quatre sélections utiles sur SS15 L4 et une acquisition sur SS09 L2. Les sélections exploratoires tombent de 71 à 4 sur L4, les répétitions montent de 43 à 88. Cinq crédits conservés, aucun gain. La règle directe informée égale le choix. P11 reste partiel.
 
-**Priorité · RS-08U** · Expliquer le changement de position du motif sur l’appui isolé de SS15 L4 aux gestes 158 et 222 des deux traces. Départager translation, échange et changement d’aspect par une relation visible de la BCA. Vérifier le transfert sur une disposition différente, la commande réellement modifiée par Inner Voice, les répétitions et la possibilité de remplacer un calcul spécialisé à connaissances égales.
+**[RS-08U · Déplacer un pivot par un contact distant](rs08u/README.md)** · Sur SS15 L4, C01, C04, C13, C24 et C27 soutiennent un trajet qui conserve deux appuis. La porte s’ouvre aux gestes 56 et 65. Les répétitions passent de 88 à 18. L4 reste au plafond de 240 gestes. La règle directe recevant le contact retrouve le trajet.
+
+**Priorité · RS-08V** · Préserver une acquisition lorsqu’un autre lecteur reprend la décision. Au geste 66 de SS15 L4, le lecteur suivant recalibre une direction mesurée et referme la porte. Transférer les preuves de commande et les contraintes d’occupation, arbitrer entre maintien, remplacement et libération justifiée. Vérifier le premier passage rendu possible sur les surfaces mobiles et tester une autre disposition sans figer l’appui indéfiniment.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

@@ -233,3 +233,101 @@ for (const rotated of [false, true])
       assert.ok(!m.suspended);
     },
   );
+
+for (const rotated of [false, true])
+  test(
+    'tests the remaining contact and checks its effect independently at pitch ' + (rotated ? 5 : 3),
+    async () => {
+      const { study: m, at, image, start, box, pivot, pixels, site, gate, trigger } = scene(rotated);
+      const { pitch: p, floor, mask } = m.shape,
+        mid = (p * p - 1) / 2;
+      const axis = rotated ? -1 : -64;
+      // Different control direction, body orientation, mask, scale, location,
+      // palette and command mapping. Only the discriminating mark is shared.
+      const control = box + axis,
+        mark = rotated ? 13 : 12;
+      const empty = Array<number>(p * p).fill(floor);
+      const symbol = (accent: number) =>
+        empty.map((v, i) => (i === mid ? accent : mask.includes(i) ? gate.rim : v));
+      const origin = pixels.slice();
+      origin[rotated ? p * (p - 1) : p - 1] = mark;
+      const put = (rows: number[][], n: number, values: number[]) =>
+        values.forEach((v, i) => {
+          rows[(n >> 6) * p + Math.floor(i / p)]![(n % 64) * p + (i % p)] = v;
+        });
+      m.floor = [65, 66, start, box, site, control];
+      m.position.state = { actors: [box, 65], loads: [start], supports: [], reflectors: [pivot] };
+      m.corner = {
+        pivot,
+        site,
+        gate: gate.cell,
+        pixels: origin,
+        source: 'before',
+        observed: 'measurement',
+        tested: 'turn',
+        origin: 'link',
+        support: 'link',
+        arms: [1, -64],
+        contour: 7,
+        trigger,
+      };
+      m.gates![0]!.group = groupFor([start, site], m.position.state, false, 'link')!;
+      m.arms = [m.corner.arms];
+      const get = (moved: boolean, open: boolean) => {
+        const screen = image(control, start);
+        put(screen, pivot, moved ? empty : origin);
+        put(screen, site, moved ? origin : symbol(gate.accent));
+        if (open)
+          put(
+            screen,
+            gate.cell,
+            empty.map((_, i) =>
+              i === mid || i === mid - 1 ? floor : mask.includes(i) ? gate.accent : gate.rim,
+            ),
+          );
+        return screen;
+      };
+      const initial = image(box, start);
+      put(initial, control, symbol(mark));
+      put(initial, pivot, origin);
+      put(initial, site, symbol(gate.accent));
+      const seq = await nextMotion(m, at(1), initial, 1),
+        t = seq?.[0];
+      assert.ok(t?.contact);
+      assert.equal(t.input, m.controls.find((d) => d.axis === axis)!.action);
+      assert.equal(t.to, control);
+      assert.deepEqual(t.contact.link.preserved, [start]);
+      assert.ok(t.contact.refs.includes('measurement'));
+      assert.ok(t.contact.refs.includes('previous/actor'));
+      assert.ok(admitMotion(m, t, initial));
+      const bad = structuredClone(initial);
+      put(bad, control, symbol(mark - 1));
+      assert.ok(!admitMotion(m, t, bad));
+      const ambiguous = structuredClone(m),
+        duplicate = structuredClone(initial);
+      ambiguous.floor.push(67);
+      put(duplicate, 67, symbol(mark));
+      assert.equal((await nextMotion(ambiguous, at(1), duplicate, 1))?.[0]?.contact, undefined);
+      const still = structuredClone(m);
+      recordMotion(still, t, at(1), at(2), get(false, false));
+      assert.equal(still.contactResult?.outcome, 'stationary');
+      assert.deepEqual(still.proofs, m.proofs);
+      assert.equal(still.position.state.seated, undefined);
+      const closed = structuredClone(m);
+      recordMotion(closed, t, at(1), at(2), get(true, false));
+      assert.equal(closed.contactResult?.outcome, 'translation');
+      assert.equal(closed.position.state.seated, undefined);
+      assert.equal(closed.gates![0]!.group!.open, false);
+      const copy = get(true, true);
+      put(copy, pivot, origin);
+      assert.ok(!checkMotion(m, t, copy, false).matched);
+      const moved = get(true, true);
+      assert.ok(checkMotion(m, t, moved, false).matched);
+      recordMotion(m, t, at(1), at(2), moved);
+      assert.equal(m.contactResult?.trace, undefined);
+      assert.ok(m.contactResult?.gateOpened);
+      assert.equal(m.position.state.seated, site);
+      assert.equal(m.corner?.pivot, site);
+      assert.equal(m.gates![0]!.group?.open, true);
+    },
+  );
