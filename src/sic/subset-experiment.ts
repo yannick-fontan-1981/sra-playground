@@ -7,6 +7,7 @@ import { sicNeedId } from './need-identity.ts';
 import { publicCompletionFrames } from './observed-role-completion.ts';
 import { compareSearchAccess, updateSearchEvidence, type SearchEvidence } from './inner-voice-information.ts';
 import { assessHypothesisPartition } from './discriminating-experiment.ts';
+import { predictionContrast, type PredictionContrast } from './coherence-probe.ts';
 import { scopeAttempt, scopeQuestion } from './functional-memory.ts';
 import { exhaustedGroupTests } from './group-test-exhaustion.ts';
 import { describeUnresolvedScopeReturn } from './observed-group-effects.ts';
@@ -70,7 +71,18 @@ export function createSicSubsetExperiment(): NativeFamily<SubsetProposal> {
           && !current.tried.includes(scopeAttempt(scene.focus, point, group))
           ? [{ point, shape, group, overlap, markPixels: control.area, markColumns: control.shape[0], density: control.area / control.shape[0] }] : [];
       });
-      const distinct = candidates.filter(offer => offer.overlap < current.possible.length);
+      const commandId = (c: Choice) => 'ACTION6:' + c.point.join(',');
+      const available = candidates.map(commandId);
+      const contrasts = new Map<Choice, PredictionContrast>();
+      const distinct = candidates.filter(offer => {
+        const members = new Set(offer.group);
+        // Under the single-trigger hypothesis, membership predicts a
+        // board-wide response (1), absence predicts a local response (0).
+        const test = predictionContrast(available, commandId(offer), current.possible,
+          current.possible.map(member => [Number(members.has(member))]));
+        if (test) contrasts.set(offer, test);
+        return !!test;
+      });
       const worstRemaining = (overlap: number) =>
         assessHypothesisPartition([overlap, current.possible.length - overlap])!.remaining;
       const rankedSplits = distinct.filter(offer => Object.hasOwn(current.press, offer.shape))
@@ -170,6 +182,8 @@ export function createSicSubsetExperiment(): NativeFamily<SubsetProposal> {
       const sourceEvidence = [...new Set([...proof, ...compared.flatMap(offer => offer.effectRef ? [offer.effectRef] : [])])];
       const sourceChoice = scopeChoiceRationale({ basis, objective: 'find_global_response_member', hypothesis: 'one_member_causes_global_response', selected: describe(choice), compared,
         possible: current.possible, focus: scene.focus, totalSites: scene.boxes.length, knownSplits: rankedSplits.length,
+        ...(contrasts.has(choice) && (strategy === 'separate_candidates' || strategy === 'learn_group_control')
+          ? { contrast: contrasts.get(choice) } : {}),
         ...(search && access ? { search: { ...search, via: describe(access) } } : {}),
         ...(narrowing && narrowingRef ? { posterior: { ...narrowing, ref: narrowingRef } } : {}) }, sourceEvidence);
       return { status: 'proposed', kind: subsetExperimentId, choice, scopeQuestion:scopeQuestion(scene,choice,rows), domain: current, key: scopeAttempt(scene.focus, choice.point, choice.shape ? choice.group : undefined),

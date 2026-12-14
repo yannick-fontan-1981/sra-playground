@@ -3,7 +3,7 @@ import { rasterComponents } from '../logos-engine/v6-native-observer.ts';
 import { valueInformation } from './inner-voice-information.ts';
 import { weighUndo, reviewUndo } from './inner-voice-undo.ts';
 import { review } from './inner-voice-common.ts';
-import { discriminatingTests } from './coherence-probe.ts';
+import { predictionContrast } from './coherence-probe.ts';
 
 export type Offer = { box: NativeBox; effects: [number[], number[]] };
 export type Scene = { ink: number[]; capacity: number[]; values: number[]; offers: Offer[]; energy: number };
@@ -139,6 +139,7 @@ export function rankChoices(scene: Scene, belief: Belief, policy: Policy = 'adap
 }
 function calculateOptions(scene: Scene, belief: Belief, policy: Policy, budget: number) {
   const { models } = belief;
+  const available = scene.offers.map((_, index) => String(index));
   const memo = new Map<string, Value>();
   type World = { model: Model; v: number[] };
   function project(worlds: World[], remaining: number, energy: number): Value {
@@ -176,27 +177,12 @@ function calculateOptions(scene: Scene, belief: Belief, policy: Policy, budget: 
   const root = models.map((model) => ({ model, v: scene.values }));
   function distinguish(index: number, predictions: number[][]) {
     const id = String(index);
-    // Test whether the value stays at the first forecast or departs from it.
-    const pivot = predictions[0]!.findIndex((x, j) => predictions.some((p) => p[j] !== x));
-    const test =
-      pivot < 0
-        ? undefined
-        : discriminatingTests(
-            [id],
-            models.map((m, j) => ({
-              model: String(m),
-              action: id,
-              outcome:
-                predictions[j]![pivot] === predictions[0]![pivot]
-                  ? ('stable' as const)
-                  : ('changed' as const),
-            })),
-          )[0];
-    return { pivot, rule: test?.rule ?? null };
+    const contrast = predictionContrast(available, id, models, predictions);
+    return { pivot: contrast?.pivot ?? -1, rule: contrast?.rule ?? null, contrast };
   }
   const options = scene.offers.map((offer, index) => {
     const predictions = models.map((model) => advance(scene, scene.values, index, model));
-    const { pivot, rule } = distinguish(index, predictions);
+    const { pivot, rule, contrast } = distinguish(index, predictions);
     const progress = sum(predictions.map(sum)) - sum(scene.values) * models.length;
     const all = (1 << scene.offers.length) - 1;
     const value = tryChoice(root, index, all, scene.energy);
@@ -225,6 +211,7 @@ function calculateOptions(scene: Scene, belief: Belief, policy: Policy, budget: 
       pivot,
       rule,
       informative: !!rule,
+      ...(contrast ? { contrast } : {}),
       ...value,
       ...(undos ? { undos } : {}),
     };

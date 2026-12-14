@@ -1,3 +1,4 @@
+import type { PredictionContrast } from './coherence-probe.ts';
 import type { SearchComparison } from './inner-voice-information.ts';
 import { assessHypothesisPartition } from './discriminating-experiment.ts';
 import { choiceRationale } from './choice-rationale.ts';
@@ -29,6 +30,7 @@ export interface ScopeChoiceFacts {
   focus: readonly number[];
   totalSites: number;
   knownSplits: number;
+  contrast?: PredictionContrast;
   search?: SearchComparison & { via: ScopeOptionFacts };
   posterior?: { ref: string; previousCount: number; response: 'LOCAL' | 'GLOBAL' };
 }

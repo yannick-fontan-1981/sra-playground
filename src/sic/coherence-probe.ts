@@ -5,10 +5,10 @@ import type { ObservedCommandGraph } from './observed-command-frontier.ts';
 
 type Target = { box: NativeBox | null; shape?: { color: number; area: number }; marker: boolean; repeated: boolean };
 type Response = 'stable' | 'changed';
-type Forecast = { model: string; action: string; outcome: Response };
+type Forecast<T = Response> = { model: string; action: string; outcome: T };
 
 // Ground the two distinct models and two distinct outcomes of C13 on one available command.
-export function discriminatingTests(available: readonly string[], forecasts: readonly Forecast[]) {
+export function discriminatingTests<T extends Response | number>(available: readonly string[], forecasts: readonly Forecast<T>[]) {
   const results = [];
   for (const action of available) {
     const candidates = forecasts.filter(f => f.action === action);
@@ -19,6 +19,43 @@ export function discriminatingTests(available: readonly string[], forecasts: rea
     }
   }
   return results;
+}
+
+export type PredictionContrast = {
+  rule: 'C13';
+  action: string;
+  pivot: number;
+  models: [number, number];
+  outcomes: [number, number];
+};
+
+// Each row is the complete public forecast of one still compatible model,
+// in the same feature order, for this action. Keep one witness, not every
+// pair of models. The caller decides what a measured feature represents.
+export function predictionContrast(
+  available: readonly string[], action: string, models: readonly number[],
+  forecasts: readonly (readonly number[])[],
+): PredictionContrast | undefined {
+  const first = forecasts[0];
+  if (!action || !available.includes(action) || !first?.length || models.length < 2 ||
+      forecasts.length !== models.length || new Set(models).size !== models.length ||
+      ![...models].every(Number.isSafeInteger)) return;
+  for (const row of forecasts) {
+    if (!row || row.length !== first.length) return;
+    for (const value of row) if (!Number.isFinite(value)) return;
+  }
+  for (let pivot = 0; pivot < first.length; pivot++) {
+    const value = first[pivot]!;
+    const other = forecasts.findIndex(row => row[pivot] !== value);
+    if (other < 0) continue;
+    const pair = [models[0]!, models[other]!] as [number, number];
+    const [test] = discriminatingTests(available, [
+      { model: String(pair[0]), action, outcome: value },
+      { model: String(pair[1]), action, outcome: forecasts[other]![pivot]! },
+    ]);
+    if (test) return { rule: test.rule, action, pivot, models: pair,
+      outcomes: [value, forecasts[other]![pivot]!] };
+  }
 }
 
 export function reviewResponse(destination: string | null, source: string, evidence: string) {
