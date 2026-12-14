@@ -1,0 +1,5 @@
+# Preserve the supplied files byte for byte, including TeX spacing and terminal lines.
+RS05K3-* -text
+RS05K3-proposition-scientifique.md whitespace=-blank-at-eol
+RS05K3-transmission-Codex.md whitespace=-blank-at-eof
+RS05K3-contracts.ts whitespace=-blank-at-eof

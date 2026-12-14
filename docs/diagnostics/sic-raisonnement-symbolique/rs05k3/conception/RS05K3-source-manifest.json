@@ -1,0 +1,322 @@
+{
+  "schema_version": "1.0.0",
+  "repository": "yannick-fontan-1981/sra-playground",
+  "branch_verified": "feat/rs-05k-chantier-commun",
+  "base_commit": "24be9c9fdfbda6947859f8293d4049f7af2e0e2f",
+  "branch_matched_base": true,
+  "study": "RS-05K.3 design only",
+  "access": "read-only source snapshot",
+  "executed_new_game_campaigns": 0,
+  "inspected_new_transfer_decisions": 0,
+  "read_hidden_game_rules": false,
+  "sources": [
+    {
+      "id": "S01",
+      "path": "docs/diagnostics/sic-raisonnement-symbolique/CHANTIER-COMMUN.md",
+      "git_blob_sha": "e94302bdfd2fdc0ff8327b4bd6f84ab5dc1be45a",
+      "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/24be9c9fdfbda6947859f8293d4049f7af2e0e2f/docs/diagnostics/sic-raisonnement-symbolique/CHANTIER-COMMUN.md",
+      "characters": 12922,
+      "content_lines": 73,
+      "sha256": "8a3b373c956e6a8c3e7243bc6e6560094d9734b678799c560e42fc16274411ef",
+      "bytes": 13421,
+      "exact_git_blob_verified": true
+    },
+    {
+      "id": "S02",
+      "path": "src/sic/relation-engine.ts",
+      "git_blob_sha": "9133a6b09c125e80f756b532c2ba6fdbcb2f0a72",
+      "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/24be9c9fdfbda6947859f8293d4049f7af2e0e2f/src/sic/relation-engine.ts",
+      "characters": 13313,
+      "content_lines": 365,
+      "sha256": "35f1c24ea4c35e89a09717aac3916400bb5585501fc083e5b254ca384a3e1ea8",
+      "bytes": 13313,
+      "exact_git_blob_verified": true
+    },
+    {
+      "id": "S03",
+      "path": "src/sic/relation-hypotheses.ts",
+      "git_blob_sha": "8716c52dea6de61ada944f9e29cf47d65dcac0d6",
+      "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/24be9c9fdfbda6947859f8293d4049f7af2e0e2f/src/sic/relation-hypotheses.ts",
+      "characters": 6685,
+      "content_lines": 179,
+      "sha256": "78a79555f19ff6f1ad77c01e58ef10a848fc68e70718bab236352ba770da7afb",
+      "bytes": 6685,
+      "exact_git_blob_verified": true
+    },
+    {
+      "id": "S04",
+      "path": "src/sic/inner-voice-common.ts",
+      "git_blob_sha": "3c93612e48aefeabf2953c1b47298247f647874f",
+      "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/24be9c9fdfbda6947859f8293d4049f7af2e0e2f/src/sic/inner-voice-common.ts",
+      "characters": 6525,
+      "content_lines": 103,
+      "sha256": "22f89e31bb5741b37fbdc95ee125793fe61927430519d6bbfd10c6e028476e82",
+      "bytes": 6525,
+      "exact_git_blob_verified": true
+    },
+    {
+      "id": "S05",
+      "path": "src/sic/inner-voice.ts",
+      "git_blob_sha": "284b7d1d17736d606667c17b3baae612020dcb86",
+      "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/24be9c9fdfbda6947859f8293d4049f7af2e0e2f/src/sic/inner-voice.ts",
+      "characters": 7324,
+      "content_lines": 139,
+      "sha256": "e5f63d9039f9046c3b967192d565e8247499fce5025f96158bb839c54b1fdd48",
+      "bytes": 7324,
+      "exact_git_blob_verified": true
+    },
+    {
+      "id": "S06",
+      "path": "src/sic/coherence-library.ts",
+      "git_blob_sha": "2cb13ef405958f64369c0fb0a15d9e984d5aea34",
+      "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/24be9c9fdfbda6947859f8293d4049f7af2e0e2f/src/sic/coherence-library.ts",
+      "characters": 9345,
+      "content_lines": 180,
+      "sha256": "572346c2a0c412a96560d157f56e3caf1d29c2fca1e87103a59e473a0158bf18",
+      "bytes": 9365,
+      "exact_git_blob_verified": true
+    },
+    {
+      "id": "S07",
+      "path": "src/sic/selective-dependence.ts",
+      "git_blob_sha": "78b49ea6753a082fc58b9ae5929991d55a0de49f",
+      "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/24be9c9fdfbda6947859f8293d4049f7af2e0e2f/src/sic/selective-dependence.ts",
+      "characters": 2932,
+      "content_lines": 94,
+      "sha256": "c75596246ee85f895304a90db7e3e392ba461efe8ad7f837ea23f3566e2598ae",
+      "bytes": 2932,
+      "exact_git_blob_verified": true
+    },
+    {
+      "id": "S08",
+      "path": "src/sic/inner-voice-proofs.ts",
+      "git_blob_sha": "23e7befa9f9be0736a32df567bdbb84f4233d6ec",
+      "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/24be9c9fdfbda6947859f8293d4049f7af2e0e2f/src/sic/inner-voice-proofs.ts",
+      "characters": 4752,
+      "content_lines": 141,
+      "sha256": "2eb956307fb93c0613838f87826a495b6c485b03b675f2f63a4246ba65b061c3",
+      "bytes": 4752,
+      "exact_git_blob_verified": true
+    },
+    {
+      "id": "S09",
+      "path": "docs/diagnostics/sic-raisonnement-symbolique/rs04/catalogue.json",
+      "git_blob_sha": "0d971baf6670a809dbbd2ead0e821d82887b01b9",
+      "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/24be9c9fdfbda6947859f8293d4049f7af2e0e2f/docs/diagnostics/sic-raisonnement-symbolique/rs04/catalogue.json",
+      "characters": 13534,
+      "content_lines": 482,
+      "sha256": "89cae48fb13e9cd3bb1d73fcde5f37227e23e8b9ccea65ca468c982c724e0321",
+      "bytes": 13808,
+      "exact_git_blob_verified": true
+    },
+    {
+      "id": "S10",
+      "path": "docs/diagnostics/sic-raisonnement-symbolique/rs05k/RESULTATS.md",
+      "git_blob_sha": "7483d8435521f053787471c422dc030d365825e8",
+      "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/24be9c9fdfbda6947859f8293d4049f7af2e0e2f/docs/diagnostics/sic-raisonnement-symbolique/rs05k/RESULTATS.md",
+      "characters": 6147,
+      "content_lines": 61,
+      "sha256": "615dc392bfeadf8e56bd7493df3cb09f7df76ce2dde225762f71b58a30e29d8c",
+      "bytes": 6365,
+      "exact_git_blob_verified": true
+    },
+    {
+      "id": "S11",
+      "path": "docs/diagnostics/sic-raisonnement-symbolique/rs05k2/README.md",
+      "git_blob_sha": "7d97d60f9cac5c20f7d76c1a529eecea2bd9d9ae",
+      "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/24be9c9fdfbda6947859f8293d4049f7af2e0e2f/docs/diagnostics/sic-raisonnement-symbolique/rs05k2/README.md",
+      "characters": 7909,
+      "content_lines": 76,
+      "sha256": "ff00227dfa5bd2068b0c28f4bac4b37907a705e3fce240a801f025cfc5ed8d37",
+      "bytes": 8156,
+      "exact_git_blob_verified": true
+    },
+    {
+      "id": "S12",
+      "path": "docs/diagnostics/sic-causal-111/architecture/raccordement.md",
+      "git_blob_sha": "c11ee0d94395e269682173340ec9664f316882b0",
+      "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/24be9c9fdfbda6947859f8293d4049f7af2e0e2f/docs/diagnostics/sic-causal-111/architecture/raccordement.md",
+      "characters": 13364,
+      "content_lines": 81,
+      "sha256": "0dd87ff61249724483b340b3745addcfde81eb8a3b9b83f9932d0e2180e66321",
+      "bytes": 13843,
+      "exact_git_blob_verified": true
+    },
+    {
+      "id": "S13",
+      "path": "src/sic/functional-memory.ts",
+      "git_blob_sha": "17b25e1b29ad852c11c2334155e6897ad0482845",
+      "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/24be9c9fdfbda6947859f8293d4049f7af2e0e2f/src/sic/functional-memory.ts",
+      "characters": 8286,
+      "content_lines": 136,
+      "sha256": "7016cc086dcd84d1baeae98e79b4de992258dd1ae8cd63c6cd626284469a6fc5",
+      "bytes": 8286,
+      "exact_git_blob_verified": true
+    },
+    {
+      "id": "S14",
+      "path": "src/sic/inner-voice-information.ts",
+      "git_blob_sha": "43ca681240ed5e72b3e5eeaf4e0693be09b1a304",
+      "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/24be9c9fdfbda6947859f8293d4049f7af2e0e2f/src/sic/inner-voice-information.ts",
+      "characters": 1536,
+      "content_lines": 50,
+      "sha256": "d95627eaaa451132627bc7dd89e7898071184cc589e75b95bb6e253afd3978d3",
+      "bytes": 1536,
+      "exact_git_blob_verified": true
+    },
+    {
+      "id": "S15",
+      "path": "src/sic/coherence-transfer.ts",
+      "git_blob_sha": "7221f21e1489a11811d2cae98d8f156de44d2349",
+      "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/24be9c9fdfbda6947859f8293d4049f7af2e0e2f/src/sic/coherence-transfer.ts",
+      "characters": 3291,
+      "content_lines": 66,
+      "sha256": "276889c46b36983fb9a5da8c2e9fa9476e206d735c55b003b0b678d8fbee8086",
+      "bytes": 3291,
+      "exact_git_blob_verified": true
+    },
+    {
+      "id": "S16",
+      "path": "src/sic/visible-peer-change.ts",
+      "git_blob_sha": "63ce9e2c3c164198a4b33dd1608a1ba9ae094970",
+      "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/24be9c9fdfbda6947859f8293d4049f7af2e0e2f/src/sic/visible-peer-change.ts",
+      "characters": 3529,
+      "content_lines": 90,
+      "sha256": "f9cf6933ebfd1254b4249ab375931847dba85b18f9bca4c4f449261628144f16",
+      "bytes": 3529,
+      "exact_git_blob_verified": true
+    },
+    {
+      "id": "S17",
+      "path": "docs/diagnostics/sic-causal-111/architecture/fiches.md",
+      "git_blob_sha": "19bd0a8cdff037e79bc4fd010b43d9add58a13ef",
+      "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/24be9c9fdfbda6947859f8293d4049f7af2e0e2f/docs/diagnostics/sic-causal-111/architecture/fiches.md",
+      "characters": 43273,
+      "content_lines": 667,
+      "sha256": "a7fc9e7a37da95f29d3724a70369f0a28001142ae9e32b279f4afc3725157d11",
+      "bytes": 44843,
+      "exact_git_blob_verified": true
+    },
+    {
+      "id": "S18",
+      "path": "tests/sic-relation-engine.test.ts",
+      "git_blob_sha": "3dfded979964d4b6f7afbf2c873daf8c125ae325",
+      "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/24be9c9fdfbda6947859f8293d4049f7af2e0e2f/tests/sic-relation-engine.test.ts",
+      "characters": 5954,
+      "content_lines": 159,
+      "sha256": "e7f6f2e6e6ddc05609a039b55b433baad72a93fffab7a11a7a3de657114669c0",
+      "bytes": 5954,
+      "exact_git_blob_verified": true
+    },
+    {
+      "id": "S19",
+      "path": "docs/diagnostics/sic-causal-111/architecture/README.md",
+      "git_blob_sha": "67fffaafe11f49ac9056fea8eaff7c34f5f7ab41",
+      "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/24be9c9fdfbda6947859f8293d4049f7af2e0e2f/docs/diagnostics/sic-causal-111/architecture/README.md",
+      "characters": 11297,
+      "content_lines": 83,
+      "sha256": "d90080b833acbe2a019852f4e90c1f22c73b13cfe10fad419d40841d577b5310",
+      "bytes": 11737,
+      "exact_git_blob_verified": true
+    },
+    {
+      "id": "S20",
+      "path": "docs/diagnostics/sic-raisonnement-symbolique/rs05k/README.md",
+      "git_blob_sha": "58edbe091b992b15ee2652d9be101e0bc4fa1e46",
+      "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/24be9c9fdfbda6947859f8293d4049f7af2e0e2f/docs/diagnostics/sic-raisonnement-symbolique/rs05k/README.md",
+      "characters": 6666,
+      "content_lines": 57,
+      "sha256": "4f079959accb9a40f1c529b2ca4d32d8d33e081af01762dd5d1afa4afe981b28",
+      "bytes": 6905,
+      "exact_git_blob_verified": true
+    },
+    {
+      "id": "S21",
+      "path": "AGENTS.md",
+      "git_blob_sha": "fe34081a2baa3458397d3085434fe60dd52b921f",
+      "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/24be9c9fdfbda6947859f8293d4049f7af2e0e2f/AGENTS.md",
+      "characters": 9201,
+      "content_lines": 104,
+      "sha256": "a1297999fb9f0cc46aa460ddcdbf1aec669c126479a4e4c529624a5de339d1d6",
+      "bytes": 9507,
+      "exact_git_blob_verified": true
+    },
+    {
+      "id": "S22",
+      "path": "tests/inner-voice-proofs.test.ts",
+      "git_blob_sha": "6ae3d946e6f98e467f27d62cd8f67e42697c921d",
+      "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/24be9c9fdfbda6947859f8293d4049f7af2e0e2f/tests/inner-voice-proofs.test.ts",
+      "characters": 6573,
+      "content_lines": 200,
+      "sha256": "24152b468e084a869492e5cfbf12e8fde9adf5ebe24ee62a0805619f51bd2380",
+      "bytes": 6573,
+      "exact_git_blob_verified": true
+    },
+    {
+      "id": "S23",
+      "path": "src/sic/coherence-probe.ts",
+      "git_blob_sha": "d9d626b6553a8d8663a873042aa13e9fbdbe1f4d",
+      "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/24be9c9fdfbda6947859f8293d4049f7af2e0e2f/src/sic/coherence-probe.ts",
+      "characters": 3690,
+      "content_lines": 73,
+      "sha256": "561a098deb5a4f2e935285a53ccbe685e4274255612ee0ebfb995592e86e80cb",
+      "bytes": 3690,
+      "exact_git_blob_verified": true
+    },
+    {
+      "id": "S24",
+      "path": "src/sic/learn-scope-effects.ts",
+      "git_blob_sha": "8394bed73de41254177dfa896c9547666787923b",
+      "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/24be9c9fdfbda6947859f8293d4049f7af2e0e2f/src/sic/learn-scope-effects.ts",
+      "characters": 19962,
+      "content_lines": 270,
+      "sha256": "4c10f80e6d4fd6cfaa222e90b39aa6515517c43d3b4d47105f492acf45db3a68",
+      "bytes": 19964,
+      "exact_git_blob_verified": true
+    },
+    {
+      "id": "S25",
+      "path": "src/logos-engine/v6-native-types.ts",
+      "git_blob_sha": "bdde91b64c2be77d4edee51e627d072706005d0f",
+      "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/24be9c9fdfbda6947859f8293d4049f7af2e0e2f/src/logos-engine/v6-native-types.ts",
+      "characters": 24320,
+      "content_lines": 465,
+      "sha256": "583b9d8fabddaa568981b59a5c78984546a1080e0dd5acbe3ba0c2f7c0049c20",
+      "bytes": 24320,
+      "exact_git_blob_verified": true
+    },
+    {
+      "id": "S26",
+      "path": "package.json",
+      "git_blob_sha": "94369bb275cc1b46ebc32c560e9736a7b370ac8b",
+      "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/24be9c9fdfbda6947859f8293d4049f7af2e0e2f/package.json",
+      "characters": 1100,
+      "content_lines": 23,
+      "sha256": "060e3513f4614ab4875005ca1ec0102a341ec6d6121813ad75195382b52e4ea1",
+      "bytes": 1100,
+      "exact_git_blob_verified": true
+    }
+  ],
+  "external_references": [
+    {
+      "id": "R01",
+      "url": "https://link.springer.com/content/pdf/10.1023/A:1022691120807.pdf",
+      "title": "Explanation-Based Generalization: A Unifying View"
+    },
+    {
+      "id": "R02",
+      "url": "https://www.dekleer.org/Publications/An%20Assumption-Based%20TMS.pdf",
+      "title": "An Assumption-based TMS"
+    },
+    {
+      "id": "R03",
+      "url": "https://www.sciencedirect.com/science/article/pii/000437029190015C",
+      "title": "Principles of Metareasoning"
+    },
+    {
+      "id": "R04",
+      "url": "https://www.cs.ru.nl/~peterl/teaching/KeR/reiter.pdf",
+      "title": "A Theory of Diagnosis from First Principles"
+    }
+  ]
+}
