@@ -1,0 +1,70 @@
+# SIC · Des relations visibles à une décision qui s’explique
+
+**Feuille de route commune du 13 décembre 2026** · [Bilan RS-05K](rs05k/RESULTATS.md) · [28 cohérences](rs04/catalogue.json) · [26 opérations](../sic-causal-111/architecture/fiches.md) · [Expériences de raccordement](../sic-causal-111/architecture/raccordement.md)
+
+**Prochain travail · RS-05K.2.** Retrouver la preuve qui a réellement servi à choisir un geste, même si plusieurs stratégies l’utilisent. Vérifier ce qui change quand on retire cette preuve en conservant exactement le même plateau. Le premier changement de politique visé ensuite concerne les lacunes fonctionnelles sur CWSE, avec CGWL et ESCT en transfert.
+
+## K.1 · Fusion réalisée, point de départ mesuré
+
+La fusion `695f3e130` réunit `d58d99b25` (moteur K) et `8b83fc5e0` (principes SIC) sur `feat/rs-05k-chantier-commun`. Elle conserve les évolutions de restitution déjà présentes sur `main` à `084843f4e`. Les 26 fiches, la carte et les expériences hors ligne sont disponibles dans le même dépôt que le moteur. Leur intégration dans les décisions en partie commence en K.2.
+
+| Ce que l’on sait | Ce qui reste à établir |
+|---|---|
+| [Campagne K](rs05k/RESULTATS.md) sur `b673164f0` · 111 jeux, 720 crédits et 19 632 gestes, aucune différence d’empreinte face aux références historiques I pour 108 jeux et J pour trois. | L’effet d’une décision nouvelle sur un jeu réel. Les 18 gestes gagnés en [J](rs05j/RESULTATS.md) sont déjà dans la référence. La fusion n’a pas fait l’objet d’une nouvelle campagne. |
+| C01 et C02 s’ouvrent ensemble 868 fois sur 54 jeux. Seuls COMB (79 applications) et TEQU (5) exécutent une proposition de K. | Sur les 84 expériences communes aux sept règles suivies, 78 prédictions locales sont confirmées et six gestes donnent un crédit terminal. L’apport individuel des règles reste à isoler. |
+| [La bibliothèque existante](rs05h/BCA.md) dispose de 28 prédicats. K suit C01, C02, C08, C11, C13, C24 et C25. | Les 21 autres colonnes de la [matrice](rs05k/matrix.csv) sont non mesurées dans K. Elles ne permettent aucune conclusion d’inactivité. |
+| [L’audit](../sic-causal-111/architecture/README.md) propose 11 opérations de base et 15 dérivées. Des liens sont proposés sur 102 jeux sur 111. | Chaque lien demande une prédiction et un test causal. Les neuf jeux restants demeurent dans le banc, y compris COMB et CGWL. |
+
+## Une seule boucle de raisonnement
+
+1. **Observer.** Recueillir en parallèle les indices de forme et les relations visibles. Conserver source, instant, sujet, portée et ambiguïté. Aucune condition ne doit dépendre du nom du jeu, du niveau ou d’une solution enregistrée.
+2. **Supposer avec la BCA.** Chaque cohérence C pose une question dès que ses conditions minimales sont réunies. Expliciter une alternative, une prédiction discriminante et les faits qui invalideraient cette lecture. Une ressemblance suffit parfois pour poser la question de correspondance. Elle ne suffit pas pour conclure qu’il manque une pièce.
+3. **Raisonner avec les opérations P.** Partager les calculs entre stratégies. Une opération peut servir plusieurs cohérences et une expérience plusieurs prédictions. Réutiliser les six calculs communs P01 (départager), P15 (accéder), P17 (composer), P28 (interrompre), P30 (qualifier le retour) et P32 (évaluer l’information).
+4. **Arbitrer avec Inner Voice et SIC.** Avant le choix, les fonctions de jugement comme [review](../../../src/sic/inner-voice-common.ts) évaluent les prémisses, les objections et la valeur d’un test. SIC garde la sélection et l’envoi. Après sélection, [InnerVoice.prepare puis acquire](../../../src/sic/inner-voice.ts) suivent le ticket retenu. Mesurer séparément chaque rôle.
+5. **Réviser et généraliser.** Confronter le retour à chaque prédiction. L’Explanation-Based Generalisation (EBG) remonte aux prémisses indispensables, remplace les objets par des rôles et propose une règle conditionnelle réfutable. Vérifier sa portée avant réemploi.
+6. **Expliquer dès le premier lot.** Le Resolution Summary et, à terme, le dialogue utilisent les mêmes faits structurés pour répondre à « pourquoi ce geste ? », « quel résultat était attendu ? », « qu’ai-je observé ? » et « qu’est-ce qui changerait mon choix ? ». Compter séparément phrases composées depuis les faits, textes fixes ou interpolés et faits manquants. Désactiver la restitution doit préserver le choix et la mémoire.
+
+## K.2 · Une expérience, plusieurs hypothèses, une preuve traçable
+
+**Cohérences prioritaires de K.2** · C08 dépendance, C11 causalité, C13 information, C24 provenance et C25 persistance conditionnelle.
+
+**Premier livrable en observation seule.** Relier la proposition de [RelationEngine.prepare](../../../src/sic/relation-engine.ts), la sélection, l’envoi, le retour et la prochaine utilisation. Conserver un identifiant d’expérience, les sources parentes, les prédictions par hypothèse, la portée de validité et la référence du ticket réellement exécuté. Donner le motif d’un refus et garder visible une seconde lecture applicable. Un autre décideur qui choisit le même geste ne transforme pas une proposition écartée en cause.
+
+- **Commencer par P03 et P05.** Sur COMB et TEQU, retrouver chaque source, regrouper les copies et compter une expérience une seule fois. Vérifier les doublons, le retour d’un autre ticket, l’absence de mesure, l’expiration, l’annulation, la reprise et le changement de niveau.
+- **Exercer P26, P30 et P31.** Une contradiction ne retire que les conclusions qui dépendent de la prémisse invalidée. Séparer essai recevable, effet conforme, progrès utile et niveau crédité. Conserver les deux historiques BCA-02d séparés.
+- **Tester le réemploi au même état.** Sur LP85 L8, examiner les gestes 36, 38 et 39. Comparer calcul complet, retrait de la source commune dans toutes ses copies, puis retrait d’une source étrangère. Utiliser FITE comme contre-exemple où la préparation physique peut suffire. Distinguer une proposition modifiée d’une commande modifiée.
+
+**Critère de sortie.** En observation, aucune divergence de commandes, tickets ou retours face à SIC. Mesurer aussi temps et mémoire. Dans les calculs contrefactuels, retrouver une dépendance documentée sur LP85 et préserver le choix au retrait étranger. Publier le premier maillon qui change et les cas sans effet. Si le lien échoue, corriger la traçabilité avant de donner du poids à la preuve dans l’arbitrage.
+
+## K.3 à K.7 · Déployer la capacité par questions de jeu
+
+L’ordre ci-dessous organise le travail des 28 cohérences et des 26 opérations. Chaque ligne indique une priorité de validation. Les calculs déjà qualifiés restent disponibles dans les étapes suivantes. Les dépendances des dérivations sont précisées dans la [carte](../sic-causal-111/architecture/dependances.csv).
+
+| Étape et question | Cohérences à éprouver | Opérations à travailler | Expérience et décision de passage |
+|---|---|---|---|
+| **K.3 · Ce vide a-t-il une fonction ?** | C01 correspondance, C02 complétude, C03 symétrie, C07 complémentarité, C09 utilité, C16 réciprocité | P24 histoires compatibles, P02 geste commun avec P01 | Étudier CWSE (72 détections sur 194 examens). Séparer correspondance complète, espace décoratif et manque testable. Figer le mécanisme avant CGWL et ESCT (57 détections chacun). Obtenir un choix utile hors CWSE, reproductible par retrait, sans forcer un geste si les conditions manquent. |
+| **K.4 · Que reste-t-il possible après ce choix ?** | C04 conservation, C05 continuité, C06 exclusivité, C18 compensation, C21 composition, C26 déblocage, C28 hiérarchie | P04 restauration, P11 viabilité, P18 contraintes conjointes avec P15 et P17, puis P06 préparation, P12 intermédiaire, P13 réserve, P14 relève, P16 correction | Chercher une suite témoin dans trois domaines, espace (SS10), stock (RSRV), temps (SS11). Comparer avec recherche libre de même budget. Reproduire le cas où couper la recherche supprime une solution trouvée. Une interruption laisse la question ouverte. Isoler une préparation physique d’une information réutilisée. |
+| **K.5 · Essayer, attendre, agir ou revenir ?** | C10 progression, C12 temporalité, C17 réversibilité, C22 propagation, C23 synchronisation | P09 étapes, P19 réception, P22 fenêtres, P21 détour, P23 réaction, P25 effet différé, P20 information et effet, P27 valeur du retour, P29 essais appariés avec P28 et P32 | Sur RLAI puis RSRV, opposer des conventions initialement indiscernables et en changer une après succès. Sur [SS10 L2](rs05g/README.md), comparer sortie immédiate, test suivi d’undo, réparation physique et reprise. Chiffrer le coût jusqu’au prochain but, l’information réutilisée et les occasions perdues. Vérifier sur une autre famille après gel. |
+| **K.6 · Quelle connaissance mérite de survivre ?** | C14 but, C15 consensus, C19 substitution, C20 équivalence fonctionnelle, C27 minimalité | P07 rétention, P08 transfert de rôle, P10 obligation créée, avec la filiation de K.2 | Réduire les prémisses par retraits. Transférer le rôle sous une autre forme, puis conserver la forme en changeant le rôle. Prouver le réemploi par retrait de la règle apprise. Réserver une famille indépendante avant réglage. Documenter ce qui survit à l’undo et ce qui expire au changement de contexte. |
+| **K.7 · Peut-on adopter le moteur ?** | Revue complète de C01 à C28 | Revue des 26 opérations et des six calculs communs | Comparer la version figée à SIC sur le catalogue, puis qualifier la continuité et les parcours complémentaires. Statuer sur chaque capacité, conserver SIC par défaut tant que le bénéfice et la maîtrise des régressions restent à démontrer. |
+
+Pour chacune des 28, tenir une fiche avec minimum observable, prémisse manquante, explication rivale, prédiction, geste, coût, résultat, décision suivante, retrait et transfert. Une confirmation commune ne suffit jamais à démontrer une contribution individuelle.
+
+**Objectif de gain dès K.3.** Sur une autre famille que celle de mise au point, obtenir un crédit supplémentaire ou économiser des gestes à crédits égaux face à SIC et à une règle directe disposant des mêmes faits. Retirer séparément la cohérence, le jugement d’Inner Voice et la mémoire pertinente. Si la règle directe fait aussi bien, consigner la parité. Si le gain ne survit pas au transfert, garder la capacité expérimentale.
+
+## Mesurer sans rejouer les mêmes parties
+
+- **Pendant le développement**, commencer par les preuves enregistrées et les retraits à état identique. Rejouer depuis L1 quand la politique peut modifier la suite. Conserver SIC comme référence historique, `observe` pour vérifier la non-interférence et `active` pour mesurer l’effet de la proposition. Comparer à connaissances, budget, départ et mémoire initiale égaux. Une décision différente reste à suivre jusqu’au crédit ou au blocage.
+- **À chaque lot**, consigner dans [le journal](essais.csv) et [le suivi par niveau](niveaux.csv) la révision, les plafonds, les crédits, les gestes par niveau et cumulés, les reprises, le temps, la mémoire, le premier écart et le lien vers la preuve. Pour chaque cohérence, distinguer examen, déclenchement, proposition, sélection, application, verdict, réemploi et changement de commande démontré par retrait.
+- **Au gel**, réutiliser les reçus complets et compatibles pour la même version exécutable, les mêmes entrées, options et budgets. Utiliser [compare.mjs](rs05k/compare.mjs) pour comparer les reçus sans rejouer. Exécuter seulement les parcours manquants ou invalidés. Distinguer références historiques et comparaisons sur la même révision. Le contrôle `npm run test:sic-continuity` examine aussi les tickets et clôtures protégés. Lui fournir les traces compatibles lorsqu’elles existent.
+- **Avant adoption**, publier jeux gagnants, stables, perdants ou incomparables, coûts extrêmes et limites. Exiger la conservation des crédits protégés. Une petite hausse de gestes peut être acceptée si elle est chiffrée et associée à un gain généralisé démontré sur un témoin indépendant. Un gain de couverture seul ne justifie aucun surcoût.
+
+### Parcours complémentaires depuis L1, hors des 111
+
+| Jeu | Référence de [K](rs05k/controls.json) par niveau | Cible progressive du moteur commun |
+|---|---|---|
+| SS10 | 73, 61, 62, 41, 18, 73, 82 (une reprise au L4) | Préserver L1–L7, mesurer le coût du test de L2, puis viser L8 en continu. |
+| SS11 | 63, 29, 17, 31, 40 | Préserver L1–L5, viser successivement L6, L7 puis L8 depuis L1. |
+| PRSM | 4, 4, 4, 4, 7, 5 | Préserver les six crédits en 28 gestes et vérifier quelle preuve sert au choix. |
+
+Les succès des pilotes RS-04 restent des témoins de faisabilité. Valider chaque niveau de nouveau dans le moteur commun avant de lui attribuer le crédit. Un jeu déjà examiné sert de témoin connu. Pour une revendication de transfert indépendant, fixer le mécanisme et les critères avant d’examiner les décisions du jeu réservé.

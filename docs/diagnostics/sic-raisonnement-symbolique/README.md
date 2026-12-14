@@ -1,5 +1,7 @@
 # SIC · Raisonnement symbolique, mémoire et dialogue
 
+**[Feuille de route commune · RS-05K.1 à K.7](CHANTIER-COMMUN.md)** · Prochaine étape, suivre une preuve de sa première observation au choix qu’elle modifie.
+
 **[RS-05 · Activation dès le premier niveau](rs05/README.md)** — Le pilote obtient trois nouveaux crédits L1 sur SS15, SS13 et SS18. Le retrait de la révision des rôles les fait disparaître. Sur SS15, C06 économise 26 gestes. SS23 reste bloqué.
 
 **Pilotage du 13 décembre 2026 · [RS-04 — Faire intervenir les cohérences avant le choix](RS-04.md)**

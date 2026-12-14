@@ -1,5 +1,7 @@
 # BCA · Des attentes locales à une bibliothèque commune
 
+**[Feuille de route commune · RS-05K.1 à K.7](../sic-raisonnement-symbolique/CHANTIER-COMMUN.md)** · Prochaine étape, suivre une preuve de sa première observation au choix qu’elle modifie.
+
 **Chantier commun du 12 décembre 2026** · [RS-04 · Formuler une supposition avant la recherche](../sic-raisonnement-symbolique/RS-04.md) · [Les 28 conditions de départ](../sic-raisonnement-symbolique/rs04/README.md). Les lots ci-dessous gardent leur valeur historique.
 
 **Question directrice.** Lorsqu’une commande change de destinataire, SIC peut-il retrouver de lui-même ce qui lui manque, choisir l’expérience qui l’informe et utiliser le résultat ailleurs que dans l’interface où nous avons conçu la règle ?

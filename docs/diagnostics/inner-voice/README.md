@@ -1,5 +1,7 @@
 # Inner Voice · Quand une explication change la décision suivante
 
+**[Feuille de route commune · RS-05K.1 à K.7](../sic-raisonnement-symbolique/CHANTIER-COMMUN.md)** · Prochaine étape, suivre une preuve de sa première observation au choix qu’elle modifie.
+
 **Chantier commun du 12 décembre 2026** · [RS-04 · Formuler une supposition avant la recherche](../sic-raisonnement-symbolique/RS-04.md) · [Les 28 conditions de départ](../sic-raisonnement-symbolique/rs04/README.md). Les lots ci-dessous gardent leur valeur historique.
 
 **Question directrice.** Le SRA peut-il relire ce qu’il s’était engagé à vérifier, découvrir qu’il a tiré une conclusion trop large et corriger son prochain choix ?
