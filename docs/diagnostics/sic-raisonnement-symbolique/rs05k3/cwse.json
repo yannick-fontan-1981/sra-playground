@@ -1,0 +1,131 @@
+{
+  "code": "CWSE",
+  "trace": "6c91655b9494547ad9303fcb7e0199842229e8d173816885f4ad25bef53f4682",
+  "actions": 195,
+  "levels": 6,
+  "perLevel": [
+    4,
+    5,
+    40,
+    31,
+    36,
+    79
+  ],
+  "rivals": {
+    "released": 195,
+    "consumed": 195,
+    "questions": 1,
+    "experiments": [
+      {
+        "seq": 3,
+        "ticket": {
+          "id": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:native:3",
+          "stamp": {
+            "session": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9",
+            "episodeNonce": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9/1",
+            "revision": 3,
+            "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:d95932e4cc8015d4",
+            "frameDigest": "d95932e4cc8015d4"
+          },
+          "order": 10,
+          "index": 0,
+          "planDigest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+          "command": "ACTION6:49,55"
+        },
+        "preferred": [
+          "ACTION6:49,55",
+          "ACTION6:61,55"
+        ],
+        "seals": [
+          "5445e17cab7f6c9886a88ae5cd0ec84901d656b314c5a44fa221169e1b0d370b",
+          "56251efba8da1008e772369b3e7d3adeb5db21bfae308b611119270d16498c63",
+          "3a66f1fc060779ecc155c8cc54648035ce9f1e639e8f4b7183b3567b9c5c78ff",
+          "972f6b8db74d2242ad6464c81aa1c737c2ccdd2aa15e62b9ac16529f5d786d3a",
+          "1b92964d8edab677cfe8f7698e7122a7df436ae3cd4d303d69b31dcca0998d8e"
+        ],
+        "outcome": "[\"[2,3]\"]",
+        "review": {
+          "results": [
+            {
+              "model": "oriented-position",
+              "expected": "[\"[2,3]\"]",
+              "verdict": "confirmed"
+            },
+            {
+              "model": "same-signature",
+              "expected": "[\"[2,3]\",\"[6,3]\"]",
+              "verdict": "contradicted",
+              "objection": {
+                "all": [
+                  "same-signature",
+                  "[{\"pos\":[2,3],\"color\":8},{\"pos\":[6,3],\"color\":8}]",
+                  "fixed-receivers-and-actor"
+                ],
+                "guard": "fixed-receivers-and-actor",
+                "at": 11,
+                "proof": "56251efba8da1008e772369b3e7d3adeb5db21bfae308b611119270d16498c63",
+                "ambiguous": false
+              }
+            },
+            {
+              "model": "all-positions",
+              "expected": "[\"[2,3]\",\"[6,3]\"]",
+              "verdict": "contradicted",
+              "objection": {
+                "all": [
+                  "all-positions",
+                  "[{\"pos\":[2,3],\"color\":8},{\"pos\":[6,3],\"color\":8}]",
+                  "fixed-receivers-and-actor"
+                ],
+                "guard": "fixed-receivers-and-actor",
+                "at": 11,
+                "proof": "3a66f1fc060779ecc155c8cc54648035ce9f1e639e8f4b7183b3567b9c5c78ff",
+                "ambiguous": false
+              }
+            },
+            {
+              "model": "later-window",
+              "expected": "[]",
+              "verdict": "contradicted",
+              "objection": {
+                "all": [
+                  "later-window",
+                  "[{\"pos\":[2,3],\"color\":8},{\"pos\":[6,3],\"color\":8}]",
+                  "fixed-receivers-and-actor"
+                ],
+                "guard": "fixed-receivers-and-actor",
+                "at": 11,
+                "proof": "972f6b8db74d2242ad6464c81aa1c737c2ccdd2aa15e62b9ac16529f5d786d3a",
+                "ambiguous": false
+              }
+            },
+            {
+              "model": "no-response",
+              "expected": "[]",
+              "verdict": "contradicted",
+              "objection": {
+                "all": [
+                  "no-response",
+                  "[{\"pos\":[2,3],\"color\":8},{\"pos\":[6,3],\"color\":8}]",
+                  "fixed-receivers-and-actor"
+                ],
+                "guard": "fixed-receivers-and-actor",
+                "at": 11,
+                "proof": "1b92964d8edab677cfe8f7698e7122a7df436ae3cd4d303d69b31dcca0998d8e",
+                "ambiguous": false
+              }
+            }
+          ],
+          "retained": [
+            "oriented-position"
+          ],
+          "confirmed": [
+            "oriented-position"
+          ],
+          "unexplained": false,
+          "discriminated": true
+        }
+      }
+    ]
+  }
+}
