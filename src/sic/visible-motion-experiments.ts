@@ -18,7 +18,7 @@ type Tile = {
   plate: boolean;
   mirror: readonly (readonly [number, number])[] | null;
 };
-type Scene = {
+export type MotionScene = {
   actors: readonly Body[];
   active: Body;
   goals: readonly string[];
@@ -35,7 +35,7 @@ export const motionOutcome = (s: RelayState, actor: number) =>
 export const motionModels = ['walk', 'push', 'pull', 'exchange', 'collective', 'field', 'near'] as const;
 export type MotionModel = (typeof motionModels)[number];
 
-export function motionBoard(scene: Scene, shape: Geometry) {
+export function motionBoard(scene: MotionScene, shape: Geometry) {
   const actors = scene.actors.map((a) => cell(a.cell)),
     goals = scene.goals.map(cell);
   const active = scene.actors.findIndex((a) => a.cell === scene.active.cell && a.ink === scene.active.ink);
@@ -112,6 +112,9 @@ export function motionVariant(base: RelayModel, roles: readonly MotionModel[]): 
         ? { pieceReach: r === 'near' ? 1 : 2, peerReach: r === 'collective' ? 2 : 0 }
         : undefined,
     ),
+    mobileSupports: roles.map((r) =>
+      r === 'near' ? 1 : r === 'collective' || r === 'field' ? 2 : undefined,
+    ),
     trialSupport: true,
     jointActorsRequireSupport: true,
   };
@@ -121,7 +124,7 @@ type Candidate = { command: string; actor: number; input: string; cost: number; 
 // Rank possible experiments, never authorize a ticket. A change of actor
 // requires a fresh reading before the predicted physical command can run.
 export function motionExperiments(
-  scene: Scene,
+  scene: MotionScene,
   shape: Geometry,
   controls: Controls,
   ctx: Context,

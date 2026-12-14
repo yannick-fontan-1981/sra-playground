@@ -1,0 +1,415 @@
+import type { NativeExecution, NativeObservation, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { expectationFor } from './expected-coherences.ts';
+import { review } from './inner-voice-common.ts';
+import type { Forecast } from './inner-voice-rivals.ts';
+import {
+  findRelayPlan,
+  projectRelayReflection,
+  relaySingleSteps,
+  relayTransitionKey,
+  type RelayModel,
+  type RelayMotion,
+  type RelayState,
+  type RelayStep,
+} from './observed-relay-plan.ts';
+import {
+  motionBoard,
+  motionExperiments,
+  motionModels,
+  motionOutcome,
+  motionVariant,
+  type MotionScene,
+  type MotionModel,
+} from './visible-motion-experiments.ts';
+
+type Shape = {
+  pitch: number;
+  floor: number;
+  backing: number;
+  mask: number[];
+  phase: readonly [number, number];
+};
+const axes = [-64, 64, -1, 1];
+export const motionCell = (n: number) => [n % 64, n >> 6].join(',');
+type Position = { active: number; state: RelayState };
+const pose = (p: Position) => motionOutcome(p.state, p.active);
+type Intent = { actor: number; input: string; forecasts: Forecast[] };
+export type MotionInstruction = {
+  actor: number;
+  input: string;
+  before: string;
+  expected: string;
+  forecasts: Forecast[];
+  contrast: boolean;
+  targets: number[];
+  selection: boolean;
+  from: number;
+  to: number;
+};
+export type MotionStudy = {
+  shape: Shape;
+  inks: number[];
+  initial: string;
+  latest: string;
+  floor: number[];
+  water: number[];
+  goals: number[];
+  motif: number[];
+  arms: number[][];
+  contour: number | null;
+  position: Position;
+  candidates: MotionModel[][];
+  proofs: string[][];
+  controls: RelayMotion[];
+  verified: string[];
+  rejected: string[];
+  pending?: Intent;
+  reflection?: string;
+  suspended?: true;
+};
+
+function pixel(rows: NativeRows, g: Shape, n: number, i: number) {
+  const { pitch, phase } = g;
+  return rows[phase[1] + (n >> 6) * pitch + Math.floor(i / pitch)]?.[
+    phase[0] + (n % 64) * pitch + (i % pitch)
+  ];
+}
+// Measure the actor marks independently from the predicted positions. An
+// actor over the other medium can conceal one support, never a free load.
+export function readMotion(m: MotionStudy, rows: NativeRows) {
+  const { shape: g, inks, motif } = m,
+    mid = (g.pitch ** 2 - 1) / 2;
+  const actors: number[] = inks.map(() => -1),
+    loads: number[] = [],
+    supports: number[] = [];
+  let active = -1,
+    axis = 0;
+  const water = new Set(m.water);
+  for (const n of [...m.floor, ...m.water]) {
+    const v = (i: number) => pixel(rows, g, n, i),
+      marks = g.mask.map(v);
+    if (marks.includes(undefined)) return;
+    const i = inks.findIndex(
+      (ink) => v(mid) === ink && marks.filter((c) => c === ink).length >= marks.length - 1,
+    );
+    if (i >= 0) {
+      if (actors[i] !== -1) return;
+      actors[i] = n;
+      const mark = g.mask.find((k) => v(k) !== inks[i]);
+      if (mark !== undefined) {
+        if (active !== -1) return;
+        active = i;
+        const center = Math.floor(g.pitch / 2);
+        axis = (mark % g.pitch) - center + 64 * (Math.floor(mark / g.pitch) - center);
+      }
+      if (water.has(n)) supports.push(n);
+    } else if (marks.filter((c) => c === motif[0]).length >= marks.length - 2) {
+      if (water.has(n)) supports.push(n);
+      else if (v(mid) === motif[mid]) loads.push(n);
+    }
+  }
+  if (
+    active < 0 ||
+    actors.includes(-1) ||
+    loads.length + supports.length !== m.position.state.loads.length + m.position.state.supports.length
+  )
+    return;
+  const sort = (a: number, b: number) => a - b;
+  return {
+    active,
+    axis,
+    state: {
+      actors,
+      loads: loads.sort(sort),
+      supports: supports.sort(sort),
+      reflectors: m.position.state.reflectors,
+    },
+  };
+}
+
+function modelFor(m: MotionStudy, roles: MotionModel[], actor?: number, input?: string) {
+  const controls = m.inks.map((_, i) =>
+    actor === undefined ? m.controls : i === actor ? m.controls.filter((d) => d.action === input) : [],
+  );
+  const base: RelayModel = {
+    floor: new Set([...m.floor, ...m.position.state.reflectors]),
+    water: new Set(m.water),
+    goals: m.goals,
+    gates: [],
+    plate: null,
+    arms: m.arms,
+    controls,
+    capacity: [],
+    activeActor: m.position.active,
+    trigger: actor === undefined && m.reflection ? 'ACTION5' : '',
+    nearestReflection: true,
+    refuted: new Set(m.rejected),
+  };
+  return motionVariant(base, roles);
+}
+export function startMotionStudy(
+  scene: MotionScene,
+  shape: Shape,
+  o: NativeObservation,
+  rows: NativeRows,
+  remaining: number,
+) {
+  const controls = axes.map((axis, i) => ({ axis, action: 'ACTION' + (i + 1) }));
+  if (!controls.every((d) => o.available_action_refs.includes(d.action))) return;
+  const source = o.observation_ref;
+  const result = motionExperiments(
+    scene,
+    shape,
+    { directions: controls, select: 'ACTION6', project: 'ACTION5' },
+    {
+      stamp: {
+        session: source.split(':epoch:')[0]!,
+        episodeNonce: String(o.level_epoch),
+        revision: o.revision,
+        frameDigest: o.frame_hash,
+        observationRef: source,
+      },
+      binding: 'visible-actor-experiment',
+      guard: source,
+      hypothesisSince: o.revision,
+      sealedAt: o.revision,
+      available: o.available_action_refs,
+    },
+    remaining,
+  );
+  if (!result?.choice) return;
+  const { actor, input, forecasts } = result.choice;
+  const { state, base, active, outlines } = motionBoard(scene, shape)!;
+  const first = state.loads[0]!;
+  const motif = scene.tiles.get(motionCell(first))!.pixels;
+  const target = state.reflectors.length
+    ? projectRelayReflection({ ...base, trigger: input }, state, active)?.projected[0]
+    : undefined;
+  const m: MotionStudy = {
+    shape,
+    initial: source,
+    latest: source,
+    inks: scene.actors.map((a) => a.ink),
+    goals: base.goals,
+    floor: [...base.floor].filter((n) => !state.reflectors.includes(n)),
+    water: [...base.water],
+    motif: [...motif],
+    arms: base.arms.map((x) => [...x]),
+    contour: target === undefined ? null : (outlines.get(target) ?? null),
+    position: { active, state },
+    candidates: state.actors.map(() => [...motionModels]),
+    proofs: state.actors.map(() => []),
+    controls,
+    verified: [],
+    rejected: [],
+    pending: { actor, input, forecasts },
+  };
+  const observed = readMotion(m, rows);
+  if (observed && pose(observed) === pose(m.position)) return m;
+}
+const contours = (m: MotionStudy, rows: NativeRows, targets: number[]) =>
+  targets.every(
+    (n) =>
+      m.contour !== null &&
+      m.shape.mask.filter((k) => pixel(rows, m.shape, n, k) === m.contour).length >= m.shape.mask.length - 1,
+  );
+export function admitMotion(m: MotionStudy, s: MotionInstruction, rows: NativeRows) {
+  const p = readMotion(m, rows);
+  return !!p && pose(p) === s.before && contours(m, rows, s.targets);
+}
+function forecast(m: MotionStudy, state: RelayState, actor: number, action: string) {
+  const roles = m.candidates.map((cs) => cs[0]!);
+  return m.candidates[actor]!.map((role) => {
+    roles[actor] = role;
+    const step = relaySingleSteps(modelFor(m, roles, actor, action), state)[0];
+    return { model: role, outcome: motionOutcome(step?.after ?? state, actor) };
+  });
+}
+function distinguish(source: string, input: string, forecasts: Forecast[]) {
+  return expectationFor(
+    'C13',
+    source,
+    ['disponible', input],
+    ...forecasts.map((f) => ['prévoit', f.model, input, f.outcome]),
+  );
+}
+export async function nextMotion(
+  m: MotionStudy,
+  o: NativeObservation,
+  rows: NativeRows,
+  remaining: number,
+  execution?: NativeExecution,
+) {
+  if (m.suspended || m.latest !== o.observation_ref || remaining < 1) return;
+  const observed = readMotion(m, rows);
+  if (!observed || pose(observed) !== pose(m.position)) return;
+  const source = o.observation_ref,
+    { active, state } = m.position;
+  if (!expectationFor('C14', source, ...m.goals.map((n) => ['critère', 'occupation', String(n)]))) return;
+  const model = modelFor(
+    m,
+    m.candidates.map((cs) => cs[0]!),
+  );
+  let route: RelayStep[] | undefined;
+  if (!m.pending) {
+    route = await findRelayPlan(model, state, {
+      maxNodes: 48000,
+      singleStep: true,
+      yieldControl: execution?.yieldControl ?? (async () => {}),
+      signal: execution?.signal,
+    });
+    if (!route?.length) return;
+  }
+  const actor = m.pending?.actor ?? route![0]!.actor;
+  const steps: MotionInstruction[] = [];
+  if (actor !== active) {
+    if (remaining < 2 || !o.available_action_refs.includes('ACTION6')) return;
+    steps.push({
+      actor,
+      input: 'ACTION6',
+      before: pose(m.position),
+      expected: motionOutcome(state, actor),
+      selection: true,
+      from: state.actors[active]!,
+      to: state.actors[actor]!,
+      forecasts: [],
+      targets: [],
+      contrast: false,
+    });
+    return steps;
+  }
+  for (let i = 0; i < Math.min(route?.length ?? 1, 16, remaining); i++) {
+    const step = route?.[i];
+    if (step && step.actor !== active) break;
+    const before = step?.before ?? state,
+      input = m.pending?.input ?? step!.action;
+    if (!o.available_action_refs.includes(input)) break;
+    const reflected =
+      input === 'ACTION5' ? projectRelayReflection({ ...model, trigger: input }, before, actor) : undefined;
+    if (input === 'ACTION5' && (!reflected || i || !contours(m, rows, reflected.projected))) break;
+    const forecasts = reflected
+      ? [
+          { model: 'inert', outcome: motionOutcome(before, actor) },
+          { model: 'reflect', outcome: motionOutcome(reflected.after, actor) },
+        ]
+      : forecast(m, before, actor, input);
+    if (m.pending && JSON.stringify(m.pending.forecasts) !== JSON.stringify(forecasts)) break;
+    const uncertain = new Set(forecasts.map((f) => f.outcome)).size > 1;
+    // Never open a question on a frame that is only predicted by an earlier leg.
+    if (uncertain && (i || !distinguish(source, input, forecasts))) break;
+    const expected = step ? motionOutcome(step.after, actor) : forecasts[0]!.outcome;
+    if (!forecasts.some((f) => f.outcome === expected)) break;
+    const from = before.actors[actor]!,
+      to = step?.after.actors[actor] ?? from;
+    steps.push({
+      actor,
+      input,
+      before: motionOutcome(before, actor),
+      expected,
+      selection: false,
+      forecasts,
+      contrast: uncertain,
+      targets: reflected?.projected ?? [],
+      from,
+      to,
+    });
+    if (uncertain || !m.verified.includes(input)) break;
+  }
+  return steps.length ? steps : undefined;
+}
+export function checkMotion(m: MotionStudy, s: MotionInstruction, rows: NativeRows, won: boolean) {
+  if (won) return { matched: true, seal_prefix: true, reason: 'official_boundary' };
+  const p = readMotion(m, rows);
+  const matched =
+    !!p && (s.selection ? pose(p) === s.expected : s.forecasts.some((f) => f.outcome === pose(p)));
+  return {
+    matched,
+    seal_prefix: !matched || s.selection || s.contrast,
+    reason: !p
+      ? 'missing_pose'
+      : !matched
+        ? 'motion_contradicted'
+        : s.selection
+          ? 'selection_observed'
+          : 'motion_observed',
+  };
+}
+export function reviseMotion(forecasts: Forecast[], before: string, after: string, outcome?: string) {
+  const claims = forecasts.map((f) => ({
+    id: f.model,
+    needs: ['readable', 'transition'],
+    tested: !!outcome,
+    witness: f.outcome === outcome,
+  }));
+  return review({
+    premises: { readable: !!outcome, transition: !!before && !!after && before !== after },
+    claims,
+    goal: claims[0]!.id,
+    boundary: true,
+    handled: false,
+  });
+}
+export function recordMotion(
+  m: MotionStudy,
+  s: MotionInstruction,
+  b: NativeObservation,
+  a: NativeObservation,
+  rows: NativeRows,
+) {
+  const before = b.observation_ref,
+    after = a.observation_ref,
+    p = readMotion(m, rows);
+  if (
+    m.latest !== before ||
+    before === after ||
+    a.level_epoch !== b.level_epoch ||
+    !p ||
+    pose(m.position) !== s.before ||
+    p.active !== s.actor
+  ) {
+    m.suspended = true;
+    return;
+  }
+  const observed = pose(p);
+  if (s.selection) {
+    if (observed !== s.expected) {
+      m.suspended = true;
+      return;
+    }
+  } else {
+    delete m.pending;
+    let forecasts = s.forecasts;
+    const moving = p.state.actors[s.actor] !== m.position.state.actors[s.actor];
+    if (!s.targets.length && moving && axes.includes(p.axis) && !m.verified.includes(s.input)) {
+      const current = m.controls.find((d) => d.action === s.input)!,
+        other = m.controls.find((d) => d.axis === p.axis)!;
+      if (current !== other) {
+        if (m.verified.includes(other.action)) {
+          m.suspended = true;
+          return;
+        }
+        [other.axis, current.axis] = [current.axis, other.axis];
+        forecasts = forecast(m, m.position.state, s.actor, s.input);
+      }
+      m.verified.push(s.input);
+    }
+    const decision = reviseMotion(forecasts, before, after, observed);
+    const kept = decision.propose.keep;
+    if (s.targets.length) {
+      if (kept.includes('reflect')) m.reflection = after;
+      else {
+        delete m.reflection;
+        m.suspended = true;
+      }
+    } else if (kept.length && kept.length < m.candidates[s.actor]!.length) {
+      m.candidates[s.actor] = m.candidates[s.actor]!.filter((model) => kept.includes(model));
+      m.proofs[s.actor]!.push(after);
+    }
+    if (!kept.length || observed === s.before) {
+      m.rejected.push(relayTransitionKey(m.position.state, s.actor, s.input));
+      if (!kept.length) m.suspended = true;
+    }
+  }
+  m.position = { state: p.state, active: p.active };
+  m.latest = after;
+}

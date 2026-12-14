@@ -240,7 +240,10 @@ type LoadHeldGate = {
   sourceActor: number;
   retained?: string;
 };
+import { startMotionStudy, motionCell, nextMotion, admitMotion, checkMotion, recordMotion, type MotionInstruction, type MotionStudy } from './motion-study.ts';
+
 type History = {
+  study?: MotionStudy;
   disputes?:Dispute[];
   accessChange?:{actor:number;control:Cell;site:Cell;opened:string;closed?:string;blocked?:string};
   individualArrivals?:Record<string,string>;
@@ -444,6 +447,7 @@ type ControlTransfer = {
   gates: Cell[];
 };
 type Step = {
+  motion?: MotionInstruction;
   coherences?:CoherenceClaim[];
   applications?:Application[];
   experimentStep?: RelayStep;
@@ -7166,6 +7170,34 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         if(Number.isInteger(ink)&&ink>=0)h.goalInk=ink;
       }
       let scene=decode(rows,shape,h);
+      if(scene&&!h.shape&&!h.transfer&&!h.study){
+        const opened=startMotionStudy(scene,shape,o,rows,remaining);
+        if(opened){h.study=opened;restoreRoles(h,shape,o);}
+      }
+      if(h.study&&!h.study.suspended){
+        const study=h.study;
+        const trial=await nextMotion(study,o,rows,remaining,execution);
+        if(trial){
+          const active=study.inks[study.position.active]!;
+          const evidence=[...new Set([o.observation_ref,study.initial,...study.proofs.flat(),...(study.reflection?[study.reflection]:[])])];
+          const kind=study.pending||trial[0]!.contrast?'compare_visible_motion_hypotheses':'bring_actors_to_joint_destinations';
+          const steps:Step[]=[];
+          for(const motion of trial){
+            const action=motion.selection?address(motionCell(motion.to),shape):command(motion.input);
+            if(h.rejectedLossChoices?.includes(materialChoice(o,action)))break;
+            const step:Step & {point_binding?:unknown}={motion,action,from:motionCell(motion.from),actor:active,
+              ...(motion.selection?{select:study.inks[motion.actor]!}:motion.contrast?{}:{to:motionCell(motion.to)})};
+            if(motion.selection)step.point_binding=await ObservedInputDomain.makeLocusWitness(o,rows,[action.data.x!,action.data.y!],{reason:kind,evidence});
+            steps.push(step);
+          }
+          if(steps.length){
+            const actors=study.position.state.actors.map((n,i)=>({ink:study.inks[i]!,cell:motionCell(n),marker:null}));
+            const view:Scene=scene??{active:actors[study.position.active]!,actors,goals:study.goals.map(motionCell),plates:[],tiles:new Map(),destinationGroups:[]};
+            return proposed(o,{kind,steps,ink:active,score:220,evidence},steps,evidence,h,view);
+          }
+        }
+        study.suspended=true;
+      }
       if((!h.shape||h.disputes?.length&&!h.relayField&&!h.relay)&&scene&&h.transfer?.verifiedRoster){
         const access=await prepareConditionalAccess(scene,shape,h,o,rows,remaining,execution);
         if(access){h=access.test;scene=access.decoded;shape=access.bound;}
@@ -7428,6 +7460,10 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       }
 
       const step=p.steps[index]!, scene=h.shape&&decode(packet.frame_rows,h.shape,h);
+      if(step.motion){
+        const admitted=!!h.study&&!h.study.suspended&&admitMotion(h.study,step.motion,packet.frame_rows);
+        return {admitted,reason:admitted?'observed_actor_and_cargo_pose':'changed_actor_or_cargo_pose'};
+      }
       if (p.offer.experiment && step.experimentStep && h.riskExperiment) {
         const transition = step.experimentStep;
         const instruction = experimentInstruction(p.offer.experiment, transition);
@@ -7493,6 +7529,8 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       return {admitted:valid,reason:valid?'observed_actor_and_local_contact_preserved':'actor_or_contact_changed'};
     },
     after(p,index,b,a,first,second,frames=[]) {
+      const instruction=p.steps[index]?.motion;
+      if(instruction&&h.study)return checkMotion(h.study,instruction,second,a.levels_completed>b.levels_completed);
       const step=p.steps[index]!;
       const boundary=b.level_epoch!==a.level_epoch||b.levels_completed!==a.levels_completed;
       const scene=h.shape&&decode(second,h.shape,h);
@@ -7647,6 +7685,9 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
           ? 'reserved_access_reached' : matched?'actor_outcome_observed':'actor_outcome_contradicted'};
     },
     record(b,a,action,first,second,p,index,frames=[]) {
+      const instruction=p.steps[index]?.motion;
+      if(instruction&&h.study&&a.level_epoch===b.level_epoch)
+        recordMotion(h.study,instruction,b,a,second);
       const pendingGate=h.pendingGate?.reference===b.observation_ref?h.pendingGate:undefined;
       if(pendingGate)delete h.pendingGate;
       if(h.shape&&h.transfer&&a.levels_completed>b.levels_completed){
