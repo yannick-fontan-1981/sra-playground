@@ -13,6 +13,9 @@ const log = { arm, early, episodes: [], interrupted: [], start: journal(), cues:
 const first = créer(early, log.start);
 globalThis.firstRoles = first;
 let inspected = false;
+// A failed decode at the start must not let an unfamiliar scene displace
+// a controller that already acted. This latch spans resets and transfers.
+globalThis.closeRoleDiscovery = () => { inspected = true; };
 globalThis.tryFirstRoles = (scene, shape, o, rows) => {
   if (inspected || !scene || early === 'off') return;
   inspected = true;
@@ -97,6 +100,10 @@ registerHooks({
         '    record(b,a,action,first,second,p,index,frames=[]) {',
         'if(p.steps[index].rs05)globalThis.firstRoles.enregistrer(p.steps[index],second,a,b);',
       );
+    }
+    if (url.endsWith('/runtime/v6-agent-service.ts')) {
+      const issue = 'this.pending = { ticket, command:';
+      edit(issue, 'globalThis.closeRoleDiscovery();' + issue);
     }
     if (url.endsWith('/rs05k3/levels.mjs')) {
       edit(
