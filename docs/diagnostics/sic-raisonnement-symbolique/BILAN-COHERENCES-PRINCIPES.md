@@ -1,6 +1,6 @@
 # Bilan RS au 14 décembre 2026 · 28 cohérences et 32 principes
 
-[Chantier commun](CHANTIER-COMMUN.md) · [Catalogue BCA](rs04/catalogue.json) · [Architecture des principes](../sic-causal-111/architecture/README.md) · [Mesures des parcours](rs05v/niveaux.csv)
+[Chantier commun](CHANTIER-COMMUN.md) · [Catalogue BCA](rs04/catalogue.json) · [Architecture des principes](../sic-causal-111/architecture/README.md) · [Mesures des parcours](rs05y/niveaux.csv)
 
 Une cohérence ouvre une question à partir de faits visibles. Un principe indique comment y répondre ou comment agir. Inner Voice compare les suites, rattache les preuves à la proposition et révise le choix. Le résumé doit restituer ces faits sans servir de preuve à lui seul.
 
@@ -36,14 +36,14 @@ Les [28 prédicats natifs](../../../src/sic/coherence-library.ts) existent. Les 
 | C20 · Équivalence fonctionnelle | Deux formes différentes offrent la même interface observable. | — | 3 | SS15 L3 en 49 gestes. Sans extension à la charge, aucun trajet trouvé. Une règle directe aussi informée égale le pilote. |
 | C21 · Composition | La sortie possible d’une opération correspond à l’entrée d’une autre. | — | — | Suivi de la préparation à son usage sur CGWL, SS15 et HOLE dans R. Mesure rétrospective. |
 | C22 · Propagation | Une impulsion est plausible et un chemin de contact prolonge sa direction vers une cible distincte. | — | — | La déviation est indispensable au premier échange de SS15 L3. Le rôle propre de C22 reste à isoler. |
-| C23 · Synchronisation | Deux conditions variables distinctes concernent le même événement. | — | — | Deux contrôles occupés ensemble sur SS15. Aucune expérience trop tôt ou trop tard à conditions égales. |
+| C23 · Synchronisation | Deux conditions variables distinctes concernent le même événement. | — | — | Y teste deux occupations simultanées sur SS13 L5. Une fenêtre temporelle reste à isoler. |
 | C24 · Provenance | Un fait a une source identifiée et une utilisation ultérieure est possible. | Oui | — | Retraits contrôlés sur LP85. Les preuves du geste 2 de V sont réinjectées dans le plan suivant. |
 | C25 · Persistance conditionnelle | Un effet actif coexiste avec une condition active dont on peut provoquer la fin. | Oui | 1 | Retrait historique sur ONDE. Le pilote surveille le maintien du support. Il reste à faire varier cette seule condition. |
 | C26 · Déblocage | Un accès est indisponible et une commande modifiable porte un indice lié à cet accès. | — | — | Passage de SS13 L4 en 31 gestes. Retirer le passage épuise la recherche. Son contrôle physique reste à éprouver. |
 | C27 · Minimalité | Un même ensemble comporte une relation satisfaite et une relation insatisfaite. | — | — | Les retraits identifient des dépendances. Suffisance du sous-ensemble minimal après transfert à démontrer. |
 | C28 · Hiérarchie des contraintes | Une opération envisagée requiert une condition manquante qu’une autre opération pourrait produire. | — | — | R distingue une préparation manquante d’une simple composition. Sur HOLE, 46 usages vérifiés. Effet individuel sur le choix à isoler. |
 
-Sources complémentaires · [Revue K.7](rs05k7/coherences.csv) · [Essais K.3](rs05k3/RESULTATS.md) · [Arbitrage M](rs05m/README.md) · [Réemploi O](rs05o/README.md) · [Usages R](rs05r/README.md) · [Hypothèses V](rs05v/README.md) · [Tables X](rs05x/README.md)
+Sources complémentaires · [Revue K.7](rs05k7/coherences.csv) · [Essais K.3](rs05k3/RESULTATS.md) · [Arbitrage M](rs05m/README.md) · [Réemploi O](rs05o/README.md) · [Usages R](rs05r/README.md) · [Hypothèses V](rs05v/README.md) · [Tables X](rs05x/README.md) · [Expérience Y](rs05y/README.md)
 
 ## Où en sont les principes ?
 
@@ -60,4 +60,4 @@ Les [26 opérations](rs05k7/operations.md) sont décomposées en onze bases et q
 
 ## Critère de décision pour la suite
 
-Sur SS13 L5, deux explications restent compatibles. Faire varier l’occupation des deux contrôles, prédire les deux résultats avant l’essai, puis observer si le choix change. Sur SS15 L4, la première porte écarte les modèles à un seul contrôle. La seconde laisse 64 explications. Tester le même raisonnement après gel sur un autre jeu est nécessaire pour parler de transfert indépendant. Comparer au témoin direct à connaissances et budget égaux. Préférer le calcul commun à égalité vérifiée.
+Sur SS13 L5, le dessin change au geste 5. La branche expérimentale continue sur retour positif et suspend la suite sur retour masqué ou contraire. Le témoin direct atteint aussi le crédit en 38 gestes. Sur SS15 L4, la première porte écarte les modèles à un seul contrôle. La seconde laisse 64 explications. Tester le même raisonnement après gel sur un autre jeu est nécessaire pour parler de transfert indépendant. Comparer au témoin direct à connaissances et budget égaux. Préférer le calcul commun à égalité vérifiée.

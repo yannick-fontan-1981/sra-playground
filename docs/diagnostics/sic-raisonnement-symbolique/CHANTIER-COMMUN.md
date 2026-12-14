@@ -20,7 +20,9 @@
 
 **[RS-05X · Relations à plusieurs entrées](rs05x/README.md)** · Les 480 commandes déjà enregistrées aux deux plafonds ont été vérifiées. Sur SS15 L4 les quatre configurations de la première porte écartent les modèles à un seul contrôle. La seconde porte conserve 64 modèles. Sur SS13 L5, deux modèles demeurent possibles. Analyse rétrospective, sans crédit supplémentaire.
 
-**Objectif suivant · RS-05Y** · Faire choisir au pilote une expérience qui départage les modèles. Sur SS13 L5, viser l’occupation simultanée, mesurer le coût et vérifier quelle décision dépend du résultat. Comparer à une règle directe à connaissances égales. Transférer ensuite la méthode après gel.
+**[RS-05Y · Activer une relation à deux contrôles](rs05y/README.md)** · SS13 L5 atteint au geste 313 depuis L1, en 38 gestes après les 275 protégés. Le dessin change au cinquième geste, les deux charges prennent la relève au sixième. Les deux acteurs passent. Le témoin direct informé rejoint le pilote en simulation. [31 crédits en 1 549 gestes sur les sept parcours](rs05y/niveaux.csv).
+
+**Objectif suivant · RS-05Z** · Geler le calcul de départage et de révision avant transfert hors Sinking Star. Vérifier si le facteur discriminant change le choix face au contrôle direct informé. Garder séparées la découverte du motif et la décision.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 
@@ -108,12 +110,12 @@ Pour chacune des 28, tenir une fiche avec minimum observable, prémisse manquant
 
 ### Parcours complémentaires depuis L1, hors des 111
 
-| Jeu | Gestes par niveau crédité, [RS-05V et M](rs05v/niveaux.csv), reprises comprises | Cible progressive du moteur commun |
+| Jeu | Gestes par niveau crédité, [RS-05Y, V et M](rs05y/niveaux.csv), reprises comprises | Cible progressive du moteur commun |
 |---|---|---|
 | SS10 | 73, 61, 62, 41, 18, 73, 82, 153 (une reprise au L4) | Conserver les huit crédits en 563 gestes. Plafond de 160 actions par niveau. |
 | SS11 | 63, 29, 17, 31, 40, 34, 44, 69 | Préserver le préfixe de 258 gestes. Comparer aux 65 gestes du témoin au L8. |
 | SS12 | Aucun, arrêt au L1 | Obtenir L1 et distinguer une lacune d’un passage utile. |
-| SS13 | 68, 82, 94, 31 | Protéger les 275 gestes. Examiner le premier blocage au L5. |
+| SS13 | 68, 82, 94, 31, 38 | Protéger les 313 gestes. Examiner le premier blocage au L6. |
 | SS14 | 188 | Préserver L1 et atteindre le crédit L2. |
 | SS15 | 47, 34, 49 | Protéger les 130 gestes. Examiner le premier blocage au L4. |
 | PRSM | 4, 4, 4, 4, 7, 5 | Préserver les six crédits en 28 gestes et vérifier quelle preuve sert au choix. |

@@ -1,3 +1,4 @@
+import { compareExperiments, reviseModels } from '../../../../src/sic/inner-voice-experiment-choice.ts';
 import { field, measure, occupancy } from './field.mjs';
 import { tiles } from '../rs05o/observe.mjs';
 import { route } from '../rs05o/route.mjs';
@@ -70,23 +71,45 @@ export function investigate(mode = 'complete') {
     const attempt = plan.findIndex((t) => all(t.after));
     if (attempt < 0) return;
     const direct = mode === 'direct';
-    const contrasts = [];
+    const contrasts = [],
+      domain = ['joint', 'fixed'];
+    let opening = plan.slice(0, attempt + 1),
+      selection,
+      selectedTest,
+      revision;
     if (!direct) {
-      // Separate a cheap change to one input from a change that can distinguish
-      // joint activation and an inert marking. Keep the cost of freeing the actors.
-      const directions = bits(start, inputs);
-      for (const [i, q] of inputs.entries()) {
-        const test = measure(view, (s) => bits(s, inputs)[i] !== directions[i], remaining);
-        if (!test.path) return;
-        const after = test.path.at(-1).after;
+      const directions = bits(start, inputs),
+        candidates = new Map();
+      function add(id, path) {
+        const after = path.at(-1).after;
         contrasts.push({
-          control: q,
-          cost: test.path.length,
+          id,
+          cost: path.length,
           state: occupancy(after, inputs),
           joint: all(after),
           fixed: false,
         });
+        candidates.set(id, path);
       }
+      const until = initialPlan.path.findIndex((t) => t.after && all(t.after));
+      add('toward-release', initialPlan.path.slice(0, until + 1));
+      for (const [i, q] of inputs.entries()) {
+        const test = measure(view, (s) => bits(s, inputs)[i] !== directions[i], remaining);
+        if (!test.path) return;
+        add('vary/' + q, test.path);
+      }
+      // The sought effect is a visible change. A cheap experiment that
+      // cannot produce it under any model does not advance this goal.
+      const choices = contrasts.map((c) => ({
+        id: c.id,
+        cost: c.cost,
+        tests: [{ at: c.cost, yes: domain.filter((h) => c[h]), no: domain.filter((h) => !c[h]) }],
+      }));
+      selection = compareExperiments(domain, choices);
+      const chosen = choices.find((c) => c.id === selection.selected);
+      if (!chosen || !chosen.tests[0].no.length) return;
+      selectedTest = chosen.tests[0];
+      opening = candidates.get(chosen.id).filter((t) => t.actor !== undefined);
     }
     const hypotheses = direct ? [] : proof(seed, relation, initialPlan.path.length <= remaining);
     if (!hypotheses.every(Boolean)) return;
@@ -127,7 +150,9 @@ export function investigate(mode = 'complete') {
       const map = tiles(frame, shape);
       const signal = readGate(map, pose);
       if (ref === seed) {
-        return release(plan.slice(0, attempt + 1), 'joint test', {
+        return release(opening, 'joint test', {
+          selection,
+          selectedTest,
           inputs,
           subject: n,
           grid: { pitch: shape.pitch, phase: shape.phase },
@@ -142,7 +167,9 @@ export function investigate(mode = 'complete') {
       if (signal !== null) events.push({ ref, inputs: bits(pose, inputs), output: signal });
       const read = inferControlTable(inputs.length, events);
       if (read.status === 'inconsistent' || signal === null) return { reason: 'unresolved' };
-      if (!signal) return { reason: 'joint prediction refuted' };
+      if (!direct && !revision) revision = reviseModels(domain, selectedTest, seed, ref, signal);
+      if (!signal || (!direct && (!revision.measured || !revision.remaining.includes('joint'))))
+        return { reason: 'joint prediction refuted', revision };
       if (!opened) opened = map.get(n).cells;
       const refs = events.map((e) => e.ref);
       if (!weighted(pose)) {
@@ -150,7 +177,7 @@ export function investigate(mode = 'complete') {
         return release(
           follow.path?.filter((t) => t.actor !== undefined),
           'handover',
-          { read, refs, opened },
+          { read, refs, opened, revision },
         );
       }
       // With all inputs covered, test traversal while preserving them. The
@@ -160,6 +187,20 @@ export function investigate(mode = 'complete') {
         floor: new Set([...model.floor, n]),
         gates: inputs.map((control) => ({ cell: n, control, closedWhenPressed: false })),
       };
+      // An exchange establishes mobility. It does not establish that touching
+      // the new object is safe. The relay planner already separates these roles.
+      const uncertain = pose.loads.filter((p) => view.extraLoad(map.get(p)));
+      const protectedPose = {
+        ...pose,
+        subjects: uncertain,
+        loads: pose.loads.filter((p) => !uncertain.includes(p)),
+      };
+      const covered = (s) => inputs.every((q) => s.loads.includes(q) || s.subjects?.includes(q));
+      const flatten = ({ subjects = [], ...s }) => ({
+        ...s,
+        loads: [...s.loads, ...subjects].sort((a, b) => a - b),
+      });
+      const restore = (t) => ({ ...t, before: flatten(t.before), after: flatten(t.after) });
       const region = reachable(joint);
       if (!model.goals.every((p) => region.has(p))) return { reason: 'disconnected destinations' };
       const outside = pose.actors.map((p) => !region.has(p));
@@ -172,18 +213,29 @@ export function investigate(mode = 'complete') {
           controls: model.controls.map((c, i) => (outside[i] ? c : [])),
         };
         const transfer = measure(
-          { model: bridge, start: pose, initial: { active } },
-          (s) => s.actors.every((p) => region.has(p)) && weighted(s),
+          { model: bridge, start: protectedPose, initial: { active } },
+          (s) => s.actors.every((p) => region.has(p)) && covered(s),
           cap,
         );
-        return release(
-          transfer.path?.filter((t) => t.actor !== undefined),
-          'transfer',
-          { refs, read, operator: other[0] },
-        );
+        return release(transfer.path?.filter((t) => t.actor !== undefined).map(restore), 'transfer', {
+          refs,
+          read,
+          revision,
+          operator: other[0],
+          uncertain,
+        });
       }
-      const finish = route(joint, pose, active, cap, { weight: 2, reject: (t) => !weighted(t.after) });
-      return release(finish.line, 'cross', { refs, read, expanded: finish.expanded });
+      const finish = route(joint, protectedPose, active, cap, {
+        weight: 2,
+        reject: (t) => !covered(t.after),
+      });
+      return release(finish.line?.map(restore), 'cross', {
+        refs,
+        read,
+        revision,
+        expanded: finish.expanded,
+        uncertain,
+      });
     };
     return view;
   };

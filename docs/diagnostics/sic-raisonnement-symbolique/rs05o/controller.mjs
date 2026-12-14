@@ -187,6 +187,7 @@ export function controller(policy, interpret, investigate) {
     if (view.advance && cursor === current.steps.length) {
       const phase = view.advance(o, rows, remaining);
       if (!phase?.line?.length) {
+        if (phase?.revision) trace.refutation = phase.revision;
         trace.stop = phase?.reason ?? 'no continuation';
         current = undefined;
         return;

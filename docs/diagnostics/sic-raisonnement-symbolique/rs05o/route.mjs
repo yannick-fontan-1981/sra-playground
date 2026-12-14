@@ -1,4 +1,4 @@
-import { relaySingleSteps, relayGateClosed } from '../../../../src/sic/observed-relay-plan.ts';
+import { relaySingleSteps, relayGateClosed, relayControlWeighted } from '../../../../src/sic/observed-relay-plan.ts';
 const dirs = [-64, 64, -1, 1];
 function distanceMap(m, source, avoid) {
   const map = new Map([[source, 0]]);
@@ -72,7 +72,7 @@ export function route(m, start, active, cap, config = {}) {
     for (const { g, side, near } of targets) {
       const outside = s.actors.filter((a) => !side.has(a) && a !== g.cell).length;
       if (!outside) continue;
-      const held = s.loads.includes(g.control);
+      const held = relayControlWeighted(s, g.control);
       if (held) {
         price -= 12;
         continue;

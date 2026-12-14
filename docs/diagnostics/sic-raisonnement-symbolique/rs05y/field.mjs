@@ -82,7 +82,14 @@ export function measure(view, condition, cap = 240) {
   return shortestContinuation(
     root,
     {
-      key: (s) => key(s.pose) + '/' + s.pose.reflectors.join(',') + '/' + s.active,
+      key: (s) =>
+        key(s.pose) +
+        '/' +
+        s.pose.reflectors.join(',') +
+        '/' +
+        (s.pose.subjects ?? []).join(',') +
+        '/' +
+        s.active,
       choices: (s) => [
         ...choices(s),
         ...s.pose.actors.flatMap((_, i) => (i === s.active ? [] : [{ select: i }])),
