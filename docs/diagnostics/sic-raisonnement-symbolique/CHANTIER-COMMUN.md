@@ -16,7 +16,9 @@
 
 **[RS-05V · Un passage et un échange](rs05v/README.md)** · 30 crédits en 1 511 gestes sur les [sept parcours](rs05v/niveaux.csv). SS13 L4 en 31 gestes et SS15 L3 en 49 depuis les préfixes intacts de O. À possibilités égales la règle directe retrouve ces durées en simulation. Les deux essais physiques vérifient la proposition au deuxième geste et la réutilisent ensuite. L5 et L4 respectivement restent ouverts.
 
-**Objectif suivant · RS-05W** · Raccorder les hypothèses de V au planificateur par une interface explicite. Supprimer la réécriture de O au chargement, vérifier l’identité des décisions et des dépendances avec et sans transfert, puis isoler le premier blocage suivant sur les traces disponibles.
+**[RS-05W · Raccordement et premier refus](rs05w/README.md)** · Les onze journaux du contrôleur sont identiques après suppression de la réécriture du lecteur et du planificateur de O. SS13 L5 bloque sur l’exigence d’une porte reconnue et SS15 L4 sur trois destinations possibles pour deux acteurs.
+
+**Objectif suivant · RS-05X** · Distinguer les contraintes observées des conventions du lecteur. Comparer les groupes de destinations et les relations de contrôle encore plausibles. Demander quelle observation les départagerait et conserver les inconnues quand la trace ne tranche pas.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

@@ -134,16 +134,20 @@ export function learner(shape, cargo) {
   }
   return { shape, cargo, record, model, facts, directions };
 }
-export function boundary(rows, memory, gateMark, occupiedControl) {
+export function boundary(rows, memory, gateMark, occupiedControl, interpret, diagonal, report) {
+  function reject(reason, facts = {}) {
+    report?.({ reason, ...facts });
+  }
   const { shape, cargo } = memory,
     roles = memory.model();
-  if (!roles) return;
+  if (!roles) return reject('missing-controls');
   const carries = roles.jointMotion.some(Boolean);
-  if (!carries && !roles.exchanges.some((e) => e?.cargo || e?.actor) && !roles.pull.some(Boolean)) return;
+  if (!carries && !roles.exchanges.some((e) => e?.cargo || e?.actor) && !roles.pull.some(Boolean))
+    return reject('missing-role');
   const { floor, backing, pitch: p, mask } = shape,
     map = tiles(rows, shape),
     initial = locate(map, shape, cargo);
-  if (!initial) return;
+  if (!initial) return reject('actor-locations');
   const mid = (p * p - 1) / 2,
     gates = [],
     marks = [],
@@ -154,8 +158,9 @@ export function boundary(rows, memory, gateMark, occupiedControl) {
     const glyph = gateMark(cells, p, floor);
     if (glyph) gates.push({ cell, frame: cells[0], ...glyph });
   }
-  if (!gates.length) return;
-  const controls = [];
+  if (!gates.length) return reject('missing-gate', { initial });
+  const controls = [],
+    unknown = [];
   for (const [n, t] of map) {
     const { cells, center, actor } = t;
     if (gates.some((g) => g.cell === n)) {
@@ -186,21 +191,30 @@ export function boundary(rows, memory, gateMark, occupiedControl) {
       ground.add(n);
       continue;
     }
-    return;
+    if (!interpret) return reject('unknown', { cell: n });
+    unknown.push(n);
   }
-  if (goals.length !== initial.actors.length || !initial.loads.length) return;
+  if (goals.length !== initial.actors.length)
+    return reject('goal-count', { initial, goals, controls, gates, unknown });
+  if (!initial.loads.length) return reject('no-load', { initial });
   for (const g of gates) {
     const matches = controls.filter((t) => t.accent === g.accent);
-    if (matches.length !== 1) return;
+    if (matches.length !== 1)
+      return reject('control-count', { initial, goals, controls, gates, unknown, gate: g.cell });
     const control = matches[0].cell;
     const held = initial.actors.includes(control) || initial.loads.includes(control);
     marks.push({ cell: g.cell, control, closedWhenPressed: g.open !== held });
   }
-  const start = { actors: initial.actors, loads: initial.loads, reflectors: [], supports: [] };
+  const extra = unknown.length ? interpret({ unknown, roles, shape, map, ground, water, diagonal }) : {};
+  if (!extra) return reject('uninterpreted', { initial, goals, controls, gates, unknown });
+  const { reflectors = [], arms = [], extension, unbound, monitor, compare } = extra;
+  const start = { actors: initial.actors, loads: initial.loads, reflectors, supports: [] };
   return {
     shape,
     initial,
     start,
+    monitor,
+    compare,
     model: {
       ...roles,
       goals,
@@ -209,7 +223,9 @@ export function boundary(rows, memory, gateMark, occupiedControl) {
       plate: null,
       gates: marks,
       trigger: '',
-      arms: [],
+      arms,
+      extension,
+      unbound,
       activeActor: initial.active,
     },
     gates,

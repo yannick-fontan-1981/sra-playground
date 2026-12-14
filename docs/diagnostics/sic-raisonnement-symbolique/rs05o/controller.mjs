@@ -5,9 +5,11 @@ import { relayGateClosed } from '../../../../src/sic/observed-relay-plan.ts';
 import { priceReuse, readReuse } from '../../../../src/sic/inner-voice-reuse-cost.ts';
 import { terrain, cellule } from '../rs05/terrain.mjs';
 
-function check(view, memory, gateMark, expected, active, rows) {
+export function check(view, memory, gateMark, expected, active, rows) {
   const { shape, cargo } = memory,
     map = tiles(rows, shape);
+  const failure = view.monitor?.(view, expected, active, map, shape);
+  if (failure) return failure;
   const seen = [...map.values()].filter((t) => t.actor >= 0);
   if (seen.length !== expected.actors.length || seen.filter((t) => t.mark !== null).length !== 1)
     return 'actor-count';
@@ -56,7 +58,7 @@ function compile(shape, active, line, offset = 0) {
   return steps;
 }
 
-export function controller(policy) {
+export function controller(policy, interpret) {
   const log = { policy, episodes: [] };
   let memory,
     canTry = false,
@@ -90,6 +92,7 @@ export function controller(policy) {
       const before = b.observation_ref,
         after = a.observation_ref;
       trace.executed.push({ before, after, action, result, index: step.ordinal });
+      if (step.compareRole) trace.extension.observed.push({ before, after, result, ordinal: step.ordinal });
       current.cursor++;
       if (step.trial) {
         const q = trace.comparison;
@@ -117,11 +120,11 @@ export function controller(policy) {
       current = undefined;
     }
   }
-  function open(o, rows, remaining, mark, occupied) {
+  function open(o, rows, remaining, mark, occupied, diagonal) {
     if (!canTry || !memory) return;
     canTry = false;
     gateMark = mark;
-    const view = boundary(rows, memory, mark, occupied);
+    const view = boundary(rows, memory, mark, occupied, interpret, diagonal);
     if (!view) return;
     const { model, initial } = view;
     const trace = {
@@ -151,6 +154,15 @@ export function controller(policy) {
       steps[comparison.position - 1].trial = true;
       for (const next of comparison.uses.slice(1)) steps[next - 1].reuse = true;
     }
+    if (model.extension) {
+      trace.extension = model.extension;
+      trace.extension.expected = [];
+      for (const s of steps)
+        if (view.compare(model.extension, s)) {
+          s.compareRole = true;
+          trace.extension.expected.push(s.ordinal);
+        }
+    }
     trace.cost = chosen.cost;
     current = {
       view,
@@ -161,8 +173,8 @@ export function controller(policy) {
       contingency: returnRoute?.line,
     };
   }
-  function propose(o, rows, remaining, mark, occupied) {
-    if (!current) open(o, rows, remaining, mark, occupied);
+  function propose(o, rows, remaining, mark, occupied, diagonal) {
+    if (!current) open(o, rows, remaining, mark, occupied, diagonal);
     if (!current) return;
     const { cursor, view, trace } = current;
     const next = current.steps.find((s) => s.ordinal === cursor);
@@ -176,11 +188,11 @@ export function controller(policy) {
       if (
         steps.length >= Math.min(16, remaining) ||
         step.index !== next.index ||
-        (steps.length && (step.trial || step.reuse))
+        (steps.length && (step.trial || step.reuse || step.compareRole))
       )
         break;
       steps.push({ ...step });
-      if (step.select !== undefined || step.trial) break;
+      if (step.select !== undefined || step.trial || step.compareRole) break;
     }
     const { shape } = memory,
       actors = next.prior.actors.map((n, i) => ({ ink: shape.inks[i], cell: cellule(n) }));
@@ -198,6 +210,9 @@ export function controller(policy) {
         trace.seed,
         ...trace.roles.flatMap((e) => [e.before, e.after]),
         ...trace.executed.slice(-1).map((t) => t.after),
+        ...(trace.extension?.observed ?? [])
+          .filter((t) => t.result === 'match')
+          .flatMap((t) => [t.before, t.after]),
         ...(next.reuse ? [trace.reading.before, trace.reading.after] : []),
       ]),
     ];

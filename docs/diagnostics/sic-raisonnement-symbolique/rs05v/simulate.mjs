@@ -1,4 +1,7 @@
-import './native.mjs';
+import { install } from '../rs05o/install.mjs';
+import { interpretation } from './extension.mjs';
+const [code, mode] = process.argv.slice(2);
+install(interpretation(mode));
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
@@ -7,7 +10,7 @@ import {
 } from '../../../../src/logos-engine/v6-native-observer.ts';
 const { createObservedActorComposition } = await import('../../../../src/sic/observed-actor-composition.ts');
 const { runs } = JSON.parse(readFileSync(new URL('../rs05o/receipts.json', import.meta.url)));
-const [code, mode] = process.argv.slice(2);
+
 const r = runs.find((x) => x.code === code && x.label === 'joint');
 const { DuoPuzzleSession } = await import(
   '../../../../experiments/sinking-star-' + code.toLowerCase() + '/src/core.ts'
@@ -48,19 +51,6 @@ for (const [ref, action] of r.executed) {
   globalThis.reuse.record(o, a, { action_ref: 'ACTION' + remap[action.id] }, rows, next);
   o = a;
   rows = next;
-}
-if (mode === 'cut') globalThis.transferInterface = () => undefined;
-if (['straight', 'NoCargoTransfer'].includes(mode)) {
-  const original = globalThis.transferInterface;
-  globalThis.transferInterface = (roles, ...args) => {
-    const proof = original(roles, ...args);
-    for (const e of roles.exchanges) {
-      if (!e) continue;
-      if (mode === 'straight') e.bent = false;
-      if (mode === 'NoCargoTransfer' && e.cargo?.hypothesis) delete e.cargo;
-    }
-    return proof;
-  };
 }
 const steps = [];
 outer: while (board.levelsCompleted === r.credit && steps.length < 240) {

@@ -33,4 +33,4 @@ node "$d/simulate.mjs" SS15 NoCargoTransfer
 node "$d/simulate.mjs" SS13 flip
 ```
 
-Les [reçus](receipts.json) complètent les commandes des deux parcours de O. Le pilote reste un module de recherche chargé explicitement. Ses raccordements au planificateur passent encore par des modifications du code au chargement. Cette fragilité motive un raccordement explicite et contrôlable.
+Les [reçus](receipts.json) complètent les commandes des deux parcours de O. Le pilote reste un module de recherche chargé explicitement. Le [raccordement W](../rs05w/README.md) remplace la réécriture du planificateur au chargement par un paramètre explicite.

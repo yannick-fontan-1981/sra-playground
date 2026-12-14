@@ -1,83 +1,21 @@
-import { registerHooks } from 'node:module';
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { supportedFrame, readableAperture } from './layers.mjs';
-import { createGameDispatcher } from '../../../../src/runtime/native-game-dispatcher.ts';
-import {
-  publicFrameHash,
-  measureNativeObservation,
-} from '../../../../src/logos-engine/v6-native-observer.ts';
-import { learner, boundary, tiles } from '../rs05o/observe.mjs';
+import { publicFrameHash } from '../../../../src/logos-engine/v6-native-observer.ts';
+import { boundary, tiles } from '../rs05o/observe.mjs';
 import { route } from '../rs05o/route.mjs';
-import { terrain } from '../rs05/terrain.mjs';
+import { check } from '../rs05o/controller.mjs';
+import { replay, gateMark, occupiedControl, diagonalAperture, address } from './replay.mjs';
 const { runs } = JSON.parse(readFileSync(new URL('../rs05o/receipts.json', import.meta.url)));
-const hook = registerHooks({
-  load(url, ctx, next) {
-    const r = next(url, ctx);
-    if (url.endsWith('/sic/observed-actor-composition.ts')) {
-      const t = 'let scene=decode(rows,shape,h);';
-      assert.equal(String(r.source).split(t).length, 2);
-      r.source =
-        String(r.source).replace(t, t + 'globalThis.capture(scene,shape,o);return null;') +
-        '\nexport {gateMark,occupiedControl,diagonalAperture,address};';
-    }
-    if (url.endsWith('/rs05o/controller.mjs?check')) r.source = String(r.source) + '\nexport {check};';
-    if (url.endsWith('/rs05o/observe.mjs?partial')) {
-      const t = '    return;\n  }\n  if (goals.length';
-      let s = String(r.source).replaceAll('\r', '');
-      assert.equal(s.split(t).length, 2);
-      r.source = s.replace(t, '    globalThis.unknown(n,cells);\n  }\n  if (goals.length');
-    }
-    return r;
-  },
-});
-const { createObservedActorComposition, gateMark, occupiedControl, diagonalAperture, address } = await import(
-  '../../../../src/sic/observed-actor-composition.ts'
-);
-const { boundary: partial } = await import('../rs05o/observe.mjs?partial');
-const { check } = await import('../rs05o/controller.mjs?check');
-hook.deregister();
 const result = [];
 for (const r of runs.filter((x) => x.label === 'joint')) {
-  let memory;
-  globalThis.capture = (scene, shape, o) => {
-    const m = terrain(scene, shape, o);
-    assert.ok(m);
-    memory = learner(shape, m.motif);
-  };
   const notes = [];
-  globalThis.unknown = (n, cells) => notes.push({ n, cells });
-  const game = createGameDispatcher(async () => {
-    throw Error('backend');
-  });
-  let b = await game.dispatch({ type: 'load', code: r.code, level: 1 });
-  for (const [i, [ref, action]] of r.executed.entries()) {
-    const first = b.frame,
-      hash = await publicFrameHash(first),
-      level = b.level;
-    assert.ok(ref.endsWith(hash));
-    if (i === 0) {
-      const o = await measureNativeObservation(
-        {
-          frame_rows: first,
-          frame_hash: hash,
-          level,
-          levels_completed: 0,
-          state: b.state,
-          palette: b.palette.map((x) => x.toUpperCase()),
-          available_action_refs: b.availableActionIds.map((j) => 'ACTION' + j),
-        },
-        1,
-        'probe',
-      );
-      await createObservedActorComposition().propose(o, first, {}, 240);
-    }
-    b = await game.dispatch({ type: 'action', actionId: action.id, data: action.data });
-    if (b.level === level) memory.record(first, b.frame, 'ACTION' + action.id, ref, r.executed[i + 1]?.[0]);
-  }
-  assert.equal(b.levelsCompleted, r.credit);
+  let { memory, game, b } = await replay(r);
   const old = boundary(b.frame, memory, gateMark, occupiedControl);
-  const v = partial(b.frame, memory, gateMark, occupiedControl);
+  const v = boundary(b.frame, memory, gateMark, occupiedControl, ({ unknown, map }) => {
+    for (const n of unknown) notes.push({ n, cells: map.get(n).cells });
+    return {};
+  });
   const planned = v && route(v.model, v.start, v.initial.active, 240, { weight: 2 });
   const row = {
     code: r.code,
