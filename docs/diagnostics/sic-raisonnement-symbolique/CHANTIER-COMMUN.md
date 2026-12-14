@@ -114,7 +114,9 @@
 
 **[RS-07U · Retirer une voix](rs07u/README.md)** · MIND conserve les 93 gestes sans ses 18 accords C15. CATL perd le L1 après la perte d’une prédiction obligatoire. Les deux premiers clics sont pourtant identiques.
 
-**Priorité · RS-07V** · Préserver les rôles observés sur un geste d’un autre lecteur. Sur CATL, récupérer la disposition des boutons après un premier clic de secours vérifié, puis réexaminer la nouvelle question sans admettre une réponse incomplète. Comparer les parcours avec et sans retrait.
+**[RS-07V · Reprise des commandes](rs07v/README.md)** · Après le premier clic d’un autre lecteur, la progression vérifiée permet de reprendre CATL dès le deuxième geste. Six niveaux en 48 gestes avec et sans retrait.
+
+**Priorité · RS-07W** · Donner au raisonnement et au Resolution Summary le même décompte des lois distinctes. Sur CATL, éviter de présenter deux écritures équivalentes comme un accord C15. Vérifier également le cas de deux lois réellement différentes qui proposent la même étiquette.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

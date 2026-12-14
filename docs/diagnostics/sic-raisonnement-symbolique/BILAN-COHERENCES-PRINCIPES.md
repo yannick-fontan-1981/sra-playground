@@ -56,6 +56,8 @@ Une cohérence ouvre une question à partir de faits visibles. Un principe indiq
 
 [RS-07U](rs07u/README.md) · MIND conserve les 93 gestes sans ses 18 accords C15. CATL perd le L1 après la perte d’une prédiction obligatoire. Les deux premiers clics sont pourtant identiques.
 
+[RS-07V](rs07v/README.md) · Après le premier clic d’un autre lecteur, la progression vérifiée permet de reprendre CATL dès le deuxième geste. Six niveaux en 48 gestes avec et sans retrait.
+
 ## Lecture rapide
 
 - [RS-06M](rs06m/README.md) mesure les 28 conditions codées sur les 111 jeux. Le suivi historique de M rattache 8 cohérences à 137 gestes sur 10 jeux. Le retrait local modifie 42 choix distincts sur 43 comparés dans 6 jeux. Aucun gain individuel ne peut être déduit pour les 20 autres cohérences.

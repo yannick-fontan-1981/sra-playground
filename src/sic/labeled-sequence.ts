@@ -92,17 +92,45 @@ function labelCompletion(proposal: Proposal, progress: State['progress'], before
 export function createSicLabeledSequence(config: NativeRecord, now: () => number, family = labeledSequenceId): NativeFamily<Proposal> {
   const learns = family === learnLabeledSequenceId;
   let state: State | null = null;
+  // Geometry may be visible even when the predictions are incomplete. The
+  // pre-action reading alone is not a receipt and is never persisted.
+  let inspected: { ref: string; context: string; controls: Button[]; query: ExamplePanel } | null = null;
+  type Receipt = { epoch: number; before: string; after: string; context: string; controls: Button[];
+    progress: NonNullable<State['progress']> };
+  let receipt: Receipt | null = null;
   let decide: NativeProgramHandle | undefined;
   return {
     id: family,
     async attachPrograms(registry) {
       if (learns) decide = await registry.registerProgram(chooseInteraction, {}, await interactionModule());
     },
+    observePublicOutcome(before, after, issued, first, second) {
+      const seen = inspected;
+      inspected = null;
+      receipt = null;
+      if (!seen || seen.ref !== before.observation_ref || issued.action_ref !== 'ACTION6'
+        || before.level_epoch !== after.level_epoch || before.levels_completed !== after.levels_completed
+        || before.state !== after.state || before.frame_hash === after.frame_hash) return;
+      const clicked = seen.controls.filter(b => b.point[0] === issued.data.x && b.point[1] === issued.data.y);
+      if (clicked.length !== 1) return;
+      const returned = measureLabeledSequence(second, seen.controls);
+      const query = returned?.query as ExamplePanel | undefined;
+      if (!query || returned?.context_ref !== seen.context || !seen.query.bbox.every((v, i) => v === query.bbox[i])
+        || symbolicDigest(query.words) === symbolicDigest(seen.query.words)) return;
+      const progress = measureLabeledSequenceProgress(first, second, seen.query.bbox,
+        seen.controls.map(b => b.label), clicked[0]!.label);
+      if (!progress) return;
+      receipt = { epoch: after.level_epoch, before: seen.ref, after: after.observation_ref, context: seen.context,
+        controls: seen.controls, progress: { ...progress, observationRef: after.observation_ref } };
+    },
     async propose(observation, rows, _inputs, remaining, execution) {
       if (remaining < 1 || !observation.available_action_refs.includes('ACTION6')) return null;
       const prior = state?.cache.epoch === observation.level_epoch ? state : null;
-      const scene = measureLabeledSequence(rows, prior?.cache.controls ?? null);
-      if (!scene) return null;
+      const handoff = !prior && receipt?.epoch === observation.level_epoch && receipt.after === observation.observation_ref ? receipt : null;
+      const scene = measureLabeledSequence(rows, prior?.cache.controls ?? handoff?.controls ?? null);
+      if (!scene || handoff && scene.context_ref !== handoff.context) return null;
+      if (!prior) inspected = { ref: observation.observation_ref, context: scene.context_ref,
+        controls: scene.buttons as Button[], query: scene.query as ExamplePanel };
       const deadline = Math.min(now() + 1000, execution?.deadlineMs ?? Infinity);
       const result = inferComposedLabeledSequence(scene, observation, deadline, config, prior?.cache ?? null, now);
       const induction = result?.induction;
@@ -128,9 +156,9 @@ export function createSicLabeledSequence(config: NativeRecord, now: () => number
       const query = learns ? symbolicDigest(scene.query) : null;
       const submission = prior?.submission;
       const repeated = submission?.afterRef === ref && result.training_reused && submission.query !== query;
-      const progress = prior?.progress?.observationRef === ref && result.training_reused ? prior.progress : undefined;
+      const progress = prior?.progress?.observationRef === ref && result.training_reused ? prior.progress : handoff?.progress;
       const evidence: [string, ...string[]] = [ref, ...new Set([
-        ...(result.training_reused && prior ? [prior.ref] : []), ...(repeated ? [submission.beforeRef] : []),
+        ...(handoff ? [handoff.before] : []), ...(result.training_reused && prior ? [prior.ref] : []), ...(repeated ? [submission.beforeRef] : []),
       ])];
       const facts = { repeatSupportedInteraction: repeated, probeNeededInteraction: !repeated, mode };
       const decision = learns ? await decide?.run({ situation: facts }, { signal: execution?.signal }) : null;
@@ -201,6 +229,8 @@ export function createSicLabeledSequence(config: NativeRecord, now: () => number
         : 'labeled_submission_left_observation_unchanged' };
     },
     record(before, after, _command, first, second, proposal, _index, frames = []) {
+      inspected = null;
+      receipt = null;
       const prior = state?.cache.epoch === before.level_epoch ? state : null;
       const proof = after.levels_completed > before.levels_completed
         ? labelCompletion(proposal, prior?.progress, before.observation_ref, first, frames) : undefined;
@@ -240,7 +270,11 @@ export function createSicLabeledSequence(config: NativeRecord, now: () => number
       const context = returned?.context_ref === proposal.cache.context_ref ? ' The labeled examples stayed the same.' : ' SIC will read the examples again.';
       return { events: [], reviewEvidence: `The board displayed a new sequence after the ${proposal.submitted.color} submission.${context}` };
     },
-    state: () => ({ state }),
-    restore(value: NativeRecord) { state = structuredClone(value.state as State | null); },
+    state: () => ({ state, ...(receipt ? { receipt } : {}) }),
+    restore(value: NativeRecord) {
+      inspected = null;
+      state = structuredClone(value.state as State | null);
+      receipt = structuredClone((value.receipt as Receipt | undefined) ?? null);
+    },
   };
 }
