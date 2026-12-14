@@ -108,7 +108,9 @@
 
 **[RS-07R · Portée de la cadence](rs07r/README.md)** · La majorité rejoint C12 sur 187 prévisions de SMLP, dont deux erreurs. Sur EVAS, conserver le contexte des apparences ambiguës retrouve les 14 trajets du lecteur cyclique et 544 images d’exposition en relecture. Aucun gain attribué à C12.
 
-**Priorité · RS-07S** · Extraire la distinction des suites concurrentes dans un calcul commun. Vérifier la capacité à s’abstenir sur une suite incomplète ou ambiguë, à revoir une prévision contredite et à comparer avec le cycle direct avant toute substitution. Distinguer prévision compatible et preuves C12.
+**[RS-07S · Suites concurrentes](rs07s/README.md)** · Le contexte distingue les 14 trajets d’EVAS. Sur 8 166 séquences artificielles, 222 abstentions et huit erreurs contre deux erreurs du cycle direct. La vérification du cycle entier reste utile.
+
+**Priorité · RS-07T** · Extraire le calcul du cycle complet dans le moteur commun. Comparer les préfixes compatibles et contradictoires avec la règle locale, puis remplacer cette dernière à parité et vérifier EVAS depuis L1.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

@@ -50,6 +50,8 @@ Une cohérence ouvre une question à partir de faits visibles. Un principe indiq
 
 [RS-07R](rs07r/README.md) compare les prévisions temporelles sur SMLP et EVAS, sans nouvelle exécution ni gain de crédit.
 
+[RS-07S](rs07s/README.md) sépare projection compatible et deux témoins de C12. Le contexte seul ne remplace pas le contrôle de périodicité.
+
 ## Lecture rapide
 
 - [RS-06M](rs06m/README.md) mesure les 28 conditions codées sur les 111 jeux. Le suivi historique de M rattache 8 cohérences à 137 gestes sur 10 jeux. Le retrait local modifie 42 choix distincts sur 43 comparés dans 6 jeux. Aucun gain individuel ne peut être déduit pour les 20 autres cohérences.
