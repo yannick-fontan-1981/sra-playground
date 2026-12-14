@@ -10,14 +10,29 @@ const snapshot = async (b) => ({
   hash: await publicFrameHash(b.frame),
 });
 const step = (a) => game.dispatch({ type: 'action', actionId: a.id, data: a.data });
-export async function pair(code, level, actions) {
+async function entry(code, level, prefix) {
+  if (!prefix || level === 1) return game.dispatch({ type: 'load', code, level });
+  const { createHash } = await import('node:crypto');
+  const trace = createHash('sha256');
+  let b = await game.dispatch({ type: 'load', code, level: 1 });
+  for (const action of prefix.actions) {
+    const prior = b.level;
+    b = await step(action);
+    trace.update(JSON.stringify([action, b.frame, b.frames, b.level, b.levelsCompleted, b.state]));
+    if (prior !== b.level && trace.copy().digest('hex') !== prefix.prefix[prior - 1])
+      throw Error('Divergent prefix for ' + code);
+    if (b.level === level) return b;
+  }
+  throw Error('Unreachable starting level for ' + code);
+}
+export async function pair(code, level, actions, prefix) {
   if (actions.length !== 2) return { reason: 'one command' };
   const branches = [];
   for (const order of [
     [0, 1],
     [1, 0],
   ]) {
-    const start = await game.dispatch({ type: 'load', code, level });
+    const start = await entry(code, level, prefix);
     if (!valid(start, level)) return { reason: 'start', initial: await snapshot(start) };
     if (!actions.every((a) => start.availableActionIds.includes(a.id))) return { reason: 'unavailable' };
     const first = await step(actions[order[0]]);
