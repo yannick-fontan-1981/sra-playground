@@ -68,7 +68,9 @@
 
 **[RS-06X · Relations composées](rs06x/README.md)** · C07, C14 et C23 sur les 31 observations du lecteur de SMLP. C12 retrouve dix prévisions immédiates et deux délais plus longs ensuite. C15 retrouve les 18 accords de MIND et écarte les doubles écritures de CATL à partir des décisions archivées.
 
-**Priorité · RS-06Y** · Réconcilier les huit cohérences déjà suivies dans M avec le mécanisme commun. Commencer par les 43 comparaisons de C13 et leurs preuves. Mesurer les accords, les divergences et les changements de commande, puis remplacer les anciens calculs équivalents. Conserver une ligne par cohérence qui distingue observation, essai, décision et gain. Relever les lacunes d’extraction encore présentes sur les autres familles.
+**[RS-06Y · Décisions historiques](rs06y/README.md)** · [Les 28 présuppositions et leurs limites](rs06y/TABLEAU.md). Le mécanisme commun retrouve les 53 paires de C13 conservées par M. Les 43 comparaisons historiques sont incluses. Le rapprochement des huit règles initiales reste partiel.
+
+**Priorité · RS-06Z** · Réexaminer les 84 attributions communes de COMB et TEQU. Rattacher séparément chaque présupposition à ses arguments visibles et à son usage. Comparer les sept conditions à l’ancienne attribution groupée, retirer celles qui manquent de preuves et vérifier la dépendance et la persistance sur ONDE. Distinguer un changement d’attribution d’un changement de geste.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

@@ -1,3 +1,4 @@
+import { firstExpectation } from './expected-coherences.ts';
 import type { NativeBox, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import { discriminatingTests } from './coherence-probe.ts';
@@ -88,7 +89,13 @@ export function learnSeries(before:NativeRows,after:NativeRows,box:NativeBox,
 }
 
 // C02. Enumerate visible gaps independently of the appearance of the controls.
-function extensions(rows:NativeRows,tied:readonly string[],targets:ReadonlyMap<string,Target>,s:Series){
+export function gapQuestion(source:string, series:string, place:string, count:number, vacant:boolean) {
+  if (!Number.isSafeInteger(count)) return;
+  return firstExpectation(source, ['place',series,place],
+    ...(count>=2 ? [['répétition',series]] : []), ...(vacant ? [['vide',place]] : []));
+}
+
+function extensions(rows:NativeRows,tied:readonly string[],targets:ReadonlyMap<string,Target>,s:SeriesEvidence){
   const options:Extension[]=[];
   for(const action of tied){
     const target=targets.get(action);
@@ -98,9 +105,16 @@ function extensions(rows:NativeRows,tied:readonly string[],targets:ReadonlyMap<s
     const cross=s.side<0?lo-span:hi+1;
     for(let i=start;i+size-1<=end;i++){
       const cell=s.vertical?{x:cross,y:i}:{x:i,y:cross};
-      if(!contains(rows,cell,s,s.empty))continue;
+      const vacant=contains(rows,cell,s,s.empty);
+      if(!vacant)continue;
       for(const direction of axes){
-        if(run(rows,cell,direction,s)!==s.length)continue;
+        const count=run(rows,cell,direction,s);
+        if(!count)continue;
+        const series=[s.ink,s.width,s.height,s.pitch,direction.x,direction.y].join('/');
+        const q=gapQuestion(s.after,series,cell.x+','+cell.y,count,vacant);
+        // The opening concerns the visible line. Transfer additionally
+        // requires the measured length and the learned frontier.
+        if(q?.id!=='C02'||count!==s.length)continue;
         options.push({action,cell,direction,supported:atFrontier(rows,box,cell,s,s.support)});
       }
     }
@@ -125,7 +139,7 @@ export function compareSeries(tied:readonly string[],targets:ReadonlyMap<string,
     {action,model:'site',outcome:'stable' as const},
     {action,model:'extend',outcome:viable.some(g=>g.action===action)?'changed' as const:'stable' as const}
   ]);
-  const tests=discriminatingTests(tied,forecasts);
+  const tests=discriminatingTests(tied,forecasts,source);
   for(const test of tests){
     const options=viable.filter(g=>g.action===test.action);
     const first=options[0];

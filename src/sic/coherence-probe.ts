@@ -1,3 +1,4 @@
+import { firstExpectation } from './expected-coherences.ts';
 import type { NativeBox } from '../logos-engine/v6-native-types.ts';
 import type { Coherence } from './coherence-library.ts';
 import { review } from './inner-voice-common.ts';
@@ -7,13 +8,22 @@ type Target = { box: NativeBox | null; shape?: { color: number; area: number }; 
 type Response = 'stable' | 'changed';
 type Forecast<T = Response> = { model: string; action: string; outcome: T };
 
-// Ground the two distinct models and two distinct outcomes of C13 on one available command.
-export function discriminatingTests<T extends Response | number>(available: readonly string[], forecasts: readonly Forecast<T>[]) {
+// A forecast pair concerns one decision. The action is a local join key
+// when no observation reference is supplied, never a cross-frame receipt.
+export function contrastQuestion<T extends Response | number>(source: string, action: string,
+  a: Forecast<T>, b: Forecast<T>) {
+  if (![a,b].every(f => f.outcome === 'changed' || f.outcome === 'stable' || Number.isFinite(f.outcome))) return;
+  return firstExpectation(source, ['disponible', action],
+    ['prévoit', a.model, a.action, String(a.outcome)], ['prévoit', b.model, b.action, String(b.outcome)]);
+}
+
+// Preserve the ordering of commands and witnesses for the caller.
+export function discriminatingTests<T extends Response | number>(available: readonly string[], forecasts: readonly Forecast<T>[], source?: string) {
   const results = [];
   for (const action of available) {
     const candidates = forecasts.filter(f => f.action === action);
     for (const [index, a] of candidates.entries()) for (const b of candidates.slice(index + 1)) {
-      if (a.model !== b.model && a.outcome !== b.outcome) {
+      if (contrastQuestion(source ?? action, action, a, b)?.id === 'C13') {
         results.push({ rule: 'C13' as const satisfies Coherence, action, predictions: [a,b] });
       }
     }
@@ -80,6 +90,15 @@ export type Control = NonNullable<ReturnType<typeof visibleControl>>;
 export type ResponseSource = { before: string; ref: string; control: Control };
 type Change = { destination: string; action: string; evidence: string; response?: ResponseSource };
 
+// The learned interface is described by the same ink and dimensions
+// without an orientation. The two appearances retain their ordered axes.
+export function interfaceQuestion(source: string, a: string, control: Control, b: string, other: Control) {
+  const shape = (c: Control) => c.width + 'x' + c.height;
+  const port = (c: Control) => [c.ink, Math.min(c.width,c.height), Math.max(c.width,c.height)].join('/');
+  return firstExpectation(source, ['forme', a, shape(control)], ['forme', b, shape(other)],
+    ['interface', a, port(control)], ['interface', b, port(other)]);
+}
+
 // A witnessed local change is compatible with both a single responsive site
 // and a shared function. Only a distinct counterpart separates these models.
 export function compareProbeClasses(tied: readonly string[], targets: ReadonlyMap<string,Target>,
@@ -93,14 +112,13 @@ export function compareProbeClasses(tied: readonly string[], targets: ReadonlyMa
   const original = tied[0]!;
   const match = (action: string) => {
     const other = visibleControl(targets.get(action));
-    return action !== edge.action && other && other.ink === control.ink &&
-      other.width === control.height && other.height === control.width;
+    return other && interfaceQuestion(source, edge.action, control, action, other)?.id === 'C20';
   };
   const forecasts: Forecast[] = tied.flatMap(action => [
     { action, model:'local', outcome:'stable' },
     { action, model:'equivalent', outcome:match(action) ? 'changed' : 'stable' }
   ]);
-  const test = discriminatingTests(tied,forecasts)[0];
+  const test = discriminatingTests(tied,forecasts,source)[0];
   if (!test || test.action === original) return;
   return { ...test, original, analogy:'C20' as const satisfies Coherence, control, ref,
     actionTested:edge.action, evidence: edge.evidence, verdicts: verdict.verdicts };
