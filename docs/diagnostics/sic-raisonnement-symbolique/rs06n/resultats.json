@@ -1,0 +1,138 @@
+[
+  {
+    "code": "COMB",
+    "levels": [
+      {
+        "level": 1,
+        "full": 3,
+        "cut": 8,
+        "saved": 5
+      },
+      {
+        "level": 2,
+        "full": 7,
+        "cut": 7,
+        "saved": 0
+      },
+      {
+        "level": 3,
+        "full": 11,
+        "cut": 11,
+        "saved": 0
+      },
+      {
+        "level": 4,
+        "full": 15,
+        "cut": 15,
+        "saved": 0
+      },
+      {
+        "level": 5,
+        "full": 23,
+        "cut": 23,
+        "saved": 0
+      },
+      {
+        "level": 6,
+        "full": 26,
+        "cut": 26,
+        "saved": 0
+      }
+    ],
+    "full": 85,
+    "cut": 90,
+    "saved": 5,
+    "proposals": {
+      "full": 79,
+      "cut": 79
+    },
+    "first": {
+      "order": 2,
+      "level": 1,
+      "source": 1,
+      "frame": "71b21a301a92f194",
+      "full": {
+        "action": "ACTION6:38,20",
+        "family": "sic_cover_visible_configurations",
+        "changed": 97
+      },
+      "cut": {
+        "action": "ACTION3",
+        "family": "sic_public_input_exploration",
+        "changed": 0
+      }
+    },
+    "traces": {
+      "full": "57da35f793e781db8ff5cfd7112d68d7b69de954b223c9dd79c8b82dba44899d",
+      "cut": "80c6811d4aa24dc191d81b44e45949e23dea345b57f40eb5d3ff846703cad585"
+    }
+  },
+  {
+    "code": "TEQU",
+    "levels": [
+      {
+        "level": 1,
+        "full": 8,
+        "cut": 8,
+        "saved": 0
+      },
+      {
+        "level": 2,
+        "full": 17,
+        "cut": 18,
+        "saved": 1
+      },
+      {
+        "level": 3,
+        "full": 19,
+        "cut": 23,
+        "saved": 4
+      },
+      {
+        "level": 4,
+        "full": 18,
+        "cut": 22,
+        "saved": 4
+      },
+      {
+        "level": 5,
+        "full": 13,
+        "cut": 15,
+        "saved": 2
+      },
+      {
+        "level": 6,
+        "full": 18,
+        "cut": 20,
+        "saved": 2
+      }
+    ],
+    "full": 93,
+    "cut": 106,
+    "saved": 13,
+    "proposals": {
+      "full": 5,
+      "cut": 9
+    },
+    "first": {
+      "order": 13,
+      "level": 2,
+      "source": 12,
+      "frame": "2ad83f72e867bd89",
+      "full": {
+        "action": "ACTION5",
+        "family": "sic_verify_combined_marks",
+        "changed": 374
+      },
+      "cut": {
+        "action": "ACTION6:14,6",
+        "family": "sic_verify_combined_marks",
+        "changed": 104
+      }
+    },
+    "traces": {
+      "full": "3584371315064fd0b5c1f7e3a2602a91899c95198adcf56f396dd113f7bd6271",
+      "cut": "de2b362c8144006f6f8b20bd60621e8280933e58c594c573ff6e5ebbbd7139b9"
+    }
+  }
+]

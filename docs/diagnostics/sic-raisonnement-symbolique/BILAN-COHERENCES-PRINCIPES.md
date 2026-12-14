@@ -9,7 +9,7 @@ Une cohérence ouvre une question à partir de faits visibles. Un principe indiq
 - [RS-06M](rs06m/README.md) mesure les 28 conditions codées sur les 111 jeux. Le suivi actuel rattache 8 cohérences à 137 gestes sur 10 jeux. Le retrait local modifie 42 choix distincts sur 43 comparés dans 6 jeux. Aucun gain individuel ne peut être déduit pour les 20 autres cohérences.
 - Dans RS-05I, retirer C02, C08, C13, C20 ou C25 change au moins un geste. Les [22 décisions distinctes sur six jeux](rs06j/README.md) font toutes intervenir C13. Quinze dépendent de C13 seule parmi les retraits mesurés et sept de plusieurs règles. Ces effets ne s’additionnent pas.
 - [RS-06K](rs06k/README.md) réunit huit identifiants dans le suivi de sept jeux, dont C20. Les 19 commandes modifiées au retrait sont distinctes des 84 commandes partagées sans retrait mesuré. La matrice couvre les 28 identifiants, les lecteurs restent partiels.
-- Sur 32 principes, six calculs sont partagés. Les 26 autres disposent d’une fiche avec preuve disponible et question à trancher. L’attribution dans le temps reste la moins éprouvée.
+- Sur 32 principes, six calculs sont partagés. Les 26 autres disposent d’une fiche avec preuve disponible et question à trancher. [P05](rs06n/README.md) relie désormais le retrait de la preuve à deux changements de commande sur COMB et TEQU. L’attribution dans le temps reste la moins éprouvée.
 - Le [contrôle du bilan](bilan.mjs) rapproche noms, conditions, mesures historiques et identifiants sans relancer un jeu. La portée causale des expériences reste à examiner séparément.
 
 ## Où intervient la BCA ?
@@ -90,6 +90,8 @@ Les [expériences appariées](rs06a/README.md) de P29 et les révisions de P26 p
 [RS-06L](rs06l/README.md) intègre les contrastes de C13 dans le suivi de chaque geste. DICO change 23 commandes sur 24 retraits. Les dix comparaisons au plan fixe de RLAI et RSRV conservent le même geste, y compris dans une série. Le plan fixe reste un témoin séparé.
 
 [RS-06M](rs06m/README.md) conserve les 720 crédits sur les 111 jeux. DICO économise 19 gestes et LP85 en économise 45. Sur les 137 commandes attribuées, 84 sont communes à sept règles et dix ont un témoin à plan fixe. Les 43 retraits locaux restants changent 42 choix distincts qui impliquent tous C13. Les économies de gestes par jeu sont une mesure distincte.
+
+[RS-06N](rs06n/README.md) intervient sur la preuve commune de P05. Sur COMB et TEQU, la retirer du lecteur sélectif change le premier geste proposé après cette observation et coûte respectivement cinq et treize commandes. Le résultat retrouve le gain historique de J. C08, C11, C13, C24 et C25 perdent ensemble leur appui. Le test ne détermine aucune économie individuelle pour ces cinq règles.
 
 ## Critère de décision pour la suite
 

@@ -21,6 +21,8 @@ Les lecteurs instrumentés donnent un signal positif sur 57 jeux. Huit cohérenc
 
 Pour ces 84 commandes, une seule option sélective apparaît 29 fois. Sur 55 choix multiples, 33 ont des coûts égaux et 22 des coûts différents. Dans 14 de ces 22 cas, le minimum est unique. La première option de la liste coïncide toujours avec le choix. Cet accord sur les options déjà préparées ne justifie pas de supprimer leur préparation.
 
+[RS-06N](../rs06n/README.md) mesure ensuite les effets du retrait de cette preuve commune jusqu’au crédit sur COMB et TEQU.
+
 ## Reproduction
 
 Moteur testé sur `06eee9b9aede30df9666006a39d6e04581a64dba`. Le [détail des 27 lots](lots.csv) distingue le temps mural jusqu’au dernier contrôle, **14 min 8 s**, le pic de 19 rejeux simultanés et les 7 210 secondes de rejeu cumulées. Un seul travailleur par jeu et mêmes plafonds par niveau.
