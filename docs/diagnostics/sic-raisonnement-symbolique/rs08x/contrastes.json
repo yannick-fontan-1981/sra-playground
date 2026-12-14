@@ -1,0 +1,656 @@
+{
+  "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:300:frame:bc35e06af047e13f",
+  "cuts": [
+    "C24",
+    "C08",
+    "C23"
+  ],
+  "proofs": [
+    {
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:241:frame:b298ba5b83ba1093",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:240:frame:3ae6dea060bbea49",
+      "input": "ACTION2",
+      "kind": "exchange",
+      "role": "exchange"
+    },
+    {
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:244:frame:a0e61499e261258a",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:243:frame:02dfbe5ea68d83d2",
+      "input": "ACTION2",
+      "kind": "joint",
+      "role": "collective"
+    },
+    {
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:279:frame:cd149cf6e2e38315",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:278:frame:a3047e1211e89a67",
+      "input": "ACTION3",
+      "kind": "disappearance",
+      "role": "collective"
+    }
+  ],
+  "first": {
+    "id": 6,
+    "data": {
+      "x": 24,
+      "y": 24
+    }
+  },
+  "oldSecond": {
+    "id": 4
+  },
+  "second": {
+    "id": 3
+  },
+  "probes": [
+    {
+      "gesture": 2,
+      "action": "ACTION3",
+      "site": 328,
+      "cell": 516,
+      "other": 653
+    },
+    {
+      "gesture": 4,
+      "action": "ACTION4",
+      "site": 330,
+      "cell": 516,
+      "other": 653
+    }
+  ],
+  "stationary": [
+    "exchange",
+    "disappearance"
+  ],
+  "compared": [
+    {
+      "gesture": 7,
+      "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:306:frame:20c9a7b93314a0fc",
+      "common": [
+        [
+          0,
+          "ACTION6",
+          451
+        ]
+      ],
+      "direct": [
+        [
+          0,
+          "ACTION6",
+          451
+        ]
+      ]
+    },
+    {
+      "gesture": 8,
+      "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:307:frame:4f8c3969fa387d5a",
+      "common": [
+        [
+          0,
+          "ACTION4",
+          458
+        ],
+        [
+          0,
+          "ACTION2",
+          522
+        ],
+        [
+          0,
+          "ACTION2",
+          586
+        ],
+        [
+          0,
+          "ACTION2",
+          650
+        ],
+        [
+          0,
+          "ACTION4",
+          651
+        ],
+        [
+          0,
+          "ACTION4",
+          652
+        ],
+        [
+          0,
+          "ACTION4",
+          653
+        ]
+      ],
+      "direct": [
+        [
+          0,
+          "ACTION4",
+          458
+        ],
+        [
+          0,
+          "ACTION2",
+          522
+        ],
+        [
+          0,
+          "ACTION2",
+          586
+        ],
+        [
+          0,
+          "ACTION2",
+          650
+        ],
+        [
+          0,
+          "ACTION4",
+          651
+        ],
+        [
+          0,
+          "ACTION4",
+          652
+        ],
+        [
+          0,
+          "ACTION4",
+          653
+        ]
+      ]
+    },
+    {
+      "gesture": 15,
+      "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:314:frame:79e4edd84713d0dd",
+      "common": [
+        [
+          1,
+          "ACTION6",
+          451
+        ]
+      ],
+      "direct": [
+        [
+          1,
+          "ACTION6",
+          451
+        ]
+      ]
+    },
+    {
+      "gesture": 16,
+      "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:315:frame:b753775899a4c87d",
+      "common": [
+        [
+          1,
+          "ACTION4",
+          452
+        ],
+        [
+          1,
+          "ACTION2",
+          516
+        ],
+        [
+          1,
+          "ACTION2",
+          580
+        ],
+        [
+          1,
+          "ACTION2",
+          644
+        ],
+        [
+          1,
+          "ACTION4",
+          645
+        ],
+        [
+          1,
+          "ACTION4",
+          646
+        ],
+        [
+          1,
+          "ACTION1",
+          582
+        ]
+      ],
+      "direct": [
+        [
+          1,
+          "ACTION4",
+          452
+        ],
+        [
+          1,
+          "ACTION2",
+          516
+        ],
+        [
+          1,
+          "ACTION2",
+          580
+        ],
+        [
+          1,
+          "ACTION2",
+          644
+        ],
+        [
+          1,
+          "ACTION4",
+          645
+        ],
+        [
+          1,
+          "ACTION4",
+          646
+        ],
+        [
+          1,
+          "ACTION1",
+          582
+        ]
+      ]
+    },
+    {
+      "gesture": 23,
+      "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:322:frame:d363b253013a62b0",
+      "common": [
+        [
+          0,
+          "ACTION6",
+          653
+        ]
+      ],
+      "direct": [
+        [
+          0,
+          "ACTION6",
+          653
+        ]
+      ]
+    },
+    {
+      "gesture": 24,
+      "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:323:frame:213f26260040f979",
+      "common": [
+        [
+          0,
+          "ACTION4",
+          654
+        ],
+        [
+          0,
+          "ACTION4",
+          655
+        ],
+        [
+          0,
+          "ACTION2",
+          719
+        ],
+        [
+          0,
+          "ACTION2",
+          783
+        ],
+        [
+          0,
+          "ACTION4",
+          784
+        ]
+      ],
+      "direct": [
+        [
+          0,
+          "ACTION4",
+          654
+        ],
+        [
+          0,
+          "ACTION4",
+          655
+        ],
+        [
+          0,
+          "ACTION2",
+          719
+        ],
+        [
+          0,
+          "ACTION2",
+          783
+        ],
+        [
+          0,
+          "ACTION4",
+          784
+        ]
+      ]
+    },
+    {
+      "gesture": 29,
+      "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:328:frame:b6c8983c00a0ecbc",
+      "common": [
+        [
+          1,
+          "ACTION6",
+          582
+        ]
+      ],
+      "direct": [
+        [
+          1,
+          "ACTION6",
+          582
+        ]
+      ]
+    },
+    {
+      "gesture": 30,
+      "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:329:frame:fbfe3f7dc38d2b81",
+      "common": [
+        [
+          1,
+          "ACTION4",
+          583
+        ]
+      ],
+      "direct": [
+        [
+          1,
+          "ACTION4",
+          583
+        ]
+      ]
+    },
+    {
+      "gesture": 31,
+      "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:330:frame:e0447c4b21a9485c",
+      "common": [
+        [
+          1,
+          "ACTION2",
+          647
+        ],
+        [
+          1,
+          "ACTION2",
+          711
+        ],
+        [
+          1,
+          "ACTION1",
+          647
+        ],
+        [
+          1,
+          "ACTION3",
+          646
+        ]
+      ],
+      "direct": [
+        [
+          1,
+          "ACTION2",
+          647
+        ],
+        [
+          1,
+          "ACTION2",
+          711
+        ],
+        [
+          1,
+          "ACTION1",
+          647
+        ],
+        [
+          1,
+          "ACTION3",
+          646
+        ]
+      ]
+    },
+    {
+      "gesture": 35,
+      "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:334:frame:10c7a9180fae5753",
+      "common": [
+        [
+          0,
+          "ACTION6",
+          784
+        ]
+      ],
+      "direct": [
+        [
+          0,
+          "ACTION6",
+          784
+        ]
+      ]
+    },
+    {
+      "gesture": 36,
+      "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:335:frame:77b395b52c77360c",
+      "common": [
+        [
+          0,
+          "ACTION1",
+          720
+        ],
+        [
+          0,
+          "ACTION1",
+          656
+        ],
+        [
+          0,
+          "ACTION3",
+          646
+        ]
+      ],
+      "direct": [
+        [
+          0,
+          "ACTION1",
+          720
+        ],
+        [
+          0,
+          "ACTION1",
+          656
+        ],
+        [
+          0,
+          "ACTION3",
+          646
+        ]
+      ]
+    },
+    {
+      "gesture": 39,
+      "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:338:frame:80914bb086a39dbf",
+      "common": [
+        [
+          1,
+          "ACTION6",
+          656
+        ]
+      ],
+      "direct": [
+        [
+          1,
+          "ACTION6",
+          656
+        ]
+      ]
+    },
+    {
+      "gesture": 40,
+      "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:339:frame:4d35688245bc073a",
+      "common": [
+        [
+          1,
+          "ACTION2",
+          720
+        ],
+        [
+          1,
+          "ACTION2",
+          784
+        ]
+      ],
+      "direct": [
+        [
+          1,
+          "ACTION2",
+          720
+        ],
+        [
+          1,
+          "ACTION2",
+          784
+        ]
+      ]
+    },
+    {
+      "gesture": 42,
+      "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:341:frame:eb9b9a09926a9241",
+      "common": [
+        [
+          0,
+          "ACTION6",
+          646
+        ]
+      ],
+      "direct": [
+        [
+          0,
+          "ACTION6",
+          646
+        ]
+      ]
+    },
+    {
+      "gesture": 43,
+      "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:342:frame:e96d0adfbb89b3a0",
+      "common": [
+        [
+          0,
+          "ACTION4",
+          647
+        ],
+        [
+          0,
+          "ACTION4",
+          648
+        ],
+        [
+          0,
+          "ACTION4",
+          649
+        ],
+        [
+          0,
+          "ACTION4",
+          650
+        ],
+        [
+          0,
+          "ACTION4",
+          651
+        ],
+        [
+          0,
+          "ACTION4",
+          652
+        ],
+        [
+          0,
+          "ACTION4",
+          653
+        ],
+        [
+          0,
+          "ACTION4",
+          654
+        ],
+        [
+          0,
+          "ACTION4",
+          655
+        ],
+        [
+          0,
+          "ACTION2",
+          719
+        ],
+        [
+          0,
+          "ACTION4",
+          720
+        ]
+      ],
+      "direct": [
+        [
+          0,
+          "ACTION4",
+          647
+        ],
+        [
+          0,
+          "ACTION4",
+          648
+        ],
+        [
+          0,
+          "ACTION4",
+          649
+        ],
+        [
+          0,
+          "ACTION4",
+          650
+        ],
+        [
+          0,
+          "ACTION4",
+          651
+        ],
+        [
+          0,
+          "ACTION4",
+          652
+        ],
+        [
+          0,
+          "ACTION4",
+          653
+        ],
+        [
+          0,
+          "ACTION4",
+          654
+        ],
+        [
+          0,
+          "ACTION4",
+          655
+        ],
+        [
+          0,
+          "ACTION2",
+          719
+        ],
+        [
+          0,
+          "ACTION4",
+          720
+        ]
+      ]
+    }
+  ]
+}
