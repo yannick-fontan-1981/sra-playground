@@ -65,7 +65,7 @@ export function createSicSubsetExperiment(): NativeFamily<SubsetProposal> {
         evidence_refs: [], question: proposal.sicLocalDecision.strategy };
     },
     currentProposalRefusal: observation => exhausted?.observation_ref === observation.observation_ref ? exhausted : null,
-    async propose(observation, rows, _inputs, remaining) {
+    async propose(observation, rows, _inputs, remaining, execution) {
       exhausted = null;
       if (remaining < 1 || !observation.available_action_refs.includes('ACTION6')) return null;
       const scene = measureSubsetScene(rows) as Scene | null;
@@ -106,17 +106,21 @@ export function createSicSubsetExperiment(): NativeFamily<SubsetProposal> {
       const [single, otherSingle] = rankedSingles;
       // Compare only the access we would actually take. A new view is a
       // preparation, and the model still requires one final cell click.
-      const search = !split && !trial && access && access.overlap === current.possible.length
-        ? compareSearchAccess({ worlds: current.possible.length, available: rankedSingles.length,
-          preparation: 1, outcomes: 2, evidence: current.individual, access: current.navigation[access.shape], now: ref })
-        : undefined;
-      const direct = search?.coverage.dominates;
-      const offers: Record<Strategy, Choice | undefined> = {
-        separate_candidates: split, learn_group_control: trial, access_smaller_group: direct ? undefined : access, confirm_candidate: single,
+      const decide = (split: Choice|undefined, trial: Choice|undefined) => {
+        const search = !split && !trial && access && access.overlap === current.possible.length
+          ? compareSearchAccess({ worlds: current.possible.length, available: rankedSingles.length,
+            preparation: 1, outcomes: 2, evidence: current.individual, access: current.navigation[access.shape], now: ref })
+          : undefined;
+        const direct = search?.coverage.dominates;
+        const offers: Record<Strategy, Choice | undefined> = {
+          separate_candidates: split, learn_group_control: trial, access_smaller_group: direct ? undefined : access, confirm_candidate: single,
+        };
+        const facts = Object.fromEntries(order.map(id => [id, { value: !!offers[id], evidence: [ref] as const }]));
+        const planners = Object.fromEntries(order.map(id => [id, () => offers[id] ?? null])) as Record<Strategy, () => Choice | null>;
+        const { selected } = resolveStrategyGraph({ graph, mode: 'active', facts, planners });
+        return { selected, search };
       };
-      const facts = Object.fromEntries(order.map(id => [id, { value: !!offers[id], evidence: [ref] as const }]));
-      const planners = Object.fromEntries(order.map(id => [id, () => offers[id] ?? null])) as Record<Strategy, () => Choice | null>;
-      const { selected } = resolveStrategyGraph({ graph, mode: 'active', facts, planners });
+      const { selected, search } = decide(split,trial);
       if (!selected) {
         exhausted = exhaustedGroupTests(observation, current.tried.length, current.possible.length, current.lastAttemptRef);
         return null;
@@ -188,13 +192,17 @@ export function createSicSubsetExperiment(): NativeFamily<SubsetProposal> {
           : current.possible.length === 1 ? 'single_candidate' : 'first_candidate';
       const compared = ranked.map(describe);
       const sourceEvidence = [...new Set([...proof, ...compared.flatMap(offer => offer.effectRef ? [offer.effectRef] : [])])];
+      const contrast = strategy === 'separate_candidates' || strategy === 'learn_group_control' ? contrasts.get(choice) : undefined;
+      const alternate = contrast && execution?.relations ? decide(undefined,undefined).selected?.plan : undefined;
       const sourceChoice = scopeChoiceRationale({ basis, objective: 'find_global_response_member', hypothesis: 'one_member_causes_global_response', selected: describe(choice), compared,
         possible: current.possible, focus: scene.focus, totalSites: scene.boxes.length, knownSplits: rankedSplits.length,
-        ...(contrasts.has(choice) && (strategy === 'separate_candidates' || strategy === 'learn_group_control')
-          ? { contrast: contrasts.get(choice) } : {}),
+        ...(contrast ? { contrast } : {}),
         ...(search && access ? { search: { ...search, via: describe(access) } } : {}),
         ...(narrowing && narrowingRef ? { posterior: { ...narrowing, ref: narrowingRef } } : {}) }, sourceEvidence);
       return { status: 'proposed', kind: subsetExperimentId, choice, scopeQuestion:scopeQuestion(scene,choice,rows), domain: current, key: scopeAttempt(scene.focus, choice.point, choice.shape ? choice.group : undefined),
+        ...(execution?.relations && contrasts.size ? { contrasts: [{ action:commandId(choice), available:contrasts.size,
+          ...(contrast ? {selected:contrast, comparison: {policy:'without_contrast' as const,
+            action: alternate ? commandId(alternate) : null}} : {}) }] } : {}),
         actions: [command], steps: [{ action: command, point_binding: witness, expected_after: null,
           resolutionExplanation: { why, expected: reasons[strategy].expected, evidence: proof, choice: sourceChoice,
             ...(narrowingRef ? { primaryEvidence: narrowingRef } : {}), ...(revision ? { revision } : {}),
@@ -294,6 +302,8 @@ export function createSicSubsetExperiment(): NativeFamily<SubsetProposal> {
             onlyCandidate: remaining.length === 1 ? center(scene.boxes[remaining[0]!]!) : null } };
         return { events: [{ kind: 'sic_observed_scope_feedback', result: feedback.label, tested: observed.size,
           candidates: memory.possible.length, modelRefuted: !remaining.length, observation: after.observation_ref }],
+          ...(matchesGroup && remaining.length && proposal.contrasts?.[0]?.selected ? {contrastAnswer:{
+            at:before.observation_ref,after:after.observation_ref,outcome:Number(feedback.label==='GLOBAL')}} : {}),
           ...(!returnBasis.completedLevel || resolutionCompletion ? { resolutionObservation } : {}), ...finding(verdict, `${measured}${discrepancy} ${result}${finalCandidate}`), ...(resolutionCompletion ? { resolutionCompletion }
             : resolutionAnimation ? { resolutionAnimation } : {}) };
       }

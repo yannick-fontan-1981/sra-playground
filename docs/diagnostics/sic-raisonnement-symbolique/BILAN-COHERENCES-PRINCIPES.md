@@ -86,6 +86,8 @@ Les [expériences appariées](rs06a/README.md) de P29 et les révisions de P26 p
 
 [RS-06K](rs06k/README.md) corrige ce défaut de mesure avec un bilan par commande. C08, C13 et C25 dépendent de deux sources sur ONDE. RECR réutilise deux commandes mesurées avant la frontière, dans trois décisions du niveau suivant. Ces mesures ne modifient pas le résultat historique des 111 jeux.
 
+[RS-06L](rs06l/README.md) intègre les contrastes de C13 dans le suivi de chaque geste. DICO change 23 commandes sur 24 retraits. Les dix comparaisons au plan fixe de RLAI et RSRV conservent le même geste, y compris dans une série. Le plan fixe reste un témoin séparé.
+
 ## Critère de décision pour la suite
 
 Sur SS13 L5, le dessin change au geste 5. La branche expérimentale continue sur retour positif et suspend la suite sur retour masqué ou contraire. Le témoin direct atteint aussi le crédit en 38 gestes. Sur SS15 L4, la première porte écarte les modèles à un seul contrôle. La seconde laisse 64 explications. Tester le même raisonnement après gel sur un autre jeu est nécessaire pour parler de transfert indépendant. Comparer au témoin direct à connaissances et budget égaux. Préférer le calcul commun à égalité vérifiée.

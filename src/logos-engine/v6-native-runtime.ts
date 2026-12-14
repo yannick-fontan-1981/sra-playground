@@ -1866,7 +1866,7 @@ export class NativeV6Runtime implements NativeV6Backend {
         : await selectedFamily.record(transition.before, transition.after, transition.command,
           transition.first.frame_rows, transition.second.frame_rows, prefix.proposal, transition.index, transition.second.frame_packet);
       this.relations?.observe(transition.before, transition.after, transition.command, transition.first.frame_rows,
-        transition.second.frame_rows, prefix.proposal, transition.index);
+        transition.second.frame_rows, prefix.proposal, transition.index, record?.contrastAnswer);
       if (transition.index === 0 || this.functionalMemory.read(transition.before)) {
         this.functionalMemory.record(selectedFamily.id, transition.index === 0 ? prefix.proposal.scopeQuestion : undefined,
           transition.command,transition.before,transition.after,transition.first.frame_rows,transition.second.frame_rows,

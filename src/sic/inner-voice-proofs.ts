@@ -3,6 +3,7 @@
 import type { NativeObservation } from '../logos-engine/v6-native-types.ts';
 import { supportGraph, type ProofRoot, type Justification } from './inner-voice-support.ts';
 import type { Coherence as Rule } from './coherence-library.ts';
+import { validContrast, type ContrastAnswer, type ContrastTrial } from './contrast-trial.ts';
 import type { InputTrial } from './input-trial-evidence.ts';
 
 export type Origin = { before: string; after: string };
@@ -39,10 +40,11 @@ export type Dependency = Finding & { from: number; producer: string };
 export type ProofDraft = Ticket & {
   dependencies: Dependency[];
   inputTrial?: InputTrial;
+  contrast?: ContrastTrial;
   experiments: { domain: string; action: string; attributed: boolean }[];
 };
 export type ProofResult = 'confirmed' | 'contradicted' | 'suspended' | 'credit' | 'unselected';
-type Return = { after: string; credit: boolean; effects: { domain: string; verdict: ProofResult }[] };
+type Return = { answer?: ContrastAnswer; after: string; credit: boolean; effects: { domain: string; verdict: ProofResult }[] };
 
 // Condition on the actual public decision. Each local withdrawal establishes
 // necessity for that reading only. No claim about the winning policy follows.
@@ -125,6 +127,12 @@ export class VoiceProofs {
     row.effects.push({ domain, verdict });
   }
 
+  answer(command:string,index:number,answer:ContrastAnswer) {
+    if (!Number.isFinite(answer.outcome)) return;
+    const row=this.rows.find(r=>r.at===answer.at && r.after===answer.after && r.index===index && r.command===command);
+    if (row?.contrast?.selected && !row.answer) row.answer={...answer};
+  }
+
   begin(ref: string) {
     if (this.context === ref) return;
     this.pending = undefined;
@@ -171,7 +179,7 @@ export class VoiceProofs {
     return result;
   }
 
-  release(ticket: Ticket, experiments: ProofDraft['experiments'], trial?: InputTrial) {
+  release(ticket: Ticket, experiments: ProofDraft['experiments'], trial?: InputTrial, contrast?: ContrastTrial|null) {
     this.begin(ticket.at);
     const dependencies: Dependency[] = [];
     for (const f of this.reads.values()) {
@@ -181,12 +189,13 @@ export class VoiceProofs {
     }
     const bound = trial && this.bindTrial(ticket, trial);
     if (bound) dependencies.push(...bound);
-    this.pending = { ...ticket, dependencies, experiments, ...(bound ? { inputTrial:trial } : {}) };
+    this.pending = { ...ticket, dependencies, experiments, ...(bound ? { inputTrial:trial } : {}),
+      ...(contrast && validContrast(contrast,ticket.command) ? {contrast} : {}) };
   }
 
   get draft() {
     const d = this.pending;
-    return d && (d.dependencies.length || d.experiments.length) ? d : undefined;
+    return d && (d.dependencies.length || d.experiments.length || d.contrast) ? d : undefined;
   }
 
   settle(b: Stamp, a: Stamp, command: string, index: number) {
@@ -210,7 +219,7 @@ export class VoiceProofs {
     }
     const credit = a.levels_completed > b.levels_completed;
     const after = a.observation_ref;
-    if (ticket.dependencies.length || ticket.experiments.length)
+    if (ticket.dependencies.length || ticket.experiments.length || ticket.contrast)
       this.rows.push({ ...ticket, after, credit, effects: [] });
     if (credit || a.level_epoch !== b.level_epoch) {
       if (a.levels_completed === b.levels_completed + 1 && a.level_epoch === b.level_epoch + 1) {

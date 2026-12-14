@@ -207,7 +207,9 @@ export class RelationEngine {
       }
     }
     this.proofs.release({at,command,family,index,order,level:o.level_epoch,revision:o.revision},experiments,
-      p.kind === family ? p.inputTrial : undefined);
+      p.kind === family ? p.inputTrial : undefined,
+      p.kind === family && p.binding?.level_epoch === o.level_epoch && (index || p.binding?.observation_ref === at)
+        ? p.contrasts?.[index] : undefined);
   }
   readonly mode: RelationMode;
   private priorPeers?: ReturnType<typeof peerChange>;
@@ -286,11 +288,14 @@ export class RelationEngine {
     second: NativeRows,
     p: NativeProposal,
     index: number,
+    answer?: import('./contrast-trial.ts').ContrastAnswer,
   ) {
     const frame = this.frame?.ref === b.observation_ref ? this.frame : undefined;
     this.frame = undefined;
     this.refusal = undefined;
     const actual = observedCommandKey(command);
+    if (answer && answer.at === b.observation_ref && answer.after === a.observation_ref)
+      this.proofs.answer(actual,index,answer);
     const credit = a.levels_completed > b.levels_completed;
     this.event =
       b.level_epoch === a.level_epoch && !credit

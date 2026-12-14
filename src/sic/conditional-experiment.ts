@@ -1,6 +1,7 @@
 import { sicReversibleProbe } from '../logos-engine/v6-native-types.ts';
 import type { NativeFamily, NativeProposal } from '../logos-engine/v6-native-types.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
+import type { ContrastTrial } from './contrast-trial.ts';
 import { sicNeedId } from './need-identity.ts';
 import {
   readChoices,
@@ -81,6 +82,7 @@ export function createConditionalExperiment(): NativeFamily<Trial> {
       const strategy = chosen.informative ? 'distinguish_effects' : 'use_effects';
       const purpose = conditionalStrategies[strategy];
       const evidence: [string, ...string[]] = [ref, ...belief.proof.filter((p) => p !== ref)];
+      const contrasts: (ContrastTrial | null)[] = [];
       const steps = [],
         legs: Leg[] = [];
       let visible = scene,
@@ -104,6 +106,19 @@ export function createConditionalExperiment(): NativeFamily<Trial> {
           point_binding: witness,
           expected_after: informative ? null : predictions[0]!,
         });
+        if (execution?.relations) {
+          const available = plan.options.filter(o => o.contrast).length;
+          const selected = plan.chosen.contrast;
+          const fixed = plan.options.find(o=>o.index===plan.information?.fixed)?.box;
+          const action = 'ACTION6:' + px + ',' + py;
+          // Model indices address the current offer list. Bind the probe and
+          // its comparator to actual clicks before this list can change.
+          contrasts.push(available ? { available, action,
+            ...(selected ? { selected: {...selected,action} } : {}),
+            ...(fixed && selected ? { comparison: { policy:'fixed',
+              action:'ACTION6:'+Math.floor((fixed[0]+fixed[2])/2)+','+Math.floor((fixed[1]+fixed[3])/2) }} : {}),
+          } : null);
+        }
         legs.push({ scene: visible, ranking: plan });
         if (
           informative ||
@@ -133,6 +148,7 @@ export function createConditionalExperiment(): NativeFamily<Trial> {
       return {
         status: 'proposed',
         kind: conditionalId,
+        ...(contrasts.some(Boolean) ? { contrasts } : {}),
         budget: remaining,
         reversible,
         legs,
@@ -254,7 +270,11 @@ export function createConditionalExperiment(): NativeFamily<Trial> {
         verdicts: checked.verdicts,
         boundary,
       };
+      const probe = trial.contrasts?.[index]?.selected;
+      const answer = probe && next && Object.values(checked.verdicts).filter(v=>v==='confirmed').length===1
+        ? next.values[probe.pivot] : undefined;
       return {
+        ...(answer!==undefined ? {contrastAnswer:{at:before.observation_ref,after:after.observation_ref,outcome:answer}} : {}),
         events: [{ kind: 'sic_conditional_effects', ...decision }],
         resolutionObservation: { conditional: decision },
       };

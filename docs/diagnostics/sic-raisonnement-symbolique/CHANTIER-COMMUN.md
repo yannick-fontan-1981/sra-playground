@@ -42,7 +42,9 @@
 
 **[RS-06K · Attribution des décisions locales](rs06k/README.md)** · Sur sept jeux, 42 crédits et 498 gestes inchangés. Les 19 classements locaux modifiés au retrait sont désormais rattachés à leur commande. Les 84 commandes partagées sur COMB et TEQU restent comptées une seule fois. Trois réemplois sur RECR ont nécessité de relier les observations antérieures au crédit.
 
-**Objectif suivant · RS-06L** · Raccorder C13 sur les questions de groupe et les choix conditionnels. Mesurer les distinctions disponibles, les commandes retenues, les retours lisibles et les alternatives à information égale. Compter aussi les essais au milieu d’une série, séparer le retrait de C13 de la comparaison à un plan fixe et contrôler DICO, LP85, RLAI et RSRV. Préparer ensuite une seule campagne des 111 jeux sur une révision figée.
+**[RS-06L · Contrastes dans les séries](rs06l/README.md)** · Quatre parcours inchangés, 26 crédits en 195 gestes. 23 autres choix sur les 24 retraits locaux de DICO. RLAI et RSRV conservent les dix commandes comparées au plan fixe. Le geste 12 de RSRV est retrouvé en cours de série. LP85 garde les 109 gestes de H.
+
+**Objectif suivant · RS-06M** · Figer le moteur de L. Mesurer une seule fois les 111 jeux sur GitHub, avec les mêmes budgets et la même variante que P. Comparer les trajectoires, les niveaux et les gestes. Construire la matrice par cohérence et par jeu, dédoublonner les décisions et signaler les mécanismes encore sans mesure causale. Réutiliser les résultats pour choisir la prochaine règle spécifique à remplacer.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

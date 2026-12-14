@@ -33,6 +33,7 @@ export function relationImpact(
     Coherence,
     ReturnType<typeof empty>
   >;
+  const contrasts = { available: 0, selected: 0, readable: 0, fixed: 0, differsFromFixed: 0 };
   const positive = new Map<string, Set<Coherence>>(),
     proposed = new Map<string, Set<Coherence>>();
   const remember = (map: Map<string, Set<Coherence>>, at: string, rules: readonly Coherence[]) => {
@@ -70,6 +71,33 @@ export function relationImpact(
       });
   }
   for (const p of proofs) {
+    const probe = p.contrast;
+    if (probe) {
+      const at = JSON.stringify([p.level, p.revision]);
+      remember(positive, at, ['C13']);
+      contrasts.available++;
+      if (probe.selected) {
+        contrasts.selected++;
+        remember(proposed, at, ['C13']);
+        const readable = p.answer && probe.selected.outcomes.includes(p.answer.outcome);
+        if (readable) contrasts.readable++;
+        const comparison = probe.comparison;
+        if (comparison?.policy === 'fixed') {
+          contrasts.fixed++;
+          if (comparison.action !== p.command) contrasts.differsFromFixed++;
+        }
+        const masked = comparison?.policy === 'without_contrast';
+        merge({
+          level: p.level,
+          revision: p.revision,
+          command: p.command,
+          rules: ['C13'],
+          compared: masked ? ['C13'] : [],
+          decisive: masked && comparison.action !== p.command ? ['C13'] : [],
+          result: p.credit ? 'credit' : readable ? 'distinguished' : 'suspended',
+        });
+      }
+    }
     const trial = p.inputTrial;
     if (!trial || trial.at !== p.at || trial.action !== p.command) continue;
     const at = JSON.stringify([p.level, p.revision]);
@@ -97,6 +125,7 @@ export function relationImpact(
   }
   return {
     counts,
+    contrasts,
     executed: rows.length,
     compared: rows.filter((d) => d.compared.length).length,
     decisive: rows.filter((d) => d.decisive.length).length,

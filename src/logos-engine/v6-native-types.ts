@@ -77,6 +77,7 @@ export interface NativeCommand {
 
 /** Family-specific witnesses remain in their original JSON fields. */
 export interface NativeProposal extends NativeRecord {
+  readonly contrasts?: readonly (import('../sic/contrast-trial.ts').ContrastTrial | null)[];
   readonly inputTrial?: import('../sic/input-trial-evidence.ts').InputTrial;
   readonly seriesTest?: import('../sic/series-effect.ts').SeriesTest;
   readonly scopeQuestion?: import('../sic/functional-memory.ts').ScopeQuestion;
@@ -163,6 +164,7 @@ export type NativeReturnAnimation = (NativeAnimationWitness & {
 };
 
 export interface NativeRecordResult extends NativeRecord {
+  readonly contrastAnswer?: import('../sic/contrast-trial.ts').ContrastAnswer;
   readonly events: readonly unknown[];
   /** Measured return facts for explanation only. They never alter the native verdict. */
   readonly resolutionObservation?: Readonly<Record<string, unknown>>;
