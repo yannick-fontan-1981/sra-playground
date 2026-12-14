@@ -1,6 +1,7 @@
 import { registerHooks } from 'node:module';
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
+import { supportedFrame, readableAperture } from './layers.mjs';
 import { createGameDispatcher } from '../../../../src/runtime/native-game-dispatcher.ts';
 import {
   publicFrameHash,
@@ -105,7 +106,10 @@ for (const r of runs.filter((x) => x.label === 'joint')) {
         v.start.reflectors.push(t.n);
         m.arms.push(arms.map(([x, y]) => x + 64 * y));
         m.floor.add(t.n);
-      } else if (memory.shape.mask.every((i) => t.cells[i] === t.cells[4]) && t.cells[0] !== t.cells[4]) {
+      } else if (
+        memory.shape.mask.every((i) => t.cells[i] === t.cells[(t.cells.length - 1) / 2]) &&
+        t.cells[0] !== t.cells[(t.cells.length - 1) / 2]
+      ) {
         if (t.cells[0] === memory.shape.floor) m.floor.add(t.n);
         else m.water.add(t.n);
       } else missing.push(t.n);
@@ -114,7 +118,17 @@ for (const r of runs.filter((x) => x.label === 'joint')) {
     row.other = missing;
     m.exchanges = m.exchanges.map((t) => t && { ...t, bent: true });
     const alt = route(m, v.start, v.initial.active, 240, { weight: 2 });
-    m.exchanges = m.exchanges.map((t) => t && { ...t, cargo: t.cargo ?? t.actor });
+    const view = tiles(b.frame, memory.shape);
+    const supported = missing.flatMap((n) => {
+      const tile = view.get(n);
+      const measured = supportedFrame(n, tile.center, tile.cells, view, memory.shape);
+      return measured ? [measured] : [];
+    });
+    for (const t of supported) m.floor.add(t.cell);
+    row.supported = supported;
+    const glyphs = v.start.reflectors.map((n) => view.get(n).cells);
+    row.overlays = [];
+    m.exchanges = m.exchanges.map((t) => t && { ...t, cargo: t.cargo ?? Boolean(t.actor) });
     const extra = route(m, v.start, v.initial.active, 240, { weight: 2 });
     if (extra.line) {
       let active = v.initial.active,
@@ -134,6 +148,29 @@ for (const r of runs.filter((x) => x.label === 'joint')) {
           b = await game.dispatch({ type: 'action', actionId: id, ...(id === 6 ? { data: cmd.data } : {}) });
           const status =
             b.levelsCompleted > r.credit ? 'credit' : check(v, memory, gateMark, expected, active, b.frame);
+          if (status === 'match')
+            for (const [j, spot] of expected.reflectors.entries()) {
+              const tile = tiles(b.frame, memory.shape).get(spot);
+              assert.ok(
+                readableAperture(
+                  glyphs[j],
+                  tile.cells,
+                  memory.shape.floor,
+                  memory.shape.inks[active],
+                  expected.actors[active],
+                  spot,
+                  m.jointMotion[active]?.pieceReach,
+                ),
+              );
+              if (glyphs[j].join() !== tile.cells.join())
+                row.overlays.push({
+                  n: n + 1,
+                  spot,
+                  active,
+                  at: expected.actors[active],
+                  actual: tile.cells,
+                });
+            }
           const entry = { n: ++n, active, id, status };
           physical.push(entry);
           if (status !== 'match') {

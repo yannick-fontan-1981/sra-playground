@@ -14,7 +14,9 @@
 
 **[RS-05S](rs05s/README.md) · [T](rs05t/README.md) · [U](rs05u/README.md)** · HOLE garde six crédits en 75 gestes au lieu de 78. Deux changements de sélection évités au L5 et un au L6. Le témoin direct informé obtient aussi 75. La préférence commune conserve TEQU en 93 gestes. Les scénarios à trois et quatre étapes montrent où le calcul général prend l’avantage. Ces essais sont postérieurs aux 111 de P.
 
-**Objectif suivant · RS-05V** · [Raisonner malgré un élément inconnu](rs05v/PROTOCOLE.md). Protéger les préfixes SS13 et SS15, distinguer l’obstacle perceptif d’une impasse et réviser seulement les relations contredites.
+**[RS-05V · Un passage et un échange](rs05v/README.md)** · 30 crédits en 1 511 gestes sur les [sept parcours](rs05v/niveaux.csv). SS13 L4 en 31 gestes et SS15 L3 en 49 depuis les préfixes intacts de O. À possibilités égales la règle directe retrouve ces durées en simulation. Les deux essais physiques vérifient la proposition au deuxième geste et la réutilisent ensuite. L5 et L4 respectivement restent ouverts.
+
+**Objectif suivant · RS-05W** · Raccorder les hypothèses de V au planificateur par une interface explicite. Supprimer la réécriture de O au chargement, vérifier l’identité des décisions et des dépendances avec et sans transfert, puis isoler le premier blocage suivant sur les traces disponibles.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 
@@ -102,14 +104,14 @@ Pour chacune des 28, tenir une fiche avec minimum observable, prémisse manquant
 
 ### Parcours complémentaires depuis L1, hors des 111
 
-| Jeu | Gestes par niveau crédité, [RS-05O et M](rs05o/niveaux.csv), reprises comprises | Cible progressive du moteur commun |
+| Jeu | Gestes par niveau crédité, [RS-05V et M](rs05v/niveaux.csv), reprises comprises | Cible progressive du moteur commun |
 |---|---|---|
 | SS10 | 73, 61, 62, 41, 18, 73, 82, 153 (une reprise au L4) | Conserver les huit crédits en 563 gestes. Plafond de 160 actions par niveau. |
 | SS11 | 63, 29, 17, 31, 40, 34, 44, 69 | Préserver le préfixe de 258 gestes. Comparer aux 65 gestes du témoin au L8. |
 | SS12 | Aucun, arrêt au L1 | Obtenir L1 et distinguer une lacune d’un passage utile. |
-| SS13 | 68, 82, 94 | Protéger les 244 gestes. Examiner le premier blocage au L4. |
+| SS13 | 68, 82, 94, 31 | Protéger les 275 gestes. Examiner le premier blocage au L5. |
 | SS14 | 188 | Préserver L1 et atteindre le crédit L2. |
-| SS15 | 47, 34 | Protéger les 81 gestes. Examiner le premier blocage au L3. |
+| SS15 | 47, 34, 49 | Protéger les 130 gestes. Examiner le premier blocage au L4. |
 | PRSM | 4, 4, 4, 4, 7, 5 | Préserver les six crédits en 28 gestes et vérifier quelle preuve sert au choix. |
 
 À chaque changement de politique, comparer SS10 à SS15 et PRSM depuis L1 avec les mêmes plafonds et les mêmes contrôles. Reporter le premier écart de commande, la décision et les preuves dont elle dépend, puis le crédit final. Les succès des pilotes RS-04 et [RS-05](mesure-rs05/README.md) restent des témoins de faisabilité. Valider chaque niveau de nouveau dans le moteur commun avant de lui attribuer le crédit. Un jeu déjà examiné sert de témoin connu. Pour une revendication de transfert indépendant, fixer le mécanisme et les critères avant d’examiner les décisions du jeu réservé.

@@ -50,6 +50,18 @@ for (const [ref, action] of r.executed) {
   rows = next;
 }
 if (mode === 'cut') globalThis.transferInterface = () => undefined;
+if (['straight', 'NoCargoTransfer'].includes(mode)) {
+  const original = globalThis.transferInterface;
+  globalThis.transferInterface = (roles, ...args) => {
+    const proof = original(roles, ...args);
+    for (const e of roles.exchanges) {
+      if (!e) continue;
+      if (mode === 'straight') e.bent = false;
+      if (mode === 'NoCargoTransfer' && e.cargo?.hypothesis) delete e.cargo;
+    }
+    return proof;
+  };
+}
 const steps = [];
 outer: while (board.levelsCompleted === r.credit && steps.length < 240) {
   const p = await family.propose(o, rows, {}, 240 - steps.length);
@@ -83,6 +95,7 @@ console.log(
     credit: board.levelsCompleted,
     steps: steps.length,
     stop: e?.stop,
+    search: e?.search,
     control: steps.filter((t) => t.compare),
     last: steps.at(-1),
   }),
