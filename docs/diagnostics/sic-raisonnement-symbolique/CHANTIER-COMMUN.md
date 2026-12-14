@@ -106,7 +106,9 @@
 
 **[RS-07Q · Préparer un groupe entier](rs07q/README.md)** · SMLP conserve six crédits en 59 gestes. Retirer une relation C14, C07 ou C23 change trois applications en essais sans modifier les commandes. Retirer la preuve C12 au retour du geste 32 fait perdre le L3. La majorité directe donne la même cadence sur les quatre animations.
 
-**Priorité · RS-07R** · Éprouver la portée de C12. Comparer la cadence commune et la règle de majorité à observations identiques, y compris lors des deux ralentissements de SMLP. Séparer prédiction du prochain pas et prévision d’une arrivée, puis chercher une seconde famille où la différence de portée change le choix.
+**[RS-07R · Portée de la cadence](rs07r/README.md)** · La majorité rejoint C12 sur 187 prévisions de SMLP, dont deux erreurs. Sur EVAS, conserver le contexte des apparences ambiguës retrouve les 14 trajets du lecteur cyclique et 544 images d’exposition en relecture. Aucun gain attribué à C12.
+
+**Priorité · RS-07S** · Extraire la distinction des suites concurrentes dans un calcul commun. Vérifier la capacité à s’abstenir sur une suite incomplète ou ambiguë, à revoir une prévision contredite et à comparer avec le cycle direct avant toute substitution. Distinguer prévision compatible et preuves C12.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

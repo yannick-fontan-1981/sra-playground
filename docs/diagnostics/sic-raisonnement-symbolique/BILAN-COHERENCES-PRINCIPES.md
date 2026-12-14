@@ -48,6 +48,8 @@ Une cohérence ouvre une question à partir de faits visibles. Un principe indiq
 
 [RS-07Q](rs07q/README.md) distingue les preuves de chaque paire et la préparation du groupe entier. Retirer la cadence C12 fait perdre SMLP L3, la règle directe retrouve la même durée de base.
 
+[RS-07R](rs07r/README.md) compare les prévisions temporelles sur SMLP et EVAS, sans nouvelle exécution ni gain de crédit.
+
 ## Lecture rapide
 
 - [RS-06M](rs06m/README.md) mesure les 28 conditions codées sur les 111 jeux. Le suivi historique de M rattache 8 cohérences à 137 gestes sur 10 jeux. Le retrait local modifie 42 choix distincts sur 43 comparés dans 6 jeux. Aucun gain individuel ne peut être déduit pour les 20 autres cohérences.
@@ -78,7 +80,7 @@ Les [28 prédicats natifs](../../../src/sic/coherence-library.ts) existent. Les 
 | C09 · Utilité fonctionnelle | Un élément devient accessible et offre une interaction possible. | — | — | — | — | — | U distingue 40 suites et une impasse sur ETAG. Nécessité réelle à établir. |
 | C10 · Progression | Un acquis est observable et il reste une obligation ouverte du même but. | — | — | — | — | — | [T](rs06t/README.md) · Masquer un acquis bloque 32 continuations. Effet sur le geste après nouvelle planification à vérifier. |
 | C11 · Cohérence causale | Une intervention datée précède un changement observable dans le même intervalle. | Oui | — | 84 | — | — | Prédiction et retour liés. Sur X, les autres causes possibles restent à écarter. |
-| C12 · Cohérence temporelle | Une même transition de phase est observée deux fois à intervalles comparables. | — | — | — | — | — | 06X prévoit dix intervalles suivants sur SMLP et relève deux écarts sur 187 intervalles ultérieurs. 07Q perd le L3 au retrait de la preuve de cadence. |
+| C12 · Cohérence temporelle | Une même transition de phase est observée deux fois à intervalles comparables. | — | — | — | — | — | 06X prévoit dix intervalles suivants sur SMLP et relève deux écarts sur 187 intervalles ultérieurs. 07Q perd le L3 au retrait de la preuve de cadence. 07R retrouve les mêmes deux erreurs avec la majorité. |
 | C13 · Cohérence informationnelle | Deux modèles compatibles prédisent des observations différentes pour le même essai disponible. | Oui | 22 | 137 | 43 | 42 | 22 gestes modifiés par retrait dans I. [06F](rs06f/README.md) réunit deux critères. 23 choix locaux changent sur DICO au retrait. Y retrouve 53 paires et sépare les 84 attributions sans paire. Sur SS11 L8 la loi est identifiée au geste 4 au lieu de 9. Quatre gestes supplémentaires jusqu’au crédit. |
 | C14 · Cohérence du but | Un but présumé présente au moins deux contraintes distinctes. | — | — | — | — | — | X conserve trois paires sur SS15 et distingue celle qui réapparaît. 06X présume un critère par mobile sur SMLP. But inconnu à confirmer. 07Q sépare paire et groupe au geste 44. |
 | C15 · Consensus | Deux modèles encore possibles recommandent indépendamment le même geste. | — | — | — | — | — | [S](rs06s/README.md) · 18 accords de deux lois sur MIND, aucun choix différent. 06X retrouve les mêmes accords avec le calcul commun. Les 40 paires de CATL sont équivalentes. |
