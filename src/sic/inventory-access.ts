@@ -314,6 +314,23 @@ export function createSicVerifyInventoryTransfer(family = verifyInventoryTransfe
   let boundary: Boundary | null = null;
   let inventoryRoute: RouteState | null = null;
   let decide: NativeProgramHandle | undefined;
+  function reconcileRoute(local: RouteState, next: InventoryRouteStep, position: InventoryPosition | null, after: NativeObservation) {
+    const reusable = reusableKeyAt(local.scene, next);
+    const retained = !!position && reusable !== null && slotContents(position.held).includes(reusable);
+    const consumed = !!position && reusable !== null && !retained;
+    const scene = consumed ? { ...local.scene, map: { ...local.scene.map,
+      reusable: local.scene.map.reusable?.filter(key => key !== reusable) } } : local.scene;
+    inventoryRoute = !position ? { ...local, stopped: true } : { ...local, scene, position,
+      route: !consumed && position.energy === next.position.energy ? local.route.slice(1) : [],
+      depositProven: local.depositProven || next.kind === 'deposit',
+      ...(retained && !local.retentionEvidence?.[reusable] ? {
+        retentionEvidence: { ...local.retentionEvidence, [reusable]: after.observation_ref },
+      } : {}),
+      evidence: [...local.evidence.slice(-5), after.observation_ref] };
+    if (position && position.at !== local.position.at) inventoryRoute.arrival = { ref: after.observation_ref, at: position.at };
+    else delete inventoryRoute.arrival;
+    return { retained, consumed };
+  }
   async function offerRoute(observation: NativeObservation, rows: NativeRows, remaining: number,
     execution: Parameters<NativeFamily['propose']>[4]): Promise<RouteProposal | null> {
     if (remaining < 1 || observation.available_action_refs.includes('ACTION6')) return null;
@@ -367,7 +384,7 @@ export function createSicVerifyInventoryTransfer(family = verifyInventoryTransfe
     const need = { ...objective, id: sicNeedId(objective), status: 'assigned', evidence };
     const id = 'inventory-access:' + need.id;
     const firstInteraction = route!.findIndex(step => step.kind !== 'walk');
-    const legs = scene.opaqueSlotInk !== undefined && firstInteraction > 0
+    const legs = firstInteraction > 0
       ? route!.slice(0, Math.min(remaining, maximumCommittedActions, firstInteraction)) : [next];
     const actions = legs.map(step => ({ action_ref: step.input, data: {} }));
     const alternatives = compareInventoryInputs(scene, position, next, route!.slice(1), observation.available_action_refs);
@@ -416,6 +433,27 @@ export function createSicVerifyInventoryTransfer(family = verifyInventoryTransfe
   }
   return {
     id: family,
+    observePublicOutcome(before, after, command, first, second) {
+      // A proposal from another reader can move the same actor. Only a
+      // uniquely witnessed transition can advance this inventory and route.
+      const local = inventoryRoute;
+      if (!local || local.stopped || local.epoch !== before.level_epoch || local.evidence.at(-1) !== before.observation_ref
+        || before.level_epoch !== after.level_epoch || before.levels_completed !== after.levels_completed
+        || before.state !== after.state || before.frame_hash === after.frame_hash
+        || !before.available_action_refs.includes(command.action_ref)) return;
+      const { scene, position } = local;
+      if (!inventoryPositionMatches(scene, position, before, first)
+        || readInventoryReserve(first, scene.meter) !== position.energy) return;
+      const alternatives = inventoryStarts(scene.map, position, scene.moves, scene.interaction)
+        .filter(item => item.input === command.action_ref);
+      const only = alternatives[0];
+      if (!only || alternatives.length !== 1 || !('step' in only) || only.step.kind === 'finish') return;
+      const actual = verifyInventoryReturn(scene, position, only.step, before, after, first, second);
+      if (!actual) return;
+      // Preserve the rest of the route only if the public action fulfilled
+      // the pending step. Otherwise replan from the newly verified state.
+      reconcileRoute(same(only.step, local.route[0]) ? local : { ...local, route: [] }, only.step, actual, after);
+    },
     async attachPrograms(registry) {
       decide = await registry.registerProgram(chooseLanding, {}, await landingModule());
     },
@@ -569,7 +607,7 @@ export function createSicVerifyInventoryTransfer(family = verifyInventoryTransfe
       if (index > 0 && isRoute(proposal)) {
         const { route, scene, epoch } = proposal.routeState;
         const position = route[index - 1]!.position;
-        const admitted = epoch === observation.level_epoch
+        const admitted = epoch === observation.level_epoch && observation.available_action_refs.includes(route[index]!.input)
           && !!inventoryPositionMatches(scene, position, observation, packet.frame_rows)
           && readInventoryReserve(packet.frame_rows, scene.meter) === position.energy;
         return { admitted, reason: admitted ? 'inventory_position_and_reserve_confirmed' : 'inventory_context_changed' };
@@ -590,8 +628,11 @@ export function createSicVerifyInventoryTransfer(family = verifyInventoryTransfe
       if (after.levels_completed > before.levels_completed) return { matched: true, seal_prefix: true, reason: 'official_boundary',
         sic_need: { id: proposal.needId, status: 'satisfied' } };
       if (isRoute(proposal)) {
-        const { scene, position } = index > 0 && inventoryRoute ? inventoryRoute : proposal.routeState;
-        const next = proposal.routeState.route[index]!;
+        // Acquisition is deferred until the prefix closes. The guard has
+        // just rechecked the previous landing, including its reserve.
+        const { scene, route } = proposal.routeState;
+        const position = index > 0 ? route[index - 1]!.position : proposal.routeState.position;
+        const next = route[index]!;
         const observed = verifyInventoryReturn(scene, position, next, before, after, first, second);
         const reusable = reusableKeyAt(scene, next);
         const matched = !!observed && (reusable === null || slotContents(observed.held).includes(reusable));
@@ -626,20 +667,7 @@ export function createSicVerifyInventoryTransfer(family = verifyInventoryTransfe
         }
         if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
         const position = verifyInventoryReturn(local.scene, local.position, next, before, after, first, second);
-        const reusable = reusableKeyAt(local.scene, next);
-        const retained = !!position && reusable !== null && slotContents(position.held).includes(reusable);
-        const consumed = !!position && reusable !== null && !retained;
-        const scene = consumed ? { ...local.scene, map: { ...local.scene.map,
-          reusable: local.scene.map.reusable?.filter(key => key !== reusable) } } : local.scene;
-        inventoryRoute = !position ? { ...local, stopped: true } : { ...local, scene, position,
-          route: !consumed && position.energy === next.position.energy ? local.route.slice(1) : [],
-          depositProven: local.depositProven || next.kind === 'deposit',
-          ...(retained && !local.retentionEvidence?.[reusable] ? {
-            retentionEvidence: { ...local.retentionEvidence, [reusable]: after.observation_ref },
-          } : {}),
-          evidence: [...local.evidence.slice(-5), after.observation_ref] };
-        if (position && position.at !== local.position.at) inventoryRoute.arrival = { ref: after.observation_ref, at: position.at };
-        else delete inventoryRoute.arrival;
+        const { retained, consumed } = reconcileRoute(local, next, position, after);
         const reviewEvidence = !position ? 'The return did not match the predicted piece position, inventory or reserve.'
           : retained ? 'The piece crossed the passage and the object stayed in the inventory.'
             : consumed ? 'The object disappeared from the inventory during the crossing. SIC must find a route with the remaining objects.'

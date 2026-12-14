@@ -128,7 +128,9 @@
 
 **[RS-08B · Faire dépendre les deux lecteurs de la question de déblocage](rs08b/README.md)** · TRCP conserve les 240 gestes de ses six niveaux. C26 couvre aussi les 54 premiers clics. Sur KEYD, retirer un lien laisse passer l’acteur par une autre stratégie, puis la mémoire d’inventaire devient périmée.
 
-**Priorité · RS-08C** · Réconcilier la position et l’inventaire après un geste effectué par une autre stratégie. Sur KEYD, reprendre après le même retrait au geste 60, contrôler la réserve, le contenu et la portée des preuves, puis vérifier le parcours intact.
+**[RS-08C · Reprendre après un franchissement observé](rs08c/README.md)** · Sous le même retrait C26, KEYD retrouve le L3 en 70 gestes. Le parcours intact garde les six crédits en 153 gestes. Les marches successives utilisent désormais la dernière réserve vérifiée et les reprises passent de 135 à 90.
+
+**Priorité · RS-08D** · Figer la version de 08C et remettre à jour les témoins SS10 à SS15 et PRSM depuis L1. Retrouver pour chacun le chemin d’exécution du moteur commun, le premier écart face au pilote historique et les présuppositions réellement utilisées. Séparer les capacités encore propres aux pilotes et choisir la prochaine à transférer sans changer les plafonds.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

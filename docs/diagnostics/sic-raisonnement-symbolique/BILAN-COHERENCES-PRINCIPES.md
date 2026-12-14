@@ -70,6 +70,8 @@ Une cohérence ouvre une question à partir de faits visibles. Un principe indiq
 
 [RS-08B](rs08b/README.md) · TRCP conserve les 240 gestes de ses six niveaux. C26 couvre aussi les 54 premiers clics. Sur KEYD, retirer un lien laisse passer l’acteur par une autre stratégie, puis la mémoire d’inventaire devient périmée.
 
+[RS-08C](rs08c/README.md) · Sous le même retrait C26, KEYD retrouve le L3 en 70 gestes. Le parcours intact garde les six crédits en 153 gestes. Les marches successives utilisent désormais la dernière réserve vérifiée et les reprises passent de 135 à 90.
+
 ## Lecture rapide
 
 - [RS-06M](rs06m/README.md) mesure les 28 conditions codées sur les 111 jeux. Le suivi historique de M rattache 8 cohérences à 137 gestes sur 10 jeux. Le retrait local modifie 42 choix distincts sur 43 comparés dans 6 jeux. Aucun gain individuel ne peut être déduit pour les 20 autres cohérences.
@@ -114,7 +116,7 @@ Les [28 prédicats natifs](../../../src/sic/coherence-library.ts) existent. Les 
 | C23 · Synchronisation | Deux conditions variables distinctes concernent le même événement. | — | — | — | — | — | Y teste deux occupations simultanées sur SS13 L5. 06X envisage la simultanéité sur SMLP. Une fenêtre temporelle reste à isoler. 07Q change le statut au geste 59. |
 | C24 · Provenance | Un fait a une source identifiée et une utilisation ultérieure est possible. | Oui | — | 84 | — | — | Retraits contrôlés sur LP85. Les preuves du geste 2 de V sont réinjectées dans le plan suivant. |
 | C25 · Persistance conditionnelle | Un effet actif coexiste avec une condition active dont on peut provoquer la fin. | Oui | 1 | 85 | 1 | 1 | Retrait sur ONDE. Sur HOLE L4 et L6, le retrait de C25 suspend la préférence pour peindre avant de changer de couleur. |
-| C26 · Déblocage | Un accès est indisponible et une commande modifiable porte un indice lié à cet accès. | — | — | — | — | — | Passage de SS13 L4 en 31 gestes. Retirer le passage épuise la recherche. [08B](rs08b/README.md) retrouve 234 ouvertures locales sur TRCP dont 19 avec toutes les sorties atteintes. Sur KEYD le retrait au geste 60 perturbe le relais. |
+| C26 · Déblocage | Un accès est indisponible et une commande modifiable porte un indice lié à cet accès. | — | — | — | — | — | Passage de SS13 L4 en 31 gestes. Retirer le passage épuise la recherche. [08B](rs08b/README.md) retrouve 234 ouvertures locales sur TRCP dont 19 avec toutes les sorties atteintes. [08C](rs08c/README.md) rétablit le L3 de KEYD après le retrait au geste 60. |
 | C27 · Minimalité | Un même ensemble comporte une relation satisfaite et une relation insatisfaite. | — | — | — | — | — | [T](rs06t/README.md) · La préférence de préservation départage des corrections. Son retrait suspend trois propositions de DNOI. |
 | C28 · Hiérarchie des contraintes | Une opération envisagée requiert une condition manquante qu’une autre opération pourrait produire. | — | — | — | — | — | R relève 46 usages sur HOLE. U suspend 29 préparations sur HOLE et une sur TEQU au retrait de C28. |
 

@@ -1,0 +1,239 @@
+[
+  {
+    "name": "full",
+    "levels": 6,
+    "actions": 153,
+    "trace": "c62b1a59130ce9841ca5237b33b1925c56e4cfbaf7aee8de293f6e2608542514",
+    "readers": [],
+    "proposalEvidenceChanges": [
+      {
+        "at": 42,
+        "before": 4,
+        "after": 3
+      },
+      {
+        "at": 72,
+        "before": 4,
+        "after": 3
+      },
+      {
+        "at": 98,
+        "before": 4,
+        "after": 3
+      }
+    ],
+    "openings": [
+      60,
+      66,
+      79,
+      95,
+      105,
+      117,
+      118,
+      124,
+      132,
+      139,
+      152
+    ],
+    "series": [
+      2,
+      10,
+      2,
+      7,
+      2,
+      2,
+      2,
+      3,
+      3,
+      2,
+      5,
+      6,
+      6,
+      2,
+      5,
+      6,
+      2,
+      3,
+      2,
+      2,
+      2,
+      3,
+      6
+    ],
+    "stats": [
+      {
+        "level": 1,
+        "actions": 34,
+        "ms": 15084,
+        "budget": {
+          "actions": 41,
+          "activeTimeMs": 27000,
+          "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=KEYD; level=1; won=true",
+          "timeBasis": "measured"
+        },
+        "previous": 23,
+        "resume": 23
+      },
+      {
+        "level": 2,
+        "actions": 6,
+        "ms": 3729,
+        "budget": {
+          "actions": 11,
+          "activeTimeMs": 10000,
+          "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=KEYD; level=2; won=true",
+          "timeBasis": "measured"
+        },
+        "previous": 6,
+        "resume": 6
+      },
+      {
+        "level": 3,
+        "actions": 30,
+        "ms": 10688,
+        "budget": {
+          "actions": 36,
+          "activeTimeMs": 23000,
+          "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=KEYD; level=3; won=true",
+          "timeBasis": "measured"
+        },
+        "previous": 30,
+        "resume": 16
+      },
+      {
+        "level": 4,
+        "actions": 26,
+        "ms": 8501,
+        "budget": {
+          "actions": 32,
+          "activeTimeMs": 18000,
+          "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=KEYD; level=4; won=true",
+          "timeBasis": "measured"
+        },
+        "previous": 26,
+        "resume": 11
+      },
+      {
+        "level": 5,
+        "actions": 26,
+        "ms": 9786,
+        "budget": {
+          "actions": 32,
+          "activeTimeMs": 18000,
+          "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=KEYD; level=5; won=true",
+          "timeBasis": "measured"
+        },
+        "previous": 26,
+        "resume": 13
+      },
+      {
+        "level": 6,
+        "actions": 31,
+        "ms": 14838,
+        "budget": {
+          "actions": 38,
+          "activeTimeMs": 17000,
+          "source": "docs/architecture/sic-v8-validation.md :: KEYD niveau 6, vérifier les objets d'un inventaire opaque",
+          "timeBasis": "measured"
+        },
+        "previous": 24,
+        "resume": 21
+      }
+    ]
+  },
+  {
+    "name": "shared",
+    "levels": 3,
+    "actions": 70,
+    "trace": "cf23326e5680c2f33afc8c889492ae067829f6e06a294caa7426403c2bc9c009",
+    "readers": [
+      60
+    ],
+    "proposalEvidenceChanges": [
+      {
+        "at": 42,
+        "before": 4,
+        "after": 3
+      },
+      {
+        "at": 60,
+        "before": 6,
+        "after": 1
+      }
+    ],
+    "openings": [
+      66
+    ],
+    "series": [
+      2,
+      10,
+      2,
+      7,
+      2,
+      2,
+      2,
+      3,
+      3
+    ],
+    "stats": [
+      {
+        "level": 1,
+        "actions": 34,
+        "ms": 25008,
+        "budget": {
+          "actions": 41,
+          "activeTimeMs": 27000,
+          "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=KEYD; level=1; won=true",
+          "timeBasis": "measured"
+        },
+        "previous": 23,
+        "resume": 23
+      },
+      {
+        "level": 2,
+        "actions": 6,
+        "ms": 4281,
+        "budget": {
+          "actions": 11,
+          "activeTimeMs": 10000,
+          "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=KEYD; level=2; won=true",
+          "timeBasis": "measured"
+        },
+        "previous": 6,
+        "resume": 6
+      },
+      {
+        "level": 3,
+        "actions": 30,
+        "ms": 12537,
+        "budget": {
+          "actions": 36,
+          "activeTimeMs": 23000,
+          "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=KEYD; level=3; won=true",
+          "timeBasis": "measured"
+        },
+        "previous": 30,
+        "resume": 16
+      }
+    ],
+    "handoff": {
+      "handoff": true,
+      "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:60:frame:8c863fe7d4af4494",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:61:frame:634c4af3d181b44e",
+      "issued": "ACTION1",
+      "from": 10,
+      "to": 7,
+      "held": null,
+      "energy": 12,
+      "route": "ACTION2",
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:56:frame:ddb055bc8f09bbfd",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:57:frame:75a1d5de4b583055",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:58:frame:8a0898250bff03cd",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:59:frame:af1a7ca8067f66e6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:60:frame:8c863fe7d4af4494",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:61:frame:634c4af3d181b44e"
+      ]
+    }
+  }
+]
