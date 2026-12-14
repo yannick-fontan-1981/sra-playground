@@ -1,42 +1,13 @@
 import assert from 'node:assert/strict';
 import { registerHooks } from 'node:module';
 import { readFile } from 'node:fs/promises';
-import { resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
 import { createGameDispatcher } from '../../../../src/runtime/native-game-dispatcher.ts';
 import { measure } from '../../../../src/logos-engine/v6-topological-recolor-geometry.ts';
 import { publicFrameHash } from '../../../../src/logos-engine/v6-native-observer.ts';
 import { register } from './register.mjs';
 import { observeUse } from '../../../../src/sic/inner-voice-prerequisite.ts';
-const load = (file) => import(pathToFileURL(resolve(file)));
-let legacy;
-async function loadLegacy() {
-  if (legacy) return legacy;
-  const { loadPyodide } = await load('public/vendor/pyodide/pyodide.mjs');
-  const py = await loadPyodide({
-    indexURL: resolve('public/vendor/pyodide'),
-    stdout: () => {},
-    stderr: () => {},
-  });
-  await py.loadPackage(['numpy', 'pydantic', 'typing-extensions']);
-  for (const name of ['custom-games.zip', 'official-games.zip'])
-    py.unpackArchive(new Uint8Array(await readFile(resolve('public/python', name))), 'zip', {
-      extractDir: '/games',
-    });
-  for (const name of ['game_bridge.py', 'official_adapter.py', 'custom_level_navigation.py'])
-    py.FS.writeFile('/games/' + name, await readFile(resolve('public/python', name), 'utf8'));
-  py.runPython("import sys\nsys.path.insert(0, '/games')\nfrom game_bridge import dispatch");
-  function dispatch(request) {
-    py.globals.set('_test_request', JSON.stringify(request));
-    const packet = JSON.parse(py.runPython('dispatch(_test_request)'));
-    if (packet.error) throw new Error(packet.error);
-    return { ...packet, gameCode: packet.code ?? packet.gameCode };
-  }
-  legacy = { dispatch };
-  return legacy;
-}
-
+import { loadLegacy } from './dispatch.mjs';
 const hook = registerHooks({
   load(url, ctx, next) {
     const r = next(url, ctx);

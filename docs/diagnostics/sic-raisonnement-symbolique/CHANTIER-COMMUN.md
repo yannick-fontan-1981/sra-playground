@@ -4,11 +4,15 @@
 
 **[RS-05O · Valeur du réemploi](rs05o/README.md)** · Les sept parcours passent de 26 à 28 crédits. SS13 L3 coûte 94 gestes après les 150 protégés. La prudence coûte un geste de plus et la recherche directe informée trouve aussi 94. SS15 L2 coûte 34 gestes après réajustement. [Mesures par niveau](rs05o/niveaux.csv) · [Vérification physique](rs05o/receipts.mjs) · [Interroger les preuves](rs05o/ask.mjs).
 
-**[RS-05P · Partager le choix des transitions](rs05p/oracle.json)** · L’exploration spécifique des configurations cède la place à une recherche par relations indépendantes. Accord sur 40 016 états avec le code antérieur. [Contrôle du catalogue](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49304076197).
+**[RS-05P · Partager le choix des transitions](rs05p/README.md)** · L’exploration spécifique des configurations cède la place à une recherche par relations indépendantes. Accord sur 40 016 états avec le code antérieur. Sur les [111 jeux](rs05p/catalogue.json), 720 crédits et 19 632 gestes inchangés en 14 min 53 s. Aucun réemploi du pilote O dans le catalogue.
 
 **[RS-05M et N · Arbitrage et apprentissage au premier contact](rs05m/README.md)** · 26 crédits depuis L1 sur les sept parcours. La révision des rôles permet de retrouver trois crédits. C06 économise 26 gestes sur SS15. Sur SS11 L8, le jugement identifie la règle cinq gestes plus tôt et finit quatre gestes plus tard que la recherche directe. Les 111 jeux gardent leurs 720 crédits sans activation de ces deux nouveaux mécanismes. [Mesures par niveau](rs05m/niveaux.csv) · [Transfert de la preuve](rs05m/learn.json) · [Lecture des décisions](rs05m/reading.json) · [Interroger les faits](rs05m/ask.mjs).
 
-**Objectif suivant · RS-05Q** · [Tester l’utilité d’une relève temporaire](rs05q/PROTOCOLE.md). Pour chaque action admissible, prévoir quelle autre ressource pourra ensuite être prise et à quel prix. Inclure les égalités et les voies de repli. Partager la recherche entre domaines. Supprimer les doublons après contrôle des choix, des coûts et des crédits. Garder les preuves perceptives et le contrôle physique.
+**[RS-05Q · Le dépôt prépare la prochaine prise](rs05q/README.md)** · Deux autres recherches spécifiques remplacées par un calcul commun. Aux gestes 113 et 155 de CGWL, le dépôt temporaire permet de finir en 13 commandes contre 15 si la charge est gardée. Les trois jeux concernés conservent leurs 18 crédits en 366 gestes dans le [contrôle actif](rs05q/active.json).
+
+**[RS-05R · Relier une préparation à son usage](rs05r/README.md)** · Les conditions de C21 et C28 sont suivies sur les retours de CGWL et SS15. Sur HOLE après gel, 46 utilisations vérifiées, 16 attentes expirées, quatre indéterminées. Ce suivi est rétrospectif.
+
+**Objectif suivant · RS-05S** · [Arbitrer entre une expérience transférée et une opération prête](rs05s/PROTOCOLE.md). Comparer au témoin direct informé, retirer les preuves et mesurer le coût depuis L1.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

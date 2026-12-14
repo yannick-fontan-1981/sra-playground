@@ -1,3 +1,4 @@
+import { preparationOrder } from './preparation-order.ts';
 import { legendRecolorRegionChoice } from './choice-legend-recolor-rationale.ts';
 import { measure } from '../logos-engine/v6-topological-recolor-geometry.ts';
 import { isJsonObject } from '../logos-engine/canonical.ts';
@@ -117,9 +118,13 @@ export function createSicLegendRecolor(family = legendRecolorId): NativeFamily<P
         if (strategy === 'apply_legend_pigment' && active !== body.target) return null;
         srcDecision = { workflow: receipt.workflow, hash: receipt.src_hash, instructions: receipt.instructions, edited: 'edited' in receipt && receipt.edited === true };
       } else {
-        body = pending.find(body => body.target === local.active && active === local.active) ?? pending[0];
-        if (!body) return null;
-        strategy = local.active !== body.target || active !== body.target ? 'acquire_legend_pigment' : 'apply_legend_pigment';
+        const next = preparationOrder(pending, candidate => [{
+          condition: 'selection/' + candidate.target, producer: 'select/' + candidate.target,
+          present: candidate.target === local.active && active === local.active,
+        }]);
+        if (!next) return null;
+        body = next.option;
+        strategy = next.prerequisites.length ? 'acquire_legend_pigment' : 'apply_legend_pigment';
       }
       const selecting = strategy === 'acquire_legend_pigment';
       const swatch = scene.wells.find(well => well.value === body.target);

@@ -1,3 +1,4 @@
+import { preparationOrder } from './preparation-order.ts';
 import type { StagedMarkFacts } from './choice-structure-rationales.ts';
 import { locatedStagedMarkChoice, locatedSpanChoice, retainStagedMarksReturn, type StagedMarksReturn } from './staged-marks-clarity.ts';
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
@@ -137,8 +138,11 @@ export function chooseStagedMarkStep({ preview, layers }: Scene, local: Pick<Sta
       : `The mark at ${markPosition(source.mark)} is still missing from the placed layers and lies outside the outline. Click its source to line up a deposit test.`,
     expected: 'The outline moves and spans the selected source horizontally.' });
   if (missing.length) {
-    const next = missing.find(d => coversX(preview, d.mark)) ?? missing[0]!;
-    const covered = coversX(preview, next.mark);
+    const order = preparationOrder(missing, (donor, index) => [{
+      condition: 'aligned/' + index, producer: 'align/' + index, present: coversX(preview, donor.mark),
+    }]);
+    if (!order) return null;
+    const next = order.option, covered = order.prerequisites.length === 0;
     const others = missing.filter(source => source !== next);
     const choice = covered ? confirm(next.box, 'Test a deposit aligned with a missing contribution',
       `The mark at ${markPosition(next.mark)} is still missing from the placed layers. The outline already spans the mark horizontally, so this source is ready for a deposit test.`,
