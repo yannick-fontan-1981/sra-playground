@@ -1,0 +1,1608 @@
+{
+  "totals": {
+    "previous": 22,
+    "current": 26,
+    "spent": 1303
+  },
+  "results": [
+    {
+      "code": "SS10",
+      "mode": "complete",
+      "revision": "1e133b954e8121459127a2ada353ba45e8a77d04",
+      "cap": 160,
+      "prior": 8,
+      "credit": 8,
+      "spent": 563,
+      "reason": "target_levels_completed",
+      "unchanged": true,
+      "first": null,
+      "levels": [
+        {
+          "level": 1,
+          "actions": 73,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "10d53e59852f376b55dc970b2e283651c05f158e773135089e59f6d09710e253",
+          "tickets": "4595e1b98e42196d4cbebb8f3f2c229bd32ce53fb1f5ec82017fa0b9c037629b",
+          "elapsedMs": 33361
+        },
+        {
+          "level": 2,
+          "actions": 61,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "aef1756ccbf3eab272876a73e6585f3dd59d56b59b280448be63b06837f3efb5",
+          "tickets": "64a518ecd93161d81c70964dd103120a34d3ca31af92cfdbe6f3b33a30a2d563",
+          "elapsedMs": 54478
+        },
+        {
+          "level": 3,
+          "actions": 62,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "726ab16e065a3063a795c1773cf528a949bb1b93d835ad3482f5249b8141d646",
+          "tickets": "21d96662e1daa06254d57287f0a7cbcd2f8986ad55342db0b8dac8b60b8b6c51",
+          "elapsedMs": 80926
+        },
+        {
+          "level": 4,
+          "actions": 40,
+          "undo": 0,
+          "reset": 1,
+          "won": true,
+          "trace": "13ce4bd4a39de2050e425d35a206771eec70e2c74970e51421e03e54cf45d286",
+          "tickets": "2b204ed4ad845efa06e46e387a789083c38829ddfe746f58e5d3d6db0fcce27f",
+          "elapsedMs": 98868
+        },
+        {
+          "level": 5,
+          "actions": 18,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "26eb3d3971fe39d982ad394701f1fdf749e84221d346338b3f7302af543b2944",
+          "tickets": "a5f0b59786870e8c212202e6bf89765f805c17bc5b56dbcb4f78a77b1c5b4dbc",
+          "elapsedMs": 109319
+        },
+        {
+          "level": 6,
+          "actions": 73,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "435a3972b46d6435c8bcbb80131855aa500ec55132f0002a12fd2b15197de544",
+          "tickets": "7b1ea8d5d3a1eb1d4d1816385edc79750386af478cdc0c5e09abedcc132d8371",
+          "elapsedMs": 145588
+        },
+        {
+          "level": 7,
+          "actions": 82,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "fabd8bfa4d74f33afeab79f762d3ac797349f076ab07153bc67a87bd97fbc777",
+          "tickets": "2c8465e9562e38c24446a264fb6ceb54b51221b856a7916a2aa7ff4f7a2a2bc9",
+          "elapsedMs": 190611
+        },
+        {
+          "level": 8,
+          "actions": 153,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "ad78b3ba610e7f3fef54dcce4dccc291e823ff3d6dc2d7b312a97094924d1e0b",
+          "tickets": "eacd6fee4e9111966f3ba4d95193f00a3020ef1c83bfd57e4e8c343b9ca2be8a",
+          "elapsedMs": 289128
+        }
+      ],
+      "trace": "ad78b3ba610e7f3fef54dcce4dccc291e823ff3d6dc2d7b312a97094924d1e0b",
+      "tickets": "eacd6fee4e9111966f3ba4d95193f00a3020ef1c83bfd57e4e8c343b9ca2be8a",
+      "signals": [],
+      "experiments": 0,
+      "roles": [],
+      "observed": 0
+    },
+    {
+      "code": "SS10",
+      "mode": "late",
+      "revision": "a767274b1c3a5fc8e2ac69048aaec5e600c77d4e",
+      "cap": 160,
+      "prior": 8,
+      "credit": 2,
+      "spent": 134,
+      "reason": "level_action_budget",
+      "unchanged": false,
+      "first": {
+        "index": 135,
+        "level": 3,
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:135:frame:af1ecd112ba1854e",
+        "old": {
+          "id": 1
+        },
+        "action": {
+          "id": 6,
+          "data": {
+            "x": 18,
+            "y": 21
+          }
+        },
+        "choice": "compare_visible_motion_hypotheses"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "actions": 73,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "10d53e59852f376b55dc970b2e283651c05f158e773135089e59f6d09710e253",
+          "tickets": "4595e1b98e42196d4cbebb8f3f2c229bd32ce53fb1f5ec82017fa0b9c037629b",
+          "elapsedMs": 30339
+        },
+        {
+          "level": 2,
+          "actions": 61,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "aef1756ccbf3eab272876a73e6585f3dd59d56b59b280448be63b06837f3efb5",
+          "tickets": "64a518ecd93161d81c70964dd103120a34d3ca31af92cfdbe6f3b33a30a2d563",
+          "elapsedMs": 52409
+        },
+        {
+          "level": 3,
+          "actions": 160,
+          "undo": 0,
+          "reset": 0,
+          "won": false,
+          "trace": "1818c940b379e5648fa9a94d7b6f7fa3fe6d9281ff54652924afb3848a0e6d5b",
+          "tickets": "b0f24906c2d03a118ca15a4eac40c23d2f551c79cbc60b44d420ccdabf4c7de1",
+          "elapsedMs": 164141
+        }
+      ],
+      "trace": "1818c940b379e5648fa9a94d7b6f7fa3fe6d9281ff54652924afb3848a0e6d5b",
+      "tickets": "b0f24906c2d03a118ca15a4eac40c23d2f551c79cbc60b44d420ccdabf4c7de1",
+      "signals": [
+        {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:135:frame:af1ecd112ba1854e",
+          "water": 78,
+          "outline": false,
+          "actors": 2
+        }
+      ],
+      "experiments": 0,
+      "roles": [
+        {
+          "entrée": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:136:frame:8c638591e239a8c1",
+          "retour": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:137:frame:b131f6db3e9f88ea",
+          "retained": [
+            "marche",
+            "poussée",
+            "traction",
+            "échange"
+          ]
+        },
+        {
+          "entrée": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:137:frame:b131f6db3e9f88ea",
+          "retour": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:138:frame:67e437c1f24859a8",
+          "retained": [
+            "marche",
+            "traction"
+          ]
+        },
+        {
+          "entrée": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:138:frame:67e437c1f24859a8",
+          "retour": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:139:frame:d64db7801d38d875",
+          "retained": [
+            "traction"
+          ]
+        },
+        {
+          "entrée": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:140:frame:6b71b5793ce9ddc2",
+          "retour": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:141:frame:3eb3705736c96168",
+          "retained": [
+            "marche",
+            "poussée",
+            "traction",
+            "champ-collectif",
+            "champ",
+            "champ-court"
+          ]
+        }
+      ],
+      "observed": 6
+    },
+    {
+      "code": "SS11",
+      "mode": "complete",
+      "revision": "5072c073bd237b58fa7ec478dcbb3b71ff14bc17",
+      "cap": 240,
+      "prior": 7,
+      "credit": 8,
+      "spent": 327,
+      "reason": "target_levels_completed",
+      "unchanged": false,
+      "first": {
+        "index": 260,
+        "level": 8,
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:260:frame:18e79f2815654042",
+        "old": {
+          "id": 3
+        },
+        "action": {
+          "id": 4
+        },
+        "choice": "compose_group_destination_after_access"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "actions": 63,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "c13b8c01bc06f41c52d5d8d89cb427ccb6db21a9432625fd8d728aa85ff75dd3",
+          "tickets": "25fe1b216b68fedc8dd3490f3508adce77833c01783abb7baeca2adaf98fae0a",
+          "elapsedMs": 24047
+        },
+        {
+          "level": 2,
+          "actions": 29,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "ab9850ff71f663c3df8e3e4e7ec9233b19c4a397d970872add15e567203df223",
+          "tickets": "7f8c7f5ebfd97ea6b4bb06f1c3d3855cdb313059f9b5ec9a71d9327f8e39b865",
+          "elapsedMs": 38871
+        },
+        {
+          "level": 3,
+          "actions": 17,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "82de6d75e647a929cc54a65d188b3402dad8488144a92775bb801bbd5d1e552d",
+          "tickets": "7a3863bff922590d8c2f05e34d68bcd7df268938e19786b21ed30728f72c7fb3",
+          "elapsedMs": 46723
+        },
+        {
+          "level": 4,
+          "actions": 31,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "690362d7061434da8140effb7a6e41774c6e41398d3b1d78e375b376540c92aa",
+          "tickets": "dff27d38e40988c89b98af21b7e125bfe7f6ecda3394b52221e4b21eaa4bf4d0",
+          "elapsedMs": 61569
+        },
+        {
+          "level": 5,
+          "actions": 40,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "cecc74112f81350209038dc523fc0de61d8fec36cf69c7c8a6c1ec600f05eb9e",
+          "tickets": "92942834373385e063da26a64e3250f23645948fc628bddbc8992fe20008c339",
+          "elapsedMs": 76080
+        },
+        {
+          "level": 6,
+          "actions": 34,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "dd906d256543aa458bd7b7d54f999c6f86ecd65bd13a2e3a666bceadad315de9",
+          "tickets": "638861f114df33141d995a96d2cdfd48a3491c58027730eb765a350b03dc4655",
+          "elapsedMs": 97686
+        },
+        {
+          "level": 7,
+          "actions": 44,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "f78f2e197fcd938df43f8c9130c4c28aa9ba9a9c7c892abd2ab27aacf19540e9",
+          "tickets": "42080c5c86b281b63eff813bceea2432ed4e515461bc23fd390a369c9c2eb9cf",
+          "elapsedMs": 120735
+        },
+        {
+          "level": 8,
+          "actions": 69,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "6aea60887253e1c5f2703bd9383d1eb212db84772930cfd30934ad3cbecd749f",
+          "tickets": "aec403526e07c65b2eae5021cdfc3aff0ae4012263b3903fc27af953a57e181d",
+          "elapsedMs": 162195
+        }
+      ],
+      "trace": "6aea60887253e1c5f2703bd9383d1eb212db84772930cfd30934ad3cbecd749f",
+      "tickets": "aec403526e07c65b2eae5021cdfc3aff0ae4012263b3903fc27af953a57e181d",
+      "signals": [],
+      "experiments": 1,
+      "roles": [],
+      "observed": 0
+    },
+    {
+      "code": "SS11",
+      "mode": "direct",
+      "revision": "a767274b1c3a5fc8e2ac69048aaec5e600c77d4e",
+      "cap": 240,
+      "prior": 8,
+      "credit": 8,
+      "spent": 323,
+      "reason": "target_levels_completed",
+      "unchanged": false,
+      "first": {
+        "index": 259,
+        "level": 8,
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:259:frame:7b746ffc6129d61b",
+        "old": {
+          "id": 6,
+          "data": {
+            "x": 12,
+            "y": 39
+          }
+        },
+        "action": {
+          "id": 3
+        },
+        "choice": "compose_group_destination_after_access"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "actions": 63,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "c13b8c01bc06f41c52d5d8d89cb427ccb6db21a9432625fd8d728aa85ff75dd3",
+          "tickets": "25fe1b216b68fedc8dd3490f3508adce77833c01783abb7baeca2adaf98fae0a",
+          "elapsedMs": 25010
+        },
+        {
+          "level": 2,
+          "actions": 29,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "ab9850ff71f663c3df8e3e4e7ec9233b19c4a397d970872add15e567203df223",
+          "tickets": "7f8c7f5ebfd97ea6b4bb06f1c3d3855cdb313059f9b5ec9a71d9327f8e39b865",
+          "elapsedMs": 40332
+        },
+        {
+          "level": 3,
+          "actions": 17,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "82de6d75e647a929cc54a65d188b3402dad8488144a92775bb801bbd5d1e552d",
+          "tickets": "7a3863bff922590d8c2f05e34d68bcd7df268938e19786b21ed30728f72c7fb3",
+          "elapsedMs": 48794
+        },
+        {
+          "level": 4,
+          "actions": 31,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "690362d7061434da8140effb7a6e41774c6e41398d3b1d78e375b376540c92aa",
+          "tickets": "dff27d38e40988c89b98af21b7e125bfe7f6ecda3394b52221e4b21eaa4bf4d0",
+          "elapsedMs": 63686
+        },
+        {
+          "level": 5,
+          "actions": 40,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "cecc74112f81350209038dc523fc0de61d8fec36cf69c7c8a6c1ec600f05eb9e",
+          "tickets": "92942834373385e063da26a64e3250f23645948fc628bddbc8992fe20008c339",
+          "elapsedMs": 78267
+        },
+        {
+          "level": 6,
+          "actions": 34,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "dd906d256543aa458bd7b7d54f999c6f86ecd65bd13a2e3a666bceadad315de9",
+          "tickets": "638861f114df33141d995a96d2cdfd48a3491c58027730eb765a350b03dc4655",
+          "elapsedMs": 98385
+        },
+        {
+          "level": 7,
+          "actions": 44,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "f78f2e197fcd938df43f8c9130c4c28aa9ba9a9c7c892abd2ab27aacf19540e9",
+          "tickets": "42080c5c86b281b63eff813bceea2432ed4e515461bc23fd390a369c9c2eb9cf",
+          "elapsedMs": 118221
+        },
+        {
+          "level": 8,
+          "actions": 65,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "3934802b1bd7a9044beecc949707887fc1fa93ef85eabdb9ef77bc964d994240",
+          "tickets": "a1f0c6338ee4f76629643e232984edaa0542376735a10b865f7d54682faf183e",
+          "elapsedMs": 158123
+        }
+      ],
+      "trace": "3934802b1bd7a9044beecc949707887fc1fa93ef85eabdb9ef77bc964d994240",
+      "tickets": "a1f0c6338ee4f76629643e232984edaa0542376735a10b865f7d54682faf183e",
+      "signals": [],
+      "experiments": 1,
+      "roles": [],
+      "observed": 0
+    },
+    {
+      "code": "SS11",
+      "mode": "ratio",
+      "revision": "a767274b1c3a5fc8e2ac69048aaec5e600c77d4e",
+      "cap": 240,
+      "prior": 8,
+      "credit": 8,
+      "spent": 329,
+      "reason": "target_levels_completed",
+      "unchanged": false,
+      "first": {
+        "index": 260,
+        "level": 8,
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:260:frame:18e79f2815654042",
+        "old": {
+          "id": 4
+        },
+        "action": {
+          "id": 1
+        },
+        "choice": "compose_group_destination_after_access"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "actions": 63,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "c13b8c01bc06f41c52d5d8d89cb427ccb6db21a9432625fd8d728aa85ff75dd3",
+          "tickets": "25fe1b216b68fedc8dd3490f3508adce77833c01783abb7baeca2adaf98fae0a",
+          "elapsedMs": 24047
+        },
+        {
+          "level": 2,
+          "actions": 29,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "ab9850ff71f663c3df8e3e4e7ec9233b19c4a397d970872add15e567203df223",
+          "tickets": "7f8c7f5ebfd97ea6b4bb06f1c3d3855cdb313059f9b5ec9a71d9327f8e39b865",
+          "elapsedMs": 39841
+        },
+        {
+          "level": 3,
+          "actions": 17,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "82de6d75e647a929cc54a65d188b3402dad8488144a92775bb801bbd5d1e552d",
+          "tickets": "7a3863bff922590d8c2f05e34d68bcd7df268938e19786b21ed30728f72c7fb3",
+          "elapsedMs": 48698
+        },
+        {
+          "level": 4,
+          "actions": 31,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "690362d7061434da8140effb7a6e41774c6e41398d3b1d78e375b376540c92aa",
+          "tickets": "dff27d38e40988c89b98af21b7e125bfe7f6ecda3394b52221e4b21eaa4bf4d0",
+          "elapsedMs": 62881
+        },
+        {
+          "level": 5,
+          "actions": 40,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "cecc74112f81350209038dc523fc0de61d8fec36cf69c7c8a6c1ec600f05eb9e",
+          "tickets": "92942834373385e063da26a64e3250f23645948fc628bddbc8992fe20008c339",
+          "elapsedMs": 79618
+        },
+        {
+          "level": 6,
+          "actions": 34,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "dd906d256543aa458bd7b7d54f999c6f86ecd65bd13a2e3a666bceadad315de9",
+          "tickets": "638861f114df33141d995a96d2cdfd48a3491c58027730eb765a350b03dc4655",
+          "elapsedMs": 102376
+        },
+        {
+          "level": 7,
+          "actions": 44,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "f78f2e197fcd938df43f8c9130c4c28aa9ba9a9c7c892abd2ab27aacf19540e9",
+          "tickets": "42080c5c86b281b63eff813bceea2432ed4e515461bc23fd390a369c9c2eb9cf",
+          "elapsedMs": 126993
+        },
+        {
+          "level": 8,
+          "actions": 71,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "0ec220821ec1e20fcd61ee0f6079f0953b9b34e51fabb73ec25ca5a6ceec8d2f",
+          "tickets": "5a948e0c5fc6262730a5d2633aea64269b4653a391ac5df7067b4c54314d01c0",
+          "elapsedMs": 172728
+        }
+      ],
+      "trace": "0ec220821ec1e20fcd61ee0f6079f0953b9b34e51fabb73ec25ca5a6ceec8d2f",
+      "tickets": "5a948e0c5fc6262730a5d2633aea64269b4653a391ac5df7067b4c54314d01c0",
+      "signals": [],
+      "experiments": 1,
+      "roles": [],
+      "observed": 0
+    },
+    {
+      "code": "SS12",
+      "mode": "complete",
+      "revision": "a767274b1c3a5fc8e2ac69048aaec5e600c77d4e",
+      "cap": 240,
+      "prior": 0,
+      "credit": 0,
+      "spent": 0,
+      "reason": "level_action_budget",
+      "unchanged": true,
+      "first": null,
+      "levels": [
+        {
+          "level": 1,
+          "actions": 240,
+          "undo": 1,
+          "reset": 0,
+          "won": false,
+          "trace": "c33aaa1caefb29a585aa1826ba7a330ba001f401cea24839969af81c58e76840",
+          "tickets": "13dd1f7f598eb587f48fe2460648b9cd6f6c886de3528ce9714ab63917c2f39f",
+          "elapsedMs": 178043
+        }
+      ],
+      "trace": "c33aaa1caefb29a585aa1826ba7a330ba001f401cea24839969af81c58e76840",
+      "tickets": "13dd1f7f598eb587f48fe2460648b9cd6f6c886de3528ce9714ab63917c2f39f",
+      "signals": [],
+      "experiments": 0,
+      "roles": [],
+      "observed": 0
+    },
+    {
+      "code": "SS13",
+      "mode": "complete",
+      "revision": "5072c073bd237b58fa7ec478dcbb3b71ff14bc17",
+      "cap": 240,
+      "prior": 0,
+      "credit": 2,
+      "spent": 150,
+      "reason": "level_action_budget",
+      "unchanged": false,
+      "first": {
+        "index": 1,
+        "level": 1,
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:32aade3ff7cdb87b",
+        "old": {
+          "id": 1
+        },
+        "action": {
+          "id": 5
+        },
+        "choice": "compare_visible_motion_hypotheses"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "actions": 68,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "b97ffe3f6bf74c5df0bbbc9c231b6e2f109e159be4954ed4ffd866663a05f853",
+          "tickets": "bcf4889e84f4f11db333ad55a6d5b58c7905552c2c92da0f71bd9982e62f353c",
+          "elapsedMs": 22456
+        },
+        {
+          "level": 2,
+          "actions": 82,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "5c26359f14eda3ff43eed082ccc637f8251dc4a9628e2a8a887c0eac4a09ae6d",
+          "tickets": "ebd49b53e27f1222c0d8ca3cbbfad24202aa90d811b2de6cf54ab7d640192e2a",
+          "elapsedMs": 77176
+        },
+        {
+          "level": 3,
+          "actions": 240,
+          "undo": 0,
+          "reset": 0,
+          "won": false,
+          "trace": "289c20a1387c2e9bd344c65f1c33afa64d4fb44304625a169afd3303a8b4b4e9",
+          "tickets": "094ecc2a195fda9a3e75564d83450f272d31c927bb0769585e4559aa0fdf5449",
+          "elapsedMs": 252406
+        }
+      ],
+      "trace": "289c20a1387c2e9bd344c65f1c33afa64d4fb44304625a169afd3303a8b4b4e9",
+      "tickets": "094ecc2a195fda9a3e75564d83450f272d31c927bb0769585e4559aa0fdf5449",
+      "signals": [
+        {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:32aade3ff7cdb87b",
+          "water": 26,
+          "outline": true,
+          "actors": 2
+        }
+      ],
+      "experiments": 0,
+      "roles": [
+        {
+          "entrée": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:32aade3ff7cdb87b",
+          "retour": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:df5a1ed0fbab5b37",
+          "retained": [
+            "reflet"
+          ]
+        },
+        {
+          "entrée": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:0435f03b8c913caf",
+          "retour": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:c0f1d620549f0dfb",
+          "retained": [
+            "marche",
+            "poussée",
+            "traction",
+            "échange",
+            "champ",
+            "champ-court"
+          ]
+        },
+        {
+          "entrée": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:10:frame:af398f4f88c95b1c",
+          "retour": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:6683010eb6f31217",
+          "retained": [
+            "marche",
+            "poussée",
+            "traction",
+            "échange",
+            "champ-court"
+          ]
+        },
+        {
+          "entrée": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:14:frame:459cce324abcd421",
+          "retour": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:464afd76734c3027",
+          "retained": [
+            "marche",
+            "poussée",
+            "traction",
+            "échange"
+          ]
+        },
+        {
+          "entrée": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:23:frame:1be29c323400a08f",
+          "retour": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:24:frame:9c8b86bfff8f7cf8",
+          "retained": [
+            "marche",
+            "poussée",
+            "traction"
+          ]
+        },
+        {
+          "entrée": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:29:frame:0a90ea157671a15a",
+          "retour": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:30:frame:72b494fa8b5483ff",
+          "retained": [
+            "traction"
+          ]
+        },
+        {
+          "entrée": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:31:frame:b6204854d470e6c6",
+          "retour": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:32:frame:688a65f4dd42d0a3",
+          "retained": [
+            "marche",
+            "poussée",
+            "échange",
+            "champ-court"
+          ]
+        },
+        {
+          "entrée": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:41:frame:eae175dad86ebaf9",
+          "retour": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:42:frame:933159363513ea77",
+          "retained": [
+            "échange"
+          ]
+        }
+      ],
+      "observed": 68
+    },
+    {
+      "code": "SS13",
+      "mode": "sans-iv",
+      "revision": "a767274b1c3a5fc8e2ac69048aaec5e600c77d4e",
+      "cap": 240,
+      "prior": 2,
+      "credit": 0,
+      "spent": 0,
+      "reason": "level_action_budget",
+      "unchanged": false,
+      "first": {
+        "index": 2,
+        "level": 1,
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:df5a1ed0fbab5b37",
+        "old": {
+          "id": 6,
+          "data": {
+            "x": 15,
+            "y": 21
+          }
+        },
+        "action": {
+          "id": 1
+        },
+        "choice": "compare_visible_motion_hypotheses"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "actions": 240,
+          "undo": 0,
+          "reset": 0,
+          "won": false,
+          "trace": "b9b960c2342d46465a2198f90f1d42ff6e1cfad64736399fb3481ef331c08a26",
+          "tickets": "a040486c119df127c9ae43a2f9ba8bb4d06738a1b8ac4e15874320aea226ca75",
+          "elapsedMs": 148226
+        }
+      ],
+      "trace": "b9b960c2342d46465a2198f90f1d42ff6e1cfad64736399fb3481ef331c08a26",
+      "tickets": "a040486c119df127c9ae43a2f9ba8bb4d06738a1b8ac4e15874320aea226ca75",
+      "signals": [
+        {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:32aade3ff7cdb87b",
+          "water": 26,
+          "outline": true,
+          "actors": 2
+        }
+      ],
+      "experiments": 0,
+      "roles": [
+        {
+          "entrée": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:32aade3ff7cdb87b",
+          "retour": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:df5a1ed0fbab5b37",
+          "retained": [
+            "reflet"
+          ]
+        },
+        {
+          "entrée": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:df5a1ed0fbab5b37",
+          "retour": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:df5a1ed0fbab5b37",
+          "retained": [
+            "marche",
+            "traction"
+          ]
+        },
+        {
+          "entrée": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:0435f03b8c913caf",
+          "retour": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:c0f1d620549f0dfb",
+          "retained": [
+            "marche",
+            "poussée",
+            "traction",
+            "échange",
+            "champ",
+            "champ-court"
+          ]
+        },
+        {
+          "entrée": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:0a2ac19d53231530",
+          "retour": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:7:frame:0a2ac19d53231530",
+          "retained": [
+            "marche",
+            "traction"
+          ]
+        },
+        {
+          "entrée": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:7:frame:0a2ac19d53231530",
+          "retour": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:8:frame:ee479eb7eea4c058",
+          "retained": [
+            "traction",
+            "champ-collectif",
+            "champ",
+            "champ-court"
+          ]
+        },
+        {
+          "entrée": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:8:frame:ee479eb7eea4c058",
+          "retour": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:9:frame:7a98581adbb53bfa",
+          "retained": [
+            "marche",
+            "traction"
+          ]
+        },
+        {
+          "entrée": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:9:frame:7a98581adbb53bfa",
+          "retour": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:10:frame:48b7fd7f3f6455cb",
+          "retained": [
+            "traction",
+            "champ",
+            "champ-court"
+          ]
+        },
+        {
+          "entrée": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:10:frame:48b7fd7f3f6455cb",
+          "retour": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:beb3d956f7189d21",
+          "retained": [
+            "marche",
+            "traction"
+          ]
+        },
+        {
+          "entrée": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:beb3d956f7189d21",
+          "retour": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:8e04cf276fb13ad4",
+          "retained": [
+            "traction",
+            "champ",
+            "champ-court"
+          ]
+        },
+        {
+          "entrée": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:8e04cf276fb13ad4",
+          "retour": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:13:frame:716ce544ffba6d04",
+          "retained": [
+            "marche",
+            "traction"
+          ]
+        },
+        {
+          "entrée": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:13:frame:716ce544ffba6d04",
+          "retour": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:14:frame:2d735ca5656f6825",
+          "retained": [
+            "marche",
+            "poussée",
+            "traction"
+          ]
+        },
+        {
+          "entrée": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:14:frame:2d735ca5656f6825",
+          "retour": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:e09d01f6a41346d7",
+          "retained": [
+            "marche",
+            "poussée",
+            "traction"
+          ]
+        },
+        {
+          "entrée": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:e09d01f6a41346d7",
+          "retour": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:16:frame:b2bbd6e3d6f98d86",
+          "retained": [
+            "marche",
+            "poussée",
+            "traction",
+            "champ-court"
+          ]
+        },
+        {
+          "entrée": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:16:frame:b2bbd6e3d6f98d86",
+          "retour": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:17:frame:b2bbd6e3d6f98d86",
+          "retained": [
+            "marche",
+            "traction"
+          ]
+        },
+        {
+          "entrée": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:17:frame:b2bbd6e3d6f98d86",
+          "retour": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:18:frame:8a451eb89b450393",
+          "retained": [
+            "traction",
+            "champ",
+            "champ-court"
+          ]
+        },
+        {
+          "entrée": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:18:frame:8a451eb89b450393",
+          "retour": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:19:frame:4b910ad87903b009",
+          "retained": [
+            "marche",
+            "traction"
+          ]
+        }
+      ],
+      "observed": 18
+    },
+    {
+      "code": "SS13",
+      "mode": "sans-bca",
+      "revision": "1e133b954e8121459127a2ada353ba45e8a77d04",
+      "cap": 240,
+      "prior": 2,
+      "credit": 2,
+      "spent": 150,
+      "reason": "level_action_budget",
+      "unchanged": true,
+      "first": null,
+      "levels": [
+        {
+          "level": 1,
+          "actions": 68,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "b97ffe3f6bf74c5df0bbbc9c231b6e2f109e159be4954ed4ffd866663a05f853",
+          "tickets": "bcf4889e84f4f11db333ad55a6d5b58c7905552c2c92da0f71bd9982e62f353c",
+          "elapsedMs": 18423
+        },
+        {
+          "level": 2,
+          "actions": 82,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "5c26359f14eda3ff43eed082ccc637f8251dc4a9628e2a8a887c0eac4a09ae6d",
+          "tickets": "ebd49b53e27f1222c0d8ca3cbbfad24202aa90d811b2de6cf54ab7d640192e2a",
+          "elapsedMs": 61507
+        },
+        {
+          "level": 3,
+          "actions": 240,
+          "undo": 0,
+          "reset": 0,
+          "won": false,
+          "trace": "289c20a1387c2e9bd344c65f1c33afa64d4fb44304625a169afd3303a8b4b4e9",
+          "tickets": "094ecc2a195fda9a3e75564d83450f272d31c927bb0769585e4559aa0fdf5449",
+          "elapsedMs": 203773
+        }
+      ],
+      "trace": "289c20a1387c2e9bd344c65f1c33afa64d4fb44304625a169afd3303a8b4b4e9",
+      "tickets": "094ecc2a195fda9a3e75564d83450f272d31c927bb0769585e4559aa0fdf5449",
+      "signals": [
+        {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:32aade3ff7cdb87b",
+          "water": 26,
+          "outline": true,
+          "actors": 2
+        }
+      ],
+      "experiments": 0,
+      "roles": [
+        {
+          "entrée": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:32aade3ff7cdb87b",
+          "retour": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:df5a1ed0fbab5b37",
+          "retained": [
+            "reflet"
+          ]
+        },
+        {
+          "entrée": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:0435f03b8c913caf",
+          "retour": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:c0f1d620549f0dfb",
+          "retained": [
+            "marche",
+            "poussée",
+            "traction",
+            "échange",
+            "champ",
+            "champ-court"
+          ]
+        },
+        {
+          "entrée": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:10:frame:af398f4f88c95b1c",
+          "retour": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:6683010eb6f31217",
+          "retained": [
+            "marche",
+            "poussée",
+            "traction",
+            "échange",
+            "champ-court"
+          ]
+        },
+        {
+          "entrée": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:14:frame:459cce324abcd421",
+          "retour": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:464afd76734c3027",
+          "retained": [
+            "marche",
+            "poussée",
+            "traction",
+            "échange"
+          ]
+        },
+        {
+          "entrée": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:23:frame:1be29c323400a08f",
+          "retour": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:24:frame:9c8b86bfff8f7cf8",
+          "retained": [
+            "marche",
+            "poussée",
+            "traction"
+          ]
+        },
+        {
+          "entrée": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:29:frame:0a90ea157671a15a",
+          "retour": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:30:frame:72b494fa8b5483ff",
+          "retained": [
+            "traction"
+          ]
+        },
+        {
+          "entrée": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:31:frame:b6204854d470e6c6",
+          "retour": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:32:frame:688a65f4dd42d0a3",
+          "retained": [
+            "marche",
+            "poussée",
+            "échange",
+            "champ-court"
+          ]
+        },
+        {
+          "entrée": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:41:frame:eae175dad86ebaf9",
+          "retour": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:42:frame:933159363513ea77",
+          "retained": [
+            "échange"
+          ]
+        }
+      ],
+      "observed": 68
+    },
+    {
+      "code": "SS14",
+      "mode": "complete",
+      "revision": "a767274b1c3a5fc8e2ac69048aaec5e600c77d4e",
+      "cap": 240,
+      "prior": 1,
+      "credit": 1,
+      "spent": 188,
+      "reason": "level_action_budget",
+      "unchanged": true,
+      "first": null,
+      "levels": [
+        {
+          "level": 1,
+          "actions": 188,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "e7fa503124153ee890e3bd745d50d8c2d516600942a8374fd9334f8882ef1463",
+          "tickets": "6c695b62d0a16448e141514788cd5bfd95209638268da5361ccbf6985135ae55",
+          "elapsedMs": 225257
+        },
+        {
+          "level": 2,
+          "actions": 240,
+          "undo": 0,
+          "reset": 0,
+          "won": false,
+          "trace": "23f8b73d095679c24683043e6d214a86cb3b14a4dfd3f1bfdd3e700d08d8bc16",
+          "tickets": "666ab95bbb3e1704b159cd4c566b38fb604b48b76860d33ab30705e2d9a2ca2d",
+          "elapsedMs": 395225
+        }
+      ],
+      "trace": "23f8b73d095679c24683043e6d214a86cb3b14a4dfd3f1bfdd3e700d08d8bc16",
+      "tickets": "666ab95bbb3e1704b159cd4c566b38fb604b48b76860d33ab30705e2d9a2ca2d",
+      "signals": [],
+      "experiments": 0,
+      "roles": [],
+      "observed": 0
+    },
+    {
+      "code": "SS15",
+      "mode": "complete",
+      "revision": "5072c073bd237b58fa7ec478dcbb3b71ff14bc17",
+      "cap": 240,
+      "prior": 0,
+      "credit": 1,
+      "spent": 47,
+      "reason": "level_action_budget",
+      "unchanged": false,
+      "first": {
+        "index": 1,
+        "level": 1,
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:b4d2c3b5742f449e",
+        "old": {
+          "id": 1
+        },
+        "action": {
+          "id": 6,
+          "data": {
+            "x": 18,
+            "y": 21
+          }
+        },
+        "choice": "compare_visible_motion_hypotheses"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "actions": 47,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "0b4fdc3417fc3288d5300fd78675d6398f576372c8d5f96ebb77c15d2e60733a",
+          "tickets": "7827de07da87bab500111de44bb731f49b4c6ca18537ffc4ef671d9f6419e915",
+          "elapsedMs": 16111
+        },
+        {
+          "level": 2,
+          "actions": 240,
+          "undo": 0,
+          "reset": 0,
+          "won": false,
+          "trace": "a840018ad521ab11e1499b7687e7ab6fe1f8198c38eba7a3014e456e8d734fe7",
+          "tickets": "861bbf2820c7b629f91530acb266f5c8ac742ba8b659f57868a93b6b16d58c83",
+          "elapsedMs": 193421
+        }
+      ],
+      "trace": "a840018ad521ab11e1499b7687e7ab6fe1f8198c38eba7a3014e456e8d734fe7",
+      "tickets": "861bbf2820c7b629f91530acb266f5c8ac742ba8b659f57868a93b6b16d58c83",
+      "signals": [
+        {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:b4d2c3b5742f449e",
+          "water": 10,
+          "outline": false,
+          "actors": 2
+        }
+      ],
+      "experiments": 0,
+      "roles": [
+        {
+          "entrée": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:22326b112a45f016",
+          "retour": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:370e6d21c1c9f0d0",
+          "retained": [
+            "champ-collectif",
+            "champ"
+          ]
+        },
+        {
+          "entrée": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:17:frame:dfc9f71196fc963b",
+          "retour": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:18:frame:d4d8a79a5f19f086",
+          "retained": [
+            "marche",
+            "poussée",
+            "traction",
+            "échange",
+            "champ-court"
+          ]
+        },
+        {
+          "entrée": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:18:frame:d4d8a79a5f19f086",
+          "retour": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:19:frame:a25456b580ffeeff",
+          "retained": [
+            "marche",
+            "poussée",
+            "traction",
+            "échange"
+          ]
+        },
+        {
+          "entrée": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:19:frame:a25456b580ffeeff",
+          "retour": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:20:frame:10b25904c600ae6b",
+          "retained": [
+            "échange"
+          ]
+        },
+        {
+          "entrée": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:29:frame:56e7e4a7224e52b0",
+          "retour": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:30:frame:3003867dbdcebc46",
+          "retained": [
+            "champ-collectif"
+          ]
+        }
+      ],
+      "reservation": {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:370e6d21c1c9f0d0",
+        "conflits": [
+          [
+            "occupationExclusive",
+            "passage-1",
+            "passage-2",
+            "appui"
+          ]
+        ]
+      },
+      "observed": 47
+    },
+    {
+      "code": "SS15",
+      "mode": "sans-iv",
+      "revision": "1e133b954e8121459127a2ada353ba45e8a77d04",
+      "cap": 240,
+      "prior": 1,
+      "credit": 0,
+      "spent": 0,
+      "reason": "level_action_budget",
+      "unchanged": false,
+      "first": {
+        "index": 3,
+        "level": 1,
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:370e6d21c1c9f0d0",
+        "old": {
+          "id": 4
+        },
+        "action": {
+          "id": 1
+        },
+        "choice": "compare_visible_motion_hypotheses"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "actions": 240,
+          "undo": 0,
+          "reset": 0,
+          "won": false,
+          "trace": "176a96f7b0ff4919ef0b00ef26e822cf18a3028acef17571ea45e2a365a3bf0d",
+          "tickets": "39644b7140f6875379b83db9b99521778b1a0450eac346ea4c6a1901770598e7",
+          "elapsedMs": 113682
+        }
+      ],
+      "trace": "176a96f7b0ff4919ef0b00ef26e822cf18a3028acef17571ea45e2a365a3bf0d",
+      "tickets": "39644b7140f6875379b83db9b99521778b1a0450eac346ea4c6a1901770598e7",
+      "signals": [
+        {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:b4d2c3b5742f449e",
+          "water": 10,
+          "outline": false,
+          "actors": 2
+        }
+      ],
+      "experiments": 0,
+      "roles": [
+        {
+          "entrée": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:22326b112a45f016",
+          "retour": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:370e6d21c1c9f0d0",
+          "retained": [
+            "champ-collectif",
+            "champ"
+          ]
+        },
+        {
+          "entrée": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:370e6d21c1c9f0d0",
+          "retour": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:c1b245e5676ce5a5",
+          "retained": [
+            "champ-collectif",
+            "champ"
+          ]
+        },
+        {
+          "entrée": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:c1b245e5676ce5a5",
+          "retour": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:0ed9559330a7da80",
+          "retained": [
+            "champ-collectif",
+            "champ"
+          ]
+        },
+        {
+          "entrée": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:0ed9559330a7da80",
+          "retour": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:61610b5c34124df8",
+          "retained": [
+            "champ-collectif",
+            "champ"
+          ]
+        },
+        {
+          "entrée": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:7:frame:8d240a6337696f2f",
+          "retour": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:8:frame:68f2c32ad21628a4",
+          "retained": [
+            "échange"
+          ]
+        },
+        {
+          "entrée": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:8:frame:68f2c32ad21628a4",
+          "retour": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:9:frame:b65dd02ddd8b6b3f",
+          "retained": [
+            "marche",
+            "poussée",
+            "traction",
+            "échange",
+            "champ-court"
+          ]
+        },
+        {
+          "entrée": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:9:frame:b65dd02ddd8b6b3f",
+          "retour": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:10:frame:aed2d4f719fbad07",
+          "retained": [
+            "marche",
+            "poussée",
+            "traction",
+            "échange",
+            "champ-court"
+          ]
+        },
+        {
+          "entrée": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:10:frame:aed2d4f719fbad07",
+          "retour": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:06d4fde5273da9ec",
+          "retained": [
+            "marche",
+            "poussée",
+            "traction",
+            "échange",
+            "champ-court"
+          ]
+        }
+      ],
+      "reservation": {
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:370e6d21c1c9f0d0",
+        "conflits": [
+          [
+            "occupationExclusive",
+            "passage-1",
+            "passage-2",
+            "appui"
+          ]
+        ]
+      },
+      "observed": 10
+    },
+    {
+      "code": "SS15",
+      "mode": "sans-bca",
+      "revision": "1e133b954e8121459127a2ada353ba45e8a77d04",
+      "cap": 240,
+      "prior": 1,
+      "credit": 1,
+      "spent": 73,
+      "reason": "level_action_budget",
+      "unchanged": false,
+      "first": {
+        "index": 2,
+        "level": 1,
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:22326b112a45f016",
+        "old": {
+          "id": 4
+        },
+        "action": {
+          "id": 1
+        },
+        "choice": "compare_visible_motion_hypotheses"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "actions": 73,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "2941c0be8b6aff3bb0c715e34ac496f7622b7ada7c6cc07fb0f9a659e5deef45",
+          "tickets": "6fc12bafbf6aa98c8de8d01b6970f8599d19d556af7541915f1f0bfbc98093eb",
+          "elapsedMs": 20104
+        },
+        {
+          "level": 2,
+          "actions": 240,
+          "undo": 0,
+          "reset": 0,
+          "won": false,
+          "trace": "d552bd9daea24ba462a676d4211ca939d996132d748c2803f09eb4a0f233c51c",
+          "tickets": "0809398a990baca0bc5d4285dc6d9a300bdb4a3e33cdf94f60766cd90f910098",
+          "elapsedMs": 162824
+        }
+      ],
+      "trace": "d552bd9daea24ba462a676d4211ca939d996132d748c2803f09eb4a0f233c51c",
+      "tickets": "0809398a990baca0bc5d4285dc6d9a300bdb4a3e33cdf94f60766cd90f910098",
+      "signals": [
+        {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:b4d2c3b5742f449e",
+          "water": 10,
+          "outline": false,
+          "actors": 2
+        }
+      ],
+      "experiments": 0,
+      "roles": [
+        {
+          "entrée": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:22326b112a45f016",
+          "retour": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:912375e5836e63fa",
+          "retained": [
+            "champ-collectif",
+            "champ"
+          ]
+        },
+        {
+          "entrée": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:37:frame:b71d67c4cef4bc5f",
+          "retour": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:38:frame:46363df958b6fabd",
+          "retained": [
+            "marche",
+            "poussée",
+            "traction",
+            "échange"
+          ]
+        },
+        {
+          "entrée": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:42:frame:61644886e46f5de5",
+          "retour": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:43:frame:c0da56579b806c16",
+          "retained": [
+            "champ-collectif"
+          ]
+        },
+        {
+          "entrée": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:69:frame:752ffaea5719f7df",
+          "retour": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:70:frame:c82d259f0632e0e0",
+          "retained": [
+            "échange"
+          ]
+        }
+      ],
+      "observed": 73
+    },
+    {
+      "code": "SS15",
+      "mode": "sans-c06",
+      "revision": "a767274b1c3a5fc8e2ac69048aaec5e600c77d4e",
+      "cap": 240,
+      "prior": 1,
+      "credit": 1,
+      "spent": 73,
+      "reason": "level_action_budget",
+      "unchanged": false,
+      "first": {
+        "index": 8,
+        "level": 1,
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:8:frame:d2ceb49ba5749045",
+        "old": {
+          "id": 6,
+          "data": {
+            "x": 9,
+            "y": 12
+          }
+        },
+        "action": {
+          "id": 2
+        },
+        "choice": "bring_actors_to_joint_destinations"
+      },
+      "levels": [
+        {
+          "level": 1,
+          "actions": 73,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "30b4ca8425a86e91ed7f9a12b5a57c75fb41cdd1d2cc1f024dcd643fe559650f",
+          "tickets": "0d991db6415061d56161d7b4f3800d6ce6b5e53ec12068d24b6e1c81c661da2c",
+          "elapsedMs": 24283
+        },
+        {
+          "level": 2,
+          "actions": 240,
+          "undo": 0,
+          "reset": 0,
+          "won": false,
+          "trace": "223fc9df9e438b859720b9cc41afe0612abb85364753778f15183227a4dd3764",
+          "tickets": "234cdbdc87ef20a18c0c9a732bd2597a25c5d8199477a55db627e659268379d1",
+          "elapsedMs": 219517
+        }
+      ],
+      "trace": "223fc9df9e438b859720b9cc41afe0612abb85364753778f15183227a4dd3764",
+      "tickets": "234cdbdc87ef20a18c0c9a732bd2597a25c5d8199477a55db627e659268379d1",
+      "signals": [
+        {
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:b4d2c3b5742f449e",
+          "water": 10,
+          "outline": false,
+          "actors": 2
+        }
+      ],
+      "experiments": 0,
+      "roles": [
+        {
+          "entrée": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:22326b112a45f016",
+          "retour": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:370e6d21c1c9f0d0",
+          "retained": [
+            "champ-collectif",
+            "champ"
+          ]
+        },
+        {
+          "entrée": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:33:frame:0bf72fb7fd2364d0",
+          "retour": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:34:frame:71bf709574929566",
+          "retained": [
+            "marche",
+            "poussée",
+            "traction",
+            "échange",
+            "champ-court"
+          ]
+        },
+        {
+          "entrée": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:42:frame:61644886e46f5de5",
+          "retour": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:43:frame:c0da56579b806c16",
+          "retained": [
+            "champ-collectif"
+          ]
+        },
+        {
+          "entrée": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:69:frame:752ffaea5719f7df",
+          "retour": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:70:frame:c82d259f0632e0e0",
+          "retained": [
+            "échange"
+          ]
+        }
+      ],
+      "observed": 73
+    },
+    {
+      "code": "PRSM",
+      "mode": "complete",
+      "revision": "1e133b954e8121459127a2ada353ba45e8a77d04",
+      "cap": 150,
+      "prior": 6,
+      "credit": 6,
+      "spent": 28,
+      "reason": "target_levels_completed",
+      "unchanged": true,
+      "first": null,
+      "levels": [
+        {
+          "level": 1,
+          "actions": 4,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "9aafb931e038de2d466a42e4e83da4f80cb98b3300991a959efd92af7319ba25",
+          "tickets": "a1c754efa20844382acbf94fd7e4cf64995b7472f39bd68edaa087be85daa413",
+          "elapsedMs": 7508
+        },
+        {
+          "level": 2,
+          "actions": 4,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "32ca2b3ff32627a38d85bf5d86f41beda79d2412296da5d650dc8870c7699403",
+          "tickets": "5e3cc600c792e03822d456ee1f7e6e8ce73060f85595185a780b262c7b1e5860",
+          "elapsedMs": 14419
+        },
+        {
+          "level": 3,
+          "actions": 4,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "c7e5b8dd8ea4a67d0117d56656166bd00721fc744392d6490a38430064f01ea5",
+          "tickets": "2d7fdc8137987e9d42eb4bce0f77a947e5e344cd5c055a7176b217ce0fb223cf",
+          "elapsedMs": 20565
+        },
+        {
+          "level": 4,
+          "actions": 4,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "fbbcce5422adacb13bff90a34e1842991fe4af2be147422f04da92b554761bff",
+          "tickets": "a2b810258aaab6074534c087c6c4dacbb3882ded27dd24ef38b39de07b8095c7",
+          "elapsedMs": 27700
+        },
+        {
+          "level": 5,
+          "actions": 7,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "e299b12a087f7bfebc4178cda783988ed2d2dd4fd033ccf947d9bf1b1af12212",
+          "tickets": "5ddf1fd7a5ee1d03e668b0b5d8f0c3943bb77f3d5778681be618efcf36c8c92b",
+          "elapsedMs": 37678
+        },
+        {
+          "level": 6,
+          "actions": 5,
+          "undo": 0,
+          "reset": 0,
+          "won": true,
+          "trace": "878ecf370115509b9b81e3fd22a06444de0da6bd94a81870f0a17629fd34a2f5",
+          "tickets": "8332f23e9848d83036128aefae53ea3f18067d35110ec15817ed3328607c3c21",
+          "elapsedMs": 45166
+        }
+      ],
+      "trace": "878ecf370115509b9b81e3fd22a06444de0da6bd94a81870f0a17629fd34a2f5",
+      "tickets": "8332f23e9848d83036128aefae53ea3f18067d35110ec15817ed3328607c3c21",
+      "signals": [],
+      "experiments": 0,
+      "roles": [],
+      "observed": 0
+    }
+  ]
+}

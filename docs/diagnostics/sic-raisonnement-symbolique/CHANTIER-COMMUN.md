@@ -2,6 +2,10 @@
 
 **Feuille de route commune mise à jour le 14 décembre 2026** · [Bilan RS-05K](rs05k/RESULTATS.md) · [28 cohérences](rs04/catalogue.json) · [26 opérations](../sic-causal-111/architecture/fiches.md) · [Expériences de raccordement](../sic-causal-111/architecture/raccordement.md)
 
+**[RS-05M et N · Arbitrage et apprentissage au premier contact](rs05m/README.md)** · 26 crédits depuis L1 sur les sept parcours. La révision des rôles permet de retrouver trois crédits. C06 économise 26 gestes sur SS15. Sur SS11 L8, le jugement identifie la règle cinq gestes plus tôt et finit quatre gestes plus tard que la recherche directe. Les 111 jeux gardent leurs 720 crédits sans activation de ces deux nouveaux mécanismes. [Mesures par niveau](rs05m/niveaux.csv) · [Transfert de la preuve](rs05m/learn.json) · [Lecture des décisions](rs05m/reading.json) · [Interroger les faits](rs05m/ask.mjs).
+
+**Objectif suivant proposé** · Estimer le coût d’une hypothèse fausse, le coût d’un retour et le bénéfice de réutiliser sa réponse. Partir du premier blocage de SS13 L3 depuis L1, après 150 gestes protégés. Comparer l’apprentissage local, la règle directe informée et la décision qui anticipe le réemploi. Geler avant le transfert à SS15 L2. Pour chaque essai, enregistrer avant l’action le motif du choix, les alternatives, les preuves et le critère d’abandon. Sur le transport, distinguer le dépôt sûr du dépôt qui prépare la prochaine prise. Une simple hausse de la couverture de Why, une identification plus précoce ou un meilleur accord avec le moteur ne suffisent pas pour adopter une politique.
+
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 
 **[K.2 · Résultats](rs05k2/README.md)** · Les trois retraits sur LP85 changent le geste comme prévu. Les 396 gestes et 26 crédits des quatre parcours complets sont conservés en observation. Deux variantes de laboratoire vérifient le transfert causal en mode actif.
@@ -88,14 +92,14 @@ Pour chacune des 28, tenir une fiche avec minimum observable, prémisse manquant
 
 ### Parcours complémentaires depuis L1, hors des 111
 
-| Jeu | Gestes par niveau crédité, [RS-05L](rs05l/levels.json), reprises comprises | Cible progressive du moteur commun |
+| Jeu | Gestes par niveau crédité, [RS-05M et N](rs05m/levels.json), reprises comprises | Cible progressive du moteur commun |
 |---|---|---|
 | SS10 | 73, 61, 62, 41, 18, 73, 82, 153 (une reprise au L4) | Conserver les huit crédits en 563 gestes. Plafond de 160 actions par niveau. |
-| SS11 | 63, 29, 17, 31, 40, 34, 44 | Conserver L1–L7 en 258 gestes. Viser L8 depuis L1 en comparant les expériences discriminantes. |
+| SS11 | 63, 29, 17, 31, 40, 34, 44, 69 | Préserver le préfixe de 258 gestes. Comparer aux 65 gestes du témoin au L8. |
 | SS12 | Aucun, arrêt au L1 | Obtenir L1 et distinguer une lacune d’un passage utile. |
-| SS13 | Aucun, arrêt au L1 | Retrouver les deux crédits du pilote RS-05 en continu, puis viser L3. |
+| SS13 | 68, 82 | Protéger les 150 premiers gestes et viser L3. |
 | SS14 | 188 | Préserver L1 et atteindre le crédit L2. |
-| SS15 | Aucun, arrêt au L1 | Retrouver L1 du pilote, puis viser L2. |
+| SS15 | 47 | Mesurer le transfert au L2 après gel du choix sur SS13. |
 | PRSM | 4, 4, 4, 4, 7, 5 | Préserver les six crédits en 28 gestes et vérifier quelle preuve sert au choix. |
 
 À chaque changement de politique, comparer SS10 à SS15 et PRSM depuis L1 avec les mêmes plafonds et les mêmes contrôles. Reporter le premier écart de commande, la décision et les preuves dont elle dépend, puis le crédit final. Les succès des pilotes RS-04 et [RS-05](mesure-rs05/README.md) restent des témoins de faisabilité. Valider chaque niveau de nouveau dans le moteur commun avant de lui attribuer le crédit. Un jeu déjà examiné sert de témoin connu. Pour une revendication de transfert indépendant, fixer le mécanisme et les critères avant d’examiner les décisions du jeu réservé.

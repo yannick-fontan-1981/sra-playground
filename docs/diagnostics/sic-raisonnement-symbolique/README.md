@@ -1,6 +1,6 @@
 # SIC · Raisonnement symbolique, mémoire et dialogue
 
-**[Feuille de route commune · RS-05K.1 à RS-05L](CHANTIER-COMMUN.md)** · [RS-05K.2 · Trois retraits sur LP85 et deux transferts en laboratoire](rs05k2/README.md). [K.3 · Résultats, SS10 à SS15 et PRSM](rs05k3/RESULTATS.md) · [Suivi des 57 scénarios](rs05k3/SUIVI.md). [K.4 · 21 crédits sur les sept parcours](rs05k4/README.md) · [K.5 · Coût de l’expérience](rs05k5/README.md) · [K.6 · Transfert sur SNAR](rs05k6/README.md) · [K.7 · 111 jeux](rs05k7/README.md) · [RS-05L · SS11 L7 et transfert sur CGWL](rs05l/README.md).
+**[Feuille de route commune · RS-05K.1 à RS-05N](CHANTIER-COMMUN.md)** · [RS-05K.2 · Trois retraits sur LP85 et deux transferts en laboratoire](rs05k2/README.md). [K.3 · Résultats, SS10 à SS15 et PRSM](rs05k3/RESULTATS.md) · [Suivi des 57 scénarios](rs05k3/SUIVI.md). [K.4 · 21 crédits sur les sept parcours](rs05k4/README.md) · [K.5 · Coût de l’expérience](rs05k5/README.md) · [K.6 · Transfert sur SNAR](rs05k6/README.md) · [K.7 · 111 jeux](rs05k7/README.md) · [RS-05L · SS11 L7 et transfert sur CGWL](rs05l/README.md) · [RS-05M et N · 26 crédits, preuves et dialogue](rs05m/README.md).
 
 **[RS-05 · Activation dès le premier niveau](rs05/README.md)** — Le pilote obtient trois nouveaux crédits L1 sur SS15, SS13 et SS18. Le retrait de la révision des rôles les fait disparaître. Sur SS15, C06 économise 26 gestes. SS23 reste bloqué.
 
