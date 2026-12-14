@@ -11,7 +11,18 @@ import {
 } from '../../../../experiments/sinking-star-ss11/src/core.ts';
 import { SS11_LEVELS } from '../../../../experiments/sinking-star-ss11/src/levels.ts';
 import { publicFrameHash } from '../../../../src/logos-engine/v6-native-observer.ts';
-const r = JSON.parse(readFileSync(process.argv[2]));
+function recorded() {
+  const read = (name) => JSON.parse(readFileSync(new URL(name, import.meta.url)));
+  const receipt = read('continuity.json'),
+    table = read('levels.json');
+  assert.equal(receipt.revision, table.revision);
+  return {
+    revision: receipt.revision,
+    levels: table.rows.find((g) => g.code === 'SS11').levels,
+    maintenance: { tickets: receipt.tickets, cases: [receipt.trace], returns: receipt.returns },
+  };
+}
+const r = process.argv[2] ? JSON.parse(readFileSync(process.argv[2])) : recorded();
 const { tickets, cases, returns } = r.maintenance;
 const trace = cases[0];
 const history = tickets.filter((t) => t.level <= 7),

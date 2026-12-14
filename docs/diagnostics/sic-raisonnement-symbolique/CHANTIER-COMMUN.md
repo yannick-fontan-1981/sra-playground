@@ -2,6 +2,8 @@
 
 **Feuille de route commune mise à jour le 14 décembre 2026** · [Bilan RS-05K](rs05k/RESULTATS.md) · [28 cohérences](rs04/catalogue.json) · [26 opérations](../sic-causal-111/architecture/fiches.md) · [Expériences de raccordement](../sic-causal-111/architecture/raccordement.md)
 
+**[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
+
 **[K.2 · Résultats](rs05k2/README.md)** · Les trois retraits sur LP85 changent le geste comme prévu. Les 396 gestes et 26 crédits des quatre parcours complets sont conservés en observation. Deux variantes de laboratoire vérifient le transfert causal en mode actif.
 
 **[K.3 · Résultats et limites](rs05k3/RESULTATS.md)** · Sept parcours comparés depuis L1, 19 crédits de chaque côté, aucune commande modifiée en observation. SS12 à SS15 rejoignent le [suivi par niveau](rs05k3/niveaux.csv). CWSE départage cinq prédictions mais reste à 195 gestes. Après gel, aucun réemploi en 285 gestes sur CGWL puis ESCT. K.4 examine la viabilité des suites proposées. [57 scénarios et preuves](rs05k3/SUIVI.md).
@@ -86,10 +88,10 @@ Pour chacune des 28, tenir une fiche avec minimum observable, prémisse manquant
 
 ### Parcours complémentaires depuis L1, hors des 111
 
-| Jeu | Gestes par niveau crédité, [K.4](rs05k4/native.json), reprises comprises | Cible progressive du moteur commun |
+| Jeu | Gestes par niveau crédité, [RS-05L](rs05l/levels.json), reprises comprises | Cible progressive du moteur commun |
 |---|---|---|
 | SS10 | 73, 61, 62, 41, 18, 73, 82, 153 (une reprise au L4) | Conserver les huit crédits en 563 gestes. Plafond de 160 actions par niveau. |
-| SS11 | 63, 29, 17, 31, 40, 34 | Conserver L1–L6 en 214 gestes. Étudier le blocage L7 puis viser L8 depuis L1. |
+| SS11 | 63, 29, 17, 31, 40, 34, 44 | Conserver L1–L7 en 258 gestes. Viser L8 depuis L1 en comparant les expériences discriminantes. |
 | SS12 | Aucun, arrêt au L1 | Obtenir L1 et distinguer une lacune d’un passage utile. |
 | SS13 | Aucun, arrêt au L1 | Retrouver les deux crédits du pilote RS-05 en continu, puis viser L3. |
 | SS14 | 188 | Préserver L1 et atteindre le crédit L2. |
