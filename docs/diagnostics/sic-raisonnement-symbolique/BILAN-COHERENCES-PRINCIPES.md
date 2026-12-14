@@ -16,6 +16,8 @@ Une cohérence ouvre une question à partir de faits visibles. Un principe indiq
 
 [RS-07A](rs07a/README.md) rattache C08 et C25 aux plaques et à la porte de SS10 L2. L’activation de la question précède son évaluation par Inner Voice. Les 61 gestes sont conservés, 85 avec le détour imposé. Les anciens chiffres des 111 jeux restent historiques.
 
+[RS-07B](rs07b/README.md) transfère C08 et C25 à SS05 avec une commande libérée directement. Les deux ordres de découverte conduisent au crédit dans les tests guidés. La seconde fermeture ne fait l’objet d’aucune attribution rétroactive.
+
 ## Lecture rapide
 
 - [RS-06M](rs06m/README.md) mesure les 28 conditions codées sur les 111 jeux. Le suivi actuel rattache 8 cohérences à 137 gestes sur 10 jeux. Le retrait local modifie 42 choix distincts sur 43 comparés dans 6 jeux. Aucun gain individuel ne peut être déduit pour les 20 autres cohérences.

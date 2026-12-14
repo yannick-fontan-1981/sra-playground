@@ -1,4 +1,5 @@
 import type { NativeCommand, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { dependencyQuestion, measureRelease, releaseQuestion, type ControlQuestion } from './control-questions.ts';
 import { readTravelGrid, type ObservedTravel } from './observed-travel-frontier.ts';
 
 type Cells = ReturnType<typeof readTravelGrid>['cells'];
@@ -6,12 +7,16 @@ type Gate = { mark: string; cell: string; openRef: string; closedRef?: string };
 type Bridge = { mark: string; source: string; landing: string; ref: string };
 type Pose = { actor: string; pieces: string[]; supports: string[] };
 export type PressureReserve = {
+  questions?:ReturnType<typeof reserveQuestions>;
+  answer?:ReturnType<typeof settleReserve>;
+  press?:ReturnType<typeof settlePress>;
   body: string; radius: number; initialPieces: string[]; floor: string[]; field: Record<string, number>;
   features: string[]; exit?: string; wet?: number; supportPattern?: string; refs: string[]; losses: number;
   gate?: Gate; bridge?: Bridge; crossingBuilt?: true; shortage?: string; recovered?: true; refused: string[];
 };
 export type PressurePlan = { command: NativeCommand; target: string;
   goal: 'reserve_weight' | 'build_crossing' | 'cross_to_exit' | 'verify_gate_release';
+  release?:NonNullable<ReturnType<typeof releaseQuestion>>;
   expected: Pose; evidence: string[] };
 
 const coords = (cell: string) => cell.split(',').map(Number) as [number, number];
@@ -103,9 +108,81 @@ function learnCoupling(rows: NativeRows, cells: Cells, after: Cells, travel: Obs
     ...(exits.length === 1 ? { exit: exits[0]! } : {}) };
 }
 
+// One control may share its rim with others. Pair the rim with its accent
+// before any state change. A later release can use an observed link even
+// when the open passage no longer shows the accent.
+function reserveQuestions(local:PressureReserve, travel:ObservedTravel, cells:Cells, pose:Pose,
+  source:string, available:readonly string[]) {
+  const {pitch,annotatedMarks,floor}=travel.grid;
+  const edges=corners(pitch),mid=Math.floor(pitch*pitch/2);
+  const dependencies:ControlQuestion[]=[];
+  const releases:NonNullable<ReturnType<typeof releaseQuestion>>[]=[];
+  const marks=Object.entries(annotatedMarks??{});
+  for(const [cell,pixels] of cells) {
+    if(covered(pose,cell) || pixels[mid]===floor || !edges.every(i=>pixels[i]===pixels[0])) continue;
+    for(const [mark,[rim,accent]] of marks){
+      if(rim===undefined || accent===undefined || !pixels.includes(accent)) continue;
+      const q=dependencyQuestion(source,{site:mark,mark:[rim,accent].join('/')},
+        {site:cell,mark:[pixels[0],accent].join('/')});
+      if(q) dependencies.push(q);
+    }
+  }
+  const gate=local.gate;
+  if(gate && gate.openRef && pose.actor===gate.mark && !covered(pose,gate.cell)
+    && gateState(travel,cells,gate)===true) {
+    for(const operation of available){
+      const motion=travel.moves[operation];
+      if(!motion || local.refused.includes(actionKey(pose,operation))) continue;
+      const to=offset(pose.actor,motion.delta);
+      if(to===pose.actor || covered(pose,to) || !local.floor.includes(to) && !pose.supports.includes(to))continue;
+      const t=releaseQuestion(source,{site:gate.mark,active:true},{site:gate.cell,active:true},
+        {source,control:gate.mark,effect:gate.cell},{source,site:gate.mark,operation});
+      if(t)releases.push(t);
+    }
+  }
+  return {source,dependencies,releases};
+}
+
+function gateState(travel:ObservedTravel,cells:Cells,gate:Pick<Gate,'cell'|'mark'>){
+  const {pitch,annotatedMarks,floor}=travel.grid;
+  const [rim,accent]=annotatedMarks?.[gate.mark]??[];
+  const pixels=cells.get(gate.cell);
+  if(!pixels || rim===undefined || !corners(pitch).every(i=>pixels[i]===rim))return;
+  if(pixels[Math.floor(pitch*pitch/2)]===floor)return true;
+  if(accent!==undefined && pixels.includes(accent))return false;
+}
+
+function settlePress(local:PressureReserve,travel:ObservedTravel,first:Cells,second:Cells,
+  a:Pose,b:Pose,before:string|undefined,after:string) {
+  if(!before || !after || before===after || local.questions?.source!==before)return;
+  const changes=Object.keys(travel.grid.annotatedMarks??{}).filter(m=>covered(a,m)!==covered(b,m));
+  if(changes.length!==1 || !covered(b,changes[0]!))return;
+  const mark=changes[0]!;
+  const matches=local.questions.dependencies.filter(q=>q.probe[1]===mark);
+  if(matches.length!==1)return;
+  const question=matches[0]!,cell=question.forecasts[0]![1]!;
+  if(covered(a,cell) || covered(b,cell))return;
+  const prior=gateState(travel,first,{mark,cell}),active=gateState(travel,second,{mark,cell});
+  if(prior===undefined || active===undefined)return;
+  const outcome=prior===active?'inchangé':active?'actifSousAppui':'inactifSousAppui';
+  const forecast=question.forecasts.find(f=>f[0]===outcome);
+  return forecast && {before,after,mark,forecast};
+}
+
+function settleReserve(local:PressureReserve, travel:ObservedTravel, first:Cells, second:Cells,
+  a:Pose,b:Pose,operation:string,before:string|undefined,after:string){
+  const gate=local.gate,trial=local.questions?.releases.find(t=>t.operation===operation);
+  if(!trial || !gate || !before || gateState(travel,first,gate)!==true ||
+    covered(a,gate.cell) || covered(b,gate.cell))return;
+  const marks=Object.keys(travel.grid.annotatedMarks??{});
+  const forecast=measureRelease(trial,{before,after,effect:gate.cell,active:gateState(travel,second,gate),
+    released:marks.filter(m=>covered(a,m)&&!covered(b,m)),activated:marks.filter(m=>!covered(a,m)&&covered(b,m))});
+  return forecast && {before,after,operation,forecast};
+}
+
 export function observePressureReserve(local: PressureReserve | undefined, travel: ObservedTravel | undefined,
   before: NativeRows, after: NativeRows, command: NativeCommand, ref: string,
-  plan?: PressurePlan): PressureReserve | undefined {
+  plan?: PressurePlan, context?:{before:string;available:readonly string[]}): PressureReserve | undefined {
   if (!travel?.grid.annotatedMarks) return local;
   const delta = travel.moves[command.action_ref]?.delta;
   if (!local && !delta) return;
@@ -113,7 +190,7 @@ export function observePressureReserve(local: PressureReserve | undefined, trave
   const known = local ?? learnCoupling(before, first, second, travel, delta!, ref);
   if (!known) return;
   const a = position(known, travel, first), b = position(known, travel, second);
-  if (!a || !b) return known;
+  if (!a || !b) return {...known,questions:undefined,answer:undefined,press:undefined};
   let result = known;
   if (a.pieces.length === b.pieces.length + 1) {
     const directions = Object.values(travel.moves).map(move => move.delta);
@@ -160,11 +237,14 @@ export function observePressureReserve(local: PressureReserve | undefined, trave
   if (plan && poseKey(plan.expected) !== poseKey(position(result, travel, second) ?? b)) {
     result = { ...result, refused: [...new Set([...result.refused.slice(-63), actionKey(a, command.action_ref)])] };
   }
-  return result;
+  const questions=reserveQuestions(result,travel,second,b,ref,context?.available??[]);
+  const answer=settleReserve(known,travel,first,second,a,b,command.action_ref,context?.before,ref);
+  const press=settlePress(known,travel,first,second,a,b,context?.before,ref);
+  return {...result,questions,answer,press};
 }
 
 export function retainPressureReserve(local: PressureReserve): PressureReserve {
-  const { shortage, crossingBuilt, ...learned } = local;
+  const { shortage, crossingBuilt, questions, answer, press, ...learned } = local;
   return { ...learned, recovered: true, losses: 0, refused: [] };
 }
 
@@ -174,7 +254,7 @@ export function assessPressurePlan(local: PressureReserve, travel: ObservedTrave
 }
 
 export function choosePressureReserve(local: PressureReserve | undefined, travel: ObservedTravel | undefined,
-  rows: NativeRows, inputs: readonly NativeCommand[]): PressurePlan | undefined {
+  rows: NativeRows, inputs: readonly NativeCommand[], source?:string): PressurePlan | undefined {
   if (!local?.gate || !local.bridge || !travel || local.wet === undefined) return;
   const { gate, bridge } = local, { pitch } = travel.grid, cells = readTravelGrid(rows, travel.grid).cells;
   const initial = position(local, travel, cells);
@@ -249,9 +329,15 @@ export function choosePressureReserve(local: PressureReserve | undefined, travel
     }
   }
   if (!gate.closedRef && initial.actor === gate.mark && !initial.pieces.length) {
-    const move = moves.find(item => project(initial, item));
-    const expected = move && project(initial, move);
-    return move && expected ? { command: move.command, goal: 'verify_gate_release', target: gate.cell, expected, evidence } : undefined;
+    if(!source || local.questions?.source!==source || gateState(travel,cells,gate)!==true) return;
+    for(const move of moves){
+      const release=local.questions.releases.find(t=>t.operation===move.command.action_ref);
+      if(!release)continue;
+      const expected=project(initial,move);
+      if(expected && !covered(expected,gate.mark))
+        return {command:move.command,goal:'verify_gate_release',target:gate.cell,expected,evidence,release};
+    }
+    return;
   }
   if (!local.recovered || !gate.closedRef) return;
   if (!initial.pieces.includes(gate.mark) || near(initial.actor, gate.mark) && !initial.supports.length) {

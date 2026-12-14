@@ -74,7 +74,9 @@
 
 **[RS-07A · Appui et relâchement](rs07a/README.md)** · SS10 L1 puis L2 en 73 et 61 gestes, également en miroir. C08 précède l’appui. C25 s’ouvre après le geste 46 et le détour payé clôt la question au geste 61 dans la variante expérimentale. Pas de gain supplémentaire sur H.
 
-**Priorité · RS-07B** · Transférer C08 et C25 au lecteur de réserve mobile de SS05. Séparer le premier indice commun du premier lien mesuré, puis vérifier le maintien ou la fermeture à partir du retour. Éprouver les deux ordres de découverte et contrôler la conservation des acquis après reset.
+**[RS-07B · Transfert à la réserve](rs07b/README.md)** · Sur deux parcours guidés de SS05, C08 précède les deux ouvertures. Une seule fermeture est anticipée par C25. L’autre mouvement est appris en le réalisant. Le crédit est conservé après reset.
+
+**Priorité · RS-07C** · Prévenir le masquage rencontré entre C01 et C08 sur toutes les cohérences. Traiter les 28 conditions ensemble, permuter les faits, retirer les liens, puis vérifier les lecteurs sur les observations enregistrées sans rejouer les jeux.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

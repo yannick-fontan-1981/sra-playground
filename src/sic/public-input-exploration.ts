@@ -1154,7 +1154,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const ref = observation.observation_ref;
       const nonPoint = inputs.filter(command => /^ACTION[1-5]$/.test(command.action_ref));
       const panel = nonPoint.length > 1 && observation.available_action_refs.includes('ACTION6') ? visibleCommandPanel(rows) : null;
-      const pressure = !panel ? choosePressureReserve(local.pressureReserve, local.travel, rows, nonPoint) : undefined;
+      const pressure = !panel ? choosePressureReserve(local.pressureReserve, local.travel, rows, nonPoint, observation.observation_ref) : undefined;
       const pressureKey = pressure?.command.action_ref;
       const recalledJoint = state.jointTransfer?.epoch === observation.level_epoch - 1 ? state.jointTransfer.measured : undefined;
       const joint = fallback && !panel && !pressure ? chooseJointInput(local.jointInput ?? recalledJoint, rows, nonPoint, remaining, !!recalledJoint) : undefined;
@@ -1980,7 +1980,8 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         if (tracked?.grid.annotatedMarks) {
           enterEpoch(before.level_epoch);
           state.travel = tracked;
-          const pressure = observePressureReserve(state.pressureReserve, tracked, rows, afterRows, command, after.observation_ref);
+          const pressure = observePressureReserve(state.pressureReserve, tracked, rows, afterRows, command, after.observation_ref, undefined,
+            {before:before.observation_ref, available:after.available_action_refs});
           if (pressure) state.pressureReserve = pressure;
         }
       }
@@ -2536,7 +2537,8 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         const travel = before.available_action_refs.includes('ACTION5') ? annotateTravelMarks(measured, rows) : measured;
         if (travel) state.travel = travel;
         if (travel?.grid.annotatedMarks) {
-          const pressure = observePressureReserve(state.pressureReserve, travel, rows, afterRows, command, after.observation_ref, proposal.pressurePlan);
+          const pressure = observePressureReserve(state.pressureReserve, travel, rows, afterRows, command, after.observation_ref, proposal.pressurePlan,
+            {before:before.observation_ref, available:after.available_action_refs});
           if (pressure) state.pressureReserve = pressure;
         }
         if (before.available_action_refs.length === 4 && before.available_action_refs.every(input => /^ACTION[1-4]$/.test(input))) {

@@ -43,33 +43,68 @@ async function verifyPressureRecovery({ opening, trigger, gateClosedAt, crossing
     const after = picture(board.frame);
     if (plan && model && travel) assert.equal(assessPressurePlan(model, travel, after, plan), true);
     travel = annotateTravelMarks(observeTravel(travel, before, after, command, ref), before);
-    model = observePressureReserve(model, travel, before, after, command, ref, plan);
+    model = observePressureReserve(model, travel, before, after, command, ref, plan, {
+      before: 'return:' + (sequence-1), available: board.availableActionIds.map(id=>'ACTION'+id) });
   }
   for (const action of opening) {
     await move(input(action));
     assert.equal(model?.shortage, undefined);
+    if(sequence===1){
+      assert.equal(model?.gate,undefined);
+      const questions=model?.questions?.dependencies;
+      assert.equal(questions?.length,1);
+      assert.equal(questions?.[0]?.id,'C08');
+      assert.equal(questions?.[0]?.source,'return:1');
+      assert.equal(model?.questions?.releases.length,0);
+    }
+    if(sequence===gateClosedAt-1){
+      assert.equal(model?.press?.forecast[0],'actifSousAppui');
+      assert.equal(model?.press?.forecast[1],model?.gate?.cell);
+      assert.equal(model?.press?.before,'return:'+(sequence-1));
+      if(gateClosedAt<crossingAt)assert.deepEqual(model?.questions?.releases,[]);
+    }
+    if(sequence===gateClosedAt){
+      assert.equal(model?.answer,undefined);
+      assert.equal(model?.gate?.closedRef,'return:'+sequence);
+    }
   }
   assert.ok(model?.gate && travel);
-  const release = choosePressureReserve(model, travel, picture(board.frame), inputs);
+  const release = choosePressureReserve(model, travel, picture(board.frame), inputs, 'return:'+sequence);
   if (gateClosedAt > crossingAt) {
     assert.equal(release?.goal, 'verify_gate_release');
+    assert.equal(release?.release?.question.id,'C25');
+    assert.equal(release?.release?.question.source,'return:'+sequence);
+    assert.equal(release?.release?.operation,release?.command.action_ref);
+    assert.equal(choosePressureReserve(model,travel,picture(board.frame),inputs,'elsewhere'),undefined);
+    assert.equal(choosePressureReserve({...model,questions:undefined},travel,picture(board.frame),inputs,'return:'+sequence),undefined);
+    assert.equal(choosePressureReserve({...model,questions:{...model.questions!,releases:[]}},travel,picture(board.frame),inputs,'return:'+sequence),undefined);
     assert.equal(release?.command.action_ref, input(trigger).action_ref);
   } else {
     assert.equal(release, undefined);
   }
   await move(input(trigger), release);
+  if(release){
+    assert.deepEqual(model?.answer?.forecast,['désactivation',model?.gate?.cell]);
+    assert.equal(model?.answer?.before,release.release?.question.source);
+    assert.equal(model?.answer?.operation,release.command.action_ref);
+  }
   assert.equal(model?.gate?.closedRef, `return:${gateClosedAt}`);
   assert.equal(model?.bridge?.ref, `return:${crossingAt}`);
   assert.equal(model?.shortage, `return:${sequence}`);
 
   board = await game.dispatch({ type: 'reset' });
+  const closed=model?.gate?.closedRef;
   model = retainPressureReserve(model!);
+  assert.equal(model.questions,undefined);
+  assert.equal(model.press,undefined);
+  assert.equal(model.answer,undefined);
+  assert.equal(model.gate?.closedRef,closed);
   assert.equal(model.shortage, undefined);
   const actor = observedTravelActor(travel, picture(board.frame))!;
   travel = { ...travel, actor, visited: [actor], supports: [], tested: {}, altered: [], controls: [], completed: [], switches: {}, stalled: 0 };
   let crossed = false;
   for (let i = 0; i < 45 && !board.levelsCompleted; i++) {
-    const plan = choosePressureReserve(model, travel, picture(board.frame), inputs);
+    const plan = choosePressureReserve(model, travel, picture(board.frame), inputs, 'return:'+sequence);
     assert.ok(plan);
     if (plan.goal === 'cross_to_exit') {
       assert.ok(plan.expected.pieces.includes(model!.gate!.mark));
