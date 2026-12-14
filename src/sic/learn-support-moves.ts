@@ -1,4 +1,5 @@
 import { applySupportStep, searchOrderedSupports } from '../logos-engine/ordered-support-search.ts';
+import { supportPriority } from './replacement-use.ts';
 import { stackQuestions, conservedWidth } from './resource-questions.ts';
 import { measureOrderedSupportScene, measureSupportBand, orderedSupportSelectionMatches,
   type MaterialBand, type OrderedSupportScene } from '../logos-engine/v6-ordered-support.ts';
@@ -27,7 +28,7 @@ function supportClick(scene: Scene, index: number): NativeCommand {
   return { action_ref: 'ACTION6', data: { x, y } };
 }
 
-function nextTransfer(scene: Scene, local: State): Move | null {
+function nextTransfer(scene: Scene, local: State, priority?: ReturnType<typeof supportPriority>): Move | null {
   const { configuration, target } = scene;
   const total = configuration.flat().length;
   const key = signature(configuration);
@@ -35,7 +36,7 @@ function nextTransfer(scene: Scene, local: State): Move | null {
   const { path } = searchOrderedSupports(configuration, [...configuration.keys()],
     state => state[target]!.length === total, 12000, Infinity,
     (source, destination) => (selected === null || source === selected)
-      && !local.refused.includes(JSON.stringify([key, source, destination])));
+      && !local.refused.includes(JSON.stringify([key, source, destination])), priority);
   const step = path?.[0];
   return step ? { source: step[1], destination: step[2], expected: applySupportStep(configuration, step) } : null;
 }
@@ -63,9 +64,10 @@ export function createSicLearnSupportMoves(family = learnSupportMovesId): Native
       // Its verified frame binds the last complete measurement until deposit.
       const scene = local.selected?.scene ?? await readScene(rows);
       if (!scene) return null;
-      const move = nextTransfer(scene, local);
-      if (!move) return null;
       const resources = stackQuestions(observation.observation_ref, scene.configuration);
+      const priority = supportPriority(observation.observation_ref, resources, scene.configuration, scene.target);
+      const move = nextTransfer(scene, local, priority);
+      if (!move) return null;
       const extent = conservedWidth(resources, move.source);
       if (extent === undefined || extent !== move.expected[move.destination]!.at(-1)) return null;
       const layout = signature(scene.configuration);
@@ -111,7 +113,7 @@ export function createSicLearnSupportMoves(family = learnSupportMovesId): Native
       const need = { ...objective, id: sicNeedId(objective), status: 'assigned', evidence };
       const id = family + ':' + need.id;
       return {
-        status: 'proposed', kind: family, resources, local, move, member, phase, key: layout, needId: need.id,
+        status: 'proposed', kind: family, resources, ...(priority ? { priority } : {}), local, move, member, phase, key: layout, needId: need.id,
         scene,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         actions, steps,

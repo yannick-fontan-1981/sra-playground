@@ -284,6 +284,11 @@ function validateTransferRequest(value: OrderedSupportRequest): void {
 
 /** V5 BFS: first shortest witness per declared traversal, one global expansion cap. */
 export function materializeOrderedSupportTransferWitnesses(value: OrderedSupportRequest): OrderedSupportResult {
+  return planSupportTransfers(value);
+}
+
+export function planSupportTransfers(value: OrderedSupportRequest,
+  preferFirst?: {source: number; destination: number}): OrderedSupportResult {
   validateTransferRequest(value);
   const initial = value.configuration.support_extents.map(support => [...support]);
   const terminalStack = initial.flat().sort((a, b) => b - a);
@@ -296,7 +301,7 @@ export function materializeOrderedSupportTransferWitnesses(value: OrderedSupport
   for (const [ordinal, order] of value.traversal_orders.entries()) {
     const { path: firstPath, expanded: localExpanded, depthBound, stateBound } = searchOrderedSupports(
       initial, order, state => same(state, terminal),
-      value.maximum_state_expansions - result.total_expanded_state_count, value.maximum_transfer_depth);
+      value.maximum_state_expansions - result.total_expanded_state_count, value.maximum_transfer_depth, undefined, preferFirst);
     result.total_expanded_state_count += localExpanded;
     result.transfer_depth_bound_reached ||= depthBound;
     result.state_expansion_bound_reached ||= stateBound;

@@ -40,6 +40,8 @@ Une cohérence ouvre une question à partir de faits visibles. Un principe indiq
 
 [RS-07M](rs07m/README.md) · Les deux stratégies de transfert partagent la recherche et la prévision C04. Cette mutualisation conserve les 60 gestes de HANO et le repli à six gestes au premier niveau.
 
+[RS-07N](rs07n/README.md) · C06 et C19 déterminent ensemble quel contact préserver sur HANO aux gestes 21 et 51. Les recherches se raccourcissent de quatre états au total. Les commandes restent identiques.
+
 ## Lecture rapide
 
 - [RS-06M](rs06m/README.md) mesure les 28 conditions codées sur les 111 jeux. Le suivi historique de M rattache 8 cohérences à 137 gestes sur 10 jeux. Le retrait local modifie 42 choix distincts sur 43 comparés dans 6 jeux. Aucun gain individuel ne peut être déduit pour les 20 autres cohérences.

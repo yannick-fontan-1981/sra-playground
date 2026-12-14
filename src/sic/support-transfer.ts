@@ -1,5 +1,6 @@
+import { supportPriority } from './replacement-use.ts';
 import { stackQuestions, conservedWidth } from './resource-questions.ts';
-import { declaredSupportOrders, materializeOrderedSupportTransferWitnesses, measureOrderedSupportScene, measureSupportBand,
+import { declaredSupportOrders, planSupportTransfers, measureOrderedSupportScene, measureSupportBand,
   orderedSupportSelectionMatches, type OrderedSupportPolicy, type OrderedSupportScene, type MaterialBand } from '../logos-engine/v6-ordered-support.ts';
 import { ObservedInputDomain, v6Canonical } from '../logos-engine/v6-native-observer.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
@@ -63,15 +64,16 @@ export function createSicSupportTransfer(policy: OrderedSupportPolicy): NativeFa
       const key = v6Canonical([observation.level_epoch, scene.configuration, scene.target, scene.structural_supports]);
       if (refused.includes(key)) return null;
       const resources = stackQuestions(ref, scene.configuration);
+      const priority = supportPriority(ref, resources, scene.configuration, scene.target);
       const traversalOrders = declaredSupportOrders(scene.configuration.length, scene.target, policy.traversal_orders);
       const depthBound = Math.min(policy.maximum_transfer_depth, Math.floor(remaining / 2));
       const result = resolveStrategyGraph({ graph, mode: 'active',
         facts: { referenceBound: { value: true, evidence: [ref] } },
-        planners: { [strategy]: () => materializeOrderedSupportTransferWitnesses({
+        planners: { [strategy]: () => planSupportTransfers({
           configuration: { support_extents: scene.configuration }, endpoint_support_index: scene.target,
           traversal_orders: traversalOrders,
           maximum_state_expansions: policy.maximum_state_expansions, maximum_transfer_depth: depthBound,
-        }).witnesses[0] ?? null },
+        }, priority).witnesses[0] ?? null },
       });
       const step = result.selected?.plan.steps[0];
       if (!step) return null;
@@ -120,7 +122,7 @@ export function createSicSupportTransfer(policy: OrderedSupportPolicy): NativeFa
         point_binding: await ObservedInputDomain.makeLocusWitness(observation, rows, [action.data.x!, action.data.y!],
           { reason: label, evidence: proof }),
       })));
-      return { status: 'proposed', kind: supportTransferId, actions, steps, resources, key, scene, before: rows, needId: need.id,
+      return { status: 'proposed', kind: supportTransferId, actions, steps, resources, ...(priority ? { priority } : {}), key, scene, before: rows, needId: need.id,
         transfer: { source, destination, member, expected, remaining: transfers.length },
         support_plan: { member, destination: scene.structural_supports[destination], scene: { target: scene.target } },
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },

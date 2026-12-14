@@ -9,6 +9,7 @@ export function searchOrderedSupports(
   maxStates: number,
   maxDepth: number,
   admitFirst?: (source: number, destination: number) => boolean,
+  preferFirst?: { source: number; destination: number },
 ) {
   type Node = { state: number[][]; depth: number; parent?: Node; step?: SupportStep };
   const queue: Node[] = [{ state: initial, depth: 0 }];
@@ -37,7 +38,12 @@ export function searchOrderedSupports(
         const key = JSON.stringify(state);
         if (visited.has(key)) continue;
         visited.add(key);
-        queue.push({ state, depth: node.depth + 1, parent: node, step });
+        const child = { state, depth: node.depth + 1, parent: node, step };
+        // A hypothesis changes first-layer ordering only. Never bypass
+        // admission or suppress a shortest route through another child.
+        if (!node.depth && preferFirst?.source === source && preferFirst.destination === destination)
+          queue.splice(1, 0, child);
+        else queue.push(child);
       }
     }
   }

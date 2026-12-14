@@ -98,7 +98,9 @@
 
 **[RS-07M · Une seule recherche de transfert](rs07m/README.md)** · Les deux lecteurs partagent la recherche et la prévision C04. Les 1 143 résultats comparés, les quatre crédits de HANO en 60 gestes et le repli L1 en six gestes sont conservés.
 
-**Priorité · RS-07N** · Relier C06 et C19 à une décision sur les ressources. Avant un déplacement qui libère un contact, prévoir quelle fonction chaque remplaçant pourrait encore remplir. Rechercher dans HANO et SB26 une paire de gestes qui aboutissent au même contact avec des usages futurs différents. Comparer les prédictions à un simple choix par taille ou par marque et vérifier les retours contradictoires.
+**[RS-07N · Préserver le prochain usage](rs07n/README.md)** · C06 et C19 orientent deux recherches avant déplacement dans HANO. 879 états examinés contre 883, toujours 60 gestes. La règle du plus petit support compatible fait aussi bien. Les huit choix entre jetons de même marque de SB26 ne révèlent pas de différence pour les places restantes.
+
+**Priorité · RS-07O** · Distinguer réciprocité, réversibilité et annulation. Reprendre les retours de GARE, SKBN et SK48 sur C05, C16, C17 et C22. Séparer retour d’un acteur et restauration de la scène, identifier les lecteurs qui réutilisent déjà ces relations et mesurer les décisions qui changent quand on retire les preuves.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 
