@@ -190,8 +190,11 @@ export function observePressureReserve(local: PressureReserve | undefined, trave
   const known = local ?? learnCoupling(before, first, second, travel, delta!, ref);
   if (!known) return;
   const a = position(known, travel, first), b = position(known, travel, second);
-  if (!a || !b) return {...known,questions:undefined,answer:undefined,press:undefined};
-  let result = known;
+  // A question and its verdicts belong to one transition. Never carry them
+  // across an unreadable frame or persist missing verdicts as undefined.
+  const { questions: priorQuestions, answer: priorAnswer, press: priorPress, ...learned } = known;
+  if (!a || !b) return learned;
+  let result: PressureReserve = learned;
   if (a.pieces.length === b.pieces.length + 1) {
     const directions = Object.values(travel.moves).map(move => move.delta);
     const support = a.pieces.filter(cell => !b.pieces.includes(cell)).flatMap(source =>
@@ -240,7 +243,7 @@ export function observePressureReserve(local: PressureReserve | undefined, trave
   const questions=reserveQuestions(result,travel,second,b,ref,context?.available??[]);
   const answer=settleReserve(known,travel,first,second,a,b,command.action_ref,context?.before,ref);
   const press=settlePress(known,travel,first,second,a,b,context?.before,ref);
-  return {...result,questions,answer,press};
+  return { ...result, questions, ...(answer ? { answer } : {}), ...(press ? { press } : {}) };
 }
 
 export function retainPressureReserve(local: PressureReserve): PressureReserve {

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { retainNativeJson } from '../src/logos-engine/v6-native-owned.ts';
 import type { NativeCommand } from '../src/logos-engine/v6-native-types.ts';
 import { createGameDispatcher } from '../src/runtime/native-game-dispatcher.ts';
 import { assessPressurePlan, choosePressureReserve, observePressureReserve, retainPressureReserve,
@@ -45,6 +46,18 @@ async function verifyPressureRecovery({ opening, trigger, gateClosedAt, crossing
     travel = annotateTravelMarks(observeTravel(travel, before, after, command, ref), before);
     model = observePressureReserve(model, travel, before, after, command, ref, plan, {
       before: 'return:' + (sequence-1), available: board.availableActionIds.map(id=>'ACTION'+id) });
+    if (model && travel) {
+      // A tentative dependence is persistable even without either verdict.
+      assert.deepEqual(retainNativeJson(model), model);
+      if (model.press || model.answer) {
+        const blank = after.map(row => row.map(() => travel!.grid.floor));
+        const unseen = observePressureReserve(model, travel, after, blank, command, ref + ':missing')!;
+        assert.deepEqual(retainNativeJson(unseen), unseen);
+        for (const key of ['questions', 'answer', 'press']) assert.equal(Object.hasOwn(unseen, key), false);
+        assert.deepEqual(unseen.gate, model.gate);
+        assert.deepEqual(unseen.refs, model.refs);
+      }
+    }
   }
   for (const action of opening) {
     await move(input(action));
