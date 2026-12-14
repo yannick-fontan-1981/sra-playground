@@ -177,6 +177,18 @@ test('a masked reader yields to an alternative before falling back to the origin
     };
   };
   const result = rankInputTrials(tied, undefined, [() => test, rival], (record) => {
+    // The role and the rotated interface now both need provenance.
+    assert.deepEqual(record.without, { C24: ordinary, C11: cmd, C13: ordinary });
+  });
+  const independent = () => ({
+    ...testWithoutRelation(), producer: 'reader',
+    controlBank: {source: 1, target: 2, novel: true, rejected: [] as number[]},
+  });
+  function testWithoutRelation() {
+    return { rule: test.rule, action: cmd, original: ordinary, actionTested: cmd, ref: 's1', evidence: 's2',
+      predictions: test.predictions, verdicts: {} };
+  }
+  rankInputTrials(tied, undefined, [() => test, independent], (record) => {
     assert.deepEqual(record.without, { C24: cmd, C11: cmd, C13: ordinary });
   });
   assert.equal(result, test);

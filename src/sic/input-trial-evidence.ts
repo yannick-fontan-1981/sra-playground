@@ -26,7 +26,7 @@ export type InputTrial = {
 function reasons(t: Test): Coherence[] {
   if ('shift' in t) return [...t.relations, t.rule];
   if ('extension' in t) return ['C02', t.rule];
-  if ('analogy' in t) return [t.analogy, t.rule];
+  if ('analogy' in t) return [t.analogy, 'C24', t.rule];
   return [t.rule];
 }
 

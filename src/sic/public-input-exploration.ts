@@ -2651,7 +2651,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       state.lastChange = destination === source ? null : { destination, action, evidence: after.observation_ref,
         ...(clickEffect ? { clickEffect } : {}),
         ...(index === 0 && proposal.testedControl && proposal.selectedBox && changedWithin(rows, afterRows, proposal.selectedBox)
-          ? { response: { before: source, ref: before.observation_ref, control: proposal.testedControl } } : {}) };
+          ? { response: { before: source, ref: before.observation_ref, control: proposal.testedControl, box: proposal.selectedBox } } : {}) };
       const events: NativeRecord[] = motionReceipt ? [{ kind: 'sic_selected_piece_motion', ...motionReceipt }] : [];
       const reflected = command.action_ref === 'ACTION5' && before.frame_hash !== after.frame_hash && !proposal.landingOutline
         ? measureReflectedSupport(rows, afterRows, before.palette ?? []) : undefined;

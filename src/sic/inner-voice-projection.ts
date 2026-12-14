@@ -1,5 +1,5 @@
-import { generalizeProof, transferProof, type Schema } from './inner-voice-proof-transfer.ts';
-import { expectationFor } from './expected-coherences.ts';
+import { learnRole, transferRole } from './inner-voice-role-transfer.ts';
+import type { Schema } from './inner-voice-proof-transfer.ts';
 import type { RelayState, RelayStep } from './observed-relay-plan.ts';
 
 // Reuse of a projected path by a substitute is a question, not a learned
@@ -52,15 +52,10 @@ export function trackProjection(
       return;
     const subject = a.get(from);
     if (!subject || b.get(to) !== subject) return;
-    const [occupies, projects, outlined] = situation(input, subject, from, to);
-    const rule = generalizeProof(
-      {
-        start: { atom: occupies!, source: before, time: 0, parents: [] },
-        path: { atom: projects!, source: before, time: 0, parents: [] },
-        hint: { atom: outlined!, source: before, time: 0, parents: [] },
-        trial: { atom: ['try', input, subject, 'site/' + to], time: 1, parents: ['start', 'path', 'hint'] },
-      },
-      'trial',
+    const rule = learnRole(
+      before,
+      { input, subject, site: 'site/' + to },
+      situation(input, subject, from, to),
     );
     return { input, subject, from, to, before, after, rule };
   }
@@ -110,45 +105,21 @@ export function reuseProjection(memory: ProjectionMemory, step: RelayStep, sourc
     next.get(memory.from) !== swap.subject
   )
     return;
-  if (memory.rule.needs.some((leaf) => leaf.source !== memory.before)) return;
-  const facts = situation(step.action, swap.subject, memory.to, memory.from).map((atom) => ({
-    atom,
-    source,
-    time: 0,
-    truth: true,
-  }));
-  const result = transferProof(memory.rule, facts, 0);
-  const answer = result.answers[0];
-  if (
-    result.status !== 'supported' ||
-    JSON.stringify(answer?.atom) !== JSON.stringify(['try', step.action, swap.subject, 'site/' + memory.from])
-  )
-    return;
-  const slot = 'site/' + memory.to;
-  const refs = [...new Set([memory.before, memory.after, swap.before, swap.after, ...swap.proofs])];
-  for (const ref of refs) {
-    const fact =
-      ref === memory.before
-        ? 'outline/' + memory.to
-        : ref === memory.after
-          ? 'projected/' + memory.to
-          : ref === swap.after
-            ? 'replaced/' + memory.to
-            : ref === swap.before
-              ? 'occupied/' + memory.to
-              : 'exchange/' + swap.subject;
-    if (!expectationFor('C24', source, ['origine', fact, ref], ['utilisation', step.action, fact])) return;
-  }
-  if (
-    !expectationFor(
-      'C20',
+  const port = 'site/' + memory.to;
+  const atPort = (subject: string) => ({ subject, shape: subject === 'load' ? 'load' : 'actor', port });
+  return transferRole(
+    { ...memory, appearance: atPort(memory.subject) },
+    {
       source,
-      ['forme', memory.subject, memory.subject === 'load' ? 'load' : 'actor'],
-      ['forme', swap.subject, swap.subject === 'load' ? 'load' : 'actor'],
-      ['interface', memory.subject, slot],
-      ['interface', swap.subject, slot],
-    )
-  )
-    return;
-  return refs;
+      input: step.action,
+      site: 'site/' + memory.from,
+      appearance: atPort(swap.subject),
+      relations: situation(step.action, swap.subject, memory.to, memory.from),
+    },
+    [
+      { fact: 'occupied/' + port, ref: swap.before },
+      { fact: 'replaced/' + port, ref: swap.after },
+      ...swap.proofs.map((ref) => ({ fact: 'exchange/' + swap.subject, ref })),
+    ],
+  );
 }

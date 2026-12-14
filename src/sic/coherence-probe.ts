@@ -1,3 +1,4 @@
+import { learnRole, roleQuestion, transferRole } from './inner-voice-role-transfer.ts';
 import { expectationFor } from './expected-coherences.ts';
 import type { NativeBox } from '../logos-engine/v6-native-types.ts';
 import type { Coherence } from './coherence-library.ts';
@@ -87,16 +88,28 @@ export function visibleControl(target: Target | undefined) {
 }
 
 export type Control = NonNullable<ReturnType<typeof visibleControl>>;
-export type ResponseSource = { before: string; ref: string; control: Control };
+export type ResponseSource = { before: string; ref: string; control: Control; box: NativeBox };
 type Change = { destination: string; action: string; evidence: string; response?: ResponseSource };
 
 // The learned interface is described by the same ink and dimensions
 // without an orientation. The two appearances retain their ordered axes.
+function appearance(subject: string, c: Control) {
+  return { subject, shape:c.width+'x'+c.height,
+    port:[c.ink,Math.min(c.width,c.height),Math.max(c.width,c.height)].join('/') };
+}
 export function interfaceQuestion(source: string, a: string, control: Control, b: string, other: Control) {
-  const shape = (c: Control) => c.width + 'x' + c.height;
-  const port = (c: Control) => [c.ink, Math.min(c.width,c.height), Math.max(c.width,c.height)].join('/');
-  return expectationFor('C20', source, ['forme', a, shape(control)], ['forme', b, shape(other)],
-    ['interface', a, port(control)], ['interface', b, port(other)]);
+  return roleQuestion(source,appearance(a,control),appearance(b,other));
+}
+
+function contact(input: string, box: NativeBox, control: Control) {
+  const point = /^ACTION6:(\d+),(\d+)$/.exec(input);
+  if (!point) return;
+  const x=Number(point[1]), y=Number(point[2]), [l,t,r,b]=box;
+  if (control.width!==r-l+1 || control.height!==b-t+1) return;
+  const site='point/'+x+','+y, subject='region/'+box.join(',');
+  const relations=[['aim',input,site]];
+  if (x>=l && x<=r && y>=t && y<=b) relations.push(['inside',site,subject]);
+  return {input,site,subject,relations,appearance:appearance(subject,control)};
 }
 
 // A witnessed local change is compatible with both a single responsive site
@@ -110,9 +123,25 @@ export function compareProbeClasses(tied: readonly string[], targets: ReadonlyMa
   const verdict = reviewResponse(edge.destination,before,edge.evidence);
   if (!verdict.propose.keep.includes('changed')) return;
   const original = tied[0]!;
+  const hit = contact(edge.action, change.response.box, control);
+  if (!hit || hit.relations.length!==2) return;
+  const learned = { rule:learnRole(ref, hit, hit.relations), before:ref, after:edge.evidence, appearance:hit.appearance };
   const match = (action: string) => {
-    const other = visibleControl(targets.get(action));
-    return other && interfaceQuestion(source, edge.action, control, action, other)?.id === 'C20';
+    const target=targets.get(action), other=visibleControl(target);
+    if (!other || !target?.box) return;
+    const next=contact(action,target.box,other);
+    if (!next) return;
+    // One point cannot identify which of two matching regions would respond.
+    if (next.relations[1]) {
+      for (const alternative of targets.values()) {
+        if (alternative===target || !alternative.box) continue;
+        const c=visibleControl(alternative);
+        if (!c || c.ink!==other.ink || c.width!==other.width || c.height!==other.height) continue;
+        const also=contact(action,alternative.box,c);
+        if (also && also.subject!==next.subject && also.relations[1]) next.relations.push(also.relations[1]);
+      }
+    }
+    return transferRole(learned,{source:edge.evidence,...next});
   };
   const forecasts: Forecast[] = tied.flatMap(action => [
     { action, model:'local', outcome:'stable' },
