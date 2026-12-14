@@ -112,7 +112,9 @@
 
 **[RS-07T · Périodicité commune](rs07t/README.md)** · Le calcul commun remplace la recherche locale de période sur les masques d’exposition. Accord sur 380 228 cas synthétiques et 65 séries d’EVAS. Depuis L1, six crédits et 86 gestes identiques.
 
-**Priorité · RS-07U** · Examiner C15 dans Inner Voice. Distinguer des recommandations indépendantes des écritures équivalentes d’une même loi. Reprendre MIND et CATL, retirer les preuves d’accord et vérifier quand l’arbitrage conduit à une autre commande, un essai ou une abstention.
+**[RS-07U · Retirer une voix](rs07u/README.md)** · MIND conserve les 93 gestes sans ses 18 accords C15. CATL perd le L1 après la perte d’une prédiction obligatoire. Les deux premiers clics sont pourtant identiques.
+
+**Priorité · RS-07V** · Préserver les rôles observés sur un geste d’un autre lecteur. Sur CATL, récupérer la disposition des boutons après un premier clic de secours vérifié, puis réexaminer la nouvelle question sans admettre une réponse incomplète. Comparer les parcours avec et sans retrait.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

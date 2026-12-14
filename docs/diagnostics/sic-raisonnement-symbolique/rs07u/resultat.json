@@ -1,0 +1,46 @@
+{
+  "mind": {
+    "steps": [
+      5,
+      6,
+      9,
+      17,
+      32,
+      33,
+      34,
+      35,
+      52,
+      53,
+      54,
+      55,
+      56,
+      70,
+      71,
+      72,
+      73,
+      74
+    ],
+    "trace": "7a9cac0f1e17d2904152b04479b45764a0834dff75c3426db1e90333f2785001",
+    "levels": 6,
+    "actions": 93
+  },
+  "catl": {
+    "aliases": 40,
+    "removedAt": 1,
+    "reference": 8,
+    "levels": 0,
+    "actions": 13,
+    "firstReader": "sic_learn_visible_group_effects",
+    "firstDifferentCommand": 3,
+    "progress": {
+      "bounds": [
+        39,
+        60,
+        61,
+        61
+      ],
+      "marks": 8,
+      "filled": 1
+    }
+  }
+}
