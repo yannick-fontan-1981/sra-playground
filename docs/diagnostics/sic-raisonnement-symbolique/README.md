@@ -1,6 +1,6 @@
 # SIC · Raisonnement symbolique, mémoire et dialogue
 
-**[Feuille de route commune · RS-05K.1 à K.7](CHANTIER-COMMUN.md)** · [RS-05K.2 · Trois retraits sur LP85 et deux transferts en laboratoire](rs05k2/README.md). Prochaine étape, dissocier correspondance et complétude.
+**[Feuille de route commune · RS-05K.1 à K.7](CHANTIER-COMMUN.md)** · [RS-05K.2 · Trois retraits sur LP85 et deux transferts en laboratoire](rs05k2/README.md). [K.3a · Distinguer correspondance, absence et obligation en observation](rs05k3/README.md) · [Suivi des 57 scénarios](rs05k3/SUIVI.md).
 
 **[RS-05 · Activation dès le premier niveau](rs05/README.md)** — Le pilote obtient trois nouveaux crédits L1 sur SS15, SS13 et SS18. Le retrait de la révision des rôles les fait disparaître. Sur SS15, C06 économise 26 gestes. SS23 reste bloqué.
 

@@ -1,10 +1,10 @@
 # SIC · Des relations visibles à une décision qui s’explique
 
-**Feuille de route commune du 13 décembre 2026** · [Bilan RS-05K](rs05k/RESULTATS.md) · [28 cohérences](rs04/catalogue.json) · [26 opérations](../sic-causal-111/architecture/fiches.md) · [Expériences de raccordement](../sic-causal-111/architecture/raccordement.md)
+**Feuille de route commune mise à jour le 14 décembre 2026** · [Bilan RS-05K](rs05k/RESULTATS.md) · [28 cohérences](rs04/catalogue.json) · [26 opérations](../sic-causal-111/architecture/fiches.md) · [Expériences de raccordement](../sic-causal-111/architecture/raccordement.md)
 
 **[K.2 · Résultats](rs05k2/README.md)** · Les trois retraits sur LP85 changent le geste comme prévu. Les 396 gestes et 26 crédits des quatre parcours complets sont conservés en observation. Deux variantes de laboratoire vérifient le transfert causal en mode actif.
 
-**Prochain travail · RS-05K.3.** Séparer C01 et C02, puis éprouver les lacunes fonctionnelles sur CWSE, avec CGWL et ESCT en transfert.
+**Prochain travail · [RS-05K.3a en observation](rs05k3/README.md).** C01 peut décrire une correspondance sans lacune. C02 doit pouvoir constater une structure complète ou examiner une exigence sans C01. Conserver les expériences sélectives de K et la provenance de K.2. Les [57 scénarios](rs05k3/SUIVI.md) attendent leur traduction en tests exécutables.
 
 ## K.1 · Fusion réalisée, point de départ mesuré
 
@@ -37,6 +37,21 @@ La fusion `695f3e130` réunit `d58d99b25` (moteur K) et `8b83fc5e0` (principes S
 - **Tester le réemploi au même état.** Sur LP85 L8, examiner les gestes 36, 38 et 39. Comparer calcul complet, retrait de la source commune dans toutes ses copies, puis retrait d’une source étrangère. Utiliser FITE comme contre-exemple où la préparation physique peut suffire. Distinguer une proposition modifiée d’une commande modifiée.
 
 **Critère de sortie.** En observation, aucune divergence de commandes, tickets ou retours face à SIC. Mesurer aussi temps et mémoire. Dans les calculs contrefactuels, retrouver une dépendance documentée sur LP85 et préserver le choix au retrait étranger. Publier le premier maillon qui change et les cas sans effet. Si le lien échoue, corriger la traçabilité avant de donner du poids à la preuve dans l’arbitrage.
+
+## K.3 · Quand une absence compte-t-elle comme un manque ?
+
+[Plan détaillé et dix contrôles de K.3a](rs05k3/README.md) · [Suivi par scénario](rs05k3/SUIVI.md) · [Dossier scientifique](rs05k3/conception/RS05K3-proposition-scientifique.md)
+
+| Étape | Décision de passage |
+|---|---|
+| K.3a · Observer | Séparer correspondance, couverture et obligation. Tester le passage utile, le rôle absent et la structure complète sans changement de commande. |
+| K.3b · Réviser | Préserver les justifications alternatives. Distinguer le retrait d’une preuve étrangère présente (T43) de celui d’une référence absente (T44). |
+| K.3c · Expérimenter | Sur CWSE, comparer le manque spatial, la fonction du vide et le moment d’arrivée. Chercher un premier choix utile et mesurer le coût. |
+| K.3d · Arbitrer et généraliser | Comparer à connaissances égales. Vérifier que la suite reste réalisable à partir des seules observations publiques (T57). Retirer la règle EBG apprise pour en mesurer l’influence. |
+| K.3e · Transférer | Figer le moteur, la mémoire de départ et les seuils. Mesurer CGWL puis ESCT sans réglage intermédiaire. |
+| K.3f · Qualifier | Exercer les 57 scénarios et qualifier la continuité. Réutiliser les reçus compatibles pour la campagne élargie si l’adoption est envisagée. |
+
+Un réemploi causal hors CWSE établit un transfert dans le périmètre testé. Une meilleure politique exige en plus un gain face à SIC et à la règle directe informée. La décision sur le moteur par défaut reste en K.7.
 
 ## K.3 à K.7 · Déployer la capacité par questions de jeu
 
