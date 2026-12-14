@@ -46,7 +46,9 @@ export function createHdleBackend(): GameBackend {
       if (request.type === 'load') {
         if (request.code !== 'HDLE') throw new Error('Unknown native game.');
         const next = new HDLEGame(levels);
-        if (request.level !== undefined) practice(next, request.level);
+        // The player writes level=1 into a normal campaign URL; a reload must
+        // keep that entry point as the complete eight-room campaign.
+        if (request.level !== undefined && request.level !== 1) practice(next, request.level);
         game = next;
         return observe(game);
       }

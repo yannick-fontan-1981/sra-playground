@@ -41,7 +41,7 @@ Chaque caisse située sur une cible de sa couleur porte un carré blanc central 
 
 Un chargement normal commence au niveau 1 et passe automatiquement à la salle suivante lorsque toutes les cibles sont occupées par la bonne couleur. Le moteur attribue le crédit et produit la dernière image de la salle puis l'image initiale de la suivante dans le même appel. Après la huitième salle, l'état devient `WIN` et les actions de jeu restent sans effet jusqu'à une reprise.
 
-`selectLevel` ou un chargement avec un niveau explicite ouvre une salle d'entraînement indépendante : aucune salle antérieure n'est créditée et la réussite de cette seule salle produit `WIN`. La liste des huit salles reste disponible. Restart rétablit la campagne complète ; Reset reprend la salle d'entraînement courante.
+`selectLevel` ou un chargement avec un niveau explicite supérieur à 1 ouvre une salle d'entraînement indépendante : aucune salle antérieure n'est créditée et la réussite de cette seule salle produit `WIN`. Un chargement avec `level=1` démarre la campagne complète, comme un chargement sans niveau, car le lecteur ajoute ce paramètre au lien normal : recharger la page ne doit pas transformer la campagne en salle unique. La liste des huit salles reste disponible. Restart rétablit la campagne complète ; Reset reprend la salle d'entraînement courante.
 
 Le jeu n'a pas de limite de coups, de chronomètre ou d'échec automatique. L'état actif est `NOT_FINISHED`. Le joueur peut recommencer ou annuler ses changements dans la salle lorsqu'il se bloque.
 
