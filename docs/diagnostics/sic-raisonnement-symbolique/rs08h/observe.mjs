@@ -8,7 +8,9 @@ globalThis.observeRole = (kind, o, study, refs) =>
     JSON.stringify({
       kind,
       source: o.observation_ref,
-      gate: study?.gate,
+      gate: study?.gates?.[0] ?? study?.gate,
+      gates: study?.gates,
+      release: study?.release,
       from: study?.inherited,
       models: study?.candidates,
       proofs: study?.proofs,

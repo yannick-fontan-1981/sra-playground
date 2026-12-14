@@ -1,5 +1,12 @@
 import type { NativeExecution, NativeObservation, NativeRows } from '../logos-engine/v6-native-types.ts';
-import { coveredMotionSite, gateMatches, type MotionGate } from './motion-transfer.ts';
+import {
+  coveredMotionSite,
+  gateMatches,
+  releaseTrial,
+  observeRelease,
+  type ReleaseTrial,
+  type MotionGate,
+} from './motion-transfer.ts';
 import { expectationFor } from './expected-coherences.ts';
 import { review } from './inner-voice-common.ts';
 import type { Forecast } from './inner-voice-rivals.ts';
@@ -44,11 +51,13 @@ export type MotionInstruction = {
   contrast: boolean;
   targets: number[];
   selection: boolean;
+  trial?: ReleaseTrial;
   from: number;
   to: number;
 };
 export type MotionStudy = {
-  gate?: MotionGate;
+  gates?: MotionGate[];
+  release?: NonNullable<ReturnType<typeof observeRelease>>;
   inherited?: string;
   directions: string[];
   shape: Shape;
@@ -142,7 +151,7 @@ function modelFor(m: MotionStudy, roles: MotionModel[], actor?: number, input?: 
     floor: new Set([...m.floor, ...m.position.state.reflectors]),
     water: new Set(m.water),
     goals: m.goals,
-    gates: m.gate ? [{ cell: m.gate.cell, control: m.gate.control, closedWhenPressed: false }] : [],
+    gates: (m.gates ?? []).map((g) => ({ cell: g.cell, control: g.control, closedWhenPressed: false })),
     plate: null,
     arms: m.arms,
     controls,
@@ -228,6 +237,7 @@ const contours = (m: MotionStudy, rows: NativeRows, targets: number[]) =>
   );
 export function admitMotion(m: MotionStudy, s: MotionInstruction, rows: NativeRows) {
   const p = readMotion(m, rows);
+  if (s.trial && (s.trial.question.source !== m.latest || s.trial.operation !== s.input)) return false;
   return !!p && pose(p) === s.before && contours(m, rows, s.targets) && gateMatches(m, p.state, rows);
 }
 function forecast(m: MotionStudy, state: RelayState, actor: number, action: string) {
@@ -327,9 +337,19 @@ export async function nextMotion(
     if (!forecasts.some((f) => f.outcome === expected)) break;
     const from = before.actors[actor]!,
       to = step?.after.actors[actor] ?? from;
+    const changes = step
+      ? (m.gates ?? []).filter(
+          (g) => coveredMotionSite(before, g.control) !== coveredMotionSite(step.after, g.control),
+        )
+      : [];
+    const release = changes.find((g) => coveredMotionSite(before, g.control));
+    if (release && (i || changes.length !== 1)) break;
+    const trial = release && releaseTrial(m, release, input);
+    if (release && !trial) break;
     steps.push({
       actor,
       input,
+      ...(trial ? { trial } : {}),
       before: motionOutcome(before, actor),
       expected,
       selection: false,
@@ -339,14 +359,7 @@ export async function nextMotion(
       from,
       to,
     });
-    if (
-      uncertain ||
-      !m.verified.includes(input) ||
-      (m.gate &&
-        step &&
-        coveredMotionSite(before, m.gate.control) !== coveredMotionSite(step.after, m.gate.control))
-    )
-      break;
+    if (uncertain || !m.verified.includes(input) || changes.length) break;
   }
   return steps.length ? steps : undefined;
 }
@@ -458,9 +471,20 @@ export function recordMotion(
     a.level_epoch !== b.level_epoch ||
     !p ||
     pose(m.position) !== s.before ||
-    !gateMatches(m, p.state, rows) ||
     p.active !== s.actor
   ) {
+    m.suspended = true;
+    return;
+  }
+  if (s.trial) {
+    const answer = observeRelease(m, s.trial, p.state, rows, after);
+    if (!answer || s.input !== s.trial.operation) {
+      m.suspended = true;
+      return;
+    }
+    m.release = answer;
+  }
+  if (!gateMatches(m, p.state, rows)) {
     m.suspended = true;
     return;
   }
@@ -515,17 +539,16 @@ export function recordMotion(
         m.suspended = true;
     }
   }
-  if (
-    m.gate &&
-    !m.suspended &&
-    coveredMotionSite(p.state, m.gate.control) !== coveredMotionSite(m.position.state, m.gate.control)
-  ) {
-    if (coveredMotionSite(p.state, m.gate.control)) m.gate.opened = after;
-    else {
-      m.gate.closed = after;
-      delete m.gate.opened;
+  if (!m.suspended)
+    for (const gate of m.gates ?? []) {
+      const held = coveredMotionSite(p.state, gate.control);
+      if (held === coveredMotionSite(m.position.state, gate.control)) continue;
+      if (held) gate.opened = after;
+      else {
+        gate.closed = after;
+        delete gate.opened;
+      }
     }
-  }
   m.position = { state: p.state, active: p.active };
   m.latest = after;
 }

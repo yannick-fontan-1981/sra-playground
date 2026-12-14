@@ -152,7 +152,7 @@ for (const rotated of [false, true])
       assert.equal(checkMotion(bad, instruction, image(false), false).matched, false);
       recordMotion(bad, instruction, frame(1), frame(2), image(false));
       assert.ok(bad.suspended);
-      assert.equal(bad.gate!.opened, undefined);
+      assert.equal(bad.gates![0]!.opened, undefined);
       assert.deepEqual(bad.proofs, m.proofs);
       const pose = readMotion(m, image(true))!.state;
       assert.equal(gateMatches(m, pose, []), false);
@@ -160,7 +160,7 @@ for (const rotated of [false, true])
       assert.equal(gateMatches(m, atGate, image(true)), false);
       assert.equal(checkMotion(m, instruction, image(true), false).matched, true);
       recordMotion(m, instruction, frame(1), frame(2), image(true));
-      assert.equal(m.gate!.opened, frame(2).observation_ref);
+      assert.equal(m.gates![0]!.opened, frame(2).observation_ref);
       assert.equal(gateMatches(m, atGate, image(true)), true);
       assert.equal(preserveMotion(m, frame(1), frame(2)), undefined);
     },

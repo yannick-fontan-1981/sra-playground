@@ -7185,7 +7185,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
           const active=study.inks[study.position.active]!;
           const evidence=[...new Set([o.observation_ref,study.initial,...study.proofs.flat(),
             ...(study.inherited?[study.inherited,...study.directions]:[]),
-            ...(study.gate?.opened?[study.gate.opened]:[]),...(study.gate?.closed?[study.gate.closed]:[]),
+            ...(study.gates??[]).flatMap(g=>[...(g.opened?[g.opened]:[]),...(g.closed?[g.closed]:[])]),
             ...(study.occluded?[study.occluded]:[]),...(study.later?[study.later.source]:[]),...(study.reflection?[study.reflection]:[])])];
           const kind=study.pending||trial[0]!.contrast?'compare_visible_motion_hypotheses':'bring_actors_to_joint_destinations';
           const steps:Step[]=[];

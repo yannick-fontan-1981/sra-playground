@@ -91,7 +91,7 @@ for (const game of ['SS15', 'SS13']) {
     game,
     source: o.observation_ref,
     known: memory.members,
-    gate: live.gate,
+    gate: live.gates?.[0] ?? live.gate,
     first: trial?.[0]?.input ?? null,
     withoutDependency: false,
     withoutOneRoleProof: false,
