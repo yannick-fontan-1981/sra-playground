@@ -37,7 +37,7 @@ Les [28 prédicats natifs](../../../src/sic/coherence-library.ts) existent. Les 
 | C12 · Cohérence temporelle | Une même transition de phase est observée deux fois à intervalles comparables. | — | — | — | — | — | Échéances qualifiées. Deux délais à état égal restent à comparer. |
 | C13 · Cohérence informationnelle | Deux modèles compatibles prédisent des observations différentes pour le même essai disponible. | Oui | 22 | 137 | 43 | 42 | 22 gestes modifiés par retrait dans I. [06F](rs06f/README.md) réunit deux critères. 23 choix locaux changent sur DICO au retrait. Sur SS11 L8 la loi est identifiée au geste 4 au lieu de 9. Quatre gestes supplémentaires jusqu’au crédit. |
 | C14 · Cohérence du but | Un but présumé présente au moins deux contraintes distinctes. | — | — | — | — | — | X conserve trois paires sur SS15 et distingue celle qui réapparaît. But inconnu à confirmer. |
-| C15 · Consensus | Deux modèles encore possibles recommandent indépendamment le même geste. | — | — | — | — | — | Les copies de preuves peuvent être regroupées. Accord indépendant et décisif à montrer. |
+| C15 · Consensus | Deux modèles encore possibles recommandent indépendamment le même geste. | — | — | — | — | — | [S](rs06s/README.md) · 18 accords de deux lois sur MIND, aucun choix différent. Les 40 paires de CATL sont équivalentes. |
 | C16 · Réciprocité | Un effet orienté de A vers B a été observé et B peut agir en retour. | — | — | — | — | — | Inversion des rôles en simulation. Asymétrie à tester sur un autre jeu. |
 | C17 · Réversibilité | Une transition est attestée et une opération de sens opposé est disponible. | — | — | — | — | — | Retour testé sur SS10 et WA30. Vérifier la restauration des capacités en plus de celle de l’image. |
 | C18 · Compensation | Deux contributions jouent sur une même grandeur bornée et l’une peut varier. | — | — | — | — | — | Autre ressource libérable dans les modèles. Retrait de la compensation seul à faire. |
@@ -100,6 +100,8 @@ Les [expériences appariées](rs06a/README.md) de P29 et les révisions de P26 p
 [RS-06Q](rs06q/README.md) étend la dépendance de C08 aux commandes décalées dans une même séquence. Le geste 2 change malgré une image identique. P32 ne trouve aucun bénéfice supplémentaire à une expérience payante dans le cas de deux historiques indiscernables étudié. Ces résultats de laboratoire ne changent pas la matrice M.
 
 [RS-06R](rs06r/README.md) obtient cinq départages par C13 sur MIND. P01 s’applique à des gestes déjà choisis. Les 19 prédictions identiques ne prouvent pas le consensus de C15 sur la commande. Les 93 gestes restent identiques à M.
+
+[RS-06S](rs06s/README.md) partage l’intersection des recommandations de P02 entre deux lecteurs. Un choix modifié grâce au consensus reste à démontrer avant de compter un principe supplémentaire dans le bilan de transfert.
 
 ## Critère de décision pour la suite
 

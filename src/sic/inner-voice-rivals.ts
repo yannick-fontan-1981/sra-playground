@@ -96,6 +96,28 @@ export function commonChoices(
   return [...new Set(relevant[0]?.allowed ?? [])].filter((c) => relevant.every((v) => v.allowed.includes(c)));
 }
 
+// P02 requires a recommendation from each live model for this decision.
+// Possibility of a transition or agreement on its outcome is insufficient.
+export function commonRecommendation(
+  history: string,
+  available: readonly string[],
+  models: readonly string[],
+  views: readonly { history: string; model: string; allowed: readonly string[] }[],
+) {
+  const pending = new Set(models);
+  const commands = new Set(available);
+  if (!history || !pending.size || pending.has('') || pending.size !== models.length ||
+    views.length !== pending.size || commands.has('') || commands.size !== available.length) return;
+  for (const view of views) {
+    if (view.history !== history || !pending.delete(view.model) || !view.allowed.length ||
+      view.allowed.some(c => !commands.has(c))) return;
+  }
+  const shared = commonChoices(history, views);
+  if (shared.length !== 1) return;
+  return { history, command: shared[0]!, supports: views.length,
+    ...(views.length > 1 ? { rule: 'C15' as const } : {}) };
+}
+
 export function selectionEffect(
   reference: string,
   proposal: string | undefined,

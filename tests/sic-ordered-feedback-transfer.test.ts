@@ -214,10 +214,26 @@ for (const variant of [false, true]) test('one native command separates insertio
       await run.next();
       const { state } = run.family.state();
       assert.equal(state.placementProof.law, law);
-      assert.equal(state.stopped, law === 'column');
+      assert.equal(state.stopped, false);
       assert.equal(state.placementProof.before, placements[0].plan.source.before);
-      assert.equal(run.result.snapshot.proposal?.kind === verifyOrderedFeedbackId, law === 'sequence');
-      if (law === 'sequence') assert.deepEqual(run.result.snapshot.proposal!.placements[0].plan.choices.map((c: any) => c.law), ['sequence']);
+      const continuation = run.result.snapshot.proposal!;
+      assert.equal(continuation.kind, verifyOrderedFeedbackId);
+      assert.deepEqual(continuation.placements[0].plan.choices.map((c: any) => c.law), [law]);
+      if (law === 'column') {
+        assert.equal(continuation.sicLocalDecision.strategy, 'P02');
+        assert.equal(continuation.advice.recommendation.supports, 1);
+        assert.ok(!continuation.advice.recommendation.rule);
+        const rationale = continuation.steps[0].resolutionExplanation.choice;
+        assert.equal(rationale.criterion, 'feedback.measured_column');
+        assert.ok(rationale.evidence.includes(state.placementProof.before));
+        assert.ok(rationale.evidence.includes(state.placementProof.after));
+        assert.ok(renderSentence(rationale.clause).length > 0);
+      }
+      while (run.room.completed < 1) { assert.ok(run.tickets.length < 4); await run.next(); }
+      assert.equal(run.tickets.length, 4);
+      assert.equal(run.tickets.at(-1)?.actionRef, run.room.submit);
+      assert.equal(run.result.snapshot.proposal?.local?.placementProof, undefined);
+      if (law === 'column') assert.equal(new Set(run.tickets.slice(0,3).map(t=>t.data.x)).size,3);
     } finally { run.runtime.close('test_complete'); }
   }
   assert.deepEqual(openings[0], openings[1]);

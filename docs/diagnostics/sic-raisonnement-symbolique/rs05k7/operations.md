@@ -6,7 +6,7 @@ Cette revue porte sur les apports de K.2 à K.7. Elle distingue les mécanismes 
 
 | Opération | Preuve disponible | Décision |
 |---|---|---|
-| P02 · Choix commun | [K.3d](../rs05k3/RESULTATS.md) · Le choix commun cache parfois une distinction nécessaire. La politique qui attend une observation résout alors quatre cas sur quatre en simulation. | Conserver le témoin direct et la politique conditionnelle au banc. |
+| P02 · Choix commun | [K.3d](../rs05k3/RESULTATS.md) · Le choix commun cache parfois une distinction nécessaire. La politique qui attend une observation résout alors quatre cas sur quatre en simulation. | [06S](../rs06s/README.md) réunit deux lecteurs. Établir le rôle du consensus lorsque des commandes utiles sont en concurrence. |
 | P03 · Appartenance | [K.2](../rs05k2/README.md) · Une observation et sa copie rattachées au même geste. | Garder la filiation. L’identité d’un objet mobile reste à vérifier. |
 | P04 · Restauration | [SS10 et WA30](../rs05k5/README.md) · Revenir à l’état antérieur peut coûter moins cher que le reconstruire. | Vérifier que le retour rétablit aussi la capacité nécessaire. |
 | P05 · Prémisse commune | [Graphe](../rs05k3/supports.json) · 87 décisions, 189 retraits locaux. [06K](../rs06k/README.md) rattache deux sources et trois règles au même clic sur ONDE. | [06N](../rs06n/README.md) change le geste envoyé et retrouve un gain de cinq gestes sur COMB et treize sur TEQU. [06O](../rs06o/README.md) calcule les implications et protège les retraits sur trois représentations. Éprouver la reprise après ambiguïté. |

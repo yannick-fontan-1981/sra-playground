@@ -56,7 +56,9 @@
 
 **[RS-06R · Ordre ou colonne](rs06r/README.md)** · Le retour de 5 entrées déjà utiles de MIND tranche entre deux prévisions. 6 niveaux en 93 gestes, trace identique à M. Deux variantes positionnelles interrompent à raison le plan séquentiel. Leur résolution reste ouverte.
 
-**Objectif suivant · RS-06S** · Distinguer l’accord sur un effet de l’accord sur un geste. Faire calculer séparément une commande utile par chaque modèle à partir du même but observable. Tester C15 et P02 avec des témoins où les recommandations divergent, y compris quand deux modèles prédisent le même effet. Mesurer les décisions modifiées et vérifier si une suite fondée sur la colonne peut remplacer l’arrêt de R sans imposer de test coûteux.
+**[RS-06S · Accord sur la commande](rs06s/README.md)** · 18 choix communs sur MIND, 40 doublons logiques regroupés sur CATL. 141 gestes identiques à M. Les deux variantes positionnelles de R atteignent la soumission en quatre gestes.
+
+**Priorité · RS-06T** · Accélérer le raccordement des 20 cohérences sans décision suivie dans M. Partir des relations visibles de plusieurs jeux par lot. Commencer par C03, C10 et C27 sur SYME, DNOI et TRIA. Mesurer séparément conditions, commandes proposées, retraits et coût. Réutiliser les traces M et ne relancer que les parcours touchés. Le départage des essais de même coût par C15 reste ouvert.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

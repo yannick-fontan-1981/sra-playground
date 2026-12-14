@@ -1,4 +1,5 @@
 import { predictionContrast } from './coherence-probe.ts';
+import { commonRecommendation } from './inner-voice-rivals.ts';
 import { review } from './inner-voice-common.ts';
 
 type Law = 'sequence' | 'column';
@@ -7,6 +8,42 @@ export type PlacementProof = Source & { after: string; law: Law; pivot: number; 
 
 const same = (a: readonly number[], b: readonly number[]) =>
   a.length === b.length && a.every((v, i) => v === b[i]);
+
+/** The shared goal is to add one correct tile without displacing any other.
+ * Sequence can only address the first gap. Column can address any open slot.
+ * In the absence of a requested value, prefer the earliest useful column. */
+export function recommendPlacement(
+  history: string,
+  palette: readonly number[],
+  cells: readonly number[],
+  empty: number,
+  target: readonly number[] | null,
+  prior?: PlacementProof,
+) {
+  const gap = cells.indexOf(empty);
+  if (
+    !history ||
+    gap < 0 ||
+    !palette.length ||
+    palette.includes(empty) ||
+    new Set(palette).size !== palette.length ||
+    ![...cells, ...palette, ...(target ?? [])].every(Number.isSafeInteger) ||
+    (target && (cells.length !== target.length || cells.some((v, i) => v !== empty && v !== target[i]))) ||
+    (!target && prior?.law !== 'column')
+  )
+    return;
+  const available = palette.map((_, i) => String(i));
+  const laws: Law[] = prior ? [prior.law] : ['sequence', 'column'];
+  const views = laws.map((model) => {
+    const useful = available.filter((_, i) => {
+      const slot = model === 'sequence' ? gap : i;
+      return cells[slot] === empty && (!target || target[slot] === palette[i]);
+    });
+    return { history, model, allowed: target ? useful : useful.slice(0, 1) };
+  });
+  const recommendation = commonRecommendation(history, available, laws, views);
+  return { views, ...(recommendation ? { recommendation } : {}) };
+}
 
 /** Both readings concern insertion into a vacant cell. Outside that domain
  * column is untested, including when a compacting palette becomes shorter. */
@@ -24,7 +61,7 @@ export function predictPlacement(
     !Number.isSafeInteger(column) ||
     column < 0 ||
     index < 0 ||
-    cells.slice(index).some((v) => v !== empty) ||
+    (prior?.law !== 'column' && cells.slice(index).some((v) => v !== empty)) ||
     value === empty ||
     ![...cells, value].every(Number.isSafeInteger)
   )
