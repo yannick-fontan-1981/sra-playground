@@ -84,7 +84,9 @@
 
 **[RS-07F · Retrait de la préparation](rs07f/README.md)** · TEQU L1 coûte 57 gestes avec retrait au lieu de 8 et HOLE 6 au lieu de 5. Sur HOLE, la stratégie de repli a bien préparé la couleur. La prochaine commande répète cette sélection.
 
-**Priorité · RS-07G** · Vérifier si une stratégie peut reconnaître une sélection réalisée par une autre, lier C09 au retour réel et éviter de la répéter sur HOLE. Conserver les contrôles de légende, de cible et de continuité. Contrôler le cas où le geste étranger change autre chose.
+**[RS-07G · Sélection partagée](rs07g/README.md)** · La sélection du geste 4 est reconnue malgré le changement de stratégie. C09 peut proposer la peinture au geste 5. Le parcours de repli revient de 6 à 5 gestes et le moteur normal conserve son empreinte.
+
+**Priorité · RS-07H** · Isoler les conditions communes de reprise d’un effet entre lecteurs différents. Partir des preuves de HOLE, rechercher un second mécanisme où la préparation est attestée mais oubliée, vérifier le retrait de chaque preuve et comparer à une règle directe à information égale. Ne retirer un lecteur que si les chemins de repli et le résultat restent couverts.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

@@ -235,6 +235,36 @@ export function createSicLegendRecolor(family = legendRecolorId): NativeFamily<P
         ? `The ${pigment} swatch had the selection border after the click and the field stayed in place.`
         : `The selected region took on ${pigment}. Any other recolored region was assigned the same color.` } : {}) };
     },
+    observePublicOutcome(before, after, command, first, second) {
+      // A different planner can prepare our next action. Only reuse a
+      // witnessed selection immediately following our own known scene.
+      if (!state || state.stopped || state.epoch !== before.level_epoch || before.level_epoch !== after.level_epoch
+        || before.state !== after.state || before.levels_completed !== after.levels_completed
+        || state.evidence.at(-1) !== before.observation_ref || !after.observation_ref
+        || before.observation_ref === after.observation_ref || command.action_ref !== 'ACTION6'
+        || !before.available_action_refs.includes('ACTION6') || !after.available_action_refs.includes('ACTION6')) return;
+      const { x, y } = command.data ?? {};
+      if (x === undefined || y === undefined) return;
+      const { scene } = state;
+      const from = activePigment(first, scene.wells);
+      const to = activePigment(second, scene.wells);
+      if (from === null || from !== state.active || to === null || to === from
+        || !scene.wells.some(well => well.value === to && well.cells.some(p => samePoint(p, [x, y])))
+        || !preservesPigmentContext(scene, first, second)) return;
+      // The only admissible changes are the rims of the two affected wells.
+      const wells = scene.wells.filter(w => w.value === from || w.value === to);
+      if (wells.length !== 2 || first.length !== second.length) return;
+      for (const [j, row] of first.entries()) {
+        if (row.length !== second[j]?.length) return;
+        for (const [i, value] of row.entries()) {
+          if (value === second[j]![i]) continue;
+          if (!wells.some(({ bbox: [l, t, r, b] }) => i >= l-1 && i <= r+1 && j >= t-1 && j <= b+1
+            && (i === l-1 || i === r+1 || j === t-1 || j === b+1))) return;
+        }
+      }
+      state = { ...state, active: to, selectionRef: after.observation_ref,
+        evidence: [...state.evidence.slice(-4), after.observation_ref] };
+    },
     state: () => ({ state }),
     restore(value: NativeRecord) { state = structuredClone(value.state as State | null); },
   };

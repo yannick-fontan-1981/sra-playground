@@ -26,6 +26,8 @@ Une cohérence ouvre une question à partir de faits visibles. Un principe indiq
 
 [RS-07F](rs07f/README.md) retire la préparation liée à C21 et C28. Les contrôles L1 sur TEQU et HOLE coûtent 49 et 1 gestes de plus que les références archivées. Sur HOLE, une autre stratégie assure la sélection et son effet n’est pas repris immédiatement.
 
+[RS-07G](rs07g/README.md) corrige le geste répété de HOLE. Avec la préparation habituelle suspendue, le relais revient à 5 gestes au lieu de 6. Le parcours normal garde ses 5 gestes. Le témoin en miroir contrôle aussi le rejet des sélections ambiguës ou périmées.
+
 ## Lecture rapide
 
 - [RS-06M](rs06m/README.md) mesure les 28 conditions codées sur les 111 jeux. Le suivi historique de M rattache 8 cohérences à 137 gestes sur 10 jeux. Le retrait local modifie 42 choix distincts sur 43 comparés dans 6 jeux. Aucun gain individuel ne peut être déduit pour les 20 autres cohérences.

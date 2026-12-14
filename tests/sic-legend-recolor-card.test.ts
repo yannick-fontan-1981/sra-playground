@@ -111,6 +111,47 @@ test('aligned pockets reveal an example whose contour shares the legend backdrop
   assert.equal(read(), null);
 });
 
+test('an observed selection transfers only across an intact scene and an unbroken history',async()=>{
+ const {measureNativeObservation}=await import('../src/logos-engine/v6-native-observer.ts');
+ for(const mirror of [false,true]){
+ const x=(i:number)=>mirror?31-i:i;
+ const first=twoSidedLegend(6).map(row=>mirror?[...row].reverse():row);
+ const second=structuredClone(first);
+ for(let j=25;j<=28;j++)for(let i=1;i<=4;i++)if(i===1||i===4||j===25||j===28){
+   second[j]![x(i)]=0;
+   second[j]![x(i+7)]=7;
+ }
+ const see=(rows:number[][],n:number)=>measureNativeObservation({frame_rows:rows,frame_hash:'hash-'+n,
+  level:1,levels_completed:0,state:'NOT_FINISHED',available_action_refs:['ACTION6']},n,'selection');
+ const before=await see(first,1),after=await see(second,2);
+ const command={action_ref:'ACTION6',data:{x:x(9),y:26}};
+ const scene=measure(first,before,[],{examples:true});
+ assert.ok(scene);
+ const initial={epoch:before.level_epoch,scene,active:2,count:1,stopped:false,evidence:[before.observation_ref]};
+ const family=createSicLegendRecolor();
+ const tryIt=async(rows=second,c=command,b=before,a=after)=>{
+   family.restore!({state:initial});
+   await family.observePublicOutcome!(b,a,c,first,rows);
+   return (family.state!().state as {selectionRef?:string;active:number});
+ };
+ const seen=await tryIt();
+ assert.equal(seen.active,3);
+ assert.equal(seen.selectionRef,after.observation_ref);
+ const choice=await family.proposeInGroup!(observedPressureRecoveryGroup,after,second,[],10);
+ assert.ok(choice?.access?.some(q=>q.id==='C09'&&q.source===after.observation_ref));
+ for(const [i,j] of [[12,3],[3,4],[0,30],[16,26],[9,26]] as const){
+   const changed=structuredClone(second);
+   changed[j]![x(i)]=13;
+   assert.equal((await tryIt(changed)).selectionRef,undefined);
+ }
+ assert.equal((await tryIt(first)).selectionRef,undefined);
+ assert.equal((await tryIt(second,{...command,data:{x:x(2),y:26}})).selectionRef,undefined);
+ assert.equal((await tryIt(second,command,{...before,observation_ref:'old'})).selectionRef,undefined);
+ assert.equal((await tryIt(second,command,before,{...after,level_epoch:before.level_epoch+1})).selectionRef,undefined);
+ assert.equal((await tryIt(second,command,before,before)).selectionRef,undefined);
+ }
+});
+
 const captured = JSON.parse(gunzipSync(readFileSync(new URL(
   '../docs/diagnostics/sic-hole-20261127/selection-window-public.json.gz', import.meta.url,
 ))).toString()) as { number: number; before: number[][]; after: number[][] }[];
