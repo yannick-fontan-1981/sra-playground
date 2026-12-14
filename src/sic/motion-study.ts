@@ -15,6 +15,8 @@ import {
   type ContactTrial,
 } from './motion-contact.ts';
 import { tile } from './motion-corner.ts';
+import { preparePassage, routeCost, type Passage, type PassageUse } from './motion-passage.ts';
+import { explainHandover, type MeasuredDirection } from './inner-voice-passage.ts';
 import { trackProjection, reuseProjection, type ProjectionMemory } from './inner-voice-projection.ts';
 import type { NativeExecution, NativeObservation, NativeRows } from '../logos-engine/v6-native-types.ts';
 import {
@@ -81,6 +83,7 @@ export type MotionInstruction = {
   pressure?: PressureTest;
   corner?: CornerTest;
   contact?: ContactTrial;
+  passage?: PassageUse;
   reuse?: { reader: 'motion' | 'relay'; refs: string[] };
   from: number;
   to: number;
@@ -114,6 +117,7 @@ export type MotionStudy = {
   corner?: CornerStudy;
   projection?: ProjectionMemory;
   rejectedCorner?: string;
+  passage?: Passage;
   contactResult?: {
     source: string;
     after: string;
@@ -480,6 +484,63 @@ export async function nextMotion(
   return issueMotion(m, o, rows, remaining, model, route);
 }
 
+// Reuse the measured interface across planning strategies. A receipt only
+// advances the stored suffix when the actual action and contact agree.
+export async function passageMotion(
+  m: MotionStudy,
+  o: NativeObservation,
+  rows: NativeRows,
+  remaining: number,
+  execution?: NativeExecution,
+  prior: MeasuredDirection[] = [],
+) {
+  if (m.suspended || m.pending || m.latest !== o.observation_ref || !m.gates?.some((g) => g.group?.open))
+    return;
+  const current = readMotion(m, rows);
+  if (!current || pose(current) !== pose(m.position) || !gateMatches(m, current.state, rows)) return;
+  const model = modelFor(
+    m,
+    m.candidates.map((cs) => cs[0]!),
+  );
+  const plan = m.passage ?? (await preparePassage(m, o, rows, remaining, model, execution, prior));
+  if (!plan || !plan.route.length || routeCost(plan.route, m.position.active) > remaining) return;
+  const first = plan.route[0]!;
+  if (
+    motionOutcome(first.before, m.position.active) !== pose(current) ||
+    current.state.supports.join() !== first.before.supports.join() ||
+    !plan.directions.every(
+      (d) =>
+        o.available_action_refs.includes(d.action) &&
+        m.controls.some((c) => c.action === d.action && c.axis === d.axis),
+    )
+  )
+    return;
+  const steps = issueMotion(m, o, rows, remaining, model, plan.route);
+  if (!steps) return;
+  const picked: MotionInstruction[] = [];
+  for (const [i, s] of steps.entries()) {
+    const t = plan.route[i]!;
+    const replacement =
+      !s.selection &&
+      plan.sites.some((site) => t.before.actors.includes(site) && t.after.loads.includes(site));
+    if (i && replacement) break;
+    const handover = s.selection ? [] : explainHandover(o.observation_ref, plan.sites, t);
+    if (!handover) break;
+    const supports = (s.selection ? t.before : t.after).supports;
+    const creates = !s.selection && supports.length > t.before.supports.length;
+    const boundary = handover.length > 0 || creates;
+    picked.push({
+      ...s,
+      passage: { source: plan.source, refs: [...plan.refs], handover, supports },
+      contrast: s.contrast || boundary,
+    });
+    if (boundary) break;
+  }
+  if (!picked.length) return;
+  m.passage = plan;
+  return picked;
+}
+
 // The relay reader supplies its own visible state and target. Reconcile them
 // with the prior measurement before issuing the same guarded experiment.
 export function relayProjectionTrial(
@@ -612,7 +673,18 @@ function testedPressure(s: MotionInstruction, observed: string) {
 }
 function readReturn(m: MotionStudy, s: MotionInstruction, rows: NativeRows) {
   const t = s.contact;
-  if (!t || t.cost !== 1) return { p: readMotion(m, rows) };
+  if (!t || t.cost !== 1) {
+    const p = readMotion(m, rows);
+    if (
+      s.passage &&
+      (!p ||
+        pose(p) !== s.expected ||
+        s.passage.supports.join() !== p.state.supports.join() ||
+        !s.passage.handover.every((change) => p.state.loads.includes(change.site)))
+    )
+      return {};
+    return { p };
+  }
   if (t.input !== s.input || t.link.control.cell !== s.to) return {};
   const p = readMotion({ ...m, corner: undefined }, rows);
   if (!p || pose(p) !== s.expected) return {};
@@ -866,6 +938,26 @@ export function recordMotion(
     );
     if (next) m.projection = next;
     else delete m.projection;
+  }
+  if (s.passage) {
+    const plan = m.passage,
+      step = plan?.route[0];
+    if (
+      !plan ||
+      !step ||
+      m.suspended ||
+      s.passage.source !== plan.source ||
+      step.actor !== s.actor ||
+      (!s.selection && step.action !== s.input)
+    ) {
+      delete m.passage;
+      m.suspended = true;
+    } else if (!s.selection) {
+      if (s.passage.handover.length || step.after.supports.length > step.before.supports.length)
+        plan.refs.push(after);
+      plan.route.shift();
+      if (!plan.route.length) delete m.passage;
+    }
   }
   m.position = { state: p.state, active: p.active };
   m.latest = after;

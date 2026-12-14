@@ -245,7 +245,7 @@ type LoadHeldGate = {
   sourceActor: number;
   retained?: string;
 };
-import { startMotionStudy, motionCell, nextMotion, relayProjectionTrial, admitMotion, checkMotion, recordMotion, type MotionInstruction, type MotionStudy } from './motion-study.ts';
+import { startMotionStudy, motionCell, nextMotion, passageMotion, relayProjectionTrial, admitMotion, checkMotion, recordMotion, type MotionInstruction, type MotionStudy } from './motion-study.ts';
 
 import {loadHandlePolicy,type HandlePolicy} from '../logos-engine/v6-handle.ts';
 import {startHandles,nextHandles,recordHandle,handleGuard,handleCheck,type HandleStep,type HandleStudy} from './handle-study.ts';
@@ -7302,12 +7302,23 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       }
       if(h.study&&!h.study.suspended){
         const study=h.study;
-        const trial=await nextMotion(study,o,rows,remaining,execution);
-        const sequence=trial??projectedReplacement(study,h,o,rows,remaining);
+        const trial=study.passage?undefined:await nextMotion(study,o,rows,remaining,execution);
+        const ordinary=trial??(!study.passage?projectedReplacement(study,h,o,rows,remaining):undefined);
+        const sequence=ordinary??await passageMotion(study,o,rows,remaining,execution,
+          h.directions.map(d=>({action:d.action,axis:toAxis(d.axis),evidence:d.evidence})));
+        if(sequence?.[0]?.passage && study.passage && shape.pitch===study.shape.pitch
+          && shape.mask.join()===study.shape.mask.join() && shape.phase.join()===study.shape.phase.join()
+          && study.inks.length===shape.inks.length && study.inks.every(ink=>shape.inks.includes(ink))){
+          for(const d of study.passage.directions){
+            const axis=cardinal.find(pair=>toAxis(pair)===d.axis);
+            if(axis&&!h.directions.some(old=>old.action===d.action||toAxis(old.axis)===d.axis))
+              h.directions.push({action:d.action,axis,evidence:d.evidence});
+          }
+        }
         if(sequence){
           const active=study.inks[study.position.active]!;
           const evidence=[...new Set([o.observation_ref,study.initial,...study.proofs.flat(),
-            ...(sequence[0]?.contact?.refs??[]),...(study.contactResult?[study.contactResult.source,study.contactResult.after]:[]),
+            ...(sequence[0]?.passage?.refs??[]),...(sequence[0]?.contact?.refs??[]),...(study.contactResult?[study.contactResult.source,study.contactResult.after]:[]),
             ...(sequence[0]?.reuse?.refs??[]),...(sequence[0]?.corner?.refs??[]),...(study.corner?.tested?[study.corner.tested]:[]),
             ...(study.inherited?[study.inherited,...study.directions]:[]),
             ...(study.gates??[]).flatMap(g=>[...(g.group?.proofs??[]),...(g.opened?[g.opened]:[]),...(g.closed?[g.closed]:[])]),

@@ -544,7 +544,7 @@ function unreachableDestinationGroup(model:RelayModel,start:RelayState):RelayDes
 
 export async function findRelayPlan(model:RelayModel,start:RelayState,options:{maxNodes:number; emphasis?:number; yieldControl:()=>Promise<void>;signal?:AbortSignal;
   singleStep?:boolean; onExhausted?:()=>void; onUnreachableDestinations?:(deficit:RelayDestinationDeficit)=>void;
-  objective?: {accept:(pose:RelayState)=>boolean;rank:(pose:RelayState)=>number;admit?:(pose:RelayState)=>boolean}}) {
+  objective?: {accept:(pose:RelayState)=>boolean;rank:(pose:RelayState)=>number;admit?:(pose:RelayState)=>boolean;allowsStep?:(step:RelayStep)=>boolean}}) {
   if (!options.objective && !model.cargoGoal && model.trialControl === undefined
     && (!(model.finishAtPlate || model.settleSubjectOnControl) || model.plate === null)) {
     const deficit = unreachableDestinationGroup(model,start);
@@ -578,6 +578,7 @@ export async function findRelayPlan(model:RelayModel,start:RelayState,options:{m
     }
     for(const branch of branches(model,node.branch.state,false,options.singleStep)){
       if(options.objective?.admit&&!options.objective.admit(branch.state))continue;
+      if(options.objective?.allowsStep&&!branch.steps.every(options.objective.allowsStep))continue;
       const actor=branch.steps[0]!.actor;
       const selection=model.activeActor!==undefined&&actor!==active?1:0;
       const id=stateKey(branch.state,actor), cost=node.cost+branch.steps.length+selection;
