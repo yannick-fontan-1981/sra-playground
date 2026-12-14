@@ -1,0 +1,114 @@
+{
+  "C01": {
+    "stage": "K.3",
+    "scope": "La ressemblance ouvre la question. Mesurer si elle isole un choix utile."
+  },
+  "C02": {
+    "stage": "K.3",
+    "scope": "Exiger une obligation sourcée, un manque et un moyen de le constater. Contrôler le réemploi."
+  },
+  "C03": {
+    "stage": "K.3",
+    "scope": "Symétrie sur une dimension en simulation. Extraire la transformation d’une scène réelle."
+  },
+  "C04": {
+    "stage": "K.4",
+    "scope": "Stock et appuis dans des modèles fournis. Isoler la loi de conservation."
+  },
+  "C05": {
+    "stage": "K.4",
+    "scope": "Suite vérifiée par projection. Séparer continuité de la ressource et continuité du plan."
+  },
+  "C06": {
+    "stage": "K.4",
+    "scope": "Affectations d’appuis contraintes. Retirer seulement l’interdiction de double emploi."
+  },
+  "C07": {
+    "stage": "K.3",
+    "scope": "Interventions comparables simulées. Établir automatiquement leur comparabilité."
+  },
+  "C08": {
+    "stage": "K.2",
+    "scope": "Dépendance éprouvée avec les autres règles de K. Isoler une dépendance indispensable."
+  },
+  "C09": {
+    "stage": "K.3",
+    "scope": "Accès vérifié pour un but donné en simulation. Acquérir le but et mesurer la nécessité."
+  },
+  "C10": {
+    "stage": "K.5",
+    "scope": "Coût jusqu’au crédit connu sur SS10. Évaluer un progrès intermédiaire."
+  },
+  "C11": {
+    "stage": "K.2",
+    "scope": "Mesure conjointe. Écarter une autre cause plausible par intervention."
+  },
+  "C12": {
+    "stage": "K.5",
+    "scope": "Ordre du test et du retour connu. Comparer deux échéances à état égal."
+  },
+  "C13": {
+    "stage": "K.3",
+    "scope": "Prédictions distinctes sur CWSE. Vérifier un changement du geste envoyé."
+  },
+  "C14": {
+    "stage": "K.6",
+    "scope": "Direction demandée fournie. Inférer le but depuis les retours."
+  },
+  "C15": {
+    "stage": "K.6",
+    "scope": "Les copies d’un fait sont regroupées. Tester deux témoins réellement indépendants."
+  },
+  "C16": {
+    "stage": "K.3",
+    "scope": "Inversion simulée des rôles. Tester une relation asymétrique observable."
+  },
+  "C17": {
+    "stage": "K.5",
+    "scope": "Coût et image de retour observés. Vérifier quelles capacités sont restaurées."
+  },
+  "C18": {
+    "stage": "K.4",
+    "scope": "La réflexion peut libérer une autre ressource. Comparer avec retrait de la compensation."
+  },
+  "C19": {
+    "stage": "K.6",
+    "scope": "Substitution de moyen encore ouverte. Exiger le même effet utile."
+  },
+  "C20": {
+    "stage": "K.6",
+    "scope": "Parité avec la forme sur SNAR. Identifier l’acteur et le rôle nécessaires."
+  },
+  "C21": {
+    "stage": "K.4",
+    "scope": "Deux crédits liés à la recherche. Isoler le choix de composer plutôt que la recherche entière."
+  },
+  "C22": {
+    "stage": "K.5",
+    "scope": "Effet local lisible. Identifier une chaîne de causes et en couper un maillon."
+  },
+  "C23": {
+    "stage": "K.5",
+    "scope": "Réserver une tâche avec ouverture limitée et témoin hors fenêtre."
+  },
+  "C24": {
+    "stage": "K.2",
+    "scope": "Retrait d’une preuve utile sur LP85. Isoler la contribution de C24 à règle constante."
+  },
+  "C25": {
+    "stage": "K.2",
+    "scope": "Persistance mesurée conjointement. Varier une seule condition de maintien."
+  },
+  "C26": {
+    "stage": "K.4",
+    "scope": "Recherche d’une suite avec appuis. Vérifier quelle condition a supprimé le blocage."
+  },
+  "C27": {
+    "stage": "K.6",
+    "scope": "Retraits de sources. Démontrer la suffisance des prémisses restantes après transfert."
+  },
+  "C28": {
+    "stage": "K.4",
+    "scope": "Classement des étapes hérité des pilotes. Isoler l’ordre des contraintes."
+  }
+}

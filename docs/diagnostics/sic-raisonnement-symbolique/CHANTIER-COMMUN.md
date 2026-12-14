@@ -12,6 +12,8 @@
 
 **[K.6 · Transfert](rs05k6/README.md)** · Sur SNAR, les deux critères de réemploi donnent neuf prévisions confirmées, trois contredites et 24 indécidables. La règle reste en observation.
 
+**[K.7 · Verdict sur les 111 jeux](rs05k7/README.md)** · 720 crédits, 19 632 gestes, 111 trajectoires stables en 13 min 49 s. La nouvelle recherche n’a démarré sur aucun jeu du catalogue. Garder SIC par défaut. [Bilan des 28 cohérences](rs05k7/coherences.csv) · [Revue des 26 opérations, six calculs et prochaine expérience sur SS11 L7](rs05k7/operations.md).
+
 ## K.1 · Fusion réalisée, point de départ mesuré
 
 La fusion `695f3e130` réunit `d58d99b25` (moteur K) et `8b83fc5e0` (principes SIC) sur `feat/rs-05k-chantier-commun`. Elle conserve les évolutions de restitution déjà présentes sur `main` à `084843f4e`. Les 26 fiches, la carte et les expériences hors ligne sont disponibles dans le même dépôt que le moteur. Leur intégration dans les décisions en partie commence en K.2.
