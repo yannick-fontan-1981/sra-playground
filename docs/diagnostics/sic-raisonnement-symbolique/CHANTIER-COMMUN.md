@@ -6,6 +6,12 @@
 
 **[K.3 · Résultats et limites](rs05k3/RESULTATS.md)** · Sept parcours comparés depuis L1, 19 crédits de chaque côté, aucune commande modifiée en observation. SS12 à SS15 rejoignent le [suivi par niveau](rs05k3/niveaux.csv). CWSE départage cinq prédictions mais reste à 195 gestes. Après gel, aucun réemploi en 285 gestes sur CGWL puis ESCT. K.4 examine la viabilité des suites proposées. [57 scénarios et preuves](rs05k3/SUIVI.md).
 
+**[K.4 · Suite réalisable](rs05k4/README.md)** · Sur les sept parcours depuis L1, le banc passe de 19 à 21 crédits. Les retraits de la recherche font perdre SS10 L8 et SS11 L6. Ces niveaux avaient déjà été atteints dans les pilotes séparés. Le partage du mérite entre les lecteurs de situations, la BCA et Inner Voice reste ouvert. [Détail par niveau](rs05k4/niveaux.csv).
+
+**[K.5 · Prix du test](rs05k5/README.md)** · SS10 L2 coûte 61 gestes en passant directement, 85 après test et annulation, 114 après réparation. La mémoire de la convention déplace le coût sans économie globale sur RLAI, RSRV et les essais locaux de WA30.
+
+**[K.6 · Transfert](rs05k6/README.md)** · Sur SNAR, les deux critères de réemploi donnent neuf prévisions confirmées, trois contredites et 24 indécidables. La règle reste en observation.
+
 ## K.1 · Fusion réalisée, point de départ mesuré
 
 La fusion `695f3e130` réunit `d58d99b25` (moteur K) et `8b83fc5e0` (principes SIC) sur `feat/rs-05k-chantier-commun`. Elle conserve les évolutions de restitution déjà présentes sur `main` à `084843f4e`. Les 26 fiches, la carte et les expériences hors ligne sont disponibles dans le même dépôt que le moteur. Leur intégration dans les décisions en partie commence en K.2.
@@ -78,10 +84,10 @@ Pour chacune des 28, tenir une fiche avec minimum observable, prémisse manquant
 
 ### Parcours complémentaires depuis L1, hors des 111
 
-| Jeu | Gestes par niveau crédité, [K.3a](rs05k3/levels.json), reprises comprises | Cible progressive du moteur commun |
+| Jeu | Gestes par niveau crédité, [K.4](rs05k4/native.json), reprises comprises | Cible progressive du moteur commun |
 |---|---|---|
-| SS10 | 73, 61, 62, 41, 18, 73, 82 (une reprise au L4) | Préserver L1–L7, mesurer le coût du test de L2, puis viser L8 en continu. |
-| SS11 | 63, 29, 17, 31, 40 | Préserver L1–L5, viser successivement L6, L7 puis L8 depuis L1. |
+| SS10 | 73, 61, 62, 41, 18, 73, 82, 153 (une reprise au L4) | Conserver les huit crédits en 563 gestes. Plafond de 160 actions par niveau. |
+| SS11 | 63, 29, 17, 31, 40, 34 | Conserver L1–L6 en 214 gestes. Étudier le blocage L7 puis viser L8 depuis L1. |
 | SS12 | Aucun, arrêt au L1 | Obtenir L1 et distinguer une lacune d’un passage utile. |
 | SS13 | Aucun, arrêt au L1 | Retrouver les deux crédits du pilote RS-05 en continu, puis viser L3. |
 | SS14 | 188 | Préserver L1 et atteindre le crédit L2. |

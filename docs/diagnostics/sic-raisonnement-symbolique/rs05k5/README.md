@@ -26,4 +26,8 @@ Chaque essai entraîne une convention dans une première salle. Après un succè
 
 La règle a été enregistrée à `1b248d32e` avant le comparatif RSRV. Deux entraînements RSRV ne remplissent pas les deux conditions d’entrée. Les 316 essais retenus aboutissent au crédit dans les deux bras. Le réemploi transfère le coût vers les conventions inversées sans gain global. Sous inversion, 80 retours sur 80 et 77 sur 78 fournissent un contre-exemple lisible. La mémoire est révisée dès que le retour le permet.
 
-Ces variantes utilisent la même famille de compartiments. La vérification sur une autre famille demande un nouveau contrat d’action. [K.6](../rs05k6/PROTOCOLE.md) examine le transfert d’un mouvement sur une autre interface. Son résultat ne peut pas établir le bénéfice d’un undo dans cette famille. Les chiffres ci-dessus ne justifient pas d’activer le départage par souvenir par défaut.
+## WA30 · Contrôle après gel sur des déplacements
+
+Le [protocole](OTHER.md) a été enregistré avant le [test](other.mjs). Après le premier crédit en 26 gestes, deux commandes ont laissé une observation lisible vers le haut et vers la droite. Au départ du L2, chacune des deux directions a été demandée avec les commandes d’origine puis avec leur permutation. Le banc utilise une annulation lorsque le déplacement indique la direction opposée.
+
+Les [quatre comparaisons](other.json) donnent **six gestes par méthode**, avec une réponse conforme et trois résultats indécidables de chaque côté. Le souvenir déplace la réussite d’une convention à l’autre. Une image ambiguë ne prouve aucun échec. Ce test porte sur une direction, sans crédit supplémentaire. Les trois séries ne justifient pas de départager systématiquement les égalités par le souvenir. [K.6](../rs05k6/README.md) étudie la fiabilité de cette prédiction.
