@@ -12,10 +12,10 @@ const hook = registerHooks({
 });
 const { gateMark, occupiedControl } = await import('../../../../src/sic/observed-actor-composition.ts');
 hook.deregister();
-export function replay(dir) {
+export function replay(dir, history = 'SS13', start = 'start') {
   const read = (n) => JSON.parse(readFileSync(dir + '/' + n + '.json'));
-  const a = read('SS13'),
-    { shape, classes } = read('start');
+  const a = read(history),
+    { shape, classes } = read(start);
   const objects = Object.values(classes).filter((x) => x.detail.object);
   assert.equal(objects.length, 1);
   const memory = learner(shape, objects[0].detail.pixels);
@@ -36,7 +36,7 @@ export function replay(dir) {
   return { memory };
 }
 if (process.argv[1]?.endsWith('inspect.mjs')) {
-  const { memory: m, visible: v, at } = replay(process.argv[2]);
+  const { memory: m, visible: v, at } = replay(...process.argv.slice(2));
   console.log(
     at,
     [...m.facts].map(([k, e]) => [k, e.span, e.command]),

@@ -51,8 +51,7 @@ function locate(map, shape, cargo) {
 }
 export function learner(shape, cargo) {
   const directions = new Map(),
-    facts = new Map(),
-    samples = [];
+    facts = new Map();
   function keep(key, e) {
     const prior = facts.get(key);
     if (!prior || prior.span < e.span) facts.set(key, e);
@@ -72,6 +71,8 @@ export function learner(shape, cargo) {
     if (peer >= 0 && b.actors[peer] === from) keep('peer/' + i, e);
     else if (a.loads.includes(to) && b.loads.includes(from)) keep('cargo/' + i, e);
     else if (span === 1) {
+      const rear = a.actors.indexOf(from - d);
+      if (rear >= 0 && b.actors[rear] === from) keep('tow/' + i, { ...e, subject: rear, role: 'tow' });
       if (a.loads.includes(from - d) && b.loads.includes(from) && !b.loads.includes(from - d))
         keep('pull/' + i, e);
       if (eq(a.loads, b.loads) && a.actors.every((n, j) => j === i || n === b.actors[j])) {
@@ -98,8 +99,9 @@ export function learner(shape, cargo) {
       if (actor || load) return { actor: actor?.after, cargo: load?.after };
     });
     const pull = shape.inks.map((_, i) => facts.has('pull/' + i));
+    const tow = shape.inks.map((_, i) => facts.get('tow/' + i));
     const evidence = [...facts.values(), ...new Set(controls.flat().map((t) => t.evidence))];
-    return { controls, exchanges, pull, capacity: shape.inks.map(() => 0), evidence };
+    return { controls, exchanges, pull, tow, capacity: shape.inks.map(() => 0), evidence };
   }
   return { shape, cargo, record, model, facts, directions };
 }

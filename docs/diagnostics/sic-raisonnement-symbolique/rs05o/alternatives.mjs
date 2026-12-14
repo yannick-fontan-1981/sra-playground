@@ -14,7 +14,20 @@ export function alternatives(view, cap, source) {
   } = view;
   const free = route(m, start, active, cap, { weight: 2 });
   if (!free.line) return { free };
-  const uses = free.line.map((t, i) => (consumes(m, t) ? i : -1)).filter((i) => i >= 0);
+  // Only count uses of the same role in the same type of context.
+  const context = (t) =>
+    [
+      t.actor,
+      m.gates.some((g) => g.cell === t.before.actors[t.actor] || g.cell === t.after.actors[t.actor])
+        ? 'gate'
+        : 'ground',
+      t.before.actors.findIndex((n, i) => i !== t.actor && n !== t.after.actors[i]),
+    ].join('/');
+  const first = free.line.find((t) => consumes(m, t) && (!m.tow?.[t.actor] || context(t).includes('/gate/')));
+  if (!first) return { free };
+  const uses = free.line
+    .map((t, i) => (consumes(m, t) && context(t) === context(first) ? i : -1))
+    .filter((i) => i >= 0);
   if (!uses.length) return { free };
   const reject = (t) => consumes(m, t);
   const guaranteed = route(m, start, active, cap, { weight: 2, reject });
@@ -42,6 +55,8 @@ export function alternatives(view, cap, source) {
     { contexte: source, instant: 0 },
   ).filter((x) => x.id === 'C13' && x.roles.H === 'joint' && x.roles.K === 'alone');
   const comparison = {
+    context: context(first),
+    preceding: m.tow?.[actor]?.after,
     position,
     actor,
     action: test.action,
