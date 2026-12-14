@@ -18,6 +18,7 @@ import { readCatalogue, verifyChange, type CatalogueAcquisition } from './visibl
 import type { SpanState } from './staged-marks.ts';
 import { assessSpanStep, nextSpanStep, readSpanPose, reconsiderSpan, spanStock } from './supported-span.ts';
 import { peerChange, peerExperiment, readPeers } from './visible-peer-change.ts';
+import { CoverageObserver } from './coverage-observer.ts';
 import { VoiceProofs } from './inner-voice-proofs.ts';
 import { assessPersistence } from './selective-dependence.ts';
 
@@ -187,6 +188,8 @@ type Receipt = {
 // the action frontier. Count only witnessed decisions, never speculative calls.
 export class RelationEngine {
   readonly proofs = new VoiceProofs();
+  private readonly coverage = new CoverageObserver();
+  inspectCoverage() { return this.coverage.inspect(); }
 
   release(o:NativeObservation, p:NativeProposal, family:string, index:number, order:number) {
     const at = o.observation_ref;
@@ -238,6 +241,9 @@ export class RelationEngine {
         ? peerExperiment(this.priorPeers, o, rows, event)
         : undefined;
     this.frame = { ref, mode: this.mode, catalogue, span, defer, peer, gap };
+    // Keep the historical counters and the original seven-premise contract.
+    // The independent K.3 reading is never passed into the command selector.
+    this.coverage.observe(o,this.frame);
     const active = new Set<Rule>([
       ...(gap
         ? inferRelations({
@@ -350,6 +356,7 @@ export class RelationEngine {
       counts: this.counts,
       receipts: this.receipts,
       proofs: this.proofs.report(),
+      coverage: this.coverage.report(),
     });
   }
 }
