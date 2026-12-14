@@ -18,6 +18,7 @@ import { readCatalogue, verifyChange, type CatalogueAcquisition } from './visibl
 import type { SpanState } from './staged-marks.ts';
 import { assessSpanStep, nextSpanStep, readSpanPose, reconsiderSpan, spanStock } from './supported-span.ts';
 import { peerChange, peerExperiment, readPeers } from './visible-peer-change.ts';
+import { relationImpact, type PositiveReading } from './relation-impact.ts';
 import { CoverageObserver } from './coverage-observer.ts';
 import { VoiceProofs } from './inner-voice-proofs.ts';
 import { assessPersistence } from './selective-dependence.ts';
@@ -205,7 +206,8 @@ export class RelationEngine {
         experiments.push({domain,action,attributed:p.relationSource===at && command===action});
       }
     }
-    this.proofs.release({at,command,family,index,order,level:o.level_epoch,revision:o.revision},experiments);
+    this.proofs.release({at,command,family,index,order,level:o.level_epoch,revision:o.revision},experiments,
+      p.kind === family ? p.inputTrial : undefined);
   }
   readonly mode: RelationMode;
   private priorPeers?: ReturnType<typeof peerChange>;
@@ -216,6 +218,13 @@ export class RelationEngine {
     rules.map((id) => [id, { activated: 0, proposed: 0, applied: 0, confirmed: 0, contradicted: 0 }]),
   );
   private receipts: Receipt[] = [];
+  private readings: PositiveReading[] = [];
+
+  read(o: NativeObservation, rules: PositiveReading['rules'], proposed?:string) {
+    if (!rules.length || !this.frame || this.frame.ref !== o.observation_ref) return;
+    this.readings.push({at: JSON.stringify([o.level_epoch,o.revision]), rules:[...rules], proposed});
+  }
+
   private scanned = 0;
   private gaps = 0;
   private postponed = 0;
@@ -262,6 +271,7 @@ export class RelationEngine {
     ]);
     this.scanned++;
     if (gap) this.gaps++;
+    this.read(o,[...active]);
     for (const id of active) this.counts[id]!.activated++;
     return this.frame;
   }
@@ -348,6 +358,7 @@ export class RelationEngine {
     });
   }
   report() {
+    const proofs = this.proofs.report();
     return structuredClone({
       mode: this.mode,
       scanned: this.scanned,
@@ -355,7 +366,8 @@ export class RelationEngine {
       postponed: this.postponed,
       counts: this.counts,
       receipts: this.receipts,
-      proofs: this.proofs.report(),
+      proofs,
+      impact: relationImpact(this.readings,this.receipts,proofs),
       coverage: this.coverage.report(),
     });
   }

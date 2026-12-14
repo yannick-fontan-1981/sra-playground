@@ -2,7 +2,8 @@
 // This observer has no reference to the solver's command authority.
 import type { NativeObservation } from '../logos-engine/v6-native-types.ts';
 import { supportGraph, type ProofRoot, type Justification } from './inner-voice-support.ts';
-import type { Rule } from './relation-hypotheses.ts';
+import type { Coherence as Rule } from './coherence-library.ts';
+import type { InputTrial } from './input-trial-evidence.ts';
 
 export type Origin = { before: string; after: string };
 export const identity = (o: Origin) => JSON.stringify([o.before, o.after]);
@@ -37,6 +38,7 @@ type Source = { order: number; family: string; command: string; after: string };
 export type Dependency = Finding & { from: number; producer: string };
 export type ProofDraft = Ticket & {
   dependencies: Dependency[];
+  inputTrial?: InputTrial;
   experiments: { domain: string; action: string; attributed: boolean }[];
 };
 export type ProofResult = 'confirmed' | 'contradicted' | 'suspended' | 'credit' | 'unselected';
@@ -75,6 +77,9 @@ export function proofSummary(draft:ProofDraft){
 
 export class VoiceProofs {
   private history = new Map<string, Source>();
+  // A boundary is never a generic in-level observation. Only an explicit
+  // credit premise can cite the single preceding level's last ticket.
+  private boundary?: Source & { before: string; nextLevel: number };
   private reads = new Map<string, Finding>();
   private context?: string;
   private expected?: string;
@@ -84,6 +89,7 @@ export class VoiceProofs {
   expire() {
     this.context = this.expected = this.pending = undefined;
     this.history.clear();
+    this.boundary = undefined;
     this.reads.clear();
   }
 
@@ -103,7 +109,10 @@ export class VoiceProofs {
     this.pending = undefined;
     this.reads.clear();
     this.context = ref;
-    if (this.expected !== ref) this.history.clear();
+    if (this.expected !== ref) {
+      this.history.clear();
+      this.boundary = undefined;
+    }
   }
 
   read(ref: string, f: Finding) {
@@ -119,7 +128,29 @@ export class VoiceProofs {
     this.reads.set(JSON.stringify([f.reader, identity(f.source), f.withProof]), f);
   }
 
-  release(ticket: Ticket, experiments: ProofDraft['experiments']) {
+  private bindTrial(ticket: Ticket, trial: InputTrial): Dependency[] | undefined {
+    if (ticket.index || trial.at !== ticket.at || trial.action !== ticket.command ||
+        trial.action === trial.original || trial.candidates < 2 || !trial.sources.length) return;
+    const result: Dependency[] = [];
+    for (const source of trial.sources) {
+      const proof = source.credit
+        ? this.boundary?.nextLevel === ticket.level && this.boundary.before === source.before ? this.boundary : undefined
+        : this.history.get(source.before);
+      const rule = source.rules[0];
+      if (!proof || proof.after !== source.after || proof.command !== source.command || proof.order >= ticket.order ||
+          !rule || !trial.without[rule] || result.some(d => d.from === proof.order)) return;
+      result.push({
+        reader: ticket.family, source: {before: source.before, after: source.after, command: source.command},
+        rules: trial.rules, supported: source.rules, independent: [],
+        withProof: trial.action, withoutProof: trial.without[rule]!,
+        from: proof.order, producer: proof.family,
+      });
+    }
+    if (trial.rules.some(rule => !result.some(d => d.supported.includes(rule)))) return;
+    return result;
+  }
+
+  release(ticket: Ticket, experiments: ProofDraft['experiments'], trial?: InputTrial) {
     this.begin(ticket.at);
     const dependencies: Dependency[] = [];
     for (const f of this.reads.values()) {
@@ -127,7 +158,9 @@ export class VoiceProofs {
       if (s && s.after === f.source.after && s.command === f.source.command && s.order < ticket.order)
         dependencies.push({ ...f, from: s.order, producer: s.family });
     }
-    this.pending = { ...ticket, dependencies, experiments };
+    const bound = trial && this.bindTrial(ticket, trial);
+    if (bound) dependencies.push(...bound);
+    this.pending = { ...ticket, dependencies, experiments, ...(bound ? { inputTrial:trial } : {}) };
   }
 
   get draft() {
@@ -152,6 +185,7 @@ export class VoiceProofs {
       a.observation_ref === b.observation_ref
     ) {
       this.history.clear();
+      this.boundary = undefined;
       return;
     }
     const credit = a.levels_completed > b.levels_completed;
@@ -160,6 +194,11 @@ export class VoiceProofs {
       this.rows.push({ ...ticket, after, credit, effects: [] });
     if (credit || a.level_epoch !== b.level_epoch) {
       this.history.clear();
+      this.boundary = undefined;
+      if (a.levels_completed === b.levels_completed + 1 && a.level_epoch === b.level_epoch + 1) {
+        this.expected = after;
+        this.boundary = { before: ticket.at, after, command, family:ticket.family, order:ticket.order, nextLevel:a.level_epoch };
+      }
       return;
     }
     this.expected = after;

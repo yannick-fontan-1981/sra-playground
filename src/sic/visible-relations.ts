@@ -186,6 +186,7 @@ export function compareVisibleRole(
   role: VisibleRole | undefined,
   tied: readonly string[],
   targets: ReadonlyMap<string, { box: NativeBox | null }>,
+  positive?: (rules: ('C08'|'C25')[]) => void,
 ) {
   if (!role || !tied[0]?.startsWith('ACTION6:')) return;
   const choices = tied.filter((k) => {
@@ -194,6 +195,7 @@ export function compareVisibleRole(
   });
   const persistence = choices.length === 1 && !!role.ref && role.ref !== role.evidence;
   const dependency = !!role.shift && role.shift.before !== role.shift.after;
+  if (persistence || dependency) positive?.(persistence ? dependency ? ['C25','C08'] : ['C25'] : ['C08']);
   const evaluated = review({
     goal: 'probe',
     boundary: true,

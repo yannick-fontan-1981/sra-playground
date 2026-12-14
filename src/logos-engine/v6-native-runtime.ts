@@ -882,6 +882,7 @@ export class NativeV6Runtime implements NativeV6Backend {
     this.planning = { execution: { ...this.currentExecution(execution), ...(reasoning ? { reasoningMode: reasoning.mode } : {}),
       ...(motion ? { observedControlledMotion: motion } : {}),
       ...(relations ? { relations,
+        recordRelationRead: (ids, proposed) => this.relations?.read(observation, ids, proposed),
         recordProofRead: (f: import('../sic/inner-voice-proofs.ts').Finding) => this.relations?.proofs.read(observation.observation_ref,f),
       } : {}),
       readFunctionalMemory: () => this.functionalMemory.read(observation),

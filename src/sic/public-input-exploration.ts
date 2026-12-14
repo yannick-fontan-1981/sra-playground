@@ -40,6 +40,7 @@ import { componentCenterPoint } from './interior-shape-targets.ts';
 import { compareControls } from './control-memory.ts';
 import type { SeriesSource } from './functional-memory.ts';
 import { checkSeries, compareSeries, learnSeries, type SeriesEvidence, type SeriesTest } from './series-effect.ts';
+import { rankInputTrials, type InputTrial } from './input-trial-evidence.ts';
 import { compareVisibleRole } from './visible-relations.ts';
 import { compareProbeClasses, visibleControl, type ResponseSource, type Control } from './coherence-probe.ts';
 import { observedCommandFrontier, observedCommandKey as commandKey, observedCommandState as interfaceKey, oppositeDirection, rememberCommandReturn,
@@ -1384,6 +1385,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const memory=execution?.readFunctionalMemory?.();
       const foreign=memory?.series;
       let inputChoice: ObservedCommandChoice | undefined;
+      let inputTrial: InputTrial | undefined;
       const frontier = projectionOnly
         ? projected ?? (recalledJoint && jointKey ? { action: jointKey, probe: jointKey, depth: 0, first: null } : null)
         : outlineProbe ?? peerFrontier ?? (contextualCommand ? { action: contextualCommand, probe: contextualCommand, depth: walk?.route.length ?? 0, first: null }
@@ -1398,11 +1400,17 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
           ?? observedCommandFrontier(local.transitions, source, keys, budget,
           board => board === source ? keys : local.options[board] ?? [], deferred, choice => { inputChoice = choice; },
           !panel && source === interfaceKey(observation)
-            ? tied => compareSeries(tied, candidates, local.transitions, source, rows, local.seriesEffect)
-              ?? (foreign && foreign.owner!==publicInputExplorationId ? sharedSeriesTest(foreign,tied,candidates,source,rows) : undefined)
-              ?? compareProbeClasses(tied, candidates, local.transitions, source, lastChange)
-              ?? compareControls(memory?.controls, publicInputExplorationId, rows, tied, candidates)
-              ?? compareVisibleRole(memory?.role, tied, candidates) : undefined, peer?.edit.action));
+            ? tied => rankInputTrials(tied, peer?.edit.action, [
+                () => compareSeries(tied, candidates, local.transitions, source, rows, local.seriesEffect),
+                () => foreign && foreign.owner!==publicInputExplorationId ? sharedSeriesTest(foreign,tied,candidates,source,rows) : undefined,
+                () => compareProbeClasses(tied, candidates, local.transitions, source, lastChange),
+                () => compareControls(memory?.controls, publicInputExplorationId, rows, tied, candidates),
+                actual => compareVisibleRole(memory?.role, tied, candidates, actual ? execution?.recordRelationRead : undefined),
+              ], execution?.relations ? evidence => {
+                inputTrial = { at: observation.observation_ref, ...evidence };
+                execution.recordRelationRead?.(evidence.rules,evidence.action);
+              } : undefined)
+            : undefined, peer?.edit.action));
       const offer = frontier && candidates.get(frontier.action);
       if (!offer) return null;
       const selectedOutline = frontier === outlineProbe ? outline : undefined;
@@ -1862,6 +1870,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         ...(panelBounds ? { panel: panelBounds } : {}), ...(panelTest ? { panelTest: testKey(frontier.action) } : {}),
         ...(contextualCommand && (walk || comparison || revealedControl || mechanism || programming || terrainStep)
           ? { panelContinuation: true as const } : {}),
+        ...(inputTrial && inputTrial.action === frontier.action && !frontier.depth ? { inputTrial } : {}),
         ...(peer && inputChoice?.relationChoice ? { relationSource: ref } : {}),
         ...(demoted && inputChoice && !frontier.depth ? { relationDeferral: demoted.action } : {}),
         ...(inputChoice?.discrimination && 'shift' in inputChoice.discrimination ? {roleTest:inputChoice.discrimination} : {}),
