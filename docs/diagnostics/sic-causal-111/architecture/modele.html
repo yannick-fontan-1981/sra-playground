@@ -1,0 +1,84 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Principes, BCA et Inner Voice · SIC</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f5ef;color:#162f35;margin:0;font:16px/1.5 system-ui,sans-serif}main{max-width:1370px;margin:auto;padding:24px 4vw}
+h1,h2{font-family:Georgia,serif;line-height:1.12;font-weight:500;letter-spacing:-.02em}h1{font-size:clamp(32px,4vw,54px);margin:12px 0}h2{font-size:32px;margin:12px 0 18px}h3{font-size:16px;margin:23px 0 5px;color:#184d4a}
+header,footer{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;font-size:13px}header{color:#30635d;letter-spacing:.09em;font-weight:700}
+p{margin:6px 0 13px}footer{padding:18px 0;color:#536365}a{color:#155e59;overflow-wrap:anywhere}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 12px}button,select,input{border:1px solid #c9d3cf;border-radius:6px;cursor:pointer;color:inherit;background:white;font:inherit;font-size:14px;max-width:100%;padding:9px}input{flex:1;min-width:160px;cursor:text}
+button:hover,button:focus-visible{border-color:#00665d;background:#ecf6f4}button[aria-pressed=true]{background:#174d4a;color:#fff}small{font-size:13px;color:#476260}
+.layout{display:grid;grid-template-columns:minmax(265px,32%) minmax(0,1fr);gap:18px;align-items:start}
+nav{position:sticky;top:14px;max-height:90vh;overflow:auto;padding-right:4px}nav button{width:100%;display:grid;grid-template-columns:40px 1fr;gap:5px;text-align:left;margin:4px 0;line-height:1.35;padding:11px 9px}
+nav button small{grid-column:2;color:inherit;opacity:.85;font-size:12px}nav b{font:600 14px monospace}article,details{background:#fff;border:1px solid #d5dcd8;border-radius:9px;padding:clamp(14px,2.3vw,32px);overflow-wrap:anywhere}
+summary{cursor:pointer;color:#12524d;font-weight:600}details{margin:10px 0;padding:12px 15px}details[open]>summary{margin-bottom:10px}
+.label{color:#18625b;font-size:13px;font-weight:700}.flow{display:grid;grid-template-columns:1fr auto .7fr auto 1fr;gap:10px;align-items:center;margin:18px 0}
+.flow div{display:grid;gap:5px}.flow button{width:100%;font-size:13px;line-height:1.35;text-align:left}.flow b{padding:13px 5px;border-radius:7px;background:#164c49;color:#fff;text-align:center}
+.focus,.test{padding:14px 18px;border-left:3px solid #268473;background:#eef6f2;margin:15px 0}.test{background:#fcf5e5;border-color:#b37420}.test h3,.focus h3{margin-top:0}
+.pills button{font-size:13px;padding:5px 9px;margin:3px 4px 3px 0}.pills{margin:6px 0}#context:not(:empty){padding:16px 20px;background:#e6efea;border-radius:8px;margin:12px 0}
+@media(max-width:790px){.layout{display:block}nav{position:static;max-height:210px;margin-bottom:10px}main{padding:17px 12px}.bar>*{width:100%}.flow{display:flex;flex-direction:column;align-items:stretch}.flow i{display:none}.flow button{font-size:14px}h2{font-size:26px}header{font-size:11px}#context:not(:empty){padding:12px}}
+</style>
+<main><header><span>SIC / AUDIT DES 111 JEUX</span><span>RS‑05I · 5bbf04f17</span></header>
+<h1>Du principe à la décision</h1>
+<p>26 principes à généraliser · 11 opérations de base proposées et 15 dérivations possibles. Les flèches décrivent une architecture à tester. Les six calculs communs déjà vérifiés restent accessibles.</p>
+<div class="bar"><select id="fam" aria-label="Filtrer les principes"><option value="">26 principes incomplets</option><option value="S">11 opérations de base</option><option value="derived">15 dérivations</option><option value="G">6 calculs existants</option><option value="all">Tous les principes</option></select>
+<select id="jeu" aria-label="Choisir un jeu"><option value="">Tous les jeux</option></select><input id="q" type="search" placeholder="Principe, C24, mot…" aria-label="Rechercher"><button id="reset">Réinitialiser</button></div>
+<div id="context"></div><div class="layout"><nav aria-label="Liste des opérations"></nav><article aria-live="polite"></article></div>
+<footer><span>Les rapprochements par jeu et par cohérence sont des pistes de vérification.</span><a href="https://github.com/yannick-fontan-1981/sra-playground/tree/docs/sic-principes-bca-inner-voice/docs/diagnostics/sic-causal-111/architecture">Méthode et reçus</a></footer>
+</main>
+<script>
+const data=/*CARTE*/null;
+const $=s=>document.querySelector(s),fam=$('#fam'),jeu=$('#jeu'),q=$('#q'),nav=$('nav'),paper=$('article');
+const byId=Object.fromEntries(data.cards.map(x=>[x.id,x]));
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const norm=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+for(const [v,t] of Object.entries(data.groups))fam.add(new Option(v+' · '+t,v));
+for(const g of Object.keys(data.games).sort())jeu.add(new Option(g,g));
+let focusId=byId[location.hash.slice(1)]?.id||'P06';
+if(!byId[focusId].group)fam.value='all';
+const chip=(id,label)=>'<button data-go="'+id+'" title="'+esc(byId[id].title)+'">'+id+(label?' · '+esc(label):'')+'</button>';
+const chips=ids=>'<div class="pills">'+ids.map(id=>chip(id)).join(' ')+'</div>';
+function context(){
+ const g=data.games[jeu.value];
+ if(!g)return '';
+ const decisions=g.decisions.map(r=>'<p><b>L'+r.niveau+' · geste '+r['geste du niveau']+'</b> · '+esc(r['commande exécutée'])+' · '+(r['retraits décisifs']?'Retraits décisifs '+esc(r['retraits décisifs']):'Retrait de l’option Undo sans changement du geste')+'</p>').join('');
+ return '<b>'+jeu.value+' · Hypothèse de l’audit</b><p>'+esc(g.question)+'</p><b>Épreuve proposée</b> · '+esc(g.trial)+
+ '<details><summary>Décisions archivées de RS‑05I · '+g.decisions.length+'</summary>'+(decisions||'Aucune ligne pour ce jeu dans le relevé des retraits.')+'</details>'+
+ '<details><summary>RS‑05K · '+g.k.C24[2]+' expériences appliquées</summary><p>Activations / propositions / applications / confirmations locales / contradictions. Les mêmes expériences sont décrites par sept règles. Les 21 autres restent non mesurées.</p>'+Object.entries(g.k).map(([k,v])=>'<div>'+k+' · '+esc(data.cat[k].nom)+' · '+v.join(' / ')+'</div>').join('')+'</details>'+
+ '<details><summary>Lectures et extraits BCA de la campagne F · '+g.notes.length+'</summary>'+
+ (g.notes.map(n=>'<p><b>'+n.kind+' · '+esc(n.ref)+' · '+n.cs.join(' ')+'</b><br>'+esc(n.info)+'<br>'+esc(n.test)+'</p><small>Recoupement par jeu et code C · '+(Object.entries(n.shared).map(([id,cs])=>id+' / '+cs.join(' ')).join(', ')||'aucun')+'</small>'+(n.exp?'<p>Attente distincte archivée · '+esc(n.exp)+'</p>':'')).join('')||'Jeu hors de cet inventaire F.')+'</details>';
+}
+function draw(){
+ const scope=fam.value,t=norm(q.value.trim()),g=data.games[jeu.value];
+ const set=data.cards.filter(c=>(!g||g.ids.includes(c.id))&&(scope==='all'||(scope==='G'?!c.group:scope==='S'?c.kind?.startsWith('Socle'):scope==='derived'?c.kind?.startsWith('Dérivation'):scope?scope===c.group:!!c.group))&&
+ (!t||(/^p\d\d$/.test(t)?t===norm(c.id):norm([c.id,c.title,c.abstraction,c.bca,c.iv,c.cs.join(' '),c.games.join(' ')].join(' ')).includes(t))));
+ if(!set.some(c=>c.id===focusId))focusId=set[0]?.id;
+ $('#context').innerHTML=context();
+ nav.innerHTML='<small>'+set.length+' fiche'+(set.length===1?'':'s')+'</small>'+set.map(c=>'<button data-go="'+c.id+'" aria-pressed="'+(c.id===focusId)+'"><b>'+c.id+'</b><span>'+esc(c.title)+'</span><small>'+esc(c.kind||'Calcul existant')+' · '+c.state+'</small></button>').join('');
+ const c=byId[focusId];
+ if(!c){paper.innerHTML='Aucune fiche pour ces filtres. Essayez « Tous les principes ». Les jeux sans principe incomplet gardent leur fiche initiale.';return}
+ const dep=Object.entries(c.needs||{}).map(([id,label])=>chip(id,label)).join('');
+ const next=c.uses.map(i=>chip(i,byId[i].title)).join('');
+ paper.innerHTML='<div class="label">'+c.id+' · '+(data.groups[c.group]||'Calcul commun')+' · '+c.state+'</div><h2>'+esc(c.title)+'</h2>'+
+ (c.group?'<div class="focus"><b>'+c.kind+'</b><p>'+esc(c.abstraction)+'</p></div>':'')+
+ '<h3>Ce que fait RS‑05I</h3>'+esc(c.observed)+'<p><small>'+esc(c.limit)+'</small></p>'+
+ '<div class="flow"><div><small>Entrées proposées</small>'+(dep||'<small>'+(c.group?'Filiation à instrumenter':'Entrées du domaine')+'</small>')+'</div><i>→</i><b>'+c.id+'</b><i>→</i><div><small>Réemplois directs</small>'+(next||'<small>Aucun réemploi requis ici</small>')+'</div></div>'+
+ (c.options?.length?'<small>Appuis facultatifs</small>'+chips(c.options):'')+
+ (c.group?'<h3>Bibliothèque de cohérences attendues</h3>'+esc(c.bca):'')+
+ c.cs.map(k=>'<details><summary>'+k+' · '+esc(data.cat[k].nom)+'</summary>'+esc(data.cat[k].minimum)+'<p>Contrôle proposé · '+esc(data.cat[k].verification)+'</p></details>').join('')+
+ (c.group?'<h3>Contrat proposé pour Inner Voice</h3>'+esc(c.iv)+'<div class="test"><h3>Épreuve à réaliser</h3>'+esc(c.test)+'</div>':'')+
+ '<h3>Jeux associés</h3><div class="pills">'+(c.games.map(k=>'<button data-game="'+k+'">'+k+'</button>').join('')||'Aucun jeu attribué')+'</div><h3>Code de référence</h3>'+
+ c.code.map(url=>'<a target="_blank" rel="noopener" href="'+esc(url)+'">'+esc(url.split('/').at(-1))+'</a>').join(' · ');
+}
+function reset(){jeu.value='';q.value='';fam.value='';focusId='P06';draw()}
+function chooseGame(g){jeu.value=g;fam.value='all';q.value='';draw()}
+fam.onchange=q.oninput=draw;jeu.onchange=()=>chooseGame(jeu.value);$('#reset').onclick=reset;
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('button');if(!btn)return;
+ if(btn.dataset.game){chooseGame(btn.dataset.game);$('#context').scrollIntoView();return}
+ if(!btn.dataset.go)return;
+ focusId=btn.dataset.go;
+ if(!nav.contains(btn)){q.value='';fam.value='all';jeu.value=''}
+ draw();nav.querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest'});paper.scrollIntoView({block:'nearest'});
+});
+draw();
+</script></html>
