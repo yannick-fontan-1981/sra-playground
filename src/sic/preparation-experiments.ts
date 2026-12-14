@@ -2,7 +2,7 @@ import { assessLocal, canCompareAnotherPreparation, continuationAt, demonstrated
 import { hasExperimentOpportunity, recordReturn, type ReturnHistory } from './experiment-arbitration.ts';
 import {newCursorMemory,recordCursorTrial,type CursorMemory,type CursorTrial} from './marked-cursor-selection.ts';
 
-import { prioritizeComparison, transferredComparison, nextConfiguration, newConfigurationMemory, observeConfiguration, type ConfigurationMemory, type ConfigurationTrial } from './configuration-trials.ts';
+import { contrastAfterComparison, prioritizeComparison, transferredComparison, nextConfiguration, newConfigurationMemory, observeConfiguration, type ConfigurationMemory, type ConfigurationTrial } from './configuration-trials.ts';
 import {searchForMissingCue,type CueTest} from './seek-missing-preview.ts';
 import {equalPose,readGroup,type RelativeMemory} from './relative-motion-learning.ts';
 import {continueRelativePlan,relativeReceipt,type RelativeTrial} from './relative-motion-plan.ts';
@@ -976,6 +976,10 @@ export function recordExperiment(
       const comparison=transferredComparison(configurations,b,a,rows,next,op);
       const priority=comparison && prioritizeComparison(comparison,op,b,local.steps.at(-1));
       if(priority)m.comparison=priority;
+    }
+    if(trial?.questions) {
+      const contrast=contrastAfterComparison(configurations,trial,b,a,rows,next,op);
+      if(contrast)m.comparison=contrast;
     }
     // Start searching after an observed failure to change the board. Continue
     // while successive commands implement the configuration being tested.

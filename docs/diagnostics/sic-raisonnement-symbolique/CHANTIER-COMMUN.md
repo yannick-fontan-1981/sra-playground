@@ -88,7 +88,9 @@
 
 **[RS-07H · Quand avancer un essai](rs07h/README.md)** · La correspondance, le nouvel accès et sa source (C01, C09, C24) ouvrent une question. La priorité demande une intervention indépendante qui a préservé le premier effet. SPOR passe de 121 à 120 gestes, CATR conserve ses six niveaux en 119 gestes après correction. Même décision qu’une règle directe avec les mêmes indices.
 
-**Priorité · RS-07I** · Quand un essai contredit l’inversion annoncée tout en modifiant la scène, départager maintien et inversion sur le second site. Conserver les preuves indépendantes, vérifier la prévision sur le retour et comparer à la règle directe qui essaie l’autre commande. Contrôler SPOR en continu sans reprendre la priorité sur CATR.
+**[RS-07I · Réviser une inversion contredite](rs07i/README.md)** · Après le premier essai, C11 et C13 opposent maintien et inversion sur le second site. SPOR L1 passe de 13 à 12 gestes et les six niveaux de 120 à 119. Les 26 images de l’ancien plateau montrent le maintien. La règle directe avec les mêmes informations choisit aussi cette commande.
+
+**Priorité · RS-07J** · Établir le coût des décisions liées à C03, C10 et C27 sur SYME et DNOI, avec TRIA comme témoin sans écart local. Séparer l’axe envisagé, la correction choisie et le maintien des acquis. Repérer d’abord la première commande qui différerait sans ces attentes. Réutiliser les parcours identiques et mesurer les replis qui divergent.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

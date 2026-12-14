@@ -1,0 +1,205 @@
+{
+  "before": [
+    13,
+    14,
+    17,
+    17,
+    29,
+    30
+  ],
+  "after": [
+    12,
+    14,
+    17,
+    17,
+    29,
+    30
+  ],
+  "beforeHash": "1c20e1a8d5e311f6c1fff2b94f7807b1ff55accb4308b80072f671098dd79b5c",
+  "afterHash": "c9e3e04851614666896c2017848a71297099136e548aa4c0dd46d084a87c04d2",
+  "first": {
+    "schema": "sic.configuration-return.v1",
+    "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:b5c7e37a86a66a53",
+    "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:9c5cf1b142ceda30",
+    "sites": [
+      {
+        "site": [
+          43,
+          52
+        ],
+        "from": 3,
+        "expected": 0,
+        "target": 0,
+        "actual": 3
+      },
+      {
+        "site": [
+          53,
+          30
+        ],
+        "from": 3,
+        "expected": 3,
+        "target": 3,
+        "actual": 3
+      }
+    ],
+    "observedIn": "settled_board",
+    "combinationVerified": false
+  },
+  "trial": {
+    "action": "ACTION6:53,30",
+    "evidence": [
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:9:frame:cced47118e42ffb8",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:b5c7e37a86a66a53",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:10:frame:cced47118e42ffb8",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:9c5cf1b142ceda30"
+    ],
+    "expected": "10",
+    "from": "11",
+    "questions": [
+      {
+        "evidence": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:9c5cf1b142ceda30",
+            "terms": [
+              "prévoit",
+              "persistent-marks",
+              "ACTION6:53,30",
+              "11"
+            ]
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:9c5cf1b142ceda30",
+            "terms": [
+              "prévoit",
+              "independent-toggle",
+              "ACTION6:53,30",
+              "10"
+            ]
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:9c5cf1b142ceda30",
+            "terms": [
+              "disponible",
+              "ACTION6:53,30"
+            ]
+          }
+        ],
+        "forecasts": [
+          [
+            "départage",
+            "persistent-marks",
+            "independent-toggle",
+            "ACTION6:53,30"
+          ]
+        ],
+        "id": "C13",
+        "probe": [
+          "essayer",
+          "ACTION6:53,30"
+        ],
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:9c5cf1b142ceda30",
+        "status": "possible"
+      },
+      {
+        "evidence": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:9c5cf1b142ceda30",
+            "terms": [
+              "intervention",
+              "ACTION6:38,52",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:9c5cf1b142ceda30"
+            ]
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:9c5cf1b142ceda30",
+            "terms": [
+              "changement",
+              "outside-tracked-sites",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:9c5cf1b142ceda30"
+            ]
+          }
+        ],
+        "forecasts": [
+          [
+            "réponseLiée",
+            "outside-tracked-sites",
+            "ACTION6:38,52"
+          ]
+        ],
+        "id": "C11",
+        "probe": [
+          "répéter",
+          "ACTION6:38,52"
+        ],
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:9c5cf1b142ceda30",
+        "status": "possible"
+      }
+    ],
+    "target": "00"
+  },
+  "observed": {
+    "schema": "sic.configuration-return.v1",
+    "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:9c5cf1b142ceda30",
+    "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:13:frame:145517c50e6f48b1",
+    "sites": [
+      {
+        "site": [
+          43,
+          52
+        ],
+        "from": 3,
+        "expected": 3,
+        "target": 0,
+        "actual": 3
+      },
+      {
+        "site": [
+          53,
+          30
+        ],
+        "from": 3,
+        "expected": 0,
+        "target": 0,
+        "actual": 3
+      }
+    ],
+    "observedIn": "old_board_animation",
+    "combinationVerified": false,
+    "unchangedFrames": 26,
+    "changedElsewhere": {
+      "box": [
+        55,
+        45,
+        59,
+        56
+      ],
+      "pixels": 60,
+      "others": 6
+    },
+    "completion": {
+      "level": 1,
+      "animationFrame": 26
+    }
+  },
+  "contrast": {
+    "question": "C13",
+    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:9c5cf1b142ceda30",
+    "action": "ACTION6:53,30",
+    "supported": "persistent-marks",
+    "refuted": [
+      "independent-toggle"
+    ]
+  },
+  "direct": "ACTION6:53,30",
+  "unchanged": [
+    {
+      "file": "07H/GLOB",
+      "events": 73
+    },
+    {
+      "file": "07H/final-CATR",
+      "events": 113
+    }
+  ]
+}

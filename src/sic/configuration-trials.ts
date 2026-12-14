@@ -6,7 +6,7 @@ import { clickSite, type Site } from './local-response.ts';
 
 type Factor = { action: string; site: Site; values: [number,number]; forward: string; reverse?: string };
 export type ConfigurationMemory = { factors: Factor[]; visited: string[]; failures: string[] };
-export type ConfigurationTrial = { action: string; from: string; expected: string; target: string; evidence: string[]; questions?: AccessQuestion[] };
+export type ConfigurationTrial = { action: string; from: string; expected: string; target: string; evidence: string[]; controlRef?: string; questions?: AccessQuestion[] };
 export const newConfigurationMemory = (): ConfigurationMemory => ({factors:[],visited:[],failures:[]});
 const bitAt = (rows: NativeRows, factor: Factor) => factor.values.indexOf(rows[factor.site[1]]?.[factor.site[0]] ?? -1);
 function configuration(factors: Factor[], rows: NativeRows): string | null {
@@ -90,7 +90,41 @@ export function prioritizeComparison(plan: ConfigurationTrial, producer: string,
       control.from!==before.frame_hash || control.to!==before.frame_hash ||
       control.op===producer || control.op===plan.action || control.op==='RESET' || control.op==='ACTION7' ||
       plan.evidence.includes(control.ref)) return;
-  return {...plan,evidence:[...plan.evidence,control.ref]};
+  return {...plan,controlRef:control.ref,evidence:[...plan.evidence,control.ref]};
+}
+
+// A failed toggle that changed something elsewhere distinguishes an
+// unresponsive command from an active control whose mark persists. Ask if
+// the partner keeps its mark too. Never propagate a chain of failed probes.
+export function contrastAfterComparison(m: ConfigurationMemory, trial: ConfigurationTrial,
+  before: NativeObservation, after: NativeObservation, rows: NativeRows, next: NativeRows,
+  action: string): ConfigurationTrial | undefined {
+  const source=after.observation_ref;
+  if (!source || before.observation_ref===source || before.level_epoch!==after.level_epoch ||
+      before.levels_completed!==after.levels_completed || before.state!==after.state ||
+      before.frame_hash===after.frame_hash || trial.action!==action ||
+      !m.failures.includes(trial.from+'/'+action) || trial.expected===trial.from ||
+      configuration(m.factors,rows)!==trial.from || configuration(m.factors,next)!==trial.from) return;
+  const match=trial.questions?.find(q=>q.id==='C01' && q.source===before.observation_ref);
+  const first=m.factors.find(f=>f.action===action);
+  const second=m.factors.at(-1);
+  if (!match || !first || !second || first===second || second.forward!==before.observation_ref ||
+      !trial.evidence.includes(first.forward) || !trial.evidence.includes(second.forward) ||
+      !trial.controlRef || !trial.evidence.includes(trial.controlRef) ||
+      m.factors.some(f=>f.forward===trial.controlRef || f.reverse===trial.controlRef) ||
+      first.values[0]!==second.values[0] || first.values[1]!==second.values[1] ||
+      bitAt(next,first)!==1 || bitAt(next,second)!==1 || second.reverse) return;
+  const alternate=nextConfiguration(m,next,after.available_action_refs);
+  if (!alternate || alternate.action!==second.action || alternate.expected===trial.from) return;
+  if (rows.length!==next.length || rows.some((row,y)=>row.length!==next[y]?.length) ||
+      !rows.some((row,y)=>row.some((v,x)=>v!==next[y]![x]))) return;
+  const change=expectationFor('C11',source,['intervention',action,source],['changement','outside-tracked-sites',source]);
+  const contrast=expectationFor('C13',source,
+    ['prévoit','persistent-marks',alternate.action,trial.from],
+    ['prévoit','independent-toggle',alternate.action,alternate.expected],
+    ['disponible',alternate.action]);
+  if (change && contrast) return {...alternate,questions:[contrast,change],
+    evidence:[...new Set([...trial.evidence,...alternate.evidence,source])]};
 }
 
 export function nextConfiguration(m:ConfigurationMemory, rows:NativeRows, available:readonly string[]):ConfigurationTrial|null {

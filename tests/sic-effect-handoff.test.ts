@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { measureNativeObservation } from '../src/logos-engine/v6-native-observer.ts';
+import { reviewContrast } from '../src/sic/configuration-trial-explanation.ts';
 import { effectHandoff } from '../src/sic/effect-handoff.ts';
 import { createPreparedEffects } from '../src/sic/test-prepared-effects.ts';
 import { recurrentExperimentGroup } from '../src/sic/experiment-arbitration.ts';
@@ -9,6 +10,7 @@ import {
   observeConfiguration,
   transferredComparison,
   prioritizeComparison,
+  contrastAfterComparison,
   nextConfiguration,
 } from '../src/sic/configuration-trials.ts';
 
@@ -130,6 +132,46 @@ for (const [x, y, u, v, bg, ink, shape] of [
         .configurationTrial,
       undefined,
     );
+    const branch = createPreparedEffects();
+    branch.restore!(family.state!());
+    const elsewhere = structuredClone(both);
+    elsewhere[10]![8] = ink;
+    const changed = await observe(elsewhere, 4);
+    await branch.record!(c, changed, first, both, elsewhere, proposal, 0, [elsewhere]);
+    const alternative = await branch.proposeInGroup!(recurrentExperimentGroup, changed, elsewhere, [], 8, {});
+    assert.ok(alternative);
+    assert.deepEqual(alternative.actions[0], second);
+    const contrast = alternative.experiment.configurationTrial!;
+    assert.deepEqual(
+      contrast.questions?.map((q) => q.id),
+      ['C13', 'C11'],
+    );
+    assert.deepEqual(
+      contrast.questions?.[0]?.evidence.slice(0, 2).map((e) => e.terms.at(-1)),
+      ['11', '10'],
+    );
+    assert.deepEqual(contrast.evidence, [...trial.evidence, changed.observation_ref]);
+    for (const proof of contrast.evidence) assert.ok(alternative.route_refs.includes(proof));
+    const read = (actual: number | null, source = changed.observation_ref) =>
+      reviewContrast(contrast, source, [
+        { from: ink, expected: ink, actual: ink },
+        { from: ink, expected: bg, actual },
+      ]);
+    assert.equal(read(ink)?.supported, 'persistent-marks');
+    assert.equal(read(bg)?.supported, 'independent-toggle');
+    assert.equal(read(13)?.supported, null);
+    assert.equal(read(13)?.refuted.length, 2);
+    assert.deepEqual(read(null)?.refuted, []);
+    assert.equal(read(ink, 'old'), undefined);
+    const onceMore = structuredClone(elsewhere);
+    onceMore[10]![9] = ink;
+    const another = await observe(onceMore, 5);
+    const outcome = await branch.record!(changed, another, second, elsewhere, onceMore, alternative, 0, [
+      onceMore,
+    ]);
+    assert.deepEqual(outcome?.resolutionObservation?.contrast, read(ink));
+    const after = await branch.proposeInGroup!(recurrentExperimentGroup, another, onceMore, [], 7, {});
+    assert.equal(after?.experiment.configurationTrial?.questions, undefined);
     await family.record!(c, later, first, both, both, proposal, 0, [both]);
     const follow = await family.proposeInGroup!(recurrentExperimentGroup, later, both, [], 8, {});
     assert.notEqual(follow?.experiment.configurationTrial?.action, trial.action);
@@ -198,4 +240,21 @@ test('an ambiguous partner, missing origin or different transition does not acce
   observeConfiguration(m, c, c, left, r.observation_ref, trial);
   assert.deepEqual(m.failures, ['11/' + left]);
   assert.equal(nextConfiguration(m, c, ['ACTION6'])?.action, right);
+  const contrast = { ...trial, controlRef: 'independent', evidence: [...trial.evidence, 'independent'] };
+  const tryIt = (test = contrast, after = r, observed = d) =>
+    contrastAfterComparison(m, test, q, after, c, observed, left);
+  assert.equal(tryIt()?.action, right);
+  assert.equal(tryIt({ ...contrast, controlRef: '' }), undefined);
+  for (const ref of contrast.evidence)
+    assert.equal(tryIt({ ...contrast, evidence: contrast.evidence.filter((e) => e !== ref) }), undefined);
+  assert.equal(tryIt({ ...contrast, questions: [] }), undefined);
+  assert.equal(tryIt(contrast, { ...r, available_action_refs: [] }), undefined);
+  assert.equal(tryIt(contrast, { ...r, level_epoch: q.level_epoch + 1 }), undefined);
+  assert.equal(tryIt(contrast, r, c), undefined);
+  assert.equal(tryIt(contrast, r, b), undefined);
+  assert.equal(tryIt(contrast, r, board(5, 1)), undefined);
+  assert.equal(contrastAfterComparison(m, contrast, q, r, c, d, right), undefined);
+  const blocked = structuredClone(m);
+  blocked.failures.push('11/' + right);
+  assert.equal(contrastAfterComparison(blocked, contrast, q, r, c, d, left), undefined);
 });
