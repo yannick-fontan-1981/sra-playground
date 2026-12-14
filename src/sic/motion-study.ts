@@ -728,6 +728,7 @@ function issueMotion(
     }
     const release = changes.find((g) => coveredMotionSite(before, g.control) && (!g.group || g.group.open));
     if (release && (i || (changes.length !== 1 && !pressure))) break;
+    const changeKind = m.rebound && step && subjectChange(step);
     const trial = release && releaseTrial(m, release, input);
     if (release && !trial) break;
     steps.push({
@@ -740,7 +741,7 @@ function issueMotion(
             tracked: {
               before: before.subjects!,
               after: (step?.after ?? before).subjects!,
-              kind: step && subjectChange(step),
+              ...(changeKind ? { kind: changeKind } : {}),
             },
           }
         : {}),
