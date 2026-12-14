@@ -2,6 +2,7 @@ import { correspondences, measuredFields, periodicHypotheses, symmetryEvidence, 
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts';
+import { predictionAgreement } from './inner-voice-rivals.ts';
 import { fieldTransforms } from './repair-coherences.ts';
 import { fieldConsensus, pairedReflectionConsensus } from './field-consensus.ts';
 import { sicNeedId } from './need-identity.ts';
@@ -32,7 +33,7 @@ const graph = compileStrategyGraph({ id: 'acquire_field_correspondence_from_retu
 const transforms = ['horizontal', 'vertical', 'half_turn', 'diagonal', 'antidiagonal'] as const;
 type State = { epoch: number; field: string; marker: number | null; hypotheses: string[]; samples: PredictionTrial<number>[] };
 type Candidate = { point: NativePoint; source: NativePoint; observed: number; expected: number; hypotheses: string[] };
-type Site = { candidate: Candidate; box: NativeBox; source: NativeBox };
+type Site = { candidate: Candidate & { agreement: NonNullable<ReturnType<typeof predictionAgreement>> }; box: NativeBox; source: NativeBox };
 type Proposal = NativeProposal & Site & { local: State; field: NativeBox; needId: string; route?: Site[] };
 const key = (point: NativePoint) => point.join(',');
 const box = ([x, y]: NativePoint, [w, h]: NativePoint): NativeBox => [x, y, x + w - 1, y + h - 1];
@@ -145,9 +146,13 @@ function nominate(field: RegularField, prior: State | null, epoch: number, fromR
     offers.push(candidate);
     byPoint.set(address, offers);
   }
-  const opportunities = [...byPoint.values()].filter(offers => offers.every(offer => offer.expected === offers[0]!.expected)
-    && (local.marker !== null || offers.length === admissible.length))
-    .map(offers => ({ ...offers[0]!, hypotheses: offers.flatMap(offer => offer.hypotheses) }))
+  const opportunities = [...byPoint.values()].flatMap(offers => {
+    const claims = offers.flatMap(o => o.hypotheses.map(model => ({
+      model, basis: key(o.source), predicted: String(o.expected),
+    })));
+    const agreement = predictionAgreement(sourceRef, admissible, claims, local.marker === null ? 'all' : 'applicable');
+    return agreement ? [{ ...offers[0]!, hypotheses: claims.map(c => c.model), agreement }] : [];
+  })
     .sort((a, b) => b.hypotheses.length - a.hypotheses.length || a.point[0] - b.point[0] || a.point[1] - b.point[1]);
   return opportunities[0] ? { local, candidate: opportunities[0] } : null;
 }
@@ -235,7 +240,7 @@ export function createSicLearnCorrespondence(id = learnCorrespondenceId): Native
           situation: label, evidence, agenda: legacy?.entries ?? [], mode: fromRepeatedCells ? mode : replicated ? 'assimilation' : 'exploration',
           target, source, triggerCard: fromRepeatedCells ? chooseInteraction : graph.id,
           predictionSupport: matches.map(sample => sample.ref),
-          compatibleRelations: candidate.hypotheses.length },
+          compatibleRelations: candidate.hypotheses.length, predictionAgreement: candidate.agreement },
         question: { reason: label, hypothesis_refs: evidence }, route_refs: evidence,
         compositions: [{ id: composition, observed: false, open_question: label, relations: ['contributes_to:' + parent] }],
         sicLocalDecision: { strategy, objective: { id: composition, label, parent }, need },

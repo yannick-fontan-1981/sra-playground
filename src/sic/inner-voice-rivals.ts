@@ -131,6 +131,31 @@ export function commonRecommendation(
     ...(views.length > 1 ? { rule: 'C15' as const } : {}) };
 }
 
+// A model that does not describe this site may abstain only when the caller
+// explicitly allows partial coverage. Opposing predictions always veto a move.
+// Validate every source model before grouping equivalent observations.
+export function predictionAgreement(
+  history: string,
+  models: readonly string[],
+  claims: readonly { model: string; basis: string; predicted: string }[],
+  coverage: 'all' | 'applicable',
+) {
+  const pending = new Set(models);
+  if (!history || !claims.length || pending.size !== models.length || pending.has('')) return;
+  const byBasis = new Map<string, string>();
+  for (const { model, basis, predicted } of claims) {
+    if (!pending.delete(model) || !basis || !predicted) return;
+    if (byBasis.has(basis) && byBasis.get(basis) !== predicted) return;
+    byBasis.set(basis, predicted);
+  }
+  if (pending.size && coverage !== 'applicable') return;
+  const voices = [...byBasis].map(([model, value]) => ({ history, model, allowed: [value] }));
+  const shared = sharedRecommendations(history, voices);
+  if (shared.length !== 1) return;
+  return { history, predicted: shared[0]!, supports: voices.length, missing: [...pending],
+    ...(voices.length > 1 ? { rule: 'C15' as const } : {}) };
+}
+
 export function selectionEffect(
   reference: string,
   proposal: string | undefined,

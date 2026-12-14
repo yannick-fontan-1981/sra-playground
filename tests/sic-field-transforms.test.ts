@@ -37,42 +37,63 @@ for (const [rotate, w, h, offset, ink] of [
   [false, 3, 2, 2, 2],
   [true, 2, 4, 5, 6],
 ] as const) {
+  async function propose(partial: boolean) {
+    const frame = Array.from({ length: 48 }, () => Array<number>(48).fill(0));
+    const point = (i: number, j: number) =>
+      [offset + (rotate ? j : i) * 6, offset + (rotate ? i : j) * 7] as const;
+    const values = [
+      [0, 0, 1],
+      [1, 0, 0],
+      [1, 1, 0],
+      [0, 1, 1],
+    ];
+    for (let j = 0; j < (partial ? 6 : 4); j++)
+      for (let i = 0; i < 6; i++) {
+        const [x, y] = point(i, j);
+        const hidden = partial
+          ? (i === 0 && (j === 0 || j === 5)) || (i === 5 && j === 0)
+          : i === 5 && j === 1;
+        for (let a = 0; a < w; a++)
+          for (let b = 0; b < h; b++)
+            frame[y + b]![x + a] = hidden
+              ? 12
+              : ink + values[partial ? Math.min(j, 5 - j) : j]![Math.min(i, 5 - i)]!;
+      }
+    const obs = await measureNativeObservation(
+      {
+        frame_rows: frame,
+        frame_packet: [frame],
+        frame_hash: 'pattern' + rotate,
+        level: 1,
+        levels_completed: 0,
+        state: 'NOT_FINISHED',
+        step_index: 0,
+        available_action_refs: ['ACTION6'],
+      },
+      1,
+      'transfer',
+    );
+    const reader = createSicLearnCorrespondence();
+    const p = await reader.propose(obs, frame, [], 8);
+    assert.ok(p);
+    return { p, point, obs };
+  }
+  test('Only one of three visible relations describes this missing corner ' + rotate, async () => {
+    const { p, point, obs } = await propose(true);
+    assert.deepEqual(p.candidate.point, point(0, 0));
+    assert.deepEqual(p.candidate.source, point(5, 5));
+    assert.deepEqual(p.candidate.hypotheses, ['half_turn']);
+    assert.deepEqual(p.candidate.agreement, {
+      history: obs.observation_ref,
+      predicted: String(ink),
+      supports: 1,
+      missing: ['horizontal', 'vertical'],
+    });
+  });
   test(
     'native correspondence projects an unknown cell from a single surviving reflection ' + rotate,
     async () => {
-      const frame = Array.from({ length: 48 }, () => Array<number>(48).fill(0));
-      const point = (i: number, j: number) =>
-        [offset + (rotate ? j : i) * 6, offset + (rotate ? i : j) * 7] as const;
-      const values = [
-        [0, 0, 1],
-        [1, 0, 0],
-        [1, 1, 0],
-        [0, 1, 1],
-      ];
-      for (let j = 0; j < 4; j++)
-        for (let i = 0; i < 6; i++) {
-          const [x, y] = point(i, j);
-          for (let a = 0; a < w; a++)
-            for (let b = 0; b < h; b++)
-              frame[y + b]![x + a] = i === 5 && j === 1 ? 12 : ink + values[j]![Math.min(i, 5 - i)]!;
-        }
-      const obs = await measureNativeObservation(
-        {
-          frame_rows: frame,
-          frame_packet: [frame],
-          frame_hash: 'pattern' + rotate,
-          level: 1,
-          levels_completed: 0,
-          state: 'NOT_FINISHED',
-          step_index: 0,
-          available_action_refs: ['ACTION6'],
-        },
-        1,
-        'transfer',
-      );
-      const reader = createSicLearnCorrespondence();
-      const p = await reader.propose(obs, frame, [], 8);
-      assert.ok(p);
+      const { p, point, obs } = await propose(false);
       const [x, y] = point(5, 1);
       assert.deepEqual(p.candidate.hypotheses, [rotate ? 'vertical' : 'horizontal']);
       assert.deepEqual(p.candidate.source, point(0, 1));
