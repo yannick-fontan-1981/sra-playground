@@ -5,7 +5,7 @@ import { boardOf, cargoKey, firstCargoMove, routes } from './alignment-explorati
 import { colorName, dominantColor, findVisibleDestinations, type DiscoveryTrial } from './contact-discoveries.ts';
 import { tilePixels, type ExplorationScene } from './contact-exploration.ts';
 import { inferFrameRoleGrid, proposeFrameRoles } from './frame-role-hypotheses.ts';
-import { compileStrategyGraph, resolveStrategyGraph, type StrategyFact } from './strategy-agenda.ts';
+import { explainJointCondition } from './inner-voice-joint-condition.ts';
 
 type Role = 'push' | 'pull';
 type Pattern = readonly number[];
@@ -71,34 +71,11 @@ function matchesWeight(memory: PressureMemory, tile: Pattern): boolean {
     && tile.every((color, i) => color === memory.crate[i] || color === pressureInk);
 }
 
-export const pressureGroupRule = compileStrategyGraph({
-  id: 'test_same_color_pressure_conjunction', version: 1, order: 'FALLBACK',
-  priorities: ['contradicted', 'verified', 'supported'],
-  strategies: {
-    contradicted: [{ fact: 'counterexample', expected: true, label: 'Door disagreed with the all-plates prediction' }],
-    verified: [{ fact: 'openWithAll', expected: true, label: 'Door observed open with every plate held' },
-      { fact: 'everySingletonOmissionClosed', expected: true, label: 'Door observed closed with each plate omitted in turn' }],
-    supported: [{ fact: 'openWithAll', expected: true, label: 'Door observed open with every plate held' },
-      { fact: 'properSubsetClosed', expected: true, label: 'Door observed closed with a nonempty proper subset held' }],
-  },
-}, ['counterexample', 'openWithAll', 'everySingletonOmissionClosed', 'properSubsetClosed']);
-
-/** Observed subsets test the AND rule. Maximal proper subsets establish coverage under monotonicity. */
+function circuitEvidence(plates: number, checks: readonly PressureCheck[]) {
+  return explainJointCondition('circuit', Array.from({length:plates}, (_,i)=>i), checks);
+}
 export function pressureGroupStatus(plates: number, checks: readonly PressureCheck[]) {
-  const fact = ([first, ...rest]: readonly PressureCheck[]): StrategyFact => first
-    ? { value: true, evidence: [first.ref, ...rest.map(check => check.ref)] } : { value: 'unknown' };
-  const counterexamples = checks.filter(check => check.gate !== 'unresolved' && (check.gate === 'open') !== (check.active.length === plates));
-  const closedSubsets = checks.filter(check => check.active.length < plates && check.gate === 'closed');
-  const maximal = closedSubsets.filter(check => check.active.length === plates - 1);
-  const omitted = new Set(maximal.flatMap(check => Array.from({ length: plates }, (_, i) => i).filter(i => !check.active.includes(i))));
-  const facts = {
-    counterexample: fact(counterexamples),
-    openWithAll: fact(checks.filter(check => check.active.length === plates && check.gate === 'open')),
-    properSubsetClosed: fact(closedSubsets.filter(check => check.active.length > 0)),
-    everySingletonOmissionClosed: fact(omitted.size === plates ? maximal : []),
-  };
-  return resolveStrategyGraph({ graph: pressureGroupRule, facts, mode: 'active',
-    planners: { contradicted: () => true, verified: () => true, supported: () => true } }).selected?.id ?? 'hypothesis';
+  return circuitEvidence(plates, checks).status;
 }
 
 function markedSite(box: NativeBox, ink:number|undefined) {
@@ -175,7 +152,7 @@ export function planPressureCircuit(memory: PressureMemory, circuit: PressureCir
   const releases: NonNullable<ReturnType<typeof releaseQuestion>>[] = [];
   const weightedPlates = current.held.map(i => plates[i]!);
   const crates = board.pixels.flatMap((tile, i) => same(tile, memory.crate) || weightedPlates.includes(i) ? [i] : []);
-  const verdict = pressureGroupStatus(plates.length, circuit.checks);
+  const { status: verdict, required } = circuitEvidence(plates.length, circuit.checks);
   if (verdict === 'contradicted' || current.gate === 'unresolved') return null;
   const goals = circuit.goals.map(board.index);
   const dry = new Set([...actors, ...plates, ...crates, ...goals,
@@ -246,9 +223,8 @@ export function planPressureCircuit(memory: PressureMemory, circuit: PressureCir
       && to !== actors[pusher] && !crates.includes(to) && !crates.includes(board.move(from, dir, -1));
     const reachable = routes(board, actors[puller], walk);
     const contrasts = plates.flatMap((plate, omitted) => {
-      const tested = circuit.checks.some(check => check.gate === 'closed' && check.active.length === plates.length - 1
-        && !check.active.includes(omitted));
-      const control = circuit.plates[omitted]!.join(',');
+      const tested = required.some(proof => proof.role === omitted);
+        const control = circuit.plates[omitted]!.join(',');
       const linked = dependencies[omitted]!;
       return board.directions.flatMap(dir => {
         const beside = board.move(plate, dir), retreat = board.move(beside, dir), clearance = board.move(retreat, dir);

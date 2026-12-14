@@ -1,3 +1,4 @@
+import { explainJointCondition, type JointSample } from './inner-voice-joint-condition.ts';
 import { review } from './inner-voice-common.ts';
 import { expectationFor } from './expected-coherences.ts';
 import { compareExperiments, type Forecast, type Context } from './inner-voice-rivals.ts';
@@ -11,10 +12,53 @@ export type PressureGroup = {
   live: Rule[];
   open: boolean;
   proofs: string[];
+  samples: JointSample[];
 };
 export const weighted = (s: RelayState, c: number) => s.actors.includes(c) || s.loads.includes(c);
 const holds = (rule: Rule, state: RelayState) =>
   rule.sites.filter((n) => weighted(state, n)).length >= rule.count;
+function sample(sites: number[], state: RelayState, open: boolean, ref: string): JointSample {
+  return { active: sites.filter((n) => weighted(state, n)), gate: open ? 'open' : 'closed', ref };
+}
+
+// This ranker only applies to the task of sustaining a proven conjunction.
+// Other rules keep their own forecast. Lack of evidence leaves ordinary
+// search available. Never assert that an untried combination succeeded.
+export function crossingRoles(group: PressureGroup, cell: number, state: RelayState, source: string) {
+  const rule = group.live.length === 1 ? group.live[0] : undefined;
+  if (!rule) return;
+  if (rule.count !== group.sites.length) return rule.sites;
+  const evidence = explainJointCondition(String(cell), group.sites, group.samples);
+  if (evidence.status !== 'verified') return;
+  const roles = evidence.required.map((t) => t.role);
+  const missing = roles.filter((c) => !weighted(state, c));
+  const goal = 'cross/' + cell;
+  for (const c of missing) {
+    const site = 'occupied/' + c;
+    if (
+      !expectationFor(
+        'C28',
+        source,
+        ['requiert', goal, site],
+        ['manque', site],
+        ['produit', 'occupy/' + c, site],
+      )
+    )
+      return;
+  }
+  if (!missing.length) {
+    const facts = roles.flatMap((c) => {
+      const actor = state.actors.indexOf(c);
+      const offer = actor >= 0 ? 'actor/' + actor : 'load/' + c;
+      return [
+        ['partie', goal, String(c)],
+        ['offre', offer, String(c)],
+      ];
+    });
+    if (!expectationFor('C07', source, ...facts)) return;
+  }
+  return roles;
+}
 export function groupFor(
   controls: number[],
   state: RelayState,
@@ -33,7 +77,8 @@ export function groupFor(
   for (let count = 1; count < sites.length; count++)
     rules.push({ id: 'atLeast/' + count, sites: [...sites], count });
   const live = rules.filter((r) => holds(r, state) === open);
-  if (live.length) return { sites, live, open, proofs: [source] };
+  if (live.length)
+    return { sites, live, open, proofs: [source], samples: [sample(sites, state, open, source)] };
 }
 export const agreedOpen = (g: PressureGroup, state: RelayState) =>
   g.live.length > 0 && g.live.every((r) => holds(r, state));
@@ -99,7 +144,13 @@ export function revisePressure(
     handled: false,
   }).propose;
   const live = group.live.filter((r) => keep.includes(r.id));
-  return { sites: group.sites, live, open, proofs: [...group.proofs, after] };
+  return {
+    sites: group.sites,
+    live,
+    open,
+    proofs: [...group.proofs, after],
+    samples: [...group.samples, sample(group.sites, actual, open, after)],
+  };
 }
 type Link = { cell: number; group?: PressureGroup };
 // Look only a few commands ahead for an isolated change. Count actor

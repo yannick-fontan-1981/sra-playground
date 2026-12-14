@@ -8,7 +8,7 @@ import {
   type ReleaseTrial,
   type MotionGate,
 } from './motion-transfer.ts';
-import { agreedOpen, pressureTest, pressureRoute, type PressureTest } from './pressure-hypotheses.ts';
+import { crossingRoles, agreedOpen, pressureTest, pressureRoute, type PressureTest } from './pressure-hypotheses.ts';
 import { expectationFor } from './expected-coherences.ts';
 import { review } from './inner-voice-common.ts';
 import type { Forecast } from './inner-voice-rivals.ts';
@@ -277,7 +277,7 @@ function distinguish(source: string, input: string, forecasts: Forecast[]) {
     ...forecasts.map((f) => ['prévoit', f.model, input, f.outcome]),
   );
 }
-function frontier(m: RelayModel, s: RelayState, groups: MotionGate[]) {
+function frontier(m: RelayModel, s: RelayState, groups: MotionGate[], source:string) {
   if (!groups.some((g) => g.group)) return;
   const dist = (a: number, b: number) => Math.abs((a % 64) - (b % 64)) + Math.abs((a >> 6) - (b >> 6));
   const across = (cell: number) => {
@@ -298,7 +298,8 @@ function frontier(m: RelayModel, s: RelayState, groups: MotionGate[]) {
     if (!g.group || g.group.live.length !== 1) continue;
     const other = across(g.cell);
     if (!axes.some((d) => other.has(g.cell + d)) || s.actors.every((n) => other.has(n))) continue;
-    const sites = g.group.live[0]!.sites;
+    const sites = crossingRoles(g.group, g.cell, s, source);
+    if (!sites) continue;
     return {
       accept: (p: RelayState) => p.actors.every((n) => other.has(n)),
       rank: (p: RelayState) =>
@@ -352,7 +353,7 @@ export async function nextMotion(
   if (!m.pending) {
     const search = () =>
       findRelayPlan(model, state, {
-        objective: frontier(model, state, m.gates ?? []),
+        objective: frontier(model, state, m.gates ?? [], source),
         maxNodes: 48000,
         singleStep: true,
         yieldControl: execution?.yieldControl ?? (async () => {}),
