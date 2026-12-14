@@ -148,7 +148,9 @@
 
 **[RS-08L · Prises et déplacements solidaires](rs08l/README.md)** · HDLE passe de zéro à un crédit. L1 en 82 commandes, L2 au plafond de 240. Masquer le blocage change le choix au geste 5. Au L2, une prise change de côté au geste 138.
 
-**Priorité · RS-08M** · Tester la rotation d’une prise sur un support marqué, vérifier les effets par contraste et recalculer le trajet. Viser HDLE L2 depuis L1. Conserver la deuxième dépendance de SS15 L4 comme cible.
+**[RS-08M · Réviser les prises et préserver les cibles](rs08m/README.md)** · HDLE L1 identique en 82 gestes puis L2 en 56. Le geste 5 révèle une rotation, le 12 une prise supplémentaire. Retirer la mémoire des mouvements, la rotation ou la cible change respectivement les gestes 1, 6 et 22.
+
+**Priorité · RS-08N** · Distinguer motif porté et support fixe, puis réévaluer les rôles de plusieurs acteurs. Viser HDLE L3 en continu depuis L1 avec contrôle des deux acquis. Garder SS15 L4 comme cible indépendante.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

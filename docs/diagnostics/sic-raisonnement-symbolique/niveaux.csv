@@ -104,3 +104,5 @@
 "SS13","4","Comment départager les conditions de plusieurs appuis ?","7e21cc687","hors mesure","","","SS13-RS08K-actif","crédité","32","","Passage sous appui puis quatrième crédit","Comparer prise et mouvement indépendant"
 "HDLE","1","Quand un appendice permet-il une prise ?","8bb948de5","plafond atteint","240","240","HDLE-RS08L-actif","crédité","82","","Premier crédit avec prises et entraide","Tester une rotation de prise"
 "HDLE","2","Quand un appendice permet-il une prise ?","8bb948de5","hors mesure","","","HDLE-RS08L-actif","plafond atteint","240","","Départ indépendant puis aucune route, orientation variable observée","Tester une rotation de prise"
+"HDLE","1","Quand une prise change-t-elle de côté ?","ca91a8a25","crédité","82","82","HDLE-RS08M-actif","crédité","82","0","Trace et tickets inchangés","Reconnaître un corps à motif interne"
+"HDLE","2","Quand une prise change-t-elle de côté ?","ca91a8a25","plafond atteint","240","322","HDLE-RS08M-actif","crédité","56","","Neuf rotations, une extension et trois destinations atteintes","Reconnaître un corps à motif interne"
