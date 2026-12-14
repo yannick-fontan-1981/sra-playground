@@ -34,14 +34,14 @@ Les [28 prédicats natifs](../../../src/sic/coherence-library.ts) existent. Les 
 | C18 · Compensation | Deux contributions jouent sur une même grandeur bornée et l’une peut varier. | — | — | Autre ressource libérable dans les modèles. Retrait de la compensation seul à faire. |
 | C19 · Substitution | Un corps occupe un contact et un autre corps de gabarit compatible est visible. | — | — | La relève est observée. L’interchangeabilité au même coût et avec le même effet reste ouverte. |
 | C20 · Équivalence fonctionnelle | Deux formes différentes offrent la même interface observable. | — | 3 | SS15 L3 en 49 gestes. Sans extension à la charge, aucun trajet trouvé. Une règle directe aussi informée égale le pilote. |
-| C21 · Composition | La sortie possible d’une opération correspond à l’entrée d’une autre. | — | — | Suivi de la préparation à son usage sur CGWL, SS15 et HOLE dans R. Mesure rétrospective. |
+| C21 · Composition | La sortie possible d’une opération correspond à l’entrée d’une autre. | — | — | Suivi d’usage dans R. Une sélection avant usage dépend de C21 et C28 sur HOLE L2 et L3 dans 06C. |
 | C22 · Propagation | Une impulsion est plausible et un chemin de contact prolonge sa direction vers une cible distincte. | — | — | La déviation est indispensable au premier échange de SS15 L3. Le rôle propre de C22 reste à isoler. |
 | C23 · Synchronisation | Deux conditions variables distinctes concernent le même événement. | — | — | Y teste deux occupations simultanées sur SS13 L5. Une fenêtre temporelle reste à isoler. |
 | C24 · Provenance | Un fait a une source identifiée et une utilisation ultérieure est possible. | Oui | — | Retraits contrôlés sur LP85. Les preuves du geste 2 de V sont réinjectées dans le plan suivant. |
-| C25 · Persistance conditionnelle | Un effet actif coexiste avec une condition active dont on peut provoquer la fin. | Oui | 1 | Retrait historique sur ONDE. Le pilote surveille le maintien du support. Il reste à faire varier cette seule condition. |
+| C25 · Persistance conditionnelle | Un effet actif coexiste avec une condition active dont on peut provoquer la fin. | Oui | 1 | Retrait sur ONDE. Sur HOLE L4 et L6, le retrait de C25 suspend la préférence pour peindre avant de changer de couleur. |
 | C26 · Déblocage | Un accès est indisponible et une commande modifiable porte un indice lié à cet accès. | — | — | Passage de SS13 L4 en 31 gestes. Retirer le passage épuise la recherche. Son contrôle physique reste à éprouver. |
 | C27 · Minimalité | Un même ensemble comporte une relation satisfaite et une relation insatisfaite. | — | — | Les retraits identifient des dépendances. Suffisance du sous-ensemble minimal après transfert à démontrer. |
-| C28 · Hiérarchie des contraintes | Une opération envisagée requiert une condition manquante qu’une autre opération pourrait produire. | — | — | R distingue une préparation manquante d’une simple composition. Sur HOLE, 46 usages vérifiés. Effet individuel sur le choix à isoler. |
+| C28 · Hiérarchie des contraintes | Une opération envisagée requiert une condition manquante qu’une autre opération pourrait produire. | — | — | R relève 46 usages sur HOLE. En 06C le retrait de C28 suspend la préférence de préparation sur HOLE L2 et L3. |
 
 Sources complémentaires · [Revue K.7](rs05k7/coherences.csv) · [Essais K.3](rs05k3/RESULTATS.md) · [Arbitrage M](rs05m/README.md) · [Réemploi O](rs05o/README.md) · [Usages R](rs05r/README.md) · [Hypothèses V](rs05v/README.md) · [Tables X](rs05x/README.md) · [Expérience Y](rs05y/README.md)
 
@@ -57,6 +57,10 @@ Les [26 opérations](rs05k7/operations.md) sont décomposées en onze bases et q
 | Attribuer dans le temps · P09, P19, P22, P21, P23, P25 | Réception et préparation suivies jusqu’à leur usage dans [R](rs05r/README.md). | Isoler délai, fenêtre, réaction autonome et effet différé. C’est la famille la moins éprouvée en décision active. |
 | Décider de l’utilité · P31, P02, P27 | Après le test sur SS10 L2, annuler économise 29 gestes face à la réparation. Le passage direct reste préférable. | Évaluer la pertinence du test avant de le payer et le progrès intermédiaire réel. |
 | Calculs communs · P01, P15, P17, P28, P30, P32 | Départage, accès, composition, interruption, qualification du retour, valeur de l’information. [P](rs05p/README.md), [Q](rs05q/README.md) et [T](rs05t/README.md) remplacent des calculs spécifiques. | Appliquer les mêmes responsabilités aux nouvelles scènes et mesurer les régressions avant retrait des adaptateurs. |
+
+## Contrôles jusqu’au crédit
+
+Les [expériences appariées](rs06a/README.md) de P29 et les révisions de P26 portent sur 404 cas lisibles parmi les 720 niveaux des 111 jeux. Sur neuf paires de DICO et HOLE, la préférence commune conserve mieux les deux effets que la règle simple. Sur ces neuf cas, [chaque ordre fixe garde sept crédits](rs06b/README.md). Les [22 retraits de 06C](rs06c/README.md) montrent pourquoi deux préparations doivent précéder leur usage et deux autres être différées. La règle informée choisit le même ordre. Les mesures actives du tableau proviennent toujours du comparatif P. Cette campagne de paires ne le remplace pas.
 
 ## Critère de décision pour la suite
 

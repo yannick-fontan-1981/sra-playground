@@ -22,7 +22,11 @@
 
 **[RS-05Y · Activer une relation à deux contrôles](rs05y/README.md)** · SS13 L5 atteint au geste 313 depuis L1, en 38 gestes après les 275 protégés. Le dessin change au cinquième geste, les deux charges prennent la relève au sixième. Les deux acteurs passent. Le témoin direct informé rejoint le pilote en simulation. [31 crédits en 1 549 gestes sur les sept parcours](rs05y/niveaux.csv).
 
-**Objectif suivant · RS-05Z** · Geler le calcul de départage et de révision avant transfert hors Sinking Star. Vérifier si le facteur discriminant change le choix face au contrôle direct informé. Garder séparées la découverte du motif et la décision.
+**[RS-05Z](rs05z/README.md) et [RS-06A](rs06a/README.md) · Réfutation locale et mémoire de préférence** · Huit occasions perdues par généralisation excessive, retrouvées après correction. Sur 111 jeux et 720 niveaux du catalogue, 404 comparaisons admises et 47 préférences modifiées face à la règle simple. Neuf gains visuels, tous sur DICO et HOLE. Aucun gain face au témoin informé. [Détail par jeu](rs06a/jeux.csv).
+
+**[RS-06B](rs06b/README.md) et [RS-06C](rs06c/README.md) · Contrôler le crédit et son prérequis** · Sur les neuf cas, chaque ordre fixe conserve sept crédits. Sur les quatre cas de HOLE, C21 et C28 identifient les deux sélections nécessaires et C25 les deux usages à préserver. Le témoin qui connaît le réglage et le besoin choisit également les quatre bons ordres. Aucun gain de niveau. Les cinq cas DICO n’ont pas de préférence fondée sur une palette.
+
+**Objectif suivant · RS-06D** · Sur DICO L6, localiser la cause des 37 gestes. Comparer le calcul commun de séparation des hypothèses au classement spécialisé. Conserver les cinq crédits précédents, éprouver le retrait des preuves distinctives et mesurer la portée sur les autres stratégies concernées.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 
