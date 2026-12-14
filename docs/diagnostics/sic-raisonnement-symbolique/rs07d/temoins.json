@@ -1,0 +1,1343 @@
+{
+  "reference": "06eee9b9aede30df9666006a39d6e04581a64dba",
+  "controls": [
+    {
+      "code": "SYME",
+      "prefix": "7e7a9f390451b705beac8689a7a20c396a6d1870888aa07c73bdc57e17dc8f86",
+      "actions": 9,
+      "local": []
+    },
+    {
+      "code": "CONN",
+      "prefix": "2defa1d30eb4cf6a75433f78ddd650dd7b07f9103727741e3b683473269813dc",
+      "actions": 8,
+      "local": [
+        {
+          "at": 6,
+          "id": "C02",
+          "selected": "ACTION6:49,15",
+          "without": "ACTION6:20,15",
+          "candidates": 4
+        },
+        {
+          "at": 7,
+          "id": "C02",
+          "selected": "ACTION6:20,43",
+          "without": "ACTION6:20,15",
+          "candidates": 4
+        },
+        {
+          "at": 8,
+          "id": "C02",
+          "selected": "ACTION6:52,43",
+          "without": "ACTION6:20,15",
+          "candidates": 4
+        }
+      ]
+    },
+    {
+      "code": "UPST",
+      "prefix": "9e67c4eaf123d84beec65df9c2001f8d6b4acb70b8a0f9bce3eeb9a1a2e78f43",
+      "actions": 18,
+      "local": [
+        {
+          "at": 16,
+          "id": "C20",
+          "selected": "ACTION6:8,31",
+          "without": "ACTION6:21,10",
+          "candidates": 4
+        },
+        {
+          "at": 17,
+          "id": "C20",
+          "selected": "ACTION6:42,11",
+          "without": "ACTION6:7,31",
+          "candidates": 2
+        }
+      ]
+    }
+  ],
+  "total": 3844,
+  "witnesses": [
+    {
+      "lot": "06Z",
+      "base": "COMB",
+      "question": {
+        "id": "C01",
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:71b21a301a92f194",
+        "status": "possible",
+        "evidence": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:71b21a301a92f194",
+            "terms": [
+              "marque",
+              "19,15,29,25",
+              "ink/9"
+            ]
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:71b21a301a92f194",
+            "terms": [
+              "marque",
+              "22,46,30,48",
+              "ink/9"
+            ]
+          }
+        ],
+        "probe": [
+          "varier",
+          "19,15,29,25"
+        ],
+        "forecasts": [
+          [
+            "réponseLiée",
+            "22,46,30,48",
+            "19,15,29,25"
+          ]
+        ]
+      },
+      "count": 84
+    },
+    {
+      "lot": "07D",
+      "base": "CONN",
+      "question": {
+        "id": "C02",
+        "source": "472c6fb7e2b88617:ACTION6,ACTION7",
+        "status": "possible",
+        "evidence": [
+          {
+            "source": "472c6fb7e2b88617:ACTION6,ACTION7",
+            "terms": [
+              "répétition",
+              "11/2/2/3/-1/0"
+            ]
+          },
+          {
+            "source": "472c6fb7e2b88617:ACTION6,ACTION7",
+            "terms": [
+              "place",
+              "11/2/2/3/-1/0",
+              "47,22"
+            ]
+          },
+          {
+            "source": "472c6fb7e2b88617:ACTION6,ACTION7",
+            "terms": [
+              "vide",
+              "47,22"
+            ]
+          }
+        ],
+        "probe": [
+          "compléter",
+          "47,22",
+          "11/2/2/3/-1/0"
+        ],
+        "forecasts": [
+          [
+            "motifRétabli",
+            "11/2/2/3/-1/0",
+            "47,22"
+          ]
+        ]
+      },
+      "count": 12
+    },
+    {
+      "lot": "07D",
+      "base": "SYME",
+      "question": {
+        "id": "C03",
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:a8e7722fbd6f8241",
+        "status": "possible",
+        "evidence": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:a8e7722fbd6f8241",
+            "terms": [
+              "axe",
+              "horizontal"
+            ]
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:a8e7722fbd6f8241",
+            "terms": [
+              "horsAxe",
+              "5,3",
+              "horizontal"
+            ]
+          }
+        ],
+        "probe": [
+          "sonderReflet",
+          "5,3",
+          "horizontal"
+        ],
+        "forecasts": [
+          [
+            "correspondantRéfléchi",
+            "5,3",
+            "horizontal"
+          ]
+        ]
+      },
+      "count": 8
+    },
+    {
+      "lot": "06V",
+      "base": "HANO",
+      "question": {
+        "id": "C04",
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:b98de996d71bd158",
+        "status": "possible",
+        "evidence": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:b98de996d71bd158",
+            "terms": [
+              "mesuré",
+              "piece/0/1",
+              "width",
+              "7"
+            ]
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:b98de996d71bd158",
+            "terms": [
+              "transformation",
+              "transfer/0",
+              "piece/0/1"
+            ]
+          }
+        ],
+        "probe": [
+          "appliquer",
+          "transfer/0",
+          "piece/0/1"
+        ],
+        "forecasts": [
+          [
+            "valeurConservée",
+            "piece/0/1",
+            "width",
+            "7"
+          ]
+        ]
+      },
+      "count": 552
+    },
+    {
+      "lot": "06W",
+      "base": "GARE",
+      "question": {
+        "id": "C05",
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:17:frame:a88fda3980a83ded",
+        "status": "possible",
+        "evidence": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:17:frame:a88fda3980a83ded",
+            "terms": [
+              "bout",
+              "3,2",
+              "4,2"
+            ]
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:17:frame:a88fda3980a83ded",
+            "terms": [
+              "départ",
+              "4,2",
+              "4,2"
+            ]
+          }
+        ],
+        "probe": [
+          "parcourir",
+          "3,2",
+          "4,2"
+        ],
+        "forecasts": [
+          [
+            "franchissement",
+            "3,2",
+            "4,2"
+          ]
+        ]
+      },
+      "count": 249
+    },
+    {
+      "lot": "06V",
+      "base": "HANO",
+      "question": {
+        "id": "C06",
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:b4d48b14e12cfd69",
+        "status": "possible",
+        "evidence": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:b4d48b14e12cfd69",
+            "terms": [
+              "vise",
+              "piece/0/0",
+              "support/2/0"
+            ]
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:b4d48b14e12cfd69",
+            "terms": [
+              "vise",
+              "piece/1/0",
+              "support/2/0"
+            ]
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:b4d48b14e12cfd69",
+            "terms": [
+              "ressourceDélimitée",
+              "support/2/0"
+            ]
+          }
+        ],
+        "probe": [
+          "ajouterOccupant",
+          "piece/1/0",
+          "support/2/0",
+          "piece/0/0"
+        ],
+        "forecasts": [
+          [
+            "occupationExclusive",
+            "piece/0/0",
+            "piece/1/0",
+            "support/2/0"
+          ]
+        ]
+      },
+      "count": 374
+    },
+    {
+      "lot": "06X",
+      "base": "SMLP",
+      "question": {
+        "id": "C07",
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:63772d1746311d0c",
+        "status": "possible",
+        "evidence": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:63772d1746311d0c",
+            "terms": [
+              "partie",
+              "receiver/56,34",
+              "arrival/9"
+            ]
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:63772d1746311d0c",
+            "terms": [
+              "partie",
+              "receiver/56,34",
+              "arrival/12"
+            ]
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:63772d1746311d0c",
+            "terms": [
+              "offre",
+              "route/12,26",
+              "arrival/9"
+            ]
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:63772d1746311d0c",
+            "terms": [
+              "offre",
+              "route/12,42",
+              "arrival/12"
+            ]
+          }
+        ],
+        "probe": [
+          "combiner",
+          "route/12,26",
+          "route/12,42"
+        ],
+        "forecasts": [
+          [
+            "résultatConjoint",
+            "receiver/56,34",
+            "route/12,26",
+            "route/12,42"
+          ]
+        ]
+      },
+      "count": 378
+    },
+    {
+      "lot": "07A/corrected",
+      "base": "full.json",
+      "question": {
+        "id": "C08",
+        "source": "sra-v6-91935bf5-1b22-4a2f-bacd-7ba136747300:epoch:2:revision:74:frame:97b6b03984aedadd",
+        "status": "possible",
+        "evidence": [
+          {
+            "source": "sra-v6-91935bf5-1b22-4a2f-bacd-7ba136747300:epoch:2:revision:74:frame:97b6b03984aedadd",
+            "terms": [
+              "commande",
+              "11,38,13,40"
+            ]
+          },
+          {
+            "source": "sra-v6-91935bf5-1b22-4a2f-bacd-7ba136747300:epoch:2:revision:74:frame:97b6b03984aedadd",
+            "terms": [
+              "variable",
+              "41,29,43,31"
+            ]
+          },
+          {
+            "source": "sra-v6-91935bf5-1b22-4a2f-bacd-7ba136747300:epoch:2:revision:74:frame:97b6b03984aedadd",
+            "terms": [
+              "marque",
+              "11,38,13,40",
+              "ink/7"
+            ]
+          },
+          {
+            "source": "sra-v6-91935bf5-1b22-4a2f-bacd-7ba136747300:epoch:2:revision:74:frame:97b6b03984aedadd",
+            "terms": [
+              "marque",
+              "41,29,43,31",
+              "ink/7"
+            ]
+          }
+        ],
+        "probe": [
+          "comparerAppuiEtRelâchement",
+          "11,38,13,40"
+        ],
+        "forecasts": [
+          [
+            "actifSousAppui",
+            "41,29,43,31"
+          ],
+          [
+            "inactifSousAppui",
+            "41,29,43,31"
+          ],
+          [
+            "inchangé",
+            "41,29,43,31"
+          ]
+        ]
+      },
+      "count": 152
+    },
+    {
+      "lot": "06U",
+      "base": "KEYD-updated",
+      "question": {
+        "id": "C09",
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:43:frame:d849c5888efacb95",
+        "status": "possible",
+        "evidence": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:43:frame:d849c5888efacb95",
+            "terms": [
+              "nouvelAccès",
+              "site/14"
+            ]
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:43:frame:d849c5888efacb95",
+            "terms": [
+              "interaction",
+              "ACTION5",
+              "site/14"
+            ]
+          }
+        ],
+        "probe": [
+          "appliquer",
+          "ACTION5",
+          "site/14"
+        ],
+        "forecasts": [
+          [
+            "effetUtile",
+            "ACTION5",
+            "site/14"
+          ]
+        ]
+      },
+      "count": 102
+    },
+    {
+      "lot": "07D",
+      "base": "SYME",
+      "question": {
+        "id": "C10",
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:c3a4f5719a73eaa2",
+        "status": "possible",
+        "evidence": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:c3a4f5719a73eaa2",
+            "terms": [
+              "acquis",
+              "sic-need:97831c94e4e596df89cc3c2bda26dfa99b010eb53dfec2fd04160091dabedced",
+              "11,21"
+            ]
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:c3a4f5719a73eaa2",
+            "terms": [
+              "reste",
+              "sic-need:97831c94e4e596df89cc3c2bda26dfa99b010eb53dfec2fd04160091dabedced",
+              "11,33"
+            ]
+          }
+        ],
+        "probe": [
+          "poursuivre",
+          "11,33"
+        ],
+        "forecasts": [
+          [
+            "acquisMaintenu",
+            "sic-need:97831c94e4e596df89cc3c2bda26dfa99b010eb53dfec2fd04160091dabedced",
+            "11,21"
+          ]
+        ]
+      },
+      "count": 28
+    },
+    {
+      "lot": "06Z",
+      "base": "COMB",
+      "question": {
+        "id": "C11",
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:71b21a301a92f194",
+        "status": "possible",
+        "evidence": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:71b21a301a92f194",
+            "terms": [
+              "intervention",
+              "ACTION1",
+              "[\"sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:a188f019a6b99b2b\",\"sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:71b21a301a92f194\"]"
+            ]
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:71b21a301a92f194",
+            "terms": [
+              "changement",
+              "[0,4,9]",
+              "[\"sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:a188f019a6b99b2b\",\"sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:71b21a301a92f194\"]"
+            ]
+          }
+        ],
+        "probe": [
+          "répéter",
+          "ACTION1"
+        ],
+        "forecasts": [
+          [
+            "réponseLiée",
+            "[0,4,9]",
+            "ACTION1"
+          ]
+        ]
+      },
+      "count": 85
+    },
+    {
+      "lot": "06X",
+      "base": "SMLP",
+      "question": {
+        "id": "C12",
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:33:frame:b45bcd1c39abbb3d",
+        "status": "possible",
+        "evidence": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:33:frame:b45bcd1c39abbb3d",
+            "terms": [
+              "succession",
+              "at/12",
+              "advance/12",
+              "3",
+              "0-3"
+            ]
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:33:frame:b45bcd1c39abbb3d",
+            "terms": [
+              "succession",
+              "at/12",
+              "advance/12",
+              "3",
+              "3-6"
+            ]
+          }
+        ],
+        "probe": [
+          "attendreDepuis",
+          "at/12",
+          "3"
+        ],
+        "forecasts": [
+          [
+            "phase",
+            "advance/12"
+          ]
+        ]
+      },
+      "count": 10
+    },
+    {
+      "lot": "06Z",
+      "base": "COMB",
+      "question": {
+        "id": "C13",
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:71b21a301a92f194",
+        "status": "possible",
+        "evidence": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:71b21a301a92f194",
+            "terms": [
+              "prévoit",
+              "selective",
+              "ACTION6:38,20",
+              "stable"
+            ]
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:71b21a301a92f194",
+            "terms": [
+              "prévoit",
+              "coupled",
+              "ACTION6:38,20",
+              "changed"
+            ]
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:71b21a301a92f194",
+            "terms": [
+              "disponible",
+              "ACTION6:38,20"
+            ]
+          }
+        ],
+        "probe": [
+          "essayer",
+          "ACTION6:38,20"
+        ],
+        "forecasts": [
+          [
+            "départage",
+            "selective",
+            "coupled",
+            "ACTION6:38,20"
+          ]
+        ]
+      },
+      "count": 84
+    },
+    {
+      "lot": "06X",
+      "base": "SMLP",
+      "question": {
+        "id": "C14",
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:63772d1746311d0c",
+        "status": "possible",
+        "evidence": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:63772d1746311d0c",
+            "terms": [
+              "critère",
+              "receiver/56,34",
+              "arrival/9"
+            ]
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:63772d1746311d0c",
+            "terms": [
+              "critère",
+              "receiver/56,34",
+              "arrival/12"
+            ]
+          }
+        ],
+        "probe": [
+          "satisfaireEnsemble",
+          "arrival/9",
+          "arrival/12"
+        ],
+        "forecasts": [
+          [
+            "crédit",
+            "receiver/56,34"
+          ]
+        ]
+      },
+      "count": 378
+    },
+    {
+      "lot": "06S",
+      "base": "MIND",
+      "question": {
+        "id": "C15",
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:5c7fc6d05dd7864d",
+        "status": "possible",
+        "evidence": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:5c7fc6d05dd7864d",
+            "terms": [
+              "recommande",
+              "sequence",
+              "0"
+            ]
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:5c7fc6d05dd7864d",
+            "terms": [
+              "recommande",
+              "column",
+              "0"
+            ]
+          }
+        ],
+        "probe": [
+          "essayer",
+          "0"
+        ],
+        "forecasts": [
+          [
+            "compatibleAvec",
+            "sequence",
+            "column",
+            "0"
+          ]
+        ]
+      },
+      "count": 36
+    },
+    {
+      "lot": "06W",
+      "base": "GARE",
+      "question": {
+        "id": "C16",
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:18:frame:41452557d7091791",
+        "status": "possible",
+        "evidence": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:18:frame:41452557d7091791",
+            "terms": [
+              "effet",
+              "train/3",
+              "train/2"
+            ]
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:18:frame:41452557d7091791",
+            "terms": [
+              "peutAgir",
+              "train/2"
+            ]
+          }
+        ],
+        "probe": [
+          "solliciter",
+          "train/2"
+        ],
+        "forecasts": [
+          [
+            "effet",
+            "train/2",
+            "train/3"
+          ]
+        ]
+      },
+      "count": 21
+    },
+    {
+      "lot": "06W",
+      "base": "SKBN-shared",
+      "question": {
+        "id": "C17",
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:b72b22cb3b82751b",
+        "status": "possible",
+        "evidence": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:b72b22cb3b82751b",
+            "terms": [
+              "transition",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:397457b492afea44",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:b72b22cb3b82751b",
+              "ACTION4"
+            ]
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:b72b22cb3b82751b",
+            "terms": [
+              "opposé",
+              "ACTION4",
+              "ACTION3"
+            ]
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:b72b22cb3b82751b",
+            "terms": [
+              "disponible",
+              "ACTION3"
+            ]
+          }
+        ],
+        "probe": [
+          "essayer",
+          "ACTION3"
+        ],
+        "forecasts": [
+          [
+            "étatRestauré",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:397457b492afea44"
+          ]
+        ]
+      },
+      "count": 103
+    },
+    {
+      "lot": "06V",
+      "base": "RECR",
+      "question": {
+        "id": "C18",
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:ab64dbea5804edba",
+        "status": "possible",
+        "evidence": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:ab64dbea5804edba",
+            "terms": [
+              "contribue",
+              "quota",
+              "allocation"
+            ]
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:ab64dbea5804edba",
+            "terms": [
+              "contribue",
+              "queue",
+              "allocation"
+            ]
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:ab64dbea5804edba",
+            "terms": [
+              "borne",
+              "allocation"
+            ]
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:ab64dbea5804edba",
+            "terms": [
+              "variable",
+              "quota"
+            ]
+          }
+        ],
+        "probe": [
+          "varier",
+          "quota"
+        ],
+        "forecasts": [
+          [
+            "compensation",
+            "queue",
+            "allocation"
+          ]
+        ]
+      },
+      "count": 133
+    },
+    {
+      "lot": "06V",
+      "base": "HANO",
+      "question": {
+        "id": "C19",
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:b4d48b14e12cfd69",
+        "status": "possible",
+        "evidence": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:b4d48b14e12cfd69",
+            "terms": [
+              "contact",
+              "support/0/0"
+            ]
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:b4d48b14e12cfd69",
+            "terms": [
+              "occupe",
+              "piece/0/0",
+              "support/0/0"
+            ]
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:b4d48b14e12cfd69",
+            "terms": [
+              "compatible",
+              "piece/1/0",
+              "support/0/0"
+            ]
+          }
+        ],
+        "probe": [
+          "remplacer",
+          "piece/0/0",
+          "piece/1/0",
+          "support/0/0"
+        ],
+        "forecasts": [
+          [
+            "fonctionMaintenue",
+            "support/0/0"
+          ],
+          [
+            "fonctionPerdue",
+            "support/0/0"
+          ]
+        ]
+      },
+      "count": 122
+    },
+    {
+      "lot": "07D",
+      "base": "UPST",
+      "question": {
+        "id": "C20",
+        "source": "28dbfb60e730bebb:ACTION6,ACTION7",
+        "status": "possible",
+        "evidence": [
+          {
+            "source": "28dbfb60e730bebb:ACTION6,ACTION7",
+            "terms": [
+              "forme",
+              "ACTION6:21,11",
+              "1x2"
+            ]
+          },
+          {
+            "source": "28dbfb60e730bebb:ACTION6,ACTION7",
+            "terms": [
+              "forme",
+              "ACTION6:8,31",
+              "2x1"
+            ]
+          },
+          {
+            "source": "28dbfb60e730bebb:ACTION6,ACTION7",
+            "terms": [
+              "interface",
+              "ACTION6:21,11",
+              "13/1/2"
+            ]
+          },
+          {
+            "source": "28dbfb60e730bebb:ACTION6,ACTION7",
+            "terms": [
+              "interface",
+              "ACTION6:8,31",
+              "13/1/2"
+            ]
+          }
+        ],
+        "probe": [
+          "comparer",
+          "ACTION6:21,11",
+          "ACTION6:8,31",
+          "13/1/2"
+        ],
+        "forecasts": [
+          [
+            "effetsÉquivalents",
+            "ACTION6:21,11",
+            "ACTION6:8,31",
+            "13/1/2"
+          ]
+        ]
+      },
+      "count": 6
+    },
+    {
+      "lot": "06U",
+      "base": "KEYD-updated",
+      "question": {
+        "id": "C21",
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:43:frame:d849c5888efacb95",
+        "status": "possible",
+        "evidence": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:43:frame:d849c5888efacb95",
+            "terms": [
+              "produit",
+              "ACTION5/14",
+              "slot/1"
+            ]
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:43:frame:d849c5888efacb95",
+            "terms": [
+              "requiert",
+              "gate/0",
+              "slot/1"
+            ]
+          }
+        ],
+        "probe": [
+          "enchaîner",
+          "ACTION5/14",
+          "gate/0"
+        ],
+        "forecasts": [
+          [
+            "suitePossible",
+            "ACTION5/14",
+            "gate/0"
+          ]
+        ]
+      },
+      "count": 92
+    },
+    {
+      "lot": "06W",
+      "base": "SK48",
+      "question": {
+        "id": "C22",
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:52:frame:4dabd34f4c59f812",
+        "status": "possible",
+        "evidence": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:52:frame:4dabd34f4c59f812",
+            "terms": [
+              "impulsionPossible",
+              "actor/3,3",
+              "ACTION3"
+            ]
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:52:frame:4dabd34f4c59f812",
+            "terms": [
+              "contactOrienté",
+              "actor/3,3",
+              "body/2,3",
+              "ACTION3"
+            ]
+          }
+        ],
+        "probe": [
+          "déclencher",
+          "actor/3,3",
+          "ACTION3"
+        ],
+        "forecasts": [
+          [
+            "transmission",
+            "actor/3,3",
+            "body/2,3",
+            "ACTION3"
+          ],
+          [
+            "effetLocal",
+            "actor/3,3",
+            "body/2,3",
+            "ACTION3"
+          ]
+        ]
+      },
+      "count": 107
+    },
+    {
+      "lot": "06X",
+      "base": "SMLP",
+      "question": {
+        "id": "C23",
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:63772d1746311d0c",
+        "status": "possible",
+        "evidence": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:63772d1746311d0c",
+            "terms": [
+              "condition",
+              "receiver/56,34",
+              "arrival/9"
+            ]
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:63772d1746311d0c",
+            "terms": [
+              "condition",
+              "receiver/56,34",
+              "arrival/12"
+            ]
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:63772d1746311d0c",
+            "terms": [
+              "variable",
+              "arrival/9"
+            ]
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:63772d1746311d0c",
+            "terms": [
+              "variable",
+              "arrival/12"
+            ]
+          }
+        ],
+        "probe": [
+          "faireCoïncider",
+          "arrival/9",
+          "arrival/12"
+        ],
+        "forecasts": [
+          [
+            "déclenchement",
+            "receiver/56,34"
+          ]
+        ]
+      },
+      "count": 378
+    },
+    {
+      "lot": "06Z",
+      "base": "COMB",
+      "question": {
+        "id": "C24",
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:71b21a301a92f194",
+        "status": "possible",
+        "evidence": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:71b21a301a92f194",
+            "terms": [
+              "origine",
+              "[\"axis\",0,9]",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:71b21a301a92f194"
+            ]
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:71b21a301a92f194",
+            "terms": [
+              "utilisation",
+              "ACTION6:38,20",
+              "[\"axis\",0,9]"
+            ]
+          }
+        ],
+        "probe": [
+          "réutiliser",
+          "ACTION6:38,20",
+          "[\"axis\",0,9]"
+        ],
+        "forecasts": [
+          [
+            "dépendDeSource",
+            "ACTION6:38,20",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:71b21a301a92f194"
+          ]
+        ]
+      },
+      "count": 85
+    },
+    {
+      "lot": "07A/corrected",
+      "base": "full.json",
+      "question": {
+        "id": "C25",
+        "source": "sra-v6-91935bf5-1b22-4a2f-bacd-7ba136747300:epoch:2:revision:120:frame:f854757928b8bcbb",
+        "status": "possible",
+        "evidence": [
+          {
+            "source": "sra-v6-91935bf5-1b22-4a2f-bacd-7ba136747300:epoch:2:revision:120:frame:f854757928b8bcbb",
+            "terms": [
+              "actif",
+              "41,29,43,31"
+            ]
+          },
+          {
+            "source": "sra-v6-91935bf5-1b22-4a2f-bacd-7ba136747300:epoch:2:revision:120:frame:f854757928b8bcbb",
+            "terms": [
+              "actif",
+              "11,38,13,40"
+            ]
+          },
+          {
+            "source": "sra-v6-91935bf5-1b22-4a2f-bacd-7ba136747300:epoch:2:revision:120:frame:f854757928b8bcbb",
+            "terms": [
+              "libérable",
+              "11,38,13,40"
+            ]
+          },
+          {
+            "source": "sra-v6-91935bf5-1b22-4a2f-bacd-7ba136747300:epoch:2:revision:120:frame:f854757928b8bcbb",
+            "terms": [
+              "indiceLien",
+              "11,38,13,40",
+              "41,29,43,31"
+            ]
+          }
+        ],
+        "probe": [
+          "relâcher",
+          "11,38,13,40"
+        ],
+        "forecasts": [
+          [
+            "désactivation",
+            "41,29,43,31"
+          ],
+          [
+            "maintien",
+            "41,29,43,31"
+          ]
+        ]
+      },
+      "count": 25
+    },
+    {
+      "lot": "06U",
+      "base": "KEYD-updated",
+      "question": {
+        "id": "C26",
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:60:frame:8c863fe7d4af4494",
+        "status": "possible",
+        "evidence": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:60:frame:8c863fe7d4af4494",
+            "terms": [
+              "bloqué",
+              "gate/7"
+            ]
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:60:frame:8c863fe7d4af4494",
+            "terms": [
+              "commande",
+              "ACTION1"
+            ]
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:60:frame:8c863fe7d4af4494",
+            "terms": [
+              "indiceLien",
+              "ACTION1",
+              "gate/7"
+            ]
+          }
+        ],
+        "probe": [
+          "varier",
+          "ACTION1"
+        ],
+        "forecasts": [
+          [
+            "praticable",
+            "gate/7"
+          ],
+          [
+            "impraticable",
+            "gate/7"
+          ]
+        ]
+      },
+      "count": 196
+    },
+    {
+      "lot": "07D",
+      "base": "SYME",
+      "question": {
+        "id": "C27",
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:a8e7722fbd6f8241",
+        "status": "possible",
+        "evidence": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:a8e7722fbd6f8241",
+            "terms": [
+              "satisfaite",
+              "[[5,11,17,23,29,35,41,47,53],[3,9,15,21,27,33,39,45,51],[5,5]]",
+              "5,27"
+            ]
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:a8e7722fbd6f8241",
+            "terms": [
+              "insatisfaite",
+              "[[5,11,17,23,29,35,41,47,53],[3,9,15,21,27,33,39,45,51],[5,5]]",
+              "53,27"
+            ]
+          }
+        ],
+        "probe": [
+          "corriger",
+          "53,27"
+        ],
+        "forecasts": [
+          [
+            "préserve",
+            "5,27"
+          ]
+        ]
+      },
+      "count": 2
+    },
+    {
+      "lot": "06U",
+      "base": "KEYD-updated",
+      "question": {
+        "id": "C28",
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:43:frame:d849c5888efacb95",
+        "status": "possible",
+        "evidence": [
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:43:frame:d849c5888efacb95",
+            "terms": [
+              "requiert",
+              "gate/0",
+              "slot/1"
+            ]
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:43:frame:d849c5888efacb95",
+            "terms": [
+              "manque",
+              "slot/1"
+            ]
+          },
+          {
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:43:frame:d849c5888efacb95",
+            "terms": [
+              "produit",
+              "ACTION5/14",
+              "slot/1"
+            ]
+          }
+        ],
+        "probe": [
+          "précéder",
+          "ACTION5/14",
+          "gate/0"
+        ],
+        "forecasts": [
+          [
+            "admisAprès",
+            "gate/0",
+            "ACTION5/14"
+          ],
+          [
+            "admisAvant",
+            "gate/0",
+            "ACTION5/14"
+          ]
+        ]
+      },
+      "count": 42
+    }
+  ]
+}

@@ -78,7 +78,9 @@
 
 **[RS-07C · Questions simultanées](rs07c/README.md)** · Les 378 paires de conditions à rôles disjoints passent dans les deux ordres. Les journaux fournissent 3 788 questions sur 23 identifiants. L’accès ciblé évite de confondre le premier résultat avec une priorité.
 
-**Priorité · RS-07D** · Recueillir C02, C03, C10, C20 et C27 au moment où le lecteur en a besoin. Comparer les préfixes depuis L1 à M et retirer les faits individuellement. Distinguer l’accès aux arguments du changement de décision.
+**[RS-07D · Les 28 témoins](rs07d/README.md)** · Une question vérifiable et ses prévisions pour chaque présupposition. 75 retraits vérifiés hors ligne. Cinq retraits locaux changent une commande sur CONN et UPST, avec la même solution de repli pour C13. Les trois préfixes de L1 correspondent à M.
+
+**Priorité · RS-07E** · Séparer l’influence propre d’une cohérence et celle des questions qui l’accompagnent. Commencer par les retraits communs à C02, C20 et C13 et reprendre les arbitrages enregistrés. Mesurer le résultat de l’arbitrage global lorsque le lecteur s’abstient et réserver les nouveaux parcours aux écarts démontrés.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

@@ -6,6 +6,8 @@ Une cohérence ouvre une question à partir de faits visibles. Un principe indiq
 
 ## Priorité aux 28 présuppositions
 
+**[Les 28 cas concrets et les questions qu’ils déclenchent](rs07d/README.md)** · [Témoins vérifiables hors ligne](rs07d/temoins.json). Le lecteur retrouve les 28 questions avec leurs arguments et prévisions. Les 75 retraits d’une condition ferment la question correspondante. Les versions et les périmètres diffèrent. L’effet de chaque cohérence sur les crédits reste à démontrer.
+
 **[Tableau des 28 conditions, des cas observés et des limites](rs06y/TABLEAU.md)** · [RS-06Y](rs06y/README.md) confronte le calcul commun aux paires de prédictions conservées et reprend deux lecteurs de C02 et C20.
 
 [RS-06T](rs06t/README.md) ouvre une hypothèse dès que ses relations minimales sont disponibles. Les 28 conditions sont vérifiées sur des exemples symboliques et 75 retraits. Le premier lot relie C03, C10 et C27 au lecteur de correction. Le suivi historique M reste figé. Les [lots suivants](rs06t/LOTS.md) ciblent les relations à extraire des observations.
@@ -22,7 +24,7 @@ Une cohérence ouvre une question à partir de faits visibles. Un principe indiq
 
 ## Lecture rapide
 
-- [RS-06M](rs06m/README.md) mesure les 28 conditions codées sur les 111 jeux. Le suivi actuel rattache 8 cohérences à 137 gestes sur 10 jeux. Le retrait local modifie 42 choix distincts sur 43 comparés dans 6 jeux. Aucun gain individuel ne peut être déduit pour les 20 autres cohérences.
+- [RS-06M](rs06m/README.md) mesure les 28 conditions codées sur les 111 jeux. Le suivi historique de M rattache 8 cohérences à 137 gestes sur 10 jeux. Le retrait local modifie 42 choix distincts sur 43 comparés dans 6 jeux. Aucun gain individuel ne peut être déduit pour les 20 autres cohérences.
 - Dans RS-05I, retirer C02, C08, C13, C20 ou C25 change au moins un geste. Les [22 décisions distinctes sur six jeux](rs06j/README.md) font toutes intervenir C13. Quinze dépendent de C13 seule parmi les retraits mesurés et sept de plusieurs règles. Ces effets ne s’additionnent pas.
 - [RS-06K](rs06k/README.md) réunit huit identifiants dans le suivi de sept jeux, dont C20. Les 19 commandes modifiées au retrait sont distinctes des 84 commandes partagées sans retrait mesuré. La matrice couvre les 28 identifiants, les lecteurs restent partiels.
 - Sur 32 principes, six calculs sont partagés. Les 26 autres disposent d’une fiche avec preuve disponible et question à trancher. [P05](rs06n/README.md) relie désormais le retrait de la preuve à deux changements de commande sur COMB et TEQU. L’attribution dans le temps reste la moins éprouvée.

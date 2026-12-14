@@ -1,5 +1,7 @@
 # Les 28 cohérences · preuves disponibles
 
+**[Les 28 cas concrets](../rs07d/README.md)** · [Vérifier les questions sans relancer de jeu](../rs07d/verify.mjs). Les décisions historiques du tableau ci-dessous ont une portée distincte.
+
 Une ligne décrit ce qui déclenche la présupposition et la portée de son observation. Les 111 jeux de [M](../rs06m/README.md) et les contrôles ciblés de T à X ont été mesurés à des dates et sur des versions différentes. Le tableau ne donne pas une couverture sur une version unique.
 
 **[Correction Z](../rs06z/README.md)** · Les colonnes M sont historiques. Sur COMB et TEQU, 84 ouvertures de C01 et 84 expériences appuyées par C11, C13 et C24. Sur ONDE, la seule décision locale comparée mobilise C11, C24 et C13. Les anciens retraits de C08 et C25 ne démontrent pas ces deux cohérences.
