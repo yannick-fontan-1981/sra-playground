@@ -1,0 +1,52 @@
+name: SIC lot 4 P14 · byte comparison with the approved Chromium bundle
+on:
+  push:
+    branches: [codex/sic-clarity-lot-4]
+    paths: ['.github/workflows/sic-lot4-p14-release.yml']
+permissions:
+  contents: read
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 3
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Require identical production sources and rebuild the combined tree
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^1)" = 55c1126184776af67c17f08f7475fce5d8ed9828
+          test "$(git rev-parse HEAD^2)" = efad755a41d25d1247d4835ffc6dcb8d639db49e
+          git diff --exit-code --stat efad755a41d25d1247d4835ffc6dcb8d639db49e HEAD -- . ':(exclude).github/workflows/**' ':(exclude)docs/diagnostics/sic-clarity-lot-4/progress.md' ':(exclude)scripts/sic-replay-reuse.mjs' ':(exclude)tests/sic-replay-reuse.test.mjs'
+          git diff --exit-code HEAD^1 HEAD -- src/sic/resolution-language-en.ts src/sic/resolution-summary.ts src/sic/choice-rationale-reviewed.json scripts/sic-choice-rationale-reviewed.json src/sic/exact-field-reviews.json
+          npm ci >/tmp/npm.log
+          node scripts/prepare-python.mjs > /tmp/python.log
+          npm run build > /tmp/build.log 2>&1 || { tail -n 14 /tmp/build.log | cut -c1-220; exit 1; }
+          echo '045cca61a95ef4fef6c47c124f497dec49d9a2c8e21066c3a318c80185fe0c01  scripts/sic-choice-rationale-reviewed.json' | sha256sum -c
+          echo 'a8043c485b1b5ef6956f56e6c2e45a22737f99a394c0b1bb059c52eeea8ee516  src/sic/choice-rationale-reviewed.json' | sha256sum -c
+          git restore --worktree -- src/sic/choice-rationale-reviewed.json scripts/sic-choice-rationale-reviewed.json
+          git diff --exit-code --stat
+          mkdir -p /tmp/p14
+          git rev-parse HEAD HEAD^{tree} | tee /tmp/p14/source
+          find dist -type f -print0 | sort -z | xargs -0 sha256sum > /tmp/p14/checksums
+          test "$(wc -l < /tmp/p14/checksums)" = 512
+          echo '8fc324c42967305d8a744cb49d35acafc5d710d0b58663ea528a44dfe73f4e59  /tmp/p14/checksums' | sha256sum -c
+      - name: Package the checked files unchanged
+        run: |
+          mkdir -p /tmp/release/.openai
+          cp .openai/hosting.json /tmp/release/.openai/
+          cp /tmp/p14/{source,checksums} /tmp/release
+          sha256sum --quiet --check /tmp/release/checksums
+          test -s dist/index.html
+          mv dist /tmp/release/dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lot4-P14-integrated-${{ github.sha }}
+          path: /tmp/release/
+          include-hidden-files: true
