@@ -66,7 +66,9 @@
 
 **[RS-06W · Interactions](rs06w/README.md)** · C05 reprend le calcul de continuité des rails sur 1 060 options de GARE. C16 confronte huit attentes de réciprocité. Les trois inversions de SKBN sous C17 restaurent la position de l’acteur seul. C22 distingue poussée envisagée et transmission observée.
 
-**Priorité · RS-06X** · [Lot des relations composées](rs06t/LOTS.md). Examiner C07, C12, C14, C15 et C23. Distinguer deux modèles réellement indépendants de deux formulations du même calcul et chercher les observations qui départagent les hypothèses.
+**[RS-06X · Relations composées](rs06x/README.md)** · C07, C14 et C23 sur les 31 observations du lecteur de SMLP. C12 retrouve dix prévisions immédiates et deux délais plus longs ensuite. C15 retrouve les 18 accords de MIND et écarte les doubles écritures de CATL à partir des décisions archivées.
+
+**Priorité · RS-06Y** · Réconcilier les huit cohérences déjà suivies dans M avec le mécanisme commun. Commencer par les 43 comparaisons de C13 et leurs preuves. Mesurer les accords, les divergences et les changements de commande, puis remplacer les anciens calculs équivalents. Conserver une ligne par cohérence qui distingue observation, essai, décision et gain. Relever les lacunes d’extraction encore présentes sur les autres familles.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

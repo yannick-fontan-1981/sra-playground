@@ -1,3 +1,4 @@
+import { agreements } from './composed-questions.ts';
 import {
   attachPrediction,
   qualifyPrediction,
@@ -112,7 +113,11 @@ export function commonRecommendation(
     if (view.history !== history || !pending.delete(view.model) || !view.allowed.length ||
       view.allowed.some(c => !commands.has(c))) return;
   }
-  const shared = commonChoices(history, views);
+  // Pairwise agreement generates candidates. Admission still requires
+  // every live model to recommend the same unique command.
+  const shared = views.length === 1 ? [...new Set(views[0]!.allowed)] :
+    [...new Set(agreements(history, views).map(q => q.probe[1]!))]
+      .filter(c => views.every(v => v.allowed.includes(c)));
   if (shared.length !== 1) return;
   return { history, command: shared[0]!, supports: views.length,
     ...(views.length > 1 ? { rule: 'C15' as const } : {}) };

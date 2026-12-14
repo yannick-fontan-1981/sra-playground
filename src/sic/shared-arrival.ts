@@ -1,3 +1,4 @@
+import { commonGoal } from './composed-questions.ts';
 import { sharedArrivalStepChoice, type TimingProof } from './choice-shared-arrival-step.ts';
 import { configuredCrosses, configuredRoute, configuredScene, type ConfiguredScene } from '../logos-engine/v6-configured-arrivals.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
@@ -188,6 +189,14 @@ export function createSicVerifySharedArrival(): NativeFamily<Proposal> {
       if (!timed && (scene.actors.length !== 2 || !scene.candidates.length || scene.candidates.length > 8)) return null;
       const lengths = timed ? [] : routeLengths(scene);
       if (lengths.some(length => length < 1)) return null;
+      const parts = scene.actors.map(([ink, x, y], i) => {
+        const reachable = timed ? (configuredRoute(timed.nodes, [x, y], scene.target, order, scene.grid[0])?.length ?? 0) > 1
+          : lengths[i]! > 0;
+        return { criterion: 'arrival/' + ink, variable: reachable,
+          ...(reachable ? { contributor: 'route/' + key([x, y]) } : {}) };
+      });
+      const joint = commonGoal(observation.observation_ref, 'receiver/' + key(scene.target), parts);
+      if (!joint.some(q => q.id === 'C14')) return null;
       const differentApproaches = local.arrivals.length === scene.actors.length && !equal(local.arrivals.map(arrival => arrival.interval));
       const candidates = differentApproaches
         ? scene.candidates.filter(point => scene.base.has(key(point)) && local.arrivals.some(a => a.visited.includes(key(point)))
@@ -204,7 +213,10 @@ export function createSicVerifySharedArrival(): NativeFamily<Proposal> {
       const evidence: [string, ...string[]] = [ref, ...new Set([...(local.launchRef ? [local.launchRef] : []),
         ...(local.editRef ? [local.editRef] : []), ...(local.transfer?.evidence ?? [])].filter(item => item !== ref))];
       const verifyTiming = !!timedPlan && timedPlan.edits.length === 0;
-      const ready = timed ? verifyTiming && timedPlan.matchingOrders === local.timing?.orders.length : !!local.editRef && equal(lengths);
+      const coordinated = parts.every(part => part.variable && part.contributor) &&
+        joint.some(q => q.id === 'C07') && joint.some(q => q.id === 'C23');
+      const ready = coordinated && (timed ? verifyTiming && timedPlan.matchingOrders === local.timing?.orders.length
+        : !!local.editRef && equal(lengths));
       const phase = ready ? 'launch_after_route_edit' : edit ? 'test_route_edit' : verifyTiming ? 'test_projected_arrivals'
         : !local.launched ? 'observe_launch' : null;
       if (!phase) return null;
@@ -249,7 +261,7 @@ export function createSicVerifySharedArrival(): NativeFamily<Proposal> {
           options: [...comparisons.byFirstEdit].map(([first, p]) => ({ first, matches: p.matchingOrders, edits: p.edits })) }
         : undefined;
       const alternatives = timed ? compareTimedRoutes(timed, local, edit, timedPlan, comparisons) : compareMarkedRoutes(scene, local, edit, lengths);
-      return { status: 'proposed', kind: verifySharedArrivalId, actions, strategy: phase, grid: scene.grid, actors: scene.actors,
+      return { status: 'proposed', kind: verifySharedArrivalId, actions, joint, strategy: phase, grid: scene.grid, actors: scene.actors,
         receiver: scene.target, edit, needId: need.id, timed: !!timed,
         ...(local.transfer ? { grouped: true, expectedGates: toggles } : {}),
         steps: [{ action: command, expected_after: null, resolutionExplanation: { why, expected, alternatives,
@@ -317,7 +329,7 @@ export function createSicVerifySharedArrival(): NativeFamily<Proposal> {
         if (proposal.timed) {
           const scene = configuredScene(first, proposal.grid);
           const network = scene && timedNetwork(scene);
-          const timing = scene && network && measureArrivalTiming(scene, network, frames, state.transfer?.delays);
+          const timing = scene && network && measureArrivalTiming(scene, network, frames, state.transfer?.delays, after.observation_ref);
           if (timing && state.timing) {
             const previous = state.timing;
             const valid = timing.orders.filter(order => previous.orders.some(candidate => String(candidate) === String(order)));

@@ -8,7 +8,7 @@ Pour chaque lot, publier séparément les situations observées, les hypothèses
 
 ## Les vingt absentes du suivi M
 
-Les pistes viennent des familles qui ont agi dans les journaux des 111 jeux. Un nom de jeu sert à choisir le test. Le moteur ne le reçoit jamais comme prémisse. Les pistes au-delà de T restent à tester.
+Les pistes viennent des familles qui ont agi dans les journaux des 111 jeux. Un nom de jeu sert à choisir le test. Le moteur ne le reçoit jamais comme prémisse. Les résultats des observations ciblées sont consignés dans [T](README.md), [U](../rs06u/README.md), [V](../rs06v/README.md), [W](../rs06w/README.md) et [X](../rs06x/README.md). Les jeux suggérés ci-dessous sont les pistes initiales. Les lecteurs retenus et les essais réellement effectués sont précisés dans chaque bilan.
 
 | Lot | Règle | Relation à rendre disponible avant le choix | Parcours où la chercher |
 |---|---|---|---|

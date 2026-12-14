@@ -1,3 +1,4 @@
+import { recurrentIntervals } from './composed-questions.ts';
 import { configuredCrosses, configuredDistances, configuredPatch, configuredRoute, configuredTrajectories, type ConfiguredScene } from '../logos-engine/v6-configured-arrivals.ts';
 import type { NativeRows } from '../logos-engine/v6-native-types.ts';
 
@@ -202,18 +203,12 @@ function prefixDelay(network: TimedNetwork, delays: Readonly<Record<string, numb
 }
 
 export function measureArrivalTiming(scene: ConfiguredScene, network: TimedNetwork, frames: readonly NativeRows[],
-  inherited?: Readonly<Record<string, number>>): ArrivalTiming | null {
+  inherited?: Readonly<Record<string, number>>, source = 'local-animation'): ArrivalTiming | null {
   const paths = configuredTrajectories(scene, frames);
   const partial = paths.size !== scene.actors.length;
   if (!paths.size || partial && !inherited && !network.clocks.size) return null;
-  const intervals = new Map<number, number>();
-  for (const [, times] of paths.values()) {
-    for (let i = 1; i < times.length; i++) {
-      const samples = times[i]! - times[i - 1]!;
-      intervals.set(samples, (intervals.get(samples) ?? 0) + 1);
-    }
-  }
-  const baseline = [...intervals].sort((a, b) => b[1] - a[1] || a[0] - b[0])[0]?.[0];
+  const rhythm = recurrentIntervals(source, paths, scene.grid[0], scene.target);
+  const baseline = rhythm.baseline;
   if (!baseline) return null;
   if (network.clocks.size) return measureClockedTiming(scene, network, frames, baseline, paths, inherited);
   const delays: Record<string, number> = {};
