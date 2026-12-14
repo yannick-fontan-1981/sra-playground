@@ -1,3 +1,4 @@
+import { observedPeriod } from './phase-continuation.ts';
 import type { NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 
 export type LightTiming = {
@@ -46,13 +47,7 @@ export function collectLightTiming(timing: LightTiming | null, before: NativeRow
   if (observed[0] !== first || observed.at(-1) !== last || observed.at(-2) !== last
     || (timing && (timing.waitTicks !== ticks || timing.samples.at(-1) !== first))) return null;
   const samples = [...(timing?.samples ?? [first]), ...observed.slice(1, -1)];
-  const origin = samples[0]!;
-  const confirmation = pitch * 2 + 1;
-  let period = 0;
-  for (let length = 2; length + confirmation <= samples.length; length++) {
-    if (samples[length] !== origin || !samples.slice(0, length).some(mask => mask !== origin)) continue;
-    if (samples.every((mask, i) => i < length || mask === samples[i - length])) { period = length; break; }
-  }
+  const period = observedPeriod(samples, pitch * 2 + 1);
   return { samples: period ? samples.slice(0, period) : samples, elapsed: samples.length - 1,
     period, waitTicks: ticks, stopped: !period && samples.length >= 320 };
 }

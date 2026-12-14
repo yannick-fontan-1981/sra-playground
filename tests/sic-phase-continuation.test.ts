@@ -1,6 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { phaseContinuation } from '../src/sic/phase-continuation.ts';
+import { observedPeriod, phaseContinuation } from '../src/sic/phase-continuation.ts';
+
+test('The complete track must agree, including a partial repeat and its last sample', () => {
+  assert.equal(observedPeriod([1, 2, 3, 1, 2], 2), 3);
+  assert.equal(observedPeriod([1, 2, 3, 1, 2], 3), 0);
+  assert.equal(observedPeriod([1, 2, 3, 1, 4], 2), 0);
+  assert.equal(observedPeriod([1, 1, 1, 1, 1], 1), 0);
+  assert.equal(observedPeriod([...'00000000001000000000'], 9), 11);
+  assert.equal(observedPeriod(['r', 'l', 'r', 'l', 'r', 'l'], 2), 2);
+  assert.equal(observedPeriod(['r', 'l', 'r'], 0), 0);
+});
 
 test('A single observed successor can support a compatible cycle without proving recurrence', () => {
   const observed = phaseContinuation('now', ['a', 'b', 'a']);

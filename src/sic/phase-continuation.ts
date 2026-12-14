@@ -1,5 +1,21 @@
 import { expectationFor } from './expected-coherences.ts';
 
+// The longest suffix that is also a prefix gives the shortest period
+// compatible with every observation. A constant track has no phase change.
+// Confirmation is counted in samples of overlap, not completed cycles.
+export function observedPeriod<T>(samples: readonly T[], confirmation: number): number {
+  if (!Number.isSafeInteger(confirmation) || confirmation < 1 || samples.length < confirmation + 2) return 0;
+  const borders = new Uint32Array(samples.length);
+  let overlap = 0;
+  for (let i = 1; i < samples.length; i++) {
+    while (overlap && samples[i] !== samples[overlap]) overlap = borders[overlap - 1]!;
+    if (samples[i] === samples[overlap]) overlap++;
+    borders[i] = overlap;
+  }
+  const period = samples.length - overlap;
+  return period > 1 && overlap >= confirmation ? period : 0;
+}
+
 type Link = { next: number; witnesses: number[] };
 
 // Consecutive observations must belong to one uninterrupted track with a

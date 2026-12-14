@@ -110,7 +110,9 @@
 
 **[RS-07S · Suites concurrentes](rs07s/README.md)** · Le contexte distingue les 14 trajets d’EVAS. Sur 8 166 séquences artificielles, 222 abstentions et huit erreurs contre deux erreurs du cycle direct. La vérification du cycle entier reste utile.
 
-**Priorité · RS-07T** · Extraire le calcul du cycle complet dans le moteur commun. Comparer les préfixes compatibles et contradictoires avec la règle locale, puis remplacer cette dernière à parité et vérifier EVAS depuis L1.
+**[RS-07T · Périodicité commune](rs07t/README.md)** · Le calcul commun remplace la recherche locale de période sur les masques d’exposition. Accord sur 380 228 cas synthétiques et 65 séries d’EVAS. Depuis L1, six crédits et 86 gestes identiques.
+
+**Priorité · RS-07U** · Examiner C15 dans Inner Voice. Distinguer des recommandations indépendantes des écritures équivalentes d’une même loi. Reprendre MIND et CATL, retirer les preuves d’accord et vérifier quand l’arbitrage conduit à une autre commande, un essai ou une abstention.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 
