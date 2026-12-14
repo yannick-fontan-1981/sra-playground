@@ -334,8 +334,28 @@ export function createSicVerifySlotPermutation(family = verifySlotPermutationId,
   let decide: NativeProgramHandle | undefined;
   let geometry: Geometry | null = null;
   let retained: { epoch: number; refs: string[] } | null = null;
+  type Success = { epoch: number; score: number; ref: string; measured: string };
+  let success: Success | null = null;
+  const witness = (o: NativeObservation) => {
+    if (!success || success.epoch + 1 !== o.level_epoch || success.score !== o.levels_completed) return null;
+    return { status: 'conditional_acquired_continuation', observation_ref: o.observation_ref,
+      score: success.score, success_ref: success.ref, source_kind: family,
+      evidence_refs: [success.measured, success.ref] };
+  };
   return {
     id: family,
+    retainedSuccessWitness: witness,
+    acquiredContinuationWitness(p, o) {
+      const prior = witness(o);
+      if (!prior || p.binding?.observation_ref !== o.observation_ref ||
+          p.binding.level_epoch !== o.level_epoch || p.kind !== family ||
+          !p.route.length || !p.board.targetValues.some(([index, ink]) => p.route[0]!.values[index] !== ink)) return null;
+      const models = Object.values(p.local.models);
+      if (models.some(m => !m.permutations.length)) return null;
+      return { ...prior, evidence_refs: [...prior.evidence_refs, ...models.map(m => m.evidence)],
+        current_slots: p.board.positions.length, targets: p.board.targetValues.length,
+        local_controls: models.length, predicted: !!p.route[0]!.prediction };
+    },
     async attachPrograms(registry) {
       decide = await registry.registerProgram(chooseLanding, {}, await landingModule());
     },
@@ -488,8 +508,14 @@ export function createSicVerifySlotPermutation(family = verifySlotPermutationId,
         const { positions, size, targetValues } = proposal.board;
         const leg = proposal.route[index];
         const prediction = leg?.prediction;
+        success = null;
         if (prediction && positions.length && targetValues?.length && targetValues.every(([slot, color]) => prediction[slot] === color)
           && targetValues.some(([slot, color]) => leg.values[slot] !== color)) {
+          const source = proposal.local.models[key(leg.control)];
+          if (source?.permutations.length === 1 && after.levels_completed === before.levels_completed + 1 &&
+              key(predict(source.permutations[0]!, leg.values)) === key(prediction)) {
+            success = { epoch: before.level_epoch, score: after.levels_completed, ref: after.observation_ref, measured: source.evidence };
+          }
           const boxes = positions.map(([x, y]): NativeBox => [x, y, x + size - 1, y + size - 1]);
           const completion = observedCompletionFrame(frames, encloseReturnRegions(boxes[0]!, boxes.slice(1)),
             frame => key(orbitValues(frame, positions, size)) === key(prediction));
@@ -515,6 +541,7 @@ export function createSicVerifySlotPermutation(family = verifySlotPermutationId,
         const possible = fitSlotPermutations(values, actual, geometry, positions, targetSlots);
         permutations = prior ? possible.filter(option => prior.permutations.some(previous => key(previous) === key(option))) : possible;
       }
+      if (!permutations.length || (prediction && key(actual) !== key(prediction))) success = null;
       const model = { key: control, permutations, evidence: after.observation_ref, tried: [...(prior?.tried ?? []), key(values)] };
       const revision = recordSlotRevision(local, proposal.route[index]!, positions, actual, model);
       state = { layout: local.layout, models: { ...local.models, [key(control)]: model }, count: local.count + 1,
@@ -553,9 +580,10 @@ export function createSicVerifySlotPermutation(family = verifySlotPermutationId,
       return { ...result, reviewEvidence, resolutionFinding: { verdict, observed: reviewEvidence },
         ...(animation ? { resolutionAnimation: animation } : {}) };
     },
-    state: () => ({ state, ...(retained ? { retained } : {}) }),
+    state: () => ({ state, ...(success ? { success } : {}), ...(retained ? { retained } : {}) }),
     restore(value: NativeRecord) {
       state = structuredClone(value.state as State | null);
+      success = structuredClone((value.success ?? null) as Success | null);
       retained = structuredClone((value.retained ?? null) as typeof retained);
     },
   };

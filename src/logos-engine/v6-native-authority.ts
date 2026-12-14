@@ -34,6 +34,17 @@ function frozenSource<T>(value: T): T {
   }
   return value;
 }
+/** Credit and ownership come from the executed prefix, independently of the
+ * decision policy. A credited action does not establish its terminal cause. */
+export function observedBoundaryWitness(transition: NativeAuthorityTransition, proposal: NativeProposal, decisionRevision: number): R {
+  const { before, after, command, index } = transition, template = proposal.bundle_template as R;
+  return { source_level: before.level_epoch, before_observation_ref: before.observation_ref, after_observation_ref: after.observation_ref,
+    last_action: command, released_composition: template.composition_ref, committed_decision_revision: decisionRevision,
+    executed_prefix_actions: index + 1, cancelled_suffix_actions: proposal.actions.length - index - 1,
+    levels_completed_before: before.levels_completed, levels_completed_after: after.levels_completed, official_state: after.state,
+    causal_terminal_role: 'unknown', qualification: 'observed official boundary/terminal witness, not a generalized winning recipe' };
+}
+
 export interface NativeAuthorityTransition {
   command: NativeCommand; before: NativeObservation; after: NativeObservation;
   first: NativePublicObservation; second: NativePublicObservation; index: number; outcome: NativeAfterResult;
@@ -260,6 +271,8 @@ export class NativeCompositionAuthority {
         if (caller) {
           record.boundary_witness = caller.boundaryWitness(transition);
           record.frontier_acquisition = await caller.recordAssessment(transition, null);
+        } else if (proposal.bundle_template) {
+          record.boundary_witness = observedBoundaryWitness(transition, proposal, decisionRevision);
         }
         boundaryRefs.push({ node: id, before: before.observation_ref, after: after.observation_ref });
       } else {

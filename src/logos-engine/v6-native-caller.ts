@@ -31,7 +31,7 @@ import { compareUnicode } from './canonical.ts';
 import { pythonEqual as same, pythonTruthy as truth } from './v6-operations.ts';
 import type { NativeReasoningMemory } from './v6-reasoning-memory.ts';
 import type { NativeKnowledgeStore, NativeStoreWrite } from './v6-knowledge-store.ts';
-import type { NativeAuthorityTransition } from './v6-native-authority.ts';
+import { observedBoundaryWitness, type NativeAuthorityTransition } from './v6-native-authority.ts';
 import type { NativeCommand, NativeObservation, NativeProposal, NativePublicObservation, NativeRows } from './v6-native-types.ts';
 
 type R = Record<string, any>;
@@ -588,12 +588,8 @@ export class NativeCallerCoordinator {
   boundaryWitness(transition: NativeAuthorityTransition, proposal: NativeProposal, decisionRevision: number,
     stationHypothesisFor?: (method: R, witness: R) => R | null): R {
     this.restoredValues = null;
-    const { before, after, command, index } = transition, template = proposal.bundle_template as R;
-    const witness: R = { source_level: before.level_epoch, before_observation_ref: before.observation_ref, after_observation_ref: after.observation_ref,
-      last_action: command, released_composition: template.composition_ref, committed_decision_revision: decisionRevision,
-      executed_prefix_actions: index + 1, cancelled_suffix_actions: proposal.actions.length - index - 1,
-      levels_completed_before: before.levels_completed, levels_completed_after: after.levels_completed, official_state: after.state,
-      causal_terminal_role: 'unknown', qualification: 'observed official boundary/terminal witness, not a generalized winning recipe' };
+    const { after } = transition;
+    const witness = observedBoundaryWitness(transition, proposal, decisionRevision);
     const method = targetMethodAtBoundary(proposal.composition_target_tree as R, witness);
     if (method) {
       const station = stationHypothesisFor?.(method, witness) ?? null;

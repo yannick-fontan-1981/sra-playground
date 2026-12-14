@@ -56,6 +56,14 @@ export function createSicSubsetExperiment(): NativeFamily<SubsetProposal> {
   }
   return {
     id: subsetExperimentId,
+    unacquiredInquiryWitness(proposal, observation) {
+      const d = proposal.domain;
+      if (proposal.binding?.observation_ref !== observation.observation_ref || !d || d.tried.length ||
+          d.posteriorRef || Object.keys(d.press).length || Object.keys(d.navigation).length ||
+          d.individual?.confirmed || d.individual?.excluded) return null;
+      return { status: 'unacquired_exploration', observation_ref: observation.observation_ref,
+        evidence_refs: [], question: proposal.sicLocalDecision.strategy };
+    },
     currentProposalRefusal: observation => exhausted?.observation_ref === observation.observation_ref ? exhausted : null,
     async propose(observation, rows, _inputs, remaining) {
       exhausted = null;

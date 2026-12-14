@@ -1076,6 +1076,9 @@ export class NativeV6Runtime implements NativeV6Backend {
           ...(this.caller.returnedAttention ? { attention_return: Object.fromEntries(['id', 'status', 'parent', 'pair_ref', 'returned_at'].map(key => [key, this.caller!.returnedAttention![key]])) } : {}) };
         offered.proposal.morphology = this.acquisitionFamilies?.morphology?.currentDecision(this.observation)
           ?? { status: 'not_evaluated', reason: 'prior_family_selected' };
+      } else if (this.planning.coordination.length) {
+        offered.proposal.strategy_receipt = { visited: result.visited, selected: result.selected,
+          native_coordination: this.planning.coordination };
       }
       return offered;
     } finally {
@@ -1171,7 +1174,9 @@ export class NativeV6Runtime implements NativeV6Backend {
       const prefix = this.knowledge.value(node.id) as R, proposal = prefix.proposal;
       if (!proposal || proposal.status !== 'proposed' || !Array.isArray(prefix.transitions)
         || !Array.isArray(prefix.composed_reconciliation?.boundary_refs)) continue;
-      const sourceGroup = this.groups.find(group => group.id === proposal.strategy_receipt?.selected);
+      const selected = proposal.strategy_receipt?.selected ?? prefix.sic_family_selection?.selected;
+      const sourceGroup = this.groups.find(group => group.id === selected);
+      if (!this.caller && !sourceGroup?.families.includes(family.id)) continue;
       const ownerIndices = sourceGroup?.families.flatMap((id, index) => id === family.id ? [index] : []) ?? [];
       // A single declared owner entry is unambiguous even for a provider whose
       // proposal has no subquestion field. A shared owner must name its entry.
@@ -1318,7 +1323,7 @@ export class NativeV6Runtime implements NativeV6Backend {
    */
   private async preferAcquiredContinuation(sourceIndex: number, sourceEntryIndex: number, deferredFamily: NativeFamily,
     deferredProposal: NativeProposal): Promise<{ group: string; offer: { family: NativeFamily; proposal: NativeProposal } } | null> {
-    if (!this.caller || !this.planning || !this.knowledge || !this.current || !this.observation
+    if ((!this.caller && !this.adaptiveReasoning) || !this.planning || !this.knowledge || !this.current || !this.observation
       || deferredProposal.status !== 'proposed' || !deferredFamily.unacquiredInquiryWitness) return null;
     const unacquired = await deferredFamily.unacquiredInquiryWitness(deferredProposal, this.observation) as R | null;
     if (!unacquired || unacquired.status !== 'unacquired_exploration'

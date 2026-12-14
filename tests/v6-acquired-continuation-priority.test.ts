@@ -117,7 +117,7 @@ function provider(id: string, command: string, role: 'exploration' | 'continuati
   } };
 }
 
-function rig(options: { cold?: boolean; caller?: boolean; now?: () => number; groups?: NativeSelectionGroup[]; sameEntry?: boolean } = {}) {
+function rig(options: { sic?: boolean; cold?: boolean; caller?: boolean; now?: () => number; groups?: NativeSelectionGroup[]; sameEntry?: boolean } = {}) {
   const explorer = provider('anonymous_explorer', 'ACTION1', 'exploration', { cold: options.cold });
   const unsupported = provider('anonymous_unsupported', 'ACTION2', 'ordinary');
   const continuation = provider('anonymous_continuation', 'ACTION3', 'continuation', { seed: !options.cold });
@@ -137,7 +137,7 @@ function rig(options: { cold?: boolean; caller?: boolean; now?: () => number; gr
   ]);
   const runtime = new NativeV6Runtime({ sourceDigest: 'controlled-acquired-continuation-coordination',
     families, groups, maxPointOccurrences: 32, now: options.now ?? (() => 0),
-    ...(options.caller === false ? {} : { callerStrategy: strategy, authorityPolicy: policy }) });
+    ...(options.sic ? { adaptiveReasoning: true, authorityPolicy: policy, familyAgenda: 'active' as const } : options.caller === false ? {} : { callerStrategy: strategy, authorityPolicy: policy }) });
   const initialize = () => runtime.initialize({ sessionId: 'anonymous-coordination-contract', observation: packet(),
     budgets: { targetLevels: 3, levelActionCaps: [30, 30, 30], maxActions: 90 } }, execution);
   return { runtime, explorer, unsupported, continuation, initialize };
@@ -169,6 +169,27 @@ function assertSourceChoice(result: R, setup: ReturnType<typeof rig>): void {
   assert.equal(result.snapshot.actions, 1);
   assert.equal(setup.explorer.family.state().events.length, 0);
 }
+
+test('SIC can remeasure a credited role ahead of an unlearned question only while both attestations hold', async () => {
+  for (const mode of ['valid','removed','foreign','absent','contradiction','already_known']) {
+    const setup = await acquired({ sic: true });
+    const { runtime, explorer, continuation } = setup;
+    if (mode === 'removed') continuation.behavior.changeRetained = () => null;
+    if (mode === 'foreign') continuation.behavior.changeRetained = witness =>
+      ({ ...witness, success_ref: 'foreign', evidence_refs: ['foreign'] });
+    if (mode === 'absent') continuation.behavior.changeProposal = () => null;
+    if (mode === 'contradiction') continuation.behavior.changeAcquired = () => null;
+    if (mode === 'already_known') explorer.behavior.changeUnacquired = w => ({...w,evidence_refs:['known']});
+    const result = await runtime.resume(execution);
+    assert.equal(result.kind,'action',result.reason);
+    assert.equal(result.snapshot.lastDecision, mode === 'valid' ? continuation.family.id : explorer.family.id, mode);
+    if (mode === 'valid') {
+      const note=(result.snapshot.proposal as R).strategy_receipt.native_coordination[0];
+      assert.equal(note.acquired_kernel_contribution.levels_completed_after, 1);
+      assert.equal(note.physical_action_authorized,false);
+    }
+  }
+});
 
 test('the exact acquired candidate replaces an earlier unacquired offer, retaining the real source cursor separately', async () => {
   const setup = await acquired(), { runtime, explorer, unsupported, continuation } = setup;

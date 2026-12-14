@@ -1,0 +1,126 @@
+{
+  "shots": [
+    {
+      "level": 1,
+      "hash": "10d339c4ff95d67f",
+      "slots": 20,
+      "size": 4,
+      "controls": 2,
+      "targets": 1,
+      "unmet": 1,
+      "subset": null
+    },
+    {
+      "level": 2,
+      "hash": "d31b12b8c7dea446",
+      "slots": 42,
+      "size": 2,
+      "controls": 6,
+      "targets": 2,
+      "unmet": 2,
+      "subset": null
+    },
+    {
+      "level": 3,
+      "hash": "c954a61c2e56a0dd",
+      "slots": 30,
+      "size": 2,
+      "controls": 4,
+      "targets": 2,
+      "unmet": 2,
+      "subset": null
+    },
+    {
+      "level": 4,
+      "hash": "9cd442096ed2d71f",
+      "slots": 36,
+      "size": 2,
+      "controls": 16,
+      "targets": 2,
+      "unmet": 2,
+      "subset": null
+    },
+    {
+      "level": 5,
+      "hash": "18fb7c2edc6dc844",
+      "slots": 21,
+      "size": 4,
+      "controls": 4,
+      "targets": 2,
+      "unmet": 2,
+      "subset": null
+    },
+    {
+      "level": 6,
+      "hash": "00b1ac1046c55500",
+      "slots": 75,
+      "size": 2,
+      "controls": 7,
+      "targets": 3,
+      "unmet": 3,
+      "subset": null
+    },
+    {
+      "level": 7,
+      "hash": "f51c4b9ca8a254ef",
+      "slots": 14,
+      "size": 2,
+      "controls": 4,
+      "targets": 2,
+      "unmet": 1,
+      "subset": null
+    },
+    {
+      "level": 8,
+      "hash": "d99131cd6f7e95e0",
+      "slots": 69,
+      "size": 2,
+      "controls": 8,
+      "targets": 3,
+      "unmet": 3,
+      "subset": 12
+    }
+  ],
+  "results": [
+    {
+      "level": 1,
+      "steps": 5,
+      "hash": "5fd87809ca31d185f273cae83fa67b11a89ceaa30ada9d48143e1bc5374e9eb2"
+    },
+    {
+      "level": 2,
+      "steps": 25,
+      "hash": "bea227afb52808b7f792bf0fd5d7ed290a69dc4e0ad48420f290cb4842cc2de8"
+    },
+    {
+      "level": 3,
+      "steps": 43,
+      "hash": "c12f9e793e639725712e4c48236375e23d7c3d6268061daebf798a14ad25cbba"
+    },
+    {
+      "level": 4,
+      "steps": 56,
+      "hash": "6ff208ee7a85bb9964b9c9f532c999ce0511edefbb508d0f45abaae34cf89129"
+    },
+    {
+      "level": 5,
+      "steps": 74,
+      "hash": "fc8681ef397db75c1f3421e4b61bc60df2ec40ad4104420f9c63ed8c9b5ef6bb"
+    },
+    {
+      "level": 6,
+      "steps": 94,
+      "hash": "4ad804933315cc6f4a02e13a870507fe4fe735e676a5c527765a8e5b732219de"
+    },
+    {
+      "level": 7,
+      "steps": 107,
+      "hash": "f0d21ea155e19b3ffd354463aba91674e2fe421457bc5c50b954f5e25f16af3d"
+    },
+    {
+      "level": 8,
+      "steps": 119,
+      "hash": "afd6b790bb8dd17728514efacad96f59c8c21ee2b730464678f39a60e017b566"
+    }
+  ]
+}
