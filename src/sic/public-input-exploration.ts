@@ -1405,7 +1405,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
                 () => foreign && foreign.owner!==publicInputExplorationId ? sharedSeriesTest(foreign,tied,candidates,source,rows) : undefined,
                 () => compareProbeClasses(tied, candidates, local.transitions, source, lastChange),
                 () => compareControls(memory?.controls, publicInputExplorationId, rows, tied, candidates),
-                actual => compareVisibleRole(memory?.role, tied, candidates, actual ? execution?.recordRelationRead : undefined),
+                actual => compareVisibleRole(memory?.role, tied, candidates, actual ? execution?.recordRelationRead : undefined, observation.observation_ref),
               ], execution?.relations ? evidence => {
                 inputTrial = { at: observation.observation_ref, ...evidence };
                 execution.recordRelationRead?.(evidence.rules,evidence.action);

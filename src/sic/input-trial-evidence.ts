@@ -19,6 +19,7 @@ export type InputTrial = {
   rules: Coherence[];
   sources: TrialSource[];
   without: Partial<Record<Coherence, string>>;
+  questions?: import('./visible-relations.ts').RoleTest['questions'];
   predictions: { model: string; outcome: string }[];
 };
 
@@ -61,12 +62,12 @@ export function rankInputTrials(
       command: chosen.actionTested,
       credit: 'shift' in chosen,
       ...('controlBank' in chosen ? { controlOwner: chosen.producer } : {}),
-      rules: 'shift' in chosen ? ['C25', 'C13'] : rules,
+      rules: 'shift' in chosen ? [chosen.relations[0], 'C13'] : rules,
     },
   ];
   if ('shift' in chosen) {
     const { before, after, contact } = chosen.shift;
-    sources.push({ before, after, command: contact, credit: false, rules: ['C08', 'C13'] });
+    sources.push({ before, after, command: contact, credit: false, rules: [chosen.relations[1], 'C13'] });
   }
   record({
     action: chosen.action,
@@ -75,6 +76,7 @@ export function rankInputTrials(
     rules,
     sources,
     without,
+    ...('shift' in chosen ? {questions:chosen.questions} : {}),
     predictions: chosen.predictions.map(({ model, outcome }) => ({ model, outcome })),
   });
   return chosen;

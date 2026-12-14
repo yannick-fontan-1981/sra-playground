@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { measureNativeObservation } from '../src/logos-engine/v6-native-observer.ts';
 import { compileRecoveryPack, defaultRecoveryPack } from '../src/sic/active-recovery.ts';
-import { deliberate, rules, coverageEdits } from '../src/sic/relation-hypotheses.ts';
+import { deliberate, coverageEdits, relationQuestions } from '../src/sic/relation-hypotheses.ts';
 import { RelationEngine, visibleGap } from '../src/sic/relation-engine.ts';
 import { observedCommandFrontier } from '../src/sic/observed-command-frontier.ts';
 import { peerChange } from '../src/sic/visible-peer-change.ts';
@@ -28,6 +28,32 @@ test('the original configuration stays distinct from both opt-in policies', () =
     assert.throws(() => compileRecoveryPack({ ...pack, relationMode }));
   assert.throws(() => compileRecoveryPack({ ...pack, solver: 'sic-fallback', relationMode: 'active' }));
 });
+test('a shared sign suggests a dependency before a release can be tested', () => {
+  const marks = [
+    ['marque', 'lever', 'gold'],
+    ['marque', 'lamp', 'gold'],
+  ];
+  const link = [['commande', 'lever'], ['variable', 'lamp'], ...marks];
+  const held = [
+    ['actif', 'lamp'],
+    ['actif', 'lever'],
+    ['libérable', 'lever'],
+    ['indiceLien', 'lever', 'lamp'],
+  ];
+  const ask = (rows: string[][]) => relationQuestions('frame', rows).map((q) => q.id);
+  assert.deepEqual(ask(marks), ['C01']);
+  assert.deepEqual(ask(link), ['C01', 'C08']);
+  assert.deepEqual(ask(held), ['C25']);
+  assert.deepEqual(ask([...held, ...link]), ['C01', 'C08', 'C25']);
+  for (const [rule, facts] of [
+    ['C08', link],
+    ['C25', held],
+  ] as const) {
+    for (const i of facts.keys()) assert.ok(!ask(facts.filter((_, j) => j !== i)).includes(rule));
+    assert.deepEqual(ask(facts.map((row) => row.map((x) => (x === 'lamp' ? 'lever' : x)))), []);
+  }
+});
+
 test('a single missing premise suspends the edit, and conflicting evidence does not survive a reset', () => {
   const event = { before: 'p', after: 'q', command: 'turn' };
   const reading = {
@@ -39,7 +65,7 @@ test('a single missing premise suspends the edit, and conflicting evidence does 
     incomplete: true,
   };
   const edit = { axis: 1, protect: 0, action: 'fill', expected: [1, 3], cost: 1 };
-  assert.deepEqual(deliberate(reading, [edit]).active, rules);
+  assert.deepEqual(deliberate(reading, [edit]).active, ['C11', 'C13', 'C24']);
   assert.ok(deliberate(reading, [edit]).selected);
   for (const change of [
     { reference: 'wrong' },
@@ -113,6 +139,11 @@ for (const vertical of [false, true]) {
     const engine = new RelationEngine('active');
     const frame = engine.prepare(o, rows, {});
     assert.equal(frame.gap?.vertical, vertical);
+    assert.deepEqual(
+      frame.gap?.questions.map((q) => q.id),
+      ['C01', 'C02'],
+    );
+    assert.deepEqual(frame.gap?.questions[1]?.probe.slice(0, 2), ['compléter', frame.gap?.box.join(',')]);
     assert.equal(engine.prepare(o, rows, {}), frame);
     assert.equal(engine.report().scanned, 1);
     assert.equal(engine.report().counts.C02!.activated, 1);

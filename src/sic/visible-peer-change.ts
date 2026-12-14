@@ -6,7 +6,7 @@ import type {
 } from '../logos-engine/v6-native-types.ts';
 import { observedCommandKey } from './observed-command-frontier.ts';
 import { observeIntervention, projectIntervention } from './selective-dependence.ts';
-import { deliberate, type Reading } from './relation-hypotheses.ts';
+import { deliberate, sharedMark, type Reading } from './relation-hypotheses.ts';
 
 const contains = ([l, t, r, b]: NativeBox, x: number, y: number) => x >= l && x <= r && y >= t && y <= b;
 const center = ([l, t, r, b]: NativeBox) =>
@@ -82,10 +82,12 @@ export function peerExperiment(
   const { source, boxes, projection } = change;
   const { target: axis, nextInput } = projection;
   const values = readPeers(rows, boxes);
+  const other = values.findIndex((v,i)=>i>0 && v===values[0]);
+  const marks = other>0 ? sharedMark(boxes[0]!,boxes[other]!,'role/'+values[0]) : [];
   const expected = values.slice();
   expected[axis] = source.to[source.axis]!;
   const evaluation = deliberate(
-    { reference: o.observation_ref, values, source, event, correspondence: true, incomplete: true },
+    { reference: o.observation_ref, values, source, event, marks, correspondence: true, incomplete: true },
     [{ action: center(boxes[nextInput]!), axis, protect: source.axis, expected, cost: 1 }],
   );
   const dependence = evaluation.dependence;

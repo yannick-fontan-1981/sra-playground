@@ -9,7 +9,8 @@ import { observedCommandKey } from './observed-command-frontier.ts';
 import {
   coverageEdits,
   deliberate,
-  inferRelations,
+  relationQuestions,
+  sharedMark,
   rules,
   type Rule,
   type Reading,
@@ -70,7 +71,13 @@ export function visibleGap(o: NativeObservation, rows: NativeRows) {
     )
       continue;
     if (gap) return;
-    gap = { box, vertical, pitch, members: group.length };
+    const motif = JSON.stringify([id,pitch]);
+    const place = box.join(',');
+    const questions = relationQuestions(o.observation_ref, [
+      ...sharedMark(group[0]!.slice(1),group[1]!.slice(1),id),
+      ['répétition',motif], ['place',motif,place], ['vide',place]
+    ]);
+    gap = { box, vertical, pitch, members: group.length, questions };
   }
   return gap;
 }
@@ -87,6 +94,8 @@ function configuration(
   const border = witness?.visitedBorder ?? local?.visitedBorder;
   const scene = readCatalogue(o, rows, border);
   if (!scene) return;
+  const card = scene.cards.find(c=> key(c.values)===key(scene.current));
+  const factor = scene.factors[0];
   const missing = new Set(scene.cards.map((c) => key(c.values)).filter((k) => !scene.visited.includes(k)));
   const edits =
     local?.intervention && border !== undefined
@@ -100,6 +109,8 @@ function configuration(
   const evaluation = deliberate(
     {
       values: scene.current,
+      marks: card && factor && card.values[0] === factor.active
+        ? sharedMark(factor.box,card.box,'ink/'+factor.active) : [],
       reference: o.observation_ref,
       source: local?.intervention,
       event,
@@ -138,6 +149,7 @@ function support(o: NativeObservation, rows: NativeRows, span?: SpanState, event
   const beam = revised.plan[span.placed]!;
   const step = nextSpanStep(span.layout, pose, beam, false);
   if (!step || !o.available_action_refs.includes(step.action)) return;
+  const matching = span.layout.slots.find(s=>s.width===pose.w && spanStock(rows,s)>0);
   const values = [pose.x, pose.w, stock];
   const axis = step.kind === 'place' ? 2 : step.kind === 'align' ? 0 : 1;
   const expected = values.slice();
@@ -146,6 +158,7 @@ function support(o: NativeObservation, rows: NativeRows, span?: SpanState, event
     {
       reference: o.observation_ref,
       values,
+      marks: matching ? sharedMark(pose.box,matching.box,'width/'+pose.w) : [],
       source: span.intervention,
       event,
       correspondence: span.layout.slots.some((s) => s.width === beam.w),
@@ -178,6 +191,10 @@ type Receipt = {
   level: number;
   revision: number;
   rules: Rule[];
+  questions: ReturnType<typeof relationQuestions>;
+  predictions: NonNullable<ReturnType<typeof deliberate>['selected']>['trial']['predictions'];
+  protect: number;
+  retained: number;
   action: string;
   actual: string;
   result: Result;
@@ -252,21 +269,10 @@ export class RelationEngine {
         ? peerExperiment(this.priorPeers, o, rows, event)
         : undefined;
     this.frame = { ref, mode: this.mode, catalogue, span, defer, peer, gap };
-    // Keep the historical counters and the original seven-premise contract.
     // The independent K.3 reading is never passed into the command selector.
     this.coverage.observe(o,this.frame);
     const active = new Set<Rule>([
-      ...(gap
-        ? inferRelations({
-            correspondence: true,
-            incomplete: true,
-            linked: false,
-            isolated: false,
-            intervention: false,
-            retained: false,
-            contrast: false,
-          })
-        : []),
+      ...(gap?.questions.map(q=>q.id) ?? []),
       ...(catalogue?.evaluation.active ?? []),
       ...(span?.evaluation.active ?? []),
       ...(peer?.evaluation.active ?? []),
@@ -342,7 +348,7 @@ export class RelationEngine {
           this.refusal = { action: actual, before: b.observation_ref, after: a.observation_ref };
       }
     }
-    for (const id of evaluation.active) {
+    for (const id of evaluation.used) {
       const count = this.counts[id]!;
       count.proposed++;
       if (applied) count.applied++;
@@ -354,7 +360,11 @@ export class RelationEngine {
       domain: span ? 'supports' : peer ? 'peers' : 'settings',
       level: b.level_epoch,
       revision: b.revision,
-      rules: evaluation.active,
+      rules: evaluation.used,
+      questions: evaluation.questions,
+      predictions: trial.predictions,
+      protect: trial.protect,
+      retained: trial.retained,
       action: edit.action,
       actual,
       result,

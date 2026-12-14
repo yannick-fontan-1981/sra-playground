@@ -41,6 +41,24 @@ function trial(peer?: string) {
   assert.ok(value);
   return value;
 }
+test('the prior role and the change must each have a witness', () => {
+  for (const broken of [
+    { ...role, key: '' },
+    { ...role, ref: role.evidence },
+    { ...role, shift: { ...role.shift!, to: role.shift!.from } },
+    { ...role, shift: { ...role.shift!, contact: '' } },
+  ]) {
+    assert.equal(compareVisibleRole(broken, tied, targets), undefined);
+  }
+  const result = trial();
+  assert.deepEqual(
+    result.questions?.map((q) => [q.source, q.id]),
+    [
+      ['s3', 'C24'],
+      ['s3', 'C11'],
+    ],
+  );
+});
 function history(credit = true) {
   const p = new VoiceProofs();
   const level = credit ? 1 : 2;
@@ -67,9 +85,11 @@ test('a credited role and a local shift jointly support one executed test, only 
   assert.equal(result.executed, 1);
   assert.equal(result.decisive, 1);
   assert.equal(result.decisions[0]?.result, 'credit');
-  assert.deepEqual(result.decisions[0]?.decisive, ['C25', 'C08', 'C13']);
+  assert.deepEqual(result.decisions[0]?.decisive, ['C24', 'C11', 'C13']);
   assert.equal(Object.keys(result.counts).length, 28);
-  assert.deepEqual(result.counts.C08, { read: 1, proposed: 1, executed: 1, compared: 1, decisive: 1 });
+  assert.equal(result.counts.C08?.read ?? 0, 0);
+  assert.equal(result.counts.C25?.read ?? 0, 0);
+  assert.deepEqual(result.counts.C11, { read: 1, proposed: 1, executed: 1, compared: 1, decisive: 1 });
 });
 test('unmatched evidence, discontinuity or wrong command can never certify the role', () => {
   for (const fault of [
@@ -157,7 +177,7 @@ test('a masked reader yields to an alternative before falling back to the origin
     };
   };
   const result = rankInputTrials(tied, undefined, [() => test, rival], (record) => {
-    assert.deepEqual(record.without, { C25: cmd, C08: cmd, C13: ordinary });
+    assert.deepEqual(record.without, { C24: cmd, C11: cmd, C13: ordinary });
   });
   assert.equal(result, test);
   assert.deepEqual(active, [false]);
@@ -228,7 +248,7 @@ test('a visible role without a shift yields a reading without attributing a comm
     observations.push(ids),
   );
   assert.equal(choice, undefined);
-  assert.deepEqual(observations, [['C25']]);
-  const report = relationImpact([{ at: '[2,3]', rules: ['C25'] }], [], []);
-  assert.deepEqual(report.counts.C25, { read: 1, proposed: 0, executed: 0, compared: 0, decisive: 0 });
+  assert.deepEqual(observations, [['C24']]);
+  const report = relationImpact([{ at: '[2,3]', rules: ['C24'] }], [], []);
+  assert.deepEqual(report.counts.C24, { read: 1, proposed: 0, executed: 0, compared: 0, decisive: 0 });
 });

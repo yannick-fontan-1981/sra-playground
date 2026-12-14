@@ -51,14 +51,14 @@ for (const lot of 'TUVWX') {
 }
 assert.equal(samples.size, 20);
 const status = {
-  C01: 'Isoler le signe discriminant des sept attributions communes.',
-  C02: 'Y vérifie une place vide sur une série. La voie partagée COMB et TEQU reste à revoir.',
+  C01: 'Z retrouve une couleur ou une largeur commune. Influence sur le choix à mesurer.',
+  C02: 'Y vérifie une place vide sur une série. Z retire COMB et TEQU de cette attribution.',
   C03: 'Comparer les gestes après retrait global de la réflexion.',
   C04: 'Identifier les transformations qui changent la grandeur.',
   C05: 'Les options du lecteur de rails concordent. Tester un autre support.',
   C06: 'Tester une occupation concurrente et les cas où deux objets tiennent.',
   C07: 'Distinguer les apports nécessaires des apports facultatifs.',
-  C08: 'Mesurer l’appui et le relâchement séparément.',
+  C08: 'Z retire les 85 attributions. Rechercher un indice commun avant appui.',
   C09: 'Distinguer continuation et utilité pour le but.',
   C10: 'Mesurer les pertes évitées par la conservation des acquis.',
   C11: 'Éprouver la répétition et les changements spontanés.',
@@ -68,7 +68,7 @@ const status = {
     pairs.filter((p) => p.status === 'pair').length +
     ' paires. ' +
     pairs.filter((p) => p.status === 'no_pair').length +
-    ' attributions sans paire dans la preuve.',
+    ' paires supplémentaires retrouvées en Z.',
   C14: 'Écarter un but concurrent à critères différents.',
   C15: 'Un accord peut rester sans effet sur la commande.',
   C16: 'Tester le sens opposé avec la même charge identifiée.',
@@ -80,7 +80,7 @@ const status = {
   C22: 'Étendre la mesure à plusieurs contacts consécutifs.',
   C23: 'Faire varier séparément chaque instant d’arrivée.',
   C24: 'Retirer une origine à la fois en conservant les autres.',
-  C25: 'Vérifier si l’effet persiste après retrait de la commande.',
+  C25: 'Z retire les 85 attributions. Rechercher une vraie possibilité de relâchement.',
   C26: 'Distinguer ouverture locale et connexion complète.',
   C27: 'Mesurer la préservation de la solution au-delà du geste.',
   C28: 'Tester si le consommateur était déjà admissible avant la préparation.',
@@ -89,6 +89,8 @@ const lines = [
   '# Les 28 cohérences · preuves disponibles',
   '',
   'Une ligne décrit ce qui déclenche la présupposition et la portée de son observation. Les 111 jeux de [M](../rs06m/README.md) et les contrôles ciblés de T à X ont été mesurés à des dates et sur des versions différentes. Le tableau ne donne pas une couverture sur une version unique.',
+  '',
+  '**[Correction Z](../rs06z/README.md)** · Les colonnes M sont historiques. Sur COMB et TEQU, 84 ouvertures de C01 et 84 expériences appuyées par C11, C13 et C24. Sur ONDE, la seule décision locale comparée mobilise C11, C24 et C13. Les anciens retraits de C08 et C25 ne démontrent pas ces deux cohérences.',
   '',
   'M compte des gestes auxquels le lecteur a associé cette règle. Les autres lots comptent des observations sources, parfois des propositions seules ou des animations. Un même geste peut figurer sur plusieurs lignes. La colonne des retraits indique uniquement les commandes locales modifiées sur les commandes comparées dans M. Un tiret indique une absence de comparaison dans M.',
   '',

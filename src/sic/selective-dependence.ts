@@ -64,6 +64,7 @@ export function testPersistence(
       { action, model: 'selective', outcome: 'stable' },
       { action, model: 'coupled', outcome: 'changed' },
     ],
+    ref,
   )[0];
   if (!test) return;
   const audited = review({
@@ -71,21 +72,21 @@ export function testPersistence(
     boundary: true,
     handled: false,
     premises: {
-      C08: fact.axis === observeIntervention(fact.before, fact.after, fact.command, fact.from, fact.to)?.axis,
-      C25:
+      isolated: fact.axis === observeIntervention(fact.before, fact.after, fact.command, fact.from, fact.to)?.axis,
+      current:
         fact.after === ref && current.length === fact.to.length && current.every((v, i) => v === fact.to[i]),
     },
     claims: [
       {
         id: 'selective',
-        needs: ['C08', 'C25'],
+        needs: ['isolated', 'current'],
         tested: true,
         witness: fact.from.some((v, i) => v === fact.to[i]),
       },
     ],
   });
   if (!audited.propose.keep.includes('selective')) return;
-  return { ...test, fact, protect, retained: current[protect]!, relations: ['C08', 'C25', 'C13'] as const };
+  return { ...test, fact, protect, retained: current[protect]!, relations: ['C13'] as const };
 }
 export type PersistenceTest = NonNullable<ReturnType<typeof testPersistence>>;
 export function assessPersistence(trial: PersistenceTest, actual: number[] | undefined, edited: boolean) {

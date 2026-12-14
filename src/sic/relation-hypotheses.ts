@@ -1,37 +1,39 @@
 import { cyclesAsChanges, possibleEdits } from './relation-transitions.ts';
-import type { Coherence } from './coherence-library.ts';
-import { compilePremises } from './inner-voice-premises.ts';
+import { expectedCoherences } from './expected-coherences.ts';
 import { testPersistence, type Intervention } from './selective-dependence.ts';
+import type { PremiseProof } from './inner-voice-premises.ts';
 
-// Readers supply observations and possible edits, never game or strategy IDs.
-// Each rule can be considered independently, including when no edit is available.
-export type RelationFacts = {
-  correspondence: boolean;
-  incomplete: boolean;
-  linked: boolean;
-  isolated: boolean;
-  intervention: boolean;
-  retained: boolean;
-  contrast: boolean;
-};
-export const triggers = {
-  C01: ['correspondence'],
-  C02: ['correspondence', 'incomplete'],
-  C08: ['isolated'],
-  C11: ['isolated', 'intervention', 'linked'],
-  C13: ['contrast'],
-  C24: ['linked'],
-  C25: ['linked', 'retained'],
-} as const satisfies Partial<Record<Coherence, readonly (keyof RelationFacts)[]>>;
-export type Rule = keyof typeof triggers;
-// Only predicates in this reader's local contract can constrain the probe.
-const selective = compilePremises(triggers);
-export const rules = Object.keys(triggers) as Rule[];
-export const inferRelations = selective.read;
+export const rules = ['C01', 'C02', 'C08', 'C11', 'C13', 'C24', 'C25'] as const;
+export type Rule = (typeof rules)[number];
+const required: Rule[] = ['C11', 'C13', 'C24'];
+
+export function relationQuestions(source: string, terms: readonly (readonly string[])[]) {
+  const questions = [];
+  const seen = new Set<Rule>();
+  for (const q of expectedCoherences(
+    source,
+    terms.map((terms) => ({ source, terms })),
+  )) {
+    const id = rules.find((id) => id === q.id);
+    if (id && !seen.has(id)) {
+      seen.add(id);
+      questions.push({ ...q, id });
+    }
+  }
+  return questions;
+}
+
+export function sharedMark(a: readonly number[], b: readonly number[], sign: string) {
+  return [
+    ['marque', a.join(','), sign],
+    ['marque', b.join(','), sign],
+  ];
+}
 
 export type Reading = {
   reference: string;
   values: number[];
+  marks?: readonly (readonly string[])[];
   source?: Intervention;
   // A reader may explicitly suspend a conclusion without losing its raw observation.
   withdrawn?: readonly Rule[];
@@ -47,15 +49,27 @@ export type Edit = { action: string; axis: number; protect: number; expected: nu
 export function deliberate(reading: Reading, edits: Edit[]) {
   const full = evaluate(reading, edits);
   if (!full.selected || !reading.source) return { ...full, dependence: undefined };
-  const {before, after, command} = reading.source;
-  const cut = evaluate({...reading, source: undefined, event: undefined}, edits);
-  const {edit, trial} = full.selected;
-  return {...full, dependence:{
-    source:{before,after,command}, rules:full.active, premises:full.proof,
-    supported:full.active.filter(id => !cut.active.includes(id)), independent:cut.active,
-    withProof: edit.action, withoutProof: cut.selected?.edit.action ?? null,
-    predicts:{axis:edit.axis,value:edit.expected[edit.axis]!,protect:trial.protect,retained:trial.retained},
-  }};
+  const { before, after, command } = reading.source;
+  const cut = evaluate({ ...reading, source: undefined, event: undefined }, edits);
+  const { edit, trial } = full.selected;
+  return {
+    ...full,
+    dependence: {
+      source: { before, after, command },
+      rules: full.used,
+      premises: full.proof,
+      supported: full.used.filter((id) => !cut.used.includes(id)),
+      independent: full.used.filter((id) => cut.used.includes(id)),
+      withProof: edit.action,
+      withoutProof: cut.selected?.edit.action ?? null,
+      predicts: {
+        axis: edit.axis,
+        value: edit.expected[edit.axis]!,
+        protect: trial.protect,
+        retained: trial.retained,
+      },
+    },
+  };
 }
 
 function evaluate(reading: Reading, edits: Edit[]) {
@@ -99,20 +113,47 @@ function evaluate(reading: Reading, edits: Edit[]) {
     const trial = testPersistence(source, reference, values, edit.action, edit.protect);
     return trial ? [{ edit, trial }] : [];
   });
-  const { active, missing, admitted, proof } = selective.decide({
-    correspondence: reading.correspondence,
-    incomplete: reading.incomplete,
-    linked,
-    isolated: isolated && retained && source?.after === reference,
-    intervention: !!event && event.after === reference,
-    retained,
-    contrast: candidates.length > 0,
-  }, candidates.length > 0, reading.withdrawn);
-  const selected = admitted
-    ? candidates.reduce((best, next) => (next.edit.cost < best.edit.cost ? next : best), candidates[0]!)
+  // An incomplete plan is not a visible empty site. A value seen twice
+  // is not evidence of a releasable control. Keep task guards separate.
+  const terms = [...(reading.marks ?? [])];
+  const best = candidates.length
+    ? candidates.reduce((a, b) => (b.edit.cost < a.edit.cost ? b : a))
+    : undefined;
+  if (source && linked && isolated && retained) {
+    const interval = JSON.stringify([source.before, source.after]);
+    const change = JSON.stringify([source.axis, source.from[source.axis], source.to[source.axis]]);
+    terms.push(['intervention', source.command, interval], ['changement', change, interval]);
+    if (best) {
+      const { trial, edit } = best;
+      const fact = JSON.stringify(['axis', trial.protect, trial.retained]);
+      terms.push(
+        ['origine', fact, source.after],
+        ['utilisation', edit.action, fact],
+        ['disponible', edit.action],
+        ...trial.predictions.map((p) => ['prévoit', p.model, p.action, p.outcome]),
+      );
+    }
+  }
+  const questions = relationQuestions(reference, terms).filter((q) => !reading.withdrawn?.includes(q.id));
+  const active = questions.map((q) => q.id);
+  const missing = required.filter((id) => !active.includes(id));
+  const selected =
+    linked && isolated && retained && reading.correspondence && reading.incomplete && !missing.length
+      ? best
+      : undefined;
+  const used = selected ? [...required] : [];
+  const proof: PremiseProof<Rule> | undefined = selected
+    ? {
+        basis: questions
+          .filter((q) => used.includes(q.id))
+          .map((q) => ({ id: q.id, facts: q.evidence.map((f) => JSON.stringify(f.terms)) })),
+        derived: [],
+      }
     : undefined;
   return {
+    questions,
     active,
+    used,
     missing,
     proof,
     selected,

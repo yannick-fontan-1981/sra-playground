@@ -12,6 +12,8 @@ Une cohérence ouvre une question à partir de faits visibles. Un principe indiq
 
 [RS-06U](rs06u/README.md) ajoute C09, C21, C26 et C28 sur cinq jeux. [RS-06V](rs06v/README.md) ajoute C04, C06, C18 et C19 sur trois jeux. [RS-06W](rs06w/README.md) ajoute C05, C16, C17 et C22. [RS-06X](rs06x/README.md) couvre les cinq autres. Les vingt présuppositions hors suivi M disposent désormais de cas ciblés dans T à X. Les huit suivies par M sont en cours de comparaison avec le mécanisme commun. Les mesures proviennent de versions et de périmètres différents. Ce décompte ne mesure ni les changements de décision ni les gains sur les 111 jeux.
 
+[RS-06Z](rs06z/README.md) corrige l’attribution historique. Les retraits M sur ONDE ne démontrent plus C08 et C25. La décision locale est rattachée à C11, C24 et C13. Les 84 expériences de COMB et TEQU ont des paires vérifiables, sans comparaison du geste de repli global. Les chiffres de J à M ci-dessous décrivent les anciennes conventions.
+
 ## Lecture rapide
 
 - [RS-06M](rs06m/README.md) mesure les 28 conditions codées sur les 111 jeux. Le suivi actuel rattache 8 cohérences à 137 gestes sur 10 jeux. Le retrait local modifie 42 choix distincts sur 43 comparés dans 6 jeux. Aucun gain individuel ne peut être déduit pour les 20 autres cohérences.

@@ -164,8 +164,8 @@ test('renaming controls, changing arity and swapping axes preserves exactly the 
         };
         const edits = [{ axis: j, protect: i, expected, action: 'edit-' + j, cost: 1 }];
         const { dependence: d } = deliberate(reading, edits);
-        assert.deepEqual(d?.supported, ['C08', 'C11', 'C13', 'C24', 'C25']);
-        assert.deepEqual(d?.independent, ['C01', 'C02']);
+        assert.deepEqual(d?.supported, ['C11', 'C13', 'C24']);
+        assert.deepEqual(d?.independent, []);
         assert.equal(d?.withoutProof, null);
         assert.equal(d?.withProof, 'edit-' + j);
         assert.equal(

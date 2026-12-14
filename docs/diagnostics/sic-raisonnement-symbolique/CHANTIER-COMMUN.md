@@ -70,7 +70,9 @@
 
 **[RS-06Y · Décisions historiques](rs06y/README.md)** · [Les 28 présuppositions et leurs limites](rs06y/TABLEAU.md). Le mécanisme commun retrouve les 53 paires de C13 conservées par M. Les 43 comparaisons historiques sont incluses. Le rapprochement des huit règles initiales reste partiel.
 
-**Priorité · RS-06Z** · Réexaminer les 84 attributions communes de COMB et TEQU. Rattacher séparément chaque présupposition à ses arguments visibles et à son usage. Comparer les sept conditions à l’ancienne attribution groupée, retirer celles qui manquent de preuves et vérifier la dépendance et la persistance sur ONDE. Distinguer un changement d’attribution d’un changement de geste.
+**[RS-06Z · Attribution des expériences](rs06z/README.md)** · Les 84 paires manquantes de COMB et TEQU sont désormais enregistrées. C01 reste une supposition, C11, C13 et C24 servent à l’essai. Sur ONDE, C11 et C24 remplacent deux attributions injustifiées à C08 et C25. Traces inchangées sur 210 gestes.
+
+**Priorité · RS-07A** · Repartir des commandes et des effets visibles. Ouvrir C08 avant l’appui et C25 dès qu’une condition active peut cesser. Séparer les projections du plan, les observations réelles et les décisions changées. Éprouver la lecture sur des dispositions différentes et sur les retours disponibles.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 
