@@ -881,7 +881,9 @@ export class NativeV6Runtime implements NativeV6Backend {
     let controlledClickRegions: readonly NativeBox[] | undefined;
     this.planning = { execution: { ...this.currentExecution(execution), ...(reasoning ? { reasoningMode: reasoning.mode } : {}),
       ...(motion ? { observedControlledMotion: motion } : {}),
-      ...(relations ? { relations } : {}),
+      ...(relations ? { relations,
+        recordProofRead: (f: import('../sic/inner-voice-proofs.ts').Finding) => this.relations?.proofs.read(observation.observation_ref,f),
+      } : {}),
       readFunctionalMemory: () => this.functionalMemory.read(observation),
       readObservedMechanisms: () => this.families.flatMap(family => family.observedMechanisms?.() ?? []),
       ...(retainedCursorRoles?.length ? { retainedCursorRoles } : {}),
@@ -1628,6 +1630,7 @@ export class NativeV6Runtime implements NativeV6Backend {
       this.note({ kind: 'sic_native_plan', ...this.prefix.sicPlan,
         ...(this.prefix.proposal.sicSrcDecision ? { src_decision: this.prefix.proposal.sicSrcDecision } : {}) });
     }
+    this.relations?.release(this.observation,proposal,family.id,index,this.actions+1);
     this.kind = 'action'; this.reason = null; return true;
   }
 
@@ -1781,6 +1784,9 @@ export class NativeV6Runtime implements NativeV6Backend {
       const preserved = this.caller?.preservation(prefix.proposal, this.current!, after, true, publicBoundary);
       if (preserved && !preserved.admitted) result = { matched: false, seal_prefix: true, reason: preserved.reason };
       if (this.adaptiveReasoning) this.latestReasoningReturn = { level: before.level_epoch, matched: result.matched };
+      // A series can be acquired after the next ticket has already been
+      // released. Bind the actual return now, before advancing the prefix.
+      this.relations?.returned(before,after,outcome.command,prefix.index);
       prefix.witnessed.push({ command: freeze(structuredClone(outcome.command)), before, after, first, second: this.current!, index: prefix.index, outcome: freeze(structuredClone(result)) });
       this.note({ kind: 'actual_outcome', family: prefix.family.id, index: prefix.index, ...result,
         action: this.actions, observation_ref: after.observation_ref,
@@ -2481,6 +2487,7 @@ export class NativeV6Runtime implements NativeV6Backend {
       this.probeControls++;
       this.levelActions.set(next.level,(this.levelActions.get(next.level)??0)+1);
     }
+    this.relations?.proofs.expire();
     this.current=next;this.observation=measured;this.recoveryCount++;
     this.openPublicFrontierEpoch = null;
     this.undoCheckpoint=null;this.prefix=null;this.kind='boundary';this.reason=null;
@@ -2529,6 +2536,7 @@ export class NativeV6Runtime implements NativeV6Backend {
       this.probeControls++;
       this.levelActions.set(next.level,(this.levelActions.get(next.level)??0)+1);
     }
+    this.relations?.proofs.expire();
     this.current = next; this.observation = measured; this.recoveryCount++;this.undoCheckpoint=null;
     this.openPublicFrontierEpoch = null;
     this.prefix = null; this.kind = 'boundary'; this.reason = null;
@@ -2645,6 +2653,7 @@ export class NativeV6Runtime implements NativeV6Backend {
       // snapshots while sharing those immutable values. The service keeps its
       // detached copies; worker transport still copies each complete response.
       activeSeconds: (this.elapsedMs + this.runningMs()) / 1000, lastDecision: this.lastFamily, trace: this.trace.slice(), reason: this.reason,
+      ...(this.kind === 'action' && this.relations?.proofs.draft ? {voiceProof:this.relations.proofs.draft} : {}),
       sourceCommit: this.sourceCommit, sourceDigest: this.sourceDigest, proposal: this.prefix?.proposal ?? null,
       canResetLevel: this.canResetCurrentLevel(),
       canUndoAction: this.canUndoCurrentAction(),

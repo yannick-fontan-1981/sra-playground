@@ -8,6 +8,7 @@ import { sicNeedId } from './need-identity.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { describeUnresolvedScopeReturn, measureGroupResponse, observeVisibleScope, type VisibleScope } from './observed-group-effects.ts';
 import { hasSeriesAlternative } from './public-input-exploration.ts';
+import { withdraw } from './inner-voice-proofs.ts';
 import { scopeQuestion, reuseScope } from './functional-memory.ts';
 import { exhaustedGroupTests } from './group-test-exhaustion.ts';
 import { scopeChoiceRationale, scopeOptionFacts, type ScopeChoiceBasis, type ScopeChoiceFacts } from './choice-scope-rationale.ts';
@@ -133,6 +134,7 @@ export function createSicLearnScopeEffects(family = learnScopeEffectsId): Native
       const shared = execution?.readFunctionalMemory?.();
       if(shared?.series && hasSeriesAlternative(shared.series,observation,rows,_inputs))return null;
       const transfers = [];
+      const cuts: { source: {before:string;after:string;command:string}; alternate:string }[] = [];
       let choice = choose(scene, local, facts => { sourceFacts = facts; });
       // Consult the other strategy only for actual, otherwise eligible probes.
       // The original tried list stays owned by this family.
@@ -140,10 +142,23 @@ export function createSicLearnScopeEffects(family = learnScopeEffectsId): Native
       while (choice && shared?.tests.length && !choice.mode) {
         const receipt = reuseScope(shared,family,scopeQuestion(scene,choice,rows));
         if (!receipt) break;
+        if (execution?.recordProofRead) {
+          // At the first use of this root, earlier independent refusals are
+          // unchanged. Can the exact same candidate still be rejected?
+          const masked = {...shared,tests:withdraw(shared.tests,receipt)};
+          if (!reuseScope(masked,family,scopeQuestion(scene,choice,rows))) {
+            cuts.push({source:{before:receipt.before,after:receipt.after,command:receipt.action},
+              alternate:receipt.action});
+          }
+        }
         transfers.push(receipt);
         tried.push(choice.key);
         choice = choose(scene, {...local,tried}, facts => { sourceFacts = facts; });
       }
+      for (const cut of cuts) execution?.recordProofRead?.({
+        reader:family,source:cut.source,rules:['C13'],supported:['C13'],independent:[],
+        withProof:choice ? 'ACTION6:'+choice.point.join(',') : null,withoutProof:cut.alternate,
+      });
       if (!choice && transfers.length) {
         exhausted = { reason:'shared_scope_receipts', observation_ref:observation.observation_ref,
           frame_hash:observation.frame_hash, level_epoch:observation.level_epoch, release_authority:false, transfers };

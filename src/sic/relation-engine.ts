@@ -18,6 +18,7 @@ import { readCatalogue, verifyChange, type CatalogueAcquisition } from './visibl
 import type { SpanState } from './staged-marks.ts';
 import { assessSpanStep, nextSpanStep, readSpanPose, reconsiderSpan, spanStock } from './supported-span.ts';
 import { peerChange, peerExperiment, readPeers } from './visible-peer-change.ts';
+import { VoiceProofs } from './inner-voice-proofs.ts';
 import { assessPersistence } from './selective-dependence.ts';
 
 export type RelationMode = 'observe' | 'active';
@@ -185,6 +186,24 @@ type Receipt = {
 // One instance per native session. Projections are read-only with respect to
 // the action frontier. Count only witnessed decisions, never speculative calls.
 export class RelationEngine {
+  readonly proofs = new VoiceProofs();
+
+  release(o:NativeObservation, p:NativeProposal, family:string, index:number, order:number) {
+    const at = o.observation_ref;
+    const command = observedCommandKey(p.actions[index]!);
+    const frame = index === 0 && this.frame?.ref === at ? this.frame : undefined;
+    const experiments = [];
+    if (frame) {
+      for (const [domain, evaluation] of [['supports',frame.span?.evaluation],
+          ['settings',frame.catalogue?.evaluation],['peers',frame.peer?.evaluation]] as const) {
+        if (!evaluation?.dependence) continue;
+        const action = evaluation.selected!.edit.action;
+        this.proofs.read(at,{reader:domain,...evaluation.dependence});
+        experiments.push({domain,action,attributed:p.relationSource===at && command===action});
+      }
+    }
+    this.proofs.release({at,command,family,index,order,level:o.level_epoch,revision:o.revision},experiments);
+  }
   readonly mode: RelationMode;
   private priorPeers?: ReturnType<typeof peerChange>;
   private event?: Event;
@@ -207,6 +226,7 @@ export class RelationEngine {
     planning?: SpanState,
   ): RelationFrame {
     const ref = o.observation_ref;
+    this.proofs.begin(ref);
     if (this.frame?.ref === ref) return this.frame;
     const event = this.event?.after === ref ? this.event : undefined;
     const gap = visibleGap(o, rows);
@@ -238,6 +258,9 @@ export class RelationEngine {
     if (gap) this.gaps++;
     for (const id of active) this.counts[id]!.activated++;
     return this.frame;
+  }
+  returned(b:NativeObservation,a:NativeObservation,command:NativeCommand,index:number) {
+    this.proofs.settle(b,a,observedCommandKey(command),index);
   }
   observe(
     b: NativeObservation,
@@ -304,6 +327,8 @@ export class RelationEngine {
       if (applied) count.applied++;
       if (result === 'confirmed' || result === 'contradicted') count[result]++;
     }
+    this.proofs.effect(b.observation_ref,a.observation_ref,actual,
+      span ? 'supports' : peer ? 'peers' : 'settings',result);
     this.receipts.push({
       domain: span ? 'supports' : peer ? 'peers' : 'settings',
       level: b.level_epoch,
@@ -324,6 +349,7 @@ export class RelationEngine {
       postponed: this.postponed,
       counts: this.counts,
       receipts: this.receipts,
+      proofs: this.proofs.report(),
     });
   }
 }

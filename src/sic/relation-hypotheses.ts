@@ -41,7 +41,23 @@ export type Reading = {
 };
 export type Edit = { action: string; axis: number; protect: number; expected: number[]; cost: number };
 
+// The historical intervention and the event read from the ticket are
+// two paths to the same observation pair. Remove both, keep today's scene.
 export function deliberate(reading: Reading, edits: Edit[]) {
+  const full = evaluate(reading, edits);
+  if (!full.selected || !reading.source) return { ...full, dependence: undefined };
+  const {before, after, command} = reading.source;
+  const cut = evaluate({...reading, source: undefined, event: undefined}, edits);
+  const {edit, trial} = full.selected;
+  return {...full, dependence:{
+    source:{before,after,command}, rules:full.active,
+    supported:full.active.filter(id => !cut.active.includes(id)), independent:cut.active,
+    withProof: edit.action, withoutProof: cut.selected?.edit.action ?? null,
+    predicts:{axis:edit.axis,value:edit.expected[edit.axis]!,protect:trial.protect,retained:trial.retained},
+  }};
+}
+
+function evaluate(reading: Reading, edits: Edit[]) {
   const { reference, source, event, values } = reading;
   const linked =
     !!source &&
