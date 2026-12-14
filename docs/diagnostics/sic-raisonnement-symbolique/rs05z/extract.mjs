@@ -1,14 +1,16 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
-const [dir] = process.argv.slice(2);
+const [dir, lot] = process.argv.slice(2);
+const complement = lot === 'complement';
 const read = (f) => readFileSync(f, 'utf8').trim();
 const catalogue = JSON.parse(read(new URL('../rs05p/catalogue.json', import.meta.url)));
 const games = new Map(
   read(new URL('../../sic-causal-111/architecture/jeux.csv', import.meta.url))
     .split(/\r?\n/)
     .map((s) => s.split(';'))
-    .filter((x) => ['P18', 'P22'].includes(x[2]))
+    .slice(1)
+    .filter((x) => ['P18', 'P22'].includes(x[2]) !== complement)
     .map(([code, , principle]) => [code, principle]),
 );
 const out = [];
@@ -32,7 +34,7 @@ for (const folder of readdirSync(dir).filter((s) => s.startsWith('rs05b-'))) {
     out.push({
       code,
       principle: games.get(code),
-      known: ['DC22', 'CWSE', 'ESCT', 'TEQU'].includes(code),
+      known: complement ? code.startsWith('SS') : ['DC22', 'CWSE', 'ESCT', 'TEQU'].includes(code),
       pairs,
     });
   }
