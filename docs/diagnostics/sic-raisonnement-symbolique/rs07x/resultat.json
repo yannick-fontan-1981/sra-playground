@@ -1,0 +1,103 @@
+{
+  "games": [
+    {
+      "code": "SYME",
+      "trace": "fa06e863b485f5697beb26da591eadedc4886cfb9ee6215532b6a3fcdf35c45a",
+      "levels": 6,
+      "actions": 78,
+      "corrections": 78,
+      "aliases": 42,
+      "agree": 0,
+      "projected": 0,
+      "plural": 0,
+      "restricted": []
+    },
+    {
+      "code": "DNOI",
+      "trace": "2dfa31a94e2f96e98a18a2c7434ce9c5eb308fd3cf0ff4174bf5f5365d1b0393",
+      "levels": 6,
+      "actions": 59,
+      "corrections": 59,
+      "aliases": 0,
+      "agree": 27,
+      "projected": 4,
+      "plural": 22,
+      "restricted": [
+        {
+          "step": 1,
+          "total": 3,
+          "first": 2,
+          "shared": 2
+        },
+        {
+          "step": 2,
+          "total": 2,
+          "first": 1,
+          "shared": 1
+        },
+        {
+          "step": 59,
+          "total": 17,
+          "first": 17,
+          "shared": 1
+        }
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "policy": "first",
+      "trace": "5f1118a69ff8e550f9df98675323cf634b97d60bcd97bcbe82d3c0ed6d60836c",
+      "actions": 61,
+      "steps": [
+        {
+          "id": 6,
+          "click": {
+            "x": 17,
+            "y": 11
+          },
+          "pixels": 12,
+          "credits": 5,
+          "family": "sic_field_repair"
+        },
+        {
+          "id": 6,
+          "click": {
+            "x": 17,
+            "y": 11
+          },
+          "pixels": 12,
+          "credits": 5,
+          "family": "sic_field_repair"
+        },
+        {
+          "id": 6,
+          "click": {
+            "x": 45,
+            "y": 23
+          },
+          "pixels": 12,
+          "credits": 6,
+          "family": "sic_field_repair"
+        }
+      ]
+    },
+    {
+      "policy": "silence",
+      "trace": "2dfa31a94e2f96e98a18a2c7434ce9c5eb308fd3cf0ff4174bf5f5365d1b0393",
+      "actions": 59,
+      "steps": [
+        {
+          "id": 6,
+          "click": {
+            "x": 45,
+            "y": 23
+          },
+          "pixels": 12,
+          "credits": 6,
+          "family": "sic_learn_correspondence"
+        }
+      ]
+    }
+  ]
+}

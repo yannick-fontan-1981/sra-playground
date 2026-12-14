@@ -1,4 +1,4 @@
-import { agreements } from './composed-questions.ts';
+import { agreements, type Advice } from './composed-questions.ts';
 import {
   attachPrediction,
   qualifyPrediction,
@@ -97,6 +97,16 @@ export function commonChoices(
   return [...new Set(relevant[0]?.allowed ?? [])].filter((c) => relevant.every((v) => v.allowed.includes(c)));
 }
 
+// A pair can raise C15 before the other models have an answer. Retain
+// all common commands for callers that can rank several admissible options.
+export function sharedRecommendations(history: string, views: readonly Advice[]) {
+  if (!history || !views.length || views.some(v => !v.model || v.history !== history)
+    || new Set(views.map(v => v.model)).size !== views.length) return [];
+  if (views.length === 1) return commonChoices(history, views);
+  const candidates = new Set(agreements(history, views).map(q => q.probe[1]!));
+  return commonChoices(history, views).filter(command => candidates.has(command));
+}
+
 // P02 requires a recommendation from each live model for this decision.
 // Possibility of a transition or agreement on its outcome is insufficient.
 export function commonRecommendation(
@@ -115,9 +125,7 @@ export function commonRecommendation(
   }
   // Pairwise agreement generates candidates. Admission still requires
   // every live model to recommend the same unique command.
-  const shared = views.length === 1 ? [...new Set(views[0]!.allowed)] :
-    [...new Set(agreements(history, views).map(q => q.probe[1]!))]
-      .filter(c => views.every(v => v.allowed.includes(c)));
+  const shared = sharedRecommendations(history, views);
   if (shared.length !== 1) return;
   return { history, command: shared[0]!, supports: views.length,
     ...(views.length > 1 ? { rule: 'C15' as const } : {}) };

@@ -6,7 +6,7 @@ import type { NativeBox, NativeFamily, NativePoint, NativeProposal, NativeRecord
 import { resolveStrategyGraph, compileStrategyGraph } from './strategy-agenda.ts';
 import { sicNeedId } from './need-identity.ts';
 import { independentPredictionSupport } from './independent-prediction.ts';
-import { commonChoices } from './inner-voice-rivals.ts';
+import { repairRecommendations } from './repair-recommendations.ts';
 import { correctionModels, fieldTransforms, preservationQuestion, retainedProgress, type RepairModel } from './repair-coherences.ts';
 import { fieldConsensus } from './field-consensus.ts';
 import { maximumCommittedActions } from './plan-step.ts';
@@ -78,8 +78,8 @@ function repairs(fields: readonly RegularField[], policy: SymmetryPolicy, source
   const first = alternatives[0];
   if (!first) return [];
   // The input set is scoped to one public observation or one projected step.
-  const shared = commonChoices(source, alternatives.map(a => ({ history: source, allowed: [...a.keys()] })));
-  return shared.map(key => ({ ...first.get(key)!, fits: alternatives.length }))
+  const { shared, supports } = repairRecommendations(source, alternatives);
+  return shared.map(key => ({ ...first.get(key)!, fits: supports }))
     .sort((left, right) => right.support - left.support || left.point[0] - right.point[0] || left.point[1] - right.point[1]);
 }
 

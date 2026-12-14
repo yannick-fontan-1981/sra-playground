@@ -118,7 +118,9 @@
 
 **[RS-07W · Décompte des lois](rs07w/README.md)** · CATL conserve six crédits en 48 gestes. Les 40 paires équivalentes comptent chacune pour une seule loi dans le choix et la justification composée.
 
-**Priorité · RS-07X** · Transférer la distinction entre accord et écriture redondante aux corrections de grille. Vérifier sur SYME et DNOI dans quels cas plusieurs modèles proposent les mêmes corrections et dans quels cas leur intersection limite réellement les gestes. Rapprocher le calcul de C15 et celui des choix communs sans forcer un choix unique.
+**[RS-07X · Appuis des corrections](rs07x/README.md)** · SYME présente 42 groupes redondants. DNOI présente 27 accords distincts. Au geste 59, le premier modèle seul coûte deux gestes. Le lecteur de secours retrouve le bon clic sans surcoût.
+
+**Priorité · RS-07Y** · Rapprocher les conditions d’accord des deux lecteurs de grille. Distinguer l’absence de prédiction et l’opposition explicite, préserver les cas où seule une partie des modèles décrit la case et vérifier le repli de DNOI ainsi que le transfert hors de ce parcours.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 
