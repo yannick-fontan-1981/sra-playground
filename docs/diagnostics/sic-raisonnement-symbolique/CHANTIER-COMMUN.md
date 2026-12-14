@@ -122,7 +122,9 @@
 
 **[RS-07Y · Distinguer silence et contradiction](rs07y/README.md)** · Le repli de SYME garde L1 en 9 gestes avec un seul appui et celui de DNOI garde L6 en 59 gestes avec quatre appuis au dernier choix. Deux grilles transformées vérifient le cas où un seul modèle sur trois peut répondre.
 
-**Priorité · RS-07Z** · Rendre lisibles les 28 présuppositions après les derniers retraits. Relier chaque disposition visible au test disponible, distinguer l’effet sur une proposition, le geste exécuté et le gain du parcours, puis cibler le prochain manque mesurable.
+**[RS-07Z · Les 28 présuppositions et les choix](rs07z/README.md)** · Chaque condition minimale est reliée à une scène et à une question ouverte avant réponse. Le tableau sépare l’effet sur le raisonnement, le geste et le crédit et identifie les contributions conjointes.
+
+**Priorité · RS-08A** · C18, compensation. Partir de deux contributions observées sur une grandeur bornée. Chercher si la présupposition permet de prévoir un effet avant le placement et de départager des gestes. Comparer aux règles directes, aux cas de déséquilibre et aux observations incomplètes sur SB26 et RECR.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 
