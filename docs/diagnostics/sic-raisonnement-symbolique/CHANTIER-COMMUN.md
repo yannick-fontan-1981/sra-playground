@@ -32,7 +32,9 @@
 
 **[RS-06F · Départager par le retour visible](rs06f/README.md)** · Un même calcul de C13 remplace deux critères locaux sur quatre parcours inchangés. Sur 640 essais appariés, retirer la prévision coûte 35 réussites, oublier la réponse en coûte 93. Parité avec E sur les 1 920 décisions conditionnelles.
 
-**Objectif suivant · RS-06G** · Sur LP85 L8, déterminer pourquoi SIC exécute 35 essais sans effet visible avant de réutiliser une compétence déjà acquise. Confronter la portée non éprouvée de C13 à la preuve d’une autre stratégie. Vérifier que la priorité change avec les preuves, préserver DICO et chercher un transfert hors du jeu de mise au point.
+**[RS-06G · Priorité fondée sur le crédit](rs06g/README.md)** · LP85 conserve ses huit crédits en 119 gestes contre 154. Sur L8, sans attestation, les 35 essais sans effet reviennent. DICO garde ses six crédits en 52 gestes. Le transfert miroir échoue malgré la bonne priorité initiale.
+
+**Objectif suivant · RS-06H** · Isoler l’effet de l’ordre spatial sur le premier essai. Confronter un ordre relatif aux cibles aux deux ordres fixes, mesurer le coût sur les premiers niveaux et distinguer réfutation locale et abandon du rôle. Exiger un transfert indépendant avant de conclure à la généralité.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

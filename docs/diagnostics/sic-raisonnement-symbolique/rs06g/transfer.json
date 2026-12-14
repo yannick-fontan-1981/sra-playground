@@ -1,0 +1,113 @@
+[
+  {
+    "mirror": true,
+    "offset": 0,
+    "shift": 3,
+    "credits": [
+      9
+    ],
+    "n": 63,
+    "receipts": [
+      {
+        "n": 10,
+        "point": [
+          10,
+          24
+        ],
+        "prior": "transfer:epoch:2:revision:10:frame:6ccb29fbd8b3785d",
+        "local": 0,
+        "from": "sic_subset_experiment",
+        "to": "sic_verify_slot_permutation"
+      },
+      {
+        "n": 11,
+        "point": [
+          10,
+          29
+        ],
+        "prior": "transfer:epoch:2:revision:10:frame:6ccb29fbd8b3785d",
+        "local": 1,
+        "from": "sic_subset_experiment",
+        "to": "sic_verify_slot_permutation"
+      },
+      {
+        "n": 12,
+        "point": [
+          10,
+          34
+        ],
+        "prior": "transfer:epoch:2:revision:10:frame:6ccb29fbd8b3785d",
+        "local": 2,
+        "from": "sic_subset_experiment",
+        "to": "sic_verify_slot_permutation"
+      },
+      {
+        "n": 13,
+        "point": [
+          14,
+          24
+        ],
+        "prior": "transfer:epoch:2:revision:10:frame:6ccb29fbd8b3785d",
+        "local": 3,
+        "from": "sic_subset_experiment",
+        "to": "sic_verify_slot_permutation"
+      }
+    ]
+  },
+  {
+    "mirror": false,
+    "offset": 1,
+    "shift": 7,
+    "credits": [
+      13,
+      25
+    ],
+    "n": 25,
+    "receipts": [
+      {
+        "n": 14,
+        "point": [
+          32,
+          57
+        ],
+        "prior": "transfer:epoch:2:revision:14:frame:3435657a0707bf3c",
+        "local": 0,
+        "from": "sic_subset_experiment",
+        "to": "sic_verify_slot_permutation"
+      },
+      {
+        "n": 16,
+        "point": [
+          50,
+          24
+        ],
+        "prior": "transfer:epoch:2:revision:14:frame:3435657a0707bf3c",
+        "local": 2,
+        "from": "sic_subset_experiment",
+        "to": "sic_verify_slot_permutation"
+      },
+      {
+        "n": 17,
+        "point": [
+          32,
+          57
+        ],
+        "prior": "transfer:epoch:2:revision:14:frame:3435657a0707bf3c",
+        "local": 3,
+        "from": "sic_subset_experiment",
+        "to": "sic_verify_slot_permutation"
+      },
+      {
+        "n": 18,
+        "point": [
+          50,
+          24
+        ],
+        "prior": "transfer:epoch:2:revision:14:frame:3435657a0707bf3c",
+        "local": 3,
+        "from": "sic_subset_experiment",
+        "to": "sic_verify_slot_permutation"
+      }
+    ]
+  }
+]

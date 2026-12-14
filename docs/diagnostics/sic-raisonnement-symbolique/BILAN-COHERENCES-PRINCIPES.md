@@ -68,6 +68,8 @@ Les [expériences appariées](rs06a/README.md) de P29 et les révisions de P26 p
 
 [RS-06F](rs06f/README.md) éprouve C13 et P01 sur quatre jeux qui conservent 26 crédits en 240 gestes. Dans les 640 essais de laboratoire sur Les Relais et La Réserve, la projection des suites et la mémoire du modèle donnent 640 réussites. Sans projection conditionnelle, il en reste 605. Sans mémoire, 547. Le double retrait laisse 500 réussites. La parité avec le calcul spécialisé est vérifiée sur les 1 920 décisions du parcours adaptatif.
 
+[RS-06G](rs06g/README.md) fait dépendre la priorité d’une stratégie du crédit précédent et des conditions visibles actuelles. LP85 L8 passe de 47 à 12 gestes. DICO est inchangé. Le test miroir échoue après la réfutation d’un modèle local. Ce résultat ne modifie pas les comptes historiques des 28 règles.
+
 ## Critère de décision pour la suite
 
 Sur SS13 L5, le dessin change au geste 5. La branche expérimentale continue sur retour positif et suspend la suite sur retour masqué ou contraire. Le témoin direct atteint aussi le crédit en 38 gestes. Sur SS15 L4, la première porte écarte les modèles à un seul contrôle. La seconde laisse 64 explications. Tester le même raisonnement après gel sur un autre jeu est nécessaire pour parler de transfert indépendant. Comparer au témoin direct à connaissances et budget égaux. Préférer le calcul commun à égalité vérifiée.
