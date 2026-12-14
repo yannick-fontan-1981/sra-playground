@@ -13,6 +13,7 @@ registerHooks({
     if (url.endsWith('/rs05k3/levels.mjs'))
       return edit('const target=board.levelCount;', 'const target=Math.min(3,board.levelCount);');
     if (url.endsWith('/sic/motion-study.ts')) {
+      if (String(m.source).includes('model.guidingControls =')) return m;
       const tag = '  let route: RelayStep[] | undefined;';
       return edit(
         tag,

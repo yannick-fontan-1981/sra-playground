@@ -142,7 +142,9 @@
 
 **[RS-08I · Distinguer les appuis et tester leur relâchement](rs08i/README.md)** · SS15 et SS13 retrouvent leur L3 en 79 et 85 gestes. Cinq relâchements observés, dont le premier de chaque série est suspendu si C25 manque. Les L4 atteignent le plafond.
 
-**Priorité · RS-08J** · Évaluer en continu le coût de deux classements des trajets. Préserver les essais qui changent les connaissances et tester la préférence pour des appuis déjà tenus sur les deux L3, à observations et rôles identiques.
+**[RS-08J · Favoriser les appuis tenus](rs08j/README.md)** · Depuis L1, SS15 atteint trois crédits en 144 gestes et SS13 en 248, soit 11 et 1 de moins. Le classement intégré est équivalent à celui testé. Les deux jeux appartiennent à la même famille.
+
+**Priorité · RS-08K** · Quand plusieurs plaques portent une même marque, envisager des conditions concurrentes de déclenchement. Distinguer un seul appui suffisant, tous les appuis nécessaires et une association partielle. Comparer les essais en fonction de leur utilité et de leur coût. SS15 L4 depuis L1 est la première cible. Vérifier aussi la distinction entre corps et plaque sur SS13 L4.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

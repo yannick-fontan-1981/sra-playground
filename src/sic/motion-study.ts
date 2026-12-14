@@ -273,6 +273,7 @@ export async function nextMotion(
     m,
     m.candidates.map((cs) => cs[0]!),
   );
+  if (model.gates.length > 1) model.guidingControls = model.gates.map((g) => g.control!);
   let route: RelayStep[] | undefined;
   if (!m.pending) {
     const search = () =>

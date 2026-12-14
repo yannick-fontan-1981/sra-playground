@@ -9,7 +9,14 @@ registerHooks({
     if (url.endsWith('/sic/observed-actor-composition.ts'))
       return { ...m, source: String(m.source) + '\nexport {decode,fresh};' };
     if (url.endsWith('/sic/motion-study.ts'))
-      return { ...m, source: String(m.source) + '\nexport {modelFor};' };
+      return {
+        ...m,
+        source:
+          String(m.source).replace(
+            '  if (model.gates.length > 1) model.guidingControls = model.gates.map((g) => g.control!);',
+            '',
+          ) + '\nexport {modelFor};',
+      };
     if (!url.endsWith('/sic/motion-transfer.ts')) return m;
     const src = String(m.source),
       probe = 'return releaseQuestion(';
