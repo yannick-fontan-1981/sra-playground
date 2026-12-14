@@ -1,3 +1,4 @@
+import { createdAccess, useCreatedAccess, type CreatedAccess } from './inner-voice-created-access.ts';
 import { diagonalAperture, outlinedAperture } from './visible-reflection.ts';
 import {composeAccess,carries,type Access} from './coherence-access.ts';
 import {explainSuccess,otherSituations,type Explanation,type Application} from './coherence-transfer.ts';
@@ -398,6 +399,7 @@ type History = {
   accessAnchor?: Cell;
   pendingCrossing?: AccessPlan;
   selectedObjectTrial?: { readonly observation: string; readonly offer: Offer };
+  selectedAccess?: CreatedAccess;
   interruptedCalibration?: { readonly observation: string; readonly actor: number };
   retainedDestinationTest?: { readonly cell: Cell; readonly selected: number; readonly parked: number; readonly evidence: string;
     readonly motion?: string; readonly boundary?: string };
@@ -516,6 +518,7 @@ type Step = {
 type Offer = {
   choiceSelection?: ActorChoiceSelection;
   coverageChoice?: ActorChoiceFacts['coverageCalibration'];
+  selectedAccess?: CreatedAccess;
   coverageSelection?: ActorChoiceFacts['coverageSelection'];
   detachedChoice?: ActorChoiceFacts['detached'];
   pressureChoice?: ActorChoiceFacts['pressure'];
@@ -909,6 +912,19 @@ function learnCooperativeCoverage(h: History, before: Scene, after: Scene, first
     action.action_ref === 'ACTION6' ? 'ACTION6:' + [action.data.x, action.data.y].join(',') : action.action_ref, reference, forecast);
 }
 
+const controlledRole = (scene: Scene) => 'controlled/' + scene.active.ink + '/' + scene.active.cell;
+
+function newlyControlledTrial(scene: Scene, h: History, o: NativeObservation): Offer | undefined {
+  const access = h.selectedAccess;
+  if (!access || access.after !== o.observation_ref || h.directions.length >= cardinal.length) return;
+  const trial = draft(scene,h,o).find(candidate => candidate.kind === 'calibrate_actor_action'
+    && candidate.ink === scene.active.ink && candidate.steps.length === 1
+    && candidate.steps[0]!.select === undefined && candidate.calibration?.firstEligible);
+  if (!trial) return;
+  const use = useCreatedAccess(access, o.observation_ref, [controlledRole(scene)], inputKey(trial.steps[0]!.action));
+  if (use) return { ...trial, selectedAccess: access, evidence: [...new Set([...(trial.evidence ?? []), ...use.refs])] };
+}
+
 function cooperativeCoverageOffer(scene: Scene, h: History, o: NativeObservation, rows: NativeRows,
   remaining: number): Offer | undefined {
   const c = h.cooperativeCoverage;
@@ -917,6 +933,8 @@ function cooperativeCoverageOffer(scene: Scene, h: History, o: NativeObservation
       || [...scene.tiles.values()].some(tile => tile.mirror) || !o.available_action_refs.includes('ACTION6')) return;
     const active = scene.active;
     const peer = scene.actors.find(subject => subject.ink !== active.ink)!;
+    const trial = newlyControlledTrial(scene,h,o);
+    if (trial) return trial;
     const test = JSON.stringify(['coverage_selection', transportUtilityContext(scene, o, active.ink), active.cell]);
     if (h.guarded.includes(test)) return;
     return { ink: active.ink, kind: 'verify_controller_for_cooperative_coverage', score: 0, test,
@@ -7551,6 +7569,9 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       }
 
       const step=p.steps[index]!, scene=h.shape&&decode(packet.frame_rows,h.shape,h);
+      if (p.offer.selectedAccess && (!scene || !useCreatedAccess(p.offer.selectedAccess,
+        o.observation_ref, [controlledRole(scene)], inputKey(step.action))))
+        return {admitted:false,reason:'selected_control_changed'};
       if(step.handle){
         const admitted=!!h.handles&&!h.handles.suspended&&!!handlePolicy&&handleGuard(h.handles,step.handle,packet.frame_rows,o.observation_ref,handlePolicy);
         return {admitted,reason:admitted?'visible_contact_pose':'contact_pose_changed'};
@@ -8174,6 +8195,10 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       if(step.select!==undefined){
         if(observed.ink===step.select && before.actors.every(part=>after.actors.some(end=>part.ink===end.ink&&part.cell===end.cell))){
           h.selections[observed.ink]=a.observation_ref;
+          if (p.offer.kind === 'verify_controller_for_cooperative_coverage' && !h.cooperativeCoverage) {
+            h.selectedAccess = createdAccess(b.observation_ref,a.observation_ref,inputKey(action),
+              [controlledRole(before)], [controlledRole(after)]);
+          }
           if (p.offer.selectionTargets && h.roles[actor.ink]?.moved && !h.roles[observed.ink]?.moved) {
             h.interruptedCalibration = { observation: a.observation_ref, actor: actor.ink };
           }
