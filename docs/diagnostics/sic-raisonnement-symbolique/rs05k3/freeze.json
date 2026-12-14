@@ -1,0 +1,193 @@
+{
+  "revision": "a063b1f5565fb5f1a3e9393b7878f15ada3676b4",
+  "runtime": "v24.22.3",
+  "created": "2026-12-14T04:21:32.411Z",
+  "files": {
+    "package-lock.json": "93bc180b1ecf92e7976bb54bcb3a0aef1d3e96d65c41ee300676207832cd274e",
+    "docs/architecture/sic-v8-level6-campaign-7bb9f152.json": "18cafd4d8b6a9a29c18f5e07ab1d1e63b74e53b1c0fc605f6dbbd390aae7efcc",
+    "docs/architecture/sic-replay-reference-levels-20261126.json": "6e5332322bd7d46e8f25babc72eafd086059f65984931e6b3c3277303f482f56",
+    "scripts/check-sic-chronological.mjs": "b27a12bb1a696c5cd28a4e49a021ae59c23614454a55f00f3f9859db00f51f58",
+    "scripts/sic-replay-budgets.mjs": "308ae1c2d28a21dc7f2e3d06c83e601877d5388db2723148b5900d58c5a89931",
+    "docs/diagnostics/sic-raisonnement-symbolique/rs05k3/arbitration.mjs": "e23ed64c49e79471c4d1c6b54496decdacdc732be1b1d1c656157d686ee75766",
+    "docs/diagnostics/sic-raisonnement-symbolique/rs05k3/check-support.mjs": "299764cd301a4986749f85284f710ab49b6d5df04b9f57ea8009508f491f47a2",
+    "docs/diagnostics/sic-raisonnement-symbolique/rs05k3/compare-levels.mjs": "0f1b3b54af0b51c04f56f087382c494f3c10ca5162c874fffb87ed5fd2a0bebd",
+    "docs/diagnostics/sic-raisonnement-symbolique/rs05k3/compare-prefix.mjs": "7cc0417ff2d53b026cdbe205b3e2a355520756b166c021608f3be7d61a5a71c6",
+    "docs/diagnostics/sic-raisonnement-symbolique/rs05k3/compare-rivals.mjs": "491a6fcd09bf5652c6257c70c98896f1cd691c778dbab3ec96c2380025058428",
+    "docs/diagnostics/sic-raisonnement-symbolique/rs05k3/covariance.mjs": "3817b86b075a6a4d953dd52ee58f91863ae3e5ace273356c5d09f23b3abf264c",
+    "docs/diagnostics/sic-raisonnement-symbolique/rs05k3/freeze.mjs": "15f805f51997155fcb9ef5958e198b1e7728633f700405e10efe0ed40bb0f652",
+    "docs/diagnostics/sic-raisonnement-symbolique/rs05k3/integrity.mjs": "9f343814d3b741fb275ee8394a8d4a4a27446f2d408a60d2287018e203017f57",
+    "docs/diagnostics/sic-raisonnement-symbolique/rs05k3/levels.mjs": "e6dc94d891263e3f15f42293d62f8938b7e24fa62119f6be359d6199cd771965",
+    "docs/diagnostics/sic-raisonnement-symbolique/rs05k3/native-rivals.mjs": "9173115020b0f6503ab1040d918de1aad8cb797fbe37df95fa89a6b6fbbec488",
+    "docs/diagnostics/sic-raisonnement-symbolique/rs05k3/public-replay.mjs": "92b9d3bc44cf671bb74ba027f41fee7ed018f1c65ef96615e26c82ac792643d1",
+    "docs/diagnostics/sic-raisonnement-symbolique/rs05k3/reserved-variants.mjs": "3e8ecdd4cd8ebcbfbe3a91624ca9ee7c8d9541bd830bab81fee4e3139af4ba4f",
+    "docs/diagnostics/sic-raisonnement-symbolique/rs05k3/reuse-reception.mjs": "c4baba73fd2648a3b768082f94d1163bd194d0c0c7b860783a3ed21ecc13a50a",
+    "docs/diagnostics/sic-raisonnement-symbolique/rs05k3/reuse.json": "adce6e456f984d334767d7f4390c5265b626841804b7145d1253a1917d9cffea",
+    "docs/diagnostics/sic-raisonnement-symbolique/rs05k3/table.mjs": "9ace82fbfc7efd1c60849048c0474e9450e4ab9f7a14d797452f98369a7c74fe",
+    "docs/diagnostics/sic-raisonnement-symbolique/rs05k3/transfer.mjs": "a4dde06366946116cc0da5460f45b3011e522d38574a03553aea7e9c5694c474",
+    "docs/diagnostics/sic-raisonnement-symbolique/rs05k3/verify-selective.mjs": "53ba553d9b84a18cf6e46e61d6476c7699f66ac6a441877aea898318c0631b2b",
+    "docs/diagnostics/sic-raisonnement-symbolique/rs05k3/withdrawal.mjs": "58fa07a485d2b9509aca486c732b47f49e6b289d3e7485347ab99e3fe13cc3ff",
+    "src/sic/inner-voice-actors.ts": "b2b8bbf146f632780e9530c25b9ebcf55f98d5b64147f125eb88ab3c7917bb72",
+    "src/sic/inner-voice-arbitration.ts": "0c7a6199e35fcf299cafcc46656ca65223c5083803bbdf4fcb9fb7047893dc72",
+    "src/sic/inner-voice-common.ts": "22f89e31bb5741b37fbdc95ee125793fe61927430519d6bbfd10c6e028476e82",
+    "src/sic/inner-voice-displays.ts": "8cc0f37de552efd26091263788e1a34b1094d6a19819fa4362da4381da4d96d0",
+    "src/sic/inner-voice-experiment.ts": "cf806c5c645e017e7de32e3005a2ccacca3c9dc880d713d5277c6dd43e39939c",
+    "src/sic/inner-voice-information.ts": "d95627eaaa451132627bc7dd89e7898071184cc589e75b95bb6e253afd3978d3",
+    "src/sic/inner-voice-material.ts": "8dfa89cf5fb81bbcda830c27e15fc55c18be478e11e79789ad704830e276ef96",
+    "src/sic/inner-voice-policy.ts": "2b4ffbd1dc62c091c9f09dd5395fb876cbde8acc3c0781eb7d9d178eb2a72602",
+    "src/sic/inner-voice-proofs.ts": "3db30ce40c0943722de35f8a68bf911ef17f1ad3a8d01e0baa3c5170a186675e",
+    "src/sic/inner-voice-relations.ts": "167d26bdd185988cd60c69bb51fda3af1e4afce6bd9c77a91bbf010b37f3ad27",
+    "src/sic/inner-voice-return.ts": "c3a2d06adc4948e6f9f0727740ee67bfc8a5eacf83ba0183965159d0ee21b720",
+    "src/sic/inner-voice-reuse.ts": "7901442dfc36fbc87bffe9aa3803d81cfcc555afdfe0ed719e729fe7258fe4c5",
+    "src/sic/inner-voice-rivals.ts": "c7113124af70b0f026fb20144474f22afc75805c7981cd0237848965620f5cf6",
+    "src/sic/inner-voice-support.ts": "49778418c36d10b0b773925acafcb94971e519e699908b71b132e2d5e26797ce",
+    "src/sic/inner-voice-undo.ts": "5f8107ba91551ad85a2ceb84e3e858c7c414fbf964e9e422e008d7b40882e9ef",
+    "src/sic/inner-voice-view.ts": "ef41f30976be8a9f116178072a06cb16a265ac1bb71803f3322fce0a30d24619",
+    "src/sic/reception-access.ts": "4b66d6be648fe80b7df3130c5797a091c2397cc409bd502c9e4e85b115ff1357",
+    "src/sic/reception-activation.ts": "25c8235dc90f8658d928fc6e5081fb3b43214152d86e79fe84b9756da204b02d",
+    "src/sic/reception-arbitration.ts": "5f44ff5f8ad1950cf6c845d6e31963a2aa003abadf952fc1aa77bb1607a8885d",
+    "src/sic/reception-clarity-focus.ts": "e183da75db5c4603703cf48e3a1b1edaa23eab05866a5099db6717689e19e300",
+    "src/sic/reception-motion-card.ts": "acf141690af422bb0bac7aa5f2ecb8f5a8928726057715ce486f369f2dc3b30a",
+    "src/sic/reception-obligations.ts": "03e2c609b54c9ab6af4ba8edf43c95839267a9db8a0b381edba026d5cc1fbba8",
+    "src/sic/reception-rivals.ts": "abbd2a8f1a218054d2f5d2d44cce70d0846cd3ef533cf6f986423706b2aaa459",
+    "src/sic/reception-sequence.ts": "3ddc15a2b387b72bb4538faa02f10706943e1be0211a6b535f58601106878c0d"
+  },
+  "baseline": {
+    "knownGeometricDetections": [
+      57,
+      57
+    ],
+    "credits": [
+      6,
+      6
+    ],
+    "gestures": [
+      167,
+      118
+    ]
+  },
+  "order": [
+    "CGWL",
+    "ESCT"
+  ],
+  "workers": 1,
+  "level": 1,
+  "target": 6,
+  "solver": "sic",
+  "relationMode": "observe",
+  "budgets": [
+    [
+      {
+        "actions": 20,
+        "activeTimeMs": 12000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=CGWL; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      {
+        "actions": 21,
+        "activeTimeMs": 12000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=CGWL; level=2; won=true",
+        "timeBasis": "measured"
+      },
+      {
+        "actions": 19,
+        "activeTimeMs": 12000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=CGWL; level=3; won=true",
+        "timeBasis": "measured"
+      },
+      {
+        "actions": 23,
+        "activeTimeMs": 14000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=CGWL; level=4; won=true",
+        "timeBasis": "measured"
+      },
+      {
+        "actions": 74,
+        "activeTimeMs": 45000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=CGWL; level=5; won=true",
+        "timeBasis": "measured"
+      },
+      {
+        "actions": 48,
+        "activeTimeMs": 30000,
+        "source": "docs/architecture/sic-v8-validation.md :: CGWL niveau 6, retenir les incompatibilités en changeant la disposition",
+        "timeBasis": "measured"
+      }
+    ],
+    [
+      {
+        "actions": 21,
+        "activeTimeMs": 14000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=ESCT; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      {
+        "actions": 22,
+        "activeTimeMs": 12000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=ESCT; level=2; won=true",
+        "timeBasis": "measured"
+      },
+      {
+        "actions": 26,
+        "activeTimeMs": 15000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=ESCT; level=3; won=true",
+        "timeBasis": "measured"
+      },
+      {
+        "actions": 27,
+        "activeTimeMs": 16000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=ESCT; level=4; won=true",
+        "timeBasis": "measured"
+      },
+      {
+        "actions": 22,
+        "activeTimeMs": 14000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=ESCT; level=5; won=true",
+        "timeBasis": "measured"
+      },
+      {
+        "actions": 30,
+        "activeTimeMs": 18000,
+        "source": "docs/architecture/sic-v8-validation.md :: ESCT niveau 6, libérer le rail occupé avant l'interception",
+        "timeBasis": "measured"
+      }
+    ]
+  ],
+  "thresholds": {
+    "maxGestureIncrease": 0,
+    "maxWallMs": 600000,
+    "maxCpuMs": 600000,
+    "maxPeakBytes": 4294967296
+  },
+  "calibration": {
+    "cpuMs": 9859,
+    "wallMs": 7874,
+    "peakBytes": 546713600
+  },
+  "memory": "Fresh copy of the same CWSE trial 3 conditional hypothesis per game and level. No imported plans.",
+  "seeds": "Chronological runner fixed UUID. No stochastic arbitration. Ties or no supported candidate retain SIC.",
+  "models": [
+    "oriented-position",
+    "same-signature",
+    "all-positions",
+    "later-window",
+    "no-response"
+  ],
+  "horizon": "One returned public sample. No terminal utility or certainty outside represented models.",
+  "limits": {
+    "models": 16,
+    "experiments": 32,
+    "steps": 1,
+    "nodes": 32
+  },
+  "arms": {
+    "A": "SIC command",
+    "B": "best worst independent continuation cost",
+    "C": "B then restoration tie-break",
+    "D": "common observable policy, then restoration tie-break",
+    "E": "remove C02 requirement",
+    "F": "remove source and dependent rule",
+    "G": "remove another available command fact",
+    "H": "rotate visible palette by three slots, preserve command interface"
+  },
+  "criterion": "Compare choices live before ticket issue. Only A executes. A differing command ends the shared prefix. No gain inferred beyond that point. No invocation or equal command is not causal transfer. Require a D command change with F and stability with G, then paid native trajectory for a gain."
+}
