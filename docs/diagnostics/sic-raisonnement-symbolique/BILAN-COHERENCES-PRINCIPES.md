@@ -36,6 +36,8 @@ Une cohérence ouvre une question à partir de faits visibles. Un principe indiq
 
 [RS-07K](rs07k/README.md) · Le lecteur des correspondances et celui des corrections partagent la question C03. Elle peut partir de l’une ou l’autre des deux positions réfléchies. Les 137 gestes de SYME et DNOI sont conservés.
 
+[RS-07L](rs07l/README.md) · Retirer C04 du premier lecteur change la stratégie, à commandes identiques sur HANO L1. Le bilan précise la portée des contrôles C06, C18 et C19 sur les ressources.
+
 ## Lecture rapide
 
 - [RS-06M](rs06m/README.md) mesure les 28 conditions codées sur les 111 jeux. Le suivi historique de M rattache 8 cohérences à 137 gestes sur 10 jeux. Le retrait local modifie 42 choix distincts sur 43 comparés dans 6 jeux. Aucun gain individuel ne peut être déduit pour les 20 autres cohérences.

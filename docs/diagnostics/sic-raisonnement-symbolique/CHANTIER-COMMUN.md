@@ -94,7 +94,9 @@
 
 **[RS-07K · Déclenchement partagé de C03](rs07k/README.md)** · Une seule case hors axe peut amorcer la comparaison des deux côtés. Les deux lecteurs partagent cette présupposition. SYME et DNOI gardent leurs douze crédits en 137 gestes, avec les mêmes replis sur les fenêtres de J.
 
-**Priorité · RS-07L** · Mesurer les apports de C04, C06, C18 et C19 sur les ressources. Reprendre les observations de HANO, SB26 et RECR. Distinguer une présupposition qui ouvre un essai, une contrainte qui change le choix et une vérification qui protège une suite. Isoler les retraits qui modifient effectivement une commande avant de lancer les parcours correspondants.
+**[RS-07L · Décisions liées aux ressources](rs07l/README.md)** · HANO L1 reste à six gestes sans la condition C04 du premier lecteur. Les deux recherches coïncident sur 95 couples configuration et destination. C06 et C19 ne classent pas les offres dans les lecteurs examinés. C18 contrôle le retour sur SB26.
+
+**Priorité · RS-07M** · Remplacer la seconde recherche de transferts par le calcul commun en préservant les contraintes de sélection, de refus et de budget. Comparer les résultats avant et après, y compris lorsque le premier déplacement est imposé ou interdit. Relier les deux prédictions de conservation à C04.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 
