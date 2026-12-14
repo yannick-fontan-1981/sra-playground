@@ -1,6 +1,6 @@
 # RS-05K.3 · Quand une absence compte-t-elle comme un manque ?
 
-**14 décembre 2026 · [Résultats K.3a à K.3d](RESULTATS.md)** · [Suivi de SS10 à SS15 et PRSM](niveaux.csv). La nouvelle lecture conserve les trajectoires en observation. Le gain en partie reste à démontrer.
+**14 décembre 2026 · [Résultats K.3a à K.3f](RESULTATS.md)** · [Suivi de SS10 à SS15 et PRSM](niveaux.csv). La nouvelle lecture conserve les trajectoires en observation. CWSE départage cinq prédictions. Aucun réemploi sur CGWL et ESCT. SIC reste le moteur par défaut.
 
 [Chantier commun](../CHANTIER-COMMUN.md) · [Suivi des 57 scénarios](SUIVI.md) · [Bilan K.2](../rs05k2/README.md) · [Proposition scientifique](conception/RS05K3-proposition-scientifique.md)
 

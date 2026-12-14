@@ -1,0 +1,117 @@
+{
+  "cases": 57,
+  "unitContracts": 49,
+  "receipts": [
+    {
+      "name": "unit.json",
+      "sha256": "2ec174d3441323c2eb2ff702d0aa30b92d70ddb52ace36c14341c46842e2f3af",
+      "cases": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T23",
+        "T24",
+        "T25",
+        "T26",
+        "T27",
+        "T28",
+        "T29",
+        "T30",
+        "T31",
+        "T32",
+        "T34"
+      ]
+    },
+    {
+      "name": "unit-c.json",
+      "sha256": "fda2ceebf183d98135ff00972ec6ace18daa4c7442a9b6f95d6283ba2fa8ec99",
+      "cases": [
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T19",
+        "T20",
+        "T21",
+        "T22",
+        "T33",
+        "T42",
+        "T45",
+        "T46",
+        "T55"
+      ]
+    },
+    {
+      "name": "unit-d.json",
+      "sha256": "f61b9fa8767c582d9926fd08cce6931e5f90887edadffa5843af71598f2cabb3",
+      "cases": [
+        "T35",
+        "T36",
+        "T37",
+        "T38",
+        "T39",
+        "T40",
+        "T41",
+        "T48",
+        "T50",
+        "T52",
+        "T57"
+      ]
+    },
+    {
+      "name": "withdrawal.json",
+      "sha256": "330f3fe3d73862c69120af4196a1bf82cdeb24b3720a1aab8c3451921216b7a9",
+      "cases": [
+        "T43",
+        "T44"
+      ]
+    },
+    {
+      "name": "covariance.json",
+      "sha256": "a8b50de33b06a9db30c685f8857fa8b8c4d4048b48d3b91ce39690cf05c27997",
+      "cases": [
+        "T47"
+      ]
+    },
+    {
+      "name": "arbitration.json",
+      "sha256": "6586f80bc4b04ffb96d9e56a3f6def1d2b37cb6ba2080d221bd1af11160a63ac",
+      "cases": [
+        "T49"
+      ]
+    },
+    {
+      "name": "reuse.json",
+      "sha256": "adce6e456f984d334767d7f4390c5265b626841804b7145d1253a1917d9cffea",
+      "cases": [
+        "T51"
+      ]
+    },
+    {
+      "name": "integrity.jsonl",
+      "sha256": "b94d135932364f7d59ebe6587392aa51da3913f25e496d9d2dc585eff528ba69",
+      "cases": [
+        "T53",
+        "T54"
+      ]
+    },
+    {
+      "name": "transfer.json",
+      "sha256": "eb8b91f8f3fef783de0405bc05ab922f1870bf1c96ffcbbd6d49ef7b3bb1ba01",
+      "cases": [
+        "T56"
+      ]
+    }
+  ]
+}

@@ -58,7 +58,26 @@ Le [banc d’arbitrage](arbitration.json) réemploie la règle de CWSE dans deux
 
 En cas d’égalité, l’ordre de l’interface départage les commandes restantes. Le retrait de la règle ou de sa racine modifie le premier geste de D dans le dernier cas, sans changer le coût. Le retrait du fait étranger laisse le choix intact. Dans le premier cas, le bénéfice de D vient de la vérification de la suite, indépendamment de la règle. Voir les [contrôles de politiques](unit-d.json) et [le calcul](../../../../src/sic/inner-voice-policy.ts). La garantie se limite aux mondes déclarés. Un arrêt par manque de calcul ne prouve aucune impossibilité.
 
-**Limite du comparatif** · A est observé sur CWSE. B, C et D sont comparés en laboratoire. Le raccordement au même point de choix natif et la comparaison à quatre sur les mêmes entrées restent à faire avant le gel. La plupart des essais par scénario sont des contrats locaux avec des données contrôlées. Les résultats ne prouvent ni 56 capacités généralisées ni le transfert à un nouveau jeu.
+**[Comparatif natif sur le L1 de CWSE](prefix.json)** · Les bras B, C et D lisent la même décision de SIC avant émission du ticket et se rabattent sur elle sans candidat unique. Au geste 3, aucune commande ne garantit une correction immédiate dans les cinq modèles. Au geste 4, l’effet appris donne la même commande aux quatre bras. Les retraits de règle et de source suppriment le réemploi mais conservent la commande. La suppression du fait étranger préserve la proposition. La transition de niveau suspend le contrôle local du geste 4. Le crédit officiel est acquis indépendamment. Ce contrôle du préfixe partagé exécute uniquement SIC. Un désaccord aurait exigé des trajectoires séparées.
+
+## K.3e · Aucun transfert démontré
+
+[Manifeste figé](freeze.json) · [Mesures natives](transfer.json) · [Exécution sans réglage intermédiaire](transfer.mjs)
+
+Code `a063b1f55`, manifeste publié dans `7fe46917f` avant la première décision réservée. Une copie de la même hypothèse issue du geste 3 de CWSE est disponible au départ de chaque jeu et de chaque niveau. Aucun plan importé. Un seul worker par jeu, parcours depuis L1. Seuils conservateurs de cette expérience, aucun geste supplémentaire, 600 s de temps mural et de calcul par processus et 4 Gio de mémoire. Ces bornes d’essai ne fixent aucune politique générale de coût.
+
+| Jeu | Gestes L1 à L6 | Total | Temps mural / CPU | Pic du processus | Réemploi |
+|---|---|---:|---|---:|---:|
+| CGWL | 15, 16, 15, 18, 61, 42 | 167 | 81,47 / 78,72 s | 1 697 Mio | 0 |
+| ESCT | 16, 17, 21, 22, 17, 25 | 118 | 76,02 / 76,44 s | 1 753 Mio | 0 |
+
+Les empreintes des deux parties sont identiques aux reçus de K. Les 57 détections géométriques historiques de chaque jeu étaient connues avant l’expérience. Le lecteur de réception exige encore un cadran et des emplacements incompatibles. Il n’ouvre aucune question en 285 gestes. B, C et D suivent donc SIC par défaut. Les retraits E, F et G n’ont aucun objet sur ces deux jeux. La variante H de permutation de palette ne produit aucune occasion supplémentaire. La capacité à départager les modèles reste non testée sur ces jeux. Une nouvelle version pourra employer CGWL et ESCT pour son développement et devra réserver de nouveaux témoins.
+
+## K.3f · Qualification et décision
+
+Le [contrôle des reçus](qualification.json) relie les 57 scénarios à leurs essais. 49 sont documentés par des tests unitaires. Pour T56, le protocole a été exécuté et le transfert recherché a échoué. Le [suivi](SUIVI.md) porte sur les assertions de chaque test. Il ne constitue pas un score de généralisation. La continuité a été contrôlée avec les 27 fichiers compatibles conservés de K, 28 jeux et 182 lignes de niveaux. Le contrôle ne constitue pas une nouvelle campagne. Les sept mesures complémentaires de K.3a ne sont pas des essais en mode actif.
+
+**Décision · conserver SIC par défaut.** Le nouveau lecteur n’a produit aucun gain de résolution sur les jeux réels. La qualification pour adoption et une nouvelle campagne des 111 jeux ne sont pas engagées. La prochaine étape porte sur des conditions utiles dans trois domaines, en commençant par la recherche de suites réalisables à partir des rôles observés.
 
 ## Reproduction
 
@@ -83,6 +102,7 @@ node "$k/public-replay.mjs" .sic-iv08/k-parts/rs05b-16/strict.jsonl CWSE "$out/r
 node "$k/reuse-reception.mjs" "$out/reception.json"
 node "$k/covariance.mjs" "$out/reception.json"
 node "$k/arbitration.mjs"
+node "$k/qualify.mjs"
 ```
 
 Les deux contrôles hors ligne consomment les traces de décision conservées localement. Le dépôt contient les reçus agrégés et les scripts. Les essais unitaires sont repérés par identifiant dans le [suivi](SUIVI.md).

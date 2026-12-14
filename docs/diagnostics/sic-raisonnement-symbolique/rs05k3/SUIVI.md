@@ -4,7 +4,7 @@
 
 Le lot indique la première étape où toutes les assertions du scénario peuvent être vérifiées. Les contrôles précédents restent applicables. K.3f consolide les 57 verdicts. Les dix critères de K.3a sont suivis dans le plan, car plusieurs traversent les lots.
 
-Pour chaque ligne, remplacer « À traduire » par « Prêt », « Réussi », « Échec » ou « Indéterminé » selon les preuves disponibles. Lier le test exécutable puis le reçu du verdict avec sa révision et son budget. Un test partiel laisse le verdict indéterminé.
+« Réussi » qualifie les assertions du test indiqué. Pour T56, le protocole de gel a bien été exécuté et [la mesure de transfert est négative](RESULTATS.md). Les contrats synthétiques, les contrôles hors ligne et les parties natives ont des portées distinctes. Le [contrôle des liens et empreintes](qualification.json) recense les reçus.
 
 | ID | Lot | Question ou situation | État | Test | Preuve |
 |---|---|---|---|---|---|
@@ -63,5 +63,5 @@ Pour chaque ligne, remplacer « À traduire » par « Prêt », « Réussi », �
 | T53 | K.3a | Mode observe et restitution désactivée | Réussi | [Test](integrity.mjs) | [Reçu](integrity.jsonl) |
 | T54 | K.3a | Aperçu UI réitéré avant action | Réussi | [Test](integrity.mjs) | [Reçu](integrity.jsonl) |
 | T55 | K.3b | Hypothèses et supports dépassant les plafonds internes | Réussi | [Test](../../../../tests/inner-voice-rivals.test.ts) | [Reçu](unit-c.json) |
-| T56 | K.3e | CGWL puis ESCT après manifeste de gel, sans réglage intermédiaire | À traduire | — | — |
+| T56 | K.3e | CGWL puis ESCT après manifeste de gel, sans réglage intermédiaire | Réussi | [Test](transfer.mjs) | [Reçu](transfer.json) |
 | T57 | K.3d | Premier geste commun avec suites propres à chaque modèle, mais sans politique de continuation observable commune. Variante discriminable après ce geste. | Réussi | [Test](../../../../tests/inner-voice-policy.test.ts) | [Reçu](unit-d.json) |
