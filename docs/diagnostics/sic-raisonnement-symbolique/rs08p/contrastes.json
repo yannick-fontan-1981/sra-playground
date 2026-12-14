@@ -1,0 +1,152 @@
+[
+  {
+    "gesture": 44,
+    "kind": "image",
+    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:188:frame:c5faceb3922bebee",
+    "action": {
+      "id": 5
+    },
+    "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+    "questions": [
+      "C01",
+      "C02",
+      "C14",
+      "C24",
+      "C03",
+      "C13"
+    ],
+    "forecasts": [
+      {
+        "model": "ordinary",
+        "outcome": "0|272,394|130,273,322,324,456"
+      },
+      {
+        "model": "image",
+        "outcome": "0|142,394|130,273,322,324,456"
+      }
+    ],
+    "refs": [
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:145:frame:799ddc15c3bddb5d",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:188:frame:c5faceb3922bebee"
+    ],
+    "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:189:frame:87ffbb35af33bad4",
+    "observed": {
+      "state": {
+        "actors": [
+          142,
+          394
+        ],
+        "loads": [
+          130,
+          273,
+          322,
+          324,
+          456
+        ],
+        "supports": [],
+        "reflectors": [
+          270
+        ]
+      },
+      "active": 0
+    },
+    "gateOpen": false,
+    "cuts": [
+      {
+        "removed": "C24",
+        "reader": "silent"
+      },
+      {
+        "removed": "C03",
+        "reader": "silent"
+      },
+      {
+        "removed": "C13",
+        "reader": "silent"
+      },
+      {
+        "removed": "mark",
+        "reader": "silent"
+      },
+      {
+        "removed": "closed",
+        "reader": "silent"
+      },
+      {
+        "removed": "outline",
+        "reader": "silent"
+      }
+    ]
+  },
+  {
+    "gesture": 45,
+    "kind": "turn",
+    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:189:frame:87ffbb35af33bad4",
+    "action": {
+      "id": 2
+    },
+    "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+    "questions": [
+      "C01",
+      "C02",
+      "C14",
+      "C24",
+      "C13"
+    ],
+    "forecasts": [
+      {
+        "model": "ordinary",
+        "outcome": "0|206,394|130,273,322,324,456"
+      },
+      {
+        "model": "turn",
+        "outcome": "0|273,394|130,142,322,324,456"
+      }
+    ],
+    "refs": [
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:188:frame:c5faceb3922bebee",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:189:frame:87ffbb35af33bad4",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:0ca4e2fc2842378d"
+    ],
+    "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:190:frame:9cfcd7c7364861f5",
+    "observed": {
+      "state": {
+        "actors": [
+          273,
+          394
+        ],
+        "loads": [
+          130,
+          142,
+          322,
+          324,
+          456
+        ],
+        "supports": [],
+        "reflectors": [
+          270
+        ]
+      },
+      "active": 0
+    },
+    "gateOpen": false,
+    "cuts": [
+      {
+        "removed": "C24",
+        "reader": "silent"
+      },
+      {
+        "removed": "C13",
+        "reader": "silent"
+      },
+      {
+        "removed": "projection",
+        "reader": "silent"
+      },
+      {
+        "removed": "exchange",
+        "reader": "silent"
+      }
+    ]
+  }
+]
