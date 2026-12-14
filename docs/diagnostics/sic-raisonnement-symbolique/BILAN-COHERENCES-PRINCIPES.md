@@ -4,6 +4,13 @@
 
 Une cohérence ouvre une question à partir de faits visibles. Un principe indique comment y répondre ou comment agir. Inner Voice compare les suites, rattache les preuves à la proposition et révise le choix. Le résumé doit restituer ces faits sans servir de preuve à lui seul.
 
+## Lecture rapide
+
+- Sur 28 conditions minimales codées, sept ont une application enregistrée dans le suivi commun de RS-05P. Elles apparaissent sur les mêmes 84 essais. Les 21 autres restent à mesurer dans ce suivi.
+- Dans RS-05I, retirer C02, C08, C13, C20 ou C25 change au moins un geste. Sur ONDE L2, le même geste dépend de trois d’entre elles. Ces effets ne s’additionnent pas.
+- Sur 32 principes, six calculs sont partagés. Les 26 autres disposent d’une fiche avec preuve disponible et question à trancher. L’attribution dans le temps reste la moins éprouvée.
+- Le [contrôle du bilan](bilan.mjs) rapproche noms, conditions, mesures historiques et identifiants sans relancer un jeu. La portée causale des expériences reste à examiner séparément.
+
 ## Où intervient la BCA ?
 
 Les [28 prédicats natifs](../../../src/sic/coherence-library.ts) existent. Les [lecteurs spécialisés](rs05h/BCA.md) limitent encore les occasions de les examiner. Les colonnes suivantes distinguent deux protocoles.
@@ -71,6 +78,8 @@ Les [expériences appariées](rs06a/README.md) de P29 et les révisions de P26 p
 [RS-06G](rs06g/README.md) fait dépendre la priorité d’une stratégie du crédit précédent et des conditions visibles actuelles. LP85 L8 passe de 47 à 12 gestes. DICO est inchangé. Le test miroir échoue après la réfutation d’un modèle local. Ce résultat ne modifie pas les comptes historiques des 28 règles.
 
 [RS-06H](rs06h/README.md) départage les essais sans modèle par la position des marques. Les deux vues intégrales de LP85 obtiennent huit crédits en 109 gestes. La proximité améliore le coût total et dégrade L3 et L4. Ce test de robustesse géométrique ne prouve pas l’activation de C03.
+
+[RS-06I](rs06i/README.md) isole un cas où P26 devrait distinguer une observation inexpliquée d’une prédiction fausse. Sous l’ancien ordre, conserver la priorité quand le mouvement reste inexpliqué rétablit un crédit de laboratoire. Le maintien aveugle reste à départager. Le moteur conserve H.
 
 ## Critère de décision pour la suite
 

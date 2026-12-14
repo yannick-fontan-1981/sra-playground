@@ -36,7 +36,9 @@
 
 **[RS-06H · Choix spatial du premier essai](rs06h/README.md)** · Sur LP85, huit crédits en 109 gestes depuis L1 sur le plateau initial et son reflet, contre 119 sur le plateau initial en G. L3 coûte quatre gestes de plus, L4 un de plus. Le gain cumulé de dix gestes repose sur une heuristique spatiale. Le transfert entre jeux reste à établir.
 
-**Objectif suivant · RS-06I** · Lorsqu’une commande a un effet inexpliqué, quelles propositions faut-il retirer ? Isoler la portée de P26 en conservant uniquement les modèles encore étayés. Comparer abandon complet, révision locale et persistance aveugle, avec la même information et le même budget. Chercher un gain sur une seconde famille et surveiller la marge de LP85 L3.
+**[RS-06I · Portée d’une réfutation](rs06i/README.md)** · Sur le miroir avec l’ordre de G, conserver la priorité après un mouvement inexpliqué permet un deuxième crédit en 33 gestes cumulés. Un maintien sans condition conserve les mêmes décisions sur l’autre vue. H reste le moteur de référence.
+
+**Objectif suivant · RS-06J** · Sur ONDE, rechercher si un effet non expliqué doit retirer le rôle transféré ou uniquement la proposition concernée. Repartir des six crédits en 32 gestes de P. Vérifier si la décision de L2 autrefois commune à C08, C13 et C25 existe toujours. À partir du premier conflit observable, comparer maintien aveugle, retrait global et retrait limité par P26. Préserver les décisions sans conflit, contrôler la réutilisation sur LP85 et refuser de conclure à un gain sans divergence jusqu’au crédit.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

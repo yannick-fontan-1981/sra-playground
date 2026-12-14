@@ -1,0 +1,98 @@
+{
+  "mirror": {
+    "base": {
+      "credits": [
+        9
+      ],
+      "actions": 63,
+      "noEffect": 46
+    },
+    "local": {
+      "credits": [
+        9,
+        33
+      ],
+      "actions": 33,
+      "noEffect": 0
+    },
+    "unknown": {
+      "step": 13,
+      "ref": "2665db048c7d655c",
+      "feedback": "140c4161fe512b0b",
+      "point": [
+        14,
+        24
+      ],
+      "change": 2,
+      "sizes": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "match": null
+    },
+    "different": [
+      {
+        "mirror": true,
+        "n": 14,
+        "x": 38,
+        "y": 6,
+        "kind": "sic_subset_experiment",
+        "pixels": 0
+      },
+      {
+        "mirror": true,
+        "n": 14,
+        "x": 14,
+        "y": 29,
+        "kind": "sic_verify_slot_permutation",
+        "pixels": 25
+      }
+    ],
+    "confirmed": 16
+  },
+  "shift": {
+    "base": {
+      "credits": [
+        13,
+        25
+      ],
+      "actions": 25,
+      "noEffect": 0
+    },
+    "local": {
+      "credits": [
+        13,
+        25
+      ],
+      "actions": 25,
+      "noEffect": 0
+    },
+    "blind": {
+      "credits": [
+        13,
+        25
+      ],
+      "actions": 25,
+      "noEffect": 0
+    },
+    "contradicted": {
+      "step": 18,
+      "ref": "5e6a871e4c593960",
+      "feedback": "0763d534b535befa",
+      "point": [
+        50,
+        24
+      ],
+      "change": 2,
+      "sizes": [
+        1,
+        1,
+        0
+      ],
+      "match": false
+    },
+    "differentActions": 0
+  }
+}
