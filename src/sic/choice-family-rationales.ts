@@ -1,6 +1,7 @@
 import { choiceRationale } from './choice-rationale.ts';
 import { action, check, count, input, noun, pair, relate, site, such, type Clause, type Term } from './reasoning-english.ts';
 import { lineCompletionScore, type DropChoice } from './column-alignment-plan.ts';
+import type { SpatialFocus } from './spatial-priority.ts';
 import type { NativePoint } from '../logos-engine/v6-native-types.ts';
 
 const all = (clauses: readonly Clause[]): Clause => clauses.slice(1).reduce((a, b) => relate('and', a, b), clauses[0]!);
@@ -156,7 +157,7 @@ export interface SlotChoiceFacts {
   routeLength?: number; targetCount?: number; matchesBefore?: number; matchesAfter?: number;
   movement?: { from: NativePoint; to: NativePoint; ink: number; target: NativePoint; clicks: number };
   necessary?: { target: NativePoint; wanted: number; without: number };
-  selection?: { novelAlignment: boolean; axis: number | null; unmeasured: number; order: 'left_then_top';
+  selection?: { novelAlignment: boolean; axis: number | null; unmeasured: number; order: 'left_then_top' | 'target_distance'; focus?: SpatialFocus;
     covered: readonly (number | null)[]; alternatives: readonly { point: NativePoint; newAlignment: boolean }[] };
   compared?: readonly { key: NativePoint; matching: number; clicks: number | null }[];
   permutations?: unknown; projected?: boolean;
@@ -171,7 +172,7 @@ export function slotChoiceRationale(facts: SlotChoiceFacts, evidence: readonly s
     const needed = relate('and', action('need', { subject: noun('mark', { location: facts.target && pixel(facts.target) }), object: noun('color', { ink: facts.targetInk }) }),
       action('require', { subject: noun('route', { modifier: 'projected' }), object: noun('effect', { modifier: 'measured', of: click }) }));
     const selection = facts.selection;
-    const ranked = selection?.novelAlignment ? action('align', { subject: click, destination: { preposition: 'with',
+    const ranked = selection?.order === 'target_distance' ? undefined : selection?.novelAlignment ? action('align', { subject: click, destination: { preposition: 'with',
       term: noun(selection.axis === 0 ? 'column' : 'row', { modifier: 'untested', of: noun('slot', { plural: true }) }) } })
       : selection ? action('rank', { subject: click, state: 'first', destination: { preposition: 'among', term: count('control', selection.unmeasured, undefined, 'untested') },
         instrument: pair(noun('order', { modifier: 'leftmost' }), noun('order', { modifier: 'uppermost' })) }) : undefined;

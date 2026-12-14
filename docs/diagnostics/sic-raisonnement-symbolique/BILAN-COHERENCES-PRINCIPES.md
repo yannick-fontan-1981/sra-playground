@@ -70,6 +70,8 @@ Les [expériences appariées](rs06a/README.md) de P29 et les révisions de P26 p
 
 [RS-06G](rs06g/README.md) fait dépendre la priorité d’une stratégie du crédit précédent et des conditions visibles actuelles. LP85 L8 passe de 47 à 12 gestes. DICO est inchangé. Le test miroir échoue après la réfutation d’un modèle local. Ce résultat ne modifie pas les comptes historiques des 28 règles.
 
+[RS-06H](rs06h/README.md) départage les essais sans modèle par la position des marques. Les deux vues intégrales de LP85 obtiennent huit crédits en 109 gestes. La proximité améliore le coût total et dégrade L3 et L4. Ce test de robustesse géométrique ne prouve pas l’activation de C03.
+
 ## Critère de décision pour la suite
 
 Sur SS13 L5, le dessin change au geste 5. La branche expérimentale continue sur retour positif et suspend la suite sur retour masqué ou contraire. Le témoin direct atteint aussi le crédit en 38 gestes. Sur SS15 L4, la première porte écarte les modèles à un seul contrôle. La seconde laisse 64 explications. Tester le même raisonnement après gel sur un autre jeu est nécessaire pour parler de transfert indépendant. Comparer au témoin direct à connaissances et budget égaux. Préférer le calcul commun à égalité vérifiée.

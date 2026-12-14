@@ -4,6 +4,7 @@ import { captureChoiceRationale, type ChoiceRationale } from '../src/sic/choice-
 import { slotChoiceRationale, type SlotChoiceFacts } from '../src/sic/choice-family-rationales.ts';
 import { slotStepChoice } from '../src/sic/choice-slot-step.ts';
 import { recordSlotRevision, slotRevisionForChoice } from '../src/sic/slot-permutation.ts';
+import { spatialPriority } from '../src/sic/spatial-priority.ts';
 import { renderSentence } from '../src/sic/reasoning-english.ts';
 
 const palette = ['#FFFFFF','#CCCCCC','#999999','#666666','#333333','#000000','#E53AA3','#FF7BCC',
@@ -47,6 +48,42 @@ test('resolve a real tie, prefer a novel axis, and reject an inconsistent order'
     { ...aligned, selection: { ...aligned.selection, covered: [1] } }] as SlotChoiceFacts[]) {
     assert.deepEqual(slotStepChoice(f, refs), slotChoiceRationale(f, refs));
   }
+});
+
+test('a spatial trial reports the visible marks and refuses an invented distance advantage', () => {
+  const selection = { ...trial.selection, order: 'target_distance', focus: { origins: [[12,19],[18,19]], size: 2 },
+    alternatives: [{ point: [1,32], newAlignment: false }] } as const;
+  const facts = { ...trial, selection };
+  const { why, check } = read(slotStepChoice(facts, refs));
+  assert.match(why, /closest control to the average position of 2 visible marks/);
+  assert.doesNotMatch(why, /leftmost|uppermost/);
+  assert.match(check, /position of each color/);
+  for (const bad of [
+    { ...selection, focus: undefined }, { ...selection, focus: { ...selection.focus, size: 0 } },
+    { ...selection, focus: { ...selection.focus, origins: [[18,19]] } },
+    { ...selection, alternatives: [{ point: [17,32], newAlignment: false }] },
+    { ...selection, alternatives: [{ point: [1,32], newAlignment: true }] },
+  ] as SlotChoiceFacts['selection'][]) {
+    const invalid = { ...facts, selection: bad };
+    assert.deepEqual(slotStepChoice(invalid, refs), slotChoiceRationale(invalid, refs));
+    assert.doesNotMatch(renderSentence(slotStepChoice(invalid, refs).clause), /closest|leftmost/);
+  }
+  const tie = { ...selection, alternatives: [{ point: [27,32], newAlignment: false }] } as const;
+  assert.match(read(slotStepChoice({ ...facts, selection: tie }, refs)).why, /leftmost column.*tie/);
+});
+
+test('distance to marks respects translation, reflection and exact half-pixel ties', () => {
+  for (const size of [1, 2, 3, 4]) for (let x = 1; x <= 20; x++) for (let y = 1; y <= 20; y++) {
+    const compare = spatialPriority({ origins: [[1,5],[8,9]], size });
+    const expected = Math.sign(compare([x,y], [7,7]));
+    const moved = spatialPriority({ origins: [[6,7],[13,11]], size });
+    const mirror = spatialPriority({ origins: [[31-size-1,5],[31-size-8,9]], size });
+    assert.equal(Math.sign(moved([x+5,y+2], [12,9])), expected);
+    assert.equal(Math.sign(mirror([30-x,y], [23,7])), expected);
+  }
+  const compare = spatialPriority({ origins: [[3,4]], size: 2 });
+  assert.equal(compare([3,4],[4,5]), 0);
+  assert.ok(compare([0,4],[6,5]) > 0);
 });
 
 test('the ambiguous control keeps both colors open at the discriminating slot', () => {
