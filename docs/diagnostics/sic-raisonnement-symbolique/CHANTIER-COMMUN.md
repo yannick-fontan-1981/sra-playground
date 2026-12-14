@@ -150,7 +150,9 @@
 
 **[RS-08M · Réviser les prises et préserver les cibles](rs08m/README.md)** · HDLE L1 identique en 82 gestes puis L2 en 56. Le geste 5 révèle une rotation, le 12 une prise supplémentaire. Retirer la mémoire des mouvements, la rotation ou la cible change respectivement les gestes 1, 6 et 22.
 
-**Priorité · RS-08N** · Distinguer motif porté et support fixe, puis réévaluer les rôles de plusieurs acteurs. Viser HDLE L3 en continu depuis L1 avec contrôle des deux acquis. Garder SS15 L4 comme cible indépendante.
+**[RS-08N · Généraliser une explication d’entraide](rs08n/README.md)** · HDLE atteint le L4 en 208 gestes. Au L3, retirer la preuve du geste 2 change six choix du module. C07, C13 et C28 changent huit choix distincts. L’affectation locale est remplacée par celle des relais. Le transfert de la preuve entre familles reste à démontrer.
+
+**Priorité · RS-08O** · Faire passer une explication de coopération entre deux lecteurs indépendants. Partir des prémisses de P05 et P08, éprouver C07, C13 et C28 avec Inner Voice sur une famille hors HDLE. Chercher une situation compatible parmi les appuis de SS15 L4 et les relais. Figer le calcul, comparer à connaissances et budget égaux, retirer le calcul local si le commun préserve les décisions, les crédits et les séries. Ne pas ajouter de solveur de niveau. HDLE L4 reste un futur contrôle.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

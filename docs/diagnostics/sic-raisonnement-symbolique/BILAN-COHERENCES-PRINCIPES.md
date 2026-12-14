@@ -92,6 +92,8 @@ Une cohérence ouvre une question à partir de faits visibles. Un principe indiq
 
 [RS-08M](rs08m/README.md) · HDLE L1 identique en 82 gestes puis L2 en 56. Le geste 5 révèle une rotation, le 12 une prise supplémentaire. Retirer la mémoire des mouvements, la rotation ou la cible change respectivement les gestes 1, 6 et 22.
 
+[RS-08N](rs08n/README.md) · HDLE atteint le L4 en 208 gestes. Au L3, retirer la preuve du geste 2 change six choix du module. C07, C13 et C28 changent huit choix distincts. L’affectation locale est remplacée par celle des relais. Le transfert de la preuve entre familles reste à démontrer.
+
 ## Lecture rapide
 
 - [RS-06M](rs06m/README.md) mesure les 28 conditions codées sur les 111 jeux. Le suivi historique de M rattache 8 cohérences à 137 gestes sur 10 jeux. Le retrait local modifie 42 choix distincts sur 43 comparés dans 6 jeux. Aucun gain individuel ne peut être déduit pour les 20 autres cohérences.
