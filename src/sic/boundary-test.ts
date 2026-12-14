@@ -74,12 +74,19 @@ export function testBoundary(memory: BoundaryMemory | undefined, tied: readonly 
   const edges = (graph[source] ?? []).filter(e => e.destination === source && e.evidence && e.action.startsWith('ACTION6:'));
   if (!memory && edges.length < 2) return;
   const width = rows[0]!.length;
-  const possible = boundaries(rows).flatMap(({mark,a,c}) => {
+  const seams = boundaries(rows);
+  const possible = seams.flatMap(({mark,a,c}) => {
     const action = tied.find(k => inside(mark,width,k));
     if (!action) return [];
     const left = edges.find(e => inside(a,width,e.action));
     const right = edges.find(e => inside(c,width,e.action));
     if (!memory && (!left || !right || left.evidence === right.evidence)) return [];
+    // Two quiet fields do not distinguish a single control (which can
+    // operate elsewhere) from a partition. Require a repeated marking
+    // along this same boundary before overriding other pending tests.
+    // A confirmed join can transfer to an isolated mark.
+    if (!memory && !seams.some(s => s.a === a && s.c === c && s.mark !== mark &&
+        s.mark.color === mark.color && s.mark.pixels.length === mark.pixels.length)) return [];
     return [{ action, mark: mark.bbox, sides: [a.bbox,c.bbox], left, right }];
   });
   const first = possible[0];
