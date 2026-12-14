@@ -1,3 +1,4 @@
+import { shortestContinuation, type ContinuationModel } from './shortest-continuation.ts';
 import { center, contains, find_body } from '../logos-engine/v6-object-binding-geometry.ts';
 import type { NativeBox, NativeEntity, NativeObservation, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { deliveryPigment, startRecoveredDelivery, type DeliveryModel } from './sequential-ferry.ts';
@@ -128,52 +129,53 @@ export function measureGuardedFerry(observation: NativeObservation, rows: Native
 const positionKey = ({ actor, bank, banks, held }: Arrangement) => [key(actor), bank, banks.join(''), held].join('/');
 const wins = (state: Arrangement) => state.held === null && state.bank === 1 && state.banks.every(bank => bank === 1);
 const pairBank = (state: Arrangement, [a, b]: Hazard) => state.held !== a && state.held !== b && state.banks[a] === state.banks[b] ? state.banks[a]! : null;
-function pairRange(state: Arrangement, ferry: Ferry, pair: Hazard, bank: Bank) {
+function pairRange(state: Arrangement, ferry: Pick<TransportSituation['ferry'], 'cargo'>, pair: Hazard, bank: Bank) {
   return Math.max(...pair.map(index => distance(state.actor, ferry.cargo[index]!.centers[bank])));
 }
 
-export function planGuardedFerry(run: GuardedFerry, remaining: number): FerryLeg[] | null {
+// Limit the model to current observations, measured laws and prior rejections.
+export type TransportSituation = Pick<GuardedFerry, 'at' | 'hazards' | 'radius' | 'rejected'> & {
+  ferry: Pick<Ferry,'graph' | 'pickup'> & {model:Pick<DeliveryModel,'interaction' | 'motion'>; cargo:Pick<Passenger,'centers'>[]}
+};
+export function transportContinuations(run: TransportSituation): ContinuationModel<Arrangement,FerryLeg> {
   const { ferry, hazards, radius } = run;
-  const seen = new Set([positionKey(run.at)]), rejected = new Set(run.rejected);
-  type Node = { at: Arrangement; leg: FerryLeg | null; from: number; cost: number };
-  const queue: Node[] = [{ at: run.at, leg: null, from: -1, cost: 0 }];
-  for (let i = 0; i < queue.length && i < 30_000; i++) {
-    const { at, cost } = queue[i]!;
-    if (cost >= remaining) break;
-    const moves: FerryLeg[] = Object.entries(ferry.graph[key(at.actor)] ?? {}).map(([input, actor]) => {
-      const dx = ferry.model.motion[input]![0], crossed = Math.abs(actor[0] - at.actor[0]) > Math.abs(dx);
-      return { input, role: crossed ? 'cross' : 'move', expect: { ...at, actor, bank: crossed ? otherBank(at.bank) : at.bank } };
-    });
-    if (at.held !== null) {
-      const banks = [...at.banks];
-      banks[at.held] = at.bank;
-      moves.push({ input: ferry.model.interaction, role: 'release', expect: { ...at, banks, held: null } });
-    } else {
-      const close = ferry.cargo.flatMap((passenger, index) => {
-        const [x, y] = passenger.centers[at.bank], length = Math.hypot(x - at.actor[0], y - at.actor[1]);
-        return at.banks[index] === at.bank && length <= ferry.pickup ? [{ index, length }] : [];
-      }).sort((a, b) => a.length - b.length);
-      if (close[0] && close[0].length !== close[1]?.length)
-        moves.push({ input: ferry.model.interaction, role: 'take', expect: { ...at, held: close[0].index } });
-    }
-    for (const leg of moves) {
-      if (rejected.has(positionKey(at) + '/' + leg.input)) continue;
-      if (wins(leg.expect)) {
-        const plan = [leg];
-        for (let current = queue[i]!; current.leg; current = queue[current.from]!) plan.push(current.leg);
-        return plan.reverse();
+  const rejected = new Set(run.rejected);
+  return {
+    key: positionKey,
+    choices(at) {
+      const moves: FerryLeg[] = Object.entries(ferry.graph[key(at.actor)] ?? {}).map(([input, actor]) => {
+        const dx = ferry.model.motion[input]![0], crossed = Math.abs(actor[0] - at.actor[0]) > Math.abs(dx);
+        return { input, role: crossed ? 'cross' : 'move', expect: { ...at, actor, bank: crossed ? otherBank(at.bank) : at.bank } };
+      });
+      if (at.held !== null) {
+        const banks = [...at.banks];
+        banks[at.held] = at.bank;
+        moves.push({ input: ferry.model.interaction, role: 'release', expect: { ...at, banks, held: null } });
+      } else {
+        const close = ferry.cargo.flatMap((passenger, index) => {
+          const [x, y] = passenger.centers[at.bank], length = Math.hypot(x - at.actor[0], y - at.actor[1]);
+          return at.banks[index] === at.bank && length <= ferry.pickup ? [{ index, length }] : [];
+        }).sort((a, b) => a.length - b.length);
+        if (close[0] && close[0].length !== close[1]?.length)
+          moves.push({ input: ferry.model.interaction, role: 'take', expect: { ...at, held: close[0].index } });
       }
-      if (hazards.some(pair => {
-        const bank = pairBank(leg.expect, pair);
-        return bank !== null && (bank !== leg.expect.bank || pairRange(leg.expect, ferry, pair, bank) > radius);
-      })) continue;
-      const id = positionKey(leg.expect);
-      if (seen.has(id)) continue;
-      seen.add(id);
-      queue.push({ at: leg.expect, leg, from: i, cost: cost + 1 });
-    }
-  }
-  return null;
+      return moves;
+    },
+    project: (_, leg) => leg.expect,
+    assess(next, leg, at) {
+      if (rejected.has(positionKey(at) + '/' + leg.input)) return 'reject';
+      if (wins(next)) return 'goal';
+      const unsafe = hazards.some(pair => {
+        const bank = pairBank(next, pair);
+        return bank !== null && (bank !== next.bank || pairRange(next, ferry, pair, bank) > radius);
+      });
+      return unsafe ? 'reject' : 'continue';
+    },
+  };
+}
+
+export function planGuardedFerry(run: GuardedFerry, remaining: number): FerryLeg[] | null {
+  return shortestContinuation(run.at, transportContinuations(run), {depth: remaining, expanded: 30_000}).path;
 }
 
 export function explainGuardedFerryLeg(run: GuardedFerry, plan: readonly FerryLeg[], index: number, name: (passenger: number) => string) {
