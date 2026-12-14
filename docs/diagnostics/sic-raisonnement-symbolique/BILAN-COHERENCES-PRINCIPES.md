@@ -4,6 +4,10 @@
 
 Une cohérence ouvre une question à partir de faits visibles. Un principe indique comment y répondre ou comment agir. Inner Voice compare les suites, rattache les preuves à la proposition et révise le choix. Le résumé doit restituer ces faits sans servir de preuve à lui seul.
 
+## Priorité aux 28 présuppositions
+
+[RS-06T](rs06t/README.md) ouvre une hypothèse dès que ses relations minimales sont disponibles. Les 28 conditions sont vérifiées sur des exemples symboliques et 75 retraits. Le premier lot relie C03, C10 et C27 au lecteur de correction. Le suivi historique M reste figé. Les [lots suivants](rs06t/LOTS.md) ciblent les relations à extraire des observations.
+
 ## Lecture rapide
 
 - [RS-06M](rs06m/README.md) mesure les 28 conditions codées sur les 111 jeux. Le suivi actuel rattache 8 cohérences à 137 gestes sur 10 jeux. Le retrait local modifie 42 choix distincts sur 43 comparés dans 6 jeux. Aucun gain individuel ne peut être déduit pour les 20 autres cohérences.
@@ -25,14 +29,14 @@ Les [28 prédicats natifs](../../../src/sic/coherence-library.ts) existent. Les 
 |---|---|---|---|---:|---:|---:|---|
 | C01 · Correspondance | Deux éléments distincts portent un même signe discriminant. | Oui | — | 84 | — | — | Très fréquente. 12 069 lectures positives sur 111 jeux en observation. La ressemblance seule sélectionne peu. |
 | C02 · Complétude | Un motif se répète et une place attendue de ce motif est visible et vide. | Oui | 3 | 87 | 3 | 3 | 90 lectures positives sur deux jeux. Le retrait historique change trois gestes sur CONN. Aucun manque fonctionnel établi par le lecteur K.3 sur le catalogue. |
-| C03 · Symétrie | Un axe est repérable et un élément se trouve hors de cet axe. | — | — | — | — | — | Transformation à une dimension testée en simulation. Une inversion de plateau ne prouve pas que le moteur découvre un axe. |
+| C03 · Symétrie | Un axe est repérable et un élément se trouve hors de cet axe. | — | — | — | — | — | [T](rs06t/README.md) · Axes envisagés avant la lecture des couleurs. Un clic différent sur DNOI et 63 suspensions locales sur SYME au retrait. |
 | C04 · Conservation | Une grandeur mesurable est attachée à une entité qui peut être transformée. | — | — | — | — | — | Stock et appuis représentés dans les projections. Loi de conservation à isoler. |
 | C05 · Continuité | Deux segments distincts présentent des extrémités en contact et compatibles. | — | — | — | — | — | Les suites sont contrôlées avant et après action. Reste à isoler le rôle de la continuité de la ressource. |
 | C06 · Exclusivité | Deux candidats distincts visent la même ressource délimitée. | — | — | — | — | — | Sur SS15 L1, retirer la réservation coûte 26 gestes dans le pilote M. Gain ciblé. |
 | C07 · Complémentarité | Un résultat a deux composantes distinctes et deux contributions disponibles couvrent ces composantes. | — | — | — | — | — | Interventions appariées simulées. X observe une conjonction complète sur SS15. La comparabilité des interventions reste ouverte. |
 | C08 · Dépendance | Une commande variable et un élément à deux états partagent un indice. | Oui | 1 | 85 | 1 | 1 | Retrait historique sur ONDE. X retrouve une dépendance à deux entrées sur SS15 et deux modèles compatibles sur SS13. |
 | C09 · Utilité fonctionnelle | Un élément devient accessible et offre une interaction possible. | — | — | — | — | — | Accès éprouvé pour un but fourni en simulation. Nécessité réelle à établir. |
-| C10 · Progression | Un acquis est observable et il reste une obligation ouverte du même but. | — | — | — | — | — | Crédit final mesuré. Valeur d’un progrès intermédiaire à distinguer de la distance au but. |
+| C10 · Progression | Un acquis est observable et il reste une obligation ouverte du même but. | — | — | — | — | — | [T](rs06t/README.md) · Masquer un acquis bloque 32 continuations. Effet sur le geste après nouvelle planification à vérifier. |
 | C11 · Cohérence causale | Une intervention datée précède un changement observable dans le même intervalle. | Oui | — | 84 | — | — | Prédiction et retour liés. Sur X, les autres causes possibles restent à écarter. |
 | C12 · Cohérence temporelle | Une même transition de phase est observée deux fois à intervalles comparables. | — | — | — | — | — | Échéances qualifiées. Deux délais à état égal restent à comparer. |
 | C13 · Cohérence informationnelle | Deux modèles compatibles prédisent des observations différentes pour le même essai disponible. | Oui | 22 | 137 | 43 | 42 | 22 gestes modifiés par retrait dans I. [06F](rs06f/README.md) réunit deux critères. 23 choix locaux changent sur DICO au retrait. Sur SS11 L8 la loi est identifiée au geste 4 au lieu de 9. Quatre gestes supplémentaires jusqu’au crédit. |
@@ -49,7 +53,7 @@ Les [28 prédicats natifs](../../../src/sic/coherence-library.ts) existent. Les 
 | C24 · Provenance | Un fait a une source identifiée et une utilisation ultérieure est possible. | Oui | — | 84 | — | — | Retraits contrôlés sur LP85. Les preuves du geste 2 de V sont réinjectées dans le plan suivant. |
 | C25 · Persistance conditionnelle | Un effet actif coexiste avec une condition active dont on peut provoquer la fin. | Oui | 1 | 85 | 1 | 1 | Retrait sur ONDE. Sur HOLE L4 et L6, le retrait de C25 suspend la préférence pour peindre avant de changer de couleur. |
 | C26 · Déblocage | Un accès est indisponible et une commande modifiable porte un indice lié à cet accès. | — | — | — | — | — | Passage de SS13 L4 en 31 gestes. Retirer le passage épuise la recherche. Son contrôle physique reste à éprouver. |
-| C27 · Minimalité | Un même ensemble comporte une relation satisfaite et une relation insatisfaite. | — | — | — | — | — | Les retraits identifient des dépendances. Suffisance du sous-ensemble minimal après transfert à démontrer. |
+| C27 · Minimalité | Un même ensemble comporte une relation satisfaite et une relation insatisfaite. | — | — | — | — | — | [T](rs06t/README.md) · La préférence de préservation départage des corrections. Son retrait suspend trois propositions de DNOI. |
 | C28 · Hiérarchie des contraintes | Une opération envisagée requiert une condition manquante qu’une autre opération pourrait produire. | — | — | — | — | — | R relève 46 usages sur HOLE. En 06C le retrait de C28 suspend la préférence de préparation sur HOLE L2 et L3. |
 
 Sources complémentaires · [Revue K.7](rs05k7/coherences.csv) · [Essais K.3](rs05k3/RESULTATS.md) · [Arbitrage M](rs05m/README.md) · [Réemploi O](rs05o/README.md) · [Usages R](rs05r/README.md) · [Hypothèses V](rs05v/README.md) · [Tables X](rs05x/README.md) · [Expérience Y](rs05y/README.md)

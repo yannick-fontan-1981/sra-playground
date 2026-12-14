@@ -31,7 +31,7 @@ Cette revue porte sur les apports de K.2 à K.7. Elle distingue les mécanismes 
 | P26 · Réfutation locale | [LP85](../rs05k3/withdrawal.json) · Trois gestes deviennent quatre après retrait de la source utile. [06I](../rs06i/README.md) sépare absence de modèle et prédiction démentie. [06J](../rs06j/README.md) suspend puis rétablit une préférence sur ONDE. | Garder les contrôles avec une source étrangère et une source absente. |
 | P27 · Option d’annulation | [SS10 L2](../rs05k5/README.md) · Après le test, l’annulation économise 29 gestes face à la réparation. | Séparer la valeur du retour de la valeur du test. |
 | P29 · Comparaison appariée | [RLAI, RSRV et WA30](../rs05k5/README.md) · Convention conservée ou inversée. | Garder les deux sens d’inversion et les observations inconnues. |
-| P31 · Progrès utile | [K.2](../rs05k2/README.md) · Effet et crédit séparés. | La valeur d’un progrès intermédiaire reste à démontrer. |
+| P31 · Progrès utile | [K.2](../rs05k2/README.md) · Effet et crédit séparés. | [06T](../rs06t/README.md) vérifie le maintien de l’acquis avant 32 continuations. Sa valeur pour le crédit reste à démontrer. |
 
 ## Six calculs partagés
 

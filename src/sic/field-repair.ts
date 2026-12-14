@@ -6,6 +6,8 @@ import type { NativeBox, NativeFamily, NativePoint, NativeProposal, NativeRecord
 import { resolveStrategyGraph, compileStrategyGraph } from './strategy-agenda.ts';
 import { sicNeedId } from './need-identity.ts';
 import { independentPredictionSupport } from './independent-prediction.ts';
+import { commonChoices } from './inner-voice-rivals.ts';
+import { correctionModels, mirrorQuestions, preservationQuestion, retainedProgress, type RepairModel } from './repair-coherences.ts';
 import { fieldConsensus } from './field-consensus.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 import type { SicNeed } from './need-registry.ts';
@@ -31,28 +33,33 @@ const graph = compileStrategyGraph({
 
 type Repair = { point: NativePoint; size: NativePoint; before: number; expected: number; support: number;
   bounds: readonly [number, number, number, number]; sources: { point: NativePoint; value: number }[]; fits: number };
-type Fit = { table: ConstraintTable; unchanged: number };
+type Fit = RepairModel & { table: ConstraintTable };
 type ObservedRepair = { point: NativePoint; before: number; expected: number; ref: string };
 
 type FieldProposal = NativeProposal & { repair: Repair; route?: Repair[]; sicLocalDecision: {
   strategy: string; objective: { id: string; label: string; parent: string }; need: SicNeed;
 } };
 
-function repairs(fields: readonly RegularField[], policy: SymmetryPolicy) {
+function repairs(fields: readonly RegularField[], policy: SymmetryPolicy, source: string, without?: 'C03' | 'C27') {
   const alternatives: Map<string, Repair>[] = [];
   for (const field of fields) {
-    const symmetry: Fit[] = policy.isometries.flatMap(name => {
+    const opened = mirrorQuestions(source, field, policy.isometries);
+    const axes = opened.map(q => q.axis);
+    const transforms = policy.isometries.filter(name => name === 'half_turn' || axes.includes(name));
+    const preserve = (table: ConstraintTable) => preservationQuestion(source, field, table)?.id === 'C27';
+    const symmetry: Fit[] = transforms.flatMap(name => {
       const reading = symmetryEvidence(field, name);
-      return reading ? [{ table: reading[0], unchanged: Number(reading[1].unchanged_pairs) }] : [];
+      return reading ? [{ table: reading[0], matched: Number(reading[1].unchanged_pairs),
+        preserve: preserve(reading[0]), changes: reading[0].size, axes: axes.filter(t => t === name), rigid: true, pooled: false }] : [];
     });
     const periodic: Fit[] = Array.from(periodicHypotheses(field, policy.maximum_hypothetically_omitted_values ?? 0),
-      ([, table, evidence]) => ({ table, unchanged: Number(evidence.unchanged_pairs) }));
-    const hypotheses = [...symmetry, ...periodic];
-    const consensus: Fit[] = fieldConsensus(field, policy.isometries);
-    const fits = hypotheses.length ? [...hypotheses, ...consensus.filter(fit => hypotheses.every(other =>
-      fit.table.size < other.table.size))] : consensus;
-    const undominated = fits.filter(fit => !fits.some(other => other !== fit && other.table.size < fit.table.size
-      && (consensus.includes(other) || !symmetry.includes(fit) && other.unchanged > fit.unchanged)));
+      ([, table, evidence]) => ({ table, matched: Number(evidence.unchanged_pairs),
+        preserve: preserve(table), changes: table.size, axes: [], rigid: false, pooled: false }));
+    const consensus: Fit[] = fieldConsensus(field, transforms).map(fit => ({
+      table: fit.table, matched: fit.unchanged, changes: fit.table.size, rigid: false, pooled: true,
+      preserve: preserve(fit.table), axes: axes.filter(t => fit.transforms?.includes(t)) }));
+    const models = [...symmetry, ...periodic, ...consensus];
+    const undominated = correctionModels(models, without);
     const bounds = [field.xs[0]!, field.ys[0]!, field.xs.at(-1)! + field.size[0], field.ys.at(-1)! + field.size[1]] as const;
     for (const { table } of undominated) {
       alternatives.push(new Map([...table].flatMap(([cell, value]) => {
@@ -70,9 +77,11 @@ function repairs(fields: readonly RegularField[], policy: SymmetryPolicy) {
       })));
     }
   }
-  const [first, ...others] = alternatives;
+  const first = alternatives[0];
   if (!first) return [];
-  return [...first].filter(([key]) => others.every(candidate => candidate.has(key))).map(([, value]) => ({ ...value, fits: alternatives.length }))
+  // The input set is scoped to one public observation or one projected step.
+  const shared = commonChoices(source, alternatives.map(a => ({ history: source, allowed: [...a.keys()] })));
+  return shared.map(key => ({ ...first.get(key)!, fits: alternatives.length }))
     .sort((left, right) => right.support - left.support || left.point[0] - right.point[0] || left.point[1] - right.point[1]);
 }
 
@@ -143,7 +152,7 @@ export function createSicFieldRepair(policy: SymmetryPolicy): NativeFamily<Field
         const command = bound[0]!, { x: clickX, y: clickY } = command.data;
         return protectedRegions.some(([l, t, r, b]) => l <= clickX! && clickX! <= r && t <= clickY! && clickY! <= b) ? null : command;
       };
-      const candidates = repairs(fields, policy);
+      const candidates = repairs(fields, policy, ref);
       for (const repair of candidates) {
         if (attempted.includes(trialKey(repair))) continue;
         const command = findCommand(repair);
@@ -188,7 +197,7 @@ export function createSicFieldRepair(policy: SymmetryPolicy): NativeFamily<Field
             const previous = route[index - 1]!, address = previous.point.join(',');
             changed.add(address);
             projected.values.set(address, previous.expected);
-            const nextCandidates = repairs([projected], policy);
+            const nextCandidates = repairs([projected], policy, ref);
             const next = nextCandidates.find(option => !attempted.includes(trialKey(option)) && findCommand(option));
             if (!next || next.before !== repair.before || changed.has(next.point.join(',')) || !next.sources.length
               || next.sources.some(source => changed.has(source.point.join(',')))) break;
@@ -220,7 +229,9 @@ export function createSicFieldRepair(policy: SymmetryPolicy): NativeFamily<Field
       const cell = proposal.route?.[index];
       const admitted = index === 0 ? proposal.binding?.observation_ref === observation.observation_ref
         : !!cell && proposal.binding?.level_epoch === observation.level_epoch
-          && hasValue(packet.frame_rows, cell.point, cell.size, cell.before)
+          && retainedProgress(observation.observation_ref, proposal.sicLocalDecision.need.id, proposal.route!.slice(0, index).map(done => ({ key: done.point.join(','),
+            met: hasValue(packet.frame_rows, done.point, done.size, done.expected) })),
+            { key: cell.point.join(','), met: hasValue(packet.frame_rows, cell.point, cell.size, cell.before) ? false : null })
           && cell.sources.every(source => hasValue(packet.frame_rows, source.point, cell.size, source.value));
       return { admitted, reason: admitted ? 'current_repair_target_bound' : 'repair_observation_changed' };
     },

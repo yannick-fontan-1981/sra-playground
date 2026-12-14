@@ -2,7 +2,7 @@ import { correspondences, type ConstraintTable, type RegularField } from '../log
 import type { NativePoint } from '../logos-engine/v6-native-types.ts';
 
 type Fit = { table: ConstraintTable; unchanged: number };
-type FieldConsensus = Fit & { relation: string };
+type FieldConsensus = Fit & { relation: string; transforms?: string[] };
 
 function repeatedValues(field: RegularField, groups: Iterable<string[]>, useIndependentGroups = false): Fit | null {
   const table: ConstraintTable = new Map();
@@ -82,7 +82,7 @@ function reflectionConsensus(field: RegularField, isometries: readonly string[])
       // A point fixed by both transformations contributes no independent observation.
       const groups = [...new Set(orbits.values())].filter(group => group.length > 1);
       const fit = repeatedValues(field, groups);
-      if (fit) options.push({ ...fit, relation: `symmetry-majority:${first.name},${second.name}` });
+      if (fit) options.push({ ...fit, transforms: [first.name, second.name], relation: `symmetry-majority:${first.name},${second.name}` });
     }
   }
   return options;

@@ -58,7 +58,9 @@
 
 **[RS-06S · Accord sur la commande](rs06s/README.md)** · 18 choix communs sur MIND, 40 doublons logiques regroupés sur CATL. 141 gestes identiques à M. Les deux variantes positionnelles de R atteignent la soumission en quatre gestes.
 
-**Priorité · RS-06T** · Accélérer le raccordement des 20 cohérences sans décision suivie dans M. Partir des relations visibles de plusieurs jeux par lot. Commencer par C03, C10 et C27 sur SYME, DNOI et TRIA. Mesurer séparément conditions, commandes proposées, retraits et coût. Réutiliser les traces M et ne relancer que les parcours touchés. Le départage des essais de même coût par C15 reste ouvert.
+**[RS-06T · Présuppositions et relations visibles](rs06t/README.md)** · Les 28 conditions s’évaluent dans le moteur à partir de relations. Trois lecteurs de conditions sont raccordés sur les corrections. Les 20 cohérences absentes du suivi M sont réparties en [cinq lots](rs06t/LOTS.md). Les effets sur les commandes restent distincts des gains de crédit.
+
+**Priorité · RS-06U** · [Lot des accès et prérequis](rs06t/LOTS.md). Brancher les relations de C09, C21, C26 et C28 sur les lecteurs d’accès et de préparation. Mesurer les hypothèses ouvertes avant contradiction, les propositions et l’effet des retraits en une seule lecture par scène. Commencer avec les preuves existantes de HOLE et rechercher le transfert sur KEYD, TRCP et ETAG.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

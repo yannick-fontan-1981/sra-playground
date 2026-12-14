@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {expectedCoherences} from '../../../../src/sic/expected-coherences.ts';
 import {coherences} from '../../../../src/sic/coherence-library.ts';
 import {catalogue,supposer,objection} from './supposer.mjs';
 
@@ -41,6 +42,11 @@ let retraits=0;
 for(const [i,r] of catalogue.entries()){
   const faits=lire(exemples[i]);
   const items=filtrer(r.id,faits);
+  // Also check the native matcher against the original, independently
+  // written examples. Here each fact is current in the same observation.
+  const current=rows=>[...expectedCoherences('obs',rows.map(f=>({source:'obs',terms:f.fait})))].filter(h=>h.id===r.id);
+  const native=current(faits).flatMap(h=>h.forecasts.map(forecast=>[h.probe,forecast]));
+  assert.deepEqual(native,items.map(h=>[h.essai,h.attendu]),r.id);
   assert.ok(items.length,r.id);
   for(const h of items){
     assert.equal(h.statut,'possible');
@@ -49,6 +55,7 @@ for(const [i,r] of catalogue.entries()){
   }
   for(let j=0;j<faits.length;j++){
     assert.equal(filtrer(r.id,faits.filter((_,k)=>j!==k)).length,0,r.id);
+    assert.equal(current(faits.filter((_,k)=>j!==k)).length,0,r.id);
     for(const effet of [{instant:6},{fin:5},{ref:''},{contexte:'ailleurs'}]){
       const copie=structuredClone(faits);
       Object.assign(copie[j],effet);
