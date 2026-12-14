@@ -99,6 +99,8 @@ Les [expériences appariées](rs06a/README.md) de P29 et les révisions de P26 p
 
 [RS-06Q](rs06q/README.md) étend la dépendance de C08 aux commandes décalées dans une même séquence. Le geste 2 change malgré une image identique. P32 ne trouve aucun bénéfice supplémentaire à une expérience payante dans le cas de deux historiques indiscernables étudié. Ces résultats de laboratoire ne changent pas la matrice M.
 
+[RS-06R](rs06r/README.md) obtient cinq départages par C13 sur MIND. P01 s’applique à des gestes déjà choisis. Les 19 prédictions identiques ne prouvent pas le consensus de C15 sur la commande. Les 93 gestes restent identiques à M.
+
 ## Critère de décision pour la suite
 
 Sur SS13 L5, le dessin change au geste 5. La branche expérimentale continue sur retour positif et suspend la suite sur retour masqué ou contraire. Le témoin direct atteint aussi le crédit en 38 gestes. Sur SS15 L4, la première porte écarte les modèles à un seul contrôle. La seconde laisse 64 explications. Tester le même raisonnement après gel sur un autre jeu est nécessaire pour parler de transfert indépendant. Comparer au témoin direct à connaissances et budget égaux. Préférer le calcul commun à égalité vérifiée.

@@ -54,7 +54,9 @@
 
 **[RS-06Q · Mémoire de l’effet à image identique](rs06q/README.md)** · Deux histoires conduisent à la même image et la prévision change le geste utile. En laboratoire, quatre crédits sur quatre contre deux avec P. Égalité avec le calcul direct informé. À histoire identique, un geste restant ne suffit pas à garantir deux lois concurrentes. Sur les parcours archivés de M, 22 clics possibles et aucun transfert admis.
 
-**Objectif suivant · RS-06R** · Départager l’hypothèse d’un effet lié à la position de la commande et celle d’un remplissage dans l’ordre. Sur MIND, les premières entrées de L4 concordent avec les deux. Construire les deux prédictions avant le geste qui les sépare, les réviser sur retour et vérifier le transfert sans déplacer le choix à l’aide du nom du jeu. Distinguer la preuve acquise pendant une action utile de la dépense d’un essai supplémentaire.
+**[RS-06R · Ordre ou colonne](rs06r/README.md)** · Le retour de 5 entrées déjà utiles de MIND tranche entre deux prévisions. 6 niveaux en 93 gestes, trace identique à M. Deux variantes positionnelles interrompent à raison le plan séquentiel. Leur résolution reste ouverte.
+
+**Objectif suivant · RS-06S** · Distinguer l’accord sur un effet de l’accord sur un geste. Faire calculer séparément une commande utile par chaque modèle à partir du même but observable. Tester C15 et P02 avec des témoins où les recommandations divergent, y compris quand deux modèles prédisent le même effet. Mesurer les décisions modifiées et vérifier si une suite fondée sur la colonne peut remplacer l’arrêt de R sans imposer de test coûteux.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 
