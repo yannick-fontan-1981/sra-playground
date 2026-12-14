@@ -1,0 +1,152 @@
+[
+  {
+    "mirror": true,
+    "factor": 1,
+    "shift": 3,
+    "credits": [
+      6,
+      13
+    ],
+    "checked": [
+      "ambiguous",
+      "other_site"
+    ],
+    "decisions": [
+      {
+        "level": 2,
+        "step": 10,
+        "worlds": 8,
+        "via": [
+          46,
+          3
+        ],
+        "point": [
+          46,
+          3
+        ],
+        "mapped": {
+          "x": 17,
+          "y": 3
+        },
+        "selected": "access_smaller_group",
+        "evidence": {
+          "excluded": "transfer:epoch:1:revision:6:frame:1bdadd507a295021",
+          "confirmed": "transfer:epoch:2:revision:7:frame:a5bc81d849e91ad0",
+          "preparation": "transfer:epoch:1:revision:2:frame:66b3c91b5489f34d"
+        },
+        "why": "The selected control at pixel (47, 4) shares the same color with a group containing all 8 possible answer cells. No available group tests divide the remaining possible answer cells in the current view. A control with the same shape changed the view so SIC uses the selected control to reveal a different group."
+      },
+      {
+        "level": 2,
+        "step": 12,
+        "worlds": 4,
+        "via": [
+          25,
+          3
+        ],
+        "point": [
+          14,
+          14
+        ],
+        "mapped": {
+          "x": 49,
+          "y": 14
+        },
+        "selected": "confirm_candidate",
+        "evidence": {
+          "excluded": "transfer:epoch:1:revision:6:frame:1bdadd507a295021",
+          "confirmed": "transfer:epoch:2:revision:7:frame:a5bc81d849e91ad0",
+          "preparation": "transfer:epoch:1:revision:2:frame:66b3c91b5489f34d"
+        },
+        "why": "The board-wide response leaves 4 of 8 candidates under the single-trigger hypothesis. The direct search would require at most 4 clicks. The preparation would cost 1 click. The worst-case search with the preparation would require at least 4 clicks. No known group test divides them in this view, so SIC tests the first untested cell at pixel (15, 15) in the row-then-column order."
+      },
+      {
+        "level": 2,
+        "step": 13,
+        "worlds": 3,
+        "via": [
+          25,
+          3
+        ],
+        "point": [
+          26,
+          14
+        ],
+        "mapped": {
+          "x": 37,
+          "y": 14
+        },
+        "selected": "confirm_candidate",
+        "evidence": {
+          "excluded": "transfer:epoch:2:revision:13:frame:573678ae5e0d5443",
+          "confirmed": "transfer:epoch:2:revision:7:frame:a5bc81d849e91ad0",
+          "preparation": "transfer:epoch:1:revision:2:frame:66b3c91b5489f34d"
+        },
+        "why": "The local response leaves 3 of 4 candidates under the single-trigger hypothesis. The direct search would require at most 3 clicks. The preparation would cost 1 click. The worst-case search with the preparation would require at least 4 clicks. No known group test divides them in this view, so SIC tests the first untested cell at pixel (27, 15) in the row-then-column order."
+      }
+    ]
+  },
+  {
+    "mirror": false,
+    "factor": 2,
+    "shift": 7,
+    "credits": [
+      5,
+      9
+    ],
+    "checked": [
+      "ambiguous",
+      "other_site"
+    ],
+    "decisions": [
+      {
+        "level": 2,
+        "step": 7,
+        "worlds": 8,
+        "via": [
+          33,
+          6
+        ],
+        "point": [
+          33,
+          6
+        ],
+        "mapped": {
+          "x": 16,
+          "y": 3
+        },
+        "selected": "access_smaller_group",
+        "evidence": {
+          "excluded": "transfer:epoch:1:revision:5:frame:8a4597139f5679e7",
+          "confirmed": "transfer:epoch:2:revision:6:frame:e7b4eeab81317249",
+          "preparation": "transfer:epoch:1:revision:2:frame:f27ddff9e2bb6ab6"
+        },
+        "why": "The earlier response reached all 16 cells so SIC keeps 8 of 16 possible answer cells under the current hypothesis. The selected control at pixel (34, 7) shares the same color with a group containing all 8 possible answer cells. No available group tests divide the remaining possible answer cells in the current view. A control with the same shape changed the view so SIC uses the selected control to reveal a different group. The selected control ranks first in the current test order."
+      },
+      {
+        "level": 2,
+        "step": 9,
+        "worlds": 4,
+        "via": [
+          75,
+          6
+        ],
+        "point": [
+          74,
+          28
+        ],
+        "mapped": {
+          "x": 37,
+          "y": 14
+        },
+        "selected": "confirm_candidate",
+        "evidence": {
+          "excluded": "transfer:epoch:1:revision:5:frame:8a4597139f5679e7",
+          "confirmed": "transfer:epoch:2:revision:6:frame:e7b4eeab81317249",
+          "preparation": "transfer:epoch:1:revision:2:frame:f27ddff9e2bb6ab6"
+        },
+        "why": "The local response leaves 4 of 8 candidates under the single-trigger hypothesis. The direct search would require at most 4 clicks. The preparation would cost 1 click. The worst-case search with the preparation would require at least 4 clicks. No known group test divides them in this view, so SIC tests the first untested cell at pixel (75, 29) in the row-then-column order."
+      }
+    ]
+  }
+]

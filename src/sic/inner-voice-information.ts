@@ -47,3 +47,97 @@ export function valueInformation(worlds: number, common: Outcome, conditional: O
           : ('unknown' as const),
   };
 }
+
+/** One direct command can finish one remaining world. With an uninformative
+ * preparation and a mandatory final command, even perfect tests can finish
+ * at most b^(t - preparation - 1) worlds by time t. Capacity jumps only at
+ * these ranks. The sum of earliest ranks is a bound, not a feasible tree. */
+export function searchCoverage(worlds: number, preparation: number, outcomes: number) {
+  if (
+    ![worlds, preparation, outcomes].every(Number.isSafeInteger) ||
+    worlds < 2 ||
+    preparation < 0 ||
+    outcomes < 2
+  )
+    return null;
+  const direct = (worlds * (worlds + 1)) / 2;
+  if (!Number.isSafeInteger(direct)) return null;
+  let covered = 0,
+    capacity = 1,
+    time = preparation,
+    bound = 0;
+  let firstDeficit: number | null = null;
+  while (covered < worlds) {
+    time++;
+    const next = Math.min(worlds, capacity);
+    if (next > time && firstDeficit === null) firstDeficit = time;
+    bound += (next - covered) * time;
+    covered = next;
+    capacity = Math.min(worlds, capacity * outcomes);
+  }
+  if (!Number.isSafeInteger(bound)) return null;
+  const value = valueInformation(worlds, { wins: worlds, cost: direct }, { wins: worlds, cost: bound });
+  return {
+    worlds,
+    preparation,
+    outcomes,
+    direct,
+    bound,
+    earliestFull: time,
+    firstDeficit,
+    dominates: firstDeficit === null && value.decision === 'common' && value.saved < 0,
+  };
+}
+
+export type SearchEvidence = {
+  excluded?: string;
+  confirmed?: string;
+};
+export type SearchComparison = {
+  coverage: NonNullable<ReturnType<typeof searchCoverage>>;
+  sources: { excluded: string; confirmed: string; preparation: string };
+};
+
+/** Update the two premises independently of any move or level identity.
+ * A contradictory or unclassifiable direct return suspends this model. */
+export function updateSearchEvidence(
+  prior: SearchEvidence | undefined,
+  result: 'excluded' | 'confirmed' | 'unresolved',
+  ref: string,
+): SearchEvidence {
+  return result === 'unresolved' || !ref ? {} : { ...prior, [result]: ref };
+}
+
+export function compareSearchAccess(input: {
+  worlds: number;
+  available: number;
+  preparation: number;
+  outcomes: number;
+  evidence?: SearchEvidence;
+  access?: string;
+  now: string;
+}): SearchComparison | undefined {
+  const { excluded, confirmed } = input.evidence ?? {};
+  const { access, now } = input;
+  if (!excluded || !confirmed || !access || input.available !== input.worlds) return;
+  const sources = { excluded, confirmed, preparation: access };
+  const pattern = /^(.*):epoch:(\d+):revision:(\d+):frame:([a-f0-9]+)$/;
+  const current = pattern.exec(now);
+  const refs = Object.values(sources);
+  if (
+    !current ||
+    new Set(refs).size !== refs.length ||
+    !refs.every((ref) => {
+      const past = pattern.exec(ref);
+      return (
+        past &&
+        past[1] === current[1] &&
+        Number(past[2]) <= Number(current[2]) &&
+        (Number(past[3]) < Number(current[3]) || ref === now)
+      );
+    })
+  )
+    return;
+  const coverage = searchCoverage(input.worlds, input.preparation, input.outcomes);
+  if (coverage) return { coverage, sources };
+}

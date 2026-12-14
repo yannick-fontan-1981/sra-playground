@@ -64,6 +64,8 @@ Les [expériences appariées](rs06a/README.md) de P29 et les révisions de P26 p
 
 [RS-06D](rs06d/README.md) éprouve P07 sur les deux jeux où SIC a exécuté des essais de cette famille. Mémoriser le groupe de la commande change 19 choix sur DICO et ramène le parcours de 71 à 56 gestes. LP85 reste à 154. Le remplacement du calcul de séparation est neutre. Ni le gain sur un second jeu ni une nouvelle activation autonome de la BCA ne sont établis.
 
+[RS-06E](rs06e/README.md) relie P32 aux observations de L1. Sur DICO, 22 comparaisons et sept changements réduisent le parcours de 56 à 52 gestes. Les 66 retraits isolent les trois preuves. LP85 ne déclenche pas cette comparaison. La règle directe informée égale le choix sur ce cas.
+
 ## Critère de décision pour la suite
 
 Sur SS13 L5, le dessin change au geste 5. La branche expérimentale continue sur retour positif et suspend la suite sur retour masqué ou contraire. Le témoin direct atteint aussi le crédit en 38 gestes. Sur SS15 L4, la première porte écarte les modèles à un seul contrôle. La seconde laisse 64 explications. Tester le même raisonnement après gel sur un autre jeu est nécessaire pour parler de transfert indépendant. Comparer au témoin direct à connaissances et budget égaux. Préférer le calcul commun à égalité vérifiée.

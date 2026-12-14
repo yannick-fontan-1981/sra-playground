@@ -1,3 +1,4 @@
+import type { SearchComparison } from './inner-voice-information.ts';
 import { assessHypothesisPartition } from './discriminating-experiment.ts';
 import { choiceRationale } from './choice-rationale.ts';
 import { action, check, count, noun, relate, sentences, site, such, type Clause } from './reasoning-english.ts';
@@ -28,6 +29,7 @@ export interface ScopeChoiceFacts {
   focus: readonly number[];
   totalSites: number;
   knownSplits: number;
+  search?: SearchComparison & { via: ScopeOptionFacts };
   posterior?: { ref: string; previousCount: number; response: 'LOCAL' | 'GLOBAL' };
 }
 
@@ -83,6 +85,19 @@ export function scopeChoiceRationale(f: ScopeChoiceFacts, evidence: readonly str
   if (chosen.mode !== 'candidate') clauses.push(action('share', {
     subject: control, object: such('the same color'), destination: { preposition: 'with', term: noun('group', { article: 'a', containing: count('answerCell', chosen.inside, remaining) }) },
   }));
+  if (f.search) {
+    const { coverage, sources, via } = f.search;
+    if (!Object.values(sources).every(ref => evidence.includes(ref)) ||
+        via.effectRef !== sources.preparation || via.mode !== 'navigate' || coverage.worlds !== remaining) return;
+    if (coverage.dominates) {
+      clauses.push(action('require', { subject: noun('search', { modifier: 'direct' }),
+        object: { ...count('click', remaining), quantity: 'at most' }, tense: 'would' }));
+      clauses.push(action('cost', { subject: noun('preparation'),
+        object: count('click', coverage.preparation), tense: 'would' }));
+      clauses.push(action('require', { subject: noun('search', { modifier: 'worst-case', with: noun('preparation') }),
+        object: { ...count('click', coverage.earliestFull), quantity: 'at least' }, tense: 'would' }));
+    }
+  }
   const next = f.compared[1];
   let expected: Clause;
   const keepInside = relate('when', action('keep', { subject: such('SIC'), object: count('answerCell', chosen.inside), destination: { preposition: 'within', term: group } }), allRespond);

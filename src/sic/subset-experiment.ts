@@ -5,6 +5,7 @@ import type { NativeBoardFocus, NativeBox, NativeFamily, NativeObservation, Nati
 import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts';
 import { sicNeedId } from './need-identity.ts';
 import { publicCompletionFrames } from './observed-role-completion.ts';
+import { compareSearchAccess, updateSearchEvidence, type SearchEvidence } from './inner-voice-information.ts';
 import { assessHypothesisPartition } from './discriminating-experiment.ts';
 import { scopeAttempt, scopeQuestion } from './functional-memory.ts';
 import { exhaustedGroupTests } from './group-test-exhaustion.ts';
@@ -31,7 +32,7 @@ type Scene = { boxes: NativeBox[]; focus: number[]; universe_ref: string; scope_
   controls: { color: string; bbox: NativeBox; shape: readonly [number, number, unknown]; area: number }[] };
 type Choice = { point: NativePoint; shape?: string; group: number[]; markPixels?: number; markColumns?: number; density?: number };
 type State = { epoch: number; universe: string; possible: number[]; tried: string[]; press: Record<string, string>; navigation: Record<string, string>;
-  posteriorRef?: string | null; lastAttemptRef?: string | null;
+  individual?: SearchEvidence; posteriorRef?: string | null; lastAttemptRef?: string | null;
   narrowing?: { previousCount: number; response: 'LOCAL' | 'GLOBAL' } | null };
 type SubsetProposal = NativeProposal & { choice: Choice; domain: State; key: string;
   sicLocalDecision: { strategy: Strategy } & NativeRecord };
@@ -83,8 +84,15 @@ export function createSicSubsetExperiment(): NativeFamily<SubsetProposal> {
       const rankedSingles = current.possible.map(member => ({ point: center(scene.boxes[member]!), group: [member] }))
         .filter(offer => !current.tried.includes(scopeAttempt(scene.focus, offer.point)));
       const [single, otherSingle] = rankedSingles;
+      // Compare only the access we would actually take. A new view is a
+      // preparation, and the model still requires one final cell click.
+      const search = !split && !trial && access && access.overlap === current.possible.length
+        ? compareSearchAccess({ worlds: current.possible.length, available: rankedSingles.length,
+          preparation: 1, outcomes: 2, evidence: current.individual, access: current.navigation[access.shape], now: ref })
+        : undefined;
+      const direct = search?.coverage.dominates;
       const offers: Record<Strategy, Choice | undefined> = {
-        separate_candidates: split, learn_group_control: trial, access_smaller_group: access, confirm_candidate: single,
+        separate_candidates: split, learn_group_control: trial, access_smaller_group: direct ? undefined : access, confirm_candidate: single,
       };
       const facts = Object.fromEntries(order.map(id => [id, { value: !!offers[id], evidence: [ref] as const }]));
       const planners = Object.fromEntries(order.map(id => [id, () => offers[id] ?? null])) as Record<Strategy, () => Choice | null>;
@@ -96,7 +104,7 @@ export function createSicSubsetExperiment(): NativeFamily<SubsetProposal> {
       const { id: strategy, plan: choice } = selected, [x, y] = choice.point;
       const label = labels[strategy], command = { action_ref: 'ACTION6', data: { x, y } };
       const prior = choice.shape && (current.press[choice.shape] ?? current.navigation[choice.shape]);
-      const proof = [...new Set([ref, ...(prior ? [prior] : []), ...(current.posteriorRef ? [current.posteriorRef] : [])])];
+      const proof = [...new Set([ref, ...(search ? Object.values(search.sources) : []), ...(prior ? [prior] : []), ...(current.posteriorRef ? [current.posteriorRef] : [])])];
       const narrowing = current.posteriorRef === current.lastAttemptRef ? current.narrowing : null;
       const narrowingRef = narrowing && current.posteriorRef;
       const response = narrowing?.response === 'GLOBAL' ? 'spread across the board' : 'stayed within the responding group';
@@ -162,6 +170,7 @@ export function createSicSubsetExperiment(): NativeFamily<SubsetProposal> {
       const sourceEvidence = [...new Set([...proof, ...compared.flatMap(offer => offer.effectRef ? [offer.effectRef] : [])])];
       const sourceChoice = scopeChoiceRationale({ basis, objective: 'find_global_response_member', hypothesis: 'one_member_causes_global_response', selected: describe(choice), compared,
         possible: current.possible, focus: scene.focus, totalSites: scene.boxes.length, knownSplits: rankedSplits.length,
+        ...(search && access ? { search: { ...search, via: describe(access) } } : {}),
         ...(narrowing && narrowingRef ? { posterior: { ...narrowing, ref: narrowingRef } } : {}) }, sourceEvidence);
       return { status: 'proposed', kind: subsetExperimentId, choice, scopeQuestion:scopeQuestion(scene,choice,rows), domain: current, key: scopeAttempt(scene.focus, choice.point, choice.shape ? choice.group : undefined),
         actions: [command], steps: [{ action: command, point_binding: witness, expected_after: null,
@@ -230,6 +239,15 @@ export function createSicSubsetExperiment(): NativeFamily<SubsetProposal> {
         const visible = finishing ? new Set(publicCompletionFrames(before, after, returned, frames)) : undefined;
         const winningOnset = visible?.has(frames[frameIndex]!)
           ? frames.findIndex((frame, index) => visible.has(frame) && startsGroup(frame, index)) : -1;
+        if (strategy === 'confirm_candidate') {
+          const completed = after.levels_completed > before.levels_completed;
+          const result = !matchesGroup || !remaining.length ? 'unresolved'
+            : feedback.label === 'LOCAL' && !completed && after.level_epoch === before.level_epoch && after.state === before.state ? 'excluded'
+            : winningOnset >= 0 ? 'confirmed' : 'unresolved';
+          memory.individual = updateSearchEvidence(memory.individual, result, after.observation_ref);
+        } else if (!remaining.length || after.levels_completed > before.levels_completed) {
+          delete memory.individual;
+        }
         const testedCell = scene.boxes[feedback.tested[0]!] as NativeBox;
         const outside = (scene.boxes as NativeBox[]).find((_, member) => !observed.has(member));
         const focus = [{ label: 'Example from the first responding group', box: testedCell }, ...(outside
@@ -257,6 +275,7 @@ export function createSicSubsetExperiment(): NativeFamily<SubsetProposal> {
           ...(!returnBasis.completedLevel || resolutionCompletion ? { resolutionObservation } : {}), ...finding(verdict, `${measured}${discrepancy} ${result}${finalCandidate}`), ...(resolutionCompletion ? { resolutionCompletion }
             : resolutionAnimation ? { resolutionAnimation } : {}) };
       }
+      if (strategy === 'confirm_candidate') delete memory.individual;
       const next = measureSubsetScene(returned);
       if (shape && next && next.universe_ref === scene.universe_ref && JSON.stringify(next.focus) !== JSON.stringify(scene.focus)) {
         memory.navigation[shape] = after.observation_ref;
