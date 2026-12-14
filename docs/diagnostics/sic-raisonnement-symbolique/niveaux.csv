@@ -69,3 +69,8 @@
 "PRSM","6","Le moteur commun retrouve-t-il la trajectoire du pilote ?","1e133b954","crédité","5","28","PRSM-RS08D-actif","crédité","5","0","Même trajectoire","Relier le lecteur historique"
 "SS14","1","Le lecteur conserve-t-il les dépendances sans verdict ?","dbbcf2476","crédité","188","188","SS14-RS08E","crédité","188","0","Même trajectoire depuis L1","Comparer les modèles de mouvement"
 "SS14","2","Le lecteur conserve-t-il les dépendances sans verdict ?","dbbcf2476","erreur technique","56","244","SS14-RS08E","plafond atteint","240","","Commande 245 exécutée puis plafond atteint","Comparer les modèles de mouvement"
+"SS15","1","Les prévisions modifient-elles la décision ?","7c4173f1b","crédité","47","47","SS15-RS08G-unassisted","crédité","45","-2","Crédit en continu","Éprouver la reprise des rôles"
+"SS15","2","Les prévisions modifient-elles la décision ?","7c4173f1b","crédité","34","81","SS15-RS08G-unassisted","plafond atteint","240","","Plafond atteint","Éprouver la reprise des rôles"
+"SS13","1","Les prévisions modifient-elles la décision ?","af2e5e8d7","crédité","68","68","SS13-RS08G-unassisted","crédité","49","-19","Crédit en continu","Éprouver la reprise des rôles"
+"SS13","2","Les prévisions modifient-elles la décision ?","af2e5e8d7","crédité","82","150","SS13-RS08G-unassisted","crédité","115","33","Crédit en continu","Éprouver la reprise des rôles"
+"SS13","3","Les prévisions modifient-elles la décision ?","af2e5e8d7","crédité","94","244","SS13-RS08G-unassisted","plafond atteint","240","","Plafond atteint","Éprouver la reprise des rôles"

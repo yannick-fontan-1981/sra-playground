@@ -136,7 +136,9 @@
 
 **[RS-08F · Prévoir depuis la scène visible](rs08f/README.md)** · Le calcul commun réutilise les transitions du planificateur. Depuis les scènes initiales seules, il retrouve les 28 prévisions de mouvement de SS15 et les deux de projection de SS13. Il suspend le jugement en cas d’égalité. La comparaison directe aussi informée retrouve le même essai. Aucun choix de partie modifié à cette étape.
 
-**Priorité · RS-08G** · Raccorder C14 et C13 au lecteur natif des acteurs. Sur SS15, contrôler la sélection puis le déplacement avec deux observations distinctes, confronter les prévisions au vrai retour et conserver les deux modèles compatibles. Vérifier sur SS13 la projection et sur deux transformations l’ambiguïté et la contradiction. Mesurer l’écart avec retrait ciblé et avec règle directe à connaissances égales. Poursuivre vers le crédit L1 puis le transfert aux niveaux suivants.
+**[RS-08G · Éprouver les hypothèses dans le moteur natif](rs08g/README.md)** · Depuis L1, SS15 crédite un niveau en 45 gestes et SS13 deux en 49 puis 115 gestes. Retirer C13 ou C14 modifie le premier choix sur les deux scènes. Avec les mêmes prévisions, la comparaison directe reproduit les deux L1 à l’identique. Les trois crédits existaient dans les pilotes. Le L2 de SS13 relève des stratégies existantes.
+
+**Priorité · RS-08H** · Transférer les rôles appris au L1 vers les nouvelles scènes de SS15 et SS13. Sur SS15 L2, réduire les 152 répétitions de commande sur une même image. Envisager C08 sur la plaque et la porte, vérifier le retour puis tenter le passage. Comparer les coûts depuis L1, en acceptant les essais qui départagent les hypothèses.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

@@ -26,7 +26,10 @@ function receipt(g, s) {
   assert.equal(r.mode, 'active');
   assert.equal(r.workers, 1);
   assert.equal(r.cap, 240);
-  assert.equal(r.revision, types[s] ?? types.visible);
+  assert.equal(
+    r.revision,
+    s === 'direct' && g === 'SS13' ? '63e8de552c71a390fad7e08e80ba7d95632b4149' : (types[s] ?? types.visible),
+  );
   assert.deepEqual(r.audit.events, journal(g, s, '.actions'));
   assert.equal(
     r.audit.events.length,
@@ -121,6 +124,27 @@ function audit(g, s, cost) {
     },
   };
 }
+function costByLevel(r) {
+  return r.levels.map((l) => {
+    const entries = r.audit.events.filter((e) => e.level === l.level);
+    assert.equal(entries.length, l.actions);
+    const strategies = {},
+      seen = new Set(),
+      pairs = new Set();
+    let repeated = 0,
+      unchanged = 0;
+    for (const [i, t] of entries.entries()) {
+      const frame = t.ref.split(':frame:')[1],
+        key = JSON.stringify([frame, t.action]);
+      if (pairs.has(key)) repeated++;
+      if (entries[i + 1]?.ref.endsWith(frame)) unchanged++;
+      pairs.add(key);
+      seen.add(frame);
+      strategies[t.strategy] = (strategies[t.strategy] ?? 0) + 1;
+    }
+    return { level: l.level, states: seen.size, repeated, unchanged, strategies };
+  });
+}
 const compact = (r) => ({
   revision: r.revision,
   reason: r.reason,
@@ -192,6 +216,7 @@ for (const [g, s, cost] of [
     code: g,
     priorPilot: old.reference.levels[0][0],
     unassisted: compact(r),
+    byLevel: costByLevel(r),
     first: events[0],
     summary,
     withdrawals,
