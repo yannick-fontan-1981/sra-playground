@@ -700,17 +700,14 @@ function issueMotion(
     const before = step?.before ?? state,
       input = m.pending?.input ?? step!.action;
     if (!o.available_action_refs.includes(input)) break;
+    const projectionInput = m.phase ? m.phase.mirror?.trigger : (m.corner?.trigger ?? 'ACTION5');
     const reflected =
-      input === (m.phase?.mirror?.trigger ?? m.corner?.trigger ?? 'ACTION5')
+      input === projectionInput
         ? model
           ? projectRelayReflection({ ...model, trigger: input }, before, actor)
           : step
         : undefined;
-    if (
-      input === (m.phase?.mirror?.trigger ?? m.corner?.trigger ?? 'ACTION5') &&
-      (!reflected || i || !contours(m, rows, reflected.projected))
-    )
-      break;
+    if (input === projectionInput && (!reflected || i || !contours(m, rows, reflected.projected))) break;
     const reuse =
       reflected && m.projection?.replacement ? reuseProjection(m.projection, reflected, source) : undefined;
     if (reflected && m.projection?.replacement && !reuse) break;
