@@ -1,0 +1,290 @@
+{
+  "circuit": {
+    "plates": 2,
+    "checks": [
+      {
+        "active": [],
+        "gate": "closed",
+        "held": [],
+        "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:74:frame:97b6b03984aedadd"
+      },
+      {
+        "active": [
+          0
+        ],
+        "gate": "closed",
+        "held": [
+          0
+        ],
+        "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:86:frame:689f06b102b9b488"
+      },
+      {
+        "active": [
+          0,
+          1
+        ],
+        "gate": "open",
+        "held": [
+          0,
+          1
+        ],
+        "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:120:frame:f854757928b8bcbb"
+      }
+    ]
+  },
+  "teacher": {
+    "status": "supported",
+    "required": [
+      {
+        "role": 1,
+        "refs": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:120:frame:f854757928b8bcbb",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:86:frame:689f06b102b9b488"
+        ]
+      }
+    ],
+    "counter": [],
+    "schema": {
+      "goal": [
+        "requires",
+        "?0",
+        "?1"
+      ],
+      "needs": [
+        {
+          "pattern": [
+            "succeeds_with_all",
+            "?0"
+          ],
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:120:frame:f854757928b8bcbb"
+        },
+        {
+          "pattern": [
+            "fails_without_only",
+            "?0",
+            "?1"
+          ],
+          "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:86:frame:689f06b102b9b488"
+        }
+      ]
+    }
+  },
+  "samples": [
+    {
+      "number": 1,
+      "status": "hypothesis",
+      "roles": []
+    },
+    {
+      "number": 2,
+      "status": "supported",
+      "roles": [
+        {
+          "role": 130,
+          "refs": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:145:frame:799ddc15c3bddb5d",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:146:frame:c06120d08b14ddf1"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "status": "verified",
+      "roles": [
+        {
+          "role": 130,
+          "refs": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:145:frame:799ddc15c3bddb5d",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:146:frame:c06120d08b14ddf1"
+          ]
+        },
+        {
+          "role": 324,
+          "refs": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:145:frame:799ddc15c3bddb5d",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:151:frame:6ab886218a7c8a2f"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "status": "verified",
+      "roles": [
+        {
+          "role": 130,
+          "refs": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:145:frame:799ddc15c3bddb5d",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:146:frame:c06120d08b14ddf1"
+          ]
+        },
+        {
+          "role": 324,
+          "refs": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:145:frame:799ddc15c3bddb5d",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:151:frame:6ab886218a7c8a2f"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 44,
+      "status": "verified",
+      "roles": [
+        {
+          "role": 130,
+          "refs": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:145:frame:799ddc15c3bddb5d",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:146:frame:c06120d08b14ddf1"
+          ]
+        },
+        {
+          "role": 324,
+          "refs": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:145:frame:799ddc15c3bddb5d",
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:151:frame:6ab886218a7c8a2f"
+          ]
+        }
+      ]
+    }
+  ],
+  "effects": {
+    "C13": {
+      "tested": [
+        1,
+        6,
+        43
+      ],
+      "silent": [
+        1,
+        6,
+        43
+      ],
+      "switched": []
+    },
+    "C28": {
+      "tested": [
+        7,
+        8,
+        9,
+        10,
+        20,
+        28
+      ],
+      "silent": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "switched": [
+        {
+          "number": 20,
+          "normal": [
+            "ACTION4",
+            1,
+            326
+          ],
+          "other": [
+            "ACTION6",
+            0,
+            394
+          ]
+        },
+        {
+          "number": 28,
+          "normal": [
+            "ACTION3",
+            1,
+            454
+          ],
+          "other": [
+            "ACTION6",
+            0,
+            458
+          ]
+        }
+      ]
+    },
+    "omitFirst": {
+      "tested": [
+        7
+      ],
+      "silent": [
+        7
+      ],
+      "switched": []
+    },
+    "omitSecond": {
+      "tested": [
+        7
+      ],
+      "silent": [
+        7
+      ],
+      "switched": []
+    },
+    "removeRedundantOpening": {
+      "tested": [
+        7
+      ],
+      "silent": [],
+      "switched": []
+    },
+    "C07": {
+      "tested": [
+        11,
+        12,
+        18,
+        19,
+        29
+      ],
+      "silent": [
+        11,
+        12
+      ],
+      "switched": [
+        {
+          "number": 18,
+          "normal": [
+            "ACTION6",
+            1,
+            324
+          ],
+          "other": [
+            "ACTION1",
+            0,
+            330
+          ]
+        },
+        {
+          "number": 19,
+          "normal": [
+            "ACTION4",
+            1,
+            325
+          ],
+          "other": [
+            "ACTION6",
+            0,
+            394
+          ]
+        },
+        {
+          "number": 29,
+          "normal": [
+            "ACTION2",
+            1,
+            518
+          ],
+          "other": [
+            "ACTION6",
+            0,
+            458
+          ]
+        }
+      ]
+    }
+  }
+}

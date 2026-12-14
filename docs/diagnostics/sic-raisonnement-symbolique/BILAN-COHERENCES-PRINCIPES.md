@@ -94,6 +94,8 @@ Une cohérence ouvre une question à partir de faits visibles. Un principe indiq
 
 [RS-08N](rs08n/README.md) · HDLE atteint le L4 en 208 gestes. Au L3, retirer la preuve du geste 2 change six choix du module. C07, C13 et C28 changent huit choix distincts. L’affectation locale est remplacée par celle des relais. Le transfert de la preuve entre familles reste à démontrer.
 
+[RS-08O](rs08o/README.md) · Le même calcul par retrait isolé remplace le verdict privé du circuit et oriente les franchissements dans le lecteur de mouvement. Le schéma de SS10 L2 se réapplique hors ligne à SS15 L4. C07 et C28 changent cinq commandes en retrait local. C13 produit trois silences. Neuf crédits et les 798 gestes de SS10 L1–2, SS13 et SS15 L1–4 sont conservés. SS15 bloque au L4. P05 et P08 avancent, six principes partagés sur 32.
+
 ## Lecture rapide
 
 - [RS-06M](rs06m/README.md) mesure les 28 conditions codées sur les 111 jeux. Le suivi historique de M rattache 8 cohérences à 137 gestes sur 10 jeux. Le retrait local modifie 42 choix distincts sur 43 comparés dans 6 jeux. Aucun gain individuel ne peut être déduit pour les 20 autres cohérences.

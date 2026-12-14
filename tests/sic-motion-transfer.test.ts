@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { explainJointCondition } from '../src/sic/inner-voice-joint-condition.ts';
 import test from 'node:test';
 import {
   preserveMotion,
@@ -325,6 +326,14 @@ for (const rotated of [false, true])
       assert.ok(!multi.suspended);
       assert.equal(link.group!.live.length, 2);
       assert.deepEqual(link.group!.proofs, ['board-1', 'board-2']);
+      const source = explainJointCondition('prior', [0, 1], [
+        { ref: 'closed', active: [0], gate: 'closed' },
+        { ref: 'open', active: [0, 1], gate: 'open' },
+      ]);
+      assert.ok(source.schema);
+      const target = explainJointCondition(String(link.cell), link.group!.sites, link.group!.samples, source.schema);
+      assert.equal(target.status, 'supported');
+      assert.deepEqual(target.required, [{ role: site(1), refs: ['board-1', 'board-2'] }]);
       assert.deepEqual(multi.proofs, m.proofs);
       assert.equal(multi.gates!.find((g) => g.cell === site(6))!.closed, undefined);
     },
