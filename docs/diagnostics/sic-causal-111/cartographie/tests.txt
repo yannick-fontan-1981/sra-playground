@@ -1,0 +1,230 @@
+ok 1 - an observed handoff licenses a composed sentence with an exact evidence reference
+ok 2 - the planned instruction controls both progression and the explanation of the checked return
+ok 3 - the same experiment selects transfers in different orientations and excludes an exact refuted forecast
+ok 4 - preparation continues after a witnessed move and ends when the holding condition is checked
+ok 5 - the summary keeps the proposed test and its measured closure together across prefixes
+ok 6 - an exhausted reflector layout allows a restart only with a route from the observed entrance
+ok 7 - a conditional, a causal link, and a conjunction compose from separately named relations
+ok 8 - revision recovery explains both opposite gate laws and transfers its locations with the observed board
+ok 9 - provisional closure never becomes a verified opening after release
+ok 10 - a search limit and an interrupted or successful search cannot establish exhausted route alternatives
+ok 11 - orientation changes are located independently without inventing identities between identical reflectors
+ok 12 - typed recovery evidence is immutable, rejects future references and never decodes the old mirror key
+ok 13 - a grouped effect restores already-correct carriers and can change an unconstrained one
+ok 14 - a repeated action mark leaves the neighboring instructions outside local repair
+ok 15 - a grid of marked carriers can be measured from their repeated outlines
+ok 16 - a one-sided mark predicts a toggle only on the clicked cell and its measured neighbor
+ok 17 - matching sides locate a slot whether its interior contains a piece or bare floor
+ok 18 - the opening comparison reports the settled appearance and points to the observed animation
+ok 19 - slide direction follows local steps across a wrap even if overall displacement reverses
+ok 20 - a painted opening needs a visible approach before it can witness contact
+ok 21 - a measured edge crossing drives an aligned slide with pitch 2
+ok 22 - a measured edge crossing drives an aligned slide with pitch 3
+ok 23 - an open component moving in two command returns retains its evidence independently of the controlled piece
+ok 24 - stop replaying a measured transition when identical public appearances produced different returns
+ok 25 - frontier replay considers only the visible inputs witnessed on each board
+ok 26 - defer an inverse probe only when an equally accessible input remains
+ok 27 - changing a measured input count changes the actual selected input and its comparative reason
+ok 28 - deferring the opposite direction cites the preceding change and keeps reversal hypothetical
+ok 29 - a witnessed route is explained as preparation for an untested input at the nearest known board
+ok 30 - visible tie breakers retain the measured center distance and shape area
+ok 31 - direct click expectations name the pre-command shape and keep distant effects open
+ok 32 - a directional cycle opens an untried continuation, with no point input
+ok 33 - a measured control can be recombined with a different object and refuted by its public return
+ok 34 - different observed routes back to the same scene can also trigger a composition trial
+ok 35 - composition explores admitted controls without promoting an advertised recovery input
+ok 36 - an addressed action distinguishes a new region from repeating the same command
+ok 37 - executes one inferred link at a time and retains a verified prefix on refutation
+ok 38 - prefer less progress when the feedback unlocks two different continuations
+ok 39 - prefer a sure finish to an experiment even with spare energy
+ok 40 - retain indistinguishable worlds and suspend attribution for broken feedback
+ok 41 - RLAI hides the side, exposes all charges, consumes each card once and permits undo
+ok 42 - RSRV hides the side, exposes all charges, consumes each card once and permits undo
+ok 43 - derives a new destination from independently configured sites and tests its next use
+ok 44 - one simultaneous appearance supplies no independent pair of interventions
+ok 45 - entry into an unvisited component creates and checks an object experiment without a goal or a previous level
+ok 46 - a long movement in the same accessible component does not launch the new-region experiment
+ok 47 - a projected support is tested at a gap that connects distinct regions, with a reachable pushing stance
+ok 48 - only actual entry confirms a terrain change and supplies evidence for a second object of the same role
+ok 49 - the whole observed prefix survives native persistence, including the farther detour
+ok 50 - an unsupported multi-body explanation remains a gap without breaking the native prefix
+ok 51 - the real detour return confirms the projection and an altered piece invalidates it
+ok 52 - a different field retains its own detour and rejects a removed obstruction
+ok 53 - a rotated, translated and remapped field retains its own detour and rejects a removed obstruction
+ok 54 - an unmeasured rhythm and an inconsistent retained suffix cannot manufacture a detour certificate
+ok 55 - the detour counterfactual distinguishes a refused command from a different final landing
+ok 56 - two setups predict distinct responses to the same motor, and the next test cites its verified predecessor
+ok 57 - a measured departure distinguishes following from independent motion and retires a completed probe
+ok 58 - remote transport requires an observed control and tracks a piece through a changed surface
+ok 59 - a route toward a patterned destination verifies consecutive pulls, stationary boxes and gate pixels
+ok 60 - recording travel after a push transfer keeps the native checkpoint valid without contact evidence
+ok 61 - know_control_effect selects only the experiment for identified_click
+ok 62 - an unverified effect in identified_click remains unknown and suspends fallback
+ok 63 - unbounded risk in identified_click rules out the experiment before passive fallback
+ok 64 - know_control_effect selects only the experiment for directional
+ok 65 - an unverified effect in directional remains unknown and suspends fallback
+ok 66 - unbounded risk in directional rules out the experiment before passive fallback
+ok 67 - know_control_effect selects only the experiment for selection_then_transform
+ok 68 - an unverified effect in selection_then_transform remains unknown and suspends fallback
+ok 69 - unbounded risk in selection_then_transform rules out the experiment before passive fallback
+ok 70 - changing the situation revises the answer under the same need identity
+ok 71 - ambiguity and an open coverage gap are explicit
+ok 72 - the native shadow only reports public availability and an in-scope checked return
+ok 73 - a native crossing role continues before the unrelated preview
+ok 74 - a native crossing role continues before the unrelated preview with reflected controls, different field shape, pitch, palette and commands
+ok 75 - a selected alternative retains the acquired crossing role at its measured active slot
+ok 76 - a selected alternative retains the acquired crossing role at its measured active slot with changed geometry, palette and commands
+ok 77 - native crossing continuation declines ambiguous and retains the prior role
+ok 78 - native crossing continuation declines missing_command and retains the prior role
+ok 79 - native crossing continuation declines contradictory and retains the prior role
+ok 80 - native crossing continuation declines missing_reference and retains the prior role
+ok 81 - the public alternative-selection return binds the active slot and rejects a changed colour or position
+ok 82 - the first public lost crossing proposal reuses its actual official boundary and rejects stale or foreign evidence
+ok 83 - two alignments preserve both landmarks, immediate landing and the real comparison
+ok 84 - either size can prepare a transfer and only a recorded next use licenses that claim
+ok 85 - the receiving region qualifies the supply, not an already measured refill
+ok 86 - native cursor memory retains a translated sprite after palette and input reindexing
+ok 87 - native cursor memory uses one command to resolve identical sprites
+ok 88 - native cursor memory rechecks only a contradicted effect
+ok 89 - native cursor memory relocates the learned click onto the current sprite
+ok 90 - the cursor-role family is registered by both production SIC engines
+ok 91 - an observed carrier can justify a handoff during the level where its movement was learned
+ok 92 - local receivers coexist with a relay to a separate sector that has a carrier
+ok 93 - delivery passage uses the visible opening and separates the two work areas
+ok 94 - read a receiver with a visible outline and a corner hidden by a framed part
+ok 95 - waiting near a delivered part and intercepting a frontal carrier are distinct steps
+ok 96 - public receiver completion reuses retained motion in the first native next-level ticket
+ok 97 - public receiver completion reuses retained motion in the first native next-level ticket with another body shape, palette, positions and command
+ok 98 - receiver transfer rejects missing completion evidence while preserving independent facts
+ok 99 - receiver transfer rejects ambiguous completion evidence while preserving independent facts
+ok 100 - receiver transfer rejects contradictory completion evidence while preserving independent facts
+ok 101 - receiver transfer rejects wrong-command completion evidence while preserving independent facts
+ok 102 - a completion witness has one source scope and confirms only one official transition
+ok 103 - a next-level raster coinciding with the old receiver terminal is not a completion witness
+ok 104 - a next-level raster coinciding with the old receiver terminal is not a completion witness even when echoed in frames
+ok 105 - the terminal raster remains admissible when the public context has not advanced
+ok 106 - independent current fields explain a fresh glyph palette and specify a joint target
+ok 107 - equally supported orientations that prescribe different configurations leave the target unresolved
+ok 108 - overlapping fields combine equalities and inequalities at unique sites under a new output palette
+ok 109 - a contradictory shared site invalidates the combined configuration
+ok 110 - competing transferred legends must agree on the complete assignment
+ok 111 - a passenger already on the receiving bank can be required for the return trip
+ok 112 - full native SIC transfers a moved switch and uses the other port for the second field
+ok 113 - full native SIC transfers a moved switch and repeats it to reach the second field
+ok 114 - two matching answers give no justified reply
+ok 115 - a stationary field contradicts the second measurement without inventing a value
+ok 116 - retain the compartment clicked for official progress while other inputs are highlighted
+ok 117 - native outlet control keeps its identity when repeated pockets change their contents and readiness
+ok 118 - native outlet control keeps its identity when repeated pockets change their contents and readiness with another palette, pocket shape, position and clicked offset
+ok 119 - compound outlet rebinding refuses ambiguous-control and preserves its independent witness
+ok 120 - compound outlet rebinding refuses changed-process-cavity and preserves its independent witness
+ok 121 - compound outlet rebinding refuses changed-frame and preserves its independent witness
+ok 122 - compound outlet rebinding refuses mixed-pocket and preserves its independent witness
+ok 123 - compound outlet rebinding refuses invalid-pocket-border and preserves its independent witness
+ok 124 - a compound control with no measured outlet role cannot authorize a recalled release
+ok 125 - a partial background loss does not confirm the acquired complete outlet release
+ok 126 - early outlet continuation needs the fresh official return and keeps ordinary inputs at their normal priority
+ok 127 - the first lost public delivery uses the retained control before the preview
+ok 128 - an external marker can identify an opening in a one-pixel frame
+ok 129 - a relay uses measured joint motion only within reach and on a visible route
+ok 130 - recovers a repeated displacement with actor pitch 3
+ok 131 - recovers a repeated displacement with actor pitch 5
+ok 132 - distinguishes a pushing role from a withdrawal interaction on a differently scaled board
+ok 133 - discovers the interaction of an independent command for another selectable actor
+ok 134 - a click that fails to transfer the selection never proves a second role
+ok 135 - matched destinations make untested control of a similar piece a priority
+ok 136 - equally plausible matches do not establish a unique second actor
+ok 137 - a unique group of outlined sites can be tested with more actors than sites
+ok 138 - finishes independent motion measurements before returning to a reachable contact at pitch 3
+ok 139 - finishes independent motion measurements before returning to a reachable contact at pitch 5
+ok 140 - rebinds verified roles after the same motifs change positions on the next level
+ok 141 - a role can disappear and return with pitch 3
+ok 142 - a role can disappear and return with pitch 5
+ok 143 - tries all reachable assignments for two equally sized destination groups
+ok 144 - treats the positions of three known actors as one common criterion
+ok 145 - reuses traction, coordinates reflectors and transports an independent subject with horizontal reflection, new colors and reordered inputs
+ok 146 - reuses traction, coordinates reflectors and transports an independent subject with vertical reflection, a changed occupant motif and a different interaction command
+ok 147 - reuses both roles for a joint transfer with horizontal reflection, new colors and reordered inputs
+ok 148 - reuses both roles for a joint transfer with vertical reflection, a changed occupant motif and a different interaction command
+ok 149 - tests an accessible pressure composition even with no recognized destinations
+ok 150 - checks a changed approach at pitch 3 with the target still visible
+ok 151 - checks a changed approach at pitch 5 with the target still visible
+ok 152 - checks a changed approach at pitch 5 with the target missing
+ok 153 - invalidates the exact choice that unexpectedly consumed a movable load
+ok 154 - tests each visible object instance with no mirror, pressure control or known objective
+ok 155 - measures a distant exchange independently of nearby contact at pitch 3
+ok 156 - measures a distant exchange independently of nearby contact at pitch 5
+ok 157 - a refused longer row does not overwrite an observed lower bound or consume other poses
+ok 158 - scope evidence points to the frame that distinguishes a group response from a whole-board response
+ok 159 - an unresolved scope can show its largest visible change without attributing it to a tested group
+ok 160 - a retained local consequence can be requested on a new point and verified at both locations
+ok 161 - a measured movement can bind the same local operation to a second site
+ok 162 - the composition contract declares the preserved site and its current public evidence
+ok 163 - native ordered entry reuses its first compatible interface
+ok 164 - native ordered entry reuses its first compatible interface with different size, colors, positions and submission
+ok 165 - native reuse declines ambiguous without erasing its previous proof
+ok 166 - native reuse declines changed_shape without erasing its previous proof
+ok 167 - native reuse declines missing_submission without erasing its previous proof
+ok 168 - a contradictory first transferred entry closes the ticket and blocks only that failed operation
+ok 169 - production admits the ordered-entry owner through reuse before its ordinary interpretation group
+ok 170 - the nine missing approaches cite a future front contact, its reuse and its actual payload consumer
+ok 171 - a missing, false or unmeasured future consumer cannot manufacture the contact dependency
+ok 172 - payload transport distinguishes approaching an opening from actually reaching it
+ok 173 - full poses and public selection centers are checked, including inactive bodies and phases
+ok 174 - both fitting detours cite a terrain cut, an actual free passage and preserved placed cargo
+ok 175 - a free direct approach, missing opening consumer or disturbed cargo leaves a gap
+ok 176 - consumer evidence follows translated pixels and remapped measured commands without game identity
+ok 177 - identical intermediate appearances retain separate positions in an observed cycle
+ok 178 - the route advances a cycle only if the current actor cell still has support
+ok 179 - an optional diagram extraction preserves prior evidence when its component budget is exhausted
+ok 180 - a measured tile displacement gives untried directions a turn after a blocked contact
+ok 181 - a separated panel gets a turn between movement probes despite unrelated changes in the status strip
+ok 182 - a panel probe keeps its identity when only a different component inside its bounds changes
+ok 183 - public exploration shares tested panel commands across families and only revisits states with a new test
+ok 184 - a witnessed transport can be replayed to reach an untried placement despite an earlier click on the same board
+ok 185 - a terrain control retest describes its prior region and the measured return
+ok 186 - a moved tool receives a forecast verdict while an unresolved return remains open
+ok 187 - a panel comparison projects a guarded route using measured commands and an untested matching marker
+ok 188 - support access compares new fixed ground and retains uncertainty about untested footprints
+ok 189 - a partially occluded cursor is tracked only after a visible departure and arrival
+ok 190 - contact discovery follows measured floor beyond the background component boundary
+ok 191 - leaving an occupied marker retains its revealed footprint for a guarded return
+ok 192 - a repeated animation localizes a response even when the field returns to its original pixels
+ok 193 - a phased route applies an observed terrain return only while the occupied footprint stays supported
+ok 194 - alignment uses the centre of a matching support pair and declines an ambiguous pair
+ok 195 - transport is acquired when the aligned tool and both support pieces translate together
+ok 196 - SIC prioritizes a marked edit and checks that it changed the collection
+ok 197 - SIC probes repeated interior markers while requiring independent visible arrangements
+ok 198 - stationary clicks and a stationary non-point command give a smaller repeated target a turn
+ok 199 - motion measurement reports unique component translations and rejects ambiguous destination masks
+ok 200 - component motion stays ambiguous when parts entering the same footprint disagree
+ok 201 - SIC tests a direction after a click changes a piece and binds the observed translation to that click
+ok 202 - reports the criterion comparing distinct addressed commands at the nearest frontier
+ok 203 - works backwards through every escape in a corridor and distinguishes a loop in which only some replies permit contact
+ok 204 - tracks the identifiable response of one copy without treating the stationary copy as a second movement
+ok 205 - the pursuit explanation records the selected contact path and the actual first directions checked
+ok 206 - A role comparison requires a changed tile and the native reading of the final image
+ok 207 - Only the unique moving motif can contradict a stationary pattern forecast
+ok 208 - a second operator changes a horizontal exchanger while the first stays at an intermediate site
+ok 209 - a relay needs a permitted receiving site, two obligations and a feasible budget
+ok 210 - undo must buy feasibility or a strict net saving after its own charge
+ok 211 - a control, scope and an unambiguous observed comparison are indispensable
+ok 212 - two disjoint routes, no oracle, actual feedback is decisive and scoped
+ok 213 - transfer of the arbitration to directed paths and multiple hypotheses
+ok 214 - joins independently learned programs and propagates external conditions through the intermediate states
+ok 215 - synthesizes a four-command demand through three intermediate conditions and preserves protected facts at every step
+ok 216 - combines two independently reachable effects for a joint demand and can use a previously verified block
+ok 217 - ranks a chain for the measured operation it opens and retires an already explored continuation
+ok 218 - temporarily vacates an occupied target when it blocks the route and restores it at the end
+ok 219 - vacancy transport retains intermediate holes and routes the selected subject across consecutive empty cells
+ok 220 - derives equal-duration preparations differing only in where the first subject stops
+ok 221 - moves the preparer into a measured contact pose and keeps the same subsequent command in both arms
+ok 222 - a closed admission phase delays entry into the next cell
+ok 223 - measure a wider gate network when there is a periodic admission mark
+ok 224 - a shared receiver witness binds all moving colors to the original scene
+ok 225 - inverts a horizontal transfer to make a landing before the subject uses it
+ok 226 - abstains without the cargo witness, the substrate permission or enough search budget
+ok 227 - commits at most sixteen primitive actions or the remaining budget, with visible one-step premises
+ok 228 - guards stop on a changed destination, unexpected public effect, lost actor, boundary or exhausted budget
+ok 1 - information needs a real improvement under the same forecast horizon
+ok 2 - same discriminating effect, different future use and no credit for a fictitious measurement
