@@ -1,7 +1,14 @@
 import assert from 'node:assert/strict';
 import { registerHooks } from 'node:module';
 import { supposer } from '../rs04/supposer.mjs';
-globalThis.transferInterface = (roles, marks) => {
+import { supportedFrame, readableAperture } from './layers.mjs';
+globalThis.readableAperture = readableAperture;
+globalThis.supportedFrame = supportedFrame;
+globalThis.transferInterface = (roles, marks, frames) => {
+  if (marks.length && frames.length && roles.exchanges.some((t) => t?.actor && t?.cargo)) {
+    roles.exchanges = roles.exchanges.map((t) => (t?.actor && t?.cargo ? { ...t, bent: true } : t));
+    return { ids: [], proofs: [], observed: [], frames };
+  }
   const shared = roles.jointMotion.flatMap((r, i) => (r ? [i] : []));
   if (!marks.length || !shared.length) return;
   const proofs = [];
@@ -43,10 +50,12 @@ registerHooks({
     if (url.endsWith('/sic/observed-actor-composition.ts'))
       r.source = String(r.source) + '\nglobalThis.apertureReader=diagonalAperture;';
     if (url.endsWith('/rs05o/observe.mjs')) {
-      patch('const controls = [];', 'const controls = [], reflectors=[], arms=[], unbound=[];');
+      patch('const controls = [];', 'const controls = [], reflectors=[], arms=[], unbound=[], frames=[];');
       patch(
         '    return;\n  }\n  if (goals.length',
         `
+    const support=globalThis.supportedFrame(n,center,cells,map,shape);
+    if(support){frames.push(support);ground.add(n);continue;}
     const diagonal=globalThis.apertureReader(cells,p,floor);
     if(diagonal){
       ground.add(n);reflectors.push(n);arms.push(diagonal.map(([x,y])=>x+64*y));continue;
@@ -63,8 +72,9 @@ registerHooks({
       patch(
         'const start = { actors: initial.actors, loads: initial.loads, reflectors: [], supports: [] };',
         `
-    const extension=globalThis.transferInterface(roles,reflectors);
-    if((unbound.length||reflectors.length)&&!extension)return;
+    const extension=globalThis.transferInterface(roles,reflectors,frames);
+    if(extension)extension.glyphs=reflectors.map(n=>map.get(n).cells);
+    if((frames.length||unbound.length||reflectors.length)&&!extension)return;
     const start={actors:initial.actors,loads:initial.loads,reflectors,supports:[]};`,
       );
       patch('      arms: [],', '      arms,extension,unbound,');
@@ -74,8 +84,15 @@ registerHooks({
         '  const seen = [...map.values()]',
         `  if(view.model.extension){
     for(const [i,n] of expected.reflectors.entries()){
-      const glyph=globalThis.apertureReader(map.get(n).cells,shape.pitch,shape.floor);
-      if(!glyph||glyph.map(([x,y])=>x+64*y).join()!==view.model.arms[i].join())return 'aperture';
+      const range=view.model.jointMotion[active]?.pieceReach;
+      if(!globalThis.readableAperture(view.model.extension.glyphs[i],map.get(n)?.cells,shape.floor,shape.inks[active],expected.actors[active],n,range))return 'aperture';
+    }
+    for(const f of view.model.extension.frames??[]){
+      if(!expected.actors.includes(f.control)&&!expected.loads.includes(f.control))return 'missing support';
+      const mark=map.get(f.cell).cells;
+      if(expected.actors.includes(f.cell)){
+        if(mark.some((x,i)=>!shape.mask.includes(i)&&x!==f.rim))return 'frame';
+      }else if(!mark.every((x,i)=>x===(i===(mark.length-1)/2?f.center:f.rim)))return 'frame';
     }
   }
   const seen = [...map.values()]`,
@@ -86,7 +103,11 @@ registerHooks({
       trace.extension=model.extension;
       trace.extension.expected=[];
       for(const s of steps){
-       if(s.select!==undefined||!model.extension.ids.includes(s.index))continue;
+       if(s.select!==undefined)continue;
+       if(model.extension.frames?.some(f=>s.next.actors[s.index]===f.cell)){
+        s.compareRole=true;trace.extension.expected.push(s.ordinal);continue;
+       }
+       if(!model.extension.ids.includes(s.index))continue;
        const dest=s.next.actors[s.index];
        if(s.prior.loads.includes(dest)&&s.next.loads.includes(s.prior.actors[s.index])){
         s.compareRole=true;trace.extension.expected.push(s.ordinal);
