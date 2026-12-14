@@ -50,7 +50,9 @@
 
 **[RS-06O · Justifier les conditions minimales](rs06o/README.md)** · Le moteur calcule les implications locales et respecte les retraits explicites. Accord sur 32 768 comparaisons. Sur COMB et TEQU, 12 crédits en 178 gestes. Sur deux rangées synthétiques, trois gestes avec preuve et quatre sans. Après un effet ambigu, une nouvelle proposition justifiée reste sans suite.
 
-**Objectif suivant · RS-06P** · Distinguer une commande déjà essayée sans effet d’une commande déjà essayée dans la scène actuelle. Sur le retour ambigu de O, expliquer pourquoi la preuve du geste 4 ne change pas le geste 5. Comparer au choix direct à coût égal, contrôler le refus après contradiction et vérifier sur une autre disposition.
+**[RS-06P · Réessayer dans un autre état](rs06p/README.md)** · À égalité, la nouvelle preuve départage les commandes déjà tentées ailleurs. Quatre crédits de laboratoire contre zéro en six gestes au maximum. Sur les deux rangées à cinq cases, retirer C24 perd les crédits et la règle de la couleur minoritaire trouve le même dernier geste.
+
+**Objectif suivant · RS-06Q** · Chercher les limites de la règle « compléter la seule case différente ». Confronter deux historiques qui conduisent à la même image avec des effets différents après intervention. Comparer au témoin direct informé, distinguer les cas observables des cas indécidables et ne favoriser une expérience que si sa réponse peut changer la suite à budget égal.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

@@ -38,7 +38,7 @@ Ces rangées fournissent une troisième représentation après les configuration
 
 ## Reproduction
 
-Avec Node 24, décompresser les lots de M dans `<archive>` et donner au journal un chemin neuf.
+Pour retrouver les anciens choix de la rangée ambiguë, utiliser la révision `072318143` de O. [P](../rs06p/README.md) modifie ensuite ces deux parcours. Avec Node 24, décompresser les lots de M dans `<archive>` et donner au journal un chemin neuf.
 
 ```powershell
 $env:SIC_REPLAY_REFERENCES = 'docs/architecture/sic-replay-reference-levels-20261126.json'

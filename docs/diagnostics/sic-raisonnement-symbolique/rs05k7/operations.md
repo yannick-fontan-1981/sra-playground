@@ -37,7 +37,7 @@ Cette revue porte sur les apports de K.2 à K.7. Elle distingue les mécanismes 
 
 | Calcul | Limite constatée |
 |---|---|
-| P01 · Départager | CWSE distingue cinq prédictions au geste 3. Deux prédisent la même image immédiate. [06F](../rs06f/README.md) partage C13 entre deux familles. [06H](../rs06h/README.md) compare des essais encore sans modèle sur LP85. |
+| P01 · Départager | CWSE distingue cinq prédictions au geste 3. Deux prédisent la même image immédiate. [06F](../rs06f/README.md) partage C13 entre deux familles. [06H](../rs06h/README.md) compare des essais encore sans modèle sur LP85. [06P](../rs06p/README.md) départage les commandes essayées dans une autre scène. |
 | P15 · Accès | Les lecteurs de K.4 fournissent la géométrie. La découverte d’un nouvel accès n’est pas isolée. |
 | P17 · Composition | Une même recherche accepte plusieurs modèles. Les transitions dépendent toujours d’adaptateurs. |
 | P28 · Interruption | Une recherche interrompue avant sa solution laisse la question ouverte. Ce contrôle ne suffit pas à démontrer un arrêt opportun en cours de jeu. |

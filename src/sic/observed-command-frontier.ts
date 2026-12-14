@@ -83,9 +83,12 @@ export function observedCommandFrontier(graph: ObservedCommandGraph, current: st
   }
   if (best && considered && reportChoice) {
     const original = best.probe;
-    const tied = discriminate && !best.depth && !attempts.get(original) && original !== deferProbe
+    // An input tried elsewhere is still untested here. A fresh relation may
+    // break an equal-cost tie. First-contact tests still require a new input.
+    const firstContact = !attempts.get(original);
+    const tied = discriminate && !best.depth && (firstContact || relationAction) && original !== deferProbe
       ? [...considered].filter(action => !compareProbes(action,original)) : [];
-    const discrimination = tied.length > 1 ? discriminate?.(tied) : undefined;
+    const discrimination = firstContact && tied.length > 1 ? discriminate?.(tied) : undefined;
     if (discrimination && tied.includes(discrimination.action)) {
       best = { ...best, action: discrimination.action, probe: discrimination.action };
     }

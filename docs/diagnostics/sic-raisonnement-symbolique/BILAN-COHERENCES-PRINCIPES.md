@@ -95,6 +95,8 @@ Les [expériences appariées](rs06a/README.md) de P29 et les révisions de P26 p
 
 [RS-06O](rs06o/README.md) remplace la liste des prérequis de l’essai sélectif par un calcul des implications à partir des faits locaux. Les 84 essais de COMB et TEQU conservent leur trajectoire. Les retraits indépendants de C01, C08 ou C24 coûtent un geste chacun sur deux rangées synthétiques. Ces résultats restent hors des colonnes M.
 
+[RS-06P](rs06p/README.md) applique P01 à de nouveaux essais dans une scène différente. Sur quatre dispositifs de laboratoire, une préférence fondée sur le changement isolé précédent permet de finir dans le budget. Le contrôle à cinq cases dépend de C24. La règle directe trouve le même clic final.
+
 ## Critère de décision pour la suite
 
 Sur SS13 L5, le dessin change au geste 5. La branche expérimentale continue sur retour positif et suspend la suite sur retour masqué ou contraire. Le témoin direct atteint aussi le crédit en 38 gestes. Sur SS15 L4, la première porte écarte les modèles à un seul contrôle. La seconde laisse 64 explications. Tester le même raisonnement après gel sur un autre jeu est nécessaire pour parler de transfert indépendant. Comparer au témoin direct à connaissances et budget égaux. Préférer le calcul commun à égalité vérifiée.
