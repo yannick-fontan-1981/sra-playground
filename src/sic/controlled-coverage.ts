@@ -215,8 +215,7 @@ export function registerCoverage(
     tried: {},
     denied: {},
   };
-  if (readCoverage(m, rows)?.active !== 0 || readCoverage(m, after)?.active !== 1)
-    return { blocked: 'grid' as const };
+  if (readCoverage(m, rows)?.active !== 0 || readCoverage(m, after)?.active !== 1) return;
   return m;
 }
 export function registerCoverageFromControl(

@@ -1,0 +1,147 @@
+[
+  {
+    "code": "SS15",
+    "revision": "5c145501e48d7764737f6575fe994249804c401d",
+    "baseline": "0992723b9743c7f067b34c6e7124e5d3156ba2d4",
+    "credit": 3,
+    "levels": [
+      {
+        "level": 1,
+        "actions": 45,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "6f9e982c22e0ecd01b994211ea971ee6b8f779d15b53bce2b4626d9248fcb461",
+        "tickets": "6c8cde6749bdb33c601deb574bf863c9a6cb59c7892af33e9bdcd9efaedc696a",
+        "elapsedMs": 8395,
+        "cap": 240,
+        "selections": 0,
+        "returns": 0,
+        "repeats": 0,
+        "continued": 29,
+        "previous": {
+          "actions": 45,
+          "continued": 29,
+          "returns": 0,
+          "selections": 0,
+          "repeats": 0
+        }
+      },
+      {
+        "level": 2,
+        "actions": 31,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "0dc6c1c0eea501524e6e549e14b64d151e8bd161b40bcc988ea966b2d0464474",
+        "tickets": "773dd7f9299944fcde312c3f81ebaab1a5f27f0de938d3737bec6c8597a27975",
+        "elapsedMs": 28210,
+        "cap": 240,
+        "selections": 0,
+        "returns": 0,
+        "repeats": 0,
+        "continued": 21,
+        "previous": {
+          "actions": 31,
+          "continued": 21,
+          "returns": 0,
+          "selections": 0,
+          "repeats": 0
+        }
+      },
+      {
+        "level": 3,
+        "actions": 68,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "b618ed0a348700af1f50267e071f4706934a62cf879ff683b442831f938efa12",
+        "tickets": "b08c6579be8bebfbad7751f18619a107fc7b2e5cb41fa0d4e3860f4a91c4e422",
+        "elapsedMs": 47861,
+        "cap": 240,
+        "selections": 0,
+        "returns": 0,
+        "repeats": 0,
+        "continued": 54,
+        "previous": {
+          "actions": 68,
+          "continued": 54,
+          "returns": 0,
+          "selections": 0,
+          "repeats": 0
+        }
+      },
+      {
+        "level": 4,
+        "actions": 240,
+        "undo": 0,
+        "reset": 0,
+        "won": false,
+        "trace": "240baddf5050882cc4d441687024905799d5743612998cab3ab2091636c73b87",
+        "tickets": "11e59ebac1f8ddef4afa184ce1ebf7d9dfae070e8cdf1ebe9ec9ea009f70b084",
+        "elapsedMs": 314517,
+        "cap": 240,
+        "selections": 4,
+        "returns": 0,
+        "repeats": 88,
+        "continued": 41,
+        "previous": {
+          "actions": 240,
+          "continued": 41,
+          "returns": 33,
+          "selections": 71,
+          "repeats": 43
+        }
+      }
+    ]
+  },
+  {
+    "code": "SS09",
+    "revision": "5c145501e48d7764737f6575fe994249804c401d",
+    "baseline": "06M",
+    "credit": 2,
+    "series": [
+      2,
+      2,
+      9,
+      2,
+      2,
+      3,
+      2,
+      3,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      4,
+      5,
+      2
+    ],
+    "levels": [
+      {
+        "level": 1,
+        "actions": 133,
+        "cap": 184,
+        "won": true,
+        "trace": "408aad38593337ff7a9d364fa608020173e0f6e8dfd6cdc2c8099679e9926abc",
+        "elapsedMs": 73495,
+        "reset": 0,
+        "undo": 0
+      },
+      {
+        "level": 2,
+        "actions": 35,
+        "cap": 42,
+        "won": true,
+        "trace": "bd57d5907f24b2cb064bc92dd4c31752e055b98dd703175564c7663863110d1c",
+        "elapsedMs": 93925,
+        "reset": 0,
+        "undo": 0
+      }
+    ]
+  }
+]

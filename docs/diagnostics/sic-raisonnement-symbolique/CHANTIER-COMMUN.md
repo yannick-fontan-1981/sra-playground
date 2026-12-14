@@ -2,6 +2,20 @@
 
 **Feuille de route commune mise à jour le 14 décembre 2026** · [Bilan des 28 cohérences et 32 principes](BILAN-COHERENCES-PRINCIPES.md) · [Bilan RS-05K](rs05k/RESULTATS.md) · [28 cohérences](rs04/catalogue.json) · [32 principes](rs05k7/operations.md) · [Expériences de raccordement](../sic-causal-111/architecture/raccordement.md)
 
+## Cap de recherche après RS-08T
+
+Un niveau sert à éprouver une idée générale. La [dernière mesure](rs08t/README.md) conserve les crédits et réduit une cause de répétition, mais le total des répétitions augmente. La prochaine expérience RS-08U doit rendre compte du transfert, y compris lorsqu’il échoue.
+
+| Axe | Ce que l’expérience doit permettre de vérifier |
+| --- | --- |
+| Généralisation basée sur les explications | Quelle condition explique l’effet observé ? Retirer cette condition, puis changer la disposition ou le jeu en conservant la relation. Vérifier si le moteur réutilise l’explication et sait la réviser en cas de contradiction. |
+| Bibliothèque de cohérences attendues | Quelles relations minimales déclenchent une présupposition avant d’agir ? Distinguer question ouverte, prédiction et confirmation. Chercher en priorité les cohérences sans effet établi sur le choix. |
+| Inner Voice | Quelles hypothèses concurrentes conduisent à des commandes différentes ? Identifier le fait qui départage les prévisions et le geste qui change lorsqu’on retire cette preuve. |
+| 32 principes | Quel calcul a été partagé par plusieurs usages ? Distinguer une fiche, un essai isolé et le remplacement effectif d’un calcul. |
+| Moteur commun | Quelle règle spécifique peut disparaître ? Comparer à connaissances et budget égaux. À performance égale, privilégier le calcul général et vérifier le retrait sur les parcours concernés. Signaler séparément le coût d’exploration et les répétitions sans information nouvelle. |
+
+Le bilan distingue les résultats sur traces, les parties autonomes depuis L1 et les contrôles du catalogue. Une amélioration locale peut laisser le nombre de niveaux inchangé. Une explication formulée après le geste ne démontre pas qu’elle a servi au choix.
+
 **[RS-05O · Valeur du réemploi](rs05o/README.md)** · Les sept parcours passent de 26 à 28 crédits. SS13 L3 coûte 94 gestes après les 150 protégés. La prudence coûte un geste de plus et la recherche directe informée trouve aussi 94. SS15 L2 coûte 34 gestes après réajustement. [Mesures par niveau](rs05o/niveaux.csv) · [Vérification physique](rs05o/receipts.mjs) · [Interroger les preuves](rs05o/ask.mjs).
 
 **[RS-05P · Partager le choix des transitions](rs05p/README.md)** · L’exploration spécifique des configurations cède la place à une recherche par relations indépendantes. Accord sur 40 016 états avec le code antérieur. Sur les [111 jeux](rs05p/catalogue.json), 720 crédits et 19 632 gestes inchangés en 14 min 53 s. Aucun réemploi du pilote O dans le catalogue.
@@ -162,7 +176,9 @@
 
 **[RS-08S · Exploiter une possibilité nouvellement créée](rs08s/README.md)** · P06 devient le huitième calcul partagé sur 32. Sur UPST, le ticket 18 réunit trois références pour éprouver la rencontre. Sur SS15 L4, le moteur mesure la direction avant de changer à nouveau d’acteur. Les répétitions passent de 44 à 43, les sélections restent à 71. Neuf crédits conservés en 455 gestes. Parité avec le témoin direct aussi informé.
 
-**Priorité · RS-08T** · Vérifier avant une expérience si la scène permet de départager les hypothèses (P11 et P32). Sur SS15 L4, expliquer les 71 sélections de couverture et supprimer les tentatives dont un prérequis visible manque. Préserver le changement d’acteur utile à P06 et les sélections nécessaires à un trajet. Exploiter les mesures réelles de 08S, avec un témoin positif sur une autre disposition. Contrôler le résultat depuis L1, les répétitions, les séries et les crédits. Poursuivre l’accès à l’appui isolé.
+**[RS-08T · Quelle mesure restera possible après la sélection ?](rs08t/README.md)** · C13 et P32 conservent quatre sélections utiles sur SS15 L4 et une acquisition sur SS09 L2. Les sélections exploratoires tombent de 71 à 4 sur L4, les répétitions montent de 43 à 88. Cinq crédits conservés, aucun gain. La règle directe informée égale le choix. P11 reste partiel.
+
+**Priorité · RS-08U** · Expliquer le changement de position du motif sur l’appui isolé de SS15 L4 aux gestes 158 et 222 des deux traces. Départager translation, échange et changement d’aspect par une relation visible de la BCA. Vérifier le transfert sur une disposition différente, la commande réellement modifiée par Inner Voice, les répétitions et la possibilité de remplacer un calcul spécialisé à connaissances égales.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

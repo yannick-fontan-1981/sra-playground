@@ -104,6 +104,8 @@ Une cohérence ouvre une question à partir de faits visibles. Un principe indiq
 
 [RS-08S](rs08s/README.md) · P06 devient le huitième calcul partagé sur 32. Sur UPST, le ticket 18 réunit trois références pour éprouver la rencontre. Sur SS15 L4, le moteur mesure la direction avant de changer à nouveau d’acteur. Les répétitions passent de 44 à 43, les sélections restent à 71. Neuf crédits conservés en 455 gestes. Parité avec le témoin direct aussi informé.
 
+[RS-08T](rs08t/README.md) · C13 et P32 conservent quatre sélections utiles sur SS15 L4 et une acquisition sur SS09 L2. Les sélections exploratoires tombent de 71 à 4 sur L4, les répétitions montent de 43 à 88. Cinq crédits conservés, aucun gain. La règle directe informée égale le choix. P11 reste partiel.
+
 ## Lecture rapide
 
 - [RS-06M](rs06m/README.md) mesure les 28 conditions codées sur les 111 jeux. Le suivi historique de M rattache 8 cohérences à 137 gestes sur 10 jeux. Le retrait local modifie 42 choix distincts sur 43 comparés dans 6 jeux. Aucun gain individuel ne peut être déduit pour les 20 autres cohérences.

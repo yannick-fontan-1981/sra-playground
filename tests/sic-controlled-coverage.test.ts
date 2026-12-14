@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { contactStanceCost } from '../src/sic/coverage-contact-stance.ts';
 import {
+  coverageLayout,
   coverageGateChanged,
   coverageOpeningObserved,
   registerCoverage,
@@ -12,6 +13,7 @@ import {
   inferPieceLaw,
   proposeCoverage,
 } from '../src/sic/plan-controlled-coverage.ts';
+import { usefulExperiment } from '../src/sic/inner-voice-information.ts';
 import type { PieceRelation } from '../src/sic/controlled-coverage.ts';
 const width = 11,
   height = 8,
@@ -76,6 +78,10 @@ test('a visibly changed passage and an obscured passage give different evidence'
   const field = registerCoverage(before, selected, [3, 9, 5, 11], [9, 9, 11, 11], 'select')!;
   const state = readCoverage(field, selected)!;
   assert.equal(coverageGateChanged(field, selected, state), false);
+  // The active marker moved but one of the original pieces disappeared.
+  const incomplete = structuredClone(selected);
+  for (let y = 6; y < 9; y++) incomplete[y]!.fill(1, 6, 9);
+  assert.equal(registerCoverage(before, incomplete, [3, 9, 5, 11], [9, 9, 11, 11], 'loss'), undefined);
 
   for (let y = 9; y < 12; y++) selected[y]!.fill(1, 21, 24);
   assert.equal(coverageGateChanged(field, selected, state), true);
@@ -158,4 +164,54 @@ test('the first useful stance for a cornered piece belongs to a subject that can
     cost({ ...layout, subjects: [13, 4], active: 1 }) >
       cost({ ...layout, active: 1 }),
   );
+});
+
+for (const flip of [false, true])
+  test('a visible layout can justify trying a switch without establishing its effect ' + flip, () => {
+    const shift = flip ? 1 : 0;
+    const transform = (rows: number[][]) => {
+      const recolor = rows.map((row) => row.map((x) => (x * 5 + 7) % 16));
+      return flip ? recolor[0]!.map((_, i) => recolor.map((row) => row[i]!)) : recolor;
+    };
+    const first = transform(scene(0, shift)),
+      second = transform(scene(1, shift));
+    const box = (x: number) => (flip ? ([9, x, 11, x + 2] as const) : ([x, 9, x + 2, 11] as const));
+    const a = box(3),
+      b = box(9 + shift * 3);
+    assert.equal(coverageLayout(first, a, b).blocked, null);
+    assert.ok(registerCoverage(first, second, a, b, 'click-' + b.join(',')));
+    assert.equal(registerCoverage(first, first, a, b, 'unchanged'), undefined);
+    assert.equal(coverageLayout(first, b, b).blocked, 'grid');
+    const missing = scene(0, shift);
+    for (let y = 6; y < 9; y++) missing[y]!.fill(1, (2 + shift) * 3, (3 + shift) * 3);
+    assert.equal(coverageLayout(transform(missing), a, b).blocked, 'pieces');
+    const ambiguous = scene(0, shift);
+    for (const y of [6, 12])
+      for (let k = 0; k < 9; k++) ambiguous[y + Math.floor(k / 3)]![12 + (k % 3)] = k === 4 ? 8 : 2;
+    assert.equal(coverageLayout(transform(ambiguous), a, b).blocked, 'pieces');
+  });
+
+test('a preparation requires a live use and discriminating predictions within the remaining horizon', () => {
+  const use = {
+    id: 'compare',
+    cost: 2,
+    feasible: true,
+    forecasts: [
+      { model: 'first', effect: 'changed' },
+      { model: 'second', effect: 'same' },
+    ],
+  };
+  const decide = (budget: number, ...uses: Parameters<typeof usefulExperiment>[3]) =>
+    usefulExperiment('receipt', 'press', budget, uses);
+  assert.equal(decide(1, use), 'no-use');
+  const blocked = { ...use, feasible: false };
+  assert.equal(decide(10, blocked), 'no-use');
+  assert.equal(decide(2, { ...use, feasible: null }), 'unknown');
+  assert.equal(
+    decide(2, { ...use, forecasts: use.forecasts.map((f) => ({ ...f, effect: 'same' })) }),
+    'no-use',
+  );
+  assert.equal(decide(2, { ...use, forecasts: use.forecasts.slice(0, 1) }), 'unknown');
+  const other = decide(2, blocked, { ...use, id: 'measure' });
+  assert.ok(typeof other === 'object' && other.use === 'measure' && other.question.id === 'C13');
 });
