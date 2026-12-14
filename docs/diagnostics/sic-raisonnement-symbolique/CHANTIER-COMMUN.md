@@ -92,7 +92,9 @@
 
 **[RS-07J · Dépendance partagée des lecteurs](rs07j/README.md)** · Sur SYME L1, retirer les réflexions du premier lecteur conserve le crédit en 9 gestes. Les retirer aussi du second épuise 80 gestes sans crédit. Le regroupement sous contrôle des acquis économise onze reprises sur trois niveaux de SYME et DNOI.
 
-**Priorité · RS-07K** · Réunir la détection des axes de réflexion de deux lecteurs sous C03. Exiger un axe visible et une case hors axe avant de comparer les couleurs, conserver les rotations et les répétitions indépendantes. Vérifier en particulier les propositions de repli de SYME, DNOI et les champs irréguliers avant tout retrait de code spécifique.
+**[RS-07K · Déclenchement partagé de C03](rs07k/README.md)** · Une seule case hors axe peut amorcer la comparaison des deux côtés. Les deux lecteurs partagent cette présupposition. SYME et DNOI gardent leurs douze crédits en 137 gestes, avec les mêmes replis sur les fenêtres de J.
+
+**Priorité · RS-07L** · Mesurer les apports de C04, C06, C18 et C19 sur les ressources. Reprendre les observations de HANO, SB26 et RECR. Distinguer une présupposition qui ouvre un essai, une contrainte qui change le choix et une vérification qui protège une suite. Isoler les retraits qui modifient effectivement une commande avant de lancer les parcours correspondants.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

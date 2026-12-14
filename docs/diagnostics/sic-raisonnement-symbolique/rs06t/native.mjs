@@ -33,7 +33,7 @@ registerHooks({
     add(
       'const undominated = correctionModels(models, without);',
       `const undominated = correctionModels(models, without);
-   log?.push({axes:opened.map(q=>q.axis),reflections:undominated.filter(m=>m.axes.length).length,
+   log?.push({axes,reflections:undominated.filter(m=>m.axes.length).length,
     mixed:models.filter(m=>m.preserve).length,models:models.length,kept:undominated.length});`,
     );
     add(

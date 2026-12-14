@@ -34,6 +34,8 @@ Une cohérence ouvre une question à partir de faits visibles. Un principe indiq
 
 [RS-07J](rs07j/README.md) · La réflexion de C03 est utilisée sur deux chemins de SYME. Son retrait commun fait perdre le crédit L1. C10 et C27 influencent le regroupement ou la stratégie retenue sur les cas examinés, à nombre de gestes constant.
 
+[RS-07K](rs07k/README.md) · Le lecteur des correspondances et celui des corrections partagent la question C03. Elle peut partir de l’une ou l’autre des deux positions réfléchies. Les 137 gestes de SYME et DNOI sont conservés.
+
 ## Lecture rapide
 
 - [RS-06M](rs06m/README.md) mesure les 28 conditions codées sur les 111 jeux. Le suivi historique de M rattache 8 cohérences à 137 gestes sur 10 jeux. Le retrait local modifie 42 choix distincts sur 43 comparés dans 6 jeux. Aucun gain individuel ne peut être déduit pour les 20 autres cohérences.

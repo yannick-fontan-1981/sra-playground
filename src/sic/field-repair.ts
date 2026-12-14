@@ -7,7 +7,7 @@ import { resolveStrategyGraph, compileStrategyGraph } from './strategy-agenda.ts
 import { sicNeedId } from './need-identity.ts';
 import { independentPredictionSupport } from './independent-prediction.ts';
 import { commonChoices } from './inner-voice-rivals.ts';
-import { correctionModels, mirrorQuestions, preservationQuestion, retainedProgress, type RepairModel } from './repair-coherences.ts';
+import { correctionModels, fieldTransforms, preservationQuestion, retainedProgress, type RepairModel } from './repair-coherences.ts';
 import { fieldConsensus } from './field-consensus.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 import type { SicNeed } from './need-registry.ts';
@@ -43,9 +43,7 @@ type FieldProposal = NativeProposal & { repair: Repair; route?: Repair[]; sicLoc
 function repairs(fields: readonly RegularField[], policy: SymmetryPolicy, source: string, without?: 'C03' | 'C27') {
   const alternatives: Map<string, Repair>[] = [];
   for (const field of fields) {
-    const opened = mirrorQuestions(source, field, policy.isometries);
-    const axes = opened.map(q => q.axis);
-    const transforms = policy.isometries.filter(name => name === 'half_turn' || axes.includes(name));
+    const { axes, transforms } = fieldTransforms(source, field, policy.isometries);
     const preserve = (table: ConstraintTable) => preservationQuestion(source, field, table)?.id === 'C27';
     const symmetry: Fit[] = transforms.flatMap(name => {
       const reading = symmetryEvidence(field, name);

@@ -55,15 +55,25 @@ export function measuredAxes(xs: readonly number[], ys: readonly number[], trans
 export function mirrorQuestions(source: string, field: RegularField, transforms: readonly string[]) {
   const { xs, ys, values } = field;
   return measuredAxes(xs, ys, transforms).flatMap((axis) => {
-    const pair = correspondences(xs.length, ys.length, axis).find(([[i, j]]) =>
-      values.has([xs[i], ys[j]].join(',')),
-    );
+    // Pairs are stored in coordinate order. Either side can supply the
+    // observed off-axis entity, even when the counterpart is still unknown.
+    const pairs = correspondences(xs.length, ys.length, axis);
+    const visible = ([i, j]: readonly [number, number]) => values.has([xs[i], ys[j]].join(','));
+    const pair = pairs.find(([a, b]) => visible(a) || visible(b));
     if (!pair) return [];
-    const [[x, y]] = pair;
+    const [x, y] = visible(pair[0]) ? pair[0] : pair[1];
     const entity = [xs[x], ys[y]].join(',');
     const question = expectationFor('C03', source, ['axe', axis], ['horsAxe', entity, axis]);
     return question?.id === 'C03' ? [{ axis, question }] : [];
   });
+}
+
+// Both readers may compare colours only after the geometric question
+// opens. A rotation does not require a mirror axis.
+export function fieldTransforms(source: string, field: RegularField, allowed: readonly string[]) {
+  const opened = mirrorQuestions(source, field, allowed);
+  const axes = opened.map(q => q.axis);
+  return { opened, axes, transforms: allowed.filter(name => name === 'half_turn' || axes.includes(name)) };
 }
 
 export function preservationQuestion(source: string, field: RegularField, table: ConstraintTable) {

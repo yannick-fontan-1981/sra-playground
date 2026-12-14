@@ -1,0 +1,165 @@
+[
+  {
+    "code": "SYME",
+    "levels": 6,
+    "actions": 78,
+    "hash": "fa06e863b485f5697beb26da591eadedc4886cfb9ee6215532b6a3fcdf35c45a",
+    "withdrawal": "C03",
+    "controlledActions": 9,
+    "controlledHash": "7e7a9f390451b705beac8689a7a20c396a6d1870888aa07c73bdc57e17dc8f86",
+    "shared": [
+      {
+        "step": 1,
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:a8e7722fbd6f8241",
+        "axes": [
+          "horizontal",
+          "vertical",
+          "diagonal",
+          "antidiagonal"
+        ],
+        "sample": {
+          "axis": "horizontal",
+          "question": {
+            "id": "C03",
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:a8e7722fbd6f8241",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:a8e7722fbd6f8241",
+                "terms": [
+                  "axe",
+                  "horizontal"
+                ]
+              },
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:a8e7722fbd6f8241",
+                "terms": [
+                  "horsAxe",
+                  "5,3",
+                  "horizontal"
+                ]
+              }
+            ],
+            "probe": [
+              "sonderReflet",
+              "5,3",
+              "horizontal"
+            ],
+            "forecasts": [
+              [
+                "correspondantRéfléchi",
+                "5,3",
+                "horizontal"
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "step": 2,
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:22b0e18f8bbcf334",
+        "axes": [
+          "horizontal",
+          "vertical",
+          "diagonal",
+          "antidiagonal"
+        ],
+        "sample": {
+          "axis": "horizontal",
+          "question": {
+            "id": "C03",
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:22b0e18f8bbcf334",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:22b0e18f8bbcf334",
+                "terms": [
+                  "axe",
+                  "horizontal"
+                ]
+              },
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:22b0e18f8bbcf334",
+                "terms": [
+                  "horsAxe",
+                  "5,3",
+                  "horizontal"
+                ]
+              }
+            ],
+            "probe": [
+              "sonderReflet",
+              "5,3",
+              "horizontal"
+            ],
+            "forecasts": [
+              [
+                "correspondantRéfléchi",
+                "5,3",
+                "horizontal"
+              ]
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "code": "DNOI",
+    "levels": 6,
+    "actions": 59,
+    "hash": "2dfa31a94e2f96e98a18a2c7434ce9c5eb308fd3cf0ff4174bf5f5365d1b0393",
+    "withdrawal": "C27",
+    "controlledActions": 9,
+    "controlledHash": "b2110ae1415aabaa352313b69da44f74a3404da4d1200c5fab0c21f353bc2f3a",
+    "shared": [
+      {
+        "step": 8,
+        "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:8:frame:8a3710fe33369076",
+        "axes": [
+          "horizontal",
+          "vertical",
+          "diagonal",
+          "antidiagonal"
+        ],
+        "sample": {
+          "axis": "horizontal",
+          "question": {
+            "id": "C03",
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:8:frame:8a3710fe33369076",
+            "status": "possible",
+            "evidence": [
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:8:frame:8a3710fe33369076",
+                "terms": [
+                  "axe",
+                  "horizontal"
+                ]
+              },
+              {
+                "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:8:frame:8a3710fe33369076",
+                "terms": [
+                  "horsAxe",
+                  "5,3",
+                  "horizontal"
+                ]
+              }
+            ],
+            "probe": [
+              "sonderReflet",
+              "5,3",
+              "horizontal"
+            ],
+            "forecasts": [
+              [
+                "correspondantRéfléchi",
+                "5,3",
+                "horizontal"
+              ]
+            ]
+          }
+        }
+      }
+    ]
+  }
+]

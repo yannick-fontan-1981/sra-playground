@@ -2,6 +2,7 @@ import { correspondences, measuredFields, periodicHypotheses, symmetryEvidence, 
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts';
+import { fieldTransforms } from './repair-coherences.ts';
 import { fieldConsensus, pairedReflectionConsensus } from './field-consensus.ts';
 import { sicNeedId } from './need-identity.ts';
 import { maximumCommittedActions } from './plan-step.ts';
@@ -43,7 +44,7 @@ const uniform = (rows: NativeRows, [l, t, r, b]: NativeBox): number | null => {
   return value;
 };
 
-function hypotheses(field: RegularField, marker: number) {
+function hypotheses(field: RegularField, marker: number, transforms: readonly string[]) {
   const inferred = new Map<string, Candidate[]>();
   for (const transform of transforms) {
     let support = 0, conflict = false;
@@ -86,7 +87,7 @@ function hypotheses(field: RegularField, marker: number) {
   return inferred;
 }
 
-function corroboratedDisagreements(field: RegularField, prior: State | null, fromRepeatedCells: boolean): Map<string, Candidate[]> {
+function corroboratedDisagreements(field: RegularField, prior: State | null, fromRepeatedCells: boolean, transforms: readonly string[]): Map<string, Candidate[]> {
   const symmetry = fromRepeatedCells ? [] : transforms.flatMap(name => {
     const model = symmetryEvidence(field, name);
     return model ? [[name, model[0]] as const] : [];
@@ -118,7 +119,7 @@ function corroboratedDisagreements(field: RegularField, prior: State | null, fro
   return models;
 }
 
-function nominate(field: RegularField, prior: State | null, epoch: number, fromRepeatedCells: boolean) {
+function nominate(field: RegularField, prior: State | null, epoch: number, fromRepeatedCells: boolean, sourceRef: string) {
   const identity = JSON.stringify([field.xs, field.ys, field.size]);
   if (prior && prior.field !== identity) return null;
   const counts = new Map<number, number>();
@@ -126,10 +127,11 @@ function nominate(field: RegularField, prior: State | null, epoch: number, fromR
   const ordered = [...counts].sort((a, b) => a[1] - b[1]);
   const rare = ordered[0];
   let marker = prior ? prior.marker : ordered.length >= 3 && rare && rare[1] * 2 < ordered[1]![1] ? rare[0] : null;
-  let models = marker === null ? corroboratedDisagreements(field, prior, fromRepeatedCells) : hypotheses(field, marker);
+  const allowed = fieldTransforms(sourceRef, field, transforms).transforms;
+  let models = marker === null ? corroboratedDisagreements(field, prior, fromRepeatedCells, allowed) : hypotheses(field, marker, allowed);
   if (!prior && marker !== null && !models.size) {
     marker = null;
-    models = corroboratedDisagreements(field, prior, fromRepeatedCells);
+    models = corroboratedDisagreements(field, prior, fromRepeatedCells, allowed);
   }
   const admissible = [...models.keys()].filter(name => !prior || prior.hypotheses.includes(name));
   if (!admissible.length) return null;
@@ -166,7 +168,7 @@ export function createSicLearnCorrespondence(id = learnCorrespondenceId): Native
       const measured = fromRepeatedCells ? observeRepeatedCells(rows) : measuredFields(observation);
       const offers = measured.filter(field => field.values.size >= 18 && field.values.size <= 256)
         .flatMap(field => {
-          const proposal = nominate(field, prior, observation.level_epoch, fromRepeatedCells);
+          const proposal = nominate(field, prior, observation.level_epoch, fromRepeatedCells, observation.observation_ref);
           return proposal ? [{ field, ...proposal }] : [];
         });
       if (offers.length !== 1) return null;
@@ -205,7 +207,7 @@ export function createSicLearnCorrespondence(id = learnCorrespondenceId): Native
           const address = key(previous.point);
           used.add(address);
           projected.values.set(address, previous.expected);
-          const next = nominate(projected, local, observation.level_epoch, fromRepeatedCells)?.candidate;
+          const next = nominate(projected, local, observation.level_epoch, fromRepeatedCells, observation.observation_ref)?.candidate;
           if (!next || used.has(key(next.point)) || used.has(key(next.source))
             || !matches.some(sample => sample.hypotheses.some(name => next.hypotheses.includes(name)))) break;
           const target = box(next.point, field.size), source = box(next.source, field.size);
