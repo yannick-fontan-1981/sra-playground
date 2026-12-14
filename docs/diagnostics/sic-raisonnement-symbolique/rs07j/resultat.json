@@ -1,0 +1,170 @@
+{
+  "initial": {
+    "code": "SYME",
+    "hash": "a8e7722fbd6f8241",
+    "site": {
+      "point": [
+        5,
+        33
+      ],
+      "source": [
+        53,
+        33
+      ],
+      "observed": 11,
+      "expected": 9,
+      "hypotheses": [
+        "horizontal"
+      ]
+    },
+    "actions": [
+      {
+        "x": 7,
+        "y": 35
+      }
+    ]
+  },
+  "tria": {
+    "code": "TRIA",
+    "trace": null,
+    "actions": 15,
+    "levels": 1,
+    "examined": 1,
+    "initialFrame": "a3db269ad73475b8",
+    "reason": "level_transition_wall_time_budget",
+    "scope": "initial-proposal-only",
+    "observed": [
+      1
+    ],
+    "projected": [],
+    "replacements": [],
+    "C03": {
+      "open": [
+        1
+      ],
+      "selected": [],
+      "changed": [],
+      "suspended": []
+    },
+    "C27": {
+      "open": [
+        1
+      ],
+      "selected": [
+        1
+      ],
+      "changed": [],
+      "suspended": []
+    },
+    "C10": {
+      "continued": [],
+      "suspended": []
+    },
+    "axisQuestions": 2,
+    "affected": []
+  },
+  "cases": [
+    {
+      "file": "SYME-C03",
+      "actions": 9,
+      "without": 9,
+      "levels": 1,
+      "reason": "target_levels_completed",
+      "before": "7e7a9f390451b705beac8689a7a20c396a6d1870888aa07c73bdc57e17dc8f86",
+      "after": "7e7a9f390451b705beac8689a7a20c396a6d1870888aa07c73bdc57e17dc8f86",
+      "resume": 1,
+      "withoutResume": 1,
+      "firstChange": null,
+      "firstReaderChange": 1,
+      "readers": [
+        "sic_learn_correspondence"
+      ]
+    },
+    {
+      "file": "DNOI-C03",
+      "actions": 3,
+      "without": 3,
+      "levels": 1,
+      "reason": "target_levels_completed",
+      "before": "014592cae2a8177663fa4474781f23120894cac027a7feee97f62639a67d8cf9",
+      "after": "28391206fe0444a91b626c39df289bbf2ae31a9fa9e37de1f94c1c718c97b28b",
+      "resume": 1,
+      "withoutResume": 1,
+      "firstChange": 2,
+      "firstReaderChange": null,
+      "readers": [
+        "sic_field_repair"
+      ]
+    },
+    {
+      "file": "SYME-C10",
+      "actions": 9,
+      "without": 9,
+      "levels": 1,
+      "reason": "target_levels_completed",
+      "before": "7e7a9f390451b705beac8689a7a20c396a6d1870888aa07c73bdc57e17dc8f86",
+      "after": "7e7a9f390451b705beac8689a7a20c396a6d1870888aa07c73bdc57e17dc8f86",
+      "resume": 1,
+      "withoutResume": 8,
+      "firstChange": null,
+      "firstReaderChange": null,
+      "readers": [
+        "sic_field_repair"
+      ]
+    },
+    {
+      "file": "DNOI-C10",
+      "actions": 9,
+      "without": 9,
+      "levels": 2,
+      "reason": "target_levels_completed",
+      "before": "b2110ae1415aabaa352313b69da44f74a3404da4d1200c5fab0c21f353bc2f3a",
+      "after": "b2110ae1415aabaa352313b69da44f74a3404da4d1200c5fab0c21f353bc2f3a",
+      "resume": 4,
+      "withoutResume": 8,
+      "firstChange": null,
+      "firstReaderChange": null,
+      "readers": [
+        "sic_field_repair"
+      ]
+    },
+    {
+      "file": "DNOI-C27",
+      "actions": 9,
+      "without": 9,
+      "levels": 2,
+      "reason": "target_levels_completed",
+      "before": "b2110ae1415aabaa352313b69da44f74a3404da4d1200c5fab0c21f353bc2f3a",
+      "after": "b2110ae1415aabaa352313b69da44f74a3404da4d1200c5fab0c21f353bc2f3a",
+      "resume": 4,
+      "withoutResume": 5,
+      "firstChange": null,
+      "firstReaderChange": 8,
+      "readers": [
+        "sic_field_repair",
+        "sic_learn_correspondence"
+      ]
+    },
+    {
+      "file": "SYME-both",
+      "actions": 9,
+      "without": 80,
+      "levels": 0,
+      "reason": "session_action_budget",
+      "before": "7e7a9f390451b705beac8689a7a20c396a6d1870888aa07c73bdc57e17dc8f86",
+      "after": "45755f1accdea44caeb24d4d0ddcd66959a5c3d06af7f9b1d4628e946066037f",
+      "resume": 1,
+      "withoutResume": 78,
+      "firstChange": 1,
+      "firstReaderChange": 1,
+      "readers": [
+        "sic_public_input_exploration",
+        "sic_test_prepared_effects",
+        "sic_test_observed_compositions",
+        "sic_field_repair",
+        "sic_learn_correspondence",
+        "sic_learn_repeated_cells"
+      ]
+    }
+  ]
+}

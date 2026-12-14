@@ -90,7 +90,9 @@
 
 **[RS-07I · Réviser une inversion contredite](rs07i/README.md)** · Après le premier essai, C11 et C13 opposent maintien et inversion sur le second site. SPOR L1 passe de 13 à 12 gestes et les six niveaux de 120 à 119. Les 26 images de l’ancien plateau montrent le maintien. La règle directe avec les mêmes informations choisit aussi cette commande.
 
-**Priorité · RS-07J** · Établir le coût des décisions liées à C03, C10 et C27 sur SYME et DNOI, avec TRIA comme témoin sans écart local. Séparer l’axe envisagé, la correction choisie et le maintien des acquis. Repérer d’abord la première commande qui différerait sans ces attentes. Réutiliser les parcours identiques et mesurer les replis qui divergent.
+**[RS-07J · Dépendance partagée des lecteurs](rs07j/README.md)** · Sur SYME L1, retirer les réflexions du premier lecteur conserve le crédit en 9 gestes. Les retirer aussi du second épuise 80 gestes sans crédit. Le regroupement sous contrôle des acquis économise onze reprises sur trois niveaux de SYME et DNOI.
+
+**Priorité · RS-07K** · Réunir la détection des axes de réflexion de deux lecteurs sous C03. Exiger un axe visible et une case hors axe avant de comparer les couleurs, conserver les rotations et les répétitions indépendantes. Vérifier en particulier les propositions de repli de SYME, DNOI et les champs irréguliers avant tout retrait de code spécifique.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 
