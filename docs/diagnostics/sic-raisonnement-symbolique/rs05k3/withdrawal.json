@@ -1,0 +1,126 @@
+[
+  {
+    "mode": "full",
+    "cut": {
+      "size": 2,
+      "removed": false,
+      "used": 2,
+      "foreign": 1,
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:071135a9fc4869e2",
+      "retained": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:2b651c4c823a4acd"
+      ],
+      "foreignPresent": true
+    },
+    "path": [
+      [
+        10,
+        19
+      ],
+      [
+        24,
+        19
+      ],
+      [
+        52,
+        19
+      ]
+    ],
+    "applications": [
+      "ACTION6:52,19"
+    ]
+  },
+  {
+    "mode": "alien",
+    "cut": {
+      "size": 2,
+      "removed": true,
+      "used": 2,
+      "foreign": 1,
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:071135a9fc4869e2",
+      "retained": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:2b651c4c823a4acd"
+      ],
+      "foreignPresent": false
+    },
+    "path": [
+      [
+        10,
+        19
+      ],
+      [
+        24,
+        19
+      ],
+      [
+        52,
+        19
+      ]
+    ],
+    "applications": [
+      "ACTION6:52,19"
+    ]
+  },
+  {
+    "mode": "absent",
+    "cut": {
+      "size": 2,
+      "removed": false,
+      "used": 2,
+      "foreign": 1,
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:071135a9fc4869e2",
+      "retained": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:2b651c4c823a4acd"
+      ],
+      "foreignPresent": true
+    },
+    "path": [
+      [
+        10,
+        19
+      ],
+      [
+        24,
+        19
+      ],
+      [
+        52,
+        19
+      ]
+    ],
+    "applications": [
+      "ACTION6:52,19"
+    ]
+  },
+  {
+    "mode": "source",
+    "cut": {
+      "size": 2,
+      "removed": true,
+      "used": 2,
+      "foreign": 1,
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:071135a9fc4869e2",
+      "retained": [],
+      "foreignPresent": true
+    },
+    "path": [
+      [
+        10,
+        19
+      ],
+      [
+        24,
+        19
+      ],
+      [
+        38,
+        19
+      ],
+      [
+        52,
+        19
+      ]
+    ],
+    "applications": []
+  }
+]

@@ -1,6 +1,7 @@
 // A proof is an executed transition, not a rule, citation or strategy.
 // This observer has no reference to the solver's command authority.
 import type { NativeObservation } from '../logos-engine/v6-native-types.ts';
+import { supportGraph, type ProofRoot, type Justification } from './inner-voice-support.ts';
 import type { Rule } from './relation-hypotheses.ts';
 
 export type Origin = { before: string; after: string };
@@ -40,6 +41,37 @@ export type ProofDraft = Ticket & {
 };
 export type ProofResult = 'confirmed' | 'contradicted' | 'suspended' | 'credit' | 'unselected';
 type Return = { after: string; credit: boolean; effects: { domain: string; verdict: ProofResult }[] };
+
+// Condition on the actual public decision. Each local withdrawal establishes
+// necessity for that reading only. No claim about the winning policy follows.
+export function explainProofDraft(draft:ProofDraft) {
+  const roots=new Map<string,ProofRoot>();
+  roots.set('scene',{id:'scene',kind:'observation'});
+  const edges:Justification[]=[];
+  const readers=new Map<string,Set<string>>();
+  for(const d of draft.dependencies){
+    const id=identity(d.source);
+    roots.set(id,{id,kind:'transition',matched:true,readable:true});
+    const key=JSON.stringify([d.reader,d.withProof]);
+    const premises=readers.get(key)??new Set<string>();
+    readers.set(key,premises);
+    for(const rule of d.supported) {
+      const claim=JSON.stringify([key,id,rule]);
+      edges.push({claim,all:['scene',id],rule,version:'local-withdrawal-v1'});
+      premises.add(claim);
+    }
+  }
+  for(const [claim,all] of readers) if(all.size)
+    edges.push({claim,all:[...all],rule:'reader-premises',version:'1'});
+  const graph=supportGraph(draft.at,[...roots.values()],edges);
+  return {graph,readers:[...readers.keys()]};
+}
+
+export function proofSummary(draft:ProofDraft){
+  const {graph,readers}=explainProofDraft(draft);
+  return readers.map(key=>({reader:JSON.parse(key)[0] as string, status:graph.explain(key).status,
+    ...graph.provenance(key)}));
+}
 
 export class VoiceProofs {
   private history = new Map<string, Source>();

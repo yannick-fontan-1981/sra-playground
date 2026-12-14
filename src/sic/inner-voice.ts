@@ -3,6 +3,7 @@ import type { NativeProposal, NativeRows } from '../logos-engine/v6-native-types
 import type { AgentAction } from '../runtime/contracts.ts';
 import type { V6AgentSnapshot } from '../runtime/v6-agent.ts';
 import { readNativeResolution } from './native-resolution.ts';
+import { proofSummary } from './inner-voice-proofs.ts';
 import { selectionReference } from './inner-voice-common.ts';
 import type { Dialogue, Prepared, VoiceAdapter, VoiceFact, VoiceRead, VoiceVerdict } from './inner-voice-common.ts';
 import { createActorVoice } from './inner-voice-actors.ts';
@@ -20,6 +21,7 @@ export type VoiceEntry = VoiceLocation & {
   before?:Dialogue; after?:Dialogue; read?:VoiceRead; fact?:VoiceFact;
   verdicts?:Record<string,VoiceVerdict>;
   proof?: import('./inner-voice-proofs.ts').ProofDraft;
+  supports?: ReturnType<typeof proofSummary>;
   source?:VoiceLocation; usedAt?:readonly VoiceLocation[];
 };
 
@@ -132,7 +134,7 @@ export class InnerVoice {
       }
       const result = acquire({after, frames, outcome, credit});
       if (!result && !entry.before && !entry.read && !entry.proof) return;
-      return {...entry, returned, ...result};
+      return {...entry, returned, ...result, ...(entry.proof && {supports:proofSummary(entry.proof)})};
     } catch { this.reset(); }
   }
 }
