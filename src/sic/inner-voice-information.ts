@@ -1,5 +1,51 @@
 import { review } from './inner-voice-common.ts';
 
+import { expectationFor } from './expected-coherences.ts';
+
+// A preparation can distinguish two effects and still have no use within
+// the horizon. Only reject it when all its declared uses have been ruled out.
+// Null denotes an unresolved prerequisite, not evidence of impossibility.
+export type TrialUse = {
+  id: string;
+  cost: number;
+  feasible: boolean | null;
+  forecasts: readonly { model: string; effect: string }[];
+};
+export function usefulExperiment(
+  source: string,
+  input: string,
+  remaining: number,
+  uses: readonly TrialUse[],
+) {
+  if (!source || !input || !uses.length || !Number.isSafeInteger(remaining)) return 'unknown';
+  let unresolved = false;
+  for (const use of uses) {
+    if (use.feasible === false) continue;
+    if (!use.id || !Number.isSafeInteger(use.cost) || use.cost < 1) {
+      unresolved = true;
+      continue;
+    }
+    if (use.cost > remaining) continue;
+    if (
+      use.feasible === null ||
+      use.forecasts.length < 2 ||
+      use.forecasts.some((f) => !f.model || !f.effect) ||
+      new Set(use.forecasts.map((f) => f.model)).size !== use.forecasts.length
+    ) {
+      unresolved = true;
+      continue;
+    }
+    const question = expectationFor(
+      'C13',
+      source,
+      ['disponible', input],
+      ...use.forecasts.map((f) => ['prévoit', f.model, input, f.effect]),
+    );
+    if (question) return { use: use.id, cost: use.cost, question };
+  }
+  return unresolved ? 'unknown' : 'no-use';
+}
+
 type Outcome = { wins: number; cost: number };
 
 // Scores refer to the same possible worlds, counted once each, with the same

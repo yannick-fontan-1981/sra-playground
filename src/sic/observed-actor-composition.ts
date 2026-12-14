@@ -103,7 +103,8 @@ import { isolatesControlChange } from './control-contrast.ts';
 import { orderEffectOffers, recordEffectUsefulness, revisitedEffect, type EffectUsefulnessMemory } from './effect-usefulness.ts';
 import { minimumAssignment } from './minimum-assignment.ts';
 import { planConditionalAccess } from './access-policy.ts';
-import { coverageGateChanged, measuredJointMotion, observeCoverage, readCoverage, registerCoverage, type Coverage } from './controlled-coverage.ts';
+import { usefulExperiment } from './inner-voice-information.ts';
+import { coverageLayout, coverageGateChanged, measuredJointMotion, observeCoverage, readCoverage, registerCoverage, type Coverage } from './controlled-coverage.ts';
 import { proposeCoverage } from './plan-controlled-coverage.ts';
 import { recordTransition, repeatedReturns, reviseSubgoal, type TransitionMemory } from './subgoal-revision.ts';
 import {
@@ -891,18 +892,37 @@ function learnTransport(h:History,before:Scene,after:Scene,first:NativeRows,seco
   }
 }
 
+function coverageBox(shape: Shape, cell: Cell): NativeBox {
+  const [x,y]=point(cell), {pitch,phase:[left,top]}=shape;
+  const x0=left+x*pitch, y0=top+y*pitch;
+  return [x0,y0,x0+pitch-1,y0+pitch-1];
+}
+
+function calibrationKey(actor: Actor, action: string) {
+  return JSON.stringify([actor.ink,actor.cell,action,'calibration']);
+}
+
+function coverageUse(scene: Scene, h: History, o: NativeObservation, rows: NativeRows, peer: Actor, remaining: number) {
+  const shape = h.shape!;
+  const layout = coverageLayout(rows,coverageBox(shape,scene.active.cell),coverageBox(shape,peer.cell));
+  const measure = h.directions.length < cardinal.length && o.available_action_refs.some(input =>
+    input !== 'ACTION6' && !h.directions.some(dir => isDirectional(dir,input))
+    && !h.guarded.includes(calibrationKey(peer,input)));
+  const input = inputKey(address(peer.cell,shape));
+  return usefulExperiment(o.observation_ref,input,remaining,[
+    {id:'coverage',cost:2,feasible:layout.blocked===null,forecasts:[
+      {model:'shared-control',effect:'coverage-readable'}, {model:'independent',effect:'coverage-unreadable'}]},
+    {id:'calibration',cost:2,feasible:measure,forecasts:[
+      {model:'selection',effect:controlledRole({...scene,active:peer})}, {model:'unchanged',effect:controlledRole(scene)}]},
+  ]);
+}
+
 function learnCooperativeCoverage(h: History, before: Scene, after: Scene, first: NativeRows, second: NativeRows,
   action: NativeCommand, reference: string, forecast?: TransportForecast) {
   if (!h.cooperativeCoverage && action.action_ref === 'ACTION6' && before.active.ink !== after.active.ink
     && before.actors.length === 2 && before.plates.length > 1 && [...before.tiles.values()].some(tile => tile.gate)) {
-    const [left, top] = h.shape!.phase;
-    const pitch = h.shape!.pitch;
-    const box = (cell: Cell): readonly [number, number, number, number] => {
-      const [x, y] = point(cell);
-      const x0 = left + x * pitch, y0 = top + y * pitch;
-      return [x0, y0, x0 + pitch - 1, y0 + pitch - 1];
-    };
-    const support = registerCoverage(first, second, box(before.active.cell), box(after.active.cell), reference);
+    const support = registerCoverage(first, second, coverageBox(h.shape!,before.active.cell),
+      coverageBox(h.shape!,after.active.cell), reference);
     if (support) {
       support.testContacts = true;
       h.cooperativeCoverage = support;
@@ -937,6 +957,8 @@ function cooperativeCoverageOffer(scene: Scene, h: History, o: NativeObservation
     if (trial) return trial;
     const test = JSON.stringify(['coverage_selection', transportUtilityContext(scene, o, active.ink), active.cell]);
     if (h.guarded.includes(test)) return;
+    const use = coverageUse(scene,h,o,rows,peer,remaining);
+    if (use === 'no-use') return;
     return { ink: active.ink, kind: 'verify_controller_for_cooperative_coverage', score: 0, test,
       coverageSelection: { controls: scene.plates.length, blockedPassages: Object.values(h.gates).filter(gate => !gate.open).length },
       evidence:[o.observation_ref], steps:[{action:address(peer.cell,h.shape!),from:active.cell,actor:active.ink,select:peer.ink}] };
@@ -2375,7 +2397,7 @@ function draft(scene: Scene, h: History, o: NativeObservation): Offer[] {
       let firstEligible = true;
       for (const action of inputs) {
         const direction=h.directions.find(d=>isDirectional(d,action));
-        const test=JSON.stringify([actor.ink,actor.cell,action,'calibration']);
+        const test=calibrationKey(actor,action);
         if(direction || h.guarded.includes(test)) continue;
         const offer = add([{action:command(action),from:actor.cell,actor:actor.ink}],'calibrate_actor_action', (h.directions.length<4?520:0)+(!role?.moved?30:0),test);
         if (!offer) continue;
