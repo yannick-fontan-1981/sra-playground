@@ -1,3 +1,4 @@
+import { cyclesAsChanges, possibleEdits } from './relation-transitions.ts';
 import type { Coherence } from './coherence-library.ts';
 import { review } from './inner-voice-common.ts';
 import { testPersistence, type Intervention } from './selective-dependence.ts';
@@ -144,12 +145,8 @@ export function coverageEdits(
     cycles.some((c, i) => c.length < 2 || new Set(c).size !== c.length || !c.includes(values[i]!))
   )
     return [];
-  const edges = (state: number[]) =>
-    cycles.map((cycle, i) => {
-      const next = state.slice();
-      next[i] = cycle[(cycle.indexOf(state[i]!) + 1) % cycle.length]!;
-      return { axis: i, next, key: next.join(',') };
-    });
+  const changes = cyclesAsChanges(cycles);
+  const edges = (state: number[]) => possibleEdits(state, changes);
   const choices = edges(values).filter((e) => missing.has(e.key));
   return choices.map(({ axis, next, key }) => {
     const left = new Set(missing);

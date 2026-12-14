@@ -1,3 +1,4 @@
+import { cyclesAsChanges, nearestUnmet } from './relation-transitions.ts';
 import { observeIntervention, testPersistence, assessPersistence, type Intervention, type PersistenceTest } from './selective-dependence.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
@@ -110,24 +111,12 @@ function nextValue(factor: Factor, current: number): number {
 
 export function chooseConfiguration(scene: Catalogue): Choice | null {
   const visited = new Set(scene.visited);
-  const unvisited = new Map(scene.cards.filter(card => !visited.has(key(card.values))).map(card => [key(card.values), card]));
-  const queue = [{ values: scene.current, first: null as Pick<Choice, 'factor' | 'expected'> | null, distance: 0 }];
-  const reached = new Set([key(scene.current)]);
-  for (const { values, first, distance } of queue) {
-    const target = unvisited.get(key(values));
-    if (target && first) {
-      const nearestCards = queue.filter(item => item.distance === distance && unvisited.has(key(item.values))).length;
-      return { ...first, target, distance, nearestCards };
-    }
-    for (const [factor, control] of scene.factors.entries()) {
-      const expected = values.map((value, index) => index === factor ? nextValue(control, value) : value);
-      const signature = key(expected);
-      if (reached.has(signature)) continue;
-      reached.add(signature);
-      queue.push({ values: expected, first: first ?? { factor, expected }, distance: distance + 1 });
-    }
-  }
-  return null;
+  const missing = scene.cards.filter(card => !visited.has(key(card.values)));
+  const changes = cyclesAsChanges(scene.factors.map(factor => factor.values));
+  const path = nearestUnmet(scene.current, changes, missing, card => card.values);
+  if (!path) return null;
+  const { axis: factor, expected, target, distance, nearest: nearestCards } = path;
+  return { factor, expected, target, distance, nearestCards };
 }
 
 export function verifyChange(previous: Catalogue, next: Catalogue, expected: readonly number[]): boolean {

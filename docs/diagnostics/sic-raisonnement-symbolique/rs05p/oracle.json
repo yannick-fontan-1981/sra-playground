@@ -1,0 +1,100 @@
+{
+  "base": "c3d97120e",
+  "results": [
+    {
+      "sizes": [
+        2,
+        2
+      ],
+      "exhaustive": true,
+      "count": 32,
+      "edits": 32,
+      "indirect": 4,
+      "ties": 8
+    },
+    {
+      "sizes": [
+        2,
+        3
+      ],
+      "exhaustive": true,
+      "count": 192,
+      "edits": 192,
+      "indirect": 42,
+      "ties": 60
+    },
+    {
+      "sizes": [
+        3,
+        2
+      ],
+      "exhaustive": true,
+      "count": 192,
+      "edits": 192,
+      "indirect": 42,
+      "ties": 60
+    },
+    {
+      "sizes": [
+        2,
+        2,
+        2
+      ],
+      "exhaustive": true,
+      "count": 1024,
+      "edits": 1536,
+      "indirect": 120,
+      "ties": 576
+    },
+    {
+      "sizes": [
+        2,
+        3,
+        2
+      ],
+      "exhaustive": true,
+      "count": 24576,
+      "edits": 36864,
+      "indirect": 3060,
+      "ties": 14496
+    },
+    {
+      "sizes": [
+        4,
+        4
+      ],
+      "exhaustive": false,
+      "count": 1600,
+      "edits": 1288,
+      "indirect": 576,
+      "ties": 533
+    },
+    {
+      "sizes": [
+        3,
+        4,
+        5
+      ],
+      "exhaustive": false,
+      "count": 6000,
+      "edits": 7247,
+      "indirect": 1281,
+      "ties": 3180
+    },
+    {
+      "sizes": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "exhaustive": false,
+      "count": 6400,
+      "edits": 15168,
+      "indirect": 347,
+      "ties": 5168
+    }
+  ]
+}
