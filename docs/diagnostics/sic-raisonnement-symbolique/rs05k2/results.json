@@ -1,0 +1,476 @@
+{
+  "games": [
+    {
+      "code": "COMB",
+      "levels": 6,
+      "actions": 85,
+      "trace": "57da35f793e781db8ff5cfd7112d68d7b69de954b223c9dd79c8b82dba44899d",
+      "tickets": "3bb71927398e864691dec201aa4aa50725db4a98b2057e34e9d58e676e6388a6",
+      "sic": {
+        "wallMs": 38184,
+        "peakKiB": 1210548
+      },
+      "observe": {
+        "wallMs": 43047,
+        "peakKiB": 1308780
+      },
+      "readings": 79,
+      "distinctRoots": 79,
+      "confirmed": 73,
+      "terminal": 6,
+      "sample": {
+        "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:71b21a301a92f194",
+        "command": "ACTION6:38,20",
+        "family": "sic_cover_visible_configurations",
+        "index": 0,
+        "order": 2,
+        "level": 1,
+        "revision": 2,
+        "dependencies": [
+          {
+            "reader": "settings",
+            "source": {
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:a188f019a6b99b2b",
+              "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:71b21a301a92f194",
+              "command": "ACTION1"
+            },
+            "rules": [
+              "C01",
+              "C02",
+              "C08",
+              "C11",
+              "C13",
+              "C24",
+              "C25"
+            ],
+            "supported": [
+              "C08",
+              "C11",
+              "C13",
+              "C24",
+              "C25"
+            ],
+            "independent": [
+              "C01",
+              "C02"
+            ],
+            "withProof": "ACTION6:38,20",
+            "withoutProof": null,
+            "predicts": {
+              "axis": 1,
+              "value": 8,
+              "protect": 0,
+              "retained": 9
+            },
+            "from": 1,
+            "producer": "sic_public_input_exploration"
+          }
+        ],
+        "experiments": [
+          {
+            "domain": "settings",
+            "action": "ACTION6:38,20",
+            "attributed": false
+          }
+        ],
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:e1e3964db8875990",
+        "credit": false,
+        "effects": [
+          {
+            "domain": "settings",
+            "verdict": "confirmed"
+          }
+        ]
+      }
+    },
+    {
+      "code": "TEQU",
+      "levels": 6,
+      "actions": 93,
+      "trace": "3584371315064fd0b5c1f7e3a2602a91899c95198adcf56f396dd113f7bd6271",
+      "tickets": "1aaf52ea186b7b906f61276ad0201a1c439b1c6df63284ad1989a9e963ff4608",
+      "sic": {
+        "wallMs": 65943,
+        "peakKiB": 1616388
+      },
+      "observe": {
+        "wallMs": 79744,
+        "peakKiB": 1659504
+      },
+      "readings": 5,
+      "distinctRoots": 5,
+      "confirmed": 5,
+      "terminal": 0,
+      "sample": {
+        "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:13:frame:2ad83f72e867bd89",
+        "command": "ACTION5",
+        "family": "sic_verify_combined_marks",
+        "index": 0,
+        "order": 13,
+        "level": 2,
+        "revision": 13,
+        "dependencies": [
+          {
+            "reader": "supports",
+            "source": {
+              "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:12:frame:7d36a9a80d09507c",
+              "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:13:frame:2ad83f72e867bd89",
+              "command": "ACTION2"
+            },
+            "rules": [
+              "C01",
+              "C02",
+              "C08",
+              "C11",
+              "C13",
+              "C24",
+              "C25"
+            ],
+            "supported": [
+              "C08",
+              "C11",
+              "C13",
+              "C24",
+              "C25"
+            ],
+            "independent": [
+              "C01",
+              "C02"
+            ],
+            "withProof": "ACTION5",
+            "withoutProof": null,
+            "predicts": {
+              "axis": 2,
+              "value": 5,
+              "protect": 0,
+              "retained": 9
+            },
+            "from": 12,
+            "producer": "sic_verify_combined_marks"
+          }
+        ],
+        "experiments": [
+          {
+            "domain": "supports",
+            "action": "ACTION5",
+            "attributed": false
+          }
+        ],
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:14:frame:6097fff4b323a16f",
+        "credit": false,
+        "effects": [
+          {
+            "domain": "supports",
+            "verdict": "confirmed"
+          }
+        ]
+      }
+    },
+    {
+      "code": "LP85",
+      "levels": 8,
+      "actions": 154,
+      "trace": "da481ae562cf45ac8221d7eaaea57dd79bed80332f901a411fd6cd57db0dd2d5",
+      "tickets": "d8da7edce3ab000af098b8d2281ee7a6983cf7813b4e96536ebe9f3f64204da1",
+      "sic": {
+        "wallMs": 66312,
+        "peakKiB": 1551572
+      },
+      "observe": {
+        "wallMs": 63996,
+        "peakKiB": 1570976
+      },
+      "readings": 3,
+      "distinctRoots": 35,
+      "confirmed": 0,
+      "terminal": 0
+    },
+    {
+      "code": "FITE",
+      "levels": 6,
+      "actions": 64,
+      "trace": "623e7c0db78064539acc56ef34b4c86e39fb3b2ee4ed8ce246d8baba76c1e0f6",
+      "tickets": "aff7cb1aad146dc7e875422b5aeeba6ca1ecf68ed0ca20a8e7b3d9cae479c073",
+      "sic": {
+        "wallMs": 91018,
+        "peakKiB": 1182708
+      },
+      "observe": {
+        "wallMs": 88960,
+        "peakKiB": 1153760
+      },
+      "readings": 0,
+      "distinctRoots": 0,
+      "confirmed": 0,
+      "terminal": 0
+    }
+  ],
+  "cuts": [
+    {
+      "order": 143,
+      "gesture": 36,
+      "level": 8,
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:143:frame:d99131cd6f7e95e0",
+      "removed": {
+        "reader": "sic_learn_scope_effects",
+        "source": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:108:frame:d99131cd6f7e95e0",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:109:frame:d99131cd6f7e95e0",
+          "command": "ACTION6:6,6"
+        },
+        "rules": [
+          "C13"
+        ],
+        "supported": [
+          "C13"
+        ],
+        "independent": [],
+        "withProof": null,
+        "withoutProof": "ACTION6:6,6",
+        "from": 108,
+        "producer": "sic_subset_experiment"
+      },
+      "actual": "ACTION6:31,57",
+      "family": "sic_verify_slot_permutation",
+      "alternate": "ACTION6:6,6",
+      "delta": 1,
+      "priorTickets": "fa50335beed34c903ba1f62bb4812ac62526a3e400410b95e4201f7bb6371f8a",
+      "alternateTrace": "39e67e4191b1f67368381ca91e22500195c0d999d55772f2f57aee6fa063d7be"
+    },
+    {
+      "order": 145,
+      "gesture": 38,
+      "level": 8,
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:145:frame:06efcecaf3a7c32e",
+      "removed": {
+        "reader": "sic_learn_scope_effects",
+        "source": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:125:frame:d99131cd6f7e95e0",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:126:frame:d99131cd6f7e95e0",
+          "command": "ACTION6:30,30"
+        },
+        "rules": [
+          "C13"
+        ],
+        "supported": [
+          "C13"
+        ],
+        "independent": [],
+        "withProof": null,
+        "withoutProof": "ACTION6:30,30",
+        "from": 125,
+        "producer": "sic_subset_experiment"
+      },
+      "actual": "ACTION6:49,24",
+      "family": "sic_verify_slot_permutation",
+      "alternate": "ACTION6:30,30",
+      "delta": 1,
+      "priorTickets": "dad81a0722e8653cd649e035daf5b36043b9094d8f5238247610d15597766229",
+      "alternateTrace": "f69712069b5070d2b2180c460c396825beee5425ecdf62280cb9bb91898800d7"
+    },
+    {
+      "order": 146,
+      "gesture": 39,
+      "level": 8,
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:146:frame:7b9615829b8be7e9",
+      "removed": {
+        "reader": "sic_learn_scope_effects",
+        "source": {
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:142:frame:d99131cd6f7e95e0",
+          "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:143:frame:d99131cd6f7e95e0",
+          "command": "ACTION6:38,53"
+        },
+        "rules": [
+          "C13"
+        ],
+        "supported": [
+          "C13"
+        ],
+        "independent": [],
+        "withProof": null,
+        "withoutProof": "ACTION6:38,53",
+        "from": 142,
+        "producer": "sic_subset_experiment"
+      },
+      "actual": "ACTION6:31,57",
+      "family": "sic_verify_slot_permutation",
+      "alternate": "ACTION6:38,53",
+      "delta": 1,
+      "priorTickets": "e322c96d3e50679a17d14d10fec14b2a9180425751e847b4047c74411bcddef3",
+      "alternateTrace": "5c468c0df9beef29e51edb6a5def329de2ce90bf70af4837c145c99ea1430dc8"
+    }
+  ],
+  "transfer": [
+    {
+      "vertical": false,
+      "runs": [
+        {
+          "mode": "full",
+          "path": [
+            [
+              12,
+              41
+            ],
+            [
+              48,
+              41
+            ]
+          ],
+          "hits": 0,
+          "root": {
+            "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:ab473b9663637932",
+            "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:0832ac672b4fbbb0",
+            "command": "ACTION6:12,41"
+          }
+        },
+        {
+          "mode": "foreign",
+          "path": [
+            [
+              12,
+              41
+            ],
+            [
+              48,
+              41
+            ]
+          ],
+          "hits": 0,
+          "root": {
+            "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:ab473b9663637932",
+            "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:0832ac672b4fbbb0",
+            "command": "ACTION6:12,41"
+          }
+        },
+        {
+          "mode": "root",
+          "path": [
+            [
+              12,
+              41
+            ],
+            [
+              24,
+              41
+            ],
+            [
+              36,
+              41
+            ],
+            [
+              48,
+              41
+            ]
+          ],
+          "hits": 1,
+          "root": {
+            "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:ab473b9663637932",
+            "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:0832ac672b4fbbb0",
+            "command": "ACTION6:12,41"
+          }
+        }
+      ]
+    },
+    {
+      "vertical": true,
+      "runs": [
+        {
+          "mode": "full",
+          "path": [
+            [
+              21,
+              11
+            ],
+            [
+              21,
+              47
+            ]
+          ],
+          "hits": 0,
+          "root": {
+            "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:2fa27d36af2fa40a",
+            "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:5ca34bf31c05564c",
+            "command": "ACTION6:21,11"
+          }
+        },
+        {
+          "mode": "foreign",
+          "path": [
+            [
+              21,
+              11
+            ],
+            [
+              21,
+              47
+            ]
+          ],
+          "hits": 0,
+          "root": {
+            "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:2fa27d36af2fa40a",
+            "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:5ca34bf31c05564c",
+            "command": "ACTION6:21,11"
+          }
+        },
+        {
+          "mode": "root",
+          "path": [
+            [
+              21,
+              11
+            ],
+            [
+              21,
+              23
+            ],
+            [
+              21,
+              35
+            ],
+            [
+              21,
+              47
+            ]
+          ],
+          "hits": 1,
+          "root": {
+            "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:2fa27d36af2fa40a",
+            "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:5ca34bf31c05564c",
+            "command": "ACTION6:21,11"
+          }
+        }
+      ]
+    }
+  ],
+  "physical": [
+    {
+      "omit": [],
+      "used": 12,
+      "credits": 1
+    },
+    {
+      "omit": [
+        1,
+        2,
+        3
+      ],
+      "used": 9,
+      "credits": 1
+    },
+    {
+      "omit": [
+        4
+      ],
+      "used": 11,
+      "credits": 0
+    }
+  ],
+  "failed": [
+    {
+      "code": "COMB",
+      "reason": "level_wall_time_budget",
+      "actions": 84,
+      "levels": 5
+    }
+  ]
+}

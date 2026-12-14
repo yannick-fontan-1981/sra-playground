@@ -2,7 +2,9 @@
 
 **Feuille de route commune du 13 décembre 2026** · [Bilan RS-05K](rs05k/RESULTATS.md) · [28 cohérences](rs04/catalogue.json) · [26 opérations](../sic-causal-111/architecture/fiches.md) · [Expériences de raccordement](../sic-causal-111/architecture/raccordement.md)
 
-**Prochain travail · RS-05K.2.** Retrouver la preuve qui a réellement servi à choisir un geste, même si plusieurs stratégies l’utilisent. Vérifier ce qui change quand on retire cette preuve en conservant exactement le même plateau. Le premier changement de politique visé ensuite concerne les lacunes fonctionnelles sur CWSE, avec CGWL et ESCT en transfert.
+**[K.2 · Résultats](rs05k2/README.md)** · Les trois retraits sur LP85 changent le geste comme prévu. Les 396 gestes et 26 crédits des quatre parcours complets sont conservés en observation. Deux variantes de laboratoire vérifient le transfert causal en mode actif.
+
+**Prochain travail · RS-05K.3.** Séparer C01 et C02, puis éprouver les lacunes fonctionnelles sur CWSE, avec CGWL et ESCT en transfert.
 
 ## K.1 · Fusion réalisée, point de départ mesuré
 

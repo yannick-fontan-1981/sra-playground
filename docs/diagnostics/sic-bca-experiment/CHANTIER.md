@@ -1,6 +1,6 @@
 # BCA · Des attentes locales à une bibliothèque commune
 
-**[Feuille de route commune · RS-05K.1 à K.7](../sic-raisonnement-symbolique/CHANTIER-COMMUN.md)** · Prochaine étape, suivre une preuve de sa première observation au choix qu’elle modifie.
+**[Feuille de route commune · RS-05K.1 à K.7](../sic-raisonnement-symbolique/CHANTIER-COMMUN.md)** · [RS-05K.2 · Trois retraits sur LP85 et deux transferts en laboratoire](../sic-raisonnement-symbolique/rs05k2/README.md). Prochaine étape, dissocier correspondance et complétude.
 
 **Chantier commun du 12 décembre 2026** · [RS-04 · Formuler une supposition avant la recherche](../sic-raisonnement-symbolique/RS-04.md) · [Les 28 conditions de départ](../sic-raisonnement-symbolique/rs04/README.md). Les lots ci-dessous gardent leur valeur historique.
 
