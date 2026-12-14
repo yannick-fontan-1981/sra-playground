@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import { registerHooks } from 'node:module';
 import { controller } from './controller.mjs';
 await import('../rs05m/native.mjs');
-export function install(interpret) {
+export function install(interpret, investigate) {
   const policy = process.env.RS_REUSE ?? 'direct';
   assert.ok(['direct', 'local', 'complete'].includes(policy));
-  const c = controller(policy, interpret);
+  const c = controller(policy, interpret, investigate);
   if (process.env.RS_PROGRESS) {
     const progress = globalThis.captureProgress;
     globalThis.captureProgress = (...args) => {

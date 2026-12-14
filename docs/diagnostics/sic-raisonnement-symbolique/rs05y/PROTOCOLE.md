@@ -1,0 +1,5 @@
+# RS-05Y · Faire varier les contrôles ensemble
+
+À partir de la première vue après crédit, chercher une expérience portant sur un motif inconnu partageant ses indices avec plusieurs contrôles. Observer seulement les commandes déjà exécutées. Prévoir avant chaque essai ce qui distinguerait les explications encore compatibles. Toute différence de pose ou absence de lecture suspend la suite.
+
+Sur SS13 L5, depuis L1, préserver les 275 gestes de V. Départager les modèles compatibles, préciser combien d’autres hypothèses resteraient possibles si les observations historiques de X ne sont pas disponibles en cours de partie. Examiner si le changement de motif a un effet exploitable puis mesurer le crédit. Garder le témoin direct à modèle de mouvement identique. Mesurer les gestes jusqu’au premier essai décisif et jusqu’au crédit séparément. Tester aussi le retrait du retour et une permutation de présentation. Les deux situations du banc sont déjà connues. Aucun transfert indépendant ne peut être revendiqué sur ces deux scènes.

@@ -19,7 +19,7 @@ export function check(view, memory, gateMark, expected, active, rows) {
     return 'actor';
   const center = (shape.pitch ** 2 - 1) / 2;
   const held = (t) => t.center === cargo[center] && shape.mask.every((i) => t.cells[i] === cargo[i]);
-  const loads = [...map].filter(([, t]) => held(t)).map(([n]) => n);
+  const loads = [...map].filter(([, t]) => held(t) || view.extraLoad?.(t)).map(([n]) => n);
   if (loads.length !== expected.loads.length || !loads.every((x) => expected.loads.includes(x)))
     return 'cargo';
   for (const gate of view.model.gates) {
@@ -58,7 +58,7 @@ function compile(shape, active, line, offset = 0) {
   return steps;
 }
 
-export function controller(policy, interpret) {
+export function controller(policy, interpret, investigate) {
   const log = { policy, episodes: [] };
   let memory,
     canTry = false,
@@ -124,7 +124,9 @@ export function controller(policy, interpret) {
     if (!canTry || !memory) return;
     canTry = false;
     gateMark = mark;
-    const view = boundary(rows, memory, mark, occupied, interpret, diagonal);
+    const view =
+      boundary(rows, memory, mark, occupied, interpret, diagonal) ??
+      investigate?.({ memory, rows, o, mark, diagonal, remaining });
     if (!view) return;
     const { model, initial } = view;
     const trace = {
@@ -138,6 +140,11 @@ export function controller(policy, interpret) {
       plans: [],
     };
     log.episodes.push(trace);
+    if (view.advance) {
+      current = { view, cursor: 0, steps: [], trace };
+      trace.stages = [];
+      return;
+    }
     const { free, guaranteed, comparison, other, returnRoute } = alternatives(view, remaining, trace.at);
     trace.search = { expanded: free.expanded, cost: free.cost, other: guaranteed?.expanded };
     if (!free.line) return;
@@ -177,6 +184,19 @@ export function controller(policy, interpret) {
     if (!current) open(o, rows, remaining, mark, occupied, diagonal);
     if (!current) return;
     const { cursor, view, trace } = current;
+    if (view.advance && cursor === current.steps.length) {
+      const phase = view.advance(o, rows, remaining);
+      if (!phase?.line?.length) {
+        trace.stop = phase?.reason ?? 'no continuation';
+        current = undefined;
+        return;
+      }
+      const steps = compile(memory.shape, phase.active, phase.line, cursor);
+      const { line, ...entry } = phase;
+      trace.stages.push({ ...entry, count: steps.length, start: cursor, ref: o.observation_ref });
+      current.steps.push(...steps);
+      trace.cost = current.steps.length;
+    }
     const next = current.steps.find((s) => s.ordinal === cursor);
     if (!next || !allowed(next, rows) || current.steps.at(-1).ordinal + 1 - cursor > remaining) {
       trace.stop = 'unbound';
@@ -208,6 +228,7 @@ export function controller(policy, interpret) {
         o.observation_ref,
         trace.at,
         trace.seed,
+        ...(trace.stages ?? []).flatMap((t) => [t.ref, ...(t.refs ?? [])]),
         ...trace.roles.flatMap((e) => [e.before, e.after]),
         ...trace.executed.slice(-1).map((t) => t.after),
         ...(trace.extension?.observed ?? [])
