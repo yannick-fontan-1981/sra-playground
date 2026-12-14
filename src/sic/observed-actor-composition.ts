@@ -71,7 +71,7 @@ import { mechanismDisposition, type ObservedMechanism } from './mechanism-eviden
 import { lightness, inferFrameRoleGrid, proposeFrameRoles } from './frame-role-hypotheses.ts';
 import { observedCompletionFrame, observedTrackedRegions, projectedMoveBetween } from './completion-evidence.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
-import { confirmRemoteBarrier, type RemotePhaseSample } from './remote-phase-barrier.ts';
+import { closesOnPress, confirmRemoteBarrier, type RemotePhaseSample } from './remote-phase-barrier.ts';
 import { floorComponent, planCargoHandoff } from './relay-cargo-handoff.ts';
 import { commuteHandoff, handoffWorld, resumeHandoff } from './relay-handoff-search.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
@@ -3672,7 +3672,7 @@ function relayField(scene:Scene,h:History,o:NativeObservation,objects:readonly O
         if(hydraulic)continue;
         return;
       }
-      const closedWhenPressed=visible?visible.open!==pressureHeld(scene,control):prior!.closedWhenPressed;
+      const closedWhenPressed=visible?closesOnPress(visible.open,pressureHeld(scene,control)):prior!.closedWhenPressed;
       (h.linkedGateRules??={})[cell]={control,closedWhenPressed};
       gates.push({cell:encode(cell),control:encode(control),closedWhenPressed});
     }
@@ -3680,7 +3680,7 @@ function relayField(scene:Scene,h:History,o:NativeObservation,objects:readonly O
     const ink=h.switches[plate];
     const occupied=pressureHeld(scene,plate);
     gates=observedGates.filter(([,gate])=>gate.accent===ink)
-      .map(([cell,gate])=>({cell:encode(cell),closedWhenPressed:gate.open!==occupied}));
+      .map(([cell,gate])=>({cell:encode(cell),closedWhenPressed:closesOnPress(gate.open,occupied)}));
   }else if((released||controlConstraints)&&bridge){
     gates=observedGates.map(([cell])=>({cell:encode(cell),closedWhenPressed:true}));
   }else if(!bridge&&!phaseControls.length){
@@ -3689,7 +3689,7 @@ function relayField(scene:Scene,h:History,o:NativeObservation,objects:readonly O
     const occupied=scene.actors.some(a=>a.cell===plate)||portable(scene.tiles.get(plate));
     const linked=Object.entries(h.gates).filter(([,gate])=>gate.accent===ink);
     if(!linked.some(([,gate])=>gate.open)||!linked.some(([,gate])=>!gate.open))return;
-    gates=linked.map(([cell,gate])=>({cell:encode(cell),closedWhenPressed:gate.open!==occupied}));
+    gates=linked.map(([cell,gate])=>({cell:encode(cell),closedWhenPressed:closesOnPress(gate.open,occupied)}));
   }
   const floor:number[]=[],water:number[]=[];
   const waterInks:Record<number,number>={};
@@ -7320,7 +7320,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
           const evidence=[...new Set([o.observation_ref,study.initial,...study.proofs.flat(),
             ...(sequence[0]?.passage?.refs??[]),...(sequence[0]?.contact?.refs??[]),...(study.contactResult?[study.contactResult.source,study.contactResult.after]:[]),
             ...(sequence[0]?.reuse?.refs??[]),...(sequence[0]?.corner?.refs??[]),...(study.corner?.tested?[study.corner.tested]:[]),
-            ...(study.inherited?[study.inherited,...study.directions]:[]),...(study.rebound?.refs??[]),
+            ...(study.inherited?[study.inherited,...study.directions]:[]),...(study.rebound?.refs??[]),...(study.phase?.refs??[]),
             ...(study.gates??[]).flatMap(g=>[...(g.group?.proofs??[]),...(g.opened?[g.opened]:[]),...(g.closed?[g.closed]:[])]),
             ...(study.surfaces??[]).flatMap(s=>s.crossed?[s.crossed]:[]),...(study.occluded?[study.occluded]:[]),...(study.later?[study.later.source]:[]),...(study.reflection?[study.reflection]:[])])];
           const kind=study.pending||sequence[0]!.contrast?'compare_visible_motion_hypotheses':'bring_actors_to_joint_destinations';

@@ -36,6 +36,18 @@ import {
   pressureRoute,
   type PressureTest,
 } from './pressure-hypotheses.ts';
+import {
+  mirrorVisible,
+  dispatchPhaseModel,
+  phaseStep,
+  phaseProjection,
+  phaseObjective,
+  testImpulse,
+  phaseTest,
+  recordPhase,
+  type PhaseEvidence,
+  type PhaseTest,
+} from './motion-phase.ts';
 import { expectationFor } from './expected-coherences.ts';
 import { review } from './inner-voice-common.ts';
 import type { Forecast } from './inner-voice-rivals.ts';
@@ -82,6 +94,8 @@ export type MotionInstruction = {
   selection: boolean;
   trial?: ReleaseTrial;
   pressure?: PressureTest;
+  phaseTest?: PhaseTest;
+  impulse?: number;
   tracked?: { before: number[]; after: number[]; kind?: ReturnType<typeof subjectChange> };
   corner?: CornerTest;
   contact?: ContactTrial;
@@ -92,6 +106,7 @@ export type MotionInstruction = {
 };
 export type MotionStudy = {
   gates?: MotionGate[];
+  phase?: PhaseEvidence;
   surfaces?: { control: number; cell: number; source: string; pixels: number[]; crossed?: string }[];
   release?: NonNullable<ReturnType<typeof observeRelease>>;
   inherited?: string;
@@ -232,7 +247,7 @@ function modelFor(m: MotionStudy, roles: MotionModel[], actor?: number, input?: 
     gates: (m.gates ?? []).map((g) => ({
       cell: g.cell,
       control: g.control,
-      closedWhenPressed: false,
+      closedWhenPressed: !!g.inverse,
       ...(g.group ? { opensWhen: (p: RelayState) => agreedOpen(g.group!, p) } : {}),
     })),
     plate: null,
@@ -245,6 +260,7 @@ function modelFor(m: MotionStudy, roles: MotionModel[], actor?: number, input?: 
     requireExposedProjection: !!m.occluded,
     refuted: new Set(m.rejected),
   };
+  dispatchPhaseModel(m, base, actor === undefined);
   for (const s of m.surfaces ?? [])
     base.gates.push({ cell: s.cell, control: s.control, closedWhenPressed: false });
   const mobile = m.passage?.subjects ?? m.rebound;
@@ -324,6 +340,8 @@ const contours = (m: MotionStudy, rows: NativeRows, targets: number[]) =>
   );
 export function admitMotion(m: MotionStudy, s: MotionInstruction, rows: NativeRows) {
   const p = readMotion(m, rows);
+  if (m.phase?.mirror && !mirrorVisible(m, rows, m.position.state.reflectors[0]!, m.position.state.actors))
+    return false;
   if (s.tracked && p?.state.subjects?.join() !== s.tracked.before.join()) return false;
   if (s.passage?.beforeSubjects && p?.state.subjects?.join() !== s.passage.beforeSubjects.join())
     return false;
@@ -446,14 +464,19 @@ export async function nextMotion(
     m,
     m.candidates.map((cs) => cs[0]!),
   );
-  if (model.gates.length > 1) model.guidingControls = model.gates.map((g) => g.control!);
+  if (m.phase) {
+    const test = phaseStep(m, model) ?? phaseProjection(m, model);
+    if (test) return issueMotion(m, o, rows, remaining, model, [test]);
+    if (m.phase.pending || (m.phase.mirror && !m.reflection)) return;
+  }
+  if (!m.phase && model.gates.length > 1) model.guidingControls = model.gates.map((g) => g.control!);
   const turn = !m.pending && challengeExchange(m, o, rows, model);
   if (turn) return [turn];
   let route: RelayStep[] | undefined;
   if (!m.pending) {
     const search = () =>
       findRelayPlan(model, state, {
-        objective: frontier(model, state, m.gates ?? [], source),
+        objective: phaseObjective(m) ?? frontier(model, state, m.gates ?? [], source),
         maxNodes: 48000,
         singleStep: true,
         yieldControl: execution?.yieldControl ?? (async () => {}),
@@ -678,13 +701,13 @@ function issueMotion(
       input = m.pending?.input ?? step!.action;
     if (!o.available_action_refs.includes(input)) break;
     const reflected =
-      input === (m.corner?.trigger ?? 'ACTION5')
+      input === (m.phase?.mirror?.trigger ?? m.corner?.trigger ?? 'ACTION5')
         ? model
           ? projectRelayReflection({ ...model, trigger: input }, before, actor)
           : step
         : undefined;
     if (
-      input === (m.corner?.trigger ?? 'ACTION5') &&
+      input === (m.phase?.mirror?.trigger ?? m.corner?.trigger ?? 'ACTION5') &&
       (!reflected || i || !contours(m, rows, reflected.projected))
     )
       break;
@@ -726,7 +749,16 @@ function issueMotion(
       pressure = tests[0]!;
       if (tests.length > 1) pressure.peers = tests.slice(1);
     }
-    const release = changes.find((g) => coveredMotionSite(before, g.control) && (!g.group || g.group.open));
+    const reverse = changes.find(
+      (g) => g.inverse && !m.phase?.confirmed.includes(g.cell) && !m.phase?.mirror,
+    );
+    const probe = reverse && step && i === 0 ? phaseTest(m, reverse, rows, step) : undefined;
+    if (reverse && !probe) break;
+    const impulse = m.phase?.mirror && step && step.before.reflectors[0] !== step.after.reflectors[0];
+    if (impulse && (i || !testImpulse(m, step!))) break;
+    const release = changes.find(
+      (g) => !g.inverse && coveredMotionSite(before, g.control) && (!g.group || g.group.open),
+    );
     if (release && (i || (changes.length !== 1 && !pressure))) break;
     const changeKind = m.rebound && step && subjectChange(step);
     const trial = release && releaseTrial(m, release, input);
@@ -736,6 +768,8 @@ function issueMotion(
       input,
       ...(trial ? { trial } : {}),
       ...(pressure ? { pressure } : {}),
+      ...(probe ? { phaseTest: probe } : {}),
+      ...(impulse ? { impulse: step!.after.reflectors[0]! } : {}),
       ...(m.rebound
         ? {
             tracked: {
@@ -750,7 +784,7 @@ function issueMotion(
       expected,
       selection: false,
       forecasts,
-      contrast: uncertain,
+      contrast: uncertain || !!probe || !!impulse,
       targets: reflected?.projected ?? [],
       from,
       to,
@@ -772,6 +806,11 @@ function readReturn(m: MotionStudy, s: MotionInstruction, rows: NativeRows) {
   const t = s.contact;
   if (!t || t.cost !== 1) {
     const p = readMotion(m, rows);
+    if (m.phase?.mirror) {
+      const pivot = s.impulse ?? m.position.state.reflectors[0]!;
+      if (!p || !mirrorVisible(m, rows, pivot, p.state.actors) || pose(p) !== s.expected) return {};
+      p.state.reflectors = [pivot];
+    }
     if (s.tracked && p?.state.subjects?.join() !== s.tracked.after.join()) return {};
     if (
       s.passage &&
@@ -1052,6 +1091,9 @@ export function recordMotion(
     for (const site of m.surfaces ?? []) {
       if (p.state.actors.includes(site.cell) && !site.crossed) site.crossed = after;
     }
+  if (!m.suspended && s.phaseTest && !recordPhase(m, s.phaseTest, s.actor, p.state, rows, a))
+    m.suspended = true;
+  if (!m.suspended && m.phase && (s.impulse || s.targets.length)) m.phase.refs.push(before, after);
   if (!m.suspended && pressure && !recordPressure(m, pressure, p.state, rows, after)) m.suspended = true;
   if (!m.suspended && s.contact && effect && m.corner) {
     m.contactResult = { source: before, after, outcome: effect, gateOpened: !!test };
@@ -1069,7 +1111,7 @@ export function recordMotion(
       if (gate.group) continue;
       const held = coveredMotionSite(p.state, gate.control);
       if (held === coveredMotionSite(m.position.state, gate.control)) continue;
-      if (held) gate.opened = after;
+      if (held !== !!gate.inverse) gate.opened = after;
       else {
         gate.closed = after;
         delete gate.opened;

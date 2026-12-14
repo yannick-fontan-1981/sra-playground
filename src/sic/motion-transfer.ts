@@ -1,3 +1,4 @@
+import { closesOnPress } from './remote-phase-barrier.ts';
 import { expectationFor } from './expected-coherences.ts';
 import type { SubjectMemory } from './motion-subjects.ts';
 import {
@@ -88,6 +89,7 @@ export type MotionGate = {
   source: string;
   group?: PressureGroup;
   initiallyOpen?: true;
+  inverse?: true;
   opened?: string;
   closed?: string;
 };
@@ -207,7 +209,10 @@ export function transferMotion(
   for (const { controls, cell, rim, accent, open } of candidates) {
     const control = controls[0]!;
     const group = controls.length > 1 ? groupFor(controls, state, open, source) : undefined;
-    if (controls.length === 1 ? open !== coveredMotionSite(state, control) : !group) return;
+    const inverse = controls.length === 1 && closesOnPress(open, coveredMotionSite(state, control));
+    // An initially covered control can obscure its occupant. Do not infer
+    // a reversed relation from a closed passage and an ambiguous weight.
+    if ((inverse && !open) || (controls.length > 1 && !group)) return;
     relations.push({
       cell,
       control,
@@ -215,6 +220,7 @@ export function transferMotion(
       accent,
       source,
       ...(open ? { initiallyOpen: true as const } : {}),
+      ...(inverse ? { inverse: true as const } : {}),
       ...(group ? { group } : {}),
     });
   }
@@ -276,6 +282,7 @@ export function transferMotion(
     directions: [...memory.directions],
     rejected: [],
     gates: relations,
+    ...(relations.some((g) => g.inverse) ? { phase: { refs: [source], confirmed: [] } } : {}),
     ...(surfaces.length ? { surfaces } : {}),
     inherited: memory.boundary,
     ...(memory.subjects ? { subjectMemory: memory.subjects } : {}),
@@ -307,7 +314,7 @@ export function gateMatches(m: MotionStudy, p: RelayState, rows: NativeRows, pro
       if (weighted(p, gate.cell)) return g.open && agreedOpen(g, p);
       return visibleGate(m, gate, rows) === g.open;
     }
-    const held = coveredMotionSite(p, gate.control);
+    const held = coveredMotionSite(p, gate.control) !== !!gate.inverse;
     if (coveredMotionSite(p, gate.cell))
       return held && !!(gate.opened || (gate.initiallyOpen && !gate.closed));
     return visibleGate(m, gate, rows) === held;

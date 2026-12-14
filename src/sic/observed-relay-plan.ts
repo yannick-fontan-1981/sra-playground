@@ -34,6 +34,7 @@ export type RelayModel = {
   activeActor?: number;
   linkedControls?: boolean;
   actorPiston?:boolean;
+  transmitToReflector?:boolean;
   observedPistons?: Readonly<Record<number,number>>;
   sinkingSubjects?:boolean;
   observedLoadSupport?:boolean;
@@ -122,9 +123,12 @@ function shift(m:RelayModel,before:RelayState,moves:ReadonlyMap<number,number>,s
       if(!m.actorPiston||index<0)return;
       const next=gate.cell+axis;
       let end=next;
-      while(after.loads.includes(end))end+=axis;
+      while(after.loads.includes(end)||(m.transmitToReflector&&after.reflectors.includes(end)))end+=axis;
       if(blocked(m,after,end)||occupied(after,end)||!stands(m,after,end))return;
-      if(next!==end)after.loads[after.loads.indexOf(next)]=end;
+      for(let cell=end-axis;cell!==gate.cell;cell-=axis){
+        const pieces=after.loads.includes(cell)?after.loads:after.reflectors;
+        pieces[pieces.indexOf(cell)]=cell+axis;
+      }
       after.actors[index]=next;
       continue;
     }
