@@ -82,7 +82,9 @@
 
 **[RS-07E · Repli exécuté](rs07e/README.md)** · Le retrait local est confirmé par la commande finale sur les deux premières divergences. CONN L1 demande 29 gestes au lieu de 8 et UPST 19 au lieu de 18. Les gains sont communs aux conditions, déjà présents avant la migration.
 
-**Priorité · RS-07F** · Mesurer l’effet de C21 et C28 sur la commande finale de préparation. Reprendre HOLE et TEQU là où U a identifié une préparation nécessaire. Distinguer la suspension du lecteur, la réponse des autres stratégies et le coût au crédit. Vérifier le lien entre une condition absente et la préparation choisie.
+**[RS-07F · Retrait de la préparation](rs07f/README.md)** · TEQU L1 coûte 57 gestes avec retrait au lieu de 8 et HOLE 6 au lieu de 5. Sur HOLE, la stratégie de repli a bien préparé la couleur. La prochaine commande répète cette sélection.
+
+**Priorité · RS-07G** · Vérifier si une stratégie peut reconnaître une sélection réalisée par une autre, lier C09 au retour réel et éviter de la répéter sur HOLE. Conserver les contrôles de légende, de cible et de continuité. Contrôler le cas où le geste étranger change autre chose.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 
