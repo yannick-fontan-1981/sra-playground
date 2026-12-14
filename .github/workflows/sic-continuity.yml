@@ -13,7 +13,66 @@ concurrency:
   group: sic-continuity-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 jobs:
+  scope:
+    name: Classify delivery scope
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      route: ${{ steps.scope.outputs.route }}
+      codes: ${{ steps.scope.outputs.codes }}
+      sha: ${{ steps.scope.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - id: scope
+        run: node scripts/classify-game-integration.mjs --output new-game-scope.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: continuity-delivery-scope-${{ github.sha }}
+          path: new-game-scope.json
+          if-no-files-found: error
+          retention-days: 7
+  new-game:
+    name: New game compilation and initial load
+    needs: scope
+    if: needs.scope.outputs.route == 'new-game'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Compile the delivered site
+        # Compile the tracked source without regenerating unrelated SIC reviews.
+        run: |
+          npm run typecheck
+          node scripts/prepare-python.mjs
+          node node_modules/vite/bin/vite.js build
+      - name: Verify category and initial native load only
+        env:
+          NEW_GAME_CODES: ${{ needs.scope.outputs.codes }}
+        run: node scripts/check-new-game-integration.mjs "$NEW_GAME_CODES"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: new-game-integration-${{ github.sha }}
+          path: new-game-initial-load.json
+          if-no-files-found: error
+          retention-days: 7
   history:
+    needs: scope
+    if: needs.scope.outputs.route == 'full'
     runs-on: ubuntu-24.04
     timeout-minutes: 6
     outputs:
@@ -31,6 +90,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/sic-replay-reuse.mjs find continuity
   contracts:
+    needs: scope
+    if: needs.scope.outputs.route == 'full'
     name: TypeScript and continuity contracts
     runs-on: ubuntu-24.04
     # The previous complete setup/typecheck/unit-test phase took under four minutes.
@@ -79,7 +140,8 @@ jobs:
       - run: node --test tests/sic-workshop-phase-continuity-evidence.test.mjs tests/sic-workshop-phase-continuity-contract.test.mjs tests/sic-workshop-phase-real-continuity.test.mjs tests/sic-continuity-workshop-gate.test.mjs
 
   cohort-replays:
-    needs: history
+    needs: [scope, history]
+    if: needs.scope.outputs.route == 'full'
     name: Continuity / ${{ matrix.name }}
     runs-on: ubuntu-24.04
     # Historical cohorts took up to 2m13s; retain room for WA30 and runner variance.
@@ -185,7 +247,8 @@ jobs:
           retention-days: 7
 
   observed-actor-campaigns:
-    needs: history
+    needs: [scope, history]
+    if: needs.scope.outputs.route == 'full'
     name: Complete actor campaign / ${{ matrix.game }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -240,35 +303,57 @@ jobs:
 
   executed-series:
     name: Executed series and final reconciliation
-    needs: [contracts, cohort-replays, observed-actor-campaigns]
+    needs: [scope, new-game, contracts, cohort-replays, observed-actor-campaigns]
     if: always()
     runs-on: ubuntu-24.04
     # Only artifact checks and deterministic physical verification run here.
     timeout-minutes: 5
     steps:
-      - name: Require successful contracts and every replay
+      - name: Require the actual checks for this delivery scope
         env:
+          SCOPE_RESULT: ${{ needs.scope.result }}
+          ROUTE: ${{ needs.scope.outputs.route }}
+          NEW_GAME_RESULT: ${{ needs.new-game.result }}
           CONTRACTS_RESULT: ${{ needs.contracts.result }}
           ACTOR_CAMPAIGNS_RESULT: ${{ needs.observed-actor-campaigns.result }}
           REPLAYS_RESULT: ${{ needs.cohort-replays.result }}
         run: |
-          test "$CONTRACTS_RESULT" = success
-          test "$REPLAYS_RESULT" = success
-          test "$ACTOR_CAMPAIGNS_RESULT" = success
+          test "$SCOPE_RESULT" = success
+          case "$ROUTE" in
+            new-game)
+              test "$NEW_GAME_RESULT" = success
+              test "$CONTRACTS_RESULT" = skipped
+              test "$REPLAYS_RESULT" = skipped
+              test "$ACTOR_CAMPAIGNS_RESULT" = skipped
+              echo 'New-game delivery: compilation, category and initial load passed; no SIC campaign ran.'
+              ;;
+            full)
+              test "$NEW_GAME_RESULT" = skipped
+              test "$CONTRACTS_RESULT" = success
+              test "$REPLAYS_RESULT" = success
+              test "$ACTOR_CAMPAIGNS_RESULT" = success
+              ;;
+            *) echo 'Missing or invalid delivery classification.'; exit 1 ;;
+          esac
       - uses: actions/checkout@v4
+        if: needs.scope.outputs.route == 'full'
         with:
           ref: ${{ github.sha }}
       - uses: actions/setup-node@v4
+        if: needs.scope.outputs.route == 'full'
         with:
           node-version: 24
           cache: npm
       - run: npm ci
+        if: needs.scope.outputs.route == 'full'
       - uses: actions/download-artifact@v4
+        if: needs.scope.outputs.route == 'full'
         with:
           pattern: sic-continuity-${{ github.sha }}-*
           path: continuity
           merge-multiple: true
       - name: Verify the complete cohort set and matching source revision
+        if: needs.scope.outputs.route == 'full'
         run: |
           node --input-type=module <<'NODE'
           import assert from 'node:assert/strict';
@@ -325,3 +410,4 @@ jobs:
           }
           NODE
       - run: npm run test:sic-continuity -- continuity/*.jsonl
+        if: needs.scope.outputs.route == 'full'
