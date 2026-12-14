@@ -1,0 +1,1974 @@
+{
+  "summary": {
+    "trace": "e3419ba179db97e57c5b63bb515e7d7abca1991678dda6866b40201496c43a99",
+    "levels": 6,
+    "actions": 167,
+    "issued": 167,
+    "consumed": 167,
+    "carried": 100,
+    "arrivalMatches": 84,
+    "informedMatches": 94,
+    "judgmentMatches": 94,
+    "disagreements": [
+      105,
+      113,
+      125,
+      147,
+      155,
+      167
+    ],
+    "releases": 17,
+    "confirmed": 11,
+    "nextPickup": 11,
+    "contradicted": 1,
+    "terminal": 5
+  },
+  "events": [
+    {
+      "step": 20,
+      "level": 2,
+      "kind": "sequential",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:20:frame:d4abda752e9c09b0",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION2",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:20:frame:d4abda752e9c09b0",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "object_verified_at_the_new_carrier_position",
+      "credit": false
+    },
+    {
+      "step": 21,
+      "level": 2,
+      "kind": "sequential",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:21:frame:743a5382bc17fc40",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION2",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:21:frame:743a5382bc17fc40",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "object_verified_at_the_new_carrier_position",
+      "credit": false
+    },
+    {
+      "step": 22,
+      "level": 2,
+      "kind": "sequential",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:22:frame:7c1b6cbdadc3f64b",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION2",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:22:frame:7c1b6cbdadc3f64b",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "object_verified_at_the_new_carrier_position",
+      "credit": false
+    },
+    {
+      "step": 23,
+      "level": 2,
+      "kind": "sequential",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:23:frame:d78eaa390d045038",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION4",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:23:frame:d78eaa390d045038",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "object_verified_at_the_new_carrier_position",
+      "credit": false
+    },
+    {
+      "step": 24,
+      "level": 2,
+      "kind": "sequential",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:24:frame:bbddf2f98cf0ea06",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION4",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:24:frame:bbddf2f98cf0ea06",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "carrier_crossed_and_object_appeared_at_receiver",
+      "credit": false
+    },
+    {
+      "step": 25,
+      "level": 2,
+      "kind": "sequential",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:25:frame:dfb281526d6622a9",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION5",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:25:frame:dfb281526d6622a9",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "release",
+      "informed": "release",
+      "decision": "release",
+      "actual": "release",
+      "receipt": "object_preserved_in_its_receiver",
+      "credit": false,
+      "nextPickup": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:29:frame:2902566bc04b0871"
+    },
+    {
+      "step": 29,
+      "level": 2,
+      "kind": "sequential",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:29:frame:2902566bc04b0871",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION4",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:29:frame:2902566bc04b0871",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "object_verified_at_the_new_carrier_position",
+      "credit": false
+    },
+    {
+      "step": 30,
+      "level": 2,
+      "kind": "sequential",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:30:frame:854ea1b61c9c7d10",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION4",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:30:frame:854ea1b61c9c7d10",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "carrier_crossed_and_object_appeared_at_receiver",
+      "credit": false
+    },
+    {
+      "step": 31,
+      "level": 2,
+      "kind": "sequential",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:31:frame:7ca3a7daff85051e",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION5",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:31:frame:7ca3a7daff85051e",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "release",
+      "informed": "release",
+      "decision": "release",
+      "actual": "release",
+      "credit": true
+    },
+    {
+      "step": 36,
+      "level": 3,
+      "kind": "sequential",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:36:frame:c34a0178c7114924",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION2",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:36:frame:c34a0178c7114924",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "object_verified_at_the_new_carrier_position",
+      "credit": false
+    },
+    {
+      "step": 37,
+      "level": 3,
+      "kind": "sequential",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:37:frame:d94a163d3604008a",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION2",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:37:frame:d94a163d3604008a",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "object_verified_at_the_new_carrier_position",
+      "credit": false
+    },
+    {
+      "step": 38,
+      "level": 3,
+      "kind": "sequential",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:38:frame:083ccf47ab41e3d2",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION4",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:38:frame:083ccf47ab41e3d2",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "object_verified_at_the_new_carrier_position",
+      "credit": false
+    },
+    {
+      "step": 39,
+      "level": 3,
+      "kind": "sequential",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:39:frame:d18089796e4aed86",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION4",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:39:frame:d18089796e4aed86",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "carrier_crossed_and_object_appeared_at_receiver",
+      "credit": false
+    },
+    {
+      "step": 40,
+      "level": 3,
+      "kind": "sequential",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:40:frame:52e1e6dfe6eebb06",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION5",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:40:frame:52e1e6dfe6eebb06",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "release",
+      "informed": "release",
+      "decision": "release",
+      "actual": "release",
+      "receipt": "object_preserved_in_its_receiver",
+      "credit": false,
+      "nextPickup": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:44:frame:906163796931c976"
+    },
+    {
+      "step": 44,
+      "level": 3,
+      "kind": "sequential",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:44:frame:906163796931c976",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION4",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:44:frame:906163796931c976",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "object_verified_at_the_new_carrier_position",
+      "credit": false
+    },
+    {
+      "step": 45,
+      "level": 3,
+      "kind": "sequential",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:45:frame:42435e09b8832146",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION4",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:45:frame:42435e09b8832146",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "carrier_crossed_and_object_appeared_at_receiver",
+      "credit": false
+    },
+    {
+      "step": 46,
+      "level": 3,
+      "kind": "sequential",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:46:frame:20e733db8339dde5",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION5",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:46:frame:20e733db8339dde5",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "release",
+      "informed": "release",
+      "decision": "release",
+      "actual": "release",
+      "credit": true
+    },
+    {
+      "step": 50,
+      "level": 4,
+      "kind": "sequential",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:50:frame:d5aa261611f5039e",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION2",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:50:frame:d5aa261611f5039e",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "object_verified_at_the_new_carrier_position",
+      "credit": false
+    },
+    {
+      "step": 51,
+      "level": 4,
+      "kind": "sequential",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:51:frame:31f9c9888a3b7005",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION2",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:51:frame:31f9c9888a3b7005",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "object_verified_at_the_new_carrier_position",
+      "credit": false
+    },
+    {
+      "step": 52,
+      "level": 4,
+      "kind": "sequential",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:52:frame:b26fdbb29a25fc0d",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION2",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:52:frame:b26fdbb29a25fc0d",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "object_verified_at_the_new_carrier_position",
+      "credit": false
+    },
+    {
+      "step": 53,
+      "level": 4,
+      "kind": "sequential",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:53:frame:ab0e0948d6c7acd3",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION2",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:53:frame:ab0e0948d6c7acd3",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "object_verified_at_the_new_carrier_position",
+      "credit": false
+    },
+    {
+      "step": 54,
+      "level": 4,
+      "kind": "sequential",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:54:frame:5396cf5f107cb69b",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION2",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:54:frame:5396cf5f107cb69b",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "object_verified_at_the_new_carrier_position",
+      "credit": false
+    },
+    {
+      "step": 55,
+      "level": 4,
+      "kind": "sequential",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:55:frame:b337cd24790fec03",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION2",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:55:frame:b337cd24790fec03",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "object_verified_at_the_new_carrier_position",
+      "credit": false
+    },
+    {
+      "step": 56,
+      "level": 4,
+      "kind": "sequential",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:56:frame:7b8facf882a9f055",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION4",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:56:frame:7b8facf882a9f055",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "object_verified_at_the_new_carrier_position",
+      "credit": false
+    },
+    {
+      "step": 57,
+      "level": 4,
+      "kind": "sequential",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:57:frame:4e041b2081bde1cd",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION4",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:57:frame:4e041b2081bde1cd",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "carrier_crossed_and_object_appeared_at_receiver",
+      "credit": false
+    },
+    {
+      "step": 58,
+      "level": 4,
+      "kind": "sequential",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:58:frame:59ff323fd1faf39e",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION5",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:58:frame:59ff323fd1faf39e",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "release",
+      "informed": "release",
+      "decision": "release",
+      "actual": "release",
+      "receipt": "object_preserved_in_its_receiver",
+      "credit": false,
+      "nextPickup": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:62:frame:237cd67d1987b85f"
+    },
+    {
+      "step": 62,
+      "level": 4,
+      "kind": "sequential",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:62:frame:237cd67d1987b85f",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION4",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:62:frame:237cd67d1987b85f",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "object_verified_at_the_new_carrier_position",
+      "credit": false
+    },
+    {
+      "step": 63,
+      "level": 4,
+      "kind": "sequential",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:63:frame:7e63b7061492f023",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION4",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:63:frame:7e63b7061492f023",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "carrier_crossed_and_object_appeared_at_receiver",
+      "credit": false
+    },
+    {
+      "step": 64,
+      "level": 4,
+      "kind": "sequential",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:64:frame:bb033428c974eca1",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION5",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:64:frame:bb033428c974eca1",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "release",
+      "informed": "release",
+      "decision": "release",
+      "actual": "release",
+      "credit": true
+    },
+    {
+      "step": 68,
+      "level": 5,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:68:frame:59c53bd342098a28",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION2",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:68:frame:59c53bd342098a28",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "actor_and_cargo_positions_confirmed",
+      "credit": false
+    },
+    {
+      "step": 69,
+      "level": 5,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:69:frame:2db036ee69730bb2",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION2",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:68:frame:59c53bd342098a28",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "actor_and_cargo_positions_confirmed",
+      "credit": false
+    },
+    {
+      "step": 70,
+      "level": 5,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:70:frame:5fae875968d37b18",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION2",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:68:frame:59c53bd342098a28",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "actor_and_cargo_positions_confirmed",
+      "credit": false
+    },
+    {
+      "step": 71,
+      "level": 5,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:71:frame:bc8e40e4726d3ac9",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION2",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:68:frame:59c53bd342098a28",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "actor_and_cargo_positions_confirmed",
+      "credit": false
+    },
+    {
+      "step": 72,
+      "level": 5,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:72:frame:1f2d31be51e83e29",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION2",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:68:frame:59c53bd342098a28",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "actor_and_cargo_positions_confirmed",
+      "credit": false
+    },
+    {
+      "step": 73,
+      "level": 5,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:73:frame:8dd58b107590bf60",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION2",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:68:frame:59c53bd342098a28",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "actor_and_cargo_positions_confirmed",
+      "credit": false
+    },
+    {
+      "step": 74,
+      "level": 5,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:74:frame:1ccf46e417a740b1",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION4",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:68:frame:59c53bd342098a28",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "actor_and_cargo_positions_confirmed",
+      "credit": false
+    },
+    {
+      "step": 75,
+      "level": 5,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:75:frame:25ead3083a5fc011",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION4",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:68:frame:59c53bd342098a28",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "actor_and_cargo_positions_confirmed",
+      "credit": false
+    },
+    {
+      "step": 76,
+      "level": 5,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:76:frame:9748c1ab856905a0",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION5",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:68:frame:59c53bd342098a28",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "release",
+      "informed": "release",
+      "decision": "release",
+      "actual": "release",
+      "receipt": "animated_reset_identified_an_unsafe_pair",
+      "credit": false
+    },
+    {
+      "step": 84,
+      "level": 5,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:84:frame:4eca2af88adfc290",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION1",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:84:frame:4eca2af88adfc290",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "actor_and_cargo_positions_confirmed",
+      "credit": false
+    },
+    {
+      "step": 85,
+      "level": 5,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:85:frame:2027eacac5501da5",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION1",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:84:frame:4eca2af88adfc290",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "actor_and_cargo_positions_confirmed",
+      "credit": false
+    },
+    {
+      "step": 86,
+      "level": 5,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:86:frame:024fb6bdabdcf7a8",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION1",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:84:frame:4eca2af88adfc290",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "actor_and_cargo_positions_confirmed",
+      "credit": false
+    },
+    {
+      "step": 87,
+      "level": 5,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:87:frame:bbd5c93c47491b48",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION1",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:84:frame:4eca2af88adfc290",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "actor_and_cargo_positions_confirmed",
+      "credit": false
+    },
+    {
+      "step": 88,
+      "level": 5,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:88:frame:033a35fc5802964f",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION1",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:84:frame:4eca2af88adfc290",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "actor_and_cargo_positions_confirmed",
+      "credit": false
+    },
+    {
+      "step": 89,
+      "level": 5,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:89:frame:f16eb17a5a4b6c03",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION1",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:84:frame:4eca2af88adfc290",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "actor_and_cargo_positions_confirmed",
+      "credit": false
+    },
+    {
+      "step": 90,
+      "level": 5,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:90:frame:9725ae879a43777b",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION4",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:84:frame:4eca2af88adfc290",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "actor_and_cargo_positions_confirmed",
+      "credit": false
+    },
+    {
+      "step": 91,
+      "level": 5,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:91:frame:e5f0147628685fb7",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION4",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:84:frame:4eca2af88adfc290",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "actor_and_cargo_positions_confirmed",
+      "credit": false
+    },
+    {
+      "step": 92,
+      "level": 5,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:92:frame:ccd9d216095aaea4",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION5",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:84:frame:4eca2af88adfc290",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "release",
+      "informed": "release",
+      "decision": "release",
+      "actual": "release",
+      "receipt": "release_in_matching_berth_observed",
+      "credit": false,
+      "nextPickup": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:97:frame:59c53bd342098a28"
+    },
+    {
+      "step": 97,
+      "level": 5,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:97:frame:59c53bd342098a28",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION2",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:97:frame:59c53bd342098a28",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "actor_and_cargo_positions_confirmed",
+      "credit": false
+    },
+    {
+      "step": 98,
+      "level": 5,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:98:frame:2db036ee69730bb2",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION2",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:97:frame:59c53bd342098a28",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "actor_and_cargo_positions_confirmed",
+      "credit": false
+    },
+    {
+      "step": 99,
+      "level": 5,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:99:frame:5fae875968d37b18",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION2",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:97:frame:59c53bd342098a28",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "actor_and_cargo_positions_confirmed",
+      "credit": false
+    },
+    {
+      "step": 100,
+      "level": 5,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:100:frame:bc8e40e4726d3ac9",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION2",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:97:frame:59c53bd342098a28",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "actor_and_cargo_positions_confirmed",
+      "credit": false
+    },
+    {
+      "step": 101,
+      "level": 5,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:101:frame:1f2d31be51e83e29",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION4",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:97:frame:59c53bd342098a28",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "actor_and_cargo_positions_confirmed",
+      "credit": false
+    },
+    {
+      "step": 102,
+      "level": 5,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:102:frame:571bce061b466716",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION4",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:97:frame:59c53bd342098a28",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "actor_and_cargo_positions_confirmed",
+      "credit": false
+    },
+    {
+      "step": 103,
+      "level": 5,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:103:frame:a2eeb5fd13149aeb",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION4",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:97:frame:59c53bd342098a28",
+      "possible": [
+        "deposit",
+        "unsafe-0"
+      ],
+      "arrival": "release",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "actor_and_cargo_positions_confirmed",
+      "credit": false
+    },
+    {
+      "step": 104,
+      "level": 5,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:104:frame:7909c1e4adddd449",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION4",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:97:frame:59c53bd342098a28",
+      "possible": [
+        "deposit",
+        "unsafe-0"
+      ],
+      "arrival": "release",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "actor_and_cargo_positions_confirmed",
+      "credit": false
+    },
+    {
+      "step": 105,
+      "level": 5,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:105:frame:da7cbd3d39c13af6",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION5",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:97:frame:59c53bd342098a28",
+      "possible": [
+        "deposit",
+        "unsafe-0"
+      ],
+      "arrival": "release",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "release",
+      "receipt": "release_in_matching_berth_observed",
+      "credit": false,
+      "nextPickup": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:107:frame:d64e3885fa103594"
+    },
+    {
+      "step": 107,
+      "level": 5,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:107:frame:d64e3885fa103594",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION2",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:107:frame:d64e3885fa103594",
+      "possible": [
+        "deposit",
+        "unsafe-0"
+      ],
+      "arrival": "release",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "actor_and_cargo_positions_confirmed",
+      "credit": false
+    },
+    {
+      "step": 108,
+      "level": 5,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:108:frame:51197a786b134790",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION2",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:107:frame:d64e3885fa103594",
+      "possible": [
+        "deposit",
+        "unsafe-0"
+      ],
+      "arrival": "release",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "actor_and_cargo_positions_confirmed",
+      "credit": false
+    },
+    {
+      "step": 109,
+      "level": 5,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:109:frame:f6da07cd1f871032",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION3",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:107:frame:d64e3885fa103594",
+      "possible": [
+        "deposit",
+        "unsafe-0"
+      ],
+      "arrival": "release",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "actor_and_cargo_positions_confirmed",
+      "credit": false
+    },
+    {
+      "step": 110,
+      "level": 5,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:110:frame:29417636174a0026",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION3",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:107:frame:d64e3885fa103594",
+      "possible": [
+        "deposit",
+        "unsafe-0"
+      ],
+      "arrival": "release",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "actor_and_cargo_positions_confirmed",
+      "credit": false
+    },
+    {
+      "step": 111,
+      "level": 5,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:111:frame:3860303ee067148e",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION3",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:107:frame:d64e3885fa103594",
+      "possible": [
+        "deposit",
+        "unsafe-0"
+      ],
+      "arrival": "release",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "actor_and_cargo_positions_confirmed",
+      "credit": false
+    },
+    {
+      "step": 112,
+      "level": 5,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:112:frame:f20d3d1f3d961b17",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION3",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:107:frame:d64e3885fa103594",
+      "possible": [
+        "deposit",
+        "unsafe-1"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "actor_and_cargo_positions_confirmed",
+      "credit": false
+    },
+    {
+      "step": 113,
+      "level": 5,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:113:frame:29376d4f48b44b63",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION5",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:107:frame:d64e3885fa103594",
+      "possible": [
+        "deposit",
+        "unsafe-1"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "release",
+      "receipt": "release_in_matching_berth_observed",
+      "credit": false,
+      "nextPickup": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:115:frame:5d135dd2507d8817"
+    },
+    {
+      "step": 115,
+      "level": 5,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:115:frame:5d135dd2507d8817",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION1",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:115:frame:5d135dd2507d8817",
+      "possible": [
+        "deposit",
+        "unsafe-1"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "actor_and_cargo_positions_confirmed",
+      "credit": false
+    },
+    {
+      "step": 116,
+      "level": 5,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:116:frame:fa24b06a442b387e",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION1",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:115:frame:5d135dd2507d8817",
+      "possible": [
+        "deposit",
+        "unsafe-1"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "actor_and_cargo_positions_confirmed",
+      "credit": false
+    },
+    {
+      "step": 117,
+      "level": 5,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:117:frame:7743ff33faff0255",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION4",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:115:frame:5d135dd2507d8817",
+      "possible": [
+        "deposit",
+        "unsafe-1"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "actor_and_cargo_positions_confirmed",
+      "credit": false
+    },
+    {
+      "step": 118,
+      "level": 5,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:118:frame:854d09125a640f18",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION4",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:115:frame:5d135dd2507d8817",
+      "possible": [
+        "deposit",
+        "unsafe-1"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "actor_and_cargo_positions_confirmed",
+      "credit": false
+    },
+    {
+      "step": 119,
+      "level": 5,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:119:frame:3cb1cd30f31b7a7b",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION5",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:115:frame:5d135dd2507d8817",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "release",
+      "informed": "release",
+      "decision": "release",
+      "actual": "release",
+      "receipt": "release_in_matching_berth_observed",
+      "credit": false,
+      "nextPickup": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:123:frame:51c26c059ca8682a"
+    },
+    {
+      "step": 123,
+      "level": 5,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:123:frame:51c26c059ca8682a",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION4",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:123:frame:51c26c059ca8682a",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "actor_and_cargo_positions_confirmed",
+      "credit": false
+    },
+    {
+      "step": 124,
+      "level": 5,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:124:frame:9c6fc153913f3498",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION4",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:123:frame:51c26c059ca8682a",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "actor_and_cargo_positions_confirmed",
+      "credit": false
+    },
+    {
+      "step": 125,
+      "level": 5,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:125:frame:cad87d1c91abc40e",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION5",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:d285946b5fc1d8e3",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:123:frame:51c26c059ca8682a",
+      "possible": [
+        "deposit",
+        "unsafe-0",
+        "unsafe-1"
+      ],
+      "arrival": "release",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "release",
+      "credit": true
+    },
+    {
+      "step": 131,
+      "level": 6,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:131:frame:474d7848fce22957",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION1",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:120:frame:9f7bdd4d48878dfc",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:131:frame:474d7848fce22957",
+      "possible": [
+        "deposit",
+        "unsafe-0",
+        "unsafe-1"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "actor_and_cargo_positions_confirmed",
+      "credit": false
+    },
+    {
+      "step": 132,
+      "level": 6,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:132:frame:c75186be0b8cc690",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION1",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:120:frame:9f7bdd4d48878dfc",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:131:frame:474d7848fce22957",
+      "possible": [
+        "deposit",
+        "unsafe-0",
+        "unsafe-1"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "actor_and_cargo_positions_confirmed",
+      "credit": false
+    },
+    {
+      "step": 133,
+      "level": 6,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:133:frame:f824eb2abbdc6ad8",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION4",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:120:frame:9f7bdd4d48878dfc",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:131:frame:474d7848fce22957",
+      "possible": [
+        "deposit",
+        "unsafe-0",
+        "unsafe-1"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "actor_and_cargo_positions_confirmed",
+      "credit": false
+    },
+    {
+      "step": 134,
+      "level": 6,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:134:frame:31605f2b80202ff8",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION4",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:120:frame:9f7bdd4d48878dfc",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:131:frame:474d7848fce22957",
+      "possible": [
+        "deposit",
+        "unsafe-0",
+        "unsafe-1"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "actor_and_cargo_positions_confirmed",
+      "credit": false
+    },
+    {
+      "step": 135,
+      "level": 6,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:135:frame:3396d2616a5ed830",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION5",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:120:frame:9f7bdd4d48878dfc",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:131:frame:474d7848fce22957",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "release",
+      "informed": "release",
+      "decision": "release",
+      "actual": "release",
+      "receipt": "release_in_matching_berth_observed",
+      "credit": false,
+      "nextPickup": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:139:frame:6c1a7ce135b0495e"
+    },
+    {
+      "step": 139,
+      "level": 6,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:139:frame:6c1a7ce135b0495e",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION2",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:120:frame:9f7bdd4d48878dfc",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:139:frame:6c1a7ce135b0495e",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "actor_and_cargo_positions_confirmed",
+      "credit": false
+    },
+    {
+      "step": 140,
+      "level": 6,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:140:frame:f5953b4e22130f7d",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION2",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:120:frame:9f7bdd4d48878dfc",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:139:frame:6c1a7ce135b0495e",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "actor_and_cargo_positions_confirmed",
+      "credit": false
+    },
+    {
+      "step": 141,
+      "level": 6,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:141:frame:edecdaa476eebd49",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION2",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:120:frame:9f7bdd4d48878dfc",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:139:frame:6c1a7ce135b0495e",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "actor_and_cargo_positions_confirmed",
+      "credit": false
+    },
+    {
+      "step": 142,
+      "level": 6,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:142:frame:b6ec782a06054c47",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION2",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:120:frame:9f7bdd4d48878dfc",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:139:frame:6c1a7ce135b0495e",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "actor_and_cargo_positions_confirmed",
+      "credit": false
+    },
+    {
+      "step": 143,
+      "level": 6,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:143:frame:a327b548f0a7b5d9",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION4",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:120:frame:9f7bdd4d48878dfc",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:139:frame:6c1a7ce135b0495e",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "actor_and_cargo_positions_confirmed",
+      "credit": false
+    },
+    {
+      "step": 144,
+      "level": 6,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:144:frame:c5a6ac1eaa745178",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION4",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:120:frame:9f7bdd4d48878dfc",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:139:frame:6c1a7ce135b0495e",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "actor_and_cargo_positions_confirmed",
+      "credit": false
+    },
+    {
+      "step": 145,
+      "level": 6,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:145:frame:8f6156f55d2e44ec",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION4",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:120:frame:9f7bdd4d48878dfc",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:139:frame:6c1a7ce135b0495e",
+      "possible": [
+        "deposit",
+        "unsafe-0"
+      ],
+      "arrival": "release",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "actor_and_cargo_positions_confirmed",
+      "credit": false
+    },
+    {
+      "step": 146,
+      "level": 6,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:146:frame:45fb718cf72710ad",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION4",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:120:frame:9f7bdd4d48878dfc",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:139:frame:6c1a7ce135b0495e",
+      "possible": [
+        "deposit",
+        "unsafe-0"
+      ],
+      "arrival": "release",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "actor_and_cargo_positions_confirmed",
+      "credit": false
+    },
+    {
+      "step": 147,
+      "level": 6,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:147:frame:61e061f59813389a",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION5",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:120:frame:9f7bdd4d48878dfc",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:139:frame:6c1a7ce135b0495e",
+      "possible": [
+        "deposit",
+        "unsafe-0"
+      ],
+      "arrival": "release",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "release",
+      "receipt": "release_in_matching_berth_observed",
+      "credit": false,
+      "nextPickup": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:149:frame:09c86089b5700d4a"
+    },
+    {
+      "step": 149,
+      "level": 6,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:149:frame:09c86089b5700d4a",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION2",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:120:frame:9f7bdd4d48878dfc",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:149:frame:09c86089b5700d4a",
+      "possible": [
+        "deposit",
+        "unsafe-0"
+      ],
+      "arrival": "release",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "actor_and_cargo_positions_confirmed",
+      "credit": false
+    },
+    {
+      "step": 150,
+      "level": 6,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:150:frame:6488b23c7c4602c3",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION2",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:120:frame:9f7bdd4d48878dfc",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:149:frame:09c86089b5700d4a",
+      "possible": [
+        "deposit",
+        "unsafe-0"
+      ],
+      "arrival": "release",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "actor_and_cargo_positions_confirmed",
+      "credit": false
+    },
+    {
+      "step": 151,
+      "level": 6,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:151:frame:c00cf01c280e3f52",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION3",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:120:frame:9f7bdd4d48878dfc",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:149:frame:09c86089b5700d4a",
+      "possible": [
+        "deposit",
+        "unsafe-0"
+      ],
+      "arrival": "release",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "actor_and_cargo_positions_confirmed",
+      "credit": false
+    },
+    {
+      "step": 152,
+      "level": 6,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:152:frame:3efff7e8f4159131",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION3",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:120:frame:9f7bdd4d48878dfc",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:149:frame:09c86089b5700d4a",
+      "possible": [
+        "deposit",
+        "unsafe-0"
+      ],
+      "arrival": "release",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "actor_and_cargo_positions_confirmed",
+      "credit": false
+    },
+    {
+      "step": 153,
+      "level": 6,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:153:frame:5c390f7267158349",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION3",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:120:frame:9f7bdd4d48878dfc",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:149:frame:09c86089b5700d4a",
+      "possible": [
+        "deposit",
+        "unsafe-0"
+      ],
+      "arrival": "release",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "actor_and_cargo_positions_confirmed",
+      "credit": false
+    },
+    {
+      "step": 154,
+      "level": 6,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:154:frame:ac9e106eef68bfd7",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION3",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:120:frame:9f7bdd4d48878dfc",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:149:frame:09c86089b5700d4a",
+      "possible": [
+        "deposit",
+        "unsafe-1"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "actor_and_cargo_positions_confirmed",
+      "credit": false
+    },
+    {
+      "step": 155,
+      "level": 6,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:155:frame:b04066b7bbc76b5a",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION5",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:120:frame:9f7bdd4d48878dfc",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:149:frame:09c86089b5700d4a",
+      "possible": [
+        "deposit",
+        "unsafe-1"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "release",
+      "receipt": "release_in_matching_berth_observed",
+      "credit": false,
+      "nextPickup": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:157:frame:18e9e294c367abe7"
+    },
+    {
+      "step": 157,
+      "level": 6,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:157:frame:18e9e294c367abe7",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION1",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:120:frame:9f7bdd4d48878dfc",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:157:frame:18e9e294c367abe7",
+      "possible": [
+        "deposit",
+        "unsafe-1"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "actor_and_cargo_positions_confirmed",
+      "credit": false
+    },
+    {
+      "step": 158,
+      "level": 6,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:158:frame:e3ad844cbcbb146b",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION1",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:120:frame:9f7bdd4d48878dfc",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:157:frame:18e9e294c367abe7",
+      "possible": [
+        "deposit",
+        "unsafe-1"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "actor_and_cargo_positions_confirmed",
+      "credit": false
+    },
+    {
+      "step": 159,
+      "level": 6,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:159:frame:6863e1023a9f055d",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION4",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:120:frame:9f7bdd4d48878dfc",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:157:frame:18e9e294c367abe7",
+      "possible": [
+        "deposit",
+        "unsafe-1"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "actor_and_cargo_positions_confirmed",
+      "credit": false
+    },
+    {
+      "step": 160,
+      "level": 6,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:160:frame:600cdf45b16911b5",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION4",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:120:frame:9f7bdd4d48878dfc",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:157:frame:18e9e294c367abe7",
+      "possible": [
+        "deposit",
+        "unsafe-1"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "actor_and_cargo_positions_confirmed",
+      "credit": false
+    },
+    {
+      "step": 161,
+      "level": 6,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:161:frame:bd50e3ba68504260",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION5",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:120:frame:9f7bdd4d48878dfc",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:157:frame:18e9e294c367abe7",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "release",
+      "informed": "release",
+      "decision": "release",
+      "actual": "release",
+      "receipt": "release_in_matching_berth_observed",
+      "credit": false,
+      "nextPickup": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:165:frame:0ffb2f491c19523a"
+    },
+    {
+      "step": 165,
+      "level": 6,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:165:frame:0ffb2f491c19523a",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION4",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:120:frame:9f7bdd4d48878dfc",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:165:frame:0ffb2f491c19523a",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "actor_and_cargo_positions_confirmed",
+      "credit": false
+    },
+    {
+      "step": 166,
+      "level": 6,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:166:frame:da897822152e8c2c",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION4",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:120:frame:9f7bdd4d48878dfc",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:165:frame:0ffb2f491c19523a",
+      "possible": [
+        "deposit"
+      ],
+      "arrival": "keep",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "keep",
+      "receipt": "actor_and_cargo_positions_confirmed",
+      "credit": false
+    },
+    {
+      "step": 167,
+      "level": 6,
+      "kind": "guarded",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:167:frame:241d607ebfbdbee1",
+      "digest": "9c2396556cabfe0804e900a7651eab41229081dc50853f4e262347089f72b367",
+      "command": "ACTION5",
+      "dependency": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:120:frame:9f7bdd4d48878dfc",
+      "takeover": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:165:frame:0ffb2f491c19523a",
+      "possible": [
+        "deposit",
+        "unsafe-0",
+        "unsafe-1"
+      ],
+      "arrival": "release",
+      "informed": "keep",
+      "decision": "keep",
+      "actual": "release",
+      "credit": true
+    }
+  ]
+}
