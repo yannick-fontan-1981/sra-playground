@@ -124,7 +124,7 @@ function reviewStagedMarkReturn({ choice, scene }: MarksProposal, confirmed: str
   return { reviewEvidence, resolutionObservation: retain(observed), ...(resolutionAnimation ? { resolutionAnimation } : {}) };
 }
 
-export function chooseStagedMarkStep({ preview, layers }: Scene, local: Pick<State, 'model' | 'resizeRef' | 'rejected'>): Choice | null {
+export function chooseStagedMarkStep({ preview, layers }: Scene, local: Pick<State, 'model' | 'resizeRef' | 'rejected'>, source = 'comparison'): Choice | null {
   const { model: { reference, donors }, resizeRef, rejected } = local;
   const contributors = donors.map(d => layers.find(layer => coversX(layer.box, d.mark) && layer.box[1] > d.box[3] && layer.marks.length === 1));
   const missing = donors.filter((_d, i) => !contributors[i]);
@@ -139,8 +139,9 @@ export function chooseStagedMarkStep({ preview, layers }: Scene, local: Pick<Sta
     expected: 'The outline moves and spans the selected source horizontally.' });
   if (missing.length) {
     const order = preparationOrder(missing, (donor, index) => [{
-      condition: 'aligned/' + index, producer: 'align/' + index, present: coversX(preview, donor.mark),
-    }]);
+      condition: 'aligned/' + donor.mark.join(','), producer: 'align/' + donor.box.join(','),
+      consumer: 'deposit/' + index, present: coversX(preview, donor.mark),
+    }], source);
     if (!order) return null;
     const next = order.option, covered = order.prerequisites.length === 0;
     const others = missing.filter(source => source !== next);
@@ -329,7 +330,7 @@ export function createSicVerifyCombinedMarks(): NativeFamily<Proposal> {
       const local = prior ?? { epoch: observation.level_epoch, model, refs: [], resizeRef: null, rejected: [] };
       const scene = readStagedMarks(parts, model);
       if (!scene) return null;
-      const choice = chooseStagedMarkStep(scene, local);
+      const choice = chooseStagedMarkStep(scene, local, observation.observation_ref);
       if (!choice) return null;
       const ref = observation.observation_ref;
       const evidence: [string, ...string[]] = [ref, ...new Set([...local.refs, ...(local.depositRef ? [local.depositRef] : [])].filter(v => v !== ref))];

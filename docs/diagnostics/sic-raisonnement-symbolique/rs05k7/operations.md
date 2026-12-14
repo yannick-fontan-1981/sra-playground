@@ -38,8 +38,8 @@ Cette revue porte sur les apports de K.2 à K.7. Elle distingue les mécanismes 
 | Calcul | Limite constatée |
 |---|---|
 | P01 · Départager | CWSE distingue cinq prédictions au geste 3. Deux prédisent la même image immédiate. [06F](../rs06f/README.md) partage C13 entre deux familles. [06H](../rs06h/README.md) compare des essais encore sans modèle sur LP85. [06P](../rs06p/README.md) départage les commandes essayées dans une autre scène. [06R](../rs06r/README.md) distingue l’ordre de la colonne cinq fois sur MIND sans geste supplémentaire. |
-| P15 · Accès | Les lecteurs de K.4 fournissent la géométrie. La découverte d’un nouvel accès n’est pas isolée. |
-| P17 · Composition | Une même recherche accepte plusieurs modèles. Les transitions dépendent toujours d’adaptateurs. |
+| P15 · Accès | Les lecteurs de K.4 fournissent la géométrie. [U](../rs06u/README.md) distingue accès nouveau et suite possible sur ETAG. |
+| P17 · Composition | Une même recherche accepte plusieurs modèles. [U](../rs06u/README.md) partage la préparation entre HOLE et TEQU. Les transitions dépendent toujours d’adaptateurs. |
 | P28 · Interruption | Une recherche interrompue avant sa solution laisse la question ouverte. Ce contrôle ne suffit pas à démontrer un arrêt opportun en cours de jeu. |
 | P30 · Qualification | Une lecture impossible reste indécidable. Un crédit terminal ne confirme pas automatiquement une prédiction locale. |
 | P32 · Valeur de l’information | La mémoire déplace le coût sous inversion de convention. [06E](../rs06e/README.md) économise quatre gestes sur DICO. Égalité avec la règle directe informée. [06Q](../rs06q/README.md) sépare effet de la mémoire et gain propre d’une observation. |

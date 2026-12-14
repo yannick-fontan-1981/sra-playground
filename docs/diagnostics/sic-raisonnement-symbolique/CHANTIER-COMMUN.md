@@ -60,7 +60,9 @@
 
 **[RS-06T · Présuppositions et relations visibles](rs06t/README.md)** · Les 28 conditions s’évaluent dans le moteur à partir de relations. Trois lecteurs de conditions sont raccordés sur les corrections. Les 20 cohérences absentes du suivi M sont réparties en [cinq lots](rs06t/LOTS.md). Les effets sur les commandes restent distincts des gains de crédit.
 
-**Priorité · RS-06U** · [Lot des accès et prérequis](rs06t/LOTS.md). Brancher les relations de C09, C21, C26 et C28 sur les lecteurs d’accès et de préparation. Mesurer les hypothèses ouvertes avant contradiction, les propositions et l’effet des retraits en une seule lecture par scène. Commencer avec les preuves existantes de HOLE et rechercher le transfert sur KEYD, TRCP et ETAG.
+**[RS-06U · Accès et prérequis](rs06u/README.md)** · C09, C21, C26 et C28 sur cinq jeux. 30 préparations communes à HOLE et TEQU suspendues au retrait de C21 ou C28. Quatre parcours identiques à M et KEYD interrompu au L6 par le budget de temps.
+
+**Priorité · RS-06V** · [Lot ressources](rs06t/LOTS.md). Déclencher C04, C06, C18 et C19 avant de connaître le résultat. Comparer conservation, concurrence, compensation et remplacement sur des situations visibles. Distinguer présupposition, preuve, décision et crédit.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

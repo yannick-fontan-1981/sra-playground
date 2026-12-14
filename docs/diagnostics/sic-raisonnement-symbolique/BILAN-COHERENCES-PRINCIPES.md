@@ -8,6 +8,8 @@ Une cohérence ouvre une question à partir de faits visibles. Un principe indiq
 
 [RS-06T](rs06t/README.md) ouvre une hypothèse dès que ses relations minimales sont disponibles. Les 28 conditions sont vérifiées sur des exemples symboliques et 75 retraits. Le premier lot relie C03, C10 et C27 au lecteur de correction. Le suivi historique M reste figé. Les [lots suivants](rs06t/LOTS.md) ciblent les relations à extraire des observations.
 
+[RS-06U](rs06u/README.md) ajoute C09, C21, C26 et C28 sur cinq jeux. T et U relient ainsi sept des vingt présuppositions hors suivi M à des observations ciblées. Les treize autres restent à examiner dans V, W et X. Ce décompte ne mesure ni les changements de décision ni les gains sur les 111 jeux.
+
 ## Lecture rapide
 
 - [RS-06M](rs06m/README.md) mesure les 28 conditions codées sur les 111 jeux. Le suivi actuel rattache 8 cohérences à 137 gestes sur 10 jeux. Le retrait local modifie 42 choix distincts sur 43 comparés dans 6 jeux. Aucun gain individuel ne peut être déduit pour les 20 autres cohérences.
@@ -35,7 +37,7 @@ Les [28 prédicats natifs](../../../src/sic/coherence-library.ts) existent. Les 
 | C06 · Exclusivité | Deux candidats distincts visent la même ressource délimitée. | — | — | — | — | — | Sur SS15 L1, retirer la réservation coûte 26 gestes dans le pilote M. Gain ciblé. |
 | C07 · Complémentarité | Un résultat a deux composantes distinctes et deux contributions disponibles couvrent ces composantes. | — | — | — | — | — | Interventions appariées simulées. X observe une conjonction complète sur SS15. La comparabilité des interventions reste ouverte. |
 | C08 · Dépendance | Une commande variable et un élément à deux états partagent un indice. | Oui | 1 | 85 | 1 | 1 | Retrait historique sur ONDE. X retrouve une dépendance à deux entrées sur SS15 et deux modèles compatibles sur SS13. |
-| C09 · Utilité fonctionnelle | Un élément devient accessible et offre une interaction possible. | — | — | — | — | — | Accès éprouvé pour un but fourni en simulation. Nécessité réelle à établir. |
+| C09 · Utilité fonctionnelle | Un élément devient accessible et offre une interaction possible. | — | — | — | — | — | U distingue 40 suites et une impasse sur ETAG. Nécessité réelle à établir. |
 | C10 · Progression | Un acquis est observable et il reste une obligation ouverte du même but. | — | — | — | — | — | [T](rs06t/README.md) · Masquer un acquis bloque 32 continuations. Effet sur le geste après nouvelle planification à vérifier. |
 | C11 · Cohérence causale | Une intervention datée précède un changement observable dans le même intervalle. | Oui | — | 84 | — | — | Prédiction et retour liés. Sur X, les autres causes possibles restent à écarter. |
 | C12 · Cohérence temporelle | Une même transition de phase est observée deux fois à intervalles comparables. | — | — | — | — | — | Échéances qualifiées. Deux délais à état égal restent à comparer. |
@@ -47,14 +49,14 @@ Les [28 prédicats natifs](../../../src/sic/coherence-library.ts) existent. Les 
 | C18 · Compensation | Deux contributions jouent sur une même grandeur bornée et l’une peut varier. | — | — | — | — | — | Autre ressource libérable dans les modèles. Retrait de la compensation seul à faire. |
 | C19 · Substitution | Un corps occupe un contact et un autre corps de gabarit compatible est visible. | — | — | — | — | — | La relève est observée. L’interchangeabilité au même coût et avec le même effet reste ouverte. |
 | C20 · Équivalence fonctionnelle | Deux formes différentes offrent la même interface observable. | — | 3 | 3 | 3 | 3 | SS15 L3 en 49 gestes. Sans extension à la charge, aucun trajet trouvé. Une règle directe aussi informée égale le pilote. |
-| C21 · Composition | La sortie possible d’une opération correspond à l’entrée d’une autre. | — | — | — | — | — | Suivi d’usage dans R. Une sélection avant usage dépend de C21 et C28 sur HOLE L2 et L3 dans 06C. |
+| C21 · Composition | La sortie possible d’une opération correspond à l’entrée d’une autre. | — | — | — | — | — | U retrouve 30 préparations dépendantes de C21 et C28 sur HOLE et TEQU. Deux usages envisagés pour une clé dans KEYD. |
 | C22 · Propagation | Une impulsion est plausible et un chemin de contact prolonge sa direction vers une cible distincte. | — | — | — | — | — | La déviation est indispensable au premier échange de SS15 L3. Le rôle propre de C22 reste à isoler. |
 | C23 · Synchronisation | Deux conditions variables distinctes concernent le même événement. | — | — | — | — | — | Y teste deux occupations simultanées sur SS13 L5. Une fenêtre temporelle reste à isoler. |
 | C24 · Provenance | Un fait a une source identifiée et une utilisation ultérieure est possible. | Oui | — | 84 | — | — | Retraits contrôlés sur LP85. Les preuves du geste 2 de V sont réinjectées dans le plan suivant. |
 | C25 · Persistance conditionnelle | Un effet actif coexiste avec une condition active dont on peut provoquer la fin. | Oui | 1 | 85 | 1 | 1 | Retrait sur ONDE. Sur HOLE L4 et L6, le retrait de C25 suspend la préférence pour peindre avant de changer de couleur. |
-| C26 · Déblocage | Un accès est indisponible et une commande modifiable porte un indice lié à cet accès. | — | — | — | — | — | Passage de SS13 L4 en 31 gestes. Retirer le passage épuise la recherche. Son contrôle physique reste à éprouver. |
+| C26 · Déblocage | Un accès est indisponible et une commande modifiable porte un indice lié à cet accès. | — | — | — | — | — | Passage de SS13 L4 en 31 gestes. Retirer le passage épuise la recherche. U relève 182 ouvertures locales sur TRCP et dix franchissements sur KEYD. |
 | C27 · Minimalité | Un même ensemble comporte une relation satisfaite et une relation insatisfaite. | — | — | — | — | — | [T](rs06t/README.md) · La préférence de préservation départage des corrections. Son retrait suspend trois propositions de DNOI. |
-| C28 · Hiérarchie des contraintes | Une opération envisagée requiert une condition manquante qu’une autre opération pourrait produire. | — | — | — | — | — | R relève 46 usages sur HOLE. En 06C le retrait de C28 suspend la préférence de préparation sur HOLE L2 et L3. |
+| C28 · Hiérarchie des contraintes | Une opération envisagée requiert une condition manquante qu’une autre opération pourrait produire. | — | — | — | — | — | R relève 46 usages sur HOLE. U suspend 29 préparations sur HOLE et une sur TEQU au retrait de C28. |
 
 Sources complémentaires · [Revue K.7](rs05k7/coherences.csv) · [Essais K.3](rs05k3/RESULTATS.md) · [Arbitrage M](rs05m/README.md) · [Réemploi O](rs05o/README.md) · [Usages R](rs05r/README.md) · [Hypothèses V](rs05v/README.md) · [Tables X](rs05x/README.md) · [Expérience Y](rs05y/README.md)
 

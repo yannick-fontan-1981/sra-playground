@@ -1,3 +1,4 @@
+import { opportunity } from './access-questions.ts';
 import { linkedPacketDigest } from '../logos-engine/v6-linked-packet-numeric.ts';
 import type { NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 
@@ -110,12 +111,25 @@ function openingContext(surface: Surface, gate: NativePoint, direction: Directio
 }
 
 /** Measure whether an actual arrival offers another exit or the observed goal. */
-export function observedPassageContinuation(before: SurfaceView, after: SurfaceView, command: string):
+export function observedPassageContinuation(before: SurfaceView, after: SurfaceView, command: string, source = addressKey(after.address)):
   Omit<SurfacePassageEvidence, 'refs'> | null {
   const passage = observedSurfacePassage(before, after, command);
   if (!passage || key(before.address.cell) === key(after.address.cell)) return null;
   const throughSupport = openingContext(before.surface, passage.focus.cell, passage.direction);
   const { surface } = after, queue: NativePoint[] = [after.address.cell], seen = new Set([key(after.address.cell)]);
+  // Ask whether moving from the newly exposed side can help before
+  // searching that surface for an exit. An accessible cul-de-sac is possible.
+  const access = addressKey(after.address), side = surface.gates[key(after.address.cell)];
+  const interactions = directions.flatMap(direction => {
+    if (side !== undefined && side !== direction) return [];
+    const [input, dx, dy] = surfaceDirections[direction];
+    const id = key([after.address.cell[0] + dx, after.address.cell[1] + dy]);
+    return surface.gates[id] === opposite[direction] || surface.gates[id] === undefined && surface.free.includes(id)
+      ? [[input, access] as const] : [];
+  });
+  const questions = opportunity(source, [access], interactions);
+  if (!questions.length && (!surface.goal || key(surface.goal) !== key(after.address.cell)))
+    return { throughSupport, onward: false };
   for (const cell of queue) {
     if (surface.goal && key(cell) === key(surface.goal)) return { throughSupport, onward: true };
     const originGate = surface.gates[key(cell)];

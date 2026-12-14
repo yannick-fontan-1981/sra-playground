@@ -91,6 +91,10 @@ test('an unfilled outlet, changed neighbor or final level cannot authorize anoth
   assert.match(renderSentence(composePairedChannelsReturn(partial)), /planned color of the outlets remains unconfirmed/);
   assert.doesNotMatch(renderSentence(composePairedChannelsReturn(partial)), /next connection/);
   const changed = structuredClone(original); changed.returned.neighbors[0].after.ink = changed.result;
+  assert.equal(readPairedChannelsReturn(changed, changed.beforeRef, changed.afterRef), undefined,
+    'a neighbor that disagrees with the same outlet in the complete reading is invalid');
+  const neighbor = changed.returned.neighbors[0];
+  changed.returned.allOutlets.find((o: any) => JSON.stringify(o.after.box) === JSON.stringify(neighbor.after.box)).after.ink = neighbor.after.ink;
   assert.ok(readPairedChannelsReturn(changed, changed.beforeRef, changed.afterRef));
   assert.doesNotMatch(renderSentence(composePairedChannelsReturn(changed)), /next connection/);
   assert.doesNotMatch(renderSentence(composePairedChannelsReturn(recorded(240).returnFacts)), /next connection/);

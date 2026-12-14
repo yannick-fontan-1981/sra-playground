@@ -5,6 +5,7 @@ import { observedCompletionFrame, observedTrackedRegions } from './completion-ev
 import { channelPigmentName } from './channel-pigment-name.ts';
 import { navigationPrimitives } from './navigation-primitives.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
+import { opening } from './access-questions.ts';
 import { sicNeedId } from './need-identity.ts';
 import { observedMechanicsGroup } from './strategy-agenda.ts';
 import type { ChannelChoiceFacts } from './choice-navigation-rationales.ts';
@@ -614,11 +615,21 @@ export function createSicVerifyChannelAccess(): NativeFamily<Proposal> {
       const state = prior ?? { epoch: observation.level_epoch, layout, threads, rejected: [],
         refs: recipes.slice(-4).flatMap(recipe => [...(recipe.before ? [recipe.before] : []), recipe.evidence]), count: 0,
         ...(selected.choiceSelection?{choiceSelection:selected.choiceSelection}:{}) };
-      const nextTile = (thread: Thread) => thread.clicks.find(tile => measureTile(rows, ...tile.point, layout.pitch).color === layout.closed);
-      const thread = threads.find(t => nextTile(t));
-      const tile = thread && nextTile(thread);
-      if (!thread || !tile || state.rejected.includes(key(tile.point))) return null;
-      if (threads.some(t => !nextTile(t) && !endpointReached(rows, t.pair, layout.pitch))) return null;
+      const offset = Math.floor(layout.pitch / 2);
+      const offers = threads.flatMap(thread => {
+        const tile = thread.clicks.find(t => measureTile(rows, ...t.point, layout.pitch).color === layout.closed);
+        if (!tile) return [];
+        const [l, t, r, b] = tile.box;
+        const point: NativePoint = [tile.point[0] + offset, tile.point[1] + offset];
+        const access = 'tile/' + key(tile.point), command = 'ACTION6/' + key(point);
+        const linked = point[0] >= l && point[0] <= r && point[1] >= t && point[1] <= b;
+        const questions = opening(observation.observation_ref, [access], [command], linked ? [[command, access]] : []);
+        return [{ thread, tile, point, questions }];
+      });
+      if (threads.some(t => !offers.some(o => o.thread === t) && !endpointReached(rows, t.pair, layout.pitch))) return null;
+      const offer = offers.find(o => o.questions.length > 0);
+      if (!offer || state.rejected.includes(key(offer.tile.point))) return null;
+      const { thread, tile, point, questions } = offer;
       const { pair } = thread, ref = observation.observation_ref;
       const completes = thread.clicks.filter(t => measureTile(rows, ...t.point, layout.pitch).color === layout.closed).length === 1;
       const merging = thread.mergeAt && key(thread.mergeAt.point) === key(tile.point);
@@ -627,8 +638,6 @@ export function createSicVerifyChannelAccess(): NativeFamily<Proposal> {
         && samePigments(recipe, pair.from.color, pair.other!.color));
       const evidence: [string, ...string[]] = [ref, ...state.refs.filter(value => value !== ref)];
       const mode = execution?.reasoningMode ?? 'exploration';
-      const offset = Math.floor(layout.pitch / 2), [x, y] = tile.point;
-      const point: NativePoint = [x + offset, y + offset];
       const routeSupported = !unmeasuredMix && !!prior && threads.some(candidate => candidate.clicks.some(previous =>
         measureTile(rows, ...previous.point, layout.pitch).color !== layout.closed));
       const facts = { routeSupported, eligibleProbe: !routeSupported, knownInteraction: false, mode };
@@ -649,7 +658,7 @@ export function createSicVerifyChannelAccess(): NativeFamily<Proposal> {
           : routeSupported ? 'Open the next tile and compare the change with the two paired endpoints' : 'Test whether one closed tile can be opened';
       const action = { action_ref: 'ACTION6', data: { x: point[0], y: point[1] } };
       return {
-        status: 'proposed', kind: verifyChannelAccessId, tile, pair, state, completes, needId: need.id, ...(merging ? { merging: true } : {}),
+        status: 'proposed', kind: verifyChannelAccessId, tile, pair, state, completes, access: questions, needId: need.id, ...(merging ? { merging: true } : {}),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions: [action],
         steps: [{ action, point_binding: witness, expected_after: null,
           resolutionExplanation: { ...explainChannelOpening(layout, threads, { pair, tile, completes, ...(merging ? { merging: true } : {}) },

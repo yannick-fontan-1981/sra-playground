@@ -1,3 +1,4 @@
+import { opportunity, type AccessQuestion } from './access-questions.ts';
 import { preparationOrder } from './preparation-order.ts';
 import { legendRecolorRegionChoice } from './choice-legend-recolor-rationale.ts';
 import { measure } from '../logos-engine/v6-topological-recolor-geometry.ts';
@@ -32,7 +33,7 @@ type Body = Region & { target: number; partial_topology: boolean; relation_kind:
 type Scene = { field: NativeBox; legend: NativeBox; wells: Region[]; bodies: Body[]; reduced_examples?: true };
 type State = { epoch: number; scene: Scene; active: number | null; count: number; stopped: boolean; evidence: string[];
   selectionRef?: string };
-type Proposal = NativeProposal & { local: State; body: Body; selecting: boolean; needId: string };
+type Proposal = NativeProposal & { access?: AccessQuestion[]; local: State; body: Body; selecting: boolean; needId: string };
 const samePoint = (a: NativePoint, b: NativePoint) => a[0] === b[0] && a[1] === b[1];
 const at = (rows: NativeRows, [x, y]: NativePoint) => rows[y]?.[x];
 
@@ -87,7 +88,7 @@ export function createSicLegendRecolor(family = legendRecolorId): NativeFamily<P
       if (group !== observedPressureRecoveryGroup) return this.propose(observation, ...args);
       if (state?.epoch !== observation.level_epoch || state.selectionRef !== observation.observation_ref) return null;
       const proposal = await this.propose(observation, ...args);
-      return proposal && !proposal.selecting ? proposal : null;
+      return proposal?.access?.some(q => q.id === 'C09') && !proposal.selecting ? proposal : null;
     },
     async propose(observation, rows, _inputs, remaining, execution) {
       if (remaining < 1 || !observation.available_action_refs.includes('ACTION6')) return null;
@@ -101,6 +102,7 @@ export function createSicLegendRecolor(family = legendRecolorId): NativeFamily<P
       if (unfinished.some(body => visibleColors(rows, body).size !== 1)) return null;
       const shells = unfinished.filter(body => body.relation_kind === 'shell'), pending = shells.length ? shells : unfinished;
       let body: Body | undefined;
+      let access: AccessQuestion[] = [];
       let strategy: keyof typeof legendRecolorStrategies;
       let srcDecision: NativeRecord | undefined;
       if (declarative) {
@@ -118,15 +120,32 @@ export function createSicLegendRecolor(family = legendRecolorId): NativeFamily<P
         if (strategy === 'apply_legend_pigment' && active !== body.target) return null;
         srcDecision = { workflow: receipt.workflow, hash: receipt.src_hash, instructions: receipt.instructions, edited: 'edited' in receipt && receipt.edited === true };
       } else {
-        const next = preparationOrder(pending, candidate => [{
-          condition: 'selection/' + candidate.target, producer: 'select/' + candidate.target,
-          present: candidate.target === local.active && active === local.active,
-        }]);
-        if (!next) return null;
-        body = next.option;
-        strategy = next.prerequisites.length ? 'acquire_legend_pigment' : 'apply_legend_pigment';
+        const ref = observation.observation_ref;
+        const context = active === null || active !== local.active ? null : active;
+        const next = preparationOrder(pending, candidate => {
+          const well = scene.wells.find(w => w.value === candidate.target);
+          return [{ condition: 'selection/' + candidate.target, consumer: 'paint/' + candidate.bbox.join(','),
+            ...(well ? { producer: 'select/' + well.bbox.join(','), produces: 'selection/' + well.value } : {}),
+            present: context === null ? null : candidate.target === context }];
+        }, ref);
+        if (next) {
+          body = next.option;
+          strategy = next.prerequisites.length ? 'acquire_legend_pigment' : 'apply_legend_pigment';
+          access = next.questions;
+        } else {
+          // An unreadable border allows a selection probe, never a proof
+          // that the condition is missing.
+          if (context !== null || !pending[0]) return null;
+          body = pending[0];
+          strategy = 'acquire_legend_pigment';
+        }
       }
       const selecting = strategy === 'acquire_legend_pigment';
+      if (local.selectionRef === observation.observation_ref && active !== null && !selecting) {
+        const available = 'selection/' + active;
+        access.push(...opportunity(observation.observation_ref, [available], pending.map(b =>
+          ['paint/' + b.bbox.join(','), 'selection/' + b.target] as const)));
+      }
       const swatch = scene.wells.find(well => well.value === body.target);
       const site = selecting ? swatch : body;
       if (!site || !site.cells.length) return null;
@@ -168,6 +187,7 @@ export function createSicLegendRecolor(family = legendRecolorId): NativeFamily<P
       const id = `legend-recolor:${need.id}`, actions = [command];
       const binding = await ObservedInputDomain.makeLocusWitness(observation, rows, point, { reason: label, evidence });
       return { status: 'proposed', kind: family, actions, local, body, selecting, needId: need.id,
+        ...(access.length ? { access } : {}),
         steps: [{ action: command, expected_after: null, point_binding: binding, resolutionExplanation: explanation }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         ...(srcDecision ? { sicSrcDecision: srcDecision } : {}),
