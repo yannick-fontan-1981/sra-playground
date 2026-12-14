@@ -1,7 +1,7 @@
-import { expectedCoherences, firstExpectation } from './expected-coherences.ts';
+import { expectationFor } from './expected-coherences.ts';
 
 type Marked = { site: string; mark?: string };
-export type ControlQuestion = NonNullable<ReturnType<typeof firstExpectation>>;
+export type ControlQuestion = NonNullable<ReturnType<typeof expectationFor>>;
 
 // Roles are potential roles. Nothing here says what pressing will do.
 export function dependencyQuestion(source: string, control: Marked, variable: Marked) {
@@ -13,11 +13,7 @@ export function dependencyQuestion(source: string, control: Marked, variable: Ma
     ['marque', variable.site, variable.mark],
   ];
   // The same two marks also suggest C01. Both readings may coexist.
-  for (const q of expectedCoherences(
-    source,
-    facts.map((terms) => ({ source, terms })),
-  ))
-    if (q.id === 'C08') return q;
+  return expectationFor('C08', source, ...facts);
 }
 
 type ActiveSite = { site: string; active: boolean };
@@ -39,7 +35,8 @@ export function releaseQuestion(
     release.source !== source
   )
     return;
-  const q = firstExpectation(
+  const q = expectationFor(
+    'C25',
     source,
     ['actif', effect.site],
     ['actif', control.site],

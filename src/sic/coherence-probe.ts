@@ -1,4 +1,4 @@
-import { firstExpectation } from './expected-coherences.ts';
+import { expectationFor } from './expected-coherences.ts';
 import type { NativeBox } from '../logos-engine/v6-native-types.ts';
 import type { Coherence } from './coherence-library.ts';
 import { review } from './inner-voice-common.ts';
@@ -13,7 +13,7 @@ type Forecast<T = Response> = { model: string; action: string; outcome: T };
 export function contrastQuestion<T extends Response | number>(source: string, action: string,
   a: Forecast<T>, b: Forecast<T>) {
   if (![a,b].every(f => f.outcome === 'changed' || f.outcome === 'stable' || Number.isFinite(f.outcome))) return;
-  return firstExpectation(source, ['disponible', action],
+  return expectationFor('C13', source, ['disponible', action],
     ['prévoit', a.model, a.action, String(a.outcome)], ['prévoit', b.model, b.action, String(b.outcome)]);
 }
 
@@ -95,7 +95,7 @@ type Change = { destination: string; action: string; evidence: string; response?
 export function interfaceQuestion(source: string, a: string, control: Control, b: string, other: Control) {
   const shape = (c: Control) => c.width + 'x' + c.height;
   const port = (c: Control) => [c.ink, Math.min(c.width,c.height), Math.max(c.width,c.height)].join('/');
-  return firstExpectation(source, ['forme', a, shape(control)], ['forme', b, shape(other)],
+  return expectationFor('C20', source, ['forme', a, shape(control)], ['forme', b, shape(other)],
     ['interface', a, port(control)], ['interface', b, port(other)]);
 }
 

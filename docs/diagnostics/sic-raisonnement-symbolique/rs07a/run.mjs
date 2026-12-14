@@ -10,9 +10,14 @@ registerHooks({
     const r = next(url, context);
     if (firstOnly && url.endsWith('/sic/control-questions.ts')) {
       // Reproduce the initial reader which stopped after C01.
-      const token = "if (q.id === 'C08') return q;";
+      const token = "return expectationFor('C08', source, ...facts);";
       assert.equal(String(r.source).split(token).length, 2);
-      r.source = String(r.source).replace(token, "return q.id==='C08' ? q : undefined;");
+      r.source = String(r.source)
+        .replace('import { expectationFor }', 'import { expectedCoherences, expectationFor }')
+        .replace(
+          token,
+          "for(const q of expectedCoherences(source,facts.map(terms=>({source,terms}))))return q.id==='C08'?q:undefined;",
+        );
     }
     if (url.endsWith('/rs05h/run.mjs') || url.endsWith('/sic/frame-contact-trial.ts')) {
       const run = url.endsWith('run.mjs');

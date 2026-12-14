@@ -76,7 +76,9 @@
 
 **[RS-07B · Transfert à la réserve](rs07b/README.md)** · Sur deux parcours guidés de SS05, C08 précède les deux ouvertures. Une seule fermeture est anticipée par C25. L’autre mouvement est appris en le réalisant. Le crédit est conservé après reset.
 
-**Priorité · RS-07C** · Prévenir le masquage rencontré entre C01 et C08 sur toutes les cohérences. Traiter les 28 conditions ensemble, permuter les faits, retirer les liens, puis vérifier les lecteurs sur les observations enregistrées sans rejouer les jeux.
+**[RS-07C · Questions simultanées](rs07c/README.md)** · Les 378 paires de conditions à rôles disjoints passent dans les deux ordres. Les journaux fournissent 3 788 questions sur 23 identifiants. L’accès ciblé évite de confondre le premier résultat avec une priorité.
+
+**Priorité · RS-07D** · Recueillir C02, C03, C10, C20 et C27 au moment où le lecteur en a besoin. Comparer les préfixes depuis L1 à M et retirer les faits individuellement. Distinguer l’accès aux arguments du changement de décision.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

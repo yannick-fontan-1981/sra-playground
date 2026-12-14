@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import rules from '../src/sic/coherence-patterns.json' with { type: 'json' };
-import { expectedCoherences, firstExpectation } from '../src/sic/expected-coherences.ts';
+import { expectedCoherences, expectationFor } from '../src/sic/expected-coherences.ts';
 import {
   measuredAxes,
   mirrorQuestions,
@@ -92,7 +92,7 @@ test('minimality concerns one goal and an intact source, and can change the sele
   assert.equal(preservationQuestion('here', field, table)?.id, 'C27');
   field.values.set('2,0', 7);
   assert.equal(preservationQuestion('here', field, table), undefined);
-  assert.equal(firstExpectation('here', ['satisfaite', 'g', 'a'], ['insatisfaite', 'other', 'b']), undefined);
+  assert.equal(expectationFor('C27', 'here', ['satisfaite', 'g', 'a'], ['insatisfaite', 'other', 'b']), undefined);
 });
 
 test('progress must still be visible when continuing, a planned effect is insufficient', () => {
@@ -101,5 +101,5 @@ test('progress must still be visible when continuing, a planned effect is insuff
   for (const met of [null, false]) assert.ok(!retainedProgress('now', 'g', [{ key: 'a', met }], next));
   assert.ok(!retainedProgress('now', 'g', [{ key: 'b', met: true }], next));
   assert.ok(!retainedProgress('now', 'g', [{ key: 'a', met: true }], { ...next, met: null }));
-  assert.equal(firstExpectation('here', ['acquis', 'g', 'a'], ['reste', 'other', 'b']), undefined);
+  assert.equal(expectationFor('C10', 'here', ['acquis', 'g', 'a'], ['reste', 'other', 'b']), undefined);
 });

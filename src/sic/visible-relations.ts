@@ -5,7 +5,7 @@ import type {
   NativeRows,
 } from '../logos-engine/v6-native-types.ts';
 import { rasterComponents, projection } from '../logos-engine/v6-native-observer.ts';
-import { firstExpectation } from './expected-coherences.ts';
+import { expectationFor } from './expected-coherences.ts';
 import { review } from './inner-voice-common.ts';
 import { discriminatingTests } from './coherence-probe.ts';
 
@@ -198,14 +198,14 @@ export function compareVisibleRole(
   const action = choices[0]!;
   const reuse =
     choices.length === 1 && role.ref && role.evidence && role.ref !== role.evidence
-      ? firstExpectation(source, ['origine', role.key, role.ref], ['utilisation', action, role.key])
+      ? expectationFor('C24', source, ['origine', role.key, role.ref], ['utilisation', action, role.key])
       : undefined;
   const move = role.shift;
   const interval = move && JSON.stringify([move.before, move.after]);
   const change =
     move && interval && move.before && move.after && move.before !== move.after && !same(move.from, move.to)
-      ? firstExpectation(
-          source,
+      ? expectationFor(
+          'C11', source,
           ['intervention', move.contact, interval],
           ['changement', JSON.stringify([move.from, move.to]), interval],
         )

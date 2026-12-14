@@ -1,4 +1,4 @@
-import { firstExpectation } from './expected-coherences.ts';
+import { expectationFor } from './expected-coherences.ts';
 import {
   correspondences,
   type RegularField,
@@ -61,7 +61,7 @@ export function mirrorQuestions(source: string, field: RegularField, transforms:
     if (!pair) return [];
     const [[x, y]] = pair;
     const entity = [xs[x], ys[y]].join(',');
-    const question = firstExpectation(source, ['axe', axis], ['horsAxe', entity, axis]);
+    const question = expectationFor('C03', source, ['axe', axis], ['horsAxe', entity, axis]);
     return question?.id === 'C03' ? [{ axis, question }] : [];
   });
 }
@@ -73,7 +73,7 @@ export function preservationQuestion(source: string, field: RegularField, table:
       const present = field.values.get(witness);
       if (present === undefined || table.has(witness) || !cell.eq.has(present)) continue;
       const goal = JSON.stringify([field.xs, field.ys, field.size]);
-      return firstExpectation(source, ['satisfaite', goal, witness], ['insatisfaite', goal, target]);
+      return expectationFor('C27', source, ['satisfaite', goal, witness], ['insatisfaite', goal, target]);
     }
   }
 }
@@ -95,6 +95,6 @@ export function retainedProgress(
   return achieved.every(
     (a) =>
       a.met === true &&
-      firstExpectation(source, ['acquis', goal, a.key], ['reste', goal, remaining.key])?.id === 'C10',
+      expectationFor('C10', source, ['acquis', goal, a.key], ['reste', goal, remaining.key])?.id === 'C10',
   );
 }

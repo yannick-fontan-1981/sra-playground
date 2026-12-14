@@ -1,4 +1,4 @@
-import { firstExpectation } from './expected-coherences.ts';
+import { expectationFor } from './expected-coherences.ts';
 import type { NativeBox, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import { discriminatingTests } from './coherence-probe.ts';
@@ -91,7 +91,7 @@ export function learnSeries(before:NativeRows,after:NativeRows,box:NativeBox,
 // C02. Enumerate visible gaps independently of the appearance of the controls.
 export function gapQuestion(source:string, series:string, place:string, count:number, vacant:boolean) {
   if (!Number.isSafeInteger(count)) return;
-  return firstExpectation(source, ['place',series,place],
+  return expectationFor('C02', source, ['place',series,place],
     ...(count>=2 ? [['répétition',series]] : []), ...(vacant ? [['vide',place]] : []));
 }
 

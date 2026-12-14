@@ -18,6 +18,8 @@ Une cohérence ouvre une question à partir de faits visibles. Un principe indiq
 
 [RS-07B](rs07b/README.md) transfère C08 et C25 à SS05 avec une commande libérée directement. Les deux ordres de découverte conduisent au crédit dans les tests guidés. La seconde fermeture ne fait l’objet d’aucune attribution rétroactive.
 
+[RS-07C](rs07c/README.md) contrôle les recouvrements des 28 conditions ensemble. Les journaux retenus couvrent 23 identifiants avec leurs arguments. Deux familles de recouvrements sont observées, C01/C08 et C21/C28.
+
 ## Lecture rapide
 
 - [RS-06M](rs06m/README.md) mesure les 28 conditions codées sur les 111 jeux. Le suivi actuel rattache 8 cohérences à 137 gestes sur 10 jeux. Le retrait local modifie 42 choix distincts sur 43 comparés dans 6 jeux. Aucun gain individuel ne peut être déduit pour les 20 autres cohérences.
