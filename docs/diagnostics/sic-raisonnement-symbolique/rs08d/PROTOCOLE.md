@@ -1,0 +1,7 @@
+# RS-08D · Mesure du moteur commun avant tout nouveau réglage
+
+Figer le moteur de `7acc608cd90fa41c56f89ddaf80020d9ede87f4e`. Utiliser la [session native](../rs05k3/levels.mjs) avec SIC actif, un travailleur par jeu depuis L1, jusqu’au dernier crédit ou à l’arrêt officiel. Le [chargeur](native.mjs) rétablit le plafond publié de 160 actions sur SS10, conserve 150 sur PRSM et 240 ailleurs, puis enregistre les commandes effectivement décidées et les appels au générateur commun de présuppositions. Les contrôles et reprises restent comptés séparément.
+
+Aucun pilote de recherche ne propose d’action. Les témoins du [tableau Y](../rs05y/niveaux.csv) proviennent de plusieurs révisions et configurations. Un écart mesure le chemin restant vers l’intégration, sans le qualifier de régression de version. Comparer le premier écart physique et les niveaux crédités. Une question ouverte à la même observation qu’une commande ne prouve ni son emploi par le lecteur retenu ni son effet causal. Le calcul historique d’une relation sans passer par le générateur commun peut rester invisible pour cette sonde.
+
+Conserver les sept reçus et réutiliser les parties terminées. En cas de problème de mesure, isoler la cause avant de relancer le seul parcours concerné. Le premier transfert à étudier doit expliquer une différence réelle de crédit ou de coût. Les performances sur les familles déjà visées ne prouvent pas un transfert indépendant.
