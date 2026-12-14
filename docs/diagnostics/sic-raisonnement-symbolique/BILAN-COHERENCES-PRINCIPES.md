@@ -76,6 +76,8 @@ Une cohérence ouvre une question à partir de faits visibles. Un principe indiq
 
 [RS-08E](rs08e/README.md) · SS14 retrouve le L1 en 188 gestes et reprend la commande 245. Les 428 commandes et la trajectoire physique coïncident avec le pilote. Le L2 atteint son plafond de 240 actions. Les dépendances C08 restent représentables sans appui ni retrait établi.
 
+[RS-08F](rs08f/README.md) · Le calcul commun réutilise les transitions du planificateur. Depuis les scènes initiales seules, il retrouve les 28 prévisions de mouvement de SS15 et les deux de projection de SS13. Il suspend le jugement en cas d’égalité. La comparaison directe aussi informée retrouve le même essai. Aucun choix de partie modifié à cette étape.
+
 ## Lecture rapide
 
 - [RS-06M](rs06m/README.md) mesure les 28 conditions codées sur les 111 jeux. Le suivi historique de M rattache 8 cohérences à 137 gestes sur 10 jeux. Le retrait local modifie 42 choix distincts sur 43 comparés dans 6 jeux. Aucun gain individuel ne peut être déduit pour les 20 autres cohérences.

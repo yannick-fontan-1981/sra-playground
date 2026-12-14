@@ -1,0 +1,209 @@
+[
+  {
+    "game": "SS11",
+    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:846a64c7027d7796",
+    "reason": "gate"
+  },
+  {
+    "game": "SS12",
+    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:949785e8ef6a84f3",
+    "reason": "gate"
+  },
+  {
+    "game": "SS13",
+    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:32aade3ff7cdb87b",
+    "active": "2,4",
+    "selected": "2,4",
+    "goals": [
+      "16,10",
+      "17,10"
+    ],
+    "options": [
+      {
+        "actor": 0,
+        "input": "ACTION5",
+        "cost": 1,
+        "command": "0/ACTION5",
+        "forecasts": [
+          {
+            "model": "inert",
+            "outcome": "0|258,388|194,643,648"
+          },
+          {
+            "model": "reflect",
+            "outcome": "0|258,388|194,396,643"
+          }
+        ]
+      }
+    ],
+    "choice": "0/ACTION5",
+    "direct": "0/ACTION5",
+    "observed": "0|258,388|194,396,643",
+    "compatible": [
+      "reflect"
+    ]
+  },
+  {
+    "game": "SS15",
+    "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:b4d2c3b5742f449e",
+    "active": "2,3",
+    "selected": "5,6",
+    "goals": [
+      "4,13",
+      "4,14"
+    ],
+    "options": [
+      {
+        "actor": 1,
+        "input": "ACTION1",
+        "cost": 2,
+        "command": "1/ACTION1",
+        "forecasts": [
+          {
+            "model": "walk",
+            "outcome": "1|194,325|391"
+          },
+          {
+            "model": "push",
+            "outcome": "1|194,325|391"
+          },
+          {
+            "model": "pull",
+            "outcome": "1|194,325|391"
+          },
+          {
+            "model": "exchange",
+            "outcome": "1|194,325|391"
+          },
+          {
+            "model": "collective",
+            "outcome": "1|194,325|327"
+          },
+          {
+            "model": "field",
+            "outcome": "1|194,325|327"
+          },
+          {
+            "model": "near",
+            "outcome": "1|194,325|391"
+          }
+        ]
+      },
+      {
+        "actor": 1,
+        "input": "ACTION2",
+        "cost": 2,
+        "command": "1/ACTION2",
+        "forecasts": [
+          {
+            "model": "walk",
+            "outcome": "1|194,453|391"
+          },
+          {
+            "model": "push",
+            "outcome": "1|194,453|391"
+          },
+          {
+            "model": "pull",
+            "outcome": "1|194,453|391"
+          },
+          {
+            "model": "exchange",
+            "outcome": "1|194,453|391"
+          },
+          {
+            "model": "collective",
+            "outcome": "1|194,453|455"
+          },
+          {
+            "model": "field",
+            "outcome": "1|194,453|455"
+          },
+          {
+            "model": "near",
+            "outcome": "1|194,453|391"
+          }
+        ]
+      },
+      {
+        "actor": 1,
+        "input": "ACTION3",
+        "cost": 2,
+        "command": "1/ACTION3",
+        "forecasts": [
+          {
+            "model": "walk",
+            "outcome": "1|194,388|391"
+          },
+          {
+            "model": "push",
+            "outcome": "1|194,388|391"
+          },
+          {
+            "model": "pull",
+            "outcome": "1|194,388|391"
+          },
+          {
+            "model": "exchange",
+            "outcome": "1|194,388|391"
+          },
+          {
+            "model": "collective",
+            "outcome": "1|194,388|390"
+          },
+          {
+            "model": "field",
+            "outcome": "1|194,388|390"
+          },
+          {
+            "model": "near",
+            "outcome": "1|194,388|391"
+          }
+        ]
+      },
+      {
+        "actor": 1,
+        "input": "ACTION4",
+        "cost": 2,
+        "command": "1/ACTION4",
+        "forecasts": [
+          {
+            "model": "walk",
+            "outcome": "1|194,390|391"
+          },
+          {
+            "model": "push",
+            "outcome": "1|194,390|391"
+          },
+          {
+            "model": "pull",
+            "outcome": "1|194,390|391"
+          },
+          {
+            "model": "exchange",
+            "outcome": "1|194,391|389"
+          },
+          {
+            "model": "collective",
+            "outcome": "1|194,390|392"
+          },
+          {
+            "model": "field",
+            "outcome": "1|194,390|392"
+          },
+          {
+            "model": "near",
+            "outcome": "1|194,390|391"
+          }
+        ]
+      }
+    ],
+    "choice": "1/ACTION4",
+    "direct": "1/ACTION4",
+    "observed": "1|194,390|392",
+    "compatible": [
+      "collective",
+      "field"
+    ]
+  }
+]

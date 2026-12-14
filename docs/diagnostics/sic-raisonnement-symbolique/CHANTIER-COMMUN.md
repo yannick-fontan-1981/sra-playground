@@ -134,7 +134,9 @@
 
 **[RS-08E · Conserver une hypothèse sans réponse](rs08e/README.md)** · SS14 retrouve le L1 en 188 gestes et reprend la commande 245. Les 428 commandes et la trajectoire physique coïncident avec le pilote. Le L2 atteint son plafond de 240 actions. Les dépendances C08 restent représentables sans appui ni retrait établi.
 
-**Priorité · RS-08F** · Produire les prévisions concurrentes depuis la scène initiale décodée sur SS15 et SS13 et mesurer les écarts avec les prévisions des pilotes.
+**[RS-08F · Prévoir depuis la scène visible](rs08f/README.md)** · Le calcul commun réutilise les transitions du planificateur. Depuis les scènes initiales seules, il retrouve les 28 prévisions de mouvement de SS15 et les deux de projection de SS13. Il suspend le jugement en cas d’égalité. La comparaison directe aussi informée retrouve le même essai. Aucun choix de partie modifié à cette étape.
+
+**Priorité · RS-08G** · Raccorder C14 et C13 au lecteur natif des acteurs. Sur SS15, contrôler la sélection puis le déplacement avec deux observations distinctes, confronter les prévisions au vrai retour et conserver les deux modèles compatibles. Vérifier sur SS13 la projection et sur deux transformations l’ambiguïté et la contradiction. Mesurer l’écart avec retrait ciblé et avec règle directe à connaissances égales. Poursuivre vers le crédit L1 puis le transfert aux niveaux suivants.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 
