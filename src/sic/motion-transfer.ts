@@ -1,3 +1,4 @@
+import type { SubjectMemory } from './motion-subjects.ts';
 import {
   groupFor,
   weighted,
@@ -28,6 +29,7 @@ export type MotionTransfer = {
   verified: string[];
   boundary: string;
   directions: string[];
+  subjects?: SubjectMemory;
 };
 const appearance = (o: NativeObservation, n: number) => o.palette?.[n] ?? String(n);
 const signature = (s: Shape) => JSON.stringify([s.pitch, s.mask]);
@@ -68,6 +70,7 @@ export function preserveMotion(
     verified: [...m.verified],
     directions: [...m.directions],
     boundary: a.observation_ref,
+    ...(m.subjectMemory ? { subjects: m.subjectMemory } : {}),
   };
 }
 type GateTile = { gate: { accent: number; open: boolean } | null; plateAccent: number | null };
@@ -220,6 +223,7 @@ export function transferMotion(
     gates: relations,
     ...(surfaces.length ? { surfaces } : {}),
     inherited: memory.boundary,
+    ...(memory.subjects ? { subjectMemory: memory.subjects } : {}),
   };
 }
 export const coveredMotionSite = weighted;

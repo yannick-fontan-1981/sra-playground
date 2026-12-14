@@ -1,5 +1,6 @@
 import type { NativeObservation, NativeRows, NativeExecution } from '../logos-engine/v6-native-types.ts';
 import type { MotionStudy } from './motion-study.ts';
+import { subjectAccess, type SubjectStudy, type SubjectTrial } from './motion-subjects.ts';
 import { tile } from './motion-corner.ts';
 import { expectationFor } from './expected-coherences.ts';
 import { findRelayPlan, relaySingleSteps, type RelayModel, type RelayStep } from './observed-relay-plan.ts';
@@ -19,9 +20,13 @@ export type Passage = {
   depth: number;
   route: RelayStep[];
   uncertain: number[];
+  subjects?: SubjectStudy;
 };
 export type PassageUse = Pick<Passage, 'source' | 'refs'> & {
   supports: number[];
+  beforeSubjects?: number[];
+  afterSubjects?: number[];
+  probe?: SubjectTrial;
   handover: NonNullable<ReturnType<typeof explainHandover>>;
 };
 
@@ -95,7 +100,20 @@ export async function preparePassage(
   )
     return;
   const bank = nearerBank(model.floor, model.water, model.goals, state.actors);
-  if (!bank) return;
+  const uncertain = repeatedOutside(m, rows, model);
+  const access =
+    !bank && state.supports.length === 1
+      ? subjectAccess(
+          model,
+          state,
+          o,
+          uncertain.map((cell) => ({ cell, pixels: tile(m, rows, cell) })),
+          m.motif,
+          [m.shape.floor, m.shape.backing],
+          m.subjectMemory,
+        )
+      : undefined;
+  if (!bank && !access) return;
   const directions = measuredDirections(
     source,
     o.available_action_refs,
@@ -120,7 +138,7 @@ export async function preparePassage(
         'C10',
         source,
         ['acquis', 'reach', 'open/' + gate.cell],
-        ['reste', 'reach', 'cross/' + bank.depth],
+        ['reste', 'reach', 'cross/' + (bank?.depth ?? access!.study.target)],
       )
     )
       return;
@@ -136,7 +154,34 @@ export async function preparePassage(
       list.filter((c) => directions.some((d) => d.action === c.action && d.axis === c.axis)),
     ),
   };
-  const uncertain = repeatedOutside(m, rows, local);
+  if (access) {
+    const trial = { ...access.extended, trigger: '', controls: local.controls };
+    const route = await findRelayPlan(trial, access.state, {
+      objective: { accept: access.accept, rank: access.rank, admit },
+      maxNodes: 25000,
+      singleStep: true,
+      signal: execution?.signal,
+      yieldControl: execution?.yieldControl ?? (async () => {}),
+    });
+    if (
+      !route?.length ||
+      routeCost(route, active) > remaining ||
+      (route.some((t) => t.actor !== active) && !o.available_action_refs.includes('ACTION6'))
+    )
+      return;
+    refs.push(...access.study.proofs.flatMap((t) => [t.before, t.after]));
+    return {
+      source,
+      depth: 1,
+      route,
+      refs: [...new Set(refs)],
+      sites,
+      directions,
+      uncertain,
+      subjects: access.study,
+    };
+  }
+  if (!bank) return;
   const route = await findRelayPlan(local, state, {
     objective: { accept: bank.accept, rank: bank.rank, admit, allowsStep: stableLandings(local, uncertain) },
     maxNodes: 12000,

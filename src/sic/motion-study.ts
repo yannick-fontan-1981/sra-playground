@@ -14,6 +14,7 @@ import {
   traceContact,
   type ContactTrial,
 } from './motion-contact.ts';
+import { compareSubject, subjectChange, subjectModel, type SubjectMemory } from './motion-subjects.ts';
 import { tile } from './motion-corner.ts';
 import { preparePassage, routeCost, type Passage, type PassageUse } from './motion-passage.ts';
 import { explainHandover, type MeasuredDirection } from './inner-voice-passage.ts';
@@ -118,6 +119,7 @@ export type MotionStudy = {
   projection?: ProjectionMemory;
   rejectedCorner?: string;
   passage?: Passage;
+  subjectMemory?: SubjectMemory;
   contactResult?: {
     source: string;
     after: string;
@@ -146,7 +148,13 @@ export function readMotion(m: MotionStudy, rows: NativeRows) {
   let active = -1,
     axis = 0;
   const water = new Set(m.water);
+  const motifTrial = m.passage?.subjects;
+  const subjects: number[] = [];
   for (const n of [...m.floor, ...m.water]) {
+    if (motifTrial && motifTrial.pixels.every((c, i) => pixel(rows, g, n, i) === c)) {
+      subjects.push(n);
+      continue;
+    }
     const v = (i: number) => pixel(rows, g, n, i),
       marks = g.mask.map(v);
     if (marks.includes(undefined)) return;
@@ -194,6 +202,7 @@ export function readMotion(m: MotionStudy, rows: NativeRows) {
       loads: loads.sort(sort),
       supports: supports.sort(sort),
       reflectors: m.position.state.reflectors,
+      ...(motifTrial ? { subjects: subjects.sort(sort) } : {}),
       ...(m.position.state.seated !== undefined ? { seated: m.position.state.seated } : {}),
     },
   };
@@ -225,7 +234,8 @@ function modelFor(m: MotionStudy, roles: MotionModel[], actor?: number, input?: 
   };
   for (const s of m.surfaces ?? [])
     base.gates.push({ cell: s.cell, control: s.control, closedWhenPressed: false });
-  const variant = motionVariant(base, roles);
+  const mobile = m.passage?.subjects;
+  const variant = motionVariant(mobile ? subjectModel(base, mobile.cells) : base, roles);
   return m.corner?.exchange === undefined ? variant : withBend(variant, m.corner.exchange);
 }
 export function startMotionStudy(
@@ -301,6 +311,8 @@ const contours = (m: MotionStudy, rows: NativeRows, targets: number[]) =>
   );
 export function admitMotion(m: MotionStudy, s: MotionInstruction, rows: NativeRows) {
   const p = readMotion(m, rows);
+  if (s.passage?.beforeSubjects && p?.state.subjects?.join() !== s.passage.beforeSubjects.join())
+    return false;
   if (s.pressure && (s.pressure.source !== m.latest || s.pressure.input !== s.input)) return false;
   if (s.trial && (s.trial.question.source !== m.latest || s.trial.operation !== s.input)) return false;
   if (s.corner && !sameCorner(m, rows, s.corner.corner)) return false;
@@ -515,7 +527,26 @@ export async function passageMotion(
     )
   )
     return;
-  const steps = issueMotion(m, o, rows, remaining, model, plan.route);
+  const mobile = plan.subjects;
+  const bound = mobile
+    ? {
+        ...m,
+        passage: plan,
+        floor: [...new Set([...m.floor, ...mobile.cells])],
+        position: { ...m.position, state: { ...current.state, subjects: first.before.subjects } },
+      }
+    : m;
+  const variant = mobile ? subjectModel(model, mobile.cells) : model;
+  if (mobile) {
+    const seen = readMotion(bound, rows);
+    if (
+      !seen ||
+      seen.state.subjects?.join() !== first.before.subjects?.join() ||
+      pose(seen) !== pose(current)
+    )
+      return;
+  }
+  const steps = issueMotion(bound, o, rows, remaining, variant, plan.route);
   if (!steps) return;
   const picked: MotionInstruction[] = [];
   for (const [i, s] of steps.entries()) {
@@ -528,15 +559,33 @@ export async function passageMotion(
     if (!handover) break;
     const supports = (s.selection ? t.before : t.after).supports;
     const creates = !s.selection && supports.length > t.before.supports.length;
-    const boundary = handover.length > 0 || creates;
+    const kind = !s.selection && mobile ? subjectChange(t) : undefined;
+    const role = m.candidates[t.actor]![0]!;
+    if (i && kind && !mobile!.proofs.some((p) => p.kind === kind && p.role === role)) break;
+    const probe = kind ? compareSubject(variant, mobile!, o.observation_ref, role, t) : undefined;
+    if (probe === false) break;
+    const boundary = handover.length > 0 || creates || !!probe;
     picked.push({
       ...s,
-      passage: { source: plan.source, refs: [...plan.refs], handover, supports },
+      passage: {
+        source: plan.source,
+        refs: [...plan.refs],
+        handover,
+        supports,
+        ...(mobile
+          ? { beforeSubjects: t.before.subjects, afterSubjects: (s.selection ? t.before : t.after).subjects }
+          : {}),
+        ...(probe ? { probe } : {}),
+      },
       contrast: s.contrast || boundary,
     });
     if (boundary) break;
   }
   if (!picked.length) return;
+  if (mobile) {
+    m.floor = bound.floor;
+    m.position = bound.position;
+  }
   m.passage = plan;
   return picked;
 }
@@ -680,6 +729,8 @@ function readReturn(m: MotionStudy, s: MotionInstruction, rows: NativeRows) {
       (!p ||
         pose(p) !== s.expected ||
         s.passage.supports.join() !== p.state.supports.join() ||
+        (s.passage.afterSubjects && s.passage.afterSubjects.join() !== p.state.subjects?.join()) ||
+        (s.passage.probe && s.passage.probe.prediction.join() !== p.state.subjects?.join()) ||
         !s.passage.handover.every((change) => p.state.loads.includes(change.site)))
     )
       return {};
@@ -801,6 +852,37 @@ export function recordMotion(
   const before = b.observation_ref,
     after = a.observation_ref,
     { p, test, effect } = readReturn(m, s, rows);
+  // A legible stationary motif refutes the predicted displacement locally.
+  // An unreadable frame or a different episode supplies no such evidence.
+  if (
+    !p &&
+    s.passage?.beforeSubjects &&
+    !s.selection &&
+    m.passage?.subjects &&
+    m.latest === before &&
+    before !== after &&
+    b.level_epoch === a.level_epoch &&
+    pose(m.position) === s.before
+  ) {
+    const plan = m.passage,
+      step = plan.route[0],
+      kind = step && subjectChange(step),
+      seen = readMotion(m, rows);
+    if (
+      kind &&
+      step?.actor === s.actor &&
+      step.action === s.input &&
+      seen?.active === s.actor &&
+      seen.state.subjects?.join() === s.passage.beforeSubjects.join() &&
+      s.passage.beforeSubjects.length
+    ) {
+      const role = m.candidates[s.actor]![0]!;
+      const mobile = plan.subjects!;
+      mobile.proofs = mobile.proofs.filter((t) => t.kind !== kind || t.role !== role);
+      m.subjectMemory = { appearance: mobile.appearance, proofs: [...mobile.proofs] };
+    }
+    delete m.passage;
+  }
   if (
     m.latest !== before ||
     before === after ||
@@ -955,6 +1037,24 @@ export function recordMotion(
     } else if (!s.selection) {
       if (s.passage.handover.length || step.after.supports.length > step.before.supports.length)
         plan.refs.push(after);
+      const probe = s.passage.probe;
+      if (
+        probe &&
+        plan.subjects &&
+        probe.before === before &&
+        probe.input === s.input &&
+        expectationFor(
+          'C11',
+          after,
+          ['intervention', s.input, before + '/' + after],
+          ['changement', probe.kind + '/' + JSON.stringify(probe.prediction), before + '/' + after],
+        )
+      ) {
+        const { kind, input, role } = probe;
+        plan.subjects.proofs.push({ kind, input, role, before, after });
+        m.subjectMemory = { appearance: plan.subjects.appearance, proofs: [...plan.subjects.proofs] };
+        plan.refs = [...new Set([...plan.refs, before, after])];
+      }
       plan.route.shift();
       if (!plan.route.length) delete m.passage;
     }
