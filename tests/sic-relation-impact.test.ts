@@ -164,6 +164,64 @@ test('a masked reader yields to an alternative before falling back to the origin
   rankInputTrials(tied, undefined, [() => test, rival]);
   assert.deepEqual(active, [false]);
 });
+test('only a live control of the measured owner can cross a credit outside the generic proof history', () => {
+  const command = 'ACTION6:11,16';
+  const effect = {
+    owner: 'reader1',
+    ref: 's1',
+    evidence: 's2',
+    actionTested: command,
+    ink: 2,
+    verdicts: { remote: 'confirmed' as const },
+  };
+  for (const condition of [
+    'exact',
+    'owner',
+    'self',
+    'other input',
+    'unsupported',
+    'refused',
+    'return',
+    'before',
+    'reset',
+    'other level',
+    'ordinary',
+  ]) {
+    const p = new VoiceProofs();
+    p.release(ticket(1, command, 1), []);
+    p.settle(at(1, 1), at(2, 1), command, 0);
+    p.release(ticket(2, cmd, 1), []);
+    p.settle(at(2, 1), at(3), cmd, 0);
+    const witness = { ...effect };
+    if (condition === 'return') witness.evidence = 'foreign';
+    if (condition === 'owner') witness.owner = 'alien';
+    if (condition === 'before') witness.ref = 's0';
+    if (condition === 'other input') witness.actionTested = 'ACTION1';
+    if (condition !== 'unsupported')
+      p.retainControls(
+        condition === 'other level' ? 's0' : 's3',
+        condition === 'refused' ? [] : [{ key: 'bank', effects: [witness], rejected: [] }],
+      );
+    if (condition === 'reset') p.expire();
+    const t = trial(),
+      k = ticket(3, cmd);
+    if (condition === 'self') k.family = 'reader1';
+    t.rules = ['C13'];
+    t.sources = [
+      {
+        before: 's1',
+        after: 's2',
+        command,
+        credit: false,
+        rules: ['C13'],
+        ...(condition === 'ordinary' ? {} : { controlOwner: 'reader1' }),
+      },
+    ];
+    p.release(k, [], t);
+    assert.equal(p.draft?.dependencies.length ?? 0, condition === 'exact' ? 1 : 0, condition);
+  }
+});
+
 test('a visible role without a shift yields a reading without attributing a command', () => {
   const observations: string[][] = [];
   const choice = compareVisibleRole({ ...role, shift: undefined }, tied, targets, (ids) =>

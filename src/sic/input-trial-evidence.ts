@@ -8,6 +8,7 @@ export type TrialSource = {
   after: string;
   command: string;
   credit: boolean;
+  controlOwner?: string;
   rules: Coherence[];
 };
 export type InputTrial = {
@@ -59,6 +60,7 @@ export function rankInputTrials(
       after: chosen.evidence,
       command: chosen.actionTested,
       credit: 'shift' in chosen,
+      ...('controlBank' in chosen ? { controlOwner: chosen.producer } : {}),
       rules: 'shift' in chosen ? ['C25', 'C13'] : rules,
     },
   ];

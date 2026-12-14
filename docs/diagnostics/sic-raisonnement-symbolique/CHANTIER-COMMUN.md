@@ -40,7 +40,9 @@
 
 **[RS-06J · Preuves du choix sur ONDE](rs06j/README.md)** · Six crédits en 32 gestes. Au geste 11, le retrait de la seule preuve du déplacement suspend le choix puis son retour le rétablit. Le compteur commun ignore pourtant cette utilisation locale de C08, C13 et C25. Les 22 décisions historiques distinctes ont été dédoublonnées.
 
-**Objectif suivant · RS-06K** · Raccorder les usages locaux de la BCA au suivi commun. Sur ONDE, relier les trois conditions à une seule commande et à son retour. Distinguer lecture, proposition, exécution et retrait décisif. Éviter les doublons sur COMB et TEQU, puis contrôler une autre famille sur les preuves déjà disponibles. Conserver les parcours de référence à comportement égal.
+**[RS-06K · Attribution des décisions locales](rs06k/README.md)** · Sur sept jeux, 42 crédits et 498 gestes inchangés. Les 19 classements locaux modifiés au retrait sont désormais rattachés à leur commande. Les 84 commandes partagées sur COMB et TEQU restent comptées une seule fois. Trois réemplois sur RECR ont nécessité de relier les observations antérieures au crédit.
+
+**Objectif suivant · RS-06L** · Raccorder C13 sur les questions de groupe et les choix conditionnels. Mesurer les distinctions disponibles, les commandes retenues, les retours lisibles et les alternatives à information égale. Compter aussi les essais au milieu d’une série, séparer le retrait de C13 de la comparaison à un plan fixe et contrôler DICO, LP85, RLAI et RSRV. Préparer ensuite une seule campagne des 111 jeux sur une révision figée.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

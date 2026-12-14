@@ -1,6 +1,6 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
-const [log, output] = process.argv.slice(2);
+const [log, patch, output] = process.argv.slice(2);
 const read = (f) => JSON.parse(readFileSync(new URL(f, import.meta.url)));
 const prior = read('../rs05p/catalogue.json');
 const history = read('../rs05i/audit.json');
@@ -10,7 +10,19 @@ assert.deepEqual(
   samples.map((t) => t.code),
   ['ONDE', 'CONN', 'UPST', 'RECR', 'CATR', 'COMB', 'TEQU'],
 );
-for (const r of samples) {
+const correction = JSON.parse(readFileSync(patch, 'utf8'));
+const previous = samples.find((t) => t.code === 'RECR');
+assert.equal(correction.code, previous.code);
+assert.equal(correction.trace, previous.trace);
+assert.deepEqual(correction.effects, previous.effects);
+assert.equal(previous.relations.impact.executed, 9);
+const old = previous.relations.impact.decisions.map((d) => d.revision);
+assert.deepEqual(
+  correction.relations.impact.decisions.filter((d) => !old.includes(d.revision)).map((d) => d.revision),
+  [5, 40, 43],
+);
+for (const initial of samples) {
+  const r = initial.code === correction.code ? correction : initial;
   const { code, trace, actions, levels, reason, mode, parallelWorkers, authority, effects, relations } = r;
   const original = prior.rows.find((t) => t.code === code);
   assert.equal(trace, original.prefix, code);

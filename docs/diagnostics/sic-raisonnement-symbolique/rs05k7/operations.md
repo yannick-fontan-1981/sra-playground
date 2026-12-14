@@ -9,7 +9,7 @@ Cette revue porte sur les apports de K.2 à K.7. Elle distingue les mécanismes 
 | P02 · Choix commun | [K.3d](../rs05k3/RESULTATS.md) · Le choix commun cache parfois une distinction nécessaire. La politique qui attend une observation résout alors quatre cas sur quatre en simulation. | Conserver le témoin direct et la politique conditionnelle au banc. |
 | P03 · Appartenance | [K.2](../rs05k2/README.md) · Une observation et sa copie rattachées au même geste. | Garder la filiation. L’identité d’un objet mobile reste à vérifier. |
 | P04 · Restauration | [SS10 et WA30](../rs05k5/README.md) · Revenir à l’état antérieur peut coûter moins cher que le reconstruire. | Vérifier que le retour rétablit aussi la capacité nécessaire. |
-| P05 · Prémisse commune | [Graphe](../rs05k3/supports.json) · 87 décisions, 189 retraits locaux. | Distinguer retrait d’une proposition et changement du geste envoyé. |
+| P05 · Prémisse commune | [Graphe](../rs05k3/supports.json) · 87 décisions, 189 retraits locaux. [06K](../rs06k/README.md) rattache deux sources et trois règles au même clic sur ONDE. | Distinguer retrait d’une proposition et changement du geste envoyé. |
 | P06 · Possibilité créée | [SS10](../rs05k4/README.md) · Les appuis créés servent à la suite prévue. | Transmission entre stratégies indépendantes encore ouverte. |
 | P07 · Information conservée | [K.5](../rs05k5/README.md) · Le souvenir départage certains choix sans économie nette sur K.5. [06D](../rs06d/README.md) économise 15 gestes sur DICO grâce au groupe mémorisé. | Pas de changement sur LP85 dans le contrôle 06D. |
 | P08 · Rôle transféré | [SNAR](../rs05k6/README.md) · Parité avec le critère visuel. | Garder une hypothèse révocable. |

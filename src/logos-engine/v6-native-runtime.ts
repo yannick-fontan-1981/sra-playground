@@ -1872,6 +1872,8 @@ export class NativeV6Runtime implements NativeV6Backend {
           transition.command,transition.before,transition.after,transition.first.frame_rows,transition.second.frame_rows,
           transition.second.frame_packet, transition.index === 0 ? prefix.proposal.seriesTest : undefined);
       }
+      if (transition.after.levels_completed > transition.before.levels_completed)
+        this.relations?.proofs.retainControls(transition.after.observation_ref, this.functionalMemory.read(transition.after)?.controls);
       // Preserve the former detached-record validation, but release that copy
       // immediately: this collection was read only for its cumulative count.
       freeze(structuredClone(record));

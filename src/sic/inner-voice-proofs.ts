@@ -80,6 +80,28 @@ export class VoiceProofs {
   // A boundary is never a generic in-level observation. Only an explicit
   // credit premise can cite the single preceding level's last ticket.
   private boundary?: Source & { before: string; nextLevel: number };
+  private retainedControls = new Map<string, Source>();
+  private completed?: Map<string, Source>;
+
+  private clearSources() {
+    this.history.clear();
+    this.retainedControls.clear();
+    this.completed = this.boundary = undefined;
+  }
+
+  // At reconciliation keep only the exact observations that functional
+  // memory still attests. These can never satisfy an ordinary local read.
+  retainControls(at:string, controls:import('./functional-memory.ts').FunctionalView['controls']) {
+    if (!this.completed || this.boundary?.after !== at) return;
+    const kept = new Map<string,Source>();
+    for (const bank of controls ?? []) for (const effect of bank.effects) {
+      const s = this.completed.get(effect.ref);
+      if (s && effect.verdicts.remote === 'confirmed' && s.after === effect.evidence && s.command === effect.actionTested && s.family === effect.owner)
+        kept.set(effect.ref,s);
+    }
+    this.retainedControls = kept;
+    this.completed = undefined;
+  }
   private reads = new Map<string, Finding>();
   private context?: string;
   private expected?: string;
@@ -88,8 +110,7 @@ export class VoiceProofs {
 
   expire() {
     this.context = this.expected = this.pending = undefined;
-    this.history.clear();
-    this.boundary = undefined;
+    this.clearSources();
     this.reads.clear();
   }
 
@@ -110,8 +131,7 @@ export class VoiceProofs {
     this.reads.clear();
     this.context = ref;
     if (this.expected !== ref) {
-      this.history.clear();
-      this.boundary = undefined;
+      this.clearSources();
     }
   }
 
@@ -135,9 +155,10 @@ export class VoiceProofs {
     for (const source of trial.sources) {
       const proof = source.credit
         ? this.boundary?.nextLevel === ticket.level && this.boundary.before === source.before ? this.boundary : undefined
-        : this.history.get(source.before);
+        : this.history.get(source.before) ?? (source.controlOwner ? this.retainedControls.get(source.before) : undefined);
       const rule = source.rules[0];
       if (!proof || proof.after !== source.after || proof.command !== source.command || proof.order >= ticket.order ||
+          (source.controlOwner && (proof.family !== source.controlOwner || proof.family === ticket.family)) ||
           !rule || !trial.without[rule] || result.some(d => d.from === proof.order)) return;
       result.push({
         reader: ticket.family, source: {before: source.before, after: source.after, command: source.command},
@@ -184,8 +205,7 @@ export class VoiceProofs {
       !a.observation_ref ||
       a.observation_ref === b.observation_ref
     ) {
-      this.history.clear();
-      this.boundary = undefined;
+      this.clearSources();
       return;
     }
     const credit = a.levels_completed > b.levels_completed;
@@ -193,12 +213,14 @@ export class VoiceProofs {
     if (ticket.dependencies.length || ticket.experiments.length)
       this.rows.push({ ...ticket, after, credit, effects: [] });
     if (credit || a.level_epoch !== b.level_epoch) {
-      this.history.clear();
-      this.boundary = undefined;
       if (a.levels_completed === b.levels_completed + 1 && a.level_epoch === b.level_epoch + 1) {
+        this.completed = this.history;
+        for (const [ref,control] of this.retainedControls) this.completed.set(ref,control);
+        this.retainedControls.clear();
+        this.history = new Map();
         this.expected = after;
         this.boundary = { before: ticket.at, after, command, family:ticket.family, order:ticket.order, nextLevel:a.level_epoch };
-      }
+      } else this.clearSources();
       return;
     }
     this.expected = after;
