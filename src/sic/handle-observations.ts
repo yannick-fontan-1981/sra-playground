@@ -1,6 +1,5 @@
 import type { NativeRows } from '../logos-engine/v6-native-types.ts';
 import { observeHandle, type HandleFact, type HandlePolicy } from '../logos-engine/v6-handle.ts';
-import { expectationFor } from './expected-coherences.ts';
 
 export type HandleGrid = { pitch: number; x: number; y: number; floor: number; cols: number; rows: number };
 export type BodyMark = { at: number; ink: number };
@@ -154,16 +153,6 @@ function scan(grid: HandleGrid, rows: NativeRows, source: string, policy: Handle
       const thin =
         dense.every((r) => r.length < d) && dense[0]!.length < d && signal.reduce((a, x) => a + x, 0) === 0;
       if (!covered && !p.every((v) => v === ink || v === grid.floor)) continue;
-      if (
-        !covered &&
-        !expectationFor(
-          'C01',
-          source,
-          ['marque', String(body), String(ink)],
-          ['marque', String(site), String(ink)],
-        )
-      )
-        continue;
       const claim = policy(
         'candidate',
         { site, body, source },

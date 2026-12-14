@@ -146,7 +146,9 @@
 
 **[RS-08K · Départager plusieurs conditions d’appui](rs08k/README.md)** · SS13 atteint le L4 en 280 gestes cumulés. Sur SS15, le premier passage est franchi et quatre hypothèses restent ouvertes pour le second. HDLE plafonne au L1 sur le témoin 08J.
 
-**Priorité · RS-08L** · Décrire la poignée dans le DRM de V6. Distinguer une prise possible, un déplacement solidaire, un départ indépendant et un blocage. Vérifier le déclenchement sur HDLE depuis L1, puis le gain de décision et de crédit. Conserver comme cible la deuxième dépendance de SS15 L4.
+**[RS-08L · Prises et déplacements solidaires](rs08l/README.md)** · HDLE passe de zéro à un crédit. L1 en 82 commandes, L2 au plafond de 240. Masquer le blocage change le choix au geste 5. Au L2, une prise change de côté au geste 138.
+
+**Priorité · RS-08M** · Tester la rotation d’une prise sur un support marqué, vérifier les effets par contraste et recalculer le trajet. Viser HDLE L2 depuis L1. Conserver la deuxième dépendance de SS15 L4 comme cible.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

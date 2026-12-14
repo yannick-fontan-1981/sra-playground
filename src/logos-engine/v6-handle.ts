@@ -11,7 +11,7 @@ export type HandleFact = {
   rule: string;
 };
 type Bindings = { site: number; body: number; source: string };
-const hash = 'fdf9260c305a03083c76932f7d129db2662f3bffb7ad38ff1def6ecc0bf68ebf';
+const hash = 'a4e8b3038943a20325da64d737843809665a355bc7037eb91f3971831418d825';
 async function register() {
   const drm = new NativeDrmRegistry();
   await drm.registerSource(JSON.stringify(document), hash);

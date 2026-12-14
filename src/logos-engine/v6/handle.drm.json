@@ -82,6 +82,11 @@
               "expected": true
             },
             {
+              "field": "contact_after",
+              "operator": "equals",
+              "expected": true
+            },
+            {
               "field": "same_vector",
               "operator": "equals",
               "expected": true
