@@ -72,7 +72,9 @@
 
 **[RS-06Z · Attribution des expériences](rs06z/README.md)** · Les 84 paires manquantes de COMB et TEQU sont désormais enregistrées. C01 reste une supposition, C11, C13 et C24 servent à l’essai. Sur ONDE, C11 et C24 remplacent deux attributions injustifiées à C08 et C25. Traces inchangées sur 210 gestes.
 
-**Priorité · RS-07A** · Repartir des commandes et des effets visibles. Ouvrir C08 avant l’appui et C25 dès qu’une condition active peut cesser. Séparer les projections du plan, les observations réelles et les décisions changées. Éprouver la lecture sur des dispositions différentes et sur les retours disponibles.
+**[RS-07A · Appui et relâchement](rs07a/README.md)** · SS10 L1 puis L2 en 73 et 61 gestes, également en miroir. C08 précède l’appui. C25 s’ouvre après le geste 46 et le détour payé clôt la question au geste 61 dans la variante expérimentale. Pas de gain supplémentaire sur H.
+
+**Priorité · RS-07B** · Transférer C08 et C25 au lecteur de réserve mobile de SS05. Séparer le premier indice commun du premier lien mesuré, puis vérifier le maintien ou la fermeture à partir du retour. Éprouver les deux ordres de découverte et contrôler la conservation des acquis après reset.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 
