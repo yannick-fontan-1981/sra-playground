@@ -18,18 +18,18 @@ Pour chaque ligne, remplacer « À traduire » par « Prêt », « Réussi », �
 | T08 | K.3a | Place masquée ou hors champ | Réussi | [Test](../../../../tests/sic-coverage-reasoning.test.ts) | [Reçu](unit.json) |
 | T09 | K.3a | Structure en cours avant sa fenêtre de complétion | Réussi | [Test](../../../../tests/sic-coverage-reasoning.test.ts) | [Reçu](unit.json) |
 | T10 | K.3a | Absence d'un lien entre objets tous présents | Réussi | [Test](../../../../tests/sic-coverage-reasoning.test.ts) | [Reçu](unit.json) |
-| T11 | K.3c | Réflexion vs translation prédisant des lieux différents | À traduire | — | — |
-| T12 | K.3c | Axe choisi arbitrairement pour ajuster un objet isolé | À traduire | — | — |
-| T13 | K.3c | Asymétrie stable encodant un rôle | À traduire | — | — |
-| T14 | K.3c | A seul et B seul ne satisfont pas le critère à leur échéance. A+B le satisfait dans trois essais comparables. | À traduire | — | — |
-| T15 | K.3c | A seul réussit et A+B réussit | À traduire | — | — |
-| T16 | K.3c | A+B échoue mais B puis A réussit | À traduire | — | — |
-| T17 | K.3c | Interaction cause un changement esthétique sans possibilité nouvelle | À traduire | — | — |
-| T18 | K.3c | Interaction ouvre une possibilité vérifiée sans crédit immédiat | À traduire | — | — |
-| T19 | K.3c | Deux usages concurrents, action utile pour l'un et nuisible pour l'autre | À traduire | — | — |
-| T20 | K.3c | A→B observé, B→A testable mais sans effet | À traduire | — | — |
-| T21 | K.3c | A→B et B→A sous condition de phase | À traduire | — | — |
-| T22 | K.3c | Cause commune fait varier A et B | À traduire | — | — |
+| T11 | K.3c | Réflexion vs translation prédisant des lieux différents | Réussi | [Test](../../../../tests/inner-voice-rivals.test.ts) | [Reçu](unit-c.json) |
+| T12 | K.3c | Axe choisi arbitrairement pour ajuster un objet isolé | Réussi | [Test](../../../../tests/inner-voice-relations.test.ts) | [Reçu](unit-c.json) |
+| T13 | K.3c | Asymétrie stable encodant un rôle | Réussi | [Test](../../../../tests/inner-voice-relations.test.ts) | [Reçu](unit-c.json) |
+| T14 | K.3c | A seul et B seul ne satisfont pas le critère à leur échéance. A+B le satisfait dans trois essais comparables. | Réussi | [Test](../../../../tests/inner-voice-relations.test.ts) | [Reçu](unit-c.json) |
+| T15 | K.3c | A seul réussit et A+B réussit | Réussi | [Test](../../../../tests/inner-voice-relations.test.ts) | [Reçu](unit-c.json) |
+| T16 | K.3c | A+B échoue mais B puis A réussit | Réussi | [Test](../../../../tests/inner-voice-relations.test.ts) | [Reçu](unit-c.json) |
+| T17 | K.3c | Interaction cause un changement esthétique sans possibilité nouvelle | Réussi | [Test](../../../../tests/inner-voice-relations.test.ts) | [Reçu](unit-c.json) |
+| T18 | K.3c | Interaction ouvre une possibilité vérifiée sans crédit immédiat | Réussi | [Test](../../../../tests/inner-voice-relations.test.ts) | [Reçu](unit-c.json) |
+| T19 | K.3c | Deux usages concurrents, action utile pour l'un et nuisible pour l'autre | Réussi | [Test](../../../../tests/inner-voice-relations.test.ts) | [Reçu](unit-c.json) |
+| T20 | K.3c | A→B observé, B→A testable mais sans effet | Réussi | [Test](../../../../tests/inner-voice-relations.test.ts) | [Reçu](unit-c.json) |
+| T21 | K.3c | A→B et B→A sous condition de phase | Réussi | [Test](../../../../tests/inner-voice-relations.test.ts) | [Reçu](unit-c.json) |
+| T22 | K.3c | Cause commune fait varier A et B | Réussi | [Test](../../../../tests/inner-voice-relations.test.ts) | [Reçu](unit-c.json) |
 | T23 | K.3b | C01 et C02 activées depuis la même racine | Réussi | [Test](../../../../tests/inner-voice-support.test.ts) | [Reçu](unit.json) |
 | T24 | K.3b | Deux copies de mémoire/voix sous IDs différents | Réussi | [Test](../../../../tests/inner-voice-support.test.ts) | [Reçu](unit.json) |
 | T25 | K.3b | Deux preuves alternatives indépendamment suffisantes | Réussi | [Test](../../../../tests/inner-voice-support.test.ts) | [Reçu](unit.json) |
@@ -40,7 +40,7 @@ Pour chaque ligne, remplacer « À traduire » par « Prêt », « Réussi », �
 | T30 | K.3b | Retour absent, illisible ou trop tôt | Réussi | [Test](../../../../tests/inner-voice-experiment.test.ts) | [Reçu](unit.json) |
 | T31 | K.3b | Hypothèse n'ayant été formulée qu'après le retour | Réussi | [Test](../../../../tests/inner-voice-experiment.test.ts) | [Reçu](unit.json) |
 | T32 | K.3b | Prédiction contredite avec association d'objet ambiguë | Réussi | [Test](../../../../tests/inner-voice-experiment.test.ts) | [Reçu](unit.json) |
-| T33 | K.3b | Même image après deux historiques aux phases distinctes | Indéterminé | [Test](../../../../tests/inner-voice-experiment.test.ts) | [Reçu](unit.json) |
+| T33 | K.3b | Même image après deux historiques aux phases distinctes | Réussi | [Test](../../../../tests/inner-voice-rivals.test.ts) | [Reçu](unit-c.json) |
 | T34 | K.3b | Nouvelle portée après contradiction locale | Réussi | [Test](../../../../tests/inner-voice-experiment.test.ts) | [Reçu](unit.json) |
 | T35 | K.3d | Expérience informative dont toutes les issues conservent la même politique optimale et la même valeur sur tout l’horizon comparé. | À traduire | — | — |
 | T36 | K.3d | Expérience coûteuse face à un geste commun disposant d’une politique de continuation non anticipative réalisable dans les modèles comparés. | À traduire | — | — |
@@ -49,11 +49,11 @@ Pour chaque ligne, remplacer « À traduire » par « Prêt », « Réussi », �
 | T39 | K.3d | Test court consommant la dernière ressource requise ensuite | À traduire | — | — |
 | T40 | K.3d | Test suivi d'undo visuel mais état fonctionnel différent | À traduire | — | — |
 | T41 | K.3d | Budget de recherche réduit à zéro | À traduire | — | — |
-| T42 | K.3c | Meilleure preuve ne change pas la commande émise par SIC | À traduire | — | — |
+| T42 | K.3c | Meilleure preuve ne change pas la commande émise par SIC | Réussi | [Test](../../../../tests/inner-voice-rivals.test.ts) | [Reçu](unit-c.json) |
 | T43 | K.3b | Masquage preuve étrangère réellement présente | Réussi | [Test](withdrawal.mjs) | [Reçu](withdrawal.json) |
 | T44 | K.3b | Référence de retrait inexistante | Réussi | [Test](withdrawal.mjs) | [Reçu](withdrawal.json) |
-| T45 | K.3c | Deux mécanismes concurrentiels prédisent correctement le même effet | À traduire | — | — |
-| T46 | K.3c | Aucune hypothèse ne prédit le retour | À traduire | — | — |
+| T45 | K.3c | Deux mécanismes concurrentiels prédisent correctement le même effet | Réussi | [Test](../../../../tests/inner-voice-rivals.test.ts) | [Reçu](unit-c.json) |
+| T46 | K.3c | Aucune hypothèse ne prédit le retour | Réussi | [Test](../../../../tests/inner-voice-rivals.test.ts) | [Reçu](unit-c.json) |
 | T47 | K.3d | Métamorphoses licites de palette, géométrie et représentation. Covariance du choix unique et équivalence par orbites en cas de symétrie. | À traduire | — | — |
 | T48 | K.3d | Même apparence, loi fonctionnelle différente | À traduire | — | — |
 | T49 | K.3d | Apparence différente et même structure de rôles | À traduire | — | — |
@@ -62,6 +62,6 @@ Pour chaque ligne, remplacer « À traduire » par « Prêt », « Réussi », �
 | T52 | K.3d | Contre-exemple au schéma EBG avec exception contextuelle | À traduire | — | — |
 | T53 | K.3a | Mode observe et restitution désactivée | Réussi | [Test](integrity.mjs) | [Reçu](integrity.jsonl) |
 | T54 | K.3a | Aperçu UI réitéré avant action | Réussi | [Test](integrity.mjs) | [Reçu](integrity.jsonl) |
-| T55 | K.3b | Hypothèses et supports dépassant les plafonds internes | Indéterminé | [Test](../../../../tests/inner-voice-support.test.ts) | [Reçu](unit.json) |
+| T55 | K.3b | Hypothèses et supports dépassant les plafonds internes | Réussi | [Test](../../../../tests/inner-voice-rivals.test.ts) | [Reçu](unit-c.json) |
 | T56 | K.3e | CGWL puis ESCT après manifeste de gel, sans réglage intermédiaire | À traduire | — | — |
 | T57 | K.3d | Premier geste commun avec suites propres à chaque modèle, mais sans politique de continuation observable commune. Variante discriminable après ce geste. | À traduire | — | — |

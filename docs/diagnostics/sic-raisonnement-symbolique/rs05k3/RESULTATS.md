@@ -32,6 +32,16 @@ Le [banc de retrait natif](withdrawal.json) enlève un fait à la lecture des pr
 
 La [qualification temporelle des retours](../../../../src/sic/inner-voice-experiment.ts) est exercée séparément. Son raccordement aux hypothèses rivales avant la décision et la preuve de transfert restent à établir. L’égalité observée sur les sept parcours concerne K.3a.
 
+## K.3c · Ce que le troisième geste de CWSE départage
+
+Le [contrôle natif](cwse.json) retrouve les six crédits en **4, 5, 40, 31, 36 et 79 gestes** depuis L1. Les 195 tickets ont été consommés. Les effets, plafonds et empreintes par niveau correspondent à la référence. **Aucun geste économisé.** Le [banc](native-rivals.mjs) observe les candidats avant l’émission du ticket, associe les prédictions au ticket réel, puis vérifie la commande envoyée et le retour recevable. Seul SIC dirige la partie. Les prédictions sont antérieures au retour de cet essai, leur conception a bénéficié de la trajectoire antérieure. CWSE est un cas de développement.
+
+Sur 195 gestes, le [lecteur de réception](../../../../src/sic/reception-rivals.ts) trouve une seule occasion avec au moins deux emplacements occupés par des pièces incompatibles et une orientation admissible. Au L1, geste 3, deux orientations sont également informatives. SIC oriente à gauche. La pièce à gauche prend la couleur requise et celle de droite reste inchangée. Sur la première image stabilisée, seule la prédiction d’un effet sur la position visée concorde. Les hypothèses d’une correction de toutes les pièces de même couleur, de toutes les positions, d’un changement exclusivement ultérieur ou d’une absence totale d’effet échouent à prévoir ce retour. Les deux dernières prédisaient le même état immédiat. Ce test ne permet pas d’exclure des effets supplémentaires ultérieurs ou d’autres mécanismes. Le geste 4 apporte le crédit et ne prouve pas que la règle apprise a servi à choisir.
+
+Les [essais de cohérence](unit-c.json) éprouvent séparément C03 sur transformations unidimensionnelles, C07 sur interventions comparables, C09 sur accès vérifiés par but et C16 sur inversion de rôles en contexte. Les certificats d’appariement, de garde et de suite des cas synthétiques sont fournis au lecteur. Leur établissement automatique sur d’autres jeux reste ouvert. T33 vérifie l’intersection des choix à historique public identique. T55 combine le [plafond des supports](../../../../tests/inner-voice-support.test.ts) et ceux des modèles et des essais.
+
+La question suivante est de savoir si l’effet orienté établi en L1 suffit à justifier une action sur une nouvelle instance. Comparer le choix complet après retrait de cette preuve, conserver toute justification indépendante et tester une réapparition de la même forme avec une autre loi.
+
 ## Reproduction
 
 Le banc [levels.mjs](levels.mjs) existait dans la copie de travail à la tête `aadbb25ac` pour SIC et la première observation PRSM. Le lecteur et le banc ont été enregistrés dans `ffcb2b7ab`, tête des six autres observations. Vérifier les SHA du banc et les têtes dans les reçus. La tête seule ne décrit pas les fichiers alors en préparation. Pour une comparaison de politique, figer d’abord les sources. Chaque sortie brute est créée une fois. Réutiliser les sorties compatibles et choisir un autre dossier pour une nouvelle version.
@@ -48,6 +58,9 @@ node "$k/integrity.mjs"
 node "$k/verify-selective.mjs" .sic-iv08/k2 $out
 node "$k/check-support.mjs" .sic-iv08/k2 $out
 node "$k/withdrawal.mjs"
+$env:SIC_REPLAY_REFERENCES = 'docs/architecture/sic-replay-reference-levels-20261126.json'
+node --import "./$k/native-rivals.mjs" scripts/check-sic-chronological.mjs CWSE auto "$out/cwse.jsonl" 1 sic observe
+node "$k/compare-rivals.mjs" .sic-iv08/k-parts/rs05b-16/strict.jsonl "$out/cwse.jsonl"
 ```
 
 Les deux contrôles hors ligne consomment les traces de décision conservées localement. Le dépôt contient les reçus agrégés et les scripts. Les essais unitaires sont repérés par identifiant dans le [suivi](SUIVI.md).
