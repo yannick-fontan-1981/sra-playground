@@ -1,0 +1,317 @@
+[
+  {
+    "code": "DICO",
+    "level": 2,
+    "via": "entry",
+    "comparable": true,
+    "archived": "small",
+    "visual": {
+      "direction": "large",
+      "initial": "27d236e1c999562e",
+      "sameStart": true,
+      "samePair": true,
+      "hashes": [
+        "6610578d9dc0dd87",
+        "14f21ae29d00f3c2"
+      ],
+      "n": 6,
+      "reason": "credit",
+      "trace": "756db688a0449cad0de324892e0764cbe1c6acdce4d0fe0845c73d912a4423e0",
+      "final": "1e17cb1765c056e9"
+    },
+    "simple": {
+      "direction": "small",
+      "initial": "27d236e1c999562e",
+      "sameStart": true,
+      "samePair": true,
+      "hashes": [
+        "16c8dbdbd82a4f9a",
+        "045dea94808e1683"
+      ],
+      "n": 6,
+      "reason": "credit",
+      "trace": "63ddb4c0d6e34195c72fb8019b05d6947d1dccf5e40d26bfbf6d3a34fc814c17",
+      "final": "1e17cb1765c056e9"
+    }
+  },
+  {
+    "code": "DICO",
+    "level": 3,
+    "via": "entry",
+    "comparable": true,
+    "archived": "small",
+    "visual": {
+      "direction": "large",
+      "initial": "1e17cb1765c056e9",
+      "sameStart": true,
+      "samePair": true,
+      "hashes": [
+        "578db377509494f1",
+        "de3a3b817a454bae"
+      ],
+      "n": 8,
+      "reason": "credit",
+      "trace": "0a0b7a46623b37cff44d7cf553a42ca598296372a5949e02fe1463ed32a505ac",
+      "final": "2092ce2b8cc82a90"
+    },
+    "simple": {
+      "direction": "small",
+      "initial": "1e17cb1765c056e9",
+      "sameStart": true,
+      "samePair": true,
+      "hashes": [
+        "2c00aae7b38938cc",
+        "0eb7b553ef352528"
+      ],
+      "n": 8,
+      "reason": "credit",
+      "trace": "ceb287c68f88178eb3d5fdf858e4985111b681e603670a38f91d2b9bdf1ef019",
+      "final": "2092ce2b8cc82a90"
+    }
+  },
+  {
+    "code": "DICO",
+    "level": 4,
+    "via": "entry",
+    "comparable": true,
+    "archived": "small",
+    "visual": {
+      "direction": "large",
+      "initial": "2092ce2b8cc82a90",
+      "sameStart": true,
+      "samePair": true,
+      "hashes": [
+        "4dc4ea176c06138d",
+        "9eeaf215883b8e4d"
+      ],
+      "n": 8,
+      "reason": "credit",
+      "trace": "6ee7b8884a659ca49c6e2172e8153481272ae2e54f200746c456b11e0585dba1",
+      "final": "463abf1a0a0f0274"
+    },
+    "simple": {
+      "direction": "small",
+      "initial": "2092ce2b8cc82a90",
+      "sameStart": true,
+      "samePair": true,
+      "hashes": [
+        "dbf3f3025f0098ce",
+        "5c2ddae1082d7814"
+      ],
+      "n": 8,
+      "reason": "credit",
+      "trace": "1c3625b1d4ce831fe490dd0dd7d9b032d7ea0a96639cf3f96a5e96eb6228305f",
+      "final": "463abf1a0a0f0274"
+    }
+  },
+  {
+    "code": "DICO",
+    "level": 5,
+    "via": "entry",
+    "comparable": true,
+    "archived": "small",
+    "visual": {
+      "direction": "large",
+      "initial": "463abf1a0a0f0274",
+      "sameStart": true,
+      "samePair": true,
+      "hashes": [
+        "f82adc536a1ed255",
+        "de6697017d14c57b"
+      ],
+      "n": 7,
+      "reason": "credit",
+      "trace": "949d419d88dc25ead4f595a8a7da74305bedd08d2a84cb62a2cc9426377fa91d",
+      "final": "f2a25c54f4c4f98c"
+    },
+    "simple": {
+      "direction": "small",
+      "initial": "463abf1a0a0f0274",
+      "sameStart": true,
+      "samePair": true,
+      "hashes": [
+        "c996048c753f4ae2",
+        "e17239f85be1a03c"
+      ],
+      "n": 7,
+      "reason": "credit",
+      "trace": "d878770be0f4747c0a0a9fcfdff364d45205c171143fede15e65fdf8aaf15fe0",
+      "final": "f2a25c54f4c4f98c"
+    }
+  },
+  {
+    "code": "DICO",
+    "level": 6,
+    "via": "entry",
+    "comparable": true,
+    "archived": "small",
+    "visual": {
+      "direction": "large",
+      "initial": "f2a25c54f4c4f98c",
+      "sameStart": true,
+      "samePair": true,
+      "hashes": [
+        "31620b76dfee8dbf",
+        "975cb605a8fda569"
+      ],
+      "n": 37,
+      "reason": "credit",
+      "trace": "9dbda45b1b65a8d55400ee2e3ff5567f3c274d4cd10d1a8c0960a54b0945aeea",
+      "final": "d3ab96a2c07d073c"
+    },
+    "simple": {
+      "direction": "small",
+      "initial": "f2a25c54f4c4f98c",
+      "sameStart": true,
+      "samePair": true,
+      "hashes": [
+        "67034c17cdaff9c8",
+        "0e2bc777c6d61b1f"
+      ],
+      "n": 37,
+      "reason": "credit",
+      "trace": "c4db97549bee424946d6c9d03e8f4a0b70011f823ba85dc75bafa53943fcbc0c",
+      "final": "d3ab96a2c07d073c"
+    }
+  },
+  {
+    "code": "HOLE",
+    "level": 2,
+    "via": "entry",
+    "comparable": true,
+    "archived": "small",
+    "visual": {
+      "direction": "large",
+      "initial": "5c3c6c22c9e45731",
+      "sameStart": true,
+      "samePair": true,
+      "hashes": [
+        "b5627426e708fdf0",
+        "8e51d7ac9ccd52a4"
+      ],
+      "n": 6,
+      "reason": "budget",
+      "trace": "b6802dac1a093bb0078c63630e5da173adef28c984efde7a453462ef9a3f2e54",
+      "final": "d4d4e404e869857e"
+    },
+    "simple": {
+      "direction": "small",
+      "initial": "5c3c6c22c9e45731",
+      "sameStart": true,
+      "samePair": true,
+      "hashes": [
+        "da106093e91fb9ed",
+        "62b8e8e4719e006e"
+      ],
+      "n": 6,
+      "reason": "credit",
+      "trace": "af732526acba237a8c1e085a9d73a9ba48e9e3a52c181a17a138a183c9f71df5",
+      "final": "f1bf30b736aeb0b8"
+    }
+  },
+  {
+    "code": "HOLE",
+    "level": 3,
+    "via": "entry",
+    "comparable": true,
+    "archived": "small",
+    "visual": {
+      "direction": "large",
+      "initial": "f1bf30b736aeb0b8",
+      "sameStart": true,
+      "samePair": true,
+      "hashes": [
+        "b24adac4375c2402",
+        "d664aaf26f69b8e0"
+      ],
+      "n": 10,
+      "reason": "budget",
+      "trace": "031728ab3f06cfb7202e1c5ae25b7f52abaf63eee4be16a19168ef3864d3beb8",
+      "final": "036dcb765b65eac9"
+    },
+    "simple": {
+      "direction": "small",
+      "initial": "f1bf30b736aeb0b8",
+      "sameStart": true,
+      "samePair": true,
+      "hashes": [
+        "5cc87815f55113bd",
+        "d3db385988f750e7"
+      ],
+      "n": 10,
+      "reason": "credit",
+      "trace": "e8e2121889d31df93f3c3aa94e478a1d9ce39385eb36ae4c8921e739f0074c00",
+      "final": "d416d4690cbf941f"
+    }
+  },
+  {
+    "code": "HOLE",
+    "level": 4,
+    "via": "entry",
+    "comparable": true,
+    "archived": "large",
+    "visual": {
+      "direction": "large",
+      "initial": "d416d4690cbf941f",
+      "sameStart": true,
+      "samePair": true,
+      "hashes": [
+        "4d626c29aa3d975f",
+        "5bd48cd36390f51e"
+      ],
+      "n": 9,
+      "reason": "credit",
+      "trace": "c5f15e74aa132b85e6d1fe375529a8353c37a0964457337d03e0002fe20be482",
+      "final": "b65e9214c3db135f"
+    },
+    "simple": {
+      "direction": "small",
+      "initial": "d416d4690cbf941f",
+      "sameStart": true,
+      "samePair": true,
+      "hashes": [
+        "bad335852224195c",
+        "d10ff5ab903addac"
+      ],
+      "n": 9,
+      "reason": "budget",
+      "trace": "19ec55214922b9460e93d4880146dffa32c09ee475876f279b09ca771905ccec",
+      "final": "582d765ad699402a"
+    }
+  },
+  {
+    "code": "HOLE",
+    "level": 6,
+    "via": "entry",
+    "comparable": true,
+    "archived": "large",
+    "visual": {
+      "direction": "large",
+      "initial": "039abd35d0d4ed73",
+      "sameStart": true,
+      "samePair": true,
+      "hashes": [
+        "8db74f7eab91a954",
+        "49e35475cfee210f"
+      ],
+      "n": 27,
+      "reason": "credit",
+      "trace": "f243570d5075a0824ceb6586edcdcefa8690a9ac50a199cff3add98642185902",
+      "final": "683fec99fbb88883"
+    },
+    "simple": {
+      "direction": "small",
+      "initial": "039abd35d0d4ed73",
+      "sameStart": true,
+      "samePair": true,
+      "hashes": [
+        "36e8ce45c47844a2",
+        "aa62be46bcd03bb8"
+      ],
+      "n": 27,
+      "reason": "budget",
+      "trace": "608a0ced23958e8f81c47935e50c4f7b63c45c3c35a23df57d15557819a0767e",
+      "final": "98028be4895c722b"
+    }
+  }
+]
