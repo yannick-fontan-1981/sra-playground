@@ -144,7 +144,9 @@
 
 **[RS-08J · Favoriser les appuis tenus](rs08j/README.md)** · Depuis L1, SS15 atteint trois crédits en 144 gestes et SS13 en 248, soit 11 et 1 de moins. Le classement intégré est équivalent à celui testé. Les deux jeux appartiennent à la même famille.
 
-**Priorité · RS-08K** · Quand plusieurs plaques portent une même marque, envisager des conditions concurrentes de déclenchement. Distinguer un seul appui suffisant, tous les appuis nécessaires et une association partielle. Comparer les essais en fonction de leur utilité et de leur coût. SS15 L4 depuis L1 est la première cible. Vérifier aussi la distinction entre corps et plaque sur SS13 L4.
+**[RS-08K · Départager plusieurs conditions d’appui](rs08k/README.md)** · SS13 atteint le L4 en 280 gestes cumulés. Sur SS15, le premier passage est franchi et quatre hypothèses restent ouvertes pour le second. HDLE plafonne au L1 sur le témoin 08J.
+
+**Priorité · RS-08L** · Décrire la poignée dans le DRM de V6. Distinguer une prise possible, un déplacement solidaire, un départ indépendant et un blocage. Vérifier le déclenchement sur HDLE depuis L1, puis le gain de décision et de crédit. Conserver comme cible la deuxième dépendance de SS15 L4.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

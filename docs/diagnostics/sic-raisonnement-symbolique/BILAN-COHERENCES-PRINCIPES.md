@@ -86,6 +86,8 @@ Une cohérence ouvre une question à partir de faits visibles. Un principe indiq
 
 [RS-08J](rs08j/README.md) · Depuis L1, SS15 atteint trois crédits en 144 gestes et SS13 en 248, soit 11 et 1 de moins. Le classement intégré est équivalent à celui testé. Les deux jeux appartiennent à la même famille.
 
+[RS-08K](rs08k/README.md) · SS13 atteint le L4 en 280 gestes cumulés. Sur SS15, le premier passage est franchi et quatre hypothèses restent ouvertes pour le second. HDLE plafonne au L1 sur le témoin 08J.
+
 ## Lecture rapide
 
 - [RS-06M](rs06m/README.md) mesure les 28 conditions codées sur les 111 jeux. Le suivi historique de M rattache 8 cohérences à 137 gestes sur 10 jeux. Le retrait local modifie 42 choix distincts sur 43 comparés dans 6 jeux. Aucun gain individuel ne peut être déduit pour les 20 autres cohérences.

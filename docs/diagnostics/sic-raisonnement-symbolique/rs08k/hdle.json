@@ -1,0 +1,48 @@
+{
+  "agent": "8bb948de5e9c470fa79003420b144ce206b8d16b",
+  "game": "aec9317a74aa13ae53c085adbe59879b54b12b46",
+  "sourceCounts": {
+    "solver": 948,
+    "game": 11
+  },
+  "mode": "active",
+  "workers": 1,
+  "target": 8,
+  "credit": 0,
+  "reason": "level_action_budget",
+  "cap": 240,
+  "peakKiB": 1838228,
+  "openings": 0,
+  "levels": [
+    {
+      "level": 1,
+      "actions": 240,
+      "undo": 0,
+      "reset": 0,
+      "won": false,
+      "trace": "f38df2bd47d0499f369ea731f9869f3c1036b114da8103d8413b3d44629f702c",
+      "tickets": "11c28192ddfcf215ef0f7fdea75885cd23c156f9e803ad5124093964724c86ee",
+      "elapsedMs": 198040,
+      "distinctFrames": 79,
+      "repeated": 34,
+      "firstRepeat": 7,
+      "families": {
+        "sic_public_input_exploration": 40,
+        "sic_recheck_directional_controls": 40,
+        "sic_test_prepared_effects": 111,
+        "sic_test_observed_compositions": 49
+      },
+      "commands": {
+        "1": 32,
+        "2": 39,
+        "3": 43,
+        "4": 35,
+        "5": 14,
+        "6": 74,
+        "7": 3
+      },
+      "questions": {},
+      "continued": 9
+    }
+  ]
+}
