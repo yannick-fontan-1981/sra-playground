@@ -1,0 +1,5 @@
+# RS-05U · Quel réglage garder pour la suite ?
+
+Mesurer le coût de changer de réglage entre plusieurs étapes ordonnées. Chaque opération de l’étape en cours exige un seul réglage exclusif. Les opérations indépendantes d’une même étape peuvent être regroupées. L’état persiste jusqu’au prochain changement. Si ces hypothèses sont incertaines, garder le choix courant. Comparer au choix immédiat, puis à une règle qui réserve un réglage partagé. Le calcul ne voit ni jeu ni niveau.
+
+Sur HOLE, la référence de S/T est de 76 gestes. Le dernier niveau sélectionne deux fois une même couleur. Tester la conservation du dernier réglage vers l’étape suivante. Les conditions de sécurité et la validation de chaque retour restent en place. Une couleur déjà visible ne garantit pas que la nouvelle séquence est physiquement permise. Comparer sur un parcours complet depuis L1, vérifier les cinq premiers niveaux et les préfixes. Sur des séquences indépendantes de plus de deux étapes, vérifier le résultat par une énumération exhaustive des petits cas et un changement des symboles.
