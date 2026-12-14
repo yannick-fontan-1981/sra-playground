@@ -3,7 +3,7 @@ import { observeHandle, type HandleFact, type HandlePolicy } from '../logos-engi
 
 export type HandleGrid = { pitch: number; x: number; y: number; floor: number; cols: number; rows: number };
 export type BodyMark = { at: number; ink: number };
-export type Surface = { at: number; pattern: string; mask: number[] };
+export type Surface = { at: number; pattern: string; mask: number[]; concealed?: number; fixed?: string };
 export type Attachment = {
   body: number;
   site: number;
@@ -102,6 +102,7 @@ function scan(
   known?: BodyMark[],
   remembered?: Surface[],
   templates: string[] = [],
+  attached: Surface[] = [],
 ) {
   const tiles = new Map<number, number[]>(),
     goals: BodyMark[] = [],
@@ -123,7 +124,7 @@ function scan(
   if (!remembered)
     for (const [at, p] of tiles) {
       const base = p[0]!;
-      if (inks.has(base) || base === grid.floor || p.some((v, i) => edge(i, d) && v !== base)) continue;
+      if (base === grid.floor || p.some((v, i) => edge(i, d) && v !== base)) continue;
       const contrast = p.filter((v) => v !== base);
       if (
         contrast.length < 2 ||
@@ -133,22 +134,36 @@ function scan(
       )
         continue;
       const mask = p.map((v) => Number(v !== base));
-      surfaces.push({ at, pattern: mask.join(''), mask: p });
+      surfaces.push({ at, pattern: mask.join(''), mask: p, ...(inks.has(base) ? { concealed: base } : {}) });
+    }
+  // A patterned interior may belong to the piece or show through from a
+  // covered tile. Use the other exposed tiles to hypothesize the backing.
+  if (!remembered)
+    for (const t of surfaces) {
+      if (t.concealed === undefined) continue;
+      const grounds = new Set(surfaces.filter((u) => u.concealed === undefined).map((u) => u.mask[0]!));
+      if (grounds.size === 1) {
+        const ground = [...grounds][0]!;
+        t.mask = t.mask.map((v) => (v === t.concealed ? ground : v));
+      }
     }
   const bodies: BodyMark[] = [];
   const selected: number[] = [],
     obscured: number[] = [];
   for (const [at, p] of tiles) {
     const surface = surfaces.find((t) => t.at === at);
-    if (surface && p.every((v, i) => v === surface.mask[i])) {
+    if (surface && !inks.has(p[0]!) && p.every((v, i) => v === surface.mask[i])) {
       floor.push(at);
       continue;
     }
     if (
       inks.has(p[0]!) &&
       (p.every((v) => v === p[0]) ||
-        (surface &&
-          p.every((v, i) => v === (surface.mask[i] === surface.mask[0] ? p[0] : surface.mask[i]))) ||
+        [...surfaces, ...attached].some(
+          (t) =>
+            (t === surface || t.concealed === p[0]) &&
+            p.every((v, i) => v === (t.pattern[i] === '0' ? p[0] : t.mask[i])),
+        ) ||
         (known?.some((g) => g.at === at && g.ink === p[0]) &&
           p[mid] !== grid.floor &&
           ring(p, d, p[0]!, p[mid]!)))
@@ -162,8 +177,14 @@ function scan(
     }
     const counts = new Map<number, number>();
     p.forEach((v) => counts.set(v, (counts.get(v) ?? 0) + 1));
+    const shared =
+      known && [1, 64].some((d) => [-d, d].every((delta) => inks.has(tiles.get(at + delta)?.[0] ?? -1)));
+    const visible = [...counts].sort((a, b) => b[1] - a[1]);
     const majority =
       [...counts].find(([, n]) => n > (d * d) / 2)?.[0] ??
+      (shared && visible[0]![1] > (visible[1]?.[1] ?? 0) && visible[0]![1] >= d
+        ? visible[0]![0]
+        : undefined) ??
       (surface ? [...counts].find(([v, n]) => !surface.mask.includes(v) && n >= d)?.[0] : undefined);
     if (majority === undefined || majority === grid.floor || inks.has(majority) || counts.size < 2) continue;
     if ([0, d - 1, d * d - d, d * d - 1].every((i) => p[i] === majority)) continue;
@@ -187,7 +208,12 @@ function scan(
       const surface = surfaces.find((t) => t.at === site);
       const goal = goals.find((t) => t.at === site);
       // Only subtract the stationary stencil. An occupied outline can share the body's ink.
+      const opposite = bodies.find((b) => b.at === site + direction && b.ink !== ink);
       const plain = p.map((v, i) => {
+        if (opposite && (covered || v === opposite.ink)) {
+          const offset = Math.abs(direction) === 1 ? i % d : Math.floor(i / d);
+          if ((offset - (d >> 1)) * direction > 0) return background;
+        }
         if (surface && v === surface.mask[i]) return background;
         if (goal && edge(i, d) && v === goal.ink) return background;
         return v;
@@ -258,11 +284,26 @@ export function readHandleScene(
   goals?: BodyMark[],
   surfaces?: Surface[],
   templates?: string[],
+  attached?: Surface[],
 ) {
   const candidates = (known ? [known] : lattices(rows)).flatMap(
-    (grid) => scan(grid, rows, source, policy, goals, surfaces, templates) ?? [],
+    (grid) => scan(grid, rows, source, policy, goals, surfaces, templates, attached) ?? [],
   );
   if (candidates.length === 1) return candidates[0];
+}
+export function locateStencil(rows: NativeRows, grid: HandleGrid, layer: Surface, from: number, to: number) {
+  const left = pixels(rows, grid, from),
+    right = pixels(rows, grid, to);
+  if (!left || !right || layer.concealed === undefined || from === to || right[0] !== layer.concealed) return;
+  const shows = (p: number[]) => layer.mask.every((v, i) => layer.pattern[i] === '0' || p[i] === v);
+  const lost = left.every((v, i) => layer.pattern[i] === '0' || v !== layer.mask[i]);
+  if (shows(left) && left[0] !== right[0] && right.every((v) => v === right[0])) return 'fixed';
+  if (
+    lost &&
+    shows(right) &&
+    right.every((v, i) => v === (layer.pattern[i] === '0' ? layer.concealed : layer.mask[i]))
+  )
+    return 'carried';
 }
 export function measureHandle(
   policy: HandlePolicy,

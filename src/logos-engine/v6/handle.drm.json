@@ -316,6 +316,144 @@
           }
         }
       ]
+    },
+    {
+      "id": "sic.handle.fixed",
+      "kind": "observed_semantic_predicate",
+      "declared_alternative_refs": ["handle_reading"],
+      "selection_required_fact_fields": ["predicate_ref", "body_cell", "site_cell", "evidence_ref"],
+      "fact_projections": [
+        {
+          "id": "sic.handle.fixed.visible",
+          "all_conditions": [
+            {
+              "field": "same_level",
+              "operator": "equals",
+              "expected": true
+            },
+            {
+              "field": "distinct_observations",
+              "operator": "equals",
+              "expected": true
+            },
+            {
+              "field": "translated_body",
+              "operator": "equals",
+              "expected": true
+            },
+            {
+              "field": "unique_observation",
+              "operator": "equals",
+              "expected": true
+            },
+            {
+              "field": "fixed_mark",
+              "operator": "equals",
+              "expected": true
+            }
+          ],
+          "static_facts": {
+            "predicate_ref": "sic.handle.fixed"
+          },
+          "bound_facts": {
+            "body_cell": "observed_body",
+            "site_cell": "observed_site",
+            "evidence_ref": "observed_ref"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sic.handle.carried",
+      "kind": "observed_semantic_predicate",
+      "declared_alternative_refs": ["handle_reading"],
+      "selection_required_fact_fields": ["predicate_ref", "body_cell", "site_cell", "evidence_ref"],
+      "fact_projections": [
+        {
+          "id": "sic.handle.carried.visible",
+          "all_conditions": [
+            {
+              "field": "same_level",
+              "operator": "equals",
+              "expected": true
+            },
+            {
+              "field": "distinct_observations",
+              "operator": "equals",
+              "expected": true
+            },
+            {
+              "field": "translated_body",
+              "operator": "equals",
+              "expected": true
+            },
+            {
+              "field": "unique_observation",
+              "operator": "equals",
+              "expected": true
+            },
+            {
+              "field": "carried_mark",
+              "operator": "equals",
+              "expected": true
+            }
+          ],
+          "static_facts": {
+            "predicate_ref": "sic.handle.carried"
+          },
+          "bound_facts": {
+            "body_cell": "observed_body",
+            "site_cell": "observed_site",
+            "evidence_ref": "observed_ref"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sic.handle.joint",
+      "kind": "observed_semantic_predicate",
+      "declared_alternative_refs": ["handle_reading"],
+      "selection_required_fact_fields": ["predicate_ref", "body_cell", "site_cell", "evidence_ref"],
+      "fact_projections": [
+        {
+          "id": "sic.handle.joint.visible",
+          "all_conditions": [
+            {
+              "field": "same_level",
+              "operator": "equals",
+              "expected": true
+            },
+            {
+              "field": "distinct_observations",
+              "operator": "equals",
+              "expected": true
+            },
+            {
+              "field": "translated_body",
+              "operator": "equals",
+              "expected": true
+            },
+            {
+              "field": "unique_observation",
+              "operator": "equals",
+              "expected": true
+            },
+            {
+              "field": "common_motion",
+              "operator": "equals",
+              "expected": true
+            }
+          ],
+          "static_facts": {
+            "predicate_ref": "sic.handle.joint"
+          },
+          "bound_facts": {
+            "body_cell": "observed_body",
+            "site_cell": "observed_site",
+            "evidence_ref": "observed_ref"
+          }
+        }
+      ]
     }
   ]
 }

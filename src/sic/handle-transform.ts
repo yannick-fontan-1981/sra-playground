@@ -103,6 +103,8 @@ export function reconcileInterface(
   return true;
 }
 
+import { minimumAssignment } from './minimum-assignment.ts';
+import { admitGroup, crew, shift, teamFor } from './handle-crew.ts';
 type Move = { delta: number; mark?: Mark; expected?: Mark[]; source?: string };
 type Path = { index: number; at: number; marks: Mark[]; moves: Move[]; probe?: boolean };
 function options(m: HandleStudy, index: number) {
@@ -113,6 +115,7 @@ function options(m: HandleStudy, index: number) {
     m.marks.filter((t) => t.index !== index).map((t) => m.pose.bodies[t.index]! + t.direction),
   );
   const queue: Path[] = [{ at: m.pose.bodies[index]!, marks: local(m, index), index, moves: [] }];
+  const covered = m.surfaces.find((t) => t.at === m.pose.bodies[index] && t.concealed !== undefined);
   const seen = new Set<string>(),
     found: Path[] = [];
   // Simulate changes of orientation separately from the path to the next grip.
@@ -124,10 +127,20 @@ function options(m: HandleStudy, index: number) {
       seen.has(key) ||
       !floor.has(at) ||
       blocked.has(at) ||
-      marks.some((t) => other.includes(at + t.direction) || blocked.has(at + t.direction))
+      marks.some((t) => other.includes(at + t.direction))
     )
       continue;
     seen.add(key);
+    if (
+      covered &&
+      moves.length === 1 &&
+      moves[0]!.delta &&
+      m.configProof[index] &&
+      crew(m, m.pose, index).length === marks.length &&
+      m.pose.actors[m.pose.active] === m.pose.bodies[index]! + moves[0]!.mark!.direction
+    ) {
+      found.push({ ...p, probe: true });
+    }
     if (m.goals.some((g) => g.at === at && g.ink === m.colors[index])) {
       if (moves.length) found.push(p);
       continue;
@@ -146,7 +159,11 @@ function options(m: HandleStudy, index: number) {
           });
       }
     }
-    for (const mark of marks)
+    for (const mark of [...marks].sort(
+      (a, b) =>
+        Number(at + b.direction === m.pose.actors[m.pose.active]) -
+        Number(at + a.direction === m.pose.actors[m.pose.active]),
+    ))
       for (const delta of axes) {
         if (
           !floor.has(at + mark.direction) ||
@@ -195,20 +212,13 @@ export function changingRoute(m: HandleStudy, available: readonly string[], ref:
   }
   // A union of compatible goals can hide two objects competing for the same goal.
   function assign(rest: number[], used: Set<number>): boolean {
-    const owner = new Map<number, number>();
-    function match(i: number, seen: Set<number>): boolean {
-      for (const [at, ids] of choices) {
-        if (used.has(at) || seen.has(at) || !ids.has(i)) continue;
-        seen.add(at);
-        const previous = owner.get(at);
-        if (previous === undefined || match(previous, seen)) {
-          owner.set(at, i);
-          return true;
-        }
-      }
-      return false;
-    }
-    return rest.every((i) => match(i, new Set()));
+    const positions = [...choices.keys()].filter((n) => !used.has(n));
+    return Number.isFinite(
+      minimumAssignment(
+        positions,
+        rest.map((i) => new Map(positions.filter((n) => choices.get(n)!.has(i)).map((n) => [n, 0]))),
+      ),
+    );
   }
   const missing = !assign(bodies, new Set());
   const probes = paths.filter((p) => p.probe);
@@ -228,16 +238,23 @@ export function changingRoute(m: HandleStudy, available: readonly string[], ref:
   const effort = (p: Path) => p.moves.length;
   const plans: { rank: number; cost: number; steps: HandleStep[] }[] = [];
   for (const p of candidates) {
-    if (onSupport.length && !onSupport.includes(p.index)) continue;
+    if (candidates.some((t) => onSupport.includes(t.index)) && !onSupport.includes(p.index)) continue;
     const { index } = p,
       body = m.pose.bodies[index]!,
       move = p.moves[0]!;
     const here = m.surfaces.find((t) => t.at === body);
+    const shared = teamFor(m, index, ref);
     const sources = [
       ...new Set(
-        [m.configProof[index], move.source, m.control?.source, ...p.moves.map((v) => v.source)].filter(
-          (x): x is string => !!x,
-        ),
+        [
+          m.configProof[index],
+          ...(shared?.proofs ?? []),
+          m.groups[index]?.source,
+          here?.fixed,
+          move.source,
+          m.control?.source,
+          ...p.moves.map((v) => v.source),
+        ].filter((x): x is string => !!x),
       ),
     ];
     const rank = m.intent?.index === index && m.intent.goal === p.at ? -1 : order(p);
@@ -282,71 +299,105 @@ export function changingRoute(m: HandleStudy, available: readonly string[], ref:
       });
       continue;
     }
-    const target = body + move.mark!.direction;
-    for (const actor of pose.actors.keys()) {
-      const walk = approach(m, target, actor);
-      if (!walk || (actor !== pose.active && !available.includes('ACTION6'))) continue;
-      const steps: HandleStep[] = [];
-      let before = pose;
-      if (actor !== pose.active) {
-        const after = { ...pose, active: actor };
-        steps.push({ before, after, input: 'ACTION6', actor, selection: true, proofs: sources });
-        before = after;
-      }
-      for (const j of [...walk, axes.indexOf(move.delta)]) {
-        const d = axes[j]!,
-          at = before.actors[actor]!,
-          to = at + d;
-        const mark = m.marks.find((t) => pose.bodies[t.index]! + t.direction === at);
-        const after = { ...before, actors: [...before.actors], bodies: [...before.bodies] };
-        after.actors[actor] = to;
-        if (at === target) after.bodies[index] = body + d;
-        if (
-          after.actors.some((n) => after.bodies.includes(n)) ||
-          new Set(after.actors).size !== after.actors.length
-        ) {
-          steps.length = 0;
-          break;
-        }
-        const test = mark && relation(mark, d);
-        const previous = test && m.known[test];
-        steps.push({
-          before,
-          after,
-          input: m.commands[j]!,
-          actor,
-          selection: false,
-          proofs: previous ? [...new Set([...sources, previous.source])] : sources,
-          ...(mark ? { test: test!, contact: mark.index } : {}),
-        });
-        before = after;
-      }
-      // Expose an uninterrupted translation while this grip and heading remain the same.
-      const costToGrip = steps.length - 1;
-      for (const next of p.moves.slice(1)) {
-        const previous = steps.at(-1);
-        if (
-          !previous ||
-          steps.length >= remaining ||
-          next.delta !== move.delta ||
-          next.mark?.direction !== move.mark!.direction ||
-          next.mark.pattern !== move.mark!.pattern
+    if (
+      here?.concealed !== undefined &&
+      !expectationFor(
+        'C13',
+        ref,
+        ['disponible', m.commands[axes.indexOf(move.delta)]!],
+        ['prévoit', 'fixed', m.commands[axes.indexOf(move.delta)]!, 'mark_stays'],
+        ['prévoit', 'carried', m.commands[axes.indexOf(move.delta)]!, 'mark_moves'],
+      )
+    )
+      continue;
+    const actors = crew(m, pose, index);
+    const sites = local(m, index).map((t) => body + t.direction);
+    const driver = body + move.mark!.direction;
+    const required = Math.max(m.groups[index]?.count ?? 1, shared?.count ?? 1);
+    const preparing = actors.length < required;
+    const targets =
+      preparing && pose.actors.includes(driver) ? sites.filter((n) => !pose.actors.includes(n)) : [driver];
+    for (const target of targets) {
+      const prepare = preparing && actors.length + Number(!pose.actors.includes(target)) <= required;
+      if (
+        prepare &&
+        !expectationFor(
+          'C28',
+          ref,
+          ['requiert', 'move/' + body, String(target)],
+          ['manque', String(target)],
+          ['produit', 'reach/' + target, String(target)],
         )
-          break;
-        const after = { ...before, actors: [...before.actors], bodies: [...before.bodies] };
-        after.bodies[index] = before.bodies[index]! + next.delta;
-        after.actors[actor] = before.actors[actor]! + next.delta;
-        if (new Set([...after.actors, ...after.bodies]).size !== after.actors.length + after.bodies.length)
-          break;
-        steps.push({ ...previous, before, after });
-        before = after;
+      )
+        continue;
+      for (const actor of pose.actors.keys()) {
+        if (prepare && actors.includes(actor)) continue;
+        const walk = approach(m, target, actor);
+        if (!walk || (actor !== pose.active && !available.includes('ACTION6'))) continue;
+        const steps: HandleStep[] = [];
+        let before = pose;
+        if (actor !== pose.active) {
+          const after = { ...pose, active: actor };
+          steps.push({ before, after, input: 'ACTION6', actor, selection: true, proofs: sources });
+          before = after;
+        }
+        for (const j of prepare ? walk : [...walk, axes.indexOf(move.delta)]) {
+          const d = axes[j]!,
+            at = before.actors[actor]!,
+            to = at + d;
+          const mark = m.marks.find((t) => pose.bodies[t.index]! + t.direction === at);
+          const after = { ...before, actors: [...before.actors], bodies: [...before.bodies] };
+          after.actors[actor] = to;
+          if (at === target && (!admitGroup(m, before, index, ref) || !shift(m, before, after, index, d))) {
+            steps.length = 0;
+            break;
+          }
+          if (
+            after.actors.some((n) => after.bodies.includes(n)) ||
+            new Set(after.actors).size !== after.actors.length
+          ) {
+            steps.length = 0;
+            break;
+          }
+          const test = mark && relation(mark, d);
+          const previous = test && m.known[test];
+          steps.push({
+            before,
+            after,
+            input: m.commands[j]!,
+            actor,
+            selection: false,
+            proofs: previous ? [...new Set([...sources, previous.source])] : sources,
+            ...(mark ? { test: test!, contact: mark.index } : {}),
+          });
+          before = after;
+        }
+        // Expose an uninterrupted translation while this grip and heading remain the same.
+        const costToGrip = steps.length - 1;
+        for (const next of prepare ? [] : p.moves.slice(1)) {
+          const previous = steps.at(-1);
+          if (
+            !previous ||
+            steps.length >= remaining ||
+            next.delta !== move.delta ||
+            next.mark?.direction !== move.mark!.direction ||
+            next.mark.pattern !== move.mark!.pattern
+          )
+            break;
+          const after = { ...before, actors: [...before.actors], bodies: [...before.bodies] };
+          if (!shift(m, before, after, index, next.delta)) break;
+          if (new Set([...after.actors, ...after.bodies]).size !== after.actors.length + after.bodies.length)
+            break;
+          steps.push({ ...previous, before, after });
+          before = after;
+        }
+        if (steps.length && steps.length <= remaining)
+          plans.push({
+            rank,
+            cost: cost + costToGrip,
+            steps: steps.map((s) => (p.probe ? s : { ...s, intent: { index, goal: p.at } })),
+          });
       }
-      if (steps.length && steps.length <= remaining)
-        plans.push({
-          rank,
-          cost: cost + costToGrip,
-          steps: steps.map((s) => (p.probe ? s : { ...s, intent: { index, goal: p.at } })),
-        });
     }
   }
   const route = plans.sort((a, b) => a.rank - b.rank || a.cost - b.cost)[0];

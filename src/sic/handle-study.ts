@@ -12,7 +12,9 @@ import {
 import { expectationFor } from './expected-coherences.ts';
 import { review } from './inner-voice-common.ts';
 
-type Pose = { actors: number[]; bodies: number[]; active: number };
+import type { TeamProof } from './inner-voice-cooperation.ts';
+import { admitGroup, crew, describeGroup } from './handle-crew.ts';
+export type Pose = { actors: number[]; bodies: number[]; active: number };
 import {
   changingRoute,
   interactionMatches,
@@ -31,6 +33,10 @@ export type HandleStudy = {
   interact?: string;
   failed: string[];
   intent?: { index: number; goal: number };
+  teams: TeamProof[];
+  groups: Record<number, { count: number; source: string }>;
+  groupFacts: HandleFact[];
+  attached: Surface[];
   configProof: Record<number, string>;
   origin: string;
   latest: string;
@@ -75,7 +81,7 @@ export function startHandles(
   rows: NativeRows,
   o: NativeObservation,
   policy: HandlePolicy,
-  prior?: Pick<HandleStudy, 'known' | 'commands' | 'changes' | 'interact'>,
+  prior?: Pick<HandleStudy, 'known' | 'commands' | 'changes' | 'interact' | 'teams'>,
 ) {
   const origin = o.observation_ref;
   const s = readHandleScene(rows, origin, policy);
@@ -105,6 +111,10 @@ export function startHandles(
     surfaces: s.surfaces,
     failed: [],
     configProof: {},
+    teams: [],
+    groups: {},
+    groupFacts: [],
+    attached: [],
     changes: {},
     ...(o.available_action_refs.includes('ACTION5') ? { interact: 'ACTION5' } : {}),
     origin,
@@ -124,6 +134,7 @@ export function startHandles(
   };
   if (prior && commands.every((v, i) => v === prior.commands[i])) {
     m.known = structuredClone(prior.known);
+    m.teams = structuredClone(prior.teams);
     if (m.interact && prior.interact === m.interact) m.changes = structuredClone(prior.changes);
   }
   if (s.marks.every((t) => t.claim.source === origin)) return m;
@@ -132,10 +143,10 @@ const solved = (m: HandleStudy, p: Pose, i: number) =>
   m.goals.some((g) => g.at === p.bodies[i] && g.ink === m.colors[i]);
 const relative = relation;
 function carriers(m: HandleStudy, p: Pose, index: number) {
-  return p.actors.flatMap((_, i) => (contacts(m, p, i).some((c) => c.index === index) ? [i] : []));
+  return crew(m, p, index);
 }
 function crewNeeded(m: HandleStudy, index: number) {
-  return m.assist[m.colors[index]!] ? 2 : 1;
+  return m.groups[index]?.count ?? (m.assist[m.colors[index]!] ? 2 : 1);
 }
 function route(m: HandleStudy, actor: number, index: number, limit: number) {
   const ground = new Set(m.floor);
@@ -213,6 +224,7 @@ const read = (m: HandleStudy, rows: NativeRows, ref: string, policy: HandlePolic
     m.goals,
     m.surfaces,
     m.marks.map((t) => t.pattern),
+    m.attached,
   );
 export function nextHandles(
   m: HandleStudy,
@@ -229,17 +241,19 @@ export function nextHandles(
   if (!expectationFor('C14', ref, ...m.goals.map((g) => ['critère', 'occupation', String(g.at)]))) return;
   if (
     m.surfaces.length &&
-    m.pose.bodies.every((n, i) =>
-      m.goals.some(
-        (g) =>
-          g.ink === m.colors[i] &&
-          expectationFor(
-            'C01',
-            ref,
-            ['marque', String(n), String(g.ink)],
-            ['marque', String(g.at), String(g.ink)],
-          ),
-      ),
+    m.pose.bodies.every(
+      (n, i) =>
+        solved(m, m.pose, i) ||
+        m.goals.some(
+          (g) =>
+            g.ink === m.colors[i] &&
+            expectationFor(
+              'C01',
+              ref,
+              ['marque', String(n), String(g.ink)],
+              ['marque', String(g.at), String(g.ink)],
+            ),
+        ),
     )
   ) {
     const transformed = changingRoute(m, o.available_action_refs, ref, remaining);
@@ -269,17 +283,7 @@ export function nextHandles(
         const available = steps.at(-1)!.after;
         const peers = carriers(m, available, i);
         if (peers.length >= 2) {
-          const marks = peers.map((j) => String(position(available, j)));
-          if (
-            !expectationFor(
-              'C07',
-              ref,
-              ['partie', target, marks[0]!],
-              ['partie', target, marks[1]!],
-              ...peers.map((j, k) => ['offre', String(j), marks[k]!]),
-            )
-          )
-            continue;
+          if (!admitGroup(m, available, i, ref)) continue;
         } else {
           const site = String(position(available, actor));
           if (
@@ -361,9 +365,15 @@ export function handleGuard(
   }
   return (
     s.contact === undefined ||
-    current.marks.some(
-      (t) => t.site === current.active && t.body === s.before.bodies[s.contact!] && t.covered,
-    )
+    ((s.before.bodies[s.contact] === s.after.bodies[s.contact] ||
+      crew(m, s.before, s.contact).every((i) =>
+        current.marks.some(
+          (t) => t.body === s.before.bodies[s.contact!] && t.site === s.before.actors[i] && t.covered,
+        ),
+      )) &&
+      current.marks.some(
+        (t) => t.site === current.active && t.body === s.before.bodies[s.contact!] && t.covered,
+      ))
   );
 }
 export function handleCheck(
@@ -412,6 +422,7 @@ export function recordHandle(
     measured = measureHandle(policy, prior, result, old, ref, true);
     if (measured) {
       m.witnesses.push(measured);
+      describeGroup(m, s, result, last, ref, policy, measured);
       if (
         measured.predicate === 'stationary' &&
         s.before.bodies[s.contact] !== s.after.bodies[s.contact] &&
@@ -446,7 +457,17 @@ export function recordHandle(
     together.bodies[s.contact] = s.before.bodies[s.contact]! + result.active - prior.active;
   if (matches(result, m, s.after)) m.pose = s.after;
   else if (measured?.predicate === 'coupled' && matches(result, m, together)) m.pose = together;
-  else if (!s.selection && matches(result, m, independent)) m.pose = independent;
+  else if (
+    measured?.predicate === 'coupled' &&
+    s.contact !== undefined &&
+    s.before.actors[s.actor] !== result.active
+  ) {
+    const translated = { ...together, actors: [...s.before.actors] };
+    for (const i of crew(m, s.before, s.contact))
+      translated.actors[i] = s.before.actors[i]! + result.active - prior.active;
+    if (matches(result, m, translated)) m.pose = translated;
+    else m.suspended = true;
+  } else if (!s.selection && matches(result, m, independent)) m.pose = independent;
   else if (matches(result, m, s.before)) m.rejected.push(transition(s.before, s.input));
   else m.suspended = true;
   if (!s.selection && !m.suspended && result.active !== prior.active && !m.verified.includes(s.input))
