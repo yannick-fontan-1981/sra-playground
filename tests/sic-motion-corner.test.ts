@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import { relayProjectionTrial } from '../src/sic/motion-study.ts';
+import { projectRelayReflection } from '../src/sic/observed-relay-plan.ts';
 import test from 'node:test';
 import type { NativeObservation } from '../src/logos-engine/v6-native-types.ts';
 import { groupFor } from '../src/sic/pressure-hypotheses.ts';
@@ -98,6 +100,11 @@ function scene(rotated: boolean) {
     for (const n of floorCells) put(n, pad);
     put(pivot, pixels);
     put(landing, body(outline));
+    if (position === box && load === landing)
+      put(
+        start,
+        pad.map((_, i) => (i === mid ? accent : outline)),
+      );
     put(
       gate.cell,
       pad.map((_, i) => (i === mid ? center : mask.includes(i) && i !== mid - 1 ? accent : rim)),
@@ -197,6 +204,32 @@ for (const rotated of [false, true])
       recordMotion(m, next, at(2), at(3), last);
       assert.equal(m.corner?.exchange, 0);
       assert.equal(m.corner?.tested, 'frame/3');
+      const projection = projectRelayReflection(
+        { ...model, floor: new Set([...model.floor, pivot]), trigger, arms: m.arms },
+        m.position.state,
+        0,
+      )!;
+      const rep = relayProjectionTrial(m, at(3), last, 10, projection)![0]!;
+      assert.equal(rep.input, trigger);
+      assert.equal(rep.reuse?.reader, 'relay');
+      assert.deepEqual(rep.reuse?.refs, ['frame/1', 'frame/2', 'frame/3', 'previous/actor']);
+      const fresh = structuredClone(m);
+      delete fresh.projection!.replacement;
+      assert.equal(relayProjectionTrial(fresh, at(3), last, 10, projection), undefined);
+      assert.equal(relayProjectionTrial(m, at(2), last, 10, projection), undefined);
+      assert.ok(admitMotion(m, rep, last));
+      const inert = structuredClone(m);
+      assert.ok(checkMotion(inert, rep, last, false).matched);
+      recordMotion(inert, rep, at(3), at(4), last);
+      assert.equal(inert.reflection, 'frame/2');
+      assert.equal(inert.corner?.tested, 'frame/3');
+      assert.ok(inert.suspended);
+      const result = image(box, start);
+      assert.ok(checkMotion(m, rep, result, false).matched);
+      recordMotion(m, rep, at(3), at(4), result);
+      assert.equal(m.reflection, 'frame/4');
+      assert.deepEqual(m.position.state.loads, [start]);
+      assert.equal(m.gates![0]!.group!.open, false);
       assert.ok(!m.suspended);
     },
   );

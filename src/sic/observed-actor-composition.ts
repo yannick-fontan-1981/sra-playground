@@ -4434,11 +4434,16 @@ function measuredGroundFloor(scene:Scene,h:History):number[] {
 // Re-read the scene with the witnessed contour. The relay reader supplies
 // its own occupants and path. Do not install a trial model in its history.
 function projectedReplacement(study:MotionStudy,h:History,o:NativeObservation,rows:NativeRows,remaining:number) {
-  const c=study.corner, memory=study.projection, shape=h.shape;
-  if(!shape||!c||!memory?.replacement||c.exchange===undefined||c.observed!==memory.after||
+  const c=study.corner, memory=study.projection, binding=h.shape;
+  if(!binding||!c||!memory?.replacement||c.exchange===undefined||c.observed!==memory.after||
     c.tested!==memory.replacement.after||c.trigger!==memory.input||memory.replacement.subject!=='load'||
     !study.proofs[c.exchange]?.length||!study.proofs[c.exchange]!.every(ref=>memory.replacement!.proofs.includes(ref)))return;
-  const local:History={...h,projectionInk:c.contour,plates:[...new Set([...h.plates,...study.plates.map(decodeCell)])]};
+  // The two readers can enumerate the same actors in opposite orders.
+  // Join uniquely by their observed inks before comparing indexed poses.
+  if(binding.inks.length!==study.inks.length||new Set(study.inks).size!==study.inks.length||
+    !study.inks.every(ink=>binding.inks.includes(ink)))return;
+  const shape={...binding,inks:[...study.inks]};
+  const local:History={...h,shape,projectionInk:c.contour,plates:[...new Set([...h.plates,...study.plates.map(decodeCell)])]};
   const scene=decode(rows,shape,local);
   if(!scene||shape.inks.some(ink=>!scene.actors.some(a=>a.ink===ink)))return;
   const pivot=decodeCell(c.pivot),tile=scene.tiles.get(pivot);
@@ -4451,10 +4456,11 @@ function projectedReplacement(study:MotionStudy,h:History,o:NativeObservation,ro
   const source=decodeCell(memory.to), destination=controlRay(scene,local,source,pivot,axes);
   if(!destination||!observedProjection(scene,local,destination)||!scene.tiles.get(source)?.object)return;
   const floor=[...scene.tiles].flatMap(([key,t])=>!background(t,shape)&&!t.gate?[encode(key)]:[]);
-  local.relayField={floor,water:[],waterInks:{},plate:null,gates:[],arms:reflectors.map(r=>r.arms),goals:scene.goals.map(encode)};
+  const field={floor,water:[],waterInks:{},plate:null,gates:[],arms:reflectors.map(r=>r.arms),goals:scene.goals.map(encode)} satisfies RelayField;
+  local.relayField=field;
   const pose=relayPose(scene,local);
   if(!pose)return;
-  const model:RelayModel={...local.relayField,floor:new Set(floor),water:new Set(),controls:[],capacity:[],
+  const model:RelayModel={...field,floor:new Set(floor),water:new Set(),controls:[],capacity:[],
     nearestReflection:true,trigger:c.trigger};
   const projected=projectRelayReflection(model,pose,shape.inks.indexOf(scene.active.ink));
   if(!projected||projected.projected[0]!==encode(destination))return;
