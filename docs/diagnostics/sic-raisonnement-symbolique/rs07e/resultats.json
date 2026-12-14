@@ -1,0 +1,32 @@
+[
+  {
+    "code": "CONN",
+    "rules": [
+      "C02",
+      "C13"
+    ],
+    "full": 8,
+    "without": 29,
+    "saved": 21,
+    "first": 6,
+    "selected": "ACTION6:49,15",
+    "fallback": "ACTION6:20,15",
+    "withTrace": "2defa1d30eb4cf6a75433f78ddd650dd7b07f9103727741e3b683473269813dc",
+    "withoutTrace": "eac0731740c690900c61e4c3416c6d9d98a94f82423eea5810cd1a5a963e86f1"
+  },
+  {
+    "code": "UPST",
+    "rules": [
+      "C20",
+      "C13"
+    ],
+    "full": 18,
+    "without": 19,
+    "saved": 1,
+    "first": 16,
+    "selected": "ACTION6:8,31",
+    "fallback": "ACTION6:21,10",
+    "withTrace": "9e67c4eaf123d84beec65df9c2001f8d6b4acb70b8a0f9bce3eeb9a1a2e78f43",
+    "withoutTrace": "b9a472bb8aa301eade8c569bb94842e2c1b6cd6a4892dad50a5096106b932907"
+  }
+]

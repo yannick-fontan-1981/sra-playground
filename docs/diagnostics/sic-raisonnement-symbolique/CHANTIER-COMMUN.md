@@ -80,7 +80,9 @@
 
 **[RS-07D · Les 28 témoins](rs07d/README.md)** · Une question vérifiable et ses prévisions pour chaque présupposition. 75 retraits vérifiés hors ligne. Cinq retraits locaux changent une commande sur CONN et UPST, avec la même solution de repli pour C13. Les trois préfixes de L1 correspondent à M.
 
-**Priorité · RS-07E** · Séparer l’influence propre d’une cohérence et celle des questions qui l’accompagnent. Commencer par les retraits communs à C02, C20 et C13 et reprendre les arbitrages enregistrés. Mesurer le résultat de l’arbitrage global lorsque le lecteur s’abstient et réserver les nouveaux parcours aux écarts démontrés.
+**[RS-07E · Repli exécuté](rs07e/README.md)** · Le retrait local est confirmé par la commande finale sur les deux premières divergences. CONN L1 demande 29 gestes au lieu de 8 et UPST 19 au lieu de 18. Les gains sont communs aux conditions, déjà présents avant la migration.
+
+**Priorité · RS-07F** · Mesurer l’effet de C21 et C28 sur la commande finale de préparation. Reprendre HOLE et TEQU là où U a identifié une préparation nécessaire. Distinguer la suspension du lecteur, la réponse des autres stratégies et le coût au crédit. Vérifier le lien entre une condition absente et la préparation choisie.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 
