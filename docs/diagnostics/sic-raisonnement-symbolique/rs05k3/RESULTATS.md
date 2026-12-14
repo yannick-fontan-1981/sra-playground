@@ -42,6 +42,24 @@ Les [essais de cohérence](unit-c.json) éprouvent séparément C03 sur transfor
 
 La question suivante est de savoir si l’effet orienté établi en L1 suffit à justifier une action sur une nouvelle instance. Comparer le choix complet après retrait de cette preuve, conserver toute justification indépendante et tester une réapparition de la même forme avec une autre loi.
 
+## K.3d · Réemploi et politique observable
+
+Le [recalcul sur le geste 4](reuse.json) rétablit les cinq empreintes des prédictions du geste 3, puis lit le nouvel emplacement. Dans le plan qui vise à satisfaire les récepteurs, la couleur attendue vient du récepteur et l’écart vient de la mesure de la pièce. Le [lecteur](../../../../src/sic/reception-rivals.ts) associe le rôle à une commande du cadran. La règle conserve l’effet, la garde, la fenêtre et la provenance. Le retrait de la règle ou de sa justification supprime la proposition. La commande proposée coïncide avec SIC, qui disposait déjà d’une justification indépendante. Ce calcul rétrospectif ne prouve aucune influence sur le ticket historique.
+
+[Quatre transformations](covariance.json) testent l’identité, la permutation des couleurs, la réflexion et leur combinaison sur les rasters enregistrés. Les deux orientations du geste 3 restent à égalité. La commande unique du geste 4 suit l’inversion du cadran. Les contrôles portent sur une interface transformée du même épisode.
+
+Le [banc d’arbitrage](arbitration.json) réemploie la règle de CWSE dans deux simulations, une cible spatiale et une réserve. Chaque simulation fournit le lien de rôle avec l’interface et le modèle des transitions. Le coût de réapprentissage est nul dans ce cadre fourni. La découverte spontanée de ces liens reste à démontrer. Chaque cas existe dans deux mondes. Il y a quatre essais simulés par ligne et par politique. Tous reçoivent les mêmes commandes, gardes, coûts et ressources. Aucun modèle caché n’est transmis pour choisir la suite.
+
+| Situation | B · meilleur coût par modèle, puis pire cas | C · même calcul avec départage BCA | D · suite conditionnée par les retours visibles |
+|---|---|---|---|
+| Le geste commun cache la distinction nécessaire | 0/4, arrêt après un geste | 0/4, même arrêt | 4/4 en trois gestes chacun, dont un test |
+| Le geste commun révèle la distinction | 4/4 en deux gestes | 4/4 en deux gestes | 4/4 en deux gestes |
+| Coût égal des deux choix | 4/4 en deux gestes | 4/4 en deux gestes | 4/4 en deux gestes |
+
+En cas d’égalité, l’ordre de l’interface départage les commandes restantes. Le retrait de la règle ou de sa racine modifie le premier geste de D dans le dernier cas, sans changer le coût. Le retrait du fait étranger laisse le choix intact. Dans le premier cas, le bénéfice de D vient de la vérification de la suite, indépendamment de la règle. Voir les [contrôles de politiques](unit-d.json) et [le calcul](../../../../src/sic/inner-voice-policy.ts). La garantie se limite aux mondes déclarés. Un arrêt par manque de calcul ne prouve aucune impossibilité.
+
+**Limite du comparatif** · A est observé sur CWSE. B, C et D sont comparés en laboratoire. Le raccordement au même point de choix natif et la comparaison à quatre sur les mêmes entrées restent à faire avant le gel. La plupart des essais par scénario sont des contrats locaux avec des données contrôlées. Les résultats ne prouvent ni 56 capacités généralisées ni le transfert à un nouveau jeu.
+
 ## Reproduction
 
 Le banc [levels.mjs](levels.mjs) existait dans la copie de travail à la tête `aadbb25ac` pour SIC et la première observation PRSM. Le lecteur et le banc ont été enregistrés dans `ffcb2b7ab`, tête des six autres observations. Vérifier les SHA du banc et les têtes dans les reçus. La tête seule ne décrit pas les fichiers alors en préparation. Pour une comparaison de politique, figer d’abord les sources. Chaque sortie brute est créée une fois. Réutiliser les sorties compatibles et choisir un autre dossier pour une nouvelle version.
@@ -61,6 +79,10 @@ node "$k/withdrawal.mjs"
 $env:SIC_REPLAY_REFERENCES = 'docs/architecture/sic-replay-reference-levels-20261126.json'
 node --import "./$k/native-rivals.mjs" scripts/check-sic-chronological.mjs CWSE auto "$out/cwse.jsonl" 1 sic observe
 node "$k/compare-rivals.mjs" .sic-iv08/k-parts/rs05b-16/strict.jsonl "$out/cwse.jsonl"
+node "$k/public-replay.mjs" .sic-iv08/k-parts/rs05b-16/strict.jsonl CWSE "$out/reception.json"
+node "$k/reuse-reception.mjs" "$out/reception.json"
+node "$k/covariance.mjs" "$out/reception.json"
+node "$k/arbitration.mjs"
 ```
 
 Les deux contrôles hors ligne consomment les traces de décision conservées localement. Le dépôt contient les reçus agrégés et les scripts. Les essais unitaires sont repérés par identifiant dans le [suivi](SUIVI.md).

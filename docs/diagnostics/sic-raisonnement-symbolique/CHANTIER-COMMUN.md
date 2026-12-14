@@ -4,7 +4,7 @@
 
 **[K.2 · Résultats](rs05k2/README.md)** · Les trois retraits sur LP85 changent le geste comme prévu. Les 396 gestes et 26 crédits des quatre parcours complets sont conservés en observation. Deux variantes de laboratoire vérifient le transfert causal en mode actif.
 
-**[K.3 · Résultats et limites](rs05k3/RESULTATS.md)** · Sept parcours comparés depuis L1, 19 crédits de chaque côté, aucune commande modifiée en observation. SS12 à SS15 rejoignent le [suivi par niveau](rs05k3/niveaux.csv). K.3b étudie la révision d’une conclusion et K.3c les expériences discriminantes sur CWSE. [57 scénarios et preuves](rs05k3/SUIVI.md).
+**[K.3 · Résultats et limites](rs05k3/RESULTATS.md)** · Sept parcours comparés depuis L1, 19 crédits de chaque côté, aucune commande modifiée en observation. SS12 à SS15 rejoignent le [suivi par niveau](rs05k3/niveaux.csv). CWSE départage cinq prédictions mais reste à 195 gestes. L’arbitrage distingue les suites observables en laboratoire. Prochaine preuve attendue en K.3d, comparer les quatre politiques au même point de choix natif avant le gel. [57 scénarios et preuves](rs05k3/SUIVI.md).
 
 ## K.1 · Fusion réalisée, point de départ mesuré
 

@@ -42,26 +42,26 @@ Pour chaque ligne, remplacer « À traduire » par « Prêt », « Réussi », �
 | T32 | K.3b | Prédiction contredite avec association d'objet ambiguë | Réussi | [Test](../../../../tests/inner-voice-experiment.test.ts) | [Reçu](unit.json) |
 | T33 | K.3b | Même image après deux historiques aux phases distinctes | Réussi | [Test](../../../../tests/inner-voice-rivals.test.ts) | [Reçu](unit-c.json) |
 | T34 | K.3b | Nouvelle portée après contradiction locale | Réussi | [Test](../../../../tests/inner-voice-experiment.test.ts) | [Reçu](unit.json) |
-| T35 | K.3d | Expérience informative dont toutes les issues conservent la même politique optimale et la même valeur sur tout l’horizon comparé. | À traduire | — | — |
-| T36 | K.3d | Expérience coûteuse face à un geste commun disposant d’une politique de continuation non anticipative réalisable dans les modèles comparés. | À traduire | — | — |
-| T37 | K.3d | Action préférée par trois modèles mais fatale dans un quatrième vivant | À traduire | — | — |
-| T38 | K.3d | Test discriminant impossible à observer | À traduire | — | — |
-| T39 | K.3d | Test court consommant la dernière ressource requise ensuite | À traduire | — | — |
-| T40 | K.3d | Test suivi d'undo visuel mais état fonctionnel différent | À traduire | — | — |
-| T41 | K.3d | Budget de recherche réduit à zéro | À traduire | — | — |
+| T35 | K.3d | Expérience informative dont toutes les issues conservent la même politique optimale et la même valeur sur tout l’horizon comparé. | Réussi | [Test](../../../../tests/inner-voice-policy.test.ts) | [Reçu](unit-d.json) |
+| T36 | K.3d | Expérience coûteuse face à un geste commun disposant d’une politique de continuation non anticipative réalisable dans les modèles comparés. | Réussi | [Test](../../../../tests/inner-voice-policy.test.ts) | [Reçu](unit-d.json) |
+| T37 | K.3d | Action préférée par trois modèles mais fatale dans un quatrième vivant | Réussi | [Test](../../../../tests/inner-voice-policy.test.ts) | [Reçu](unit-d.json) |
+| T38 | K.3d | Test discriminant impossible à observer | Réussi | [Test](../../../../tests/inner-voice-policy.test.ts) | [Reçu](unit-d.json) |
+| T39 | K.3d | Test court consommant la dernière ressource requise ensuite | Réussi | [Test](../../../../tests/inner-voice-policy.test.ts) | [Reçu](unit-d.json) |
+| T40 | K.3d | Test suivi d'undo visuel mais état fonctionnel différent | Réussi | [Test](../../../../tests/inner-voice-policy.test.ts) | [Reçu](unit-d.json) |
+| T41 | K.3d | Budget de recherche réduit à zéro | Réussi | [Test](../../../../tests/inner-voice-policy.test.ts) | [Reçu](unit-d.json) |
 | T42 | K.3c | Meilleure preuve ne change pas la commande émise par SIC | Réussi | [Test](../../../../tests/inner-voice-rivals.test.ts) | [Reçu](unit-c.json) |
 | T43 | K.3b | Masquage preuve étrangère réellement présente | Réussi | [Test](withdrawal.mjs) | [Reçu](withdrawal.json) |
 | T44 | K.3b | Référence de retrait inexistante | Réussi | [Test](withdrawal.mjs) | [Reçu](withdrawal.json) |
 | T45 | K.3c | Deux mécanismes concurrentiels prédisent correctement le même effet | Réussi | [Test](../../../../tests/inner-voice-rivals.test.ts) | [Reçu](unit-c.json) |
 | T46 | K.3c | Aucune hypothèse ne prédit le retour | Réussi | [Test](../../../../tests/inner-voice-rivals.test.ts) | [Reçu](unit-c.json) |
-| T47 | K.3d | Métamorphoses licites de palette, géométrie et représentation. Covariance du choix unique et équivalence par orbites en cas de symétrie. | À traduire | — | — |
-| T48 | K.3d | Même apparence, loi fonctionnelle différente | À traduire | — | — |
-| T49 | K.3d | Apparence différente et même structure de rôles | À traduire | — | — |
-| T50 | K.3d | Structure géométrique transférée à un domaine de stock ou de dépendances | À traduire | — | — |
-| T51 | K.3d | Retrait de règle EBG, faits perceptifs inchangés | À traduire | — | — |
-| T52 | K.3d | Contre-exemple au schéma EBG avec exception contextuelle | À traduire | — | — |
+| T47 | K.3d | Métamorphoses licites de palette, géométrie et représentation. Covariance du choix unique et équivalence par orbites en cas de symétrie. | Réussi | [Test](covariance.mjs) | [Reçu](covariance.json) |
+| T48 | K.3d | Même apparence, loi fonctionnelle différente | Réussi | [Test](../../../../tests/inner-voice-reuse.test.ts) | [Reçu](unit-d.json) |
+| T49 | K.3d | Apparence différente et même structure de rôles | Réussi | [Test](arbitration.mjs) | [Reçu](arbitration.json) |
+| T50 | K.3d | Structure géométrique transférée à un domaine de stock ou de dépendances | Réussi | [Test](../../../../tests/inner-voice-reuse.test.ts) | [Reçu](unit-d.json) |
+| T51 | K.3d | Retrait de règle EBG, faits perceptifs inchangés | Réussi | [Test](reuse-reception.mjs) | [Reçu](reuse.json) |
+| T52 | K.3d | Contre-exemple au schéma EBG avec exception contextuelle | Réussi | [Test](../../../../tests/inner-voice-reuse.test.ts) | [Reçu](unit-d.json) |
 | T53 | K.3a | Mode observe et restitution désactivée | Réussi | [Test](integrity.mjs) | [Reçu](integrity.jsonl) |
 | T54 | K.3a | Aperçu UI réitéré avant action | Réussi | [Test](integrity.mjs) | [Reçu](integrity.jsonl) |
 | T55 | K.3b | Hypothèses et supports dépassant les plafonds internes | Réussi | [Test](../../../../tests/inner-voice-rivals.test.ts) | [Reçu](unit-c.json) |
 | T56 | K.3e | CGWL puis ESCT après manifeste de gel, sans réglage intermédiaire | À traduire | — | — |
-| T57 | K.3d | Premier geste commun avec suites propres à chaque modèle, mais sans politique de continuation observable commune. Variante discriminable après ce geste. | À traduire | — | — |
+| T57 | K.3d | Premier geste commun avec suites propres à chaque modèle, mais sans politique de continuation observable commune. Variante discriminable après ce geste. | Réussi | [Test](../../../../tests/inner-voice-policy.test.ts) | [Reçu](unit-d.json) |
