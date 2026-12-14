@@ -64,10 +64,17 @@ for (const [i, { id, nom, minimum }] of catalogue.entries()) {
   assert.equal(changed, withdrawals.get(id) ? String(withdrawals.get(id)) : '—', id);
   assert.ok(comment, id);
 }
-const operations = read('rs05k7/operations.md')
+const review = read('rs05k7/operations.md');
+const sections = review.split('## Calculs partagés');
+assert.equal(sections.length, 2);
+const ids = (text) => text
   .split('\n')
   .filter((t) => /^\| P\d\d · /.test(t))
   .map((t) => t.slice(2, 5));
+const operations = ids(review);
+const shared = ids(sections[1].split('\n## ')[0]);
+assert.equal(shared.length + ids(sections[0]).length, operations.length);
+assert.ok(summary.includes('**' + shared.length + ' calculs partagés sur ' + operations.length + ' principes**'));
 const groups = summary
   .split('\n')
   .filter((t) => /^\| [^|]+ · P\d\d/.test(t))
@@ -91,5 +98,5 @@ console.log({
   appliedInM: current.coverage.executed,
   changedInM: current.coverage.decisive,
   principles: groups.length,
-  shared: operations.slice(26),
+  shared,
 });

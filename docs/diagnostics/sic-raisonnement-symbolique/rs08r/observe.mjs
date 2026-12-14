@@ -12,10 +12,7 @@ registerHooks({
       assert.equal(src.split(a).length, 2, a);
       src = src.replace(a, b);
     };
-    if (url.endsWith('/rs05k3/levels.mjs')) {
-      edit("'SS15','PRSM'", "'SS15','UPST','PRSM'");
-      edit('code==="SS10"?2:4', 'code==="UPST"?1:code==="SS10"?2:4');
-    } else if (url.endsWith('/sic/coherence-probe.ts')) {
+    if (url.endsWith('/sic/coherence-probe.ts')) {
       const mark = "return { ...test, original, analogy:'C20'";
       edit(
         mark,
