@@ -45,11 +45,21 @@ export function selectConvention(scene: Scene, budget: number, contract: string,
   if (!valid) return { chosen: base, base, belief: open };
   const probe: Belief = { models: [prior.model], proof: [prior.before, prior.after] };
   const priced = rankChoices(scene, probe, 'reversible', budget);
-  const candidates = plan.options.filter(
+  const chosen = breakConventionTie(plan.options, base, priced.options);
+  return { chosen, base, belief: open, ...(chosen !== base ? { used: [prior.before, prior.after] } : {}) };
+}
+
+type Price = { index: number; wins: number; cost: number; undos?: number };
+export function breakConventionTie<T extends Price>(
+  options: readonly T[],
+  base: T,
+  prices: readonly Price[],
+) {
+  const candidates = options.filter(
     (o) => o.wins === base.wins && o.cost === base.cost && (o.undos ?? 0) <= (base.undos ?? 0),
   );
   // Limit the influence of a past observation to equivalent priced options.
-  const value = (i: number) => priced.options.find((o) => o.index === i)!;
+  const value = (i: number) => prices.find((o) => o.index === i)!;
   const better = candidates.filter((o) => {
     const x = value(o.index),
       y = value(base.index);
@@ -59,5 +69,5 @@ export function selectConvention(scene: Scene, budget: number, contract: string,
     better.sort(
       (a, b) => value(b.index).wins - value(a.index).wins || value(a.index).cost - value(b.index).cost,
     )[0] ?? base;
-  return { chosen, base, belief: open, ...(chosen !== base ? { used: [prior.before, prior.after] } : {}) };
+  return chosen;
 }
