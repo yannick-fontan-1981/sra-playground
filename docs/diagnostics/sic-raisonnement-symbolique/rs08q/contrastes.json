@@ -1,0 +1,350 @@
+[
+  {
+    "game": "SS13",
+    "level": 1,
+    "gesture": 28,
+    "reader": "motion",
+    "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:28:frame:ca594ddebf7c871a",
+    "previous": {
+      "id": 5
+    },
+    "direct": "ACTION5",
+    "action": {
+      "id": 5
+    },
+    "questions": [
+      "C01",
+      "C02",
+      "C14",
+      "C24",
+      "C20",
+      "C13"
+    ],
+    "refs": [
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:24:frame:4a008b11d89c0aca",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:25:frame:f5cd8a4bd7c3b211",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:27:frame:f6a9f68c6f9ec296",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:28:frame:ca594ddebf7c871a",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:3d122f29d9bb1631"
+    ],
+    "memory": {
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:25:frame:f5cd8a4bd7c3b211",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:24:frame:4a008b11d89c0aca",
+      "from": 396,
+      "input": "ACTION5",
+      "replacement": {
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:28:frame:ca594ddebf7c871a",
+        "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:27:frame:f6a9f68c6f9ec296",
+        "proofs": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:3d122f29d9bb1631"
+        ],
+        "subject": "actor/1"
+      },
+      "rule": {
+        "goal": [
+          "try",
+          "?0",
+          "?1",
+          "?2"
+        ],
+        "needs": [
+          {
+            "pattern": [
+              "occupies",
+              "?1",
+              "?3"
+            ],
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:24:frame:4a008b11d89c0aca"
+          },
+          {
+            "pattern": [
+              "projects",
+              "?0",
+              "?3",
+              "?2"
+            ],
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:24:frame:4a008b11d89c0aca"
+          },
+          {
+            "pattern": [
+              "outlined",
+              "?2"
+            ],
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:24:frame:4a008b11d89c0aca"
+          }
+        ]
+      },
+      "subject": "load",
+      "to": 648
+    },
+    "forecasts": [
+      {
+        "model": "inert",
+        "outcome": "1|650,648|388,578,649"
+      },
+      {
+        "model": "reflect",
+        "outcome": "1|650,396|388,578,649"
+      }
+    ],
+    "observed": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:29:frame:98d3d3344ae62f38",
+    "position": {
+      "state": {
+        "actors": [
+          650,
+          396
+        ],
+        "loads": [
+          388,
+          578,
+          649
+        ],
+        "supports": [],
+        "reflectors": [
+          261,
+          392
+        ]
+      },
+      "active": 1
+    },
+    "cuts": [
+      {
+        "removed": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:24:frame:4a008b11d89c0aca",
+        "choice": null
+      },
+      {
+        "removed": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:25:frame:f5cd8a4bd7c3b211",
+        "choice": null
+      },
+      {
+        "removed": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:27:frame:f6a9f68c6f9ec296",
+        "choice": null
+      },
+      {
+        "removed": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:28:frame:ca594ddebf7c871a",
+        "choice": null
+      },
+      {
+        "removed": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:11:frame:3d122f29d9bb1631",
+        "choice": null
+      },
+      {
+        "removed": "C20",
+        "choice": null
+      },
+      {
+        "removed": "C24",
+        "choice": null
+      },
+      {
+        "removed": "C13",
+        "choice": null
+      },
+      {
+        "removed": "projection-return",
+        "choice": null
+      },
+      {
+        "removed": "swap-return",
+        "choice": null
+      },
+      {
+        "removed": "prior-role",
+        "choice": null
+      },
+      {
+        "removed": "rule",
+        "choice": null
+      },
+      {
+        "removed": "projection-only",
+        "choice": "ACTION5"
+      }
+    ]
+  },
+  {
+    "game": "SS15",
+    "level": 4,
+    "gesture": 46,
+    "reader": "relay",
+    "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:190:frame:9cfcd7c7364861f5",
+    "previous": {
+      "id": 6,
+      "data": {
+        "x": 33,
+        "y": 21
+      }
+    },
+    "direct": "ACTION5",
+    "action": {
+      "id": 5
+    },
+    "questions": [
+      "C01",
+      "C02",
+      "C14",
+      "C24",
+      "C20",
+      "C13"
+    ],
+    "refs": [
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:188:frame:c5faceb3922bebee",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:189:frame:87ffbb35af33bad4",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:190:frame:9cfcd7c7364861f5",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:0ca4e2fc2842378d"
+    ],
+    "memory": {
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:189:frame:87ffbb35af33bad4",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:188:frame:c5faceb3922bebee",
+      "from": 272,
+      "input": "ACTION5",
+      "replacement": {
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:190:frame:9cfcd7c7364861f5",
+        "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:189:frame:87ffbb35af33bad4",
+        "proofs": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:188:frame:c5faceb3922bebee",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:189:frame:87ffbb35af33bad4",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:0ca4e2fc2842378d"
+        ],
+        "subject": "load"
+      },
+      "rule": {
+        "goal": [
+          "try",
+          "?0",
+          "?1",
+          "?2"
+        ],
+        "needs": [
+          {
+            "pattern": [
+              "occupies",
+              "?1",
+              "?3"
+            ],
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:188:frame:c5faceb3922bebee"
+          },
+          {
+            "pattern": [
+              "projects",
+              "?0",
+              "?3",
+              "?2"
+            ],
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:188:frame:c5faceb3922bebee"
+          },
+          {
+            "pattern": [
+              "outlined",
+              "?2"
+            ],
+            "source": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:188:frame:c5faceb3922bebee"
+          }
+        ]
+      },
+      "subject": "actor/0",
+      "to": 142
+    },
+    "forecasts": [
+      {
+        "model": "inert",
+        "outcome": "0|273,394|130,142,322,324,456"
+      },
+      {
+        "model": "reflect",
+        "outcome": "0|273,394|130,272,322,324,456"
+      }
+    ],
+    "observed": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:191:frame:05ed3f8b3cd3f124",
+    "position": {
+      "state": {
+        "actors": [
+          273,
+          394
+        ],
+        "loads": [
+          130,
+          272,
+          322,
+          324,
+          456
+        ],
+        "supports": [],
+        "reflectors": [
+          270
+        ]
+      },
+      "active": 0
+    },
+    "cuts": [
+      {
+        "removed": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:188:frame:c5faceb3922bebee",
+        "choice": null
+      },
+      {
+        "removed": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:189:frame:87ffbb35af33bad4",
+        "choice": null
+      },
+      {
+        "removed": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:190:frame:9cfcd7c7364861f5",
+        "choice": null
+      },
+      {
+        "removed": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:0ca4e2fc2842378d",
+        "choice": null
+      },
+      {
+        "removed": "C20",
+        "choice": null
+      },
+      {
+        "removed": "C24",
+        "choice": null
+      },
+      {
+        "removed": "C13",
+        "choice": null
+      },
+      {
+        "removed": "projection-return",
+        "choice": null
+      },
+      {
+        "removed": "swap-return",
+        "choice": null
+      },
+      {
+        "removed": "prior-role",
+        "choice": null
+      },
+      {
+        "removed": "rule",
+        "choice": null
+      },
+      {
+        "removed": "projection-only",
+        "choice": null
+      },
+      {
+        "removed": "reorder",
+        "choice": "ACTION5"
+      },
+      {
+        "removed": "ambiguous",
+        "choice": null
+      },
+      {
+        "removed": "missing-pivot",
+        "choice": null
+      },
+      {
+        "removed": "foreign-proof",
+        "choice": null
+      },
+      {
+        "removed": "altered-mark",
+        "choice": null
+      }
+    ]
+  }
+]
