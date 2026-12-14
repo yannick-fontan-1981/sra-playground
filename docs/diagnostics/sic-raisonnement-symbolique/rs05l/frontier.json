@@ -1,0 +1,18 @@
+{
+  "hash": "2cb8e31b59ec8e4d",
+  "plates": 2,
+  "goals": 2,
+  "actors": 2,
+  "admitted": false,
+  "recognisedWithSeveral": true,
+  "searches": 0,
+  "source": {
+    "source": "frontier:epoch:7:revision:215:frame:2cb8e31b59ec8e4d",
+    "sol": "sra-v6-f508a05b-f29e-4fbb-9716-5f20195c0b34:epoch:5:revision:149:frame:58e6d64077031295",
+    "liaison": "sra-v6-f508a05b-f29e-4fbb-9716-5f20195c0b34:epoch:1:revision:14:frame:15a4cfc759a821b2",
+    "teinte": 0,
+    "échange": "sra-v6-f508a05b-f29e-4fbb-9716-5f20195c0b34:epoch:1:revision:37:frame:e5716e4daf2cf2e2",
+    "reflet": "sra-v6-f508a05b-f29e-4fbb-9716-5f20195c0b34:epoch:4:revision:121:frame:cf8a64f4a6101977",
+    "acteurs": "sra-v6-f508a05b-f29e-4fbb-9716-5f20195c0b34:epoch:6:revision:214:frame:ac8d6647e006ab15"
+  }
+}
