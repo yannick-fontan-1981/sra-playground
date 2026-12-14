@@ -1,0 +1,148 @@
+[
+  {
+    "code": "SS10",
+    "hash": "5042a44f3c04fe5e",
+    "preparation": 347610,
+    "scenarios": [
+      {
+        "mode": "guided",
+        "gestures": 160,
+        "nodes": 50000,
+        "width": 128,
+        "status": "witness",
+        "expanded": 18986,
+        "generated": 89141,
+        "trimmed": 20867,
+        "overBudget": 0,
+        "cost": 153,
+        "chargedStates": 366596,
+        "first": [
+          0,
+          "ACTION1"
+        ],
+        "digest": "b27716076a7907cff8cb63ff650c78d3f6de7087966793497f8aad8f1afeb1d4"
+      },
+      {
+        "mode": "free",
+        "gestures": 160,
+        "nodes": 50000,
+        "width": 128,
+        "status": "truncated",
+        "expanded": 4445,
+        "generated": 25843,
+        "trimmed": 5307,
+        "overBudget": 0,
+        "chargedStates": 4445
+      },
+      {
+        "mode": "guided",
+        "gestures": 160,
+        "nodes": 0,
+        "width": 128,
+        "status": "truncated",
+        "expanded": 0,
+        "generated": 0,
+        "trimmed": 0,
+        "overBudget": 0,
+        "chargedStates": 347610
+      },
+      {
+        "mode": "guided",
+        "gestures": 150,
+        "nodes": 50000,
+        "width": 128,
+        "status": "truncated",
+        "expanded": 18729,
+        "generated": 87972,
+        "trimmed": 20760,
+        "overBudget": 807,
+        "chargedStates": 366339
+      },
+      {
+        "mode": "free",
+        "gestures": 160,
+        "nodes": 397610,
+        "width": 2048,
+        "status": "truncated",
+        "expanded": 94009,
+        "generated": 550161,
+        "trimmed": 78398,
+        "overBudget": 0,
+        "chargedStates": 94009
+      },
+      {
+        "mode": "guided",
+        "gestures": 160,
+        "nodes": 18985,
+        "width": 128,
+        "status": "truncated",
+        "expanded": 18985,
+        "generated": 89141,
+        "trimmed": 20867,
+        "overBudget": 0,
+        "chargedStates": 366595
+      }
+    ]
+  },
+  {
+    "code": "SS11",
+    "hash": "e28dd7d860494a1a",
+    "preparation": 0,
+    "scenarios": [
+      {
+        "mode": "guided",
+        "gestures": 240,
+        "nodes": 50000,
+        "width": 192,
+        "status": "witness",
+        "expanded": 5856,
+        "generated": 47012,
+        "trimmed": 14243,
+        "overBudget": 0,
+        "cost": 34,
+        "chargedStates": 5856,
+        "first": [
+          0,
+          "ACTION5"
+        ],
+        "digest": "30e58ba88dd5defb6b0f590853a428d591842163435cc4a81603ce5614a7de16"
+      },
+      {
+        "mode": "free",
+        "gestures": 240,
+        "nodes": 50000,
+        "width": 192,
+        "status": "truncated",
+        "expanded": 45599,
+        "generated": 319698,
+        "trimmed": 58064,
+        "overBudget": 2037,
+        "chargedStates": 45599
+      },
+      {
+        "mode": "guided",
+        "gestures": 240,
+        "nodes": 0,
+        "width": 192,
+        "status": "truncated",
+        "expanded": 0,
+        "generated": 0,
+        "trimmed": 0,
+        "overBudget": 0,
+        "chargedStates": 0
+      },
+      {
+        "mode": "guided",
+        "gestures": 240,
+        "nodes": 5855,
+        "width": 192,
+        "status": "truncated",
+        "expanded": 5855,
+        "generated": 47012,
+        "trimmed": 14243,
+        "overBudget": 0,
+        "chargedStates": 5855
+      }
+    ]
+  }
+]
