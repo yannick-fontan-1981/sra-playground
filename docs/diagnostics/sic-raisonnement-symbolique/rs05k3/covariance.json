@@ -1,0 +1,58 @@
+[
+  {
+    "reflect": false,
+    "palette": false,
+    "orbit": [
+      "ACTION6:49,55",
+      "ACTION6:61,55"
+    ],
+    "selected": "ACTION6:49,55",
+    "confirmed": [
+      "oriented-position"
+    ],
+    "unique": "ACTION6:61,55",
+    "relearningActions": 0
+  },
+  {
+    "reflect": false,
+    "palette": true,
+    "orbit": [
+      "ACTION6:49,55",
+      "ACTION6:61,55"
+    ],
+    "selected": "ACTION6:49,55",
+    "confirmed": [
+      "oriented-position"
+    ],
+    "unique": "ACTION6:61,55",
+    "relearningActions": 0
+  },
+  {
+    "reflect": true,
+    "palette": false,
+    "orbit": [
+      "ACTION6:49,55",
+      "ACTION6:61,55"
+    ],
+    "selected": "ACTION6:61,55",
+    "confirmed": [
+      "oriented-position"
+    ],
+    "unique": "ACTION6:49,55",
+    "relearningActions": 0
+  },
+  {
+    "reflect": true,
+    "palette": true,
+    "orbit": [
+      "ACTION6:49,55",
+      "ACTION6:61,55"
+    ],
+    "selected": "ACTION6:61,55",
+    "confirmed": [
+      "oriented-position"
+    ],
+    "unique": "ACTION6:49,55",
+    "relearningActions": 0
+  }
+]

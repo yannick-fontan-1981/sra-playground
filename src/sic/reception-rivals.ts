@@ -23,6 +23,7 @@ export function receptionRivals(
   stamp: Stamp,
   at: number,
   bounds: Bounds,
+  includeSingle = false,
 ) {
   if (!actions.includes('ACTION6')) return;
   const scene = read(rows);
@@ -31,7 +32,7 @@ export function receptionRivals(
     const here = scene.bodies.filter((b) => key(b.pos) === key(slot.pos));
     return here.length === 1 && here[0]!.color !== slot.color ? [{ slot, body: here[0]! }] : [];
   });
-  if (mismatch.length < 2) return;
+  if (mismatch.length < (includeSingle ? 1 : 2)) return;
   const queries = scene.dial.flatMap((d) => {
     const targets = mismatch.filter((m) => inRay(scene.actor, m.slot.pos, d.vector));
     if (
@@ -52,6 +53,7 @@ export function receptionRivals(
       {
         command,
         cost: 1,
+        role: key(t.slot.pos),
         forecasts: models.map((model, i) => ({
           model,
           outcome: positions(outcomes[i]!.map((m) => m.slot.pos)),
@@ -77,6 +79,7 @@ export function receptionRivals(
   );
   return {
     comparison,
+    roles: queries.map(({ role, command }) => ({ role, command })),
     measure(next: NativeRows) {
       const after = read(next);
       if (
@@ -96,5 +99,44 @@ export function receptionRivals(
       }
       return positions(fulfilled);
     },
+  };
+}
+
+// The desired match is a premise of the plan, never a public law.
+export function receptionFrame(
+  view: NonNullable<ReturnType<typeof receptionRivals>>,
+  at: string,
+  seq: number,
+  otherFacts: readonly string[],
+): import('./inner-voice-reuse.ts').ChoiceFrame {
+  const scope = { at, domain: 'receivers', property: 'required-colour-at-position', reader: 'raster' };
+  const roles = view.roles.map((v) => v.role);
+  return {
+    question: {
+      scope,
+      now: seq,
+      schema: {
+        source: 'slots',
+        members: roles,
+        requirements: roles.map((role) => ({
+          role,
+          source: 'receiver-colour',
+          origin: 'plan',
+          due: seq,
+          purpose: { capacity: 'complete-matching-plan', source: 'matching-plan' },
+        })),
+      },
+      witness: { ...scope, visibility: 'covered', source: 'position-read' },
+      observations: roles.map((role) => ({ role, source: 'measured-colour', status: 'absent' })),
+    },
+    offered: view.roles.map((r) => r.command),
+    links: view.roles.map((v) => ({
+      ...v,
+      source: 'dial-measurement',
+      effect: 'oriented-position',
+      guard: 'fixed-receivers-and-actor',
+      window: 1,
+    })),
+    otherFacts,
   };
 }
