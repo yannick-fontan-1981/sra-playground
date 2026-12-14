@@ -7179,7 +7179,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         const trial=await nextMotion(study,o,rows,remaining,execution);
         if(trial){
           const active=study.inks[study.position.active]!;
-          const evidence=[...new Set([o.observation_ref,study.initial,...study.proofs.flat(),...(study.later?[study.later.source]:[]),...(study.reflection?[study.reflection]:[])])];
+          const evidence=[...new Set([o.observation_ref,study.initial,...study.proofs.flat(),...(study.occluded?[study.occluded]:[]),...(study.later?[study.later.source]:[]),...(study.reflection?[study.reflection]:[])])];
           const kind=study.pending||trial[0]!.contrast?'compare_visible_motion_hypotheses':'bring_actors_to_joint_destinations';
           const steps:Step[]=[];
           for(const motion of trial){

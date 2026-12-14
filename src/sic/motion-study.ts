@@ -67,6 +67,7 @@ export type MotionStudy = {
   rejected: string[];
   pending?: Intent;
   reflection?: string;
+  occluded?: string;
   suspended?: true;
 };
 
@@ -145,6 +146,7 @@ function modelFor(m: MotionStudy, roles: MotionModel[], actor?: number, input?: 
     activeActor: m.position.active,
     trigger: actor === undefined && m.reflection ? 'ACTION5' : '',
     nearestReflection: true,
+    requireExposedProjection: !!m.occluded,
     refuted: new Set(m.rejected),
   };
   return motionVariant(base, roles);
@@ -258,12 +260,25 @@ export async function nextMotion(
   );
   let route: RelayStep[] | undefined;
   if (!m.pending) {
-    route = await findRelayPlan(model, state, {
-      maxNodes: 48000,
-      singleStep: true,
-      yieldControl: execution?.yieldControl ?? (async () => {}),
-      signal: execution?.signal,
-    });
+    const search = () =>
+      findRelayPlan(model, state, {
+        maxNodes: 48000,
+        singleStep: true,
+        yieldControl: execution?.yieldControl ?? (async () => {}),
+        signal: execution?.signal,
+      });
+    route = await search();
+    const first = route?.[0];
+    if (
+      first?.projected.length &&
+      !contours(m, rows, first.projected) &&
+      !m.occluded &&
+      first.projected.some((n) => state.actors.includes(n) || state.loads.includes(n))
+    ) {
+      m.occluded = source;
+      model.requireExposedProjection = true;
+      route = await search();
+    }
     if (!route?.length) return;
   }
   const actor = m.pending?.actor ?? route![0]!.actor;

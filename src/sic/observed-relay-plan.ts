@@ -27,6 +27,7 @@ export type RelayModel = {
   trialSubjectMotion?: boolean;
   allowIntermediatePeerPush?: boolean;
   nearestReflection?: boolean;
+  requireExposedProjection?: boolean;
   finishAtPlate?: boolean;
   settleSubjectOnControl?: boolean;
   keepSubjectOnControl?: boolean;
@@ -179,6 +180,8 @@ function reflection(m:RelayModel,s:RelayState):{state:RelayState;keys:number[]}|
   }
   if(!transfers.size||new Set(transfers.values()).size!==transfers.size
     ||[...ray].some(p=>occupied(s,p)&&!transfers.has(p)))return;
+  // A visible outline cannot be verified under an opaque body.
+  if(m.requireExposedProjection&&[...transfers.values()].some(p=>occupied(s,p)))return;
   const state=shift(m,s,transfers);
   if(state)return {state,keys:[...transfers.values()]};
 }

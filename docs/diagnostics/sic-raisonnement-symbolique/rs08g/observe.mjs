@@ -17,6 +17,7 @@ globalThis.readStudy = (kind, o, m, step, prior, index) =>
     suspended: m?.suspended,
     reflection: m?.reflection,
     later: m?.later,
+    occluded: m?.occluded,
     verified: m?.verified,
   });
 registerHooks({
