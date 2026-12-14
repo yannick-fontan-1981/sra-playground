@@ -1,0 +1,177 @@
+import { review } from './inner-voice-common.ts';
+import { expectationFor } from './expected-coherences.ts';
+import { compareExperiments, type Forecast, type Context } from './inner-voice-rivals.ts';
+import { relaySingleSteps, type RelayState, type RelayModel, type RelayStep } from './observed-relay-plan.ts';
+
+// Positive conditions over the sites that carry a common mark. Each
+// hypothesis has its own minimal sufficient sets. IDs are local to a group.
+type Rule = { id: string; sites: number[]; count: number };
+export type PressureGroup = {
+  sites: number[];
+  live: Rule[];
+  open: boolean;
+  proofs: string[];
+};
+export const weighted = (s: RelayState, c: number) => s.actors.includes(c) || s.loads.includes(c);
+const holds = (rule: Rule, state: RelayState) =>
+  rule.sites.filter((n) => weighted(state, n)).length >= rule.count;
+export function groupFor(
+  controls: number[],
+  state: RelayState,
+  open: boolean,
+  source: string,
+): PressureGroup | undefined {
+  // Never silently omit an alternative on a larger scene.
+  if (!source || controls.length < 2 || controls.length > 5 || new Set(controls).size !== controls.length)
+    return;
+  const sites = [...controls].sort((a, b) => a - b);
+  const rules: Rule[] = [];
+  for (let mask = 1; mask < 2 ** sites.length; mask++) {
+    const required = sites.filter((_, i) => mask & (1 << i));
+    rules.push({ id: 'all/' + required.join('/'), sites: required, count: required.length });
+  }
+  for (let count = 1; count < sites.length; count++)
+    rules.push({ id: 'atLeast/' + count, sites: [...sites], count });
+  const live = rules.filter((r) => holds(r, state) === open);
+  if (live.length) return { sites, live, open, proofs: [source] };
+}
+export const agreedOpen = (g: PressureGroup, state: RelayState) =>
+  g.live.length > 0 && g.live.every((r) => holds(r, state));
+function predictions(group: PressureGroup, state: RelayState): Forecast[] {
+  return group.live.map((r) => ({ model: r.id, outcome: holds(r, state) ? 'open' : 'closed' }));
+}
+export type PressureTest = {
+  source: string;
+  cell: number;
+  site: number;
+  active: boolean;
+  input: string;
+  forecasts: Forecast[];
+};
+export function pressureTest(group: PressureGroup, cell: number, source: string, step: RelayStep) {
+  const changed = group.sites.filter((n) => weighted(step.before, n) !== weighted(step.after, n));
+  if (changed.length !== 1 || weighted(step.before, cell) || weighted(step.after, cell)) return;
+  const site = changed[0]!,
+    forecasts = predictions(group, step.after);
+  const input = step.action;
+  if (
+    new Set(forecasts.map((f) => f.outcome)).size > 1 &&
+    !expectationFor(
+      'C13',
+      source,
+      ['disponible', input],
+      ...forecasts.map((f) => ['prévoit', f.model, input, f.outcome]),
+    )
+  )
+    return;
+  return { source, cell, site, active: weighted(step.after, site), input, forecasts };
+}
+export function revisePressure(
+  group: PressureGroup,
+  test: PressureTest,
+  before: string,
+  after: string,
+  actual: RelayState,
+  open: boolean | undefined,
+) {
+  if (
+    !before ||
+    !after ||
+    before !== test.source ||
+    before === after ||
+    open === undefined ||
+    !group.sites.includes(test.site) ||
+    weighted(actual, test.site) !== test.active ||
+    JSON.stringify(predictions(group, actual)) !== JSON.stringify(test.forecasts)
+  )
+    return;
+  const claims = test.forecasts.map((f) => ({
+    id: f.model,
+    needs: ['measured'],
+    tested: true,
+    witness: f.outcome === (open ? 'open' : 'closed'),
+  }));
+  const { keep } = review({
+    premises: { measured: true },
+    claims,
+    goal: claims[0]!.id,
+    boundary: true,
+    handled: false,
+  }).propose;
+  const live = group.live.filter((r) => keep.includes(r.id));
+  return { sites: group.sites, live, open, proofs: [...group.proofs, after] };
+}
+type Link = { cell: number; group?: PressureGroup };
+// Look only a few commands ahead for an isolated change. Count actor
+// selection, stop at the first unknown return and re-evaluate on the image.
+export function pressureRoute(
+  links: Link[],
+  model: RelayModel,
+  start: RelayState,
+  ctx: Context,
+  remaining: number,
+) {
+  const pending = links.filter((g) => g.group && g.group.live.length > 1);
+  if (!pending.length) return;
+  const controls = links.flatMap((g) => g.group?.sites ?? []);
+  const bound = Math.min(remaining, 6);
+  const queue = [{ steps: [] as RelayStep[], cost: 0, state: start, active: model.activeActor! }];
+  const seen = new Map<string, number>();
+  const options = new Map<
+    Link,
+    Map<string, { command: string; forecasts: Forecast[]; cost: number; steps: RelayStep[] }>
+  >();
+  let best = Infinity;
+  for (let i = 0; i < queue.length && i < 1200; i++) {
+    const here = queue[i]!;
+    if (here.cost >= bound || here.cost >= best) continue;
+    for (const step of relaySingleSteps(model, here.state)) {
+      const cost = here.cost + 1 + Number(step.actor !== here.active);
+      if (
+        cost > bound ||
+        cost > best ||
+        !ctx.available.includes(step.action) ||
+        (step.actor !== here.active && !ctx.available.includes('ACTION6'))
+      )
+        continue;
+      const changed = controls.filter((n) => weighted(step.before, n) !== weighted(step.after, n));
+      if (changed.length > 1) continue;
+      const steps = [...here.steps, step],
+        state = step.after;
+      const target = pending.find((g) => g.group!.sites.includes(changed[0]!));
+      if (target) {
+        const forecasts = predictions(target.group!, state);
+        if (new Set(forecasts.map((f) => f.outcome)).size > 1) {
+          if (weighted(state, target.cell) || weighted(step.before, target.cell)) continue;
+          const command = steps.map((s) => s.actor + '/' + s.action).join('>');
+          if (!options.has(target)) options.set(target, new Map());
+          options.get(target)!.set(command, { cost, command, forecasts, steps });
+          best = cost;
+          continue;
+        }
+      }
+      if (cost >= bound) continue;
+      const key = JSON.stringify([step.actor, state]);
+      if ((seen.get(key) ?? Infinity) <= cost) continue;
+      seen.set(key, cost);
+      queue.push({ cost, steps, state, active: step.actor });
+    }
+  }
+  const ranked = [];
+  for (const [link, choices] of options) {
+    const trials = [...choices.values()].filter((t) => t.cost === best);
+    if (!trials.length) continue;
+    const models = link.group!.live.map((r) => r.id);
+    const comparison = compareExperiments(
+      { ...ctx, available: trials.map((t) => t.command) },
+      models,
+      trials,
+      { models: 40, experiments: 512 },
+    );
+    for (const command of comparison.preferred) {
+      const trial = comparison.trials.find((t) => t.command === command)!;
+      ranked.push({ steps: choices.get(command)!.steps, gain: models.length - trial.worst });
+    }
+  }
+  return ranked.sort((a, b) => b.gain - a.gain)[0]?.steps;
+}

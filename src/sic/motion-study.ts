@@ -2,11 +2,13 @@ import type { NativeExecution, NativeObservation, NativeRows } from '../logos-en
 import {
   coveredMotionSite,
   gateMatches,
+  recordPressure,
   releaseTrial,
   observeRelease,
   type ReleaseTrial,
   type MotionGate,
 } from './motion-transfer.ts';
+import { agreedOpen, pressureTest, pressureRoute, type PressureTest } from './pressure-hypotheses.ts';
 import { expectationFor } from './expected-coherences.ts';
 import { review } from './inner-voice-common.ts';
 import type { Forecast } from './inner-voice-rivals.ts';
@@ -52,11 +54,13 @@ export type MotionInstruction = {
   targets: number[];
   selection: boolean;
   trial?: ReleaseTrial;
+  pressure?: PressureTest;
   from: number;
   to: number;
 };
 export type MotionStudy = {
   gates?: MotionGate[];
+  surfaces?: { control: number; cell: number; source: string; pixels: number[]; crossed?: string }[];
   release?: NonNullable<ReturnType<typeof observeRelease>>;
   inherited?: string;
   directions: string[];
@@ -130,6 +134,15 @@ export function readMotion(m: MotionStudy, rows: NativeRows) {
     loads.length + supports.length !== m.position.state.loads.length + m.position.state.supports.length
   )
     return;
+  for (const s of m.surfaces ?? []) {
+    if (!actors.includes(s.control) && !loads.includes(s.control)) return;
+    if (
+      !actors.includes(s.cell) &&
+      !loads.includes(s.cell) &&
+      !s.pixels.every((v, i) => pixel(rows, g, s.cell, i) === v)
+    )
+      return;
+  }
   const sort = (a: number, b: number) => a - b;
   return {
     active,
@@ -151,7 +164,12 @@ function modelFor(m: MotionStudy, roles: MotionModel[], actor?: number, input?: 
     floor: new Set([...m.floor, ...m.position.state.reflectors]),
     water: new Set(m.water),
     goals: m.goals,
-    gates: (m.gates ?? []).map((g) => ({ cell: g.cell, control: g.control, closedWhenPressed: false })),
+    gates: (m.gates ?? []).map((g) => ({
+      cell: g.cell,
+      control: g.control,
+      closedWhenPressed: false,
+      ...(g.group ? { opensWhen: (p: RelayState) => agreedOpen(g.group!, p) } : {}),
+    })),
     plate: null,
     arms: m.arms,
     controls,
@@ -162,6 +180,8 @@ function modelFor(m: MotionStudy, roles: MotionModel[], actor?: number, input?: 
     requireExposedProjection: !!m.occluded,
     refuted: new Set(m.rejected),
   };
+  for (const s of m.surfaces ?? [])
+    base.gates.push({ cell: s.cell, control: s.control, closedWhenPressed: false });
   return motionVariant(base, roles);
 }
 export function startMotionStudy(
@@ -237,6 +257,7 @@ const contours = (m: MotionStudy, rows: NativeRows, targets: number[]) =>
   );
 export function admitMotion(m: MotionStudy, s: MotionInstruction, rows: NativeRows) {
   const p = readMotion(m, rows);
+  if (s.pressure && (s.pressure.source !== m.latest || s.pressure.input !== s.input)) return false;
   if (s.trial && (s.trial.question.source !== m.latest || s.trial.operation !== s.input)) return false;
   return !!p && pose(p) === s.before && contours(m, rows, s.targets) && gateMatches(m, p.state, rows);
 }
@@ -256,6 +277,59 @@ function distinguish(source: string, input: string, forecasts: Forecast[]) {
     ...forecasts.map((f) => ['prévoit', f.model, input, f.outcome]),
   );
 }
+function frontier(m: RelayModel, s: RelayState, groups: MotionGate[]) {
+  if (!groups.some((g) => g.group)) return;
+  const dist = (a: number, b: number) => Math.abs((a % 64) - (b % 64)) + Math.abs((a >> 6) - (b >> 6));
+  const across = (cell: number) => {
+    const seen = new Set(
+      groups
+        .filter((g) => g.cell !== cell)
+        .flatMap((g) => g.group?.sites ?? [g.control])
+        .filter((n) => !coveredMotionSite(s, n)),
+    );
+    for (const n of seen)
+      for (const axis of axes) {
+        const next = n + axis;
+        if (next !== cell && m.floor.has(next)) seen.add(next);
+      }
+    return seen;
+  };
+  for (const g of groups) {
+    if (!g.group || g.group.live.length !== 1) continue;
+    const other = across(g.cell);
+    if (!axes.some((d) => other.has(g.cell + d)) || s.actors.every((n) => other.has(n))) continue;
+    const sites = g.group.live[0]!.sites;
+    return {
+      accept: (p: RelayState) => p.actors.every((n) => other.has(n)),
+      rank: (p: RelayState) =>
+        p.actors.reduce((sum, n) => sum + (other.has(n) ? 0 : 10 + dist(n, g.cell)), 0) * 3 +
+        sites.reduce(
+          (sum, c) =>
+            sum +
+            Math.min(30, ...p.loads.map((n) => dist(n, c))) * 4 +
+            (p.loads.includes(c) ? 0 : p.actors.includes(c) ? 8 : 24),
+          0,
+        ),
+    };
+  }
+  for (const g of groups) {
+    if (!g.group || g.group.live.length <= 1) continue;
+    const options = g.group.sites.filter(
+      (c) =>
+        !coveredMotionSite(s, c) &&
+        g.group!.live.some(
+          (r) => r.sites.includes(c) && r.sites.filter((n) => coveredMotionSite(s, n)).length === r.count - 1,
+        ),
+    );
+    if (!options.length) continue;
+    return {
+      accept: (p: RelayState) => options.some((c) => coveredMotionSite(p, c)),
+      rank: (p: RelayState) =>
+        4 * Math.min(...options.flatMap((c) => [...p.actors, ...p.loads].map((n) => dist(n, c)))),
+    };
+  }
+}
+
 export async function nextMotion(
   m: MotionStudy,
   o: NativeObservation,
@@ -278,12 +352,35 @@ export async function nextMotion(
   if (!m.pending) {
     const search = () =>
       findRelayPlan(model, state, {
+        objective: frontier(model, state, m.gates ?? []),
         maxNodes: 48000,
         singleStep: true,
         yieldControl: execution?.yieldControl ?? (async () => {}),
         signal: execution?.signal,
       });
-    route = await search();
+    const probe = m.gates?.some((g) => g.group)
+      ? pressureRoute(
+          m.gates,
+          model,
+          state,
+          {
+            stamp: {
+              session: source.split(':epoch:')[0]!,
+              episodeNonce: String(o.level_epoch),
+              revision: o.revision,
+              frameDigest: o.frame_hash,
+              observationRef: source,
+            },
+            binding: 'visible-pressure-experiment',
+            guard: source,
+            hypothesisSince: o.revision,
+            sealedAt: o.revision,
+            available: o.available_action_refs,
+          },
+          remaining,
+        )
+      : undefined;
+    route = probe ?? (await search());
     const first = route?.[0];
     if (
       first?.projected.length &&
@@ -339,11 +436,18 @@ export async function nextMotion(
     const from = before.actors[actor]!,
       to = step?.after.actors[actor] ?? from;
     const changes = step
-      ? (m.gates ?? []).filter(
-          (g) => coveredMotionSite(before, g.control) !== coveredMotionSite(step.after, g.control),
+      ? (m.gates ?? []).flatMap((g) =>
+          (g.group?.sites ?? [g.control])
+            .filter((n) => coveredMotionSite(before, n) !== coveredMotionSite(step.after, n))
+            .map((control) => ({ ...g, control })),
         )
       : [];
-    const release = changes.find((g) => coveredMotionSite(before, g.control));
+    const change = changes[0];
+    if (change?.group && (i || changes.length !== 1)) break;
+    const pressure =
+      change?.group && step ? pressureTest(change.group, change.cell, source, step) : undefined;
+    if (change?.group && !pressure) break;
+    const release = changes.find((g) => coveredMotionSite(before, g.control) && (!g.group || g.group.open));
     if (release && (i || changes.length !== 1)) break;
     const trial = release && releaseTrial(m, release, input);
     if (release && !trial) break;
@@ -351,6 +455,7 @@ export async function nextMotion(
       actor,
       input,
       ...(trial ? { trial } : {}),
+      ...(pressure ? { pressure } : {}),
       before: motionOutcome(before, actor),
       expected,
       selection: false,
@@ -360,7 +465,13 @@ export async function nextMotion(
       from,
       to,
     });
-    if (uncertain || !m.verified.includes(input) || changes.length) break;
+    if (
+      uncertain ||
+      !m.verified.includes(input) ||
+      changes.length ||
+      m.surfaces?.some((s) => !s.crossed && step?.after.actors.includes(s.cell))
+    )
+      break;
   }
   return steps.length ? steps : undefined;
 }
@@ -369,7 +480,7 @@ export function checkMotion(m: MotionStudy, s: MotionInstruction, rows: NativeRo
   const p = readMotion(m, rows);
   const matched =
     !!p &&
-    gateMatches(m, p.state, rows) &&
+    gateMatches(m, p.state, rows, s.pressure) &&
     (s.selection ? pose(p) === s.expected : s.forecasts.some((f) => f.outcome === pose(p)));
   return {
     matched,
@@ -485,7 +596,7 @@ export function recordMotion(
     }
     m.release = answer;
   }
-  if (!gateMatches(m, p.state, rows)) {
+  if (!gateMatches(m, p.state, rows, s.pressure)) {
     m.suspended = true;
     return;
   }
@@ -541,7 +652,13 @@ export function recordMotion(
     }
   }
   if (!m.suspended)
+    for (const site of m.surfaces ?? []) {
+      if (p.state.actors.includes(site.cell) && !site.crossed) site.crossed = after;
+    }
+  if (!m.suspended && s.pressure && !recordPressure(m, s.pressure, p.state, rows, after)) m.suspended = true;
+  if (!m.suspended)
     for (const gate of m.gates ?? []) {
+      if (gate.group) continue;
       const held = coveredMotionSite(p.state, gate.control);
       if (held === coveredMotionSite(m.position.state, gate.control)) continue;
       if (held) gate.opened = after;

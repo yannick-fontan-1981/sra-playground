@@ -1,0 +1,9 @@
+# RS-08K · Distinguer une coïncidence, un appui suffisant et un groupe nécessaire
+
+Au premier choix du L4 de SS15 le lecteur commun de 08J refuse les relations. La scène comporte deux appuis de même marque occupés par les acteurs devant un passage ouvert et un second groupe de trois dont un est occupé par une charge devant un passage fermé. Le lecteur précédent tente un déplacement vers le haut. Le retour révèle une plaque libre et la fermeture du premier passage. Sur la même image initiale, un échange avec une charge maintient le passage ouvert. Ce constat ne permet pas de déduire qu’un seul appui est suffisant.
+
+Estimer la contribution d’une plaque à un effet en réutilisant les rôles de mouvement départagés au L1. Exiger la même interface, un motif d’acteur ou de charge vérifiable et des marques compatibles. C08 associe des candidats. Des modèles concurrents envisagent un appui suffisant, un seuil, tous les appuis nécessaires ou un sous-ensemble déterminant. C13 compare les prédictions. C25 autorise la question du maintien lors du relâchement. Chercher les changements isolés qui réduisent l’ambiguïté, en comptant les sélections et les préparatifs. Mesurer après la commande effective. Une sélection, un déplacement préparatoire ou une prédiction ne prouve rien.
+
+Un passage observé fermé sous la configuration supposée suffisante réfute cette supposition. Un autre changement simultané, une image absente ou une commande sans effet interdisent de conclure à une dépendance. Conserver les preuves indépendantes. Ne franchir aucun passage sur la seule foi du modèle.
+
+Sur SS13 L4 vérifier si le contour d’un acteur et la bordure d’un site ont fusionné. Comparer depuis L1 avec les témoins 08I et 08J, qualifier séparément les décisions, le coût exploratoire, les crédits et leurs limites. Tester les cas transformés, ambigus et contradictoires avant de parler de généralisation.

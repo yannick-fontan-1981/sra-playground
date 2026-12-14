@@ -8,7 +8,7 @@ export type RelayMotion = { action: string; axis: number };
 export type RelayState = { actors: number[]; loads: number[]; reflectors: number[]; supports: number[]; subjects?: number[] };
 export type RelayStep = { actor: number; action: string; before: RelayState; after: RelayState; projected: number[] };
 export type RelayPlatform = { cell:number; control:number; activeWhenPressed:boolean };
-type Gate = { cell: number; closedWhenPressed: boolean; control?: number };
+type Gate = { cell: number; closedWhenPressed: boolean; control?: number; opensWhen?:(s:RelayState)=>boolean };
 export type RelayModel = {
   floor: Set<number>; water: Set<number>; gates: Gate[]; plate: number | null;
   goals: number[]; orderedGoals?:number[]; cargoGoal?:boolean; arms: readonly (readonly number[])[]; controls: RelayMotion[][]; capacity: number[]; trigger: string;
@@ -52,7 +52,7 @@ const occupied = (s: RelayState, cell:number) => s.reflectors.includes(cell)||s.
 export { occupied as relayControlOccupied };
 export const relayControlWeighted = (s:RelayState,cell:number) => s.reflectors.includes(cell)||s.loads.includes(cell)||!!s.subjects?.includes(cell);
 const pressed = (s:RelayState,plate:number|null) => plate!==null&&occupied(s,plate);
-export const relayGateClosed = (gate:Gate,s:RelayState,plate:number|null) => gate.closedWhenPressed===pressed(s,gate.control??plate);
+export const relayGateClosed = (gate:Gate,s:RelayState,plate:number|null) => gate.opensWhen ? !gate.opensWhen(s) : gate.closedWhenPressed===pressed(s,gate.control??plate);
 
 /** The gate can remain unmeasured only for a witnessed local translation that leaves it untouched. */
 export function relayTranslationIndependentOfGate(step:RelayStep,gate:Gate,plate:number|null,witnessedAxis:number|undefined):boolean {

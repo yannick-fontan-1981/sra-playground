@@ -1,3 +1,11 @@
+import {
+  groupFor,
+  weighted,
+  agreedOpen,
+  revisePressure,
+  type PressureGroup,
+  type PressureTest,
+} from './pressure-hypotheses.ts';
 import type { NativeObservation, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { dependencyQuestion, releaseQuestion, measureRelease } from './control-questions.ts';
 import {
@@ -11,6 +19,7 @@ import type { RelayMotion, RelayState } from './observed-relay-plan.ts';
 
 type Shape = MotionStudy['shape'];
 export type MotionTransfer = {
+  geometry?: Shape;
   mask: string;
   commands: string;
   members: { appearance: string; model: MotionModel; proofs: string[] }[];
@@ -44,6 +53,13 @@ export function preserveMotion(
   }));
   if (new Set(members.map((r) => r.appearance)).size !== members.length) return;
   return {
+    geometry: {
+      pitch: m.shape.pitch,
+      phase: [...m.shape.phase],
+      mask: [...m.shape.mask],
+      floor: m.shape.floor,
+      backing: m.shape.backing,
+    },
     mask: signature(m.shape),
     commands: input(b),
     members,
@@ -66,6 +82,7 @@ export type MotionGate = {
   rim: number;
   accent: number;
   source: string;
+  group?: PressureGroup;
   initiallyOpen?: true;
   opened?: string;
   closed?: string;
@@ -91,54 +108,103 @@ export function transferMotion(
   const tiles = [...scene.tiles];
   const gates = tiles.filter(([, t]) => t.gate);
   const plates = tiles.filter(([, t]) => !t.gate && t.plateAccent !== null);
-  if (!gates.length || gates.length !== plates.length) return;
+  if (!gates.length || gates.length > plates.length) return;
   const source = o.observation_ref;
   const relations: MotionGate[] = [];
   const p = shape.pitch;
+  const corners = [0, p - 1, p * (p - 1), p * p - 1];
+  const cargo = tiles.find(([, t]) => t.object && pattern(o, t.pixels) === memory.pattern)?.[1];
+  if (!cargo) return;
+  const normalized = new Map(tiles);
+  const reserved = new Set<number>();
+  const candidates = [];
   for (const [key, gate] of gates) {
     const rim = gate.pixels[0],
       { accent, open } = gate.gate!;
     if (rim === undefined || rim === accent) return;
-    const matches = plates.filter(([pad, plate]) => {
-      if (plate.plateAccent !== accent) return false;
-      if (plate.plate) return plate.pixels[(p * p - 1) / 2 - 1] === rim;
-      if (!scene.actors.some((a) => a.cell === pad)) return false;
-      const corners = [0, p - 1, p * (p - 1), p * p - 1].map((i) => plate.pixels[i]);
-      return corners.filter((n) => n === rim).length === 3 && corners.includes(accent);
-    });
-    if (matches.length !== 1) return;
-    const [pad, plate] = matches[0]!;
-    if (open === plate.plate || relations.some((g) => g.control === site(pad))) return;
-    if (
-      !dependencyQuestion(
-        source,
-        { site: pad, mark: [rim, plate.plateAccent].join('/') },
-        { site: key, mark: [rim, accent].join('/') },
+    const controls: number[] = [];
+    for (const [pad, plate] of plates) {
+      if (plate.plateAccent !== accent) continue;
+      if (plate.plate) {
+        if (plate.pixels[(p * p - 1) / 2 - 1] !== rim) continue;
+      } else {
+        const colors = corners.map((i) => plate.pixels[i]);
+        if (colors.filter((n) => n === rim).length !== 3 || !colors.includes(accent)) continue;
+        if (!scene.actors.some((a) => a.cell === pad)) {
+          // A pressure glyph can replace only the four corners of a known
+          // load. Verify every other pixel before accounting for its mass.
+          if (!cargo.pixels.every((v, i) => corners.includes(i) || plate.pixels[i] === v)) return;
+          normalized.set(pad, { ...plate, pixels: cargo.pixels, object: true });
+        }
+      }
+      if (reserved.has(site(pad))) return;
+      if (
+        !dependencyQuestion(
+          source,
+          { site: pad, mark: [rim, plate.plateAccent].join('/') },
+          { site: key, mark: [rim, accent].join('/') },
+        )
       )
+        return;
+      reserved.add(site(pad));
+      controls.push(site(pad));
+    }
+    if (!controls.length) return;
+    candidates.push({ controls, cell: site(key), rim, accent, open });
+  }
+  const surfaces: NonNullable<MotionStudy['surfaces']> = [];
+  for (const [pad, t] of plates) {
+    const control = site(pad);
+    if (reserved.has(control) || t.plate || !scene.actors.some((a) => a.cell === pad)) continue;
+    const colors = corners.map((i) => t.pixels[i]);
+    const rim = colors.find((c) => c !== undefined && colors.filter((x) => x === c).length === 3);
+    if (rim === undefined || !colors.includes(t.plateAccent!)) return;
+    const marked = tiles.filter(
+      ([, x]) =>
+        x.object &&
+        pattern(o, x.pixels) !== memory.pattern &&
+        x.pixels.every((v, i) => v === (i === (p * p - 1) / 2 ? t.plateAccent : rim)),
+    );
+    if (marked.length !== 1) return;
+    const [key, tile] = marked[0]!;
+    const mark = [rim, t.plateAccent].join('/');
+    // A uniform frame lacks an open/closed indicator. Test whether it
+    // supports passage while the corresponding mark is held.
+    if (
+      surfaces.some((s) => s.cell === site(key)) ||
+      !dependencyQuestion(source, { site: pad, mark }, { site: key, mark })
     )
       return;
+    surfaces.push({ cell: site(key), control, source, pixels: [...tile.pixels] });
+    reserved.add(control);
+    normalized.set(key, { ...tile, object: false, plate: true });
+  }
+  if (!candidates.some((c) => c.controls.length > 1) && reserved.size !== plates.length) return;
+  const board = motionBoard({ ...scene, tiles: normalized }, shape, new Set(gates.map(([k]) => k)));
+  if (!board) return;
+  const { state, base, active } = board;
+  for (const { controls, cell, rim, accent, open } of candidates) {
+    const control = controls[0]!;
+    const group = controls.length > 1 ? groupFor(controls, state, open, source) : undefined;
+    if (controls.length === 1 ? open !== coveredMotionSite(state, control) : !group) return;
     relations.push({
-      cell: site(key),
-      control: site(pad),
+      cell,
+      control,
       rim,
       accent,
       source,
       ...(open ? { initiallyOpen: true as const } : {}),
+      ...(group ? { group } : {}),
     });
   }
-  const board = motionBoard(scene, shape, new Set(gates.map(([k]) => k)));
-  if (!board) return;
-  const { state, base, active } = board;
-  const first = state.loads[0]!,
-    motif = [...scene.tiles.get([first % 64, first >> 6].join(','))!.pixels];
-  if (pattern(o, motif) !== memory.pattern) return;
+  const motif = [...cargo.pixels];
   return {
     initial: source,
     latest: source,
     shape,
     inks: scene.actors.map((a) => a.ink),
     goals: base.goals,
-    plates: relations.map((g) => g.control),
+    plates: [...reserved],
     floor: [...base.floor].filter((n) => !state.reflectors.includes(n)),
     water: [...base.water],
     motif,
@@ -152,17 +218,58 @@ export function transferMotion(
     directions: [...memory.directions],
     rejected: [],
     gates: relations,
+    ...(surfaces.length ? { surfaces } : {}),
     inherited: memory.boundary,
   };
 }
 export const coveredMotionSite = (s: RelayState, n: number) => s.actors.includes(n) || s.loads.includes(n);
-export function gateMatches(m: MotionStudy, p: RelayState, rows: NativeRows) {
+export function gateMatches(m: MotionStudy, p: RelayState, rows: NativeRows, probe?: PressureTest) {
   return (m.gates ?? []).every((gate) => {
-    const weighted = coveredMotionSite(p, gate.control);
+    if (gate.group) {
+      const g = gate.group;
+      const changed = g.sites.filter((n) => weighted(m.position.state, n) !== weighted(p, n));
+      if (changed.length) {
+        if (
+          changed.length !== 1 ||
+          !probe ||
+          probe.site !== changed[0] ||
+          probe.cell !== gate.cell ||
+          probe.source !== m.latest ||
+          probe.active !== weighted(p, probe.site) ||
+          weighted(p, gate.cell)
+        )
+          return false;
+        const open = visibleGate(m, gate, rows);
+        return open !== undefined && probe.forecasts.some((f) => f.outcome === (open ? 'open' : 'closed'));
+      }
+      if (probe?.cell === gate.cell) return false;
+      if (weighted(p, gate.cell)) return g.open && agreedOpen(g, p);
+      return visibleGate(m, gate, rows) === g.open;
+    }
+    const held = coveredMotionSite(p, gate.control);
     if (coveredMotionSite(p, gate.cell))
-      return weighted && !!(gate.opened || (gate.initiallyOpen && !gate.closed));
-    return visibleGate(m, gate, rows) === weighted;
+      return held && !!(gate.opened || (gate.initiallyOpen && !gate.closed));
+    return visibleGate(m, gate, rows) === held;
   });
+}
+export function recordPressure(
+  m: MotionStudy,
+  test: PressureTest,
+  p: RelayState,
+  rows: NativeRows,
+  after: string,
+) {
+  const gate = m.gates?.find((g) => g.cell === test.cell);
+  if (!gate?.group) return false;
+  const revised = revisePressure(gate.group, test, m.latest, after, p, visibleGate(m, gate, rows));
+  if (!revised || !revised.live.length) return false;
+  gate.group = revised;
+  if (revised.open) gate.opened = after;
+  else {
+    gate.closed = after;
+    delete gate.opened;
+  }
+  return true;
 }
 export function releaseTrial(m: MotionStudy, gate: MotionGate, operation: string) {
   const source = m.latest,
@@ -186,21 +293,19 @@ export function observeRelease(
   after: string,
 ) {
   const gates = m.gates ?? [];
-  const gate = gates.find((g) => String(g.control) === trial.question.probe[1]);
+  const control = Number(trial.question.probe[1]);
+  const gate = gates.find((g) => (g.group ? g.group.sites.includes(control) : g.control === control));
   if (!gate || trial.question.source !== m.latest || coveredMotionSite(p, gate.cell)) return;
-  const changed = gates.filter(
-    (g) => coveredMotionSite(m.position.state, g.control) !== coveredMotionSite(p, g.control),
-  );
+  const changed = m.plates.filter((n) => weighted(m.position.state, n) !== weighted(p, n));
   const measured = measureRelease(trial, {
     before: m.latest,
     after,
-    released: changed.filter((g) => !coveredMotionSite(p, g.control)).map((g) => String(g.control)),
-    activated: changed.filter((g) => coveredMotionSite(p, g.control)).map((g) => String(g.control)),
+    released: changed.filter((n) => !weighted(p, n)).map(String),
+    activated: changed.filter((n) => weighted(p, n)).map(String),
     effect: String(gate.cell),
     active: visibleGate(m, gate, rows),
   });
-  if (measured)
-    return { before: m.latest, after, control: gate.control, cell: gate.cell, outcome: measured[0]! };
+  if (measured) return { before: m.latest, after, control, cell: gate.cell, outcome: measured[0]! };
 }
 function visibleGate(m: MotionStudy, gate: MotionGate, rows: NativeRows) {
   const { phase, pitch, floor } = m.shape;

@@ -1201,7 +1201,7 @@ function recoverCoveredMotion(o:NativeObservation,rows:NativeRows,h:History,shap
   const inks=memory.members.map(m=>o.palette?o.palette.indexOf(m.appearance):Number(m.appearance));
   if(inks.some(n=>!Number.isInteger(n)||n<0)||!shape.inks.every(n=>inks.includes(n)))return;
   const rebound={...shape,inks:inks.sort((a,b)=>a-b)};
-  const scene=decode(rows,rebound,h);
+  const scene=decode(rows,rebound,h,true);
   if(!scene||!scene.actors.every(a=>shape.inks.includes(a.ink)||scene.plates.includes(a.cell)))return;
   const study=transferMotion(memory,scene,rebound,o);
   if(study)return {scene,shape:rebound,study};
@@ -1269,13 +1269,20 @@ function diagonalAperture(pixels: number[], pitch: number, floor: number,
   return null;
 }
 
-function decode(rows: NativeRows, shape: Shape, history: History): Scene | null {
+function decode(rows: NativeRows, shape: Shape, history: History, considerFramed=false): Scene | null {
   const {pitch,phase,mask,floor,inks} = shape, actors: Actor[] = [], tiles = new Map<Cell,Tile>();
   const solidColors = new Map<number,Cell[]>();
   const overlayOwners = history.relayField?.measuredMobileSupport||shape.witnessedPeerRim ? new Set<number>() : undefined;
   const mid = Math.floor(pitch*pitch/2);
   const pressureCorners=[0,pitch-1,pitch*(pitch-1),pitch*pitch-1];
   let pigments: ReturnType<typeof gatePigments> | undefined;
+  if(considerFramed){
+    pigments=gatePigments(rows,pitch,phase,floor);
+    for(let v=phase[1];v+pitch<=rows.length;v+=pitch)for(let u=phase[0];u+pitch<=rows[0]!.length;u+=pitch){
+      const tile=readTile(rows,u,v,pitch), frame=tile[0]!,accent=tile[mid]!;
+      if(frame!==accent&&frame!==floor&&accent!==floor&&tile.every((n,i)=>i===mid||n===frame))pigments.push({frame,accent});
+    }
+  }
   for(let y=phase[1];y+pitch<=rows.length;y+=pitch) for(let x=phase[0];x+pitch<=rows[0]!.length;x+=pitch){
     const cell = key([(x-phase[0])/pitch,(y-phase[1])/pitch]), pixels=readTile(rows,x,y,pitch);
     const marked=history.relayField?.access||history.plates.includes(cell)||history.supports[cell]||history.gateGlyphs?.[cell]
@@ -7181,13 +7188,19 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       let shape=h.shape??(h.transfer
         ? spotSelectableRoster(o,rows,false)??rebindKnownActors(o,rows,h.transfer)??spotSelectableRoster(o,rows,true)
         : spotSelectableRoster(o,rows,true)??spotSelectableRoster(o,rows,false));
+      // When all peers are covered, the former lattice is only a candidate.
+      // Require every member to reappear on a matched pressure mark.
+      const priorGeometry=h.transfer?.motionRoles?.geometry;
+      const layered=!shape&&priorGeometry&&h.transfer?.motionRoles
+        ?recoverCoveredMotion(o,rows,h,{...priorGeometry,phase:[...priorGeometry.phase],inks:[]},h.transfer.motionRoles):undefined;
+      if(layered)shape=layered.shape;
       if (!shape) return null;
       if(shape.inks.length===1&&h.transfer?.goalColor!==undefined){
         const ink=o.palette?o.palette.indexOf(h.transfer.goalColor):Number(h.transfer.goalColor);
         if(Number.isInteger(ink)&&ink>=0)h.goalInk=ink;
       }
-      const recovered=!h.shape&&!h.study&&h.transfer?.motionRoles
-        ? recoverCoveredMotion(o,rows,h,shape,h.transfer.motionRoles):undefined;
+      const recovered=layered??(!h.shape&&!h.study&&h.transfer?.motionRoles
+        ? recoverCoveredMotion(o,rows,h,shape,h.transfer.motionRoles):undefined);
       if(recovered){shape=recovered.shape;h.study=recovered.study;restoreRoles(h,shape,o);}
       let scene=recovered?.scene??decode(rows,shape,h);
       if(scene&&!h.shape&&!h.study){
@@ -7202,8 +7215,8 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
           const active=study.inks[study.position.active]!;
           const evidence=[...new Set([o.observation_ref,study.initial,...study.proofs.flat(),
             ...(study.inherited?[study.inherited,...study.directions]:[]),
-            ...(study.gates??[]).flatMap(g=>[...(g.opened?[g.opened]:[]),...(g.closed?[g.closed]:[])]),
-            ...(study.occluded?[study.occluded]:[]),...(study.later?[study.later.source]:[]),...(study.reflection?[study.reflection]:[])])];
+            ...(study.gates??[]).flatMap(g=>[...(g.group?.proofs??[]),...(g.opened?[g.opened]:[]),...(g.closed?[g.closed]:[])]),
+            ...(study.surfaces??[]).flatMap(s=>s.crossed?[s.crossed]:[]),...(study.occluded?[study.occluded]:[]),...(study.later?[study.later.source]:[]),...(study.reflection?[study.reflection]:[])])];
           const kind=study.pending||trial[0]!.contrast?'compare_visible_motion_hypotheses':'bring_actors_to_joint_destinations';
           const steps:Step[]=[];
           for(const motion of trial){
