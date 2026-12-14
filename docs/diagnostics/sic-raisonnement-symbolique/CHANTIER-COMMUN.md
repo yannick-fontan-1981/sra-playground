@@ -104,7 +104,9 @@
 
 **[RS-07P · Tester la réciprocité](rs07p/README.md)** · Sur GARE, quatre des 21 attentes ont un test possible. Trois sont éprouvées et confirmées, 18 restent non testées. Les deux attentes simultanées au geste 54 sont distinguées. Six crédits en 56 gestes.
 
-**Priorité · RS-07Q** · Séparer les présuppositions de but commun, de complémentarité et de synchronisation sur SMLP. Mesurer ce qui change si une seule relation manque et si la cadence cesse d’être régulière. Identifier les conditions lues directement qui pourraient être remplacées par le moteur commun.
+**[RS-07Q · Préparer un groupe entier](rs07q/README.md)** · SMLP conserve six crédits en 59 gestes. Retirer une relation C14, C07 ou C23 change trois applications en essais sans modifier les commandes. Retirer la preuve C12 au retour du geste 32 fait perdre le L3. La majorité directe donne la même cadence sur les quatre animations.
+
+**Priorité · RS-07R** · Éprouver la portée de C12. Comparer la cadence commune et la règle de majorité à observations identiques, y compris lors des deux ralentissements de SMLP. Séparer prédiction du prochain pas et prévision d’une arrivée, puis chercher une seconde famille où la différence de portée change le choix.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

@@ -1,4 +1,4 @@
-import { commonGoal } from './composed-questions.ts';
+import { commonGoal, goalCoverage } from './composed-questions.ts';
 import { sharedArrivalStepChoice, type TimingProof } from './choice-shared-arrival-step.ts';
 import { configuredCrosses, configuredRoute, configuredScene, type ConfiguredScene } from '../logos-engine/v6-configured-arrivals.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
@@ -195,8 +195,10 @@ export function createSicVerifySharedArrival(): NativeFamily<Proposal> {
         return { criterion: 'arrival/' + ink, variable: reachable,
           ...(reachable ? { contributor: 'route/' + key([x, y]) } : {}) };
       });
-      const joint = commonGoal(observation.observation_ref, 'receiver/' + key(scene.target), parts);
-      if (!joint.some(q => q.id === 'C14')) return null;
+      const receiver = 'receiver/' + key(scene.target);
+      const joint = commonGoal(observation.observation_ref, receiver, parts);
+      const scope = goalCoverage(observation.observation_ref, receiver, parts.map(p => p.criterion), joint);
+      if (!scope.possible) return null;
       const differentApproaches = local.arrivals.length === scene.actors.length && !equal(local.arrivals.map(arrival => arrival.interval));
       const candidates = differentApproaches
         ? scene.candidates.filter(point => scene.base.has(key(point)) && local.arrivals.some(a => a.visited.includes(key(point)))
@@ -213,8 +215,7 @@ export function createSicVerifySharedArrival(): NativeFamily<Proposal> {
       const evidence: [string, ...string[]] = [ref, ...new Set([...(local.launchRef ? [local.launchRef] : []),
         ...(local.editRef ? [local.editRef] : []), ...(local.transfer?.evidence ?? [])].filter(item => item !== ref))];
       const verifyTiming = !!timedPlan && timedPlan.edits.length === 0;
-      const coordinated = parts.every(part => part.variable && part.contributor) &&
-        joint.some(q => q.id === 'C07') && joint.some(q => q.id === 'C23');
+      const coordinated = scope.common && scope.complementary && scope.variable;
       const ready = coordinated && (timed ? verifyTiming && timedPlan.matchingOrders === local.timing?.orders.length
         : !!local.editRef && equal(lengths));
       const phase = ready ? 'launch_after_route_edit' : edit ? 'test_route_edit' : verifyTiming ? 'test_projected_arrivals'

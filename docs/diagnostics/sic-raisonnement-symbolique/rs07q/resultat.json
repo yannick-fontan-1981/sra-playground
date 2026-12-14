@@ -1,0 +1,119 @@
+{
+  "code": "SMLP",
+  "trace": "33d7136b5bea083f7c96ea319990fa6a64258eb902eaf9b583cc658a47719d24",
+  "levels": 6,
+  "actions": 59,
+  "launches": [
+    {
+      "step": 1,
+      "actors": 2,
+      "stage": "observe_launch",
+      "won": false
+    },
+    {
+      "step": 3,
+      "actors": 2,
+      "stage": "launch_after_route_edit",
+      "won": true
+    },
+    {
+      "step": 32,
+      "actors": 3,
+      "stage": "observe_launch",
+      "won": false
+    },
+    {
+      "step": 37,
+      "actors": 3,
+      "stage": "test_projected_arrivals",
+      "won": true
+    },
+    {
+      "step": 38,
+      "actors": 4,
+      "stage": "observe_launch",
+      "won": false
+    },
+    {
+      "step": 44,
+      "actors": 4,
+      "stage": "launch_after_route_edit",
+      "won": true
+    },
+    {
+      "step": 45,
+      "actors": 4,
+      "stage": "observe_launch",
+      "won": false
+    },
+    {
+      "step": 50,
+      "actors": 4,
+      "stage": "launch_after_route_edit",
+      "won": true
+    },
+    {
+      "step": 51,
+      "actors": 5,
+      "stage": "observe_launch",
+      "won": false
+    },
+    {
+      "step": 59,
+      "actors": 5,
+      "stage": "launch_after_route_edit",
+      "won": true
+    }
+  ],
+  "cases": 45,
+  "overclaims": 39,
+  "changes": [
+    {
+      "step": 44,
+      "from": "P02",
+      "to": "P05"
+    },
+    {
+      "step": 50,
+      "from": "P02",
+      "to": "P05"
+    },
+    {
+      "step": 59,
+      "from": "P02",
+      "to": "P05"
+    }
+  ],
+  "intervals": [
+    {
+      "step": 32,
+      "observed": 3,
+      "openings": 3,
+      "varied": null
+    },
+    {
+      "step": 38,
+      "observed": 3,
+      "openings": 2,
+      "varied": null
+    },
+    {
+      "step": 45,
+      "observed": 3,
+      "openings": 2,
+      "varied": null
+    },
+    {
+      "step": 51,
+      "observed": 3,
+      "openings": 3,
+      "varied": null
+    }
+  ],
+  "withdrawal": {
+    "at": 33,
+    "levels": 2,
+    "actions": 42,
+    "reason": "level_action_budget"
+  }
+}

@@ -20,6 +20,37 @@ export function commonGoal(source: string, goal: string, parts: readonly Compone
   return questions(source, facts);
 }
 
+// A pair opens a question. A joint application requires support for each
+// pair of distinct criteria in the same observation and for the same goal.
+// Both orientations of one relation provide only one witness.
+export function goalCoverage(
+  source: string,
+  goal: string,
+  criteria: readonly string[],
+  joint: ReturnType<typeof commonGoal>,
+) {
+  const scope = new Set(criteria);
+  const pairs = { C14: new Set<string>(), C07: new Set<string>(), C23: new Set<string>() };
+  for (const q of joint) {
+    const id = q.id;
+    if (q.source !== source || (id !== 'C14' && id !== 'C07' && id !== 'C23')) continue;
+    const role = id === 'C14' ? 'critère' : id === 'C07' ? 'partie' : 'condition';
+    const [a, b] = q.evidence
+      .filter((e) => e.source === source && e.terms[0] === role && e.terms[1] === goal)
+      .map((e) => e.terms[2]);
+    if (!a || !b || a === b || !scope.has(a) || !scope.has(b)) continue;
+    pairs[id].add(JSON.stringify([a, b].sort()));
+  }
+  const needed = (scope.size * (scope.size - 1)) / 2;
+  const complete = (p: Set<string>) => needed > 0 && criteria.length === scope.size && p.size === needed;
+  return {
+    possible: pairs.C14.size > 0,
+    common: complete(pairs.C14),
+    complementary: complete(pairs.C07),
+    variable: complete(pairs.C23),
+  };
+}
+
 export type Advice = { history: string; model: string; allowed: readonly string[] };
 export function agreements(source: string, views: readonly Advice[]) {
   return questions(
