@@ -96,6 +96,39 @@ test('removing the acquired group-test receipt removes its learned-test claim', 
   assert.doesNotMatch(renderSentence(unknown.choice.clause)!, /control with the same shape tested a group/);
 });
 
+test('only a changed group reopens a control at a fixed point and focus', async () => {
+  const seed = observations.find(row => row.family === 'sic_subset_experiment'
+    && row.nativeChoice.shape && row.memory.press[row.nativeChoice.shape] && row.memory.possible.length === 16);
+  for (const transform of ['original', 'mirror', 'shorten']) {
+    const current = await propose(seed, (memory, rows) => {
+      if (transform === 'original') return;
+      const [x,y] = seed.nativeChoice.point;
+      if (transform === 'shorten') rows[y - 1]![x - 4] = rows[y]![x - 5]!;
+      rows.forEach((line,i) => { rows[i] = line.toReversed().map(ink => (ink + (transform === 'mirror' ? 1 : 2)) % 16); });
+      const scene = measureSubsetScene(rows)!;
+      const mark = scene.controls.find((c:any) => c.bbox[0] <= rows[0]!.length - 1 - x && c.bbox[2] >= rows[0]!.length - 1 - x && c.bbox[1] <= y && c.bbox[3] >= y);
+      memory.press = { [JSON.stringify(mark.shape)]: memory.press[seed.nativeChoice.shape] };
+      memory.tried = [];
+    });
+    const { observation, rows, proposal } = current;
+    const { point, group } = proposal.choice;
+    const { focus } = measureSubsetScene(rows)!;
+    assert.equal(proposal.sicLocalDecision.strategy, 'separate_candidates');
+    if (transform === 'shorten') assert.notEqual(proposal.choice.shape, seed.nativeChoice.shape);
+    const other = focus.filter((i:number) => !group.includes(i)).slice(0, group.length);
+    assert.equal(other.length, group.length);
+    const retry = async (members?: number[]) => {
+      const family = createSicSubsetExperiment();
+      family.restore({ ...proposal.domain, tried: [JSON.stringify([focus, point, members].filter(v => v !== undefined))] });
+      return family.propose(observation, rows, [], 100);
+    };
+    assert.deepEqual((await retry(other))?.actions, proposal.actions);
+    assert.notDeepEqual((await retry(group))?.actions, proposal.actions);
+    assert.notDeepEqual((await retry())?.actions, proposal.actions);
+    assert.ok(proposal.steps![0]!.resolutionExplanation!.evidence.includes(seed.memory.press[seed.nativeChoice.shape]));
+  }
+});
+
 test('future support cannot qualify a present choice and later source mutation cannot rewrite a captured cause', async () => {
   const row = observations.find(row => row.family === 'sic_subset_experiment' && row.nativeChoice.shape
     && Object.hasOwn(row.memory.press, row.nativeChoice.shape));

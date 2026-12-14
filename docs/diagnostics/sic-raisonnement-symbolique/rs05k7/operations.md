@@ -11,7 +11,7 @@ Cette revue porte sur les apports de K.2 à K.7. Elle distingue les mécanismes 
 | P04 · Restauration | [SS10 et WA30](../rs05k5/README.md) · Revenir à l’état antérieur peut coûter moins cher que le reconstruire. | Vérifier que le retour rétablit aussi la capacité nécessaire. |
 | P05 · Prémisse commune | [Graphe](../rs05k3/supports.json) · 87 décisions, 189 retraits locaux. | Distinguer retrait d’une proposition et changement du geste envoyé. |
 | P06 · Possibilité créée | [SS10](../rs05k4/README.md) · Les appuis créés servent à la suite prévue. | Transmission entre stratégies indépendantes encore ouverte. |
-| P07 · Information conservée | [K.5](../rs05k5/README.md) · Le souvenir départage certains choix sans économie nette. | Aucune préférence systématique. |
+| P07 · Information conservée | [K.5](../rs05k5/README.md) · Le souvenir départage certains choix sans économie nette sur K.5. [06D](../rs06d/README.md) économise 15 gestes sur DICO grâce au groupe mémorisé. | Pas de changement sur LP85 dans le contrôle 06D. |
 | P08 · Rôle transféré | [SNAR](../rs05k6/README.md) · Parité avec le critère visuel. | Garder une hypothèse révocable. |
 | P09 · Étapes | [K.2](../rs05k2/README.md) · Proposition et exécution attribuées séparément. | La séparation entre préparation physique et transaction reste à tester par retrait. |
 | P10 · Obligation créée | [K.3a](../rs05k3/RESULTATS.md) · Les besoins d’un plan et un vide géométrique ont des sources distinctes. | Étendre les lecteurs, vérifier l’expiration du besoin. |

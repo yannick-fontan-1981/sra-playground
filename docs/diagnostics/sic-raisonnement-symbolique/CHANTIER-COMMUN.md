@@ -26,7 +26,9 @@
 
 **[RS-06B](rs06b/README.md) et [RS-06C](rs06c/README.md) · Contrôler le crédit et son prérequis** · Sur les neuf cas, chaque ordre fixe conserve sept crédits. Sur les quatre cas de HOLE, C21 et C28 identifient les deux sélections nécessaires et C25 les deux usages à préserver. Le témoin qui connaît le réglage et le besoin choisit également les quatre bons ordres. Aucun gain de niveau. Les cinq cas DICO n’ont pas de préférence fondée sur une palette.
 
-**Objectif suivant · RS-06D** · Sur DICO L6, localiser la cause des 37 gestes. Comparer le calcul commun de séparation des hypothèses au classement spécialisé. Conserver les cinq crédits précédents, éprouver le retrait des preuves distinctives et mesurer la portée sur les autres stratégies concernées.
+**[RS-06D · Mémoriser le groupe testé](rs06d/README.md)** · DICO conserve les six crédits en 56 gestes contre 71. Le gain de 22 gestes au L6 coûte sept gestes sur L4 et L5. Le retrait de la portée passée change 19 décisions. LP85 reste identique. Le calcul de séparation commun remplace deux calculs locaux à égalité vérifiée.
+
+**Objectif suivant · RS-06E** · Mesurer le prix de la navigation avant un test. Comparer la confirmation immédiate et la subdivision sur toutes les positions possibles, puis éprouver la préférence à preuves égales sur les vues réelles. Contrôler le pire cas et les surcoûts de L4 et L5.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

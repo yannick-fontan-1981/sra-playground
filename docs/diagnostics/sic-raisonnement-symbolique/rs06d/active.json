@@ -1,0 +1,1443 @@
+[
+  {
+    "code": "DICO",
+    "levels": 6,
+    "actions": 56,
+    "authority": 56,
+    "trace": "3bf03082e2c07661d76b15a76736b1df1c447a9a864af2f7925e7c368d0be623",
+    "previousTrace": "c4db97549bee424946d6c9d03e8f4a0b70011f823ba85dc75bafa53943fcbc0c",
+    "decisions": {
+      "learn_group_control": 2,
+      "separate_candidates": 26,
+      "confirm_candidate": 8,
+      "access_smaller_group": 20
+    },
+    "levelStats": [
+      {
+        "level": 1,
+        "actions": 5,
+        "prefixHash": "935fd2f68db9be830769323777f4ba80424a0c356ff25877816bc6d990acaad7"
+      },
+      {
+        "level": 2,
+        "actions": 6,
+        "prefixHash": "d187e6f43eaba63dc1a1d7a56d8a725a83576d70f96dc64792d42d00803d78a8"
+      },
+      {
+        "level": 3,
+        "actions": 8,
+        "prefixHash": "b0f5fa3477190a019b7b392be15460e9a6520f6aa775c85bdfe708ceb4cfda29"
+      },
+      {
+        "level": 4,
+        "actions": 10,
+        "prefixHash": "e28cc2688fcb4918080dfe4949ed0d4c79920371af375af68f341a5f14a6bd0a"
+      },
+      {
+        "level": 5,
+        "actions": 12,
+        "prefixHash": "1be9d41f7bf55d26f0b22163b238032b6e7885b2514c6797f05ffb50310ddfa0"
+      },
+      {
+        "level": 6,
+        "actions": 15,
+        "prefixHash": "3bf03082e2c07661d76b15a76736b1df1c447a9a864af2f7925e7c368d0be623"
+      }
+    ],
+    "experiment": {
+      "scopes": [
+        {
+          "level": 1,
+          "point": [
+            16,
+            3
+          ],
+          "strategy": "learn_group_control",
+          "n": 8,
+          "focus": 8,
+          "group": 4,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 1,
+          "point": [
+            6,
+            3
+          ],
+          "strategy": "learn_group_control",
+          "n": 8,
+          "focus": 6,
+          "group": 2,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 1,
+          "point": [
+            27,
+            3
+          ],
+          "strategy": "separate_candidates",
+          "n": 6,
+          "focus": 6,
+          "group": 2,
+          "previous": [],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 1,
+          "point": [
+            25,
+            26
+          ],
+          "strategy": "confirm_candidate",
+          "n": 2,
+          "focus": 6,
+          "group": null,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 1,
+          "point": [
+            25,
+            38
+          ],
+          "strategy": "confirm_candidate",
+          "n": 1,
+          "focus": 6,
+          "group": null,
+          "previous": [],
+          "known": false,
+          "credit": true
+        },
+        {
+          "level": 2,
+          "point": [
+            6,
+            3
+          ],
+          "strategy": "separate_candidates",
+          "n": 16,
+          "focus": 16,
+          "group": 8,
+          "previous": [],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 2,
+          "point": [
+            16,
+            3
+          ],
+          "strategy": "access_smaller_group",
+          "n": 8,
+          "focus": 16,
+          "group": 8,
+          "previous": [],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 2,
+          "point": [
+            6,
+            3
+          ],
+          "strategy": "separate_candidates",
+          "n": 8,
+          "focus": 16,
+          "group": 4,
+          "previous": [
+            8
+          ],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 2,
+          "point": [
+            37,
+            3
+          ],
+          "strategy": "access_smaller_group",
+          "n": 4,
+          "focus": 16,
+          "group": 4,
+          "previous": [],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 2,
+          "point": [
+            6,
+            3
+          ],
+          "strategy": "separate_candidates",
+          "n": 4,
+          "focus": 14,
+          "group": 2,
+          "previous": [],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 2,
+          "point": [
+            37,
+            14
+          ],
+          "strategy": "confirm_candidate",
+          "n": 2,
+          "focus": 14,
+          "group": null,
+          "previous": [],
+          "known": false,
+          "credit": true
+        },
+        {
+          "level": 3,
+          "point": [
+            6,
+            3
+          ],
+          "strategy": "separate_candidates",
+          "n": 32,
+          "focus": 32,
+          "group": 16,
+          "previous": [],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 3,
+          "point": [
+            37,
+            3
+          ],
+          "strategy": "access_smaller_group",
+          "n": 16,
+          "focus": 32,
+          "group": 16,
+          "previous": [],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 3,
+          "point": [
+            6,
+            3
+          ],
+          "strategy": "separate_candidates",
+          "n": 16,
+          "focus": 28,
+          "group": 8,
+          "previous": [],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 3,
+          "point": [
+            37,
+            3
+          ],
+          "strategy": "access_smaller_group",
+          "n": 8,
+          "focus": 28,
+          "group": 8,
+          "previous": [],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 3,
+          "point": [
+            6,
+            3
+          ],
+          "strategy": "separate_candidates",
+          "n": 8,
+          "focus": 26,
+          "group": 4,
+          "previous": [],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 3,
+          "point": [
+            37,
+            3
+          ],
+          "strategy": "access_smaller_group",
+          "n": 4,
+          "focus": 26,
+          "group": 4,
+          "previous": [],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 3,
+          "point": [
+            6,
+            3
+          ],
+          "strategy": "separate_candidates",
+          "n": 4,
+          "focus": 26,
+          "group": 2,
+          "previous": [
+            4
+          ],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 3,
+          "point": [
+            56,
+            38
+          ],
+          "strategy": "confirm_candidate",
+          "n": 2,
+          "focus": 26,
+          "group": null,
+          "previous": [],
+          "known": false,
+          "credit": true
+        },
+        {
+          "level": 4,
+          "point": [
+            6,
+            3
+          ],
+          "strategy": "separate_candidates",
+          "n": 64,
+          "focus": 64,
+          "group": 32,
+          "previous": [],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 4,
+          "point": [
+            37,
+            3
+          ],
+          "strategy": "access_smaller_group",
+          "n": 32,
+          "focus": 64,
+          "group": 32,
+          "previous": [],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 4,
+          "point": [
+            6,
+            3
+          ],
+          "strategy": "separate_candidates",
+          "n": 32,
+          "focus": 64,
+          "group": 16,
+          "previous": [
+            32
+          ],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 4,
+          "point": [
+            37,
+            3
+          ],
+          "strategy": "access_smaller_group",
+          "n": 16,
+          "focus": 64,
+          "group": 16,
+          "previous": [
+            32
+          ],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 4,
+          "point": [
+            6,
+            3
+          ],
+          "strategy": "separate_candidates",
+          "n": 16,
+          "focus": 60,
+          "group": 8,
+          "previous": [],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 4,
+          "point": [
+            16,
+            3
+          ],
+          "strategy": "access_smaller_group",
+          "n": 8,
+          "focus": 60,
+          "group": 8,
+          "previous": [],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 4,
+          "point": [
+            6,
+            3
+          ],
+          "strategy": "separate_candidates",
+          "n": 8,
+          "focus": 56,
+          "group": 4,
+          "previous": [],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 4,
+          "point": [
+            16,
+            3
+          ],
+          "strategy": "access_smaller_group",
+          "n": 4,
+          "focus": 56,
+          "group": 4,
+          "previous": [],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 4,
+          "point": [
+            6,
+            3
+          ],
+          "strategy": "separate_candidates",
+          "n": 4,
+          "focus": 56,
+          "group": 2,
+          "previous": [
+            4
+          ],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 4,
+          "point": [
+            34,
+            43
+          ],
+          "strategy": "confirm_candidate",
+          "n": 2,
+          "focus": 56,
+          "group": null,
+          "previous": [],
+          "known": false,
+          "credit": true
+        },
+        {
+          "level": 5,
+          "point": [
+            6,
+            3
+          ],
+          "strategy": "separate_candidates",
+          "n": 128,
+          "focus": 128,
+          "group": 64,
+          "previous": [],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 5,
+          "point": [
+            37,
+            3
+          ],
+          "strategy": "access_smaller_group",
+          "n": 64,
+          "focus": 128,
+          "group": 64,
+          "previous": [],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 5,
+          "point": [
+            6,
+            3
+          ],
+          "strategy": "separate_candidates",
+          "n": 64,
+          "focus": 120,
+          "group": 32,
+          "previous": [],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 5,
+          "point": [
+            37,
+            3
+          ],
+          "strategy": "access_smaller_group",
+          "n": 32,
+          "focus": 120,
+          "group": 32,
+          "previous": [],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 5,
+          "point": [
+            6,
+            3
+          ],
+          "strategy": "separate_candidates",
+          "n": 32,
+          "focus": 120,
+          "group": 16,
+          "previous": [
+            32
+          ],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 5,
+          "point": [
+            37,
+            3
+          ],
+          "strategy": "access_smaller_group",
+          "n": 16,
+          "focus": 120,
+          "group": 16,
+          "previous": [
+            32
+          ],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 5,
+          "point": [
+            6,
+            3
+          ],
+          "strategy": "separate_candidates",
+          "n": 16,
+          "focus": 120,
+          "group": 8,
+          "previous": [
+            32,
+            16
+          ],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 5,
+          "point": [
+            16,
+            3
+          ],
+          "strategy": "access_smaller_group",
+          "n": 8,
+          "focus": 120,
+          "group": 8,
+          "previous": [],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 5,
+          "point": [
+            6,
+            3
+          ],
+          "strategy": "separate_candidates",
+          "n": 8,
+          "focus": 120,
+          "group": 4,
+          "previous": [
+            32,
+            16,
+            8
+          ],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 5,
+          "point": [
+            16,
+            3
+          ],
+          "strategy": "access_smaller_group",
+          "n": 4,
+          "focus": 120,
+          "group": 4,
+          "previous": [
+            8
+          ],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 5,
+          "point": [
+            6,
+            3
+          ],
+          "strategy": "separate_candidates",
+          "n": 4,
+          "focus": 120,
+          "group": 2,
+          "previous": [
+            32,
+            16,
+            8,
+            4
+          ],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 5,
+          "point": [
+            47,
+            35
+          ],
+          "strategy": "confirm_candidate",
+          "n": 2,
+          "focus": 120,
+          "group": null,
+          "previous": [],
+          "known": false,
+          "credit": true
+        },
+        {
+          "level": 6,
+          "point": [
+            6,
+            3
+          ],
+          "strategy": "separate_candidates",
+          "n": 360,
+          "focus": 360,
+          "group": 180,
+          "previous": [],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 6,
+          "point": [
+            37,
+            3
+          ],
+          "strategy": "access_smaller_group",
+          "n": 180,
+          "focus": 360,
+          "group": 180,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 6,
+          "point": [
+            6,
+            3
+          ],
+          "strategy": "separate_candidates",
+          "n": 180,
+          "focus": 342,
+          "group": 90,
+          "previous": [],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 6,
+          "point": [
+            37,
+            3
+          ],
+          "strategy": "access_smaller_group",
+          "n": 90,
+          "focus": 342,
+          "group": 90,
+          "previous": [],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 6,
+          "point": [
+            6,
+            3
+          ],
+          "strategy": "separate_candidates",
+          "n": 90,
+          "focus": 342,
+          "group": 45,
+          "previous": [
+            90
+          ],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 6,
+          "point": [
+            37,
+            3
+          ],
+          "strategy": "access_smaller_group",
+          "n": 45,
+          "focus": 342,
+          "group": 45,
+          "previous": [
+            90
+          ],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 6,
+          "point": [
+            6,
+            3
+          ],
+          "strategy": "separate_candidates",
+          "n": 45,
+          "focus": 342,
+          "group": 20,
+          "previous": [
+            90,
+            45
+          ],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 6,
+          "point": [
+            16,
+            3
+          ],
+          "strategy": "access_smaller_group",
+          "n": 20,
+          "focus": 342,
+          "group": 20,
+          "previous": [],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 6,
+          "point": [
+            6,
+            3
+          ],
+          "strategy": "separate_candidates",
+          "n": 20,
+          "focus": 342,
+          "group": 8,
+          "previous": [
+            90,
+            45,
+            20
+          ],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 6,
+          "point": [
+            37,
+            3
+          ],
+          "strategy": "access_smaller_group",
+          "n": 12,
+          "focus": 342,
+          "group": 12,
+          "previous": [
+            90,
+            45
+          ],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 6,
+          "point": [
+            6,
+            3
+          ],
+          "strategy": "separate_candidates",
+          "n": 12,
+          "focus": 342,
+          "group": 6,
+          "previous": [
+            90,
+            45,
+            20,
+            8
+          ],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 6,
+          "point": [
+            37,
+            3
+          ],
+          "strategy": "access_smaller_group",
+          "n": 6,
+          "focus": 342,
+          "group": 6,
+          "previous": [
+            90,
+            45,
+            12
+          ],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 6,
+          "point": [
+            6,
+            3
+          ],
+          "strategy": "separate_candidates",
+          "n": 6,
+          "focus": 342,
+          "group": 2,
+          "previous": [
+            90,
+            45,
+            20,
+            8,
+            6
+          ],
+          "known": true,
+          "credit": false
+        },
+        {
+          "level": 6,
+          "point": [
+            53,
+            41
+          ],
+          "strategy": "confirm_candidate",
+          "n": 2,
+          "focus": 342,
+          "group": null,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 6,
+          "point": [
+            53,
+            44
+          ],
+          "strategy": "confirm_candidate",
+          "n": 1,
+          "focus": 342,
+          "group": null,
+          "previous": [],
+          "known": false,
+          "credit": true
+        }
+      ]
+    }
+  },
+  {
+    "code": "LP85",
+    "levels": 8,
+    "actions": 154,
+    "authority": 154,
+    "trace": "da481ae562cf45ac8221d7eaaea57dd79bed80332f901a411fd6cd57db0dd2d5",
+    "previousTrace": "da481ae562cf45ac8221d7eaaea57dd79bed80332f901a411fd6cd57db0dd2d5",
+    "decisions": {
+      "P05": 30,
+      "P07": 89,
+      "learn_group_control": 23,
+      "confirm_candidate": 12
+    },
+    "levelStats": [
+      {
+        "level": 1,
+        "actions": 5,
+        "prefixHash": "5fd87809ca31d185f273cae83fa67b11a89ceaa30ada9d48143e1bc5374e9eb2"
+      },
+      {
+        "level": 2,
+        "actions": 20,
+        "prefixHash": "bea227afb52808b7f792bf0fd5d7ed290a69dc4e0ad48420f290cb4842cc2de8"
+      },
+      {
+        "level": 3,
+        "actions": 18,
+        "prefixHash": "c12f9e793e639725712e4c48236375e23d7c3d6268061daebf798a14ad25cbba"
+      },
+      {
+        "level": 4,
+        "actions": 13,
+        "prefixHash": "6ff208ee7a85bb9964b9c9f532c999ce0511edefbb508d0f45abaae34cf89129"
+      },
+      {
+        "level": 5,
+        "actions": 18,
+        "prefixHash": "fc8681ef397db75c1f3421e4b61bc60df2ec40ad4104420f9c63ed8c9b5ef6bb"
+      },
+      {
+        "level": 6,
+        "actions": 20,
+        "prefixHash": "4ad804933315cc6f4a02e13a870507fe4fe735e676a5c527765a8e5b732219de"
+      },
+      {
+        "level": 7,
+        "actions": 13,
+        "prefixHash": "f0d21ea155e19b3ffd354463aba91674e2fe421457bc5c50b954f5e25f16af3d"
+      },
+      {
+        "level": 8,
+        "actions": 47,
+        "prefixHash": "da481ae562cf45ac8221d7eaaea57dd79bed80332f901a411fd6cd57db0dd2d5"
+      }
+    ],
+    "experiment": {
+      "scopes": [
+        {
+          "level": 8,
+          "point": [
+            6,
+            6
+          ],
+          "strategy": "learn_group_control",
+          "n": 12,
+          "focus": 5,
+          "group": 2,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            24,
+            6
+          ],
+          "strategy": "learn_group_control",
+          "n": 12,
+          "focus": 5,
+          "group": 2,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            24,
+            9
+          ],
+          "strategy": "learn_group_control",
+          "n": 12,
+          "focus": 5,
+          "group": 2,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            12,
+            12
+          ],
+          "strategy": "learn_group_control",
+          "n": 12,
+          "focus": 5,
+          "group": 2,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            36,
+            12
+          ],
+          "strategy": "learn_group_control",
+          "n": 12,
+          "focus": 5,
+          "group": 2,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            6,
+            15
+          ],
+          "strategy": "learn_group_control",
+          "n": 12,
+          "focus": 5,
+          "group": 5,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            24,
+            15
+          ],
+          "strategy": "learn_group_control",
+          "n": 12,
+          "focus": 5,
+          "group": 5,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            42,
+            15
+          ],
+          "strategy": "learn_group_control",
+          "n": 12,
+          "focus": 5,
+          "group": 2,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            9,
+            18
+          ],
+          "strategy": "learn_group_control",
+          "n": 12,
+          "focus": 5,
+          "group": 2,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            27,
+            18
+          ],
+          "strategy": "learn_group_control",
+          "n": 12,
+          "focus": 5,
+          "group": 5,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            30,
+            21
+          ],
+          "strategy": "learn_group_control",
+          "n": 12,
+          "focus": 5,
+          "group": 5,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            36,
+            21
+          ],
+          "strategy": "learn_group_control",
+          "n": 12,
+          "focus": 5,
+          "group": 5,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            42,
+            21
+          ],
+          "strategy": "learn_group_control",
+          "n": 12,
+          "focus": 5,
+          "group": 2,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            15,
+            24
+          ],
+          "strategy": "learn_group_control",
+          "n": 12,
+          "focus": 5,
+          "group": 2,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            33,
+            24
+          ],
+          "strategy": "learn_group_control",
+          "n": 12,
+          "focus": 5,
+          "group": 5,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            42,
+            24
+          ],
+          "strategy": "learn_group_control",
+          "n": 12,
+          "focus": 5,
+          "group": 5,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            21,
+            30
+          ],
+          "strategy": "learn_group_control",
+          "n": 12,
+          "focus": 5,
+          "group": 5,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            30,
+            30
+          ],
+          "strategy": "learn_group_control",
+          "n": 12,
+          "focus": 5,
+          "group": 2,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            24,
+            33
+          ],
+          "strategy": "learn_group_control",
+          "n": 12,
+          "focus": 5,
+          "group": 2,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            42,
+            36
+          ],
+          "strategy": "learn_group_control",
+          "n": 12,
+          "focus": 5,
+          "group": 2,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            30,
+            42
+          ],
+          "strategy": "learn_group_control",
+          "n": 12,
+          "focus": 5,
+          "group": 5,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            30,
+            45
+          ],
+          "strategy": "learn_group_control",
+          "n": 12,
+          "focus": 5,
+          "group": 2,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            42,
+            45
+          ],
+          "strategy": "learn_group_control",
+          "n": 12,
+          "focus": 5,
+          "group": 2,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            23,
+            50
+          ],
+          "strategy": "confirm_candidate",
+          "n": 12,
+          "focus": 5,
+          "group": null,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            26,
+            50
+          ],
+          "strategy": "confirm_candidate",
+          "n": 12,
+          "focus": 5,
+          "group": null,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            29,
+            50
+          ],
+          "strategy": "confirm_candidate",
+          "n": 12,
+          "focus": 5,
+          "group": null,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            32,
+            50
+          ],
+          "strategy": "confirm_candidate",
+          "n": 12,
+          "focus": 5,
+          "group": null,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            35,
+            50
+          ],
+          "strategy": "confirm_candidate",
+          "n": 12,
+          "focus": 5,
+          "group": null,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            38,
+            50
+          ],
+          "strategy": "confirm_candidate",
+          "n": 12,
+          "focus": 5,
+          "group": null,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            23,
+            53
+          ],
+          "strategy": "confirm_candidate",
+          "n": 12,
+          "focus": 5,
+          "group": null,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            26,
+            53
+          ],
+          "strategy": "confirm_candidate",
+          "n": 12,
+          "focus": 5,
+          "group": null,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            29,
+            53
+          ],
+          "strategy": "confirm_candidate",
+          "n": 12,
+          "focus": 5,
+          "group": null,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            32,
+            53
+          ],
+          "strategy": "confirm_candidate",
+          "n": 12,
+          "focus": 5,
+          "group": null,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            35,
+            53
+          ],
+          "strategy": "confirm_candidate",
+          "n": 12,
+          "focus": 5,
+          "group": null,
+          "previous": [],
+          "known": false,
+          "credit": false
+        },
+        {
+          "level": 8,
+          "point": [
+            38,
+            53
+          ],
+          "strategy": "confirm_candidate",
+          "n": 12,
+          "focus": 5,
+          "group": null,
+          "previous": [],
+          "known": false,
+          "credit": false
+        }
+      ]
+    }
+  }
+]

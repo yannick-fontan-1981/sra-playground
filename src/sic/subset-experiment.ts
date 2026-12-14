@@ -5,7 +5,8 @@ import type { NativeBoardFocus, NativeBox, NativeFamily, NativeObservation, Nati
 import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts';
 import { sicNeedId } from './need-identity.ts';
 import { publicCompletionFrames } from './observed-role-completion.ts';
-import { scopeQuestion } from './functional-memory.ts';
+import { assessHypothesisPartition } from './discriminating-experiment.ts';
+import { scopeAttempt, scopeQuestion } from './functional-memory.ts';
 import { exhaustedGroupTests } from './group-test-exhaustion.ts';
 import { describeUnresolvedScopeReturn } from './observed-group-effects.ts';
 import { scopeChoiceRationale, scopeOptionFacts, type ScopeChoiceBasis } from './choice-scope-rationale.ts';
@@ -36,7 +37,6 @@ type SubsetProposal = NativeProposal & { choice: Choice; domain: State; key: str
   sicLocalDecision: { strategy: Strategy } & NativeRecord };
 const empty: State = { epoch: 0, universe: '', possible: [], tried: [], press: {}, navigation: {} };
 const center = ([l, t, r, b]: NativeBox): NativePoint => [Math.floor((l + r) / 2), Math.floor((t + b) / 2)];
-const attempt = (focus: readonly number[], point: NativePoint) => JSON.stringify([focus, point]);
 const site = ([x, y]: NativePoint) => `row ${y + 1}, column ${x + 1}`;
 const cells = (count: number) => `${count} ${count === 1 ? 'cell' : 'cells'}`;
 
@@ -65,13 +65,15 @@ export function createSicSubsetExperiment(): NativeFamily<SubsetProposal> {
       const candidates = scene.controls.flatMap(control => {
         const point = center(control.bbox), shape = JSON.stringify(control.shape), group = scene.scope_members[control.color] ?? [];
         const overlap = current.possible.filter(member => group.includes(member)).length;
-        return overlap && !current.tried.includes(attempt(scene.focus, point))
+        return overlap && !current.tried.includes(scopeAttempt(scene.focus, point))
+          && !current.tried.includes(scopeAttempt(scene.focus, point, group))
           ? [{ point, shape, group, overlap, markPixels: control.area, markColumns: control.shape[0], density: control.area / control.shape[0] }] : [];
       });
       const distinct = candidates.filter(offer => offer.overlap < current.possible.length);
-      const imbalance = (overlap: number) => Math.max(overlap, current.possible.length - overlap);
+      const worstRemaining = (overlap: number) =>
+        assessHypothesisPartition([overlap, current.possible.length - overlap])!.remaining;
       const rankedSplits = distinct.filter(offer => Object.hasOwn(current.press, offer.shape))
-        .sort((a, b) => imbalance(a.overlap) - imbalance(b.overlap));
+        .sort((a, b) => worstRemaining(a.overlap) - worstRemaining(b.overlap));
       const [split, otherSplit] = rankedSplits;
       const rankedTrials = !Object.keys(current.press).length ? distinct.filter(offer => !Object.hasOwn(current.navigation, offer.shape))
         .sort((a, b) => b.density - a.density) : [];
@@ -79,7 +81,7 @@ export function createSicSubsetExperiment(): NativeFamily<SubsetProposal> {
       const rankedAccess = current.possible.length > 2 ? candidates.filter(offer => !Object.hasOwn(current.press, offer.shape)) : [];
       const [access, otherAccess] = rankedAccess;
       const rankedSingles = current.possible.map(member => ({ point: center(scene.boxes[member]!), group: [member] }))
-        .filter(offer => !current.tried.includes(attempt(scene.focus, offer.point)));
+        .filter(offer => !current.tried.includes(scopeAttempt(scene.focus, offer.point)));
       const [single, otherSingle] = rankedSingles;
       const offers: Record<Strategy, Choice | undefined> = {
         separate_candidates: split, learn_group_control: trial, access_smaller_group: access, confirm_candidate: single,
@@ -111,8 +113,8 @@ export function createSicSubsetExperiment(): NativeFamily<SubsetProposal> {
       if (other) {
         const tie = 'The two options rank equally, so the earlier one in the test order is tried first.';
         const reason = strategy === 'confirm_candidate' ? 'Both cells are still possible under the current rule. SIC tests them in row order, then column order.'
-          : strategy === 'separate_candidates' && otherSplit && imbalance(inside) < imbalance(otherSplit.overlap)
-          ? `The other group can leave ${imbalance(otherSplit.overlap)} candidates, compared with ${imbalance(inside)} for this group.`
+          : strategy === 'separate_candidates' && otherSplit && worstRemaining(inside) < worstRemaining(otherSplit.overlap)
+          ? `The other group can leave ${worstRemaining(otherSplit.overlap)} candidates, compared with ${worstRemaining(inside)} for this group.`
           : strategy === 'learn_group_control' && trial && otherTrial && trial.density > otherTrial.density
             ? `The chosen mark has ${trial.markPixels} filled pixels over ${trial.markColumns} columns. The other has ${otherTrial.markPixels} over ${otherTrial.markColumns} columns. SIC tests the denser mark first.`
             : tie;
@@ -120,7 +122,7 @@ export function createSicSubsetExperiment(): NativeFamily<SubsetProposal> {
       }
       const reasons = {
         separate_candidates: {
-          why: `SIC has seen this kind of control test a group. This group contains ${inside} of the ${current.possible.length} possible answers. Under the current rule, this test leaves the fewest possibilities in the less favorable outcome, at most ${Math.max(inside, outside)}.`,
+          why: `SIC has seen this kind of control test a group. This group contains ${inside} of the ${current.possible.length} possible answers. Under the current rule, this test leaves the fewest possibilities in the less favorable outcome, at most ${worstRemaining(inside)}.`,
           expected: `If one cell triggers the response across the board, that response would leave ${cells(inside)} inside this group still possible. A response limited to the group would leave ${cells(outside)} outside it still possible.`,
         },
         learn_group_control: {
@@ -161,7 +163,7 @@ export function createSicSubsetExperiment(): NativeFamily<SubsetProposal> {
       const sourceChoice = scopeChoiceRationale({ basis, objective: 'find_global_response_member', hypothesis: 'one_member_causes_global_response', selected: describe(choice), compared,
         possible: current.possible, focus: scene.focus, totalSites: scene.boxes.length, knownSplits: rankedSplits.length,
         ...(narrowing && narrowingRef ? { posterior: { ...narrowing, ref: narrowingRef } } : {}) }, sourceEvidence);
-      return { status: 'proposed', kind: subsetExperimentId, choice, scopeQuestion:scopeQuestion(scene,choice,rows), domain: current, key: attempt(scene.focus, choice.point),
+      return { status: 'proposed', kind: subsetExperimentId, choice, scopeQuestion:scopeQuestion(scene,choice,rows), domain: current, key: scopeAttempt(scene.focus, choice.point, choice.shape ? choice.group : undefined),
         actions: [command], steps: [{ action: command, point_binding: witness, expected_after: null,
           resolutionExplanation: { why, expected: reasons[strategy].expected, evidence: proof, choice: sourceChoice,
             ...(narrowingRef ? { primaryEvidence: narrowingRef } : {}), ...(revision ? { revision } : {}),

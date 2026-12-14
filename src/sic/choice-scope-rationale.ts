@@ -1,3 +1,4 @@
+import { assessHypothesisPartition } from './discriminating-experiment.ts';
 import { choiceRationale } from './choice-rationale.ts';
 import { action, check, count, noun, relate, sentences, site, such, type Clause } from './reasoning-english.ts';
 
@@ -33,7 +34,7 @@ export interface ScopeChoiceFacts {
 export function scopeOptionFacts(choice: Omit<ScopeOptionFacts, 'inside' | 'outside' | 'worstRemaining'> & { worstRemaining?: number },
   possible: readonly number[]): ScopeOptionFacts {
   const inside = possible.filter(member => choice.group.includes(member)).length, outside = possible.length - inside;
-  return { ...choice, inside, outside, worstRemaining: choice.worstRemaining ?? Math.max(inside, outside) };
+  return { ...choice, inside, outside, worstRemaining: choice.worstRemaining ?? assessHypothesisPartition([inside, outside])?.remaining ?? 0 };
 }
 
 /** The chosen command and its native ordering are inputs, never recomputed here.

@@ -62,6 +62,8 @@ Les [26 opérations](rs05k7/operations.md) sont décomposées en onze bases et q
 
 Les [expériences appariées](rs06a/README.md) de P29 et les révisions de P26 portent sur 404 cas lisibles parmi les 720 niveaux des 111 jeux. Sur neuf paires de DICO et HOLE, la préférence commune conserve mieux les deux effets que la règle simple. Sur ces neuf cas, [chaque ordre fixe garde sept crédits](rs06b/README.md). Les [22 retraits de 06C](rs06c/README.md) montrent pourquoi deux préparations doivent précéder leur usage et deux autres être différées. La règle informée choisit le même ordre. Les mesures actives du tableau proviennent toujours du comparatif P. Cette campagne de paires ne le remplace pas.
 
+[RS-06D](rs06d/README.md) éprouve P07 sur les deux jeux où SIC a exécuté des essais de cette famille. Mémoriser le groupe de la commande change 19 choix sur DICO et ramène le parcours de 71 à 56 gestes. LP85 reste à 154. Le remplacement du calcul de séparation est neutre. Ni le gain sur un second jeu ni une nouvelle activation autonome de la BCA ne sont établis.
+
 ## Critère de décision pour la suite
 
 Sur SS13 L5, le dessin change au geste 5. La branche expérimentale continue sur retour positif et suspend la suite sur retour masqué ou contraire. Le témoin direct atteint aussi le crédit en 38 gestes. Sur SS15 L4, la première porte écarte les modèles à un seul contrôle. La seconde laisse 64 explications. Tester le même raisonnement après gel sur un autre jeu est nécessaire pour parler de transfert indépendant. Comparer au témoin direct à connaissances et budget égaux. Préférer le calcul commun à égalité vérifiée.
