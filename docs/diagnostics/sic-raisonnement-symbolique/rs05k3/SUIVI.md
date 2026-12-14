@@ -8,16 +8,16 @@ Pour chaque ligne, remplacer « À traduire » par « Prêt », « Réussi », �
 
 | ID | Lot | Question ou situation | État | Test | Preuve |
 |---|---|---|---|---|---|
-| T01 | K.3a | Deux ensembles appariés et complets | À traduire | — | — |
-| T02 | K.3b | Deux objets de même signature. Une liaison d’effet à une échéance donnée est contredite par un retour recevable. | À traduire | — | — |
-| T03 | K.3a | Appariement plusieurs-à-un autorisé | À traduire | — | — |
-| T04 | K.3a | Aucun indice discriminant entre deux objets | À traduire | — | — |
-| T05 | K.3a | Cadre public fini avec une place requise vide et entièrement visible | À traduire | — | — |
-| T06 | K.3a | Même vide mais place optionnelle | À traduire | — | — |
-| T07 | K.3a | Même arrangement avec espace servant au passage | À traduire | — | — |
-| T08 | K.3a | Place masquée ou hors champ | À traduire | — | — |
-| T09 | K.3a | Structure en cours avant sa fenêtre de complétion | À traduire | — | — |
-| T10 | K.3a | Absence d'un lien entre objets tous présents | À traduire | — | — |
+| T01 | K.3a | Deux ensembles appariés et complets | Réussi | [Test](../../../../tests/sic-coverage-reasoning.test.ts) | [Reçu](unit.json) |
+| T02 | K.3b | Deux objets de même signature. Une liaison d’effet à une échéance donnée est contredite par un retour recevable. | Réussi | [Test](../../../../tests/inner-voice-experiment.test.ts) | [Reçu](unit.json) |
+| T03 | K.3a | Appariement plusieurs-à-un autorisé | Réussi | [Test](../../../../tests/sic-coverage-reasoning.test.ts) | [Reçu](unit.json) |
+| T04 | K.3a | Aucun indice discriminant entre deux objets | Réussi | [Test](../../../../tests/sic-coverage-reasoning.test.ts) | [Reçu](unit.json) |
+| T05 | K.3a | Cadre public fini avec une place requise vide et entièrement visible | Réussi | [Test](../../../../tests/sic-coverage-reasoning.test.ts) | [Reçu](unit.json) |
+| T06 | K.3a | Même vide mais place optionnelle | Réussi | [Test](../../../../tests/sic-coverage-reasoning.test.ts) | [Reçu](unit.json) |
+| T07 | K.3a | Même arrangement avec espace servant au passage | Réussi | [Test](../../../../tests/sic-coverage-reasoning.test.ts) | [Reçu](unit.json) |
+| T08 | K.3a | Place masquée ou hors champ | Réussi | [Test](../../../../tests/sic-coverage-reasoning.test.ts) | [Reçu](unit.json) |
+| T09 | K.3a | Structure en cours avant sa fenêtre de complétion | Réussi | [Test](../../../../tests/sic-coverage-reasoning.test.ts) | [Reçu](unit.json) |
+| T10 | K.3a | Absence d'un lien entre objets tous présents | Réussi | [Test](../../../../tests/sic-coverage-reasoning.test.ts) | [Reçu](unit.json) |
 | T11 | K.3c | Réflexion vs translation prédisant des lieux différents | À traduire | — | — |
 | T12 | K.3c | Axe choisi arbitrairement pour ajuster un objet isolé | À traduire | — | — |
 | T13 | K.3c | Asymétrie stable encodant un rôle | À traduire | — | — |
@@ -30,18 +30,18 @@ Pour chaque ligne, remplacer « À traduire » par « Prêt », « Réussi », �
 | T20 | K.3c | A→B observé, B→A testable mais sans effet | À traduire | — | — |
 | T21 | K.3c | A→B et B→A sous condition de phase | À traduire | — | — |
 | T22 | K.3c | Cause commune fait varier A et B | À traduire | — | — |
-| T23 | K.3b | C01 et C02 activées depuis la même racine | À traduire | — | — |
-| T24 | K.3b | Deux copies de mémoire/voix sous IDs différents | À traduire | — | — |
-| T25 | K.3b | Deux preuves alternatives indépendamment suffisantes | À traduire | — | — |
-| T26 | K.3b | Deux conclusions partagent une prémisse, troisième étrangère | À traduire | — | — |
-| T27 | K.3b | Justification circulaire A dépend de B, B dépend de A sans racine | À traduire | — | — |
-| T28 | K.3b | Deux racines distinctes mais même source perceptive biaisée | À traduire | — | — |
-| T29 | K.3b | Retour du mauvais ticket, ordre inversé ou ancienne session | À traduire | — | — |
-| T30 | K.3b | Retour absent, illisible ou trop tôt | À traduire | — | — |
-| T31 | K.3b | Hypothèse n'ayant été formulée qu'après le retour | À traduire | — | — |
-| T32 | K.3b | Prédiction contredite avec association d'objet ambiguë | À traduire | — | — |
-| T33 | K.3b | Même image après deux historiques aux phases distinctes | À traduire | — | — |
-| T34 | K.3b | Nouvelle portée après contradiction locale | À traduire | — | — |
+| T23 | K.3b | C01 et C02 activées depuis la même racine | Réussi | [Test](../../../../tests/inner-voice-support.test.ts) | [Reçu](unit.json) |
+| T24 | K.3b | Deux copies de mémoire/voix sous IDs différents | Réussi | [Test](../../../../tests/inner-voice-support.test.ts) | [Reçu](unit.json) |
+| T25 | K.3b | Deux preuves alternatives indépendamment suffisantes | Réussi | [Test](../../../../tests/inner-voice-support.test.ts) | [Reçu](unit.json) |
+| T26 | K.3b | Deux conclusions partagent une prémisse, troisième étrangère | Réussi | [Test](../../../../tests/inner-voice-support.test.ts) | [Reçu](unit.json) |
+| T27 | K.3b | Justification circulaire A dépend de B, B dépend de A sans racine | Réussi | [Test](../../../../tests/inner-voice-support.test.ts) | [Reçu](unit.json) |
+| T28 | K.3b | Deux racines distinctes mais même source perceptive biaisée | Réussi | [Test](../../../../tests/inner-voice-support.test.ts) | [Reçu](unit.json) |
+| T29 | K.3b | Retour du mauvais ticket, ordre inversé ou ancienne session | Réussi | [Test](../../../../tests/inner-voice-experiment.test.ts) | [Reçu](unit.json) |
+| T30 | K.3b | Retour absent, illisible ou trop tôt | Réussi | [Test](../../../../tests/inner-voice-experiment.test.ts) | [Reçu](unit.json) |
+| T31 | K.3b | Hypothèse n'ayant été formulée qu'après le retour | Réussi | [Test](../../../../tests/inner-voice-experiment.test.ts) | [Reçu](unit.json) |
+| T32 | K.3b | Prédiction contredite avec association d'objet ambiguë | Réussi | [Test](../../../../tests/inner-voice-experiment.test.ts) | [Reçu](unit.json) |
+| T33 | K.3b | Même image après deux historiques aux phases distinctes | Indéterminé | [Test](../../../../tests/inner-voice-experiment.test.ts) | [Reçu](unit.json) |
+| T34 | K.3b | Nouvelle portée après contradiction locale | Réussi | [Test](../../../../tests/inner-voice-experiment.test.ts) | [Reçu](unit.json) |
 | T35 | K.3d | Expérience informative dont toutes les issues conservent la même politique optimale et la même valeur sur tout l’horizon comparé. | À traduire | — | — |
 | T36 | K.3d | Expérience coûteuse face à un geste commun disposant d’une politique de continuation non anticipative réalisable dans les modèles comparés. | À traduire | — | — |
 | T37 | K.3d | Action préférée par trois modèles mais fatale dans un quatrième vivant | À traduire | — | — |
@@ -50,8 +50,8 @@ Pour chaque ligne, remplacer « À traduire » par « Prêt », « Réussi », �
 | T40 | K.3d | Test suivi d'undo visuel mais état fonctionnel différent | À traduire | — | — |
 | T41 | K.3d | Budget de recherche réduit à zéro | À traduire | — | — |
 | T42 | K.3c | Meilleure preuve ne change pas la commande émise par SIC | À traduire | — | — |
-| T43 | K.3b | Masquage preuve étrangère réellement présente | À traduire | — | — |
-| T44 | K.3b | Référence de retrait inexistante | À traduire | — | — |
+| T43 | K.3b | Masquage preuve étrangère réellement présente | Réussi | [Test](withdrawal.mjs) | [Reçu](withdrawal.json) |
+| T44 | K.3b | Référence de retrait inexistante | Réussi | [Test](withdrawal.mjs) | [Reçu](withdrawal.json) |
 | T45 | K.3c | Deux mécanismes concurrentiels prédisent correctement le même effet | À traduire | — | — |
 | T46 | K.3c | Aucune hypothèse ne prédit le retour | À traduire | — | — |
 | T47 | K.3d | Métamorphoses licites de palette, géométrie et représentation. Covariance du choix unique et équivalence par orbites en cas de symétrie. | À traduire | — | — |
@@ -60,8 +60,8 @@ Pour chaque ligne, remplacer « À traduire » par « Prêt », « Réussi », �
 | T50 | K.3d | Structure géométrique transférée à un domaine de stock ou de dépendances | À traduire | — | — |
 | T51 | K.3d | Retrait de règle EBG, faits perceptifs inchangés | À traduire | — | — |
 | T52 | K.3d | Contre-exemple au schéma EBG avec exception contextuelle | À traduire | — | — |
-| T53 | K.3a | Mode observe et restitution désactivée | À traduire | — | — |
-| T54 | K.3a | Aperçu UI réitéré avant action | À traduire | — | — |
-| T55 | K.3b | Hypothèses et supports dépassant les plafonds internes | À traduire | — | — |
+| T53 | K.3a | Mode observe et restitution désactivée | Réussi | [Test](integrity.mjs) | [Reçu](integrity.jsonl) |
+| T54 | K.3a | Aperçu UI réitéré avant action | Réussi | [Test](integrity.mjs) | [Reçu](integrity.jsonl) |
+| T55 | K.3b | Hypothèses et supports dépassant les plafonds internes | Indéterminé | [Test](../../../../tests/inner-voice-support.test.ts) | [Reçu](unit.json) |
 | T56 | K.3e | CGWL puis ESCT après manifeste de gel, sans réglage intermédiaire | À traduire | — | — |
 | T57 | K.3d | Premier geste commun avec suites propres à chaque modèle, mais sans politique de continuation observable commune. Variante discriminable après ce geste. | À traduire | — | — |

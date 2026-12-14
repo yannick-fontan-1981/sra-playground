@@ -1,6 +1,6 @@
 # RS-05K.3 · Quand une absence compte-t-elle comme un manque ?
 
-**14 décembre 2026 · Conception intégrée. K.3a est la prochaine étape de développement.** Les 57 scénarios sont spécifiés. Aucun verdict comportemental K.3 n’est acquis.
+**14 décembre 2026 · [Résultats K.3a et K.3b](RESULTATS.md)** · [Suivi de SS10 à SS15 et PRSM](niveaux.csv). La nouvelle lecture conserve les trajectoires en observation. Le gain en partie reste à démontrer.
 
 [Chantier commun](../CHANTIER-COMMUN.md) · [Suivi des 57 scénarios](SUIVI.md) · [Bilan K.2](../rs05k2/README.md) · [Proposition scientifique](conception/RS05K3-proposition-scientifique.md)
 
@@ -30,9 +30,9 @@ Un espace entre deux éléments peut être une place à remplir, un passage à p
 
 La règle EBG de K.3d concerne le rétablissement d’une précondition. K.4 approfondit les suites viables, K.5 les coûts d’engagement et de retour, K.6 la durée de vie et le transfert des règles. K.3 aborde ces questions à la mesure du cas étudié.
 
-## K.3a · Premier changement à réaliser
+## K.3a · Lecture parallèle en observation
 
-Dans [RelationEngine.prepare](../../../../src/sic/relation-engine.ts), le lecteur géométrique fournit aujourd’hui les deux indicateurs ensemble. Dans [relation-hypotheses.ts](../../../../src/sic/relation-hypotheses.ts), C02 dépend de C01 et le contrat `selectiveEdit` requiert sept conditions. Conserver ce contrat pour COMB et TEQU pendant la migration. Ajouter en observation un calcul indépendant dont chaque lecture indique sa version, son domaine, ses prémisses et ses références publiques.
+Dans [RelationEngine.prepare](../../../../src/sic/relation-engine.ts), le lecteur géométrique historique fournit les deux indicateurs ensemble. Dans [relation-hypotheses.ts](../../../../src/sic/relation-hypotheses.ts), C02 dépend de C01 et le contrat `selectiveEdit` requiert sept conditions. Conserver ce contrat pour COMB et TEQU pendant la migration. Le [lecteur indépendant](../../../../src/sic/coverage-reasoning.ts) sépare ces deux questions en observation.
 
 - **C01** s’ouvre sur deux sujets distincts et un indice d’appariement. Accepter l’ambiguïté et les associations plusieurs-à-un. Ne présumer ni totalité ni fonction commune.
 - **C02** examine si les exigences d’un schéma explicite sont satisfaites, même sans C01. Distinguer satisfaction, manque conditionnel et information insuffisante. Ajouter un cas sans aucune paire morphologique, par exemple une précondition apprise qui exige un signal avant une opération.

@@ -4,7 +4,7 @@
 
 **[K.2 · Résultats](rs05k2/README.md)** · Les trois retraits sur LP85 changent le geste comme prévu. Les 396 gestes et 26 crédits des quatre parcours complets sont conservés en observation. Deux variantes de laboratoire vérifient le transfert causal en mode actif.
 
-**Prochain travail · [RS-05K.3a en observation](rs05k3/README.md).** C01 peut décrire une correspondance sans lacune. C02 doit pouvoir constater une structure complète ou examiner une exigence sans C01. Conserver les expériences sélectives de K et la provenance de K.2. Les [57 scénarios](rs05k3/SUIVI.md) attendent leur traduction en tests exécutables.
+**[K.3 · Résultats et limites](rs05k3/RESULTATS.md)** · Sept parcours comparés depuis L1, 19 crédits de chaque côté, aucune commande modifiée en observation. SS12 à SS15 rejoignent le [suivi par niveau](rs05k3/niveaux.csv). K.3b étudie la révision d’une conclusion et K.3c les expériences discriminantes sur CWSE. [57 scénarios et preuves](rs05k3/SUIVI.md).
 
 ## K.1 · Fusion réalisée, point de départ mesuré
 
@@ -78,10 +78,14 @@ Pour chacune des 28, tenir une fiche avec minimum observable, prémisse manquant
 
 ### Parcours complémentaires depuis L1, hors des 111
 
-| Jeu | Référence de [K](rs05k/controls.json) par niveau | Cible progressive du moteur commun |
+| Jeu | Gestes par niveau crédité, [K.3a](rs05k3/levels.json), reprises comprises | Cible progressive du moteur commun |
 |---|---|---|
 | SS10 | 73, 61, 62, 41, 18, 73, 82 (une reprise au L4) | Préserver L1–L7, mesurer le coût du test de L2, puis viser L8 en continu. |
 | SS11 | 63, 29, 17, 31, 40 | Préserver L1–L5, viser successivement L6, L7 puis L8 depuis L1. |
+| SS12 | Aucun, arrêt au L1 | Obtenir L1 et distinguer une lacune d’un passage utile. |
+| SS13 | Aucun, arrêt au L1 | Retrouver les deux crédits du pilote RS-05 en continu, puis viser L3. |
+| SS14 | 188 | Préserver L1 et atteindre le crédit L2. |
+| SS15 | Aucun, arrêt au L1 | Retrouver L1 du pilote, puis viser L2. |
 | PRSM | 4, 4, 4, 4, 7, 5 | Préserver les six crédits en 28 gestes et vérifier quelle preuve sert au choix. |
 
-Les succès des pilotes RS-04 restent des témoins de faisabilité. Valider chaque niveau de nouveau dans le moteur commun avant de lui attribuer le crédit. Un jeu déjà examiné sert de témoin connu. Pour une revendication de transfert indépendant, fixer le mécanisme et les critères avant d’examiner les décisions du jeu réservé.
+À chaque changement de politique, comparer SS10 à SS15 et PRSM depuis L1 avec les mêmes plafonds et les mêmes contrôles. Reporter le premier écart de commande, la décision et les preuves dont elle dépend, puis le crédit final. Les succès des pilotes RS-04 et [RS-05](mesure-rs05/README.md) restent des témoins de faisabilité. Valider chaque niveau de nouveau dans le moteur commun avant de lui attribuer le crédit. Un jeu déjà examiné sert de témoin connu. Pour une revendication de transfert indépendant, fixer le mécanisme et les critères avant d’examiner les décisions du jeu réservé.

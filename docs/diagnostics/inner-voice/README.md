@@ -1,6 +1,6 @@
 # Inner Voice · Quand une explication change la décision suivante
 
-**[Feuille de route commune · RS-05K.1 à K.7](../sic-raisonnement-symbolique/CHANTIER-COMMUN.md)** · [RS-05K.2 · Trois retraits sur LP85 et deux transferts en laboratoire](../sic-raisonnement-symbolique/rs05k2/README.md). [K.3a · Distinguer correspondance, absence et obligation en observation](../sic-raisonnement-symbolique/rs05k3/README.md) · [Suivi des 57 scénarios](../sic-raisonnement-symbolique/rs05k3/SUIVI.md).
+**[Feuille de route commune · RS-05K.1 à K.7](../sic-raisonnement-symbolique/CHANTIER-COMMUN.md)** · [RS-05K.2 · Trois retraits sur LP85 et deux transferts en laboratoire](../sic-raisonnement-symbolique/rs05k2/README.md). [K.3 · Résultats, SS10 à SS15 et PRSM](../sic-raisonnement-symbolique/rs05k3/RESULTATS.md) · [Suivi des 57 scénarios](../sic-raisonnement-symbolique/rs05k3/SUIVI.md).
 
 **Chantier commun du 12 décembre 2026** · [RS-04 · Formuler une supposition avant la recherche](../sic-raisonnement-symbolique/RS-04.md) · [Les 28 conditions de départ](../sic-raisonnement-symbolique/rs04/README.md). Les lots ci-dessous gardent leur valeur historique.
 
