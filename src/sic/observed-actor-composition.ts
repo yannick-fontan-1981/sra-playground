@@ -7308,7 +7308,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
           h.directions.map(d=>({action:d.action,axis:toAxis(d.axis),evidence:d.evidence})));
         if(sequence?.[0]?.passage && study.passage && shape.pitch===study.shape.pitch
           && shape.mask.join()===study.shape.mask.join() && shape.phase.join()===study.shape.phase.join()
-          && study.inks.length===shape.inks.length && study.inks.every(ink=>shape.inks.includes(ink))){
+          && study.inks.length===shape.inks.length && study.inks.every(ink=>shape!.inks.includes(ink))){
           for(const d of study.passage.directions){
             const axis=cardinal.find(pair=>toAxis(pair)===d.axis);
             if(axis&&!h.directions.some(old=>old.action===d.action||toAxis(old.axis)===d.axis))

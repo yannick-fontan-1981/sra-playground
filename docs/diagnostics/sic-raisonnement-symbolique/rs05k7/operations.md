@@ -14,9 +14,9 @@ Cette revue reprend le bilan de K.2 à K.7 et les validations ultérieures. Elle
 | P09 · Étapes | [K.2](../rs05k2/README.md) · Proposition et exécution attribuées séparément. | La séparation entre préparation physique et transaction reste à tester par retrait. |
 | P10 · Obligation créée | [K.3a](../rs05k3/RESULTATS.md) · Les besoins d’un plan et un vide géométrique ont des sources distinctes. | Étendre les lecteurs, vérifier l’expiration du besoin. |
 | P11 · Viabilité | [K.4](../rs05k4/native.json) · Le retrait de la recherche fait perdre deux crédits. | [08T](../rs08t/README.md) vérifie un prérequis visible et le budget avant une sélection. Le calcul complet de viabilité reste ouvert. |
-| P12 · État intermédiaire | [SS10](../rs05k4/relay.json) · Les étapes de construction guident la recherche. | Isoler la découverte des étapes de leur classement. |
+| P12 · État intermédiaire | [SS10](../rs05k4/relay.json) · Les étapes de construction guident la recherche. | [08V](../rs08v/README.md) reconnaît une rive intermédiaire en mesurant les cases d’eau restant à traverser. Généralisation à d’autres terrains à tester. |
 | P13 · Réserve | [RSRV](../rs05k4/README.md) · 5 488 états développés contre 6 657 à gestes égaux. | Gain de calcul limité au modèle fourni. |
-| P14 · Relève | [RS-04E](../rs04/revision/README.md) · Une charge remplace un acteur. | À raccorder au moteur commun et à isoler sur SS11 L7. |
+| P14 · Relève | [RS-04E](../rs04/revision/README.md) · Une charge remplace un acteur. | [08V](../rs08v/README.md) raccorde la relève à C19 sur SS15 L4. Le moteur vérifie le changement d’occupant et la persistance de l’effet. Le transfert à SS11 L7 reste à isoler. |
 | P16 · Correction | [K.5](../rs05k5/pressure.json) · Le test suivi d’une réparation coûte 114 gestes au L2. | Préférer le passage direct dans ce cas. Aucune règle générale de correction établie. |
 | P18 · Contraintes conjointes | [SS11](../rs05k4/README.md) · La solution requiert appui et contact. | Garder le contrôle à budget égal, isoler chaque prémisse. |
 | P19 · Réception | [CWSE](../rs05k3/cwse.json) · Un retour local distingue les effets prédits. | Transfert non établi sur CGWL et ESCT. |

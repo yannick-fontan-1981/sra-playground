@@ -1,0 +1,79 @@
+[
+  {
+    "code": "SS15",
+    "credit": 3,
+    "revision": "f9f20873f9c183680df115696bf9ed87724eaa2a",
+    "baseline": "9b7720ef69a0ce8db1c3e7d78d0a326eca2ebc72",
+    "reason": "level_action_budget",
+    "levels": [
+      {
+        "level": 1,
+        "actions": 45,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "6f9e982c22e0ecd01b994211ea971ee6b8f779d15b53bce2b4626d9248fcb461",
+        "tickets": "6c8cde6749bdb33c601deb574bf863c9a6cb59c7892af33e9bdcd9efaedc696a",
+        "elapsedMs": 8405,
+        "cap": 240,
+        "continued": 29,
+        "repeats": 0,
+        "withinAttempts": 0,
+        "previous": 45,
+        "previousRepeats": 0,
+        "previousContinued": 29
+      },
+      {
+        "level": 2,
+        "actions": 31,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "0dc6c1c0eea501524e6e549e14b64d151e8bd161b40bcc988ea966b2d0464474",
+        "tickets": "773dd7f9299944fcde312c3f81ebaab1a5f27f0de938d3737bec6c8597a27975",
+        "elapsedMs": 26048,
+        "cap": 240,
+        "continued": 21,
+        "repeats": 0,
+        "withinAttempts": 0,
+        "previous": 31,
+        "previousRepeats": 0,
+        "previousContinued": 21
+      },
+      {
+        "level": 3,
+        "actions": 68,
+        "undo": 0,
+        "reset": 0,
+        "won": true,
+        "trace": "b618ed0a348700af1f50267e071f4706934a62cf879ff683b442831f938efa12",
+        "tickets": "b08c6579be8bebfbad7751f18619a107fc7b2e5cb41fa0d4e3860f4a91c4e422",
+        "elapsedMs": 41815,
+        "cap": 240,
+        "continued": 54,
+        "repeats": 0,
+        "withinAttempts": 0,
+        "previous": 68,
+        "previousRepeats": 0,
+        "previousContinued": 54
+      },
+      {
+        "level": 4,
+        "actions": 240,
+        "undo": 0,
+        "reset": 1,
+        "won": false,
+        "trace": "0a3257408fbb210b9fbaa9827a125624270e0e9b6b4677a085400eb553a81efa",
+        "tickets": "a3116a261c2e00146a821c623ad4f4a11d7db87d0df2a652dee75f68242c3ffa",
+        "elapsedMs": 291288,
+        "cap": 240,
+        "continued": 106,
+        "repeats": 128,
+        "withinAttempts": 21,
+        "previous": 240,
+        "previousRepeats": 18,
+        "previousContinued": 111
+      }
+    ]
+  }
+]

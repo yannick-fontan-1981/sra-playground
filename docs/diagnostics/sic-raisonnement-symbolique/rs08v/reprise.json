@@ -1,0 +1,1278 @@
+{
+  "changes": [
+    {
+      "gesture": 56,
+      "open": true
+    },
+    {
+      "gesture": 62,
+      "open": false
+    },
+    {
+      "gesture": 65,
+      "open": true
+    },
+    {
+      "gesture": 165,
+      "open": true
+    },
+    {
+      "gesture": 171,
+      "open": false
+    },
+    {
+      "gesture": 174,
+      "open": true
+    }
+  ],
+  "samples": [
+    {
+      "gesture": 92,
+      "state": "NOT_FINISHED",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:236:frame:64069b93ca130c87",
+      "action": {
+        "id": 1
+      },
+      "actors": [
+        [
+          651
+        ],
+        [
+          717
+        ]
+      ],
+      "mot": [
+        1034,
+        1037
+      ],
+      "open": true
+    },
+    {
+      "gesture": 93,
+      "state": "NOT_FINISHED",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:237:frame:1151b4adacda34f0",
+      "action": {
+        "id": 5
+      },
+      "actors": [
+        [
+          651
+        ],
+        [
+          717
+        ]
+      ],
+      "mot": [
+        1034,
+        1037
+      ],
+      "open": true
+    },
+    {
+      "gesture": 94,
+      "state": "NOT_FINISHED",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:238:frame:1151b4adacda34f0",
+      "action": {
+        "id": 5
+      },
+      "actors": [
+        [
+          651
+        ],
+        [
+          717
+        ]
+      ],
+      "mot": [
+        1034,
+        1037
+      ],
+      "open": true
+    },
+    {
+      "gesture": 95,
+      "state": "NOT_FINISHED",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:239:frame:1151b4adacda34f0",
+      "action": {
+        "id": 6,
+        "data": {
+          "x": 42,
+          "y": 36
+        }
+      },
+      "actors": [
+        [
+          651
+        ],
+        [
+          717
+        ]
+      ],
+      "mot": [
+        1034,
+        1037
+      ],
+      "open": true
+    },
+    {
+      "gesture": 96,
+      "state": "NOT_FINISHED",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:240:frame:5554aafed4cfb7be",
+      "action": {
+        "id": 2
+      },
+      "actors": [
+        [
+          715
+        ],
+        [
+          781
+        ]
+      ],
+      "mot": [
+        1034,
+        1037
+      ],
+      "open": true
+    },
+    {
+      "gesture": 97,
+      "state": "NOT_FINISHED",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:241:frame:7d4a2819684effdb",
+      "action": {
+        "id": 3
+      },
+      "actors": [
+        [
+          714
+        ],
+        [
+          780
+        ]
+      ],
+      "mot": [
+        1034,
+        1037
+      ],
+      "open": true
+    },
+    {
+      "gesture": 98,
+      "state": "NOT_FINISHED",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:242:frame:6446996c31c5ea3d",
+      "action": {
+        "id": 6,
+        "data": {
+          "x": 33,
+          "y": 36
+        }
+      },
+      "actors": [
+        [
+          714
+        ],
+        [
+          780
+        ]
+      ],
+      "mot": [
+        1034,
+        1037
+      ],
+      "open": true
+    },
+    {
+      "gesture": 99,
+      "state": "NOT_FINISHED",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:243:frame:ffd556c9005ed352",
+      "action": {
+        "id": 5
+      },
+      "actors": [
+        [
+          714
+        ],
+        [
+          780
+        ]
+      ],
+      "mot": [
+        1034,
+        1037
+      ],
+      "open": true
+    },
+    {
+      "gesture": 100,
+      "state": "NOT_FINISHED",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:244:frame:ffd556c9005ed352",
+      "action": {
+        "id": 2
+      },
+      "actors": [
+        [
+          1034
+        ],
+        [
+          780
+        ]
+      ],
+      "mot": [
+        714,
+        1037
+      ],
+      "open": true
+    },
+    {
+      "gesture": 101,
+      "state": "NOT_FINISHED",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:245:frame:b030ecb1566041e4",
+      "action": {
+        "id": 6,
+        "data": {
+          "x": 39,
+          "y": 39
+        }
+      },
+      "actors": [
+        [
+          1034
+        ],
+        [
+          780
+        ]
+      ],
+      "mot": [
+        714,
+        1037
+      ],
+      "open": true
+    },
+    {
+      "gesture": 102,
+      "state": "NOT_FINISHED",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:246:frame:721a9559b965b6ef",
+      "action": {
+        "id": 1
+      },
+      "actors": [
+        [
+          1034
+        ],
+        [
+          716
+        ]
+      ],
+      "mot": [
+        650,
+        1037
+      ],
+      "open": true
+    },
+    {
+      "gesture": 103,
+      "state": "NOT_FINISHED",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:247:frame:6d9ad5272aa1be7f",
+      "action": {
+        "id": 1
+      },
+      "actors": [
+        [
+          1034
+        ],
+        [
+          716
+        ]
+      ],
+      "mot": [
+        650,
+        1037
+      ],
+      "open": true
+    },
+    {
+      "gesture": 104,
+      "state": "NOT_FINISHED",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:248:frame:6d9ad5272aa1be7f",
+      "action": {
+        "id": 5
+      },
+      "actors": [
+        [
+          1034
+        ],
+        [
+          716
+        ]
+      ],
+      "mot": [
+        650,
+        1037
+      ],
+      "open": true
+    },
+    {
+      "gesture": 105,
+      "state": "NOT_FINISHED",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:249:frame:6d9ad5272aa1be7f",
+      "action": {
+        "id": 3
+      },
+      "actors": [
+        [
+          1034
+        ],
+        [
+          715
+        ]
+      ],
+      "mot": [
+        649,
+        1037
+      ],
+      "open": true
+    },
+    {
+      "gesture": 106,
+      "state": "NOT_FINISHED",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:250:frame:97f2103e451bcea0",
+      "action": {
+        "id": 3
+      },
+      "actors": [
+        [
+          1034
+        ],
+        [
+          714
+        ]
+      ],
+      "mot": [
+        648,
+        1037
+      ],
+      "open": true
+    },
+    {
+      "gesture": 107,
+      "state": "NOT_FINISHED",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:251:frame:8051eac416b1a322",
+      "action": {
+        "id": 3
+      },
+      "actors": [
+        [
+          1034
+        ],
+        [
+          713
+        ]
+      ],
+      "mot": [
+        647,
+        1037
+      ],
+      "open": true
+    },
+    {
+      "gesture": 108,
+      "state": "NOT_FINISHED",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:252:frame:2b8cc94cf686a465",
+      "action": {
+        "id": 3
+      },
+      "actors": [
+        [
+          1034
+        ],
+        [
+          712
+        ]
+      ],
+      "mot": [
+        647,
+        1037
+      ],
+      "open": true
+    },
+    {
+      "gesture": 109,
+      "state": "GAME_OVER",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:253:frame:e96488f4ba286495",
+      "action": {
+        "id": 3
+      },
+      "actors": [
+        [
+          1034
+        ],
+        []
+      ],
+      "mot": [
+        647,
+        1037
+      ],
+      "open": true
+    },
+    {
+      "gesture": 201,
+      "state": "NOT_FINISHED",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:346:frame:64069b93ca130c87",
+      "action": {
+        "id": 1
+      },
+      "actors": [
+        [
+          651
+        ],
+        [
+          717
+        ]
+      ],
+      "mot": [
+        1034,
+        1037
+      ],
+      "open": true
+    },
+    {
+      "gesture": 202,
+      "state": "NOT_FINISHED",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:347:frame:1151b4adacda34f0",
+      "action": {
+        "id": 5
+      },
+      "actors": [
+        [
+          651
+        ],
+        [
+          717
+        ]
+      ],
+      "mot": [
+        1034,
+        1037
+      ],
+      "open": true
+    },
+    {
+      "gesture": 203,
+      "state": "NOT_FINISHED",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:348:frame:1151b4adacda34f0",
+      "action": {
+        "id": 5
+      },
+      "actors": [
+        [
+          651
+        ],
+        [
+          717
+        ]
+      ],
+      "mot": [
+        1034,
+        1037
+      ],
+      "open": true
+    },
+    {
+      "gesture": 204,
+      "state": "NOT_FINISHED",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:349:frame:1151b4adacda34f0",
+      "action": {
+        "id": 6,
+        "data": {
+          "x": 42,
+          "y": 36
+        }
+      },
+      "actors": [
+        [
+          651
+        ],
+        [
+          717
+        ]
+      ],
+      "mot": [
+        1034,
+        1037
+      ],
+      "open": true
+    },
+    {
+      "gesture": 205,
+      "state": "NOT_FINISHED",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:350:frame:5554aafed4cfb7be",
+      "action": {
+        "id": 2
+      },
+      "actors": [
+        [
+          715
+        ],
+        [
+          781
+        ]
+      ],
+      "mot": [
+        1034,
+        1037
+      ],
+      "open": true
+    },
+    {
+      "gesture": 206,
+      "state": "NOT_FINISHED",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:351:frame:7d4a2819684effdb",
+      "action": {
+        "id": 3
+      },
+      "actors": [
+        [
+          714
+        ],
+        [
+          780
+        ]
+      ],
+      "mot": [
+        1034,
+        1037
+      ],
+      "open": true
+    },
+    {
+      "gesture": 207,
+      "state": "NOT_FINISHED",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:352:frame:6446996c31c5ea3d",
+      "action": {
+        "id": 6,
+        "data": {
+          "x": 33,
+          "y": 36
+        }
+      },
+      "actors": [
+        [
+          714
+        ],
+        [
+          780
+        ]
+      ],
+      "mot": [
+        1034,
+        1037
+      ],
+      "open": true
+    },
+    {
+      "gesture": 208,
+      "state": "NOT_FINISHED",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:353:frame:ffd556c9005ed352",
+      "action": {
+        "id": 5
+      },
+      "actors": [
+        [
+          714
+        ],
+        [
+          780
+        ]
+      ],
+      "mot": [
+        1034,
+        1037
+      ],
+      "open": true
+    },
+    {
+      "gesture": 209,
+      "state": "NOT_FINISHED",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:354:frame:ffd556c9005ed352",
+      "action": {
+        "id": 2
+      },
+      "actors": [
+        [
+          1034
+        ],
+        [
+          780
+        ]
+      ],
+      "mot": [
+        714,
+        1037
+      ],
+      "open": true
+    },
+    {
+      "gesture": 210,
+      "state": "NOT_FINISHED",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:355:frame:b030ecb1566041e4",
+      "action": {
+        "id": 6,
+        "data": {
+          "x": 39,
+          "y": 39
+        }
+      },
+      "actors": [
+        [
+          1034
+        ],
+        [
+          780
+        ]
+      ],
+      "mot": [
+        714,
+        1037
+      ],
+      "open": true
+    },
+    {
+      "gesture": 211,
+      "state": "NOT_FINISHED",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:356:frame:721a9559b965b6ef",
+      "action": {
+        "id": 1
+      },
+      "actors": [
+        [
+          1034
+        ],
+        [
+          716
+        ]
+      ],
+      "mot": [
+        650,
+        1037
+      ],
+      "open": true
+    },
+    {
+      "gesture": 212,
+      "state": "NOT_FINISHED",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:357:frame:6d9ad5272aa1be7f",
+      "action": {
+        "id": 1
+      },
+      "actors": [
+        [
+          1034
+        ],
+        [
+          716
+        ]
+      ],
+      "mot": [
+        650,
+        1037
+      ],
+      "open": true
+    },
+    {
+      "gesture": 213,
+      "state": "NOT_FINISHED",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:358:frame:6d9ad5272aa1be7f",
+      "action": {
+        "id": 5
+      },
+      "actors": [
+        [
+          1034
+        ],
+        [
+          716
+        ]
+      ],
+      "mot": [
+        650,
+        1037
+      ],
+      "open": true
+    },
+    {
+      "gesture": 214,
+      "state": "NOT_FINISHED",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:359:frame:6d9ad5272aa1be7f",
+      "action": {
+        "id": 3
+      },
+      "actors": [
+        [
+          1034
+        ],
+        [
+          715
+        ]
+      ],
+      "mot": [
+        649,
+        1037
+      ],
+      "open": true
+    },
+    {
+      "gesture": 215,
+      "state": "NOT_FINISHED",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:360:frame:97f2103e451bcea0",
+      "action": {
+        "id": 3
+      },
+      "actors": [
+        [
+          1034
+        ],
+        [
+          714
+        ]
+      ],
+      "mot": [
+        648,
+        1037
+      ],
+      "open": true
+    },
+    {
+      "gesture": 216,
+      "state": "NOT_FINISHED",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:361:frame:8051eac416b1a322",
+      "action": {
+        "id": 3
+      },
+      "actors": [
+        [
+          1034
+        ],
+        [
+          713
+        ]
+      ],
+      "mot": [
+        647,
+        1037
+      ],
+      "open": true
+    },
+    {
+      "gesture": 217,
+      "state": "NOT_FINISHED",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:362:frame:2b8cc94cf686a465",
+      "action": {
+        "id": 3
+      },
+      "actors": [
+        [
+          1034
+        ],
+        [
+          712
+        ]
+      ],
+      "mot": [
+        647,
+        1037
+      ],
+      "open": true
+    },
+    {
+      "gesture": 218,
+      "state": "NOT_FINISHED",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:363:frame:e96488f4ba286495",
+      "action": {
+        "id": 4
+      },
+      "actors": [
+        [
+          1034
+        ],
+        [
+          713
+        ]
+      ],
+      "mot": [
+        648,
+        1037
+      ],
+      "open": true
+    },
+    {
+      "gesture": 219,
+      "state": "NOT_FINISHED",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:364:frame:7cd16b676941fa50",
+      "action": {
+        "id": 3
+      },
+      "actors": [
+        [
+          1034
+        ],
+        [
+          712
+        ]
+      ],
+      "mot": [
+        647,
+        1037
+      ],
+      "open": true
+    },
+    {
+      "gesture": 220,
+      "state": "NOT_FINISHED",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:365:frame:e96488f4ba286495",
+      "action": {
+        "id": 4
+      },
+      "actors": [
+        [
+          1034
+        ],
+        [
+          713
+        ]
+      ],
+      "mot": [
+        648,
+        1037
+      ],
+      "open": true
+    },
+    {
+      "gesture": 221,
+      "state": "NOT_FINISHED",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:366:frame:7cd16b676941fa50",
+      "action": {
+        "id": 3
+      },
+      "actors": [
+        [
+          1034
+        ],
+        [
+          712
+        ]
+      ],
+      "mot": [
+        647,
+        1037
+      ],
+      "open": true
+    },
+    {
+      "gesture": 222,
+      "state": "NOT_FINISHED",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:367:frame:e96488f4ba286495",
+      "action": {
+        "id": 4
+      },
+      "actors": [
+        [
+          1034
+        ],
+        [
+          713
+        ]
+      ],
+      "mot": [
+        648,
+        1037
+      ],
+      "open": true
+    },
+    {
+      "gesture": 223,
+      "state": "NOT_FINISHED",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:368:frame:7cd16b676941fa50",
+      "action": {
+        "id": 3
+      },
+      "actors": [
+        [
+          1034
+        ],
+        [
+          712
+        ]
+      ],
+      "mot": [
+        647,
+        1037
+      ],
+      "open": true
+    },
+    {
+      "gesture": 224,
+      "state": "NOT_FINISHED",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:369:frame:e96488f4ba286495",
+      "action": {
+        "id": 5
+      },
+      "actors": [
+        [
+          1034
+        ],
+        [
+          712
+        ]
+      ],
+      "mot": [
+        647,
+        1037
+      ],
+      "open": true
+    },
+    {
+      "gesture": 225,
+      "state": "NOT_FINISHED",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:370:frame:e96488f4ba286495",
+      "action": {
+        "id": 4
+      },
+      "actors": [
+        [
+          1034
+        ],
+        [
+          713
+        ]
+      ],
+      "mot": [
+        648,
+        1037
+      ],
+      "open": true
+    },
+    {
+      "gesture": 226,
+      "state": "NOT_FINISHED",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:371:frame:7cd16b676941fa50",
+      "action": {
+        "id": 5
+      },
+      "actors": [
+        [
+          1034
+        ],
+        [
+          713
+        ]
+      ],
+      "mot": [
+        648,
+        1037
+      ],
+      "open": true
+    },
+    {
+      "gesture": 227,
+      "state": "NOT_FINISHED",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:372:frame:7cd16b676941fa50",
+      "action": {
+        "id": 3
+      },
+      "actors": [
+        [
+          1034
+        ],
+        [
+          712
+        ]
+      ],
+      "mot": [
+        647,
+        1037
+      ],
+      "open": true
+    },
+    {
+      "gesture": 228,
+      "state": "NOT_FINISHED",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:373:frame:e96488f4ba286495",
+      "action": {
+        "id": 4
+      },
+      "actors": [
+        [
+          1034
+        ],
+        [
+          713
+        ]
+      ],
+      "mot": [
+        648,
+        1037
+      ],
+      "open": true
+    },
+    {
+      "gesture": 229,
+      "state": "NOT_FINISHED",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:374:frame:7cd16b676941fa50",
+      "action": {
+        "id": 3
+      },
+      "actors": [
+        [
+          1034
+        ],
+        [
+          712
+        ]
+      ],
+      "mot": [
+        647,
+        1037
+      ],
+      "open": true
+    },
+    {
+      "gesture": 230,
+      "state": "NOT_FINISHED",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:375:frame:e96488f4ba286495",
+      "action": {
+        "id": 4
+      },
+      "actors": [
+        [
+          1034
+        ],
+        [
+          713
+        ]
+      ],
+      "mot": [
+        648,
+        1037
+      ],
+      "open": true
+    },
+    {
+      "gesture": 231,
+      "state": "NOT_FINISHED",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:376:frame:7cd16b676941fa50",
+      "action": {
+        "id": 3
+      },
+      "actors": [
+        [
+          1034
+        ],
+        [
+          712
+        ]
+      ],
+      "mot": [
+        647,
+        1037
+      ],
+      "open": true
+    },
+    {
+      "gesture": 232,
+      "state": "NOT_FINISHED",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:377:frame:e96488f4ba286495",
+      "action": {
+        "id": 4
+      },
+      "actors": [
+        [
+          1034
+        ],
+        [
+          713
+        ]
+      ],
+      "mot": [
+        648,
+        1037
+      ],
+      "open": true
+    },
+    {
+      "gesture": 233,
+      "state": "NOT_FINISHED",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:378:frame:7cd16b676941fa50",
+      "action": {
+        "id": 3
+      },
+      "actors": [
+        [
+          1034
+        ],
+        [
+          712
+        ]
+      ],
+      "mot": [
+        647,
+        1037
+      ],
+      "open": true
+    },
+    {
+      "gesture": 234,
+      "state": "NOT_FINISHED",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:379:frame:e96488f4ba286495",
+      "action": {
+        "id": 4
+      },
+      "actors": [
+        [
+          1034
+        ],
+        [
+          713
+        ]
+      ],
+      "mot": [
+        648,
+        1037
+      ],
+      "open": true
+    },
+    {
+      "gesture": 235,
+      "state": "NOT_FINISHED",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:380:frame:7cd16b676941fa50",
+      "action": {
+        "id": 3
+      },
+      "actors": [
+        [
+          1034
+        ],
+        [
+          712
+        ]
+      ],
+      "mot": [
+        647,
+        1037
+      ],
+      "open": true
+    },
+    {
+      "gesture": 236,
+      "state": "NOT_FINISHED",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:381:frame:e96488f4ba286495",
+      "action": {
+        "id": 4
+      },
+      "actors": [
+        [
+          1034
+        ],
+        [
+          713
+        ]
+      ],
+      "mot": [
+        648,
+        1037
+      ],
+      "open": true
+    },
+    {
+      "gesture": 237,
+      "state": "NOT_FINISHED",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:382:frame:7cd16b676941fa50",
+      "action": {
+        "id": 3
+      },
+      "actors": [
+        [
+          1034
+        ],
+        [
+          712
+        ]
+      ],
+      "mot": [
+        647,
+        1037
+      ],
+      "open": true
+    },
+    {
+      "gesture": 238,
+      "state": "NOT_FINISHED",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:383:frame:e96488f4ba286495",
+      "action": {
+        "id": 4
+      },
+      "actors": [
+        [
+          1034
+        ],
+        [
+          713
+        ]
+      ],
+      "mot": [
+        648,
+        1037
+      ],
+      "open": true
+    },
+    {
+      "gesture": 239,
+      "state": "NOT_FINISHED",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:384:frame:7cd16b676941fa50",
+      "action": {
+        "id": 3
+      },
+      "actors": [
+        [
+          1034
+        ],
+        [
+          712
+        ]
+      ],
+      "mot": [
+        647,
+        1037
+      ],
+      "open": true
+    },
+    {
+      "gesture": 240,
+      "state": "NOT_FINISHED",
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:385:frame:e96488f4ba286495",
+      "action": {
+        "id": 4
+      },
+      "actors": [
+        [
+          1034
+        ],
+        [
+          713
+        ]
+      ],
+      "mot": [
+        648,
+        1037
+      ],
+      "open": true
+    }
+  ],
+  "recoveries": [
+    {
+      "after": 109,
+      "next": 110,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:255:frame:799ddc15c3bddb5d"
+    }
+  ],
+  "repeated": 108
+}
