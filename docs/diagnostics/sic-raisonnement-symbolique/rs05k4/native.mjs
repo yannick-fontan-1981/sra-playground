@@ -63,6 +63,10 @@ const hook = registerHooks({
         'const line=globalThis.solveProjection(m,start,input.remaining,undefined,plans);',
       );
     if (url.endsWith('/sic/observed-actor-composition.ts')) raccorder(edit, 'complet', () => {});
+    if (url.endsWith('/scripts/check-sic-chronological.mjs')) {
+      edit('return {code,target,mode,parallelWorkers,recoveries,',
+        'return {viability:globalThis.viabilityAudit(),code,target,mode,parallelWorkers,recoveries,');
+    }
     if (url.endsWith('/rs05k3/levels.mjs')) {
       if (process.env.EXTRA_TEN === '1')
         edit("['SS10','PRSM'].includes(code)?150:240", "code==='SS10'?160:code==='PRSM'?150:240");

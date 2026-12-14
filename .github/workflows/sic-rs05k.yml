@@ -2,7 +2,7 @@ name: SIC RS-05K relations 111
 on:
   workflow_dispatch:
   push:
-    branches: [feat/rs-05k-relation-engine]
+    branches: [feat/rs-05k-relation-engine, feat/rs-05k-chantier-commun]
     paths: [.github/workflows/sic-rs05k.yml]
 permissions:
   contents: read
@@ -52,7 +52,14 @@ jobs:
         run: |
           mkdir receipts
           git rev-parse HEAD > receipts/source.sha
-          node scripts/check-sic-chronological.mjs "$CODES" auto receipts/strict.jsonl 1 sic active
+          extra=()
+          if [ "$GITHUB_REF_NAME" = "feat/rs-05k-chantier-commun" ]; then
+            extra=(--import "./$K/../rs05k4/native.mjs")
+          fi
+          node "${extra[@]}" scripts/check-sic-chronological.mjs "$CODES" auto receipts/strict.jsonl 1 sic active
+          if [ "${#extra[@]}" -gt 0 ]; then
+            node -e "const rows=require('node:fs').readFileSync('receipts/strict.jsonl','utf8').trim().split('\n').map(JSON.parse); for(const r of rows) require('node:assert/strict').ok(r.viability && !r.viability.removed && Array.isArray(r.viability.audit),r.code)"
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:

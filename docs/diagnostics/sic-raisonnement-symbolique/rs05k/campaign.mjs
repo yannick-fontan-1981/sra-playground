@@ -62,6 +62,7 @@ for (const lot of lots) {
       ms: levelStats.reduce((n, l) => n + l.ms, 0),
       reference: refJ?.source ?? prior.sha,
       original: base.actions,
+      ...(r.viability && { viability: r.viability }),
       same: base.trace === trace,
       relations,
     });
