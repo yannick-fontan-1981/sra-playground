@@ -102,7 +102,9 @@
 
 **[RS-07O · Retrait des preuves](rs07o/README.md)** · GARE change de train sans surcoût au retrait d’une jonction C05. SKBN perd un geste au retrait d’un contact C22. Retirer les prémisses de C16 et C17 conserve les 165 gestes des deux parcours complets.
 
-**Priorité · RS-07P** · Distinguer présupposition et expérience discriminante. À partir des relations visibles, indiquer pour C16 quelles commandes pourraient réellement tester chaque retour. Conserver les hypothèses non éprouvées et confronter au résultat les seules prévisions engagées. Contrôler notamment les deux attentes simultanées de GARE.
+**[RS-07P · Tester la réciprocité](rs07p/README.md)** · Sur GARE, quatre des 21 attentes ont un test possible. Trois sont éprouvées et confirmées, 18 restent non testées. Les deux attentes simultanées au geste 54 sont distinguées. Six crédits en 56 gestes.
+
+**Priorité · RS-07Q** · Séparer les présuppositions de but commun, de complémentarité et de synchronisation sur SMLP. Mesurer ce qui change si une seule relation manque et si la cadence cesse d’être régulière. Identifier les conditions lues directement qui pourraient être remplacées par le moteur commun.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

@@ -1,3 +1,4 @@
+import { responseTrials, reviewResponses, type ResponseTrial } from './response-trials.ts';
 import { continuity, responses, type Influence } from './interaction-questions.ts';
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
@@ -23,7 +24,7 @@ type Route = { moves: Move[]; purpose: 'expose' | 'fill' };
 type Choice = { move: Move; prediction: Projection; continuation?: Route };
 type RailSelection = 'retained' | 'immediate' | 'preparation';
 type Proposal = NativeProposal & { move: Move; projection: Projection; needId: string; grid: Grid; continuation?: Route;
-  effect?: TransferEvidence };
+  effect?: TransferEvidence; responseTests?: ResponseTrial[] };
 
 const key = ({ col, row }: Cell) => `${col},${row}`;
 const at = (grid: Grid, { col, row }: Cell): NativePoint =>
@@ -386,13 +387,26 @@ function retainedRailChoiceFacts(choice: Choice, board: Board, selection: RailSe
 }
 
 function railReturnFacts(proposal: Proposal, before: NativeObservation, after: NativeObservation,
-  observed: Board | null, frameIndex: number | null = null) {
+  observed: Board | null, origin: Board | null, frameIndex: number | null = null, settled: Board | null = observed) {
+  // Unlike the completion animation, a response is checked on the settled
+  // public observation. Selecting a frame by prediction could hide a failure.
+  const tests = proposal.responseTests;
+  const comparable = tests?.length && origin && settled && before.level_epoch === after.level_epoch
+    && origin.trains.length === settled.trains.length
+    && origin.trains.every((t, i) => {
+      const seen = settled.trains[i]!;
+      return t.row === seen.row && t.length === seen.length && seen.col === (proposal.move.train === i ? proposal.move.col : t.col);
+    }) && origin.arms.length === settled.arms.length && origin.arms.every(a => settled.arms.some(b =>
+      a.row === b.row && a.col === b.col && a.dy === b.dy));
+  const responses = tests?.length ? reviewResponses(before.observation_ref, tests, key(proposal.move.rail),
+    comparable ? observedExchanges(origin, settled) : null) : [];
   const confirmed = !!observed && matches(observed, proposal.projection);
   return {
     schema: 'sic.rail-transfer-return.v1', kind: 'rail_transfer_return',
     beforeObservationRef: before.observation_ref, afterObservationRef: after.observation_ref,
     grid: proposal.grid, move: proposal.move, expected: proposal.projection,
     observed, confirmed, effect: proposal.effect ?? null,
+    ...(responses.length ? { responses } : {}),
     officialCompleted: after.levels_completed > before.levels_completed, frameIndex,
   };
 }
@@ -503,6 +517,10 @@ export function createSicObservedRailTransfers(): NativeFamily<Proposal> {
         const prediction = project(board, move);
         return prediction ? [{ move, prediction }] : [];
       });
+      const responseTests = reciprocal.length ? responseTrials(observation.observation_ref, reciprocal, options.map(({ move, prediction }) => ({
+        input: key(move.rail), actor: 'train/' + move.train,
+        projected: observedExchanges(board, { ...board, trains: prediction.trains }),
+      }))) : [];
       const immediate = !retained && options.filter(({ prediction }) => prediction.exposed || prediction.filled).sort(compareRailEffects)[0];
       const choice: Choice | null = retained || immediate || nextOnRoute(board, available, await planTransfers(board, network.connected, execution));
       if (!choice) return null;
@@ -531,7 +549,7 @@ export function createSicObservedRailTransfers(): NativeFamily<Proposal> {
       const effect = railTransferEvidence(board, choice);
       const sourceFacts = retainedRailChoiceFacts(choice, board, selection, options, effect, continuationEvidence);
       const sourceChoice = railTransferChoice(sourceFacts, evidence);
-      return { status: 'proposed', kind: observedRailTransfersId, actions, move, grid, reciprocal, projection: prediction, needId: need.id,
+      return { status: 'proposed', kind: observedRailTransfersId, actions, move, grid, reciprocal, responseTests, projection: prediction, needId: need.id,
         ...(effect ? { effect } : {}),
         ...(next ? { continuation: next } : {}),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
@@ -560,25 +578,26 @@ export function createSicObservedRailTransfers(): NativeFamily<Proposal> {
       continuation = null;
       continuationEvidence = null;
       const { transfers, filled, exposed } = proposal.projection;
+      const prior = transfers || proposal.responseTests?.length ? findBoard(first, proposal.grid) : null;
       if (after.levels_completed > before.levels_completed) {
         learn(before, after, command, first);
         const proof = observeCompletedTransfer(proposal, first, frames ?? []);
         const visibleFrame = proof?.frameIndex == null ? null : frames?.[proof.frameIndex];
         const observed = visibleFrame ? findBoard(visibleFrame, proposal.grid) : null;
-        const resolutionObservation = railReturnFacts(proposal, before, after, observed, proof?.frameIndex ?? null);
+        const settled = proposal.responseTests?.length && before.level_epoch === after.level_epoch ? findBoard(second, proposal.grid) : null;
+        const resolutionObservation = railReturnFacts(proposal, before, after, observed, prior, proof?.frameIndex ?? null, settled);
         return proof ? { events: [], resolutionCompletion: proof, resolutionObservation,
           reviewEvidence: `The winning animation shows the projected train positions and ${countOf(filled, 'newly filled slot')}.` }
           : { events: [], resolutionObservation };
       }
       const board = findBoard(second, proposal.grid);
-      const resolutionObservation = railReturnFacts(proposal, before, after, board);
+      const resolutionObservation = railReturnFacts(proposal, before, after, board, prior);
       if (!board || !matches(board, proposal.projection)) {
         stopped = before.level_epoch;
         return { events: [], resolutionObservation, reviewEvidence: 'The settled board did not match the projected train and load positions.' };
       }
       if (witness?.epoch === after.level_epoch) {
-        const prior = transfers ? findBoard(first, proposal.grid) : null;
-        const effects = prior ? observedExchanges(prior, board) : [];
+        const effects = transfers && prior ? observedExchanges(prior, board) : [];
         if (effects.length) exchange = { ref: after.observation_ref, effects };
         continuation = proposal.continuation ?? null;
         continuationEvidence = continuation ? after.observation_ref : null;

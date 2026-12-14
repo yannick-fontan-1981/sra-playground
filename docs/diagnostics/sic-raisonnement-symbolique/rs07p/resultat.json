@@ -1,0 +1,210 @@
+{
+  "code": "GARE",
+  "levels": 6,
+  "actions": 56,
+  "trace": "ed547a8b2551602137ca68a2415a851f6c5866d8a0c26626e94729d71ab00d7d",
+  "results": [
+    {
+      "step": 18,
+      "from": "train/2",
+      "to": "train/3",
+      "inputs": [],
+      "selected": "9,8",
+      "solicited": false,
+      "status": "untested"
+    },
+    {
+      "step": 21,
+      "from": "train/3",
+      "to": "train/5",
+      "inputs": [],
+      "selected": "3,6",
+      "solicited": false,
+      "status": "untested"
+    },
+    {
+      "step": 23,
+      "from": "train/2",
+      "to": "train/3",
+      "inputs": [],
+      "selected": "5,8",
+      "solicited": false,
+      "status": "untested"
+    },
+    {
+      "step": 25,
+      "from": "train/3",
+      "to": "train/5",
+      "inputs": [],
+      "selected": "7,8",
+      "solicited": false,
+      "status": "untested"
+    },
+    {
+      "step": 27,
+      "from": "train/4",
+      "to": "train/2",
+      "inputs": [],
+      "selected": "9,10",
+      "solicited": false,
+      "status": "untested"
+    },
+    {
+      "step": 28,
+      "from": "train/5",
+      "to": "train/4",
+      "inputs": [],
+      "selected": "1,8",
+      "solicited": false,
+      "status": "untested"
+    },
+    {
+      "step": 30,
+      "from": "train/2",
+      "to": "train/3",
+      "inputs": [],
+      "selected": "9,6",
+      "solicited": true,
+      "status": "untested"
+    },
+    {
+      "step": 31,
+      "from": "train/4",
+      "to": "train/2",
+      "inputs": [],
+      "selected": "11,10",
+      "solicited": false,
+      "status": "untested"
+    },
+    {
+      "step": 32,
+      "from": "train/5",
+      "to": "train/4",
+      "inputs": [],
+      "selected": "9,4",
+      "solicited": false,
+      "status": "untested"
+    },
+    {
+      "step": 37,
+      "from": "train/3",
+      "to": "train/5",
+      "inputs": [
+        "8,6"
+      ],
+      "selected": "11,8",
+      "solicited": false,
+      "status": "untested"
+    },
+    {
+      "step": 39,
+      "from": "train/5",
+      "to": "train/3",
+      "inputs": [],
+      "selected": "5,6",
+      "solicited": false,
+      "status": "untested"
+    },
+    {
+      "step": 41,
+      "from": "train/2",
+      "to": "train/1",
+      "inputs": [],
+      "selected": "3,4",
+      "solicited": true,
+      "status": "untested"
+    },
+    {
+      "step": 42,
+      "from": "train/3",
+      "to": "train/2",
+      "inputs": [],
+      "selected": "10,6",
+      "solicited": true,
+      "status": "untested"
+    },
+    {
+      "step": 44,
+      "from": "train/5",
+      "to": "train/3",
+      "inputs": [],
+      "selected": "2,4",
+      "solicited": false,
+      "status": "untested"
+    },
+    {
+      "step": 48,
+      "from": "train/2",
+      "to": "train/0",
+      "inputs": [],
+      "selected": "10,8",
+      "solicited": false,
+      "status": "untested"
+    },
+    {
+      "step": 50,
+      "from": "train/3",
+      "to": "train/2",
+      "inputs": [],
+      "selected": "10,6",
+      "solicited": true,
+      "status": "untested"
+    },
+    {
+      "step": 52,
+      "from": "train/2",
+      "to": "train/3",
+      "inputs": [],
+      "selected": "9,8",
+      "solicited": false,
+      "status": "untested"
+    },
+    {
+      "step": 54,
+      "from": "train/2",
+      "to": "train/1",
+      "inputs": [],
+      "selected": "11,6",
+      "solicited": true,
+      "status": "untested"
+    },
+    {
+      "step": 54,
+      "from": "train/2",
+      "to": "train/3",
+      "inputs": [
+        "8,6",
+        "10,6",
+        "11,6"
+      ],
+      "selected": "11,6",
+      "solicited": true,
+      "status": "observed"
+    },
+    {
+      "step": 55,
+      "from": "train/3",
+      "to": "train/2",
+      "inputs": [
+        "2,8",
+        "3,8",
+        "10,8"
+      ],
+      "selected": "10,8",
+      "solicited": true,
+      "status": "observed"
+    },
+    {
+      "step": 56,
+      "from": "train/2",
+      "to": "train/3",
+      "inputs": [
+        "2,6",
+        "4,6"
+      ],
+      "selected": "2,6",
+      "solicited": true,
+      "status": "observed"
+    }
+  ]
+}

@@ -44,6 +44,8 @@ Une cohérence ouvre une question à partir de faits visibles. Un principe indiq
 
 [RS-07O](rs07o/README.md) retire les prémisses de quatre relations. Deux décisions changent, dont une avec un coût de repli d’un geste sur SKBN.
 
+[RS-07P](rs07p/README.md) distingue l’ouverture d’une question et la possibilité de tester un retour. Le classement des gestes reste inchangé.
+
 ## Lecture rapide
 
 - [RS-06M](rs06m/README.md) mesure les 28 conditions codées sur les 111 jeux. Le suivi historique de M rattache 8 cohérences à 137 gestes sur 10 jeux. Le retrait local modifie 42 choix distincts sur 43 comparés dans 6 jeux. Aucun gain individuel ne peut être déduit pour les 20 autres cohérences.
@@ -78,7 +80,7 @@ Les [28 prédicats natifs](../../../src/sic/coherence-library.ts) existent. Les 
 | C13 · Cohérence informationnelle | Deux modèles compatibles prédisent des observations différentes pour le même essai disponible. | Oui | 22 | 137 | 43 | 42 | 22 gestes modifiés par retrait dans I. [06F](rs06f/README.md) réunit deux critères. 23 choix locaux changent sur DICO au retrait. Y retrouve 53 paires et sépare les 84 attributions sans paire. Sur SS11 L8 la loi est identifiée au geste 4 au lieu de 9. Quatre gestes supplémentaires jusqu’au crédit. |
 | C14 · Cohérence du but | Un but présumé présente au moins deux contraintes distinctes. | — | — | — | — | — | X conserve trois paires sur SS15 et distingue celle qui réapparaît. 06X présume un critère par mobile sur SMLP. But inconnu à confirmer. |
 | C15 · Consensus | Deux modèles encore possibles recommandent indépendamment le même geste. | — | — | — | — | — | [S](rs06s/README.md) · 18 accords de deux lois sur MIND, aucun choix différent. 06X retrouve les mêmes accords avec le calcul commun. Les 40 paires de CATL sont équivalentes. |
-| C16 · Réciprocité | Un effet orienté de A vers B a été observé et B peut agir en retour. | — | — | — | — | — | W mesure trois échanges réciproques sur GARE, quatre absences de retour immédiat et un cas inconnu. O conserve les 56 gestes sans C16. |
+| C16 · Réciprocité | Un effet orienté de A vers B a été observé et B peut agir en retour. | — | — | — | — | — | W mesure trois échanges réciproques sur GARE, quatre absences de retour immédiat et un cas inconnu. O conserve les 56 gestes sans C16. P distingue trois tests confirmés et 18 attentes non éprouvées. |
 | C17 · Réversibilité | Une transition est attestée et une opération de sens opposé est disponible. | — | — | — | — | — | Retour testé sur SS10 et WA30. W mesure trois retours de l’acteur sans restauration des caisses sur SKBN. O conserve les 109 gestes sans C17. |
 | C18 · Compensation | Deux contributions jouent sur une même grandeur bornée et l’une peut varier. | — | — | — | — | — | V mesure 58 compensations sur SB26 et six sur RECR. Onze retours indéterminés. |
 | C19 · Substitution | Un corps occupe un contact et un autre corps de gabarit compatible est visible. | — | — | — | — | — | V observe six substitutions sur HANO. Trois usages suivants distinguent les deux occupants dans le modèle. |
