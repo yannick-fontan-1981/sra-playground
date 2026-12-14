@@ -74,6 +74,8 @@ Une cohérence ouvre une question à partir de faits visibles. Un principe indiq
 
 [RS-08D](rs08d/README.md) · Depuis L1, SIC actif seul retrouve 19 des 31 crédits des pilotes sur SS10 à SS15 et PRSM. Les 19 trajectoires créditées coïncident. Sur SS14, erreur de persistance après 188 commandes au L1 et 56 au L2. Sur SS13 et SS15, aucune comparaison C13 au premier choix. À prévisions identiques hors jeu, Inner Voice et la règle directe retrouvent le premier essai. Les huit crédits manquants de ces deux jeux restent à transférer.
 
+[RS-08E](rs08e/README.md) · SS14 retrouve le L1 en 188 gestes et reprend la commande 245. Les 428 commandes et la trajectoire physique coïncident avec le pilote. Le L2 atteint son plafond de 240 actions. Les dépendances C08 restent représentables sans appui ni retrait établi.
+
 ## Lecture rapide
 
 - [RS-06M](rs06m/README.md) mesure les 28 conditions codées sur les 111 jeux. Le suivi historique de M rattache 8 cohérences à 137 gestes sur 10 jeux. Le retrait local modifie 42 choix distincts sur 43 comparés dans 6 jeux. Aucun gain individuel ne peut être déduit pour les 20 autres cohérences.

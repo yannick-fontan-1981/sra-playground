@@ -1,0 +1,111 @@
+{
+  "revision": "efc23bbab57c8b6e53048082b6dee42a6818f4f3",
+  "code": "SS14",
+  "mode": "active",
+  "workers": 1,
+  "cap": 240,
+  "levels": [
+    {
+      "level": 1,
+      "actions": 188,
+      "undo": 0,
+      "reset": 0,
+      "won": true,
+      "trace": "e7fa503124153ee890e3bd745d50d8c2d516600942a8374fd9334f8882ef1463",
+      "tickets": "6c695b62d0a16448e141514788cd5bfd95209638268da5361ccbf6985135ae55",
+      "elapsedMs": 167025
+    },
+    {
+      "level": 2,
+      "actions": 240,
+      "undo": 0,
+      "reset": 0,
+      "won": false,
+      "trace": "23f8b73d095679c24683043e6d214a86cb3b14a4dfd3f1bfdd3e700d08d8bc16",
+      "tickets": "666ab95bbb3e1704b159cd4c566b38fb604b48b76860d33ab30705e2d9a2ca2d",
+      "elapsedMs": 294749
+    }
+  ],
+  "reason": "level_action_budget",
+  "commands": 428,
+  "credit": 1,
+  "around": [
+    {
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:244:frame:d30aee05ff9fa256",
+      "index": 15,
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "plan": "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:229:frame:483de2376db34b4e",
+      "family": "sic_observed_actor_composition",
+      "strategy": "bring_actor_through_measured_gate",
+      "level": 2,
+      "action": {
+        "id": 4
+      },
+      "declared": "bring_actor_through_measured_gate",
+      "questions": []
+    },
+    {
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:245:frame:d24a5550485cffca",
+      "index": 0,
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "plan": "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:245:frame:d24a5550485cffca",
+      "family": "sic_observed_actor_composition",
+      "strategy": "verify_controller_for_cooperative_coverage",
+      "level": 2,
+      "action": {
+        "id": 6,
+        "data": {
+          "x": 39,
+          "y": 18
+        }
+      },
+      "declared": "verify_controller_for_cooperative_coverage",
+      "questions": [
+        "C08",
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:246:frame:7f568548742f9df4",
+      "index": 0,
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "plan": "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:246:frame:7f568548742f9df4",
+      "family": "sic_observed_actor_composition",
+      "strategy": "verify_controller_for_cooperative_coverage",
+      "level": 2,
+      "action": {
+        "id": 6,
+        "data": {
+          "x": 45,
+          "y": 24
+        }
+      },
+      "declared": "verify_controller_for_cooperative_coverage",
+      "questions": []
+    },
+    {
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:247:frame:d24a5550485cffca",
+      "index": 0,
+      "digest": "be095e8c44347b22973f655aa58f31556c7fe9a0eb56740de82628f996e2fc1c",
+      "plan": "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:247:frame:d24a5550485cffca",
+      "family": "sic_observed_actor_composition",
+      "strategy": "bring_actor_through_measured_gate",
+      "level": 2,
+      "action": {
+        "id": 4
+      },
+      "declared": "bring_actor_through_measured_gate",
+      "questions": [
+        "C01",
+        "C02"
+      ]
+    }
+  ],
+  "samePriorPrefix": true,
+  "samePilotDecisions": true,
+  "samePilotTrace": true,
+  "samePilotTickets": true,
+  "trace": "23f8b73d095679c24683043e6d214a86cb3b14a4dfd3f1bfdd3e700d08d8bc16",
+  "tickets": "666ab95bbb3e1704b159cd4c566b38fb604b48b76860d33ab30705e2d9a2ca2d"
+}
