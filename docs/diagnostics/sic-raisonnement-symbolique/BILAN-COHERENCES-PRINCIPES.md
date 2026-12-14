@@ -102,12 +102,14 @@ Une cohérence ouvre une question à partir de faits visibles. Un principe indiq
 
 [RS-08R](rs08r/README.md) · P08 devient le septième calcul partagé sur 32. Sur UPST, les gestes 16 et 17 réattribuent la commande à un autre rectangle à partir du retour précédent. Sur SS13 et SS15, le même calcul rattache la projection à un autre occupant. Quatre pièges de liaison sont évités en simulation. Parité avec le témoin direct enrichi. Huit crédits et 682 gestes identiques. SS15 L4 reste ouvert.
 
+[RS-08S](rs08s/README.md) · P06 devient le huitième calcul partagé sur 32. Sur UPST, le ticket 18 réunit trois références pour éprouver la rencontre. Sur SS15 L4, le moteur mesure la direction avant de changer à nouveau d’acteur. Les répétitions passent de 44 à 43, les sélections restent à 71. Neuf crédits conservés en 455 gestes. Parité avec le témoin direct aussi informé.
+
 ## Lecture rapide
 
 - [RS-06M](rs06m/README.md) mesure les 28 conditions codées sur les 111 jeux. Le suivi historique de M rattache 8 cohérences à 137 gestes sur 10 jeux. Le retrait local modifie 42 choix distincts sur 43 comparés dans 6 jeux. Aucun gain individuel ne peut être déduit pour les 20 autres cohérences.
 - Dans RS-05I, retirer C02, C08, C13, C20 ou C25 change au moins un geste. Les [22 décisions distinctes sur six jeux](rs06j/README.md) font toutes intervenir C13. Quinze dépendent de C13 seule parmi les retraits mesurés et sept de plusieurs règles. Ces effets ne s’additionnent pas.
 - [RS-06K](rs06k/README.md) réunit huit identifiants dans le suivi de sept jeux, dont C20. Les 19 commandes modifiées au retrait sont distinctes des 84 commandes partagées sans retrait mesuré. La matrice couvre les 28 identifiants, les lecteurs restent partiels.
-- **7 calculs partagés sur 32 principes** depuis [08R](rs08r/README.md). Les 25 autres disposent d’une fiche avec preuve disponible et question à trancher. [P05](rs06n/README.md) relie désormais le retrait de la preuve à deux changements de commande sur COMB et TEQU. L’attribution dans le temps reste la moins éprouvée.
+- **8 calculs partagés sur 32 principes** depuis [08S](rs08s/README.md). Les 24 autres disposent d’une fiche avec preuve disponible et question à trancher. [P05](rs06n/README.md) relie désormais le retrait de la preuve à deux changements de commande sur COMB et TEQU. L’attribution dans le temps reste la moins éprouvée.
 - Le [contrôle du bilan](bilan.mjs) rapproche noms, conditions, mesures historiques et identifiants sans relancer un jeu. La portée causale des expériences reste à examiner séparément.
 
 ## Où intervient la BCA ?
@@ -129,7 +131,7 @@ Les [28 prédicats natifs](../../../src/sic/coherence-library.ts) existent. Les 
 | C06 · Exclusivité | Deux candidats distincts visent la même ressource délimitée. | — | — | — | — | — | Sur SS15 L1, retirer la réservation coûte 26 gestes dans le pilote M. Gain ciblé. V relève 36 opérations visant une ressource disputée sur trois jeux. |
 | C07 · Complémentarité | Un résultat a deux composantes distinctes et deux contributions disponibles couvrent ces composantes. | — | — | — | — | — | Interventions appariées simulées. X observe une conjonction complète sur SS15. 06X ouvre C07 sur 31 observations de SMLP. La comparabilité des interventions reste ouverte. 07Q change le statut au geste 50 de SMLP. |
 | C08 · Dépendance | Une commande variable et un élément à deux états partagent un indice. | Oui | 1 | 85 | 1 | 1 | Retrait historique sur ONDE. X retrouve une dépendance à deux entrées sur SS15 et deux modèles compatibles sur SS13. |
-| C09 · Utilité fonctionnelle | Un élément devient accessible et offre une interaction possible. | — | — | — | — | — | U distingue 40 suites et une impasse sur ETAG. Nécessité réelle à établir. |
+| C09 · Utilité fonctionnelle | Un élément devient accessible et offre une interaction possible. | — | — | — | — | — | U distingue 40 suites et une impasse sur ETAG. 08S utilise C09 sur UPST et SS15. Sur ce dernier, la première divergence apparaît au geste 48 du L4. |
 | C10 · Progression | Un acquis est observable et il reste une obligation ouverte du même but. | — | — | — | — | — | [T](rs06t/README.md) · Masquer un acquis bloque 32 continuations. Effet sur le geste après nouvelle planification à vérifier. |
 | C11 · Cohérence causale | Une intervention datée précède un changement observable dans le même intervalle. | Oui | — | 84 | — | — | Prédiction et retour liés. Sur X, les autres causes possibles restent à écarter. |
 | C12 · Cohérence temporelle | Une même transition de phase est observée deux fois à intervalles comparables. | — | — | — | — | — | 06X prévoit dix intervalles suivants sur SMLP et relève deux écarts sur 187 intervalles ultérieurs. 07Q perd le L3 au retrait de la preuve de cadence. 07R retrouve les mêmes deux erreurs avec la majorité. |
@@ -146,7 +148,7 @@ Les [28 prédicats natifs](../../../src/sic/coherence-library.ts) existent. Les 
 | C23 · Synchronisation | Deux conditions variables distinctes concernent le même événement. | — | — | — | — | — | Y teste deux occupations simultanées sur SS13 L5. 06X envisage la simultanéité sur SMLP. Une fenêtre temporelle reste à isoler. 07Q change le statut au geste 59. |
 | C24 · Provenance | Un fait a une source identifiée et une utilisation ultérieure est possible. | Oui | — | 84 | — | — | Retraits contrôlés sur LP85. Les preuves du geste 2 de V sont réinjectées dans le plan suivant. En 08Q, les quatre sources du relais de SS15 sont retirées séparément. |
 | C25 · Persistance conditionnelle | Un effet actif coexiste avec une condition active dont on peut provoquer la fin. | Oui | 1 | 85 | 1 | 1 | Retrait sur ONDE. Sur HOLE L4 et L6, le retrait de C25 suspend la préférence pour peindre avant de changer de couleur. |
-| C26 · Déblocage | Un accès est indisponible et une commande modifiable porte un indice lié à cet accès. | — | — | — | — | — | Passage de SS13 L4 en 31 gestes. Retirer le passage épuise la recherche. [08B](rs08b/README.md) retrouve 234 ouvertures locales sur TRCP dont 19 avec toutes les sorties atteintes. [08C](rs08c/README.md) rétablit le L3 de KEYD après le retrait au geste 60. |
+| C26 · Déblocage | Un accès est indisponible et une commande modifiable porte un indice lié à cet accès. | — | — | — | — | — | En 08S, le passage unique d’UPST dépend de C26 en retrait local. Passage de SS13 L4 en 31 gestes. Retirer le passage épuise la recherche. [08B](rs08b/README.md) retrouve 234 ouvertures locales sur TRCP dont 19 avec toutes les sorties atteintes. [08C](rs08c/README.md) rétablit le L3 de KEYD après le retrait au geste 60. |
 | C27 · Minimalité | Un même ensemble comporte une relation satisfaite et une relation insatisfaite. | — | — | — | — | — | [T](rs06t/README.md) · La préférence de préservation départage des corrections. Son retrait suspend trois propositions de DNOI. |
 | C28 · Hiérarchie des contraintes | Une opération envisagée requiert une condition manquante qu’une autre opération pourrait produire. | — | — | — | — | — | R relève 46 usages sur HOLE. U suspend 29 préparations sur HOLE et une sur TEQU au retrait de C28. |
 
@@ -154,7 +156,7 @@ Sources complémentaires · [Revue K.7](rs05k7/coherences.csv) · [Essais K.3](r
 
 ## Où en sont les principes ?
 
-La [revue des opérations](rs05k7/operations.md) suit sept calculs communs et 25 opérations encore ouvertes. P08 a rejoint le premier groupe en 08R. Ce découpage décrit l’architecture. Il ne constitue pas un taux de réussite.
+La [revue des opérations](rs05k7/operations.md) suit huit calculs communs et 24 opérations encore ouvertes. P08 a rejoint le premier groupe en 08R et P06 en 08S. Ce découpage décrit l’architecture. Il ne constitue pas un taux de réussite.
 
 | Fonction et principes | Acquis observé | Ce qui reste à prouver |
 |---|---|---|

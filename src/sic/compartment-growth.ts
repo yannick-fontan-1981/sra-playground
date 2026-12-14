@@ -301,7 +301,9 @@ function selectUnprovedEncounter(calibration: Calibration, rows: NativeRows, at:
     .map(gate => ({ gate, input: clickAt(...gate.point), ends: gate.rooms }));
   const input = uniqueOpening(at,source,destination,links);
   const match = links.find(link => link.input === input);
-  if (!match || !useCreatedAccess(encounter.access,at,[encounterRole(candidate,encounter.shape)],match.input)) return null;
+  const liveRole = encounterRole(candidate,inhabitantShape(rows,candidate));
+  if (!match || !useCreatedAccess(encounter.access,at,[liveRole],match.input,
+    {role:liveRole,learnedAt:encounter.ref})) return null;
   return { gate: match.gate, phase: 'encounter', focus: [candidate], threshold: reference };
 }
 

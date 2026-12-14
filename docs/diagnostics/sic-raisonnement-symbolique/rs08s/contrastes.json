@@ -1,0 +1,823 @@
+{
+  "room": {
+    "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:18:frame:0929159cd2879435",
+    "refs": [
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:18:frame:0929159cd2879435",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:16:frame:28dbfb60e730bebb",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:17:frame:b443ee244d356a74"
+    ],
+    "point": [
+      52,
+      31
+    ],
+    "previous": [
+      52,
+      31
+    ],
+    "changes": [
+      {
+        "gesture": 15,
+        "feeding": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:16:frame:28dbfb60e730bebb",
+        "clock": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:16:frame:28dbfb60e730bebb",
+        "possible": null
+      },
+      {
+        "gesture": 16,
+        "feeding": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:16:frame:28dbfb60e730bebb",
+        "clock": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:16:frame:28dbfb60e730bebb",
+        "possible": null
+      },
+      {
+        "gesture": 17,
+        "feeding": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:16:frame:28dbfb60e730bebb",
+        "clock": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:16:frame:28dbfb60e730bebb",
+        "encounter": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:18:frame:0929159cd2879435",
+        "possible": [
+          52,
+          31
+        ]
+      }
+    ],
+    "proof": {
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:18:frame:0929159cd2879435",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:17:frame:b443ee244d356a74",
+      "producer": "ACTION6:42,11",
+      "role": "participant/8/11/11"
+    },
+    "drops": [
+      {
+        "omitReturn": 15,
+        "point": null
+      },
+      {
+        "omitReturn": 16,
+        "point": [
+          52,
+          31
+        ]
+      },
+      {
+        "omitReturn": 17,
+        "point": null
+      },
+      {
+        "withdrawn": "before",
+        "point": null
+      },
+      {
+        "withdrawn": "after",
+        "point": null
+      },
+      {
+        "withdrawn": "producer",
+        "point": null
+      },
+      {
+        "withdrawn": "role",
+        "point": null
+      },
+      {
+        "withdrawn": "C09",
+        "point": null
+      },
+      {
+        "withdrawn": "C24",
+        "point": null
+      },
+      {
+        "withdrawn": "C26",
+        "point": null
+      }
+    ]
+  },
+  "controllers": [
+    {
+      "gesture": 48,
+      "level": 4,
+      "access": {
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:192:frame:0ba2e0bdf607128b",
+        "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:191:frame:05ed3f8b3cd3f124",
+        "producer": "[\"ACTION6\",[[\"x\",33],[\"y\",21]]]",
+        "role": "controlled/6/10,6"
+      },
+      "actual": {
+        "action_ref": "ACTION1",
+        "data": {}
+      },
+      "previous": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 54,
+          "y": 15
+        }
+      },
+      "from": "10,6",
+      "to": "10,5",
+      "sameActor": true,
+      "observed": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:193:frame:a20a44c27dc07e20",
+      "cuts": [
+        {
+          "name": "before",
+          "proposed": {
+            "action_ref": "ACTION6",
+            "data": {
+              "x": 54,
+              "y": 15
+            }
+          }
+        },
+        {
+          "name": "after",
+          "proposed": {
+            "action_ref": "ACTION6",
+            "data": {
+              "x": 54,
+              "y": 15
+            }
+          }
+        },
+        {
+          "name": "producer",
+          "proposed": {
+            "action_ref": "ACTION6",
+            "data": {
+              "x": 54,
+              "y": 15
+            }
+          }
+        },
+        {
+          "name": "role",
+          "proposed": {
+            "action_ref": "ACTION6",
+            "data": {
+              "x": 54,
+              "y": 15
+            }
+          }
+        },
+        {
+          "name": "C09",
+          "proposed": {
+            "action_ref": "ACTION6",
+            "data": {
+              "x": 54,
+              "y": 15
+            }
+          }
+        },
+        {
+          "name": "C24",
+          "proposed": {
+            "action_ref": "ACTION6",
+            "data": {
+              "x": 54,
+              "y": 15
+            }
+          }
+        }
+      ]
+    },
+    {
+      "gesture": 50,
+      "level": 4,
+      "access": {
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:194:frame:735889d19fb6484d",
+        "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:193:frame:a20a44c27dc07e20",
+        "producer": "[\"ACTION6\",[[\"x\",54],[\"y\",15]]]",
+        "role": "controlled/15/17,4"
+      },
+      "actual": {
+        "action_ref": "ACTION2",
+        "data": {}
+      },
+      "previous": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 33,
+          "y": 18
+        }
+      },
+      "from": "17,4",
+      "to": "17,5",
+      "sameActor": true,
+      "observed": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:195:frame:1f2ef313380b63ee",
+      "cuts": [
+        {
+          "name": "before",
+          "proposed": {
+            "action_ref": "ACTION6",
+            "data": {
+              "x": 33,
+              "y": 18
+            }
+          }
+        },
+        {
+          "name": "after",
+          "proposed": {
+            "action_ref": "ACTION6",
+            "data": {
+              "x": 33,
+              "y": 18
+            }
+          }
+        },
+        {
+          "name": "producer",
+          "proposed": {
+            "action_ref": "ACTION6",
+            "data": {
+              "x": 33,
+              "y": 18
+            }
+          }
+        },
+        {
+          "name": "role",
+          "proposed": {
+            "action_ref": "ACTION6",
+            "data": {
+              "x": 33,
+              "y": 18
+            }
+          }
+        },
+        {
+          "name": "C09",
+          "proposed": {
+            "action_ref": "ACTION6",
+            "data": {
+              "x": 33,
+              "y": 18
+            }
+          }
+        },
+        {
+          "name": "C24",
+          "proposed": {
+            "action_ref": "ACTION6",
+            "data": {
+              "x": 33,
+              "y": 18
+            }
+          }
+        }
+      ]
+    },
+    {
+      "gesture": 52,
+      "level": 4,
+      "access": {
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:196:frame:34dfadf10a42828a",
+        "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:195:frame:1f2ef313380b63ee",
+        "producer": "[\"ACTION6\",[[\"x\",33],[\"y\",18]]]",
+        "role": "controlled/6/10,5"
+      },
+      "actual": {
+        "action_ref": "ACTION3",
+        "data": {}
+      },
+      "previous": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 54,
+          "y": 18
+        }
+      },
+      "from": "10,5",
+      "to": "10,5",
+      "sameActor": true,
+      "observed": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:197:frame:6eeabb903c8f731e",
+      "cuts": [
+        {
+          "name": "before",
+          "proposed": {
+            "action_ref": "ACTION6",
+            "data": {
+              "x": 54,
+              "y": 18
+            }
+          }
+        },
+        {
+          "name": "after",
+          "proposed": {
+            "action_ref": "ACTION6",
+            "data": {
+              "x": 54,
+              "y": 18
+            }
+          }
+        },
+        {
+          "name": "producer",
+          "proposed": {
+            "action_ref": "ACTION6",
+            "data": {
+              "x": 54,
+              "y": 18
+            }
+          }
+        },
+        {
+          "name": "role",
+          "proposed": {
+            "action_ref": "ACTION6",
+            "data": {
+              "x": 54,
+              "y": 18
+            }
+          }
+        },
+        {
+          "name": "C09",
+          "proposed": {
+            "action_ref": "ACTION6",
+            "data": {
+              "x": 54,
+              "y": 18
+            }
+          }
+        },
+        {
+          "name": "C24",
+          "proposed": {
+            "action_ref": "ACTION6",
+            "data": {
+              "x": 54,
+              "y": 18
+            }
+          }
+        }
+      ]
+    },
+    {
+      "gesture": 54,
+      "level": 4,
+      "access": {
+        "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:198:frame:1f2ef313380b63ee",
+        "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:197:frame:6eeabb903c8f731e",
+        "producer": "[\"ACTION6\",[[\"x\",54],[\"y\",18]]]",
+        "role": "controlled/15/17,5"
+      },
+      "actual": {
+        "action_ref": "ACTION4",
+        "data": {}
+      },
+      "previous": null,
+      "from": "17,5",
+      "to": "18,5",
+      "sameActor": true,
+      "observed": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:199:frame:71280c6f502f6ec7",
+      "cuts": [
+        {
+          "name": "before",
+          "proposed": null
+        },
+        {
+          "name": "after",
+          "proposed": null
+        },
+        {
+          "name": "producer",
+          "proposed": null
+        },
+        {
+          "name": "role",
+          "proposed": null
+        },
+        {
+          "name": "C09",
+          "proposed": null
+        },
+        {
+          "name": "C24",
+          "proposed": null
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:192:frame:0ba2e0bdf607128b",
+      "known": 0,
+      "exits": 1,
+      "pieces": 0
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:194:frame:735889d19fb6484d",
+      "known": 1,
+      "exits": 1,
+      "pieces": 0
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:196:frame:34dfadf10a42828a",
+      "known": 2,
+      "exits": 1,
+      "pieces": 0
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:198:frame:1f2ef313380b63ee",
+      "known": 3,
+      "exits": 1,
+      "pieces": 0
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:200:frame:2c823345d27d030c",
+      "known": 4,
+      "exits": 1,
+      "pieces": 0
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:201:frame:71280c6f502f6ec7",
+      "known": 4,
+      "exits": 1,
+      "pieces": 0
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:205:frame:ceceed35361bb68c",
+      "known": 4,
+      "exits": 1,
+      "pieces": 0
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:206:frame:6209b36e7dea78ba",
+      "known": 4,
+      "exits": 1,
+      "pieces": 0
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:208:frame:1004b34d731406c4",
+      "known": 4,
+      "exits": 1,
+      "pieces": 0
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:209:frame:a02691b365788a48",
+      "known": 4,
+      "exits": 1,
+      "pieces": 0
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:211:frame:4ed31519b6b31c21",
+      "known": 4,
+      "exits": 1,
+      "pieces": 0
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:212:frame:38ff0d559add12ad",
+      "known": 4,
+      "exits": 1,
+      "pieces": 0
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:214:frame:6d1fe0a8075aa5e5",
+      "known": 4,
+      "exits": 1,
+      "pieces": 0
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:215:frame:705cea44e66e40ac",
+      "known": 4,
+      "exits": 1,
+      "pieces": 0
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:217:frame:d49b3f4f4ad7c9cc",
+      "known": 4,
+      "exits": 1,
+      "pieces": 0
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:218:frame:fab1fcb598033f29",
+      "known": 4,
+      "exits": 1,
+      "pieces": 0
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:220:frame:195fb74da8250306",
+      "known": 4,
+      "exits": 1,
+      "pieces": 0
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:221:frame:b7fa4dcf58a3006d",
+      "known": 4,
+      "exits": 1,
+      "pieces": 0
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:223:frame:051c83b844289f44",
+      "known": 4,
+      "exits": 1,
+      "pieces": 0
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:224:frame:fcb44fa8ee495d98",
+      "known": 4,
+      "exits": 1,
+      "pieces": 0
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:226:frame:cb46417585f118e6",
+      "known": 4,
+      "exits": 1,
+      "pieces": 1
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:227:frame:c3283e80983f0ab5",
+      "known": 4,
+      "exits": 1,
+      "pieces": 1
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:229:frame:39456b98542a571a",
+      "known": 4,
+      "exits": 1,
+      "pieces": 1
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:230:frame:7438998895459f83",
+      "known": 4,
+      "exits": 1,
+      "pieces": 1
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:232:frame:f778e89cf5113397",
+      "known": 4,
+      "exits": 1,
+      "pieces": 1
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:233:frame:cf656aba4bb91e2c",
+      "known": 4,
+      "exits": 1,
+      "pieces": 1
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:236:frame:98b238457af4e946",
+      "known": 4,
+      "exits": 1,
+      "pieces": 0
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:237:frame:0f1597fcaa22035e",
+      "known": 4,
+      "exits": 1,
+      "pieces": 0
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:240:frame:b6938aea66e13700",
+      "known": 4,
+      "exits": 1,
+      "pieces": 0
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:241:frame:fbd984aa4cdbd2b6",
+      "known": 4,
+      "exits": 1,
+      "pieces": 0
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:243:frame:c3fe05a0f920b210",
+      "known": 4,
+      "exits": 1,
+      "pieces": 0
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:244:frame:604cfffef1b562a6",
+      "known": 4,
+      "exits": 1,
+      "pieces": 0
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:246:frame:7903f06fe54ae1aa",
+      "known": 4,
+      "exits": 1,
+      "pieces": 0
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:247:frame:87f2a3fe0b6d2d5d",
+      "known": 4,
+      "exits": 1,
+      "pieces": 0
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:251:frame:d1ab18ef92ddc393",
+      "known": 4,
+      "exits": 1,
+      "pieces": 1
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:252:frame:b0141f5af75c65d0",
+      "known": 4,
+      "exits": 1,
+      "pieces": 1
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:255:frame:32e344a34a149f0d",
+      "known": 4,
+      "exits": 1,
+      "pieces": 0
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:256:frame:97a5f8127fb9f11b",
+      "known": 4,
+      "exits": 1,
+      "pieces": 0
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:258:frame:41c38f17388c1ec2",
+      "known": 4,
+      "exits": 1,
+      "pieces": 0
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:259:frame:a461cf16f96dc13e",
+      "known": 4,
+      "exits": 1,
+      "pieces": 0
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:263:frame:9b0357c2b945a851",
+      "known": 4,
+      "exits": 1,
+      "pieces": 0
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:264:frame:1711b5e71c0f7473",
+      "known": 4,
+      "exits": 1,
+      "pieces": 0
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:272:frame:75fa572efaff2606",
+      "known": 4,
+      "exits": 1,
+      "pieces": 1
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:273:frame:c22f131e0c7dcb18",
+      "known": 4,
+      "exits": 1,
+      "pieces": 1
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:275:frame:86eb4a73daf80f5c",
+      "known": 4,
+      "exits": 1,
+      "pieces": 0
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:276:frame:e3608ee534e8d11c",
+      "known": 4,
+      "exits": 1,
+      "pieces": 0
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:293:frame:f92ef67e78f134df",
+      "known": 4,
+      "exits": 1,
+      "pieces": 0
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:294:frame:3378a3409a17b982",
+      "known": 4,
+      "exits": 1,
+      "pieces": 0
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:299:frame:5be0b3bd5a36f1d3",
+      "known": 4,
+      "exits": 1,
+      "pieces": 0
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:300:frame:67cec5e4f7980ebc",
+      "known": 4,
+      "exits": 1,
+      "pieces": 0
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:302:frame:340628ba95a69386",
+      "known": 4,
+      "exits": 1,
+      "pieces": 0
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:303:frame:793066039d7d4307",
+      "known": 4,
+      "exits": 1,
+      "pieces": 0
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:308:frame:609964d72df91498",
+      "known": 4,
+      "exits": 1,
+      "pieces": 0
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:309:frame:4436a26ca3103d2a",
+      "known": 4,
+      "exits": 1,
+      "pieces": 0
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:319:frame:4743550a7529098d",
+      "known": 4,
+      "exits": 1,
+      "pieces": 1
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:320:frame:e5083adf7e470258",
+      "known": 4,
+      "exits": 1,
+      "pieces": 1
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:333:frame:65c16cc13e50e4dd",
+      "known": 4,
+      "exits": 1,
+      "pieces": 0
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:334:frame:56ac3fc632089591",
+      "known": 4,
+      "exits": 1,
+      "pieces": 0
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:336:frame:e045ed779a20e22b",
+      "known": 4,
+      "exits": 1,
+      "pieces": 0
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:337:frame:8e51761e2037f444",
+      "known": 4,
+      "exits": 1,
+      "pieces": 0
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:341:frame:eae60e2fb62f7930",
+      "known": 4,
+      "exits": 1,
+      "pieces": 0
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:342:frame:c9248140217c2d24",
+      "known": 4,
+      "exits": 1,
+      "pieces": 0
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:350:frame:008e7471d36b8772",
+      "known": 4,
+      "exits": 1,
+      "pieces": 0
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:351:frame:cbf955178fe26a96",
+      "known": 4,
+      "exits": 1,
+      "pieces": 0
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:368:frame:6c81ecad44300eaa",
+      "known": 4,
+      "exits": 1,
+      "pieces": 0
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:369:frame:3a86f4bb3fce7dab",
+      "known": 4,
+      "exits": 1,
+      "pieces": 0
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:372:frame:96ec8f591e95ee56",
+      "known": 4,
+      "exits": 1,
+      "pieces": 0
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:373:frame:99b10b34efe11ea7",
+      "known": 4,
+      "exits": 1,
+      "pieces": 0
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:376:frame:a2621ff70212153a",
+      "known": 4,
+      "exits": 1,
+      "pieces": 0
+    },
+    {
+      "at": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:377:frame:79672ecbca5261c0",
+      "known": 4,
+      "exits": 1,
+      "pieces": 0
+    }
+  ]
+}

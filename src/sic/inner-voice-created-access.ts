@@ -16,7 +16,8 @@ export function createdAccess(
   return { before, after, producer, role: added[0]! };
 }
 
-// Consume on the next decision only. Require a fresh, unambiguous reading
+// A delayed consumer must re-establish the same effect from its receipt.
+// Require a fresh, unambiguous reading
 // of the role in the consumer's own view. A missing premise leaves the
 // ordinary choice available to the caller.
 export function useCreatedAccess(
@@ -24,11 +25,15 @@ export function useCreatedAccess(
   source: string,
   live: readonly string[],
   input: string,
+  reobserved?: { role: string; learnedAt: string },
 ) {
   if (
     !access ||
     !source ||
-    source !== access.after ||
+    !access.after ||
+    access.before === access.after ||
+    (source !== access.after &&
+      (reobserved?.learnedAt !== access.after || reobserved.role !== access.role)) ||
     !access.before ||
     access.before === source ||
     !access.producer ||

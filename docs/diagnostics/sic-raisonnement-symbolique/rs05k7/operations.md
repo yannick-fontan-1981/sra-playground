@@ -1,4 +1,4 @@
-# Revue des 25 opérations ouvertes et des sept calculs partagés
+# Revue des 24 opérations ouvertes et des huit calculs partagés
 
 [Feuille de route](../CHANTIER-COMMUN.md) · [Définition des opérations](../../sic-causal-111/architecture/fiches.md) · [Expériences initiales](../../sic-causal-111/architecture/raccordement.md)
 
@@ -10,7 +10,6 @@ Cette revue reprend le bilan de K.2 à K.7 et les validations ultérieures. Elle
 | P03 · Appartenance | [K.2](../rs05k2/README.md) · Une observation et sa copie rattachées au même geste. | Garder la filiation. L’identité d’un objet mobile reste à vérifier. |
 | P04 · Restauration | [SS10 et WA30](../rs05k5/README.md) · Revenir à l’état antérieur peut coûter moins cher que le reconstruire. | [W](../rs06w/README.md) partage la transition entre deux stratégies. Les trois mouvements inverses de SKBN restaurent seulement la position de l’acteur. |
 | P05 · Prémisse commune | [Graphe](../rs05k3/supports.json) · 87 décisions, 189 retraits locaux. [06K](../rs06k/README.md) rattache deux sources et trois règles au même clic sur ONDE. | [06N](../rs06n/README.md) change le geste envoyé et retrouve un gain de cinq gestes sur COMB et treize sur TEQU. [06O](../rs06o/README.md) calcule les implications et protège les retraits sur trois représentations. [08O](../rs08o/README.md) isole deux retraits nécessaires et une ouverture redondante avant le geste 7 de SS15 L4. [08P](../rs08p/README.md) retire séparément une preuve du L1 et le retour du L4 pour le même essai. |
-| P06 · Possibilité créée | [SS10](../rs05k4/README.md) · Les appuis créés servent à la suite prévue. | [V](../rs06v/README.md) observe trois appuis rendus possibles par substitution sur HANO. Transmission entre stratégies indépendantes encore ouverte. |
 | P07 · Information conservée | [K.5](../rs05k5/README.md) · Le souvenir départage certains choix sans économie nette sur K.5. [06D](../rs06d/README.md) économise 15 gestes sur DICO grâce au groupe mémorisé. | Pas de changement sur LP85 dans le contrôle 06D. |
 | P09 · Étapes | [K.2](../rs05k2/README.md) · Proposition et exécution attribuées séparément. | La séparation entre préparation physique et transaction reste à tester par retrait. |
 | P10 · Obligation créée | [K.3a](../rs05k3/RESULTATS.md) · Les besoins d’un plan et un vide géométrique ont des sources distinctes. | Étendre les lecteurs, vérifier l’expiration du besoin. |
@@ -37,6 +36,7 @@ Cette revue reprend le bilan de K.2 à K.7 et les validations ultérieures. Elle
 | Calcul | Limite constatée |
 |---|---|
 | P01 · Départager | CWSE distingue cinq prédictions au geste 3. Deux prédisent la même image immédiate. [06F](../rs06f/README.md) partage C13 entre deux familles. [06H](../rs06h/README.md) compare des essais encore sans modèle sur LP85. [06P](../rs06p/README.md) départage les commandes essayées dans une autre scène. [06R](../rs06r/README.md) distingue l’ordre de la colonne cinq fois sur MIND sans geste supplémentaire. |
+| P06 · Possibilité créée | [SS10](../rs05k4/README.md) et [HANO](../rs06v/README.md) ont préparé le contrôle des appuis. [08S](../rs08s/README.md) relie une condition nouvellement satisfaite à une interaction dans deux familles. Le passage au lecteur de compartiments conserve ses preuves et la mesure directionnelle change sur SS15. Le bénéfice global reste à démontrer. |
 | P08 · Transfert de rôle | [SNAR](../rs05k6/README.md) et [08O](../rs08o/README.md) ont préparé la réapplication hors ligne. [08P](../rs08p/README.md) et [08Q](../rs08q/README.md) transmettent les preuves dans une famille. [08R](../rs08r/README.md) partage la réattribution entre les commandes ponctuelles et les projections, avec deux tests locaux sur UPST et deux sur SS13 et SS15. Parité avec la règle directe informée. Les conditions physiques restent propres aux lecteurs. |
 | P15 · Accès | Les lecteurs de K.4 fournissent la géométrie. [U](../rs06u/README.md) distingue accès nouveau et suite possible sur ETAG. |
 | P17 · Composition | Une même recherche accepte plusieurs modèles. [U](../rs06u/README.md) partage la préparation entre HOLE et TEQU. Les transitions dépendent toujours d’adaptateurs. |
