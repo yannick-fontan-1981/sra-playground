@@ -1,4 +1,4 @@
-import { tokenQuestions, compensation } from './resource-questions.ts';
+import { tokenQuestions, tokenBalance, projectCompensation, assessCompensation } from './resource-questions.ts';
 import { slotTransferRationale, type SlotTransferFacts } from './choice-slot-transfer-rationale.ts';
 import { measureSlotLayout, readSlotState, type SlotState } from '../logos-engine/v6-slot-substitution.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
@@ -25,7 +25,7 @@ type Move = { stage: Stage; command: NativeCommand; expected: SlotState<SlotValu
 type Witness = Stage | `call:${Stage}`;
 type State = { epoch: number; layout: Layout; evidence: string[]; stopped: boolean; confirmed?: readonly Witness[];
   reference?: readonly NativeBox[] };
-type Proposal = NativeProposal & { local: State; move: Move; needId: string; resources: ReturnType<typeof tokenQuestions> };
+type Proposal = NativeProposal & { local: State; move: Move; needId: string; balance?: ReturnType<typeof projectCompensation>; resources: ReturnType<typeof tokenQuestions> };
 const totals = ([stock, placed]: SlotState<SlotValue>): [number, number] =>
   [stock.filter(Boolean).length, placed.filter(v => v !== null).length];
 const sameState = (a: SlotState<SlotValue>, b: SlotState<SlotValue> | null) => b !== null && JSON.stringify(a) === JSON.stringify(b);
@@ -117,6 +117,8 @@ export function createSicSlotTransfer(): NativeFamily<Proposal> {
       if (!current) return null;
       const values = 'portable' in layout ? layout.tokens.map(token => token.value) : layout.hues;
       const resources = tokenQuestions(ref, layout.targets, values, current[0], current[1]);
+      const balance = current[2] !== null && current[0][current[2]]
+        ? projectCompensation(ref, resources, tokenBalance, totals(current), 1) : undefined;
       const move = transferOffer(layout, current, buttons[0]!);
       if (!move) return null;
       const evidence: [string, ...string[]] = [ref, ...local.evidence.filter(item => item !== ref)];
@@ -140,7 +142,8 @@ export function createSicSlotTransfer(): NativeFamily<Proposal> {
         choice: slotTransferRationale({ ...move.choiceFacts, repeated,
           sourceBox: move.source, slotBox: move.destination, referenceBoxes: local.reference,
           expectedAvailable: move.expected?.[0], expectedContents: move.expected?.[1], expectedActive: move.expected?.[2] }, evidence) };
-      return { status: 'proposed', kind: slotTransferId, actions, local, move, resources, needId: need.id,
+      return { status: 'proposed', kind: slotTransferId, actions, local, move, resources,
+        ...(balance && move.stage === 'place_selected_token' ? { balance } : {}), needId: need.id,
         steps: [{ action: move.command, expected_after: null, ...(pointBinding ? { point_binding: pointBinding } : {}),
           ...(resolutionExplanation ? { resolutionExplanation } : {}) }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
@@ -163,11 +166,8 @@ export function createSicSlotTransfer(): NativeFamily<Proposal> {
         reason: 'official_boundary', sic_need: { id: proposal.needId, status: 'satisfied' } };
       const observed = proposal.move.expected ? readState(second, proposal.local.layout) : null;
       const matched = proposal.move.expected ? sameState(proposal.move.expected, observed) : null;
-      if (observed && proposal.move.choiceFacts.available && proposal.move.stage === 'place_selected_token' && proposal.resources?.some(q => q.id === 'C18')) {
-        const { available, contents } = proposal.move.choiceFacts;
-        const compensated = compensation([available.filter(Boolean).length, contents.filter(v => v !== null).length], totals(observed));
-        if (compensated === false) return { matched: false, seal_prefix: true, reason: 'slot_balance_contradicted' };
-      }
+      if (proposal.balance && observed && assessCompensation(proposal.balance, totals(observed)) === 'contradicted')
+        return { matched: false, seal_prefix: true, reason: 'slot_balance_contradicted' };
       return { matched, seal_prefix: true, reason: matched === null ? 'submission_did_not_score'
         : matched ? 'slot_transfer_confirmed' : 'slot_transfer_contradicted' };
     },

@@ -1,4 +1,4 @@
-import { queueQuestions } from './resource-questions.ts';
+import { queueQuestions, queueBalance, projectCompensation, assessCompensation } from './resource-questions.ts';
 import { sha256Bytes } from '../logos-engine/v6-hash.ts';
 import { measureOrderedRecruitment } from '../logos-engine/v6-ordered-recruitment-geometry.ts';
 import { orderedRecruitmentAlternativesCooperative, orderedRecruitmentSummary } from '../logos-engine/v6-ordered-recruitment-projection.ts';
@@ -47,7 +47,7 @@ type Plan = { steps: Step[]; cost: number; survivors: number; trace: Duel[] };
 type Button = { point: NativePoint; type: number; value: number };
 type Lineup = { controlled: ReadonlyMap<number, string>; opposing: ReadonlyMap<number, string> };
 type State = { epoch: number; order: NativeBox[] | null; count: number; stopped: boolean; evidence: string[]; interactionRef?: string };
-type Proposal = NativeProposal & { order: NativeBox[]; prediction: Encounter | null; needId: string; local: State; engage?: boolean;
+type Proposal = NativeProposal & { balance?: ReturnType<typeof projectCompensation>; balanceRoom?: number; order: NativeBox[]; prediction: Encounter | null; needId: string; local: State; engage?: boolean;
   finalEncounter?: { room: number; survivors: number; types?: number[]; order?: string } };
 const empty = (epoch = 0): State => ({ epoch, order: null, count: 0, stopped: false, evidence: [] });
 const matches = (a: Encounter, b: Encounter | null) => b !== null && a.room === b.room && a.phase === b.phase
@@ -108,6 +108,8 @@ export function createSicOrderedReplenishment(family = orderedReplenishmentId, t
       if (!scene) return null;
       const resources = queueQuestions(observation.observation_ref, scene.quota,
         (scene.buttons as Button[]).map(button => 'ACTION6/' + button.point.join(',')));
+      const current = orderedRecruitmentSummary(scene) as Encounter;
+      const balance = projectCompensation(observation.observation_ref, resources, queueBalance, [current.quota, current.queue.length], 1);
       const [candidates, result] = await orderedRecruitmentAlternativesCooperative(scene, hypotheses, observation,
         Math.min(remaining, 32 - local.count), execution);
       if (result.truncated || !candidates.length) return null;
@@ -143,7 +145,6 @@ export function createSicOrderedReplenishment(family = orderedReplenishmentId, t
       const need = { ...goal, id: sicNeedId(goal), status: 'assigned', evidence };
       const id = `ordered-replenishment:${need.id}`, actions = [command];
       const binding = point ? await ObservedInputDomain.makeLocusWitness(observation, rows, point, { reason: label, evidence }) : null;
-      const current = orderedRecruitmentSummary(scene) as Encounter;
       const buttons = scene.buttons as Button[];
       const selectedColor = point ? buttons.find(button => button.point[0] === point[0] && button.point[1] === point[1])?.value : undefined;
       const selectedPiece = selectedColor === undefined ? 'this piece' : `the ${colorName(selectedColor, observation.palette ?? [])} piece`;
@@ -199,7 +200,8 @@ export function createSicOrderedReplenishment(family = orderedReplenishmentId, t
       const choice = family === orderedReplenishmentId
         ? replenishmentClarityRationale({ ...choiceFacts, clarity: replenishmentClarityContext(scene as Parameters<typeof replenishmentClarityContext>[0], best, finalEncounter?.types) }, evidence)
         : replenishmentChoiceRationale(choiceFacts, evidence);
-      return { status: 'proposed', kind: family, actions, resources, order: scene.order, prediction: move.projected_context, needId: need.id, local,
+      return { status: 'proposed', kind: family, actions, resources,
+        ...(balance && !engage ? { balance, balanceRoom: current.room } : {}), order: scene.order, prediction: move.projected_context, needId: need.id, local,
         ...(finalEncounter ? { finalEncounter } : {}),
         ...(decision ? { engage, sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation } } : {}),
@@ -222,7 +224,12 @@ export function createSicOrderedReplenishment(family = orderedReplenishmentId, t
       if (after.levels_completed > before.levels_completed) return { matched: true, seal_prefix: true,
         reason: 'official_boundary', sic_need: { id: proposal.needId, status: 'satisfied' } };
       const scene = measureOrderedRecruitment(second, proposal.order);
-      const matched = !!scene && matches(orderedRecruitmentSummary(scene) as Encounter, proposal.prediction);
+      const actual = scene ? orderedRecruitmentSummary(scene) as Encounter : null;
+      const matched = !!actual && matches(actual, proposal.prediction);
+      const balanceResult = assessCompensation(proposal.balance, actual && actual.room === proposal.balanceRoom
+        ? [actual.quota, actual.queue.length] : null);
+      if (!matched && balanceResult === 'contradicted')
+        return { matched: false, seal_prefix: true, reason: 'allocation_balance_contradicted' };
       return { matched, seal_prefix: true, reason: matched ? 'ordered_encounter_confirmed' : 'ordered_encounter_contradicted' };
     },
     record(before, after, command, _first, second, proposal, _index, frames) {

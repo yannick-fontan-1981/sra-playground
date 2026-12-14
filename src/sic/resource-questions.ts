@@ -68,9 +68,12 @@ export function stackQuestions(source: string, stacks: readonly (readonly number
 }
 
 export function conservedWidth(questions: readonly ResourceQuestion[], source: number) {
-  const forecast = questions.find(q => q.id === 'C04' && q.probe[1] === 'transfer/' + source);
+  const forecast = questions.find((q) => q.id === 'C04' && q.probe[1] === 'transfer/' + source);
   if (forecast) return Number(forecast.forecasts[0]![3]);
 }
+
+export const tokenBalance = { pool: 'visible-tokens', stock: 'inventory', used: 'placements' } as const;
+export const queueBalance = { pool: 'allocation', stock: 'quota', used: 'queue' } as const;
 
 export function tokenQuestions(
   source: string,
@@ -95,9 +98,7 @@ export function tokenQuestions(
     value: JSON.stringify(values[j]),
     change: 'place/' + j,
   }));
-  const balances = [
-    { pool: 'visible-tokens', stock: 'inventory', used: 'placements', variable: movable.size > 0 },
-  ];
+  const balances = [{ ...tokenBalance, variable: movable.size > 0 }];
   return resourceQuestions(source, { measurements, places, balances });
 }
 
@@ -105,8 +106,71 @@ export function queueQuestions(source: string, quota: number | null, controls: r
   if (quota === null || !Number.isSafeInteger(quota) || quota < 1 || !controls.length) return [];
   return resourceQuestions(source, {
     places: quota === 1 ? [{ site: 'last-unit', candidates: [...controls] }] : [],
-    balances: [{ pool: 'allocation', stock: 'quota', used: 'queue', variable: true }],
+    balances: [{ ...queueBalance, variable: true }],
   });
+}
+
+// The command supplies an intended debit, independently of any observed
+// return. A bounded total only suggests that the other side might rise.
+export function projectCompensation(
+  source: string,
+  questions: readonly ResourceQuestion[],
+  roles: Omit<Balance, 'variable'>,
+  before: readonly [number | null, number],
+  debit: number,
+) {
+  const [available, placed] = before;
+  if (
+    !source ||
+    available === null ||
+    !Number.isSafeInteger(available) ||
+    !Number.isSafeInteger(placed) ||
+    placed < 0 ||
+    !Number.isSafeInteger(debit) ||
+    debit <= 0 ||
+    debit > available ||
+    !Number.isSafeInteger(placed + debit)
+  )
+    return;
+  const { pool, stock, used } = roles;
+  const matches = questions.filter(
+    (q) =>
+      q.id === 'C18' &&
+      q.source === source &&
+      q.probe[1] === stock &&
+      q.forecasts.some(
+        ([effect, other, total]) => effect === 'compensation' && other === used && total === pool,
+      ),
+  );
+  if (matches.length !== 1) return;
+  const [verified] = expectedCoherences(source, matches[0]!.evidence, 'C18');
+  if (
+    !verified ||
+    verified.probe[1] !== stock ||
+    verified.forecasts[0]?.[1] !== used ||
+    verified.forecasts[0]?.[2] !== pool
+  )
+    return;
+  return {
+    source,
+    pool,
+    stock,
+    used,
+    before: [available, placed] as const,
+    expected: [available - debit, placed + debit] as const,
+  };
+}
+
+export function assessCompensation(
+  forecast: ReturnType<typeof projectCompensation>,
+  observed: readonly [number | null, number] | null,
+) {
+  if (!forecast || !observed || observed.some((n) => n === null || n < 0 || !Number.isSafeInteger(n)))
+    return 'unknown';
+  const balanced = compensation(forecast.before, observed);
+  if (balanced === null) return 'unknown';
+  if (!balanced) return 'contradicted';
+  return observed[0] === forecast.expected[0] ? 'confirmed' : 'different_amount';
 }
 
 // Compare two independent observations. An unchanged stock is not a test

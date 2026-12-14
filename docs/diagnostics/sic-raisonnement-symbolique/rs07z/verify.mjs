@@ -167,7 +167,7 @@ mark(
   'C18',
   'l',
   'Observation',
-  'SB26 et RECR, 64 équilibres et 11 issues inconnues. Aucune préférence isolée avant le geste.',
+  '[08A](../rs08a/README.md), SB26 et RECR, 64 prévisions confirmées et 11 inconnues. Aucune préférence entre les options.',
 );
 const tequ = result('f').find((g) => g.code === 'TEQU');
 mark(

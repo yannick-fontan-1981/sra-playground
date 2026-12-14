@@ -66,6 +66,8 @@ Une cohérence ouvre une question à partir de faits visibles. Un principe indiq
 
 [RS-07Z](rs07z/README.md) · Chaque condition minimale est reliée à une scène et à une question ouverte avant réponse. Le tableau sépare l’effet sur le raisonnement, le geste et le crédit et identifie les contributions conjointes.
 
+[RS-08A](rs08a/README.md) · Sur SB26 et RECR, C18 prévoit les deux quantités avant le placement. 64 prévisions confirmées, 11 indéterminées. Les 23 décisions à plusieurs options donnent des bilans identiques. Les 14 niveaux conservent leurs 177 gestes.
+
 ## Lecture rapide
 
 - [RS-06M](rs06m/README.md) mesure les 28 conditions codées sur les 111 jeux. Le suivi historique de M rattache 8 cohérences à 137 gestes sur 10 jeux. Le retrait local modifie 42 choix distincts sur 43 comparés dans 6 jeux. Aucun gain individuel ne peut être déduit pour les 20 autres cohérences.
@@ -102,7 +104,7 @@ Les [28 prédicats natifs](../../../src/sic/coherence-library.ts) existent. Les 
 | C15 · Consensus | Deux modèles encore possibles recommandent indépendamment le même geste. | — | — | — | — | — | [S](rs06s/README.md) · 18 accords de deux lois sur MIND, aucun choix différent. 06X retrouve les mêmes accords avec le calcul commun. Les 40 paires de CATL sont équivalentes. 07U conserve les 93 gestes de MIND sans les 18 accords. En 07X, le premier modèle isolé de DNOI coûte deux gestes de plus que l’accord. |
 | C16 · Réciprocité | Un effet orienté de A vers B a été observé et B peut agir en retour. | — | — | — | — | — | W mesure trois échanges réciproques sur GARE, quatre absences de retour immédiat et un cas inconnu. O conserve les 56 gestes sans C16. P distingue trois tests confirmés et 18 attentes non éprouvées. |
 | C17 · Réversibilité | Une transition est attestée et une opération de sens opposé est disponible. | — | — | — | — | — | Retour testé sur SS10 et WA30. W mesure trois retours de l’acteur sans restauration des caisses sur SKBN. O conserve les 109 gestes sans C17. |
-| C18 · Compensation | Deux contributions jouent sur une même grandeur bornée et l’une peut varier. | — | — | — | — | — | V mesure 58 compensations sur SB26 et six sur RECR. Onze retours indéterminés. |
+| C18 · Compensation | Deux contributions jouent sur une même grandeur bornée et l’une peut varier. | — | — | — | — | — | [08A](rs08a/README.md) prévoit la compensation avant le choix. 58 confirmations sur SB26 et six sur RECR. Onze retours indéterminés. Les 23 cas à plusieurs options restent à égalité. |
 | C19 · Substitution | Un corps occupe un contact et un autre corps de gabarit compatible est visible. | — | — | — | — | — | V observe six substitutions sur HANO. Trois usages suivants distinguent les deux occupants dans le modèle. |
 | C20 · Équivalence fonctionnelle | Deux formes différentes offrent la même interface observable. | — | 3 | 3 | 3 | 3 | SS15 L3 en 49 gestes. Sans extension à la charge, aucun trajet trouvé. Y compare les interfaces de commandes orientées. Une règle directe aussi informée égale le pilote. |
 | C21 · Composition | La sortie possible d’une opération correspond à l’entrée d’une autre. | — | — | — | — | — | U retrouve 30 préparations dépendantes de C21 et C28 sur HOLE et TEQU. Deux usages envisagés pour une clé dans KEYD. |
