@@ -30,7 +30,9 @@
 
 **[RS-06E · Payer l’accès à un test](rs06e/README.md)** · P32 compare le nombre de positions que l’on peut terminer à chaque échéance. Sept choix changent sur DICO. Six crédits en 52 gestes contre 56. Chaque retrait des trois preuves suspend la préférence. LP85 reste à 154. Le témoin direct informé fait aussi bien ici.
 
-**Objectif suivant · RS-06F** · Déclencher C13 à partir des issues distinctes prédites par les modèles compatibles pour une même commande disponible. Confronter les tests de groupe et les choix à effets conditionnels. Mesurer séparément les questions ouvertes, les changements de décision et le coût du retrait des preuves.
+**[RS-06F · Départager par le retour visible](rs06f/README.md)** · Un même calcul de C13 remplace deux critères locaux sur quatre parcours inchangés. Sur 640 essais appariés, retirer la prévision coûte 35 réussites, oublier la réponse en coûte 93. Parité avec E sur les 1 920 décisions conditionnelles.
+
+**Objectif suivant · RS-06G** · Sur LP85 L8, déterminer pourquoi SIC exécute 35 essais sans effet visible avant de réutiliser une compétence déjà acquise. Confronter la portée non éprouvée de C13 à la preuve d’une autre stratégie. Vérifier que la priorité change avec les preuves, préserver DICO et chercher un transfert hors du jeu de mise au point.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

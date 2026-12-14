@@ -26,7 +26,7 @@ Les [28 prédicats natifs](../../../src/sic/coherence-library.ts) existent. Les 
 | C10 · Progression | Un acquis est observable et il reste une obligation ouverte du même but. | — | — | Crédit final mesuré. Valeur d’un progrès intermédiaire à distinguer de la distance au but. |
 | C11 · Cohérence causale | Une intervention datée précède un changement observable dans le même intervalle. | Oui | — | Prédiction et retour liés. Sur X, les autres causes possibles restent à écarter. |
 | C12 · Cohérence temporelle | Une même transition de phase est observée deux fois à intervalles comparables. | — | — | Échéances qualifiées. Deux délais à état égal restent à comparer. |
-| C13 · Cohérence informationnelle | Deux modèles compatibles prédisent des observations différentes pour le même essai disponible. | Oui | 22 | 22 gestes modifiés par retrait dans I. Sur SS11 L8 la loi est identifiée au geste 4 au lieu de 9. Quatre gestes supplémentaires jusqu’au crédit. |
+| C13 · Cohérence informationnelle | Deux modèles compatibles prédisent des observations différentes pour le même essai disponible. | Oui | 22 | 22 gestes modifiés par retrait dans I. [06F](rs06f/README.md) réunit deux critères. 23 choix locaux changent sur DICO au retrait. Sur SS11 L8 la loi est identifiée au geste 4 au lieu de 9. Quatre gestes supplémentaires jusqu’au crédit. |
 | C14 · Cohérence du but | Un but présumé présente au moins deux contraintes distinctes. | — | — | X conserve trois paires sur SS15 et distingue celle qui réapparaît. But inconnu à confirmer. |
 | C15 · Consensus | Deux modèles encore possibles recommandent indépendamment le même geste. | — | — | Les copies de preuves peuvent être regroupées. Accord indépendant et décisif à montrer. |
 | C16 · Réciprocité | Un effet orienté de A vers B a été observé et B peut agir en retour. | — | — | Inversion des rôles en simulation. Asymétrie à tester sur un autre jeu. |
@@ -65,6 +65,8 @@ Les [expériences appariées](rs06a/README.md) de P29 et les révisions de P26 p
 [RS-06D](rs06d/README.md) éprouve P07 sur les deux jeux où SIC a exécuté des essais de cette famille. Mémoriser le groupe de la commande change 19 choix sur DICO et ramène le parcours de 71 à 56 gestes. LP85 reste à 154. Le remplacement du calcul de séparation est neutre. Ni le gain sur un second jeu ni une nouvelle activation autonome de la BCA ne sont établis.
 
 [RS-06E](rs06e/README.md) relie P32 aux observations de L1. Sur DICO, 22 comparaisons et sept changements réduisent le parcours de 56 à 52 gestes. Les 66 retraits isolent les trois preuves. LP85 ne déclenche pas cette comparaison. La règle directe informée égale le choix sur ce cas.
+
+[RS-06F](rs06f/README.md) éprouve C13 et P01 sur quatre jeux qui conservent 26 crédits en 240 gestes. Dans les 640 essais de laboratoire sur Les Relais et La Réserve, la projection des suites et la mémoire du modèle donnent 640 réussites. Sans projection conditionnelle, il en reste 605. Sans mémoire, 547. Le double retrait laisse 500 réussites. La parité avec le calcul spécialisé est vérifiée sur les 1 920 décisions du parcours adaptatif.
 
 ## Critère de décision pour la suite
 
