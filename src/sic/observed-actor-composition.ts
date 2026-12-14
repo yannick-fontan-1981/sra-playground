@@ -1,4 +1,4 @@
-import { diagonalAperture } from './visible-reflection.ts';
+import { diagonalAperture, outlinedAperture } from './visible-reflection.ts';
 import {composeAccess,carries,type Access} from './coherence-access.ts';
 import {explainSuccess,otherSituations,type Explanation,type Application} from './coherence-transfer.ts';
 import {disputeFor,type Dispute,type CoherenceClaim} from './coherence-library.ts';
@@ -21,7 +21,7 @@ import {
   relayControlWeighted,
   relayGateClosed,
   relayPlatformAvailable,
-  relayReflectionTargets,
+  relayReflectionTargets, projectRelayReflection,
   relayTransitionKey,
   relayTranslationIndependentOfGate,
   type RelayModel,
@@ -243,7 +243,7 @@ type LoadHeldGate = {
   sourceActor: number;
   retained?: string;
 };
-import { startMotionStudy, motionCell, nextMotion, admitMotion, checkMotion, recordMotion, type MotionInstruction, type MotionStudy } from './motion-study.ts';
+import { startMotionStudy, motionCell, nextMotion, relayProjectionTrial, admitMotion, checkMotion, recordMotion, type MotionInstruction, type MotionStudy } from './motion-study.ts';
 
 import {loadHandlePolicy,type HandlePolicy} from '../logos-engine/v6-handle.ts';
 import {startHandles,nextHandles,recordHandle,handleGuard,handleCheck,type HandleStep,type HandleStudy} from './handle-study.ts';
@@ -1448,21 +1448,14 @@ function walks(scene: Scene, h: History, actor: Actor, bodies?:ReadonlySet<Cell>
   return paths;
 }
 
-function transferTarget(scene: Scene, source: Cell, mirror: Cell, [first,second]: Point[]) {
-  const [x,y]=point(source), [u,v]=point(mirror);
-  for(const [into,out] of [[first!,second!],[second!,first!]] as const) {
-    const length = (x-u)*into[0]+(y-v)*into[1];
-    if (length<1 || x!==u+into[0]*length || y!==v+into[1]*length) continue;
-    let origin=mirror, destination=mirror, possible=true;
-    for(let i=0;i<length;i++){
-      origin=next(origin,into);
-      destination=next(destination,out);
-      const aperture=scene.tiles.get(origin), landing=scene.tiles.get(destination);
-      if (!aperture || !landing || aperture.object || landing.object || (origin!==source && scene.actors.some(actor=>actor.cell===origin))
-        || scene.actors.some(actor=>actor.cell===destination)) {possible=false;break;}
-    }
-    if(possible) return destination;
+function transferTarget(scene: Scene, source: Cell, mirror: Cell, arms: Point[]) {
+  const path=projectedLane(mirror,source,arms);
+  if(!path)return;
+  for(const cell of path.lane) {
+    const tile=scene.tiles.get(cell);
+    if(!tile || tile.object || (cell!==source && scene.actors.some(actor=>actor.cell===cell)))return;
   }
+  return path.destination;
 }
 
 function gateMark(pixels: number[], pitch: number, floor: number) {
@@ -1538,36 +1531,38 @@ function learnProbedCargo(h: History, before: Scene, after: Scene, step: Step, e
 
 const background = (tile: Tile | undefined, shape: Shape) => !tile || tile.uniform&&tile.pixels[0]===shape.backing;
 
-function rays(placement: Cell, stance: Cell, destination: Cell, axes: Point[]) {
+function projectedLane(placement: Cell, stance: Cell, axes: Point[]) {
   const length=distance(placement,stance);
-  for(const [a,b] of [[axes[0]!,axes[1]!],[axes[1]!,axes[0]!]] as const){
-    const projected:Cell[]=[];
+  if(!length)return;
+  for(const [a,b] of [[axes[0]!,axes[1]!],[axes[1]!,axes[0]!]] as const) {
+    const lane:Cell[]=[];
     let from=placement,to=placement;
     for(let k=0;k<length;k++){
       from=next(from,a);
       to=next(to,b);
-      projected.push(from,to);
+      lane.push(from,to);
     }
-    if(from===stance&&to===destination&&length) return projected;
+    if(from===stance)return {lane,destination:to};
   }
-  return null;
+}
+
+function rays(placement: Cell, stance: Cell, destination: Cell, axes: Point[]) {
+  const path=projectedLane(placement,stance,axes);
+  return path?.destination===destination ? path.lane : null;
 }
 
 function controlRay(scene: Scene,h: History,source: Cell,reflector: Cell,arms: Point[]): Cell | undefined {
-  for(const [incoming,outgoing] of [[arms[0]!,arms[1]!],[arms[1]!,arms[0]!]] as const){
-    const span=distance(source,reflector);
-    if(!span||key([point(reflector)[0]+incoming[0]*span,point(reflector)[1]+incoming[1]*span])!==source)continue;
-    const destination=key([point(reflector)[0]+outgoing[0]*span,point(reflector)[1]+outgoing[1]*span]);
-    const lane=rays(reflector,source,destination,arms)!;
-    if(lane.some(cell=>{
-      if(cell===source)return false;
-      const tile=scene.tiles.get(cell);
-      return background(tile,h.shape!)||portable(tile)||tile?.gate?.open===false||scene.actors.some(actor=>actor.cell===cell)
-        || tile?.plateAccent!==null&&!tile?.plate;
-    }))continue;
-    const target=scene.tiles.get(destination);
-    if(target?.passable||target?.uniform||supported(scene,h,destination)||scene.goals.includes(destination))return destination;
-  }
+  const path=projectedLane(reflector,source,arms);
+  if(!path)return;
+  const {lane,destination}=path;
+  if(lane.some(cell=>{
+    if(cell===source)return false;
+    const tile=scene.tiles.get(cell);
+    return background(tile,h.shape!)||portable(tile)||tile?.gate?.open===false||scene.actors.some(actor=>actor.cell===cell)
+      || tile?.plateAccent!==null&&!tile?.plate;
+  }))return;
+  const target=scene.tiles.get(destination);
+  if(target?.passable||target?.uniform||supported(scene,h,destination)||scene.goals.includes(destination))return destination;
 }
 
 function observedProjection(scene: Scene,h: History,cell:Cell) {
@@ -4436,6 +4431,36 @@ function measuredGroundFloor(scene:Scene,h:History):number[] {
     ||scene.actors.some(actor=>actor.cell===cell))?[encode(cell)]:[]);
 }
 
+// Re-read the scene with the witnessed contour. The relay reader supplies
+// its own occupants and path. Do not install a trial model in its history.
+function projectedReplacement(study:MotionStudy,h:History,o:NativeObservation,rows:NativeRows,remaining:number) {
+  const c=study.corner, memory=study.projection, shape=h.shape;
+  if(!shape||!c||!memory?.replacement||c.exchange===undefined||c.observed!==memory.after||
+    c.tested!==memory.replacement.after||c.trigger!==memory.input||memory.replacement.subject!=='load'||
+    !study.proofs[c.exchange]?.length||!study.proofs[c.exchange]!.every(ref=>memory.replacement!.proofs.includes(ref)))return;
+  const local:History={...h,projectionInk:c.contour,plates:[...new Set([...h.plates,...study.plates.map(decodeCell)])]};
+  const scene=decode(rows,shape,local);
+  if(!scene||shape.inks.some(ink=>!scene.actors.some(a=>a.ink===ink)))return;
+  const pivot=decodeCell(c.pivot),tile=scene.tiles.get(pivot);
+  if(!tile||tile.pixels.join()!==c.pixels.join())return;
+  const axes=outlinedAperture(tile.pixels,shape.pitch,shape.floor);
+  if(!axes||axes.map(toAxis).join()!==c.arms.join())return;
+  tile.mirror=axes;
+  const reflectors=relayReflectors(scene);
+  if(reflectors.length!==1)return;
+  const source=decodeCell(memory.to), destination=controlRay(scene,local,source,pivot,axes);
+  if(!destination||!observedProjection(scene,local,destination)||!scene.tiles.get(source)?.object)return;
+  const floor=[...scene.tiles].flatMap(([key,t])=>!background(t,shape)&&!t.gate?[encode(key)]:[]);
+  local.relayField={floor,water:[],waterInks:{},plate:null,gates:[],arms:reflectors.map(r=>r.arms),goals:scene.goals.map(encode)};
+  const pose=relayPose(scene,local);
+  if(!pose)return;
+  const model:RelayModel={...local.relayField,floor:new Set(floor),water:new Set(),controls:[],capacity:[],
+    nearestReflection:true,trigger:c.trigger};
+  const projected=projectRelayReflection(model,pose,shape.inks.indexOf(scene.active.ink));
+  if(!projected||projected.projected[0]!==encode(destination))return;
+  return relayProjectionTrial(study,o,rows,remaining,projected);
+}
+
 function matchingMeasuredGround(scene:Scene,h:History,field:RelayField):boolean {
   const floor=measuredGroundFloor(scene,h);
   return floor.length===field.floor.length&&floor.every((cell,index)=>cell===field.floor[index]);
@@ -7232,16 +7257,17 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       if(h.study&&!h.study.suspended){
         const study=h.study;
         const trial=await nextMotion(study,o,rows,remaining,execution);
-        if(trial){
+        const sequence=trial??projectedReplacement(study,h,o,rows,remaining);
+        if(sequence){
           const active=study.inks[study.position.active]!;
           const evidence=[...new Set([o.observation_ref,study.initial,...study.proofs.flat(),
-            ...(trial[0]?.corner?.refs??[]),...(study.corner?.tested?[study.corner.tested]:[]),
+            ...(sequence[0]?.reuse?.refs??[]),...(sequence[0]?.corner?.refs??[]),...(study.corner?.tested?[study.corner.tested]:[]),
             ...(study.inherited?[study.inherited,...study.directions]:[]),
             ...(study.gates??[]).flatMap(g=>[...(g.group?.proofs??[]),...(g.opened?[g.opened]:[]),...(g.closed?[g.closed]:[])]),
             ...(study.surfaces??[]).flatMap(s=>s.crossed?[s.crossed]:[]),...(study.occluded?[study.occluded]:[]),...(study.later?[study.later.source]:[]),...(study.reflection?[study.reflection]:[])])];
-          const kind=study.pending||trial[0]!.contrast?'compare_visible_motion_hypotheses':'bring_actors_to_joint_destinations';
+          const kind=study.pending||sequence[0]!.contrast?'compare_visible_motion_hypotheses':'bring_actors_to_joint_destinations';
           const steps:Step[]=[];
-          for(const motion of trial){
+          for(const motion of sequence){
             const action=motion.selection?address(motionCell(motion.to),shape):command(motion.input);
             if(h.rejectedLossChoices?.includes(materialChoice(o,action)))break;
             const step:Step & {point_binding?:unknown}={motion,action,from:motionCell(motion.from),actor:active,

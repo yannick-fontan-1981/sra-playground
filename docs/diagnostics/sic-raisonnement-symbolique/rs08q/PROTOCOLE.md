@@ -1,0 +1,7 @@
+# RS-08Q · Réemploi après changement de lecteur
+
+Base 294154383. Au geste 46 de SS15 L4, le lecteur de mouvement a déjà mesuré une projection d’acteur sur un contour puis un échange avec une charge au travers du même pivot. Il ne trouve plus de trajet vers le troisième appui. La relecture indépendante des pixels classe le contour apparu ensuite comme objet et ne reconnaît aucun pivot. Comme dans la partie de référence, la couverture coopérative propose de sélectionner l’autre acteur.
+
+Hypothèse transférable à éprouver avant de choisir un autre contrôleur. Une charge qui prend la place de l’acteur lors de l’échange pourrait emprunter la même projection dans l’autre sens. L’axe stable, le contour, la permutation des occupants et l’interface doivent être retrouvés séparément. Une charge immobile, un autre déplacement ou un pivot modifié infirmerait cette extension. Une ouverture de la porte reste une autre question.
+
+Vérifier sur les observations publiques qui justifient chaque liaison. Comparer le lecteur antérieur, le réemploi de la seule projection et le réemploi conjoint avec retrait de chaque source et des questions nécessaires. Distinguer les rôles attestés de l’essai proposé. Deux transformations de la scène, ambiguïté et contre-exemple. Comparer les crédits, séries et répétitions sur le même panel depuis L1. Réserver tout crédit aux exécutions natives autonomes. Éviter une nouvelle exécution du témoin.

@@ -6,6 +6,7 @@ import {
   type CornerStudy,
   type CornerTest,
 } from './motion-corner.ts';
+import { trackProjection, reuseProjection, type ProjectionMemory } from './inner-voice-projection.ts';
 import type { NativeExecution, NativeObservation, NativeRows } from '../logos-engine/v6-native-types.ts';
 import {
   coveredMotionSite,
@@ -70,6 +71,7 @@ export type MotionInstruction = {
   trial?: ReleaseTrial;
   pressure?: PressureTest;
   corner?: CornerTest;
+  reuse?: { reader: 'motion' | 'relay'; refs: string[] };
   from: number;
   to: number;
 };
@@ -100,6 +102,7 @@ export type MotionStudy = {
   pending?: Intent;
   reflection?: string;
   corner?: CornerStudy;
+  projection?: ProjectionMemory;
   rejectedCorner?: string;
   occluded?: string;
   suspended?: true;
@@ -428,6 +431,43 @@ export async function nextMotion(
       return attempt ? [attempt] : undefined;
     }
   }
+  return issueMotion(m, o, rows, remaining, model, route);
+}
+
+// The relay reader supplies its own visible state and target. Reconcile them
+// with the prior measurement before issuing the same guarded experiment.
+export function relayProjectionTrial(
+  m: MotionStudy,
+  o: NativeObservation,
+  rows: NativeRows,
+  remaining: number,
+  step: RelayStep,
+) {
+  if (
+    !m.projection?.replacement ||
+    m.suspended ||
+    m.pending ||
+    remaining < 1 ||
+    m.latest !== o.observation_ref ||
+    step.actor !== m.position.active ||
+    step.action !== m.projection.input ||
+    !step.projected.length ||
+    motionOutcome(step.before, step.actor) !== pose(m.position) ||
+    !gateMatches(m, step.before, rows)
+  )
+    return;
+  return issueMotion(m, o, rows, remaining, undefined, [step]);
+}
+function issueMotion(
+  m: MotionStudy,
+  o: NativeObservation,
+  rows: NativeRows,
+  remaining: number,
+  model: RelayModel | undefined,
+  route: RelayStep[] | undefined,
+) {
+  const source = o.observation_ref,
+    { active, state } = m.position;
   const actor = m.pending?.actor ?? route![0]!.actor;
   const steps: MotionInstruction[] = [];
   if (actor !== active) {
@@ -454,13 +494,18 @@ export async function nextMotion(
     if (!o.available_action_refs.includes(input)) break;
     const reflected =
       input === (m.corner?.trigger ?? 'ACTION5')
-        ? projectRelayReflection({ ...model, trigger: input }, before, actor)
+        ? model
+          ? projectRelayReflection({ ...model, trigger: input }, before, actor)
+          : step
         : undefined;
     if (
       input === (m.corner?.trigger ?? 'ACTION5') &&
       (!reflected || i || !contours(m, rows, reflected.projected))
     )
       break;
+    const reuse =
+      reflected && m.projection?.replacement ? reuseProjection(m.projection, reflected, source) : undefined;
+    if (reflected && m.projection?.replacement && !reuse) break;
     const forecasts = reflected
       ? [
           { model: 'inert', outcome: motionOutcome(before, actor) },
@@ -496,6 +541,7 @@ export async function nextMotion(
       input,
       ...(trial ? { trial } : {}),
       ...(pressure ? { pressure } : {}),
+      ...(reuse ? { reuse: { reader: model ? ('motion' as const) : ('relay' as const), refs: reuse } } : {}),
       before: motionOutcome(before, actor),
       expected,
       selection: false,
@@ -516,7 +562,7 @@ export async function nextMotion(
   return steps.length ? steps : undefined;
 }
 function testedPressure(s: MotionInstruction, observed: string) {
-  return s.corner && observed !== s.expected ? undefined : s.pressure;
+  return (s.corner || s.reuse) && observed !== s.expected ? undefined : s.pressure;
 }
 export function checkMotion(m: MotionStudy, s: MotionInstruction, rows: NativeRows, won: boolean) {
   if (won) return { matched: true, seal_prefix: true, reason: 'official_boundary' };
@@ -694,7 +740,7 @@ export function recordMotion(
     } else if (s.targets.length) {
       if (kept.includes('reflect')) m.reflection = after;
       else {
-        delete m.reflection;
+        if (!s.reuse) delete m.reflection;
         m.suspended = true;
       }
     } else if (kept.length && kept.length < m.candidates[s.actor]!.length) {
@@ -730,6 +776,24 @@ export function recordMotion(
         delete gate.opened;
       }
     }
+  if (!m.suspended) {
+    const next = trackProjection(
+      m.projection,
+      m.position.state,
+      p.state,
+      s.input,
+      s.targets,
+      before,
+      after,
+      s.corner?.kind === 'turn'
+        ? s.corner.refs
+        : m.candidates[s.actor]?.[0] === 'exchange'
+          ? m.proofs[s.actor]!
+          : [],
+    );
+    if (next) m.projection = next;
+    else delete m.projection;
+  }
   m.position = { state: p.state, active: p.active };
   m.latest = after;
 }
