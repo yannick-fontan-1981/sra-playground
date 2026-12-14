@@ -1,0 +1,279 @@
+{
+  "results": [
+    {
+      "question": "À T295, avais-tu déjà gagné ?",
+      "status": "grounded",
+      "subjects": [
+        "niveau"
+      ],
+      "answers": [
+        {
+          "subject": "niveau",
+          "value": "The reflector held the mark alone and the passage stayed open. I still need to reach the destinations.",
+          "at": 295,
+          "kind": "observed",
+          "source": "iv04/ss10.json#295",
+          "requires": []
+        }
+      ]
+    },
+    {
+      "question": "Au geste 295, le crédit était-il acquis ?",
+      "status": "grounded",
+      "subjects": [
+        "niveau"
+      ],
+      "answers": [
+        {
+          "subject": "niveau",
+          "value": "The reflector held the mark alone and the passage stayed open. I still need to reach the destinations.",
+          "at": 295,
+          "kind": "observed",
+          "source": "iv04/ss10.json#295",
+          "requires": []
+        }
+      ]
+    },
+    {
+      "question": "À T301, avais-tu déjà gagné ?",
+      "status": "grounded",
+      "subjects": [
+        "niveau"
+      ],
+      "answers": [
+        {
+          "subject": "niveau",
+          "value": "The reflector held the mark alone and the passage stayed open. I still need to reach the destinations.",
+          "at": 295,
+          "kind": "observed",
+          "source": "iv04/ss10.json#295",
+          "requires": []
+        },
+        {
+          "subject": "niveau",
+          "value": "The piece landed on the outline. The destination test is still open.",
+          "at": 301,
+          "kind": "observed",
+          "source": "iv04/ss10.json#301",
+          "requires": []
+        }
+      ]
+    },
+    {
+      "question": "Au geste 301, le crédit était-il acquis ?",
+      "status": "grounded",
+      "subjects": [
+        "niveau"
+      ],
+      "answers": [
+        {
+          "subject": "niveau",
+          "value": "The reflector held the mark alone and the passage stayed open. I still need to reach the destinations.",
+          "at": 295,
+          "kind": "observed",
+          "source": "iv04/ss10.json#295",
+          "requires": []
+        },
+        {
+          "subject": "niveau",
+          "value": "The piece landed on the outline. The destination test is still open.",
+          "at": 301,
+          "kind": "observed",
+          "source": "iv04/ss10.json#301",
+          "requires": []
+        }
+      ]
+    },
+    {
+      "question": "À T307, avais-tu déjà gagné ?",
+      "status": "grounded",
+      "subjects": [
+        "niveau"
+      ],
+      "answers": [
+        {
+          "subject": "niveau",
+          "value": "The reflector held the mark alone and the passage stayed open. I still need to reach the destinations.",
+          "at": 295,
+          "kind": "observed",
+          "source": "iv04/ss10.json#295",
+          "requires": []
+        },
+        {
+          "subject": "niveau",
+          "value": "The piece landed on the outline. The destination test is still open.",
+          "at": 301,
+          "kind": "observed",
+          "source": "iv04/ss10.json#301",
+          "requires": []
+        },
+        {
+          "subject": "niveau",
+          "value": "The game credited the level. The exact winning condition may still be unknown.",
+          "at": 307,
+          "kind": "observed",
+          "source": "iv04/ss10.json#307",
+          "requires": []
+        }
+      ]
+    },
+    {
+      "question": "Au geste 307, le crédit était-il acquis ?",
+      "status": "grounded",
+      "subjects": [
+        "niveau"
+      ],
+      "answers": [
+        {
+          "subject": "niveau",
+          "value": "The reflector held the mark alone and the passage stayed open. I still need to reach the destinations.",
+          "at": 295,
+          "kind": "observed",
+          "source": "iv04/ss10.json#295",
+          "requires": []
+        },
+        {
+          "subject": "niveau",
+          "value": "The piece landed on the outline. The destination test is still open.",
+          "at": 301,
+          "kind": "observed",
+          "source": "iv04/ss10.json#301",
+          "requires": []
+        },
+        {
+          "subject": "niveau",
+          "value": "The game credited the level. The exact winning condition may still be unknown.",
+          "at": 307,
+          "kind": "observed",
+          "source": "iv04/ss10.json#307",
+          "requires": []
+        }
+      ]
+    }
+  ],
+  "protection": {
+    "status": "grounded",
+    "subjects": [
+      "reflet"
+    ],
+    "answers": [
+      {
+        "subject": "reflet",
+        "value": "The next plan relies on the passage staying open without the departing piece.",
+        "at": 296,
+        "kind": "observed",
+        "source": "iv04/ss10.json#296",
+        "requires": [
+          "iv04/ss10.json#295"
+        ]
+      }
+    ]
+  },
+  "clarify": {
+    "status": "clarify",
+    "subjects": [
+      "A",
+      "B"
+    ],
+    "answers": []
+  },
+  "corrections": [
+    {
+      "index": 0,
+      "before": {
+        "status": "grounded",
+        "subjects": [
+          "A"
+        ],
+        "answers": [
+          {
+            "subject": "A",
+            "value": "passage",
+            "at": 1,
+            "kind": "observed",
+            "source": "A#1",
+            "requires": []
+          }
+        ]
+      },
+      "question": {
+        "scope": "simulation",
+        "through": 4,
+        "relation": "protection",
+        "subject": "B"
+      },
+      "after": {
+        "status": "grounded",
+        "subjects": [
+          "B"
+        ],
+        "answers": [
+          {
+            "subject": "B",
+            "value": "aucun appui attesté",
+            "at": 1,
+            "kind": "observed",
+            "source": "B#1",
+            "requires": []
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "before": {
+        "status": "tentative",
+        "subjects": [
+          "A"
+        ],
+        "answers": [
+          {
+            "subject": "A",
+            "value": "retrait du dernier appui sous dépendance exclusive",
+            "at": 2,
+            "kind": "conditional",
+            "source": "A#2",
+            "requires": [
+              "A#1"
+            ]
+          }
+        ]
+      },
+      "question": {
+        "scope": "simulation",
+        "through": 4,
+        "relation": "counterfactual",
+        "subject": "B"
+      },
+      "after": {
+        "status": "unknown",
+        "subjects": [],
+        "answers": []
+      }
+    }
+  ],
+  "conflict": {
+    "status": "disagreement",
+    "subjects": [
+      "salle"
+    ],
+    "answers": [
+      {
+        "subject": "salle",
+        "value": "libre",
+        "at": 1,
+        "kind": "declared",
+        "source": "déclaration-1",
+        "requires": []
+      },
+      {
+        "subject": "salle",
+        "value": "réservée",
+        "at": 2,
+        "kind": "declared",
+        "source": "déclaration-2",
+        "requires": []
+      }
+    ]
+  }
+}
