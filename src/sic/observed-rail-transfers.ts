@@ -1,3 +1,4 @@
+import { continuity, responses, type Influence } from './interaction-questions.ts';
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
@@ -128,8 +129,17 @@ function findBoard(rows: NativeRows, known?: Grid): Board | null {
 // same geometry as record(). No planning or future command enters this read.
 export { findBoard as readRailReturnBoard };
 
-function moves(board: Board): Move[] {
-  const rail = new Set(board.rails.map(key));
+// Normalise horizontal contacts left to right. Every segment has two
+// distinct boundaries. Direction of travel is chosen separately.
+function track(source: string, board: Board) {
+  const links = continuity(source, board.rails.map(cell => ({
+    id: key(cell), start: key(cell), end: key({ row: cell.row, col: cell.col + 1 }),
+  })));
+  const connected = new Set(links.map(q => q.probe[2]!));
+  return { links, connected };
+}
+
+function moves(board: Board, connected: ReadonlySet<string>): Move[] {
   const occupied = (cell: Cell) => board.trains.some(t => t.row === cell.row && t.col <= cell.col && cell.col < t.col + t.length);
   return board.rails.flatMap(button => {
     if (occupied(button)) return [];
@@ -138,7 +148,7 @@ function moves(board: Board): Move[] {
       const col = button.col < train.col ? button.col : button.col - train.length + 1;
       const first = Math.min(train.col, col), last = Math.max(train.col, col) + train.length - 1;
       for (let j = first; j <= last; j++) {
-        if (!rail.has(key({ row: train.row, col: j })) || (j < train.col || j >= train.col + train.length) && occupied({ row: train.row, col: j })) return [];
+        if (j > first && !connected.has(key({ row: train.row, col: j })) || (j < train.col || j >= train.col + train.length) && occupied({ row: train.row, col: j })) return [];
       }
       return [{ train: i, rail: button, col, travel: Math.abs(col - train.col) }];
     }).sort((a, b) => a.travel - b.travel);
@@ -235,7 +245,7 @@ function transferRank(start: Board) {
 
 type RouteNode = { board: Board; path: Move[] };
 
-async function planTransfers(start: Board, execution?: NativeExecution): Promise<Route | null> {
+async function planTransfers(start: Board, connected: ReadonlySet<string>, execution?: NativeExecution): Promise<Route | null> {
   if (!start.trains.some(train => train.bays.some(bay => bay.slot))) return null;
   const rank = transferRank(start), frontier = new Map<number, RouteNode[]>(), bestDepth = new Map<string, number>();
   const maxDepth = Math.min(12, execution?.remainingLevelActions ?? Infinity);
@@ -255,7 +265,7 @@ async function planTransfers(start: Board, execution?: NativeExecution): Promise
     const { board, path } = bucket.pop()!;
     if (!bucket.length) frontier.delete(priority);
     if (path.length >= maxDepth) continue;
-    for (const move of moves(board)) {
+    for (const move of moves(board, connected)) {
       const prediction = project(board, move);
       if (!prediction) continue;
       const route = [...path, move];
@@ -433,10 +443,31 @@ function observeCompletedTransfer({ grid, projection }: Proposal, first: NativeR
   });
 }
 
+// Bind both ends to observed changes on a single arm. A carrier can
+// move but cannot pass another carrier on the same rail.
+export function observedExchanges(before: Board, after: Board): Influence[] {
+  if (before.trains.length !== after.trains.length || before.trains.some((t, i) =>
+    t.row !== after.trains[i]!.row || t.length !== after.trains[i]!.length)) return [];
+  function atBay(row: number, col: number) {
+    const i = after.trains.findIndex(t => t.row === row && col > t.col && col <= t.col + t.bays.length);
+    if (i < 0) return null;
+    const j = col - after.trains[i]!.col - 1;
+    return { id: 'train/' + i, prior: before.trains[i]!.bays[j]?.box, now: after.trains[i]!.bays[j]?.box };
+  }
+  return after.arms.flatMap(({ row, col, dy }) => {
+    const a = atBay(row - dy, col), b = atBay(row + dy, col);
+    if (!a?.prior || a.now !== null || b?.prior !== null || b.now !== a.prior) return [];
+    if (!before.arms.some(arm => arm.col === col && arm.row === row && arm.dy === dy)) return [];
+    return [{ from: a.id, to: b.id }];
+  });
+}
+
+type Exchange = { ref: string; effects: Influence[] };
 export function createSicObservedRailTransfers(): NativeFamily<Proposal> {
   let witness: Witness | null = null;
   let stopped: number | null = null;
   let continuation: Route | null = null;
+  let exchange: Exchange | null = null;
   // Proof metadata only: it never decides which route is retained or executed.
   let continuationEvidence: string | null = null;
   function learn(before: NativeObservation, after: NativeObservation, command: NativeCommand, rows: NativeRows) {
@@ -444,7 +475,7 @@ export function createSicObservedRailTransfers(): NativeFamily<Proposal> {
     const board = findBoard(rows, witness?.grid);
     if (!board) return;
     const { grid } = board, { x, y } = command.data;
-    if (typeof x !== 'number' || typeof y !== 'number' || !moves(board).some(({ rail }) =>
+    if (typeof x !== 'number' || typeof y !== 'number' || !moves(board, track(before.observation_ref, board).connected).some(({ rail }) =>
       rail.col === Math.floor((x - grid.x) / grid.pitch) && rail.row === Math.floor((y - grid.y) / grid.pitch))) return;
     const previous = witness?.epoch === before.level_epoch ? witness : null;
     witness = { epoch: after.level_epoch, grid, wins: (previous?.wins ?? 0) + 1,
@@ -453,6 +484,7 @@ export function createSicObservedRailTransfers(): NativeFamily<Proposal> {
   return {
     id: observedRailTransfersId,
     observePublicOutcome(before, after, command, rows) {
+      exchange = null;
       continuation = null;
       continuationEvidence = null;
       learn(before, after, command, rows);
@@ -462,14 +494,17 @@ export function createSicObservedRailTransfers(): NativeFamily<Proposal> {
         || remaining < 1 || !observation.available_action_refs.includes('ACTION6')) return null;
       const board = findBoard(rows, witness.grid);
       if (!board) return null;
-      const available = moves(board);
+      const network = track(observation.observation_ref, board);
+      const available = moves(board, network.connected);
+      const reciprocal = exchange?.ref === observation.observation_ref
+        ? responses(exchange.ref, exchange.effects, available.map(move => 'train/' + move.train)) : [];
       const retained = nextOnRoute(board, available, continuation);
       const options = available.flatMap(move => {
         const prediction = project(board, move);
         return prediction ? [{ move, prediction }] : [];
       });
       const immediate = !retained && options.filter(({ prediction }) => prediction.exposed || prediction.filled).sort(compareRailEffects)[0];
-      const choice: Choice | null = retained || immediate || nextOnRoute(board, available, await planTransfers(board, execution));
+      const choice: Choice | null = retained || immediate || nextOnRoute(board, available, await planTransfers(board, network.connected, execution));
       if (!choice) return null;
       const selection: RailSelection = retained ? 'retained' : immediate ? 'immediate' : 'preparation';
       const { move, prediction, continuation: next } = choice, { grid } = board, point = at(grid, move.rail), [x, y] = point;
@@ -496,7 +531,7 @@ export function createSicObservedRailTransfers(): NativeFamily<Proposal> {
       const effect = railTransferEvidence(board, choice);
       const sourceFacts = retainedRailChoiceFacts(choice, board, selection, options, effect, continuationEvidence);
       const sourceChoice = railTransferChoice(sourceFacts, evidence);
-      return { status: 'proposed', kind: observedRailTransfersId, actions, move, grid, projection: prediction, needId: need.id,
+      return { status: 'proposed', kind: observedRailTransfersId, actions, move, grid, reciprocal, projection: prediction, needId: need.id,
         ...(effect ? { effect } : {}),
         ...(next ? { continuation: next } : {}),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
@@ -521,6 +556,7 @@ export function createSicObservedRailTransfers(): NativeFamily<Proposal> {
       return { matched, seal_prefix: true, reason: matched ? 'rail_and_transfer_projection_confirmed' : 'transfer_projection_contradicted' };
     },
     record(before, after, command, first, second, proposal, _index, frames) {
+      exchange = null;
       continuation = null;
       continuationEvidence = null;
       const { transfers, filled, exposed } = proposal.projection;
@@ -541,6 +577,9 @@ export function createSicObservedRailTransfers(): NativeFamily<Proposal> {
         return { events: [], resolutionObservation, reviewEvidence: 'The settled board did not match the projected train and load positions.' };
       }
       if (witness?.epoch === after.level_epoch) {
+        const prior = transfers ? findBoard(first, proposal.grid) : null;
+        const effects = prior ? observedExchanges(prior, board) : [];
+        if (effects.length) exchange = { ref: after.observation_ref, effects };
         continuation = proposal.continuation ?? null;
         continuationEvidence = continuation ? after.observation_ref : null;
         witness = { ...witness, evidence: [...witness.evidence.slice(-4), after.observation_ref] };
@@ -560,8 +599,9 @@ export function createSicObservedRailTransfers(): NativeFamily<Proposal> {
         : transfers ? 'The train and transferred loads reached their projected positions.'
           : 'The train reached its projected position and each load stayed in the same place on its train.' };
     },
-    state: () => ({ witness, stopped, continuation, continuationEvidence }),
+    state: () => ({ witness, stopped, continuation, continuationEvidence, ...(exchange ? { exchange } : {}) }),
     restore(value) {
+      exchange = structuredClone((value.exchange as Exchange | undefined) ?? null);
       witness = structuredClone((value.witness as Witness | undefined) ?? null);
       stopped = (value.stopped as number | undefined) ?? null;
       continuation = structuredClone((value.continuation as Route | undefined) ?? null);

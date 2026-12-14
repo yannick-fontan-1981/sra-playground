@@ -64,7 +64,9 @@
 
 **[RS-06V · Ressources](rs06v/README.md)** · C04, C06, C18 et C19 sur HANO, SB26 et RECR. 88 conservations et 64 compensations vérifiées. Six substitutions observées sur un même contact. 18 crédits inchangés en 237 gestes.
 
-**Priorité · RS-06W** · [Lot des interactions](rs06t/LOTS.md). Déclencher C05, C16, C17 et C22 à partir de contacts et de transitions mesurées. Distinguer la réponse locale de la propagation et mesurer ce que rétablit réellement une opération inverse.
+**[RS-06W · Interactions](rs06w/README.md)** · C05 reprend le calcul de continuité des rails sur 1 060 options de GARE. C16 confronte huit attentes de réciprocité. Les trois inversions de SKBN sous C17 restaurent la position de l’acteur seul. C22 distingue poussée envisagée et transmission observée.
+
+**Priorité · RS-06X** · [Lot des relations composées](rs06t/LOTS.md). Examiner C07, C12, C14, C15 et C23. Distinguer deux modèles réellement indépendants de deux formulations du même calcul et chercher les observations qui départagent les hypothèses.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 
