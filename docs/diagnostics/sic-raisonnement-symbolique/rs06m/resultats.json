@@ -1,0 +1,1277 @@
+{
+  "sha": "06eee9b9aede30df9666006a39d6e04581a64dba",
+  "run": 49333966734,
+  "reference": 49304076197,
+  "timing": {
+    "wall": 848,
+    "replaySeconds": 7210,
+    "peak": 19
+  },
+  "totals": {
+    "levels": 720,
+    "previous": 19632,
+    "current": 19568,
+    "delta": -64,
+    "reset": 5,
+    "undo": 0,
+    "priorReset": 5,
+    "priorUndo": 0,
+    "executed": 137,
+    "compared": 43,
+    "decisive": 42,
+    "selectedContrasts": 34,
+    "readableContrasts": 33,
+    "fixed": 10,
+    "differsFromFixed": 0
+  },
+  "levelChanges": {
+    "faster": 6,
+    "saved": 75,
+    "slower": 4,
+    "extra": 11,
+    "equal": 710
+  },
+  "coverage": {
+    "read": {
+      "games": 57,
+      "rules": [
+        "C01",
+        "C02",
+        "C08",
+        "C11",
+        "C13",
+        "C20",
+        "C24",
+        "C25"
+      ]
+    },
+    "proposed": {
+      "games": 10,
+      "rules": [
+        "C01",
+        "C02",
+        "C08",
+        "C11",
+        "C13",
+        "C20",
+        "C24",
+        "C25"
+      ]
+    },
+    "executed": {
+      "games": 10,
+      "rules": [
+        "C01",
+        "C02",
+        "C08",
+        "C11",
+        "C13",
+        "C20",
+        "C24",
+        "C25"
+      ]
+    },
+    "compared": {
+      "games": 6,
+      "rules": [
+        "C02",
+        "C08",
+        "C13",
+        "C20",
+        "C25"
+      ]
+    },
+    "decisive": {
+      "games": 6,
+      "rules": [
+        "C02",
+        "C08",
+        "C13",
+        "C20",
+        "C25"
+      ]
+    }
+  },
+  "changes": [
+    {
+      "code": "LP85",
+      "levels": 8,
+      "previous": 154,
+      "current": 109,
+      "delta": -45,
+      "firstChange": 6
+    },
+    {
+      "code": "DICO",
+      "levels": 6,
+      "previous": 71,
+      "current": 52,
+      "delta": -19,
+      "firstChange": 8
+    }
+  ],
+  "combinations": [
+    {
+      "rules": [
+        "C01",
+        "C02",
+        "C08",
+        "C11",
+        "C13",
+        "C24",
+        "C25"
+      ],
+      "commands": 84
+    },
+    {
+      "rules": [
+        "C08",
+        "C13",
+        "C25"
+      ],
+      "commands": 1
+    },
+    {
+      "rules": [
+        "C13"
+      ],
+      "commands": 46
+    },
+    {
+      "rules": [
+        "C13",
+        "C20"
+      ],
+      "commands": 3
+    },
+    {
+      "rules": [
+        "C02",
+        "C13"
+      ],
+      "commands": 3
+    }
+  ],
+  "rules": [
+    {
+      "id": "C01",
+      "label": "Correspondance",
+      "read": 831,
+      "readGames": 54,
+      "proposed": 84,
+      "proposedGames": 2,
+      "executed": 84,
+      "executedGames": 2,
+      "compared": 0,
+      "comparedGames": 0,
+      "decisive": 0,
+      "decisiveGames": 0,
+      "affected": ""
+    },
+    {
+      "id": "C02",
+      "label": "Complétude",
+      "read": 834,
+      "readGames": 54,
+      "proposed": 87,
+      "proposedGames": 3,
+      "executed": 87,
+      "executedGames": 3,
+      "compared": 3,
+      "comparedGames": 1,
+      "decisive": 3,
+      "decisiveGames": 1,
+      "affected": "CONN"
+    },
+    {
+      "id": "C03",
+      "label": "Symétrie",
+      "read": 0,
+      "readGames": 0,
+      "proposed": 0,
+      "proposedGames": 0,
+      "executed": 0,
+      "executedGames": 0,
+      "compared": 0,
+      "comparedGames": 0,
+      "decisive": 0,
+      "decisiveGames": 0,
+      "affected": ""
+    },
+    {
+      "id": "C04",
+      "label": "Conservation",
+      "read": 0,
+      "readGames": 0,
+      "proposed": 0,
+      "proposedGames": 0,
+      "executed": 0,
+      "executedGames": 0,
+      "compared": 0,
+      "comparedGames": 0,
+      "decisive": 0,
+      "decisiveGames": 0,
+      "affected": ""
+    },
+    {
+      "id": "C05",
+      "label": "Continuité",
+      "read": 0,
+      "readGames": 0,
+      "proposed": 0,
+      "proposedGames": 0,
+      "executed": 0,
+      "executedGames": 0,
+      "compared": 0,
+      "comparedGames": 0,
+      "decisive": 0,
+      "decisiveGames": 0,
+      "affected": ""
+    },
+    {
+      "id": "C06",
+      "label": "Exclusivité",
+      "read": 0,
+      "readGames": 0,
+      "proposed": 0,
+      "proposedGames": 0,
+      "executed": 0,
+      "executedGames": 0,
+      "compared": 0,
+      "comparedGames": 0,
+      "decisive": 0,
+      "decisiveGames": 0,
+      "affected": ""
+    },
+    {
+      "id": "C07",
+      "label": "Complémentarité",
+      "read": 0,
+      "readGames": 0,
+      "proposed": 0,
+      "proposedGames": 0,
+      "executed": 0,
+      "executedGames": 0,
+      "compared": 0,
+      "comparedGames": 0,
+      "decisive": 0,
+      "decisiveGames": 0,
+      "affected": ""
+    },
+    {
+      "id": "C08",
+      "label": "Dépendance",
+      "read": 85,
+      "readGames": 3,
+      "proposed": 85,
+      "proposedGames": 3,
+      "executed": 85,
+      "executedGames": 3,
+      "compared": 1,
+      "comparedGames": 1,
+      "decisive": 1,
+      "decisiveGames": 1,
+      "affected": "ONDE"
+    },
+    {
+      "id": "C09",
+      "label": "Utilité fonctionnelle",
+      "read": 0,
+      "readGames": 0,
+      "proposed": 0,
+      "proposedGames": 0,
+      "executed": 0,
+      "executedGames": 0,
+      "compared": 0,
+      "comparedGames": 0,
+      "decisive": 0,
+      "decisiveGames": 0,
+      "affected": ""
+    },
+    {
+      "id": "C10",
+      "label": "Progression",
+      "read": 0,
+      "readGames": 0,
+      "proposed": 0,
+      "proposedGames": 0,
+      "executed": 0,
+      "executedGames": 0,
+      "compared": 0,
+      "comparedGames": 0,
+      "decisive": 0,
+      "decisiveGames": 0,
+      "affected": ""
+    },
+    {
+      "id": "C11",
+      "label": "Cohérence causale",
+      "read": 84,
+      "readGames": 2,
+      "proposed": 84,
+      "proposedGames": 2,
+      "executed": 84,
+      "executedGames": 2,
+      "compared": 0,
+      "comparedGames": 0,
+      "decisive": 0,
+      "decisiveGames": 0,
+      "affected": ""
+    },
+    {
+      "id": "C12",
+      "label": "Cohérence temporelle",
+      "read": 0,
+      "readGames": 0,
+      "proposed": 0,
+      "proposedGames": 0,
+      "executed": 0,
+      "executedGames": 0,
+      "compared": 0,
+      "comparedGames": 0,
+      "decisive": 0,
+      "decisiveGames": 0,
+      "affected": ""
+    },
+    {
+      "id": "C13",
+      "label": "Cohérence informationnelle",
+      "read": 141,
+      "readGames": 10,
+      "proposed": 137,
+      "proposedGames": 10,
+      "executed": 137,
+      "executedGames": 10,
+      "compared": 43,
+      "comparedGames": 6,
+      "decisive": 42,
+      "decisiveGames": 6,
+      "affected": "CATR CONN DICO ONDE RECR UPST"
+    },
+    {
+      "id": "C14",
+      "label": "Cohérence du but",
+      "read": 0,
+      "readGames": 0,
+      "proposed": 0,
+      "proposedGames": 0,
+      "executed": 0,
+      "executedGames": 0,
+      "compared": 0,
+      "comparedGames": 0,
+      "decisive": 0,
+      "decisiveGames": 0,
+      "affected": ""
+    },
+    {
+      "id": "C15",
+      "label": "Consensus",
+      "read": 0,
+      "readGames": 0,
+      "proposed": 0,
+      "proposedGames": 0,
+      "executed": 0,
+      "executedGames": 0,
+      "compared": 0,
+      "comparedGames": 0,
+      "decisive": 0,
+      "decisiveGames": 0,
+      "affected": ""
+    },
+    {
+      "id": "C16",
+      "label": "Réciprocité",
+      "read": 0,
+      "readGames": 0,
+      "proposed": 0,
+      "proposedGames": 0,
+      "executed": 0,
+      "executedGames": 0,
+      "compared": 0,
+      "comparedGames": 0,
+      "decisive": 0,
+      "decisiveGames": 0,
+      "affected": ""
+    },
+    {
+      "id": "C17",
+      "label": "Réversibilité",
+      "read": 0,
+      "readGames": 0,
+      "proposed": 0,
+      "proposedGames": 0,
+      "executed": 0,
+      "executedGames": 0,
+      "compared": 0,
+      "comparedGames": 0,
+      "decisive": 0,
+      "decisiveGames": 0,
+      "affected": ""
+    },
+    {
+      "id": "C18",
+      "label": "Compensation",
+      "read": 0,
+      "readGames": 0,
+      "proposed": 0,
+      "proposedGames": 0,
+      "executed": 0,
+      "executedGames": 0,
+      "compared": 0,
+      "comparedGames": 0,
+      "decisive": 0,
+      "decisiveGames": 0,
+      "affected": ""
+    },
+    {
+      "id": "C19",
+      "label": "Substitution",
+      "read": 0,
+      "readGames": 0,
+      "proposed": 0,
+      "proposedGames": 0,
+      "executed": 0,
+      "executedGames": 0,
+      "compared": 0,
+      "comparedGames": 0,
+      "decisive": 0,
+      "decisiveGames": 0,
+      "affected": ""
+    },
+    {
+      "id": "C20",
+      "label": "Équivalence fonctionnelle",
+      "read": 3,
+      "readGames": 2,
+      "proposed": 3,
+      "proposedGames": 2,
+      "executed": 3,
+      "executedGames": 2,
+      "compared": 3,
+      "comparedGames": 2,
+      "decisive": 3,
+      "decisiveGames": 2,
+      "affected": "CATR UPST"
+    },
+    {
+      "id": "C21",
+      "label": "Composition",
+      "read": 0,
+      "readGames": 0,
+      "proposed": 0,
+      "proposedGames": 0,
+      "executed": 0,
+      "executedGames": 0,
+      "compared": 0,
+      "comparedGames": 0,
+      "decisive": 0,
+      "decisiveGames": 0,
+      "affected": ""
+    },
+    {
+      "id": "C22",
+      "label": "Propagation",
+      "read": 0,
+      "readGames": 0,
+      "proposed": 0,
+      "proposedGames": 0,
+      "executed": 0,
+      "executedGames": 0,
+      "compared": 0,
+      "comparedGames": 0,
+      "decisive": 0,
+      "decisiveGames": 0,
+      "affected": ""
+    },
+    {
+      "id": "C23",
+      "label": "Synchronisation",
+      "read": 0,
+      "readGames": 0,
+      "proposed": 0,
+      "proposedGames": 0,
+      "executed": 0,
+      "executedGames": 0,
+      "compared": 0,
+      "comparedGames": 0,
+      "decisive": 0,
+      "decisiveGames": 0,
+      "affected": ""
+    },
+    {
+      "id": "C24",
+      "label": "Provenance",
+      "read": 84,
+      "readGames": 2,
+      "proposed": 84,
+      "proposedGames": 2,
+      "executed": 84,
+      "executedGames": 2,
+      "compared": 0,
+      "comparedGames": 0,
+      "decisive": 0,
+      "decisiveGames": 0,
+      "affected": ""
+    },
+    {
+      "id": "C25",
+      "label": "Persistance conditionnelle",
+      "read": 86,
+      "readGames": 3,
+      "proposed": 85,
+      "proposedGames": 3,
+      "executed": 85,
+      "executedGames": 3,
+      "compared": 1,
+      "comparedGames": 1,
+      "decisive": 1,
+      "decisiveGames": 1,
+      "affected": "ONDE"
+    },
+    {
+      "id": "C26",
+      "label": "Déblocage",
+      "read": 0,
+      "readGames": 0,
+      "proposed": 0,
+      "proposedGames": 0,
+      "executed": 0,
+      "executedGames": 0,
+      "compared": 0,
+      "comparedGames": 0,
+      "decisive": 0,
+      "decisiveGames": 0,
+      "affected": ""
+    },
+    {
+      "id": "C27",
+      "label": "Minimalité",
+      "read": 0,
+      "readGames": 0,
+      "proposed": 0,
+      "proposedGames": 0,
+      "executed": 0,
+      "executedGames": 0,
+      "compared": 0,
+      "comparedGames": 0,
+      "decisive": 0,
+      "decisiveGames": 0,
+      "affected": ""
+    },
+    {
+      "id": "C28",
+      "label": "Hiérarchie des contraintes",
+      "read": 0,
+      "readGames": 0,
+      "proposed": 0,
+      "proposedGames": 0,
+      "executed": 0,
+      "executedGames": 0,
+      "compared": 0,
+      "comparedGames": 0,
+      "decisive": 0,
+      "decisiveGames": 0,
+      "affected": ""
+    }
+  ],
+  "evidence": [
+    {
+      "code": "ONDE",
+      "level": 2,
+      "order": 11,
+      "index": 0,
+      "command": "ACTION6:47,1",
+      "credit": true,
+      "from": [
+        7,
+        10
+      ],
+      "alternative": {
+        "C25": "ACTION6:45,35",
+        "C08": "ACTION6:45,35",
+        "C13": "ACTION6:45,35"
+      },
+      "changed": [
+        "C25",
+        "C08",
+        "C13"
+      ]
+    },
+    {
+      "code": "RECR",
+      "level": 2,
+      "order": 5,
+      "index": 0,
+      "command": "ACTION6:12,54",
+      "credit": false,
+      "from": [
+        2
+      ],
+      "alternative": {
+        "C13": "ACTION5"
+      },
+      "changed": [
+        "C13"
+      ]
+    },
+    {
+      "code": "RECR",
+      "level": 2,
+      "order": 8,
+      "index": 0,
+      "command": "ACTION6:22,54",
+      "credit": false,
+      "from": [
+        6
+      ],
+      "alternative": {
+        "C13": "ACTION5"
+      },
+      "changed": [
+        "C13"
+      ]
+    },
+    {
+      "code": "RECR",
+      "level": 3,
+      "order": 16,
+      "index": 0,
+      "command": "ACTION6:12,54",
+      "credit": false,
+      "from": [
+        11
+      ],
+      "alternative": {
+        "C13": "ACTION5"
+      },
+      "changed": [
+        "C13"
+      ]
+    },
+    {
+      "code": "RECR",
+      "level": 4,
+      "order": 25,
+      "index": 0,
+      "command": "ACTION6:12,54",
+      "credit": false,
+      "from": [
+        19
+      ],
+      "alternative": {
+        "C13": "ACTION5"
+      },
+      "changed": [
+        "C13"
+      ]
+    },
+    {
+      "code": "RECR",
+      "level": 5,
+      "order": 34,
+      "index": 0,
+      "command": "ACTION6:12,54",
+      "credit": false,
+      "from": [
+        29
+      ],
+      "alternative": {
+        "C13": "ACTION5"
+      },
+      "changed": [
+        "C13"
+      ]
+    },
+    {
+      "code": "RECR",
+      "level": 5,
+      "order": 36,
+      "index": 0,
+      "command": "ACTION6:22,54",
+      "credit": false,
+      "from": [
+        29
+      ],
+      "alternative": {
+        "C13": "ACTION5"
+      },
+      "changed": [
+        "C13"
+      ]
+    },
+    {
+      "code": "RECR",
+      "level": 5,
+      "order": 37,
+      "index": 0,
+      "command": "ACTION6:32,54",
+      "credit": false,
+      "from": [
+        29
+      ],
+      "alternative": {
+        "C13": "ACTION5"
+      },
+      "changed": [
+        "C13"
+      ]
+    },
+    {
+      "code": "RECR",
+      "level": 6,
+      "order": 40,
+      "index": 0,
+      "command": "ACTION6:12,54",
+      "credit": false,
+      "from": [
+        29
+      ],
+      "alternative": {
+        "C13": "ACTION5"
+      },
+      "changed": [
+        "C13"
+      ]
+    },
+    {
+      "code": "RECR",
+      "level": 6,
+      "order": 43,
+      "index": 0,
+      "command": "ACTION6:22,54",
+      "credit": false,
+      "from": [
+        29
+      ],
+      "alternative": {
+        "C13": "ACTION5"
+      },
+      "changed": [
+        "C13"
+      ]
+    },
+    {
+      "code": "RECR",
+      "level": 6,
+      "order": 47,
+      "index": 0,
+      "command": "ACTION6:32,54",
+      "credit": false,
+      "from": [
+        41
+      ],
+      "alternative": {
+        "C13": "ACTION5"
+      },
+      "changed": [
+        "C13"
+      ]
+    },
+    {
+      "code": "RECR",
+      "level": 6,
+      "order": 51,
+      "index": 0,
+      "command": "ACTION6:13,54",
+      "credit": false,
+      "from": [
+        44
+      ],
+      "alternative": {
+        "C13": "ACTION5"
+      },
+      "changed": [
+        "C13"
+      ]
+    },
+    {
+      "code": "RECR",
+      "level": 6,
+      "order": 52,
+      "index": 0,
+      "command": "ACTION6:23,54",
+      "credit": false,
+      "from": [
+        44
+      ],
+      "alternative": {
+        "C13": "ACTION5"
+      },
+      "changed": [
+        "C13"
+      ]
+    },
+    {
+      "code": "UPST",
+      "level": 1,
+      "order": 16,
+      "index": 0,
+      "command": "ACTION6:8,31",
+      "credit": false,
+      "from": [
+        15
+      ],
+      "alternative": {
+        "C20": "ACTION6:21,10",
+        "C13": "ACTION6:21,10"
+      },
+      "changed": [
+        "C20",
+        "C13"
+      ]
+    },
+    {
+      "code": "UPST",
+      "level": 1,
+      "order": 17,
+      "index": 0,
+      "command": "ACTION6:42,11",
+      "credit": false,
+      "from": [
+        16
+      ],
+      "alternative": {
+        "C20": "ACTION6:7,31",
+        "C13": "ACTION6:7,31"
+      },
+      "changed": [
+        "C20",
+        "C13"
+      ]
+    },
+    {
+      "code": "DICO",
+      "level": 1,
+      "order": 1,
+      "index": 0,
+      "command": "ACTION6:16,3",
+      "credit": false,
+      "from": [],
+      "alternative": {
+        "C13": "ACTION6:16,3"
+      },
+      "changed": []
+    },
+    {
+      "code": "DICO",
+      "level": 1,
+      "order": 2,
+      "index": 0,
+      "command": "ACTION6:6,3",
+      "credit": false,
+      "from": [],
+      "alternative": {
+        "C13": "ACTION6:16,3"
+      },
+      "changed": [
+        "C13"
+      ]
+    },
+    {
+      "code": "DICO",
+      "level": 1,
+      "order": 3,
+      "index": 0,
+      "command": "ACTION6:27,3",
+      "credit": false,
+      "from": [],
+      "alternative": {
+        "C13": "ACTION6:37,3"
+      },
+      "changed": [
+        "C13"
+      ]
+    },
+    {
+      "code": "DICO",
+      "level": 2,
+      "order": 6,
+      "index": 0,
+      "command": "ACTION6:6,3",
+      "credit": false,
+      "from": [],
+      "alternative": {
+        "C13": "ACTION6:16,3"
+      },
+      "changed": [
+        "C13"
+      ]
+    },
+    {
+      "code": "DICO",
+      "level": 2,
+      "order": 8,
+      "index": 0,
+      "command": "ACTION6:6,3",
+      "credit": false,
+      "from": [],
+      "alternative": {
+        "C13": "ACTION6:16,3"
+      },
+      "changed": [
+        "C13"
+      ]
+    },
+    {
+      "code": "DICO",
+      "level": 3,
+      "order": 10,
+      "index": 0,
+      "command": "ACTION6:6,3",
+      "credit": false,
+      "from": [],
+      "alternative": {
+        "C13": "ACTION6:16,3"
+      },
+      "changed": [
+        "C13"
+      ]
+    },
+    {
+      "code": "DICO",
+      "level": 3,
+      "order": 12,
+      "index": 0,
+      "command": "ACTION6:6,3",
+      "credit": false,
+      "from": [],
+      "alternative": {
+        "C13": "ACTION6:16,3"
+      },
+      "changed": [
+        "C13"
+      ]
+    },
+    {
+      "code": "DICO",
+      "level": 3,
+      "order": 14,
+      "index": 0,
+      "command": "ACTION6:6,3",
+      "credit": false,
+      "from": [],
+      "alternative": {
+        "C13": "ACTION6:16,3"
+      },
+      "changed": [
+        "C13"
+      ]
+    },
+    {
+      "code": "DICO",
+      "level": 4,
+      "order": 17,
+      "index": 0,
+      "command": "ACTION6:6,3",
+      "credit": false,
+      "from": [],
+      "alternative": {
+        "C13": "ACTION6:16,3"
+      },
+      "changed": [
+        "C13"
+      ]
+    },
+    {
+      "code": "DICO",
+      "level": 4,
+      "order": 19,
+      "index": 0,
+      "command": "ACTION6:6,3",
+      "credit": false,
+      "from": [],
+      "alternative": {
+        "C13": "ACTION6:16,3"
+      },
+      "changed": [
+        "C13"
+      ]
+    },
+    {
+      "code": "DICO",
+      "level": 4,
+      "order": 21,
+      "index": 0,
+      "command": "ACTION6:6,3",
+      "credit": false,
+      "from": [],
+      "alternative": {
+        "C13": "ACTION6:16,3"
+      },
+      "changed": [
+        "C13"
+      ]
+    },
+    {
+      "code": "DICO",
+      "level": 4,
+      "order": 23,
+      "index": 0,
+      "command": "ACTION6:6,3",
+      "credit": false,
+      "from": [],
+      "alternative": {
+        "C13": "ACTION6:16,3"
+      },
+      "changed": [
+        "C13"
+      ]
+    },
+    {
+      "code": "DICO",
+      "level": 5,
+      "order": 27,
+      "index": 0,
+      "command": "ACTION6:6,3",
+      "credit": false,
+      "from": [],
+      "alternative": {
+        "C13": "ACTION6:16,3"
+      },
+      "changed": [
+        "C13"
+      ]
+    },
+    {
+      "code": "DICO",
+      "level": 5,
+      "order": 29,
+      "index": 0,
+      "command": "ACTION6:6,3",
+      "credit": false,
+      "from": [],
+      "alternative": {
+        "C13": "ACTION6:16,3"
+      },
+      "changed": [
+        "C13"
+      ]
+    },
+    {
+      "code": "DICO",
+      "level": 5,
+      "order": 31,
+      "index": 0,
+      "command": "ACTION6:6,3",
+      "credit": false,
+      "from": [],
+      "alternative": {
+        "C13": "ACTION6:16,3"
+      },
+      "changed": [
+        "C13"
+      ]
+    },
+    {
+      "code": "DICO",
+      "level": 5,
+      "order": 33,
+      "index": 0,
+      "command": "ACTION6:6,3",
+      "credit": false,
+      "from": [],
+      "alternative": {
+        "C13": "ACTION6:16,3"
+      },
+      "changed": [
+        "C13"
+      ]
+    },
+    {
+      "code": "DICO",
+      "level": 5,
+      "order": 35,
+      "index": 0,
+      "command": "ACTION6:6,3",
+      "credit": false,
+      "from": [],
+      "alternative": {
+        "C13": "ACTION6:16,3"
+      },
+      "changed": [
+        "C13"
+      ]
+    },
+    {
+      "code": "DICO",
+      "level": 6,
+      "order": 38,
+      "index": 0,
+      "command": "ACTION6:6,3",
+      "credit": false,
+      "from": [],
+      "alternative": {
+        "C13": "ACTION6:16,3"
+      },
+      "changed": [
+        "C13"
+      ]
+    },
+    {
+      "code": "DICO",
+      "level": 6,
+      "order": 40,
+      "index": 0,
+      "command": "ACTION6:6,3",
+      "credit": false,
+      "from": [],
+      "alternative": {
+        "C13": "ACTION6:16,3"
+      },
+      "changed": [
+        "C13"
+      ]
+    },
+    {
+      "code": "DICO",
+      "level": 6,
+      "order": 42,
+      "index": 0,
+      "command": "ACTION6:6,3",
+      "credit": false,
+      "from": [],
+      "alternative": {
+        "C13": "ACTION6:16,3"
+      },
+      "changed": [
+        "C13"
+      ]
+    },
+    {
+      "code": "DICO",
+      "level": 6,
+      "order": 44,
+      "index": 0,
+      "command": "ACTION6:6,3",
+      "credit": false,
+      "from": [],
+      "alternative": {
+        "C13": "ACTION6:16,3"
+      },
+      "changed": [
+        "C13"
+      ]
+    },
+    {
+      "code": "DICO",
+      "level": 6,
+      "order": 46,
+      "index": 0,
+      "command": "ACTION6:6,3",
+      "credit": false,
+      "from": [],
+      "alternative": {
+        "C13": "ACTION6:16,3"
+      },
+      "changed": [
+        "C13"
+      ]
+    },
+    {
+      "code": "DICO",
+      "level": 6,
+      "order": 48,
+      "index": 0,
+      "command": "ACTION6:6,3",
+      "credit": false,
+      "from": [],
+      "alternative": {
+        "C13": "ACTION6:16,3"
+      },
+      "changed": [
+        "C13"
+      ]
+    },
+    {
+      "code": "DICO",
+      "level": 6,
+      "order": 50,
+      "index": 0,
+      "command": "ACTION6:6,3",
+      "credit": false,
+      "from": [],
+      "alternative": {
+        "C13": "ACTION6:16,3"
+      },
+      "changed": [
+        "C13"
+      ]
+    },
+    {
+      "code": "CATR",
+      "level": 1,
+      "order": 23,
+      "index": 0,
+      "command": "ACTION6:27,51",
+      "credit": false,
+      "from": [
+        22
+      ],
+      "alternative": {
+        "C20": "ACTION6:22,17",
+        "C13": "ACTION6:22,17"
+      },
+      "changed": [
+        "C20",
+        "C13"
+      ]
+    },
+    {
+      "code": "CONN",
+      "level": 1,
+      "order": 6,
+      "index": 0,
+      "command": "ACTION6:49,15",
+      "credit": false,
+      "from": [
+        5
+      ],
+      "alternative": {
+        "C02": "ACTION6:20,15",
+        "C13": "ACTION6:20,15"
+      },
+      "changed": [
+        "C02",
+        "C13"
+      ]
+    },
+    {
+      "code": "CONN",
+      "level": 1,
+      "order": 7,
+      "index": 0,
+      "command": "ACTION6:20,43",
+      "credit": false,
+      "from": [
+        6
+      ],
+      "alternative": {
+        "C02": "ACTION6:20,15",
+        "C13": "ACTION6:20,15"
+      },
+      "changed": [
+        "C02",
+        "C13"
+      ]
+    },
+    {
+      "code": "CONN",
+      "level": 1,
+      "order": 8,
+      "index": 0,
+      "command": "ACTION6:52,43",
+      "credit": true,
+      "from": [
+        7
+      ],
+      "alternative": {
+        "C02": "ACTION6:20,15",
+        "C13": "ACTION6:20,15"
+      },
+      "changed": [
+        "C02",
+        "C13"
+      ]
+    }
+  ]
+}

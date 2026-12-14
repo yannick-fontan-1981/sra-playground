@@ -44,7 +44,9 @@
 
 **[RS-06L · Contrastes dans les séries](rs06l/README.md)** · Quatre parcours inchangés, 26 crédits en 195 gestes. 23 autres choix sur les 24 retraits locaux de DICO. RLAI et RSRV conservent les dix commandes comparées au plan fixe. Le geste 12 de RSRV est retrouvé en cours de série. LP85 garde les 109 gestes de H.
 
-**Objectif suivant · RS-06M** · Figer le moteur de L. Mesurer une seule fois les 111 jeux sur GitHub, avec les mêmes budgets et la même variante que P. Comparer les trajectoires, les niveaux et les gestes. Construire la matrice par cohérence et par jeu, dédoublonner les décisions et signaler les mécanismes encore sans mesure causale. Réutiliser les résultats pour choisir la prochaine règle spécifique à remplacer.
+**[RS-06M · Bilan sur les 111 jeux](rs06m/README.md)** · Les 720 crédits passent de 19 632 à 19 568 commandes. Deux jeux gagnent 64 gestes au total. Quatre niveaux demandent plus de gestes. La [matrice](rs06m/matrice.csv) rattache huit cohérences à 137 commandes distinctes, dont 43 comparées au retrait local et 42 choix différents. Les 84 essais partagés de COMB et TEQU restent à départager.
+
+**Objectif suivant · RS-06N** · Sur COMB et TEQU, retirer la preuve de l’intervention dans le seul lecteur de dépendance sélective. Laisser les autres stratégies choisir. Vérifier le premier geste divergent et le coût total depuis L1. Distinguer l’effet de la proposition et celui du classement.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

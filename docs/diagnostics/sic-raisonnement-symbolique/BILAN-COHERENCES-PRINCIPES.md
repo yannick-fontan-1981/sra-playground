@@ -1,12 +1,12 @@
 # Bilan RS au 14 décembre 2026 · 28 cohérences et 32 principes
 
-[Chantier commun](CHANTIER-COMMUN.md) · [Catalogue BCA](rs04/catalogue.json) · [Architecture des principes](../sic-causal-111/architecture/README.md) · [Mesures des parcours](rs05y/niveaux.csv)
+[Chantier commun](CHANTIER-COMMUN.md) · [Catalogue BCA](rs04/catalogue.json) · [Architecture des principes](../sic-causal-111/architecture/README.md) · [Mesures des 111 jeux](rs06m/jeux.csv) · [Parcours expérimentaux](rs05y/niveaux.csv)
 
 Une cohérence ouvre une question à partir de faits visibles. Un principe indique comment y répondre ou comment agir. Inner Voice compare les suites, rattache les preuves à la proposition et révise le choix. Le résumé doit restituer ces faits sans servir de preuve à lui seul.
 
 ## Lecture rapide
 
-- Sur 28 conditions minimales codées, sept ont une application enregistrée dans le suivi commun de RS-05P. Elles apparaissent sur les mêmes 84 essais. Les 21 autres restent à mesurer dans ce suivi.
+- [RS-06M](rs06m/README.md) mesure les 28 conditions codées sur les 111 jeux. Le suivi actuel rattache 8 cohérences à 137 gestes sur 10 jeux. Le retrait local modifie 42 choix distincts sur 43 comparés dans 6 jeux. Aucun gain individuel ne peut être déduit pour les 20 autres cohérences.
 - Dans RS-05I, retirer C02, C08, C13, C20 ou C25 change au moins un geste. Les [22 décisions distinctes sur six jeux](rs06j/README.md) font toutes intervenir C13. Quinze dépendent de C13 seule parmi les retraits mesurés et sept de plusieurs règles. Ces effets ne s’additionnent pas.
 - [RS-06K](rs06k/README.md) réunit huit identifiants dans le suivi de sept jeux, dont C20. Les 19 commandes modifiées au retrait sont distinctes des 84 commandes partagées sans retrait mesuré. La matrice couvre les 28 identifiants, les lecteurs restent partiels.
 - Sur 32 principes, six calculs sont partagés. Les 26 autres disposent d’une fiche avec preuve disponible et question à trancher. L’attribution dans le temps reste la moins éprouvée.
@@ -14,42 +14,43 @@ Une cohérence ouvre une question à partir de faits visibles. Un principe indiq
 
 ## Où intervient la BCA ?
 
-Les [28 prédicats natifs](../../../src/sic/coherence-library.ts) existent. Les [lecteurs spécialisés](rs05h/BCA.md) limitent encore les occasions de les examiner. Les colonnes suivantes distinguent deux protocoles.
+Les [28 prédicats natifs](../../../src/sic/coherence-library.ts) existent. Les [lecteurs spécialisés](rs05h/BCA.md) limitent encore les occasions de les examiner. Les colonnes suivantes distinguent trois protocoles.
 
-- **P** indique les règles dont les applications apparaissent dans le [dernier comparatif complet](rs05p/README.md). Ces sept règles se recouvrent sur 84 expériences, 79 sur COMB et cinq sur TEQU. Le tiret signifie que le suivi commun ne mesure pas l’application de cette règle. Les 111 jeux conservent 720 crédits en 19 632 gestes par rapport à M.
+- **P** indique les règles dont les applications apparaissent dans le [comparatif de référence](rs05p/README.md). Ces sept règles se recouvrent sur 84 expériences, 79 sur COMB et cinq sur TEQU. Le tiret signifie que le suivi commun ne mesure pas l’application de cette règle. Les 111 jeux conservent 720 crédits en 19 632 gestes par rapport à M.
 - **I** donne le nombre de gestes changés dans les [retraits historiques](rs05i/coherences.csv). Les mêmes décisions peuvent être comptées plusieurs fois. Un tiret signale une absence de changement démontré par ce protocole. Les résultats de I ne mesurent pas le pilote de X.
+- **M** donne les commandes attribuées, les comparaisons par retrait et les choix locaux différents dans la [matrice des 111 jeux](rs06m/matrice.csv). Le tiret signale zéro cas mesuré. Une même commande peut figurer sur plusieurs lignes. Une comparaison au plan fixe ne compte pas comme un retrait.
 - La dernière colonne indique la portée des expériences. Une fonction observée dans un parcours ne prouve pas le déclenchement autonome de la règle correspondante.
 
-| Cohérence | Condition minimale du catalogue | P | I | Preuve ou limite |
-|---|---|---|---|---|
-| C01 · Correspondance | Deux éléments distincts portent un même signe discriminant. | Oui | — | Très fréquente. 12 069 lectures positives sur 111 jeux en observation. La ressemblance seule sélectionne peu. |
-| C02 · Complétude | Un motif se répète et une place attendue de ce motif est visible et vide. | Oui | 3 | 90 lectures positives sur deux jeux. Le retrait historique change trois gestes sur CONN. Aucun manque fonctionnel établi par le lecteur K.3 sur le catalogue. |
-| C03 · Symétrie | Un axe est repérable et un élément se trouve hors de cet axe. | — | — | Transformation à une dimension testée en simulation. Une inversion de plateau ne prouve pas que le moteur découvre un axe. |
-| C04 · Conservation | Une grandeur mesurable est attachée à une entité qui peut être transformée. | — | — | Stock et appuis représentés dans les projections. Loi de conservation à isoler. |
-| C05 · Continuité | Deux segments distincts présentent des extrémités en contact et compatibles. | — | — | Les suites sont contrôlées avant et après action. Reste à isoler le rôle de la continuité de la ressource. |
-| C06 · Exclusivité | Deux candidats distincts visent la même ressource délimitée. | — | — | Sur SS15 L1, retirer la réservation coûte 26 gestes dans le pilote M. Gain ciblé. |
-| C07 · Complémentarité | Un résultat a deux composantes distinctes et deux contributions disponibles couvrent ces composantes. | — | — | Interventions appariées simulées. X observe une conjonction complète sur SS15. La comparabilité des interventions reste ouverte. |
-| C08 · Dépendance | Une commande variable et un élément à deux états partagent un indice. | Oui | 1 | Retrait historique sur ONDE. X retrouve une dépendance à deux entrées sur SS15 et deux modèles compatibles sur SS13. |
-| C09 · Utilité fonctionnelle | Un élément devient accessible et offre une interaction possible. | — | — | Accès éprouvé pour un but fourni en simulation. Nécessité réelle à établir. |
-| C10 · Progression | Un acquis est observable et il reste une obligation ouverte du même but. | — | — | Crédit final mesuré. Valeur d’un progrès intermédiaire à distinguer de la distance au but. |
-| C11 · Cohérence causale | Une intervention datée précède un changement observable dans le même intervalle. | Oui | — | Prédiction et retour liés. Sur X, les autres causes possibles restent à écarter. |
-| C12 · Cohérence temporelle | Une même transition de phase est observée deux fois à intervalles comparables. | — | — | Échéances qualifiées. Deux délais à état égal restent à comparer. |
-| C13 · Cohérence informationnelle | Deux modèles compatibles prédisent des observations différentes pour le même essai disponible. | Oui | 22 | 22 gestes modifiés par retrait dans I. [06F](rs06f/README.md) réunit deux critères. 23 choix locaux changent sur DICO au retrait. Sur SS11 L8 la loi est identifiée au geste 4 au lieu de 9. Quatre gestes supplémentaires jusqu’au crédit. |
-| C14 · Cohérence du but | Un but présumé présente au moins deux contraintes distinctes. | — | — | X conserve trois paires sur SS15 et distingue celle qui réapparaît. But inconnu à confirmer. |
-| C15 · Consensus | Deux modèles encore possibles recommandent indépendamment le même geste. | — | — | Les copies de preuves peuvent être regroupées. Accord indépendant et décisif à montrer. |
-| C16 · Réciprocité | Un effet orienté de A vers B a été observé et B peut agir en retour. | — | — | Inversion des rôles en simulation. Asymétrie à tester sur un autre jeu. |
-| C17 · Réversibilité | Une transition est attestée et une opération de sens opposé est disponible. | — | — | Retour testé sur SS10 et WA30. Vérifier la restauration des capacités en plus de celle de l’image. |
-| C18 · Compensation | Deux contributions jouent sur une même grandeur bornée et l’une peut varier. | — | — | Autre ressource libérable dans les modèles. Retrait de la compensation seul à faire. |
-| C19 · Substitution | Un corps occupe un contact et un autre corps de gabarit compatible est visible. | — | — | La relève est observée. L’interchangeabilité au même coût et avec le même effet reste ouverte. |
-| C20 · Équivalence fonctionnelle | Deux formes différentes offrent la même interface observable. | — | 3 | SS15 L3 en 49 gestes. Sans extension à la charge, aucun trajet trouvé. Une règle directe aussi informée égale le pilote. |
-| C21 · Composition | La sortie possible d’une opération correspond à l’entrée d’une autre. | — | — | Suivi d’usage dans R. Une sélection avant usage dépend de C21 et C28 sur HOLE L2 et L3 dans 06C. |
-| C22 · Propagation | Une impulsion est plausible et un chemin de contact prolonge sa direction vers une cible distincte. | — | — | La déviation est indispensable au premier échange de SS15 L3. Le rôle propre de C22 reste à isoler. |
-| C23 · Synchronisation | Deux conditions variables distinctes concernent le même événement. | — | — | Y teste deux occupations simultanées sur SS13 L5. Une fenêtre temporelle reste à isoler. |
-| C24 · Provenance | Un fait a une source identifiée et une utilisation ultérieure est possible. | Oui | — | Retraits contrôlés sur LP85. Les preuves du geste 2 de V sont réinjectées dans le plan suivant. |
-| C25 · Persistance conditionnelle | Un effet actif coexiste avec une condition active dont on peut provoquer la fin. | Oui | 1 | Retrait sur ONDE. Sur HOLE L4 et L6, le retrait de C25 suspend la préférence pour peindre avant de changer de couleur. |
-| C26 · Déblocage | Un accès est indisponible et une commande modifiable porte un indice lié à cet accès. | — | — | Passage de SS13 L4 en 31 gestes. Retirer le passage épuise la recherche. Son contrôle physique reste à éprouver. |
-| C27 · Minimalité | Un même ensemble comporte une relation satisfaite et une relation insatisfaite. | — | — | Les retraits identifient des dépendances. Suffisance du sous-ensemble minimal après transfert à démontrer. |
-| C28 · Hiérarchie des contraintes | Une opération envisagée requiert une condition manquante qu’une autre opération pourrait produire. | — | — | R relève 46 usages sur HOLE. En 06C le retrait de C28 suspend la préférence de préparation sur HOLE L2 et L3. |
+| Cohérence | Condition minimale du catalogue | P | I | M exécutées | M retraits | M modifiées | Preuve ou limite |
+|---|---|---|---|---:|---:|---:|---|
+| C01 · Correspondance | Deux éléments distincts portent un même signe discriminant. | Oui | — | 84 | — | — | Très fréquente. 12 069 lectures positives sur 111 jeux en observation. La ressemblance seule sélectionne peu. |
+| C02 · Complétude | Un motif se répète et une place attendue de ce motif est visible et vide. | Oui | 3 | 87 | 3 | 3 | 90 lectures positives sur deux jeux. Le retrait historique change trois gestes sur CONN. Aucun manque fonctionnel établi par le lecteur K.3 sur le catalogue. |
+| C03 · Symétrie | Un axe est repérable et un élément se trouve hors de cet axe. | — | — | — | — | — | Transformation à une dimension testée en simulation. Une inversion de plateau ne prouve pas que le moteur découvre un axe. |
+| C04 · Conservation | Une grandeur mesurable est attachée à une entité qui peut être transformée. | — | — | — | — | — | Stock et appuis représentés dans les projections. Loi de conservation à isoler. |
+| C05 · Continuité | Deux segments distincts présentent des extrémités en contact et compatibles. | — | — | — | — | — | Les suites sont contrôlées avant et après action. Reste à isoler le rôle de la continuité de la ressource. |
+| C06 · Exclusivité | Deux candidats distincts visent la même ressource délimitée. | — | — | — | — | — | Sur SS15 L1, retirer la réservation coûte 26 gestes dans le pilote M. Gain ciblé. |
+| C07 · Complémentarité | Un résultat a deux composantes distinctes et deux contributions disponibles couvrent ces composantes. | — | — | — | — | — | Interventions appariées simulées. X observe une conjonction complète sur SS15. La comparabilité des interventions reste ouverte. |
+| C08 · Dépendance | Une commande variable et un élément à deux états partagent un indice. | Oui | 1 | 85 | 1 | 1 | Retrait historique sur ONDE. X retrouve une dépendance à deux entrées sur SS15 et deux modèles compatibles sur SS13. |
+| C09 · Utilité fonctionnelle | Un élément devient accessible et offre une interaction possible. | — | — | — | — | — | Accès éprouvé pour un but fourni en simulation. Nécessité réelle à établir. |
+| C10 · Progression | Un acquis est observable et il reste une obligation ouverte du même but. | — | — | — | — | — | Crédit final mesuré. Valeur d’un progrès intermédiaire à distinguer de la distance au but. |
+| C11 · Cohérence causale | Une intervention datée précède un changement observable dans le même intervalle. | Oui | — | 84 | — | — | Prédiction et retour liés. Sur X, les autres causes possibles restent à écarter. |
+| C12 · Cohérence temporelle | Une même transition de phase est observée deux fois à intervalles comparables. | — | — | — | — | — | Échéances qualifiées. Deux délais à état égal restent à comparer. |
+| C13 · Cohérence informationnelle | Deux modèles compatibles prédisent des observations différentes pour le même essai disponible. | Oui | 22 | 137 | 43 | 42 | 22 gestes modifiés par retrait dans I. [06F](rs06f/README.md) réunit deux critères. 23 choix locaux changent sur DICO au retrait. Sur SS11 L8 la loi est identifiée au geste 4 au lieu de 9. Quatre gestes supplémentaires jusqu’au crédit. |
+| C14 · Cohérence du but | Un but présumé présente au moins deux contraintes distinctes. | — | — | — | — | — | X conserve trois paires sur SS15 et distingue celle qui réapparaît. But inconnu à confirmer. |
+| C15 · Consensus | Deux modèles encore possibles recommandent indépendamment le même geste. | — | — | — | — | — | Les copies de preuves peuvent être regroupées. Accord indépendant et décisif à montrer. |
+| C16 · Réciprocité | Un effet orienté de A vers B a été observé et B peut agir en retour. | — | — | — | — | — | Inversion des rôles en simulation. Asymétrie à tester sur un autre jeu. |
+| C17 · Réversibilité | Une transition est attestée et une opération de sens opposé est disponible. | — | — | — | — | — | Retour testé sur SS10 et WA30. Vérifier la restauration des capacités en plus de celle de l’image. |
+| C18 · Compensation | Deux contributions jouent sur une même grandeur bornée et l’une peut varier. | — | — | — | — | — | Autre ressource libérable dans les modèles. Retrait de la compensation seul à faire. |
+| C19 · Substitution | Un corps occupe un contact et un autre corps de gabarit compatible est visible. | — | — | — | — | — | La relève est observée. L’interchangeabilité au même coût et avec le même effet reste ouverte. |
+| C20 · Équivalence fonctionnelle | Deux formes différentes offrent la même interface observable. | — | 3 | 3 | 3 | 3 | SS15 L3 en 49 gestes. Sans extension à la charge, aucun trajet trouvé. Une règle directe aussi informée égale le pilote. |
+| C21 · Composition | La sortie possible d’une opération correspond à l’entrée d’une autre. | — | — | — | — | — | Suivi d’usage dans R. Une sélection avant usage dépend de C21 et C28 sur HOLE L2 et L3 dans 06C. |
+| C22 · Propagation | Une impulsion est plausible et un chemin de contact prolonge sa direction vers une cible distincte. | — | — | — | — | — | La déviation est indispensable au premier échange de SS15 L3. Le rôle propre de C22 reste à isoler. |
+| C23 · Synchronisation | Deux conditions variables distinctes concernent le même événement. | — | — | — | — | — | Y teste deux occupations simultanées sur SS13 L5. Une fenêtre temporelle reste à isoler. |
+| C24 · Provenance | Un fait a une source identifiée et une utilisation ultérieure est possible. | Oui | — | 84 | — | — | Retraits contrôlés sur LP85. Les preuves du geste 2 de V sont réinjectées dans le plan suivant. |
+| C25 · Persistance conditionnelle | Un effet actif coexiste avec une condition active dont on peut provoquer la fin. | Oui | 1 | 85 | 1 | 1 | Retrait sur ONDE. Sur HOLE L4 et L6, le retrait de C25 suspend la préférence pour peindre avant de changer de couleur. |
+| C26 · Déblocage | Un accès est indisponible et une commande modifiable porte un indice lié à cet accès. | — | — | — | — | — | Passage de SS13 L4 en 31 gestes. Retirer le passage épuise la recherche. Son contrôle physique reste à éprouver. |
+| C27 · Minimalité | Un même ensemble comporte une relation satisfaite et une relation insatisfaite. | — | — | — | — | — | Les retraits identifient des dépendances. Suffisance du sous-ensemble minimal après transfert à démontrer. |
+| C28 · Hiérarchie des contraintes | Une opération envisagée requiert une condition manquante qu’une autre opération pourrait produire. | — | — | — | — | — | R relève 46 usages sur HOLE. En 06C le retrait de C28 suspend la préférence de préparation sur HOLE L2 et L3. |
 
 Sources complémentaires · [Revue K.7](rs05k7/coherences.csv) · [Essais K.3](rs05k3/RESULTATS.md) · [Arbitrage M](rs05m/README.md) · [Réemploi O](rs05o/README.md) · [Usages R](rs05r/README.md) · [Hypothèses V](rs05v/README.md) · [Tables X](rs05x/README.md) · [Expérience Y](rs05y/README.md)
 
@@ -68,7 +69,7 @@ Les [26 opérations](rs05k7/operations.md) sont décomposées en onze bases et q
 
 ## Contrôles jusqu’au crédit
 
-Les [expériences appariées](rs06a/README.md) de P29 et les révisions de P26 portent sur 404 cas lisibles parmi les 720 niveaux des 111 jeux. Sur neuf paires de DICO et HOLE, la préférence commune conserve mieux les deux effets que la règle simple. Sur ces neuf cas, [chaque ordre fixe garde sept crédits](rs06b/README.md). Les [22 retraits de 06C](rs06c/README.md) montrent pourquoi deux préparations doivent précéder leur usage et deux autres être différées. La règle informée choisit le même ordre. Les mesures actives du tableau proviennent toujours du comparatif P. Cette campagne de paires ne le remplace pas.
+Les [expériences appariées](rs06a/README.md) de P29 et les révisions de P26 portent sur 404 cas lisibles parmi les 720 niveaux des 111 jeux. Sur neuf paires de DICO et HOLE, la préférence commune conserve mieux les deux effets que la règle simple. Sur ces neuf cas, [chaque ordre fixe garde sept crédits](rs06b/README.md). Les [22 retraits de 06C](rs06c/README.md) montrent pourquoi deux préparations doivent précéder leur usage et deux autres être différées. La règle informée choisit le même ordre. Les colonnes M reprennent le suivi unifié sur les parcours entiers. Les interventions sur les paires restent séparées.
 
 [RS-06D](rs06d/README.md) éprouve P07 sur les deux jeux où SIC a exécuté des essais de cette famille. Mémoriser le groupe de la commande change 19 choix sur DICO et ramène le parcours de 71 à 56 gestes. LP85 reste à 154. Le remplacement du calcul de séparation est neutre. Ni le gain sur un second jeu ni une nouvelle activation autonome de la BCA ne sont établis.
 
@@ -87,6 +88,8 @@ Les [expériences appariées](rs06a/README.md) de P29 et les révisions de P26 p
 [RS-06K](rs06k/README.md) corrige ce défaut de mesure avec un bilan par commande. C08, C13 et C25 dépendent de deux sources sur ONDE. RECR réutilise deux commandes mesurées avant la frontière, dans trois décisions du niveau suivant. Ces mesures ne modifient pas le résultat historique des 111 jeux.
 
 [RS-06L](rs06l/README.md) intègre les contrastes de C13 dans le suivi de chaque geste. DICO change 23 commandes sur 24 retraits. Les dix comparaisons au plan fixe de RLAI et RSRV conservent le même geste, y compris dans une série. Le plan fixe reste un témoin séparé.
+
+[RS-06M](rs06m/README.md) conserve les 720 crédits sur les 111 jeux. DICO économise 19 gestes et LP85 en économise 45. Sur les 137 commandes attribuées, 84 sont communes à sept règles et dix ont un témoin à plan fixe. Les 43 retraits locaux restants changent 42 choix distincts qui impliquent tous C13. Les économies de gestes par jeu sont une mesure distincte.
 
 ## Critère de décision pour la suite
 
