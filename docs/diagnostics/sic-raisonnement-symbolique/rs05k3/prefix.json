@@ -1,0 +1,106 @@
+{
+  "actions": 4,
+  "credits": 1,
+  "prefixHash": "6412510b07fe092c32bb728a4cec22b6cbc452c1d9a9584d5e5d40f72600a7aa",
+  "decisions": [
+    {
+      "seq": 3,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:d95932e4cc8015d4",
+      "models": [
+        "oriented-position",
+        "same-signature",
+        "all-positions",
+        "later-window",
+        "no-response"
+      ],
+      "arms": {
+        "A": "ACTION6:49,55",
+        "B": "ACTION6:49,55",
+        "C": "ACTION6:49,55",
+        "D": "ACTION6:49,55"
+      },
+      "choices": {
+        "B": [],
+        "C": [],
+        "D": []
+      },
+      "reuse": {
+        "commands": [],
+        "evidence": [],
+        "removed": false
+      }
+    },
+    {
+      "seq": 4,
+      "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:f7e156c7d844ac77",
+      "models": [
+        "oriented-position"
+      ],
+      "arms": {
+        "A": "ACTION6:61,55",
+        "B": "ACTION6:61,55",
+        "C": "ACTION6:61,55",
+        "D": "ACTION6:61,55"
+      },
+      "choices": {
+        "B": [
+          "ACTION6:61,55"
+        ],
+        "C": [
+          "ACTION6:61,55"
+        ],
+        "D": [
+          "ACTION6:61,55"
+        ]
+      },
+      "reuse": {
+        "commands": [
+          "ACTION6:61,55"
+        ],
+        "evidence": [
+          "dial-measurement",
+          "matching-plan",
+          "measured-colour",
+          "position-read",
+          "receiver-colour",
+          "slots",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:native:3"
+        ],
+        "removed": false
+      },
+      "withdrawals": {
+        "rule": {
+          "choice": "ACTION6:61,55",
+          "proposals": [],
+          "removed": false
+        },
+        "source": {
+          "choice": "ACTION6:61,55",
+          "proposals": [],
+          "removed": true
+        },
+        "foreign": {
+          "choice": "ACTION6:61,55",
+          "proposals": [
+            "ACTION6:61,55"
+          ],
+          "removed": true
+        }
+      }
+    }
+  ],
+  "returns": [
+    {
+      "seq": 3,
+      "confirmed": [
+        "oriented-position"
+      ],
+      "firstVerdict": "confirmed"
+    },
+    {
+      "seq": 4,
+      "confirmed": [],
+      "firstVerdict": "suspended"
+    }
+  ]
+}

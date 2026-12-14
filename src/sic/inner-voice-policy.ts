@@ -5,7 +5,7 @@ export type Option = {
   observation?: string; // absent when the discriminant is unreadable
   cost: number; // paid once, including preparation and restoration
   uses?: number;
-  outcome: 'credit' | 'lost' | readonly Option[];
+  outcome: 'credit' | 'local-goal' | 'lost' | readonly Option[];
 };
 type Live = { options: readonly Option[]; spent: number; resource: number };
 export type Plan = { command: string; worstCost: number; branches: Map<string, Plan> };
@@ -41,8 +41,8 @@ export function observablePolicies(models: readonly (readonly Option[])[], budge
             failed = true;
             break;
           }
-          // Official credit is itself a public terminal signal.
-          if (o.outcome === 'credit') {
+          // Terminate only at the declared public target of this comparison.
+          if (o.outcome === 'credit' || o.outcome === 'local-goal') {
             worstCost = Math.max(worstCost, spent);
             continue;
           }

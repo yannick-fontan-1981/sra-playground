@@ -1,13 +1,26 @@
 // Instrument the service in a child process. No decision, transport or
 // observation is overwritten. Compare the actual dispatch with the ticket.
+import { variants } from './reserved-variants.mjs';
+import { readFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
 import assert from 'node:assert/strict';
+import { ReceptionArbitration } from '../../../../src/sic/reception-arbitration.ts';
 import { receptionRivals } from '../../../../src/sic/reception-rivals.ts';
 import { observedCommandKey } from '../../../../src/sic/observed-command-frontier.ts';
 import { bindRivals, reviewRivals } from '../../../../src/sic/inner-voice-rivals.ts';
 if (process.env.SIC_REPLAY_CHILD === '1') {
+  const start = performance.now(),
+    cpu = process.cpuUsage();
+  const frozen = process.env.FROZEN_RECEIVERS === '1';
+  const prior = frozen
+    ? JSON.parse(readFileSync(new URL('./reuse.json', import.meta.url)))[0].rule
+    : undefined;
+  if (prior) prior.source = 'training/' + prior.source;
   const audit = { released: 0, consumed: 0, questions: 0, experiments: [] };
+  if (frozen) audit.H = { scanned: 0, results: [] };
   let current, experiment, bound, actual;
+  const policies = process.env.COMPARE_RECEPTION === '1' ? new ReceptionArbitration(prior) : undefined;
+  if (policies) audit.decisions = [];
   const stamp = (session, level, revision, observationRef, frameDigest) => ({
     session,
     episodeNonce: session + '/' + level,
@@ -23,7 +36,7 @@ if (process.env.SIC_REPLAY_CHILD === '1') {
     planDigest: t.nativeExecutionDigest,
     command: observedCommandKey(input),
   });
-  globalThis.tryQuestions = (publicView, session, revision, ref) => {
+  globalThis.tryQuestions = (publicView, session, revision, ref, input) => {
     assert.ok(!current);
     audit.released++;
     experiment = receptionRivals(
@@ -32,8 +45,34 @@ if (process.env.SIC_REPLAY_CHILD === '1') {
       stamp(session, publicView.level, revision, ref, publicView.frame_hash),
       3 * audit.released,
       { models: 16, experiments: 32 },
+      !!policies,
     );
     if (experiment) audit.questions++;
+    if (experiment && policies && !experiment.comparison.truncated) {
+      audit.decisions.push({
+        seq: audit.released,
+        ...policies.compare(
+          experiment,
+          observedCommandKey(input),
+          session + '/' + publicView.level,
+          ref,
+          audit.released,
+          publicView.available_action_refs.find((a) => a !== 'ACTION6'),
+        ),
+      });
+    }
+    if (frozen) {
+      audit.H.scanned++;
+      const h = variants(
+        publicView,
+        stamp(session, publicView.level, revision, ref, publicView.frame_hash),
+        3 * audit.released,
+        observedCommandKey(input),
+        policies.inspect() ?? prior,
+        experiment,
+      );
+      if (h.status !== 'not-applicable') audit.H.results.push({ seq: audit.released, ...h });
+    }
   };
   globalThis.bindQuestions = (t, input) => {
     current = ticketOf(t, input);
@@ -52,7 +91,7 @@ if (process.env.SIC_REPLAY_CHILD === '1') {
     if (bound) {
       const same = o.level === pending.ticket.level && o.levels_completed === pending.ticket.levelsCompleted;
       const outcome = same ? experiment.measure(o.frame_rows) : undefined;
-      const review = reviewRivals(bound, {
+      const reading = {
         ticket,
         actualCommand: actual,
         actualIndex: pending.ticket.actionIndex,
@@ -62,7 +101,9 @@ if (process.env.SIC_REPLAY_CHILD === '1') {
         binding: 'verified',
         guard: same,
         execution: 'executed',
-      });
+      };
+      const review = reviewRivals(bound, reading);
+      policies?.acquire(bound, reading);
       audit.experiments.push({
         seq,
         ticket,
@@ -76,6 +117,13 @@ if (process.env.SIC_REPLAY_CHILD === '1') {
   };
   globalThis.rivalAudit = () => {
     assert.equal(audit.released, audit.consumed);
+    const used = process.cpuUsage(cpu);
+    if (frozen)
+      audit.usage = {
+        cpuMs: Math.round((used.user + used.system) / 1000),
+        wallMs: Math.round(performance.now() - start),
+        peakBytes: process.resourceUsage().maxRSS * 1024,
+      };
     return audit;
   };
   registerHooks({
@@ -89,7 +137,7 @@ if (process.env.SIC_REPLAY_CHILD === '1') {
       if (url.endsWith('/runtime/v6-agent-service.ts')) {
         edit(
           'ticket = freeze({',
-          'globalThis.tryQuestions(this.current,this.sessionId,decisionRevision,authorization.observation_ref);ticket = freeze({',
+          'globalThis.tryQuestions(this.current,this.sessionId,decisionRevision,authorization.observation_ref,yielded.command);ticket = freeze({',
         );
         edit(
           'this.pending = { ticket, command:',
