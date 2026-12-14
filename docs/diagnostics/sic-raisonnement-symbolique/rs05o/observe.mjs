@@ -44,7 +44,14 @@ function locate(map, shape, cargo) {
         active = t.actor;
       }
     }
-    if (eq(t.cells, cargo)) loads.push(n);
+    const mid = (t.cells.length - 1) / 2;
+    const submerged =
+      t.center === t.cells[0] &&
+      t.center !== cargo[0] &&
+      t.center !== shape.floor &&
+      t.center !== shape.backing &&
+      shape.mask.every((i) => i === mid || t.cells[i] === cargo[0]);
+    if (eq(t.cells, cargo) || submerged) loads.push(n);
   }
   if (active === -1 || shape.inks.some((_, i) => actors[i] === undefined)) return;
   return { actors, loads, active };
@@ -71,6 +78,23 @@ export function learner(shape, cargo) {
     if (peer >= 0 && b.actors[peer] === from) keep('peer/' + i, e);
     else if (a.loads.includes(to) && b.loads.includes(from)) keep('cargo/' + i, e);
     else if (span === 1) {
+      // Separate translation of an entire neighbourhood from a one-cell pull.
+      // The distance is an observed lower bound, not a game constant.
+      const pairs = a.actors.flatMap((n, j) =>
+        i !== j && b.actors[j] === n + d ? [{ n, kind: 'actor' }] : [],
+      );
+      const loads = a.loads.flatMap((n) =>
+        !b.loads.includes(n) && b.loads.includes(n + d) && !a.loads.includes(n + d)
+          ? [{ n, kind: 'load' }]
+          : [],
+      );
+      for (const { n, kind } of [...pairs, ...loads]) {
+        const range = Math.max(Math.abs((n % 64) - (from % 64)), Math.abs((n >> 6) - (from >> 6)));
+        if (range <= 1) continue;
+        const role = 'carry/' + kind + '/' + i,
+          prior = facts.get(role);
+        if (!prior || prior.range < range) facts.set(role, { ...e, role, subject: n, range });
+      }
       const rear = a.actors.indexOf(from - d);
       if (rear >= 0 && b.actors[rear] === from) keep('tow/' + i, { ...e, subject: rear, role: 'tow' });
       if (a.loads.includes(from - d) && b.loads.includes(from) && !b.loads.includes(from - d))
@@ -98,17 +122,24 @@ export function learner(shape, cargo) {
         load = facts.get('cargo/' + i);
       if (actor || load) return { actor: actor?.after, cargo: load?.after };
     });
-    const pull = shape.inks.map((_, i) => facts.has('pull/' + i));
+    const jointMotion = shape.inks.map((_, i) => {
+      const peer = facts.get('carry/actor/' + i),
+        object = facts.get('carry/load/' + i);
+      if (peer && object) return { peerReach: peer.range, pieceReach: object.range };
+    });
+    const pull = shape.inks.map((_, i) => !jointMotion[i] && facts.has('pull/' + i));
     const tow = shape.inks.map((_, i) => facts.get('tow/' + i));
     const evidence = [...facts.values(), ...new Set(controls.flat().map((t) => t.evidence))];
-    return { controls, exchanges, pull, tow, capacity: shape.inks.map(() => 0), evidence };
+    return { controls, exchanges, pull, tow, jointMotion, capacity: shape.inks.map(() => 0), evidence };
   }
   return { shape, cargo, record, model, facts, directions };
 }
 export function boundary(rows, memory, gateMark, occupiedControl) {
   const { shape, cargo } = memory,
     roles = memory.model();
-  if (!roles || !roles.exchanges.some((e) => e?.actor && e?.cargo)) return;
+  if (!roles) return;
+  const carries = roles.jointMotion.some(Boolean);
+  if (!carries && !roles.exchanges.some((e) => e?.cargo || e?.actor) && !roles.pull.some(Boolean)) return;
   const { floor, backing, pitch: p, mask } = shape,
     map = tiles(rows, shape),
     initial = locate(map, shape, cargo);

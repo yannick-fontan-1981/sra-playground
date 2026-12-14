@@ -6,18 +6,19 @@ import { publicFrameHash } from '../../../../src/logos-engine/v6-native-observer
 import { tiles } from './observe.mjs';
 import { replay } from './inspect.mjs';
 import { route } from './route.mjs';
-const dir = process.argv[2];
-const { at, visible: v, ref } = replay(dir),
+const [dir, code = 'SS13', name = 'start'] = process.argv.slice(2);
+const { at, visible: v, ref } = replay(dir, code, name),
   { shape, model } = v;
 const host = createGameDispatcher(async () => {
   throw Error('backend');
 });
-let board = await host.dispatch({ type: 'load', code: 'SS13', level: 1 });
+let board = await host.dispatch({ type: 'load', code, level: 1 });
 const send = async (action) =>
   (board = await host.dispatch({ type: 'action', actionId: action.id, data: action.data }));
-for (const t of JSON.parse(readFileSync(dir + '/SS13.json')).slice(0, at - 1)) await send(t.action);
+for (const t of JSON.parse(readFileSync(dir + '/' + code + '.json')).slice(0, at - 1)) await send(t.action);
 assert.ok(ref.endsWith(await publicFrameHash(board.frame)));
-const choice = route(model, v.start, v.initial.active, 240);
+const choice = route(model, v.start, v.initial.active, 240, { weight: 2 });
+const goal = board.level;
 let active = v.initial.active,
   spent = 0;
 for (const [j, t] of choice.line.entries()) {
@@ -35,7 +36,7 @@ for (const [j, t] of choice.line.entries()) {
   const prior = board.frame;
   await send({ id: Number(t.action.slice(6)) });
   spent++;
-  if (board.levelsCompleted >= 3) break;
+  if (board.levelsCompleted >= goal) break;
   const cells = tiles(board.frame, shape);
   const match = t.after.actors.every((n, i) => cells.get(n)?.actor === i);
   if (!match || t.before.loads.join() !== t.after.loads.join()) {
