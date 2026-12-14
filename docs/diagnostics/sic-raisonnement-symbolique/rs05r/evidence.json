@@ -1,0 +1,158 @@
+{
+  "releases": [
+    {
+      "n": 105,
+      "atReturn": "available",
+      "scope": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:105:frame:da7cbd3d39c13af6",
+      "start": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:105:frame:da7cbd3d39c13af6",
+      "producer": "release/0",
+      "condition": "empty",
+      "consumer": "take/2",
+      "priorMissing": true,
+      "links": [
+        "C21",
+        "C28"
+      ],
+      "sources": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:105:frame:da7cbd3d39c13af6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:105:frame:da7cbd3d39c13af6#0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:105:frame:da7cbd3d39c13af6#1",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:105:frame:da7cbd3d39c13af6#2"
+      ],
+      "last": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:107:frame:d64e3885fa103594",
+      "observations": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:106:frame:07b950142878de66",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:107:frame:d64e3885fa103594"
+      ],
+      "status": "used"
+    },
+    {
+      "n": 113,
+      "atReturn": "available",
+      "scope": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:113:frame:29376d4f48b44b63",
+      "start": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:113:frame:29376d4f48b44b63",
+      "producer": "release/2",
+      "condition": "empty",
+      "consumer": "take/1",
+      "priorMissing": true,
+      "links": [
+        "C21",
+        "C28"
+      ],
+      "sources": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:113:frame:29376d4f48b44b63",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:113:frame:29376d4f48b44b63#0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:113:frame:29376d4f48b44b63#1",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:113:frame:29376d4f48b44b63#2"
+      ],
+      "last": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:115:frame:5d135dd2507d8817",
+      "observations": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:114:frame:69580c661e9d7b1c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:115:frame:5d135dd2507d8817"
+      ],
+      "status": "used"
+    },
+    {
+      "n": 147,
+      "atReturn": "available",
+      "scope": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:147:frame:61e061f59813389a",
+      "start": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:147:frame:61e061f59813389a",
+      "producer": "release/0",
+      "condition": "empty",
+      "consumer": "take/1",
+      "priorMissing": true,
+      "links": [
+        "C21",
+        "C28"
+      ],
+      "sources": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:147:frame:61e061f59813389a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:147:frame:61e061f59813389a#0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:147:frame:61e061f59813389a#1",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:147:frame:61e061f59813389a#2"
+      ],
+      "last": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:149:frame:09c86089b5700d4a",
+      "observations": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:148:frame:3ad60ed94502462a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:149:frame:09c86089b5700d4a"
+      ],
+      "status": "used"
+    },
+    {
+      "n": 155,
+      "atReturn": "available",
+      "scope": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:155:frame:b04066b7bbc76b5a",
+      "start": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:155:frame:b04066b7bbc76b5a",
+      "producer": "release/1",
+      "condition": "empty",
+      "consumer": "take/2",
+      "priorMissing": true,
+      "links": [
+        "C21",
+        "C28"
+      ],
+      "sources": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:155:frame:b04066b7bbc76b5a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:155:frame:b04066b7bbc76b5a#0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:155:frame:b04066b7bbc76b5a#1",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:155:frame:b04066b7bbc76b5a#2"
+      ],
+      "last": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:157:frame:18e9e294c367abe7",
+      "observations": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:156:frame:b2d683eb538fb6de",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:157:frame:18e9e294c367abe7"
+      ],
+      "status": "used"
+    }
+  ],
+  "access": [
+    {
+      "n": 3,
+      "atReturn": "available",
+      "scope": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:48:frame:398e3ed79d87fa78",
+      "start": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:50:frame:afa5f2408ef403f1",
+      "producer": "operate/390",
+      "condition": "open/266",
+      "consumer": "enter/266",
+      "priorMissing": true,
+      "links": [
+        "C21",
+        "C28"
+      ],
+      "sources": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:50:frame:afa5f2408ef403f1",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:50:frame:afa5f2408ef403f1#0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:50:frame:afa5f2408ef403f1#1",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:50:frame:afa5f2408ef403f1#2"
+      ],
+      "last": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:74:frame:47b6c1bd6e2075f2",
+      "observations": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:51:frame:5449504b33b27814",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:52:frame:01c8adaccb366803",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:53:frame:f750bade1dbb0ef7",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:54:frame:59fb60d7fadcb079",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:55:frame:55b9b376e65de9de",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:56:frame:a2172b418afce858",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:57:frame:21fff97fdb8fc636",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:58:frame:551648548cbe4aaa",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:59:frame:8b357e1892d023d2",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:60:frame:a715f4a049533318",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:61:frame:1b87ff0c4c3bed3d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:62:frame:b2a3e8f96952f46d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:63:frame:1f9429b268aeee9a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:64:frame:58331bbee32d38c5",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:65:frame:cf77b7ac3f894bae",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:66:frame:bdfe0fbe2e1281ae",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:67:frame:de2e76832d1ae2b9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:68:frame:6e2cf7f9086cbfb2",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:69:frame:7ebf5f5aeb171205",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:70:frame:dc8f71b9d6b95bc0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:71:frame:a030a9e516b25d64",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:72:frame:19c7b48364fb2419",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:73:frame:2b9724c880ee578a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:74:frame:47b6c1bd6e2075f2"
+      ],
+      "status": "used"
+    }
+  ]
+}

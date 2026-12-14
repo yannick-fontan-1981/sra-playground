@@ -1,0 +1,210 @@
+{
+  "version": "83b6da3138d7032374d64488faecca6ec10c8650",
+  "before": "01e10686576fec02dc67e301bb9cb80c97046866",
+  "rows": [
+    {
+      "code": "CAVA",
+      "actions": 83,
+      "levels": 6,
+      "trace": "187b30b40a315747fbaa5fd9ea2dc4d346e831d15b5d2a8fa7fa0e3a70be8955",
+      "details": [
+        {
+          "actions": 7,
+          "prefixHash": "0fbbe16a8f1b47ec732708f4ab9132037bcc972efb781160f952d2143f34a1ad",
+          "budget": {
+            "actions": 12,
+            "activeTimeMs": 9000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=CAVA; level=1; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "actions": 12,
+          "prefixHash": "62b36868807c78a3d067ca4fe9e4338a94bed5a42038d452c6492cf5c4524f42",
+          "budget": {
+            "actions": 17,
+            "activeTimeMs": 14000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=CAVA; level=2; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "actions": 17,
+          "prefixHash": "c98bed83f35c9717d3b567ce5c360bdcefae1378d66583d781ccbbb55a1fe71f",
+          "budget": {
+            "actions": 22,
+            "activeTimeMs": 18000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=CAVA; level=3; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "actions": 12,
+          "prefixHash": "fd1d7df6e902b6841e2bf15ffa8f14078ddfcd27800da4b0afc944a0cbdd25d8",
+          "budget": {
+            "actions": 17,
+            "activeTimeMs": 15000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=CAVA; level=4; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "actions": 15,
+          "prefixHash": "4e061bee976f6cd391ed42bd5f1a6e2661f7970dc4377828f70cabb61f999f46",
+          "budget": {
+            "actions": 20,
+            "activeTimeMs": 16000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=CAVA; level=5; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "actions": 20,
+          "prefixHash": "187b30b40a315747fbaa5fd9ea2dc4d346e831d15b5d2a8fa7fa0e3a70be8955",
+          "budget": {
+            "actions": 25,
+            "activeTimeMs": 21000,
+            "source": "docs/architecture/sic-v8-validation.md :: CAVA niveau 6, suivre les portes avec les sceaux, le portail et les dalles",
+            "timeBasis": "measured"
+          }
+        }
+      ]
+    },
+    {
+      "code": "CGWL",
+      "actions": 167,
+      "levels": 6,
+      "trace": "e3419ba179db97e57c5b63bb515e7d7abca1991678dda6866b40201496c43a99",
+      "details": [
+        {
+          "actions": 15,
+          "prefixHash": "5220df2eaf6f89a0e088ad929d4b80e941c428fae787b8d81da5447d3b8c00ab",
+          "budget": {
+            "actions": 20,
+            "activeTimeMs": 12000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=CGWL; level=1; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "actions": 16,
+          "prefixHash": "341ca45122db320efcbd3ec71237b0d2899ab9e6934249cbc0182f918a3b4797",
+          "budget": {
+            "actions": 21,
+            "activeTimeMs": 12000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=CGWL; level=2; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "actions": 15,
+          "prefixHash": "852ebf42d400f37a057dd819141d53a7439d7a3b07c1f03afa17fcfc6159ae5a",
+          "budget": {
+            "actions": 19,
+            "activeTimeMs": 12000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=CGWL; level=3; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "actions": 18,
+          "prefixHash": "562fb445993c78e172e6367d69e0bbf32ddf15127d6177ec8d4fe7448a0fab37",
+          "budget": {
+            "actions": 23,
+            "activeTimeMs": 14000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=CGWL; level=4; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "actions": 61,
+          "prefixHash": "f7cbc495aa4b8d93952c1add72a9ac19467182e87cce5362625f2f673910dac9",
+          "budget": {
+            "actions": 74,
+            "activeTimeMs": 45000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=CGWL; level=5; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "actions": 42,
+          "prefixHash": "e3419ba179db97e57c5b63bb515e7d7abca1991678dda6866b40201496c43a99",
+          "budget": {
+            "actions": 48,
+            "activeTimeMs": 30000,
+            "source": "docs/architecture/sic-v8-validation.md :: CGWL niveau 6, retenir les incompatibilités en changeant la disposition",
+            "timeBasis": "measured"
+          }
+        }
+      ]
+    },
+    {
+      "code": "PORT",
+      "actions": 116,
+      "levels": 6,
+      "trace": "6ac0996092896e035f77015d8a6f76a5aaba6857ca936c6af7832723877834e1",
+      "details": [
+        {
+          "actions": 16,
+          "prefixHash": "e98e2dedd56d2d3ccd3342bdfb540d587d480b26de079f771e319927b6347d0f",
+          "budget": {
+            "actions": 21,
+            "activeTimeMs": 12000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=PORT; level=1; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "actions": 18,
+          "prefixHash": "a239c076afa87ac90d72495f49ef5b1dfc7940dc9fe41c06ed47caf77527eb30",
+          "budget": {
+            "actions": 23,
+            "activeTimeMs": 15000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=PORT; level=2; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "actions": 26,
+          "prefixHash": "7e97f58690f565a8855015ed27c827650482f4451a384aecaeba030d68082111",
+          "budget": {
+            "actions": 32,
+            "activeTimeMs": 20000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=PORT; level=3; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "actions": 19,
+          "prefixHash": "f344e23b021c3f61d6c675ddde407141e2f7ef317cd1f93fe70fd73045414875",
+          "budget": {
+            "actions": 22,
+            "activeTimeMs": 15000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=PORT; level=4; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "actions": 19,
+          "prefixHash": "95080a9cfa4725b41e802d91c0de44446e849cd2e09d4b4413945a85fbc1927e",
+          "budget": {
+            "actions": 22,
+            "activeTimeMs": 14000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=PORT; level=5; won=true",
+            "timeBasis": "measured"
+          }
+        },
+        {
+          "actions": 18,
+          "prefixHash": "6ac0996092896e035f77015d8a6f76a5aaba6857ca936c6af7832723877834e1",
+          "budget": {
+            "actions": 21,
+            "activeTimeMs": 12000,
+            "source": "docs/architecture/sic-v8-validation.md :: PORT niveau 6, ouvrir les passages encore sans partenaire",
+            "timeBasis": "measured"
+          }
+        }
+      ]
+    }
+  ]
+}

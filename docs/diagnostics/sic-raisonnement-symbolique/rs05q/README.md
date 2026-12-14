@@ -1,0 +1,15 @@
+# RS-05Q · Quel dépôt permet de prendre une autre charge ?
+
+**Deux dépôts temporaires deviennent explicables.** Sur CGWL aux gestes 113 et 155, conserver la charge coûte au moins 15 commandes. La déposer immédiatement rend une autre prise possible au geste suivant et réduit le coût projeté à 13. À la première relève, la charge 2 laisse la place à la 1. À la seconde, la 1 laisse la place à la 2. Chaque prise est vérifiée sur les deux vues suivantes. Ces gestes existaient déjà dans la règle directe.
+
+La comparaison avec M change aussi l’interprétation de six écarts. Aux gestes 103, 104, 145 et 146, déposer tôt et conserver la charge ont le même coût. Aux gestes 107 et 149, déposer tôt coûte deux commandes de plus. Les égalités conservent l’ordre existant. Retirer les contraintes de danger change 24 premiers choix dans les 101 situations. Ce retrait mesure une dépendance au modèle, sans exécuter les gestes risqués.
+
+## Changement dans le moteur
+
+La [recherche générique](../../../../src/sic/shortest-continuation.ts) reçoit l’identité d’une situation, les opérations envisagées, leurs effets et la condition d’admission. Elle remplace deux parcours en largeur, dans le [transport](../../../../src/sic/guarded-ferry.ts) et la [collecte](../../../../src/sic/coverage-route.ts). Les règles physiques de prise, le contrôle des paires et les visites obligatoires restent dans leurs adaptateurs. L’évaluation du coût de chaque premier geste est réservée à l’analyse. Le moteur courant effectue une recherche par plan.
+
+- Le [relevé avant ticket](scenes.json) conserve les variables nécessaires sans le plan choisi. Le premier export a échoué après la fin de la partie. La reprise après correction a les mêmes 167 commandes que M. Sur les 100 commandes avec charge, 71 relèvent de la recherche remplacée. Les 29 autres sont hors de ce test. Les 30 situations restantes de la recherche ont les mains libres.
+- Le [comparateur](compare.mjs) vérifie les chemins complets avec la version Git `69a074aab`, le premier geste natif et le budget inférieur d’une commande. Les [101 scènes](results.json) donnent les mêmes choix, dont 43 égalités. Le résultat tient après réflexion, translation et renommage des commandes. Les deux recherches de collecte sont identiques sur 7 500 cas générés, dont 1 205 avec trajet.
+- Les [trois parcours actifs](active.json) sur `83b6da313` sont ceux dont la famille est présente dans les effets des 111 de P. CAVA garde 83 gestes, CGWL 167, PORT 116. Les 18 crédits, budgets, préfixes, effets, séries et décisions concordent. Les 108 autres jeux ont pour dernière référence P. Le filtre des familles exécutées ne peut exclure une influence indirecte des propositions écartées.
+
+Pour vérifier les coûts hors jeu avec Node 24 et l’historique Git, exécuter `node docs/diagnostics/sic-raisonnement-symbolique/rs05q/compare.mjs`. [Le contrôle actif](active.mjs) prend les lots bruts P et le dossier contenant `active.sha` et `active.jsonl`. Le [protocole suivant](../rs05r/PROTOCOLE.md) sépare le potentiel d’une opération de son usage observé.
