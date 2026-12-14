@@ -13,9 +13,25 @@ import { expectationFor } from './expected-coherences.ts';
 import { review } from './inner-voice-common.ts';
 
 type Pose = { actors: number[]; bodies: number[]; active: number };
-type Contact = { index: number; direction: number; pattern: string };
+import {
+  changingRoute,
+  interactionMatches,
+  reconcileInterface,
+  relation,
+  type Interaction,
+  type Change,
+} from './handle-transform.ts';
+import type { Surface } from './handle-observations.ts';
+export type Contact = { index: number; direction: number; pattern: string };
 export type HandleStudy = {
   grid: HandleGrid;
+  surfaces: Surface[];
+  changes: Record<string, Change>;
+  control?: { source: string; input: string };
+  interact?: string;
+  failed: string[];
+  intent?: { index: number; goal: number };
+  configProof: Record<number, string>;
   origin: string;
   latest: string;
   ink: number;
@@ -37,6 +53,8 @@ export type HandleStep = {
   after: Pose;
   input: string;
   test?: string;
+  intent?: { index: number; goal: number };
+  interaction?: Interaction;
   contact?: number;
   actor: number;
   selection: boolean;
@@ -53,7 +71,12 @@ const matches = (s: HandleScene, m: HandleStudy, p: Pose) =>
 function contacts(m: HandleStudy, p: Pose, actor: number) {
   return m.marks.filter((c) => p.bodies[c.index]! + c.direction === position(p, actor));
 }
-export function startHandles(rows: NativeRows, o: NativeObservation, policy: HandlePolicy) {
+export function startHandles(
+  rows: NativeRows,
+  o: NativeObservation,
+  policy: HandlePolicy,
+  prior?: Pick<HandleStudy, 'known' | 'commands' | 'changes' | 'interact'>,
+) {
   const origin = o.observation_ref;
   const s = readHandleScene(rows, origin, policy);
   if (
@@ -79,6 +102,11 @@ export function startHandles(rows: NativeRows, o: NativeObservation, policy: Han
   };
   const m: HandleStudy = {
     grid: s.grid,
+    surfaces: s.surfaces,
+    failed: [],
+    configProof: {},
+    changes: {},
+    ...(o.available_action_refs.includes('ACTION5') ? { interact: 'ACTION5' } : {}),
     origin,
     latest: origin,
     ink: s.actors[0]!.ink,
@@ -94,12 +122,15 @@ export function startHandles(rows: NativeRows, o: NativeObservation, policy: Han
     rejected: [],
     verified: [],
   };
+  if (prior && commands.every((v, i) => v === prior.commands[i])) {
+    m.known = structuredClone(prior.known);
+    if (m.interact && prior.interact === m.interact) m.changes = structuredClone(prior.changes);
+  }
   if (s.marks.every((t) => t.claim.source === origin)) return m;
 }
 const solved = (m: HandleStudy, p: Pose, i: number) =>
   m.goals.some((g) => g.at === p.bodies[i] && g.ink === m.colors[i]);
-const relative = (c: Contact, d: number) =>
-  c.pattern + ':' + (d === c.direction ? 'out' : d === -c.direction ? 'in' : 'side');
+const relative = relation;
 function carriers(m: HandleStudy, p: Pose, index: number) {
   return p.actors.flatMap((_, i) => (contacts(m, p, i).some((c) => c.index === index) ? [i] : []));
 }
@@ -174,7 +205,15 @@ function route(m: HandleStudy, actor: number, index: number, limit: number) {
   }
 }
 const read = (m: HandleStudy, rows: NativeRows, ref: string, policy: HandlePolicy) =>
-  readHandleScene(rows, ref, policy, m.grid, m.goals);
+  readHandleScene(
+    rows,
+    ref,
+    policy,
+    m.grid,
+    m.goals,
+    m.surfaces,
+    m.marks.map((t) => t.pattern),
+  );
 export function nextHandles(
   m: HandleStudy,
   rows: NativeRows,
@@ -188,6 +227,24 @@ export function nextHandles(
   if (!observed || !matches(observed, m, m.pose)) return;
   const options: HandleStep[][] = [];
   if (!expectationFor('C14', ref, ...m.goals.map((g) => ['critère', 'occupation', String(g.at)]))) return;
+  if (
+    m.surfaces.length &&
+    m.pose.bodies.every((n, i) =>
+      m.goals.some(
+        (g) =>
+          g.ink === m.colors[i] &&
+          expectationFor(
+            'C01',
+            ref,
+            ['marque', String(n), String(g.ink)],
+            ['marque', String(g.at), String(g.ink)],
+          ),
+      ),
+    )
+  ) {
+    const transformed = changingRoute(m, o.available_action_refs, ref, remaining);
+    if (transformed) return transformed;
+  }
   for (const [i, n] of m.pose.bodies.entries()) {
     if (solved(m, m.pose, i)) continue;
     const compatible = m.goals.filter((g) => g.ink === m.colors[i] && !m.pose.bodies.includes(g.at));
@@ -290,6 +347,18 @@ export function handleGuard(
 ) {
   const current = read(m, rows, ref, policy);
   if (!current || !matches(current, m, s.before)) return false;
+  if (s.interaction) {
+    const i = s.interaction.index,
+      n = s.before.bodies[i];
+    const expected = m.marks.filter((t) => t.index === i);
+    const visible = current.marks.filter((t) => t.body === n);
+    return (
+      s.input === m.interact &&
+      m.surfaces.find((t) => t.at === n)?.pattern === s.interaction.surface &&
+      expected.length === visible.length &&
+      expected.every((p) => visible.some((t) => t.direction === p.direction && t.pattern === p.pattern))
+    );
+  }
   return (
     s.contact === undefined ||
     current.marks.some(
@@ -305,7 +374,7 @@ export function handleCheck(
   policy: HandlePolicy,
 ) {
   const after = read(m, rows, ref, policy);
-  return !!after && matches(after, m, s.after);
+  return !!after && matches(after, m, s.after) && interactionMatches(after, s);
 }
 export function recordHandle(
   m: HandleStudy,
@@ -329,6 +398,13 @@ export function recordHandle(
     ref === old
   ) {
     m.suspended = true;
+    return;
+  }
+  if (s.intent) m.intent = s.intent;
+  if (s.interaction) {
+    if (!matches(result, m, s.before) || !reconcileInterface(m, s, prior, result, ref, policy))
+      m.suspended = true;
+    m.latest = ref;
     return;
   }
   let measured: HandleFact | undefined;

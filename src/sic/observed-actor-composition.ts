@@ -250,6 +250,7 @@ import {handlePoint} from './handle-observations.ts';
 type History = {
   handleChecked?:boolean;
   handles?:HandleStudy;
+  gripMemory?:Pick<HandleStudy,'known'|'commands'|'changes'|'interact'>;
   study?: MotionStudy;
   disputes?:Dispute[];
   accessChange?:{actor:number;control:Cell;site:Cell;opened:string;closed?:string;blocked?:string};
@@ -7182,7 +7183,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       return family.propose(o,rows,inputs,remaining,execution);
     },
     async propose(o,rows,_,remaining,execution) {
-      if (h.epoch!==o.level_epoch) h={...fresh(o.level_epoch),...(h.transfer?{transfer:h.transfer}:{})};
+      if (h.epoch!==o.level_epoch) h={...fresh(o.level_epoch),...(h.transfer?{transfer:h.transfer}:{}),...(h.gripMemory?{gripMemory:h.gripMemory}:{})};
       if(h.battery?.awaitingUndo)observeBatteryRecovery(h.battery,'undo',batteryState(o),o.observation_ref);
       h.available=[...o.available_action_refs];
       const mechanisms = execution?.readObservedMechanisms?.() ?? [];
@@ -7194,7 +7195,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       if(!h.shape&&!h.study&&!h.handleChecked&&o.available_action_refs.includes('ACTION6')){
         h.handleChecked=true;
         handlePolicy??=await loadHandlePolicy();
-        const binding=startHandles(rows,o,handlePolicy);
+        const binding=startHandles(rows,o,handlePolicy,h.gripMemory);
         if(binding)h.handles=binding;
       }
       if(h.handles&&!h.handles.suspended){
@@ -7204,7 +7205,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         if(trial){
           const evidence=[...new Set([o.observation_ref,study.origin,...trial.flatMap(t=>t.proofs)])];
           const steps:Step[]=[];
-          const kind=trial.some(t=>t.test&&!study.known[t.test])?'compare_contact_motion':'bring_objects_to_matching_outlines';
+          const kind=trial.some(t=>t.interaction||t.test&&!study.known[t.test])?'compare_contact_motion':'bring_objects_to_matching_outlines';
           for(const handle of trial){
             const from=motionCell(handle.before.actors[handle.before.active]!);
             const to=motionCell(handle.after.actors[handle.actor]!);
@@ -7773,6 +7774,10 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       if(contact&&h.handles&&handlePolicy){
         if(a.level_epoch===b.level_epoch&&a.levels_completed===b.levels_completed)
           recordHandle(h.handles,contact,first,second,b,a,handlePolicy);
+        if(a.levels_completed>b.levels_completed){
+          const {known,commands,changes,interact}=h.handles;
+          h.gripMemory=structuredClone({known,commands,changes,interact});
+        }
         return {events:[]};
       }
       const instruction=p.steps[index]?.motion;

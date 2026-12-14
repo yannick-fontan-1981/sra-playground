@@ -2,7 +2,7 @@ import document from './v6/handle.drm.json' with { type: 'json' };
 import { isJsonObject } from './canonical.ts';
 import { NativeDrmRegistry, projectDeclaredAlternatives } from './v6-drm-projector.ts';
 
-export type HandlePredicate = 'candidate' | 'coupled' | 'separated' | 'stationary';
+export type HandlePredicate = 'candidate' | 'coupled' | 'separated' | 'stationary' | 'rotated' | 'extended';
 export type HandleFact = {
   predicate: HandlePredicate;
   site: number;
@@ -11,7 +11,7 @@ export type HandleFact = {
   rule: string;
 };
 type Bindings = { site: number; body: number; source: string };
-const hash = 'a4e8b3038943a20325da64d737843809665a355bc7037eb91f3971831418d825';
+const hash = '442c75df949865b41771e9af81ce25bb4cf456f6b186c2676d9854a9887ab532';
 async function register() {
   const drm = new NativeDrmRegistry();
   await drm.registerSource(JSON.stringify(document), hash);

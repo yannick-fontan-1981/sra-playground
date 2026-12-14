@@ -3,6 +3,7 @@ import { observeHandle, type HandleFact, type HandlePolicy } from '../logos-engi
 
 export type HandleGrid = { pitch: number; x: number; y: number; floor: number; cols: number; rows: number };
 export type BodyMark = { at: number; ink: number };
+export type Surface = { at: number; pattern: string; mask: number[] };
 export type Attachment = {
   body: number;
   site: number;
@@ -19,6 +20,7 @@ export type HandleScene = {
   active: number;
   marks: Attachment[];
   floor: number[];
+  surfaces: Surface[];
 };
 export const axes = [-64, 64, -1, 1];
 export const handlePoint = (g: HandleGrid, at: number) =>
@@ -92,7 +94,15 @@ function profile(p: number[], d: number, direction: number, background: number) 
   }
   return dense;
 }
-function scan(grid: HandleGrid, rows: NativeRows, source: string, policy: HandlePolicy, known?: BodyMark[]) {
+function scan(
+  grid: HandleGrid,
+  rows: NativeRows,
+  source: string,
+  policy: HandlePolicy,
+  known?: BodyMark[],
+  remembered?: Surface[],
+  templates: string[] = [],
+) {
   const tiles = new Map<number, number[]>(),
     goals: BodyMark[] = [],
     actors: BodyMark[] = [],
@@ -109,12 +119,36 @@ function scan(grid: HandleGrid, rows: NativeRows, source: string, policy: Handle
     }
   if (known) goals.splice(0, goals.length, ...known);
   const inks = new Set(goals.map((g) => g.ink));
+  const surfaces: Surface[] = remembered ?? [];
+  if (!remembered)
+    for (const [at, p] of tiles) {
+      const base = p[0]!;
+      if (inks.has(base) || base === grid.floor || p.some((v, i) => edge(i, d) && v !== base)) continue;
+      const contrast = p.filter((v) => v !== base);
+      if (
+        contrast.length < 2 ||
+        contrast.length >= mid ||
+        new Set(contrast).size !== 1 ||
+        contrast[0] === grid.floor
+      )
+        continue;
+      const mask = p.map((v) => Number(v !== base));
+      surfaces.push({ at, pattern: mask.join(''), mask: p });
+    }
   const bodies: BodyMark[] = [];
-  const selected: number[] = [];
+  const selected: number[] = [],
+    obscured: number[] = [];
   for (const [at, p] of tiles) {
+    const surface = surfaces.find((t) => t.at === at);
+    if (surface && p.every((v, i) => v === surface.mask[i])) {
+      floor.push(at);
+      continue;
+    }
     if (
       inks.has(p[0]!) &&
       (p.every((v) => v === p[0]) ||
+        (surface &&
+          p.every((v, i) => v === (surface.mask[i] === surface.mask[0] ? p[0] : surface.mask[i]))) ||
         (known?.some((g) => g.at === at && g.ink === p[0]) &&
           p[mid] !== grid.floor &&
           ring(p, d, p[0]!, p[mid]!)))
@@ -128,12 +162,16 @@ function scan(grid: HandleGrid, rows: NativeRows, source: string, policy: Handle
     }
     const counts = new Map<number, number>();
     p.forEach((v) => counts.set(v, (counts.get(v) ?? 0) + 1));
-    const majority = [...counts].find(([, n]) => n > (d * d) / 2)?.[0];
+    const majority =
+      [...counts].find(([, n]) => n > (d * d) / 2)?.[0] ??
+      (surface ? [...counts].find(([v, n]) => !surface.mask.includes(v) && n >= d)?.[0] : undefined);
     if (majority === undefined || majority === grid.floor || inks.has(majority) || counts.size < 2) continue;
     if ([0, d - 1, d * d - d, d * d - 1].every((i) => p[i] === majority)) continue;
-    if (p[mid] !== majority && counts.get(p[mid]!) === 1) selected.push(at);
+    if (surface && surface.mask[mid] !== surface.mask[0] && p[mid] === surface.mask[mid]) obscured.push(at);
+    else if (p[mid] !== majority && (surface || counts.get(p[mid]!) === 1)) selected.push(at);
     actors.push({ at, ink: majority });
   }
+  if (!selected.length && obscured.length === 1) selected.push(obscured[0]!);
   if (!bodies.length || selected.length !== 1) return;
   const active = selected[0]!;
   const actorInk = actors.find((a) => a.at === active)!.ink;
@@ -146,13 +184,41 @@ function scan(grid: HandleGrid, rows: NativeRows, source: string, policy: Handle
       if (!p) continue;
       const covered = roster.some((a) => a.at === site);
       const background = covered ? actorInk : grid.floor;
-      const dense = profile(p, d, direction, background);
+      const surface = surfaces.find((t) => t.at === site);
+      const goal = goals.find((t) => t.at === site);
+      // Only subtract the stationary stencil. An occupied outline can share the body's ink.
+      const plain = p.map((v, i) => {
+        if (surface && v === surface.mask[i]) return background;
+        if (goal && edge(i, d) && v === goal.ink) return background;
+        return v;
+      });
+      const dense = profile(plain, d, direction, background);
+      if (surface) {
+        const hidden = profile(surface.mask, d, direction, surface.mask[0]!);
+        for (const [j, line] of dense.entries())
+          for (const k of [...line]) {
+            if (!line.includes(-k) && hidden[j]!.includes(-k)) line.push(-k);
+          }
+        dense.forEach((line) => line.sort((a, b) => a - b));
+      }
+      // A same-ink outline masks the first row. Only recover it when the
+      // exposed interior matches a unique previously observed attachment.
+      const occluded = goal?.ink === ink && !covered;
+      if (occluded) {
+        const visible = dense
+          .slice(1)
+          .map((row) => row.join(','))
+          .join('/');
+        const fits = [...new Set(templates)].filter((t) => t.split('/').slice(1).join('/') === visible);
+        if (!visible || fits.length !== 1) continue;
+        dense[0] = fits[0]!.split('/')[0]!.split(',').map(Number);
+      }
       const signal = dense[0]!.filter((k) => Math.abs(k) < d >> 1);
       if (!signal.length) continue;
-      const same = p.some((v) => v === ink);
+      const same = plain.some((v) => v === ink);
       const thin =
         dense.every((r) => r.length < d) && dense[0]!.length < d && signal.reduce((a, x) => a + x, 0) === 0;
-      if (!covered && !p.every((v) => v === ink || v === grid.floor)) continue;
+      if (!covered && !plain.every((v) => v === ink || v === grid.floor)) continue;
       const claim = policy(
         'candidate',
         { site, body, source },
@@ -161,7 +227,14 @@ function scan(grid: HandleGrid, rows: NativeRows, source: string, policy: Handle
           axial_contact: axes.includes(direction),
           matching_mark: covered ? signal.length > 0 : same,
           thin_attachment: thin,
-          unique_body: bodies.filter((b) => axes.includes(b.at - site)).length === 1,
+          unique_body:
+            bodies.filter(
+              (b) =>
+                axes.includes(b.at - site) &&
+                (!known ||
+                  occluded ||
+                  profile(plain, d, site - b.at, background)[0]!.some((k) => Math.abs(k) < d >> 1)),
+            ).length === 1,
         },
       );
       if (claim)
@@ -175,7 +248,7 @@ function scan(grid: HandleGrid, rows: NativeRows, source: string, policy: Handle
         });
     }
   if (!marks.length && !known) return;
-  return { grid, goals, bodies, actors: roster, active, marks, floor };
+  return { grid, goals, bodies, actors: roster, active, marks, floor, surfaces };
 }
 export function readHandleScene(
   rows: NativeRows,
@@ -183,9 +256,11 @@ export function readHandleScene(
   policy: HandlePolicy,
   known?: HandleGrid,
   goals?: BodyMark[],
+  surfaces?: Surface[],
+  templates?: string[],
 ) {
   const candidates = (known ? [known] : lattices(rows)).flatMap(
-    (grid) => scan(grid, rows, source, policy, goals) ?? [],
+    (grid) => scan(grid, rows, source, policy, goals, surfaces, templates) ?? [],
   );
   if (candidates.length === 1) return candidates[0];
 }

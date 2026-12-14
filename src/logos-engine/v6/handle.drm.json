@@ -214,6 +214,108 @@
           }
         }
       ]
+    },
+    {
+      "id": "sic.handle.rotated",
+      "kind": "observed_semantic_predicate",
+      "declared_alternative_refs": ["handle_reading"],
+      "selection_required_fact_fields": ["predicate_ref", "body_cell", "site_cell", "evidence_ref"],
+      "fact_projections": [
+        {
+          "id": "sic.handle.rotated.visible",
+          "all_conditions": [
+            {
+              "field": "same_level",
+              "operator": "equals",
+              "expected": true
+            },
+            {
+              "field": "distinct_observations",
+              "operator": "equals",
+              "expected": true
+            },
+            {
+              "field": "same_pose",
+              "operator": "equals",
+              "expected": true
+            },
+            {
+              "field": "stable_peers",
+              "operator": "equals",
+              "expected": true
+            },
+            {
+              "field": "unique_surface",
+              "operator": "equals",
+              "expected": true
+            },
+            {
+              "field": "unique_quarter_turn",
+              "operator": "equals",
+              "expected": true
+            }
+          ],
+          "static_facts": {
+            "predicate_ref": "sic.handle.rotated"
+          },
+          "bound_facts": {
+            "body_cell": "observed_body",
+            "site_cell": "observed_site",
+            "evidence_ref": "observed_ref"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sic.handle.extended",
+      "kind": "observed_semantic_predicate",
+      "declared_alternative_refs": ["handle_reading"],
+      "selection_required_fact_fields": ["predicate_ref", "body_cell", "site_cell", "evidence_ref"],
+      "fact_projections": [
+        {
+          "id": "sic.handle.extended.visible",
+          "all_conditions": [
+            {
+              "field": "same_level",
+              "operator": "equals",
+              "expected": true
+            },
+            {
+              "field": "distinct_observations",
+              "operator": "equals",
+              "expected": true
+            },
+            {
+              "field": "same_pose",
+              "operator": "equals",
+              "expected": true
+            },
+            {
+              "field": "stable_peers",
+              "operator": "equals",
+              "expected": true
+            },
+            {
+              "field": "unique_surface",
+              "operator": "equals",
+              "expected": true
+            },
+            {
+              "field": "one_extra_contact",
+              "operator": "equals",
+              "expected": true
+            }
+          ],
+          "static_facts": {
+            "predicate_ref": "sic.handle.extended"
+          },
+          "bound_facts": {
+            "body_cell": "observed_body",
+            "site_cell": "observed_site",
+            "evidence_ref": "observed_ref"
+          }
+        }
+      ]
     }
   ]
 }
