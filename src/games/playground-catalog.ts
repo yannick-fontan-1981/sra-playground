@@ -12,6 +12,13 @@ const signal=(code:string,name:string,description:string):PlaygroundEntry=>({
   availability:'playable',sourcePath:signalPath,sourceUrl:SOURCE_REPOSITORY+'/blob/main/'+signalPath
 });
 export const EXPERIMENTAL_GAMES: readonly PlaygroundEntry[] = [
+  {
+    code: 'HDLE', id: 'hdle-v4', name: 'Handle', group: 'experimental',
+    family: 'handles', levels: 8, availability: 'playable',
+    description: 'A cooperative crate puzzle in eight rooms.',
+    sourcePath: 'src/games/hdle/backend.ts',
+    sourceUrl: SOURCE_REPOSITORY + '/blob/main/src/games/hdle/backend.ts',
+  },
   signal('RLAI','Les Relais','Allumez tous les relais avant de vider la batterie.'),
   signal('RSRV','La Réserve','Remplissez les trois cuves sans dépasser leurs capacités.'),
 {

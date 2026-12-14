@@ -6,6 +6,12 @@ Ces règles s'appliquent à tout travail réalisé sur ce dépôt, quelle que so
 
 Lire [la spécification commune](docs/creation-jeux-arc-agi-3.md) et la fiche du jeu concerné. Pour un nouveau jeu, écrire sa fiche et la relier à la spécification commune. Garder les plateaux sans texte. Les animations, le passage de niveau et les reprises automatiques sont produits par le moteur du jeu et testés sans interface.
 
+### Intégrer un nouveau jeu sans campagne de tests
+
+Consigne permanente de Yannick du 14 décembre 2026 : ne pas lancer de campagne de tests pour fusionner et publier un nouveau jeu. Pour une intégration de jeu, se limiter aux vérifications ciblées de compilation, d'inscription dans la bonne catégorie et d'ouverture du jeu dans le lecteur livré, puis intégrer sur `main` et publier.
+
+Ne pas imposer de campagne SIC, de rejeu de tous les niveaux, de régression du catalogue ou de qualification générale comme préalable à cette livraison. Ne pas non plus les déclencher automatiquement par la PR ou le commit d'intégration ; utiliser le saut de CI prévu par GitHub (`[skip ci]`) pour cette intégration, sans modifier les protections de branche. Toute campagne supplémentaire demande une instruction explicite. Cette règle spécifique prévaut sur les recettes de validation générales pour le seul ajout d'un jeu ; elle ne dispense pas des contrôles prévus lors d'une modification du raisonnement ou du moteur commun.
+
 ## Vision du projet
 
 > Symbolic reasoning is a mechanism that can be designed, recursively transformed, and trained; the result is a highly efficient, readable, maintainable, and controllable intelligence.
