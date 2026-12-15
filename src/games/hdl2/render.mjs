@@ -73,12 +73,15 @@ function frame(state,level,options={}) {
   }
   // A crossing body leaves the gate's association rim visible.
   (level.gates||[]).forEach(gateBorder);
-  // Handles sit over actors and void alike, and change color at every held grip.
+  // A held grip is the foreground of the interaction, even on a switch.
+  const heldMarks=[];
   for(const c of state.crates)for(const h of c.handles) {
     const [dx,dy]=NORMAL[h.side],x=c.x+dx,y=c.y+dy;
     const held=state.actors.some(a=>a.x===x&&a.y===y&&!a.released);
     const color=lightCrates.has(c.id)?0:(held?HELD[c.color]:COLORS[c.color]);
-    dots(x,y,handleShape(h.type,h.side),color);
+    const shape=handleShape(h.type,h.side);
+    if(held)heldMarks.push({x,y,shape,color});
+    else dots(x,y,shape,color);
   }
   // Handles alone do not press plates. A body's overlay retains the link.
   (level.plates||[]).forEach((plate,index)=>{
@@ -101,6 +104,8 @@ function frame(state,level,options={}) {
       fill(3+5*c.x,2+5*c.y,3,3,0);
     }
   }
+  // None of the grip shapes touches the centre reserved for selection.
+  for(const {x,y,shape,color} of heldMarks)dots(x,y,shape,color);
   const selected=state.actors.find(a=>a.id===state.selectedId);
   if(selected)pixel(2+5*selected.x+2,1+5*selected.y+2,0);
   const completed=new Set(options.completed||[]),count=options.levelCount||8;

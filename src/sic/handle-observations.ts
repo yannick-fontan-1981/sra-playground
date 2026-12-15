@@ -44,7 +44,7 @@ const ring = (p: number[], d: number, ink: number, floor: number) =>
   ink !== floor && p.every((v, i) => v === (edge(i, d) ? ink : floor));
 // Repeated outlines with a common interior give a candidate lattice.
 // Keep the hypotheses separate until the same grid also explains filled bodies.
-function lattices(rows: NativeRows) {
+export function lattices(rows: NativeRows, minimum = 2) {
   const options = new Map<string, { grid: HandleGrid; count: number }>();
   const width = rows[0]?.length ?? 0;
   for (let y = 0; y < rows.length - 2; y++)
@@ -73,7 +73,7 @@ function lattices(rows: NativeRows) {
       prior.count++;
       options.set(key, prior);
     }
-  return [...options.values()].filter((t) => t.count >= 2).map((t) => t.grid);
+  return [...options.values()].filter((t) => t.count >= minimum).map((t) => t.grid);
 }
 // Rows of the appendage, viewed from the edge touching the body.
 function profile(p: number[], d: number, direction: number, background: number) {
