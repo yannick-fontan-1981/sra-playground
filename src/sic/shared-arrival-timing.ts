@@ -1,3 +1,4 @@
+import {routeOrders} from './inner-voice-route-orders.ts';
 import { periodicHistories, compareHistories } from './inner-voice-histories.ts';
 import { commonWindow, simultaneous } from './inner-voice-windows.ts';
 import { recurrentIntervals } from './composed-questions.ts';
@@ -100,28 +101,67 @@ export function clockArrival(candidates: readonly (readonly boolean[])[], attemp
   return result.status === 'common' ? result.value : null;
 }
 
-function arrivalTicks(
-  path: readonly Point[],
+type DelayModel = Pick<ArrivalTiming, 'delays' | 'clocks' | 'possibleClocks'>;
+
+function nextTick(
   network: TimedNetwork,
-  timing: Pick<ArrivalTiming, 'delays' | 'clocks' | 'possibleClocks'>,
-): number[] | null {
+  timing: DelayModel,
+  from: string,
+  destination: string,
+  time: number,
+  memo?: Map<string, Map<number, number | null>>,
+) {
+  const pad = network.pads.get(from),
+    dwell = pad ? timing.delays[pad] : 0;
+  if (dwell === undefined) return null;
+  const attempted = time + dwell + 1;
+  if (!network.clocks.has(destination)) return attempted;
+  const cached = memo?.get(destination);
+  if (cached?.has(attempted)) return cached.get(attempted)!;
+  const cycle = timing.clocks?.[destination];
+  const candidates = timing.possibleClocks?.[destination] ?? (cycle ? [cycle] : []);
+  const at = clockArrival(candidates, attempted) ?? null;
+  if (memo) {
+    const dates = cached ?? new Map<number, number | null>();
+    dates.set(attempted, at);
+    memo.set(destination, dates);
+  }
+  return at;
+}
+
+function arrivalTicks(path: readonly Point[], network: TimedNetwork, timing: DelayModel): number[] | null {
   const ticks = [0];
   for (let i = 1; i < path.length; i++) {
-    const pad = network.pads.get(key(path[i - 1]!)),
-      dwell = pad ? timing.delays[pad] : 0;
-    if (dwell === undefined) return null;
-    let attempted = ticks[i - 1]! + dwell + 1;
-    const destination = key(path[i]!),
-      cycle = timing.clocks?.[destination];
-    if (network.clocks.has(destination)) {
-      const candidates = timing.possibleClocks?.[destination] ?? (cycle ? [cycle] : []);
-      const at = clockArrival(candidates, attempted);
-      if (at == null) return null;
-      attempted = at;
-    }
-    ticks.push(attempted);
+    const at = nextTick(network, timing, key(path[i - 1]!), key(path[i]!), ticks[i - 1]!);
+    if (at === null) return null;
+    ticks.push(at);
   }
   return ticks;
+}
+
+// A clock reading can be shared only within this fixed set of histories.
+function forecasts(
+  scene: ConfiguredScene,
+  network: TimedNetwork,
+  timing: ArrivalTiming,
+  controls: GateEdit[],
+) {
+  const memo = new Map<string, Map<number, number | null>>(),
+    pitch = scene.grid[0];
+  return routeOrders({
+    sites: [...network.nodes, ...controls.flatMap((c) => c.toggles.map(key))],
+    active: network.nodes,
+    starts: scene.actors.map(([, x, y]) => key([x, y])),
+    target: key(scene.target),
+    neighbors: (site) => {
+      const [x, y] = site.split(',').map(Number) as Point;
+      return cardinals.map(([dx, dy]) => key([x + dx * pitch, y + dy * pitch]));
+    },
+    orders: timing.orders.map((order) =>
+      order.map(([x, y]) => cardinals.findIndex(([dx, dy]) => x === dx && y === dy)),
+    ),
+    advance: (from, to, tick) => nextTick(network, timing, from, to, tick, memo),
+  });
 }
 
 function measureClockedTiming(scene: ConfiguredScene, network: TimedNetwork, frames: readonly NativeRows[], baseline: number,
@@ -280,25 +320,16 @@ export function planTimedArrival(scene: ConfiguredScene, network: TimedNetwork, 
   effects?: GateEffects, rejected: readonly string[] = [], interrupted: () => boolean = () => false, comparisons?: ArrivalComparisons) {
   let best: { edits: GateEdit[]; ticks: number[]; matchingOrders: number } | null = null;
   const controls = gateEdits(network, effects, rejected);
+  const predict=forecasts(scene,network,timing,controls);
   if (comparisons) for (const control of controls) comparisons.eligible.add(key(control.point));
   for (let mask = 0; mask < 2 ** controls.length; mask++) {
     if ((mask & 63) === 0 && interrupted()) return null;
     const edits = controls.filter((_, index) => (mask & (1 << index)) !== 0);
     if (edits.length + 1 > remaining || (best?.matchingOrders === timing.orders.length && edits.length >= best.edits.length)) continue;
-    const nodes = new Set(network.nodes);
-    for (const edit of edits) for (const gate of edit.toggles) {
-      const id = key(gate);
-      if (nodes.has(id)) nodes.delete(id);
-      else nodes.add(id);
-    }
-    const ticks = new Set<number>(), distances = configuredDistances(nodes, scene.target, scene.grid[0]);
+    const ticks = new Set<number>();
     let matchingOrders = 0;
     let example: (number | null)[] | undefined;
-    for (const order of timing.orders) {
-      const arrivals = scene.actors.map(([, x, y]) => {
-        const path = configuredRoute(nodes, [x, y], scene.target, order, scene.grid[0], distances);
-        return path ? arrivalTicks(path, network, timing)?.at(-1) ?? null : null;
-      });
+    for (const arrivals of predict(edits.flatMap(edit=>edit.toggles.map(key)))) {
       if (comparisons) example ??= arrivals;
       const window = simultaneous(arrivals);
       if (window.status === 'ready') {
