@@ -14,10 +14,11 @@ export function stackCorrection(
   target: number,
   route: readonly Pick<OrderedSupportStep, 'extent' | 'source_support_index' | 'destination_support_index'>[],
   remaining: number,
+  includeEmpty = false,
 ): CorrectionProblem | null | undefined {
   const received = configuration[target];
   if (!received) return null;
-  if (!received.length) return;
+  if (!received.length && !includeEmpty) return;
   const required = configuration
     .flat()
     .sort((a, b) => b - a)
@@ -59,6 +60,7 @@ export function placementCorrection(
   targets: readonly Cell[],
   route: readonly { cell: Cell; expected: Cell | null }[],
   remaining: number,
+  includeEmpty = false,
 ): CorrectionProblem | null | undefined {
   const required = targets.map(cellKey);
   const roles = new Set(required);
@@ -66,7 +68,7 @@ export function placementCorrection(
   const present = new Map(cells.map((c) => [cellKey(c), cellKey(c)]));
   if (present.size !== cells.length || roles.size !== required.length) return null;
   const occupants = [...present].map(([cell, member]) => ({ member, at: at(cell) }));
-  if (!occupants.some((offer) => offer.at !== null)) return;
+  if (!includeEmpty && !occupants.some((offer) => offer.at !== null)) return;
   const changes = [];
   for (const step of route) {
     const key = cellKey(step.cell),
