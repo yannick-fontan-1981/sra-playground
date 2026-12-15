@@ -1,0 +1,43 @@
+{
+  "revision": "a00b6012a65a50f8f9dd916472b967b740b56862",
+  "trace": "878ecf370115509b9b81e3fd22a06444de0da6bd94a81870f0a17629fd34a2f5",
+  "levels": [
+    {
+      "level": 1,
+      "actions": 4,
+      "won": true,
+      "trace": "9aafb931e038de2d466a42e4e83da4f80cb98b3300991a959efd92af7319ba25"
+    },
+    {
+      "level": 2,
+      "actions": 4,
+      "won": true,
+      "trace": "32ca2b3ff32627a38d85bf5d86f41beda79d2412296da5d650dc8870c7699403"
+    },
+    {
+      "level": 3,
+      "actions": 4,
+      "won": true,
+      "trace": "c7e5b8dd8ea4a67d0117d56656166bd00721fc744392d6490a38430064f01ea5"
+    },
+    {
+      "level": 4,
+      "actions": 4,
+      "won": true,
+      "trace": "fbbcce5422adacb13bff90a34e1842991fe4af2be147422f04da92b554761bff"
+    },
+    {
+      "level": 5,
+      "actions": 7,
+      "won": true,
+      "trace": "e299b12a087f7bfebc4178cda783988ed2d2dd4fd033ccf947d9bf1b1af12212"
+    },
+    {
+      "level": 6,
+      "actions": 5,
+      "won": true,
+      "trace": "878ecf370115509b9b81e3fd22a06444de0da6bd94a81870f0a17629fd34a2f5"
+    }
+  ],
+  "cap": 150
+}
