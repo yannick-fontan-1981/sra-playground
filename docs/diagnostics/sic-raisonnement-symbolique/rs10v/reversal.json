@@ -1,0 +1,145 @@
+{
+  "source": "63f0d6b3bda4a87e1d7a0374974078e7e5623e31",
+  "predictions": [
+    {
+      "model": "independent-outputs",
+      "values": [
+        "local"
+      ]
+    },
+    {
+      "model": "common-admission",
+      "values": [
+        "none"
+      ]
+    }
+  ],
+  "options": {
+    "localOnly": [
+      197,
+      198
+    ],
+    "joint": [
+      197
+    ],
+    "missingPeerObservation": [
+      197,
+      198
+    ]
+  },
+  "direct": [
+    "ACTION1",
+    "ACTION4",
+    "ACTION5"
+  ],
+  "directEffect": [
+    196,
+    198,
+    259,
+    261,
+    324
+  ],
+  "fixed": [
+    {
+      "position": 196,
+      "result": "none",
+      "delta": [],
+      "source": "experiment-1-65219af662c27314",
+      "ref": "experiment-2-65219af662c27314"
+    },
+    {
+      "position": 197,
+      "result": "both",
+      "delta": [
+        196,
+        198,
+        259,
+        261,
+        324
+      ],
+      "source": "experiment-4-1e50b8897a1d9f11",
+      "ref": "experiment-5-fd2055a3e1f1dd34"
+    },
+    {
+      "position": 198,
+      "result": "none",
+      "delta": [],
+      "source": "reversal-7-b08c705979789b78",
+      "ref": "reversal-8-b08c705979789b78"
+    },
+    {
+      "position": 197,
+      "result": "both",
+      "delta": [
+        196,
+        198,
+        259,
+        261,
+        324
+      ],
+      "source": "reversal-12-1e50b8897a1d9f11",
+      "ref": "reversal-13-fd2055a3e1f1dd34"
+    }
+  ],
+  "pairs": [
+    {
+      "mode": "act",
+      "factor": "position",
+      "witness": "ACTION5",
+      "refs": [
+        "experiment-2-65219af662c27314",
+        "experiment-5-fd2055a3e1f1dd34"
+      ],
+      "outcomes": [
+        "none",
+        "both"
+      ],
+      "different": true
+    },
+    {
+      "mode": "act",
+      "factor": "position",
+      "witness": "ACTION5",
+      "refs": [
+        "experiment-5-fd2055a3e1f1dd34",
+        "reversal-8-b08c705979789b78"
+      ],
+      "outcomes": [
+        "both",
+        "none"
+      ],
+      "different": true
+    },
+    {
+      "mode": "act",
+      "factor": "position",
+      "witness": "ACTION5",
+      "refs": [
+        "reversal-8-b08c705979789b78",
+        "reversal-13-fd2055a3e1f1dd34"
+      ],
+      "outcomes": [
+        "none",
+        "both"
+      ],
+      "different": true
+    }
+  ],
+  "review": [
+    {
+      "model": "independent-outputs",
+      "values": [
+        "local"
+      ],
+      "status": "refuted"
+    },
+    {
+      "model": "common-admission",
+      "values": [
+        "none"
+      ],
+      "status": "compatible"
+    }
+  ],
+  "repeatedPixels": true
+}
