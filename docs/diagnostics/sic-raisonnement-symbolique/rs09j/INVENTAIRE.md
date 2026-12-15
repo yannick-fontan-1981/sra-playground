@@ -117,5 +117,6 @@ Les trois premières colonnes chiffrées donnent des nombres de jeux. Pour 06M, 
 - [10N · C06, C19 et C05](../rs10n/README.md) · P11 remplace la recherche spécialisée de deux lecteurs. P06 et P14 distinguent vacance, réemploi et rétablissement. HANO 4 en 60, trois vues, 180 retours. À budget complet la préférence raccourcit le calcul sans changer le geste.
 - [10O · C21, C26, C28, C24, C01 et C03](../rs10o/README.md) · P17 suit chaque usage jusqu’à confirmation ou expiration. C01 et C03 retrouvent un cadre plus grand que la zone transférée. KEYD, 6 crédits en 153 gestes sur trois vues. Après échange des axes, 2 puis 6 crédits.
 - [10P · C09, C20, C21, C24 et C28](../rs10p/README.md) · HOLE, 6 crédits en 78 clics. Sur les 28 transferts de la vue ordinaire, retirer C20, C24 ou la preuve raccourcit chaque série. C09 vérifie la possibilité créée. Les cinq régions satisfaites en même temps ne reçoivent aucun clic.
+- [10Q · C01, C03, C20 et C24](../rs10q/README.md) · Un même contour active le transfert dans deux familles. Sur GARE les huit retraits du masque changent le point essayé, les deux reflets butent encore au L1.
 
 La séparation des phases de P09 est mesurée sur [09J](README.md). Les dossiers de chaque étape précisent les contrôles et les limites du transfert.

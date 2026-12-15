@@ -284,7 +284,9 @@ Le bilan distingue les résultats sur traces, les parties autonomes depuis L1 et
 
 **[RS-10P · Une sélection pour plusieurs usages](rs10p/README.md)** · HOLE conserve 6 crédits et 78 clics en 34 décisions au lieu de 78. P17 retrouve 46 usages et cinq effets simultanés. Sur trois parcours, retirer C20, C24 ou l’apprentissage de P08 écourte chacune des 78 séries transférées. C09 empêche de poursuivre sans accès vérifié.
 
-**Priorité · RS-10Q** · Distinguer ressemblance et équivalence. Relier C01 et C03 à P03 et P08 pour retrouver les rôles après permutation des axes et comparer C01 et C20 sur les deux transferts restés unitaires. Contrôler le cas de même surface et de silhouettes différentes, puis vérifier une seconde famille.
+**[RS-10Q · Retrouver le rôle d’une forme identique](rs10q/README.md)** · P03 retrouve la légende de HOLE après échange des axes, 6 crédits en 78 clics. P08 rassemble deux nouvelles séries en reflet. Sur GARE, il retire neuf justifications erronées sans changer les huit points retenus. Six crédits en 56 gestes en vue ordinaire. Les deux reflets échouent au L1.
+
+**Priorité · RS-10R** · Sur GARE, comparer les sondes par ce qu’elles permettent d’apprendre, leur portée et l’indépendance des commandes. Relier C13 et C15 à P20 et P32. Viser le L1 des deux reflets, conserver les six crédits ordinaires et distinguer les réceptions testées des connaissances de mouvement.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

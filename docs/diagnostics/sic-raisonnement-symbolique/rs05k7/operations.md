@@ -24,6 +24,8 @@ Cette revue distingue les opérations réutilisables des preuves de transfert en
 
 [RS-10P · P08, P09 et P17](../rs10p/README.md) · HOLE passe de 78 à 34 décisions, à 78 clics constants. Les trois vues donnent 78 transferts et 133 usages mesurés, avec 14 régions satisfaites indirectement. Les bénéficiaires sont suivis individuellement.
 
+[RS-10Q · P03 et P08](../rs10q/README.md) · HOLE retrouve les six légendes après permutation des axes. Deux transferts par empreinte identique. GARE garde uniquement le masque réellement observé pour huit analogies. Les deux reflets restent bloqués au L1 malgré les réceptions confirmées.
+
 ## Calculs partagés
 
 | Calcul | Limite constatée |

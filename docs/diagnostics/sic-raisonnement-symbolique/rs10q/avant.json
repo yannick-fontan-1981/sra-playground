@@ -1,0 +1,968 @@
+{
+  "actions": 56,
+  "credits": 6,
+  "levels": [
+    {
+      "level": 1,
+      "won": true,
+      "actions": 7,
+      "limit": 80,
+      "cap": 90000,
+      "ms": 3687,
+      "hash": "c552c7455c13620e07510ea9b520e28aee3e34823a6eeef2376655b72897ba09"
+    },
+    {
+      "level": 2,
+      "won": true,
+      "actions": 9,
+      "limit": 80,
+      "cap": 90000,
+      "ms": 3576,
+      "hash": "cbf5e59a0e7da0267b2ce19bfbd9cf51aed6d61d71d01529f55f6b3c138a16b5"
+    },
+    {
+      "level": 3,
+      "won": true,
+      "actions": 2,
+      "limit": 80,
+      "cap": 90000,
+      "ms": 425,
+      "hash": "8a654395ddd0f33239bc9ed3a9074da6fb4545b819e3f8ec3c59da92d5cfb277"
+    },
+    {
+      "level": 4,
+      "won": true,
+      "actions": 16,
+      "limit": 80,
+      "cap": 90000,
+      "ms": 5561,
+      "hash": "b62fbacbe5f3e2c9ac292121bec103c045ca02d69cdccbc0a9e0a64c260c4439"
+    },
+    {
+      "level": 5,
+      "won": true,
+      "actions": 16,
+      "limit": 80,
+      "cap": 90000,
+      "ms": 5335,
+      "hash": "1702f3d7cc85f353ba05208843723eca6dff35824cef26715710d8fbf2085501"
+    },
+    {
+      "level": 6,
+      "won": true,
+      "actions": 6,
+      "limit": 80,
+      "cap": 90000,
+      "ms": 1727,
+      "hash": "ed547a8b2551602137ca68a2415a851f6c5866d8a0c26626e94729d71ab00d7d"
+    }
+  ],
+  "trace": "ed547a8b2551602137ca68a2415a851f6c5866d8a0c26626e94729d71ab00d7d",
+  "decisions": [
+    {
+      "level": 1,
+      "hash": "372d5629c8032c12",
+      "family": "sic_framed_reception",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 4,
+        "y": 23
+      },
+      "questions": []
+    },
+    {
+      "level": 1,
+      "hash": "c0f36202baf84dc7",
+      "family": "sic_framed_reception",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 44,
+        "y": 13
+      },
+      "questions": []
+    },
+    {
+      "level": 1,
+      "hash": "902fb866b8cf4628",
+      "family": "sic_framed_reception",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 54,
+        "y": 13
+      },
+      "questions": []
+    },
+    {
+      "level": 1,
+      "hash": "07229f3a6c21253d",
+      "family": "sic_framed_reception",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 9,
+        "y": 13
+      },
+      "questions": []
+    },
+    {
+      "level": 1,
+      "hash": "795c9cd60745f338",
+      "family": "sic_framed_reception",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 34,
+        "y": 23
+      },
+      "questions": []
+    },
+    {
+      "level": 1,
+      "hash": "5aa89bbff64739e3",
+      "family": "sic_framed_reception",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 54,
+        "y": 13
+      },
+      "questions": []
+    },
+    {
+      "level": 1,
+      "hash": "8e013d0aefc1e1d6",
+      "family": "sic_framed_reception",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 4,
+        "y": 13
+      },
+      "questions": []
+    },
+    {
+      "level": 2,
+      "hash": "c87e72bce526c6fe",
+      "family": "sic_framed_reception",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 6,
+        "y": 13
+      },
+      "questions": []
+    },
+    {
+      "level": 2,
+      "hash": "10cc89488d753dbb",
+      "family": "sic_framed_reception",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 16,
+        "y": 23
+      },
+      "questions": []
+    },
+    {
+      "level": 2,
+      "hash": "cc66937061a6db60",
+      "family": "sic_framed_reception",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 6,
+        "y": 23
+      },
+      "questions": []
+    },
+    {
+      "level": 2,
+      "hash": "595cb74f90e84203",
+      "family": "sic_framed_reception",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 44,
+        "y": 13
+      },
+      "questions": []
+    },
+    {
+      "level": 2,
+      "hash": "cc7c07b94610bca7",
+      "family": "sic_framed_reception",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 39,
+        "y": 23
+      },
+      "questions": []
+    },
+    {
+      "level": 2,
+      "hash": "5745f55fe853d767",
+      "family": "sic_framed_reception",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 54,
+        "y": 13
+      },
+      "questions": []
+    },
+    {
+      "level": 2,
+      "hash": "2d763640a9872147",
+      "family": "sic_framed_reception",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 21,
+        "y": 13
+      },
+      "questions": []
+    },
+    {
+      "level": 2,
+      "hash": "25a6be13d1ac7125",
+      "family": "sic_framed_reception",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 59,
+        "y": 13
+      },
+      "questions": []
+    },
+    {
+      "level": 2,
+      "hash": "7fc73c479a5393a4",
+      "family": "sic_framed_reception",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 11,
+        "y": 13
+      },
+      "questions": []
+    },
+    {
+      "level": 3,
+      "hash": "a88fda3980a83ded",
+      "family": "sic_follow_visible_rail_transfers",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 49,
+        "y": 13
+      },
+      "questions": [
+        "C05"
+      ]
+    },
+    {
+      "level": 3,
+      "hash": "41452557d7091791",
+      "family": "sic_follow_visible_rail_transfers",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 49,
+        "y": 43
+      },
+      "questions": [
+        "C05",
+        "C16"
+      ]
+    },
+    {
+      "level": 4,
+      "hash": "351f2addcb582a07",
+      "family": "sic_follow_visible_rail_transfers",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 19,
+        "y": 53
+      },
+      "questions": [
+        "C01",
+        "C02",
+        "C05"
+      ]
+    },
+    {
+      "level": 4,
+      "hash": "bfa14c830003f363",
+      "family": "sic_follow_visible_rail_transfers",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 29,
+        "y": 43
+      },
+      "questions": [
+        "C01",
+        "C02",
+        "C05"
+      ]
+    },
+    {
+      "level": 4,
+      "hash": "22225cc6b4357c0f",
+      "family": "sic_follow_visible_rail_transfers",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 19,
+        "y": 33
+      },
+      "questions": [
+        "C01",
+        "C02",
+        "C05",
+        "C16"
+      ]
+    },
+    {
+      "level": 4,
+      "hash": "5cd351f396193201",
+      "family": "sic_follow_visible_rail_transfers",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 9,
+        "y": 43
+      },
+      "questions": [
+        "C01",
+        "C02",
+        "C05"
+      ]
+    },
+    {
+      "level": 4,
+      "hash": "badc8c9515590d7b",
+      "family": "sic_follow_visible_rail_transfers",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 29,
+        "y": 43
+      },
+      "questions": [
+        "C01",
+        "C02",
+        "C05",
+        "C16"
+      ]
+    },
+    {
+      "level": 4,
+      "hash": "5e897ce56cd78f68",
+      "family": "sic_follow_visible_rail_transfers",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 9,
+        "y": 53
+      },
+      "questions": [
+        "C01",
+        "C02",
+        "C05"
+      ]
+    },
+    {
+      "level": 4,
+      "hash": "33b88a805adc79b0",
+      "family": "sic_follow_visible_rail_transfers",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 39,
+        "y": 43
+      },
+      "questions": [
+        "C01",
+        "C02",
+        "C05",
+        "C16"
+      ]
+    },
+    {
+      "level": 4,
+      "hash": "4b25a5a05a0fdf62",
+      "family": "sic_follow_visible_rail_transfers",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 49,
+        "y": 33
+      },
+      "questions": [
+        "C01",
+        "C02",
+        "C05"
+      ]
+    },
+    {
+      "level": 4,
+      "hash": "292a87684c8bd509",
+      "family": "sic_follow_visible_rail_transfers",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 49,
+        "y": 53
+      },
+      "questions": [
+        "C05",
+        "C16"
+      ]
+    },
+    {
+      "level": 4,
+      "hash": "0d261146d8a1d6e3",
+      "family": "sic_follow_visible_rail_transfers",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 9,
+        "y": 43
+      },
+      "questions": [
+        "C05",
+        "C16"
+      ]
+    },
+    {
+      "level": 4,
+      "hash": "4e17a5ce8421a10c",
+      "family": "sic_follow_visible_rail_transfers",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 9,
+        "y": 33
+      },
+      "questions": [
+        "C05"
+      ]
+    },
+    {
+      "level": 4,
+      "hash": "82c68c8db30b05bd",
+      "family": "sic_follow_visible_rail_transfers",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 49,
+        "y": 33
+      },
+      "questions": [
+        "C05",
+        "C16"
+      ]
+    },
+    {
+      "level": 4,
+      "hash": "25d31be124d62595",
+      "family": "sic_follow_visible_rail_transfers",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 59,
+        "y": 53
+      },
+      "questions": [
+        "C05",
+        "C16"
+      ]
+    },
+    {
+      "level": 4,
+      "hash": "224ee7e499faf16b",
+      "family": "sic_follow_visible_rail_transfers",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 49,
+        "y": 23
+      },
+      "questions": [
+        "C05",
+        "C16"
+      ]
+    },
+    {
+      "level": 4,
+      "hash": "e14df903c3d2d356",
+      "family": "sic_follow_visible_rail_transfers",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 59,
+        "y": 13
+      },
+      "questions": [
+        "C05"
+      ]
+    },
+    {
+      "level": 4,
+      "hash": "e27a5a451eb41471",
+      "family": "sic_follow_visible_rail_transfers",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 34,
+        "y": 53
+      },
+      "questions": [
+        "C01",
+        "C02",
+        "C05"
+      ]
+    },
+    {
+      "level": 5,
+      "hash": "08a845bb7a2df183",
+      "family": "sic_follow_visible_rail_transfers",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 59,
+        "y": 13
+      },
+      "questions": [
+        "C05"
+      ]
+    },
+    {
+      "level": 5,
+      "hash": "9147ba53dd4f07ee",
+      "family": "sic_follow_visible_rail_transfers",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 39,
+        "y": 33
+      },
+      "questions": [
+        "C05"
+      ]
+    },
+    {
+      "level": 5,
+      "hash": "97d0e86824e677da",
+      "family": "sic_follow_visible_rail_transfers",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 59,
+        "y": 43
+      },
+      "questions": [
+        "C05",
+        "C16"
+      ]
+    },
+    {
+      "level": 5,
+      "hash": "7abb100a1b9426e9",
+      "family": "sic_follow_visible_rail_transfers",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 59,
+        "y": 33
+      },
+      "questions": [
+        "C05"
+      ]
+    },
+    {
+      "level": 5,
+      "hash": "fea25cf4110f39d1",
+      "family": "sic_follow_visible_rail_transfers",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 29,
+        "y": 33
+      },
+      "questions": [
+        "C05",
+        "C16"
+      ]
+    },
+    {
+      "level": 5,
+      "hash": "57f8388aa1202380",
+      "family": "sic_follow_visible_rail_transfers",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 59,
+        "y": 23
+      },
+      "questions": [
+        "C05"
+      ]
+    },
+    {
+      "level": 5,
+      "hash": "5a69b0bc387a4d29",
+      "family": "sic_follow_visible_rail_transfers",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 19,
+        "y": 23
+      },
+      "questions": [
+        "C05",
+        "C16"
+      ]
+    },
+    {
+      "level": 5,
+      "hash": "e17f87d055588c71",
+      "family": "sic_follow_visible_rail_transfers",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 54,
+        "y": 33
+      },
+      "questions": [
+        "C05",
+        "C16"
+      ]
+    },
+    {
+      "level": 5,
+      "hash": "237bee3c50ba4e5a",
+      "family": "sic_follow_visible_rail_transfers",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 29,
+        "y": 43
+      },
+      "questions": [
+        "C05"
+      ]
+    },
+    {
+      "level": 5,
+      "hash": "a6b8b334bb058cd5",
+      "family": "sic_follow_visible_rail_transfers",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 14,
+        "y": 23
+      },
+      "questions": [
+        "C05",
+        "C16"
+      ]
+    },
+    {
+      "level": 5,
+      "hash": "bffba5733c00dc64",
+      "family": "sic_follow_visible_rail_transfers",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 34,
+        "y": 13
+      },
+      "questions": [
+        "C05"
+      ]
+    },
+    {
+      "level": 5,
+      "hash": "3fec52166cbe79fa",
+      "family": "sic_follow_visible_rail_transfers",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 29,
+        "y": 33
+      },
+      "questions": [
+        "C05"
+      ]
+    },
+    {
+      "level": 5,
+      "hash": "ac2f480b52a98676",
+      "family": "sic_follow_visible_rail_transfers",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 4,
+        "y": 13
+      },
+      "questions": [
+        "C05"
+      ]
+    },
+    {
+      "level": 5,
+      "hash": "d68540804fd001ec",
+      "family": "sic_follow_visible_rail_transfers",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 54,
+        "y": 43
+      },
+      "questions": [
+        "C05",
+        "C16"
+      ]
+    },
+    {
+      "level": 5,
+      "hash": "58d14dfa39bfbc14",
+      "family": "sic_follow_visible_rail_transfers",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 49,
+        "y": 23
+      },
+      "questions": [
+        "C05"
+      ]
+    },
+    {
+      "level": 5,
+      "hash": "cb78e0eeddccb353",
+      "family": "sic_follow_visible_rail_transfers",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 54,
+        "y": 33
+      },
+      "questions": [
+        "C05",
+        "C16"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "a4649abda48454d6",
+      "family": "sic_follow_visible_rail_transfers",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 49,
+        "y": 33
+      },
+      "questions": [
+        "C05"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "68de9542716c0c18",
+      "family": "sic_follow_visible_rail_transfers",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 49,
+        "y": 43
+      },
+      "questions": [
+        "C05",
+        "C16"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "0f1269a079c057c2",
+      "family": "sic_follow_visible_rail_transfers",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 9,
+        "y": 33
+      },
+      "questions": [
+        "C05"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "4d583196ee7c214c",
+      "family": "sic_follow_visible_rail_transfers",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 59,
+        "y": 33
+      },
+      "questions": [
+        "C05",
+        "C16",
+        "C13"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "7790e5c1078187f6",
+      "family": "sic_follow_visible_rail_transfers",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 54,
+        "y": 43
+      },
+      "questions": [
+        "C05",
+        "C16",
+        "C13"
+      ]
+    },
+    {
+      "level": 6,
+      "hash": "d8d9bf2c21766144",
+      "family": "sic_follow_visible_rail_transfers",
+      "index": 0,
+      "length": 1,
+      "closed": 1,
+      "action": "ACTION6",
+      "data": {
+        "x": 14,
+        "y": 33
+      },
+      "questions": [
+        "C05",
+        "C16",
+        "C13"
+      ]
+    }
+  ]
+}

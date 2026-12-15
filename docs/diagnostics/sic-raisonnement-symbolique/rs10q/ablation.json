@@ -1,0 +1,260 @@
+[
+  {
+    "case": "transpose",
+    "code": "HOLE",
+    "actions": 78,
+    "before": 34,
+    "after": 34,
+    "continued": 44,
+    "cuts": [
+      [
+        67,
+        4,
+        3
+      ],
+      [
+        78,
+        6,
+        2
+      ]
+    ],
+    "transfers": 28,
+    "direct": [],
+    "affectedTickets": [],
+    "recognition": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "grammar": 77,
+    "texts": [
+      [
+        1,
+        "The region containing pixel (13, 13) and the matching example at pixel (2, 2) have 0 enclosed spaces. The matching example at pixel (2, 2) uses color 13 for the corresponding outline. SIC gives priority to 3 unfinished outlines. 7 swatches form a column. The active pigment differs from the pigment of the matching example at pixel (2, 2). Select the swatch at pixel (59, 21) to prepare the recoloring of the region containing pixel (13, 13) with color 13. 3 unfinished regions need the matching colors of their examples."
+      ]
+    ]
+  },
+  {
+    "case": "native",
+    "code": "GARE",
+    "actions": 56,
+    "credits": 6,
+    "earlierCompared": 16,
+    "evidence": [
+      {
+        "order": 4,
+        "origin": 3,
+        "claims": 2,
+        "excluded": 1,
+        "result": "measured",
+        "counter": {
+          "C01": "other point",
+          "C24": "other point",
+          "origin": "other point",
+          "receipt": "other point",
+          "mark": "other point"
+        }
+      },
+      {
+        "order": 5,
+        "origin": 2,
+        "claims": 2,
+        "excluded": 1,
+        "result": "measured",
+        "counter": {
+          "C01": "other point",
+          "C24": "other point",
+          "origin": "other point",
+          "receipt": "other point",
+          "mark": "other point"
+        }
+      },
+      {
+        "order": 7,
+        "origin": 6,
+        "claims": 3,
+        "excluded": 2,
+        "result": "animation",
+        "counter": {
+          "C01": "other point",
+          "C24": "other point",
+          "origin": "other point",
+          "receipt": "other point",
+          "mark": "other point"
+        }
+      },
+      {
+        "order": 12,
+        "origin": 8,
+        "claims": 1,
+        "excluded": 0,
+        "result": "measured",
+        "counter": {
+          "C01": "other point",
+          "C24": "other point",
+          "origin": "other point",
+          "receipt": "other point",
+          "mark": "other point"
+        }
+      },
+      {
+        "order": 14,
+        "origin": 13,
+        "claims": 2,
+        "excluded": 1,
+        "result": "measured",
+        "counter": {
+          "C01": "other point",
+          "C24": "other point",
+          "origin": "other point",
+          "receipt": "other point",
+          "mark": "other point"
+        }
+      },
+      {
+        "order": 16,
+        "origin": 15,
+        "claims": 3,
+        "excluded": 2,
+        "result": "animation",
+        "counter": {
+          "C01": "other point",
+          "C24": "other point",
+          "origin": "other point",
+          "receipt": "other point",
+          "mark": "other point"
+        }
+      }
+    ]
+  },
+  {
+    "case": "mirror",
+    "code": "HOLE",
+    "actions": 76,
+    "before": 33,
+    "after": 32,
+    "continued": 44,
+    "cuts": [
+      [
+        65,
+        4,
+        3
+      ],
+      [
+        76,
+        6,
+        2
+      ]
+    ],
+    "transfers": 27,
+    "direct": [
+      [
+        12,
+        12,
+        0
+      ]
+    ],
+    "affectedTickets": [
+      13
+    ],
+    "recognition": [],
+    "grammar": 76,
+    "texts": [
+      [
+        12,
+        "The region containing pixel (13, 4) and the matching example at pixel (61, 6) have 1 enclosed space. The matching example at pixel (61, 6) uses color 0 for the corresponding outline. SIC gives priority to 4 unfinished outlines. The shape of the region containing pixel (13, 4) matches the shape of the earlier region. The earlier action kept the selected pigment active. The selection of the swatch at pixel (49, 59) may prepare 1 unfinished region. The active pigment differs from the pigment of the matching example at pixel (61, 6). Select the swatch at pixel (49, 59) to prepare the recoloring of the region containing pixel (13, 4) with color 0. 5 unfinished regions need the matching colors of their examples."
+      ],
+      [
+        13,
+        "The region containing pixel (20, 6) and the matching example at pixel (61, 6) have 1 enclosed space. The matching example at pixel (61, 6) uses color 0 for the corresponding outline. SIC gives priority to 4 unfinished outlines. The shape of the region containing pixel (20, 6) matches the shape of the earlier region. The earlier action kept the selected pigment active. The active pigment matches the color of the matching example at pixel (61, 6). Use Click at pixel (20, 6) to paint the region containing pixel (20, 6) with color 0. 5 unfinished regions need the matching colors of their examples."
+      ]
+    ]
+  },
+  {
+    "case": "mirror",
+    "code": "GARE",
+    "actions": 80,
+    "credits": 0,
+    "earlierCompared": 24,
+    "evidence": [
+      {
+        "order": 13,
+        "origin": 3,
+        "claims": 2,
+        "excluded": 1,
+        "result": "measured",
+        "counter": {
+          "C01": "other point",
+          "C24": "other point",
+          "origin": "other point",
+          "receipt": "other point",
+          "mark": "other point"
+        }
+      }
+    ]
+  },
+  {
+    "case": "vertical",
+    "code": "HOLE",
+    "actions": 76,
+    "before": 37,
+    "after": 36,
+    "continued": 40,
+    "cuts": [
+      [
+        67,
+        6,
+        2
+      ]
+    ],
+    "transfers": 25,
+    "direct": [
+      [
+        17,
+        12,
+        13
+      ]
+    ],
+    "affectedTickets": [
+      18
+    ],
+    "recognition": [],
+    "grammar": 74,
+    "texts": [
+      [
+        17,
+        "The region containing pixel (9, 51) and the matching example at pixel (2, 61) have 0 enclosed spaces. The matching example at pixel (2, 61) uses color 13 for the corresponding outline. SIC gives priority to 2 unfinished outlines. The shape of the region containing pixel (9, 51) matches the shape of the earlier region. The earlier action kept the selected pigment active. The selection of the swatch at pixel (39, 3) may prepare 1 unfinished region. The active pigment differs from the pigment of the matching example at pixel (2, 61). Select the swatch at pixel (39, 3) to prepare the recoloring of the region containing pixel (9, 51) with color 13. 3 unfinished regions need the matching colors of their examples."
+      ],
+      [
+        18,
+        "The region containing pixel (14, 56) and the matching example at pixel (2, 61) have 0 enclosed spaces. The matching example at pixel (2, 61) uses color 13 for the corresponding outline. SIC gives priority to 2 unfinished outlines. The shape of the region containing pixel (14, 56) matches the shape of the earlier region. The earlier action kept the selected pigment active. The active pigment matches the color of the matching example at pixel (2, 61). Use Click at pixel (14, 56) to paint the region containing pixel (14, 56) with color 13. 3 unfinished regions need the matching colors of their examples."
+      ]
+    ]
+  },
+  {
+    "case": "vertical",
+    "code": "GARE",
+    "actions": 80,
+    "credits": 0,
+    "earlierCompared": 24,
+    "evidence": [
+      {
+        "order": 9,
+        "origin": 5,
+        "claims": 2,
+        "excluded": 1,
+        "result": "measured",
+        "counter": {
+          "C01": "other point",
+          "C24": "other point",
+          "origin": "other point",
+          "receipt": "other point",
+          "mark": "other point"
+        }
+      }
+    ]
+  }
+]
