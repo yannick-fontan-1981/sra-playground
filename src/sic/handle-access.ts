@@ -386,12 +386,13 @@ const fingerprint = (p: Pose) => [p.active, ...p.actors, -1, ...p.bodies].join()
 function occupiedContact(m: HandleStudy, p: Pose, at: number) {
   return m.marks.find((t) => p.bodies[t.index]! + t.direction === at);
 }
-function transitions(m: HandleStudy, p: Pose, ground: Set<number>, preserve: number[] = []) {
+export function transitions(m: HandleStudy, p: Pose, ground: Set<number>, preserve: number[] = []) {
   const out: HandleStep[] = [];
   const actor = p.active,
     here = p.actors[actor]!;
   const first = occupiedContact(m, p, here);
-  const { control, site } = m.access!.link;
+  const access = m.access;
+  if (!access && !m.occlusions) return [];
   for (const [i, d] of axes.entries()) {
     const to = here + d;
     if (!ground.has(to) || p.actors.includes(to)) continue;
@@ -400,9 +401,9 @@ function transitions(m: HandleStudy, p: Pose, ground: Set<number>, preserve: num
     const after = { active: actor, actors: [...p.actors], bodies: [...p.bodies] };
     after.actors[actor] = to;
     let mark = first;
-    if ((m.access!.network || m.access!.circuit) && p.bodies.includes(to))
+    if ((access?.network || access?.circuit || m.occlusions) && p.bodies.includes(to))
       mark = m.marks.find((t) => p.bodies[t.index] === to && t.direction === -d);
-    else if (m.access!.circuit) {
+    else if (access?.circuit || m.occlusions) {
       const collective = m.marks.filter(
         (t) =>
           p.bodies[t.index]! + t.direction === here &&
@@ -414,7 +415,7 @@ function transitions(m: HandleStudy, p: Pose, ground: Set<number>, preserve: num
     const role = mark && relation(mark, d);
     // A rigid translation supported by peers at equivalent contacts is
     // testable even where the individual grip has never been used.
-    const team = mark && (m.access!.passage || m.access!.circuit) && crew(m, p, mark.index);
+    const team = mark && (access?.passage || access?.circuit || m.occlusions) && crew(m, p, mark.index);
     const together =
       !!team &&
       team.length > 1 &&
@@ -446,10 +447,13 @@ function transitions(m: HandleStudy, p: Pose, ground: Set<number>, preserve: num
       if (m.marks.some((t) => after.bodies.includes(after.bodies[t.index]! + t.direction))) continue;
     }
     if (after.bodies.includes(to)) continue;
-    const circuit = m.access!.circuit;
-    if (m.access!.network) {
+    const circuit = access?.circuit;
+    if (!access) {
+      if (preserve.some((n) => !occupied(after, n))) continue;
+    } else if (access.network) {
       if (!feasible(m, p, after)) continue;
     } else if (circuit) {
+      const { site } = access.link;
       if (preserve.some((n) => !occupied(after, n))) continue;
       if (
         outputs(circuit, site).some((n) => occupied(after, n)) &&
@@ -458,7 +462,8 @@ function transitions(m: HandleStudy, p: Pose, ground: Set<number>, preserve: num
         continue;
       if (circuit.group.sites.filter((n) => occupied(p, n) !== occupied(after, n)).length > 1) continue;
     } else {
-      if ((m.access!.passage?.sites ?? [site]).some((n) => occupied(after, n)) && !occupied(after, control))
+      const { control, site } = access.link;
+      if ((access.passage?.sites ?? [site]).some((n) => occupied(after, n)) && !occupied(after, control))
         continue;
       if (occupied(p, control) && !occupied(after, control)) continue;
     }
@@ -485,7 +490,7 @@ function transitions(m: HandleStudy, p: Pose, ground: Set<number>, preserve: num
   });
   return out;
 }
-function walk(
+export function walk(
   m: HandleStudy,
   ground: Set<number>,
   goal: (p: Pose) => boolean,

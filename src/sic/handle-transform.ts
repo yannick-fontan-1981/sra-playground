@@ -8,7 +8,7 @@ type Mark = Pick<Contact, 'direction' | 'pattern'>;
 export type Change = { input: string; source: string; turn?: number; extra?: Mark; before: string };
 export type Interaction = { index: number; surface?: string; expected?: Mark[] };
 const circle = [1, 64, -1, -64];
-const rotate = (marks: Mark[], n: number) =>
+export const rotate = (marks: Mark[], n: number) =>
   marks.map(({ pattern, direction }) => ({
     pattern,
     direction: circle[(circle.indexOf(direction) + n) % 4]!,
