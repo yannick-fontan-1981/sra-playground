@@ -69,9 +69,27 @@ function dispatchFor(code, source) {
       id === code || /case '[A-Z0-9]{4}':\s*$/.test(source.slice(0, offset)) ? text : '',
   );
 }
-function applies(file, code) {
+// A standalone four-character game belongs to its own code only if its
+// exact dynamic import is confined to one self-contained switch arm.
+// An alias, grouped cases or a shared route keeps the files in scope.
+function dedicatedBackends(router) {
+  const separate = new Map();
+  for (const [, dir] of router.matchAll(/\.\.\/games\/([a-z0-9]{4})\/backend\.ts/g)) {
+    const code = dir.toUpperCase();
+    const root = '../games/' + dir + '/';
+    if (
+      router.split(root).length === 2 &&
+      dispatchFor(code, router).includes(root) &&
+      !dispatchFor('', router).includes(root)
+    )
+      separate.set(dir, code);
+  }
+  return separate;
+}
+function applies(file, code, separate) {
   if (file.endsWith('.md') || file === 'src/games/playground-catalog.ts') return false;
-  if (file.startsWith('src/games/hdle/')) return code === 'HDLE';
+  const directory = /^src\/games\/([a-z0-9]{4})\//.exec(file)?.[1];
+  if (directory && separate.has(directory)) return code === separate.get(directory);
   if (file.startsWith('src/games/signal/')) return ['RLAI', 'RSRV'].includes(code);
   if (file.startsWith('experiments/sic-g03-r04/arc3-v3/') || file === 'src/runtime/prismes-backend.ts')
     return code === 'PRSM';
@@ -129,11 +147,12 @@ export function inputSnapshot(revision) {
   map.set(chronological, sha256(execution));
   map.set(pack, sha256(activePack(source(pack))));
   const router = source(dispatcher);
+  const separate = dedicatedBackends(router);
   const files = [...map].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
   return (code) => {
     assert.match(code, /^[A-Z0-9]{4}$/);
     const inputs = files
-      .filter(([f]) => applies(f, code))
+      .filter(([f]) => applies(f, code, separate))
       .map(([f, v]) => [f, f === dispatcher ? sha256(dispatchFor(code, router)) : v]);
     return sha256(JSON.stringify(['sic.active.v1', code, 1, 1, inputs]));
   };

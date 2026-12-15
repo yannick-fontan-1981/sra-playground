@@ -24,6 +24,10 @@ node scripts/gsr-delivery.mjs --prepare
 
 Les plafonds de SS10, SS11 et HDLE sont dans [controls.json](controls.json). Ils reproduisent les références de RS-09G et RS-10B. La variable `SIC_REUSE_ONLY=1` interdit tout nouveau départ via le lanceur. Les contrôles du navigateur suivent [leur propre procédure](../sic-raisonnement-symbolique/rs10t/LIVRAISON.md). Les observations PRSM chargées dans le navigateur et les prévisions natives sont deux mesures différentes.
 
+## Ajout de jeux indépendants
+
+L’empreinte native distingue les dossiers de jeux à quatre caractères reliés à leur propre branche du répartiteur. Une branche partagée ou groupée reste prise en compte pour tous les jeux. Les modules communs doivent rester hors du dossier privé d’un jeu. Vérification à l’arrivée de HDL2 en `fd764d3aa` sur le registre RS-10T, les 115 empreintes existantes restent identiques et celle de HDL2 change. Le catalogue de référence conserve son périmètre de 111 jeux. Le nouveau jeu ne reçoit aucun crédit historique. La vérification Chromium porte sur toute l’application servie et peut être nécessaire quand l’interface change.
+
 ## Temps constatés sur la livraison du 15 décembre 2026
 
 Avec la compilation prête, la [PR 356](https://github.com/yannick-fontan-1981/sra-playground/pull/356) a été fusionnée en 2 min 06 s après le dernier envoi. Le site était publié en 3 min 13 s et son écran vérifié en 3 min 54 s après actualisation. Les [parcours stricts](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49558145497), la [continuité](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49558145289) et [PRSM](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49558145283) ont réutilisé les parties mesurées. Les deux vérifications sur `main` ont aussi ignoré les tâches de rejeu.
