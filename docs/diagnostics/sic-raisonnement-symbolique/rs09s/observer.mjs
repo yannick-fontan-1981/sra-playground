@@ -61,7 +61,7 @@ globalThis.readAct = (op, answer, resets, solver) => {
   queued = captureQueuedControl(proposal, pending);
   const stage = proposal?.operations?.[pending?.actionIndex];
   prediction = stage?.contract ?? stage ?? proposal?.assignment?.contract ?? null;
-  if (!pending?.actionIndex && proposal?.local?.results)
+  if (pending && !pending.actionIndex && proposal?.local?.results)
     dump('reuse', {
       source: pending.observationRef,
       level: pending.level,
