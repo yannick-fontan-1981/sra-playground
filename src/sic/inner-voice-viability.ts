@@ -50,7 +50,7 @@ function* search<S, C>(start: S, view: SearchView<S, C>, limits: Limits) {
     for (let n = witness; n?.edge; n = n.prior) path.push(n.edge);
     return { status, expanded, generated, trimmed, overBudget, cost: witness?.cost, path: path.reverse() };
   };
-  for (let cost = 0; cost <= limits.gestures; cost++) {
+  for (let cost = 0; byCost.size && cost <= limits.gestures; cost++) {
     const group = byCost.get(cost);
     if (!group) continue;
     byCost.delete(cost);

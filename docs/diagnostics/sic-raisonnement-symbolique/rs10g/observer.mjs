@@ -7,7 +7,7 @@ import { gzipSync } from 'node:zlib';
 import assert from 'node:assert/strict';
 import { bindContinuityPlan, collectContinuityReturn } from '../../../../scripts/sic-continuity-evidence.mjs';
 
-const points = JSON.parse(readFileSync(new URL('points.json', import.meta.url)));
+const points = JSON.parse(readFileSync(process.env.RS_POINTS ?? new URL('points.json', import.meta.url)));
 const loaded = new Set();
 let current,
   phase = 'idle',

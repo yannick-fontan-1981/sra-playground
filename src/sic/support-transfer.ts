@@ -3,6 +3,10 @@ import { observedCommandKey } from './observed-command-frontier.ts';
 import { intermediateAccess, type Intermediate } from './inner-voice-intermediate.ts';
 import { stackCorrection, stackGoal } from './correction-readers.ts';
 import { forecastCorrection, reviewCorrection, type Correction } from './inner-voice-correction.ts';
+import { phasePlan } from './decision-phases.ts';
+import type { Coherence } from './coherence-library.ts';
+import { planReplacement, receiveAt, releasedPlace, observedReplacement,
+  type Replacement, type Reception, type Vacancy } from './support-replacement.ts';
 import { supportPriority } from './replacement-use.ts';
 import { stackQuestions, conservedWidth } from './resource-questions.ts';
 import { declaredSupportOrders, planSupportTransfers, measureOrderedSupportScene, measureSupportBand,
@@ -23,7 +27,7 @@ const graph = compileStrategyGraph({ id: 'complete_ordered_support', version: 1,
 }, ['referenceBound']);
 
 type Transfer = { source: number; destination: number; member: MaterialBand; expected: number[][]; remaining: number };
-type TransferProposal = NativeProposal & { intermediate?: Intermediate; correction?: Correction; transfer: Transfer; scene: OrderedSupportScene; before: NativeRows; key: string; needId: string };
+type TransferProposal = NativeProposal & { replacement?: Replacement; reception?: Reception; intermediate?: Intermediate; correction?: Correction; transfer: Transfer; scene: OrderedSupportScene; before: NativeRows; key: string; needId: string };
 const same = (a: unknown, b: unknown) => v6Canonical(a) === v6Canonical(b);
 
 async function observeCompletedStack(proposal: TransferProposal, index: number, before: NativeObservation,
@@ -50,6 +54,8 @@ async function observeCompletedStack(proposal: TransferProposal, index: number, 
 }
 
 export function createSicSupportTransfer(policy: OrderedSupportPolicy): NativeFamily<TransferProposal> {
+  let vacancy: Vacancy | undefined;
+  let selection: { source: string; ref: string } | undefined;
   let refused: string[] = [];
   let repairs: PendingRepairs | null = null;
   let witnessed: { epoch: number; ref: string } | null = null;
@@ -107,8 +113,23 @@ export function createSicSupportTransfer(policy: OrderedSupportPolicy): NativeFa
       const intermediate = problem ? intermediateAccess(problem, correction,
         new Map(problem.required.map((width, i) => [width, problem.required.slice(i)])), pending, actions.length) : undefined;
       if (intermediate === null) return null;
-      const proof = [...new Set([ref, ...(witnessed?.epoch === observation.level_epoch ? [witnessed.ref] : []),
+      const replacement = planReplacement(ref, observation.level_epoch, scene.configuration, scene.target, priority, transfers);
+      const reception = receiveAt(vacancy, observation.level_epoch, ref, scene.configuration,
+        scene.target, step, observedCommandKey(actions[1]!));
+      const proof = [...new Set([ref, ...(reception ? [...reception.use.refs, reception.open.selection] : []), ...(witnessed?.epoch === observation.level_epoch ? [witnessed.ref] : []),
         ...(resumed?.evidence ?? [])])];
+      const rules = new Set<Coherence>(['C04']);
+      if (replacement) { rules.add('C06'); rules.add('C19'); }
+      if (correction) rules.add('C27');
+      if (intermediate?.offers.length) { rules.add('C21'); rules.add('C28'); }
+      if (resumed?.uses.length) rules.add('C28');
+      if (intermediate?.trials.length || reception) rules.add('C09');
+      if (reception) rules.add('C24');
+      const phases = phasePlan(supportTransferId, ref, reception?.open.plan.source ?? ref, proof, actions, [
+        { phase: 'selection', rules: ['C04'], question: 'exposed_member' },
+        { phase: replacement || intermediate?.offers.length ? 'preparation' : 'intervention',
+          rules: [...rules], question: replacement ? 'vacate_contact' : reception ? 'receive_replacement' : 'transfer_order' },
+      ]);
       const goal = { kind: 'reproduce_ordered_support_configuration', scope: ref.split(':revision:', 1)[0]!,
         subjects: [scene.geometry.supports[scene.target]!.support_ref], parentObjective: objective,
         satisfactionContract: 'official_progress_after_attested_ordered_transfers' };
@@ -126,6 +147,9 @@ export function createSicSupportTransfer(policy: OrderedSupportPolicy): NativeFa
         resolutionExplanation: {
           choice: supportChoiceRationale({ selection: index === 0, source, destination, target: scene.target, extent: width,
             memberInk: member.value,
+            ...(reception ? { earlierTransfer: { from: reception.open.plan.target,
+              to: reception.open.plan.destination, width: reception.open.plan.outgoing,
+              receiver: reception.open.plan.load, incoming: reception.open.plan.incoming } } : {}),
             supportPoints: scene.geometry.supports.map(support => [support.point[1], support.point[0]] as const),
             receiving: receiving ?? null, nextExposed: nextTransfer?.source_support_index === source ? nextTransfer.extent : null,
             configuration: scene.configuration, expected, route: transfers,
@@ -141,6 +165,8 @@ export function createSicSupportTransfer(policy: OrderedSupportPolicy): NativeFa
           { reason: label, evidence: proof }),
       })));
       return { status: 'proposed', kind: supportTransferId, actions, steps, resources,
+        ...(phases ? { phasePlan: phases } : {}), ...(replacement ? { replacement } : {}), ...(reception ? { reception } : {}),
+        expanded: result.selected!.plan.expanded_state_count,
         ...(intermediate && (intermediate.offers.length || intermediate.trials.length) ? { intermediate } : {}), ...(correction ? { correction } : {}), ...(resumed ? { repairs: resumed.uses } : {}), ...(priority ? { priority } : {}), key, scene, before: rows, needId: need.id,
         transfer: { source, destination, member, expected, remaining: transfers.length },
         support_plan: { member, destination: scene.structural_supports[destination], scene: { target: scene.target } },
@@ -186,6 +212,9 @@ export function createSicSupportTransfer(policy: OrderedSupportPolicy): NativeFa
           command: observedCommandKey(_command), intermediate: proposal.intermediate, boundary, change }, proposal.correction, index + 1).next;
       };
       const prior = proposal.scene.configuration[proposal.scene.target]!.map(String);
+      const selected = selection;
+      selection = undefined;
+      vacancy = undefined;
       if (boundary) {
         let change: RepairEvidence['change'] = null;
         const completion = after.levels_completed > before.levels_completed
@@ -195,21 +224,39 @@ export function createSicSupportTransfer(policy: OrderedSupportPolicy): NativeFa
         account(change);
         return { events: [], ...completion };
       }
+      let sameSupports = false;
       const measured: { configuration?: OrderedSupportScene['configuration']; target?: number } = {};
       const matched = await check(proposal, index, rows, current => {
         measured.configuration = current.configuration;
         measured.target = current.target;
+        sameSupports = same(current.structural_supports, proposal.scene.structural_supports);
       });
       account(!matched ? null : index === 0 ? 'selection'
         : { prior, present: measured.configuration![proposal.scene.target]!.map(String) });
       if (!matched && !refused.includes(proposal.key)) refused = [...refused.slice(-31), proposal.key];
       if (matched && index === 1) witnessed = { epoch: after.level_epoch, ref: after.observation_ref };
-      return { events: [], ...(matched && index === 1 ? { resolutionObservation: { schema: 'sic.support-return.v1',
+      const source = proposal.binding?.observation_ref;
+      const ref = after.observation_ref;
+      if (index === 0 && matched && (proposal.replacement || proposal.reception) && source === before.observation_ref)
+        selection = { source, ref };
+      const paired = index === 1 && selected && selected.source === source && selected.ref === before.observation_ref;
+      if (paired && proposal.replacement && matched)
+        vacancy = releasedPlace(proposal.replacement, after.level_epoch, selected.ref, ref,
+          observedCommandKey(_command), measured.configuration!, measured.target!);
+      const handover = paired && proposal.reception && proposal.reception.use.input === observedCommandKey(_command)
+        ? observedReplacement(proposal.reception, after.level_epoch, selected.ref, ref,
+          sameSupports ? { configuration: measured.configuration!, target: measured.target! } : undefined)
+        : undefined;
+      return { events: handover ? [handover] : [], ...(matched && index === 1 ? { resolutionObservation: { schema: 'sic.support-return.v1',
+        ...(handover ? { handover } : {}),
         beforeRef: before.observation_ref, afterRef: after.observation_ref, member: proposal.transfer.member,
         kind: 'placed', ...measured } } : {}) };
     },
-    state: () => ({ refused, witnessed, ...(repairs ? { repairs } : {}) }),
+    state: () => ({ refused, witnessed, ...(repairs ? { repairs } : {}),
+      ...(selection ? { selection } : {}), ...(vacancy ? { vacancy } : {}) }),
     restore(state: NativeRecord) {
+      selection = structuredClone(state.selection as typeof selection);
+      vacancy = structuredClone(state.vacancy as typeof vacancy);
       refused = structuredClone(state.refused as string[]);
       witnessed = structuredClone(state.witnessed as typeof witnessed);
       repairs = structuredClone((state.repairs as PendingRepairs | undefined) ?? null);

@@ -7,6 +7,7 @@ export interface SupportChoiceFacts {
   nextExposed: number | null; configuration: readonly (readonly number[])[]; expected: readonly (readonly number[])[];
   route: readonly unknown[]; traversalOrder: number; traversalOrders: readonly (readonly number[])[]; stateBound: number; depthBound: number; known: boolean;
   supportPoints?: readonly Point[]; memberInk?: number;
+  earlierTransfer?: { from:number; to:number; width:number; receiver:number; incoming:number };
 }
 
 // Evidence stores raw board indices. The public command renderer uses
@@ -84,6 +85,14 @@ export function supportChoiceRationale(facts: SupportChoiceFacts, evidence: read
       origin: facts.source === facts.target ? from : source,
       destination: { preposition: 'to', term: facts.destination === facts.target ? to : destination } });
   const clauses: Clause[] = [compatible, transfer];
+  const earlier = facts.earlierTransfer;
+  if (facts.selection && earlier && earlier.from === facts.destination && earlier.incoming === facts.extent &&
+      facts.configuration[earlier.to]?.at(-1) === earlier.width && facts.configuration[earlier.to]?.at(-2) === earlier.receiver) {
+    const moved = noun('piece', { widthPixels: earlier.width });
+    const carried = noun('piece', { widthPixels: earlier.receiver, location: support(facts, earlier.to, false) });
+    clauses.unshift(action('move', { subject: such('SIC'), tense: 'past', object: moved,
+      origin: support(facts, earlier.from, false), destination: { preposition: 'onto', term: carried } }));
+  }
   const finalGoal = [
     action('mark', { subject: noun('reference', { modifier: 'visible' }), object: support(facts, facts.target) }),
     action('have', { subject: noun('plan'), object: count('transfer', facts.route.length, undefined, 'remaining'),
