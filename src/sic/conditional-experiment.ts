@@ -1,5 +1,6 @@
 import { sicReversibleProbe } from '../logos-engine/v6-native-types.ts';
-import type { NativeFamily, NativeProposal } from '../logos-engine/v6-native-types.ts';
+import { recoverInference } from './inner-voice-return.ts';
+import type { NativeFamily, NativeProposal, NativeObservation } from '../logos-engine/v6-native-types.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { ContrastTrial } from './contrast-trial.ts';
 import { sicNeedId } from './need-identity.ts';
@@ -30,7 +31,17 @@ function sameScene(a: Scene | undefined, b: Scene) {
   return !!a && JSON.stringify(a) === JSON.stringify(b);
 }
 export function createConditionalExperiment(): NativeFamily<Trial> {
-  let memory: { at: string; epoch: number; belief?: Belief } | undefined;
+  const scope = (frame: NativeObservation) =>
+    frame.frame_hash &&
+    JSON.stringify([frame.level_epoch, frame.levels_completed, frame.state, frame.frame_hash]);
+  let memory:
+    | {
+        at: string;
+        epoch: number;
+        belief?: Belief;
+        contrast?: { source: string; scope: string; model: number; after: string };
+      }
+    | undefined;
   return {
     id: conditionalId,
     state: () => ({ memory: memory ?? null }),
@@ -38,21 +49,43 @@ export function createConditionalExperiment(): NativeFamily<Trial> {
       memory = value.memory ? structuredClone(value.memory as NonNullable<typeof memory>) : undefined;
     },
     stateAfterActionUndo(entry, { cause, observed, restored }) {
+      const result = memory?.contrast,
+        belief = memory?.belief;
       if (
         cause !== sicReversibleProbe ||
+        !result ||
+        !belief ||
         memory?.at !== observed.observation_ref ||
-        memory.epoch !== restored.level_epoch ||
-        memory.belief?.models.length !== 1 ||
-        !memory.belief.proof.includes(observed.observation_ref)
+        result.after !== memory.at ||
+        belief.models.length !== 1 ||
+        belief.models[0] !== result.model
       )
         return entry;
-      // Runtime checked the exact hash, level, credit and transport sequence.
-      // Rebind only the confirmed inference to the new revision, never the plan.
+      const recovered = recoverInference(
+        { kind: 'relation', scope: result.scope, verdict: 'confirmed', refs: belief.proof },
+        [
+          { claim: 'alternatives', source: result.source },
+          { claim: 'response', source: result.after },
+        ],
+        {
+          observed: observed.observation_ref,
+          restored: restored.observation_ref,
+          scope: scope(restored),
+          rebound:
+            memory.epoch === restored.level_epoch &&
+            observed.level_epoch === restored.level_epoch &&
+            observed.levels_completed === restored.levels_completed &&
+            restored.available_action_refs.includes('ACTION6'),
+        },
+      );
+      if (!recovered) return entry;
+      // Undo supplies the positions and resources. The inference carries only
+      // the measured law, never the old plan or a second right to rebind.
       return {
         memory: {
-          at: restored.observation_ref,
+          at: recovered.restored,
           epoch: restored.level_epoch,
-          belief: structuredClone(memory.belief),
+          belief: { models: [...belief.models], proof: recovered.refs },
         },
       };
     },
@@ -253,14 +286,28 @@ export function createConditionalExperiment(): NativeFamily<Trial> {
         next,
         before.observation_ref,
         after.observation_ref,
-        projection ? {projection, action:command.action_ref+':'+command.data.x+','+command.data.y} : undefined,
+        projection
+          ? { projection, action: command.action_ref + ':' + command.data.x + ',' + command.data.y }
+          : undefined,
       );
+      const model = checked.belief?.models[0];
+      const contrast =
+        projection?.contrast &&
+        model !== undefined &&
+        checked.belief?.models.length === 1 &&
+        checked.trial?.joint?.length === 1 &&
+        checked.trial.joint[0] === model &&
+        p.belief.models.length > 1 &&
+        projection.contrast.models.includes(model)
+          ? { source: before.observation_ref, scope: scope(before), model, after: after.observation_ref }
+          : undefined;
       memory = boundary
         ? undefined
         : {
             at: after.observation_ref,
             epoch: after.level_epoch,
             ...(checked.belief ? { belief: checked.belief } : {}),
+            ...(contrast ? { contrast } : {}),
           };
       const decision = {
         before: before.observation_ref,
@@ -281,7 +328,9 @@ export function createConditionalExperiment(): NativeFamily<Trial> {
       const answer = probe && next && Object.values(checked.verdicts).filter(v=>v==='confirmed').length===1
         ? next.values[probe.pivot] : undefined;
       return {
-        ...(answer!==undefined ? {contrastAnswer:{at:before.observation_ref,after:after.observation_ref,outcome:answer}} : {}),
+        ...(answer !== undefined
+          ? { contrastAnswer: { at: before.observation_ref, after: after.observation_ref, outcome: answer } }
+          : {}),
         events: [{ kind: 'sic_conditional_effects', ...decision }],
         resolutionObservation: { conditional: decision },
       };

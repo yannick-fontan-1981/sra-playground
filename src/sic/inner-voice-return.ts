@@ -1,4 +1,5 @@
 import { review } from './inner-voice-common.ts';
+import { traceReadings, type ReadingUse } from './inner-voice-lineage.ts';
 
 // Compare only routes to the SAME useful state. The caller supplies the cost
 // of reaching it, including setup / reselection. A recovery control is extra.
@@ -52,4 +53,42 @@ export function retainedLessons<T extends Lesson>(facts: readonly T[], scope: st
       f.verdict === 'confirmed' &&
       new Set(f.refs.filter(Boolean)).size >= 2,
   );
+}
+
+type Recovery = { observed: string; restored: string; scope: string; rebound: boolean };
+
+// P07. The destination supplies a fresh state, never the evidence for what
+// was learned on the detour. Each premise needs its own surviving reading.
+// Different alternatives for one premise may use the same physical root.
+export function recoverInference(
+  lesson: Lesson,
+  requirements: readonly ReadingUse[],
+  at: Recovery,
+  without?: string,
+) {
+  if (
+    !at.observed ||
+    !at.restored ||
+    at.observed === at.restored ||
+    lesson.refs.includes(at.restored) ||
+    !lesson.refs.includes(at.observed) ||
+    !retainedLessons([lesson], at.scope, at.rebound).length
+  )
+    return;
+  const declared = new Set(lesson.refs);
+  const uses = requirements.map(({ claim, source }) => ({
+    claim,
+    source: source && declared.has(source) ? source : null,
+  }));
+  const responseClaims = new Set(uses.filter((u) => u.source === at.observed).map((u) => u.claim));
+  if (!uses.some((u) => !responseClaims.has(u.claim))) return;
+  const trace = traceReadings(at.restored, uses, without);
+  if (trace.unresolved.length) return;
+  const roots = new Set(trace.evidence.map((e) => e.source));
+  if (roots.size < 2 || !roots.has(at.observed)) return;
+  return {
+    refs: [...declared].filter((ref) => roots.has(ref)),
+    restored: at.restored,
+    evidence: trace.evidence,
+  };
 }

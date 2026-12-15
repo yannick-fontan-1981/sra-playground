@@ -1,5 +1,6 @@
 import type { NativeObservation, NativeRows } from '../logos-engine/v6-native-types.ts';
-import { arbitrateReturn, retainedLessons } from './inner-voice-return.ts';
+import { arbitrateReturn, recoverInference } from './inner-voice-return.ts';
+import { explainJointCondition } from './inner-voice-joint-condition.ts';
 import {
   observePressureCircuit,
   planPressureCircuit,
@@ -76,24 +77,24 @@ export function restoreCircuit(
   observed: string,
   restored: string,
 ) {
-  const checks = source.checks;
-  if (
-    !observed ||
-    observed === restored ||
-    checks.at(-1)?.ref !== observed ||
-    pressureGroupStatus(source.plates.length, checks) !== 'verified'
-  )
-    return;
-  const refs = checks.filter((c) => c.gate !== 'unresolved').map((c) => c.ref);
-  const facts = retainedLessons(
-    [{ kind: 'relation', scope: scope(source), verdict: 'confirmed', refs }],
-    scope(target),
-    source.epoch === target.epoch,
+  const checks = source.checks.filter((c) => c.gate !== 'unresolved');
+  if (source.checks.at(-1)?.ref !== observed || source.checks.at(-1)?.gate === 'unresolved') return;
+  const roles = source.plates.map((_, i) => i);
+  const proof = explainJointCondition('circuit', roles, checks);
+  if (proof.status !== 'verified') return;
+  const refs = checks.map((c) => c.ref);
+  const uses = proof.required.flatMap((p) =>
+    p.refs.map((source, index) => ({ claim: 'role/' + p.role + '/reading/' + index, source })),
   );
-  if (!facts.length) return;
+  const recovered = recoverInference(
+    { kind: 'relation', scope: scope(source), verdict: 'confirmed', refs },
+    uses,
+    { observed, restored, scope: scope(target), rebound: source.epoch === target.epoch },
+  );
+  if (!recovered) return;
   return {
     ...target,
-    checks: checks.filter((c) => c.gate !== 'unresolved'),
-    returnRefs: [...new Set([...refs, restored])],
+    checks,
+    returnRefs: [...recovered.refs, restored],
   };
 }
