@@ -1,0 +1,66 @@
+{
+  "base": "e080d81bbd120f3f7ddbb38571b4f1d5405e81e0",
+  "archive": {
+    "revision": "c90656f17f03eb5ba3cb7ea6e0ea3ffae7749137",
+    "path": "docs/diagnostics/sic-raisonnement-symbolique/rs11i/contradiction-rs11h.json.gz",
+    "blob": "e586dc218caa942599c51dc48a8bd34437b067fb"
+  },
+  "development": [
+    "PRSM",
+    "SS10",
+    "HDL3"
+  ],
+  "heldOut": {
+    "game": "PORT",
+    "levels": 6,
+    "referenceGestures": 116,
+    "scope": "Reuse check only. Prior GSR exposure. No tuning on PORT or its variants.",
+    "blind": "First independently supplied family with a context-dependent effect after lot 03 is frozen. No development traces or variants."
+  },
+  "limits": {
+    "gameStarts": 0,
+    "assignmentNodes": 16,
+    "maxFeatures": 2,
+    "maxColumns": 4,
+    "projectionSteps": 1
+  },
+  "click": {
+    "initial": 1,
+    "x": [
+      2,
+      5,
+      2,
+      5,
+      5,
+      2,
+      2,
+      5
+    ],
+    "neighbor": [
+      6,
+      6,
+      7,
+      7,
+      6,
+      6,
+      7,
+      7
+    ],
+    "result": [
+      3,
+      3,
+      4,
+      4,
+      3,
+      3,
+      4,
+      4
+    ],
+    "decoyOffset": 10,
+    "probe": {
+      "x": 2,
+      "neighbor": 6,
+      "decoy": 17
+    }
+  }
+}
