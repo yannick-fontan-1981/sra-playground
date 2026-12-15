@@ -1,3 +1,4 @@
+import { periodicHistories, compareHistories } from './inner-voice-histories.ts';
 import { commonWindow, simultaneous } from './inner-voice-windows.ts';
 import { recurrentIntervals } from './composed-questions.ts';
 import { configuredCrosses, configuredDistances, configuredPatch, configuredRoute, configuredTrajectories, type ConfiguredScene } from '../logos-engine/v6-configured-arrivals.ts';
@@ -10,7 +11,7 @@ export type GateEffects = Readonly<Record<string, Point[]>>;
 type ClockMark = { point: Point; mark: string };
 export type TimedNetwork = { gates: Gate[]; pads: Map<string, string>; clocks: Map<string, ClockMark>; nodes: Set<string> };
 export type ArrivalTiming = { cadence?: ReturnType<typeof recurrentIntervals>['openings'][number]['q']; orders: Point[][]; delays: Record<string, number>; observed: (number | null)[];
-  clocks?: Record<string, boolean[]> };
+  clocks?: Record<string, boolean[]>; possibleClocks?: Record<string, boolean[][]> };
 type ArrivalProjection = { edits: number; matchingOrders: number; example: (number | null)[] };
 export type ArrivalComparisons = {
   eligible: Set<string>;
@@ -86,34 +87,37 @@ export function timedNetwork(scene: ConfiguredScene): TimedNetwork | null {
   return pads.size && gates.length && gates.length <= gateLimit ? { gates, pads, clocks, nodes } : null;
 }
 
-function clockCycle(samples: readonly (boolean | null)[]): boolean[] | null {
-  for (let period = 2; period * 2 <= samples.length; period++) {
-    const phases = Array<boolean | undefined>(period).fill(undefined), hits = Array<number>(period).fill(0);
-    const consistent = samples.every((sample, time) => {
-      if (sample === null) return true;
-      const phase = time % period;
-      if (phases[phase] !== undefined && phases[phase] !== sample) return false;
-      phases[phase] = sample;
-      hits[phase]!++;
-      return true;
-    });
-    if (consistent && hits.every(hit => hit >= 2) && phases.includes(true) && phases.includes(false)) return phases as boolean[];
-  }
-  return null;
+function clockCycle(samples: readonly (boolean | null)[]) {
+  return periodicHistories(samples, Math.floor(samples.length / 2));
 }
 
-function arrivalTicks(path: readonly Point[], network: TimedNetwork, timing: Pick<ArrivalTiming, 'delays' | 'clocks'>): number[] | null {
+export function clockArrival(candidates: readonly (readonly boolean[])[], attempted: number) {
+  const result = compareHistories(candidates, (phases) => {
+    if (!phases.length) return null;
+    const open = commonWindow([{ start: attempted, end: attempted + phases.length - 1, phases }]);
+    return open.status === 'ready' ? open.at : null;
+  });
+  return result.status === 'common' ? result.value : null;
+}
+
+function arrivalTicks(
+  path: readonly Point[],
+  network: TimedNetwork,
+  timing: Pick<ArrivalTiming, 'delays' | 'clocks' | 'possibleClocks'>,
+): number[] | null {
   const ticks = [0];
   for (let i = 1; i < path.length; i++) {
-    const pad = network.pads.get(key(path[i - 1]!)), dwell = pad ? timing.delays[pad] : 0;
+    const pad = network.pads.get(key(path[i - 1]!)),
+      dwell = pad ? timing.delays[pad] : 0;
     if (dwell === undefined) return null;
     let attempted = ticks[i - 1]! + dwell + 1;
-    const destination = key(path[i]!), cycle = timing.clocks?.[destination];
+    const destination = key(path[i]!),
+      cycle = timing.clocks?.[destination];
     if (network.clocks.has(destination)) {
-      if (!cycle?.length) return null;
-      const open = commonWindow([{ start: attempted, end: attempted + cycle.length - 1, phases: cycle }]);
-      if (open.status !== 'ready') return null;
-      attempted = open.at;
+      const candidates = timing.possibleClocks?.[destination] ?? (cycle ? [cycle] : []);
+      const at = clockArrival(candidates, attempted);
+      if (at == null) return null;
+      attempted = at;
     }
     ticks.push(attempted);
   }
@@ -124,14 +128,15 @@ function measureClockedTiming(scene: ConfiguredScene, network: TimedNetwork, fra
   paths: ReturnType<typeof configuredTrajectories>, inherited?: Readonly<Record<string, number>>): ArrivalTiming | null {
   const last = Math.max(...[...paths.values()].map(([, times]) => times.at(-1)!));
   const ticks = frames.slice(0, last + 1).filter((_, index) => index % baseline === 0);
-  const clocks: Record<string, boolean[]> = {};
+  const clocks: Record<string, boolean[]> = {}, possibleClocks:Record<string,boolean[][]>={};
   for (const [id, { point, mark }] of network.clocks) {
     const cycle = clockCycle(ticks.map(frame => {
       const appearance = clockAppearance(scene, configuredPatch(frame, point).flat());
       return appearance?.mark === mark ? appearance.open : null;
     }));
-    if (!cycle) return null;
-    clocks[id] = cycle;
+    if (!cycle.length) return null;
+    if(cycle.length===1)clocks[id]=cycle[0]!;
+    else possibleClocks[id]=cycle;
   }
   const [pitch, left, top] = scene.grid;
   const positions = ticks.map(frame => configuredCrosses(frame)
@@ -159,7 +164,7 @@ function measureClockedTiming(scene: ConfiguredScene, network: TimedNetwork, fra
   const distances = configuredDistances(network.nodes, scene.target, pitch);
   const compatible = orders.filter(order => scene.actors.every(([, x, y], i) => {
     const path = configuredRoute(network.nodes, [x, y], scene.target, order, pitch, distances);
-    const dates = path && arrivalTicks(path, network, { delays, clocks });
+    const dates = path && arrivalTicks(path, network, { delays, clocks, possibleClocks });
     if (!path || !dates || traces[i]!.filter(Boolean).length < 2) return false;
     let position = 0;
     return traces[i]!.every((observed, tick) => {
@@ -172,7 +177,7 @@ function measureClockedTiming(scene: ConfiguredScene, network: TimedNetwork, fra
     const frame = paths.get(color)?.[1].at(-1);
     return frame === undefined ? null : frame / baseline;
   });
-  return { orders: compatible, delays, observed, clocks };
+  return { orders: compatible, delays, observed, clocks, ...(Object.keys(possibleClocks).length?{possibleClocks}:{}) };
 }
 
 function visiblePrefixes(scene: ConfiguredScene, frames: readonly NativeRows[]): Map<number, Point[]> {

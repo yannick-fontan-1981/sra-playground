@@ -7,7 +7,8 @@ import type { Delay } from './inner-voice-scheduled-route.ts';
 
 type Part = ReturnType<typeof geometricComponents>[number];
 type Target = { point: NativePoint; kind: 'calibration' | 'marker' | 'mode' };
-type MobileMarker = { tag: string; history: NativePoint[]; cycle: MarkerCycle | null; cycleRef?: string };
+type Track = {history:NativePoint[]; earlier?:NativePoint[]; cycle:MarkerCycle|null};
+type MobileMarker = Track & { tag: string; cycleRef?:string };
 type Scene = {
   ground: NativeBox; pitch: number; sites: string[]; extent: number; actorColor: number;
   markerColor: number; calibrator: NativeBox | null; control: NativeBox; counter: NativeBox[]; preparation?: NativeBox[];
@@ -52,6 +53,27 @@ export function findMarkerCycle(history: NativePoint[], source: string): MarkerC
   return { positions: history.slice(-cadence.period), phase: cadence.period - 1, cadence };
 }
 
+// Both marker readers can have a transiently convincing short rhythm.
+// Keep the older observations separately when a short forecast fails.
+// A hidden position can advance a clock, never witness another period.
+export function updateMarkerTrack(
+  prior: Track | null | undefined,
+  position: NativePoint | null,
+  ref: string,
+  inferred = false,
+): Track {
+  const old = prior?.cycle;
+  const phase = old ? (old.phase + 1) % old.positions.length : 0;
+  const aligned = old && position && same(position, old.positions[phase]!);
+  const measured = position && !inferred;
+  const prefix = measured ? [...(prior?.earlier ?? []), ...(prior?.history ?? [])].slice(-23) : [];
+  const history = measured ? [...(old && !aligned ? [] : (prior?.history.slice(-23) ?? [])), position] : [];
+  const observations = measured ? [...prefix, position] : [];
+  const earlier = observations.slice(0, observations.length - history.length);
+  const cycle = old && aligned ? { ...old, phase } : findMarkerCycle(observations, ref);
+  return { history, cycle, ...(earlier.length ? { earlier } : {}) };
+}
+
 function mobileCandidates(scene: Scene, rows: NativeRows) {
   return scene.sites.flatMap(site => {
     const at = site.split(',').map(Number) as [number, number];
@@ -66,23 +88,35 @@ export function readMobileMarker(scene: Scene, rows: NativeRows) {
   return candidates.length === 1 ? candidates[0]! : null;
 }
 
-function retainMobileMarker(state: MarkerField, rows: NativeRows, actor: NativePoint, ref: string): MobileMarker | null {
+function retainMobileMarker(
+  state: MarkerField,
+  rows: NativeRows,
+  actor: NativePoint,
+  ref: string,
+): MobileMarker | null {
   const candidates = mobileCandidates(state.scene, rows);
   if (candidates.length > 1) return null;
   const observed = candidates[0];
-  const previous = state.mobile, cycle = previous?.cycle;
+  const previous = state.mobile,
+    cycle = previous?.cycle;
   const nextPhase = cycle ? (cycle.phase + 1) % cycle.positions.length : 0;
   const next = cycle?.positions[nextPhase];
-  if (!observed) return previous && cycle && next && same(next, actor)
-    ? { ...previous, cycle: { ...cycle, phase: nextPhase } } : null;
-  const sameTag = previous?.tag === observed.tag;
-  if (previous && cycle && next && sameTag && same(next, observed.at)) {
-    return { ...previous, cycle: { ...cycle, phase: nextPhase } };
-  }
-  const history = [...(sameTag && !cycle ? previous!.history.slice(-23) : []), observed.at];
-  const measured = findMarkerCycle(history, ref);
-  return { tag: observed.tag, history, cycle: measured, ...(measured ? { cycleRef: ref } : {}) };
+  if (!observed)
+    return previous && cycle && next && same(next, actor)
+      ? {
+          tag: previous.tag,
+          ...updateMarkerTrack(previous, actor, ref, true),
+          ...(previous.cycleRef ? { cycleRef: previous.cycleRef } : {}),
+        }
+      : null;
+  const track = updateMarkerTrack(previous?.tag === observed.tag ? previous : null, observed.at, ref);
+  return {
+    tag: observed.tag,
+    ...track,
+    ...(track.cycle ? { cycleRef: track.cycle.cadence?.question.source ?? ref } : {}),
+  };
 }
+
 const square = (part: Part) => part.rectangular && width(part.bbox) === height(part.bbox);
 const gcd = (a: number, b: number): number => b ? gcd(b, a % b) : Math.abs(a);
 

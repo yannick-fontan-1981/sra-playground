@@ -2,11 +2,11 @@ import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { markerArrival, type MarkerCycle } from './marker-arrival.ts';
 import type { Delay } from './inner-voice-scheduled-route.ts';
-import { findMarkerCycle, markerDirections, readCounter, readPreparationBlocks } from './observed-marker-field.ts';
+import { updateMarkerTrack, markerDirections, readCounter, readPreparationBlocks } from './observed-marker-field.ts';
 
 type Scene = { sites: string[]; pitch: number; actorColor: number; groundColor: number; markerColor: number; tag: number; size: number;
   fixed: NativePoint[]; counter: NativeBox[]; preparation: NativeBox[] };
-export type RendezvousField = { epoch: number; scene: Scene; at: NativePoint; history: NativePoint[]; cycle: MarkerCycle | null;
+export type RendezvousField = { epoch: number; scene: Scene; at: NativePoint; history: NativePoint[]; earlier?:NativePoint[]; cycle: MarkerCycle | null;
   fixedTested: string[]; evidence: string[]; movements: string[]; count: number; stopped: boolean;
   initialCounter: string[]; counter: string[]; initialPreparation: string[];
   prepared: { at: NativePoint; kind: 'fixed' | 'mobile' } | null; mobileAcquired?: true };
@@ -151,12 +151,9 @@ export function retainRendezvous(field: RendezvousField, step: RendezvousStep, r
   const { observed, kind } = result;
   if (!observed || kind === 'contradicted') return { ...field, stopped: true };
   // A contact highlight can confirm alignment, but is not a tagged sample.
-  const history = observed.moving && !observed.inferred ? [...field.history.slice(-23), observed.moving] : [];
-  const old = field.cycle, next = old ? (old.phase + 1) % old.positions.length : 0;
-  const aligned = old && observed.moving && same(observed.moving, old.positions[next]!);
-  const track = old && !aligned ? history.slice(-1) : history;
-  const cycle = old && aligned ? { ...old, phase: next } : findMarkerCycle(track, ref);
-  return { ...field, at: observed.at, history: track, cycle, counter: observed.counter, count: field.count + 1,
+  const track=updateMarkerTrack(field,observed.moving,ref,observed.inferred);
+  const {earlier:_older,...rest}=field;
+  return { ...rest, at: observed.at,...track, counter: observed.counter, count: field.count + 1,
     fixedTested: step.kind === 'fixed' && (kind === 'tested' || kind === 'acquired') ? [...field.fixedTested, key(step.target)] : field.fixedTested,
     ...(step.kind === 'mobile' && kind === 'acquired' ? { mobileAcquired: true } : {}),
     prepared: kind === 'prepared' && step.kind !== 'observe' ? { at: step.at, kind: step.kind } : null,

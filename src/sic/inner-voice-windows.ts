@@ -1,3 +1,4 @@
+import { periodicHistories, compatiblePhases, compareHistories } from './inner-voice-histories.ts';
 import { expectationFor } from './expected-coherences.ts';
 
 export type TimeWindow = { start: number; end: number; phases?: readonly (boolean | null)[] };
@@ -52,6 +53,7 @@ export function simultaneous(ticks: readonly (number | null)[]) {
 // transition with two witnesses. The wrap to the next cycle is a prediction.
 export function observedTrack(history: readonly string[], source: string, maxPeriod: number) {
   if (!source || !time(maxPeriod)) return;
+  const retained = periodicHistories(history, maxPeriod);
   for (let period = 2; period <= maxPeriod && 2 * period <= history.length; period++) {
     const values = history.slice(-period);
     const begin = history.length - 2 * period;
@@ -60,6 +62,9 @@ export function observedTrack(history: readonly string[], source: string, maxPer
     if (i < 0) continue;
     const pair = (t: number) => ['succession', values[i - 1]!, values[i]!, '1', String(t)];
     const question = expectationFor('C12', source, pair(begin + i), pair(begin + i + period));
-    if (question) return { period, question };
+    if (!question || !retained.some((candidate) => candidate.length === period)) continue;
+    const phases = compatiblePhases(values, history);
+    const prediction = compareHistories(phases, (phase) => values[(phase + 1) % period]);
+    if (prediction.status === 'common' && prediction.value === values[0]) return { period, question };
   }
 }
