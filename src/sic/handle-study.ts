@@ -27,9 +27,11 @@ import type { Surface } from './handle-observations.ts';
 export type Contact = { index: number; direction: number; pattern: string };
 import { layers, observedPose } from './handle-layers.ts';
 import { linkedPlan, linkedReturn, type Linked } from './handle-joint.ts';
+import { supervise, bindMotion, groupReturn, type GroupTrial } from './handle-participation.ts';
 import type { Clearance } from './inner-voice-occupancy.ts';
 export type HandleStudy = {
   linked?: Linked;
+  exceptions?: Record<string, { source: string; outcome: string }>;
   grid: HandleGrid;
   surfaces: Surface[];
   changes: Record<string, Change>;
@@ -52,7 +54,7 @@ export type HandleStudy = {
   floor: number[];
   pose: Pose;
   commands: string[];
-  known: Record<string, { moves: boolean; source: string }>;
+  known: Record<string, { moves: boolean; source: string; binding?: ReturnType<typeof bindMotion> }>;
   witnesses: HandleFact[];
   rejected: string[];
   verified: string[];
@@ -60,6 +62,7 @@ export type HandleStudy = {
 };
 export type HandleStep = {
   activation?: boolean;
+  groupTrial?: GroupTrial;
   clearance?: Clearance;
   before: Pose;
   after: Pose;
@@ -283,7 +286,7 @@ export function nextHandles(
     )
   ) {
     const transformed = changingRoute(m, o.available_action_refs, ref, remaining);
-    if (transformed) return transformed;
+    if (transformed) return supervise(m, transformed);
   }
   for (const [i, n] of m.pose.bodies.entries()) {
     if (solved(m, m.pose, i)) continue;
@@ -366,7 +369,7 @@ export function nextHandles(
     )
       break;
   }
-  return plan.length ? plan : undefined;
+  return plan.length ? supervise(m, plan) : undefined;
 }
 export function handleGuard(
   m: HandleStudy,
@@ -457,6 +460,29 @@ export function recordHandle(
     m.latest = ref;
     return;
   }
+  if (s.groupTrial) {
+    const resolved = groupReturn(m, s, result, ref);
+    if (!resolved || !matches(result, m, resolved.pose)) {
+      m.suspended = true;
+      return;
+    }
+    if (!matches(result, m, s.after)) {
+      const measured = measureHandle(policy, prior, result, old, ref, true);
+      if (measured) m.witnesses.push(measured);
+      (m.exceptions ??= {})[s.groupTrial.context] = { source: ref, outcome: resolved.outcome };
+      m.rejected.push(transition(s.before, s.input));
+      m.pose = resolved.pose;
+      m.latest = ref;
+      // A coupled forecast just failed. Prefer a route that accounts for
+      // every contact and carries the counterexample into its next decision.
+      if (measured?.predicate === 'separated' && m.surfaces.length && m.interact) {
+        m.linked = { refs: [ref] };
+        if (!linkedPlan(m, 16)) delete m.linked;
+      }
+      delete m.intent;
+      return;
+    }
+  }
   let measured: HandleFact | undefined;
   if (s.test && s.contact !== undefined) {
     measured = measureHandle(policy, prior, result, old, ref, true);
@@ -487,7 +513,8 @@ export function recordHandle(
           boundary: true,
           handled: false,
         });
-        m.known[s.test] = { moves: decision.propose.keep.includes('coupled'), source: ref };
+        const moves = decision.propose.keep.includes('coupled');
+        m.known[s.test] = { moves, source: ref, ...(moves ? { binding: bindMotion(m, s, old, ref) } : {}) };
       }
     }
   }
