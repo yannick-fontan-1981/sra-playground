@@ -46,7 +46,7 @@ Les trois premières colonnes chiffrées donnent des nombres de jeux. Pour 06M, 
 
 ## Principes
 
-**21 sur 32** disposent d’un calcul classé partagé dans la [revue des opérations](../rs05k7/operations.md). Les 11 autres restent ouverts, même lorsqu’un lecteur possède déjà une solution locale. Les associations ci-dessous sont des expériences proposées. Elles ne comptent pas comme utilisations constatées.
+**22 sur 32** disposent d’un calcul classé partagé dans la [revue des opérations](../rs05k7/operations.md). Les 10 autres restent ouverts, même lorsqu’un lecteur possède déjà une solution locale. Les associations ci-dessous sont des expériences proposées. Elles ne comptent pas comme utilisations constatées.
 
 | Principe | Calcul partagé | Cohérences à éprouver | Épreuve discriminante |
 | --- | --- | --- | --- |
@@ -60,7 +60,7 @@ Les trois premières colonnes chiffrées donnent des nombres de jeux. Pour 06M, 
 | P08 · Transfert de rôle | oui | C20, C24 | Changer la forme et les commandes. Vérifier le réemploi au premier geste utile et la révision locale. |
 | P09 · Étapes | oui | C24, C21 | Distinguer le choix d’un acteur, la préparation et l’intervention sur le même plan interrompu. |
 | P10 · Obligation créée | ouvert | C02, C28, C10 | Provoquer un besoin par sa propre action, puis vérifier que le besoin expire au retour adéquat. |
-| P11 · Viabilité | ouvert | C28, C06 | Rejeter une option qui condamne la suite. Distinguer limite de recherche et impossibilité. |
+| P11 · Viabilité | oui | C28, C06 | Rejeter une option qui condamne la suite. Distinguer limite de recherche et impossibilité. |
 | P12 · État intermédiaire | ouvert | C21, C28 | Vérifier qu’une étape sans gain immédiat permet la suivante sur un terrain d’une autre famille. |
 | P13 · Réserve | oui | C04, C18 | Comparer deux usages de réserve, dont un seul permet de satisfaire les obligations à venir. |
 | P14 · Relève | oui | C19, C25 | Distinguer un effet continu d’un effet perdu puis rétabli pendant la relève. |
@@ -96,5 +96,6 @@ Les trois premières colonnes chiffrées donnent des nombres de jeux. Pour 06M, 
 - [09S · P09 et P19](../rs09s/README.md) · 107 réceptions observées, 96 départs vérifiés et 11 quotas illisibles sur trois jeux. C11 et C24 soutiennent chacun les 80 continuations de SB26 pour les mêmes dix séries. Six crédits de COLM ont aussi un témoin de réception distinct.
 - [09T · P05 et C15](../rs09t/README.md) · Sur 13 gestes communs, dix questions C15 et toujours une lecture de départ. Dans les grilles, 27 retraits sur 192 changent la justification d’un réemploi. Quatorze duplications auraient gonflé le compteur antérieur sur des décisions distinctes.
 - [09U · P29, C08 et C25](../rs09u/README.md) · SS10 L2 garde la sortie directe. Sur SS15 L4 les quatre relâchements sont suivis de quatre fermetures. Les deux lectures nécessaires à chaque rôle sont contrôlées avant transfert.
+- [09V · P11, C07 et C14](../rs09v/README.md) · Les preuves de chaque paire doivent admettre une même affectation. 65 groupes observés sur SMLP et HDLE, 15 déplacements collectifs reliés aux prises de la même série. Les 328 210 cas construits concordent avec l’énumération.
 
 La séparation des phases de P09 est mesurée sur [09J](README.md). Les dossiers de chaque étape précisent les contrôles et les limites du transfert.

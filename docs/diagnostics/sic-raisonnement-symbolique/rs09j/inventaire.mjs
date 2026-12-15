@@ -197,6 +197,7 @@ const lines = [
   '- [09S · P09 et P19](../rs09s/README.md) · 107 réceptions observées, 96 départs vérifiés et 11 quotas illisibles sur trois jeux. C11 et C24 soutiennent chacun les 80 continuations de SB26 pour les mêmes dix séries. Six crédits de COLM ont aussi un témoin de réception distinct.',
   '- [09T · P05 et C15](../rs09t/README.md) · Sur 13 gestes communs, dix questions C15 et toujours une lecture de départ. Dans les grilles, 27 retraits sur 192 changent la justification d’un réemploi. Quatorze duplications auraient gonflé le compteur antérieur sur des décisions distinctes.',
   '- [09U · P29, C08 et C25](../rs09u/README.md) · SS10 L2 garde la sortie directe. Sur SS15 L4 les quatre relâchements sont suivis de quatre fermetures. Les deux lectures nécessaires à chaque rôle sont contrôlées avant transfert.',
+  '- [09V · P11, C07 et C14](../rs09v/README.md) · Les preuves de chaque paire doivent admettre une même affectation. 65 groupes observés sur SMLP et HDLE, 15 déplacements collectifs reliés aux prises de la même série. Les 328 210 cas construits concordent avec l’énumération.',
   '',
   'La séparation des phases de P09 est mesurée sur [09J](README.md). Les dossiers de chaque étape précisent les contrôles et les limites du transfert.',
 ];

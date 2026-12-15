@@ -242,7 +242,9 @@ Le bilan distingue les résultats sur traces, les parties autonomes depuis L1 et
 
 **[RS-09U · Isoler la condition modifiée dans une comparaison](rs09u/README.md)** · Le contrôle partagé P29 conserve les 134 gestes de SS10 jusqu’au L2 et les 352 de SS15 jusqu’au L5. Quatre relâchements C25 sont suivis de fermetures. Remplacer aussi l’occupant d’un autre appui invalide l’attribution. Le schéma de SS10 retrouve les deux nécessités de chaque porte de SS15 L5 en relecture.
 
-**Priorité · RS-09V** · P11, C07 et C14. Vérifier qu’une même affectation peut satisfaire tous les critères simultanés. Un accord pour chaque paire suffit-il à établir la viabilité du groupe ?
+**[RS-09V · Établir une affectation commune du groupe](rs09v/README.md)** · P11 vérifie les offres C07 sous un même but C14. Les 65 groupes observés conservent leurs affectations. HDLE et SMLP gardent neuf crédits en 267 gestes. Une énumération indépendante retrouve les mêmes solutions sur 328 210 cas construits.
+
+**Priorité · RS-09W** · P16 et C27. Distinguer les acquis intouchables de ceux qu’une correction peut déplacer temporairement. Vérifier le rétablissement au moment promis et mesurer les effets de C10 et C18.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 
