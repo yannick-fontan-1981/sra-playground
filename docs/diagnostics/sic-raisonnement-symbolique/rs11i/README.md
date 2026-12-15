@@ -1,5 +1,7 @@
 # Pause du chantier RS · 15 décembre 2026
 
+**[Rapport transversal d’avancement](RAPPORT-AVANCEMENT.md)** · [Une ligne par cohérence et par principe](MATRICE-28-32.md) · [Point de départ pour l’algèbre symbolique](ALGEBRE-SYMBOLIQUE.md)
+
 **Décision de Yannick.** Suspendre le chantier RS pour ouvrir une conversation distincte sur l’algèbre symbolique. L’objectif RS reste ouvert. Aucune fusion ou publication de RS-11I à la pause.
 
 ## Où reprendre
@@ -8,7 +10,7 @@
 | --- | --- | --- |
 | Dernière livraison vérifiée | [RS-11H sur main](https://github.com/yannick-fontan-1981/sra-playground/commit/e080d81bbd120f3f7ddbb38571b4f1d5405e81e0), site v428, source `488a0e5c8a468536a5cc58d610614edf9cd1e6e9` | [HDL3 en ligne](https://sra-playground.yannick-fontan.chatgpt.site/?game=HDL3&level=1#playground), L1 à L3 en 130 gestes |
 | Travail sauvegardé | [Moteur RS-11I](https://github.com/yannick-fontan-1981/sra-playground/commit/1ee4be68c9c75cf375a6d20d0e3207aee1f0628c), branche `feat/gsr-rs11i` | Compilation TypeScript réussie. [Lecteur local](http://127.0.0.1:4173/?game=HDL3&level=1#playground) chargé au départ de L1, session GSR à zéro. Victoires dans ce lecteur encore à vérifier. |
-| Mesure de développement | [GitHub Actions 49640890972](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49640890972) sur `1ee4be68c` | Lancée avant la pause, en cours lors du relevé. Examiner sa conclusion et réutiliser ses reçus valides avant toute nouvelle exécution. Aucun verdict de non-régression pour cette version à ce stade. |
+| Mesure de développement | [GitHub Actions 49640890972](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49640890972) sur `1ee4be68c` | Lancée avant la pause, terminée avec succès pendant la rédaction du rapport. [35 traces identiques](comparaison-35.json) à RS-11H, 244 crédits et 11 162 gestes. Continuité sur 31 parties réutilisées, zéro démarrage. |
 
 ## Ce qui a changé
 
@@ -31,9 +33,9 @@ Le problème commence plus tôt. Deux placements rapides laissaient la dernière
 
 ## À la reprise explicite de RS
 
-1. Vérifier la branche et la conclusion de la campagne déjà lancée. Préserver les reçus associés au moteur exact. Réutiliser les observations pour les contrôles de décision.
+1. Vérifier la branche et réutiliser les reçus de la campagne 49640890972. Les 20 lots ont été téléchargés dans le répertoire local `.sic-iv08/11I/gh` du worktree. Le fichier de comparaison contient les empreintes et les scores. Les reçus complets restent nécessaires à une livraison.
 2. Isoler le transfert de l’empreinte de celui du transport. Vérifier au moins deux variantes distinctes de forme, position, couleur et commande, un conflit et une observation manquante. Vérifier si une règle plus simple disposant des mêmes faits suffit.
-3. Contrôler la continuité avec les reçus existants, puis le lecteur local, en mode GSR depuis L1 avec « Run to next level » dans la même session. Ne créditer un transfert hors famille qu’avec des observations indépendantes.
+3. Conserver le contrôle de continuité déjà acquis pour le moteur identique. Vérifier le lecteur local, en mode GSR depuis L1 avec « Run to next level » dans la même session. Ne créditer un transfert hors famille qu’avec des observations indépendantes.
 4. Si les résultats le permettent, intégrer sur main, publier et vérifier le même parcours sur le site. Conserver les conditions, les preuves et les hypothèses réfutées pour une future composition dynamique du récit.
 
 [Feuille de route RS](../CHANTIER-COMMUN.md) · [Passage au chantier d’algèbre symbolique](ALGEBRE-SYMBOLIQUE.md)

@@ -1,0 +1,402 @@
+{
+  "baselineTree": "e080d81bbd120f3f7ddbb38571b4f1d5405e81e0",
+  "sha": "1ee4be68c9c75cf375a6d20d0e3207aee1f0628c",
+  "workflow": 49640890972,
+  "games": 35,
+  "identical": 35,
+  "before": [
+    244,
+    11162
+  ],
+  "after": [
+    244,
+    11162
+  ],
+  "results": [
+    {
+      "game": "AR25",
+      "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+      "baseline": "943997fc739b7cbe9c9361daacf563489df89aebd5ac2ed638de23a1d57a7a90",
+      "candidate": "943997fc739b7cbe9c9361daacf563489df89aebd5ac2ed638de23a1d57a7a90",
+      "levelsBefore": 8,
+      "levels": 8,
+      "actionsBefore": 255,
+      "actions": 255,
+      "same": true
+    },
+    {
+      "game": "CGWL",
+      "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+      "baseline": "e3419ba179db97e57c5b63bb515e7d7abca1991678dda6866b40201496c43a99",
+      "candidate": "e3419ba179db97e57c5b63bb515e7d7abca1991678dda6866b40201496c43a99",
+      "levelsBefore": 6,
+      "levels": 6,
+      "actionsBefore": 167,
+      "actions": 167,
+      "same": true
+    },
+    {
+      "game": "COLM",
+      "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+      "baseline": "96fa4f9de4fa3bdd962b528ee2cd5b87cb45f32b373cc4545c3aa208986102db",
+      "candidate": "96fa4f9de4fa3bdd962b528ee2cd5b87cb45f32b373cc4545c3aa208986102db",
+      "levelsBefore": 6,
+      "levels": 6,
+      "actionsBefore": 103,
+      "actions": 103,
+      "same": true
+    },
+    {
+      "game": "DC22",
+      "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+      "baseline": "854ad877ba896c78a9a63fb3e30bf49d1a8778c164861f1fb935abce3c706e36",
+      "candidate": "854ad877ba896c78a9a63fb3e30bf49d1a8778c164861f1fb935abce3c706e36",
+      "levelsBefore": 6,
+      "levels": 6,
+      "actionsBefore": 630,
+      "actions": 630,
+      "same": true
+    },
+    {
+      "game": "ESCT",
+      "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+      "baseline": "59f699cae3803de03a511ccd66d05bc71ae5df61e2dcdcfb7e869ab0b8f06ef8",
+      "candidate": "59f699cae3803de03a511ccd66d05bc71ae5df61e2dcdcfb7e869ab0b8f06ef8",
+      "levelsBefore": 6,
+      "levels": 6,
+      "actionsBefore": 118,
+      "actions": 118,
+      "same": true
+    },
+    {
+      "game": "ETAG",
+      "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+      "baseline": "07b73e6e24a00c5f06ad367675c145e59bac9681d2e1911becb12e7dfb537baa",
+      "candidate": "07b73e6e24a00c5f06ad367675c145e59bac9681d2e1911becb12e7dfb537baa",
+      "levelsBefore": 6,
+      "levels": 6,
+      "actionsBefore": 274,
+      "actions": 274,
+      "same": true
+    },
+    {
+      "game": "EVAS",
+      "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+      "baseline": "46369580aed408e434b5d9e617dc67ae556fc5bbe4775f56d7c03630f5657dfc",
+      "candidate": "46369580aed408e434b5d9e617dc67ae556fc5bbe4775f56d7c03630f5657dfc",
+      "levelsBefore": 6,
+      "levels": 6,
+      "actionsBefore": 86,
+      "actions": 86,
+      "same": true
+    },
+    {
+      "game": "FUIT",
+      "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+      "baseline": "820ea1c94ee25296b194dfe9000c83008c4b127110d28b06f303c19ab24e7255",
+      "candidate": "820ea1c94ee25296b194dfe9000c83008c4b127110d28b06f303c19ab24e7255",
+      "levelsBefore": 6,
+      "levels": 6,
+      "actionsBefore": 182,
+      "actions": 182,
+      "same": true
+    },
+    {
+      "game": "GABA",
+      "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+      "baseline": "6e150708fd23daf07480d4e310a4fe9855659861132d179b26a9a9822cc412cc",
+      "candidate": "6e150708fd23daf07480d4e310a4fe9855659861132d179b26a9a9822cc412cc",
+      "levelsBefore": 6,
+      "levels": 6,
+      "actionsBefore": 447,
+      "actions": 447,
+      "same": true
+    },
+    {
+      "game": "GRAV",
+      "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+      "baseline": "7c68292ee088c2255825aed1532df38862bce5d42b83ec83c50ae4001d27226e",
+      "candidate": "7c68292ee088c2255825aed1532df38862bce5d42b83ec83c50ae4001d27226e",
+      "levelsBefore": 6,
+      "levels": 6,
+      "actionsBefore": 80,
+      "actions": 80,
+      "same": true
+    },
+    {
+      "game": "HANO",
+      "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+      "baseline": "3a543fb12eab86430572d635d4ae17daa7d702b6137b58dfaea981b5946707fb",
+      "candidate": "3a543fb12eab86430572d635d4ae17daa7d702b6137b58dfaea981b5946707fb",
+      "levelsBefore": 4,
+      "levels": 4,
+      "actionsBefore": 60,
+      "actions": 60,
+      "same": true
+    },
+    {
+      "game": "LF52",
+      "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+      "baseline": "d19704a5589bbb009ece09a686749e27eecc63e027cbe3061566c6c34c779e5a",
+      "candidate": "d19704a5589bbb009ece09a686749e27eecc63e027cbe3061566c6c34c779e5a",
+      "levelsBefore": 10,
+      "levels": 10,
+      "actionsBefore": 713,
+      "actions": 713,
+      "same": true
+    },
+    {
+      "game": "LKEY",
+      "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+      "baseline": "3f50d25d81af73c6f4f1c523f037de1cac53f3974558751f7182e87b071c300c",
+      "candidate": "3f50d25d81af73c6f4f1c523f037de1cac53f3974558751f7182e87b071c300c",
+      "levelsBefore": 6,
+      "levels": 6,
+      "actionsBefore": 119,
+      "actions": 119,
+      "same": true
+    },
+    {
+      "game": "LS20",
+      "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+      "baseline": "6541166c4d64796d06e108954750d594316b53e70ce94d0f11001fadce5d2eb7",
+      "candidate": "6541166c4d64796d06e108954750d594316b53e70ce94d0f11001fadce5d2eb7",
+      "levelsBefore": 7,
+      "levels": 7,
+      "actionsBefore": 393,
+      "actions": 393,
+      "same": true
+    },
+    {
+      "game": "PORT",
+      "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+      "baseline": "6ac0996092896e035f77015d8a6f76a5aaba6857ca936c6af7832723877834e1",
+      "candidate": "6ac0996092896e035f77015d8a6f76a5aaba6857ca936c6af7832723877834e1",
+      "levelsBefore": 6,
+      "levels": 6,
+      "actionsBefore": 116,
+      "actions": 116,
+      "same": true
+    },
+    {
+      "game": "PRSM",
+      "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+      "baseline": "8f02bd13af48eb127d727baa1084cbf6a2615c5cb11c35b339c9b7d9d44d1c45",
+      "candidate": "8f02bd13af48eb127d727baa1084cbf6a2615c5cb11c35b339c9b7d9d44d1c45",
+      "levelsBefore": 6,
+      "levels": 6,
+      "actionsBefore": 26,
+      "actions": 26,
+      "same": true
+    },
+    {
+      "game": "SB26",
+      "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+      "baseline": "f3277035290297a66c05ed209b7b84e743dc9c06ef151bb27ff3dd5c058dfe8c",
+      "candidate": "f3277035290297a66c05ed209b7b84e743dc9c06ef151bb27ff3dd5c058dfe8c",
+      "levelsBefore": 8,
+      "levels": 8,
+      "actionsBefore": 124,
+      "actions": 124,
+      "same": true
+    },
+    {
+      "game": "SIGN",
+      "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+      "baseline": "896620cdb06459d7d13b2f3f0f53060869bbc929cf850bf22b9b2c78e99dafd7",
+      "candidate": "896620cdb06459d7d13b2f3f0f53060869bbc929cf850bf22b9b2c78e99dafd7",
+      "levelsBefore": 6,
+      "levels": 6,
+      "actionsBefore": 271,
+      "actions": 271,
+      "same": true
+    },
+    {
+      "game": "SK48",
+      "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+      "baseline": "8a2de5509a5edd2f058a373dfd64b55a0e6434524d53d36e4c5cdcfd385ddf21",
+      "candidate": "8a2de5509a5edd2f058a373dfd64b55a0e6434524d53d36e4c5cdcfd385ddf21",
+      "levelsBefore": 8,
+      "levels": 8,
+      "actionsBefore": 348,
+      "actions": 348,
+      "same": true
+    },
+    {
+      "game": "SNAR",
+      "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+      "baseline": "40b06f85374db265048d2038dc306694100f2092255abc2059fea4e09f79169b",
+      "candidate": "40b06f85374db265048d2038dc306694100f2092255abc2059fea4e09f79169b",
+      "levelsBefore": 6,
+      "levels": 6,
+      "actionsBefore": 163,
+      "actions": 163,
+      "same": true
+    },
+    {
+      "game": "SPOR",
+      "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+      "baseline": "c9e3e04851614666896c2017848a71297099136e548aa4c0dd46d084a87c04d2",
+      "candidate": "c9e3e04851614666896c2017848a71297099136e548aa4c0dd46d084a87c04d2",
+      "levelsBefore": 6,
+      "levels": 6,
+      "actionsBefore": 119,
+      "actions": 119,
+      "same": true
+    },
+    {
+      "game": "SS01",
+      "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+      "baseline": "fa0a9473ed9bc3257f157ef41ff5e5bd9399cdc5d74807407fca0530c0498044",
+      "candidate": "fa0a9473ed9bc3257f157ef41ff5e5bd9399cdc5d74807407fca0530c0498044",
+      "levelsBefore": 8,
+      "levels": 8,
+      "actionsBefore": 444,
+      "actions": 444,
+      "same": true
+    },
+    {
+      "game": "SS02",
+      "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+      "baseline": "2931b7f4370ac9ea22385ded59f95e9febb9ac3f155094aaade9aca105e58eef",
+      "candidate": "2931b7f4370ac9ea22385ded59f95e9febb9ac3f155094aaade9aca105e58eef",
+      "levelsBefore": 8,
+      "levels": 8,
+      "actionsBefore": 546,
+      "actions": 546,
+      "same": true
+    },
+    {
+      "game": "SS03",
+      "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+      "baseline": "e06f94f8470254872b27af9d412318d13f21207938841c94e5976fed8cba791f",
+      "candidate": "e06f94f8470254872b27af9d412318d13f21207938841c94e5976fed8cba791f",
+      "levelsBefore": 8,
+      "levels": 8,
+      "actionsBefore": 491,
+      "actions": 491,
+      "same": true
+    },
+    {
+      "game": "SS04",
+      "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+      "baseline": "edd2a72881e8a3ceb9ef474839491ececb9198884912422803ec2adda1e33340",
+      "candidate": "edd2a72881e8a3ceb9ef474839491ececb9198884912422803ec2adda1e33340",
+      "levelsBefore": 8,
+      "levels": 8,
+      "actionsBefore": 443,
+      "actions": 443,
+      "same": true
+    },
+    {
+      "game": "SS05",
+      "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+      "baseline": "abc0ae249bc5b543b5b608f8c4fad4c3ec85050825580fd5eae64045ca5c0aa7",
+      "candidate": "abc0ae249bc5b543b5b608f8c4fad4c3ec85050825580fd5eae64045ca5c0aa7",
+      "levelsBefore": 8,
+      "levels": 8,
+      "actionsBefore": 393,
+      "actions": 393,
+      "same": true
+    },
+    {
+      "game": "SS06",
+      "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+      "baseline": "e7b6540731de85c2552ca5b3a3f37f19f8106ea8dd68bf49572a11a245cf9760",
+      "candidate": "e7b6540731de85c2552ca5b3a3f37f19f8106ea8dd68bf49572a11a245cf9760",
+      "levelsBefore": 8,
+      "levels": 8,
+      "actionsBefore": 405,
+      "actions": 405,
+      "same": true
+    },
+    {
+      "game": "SS07",
+      "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+      "baseline": "879a8eef9f3b634269c66d60adca7315bbda3a150ae483bea13c0cf4e2e54e69",
+      "candidate": "879a8eef9f3b634269c66d60adca7315bbda3a150ae483bea13c0cf4e2e54e69",
+      "levelsBefore": 8,
+      "levels": 8,
+      "actionsBefore": 549,
+      "actions": 549,
+      "same": true
+    },
+    {
+      "game": "SS08",
+      "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+      "baseline": "78bba79ca683fe26b117822ad63735f36ca79a9bb037578fefec0a39dcb8b8fb",
+      "candidate": "78bba79ca683fe26b117822ad63735f36ca79a9bb037578fefec0a39dcb8b8fb",
+      "levelsBefore": 8,
+      "levels": 8,
+      "actionsBefore": 463,
+      "actions": 463,
+      "same": true
+    },
+    {
+      "game": "SS09",
+      "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+      "baseline": "402fd45846e09aa6ef69bea3f55cfb10d20bb3ecfc2445f3a8a5939648e17581",
+      "candidate": "402fd45846e09aa6ef69bea3f55cfb10d20bb3ecfc2445f3a8a5939648e17581",
+      "levelsBefore": 8,
+      "levels": 8,
+      "actionsBefore": 739,
+      "actions": 739,
+      "same": true
+    },
+    {
+      "game": "SS10",
+      "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+      "baseline": "e155738acaafb883c62f0ff291ef2599988c5ec7099c73fce319a2255e81dedb",
+      "candidate": "e155738acaafb883c62f0ff291ef2599988c5ec7099c73fce319a2255e81dedb",
+      "levelsBefore": 8,
+      "levels": 8,
+      "actionsBefore": 562,
+      "actions": 562,
+      "same": true
+    },
+    {
+      "game": "SS11",
+      "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+      "baseline": "8ba1d4d5fded052772e84109d0551f85d1e7ec540a07f00c683d2c8ba1dc2542",
+      "candidate": "8ba1d4d5fded052772e84109d0551f85d1e7ec540a07f00c683d2c8ba1dc2542",
+      "levelsBefore": 8,
+      "levels": 8,
+      "actionsBefore": 325,
+      "actions": 325,
+      "same": true
+    },
+    {
+      "game": "VOIS",
+      "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+      "baseline": "751c1913d3e7d2850239daadcc2fb26e3bc5211f335b81173b6330187ef3b2ec",
+      "candidate": "751c1913d3e7d2850239daadcc2fb26e3bc5211f335b81173b6330187ef3b2ec",
+      "levelsBefore": 6,
+      "levels": 6,
+      "actionsBefore": 196,
+      "actions": 196,
+      "same": true
+    },
+    {
+      "game": "WA30",
+      "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+      "baseline": "b66300dd5d4096e5a33d3facc34ff9f5ff21fcd6d2238d60f5f69b93a8c9add9",
+      "candidate": "b66300dd5d4096e5a33d3facc34ff9f5ff21fcd6d2238d60f5f69b93a8c9add9",
+      "levelsBefore": 9,
+      "levels": 9,
+      "actionsBefore": 613,
+      "actions": 613,
+      "same": true
+    },
+    {
+      "game": "WEAV",
+      "source": "f0e3efa77e59850c45ad9122253d5c8d26b5d9cd",
+      "baseline": "edfe272676670067ceab7237f32bad22a26aa779a47be0b2e6733c650682595f",
+      "candidate": "edfe272676670067ceab7237f32bad22a26aa779a47be0b2e6733c650682595f",
+      "levelsBefore": 6,
+      "levels": 6,
+      "actionsBefore": 199,
+      "actions": 199,
+      "same": true
+    }
+  ]
+}

@@ -4,7 +4,7 @@
 
 ## Pause du 15 décembre 2026
 
-RS-11H reste la dernière livraison vérifiée. RS-11I est sauvegardé sur sa branche avec les observations de HDL3 L1 à L4. La priorité RS-11I ci-dessous est conservée pour la reprise. [État exact, preuves et vérifications restantes](rs11i/README.md) · [Passage à une conversation distincte sur l’algèbre symbolique](rs11i/ALGEBRE-SYMBOLIQUE.md).
+RS-11H reste la dernière livraison vérifiée. RS-11I est sauvegardé sur sa branche avec les observations de HDL3 L1 à L4. La priorité RS-11I ci-dessous est conservée pour la reprise. [Rapport transversal](rs11i/RAPPORT-AVANCEMENT.md) · [Matrice des 28 cohérences et 32 principes](rs11i/MATRICE-28-32.md) · [État exact, preuves et vérifications restantes](rs11i/README.md) · [Passage à une conversation distincte sur l’algèbre symbolique](rs11i/ALGEBRE-SYMBOLIQUE.md).
 
 ## Engagement de recherche pour chaque étape
 

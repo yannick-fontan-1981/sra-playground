@@ -1,5 +1,7 @@
 # Bilan RS au 15 décembre 2026 · 28 cohérences et 32 principes
 
+**[Pause RS-11I · Rapport transversal](rs11i/RAPPORT-AVANCEMENT.md)** · [Matrice par cohérence et principe](rs11i/MATRICE-28-32.md). Pour l’état à la pause, lire ces deux synthèses en premier. Les décomptes plus bas décrivent leurs étapes historiques.
+
 **[GSR · Les 28 cohérences et les 32 principes sur les 111 jeux en RS-10T](rs10t/BILAN.md)** · [Gestes et crédits](rs10t/README.md) · [Conditions de réutilisation des tests](rs10t/LIVRAISON.md)
 
 **[RS-11H · Attribution des rôles](rs11h/README.md)** · Sur [HDL3 L3](rs11h/impact.json), onze cohérences et P18, P24, P26 ont un effet local. Les rôles simultanés obligent à distinguer les porteurs. Le retrait du transfert EBG raccourcit deux prévisions. Sur [le détour de L2](rs11h/recovery.json), le retrait de C17 ou P27 fait préférer le tour à Undo, celui de C24 empêche la décision, celui de P07 empêche de reprendre la relation. Les [six vues de SS05](rs11h/outside.json) vérifient la seule condition de disponibilité de deux ressources sur archive.

@@ -1,12 +1,12 @@
 # Algèbre symbolique · Proposition de départ pour la nouvelle conversation
 
-[État de RS à la pause](README.md) · [28 cohérences présupposées](../rs04/catalogue.json) · [32 principes et calculs partagés](../rs05k7/operations.md) · [Bilan des preuves](../BILAN-COHERENCES-PRINCIPES.md)
+[Rapport d’avancement de tous les axes](RAPPORT-AVANCEMENT.md) · [Matrice des 60 entrées](MATRICE-28-32.md) · [État de RS à la pause](README.md) · [28 cohérences présupposées](../rs04/catalogue.json) · [32 principes et calculs partagés](../rs05k7/operations.md) · [Bilan des preuves](../BILAN-COHERENCES-PRINCIPES.md)
 
 Le chantier RS est suspendu. Pour travailler indépendamment, partir du dernier `main` vérifié et consulter `feat/gsr-rs11i` en lecture pour les cas expérimentaux. La branche d’expérience reste séparée. Cette page propose un point de départ pour discussion. Aucun choix d’architecture n’est arrêté.
 
 ## Texte à transmettre
 
-> Ouvrons un chantier d’algèbre symbolique pour GSR. Laisse le chantier RS en pause. Commence par recenser les opérations qui existent déjà derrière les 28 cohérences présupposées, les 32 principes, Inner Voice et la généralisation par explication. Propose un noyau commun minimal qui représente les objets, les relations, les rôles, le temps, les hypothèses concurrentes, les preuves et leur révision. Montre sur un cas concret ce qu’il permet de déduire, ce qui reste indéterminé et comment une observation change la décision. Distingue les faits mesurés, les présuppositions et les conclusions. Prévois une comparaison à connaissances égales avec l’existant et une verbalisation composée à partir des faits. Commence par la conception et les exemples avant toute migration.
+> Ouvrons un chantier d’algèbre symbolique pour GSR. Laisse le chantier RS en pause. Lis le [rapport transversal](RAPPORT-AVANCEMENT.md) et sa [matrice détaillée](MATRICE-28-32.md) dans cette branche. Commence par recenser les opérations qui existent déjà derrière les 28 cohérences présupposées, les 32 principes, Inner Voice et la généralisation par explication. Propose un noyau commun minimal qui représente les objets, les relations, les rôles, le temps, les hypothèses concurrentes, les preuves et leur révision. Montre sur un cas concret ce qu’il permet de déduire, ce qui reste indéterminé et comment une observation change la décision. Distingue les faits mesurés, les présuppositions et les conclusions. Prévois une comparaison à connaissances égales avec l’existant et une verbalisation composée à partir des faits. Commence par la conception et les exemples avant toute migration.
 
 ## Premier exemple proposé
 
