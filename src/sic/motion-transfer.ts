@@ -1,3 +1,4 @@
+import { gatePhase } from './observed-gate-phase.ts';
 import { readOverlays } from './motion-bank.ts';
 import { rememberMirror, type MirrorProof } from './motion-allocation.ts';
 import { closesOnPress } from './remote-phase-barrier.ts';
@@ -438,15 +439,5 @@ export function observeRelease(
   if (measured) return { before: m.latest, after, control, cell: gate.cell, outcome: measured[0]! };
 }
 export function visibleGate(m: MotionStudy, gate: MotionGate, rows: NativeRows) {
-  const { phase, pitch, floor } = m.shape;
-  const x = phase[0] + (gate.cell % 64) * pitch,
-    y = phase[1] + (gate.cell >> 6) * pitch;
-  const mid = Math.floor(pitch / 2),
-    at = (i: number, j: number) => rows[y + j]?.[x + i];
-  if (at(mid, mid) === undefined) return;
-  if (![0, pitch - 1].every((i) => [0, pitch - 1].every((j) => at(i, j) === gate.rim))) return;
-  const sides = [at(mid - 1, mid), at(mid + 1, mid), at(mid, mid - 1), at(mid, mid + 1)];
-  if (sides.includes(undefined) || sides.filter((c) => c === gate.accent).length !== 3) return;
-  if (at(mid, mid) === floor && sides.includes(floor)) return true;
-  if (at(mid, mid) !== floor && at(mid, mid) !== gate.rim && sides.includes(gate.rim)) return false;
+  return gatePhase(m.shape, gate, rows);
 }

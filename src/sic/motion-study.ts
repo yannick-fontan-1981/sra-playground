@@ -35,6 +35,7 @@ import { prepareCrossing, type Crossing, type readOverlays } from './motion-bank
 import { tile } from './motion-corner.ts';
 import { preparePassage, routeCost, type Passage, type PassageUse } from './motion-passage.ts';
 import { explainHandover, handoverObserved, type MeasuredDirection } from './inner-voice-passage.ts';
+import { continueHandover, startHandover, type HandoverWatch } from './observed-handover.ts';
 import { trackProjection, reuseProjection, type ProjectionMemory } from './inner-voice-projection.ts';
 import type { NativeExecution, NativeObservation, NativeRows } from '../logos-engine/v6-native-types.ts';
 import {
@@ -48,6 +49,7 @@ import {
 } from './motion-transfer.ts';
 import {
   crossingRoles,
+  pressureRequirements,
   agreedOpen,
   pressureTest,
   pressureRoute,
@@ -124,6 +126,7 @@ export type MotionInstruction = {
   to: number;
 };
 export type MotionStudy = {
+  handovers?: HandoverWatch[];
   gates?: MotionGate[];
   surfaceProof?: SurfaceProof;
   overlays?: ReturnType<typeof readOverlays>;
@@ -1030,6 +1033,7 @@ export function recordMotion(
   a: NativeObservation,
   rows: NativeRows,
   frames: readonly NativeRows[] = [],
+  first?: NativeRows,
 ) {
   const before = b.observation_ref,
     after = a.observation_ref,
@@ -1333,6 +1337,38 @@ export function recordMotion(
     } else {
       m.crossing.route.shift();
       if (s.pressure || s.tracked?.kind || s.surfaceProbe) m.crossing.refs.push(after);
+    }
+  }
+  if (!m.suspended && (s.passage?.handover.length || m.handovers?.length)) {
+    const sample = {
+      shape: m.shape,
+      before,
+      after,
+      prior: m.position.state,
+      actual: p.state,
+      first,
+      frames,
+      last: rows,
+    };
+    for (const watch of m.handovers ?? []) {
+      const lost = continueHandover(watch, sample);
+      if (lost && m.passage?.sites.includes(watch.change.site)) delete m.passage;
+    }
+    for (const change of s.passage?.handover ?? []) {
+      const outputs = (m.gates ?? [])
+        .filter((g) =>
+          g.group
+            ? g.group.sites.includes(change.site) &&
+              pressureRequirements(g.group)?.mandatory.includes(change.site)
+            : g.control === change.site && !g.inverse && !!g.opened,
+        )
+        .map(({ cell, rim, accent }) => ({ cell, rim, accent }));
+      const watch = startHandover(sample, change, outputs);
+      if (!watch) continue;
+      m.handovers = [...(m.handovers ?? []).filter((t) => t.change.site !== change.site), watch];
+      // Only plans relying on the interrupted contact lose their suffix.
+      if (watch.evidence.continuity === 'contradicted' && m.passage?.sites.includes(change.site))
+        delete m.passage;
     }
   }
   m.position = { state: p.state, active: p.active };

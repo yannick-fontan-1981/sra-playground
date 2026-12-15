@@ -1,5 +1,6 @@
 import { createdAccess, useCreatedAccess, type CreatedAccess } from './inner-voice-created-access.ts';
 import { diagonalAperture, outlinedAperture } from './visible-reflection.ts';
+import { continueHandover, startHandover } from './observed-handover.ts';
 import { solveRequirements } from './relay-requirements.ts';
 import { prepareMaintenance, continueMaintenance, contactResult, testingContact, recordMaintenance, type Maintenance } from './relay-maintenance.ts';
 import {composeAccess,carries,type Access} from './coherence-access.ts';
@@ -7980,7 +7981,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       }
       const instruction=p.steps[index]?.motion;
       if(instruction&&h.study&&a.level_epoch===b.level_epoch)
-        recordMotion(h.study,instruction,b,a,second,frames);
+        recordMotion(h.study,instruction,b,a,second,frames,first);
       const pendingGate=h.pendingGate?.reference===b.observation_ref?h.pendingGate:undefined;
       if(pendingGate)delete h.pendingGate;
       if(h.shape&&h.transfer&&a.levels_completed>b.levels_completed){
@@ -8453,12 +8454,28 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         const maintenance=maintenanceOf(h.relayField);
         const actual=maintenance?relayPose(after,h):undefined;
         if(maintenance){
-          const outputs=h.relayField!.gates.filter(g=>g.control===maintenance.use.control)
-            .map(g=>after.tiles.get(decodeCell(g.cell))?.gate);
+          const use=maintenance.use;
+          const linked=h.relayField!.gates.filter(g=>g.control===use.control);
+          const outputs=linked.map(g=>after.tiles.get(decodeCell(g.cell))?.gate);
           recordMaintenance(maintenance,step.relay,actual,b.observation_ref,a.observation_ref,outputs,
-            after.tiles.get(decodeCell(maintenance.use.boundary))?.gate);
+            after.tiles.get(decodeCell(use.boundary))?.gate);
+          if(actual){
+            const sample={shape:h.shape,before:b.observation_ref,after:a.observation_ref,prior:step.relay.before,actual,
+              first,frames,last:second};
+            if(maintenance.watch)continueHandover(maintenance.watch,sample);
+            else if(maintenance.handover?.ref===a.observation_ref){
+              const marks=linked.flatMap(({cell})=>{
+                const t=before.tiles.get(decodeCell(cell));
+                return t?.gate?.open?[{cell,rim:t.pixels[0]!,accent:t.gate.accent}]:[];
+              });
+              const watch=marks.length===linked.length&&startHandover(sample,
+                {site:use.control,actor:use.holder,from:use.substitute},marks);
+              if(watch)maintenance.watch=watch;
+            }
+          }
         }
-        if(relayAgreement(after,h,step.relay.after,policy,'after',step.relay)&&!maintenance?.release?.reopen){
+        const interrupted=maintenance?.watch?.evidence.labels.some(t=>t.interruption===a.observation_ref);
+        if(!interrupted&&relayAgreement(after,h,step.relay.after,policy,'after',step.relay)&&!maintenance?.release?.reopen){
           if(h.relayField?.mobileSupportImprint){
             for(const site of step.relay.before.supports){
               if(!step.relay.after.supports.includes(site))delete h.supports[decodeCell(site)];

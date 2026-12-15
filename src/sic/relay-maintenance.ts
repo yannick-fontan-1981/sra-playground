@@ -1,3 +1,4 @@
+import type { HandoverWatch } from './observed-handover.ts';
 import type { NativeExecution } from '../logos-engine/v6-native-types.ts';
 import type { Coherence } from './coherence-library.ts';
 import { expectationFor } from './expected-coherences.ts';
@@ -59,6 +60,7 @@ export type Maintenance = {
   > & { exchanges: (NonNullable<NonNullable<RelayModel['exchanges']>[number]> | null)[] };
   opening?: string;
   handover?: Reading;
+  watch?: HandoverWatch;
   contact?: Contact;
   reading?: ReleaseReading;
   decision?: MaintenanceAssessment;
