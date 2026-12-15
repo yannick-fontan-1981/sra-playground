@@ -28,6 +28,7 @@ export function relationImpact(
   readings: Iterable<PositiveReading>,
   receipts: readonly Shared[],
   proofs: ReturnType<VoiceProofs['report']>,
+  phases: readonly import('./decision-phases.ts').PhaseReceipt[] = [],
 ) {
   const counts = Object.fromEntries(Object.keys(coherences).map((k) => [k, empty()])) as Record<
     Coherence,
@@ -113,6 +114,30 @@ export function relationImpact(
       compared,
       decisive: compared.filter((id) => trial.without[id] !== p.command),
       result: p.credit ? 'credit' : 'observed',
+    });
+  }
+  // P09. Preserve the existing unit of observation for impact (executed
+  // interventions). Selection and preparation remain visible in the ledger.
+  // A successful guard is not evidence of either causation or utility.
+  for (const p of phases) {
+    const at = JSON.stringify([p.level, p.revision - p.index]);
+    remember(positive, at, p.rules);
+    remember(proposed, at, p.rules);
+    if (p.phase !== 'intervention') continue;
+    merge({
+      level: p.level,
+      revision: p.revision,
+      command: p.command,
+      rules: unique(p.rules),
+      compared: [],
+      decisive: [],
+      result: p.credit
+        ? 'credit'
+        : p.matched === true
+          ? 'matched'
+          : p.matched === false
+            ? 'mismatch'
+            : 'unresolved',
     });
   }
   for (const ids of positive.values()) for (const id of ids) counts[id].read++;

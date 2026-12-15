@@ -1792,7 +1792,7 @@ export class NativeV6Runtime implements NativeV6Backend {
       if (this.adaptiveReasoning) this.latestReasoningReturn = { level: before.level_epoch, matched: result.matched };
       // A series can be acquired after the next ticket has already been
       // released. Bind the actual return now, before advancing the prefix.
-      this.relations?.returned(before,after,outcome.command,prefix.index);
+      this.relations?.returned(before,after,outcome.command,prefix.index,result);
       prefix.witnessed.push({ command: freeze(structuredClone(outcome.command)), before, after, first, second: this.current!, index: prefix.index, outcome: freeze(structuredClone(result)) });
       this.note({ kind: 'actual_outcome', family: prefix.family.id, index: prefix.index, ...result,
         action: this.actions, observation_ref: after.observation_ref,
@@ -2495,7 +2495,7 @@ export class NativeV6Runtime implements NativeV6Backend {
       this.probeControls++;
       this.levelActions.set(next.level,(this.levelActions.get(next.level)??0)+1);
     }
-    this.relations?.proofs.expire();
+    this.relations?.expire();
     this.current=next;this.observation=measured;this.recoveryCount++;
     this.openPublicFrontierEpoch = null;
     this.undoCheckpoint=null;this.prefix=null;this.kind='boundary';this.reason=null;
@@ -2544,7 +2544,7 @@ export class NativeV6Runtime implements NativeV6Backend {
       this.probeControls++;
       this.levelActions.set(next.level,(this.levelActions.get(next.level)??0)+1);
     }
-    this.relations?.proofs.expire();
+    this.relations?.expire();
     this.current = next; this.observation = measured; this.recoveryCount++;this.undoCheckpoint=null;
     this.openPublicFrontierEpoch = null;
     this.prefix = null; this.kind = 'boundary'; this.reason = null;

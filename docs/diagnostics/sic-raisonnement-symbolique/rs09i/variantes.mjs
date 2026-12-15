@@ -13,9 +13,9 @@ async function prepare(c, omit) {
     delete globalThis.withdrawRule;
   }
 }
-async function inspect(v) {
+export async function inspect(v, omit) {
   const c = entry(v);
-  const { test: h, decoded: s, bound: shape } = await prepare(c);
+  const { test: h, decoded: s, bound: shape } = await prepare(c, omit);
   const f = h.relayField,
     j = f.requirements;
   const offer = await x.relayOffer(s, h, c.o, c.remaining);
@@ -51,7 +51,8 @@ async function inspect(v) {
       const z = step.after,
         targets = signal.sites.every((p) => z.loads.includes(p) || z.actors.includes(p));
       const out = z.actors.includes(signal.output) ? undefined : targets ? changed : signal.initial;
-      const take = (reason, p, after = 'after/' + n) => receiveSignal(reason, step, p, 'before/' + n, after);
+      const take = (reason, p, after = 'after/' + n) =>
+        receiveSignal(reason, step, p, 'before/' + n, after, step.after);
       if (targets && !j.changed) {
         const absent = structuredClone(j),
           still = structuredClone(j);
@@ -93,6 +94,7 @@ async function inspect(v) {
     actors: shape.inks.length,
     signal,
     rules: j.rules,
+    replacements: j.replacements,
     choices: j.choices,
     revision: j.revision,
     cost: n,
@@ -106,57 +108,59 @@ async function inspect(v) {
     instructions,
   };
 }
-const withheld = [];
-for (const id of ['C13', 'C20', 'C23', 'C24']) {
-  const ctx = entry();
-  assert.equal(await prepare(ctx, id), undefined, id);
-  withheld.push(id);
-}
-const changes = {
-  missingRole: ({ h }) => (h.transfer.motionRoles.members[0].proofs = []),
-  roster: ({ h }) => delete h.transfer.verifiedRoster,
-  target: ({ h }) => (h.transfer.goalColor = '?'),
-  trigger: ({ h }) => delete h.transfer.triggerEvidence,
-  interface: ({ h }) => (h.transfer.motionRoles.commands = '?'),
-  direction: ({ h }) => (h.transfer.motionRoles.directions[1] = h.transfer.motionRoles.directions[0]),
-  wrongCargo: ({ h }) => (h.transfer.motionRoles.pattern = '?'),
-  absent: ({ scene }) => {
-    for (const [k, t] of scene.tiles) if (t.plate) scene.tiles.delete(k);
-  },
-  budget: (c) => (c.remaining = 5),
-};
-for (const [name, change] of Object.entries(changes)) {
-  const c = entry();
-  change(c);
-  assert.equal(await prepare(c), undefined, name);
-  withheld.push(name);
-}
-const original = await inspect(0);
-const variants = [];
-for (const v of [1, 2]) {
-  const c = entry(v),
-    r = await inspect(v);
-  assert.deepEqual(
-    r.signal.sites,
-    original.signal.sites.map(c.cell).sort((a, b) => a - b),
+if (import.meta.main) {
+  const withheld = [];
+  for (const id of ['C13', 'C20', 'C23', 'C24']) {
+    const ctx = entry();
+    assert.equal(await prepare(ctx, id), undefined, id);
+    withheld.push(id);
+  }
+  const changes = {
+    missingRole: ({ h }) => (h.transfer.motionRoles.members[0].proofs = []),
+    roster: ({ h }) => delete h.transfer.verifiedRoster,
+    target: ({ h }) => (h.transfer.goalColor = '?'),
+    trigger: ({ h }) => delete h.transfer.triggerEvidence,
+    interface: ({ h }) => (h.transfer.motionRoles.commands = '?'),
+    direction: ({ h }) => (h.transfer.motionRoles.directions[1] = h.transfer.motionRoles.directions[0]),
+    wrongCargo: ({ h }) => (h.transfer.motionRoles.pattern = '?'),
+    absent: ({ scene }) => {
+      for (const [k, t] of scene.tiles) if (t.plate) scene.tiles.delete(k);
+    },
+    budget: (c) => (c.remaining = 5),
+  };
+  for (const [name, change] of Object.entries(changes)) {
+    const c = entry();
+    change(c);
+    assert.equal(await prepare(c), undefined, name);
+    withheld.push(name);
+  }
+  const original = await inspect(0);
+  const variants = [];
+  for (const v of [1, 2]) {
+    const c = entry(v),
+      r = await inspect(v);
+    assert.deepEqual(
+      r.signal.sites,
+      original.signal.sites.map(c.cell).sort((a, b) => a - b),
+    );
+    assert.equal(r.signal.output, c.cell(original.signal.output));
+    assert.equal(r.cost, original.cost);
+    variants.push({
+      ...r,
+      equivalent:
+        JSON.stringify(r.instructions) ===
+        JSON.stringify(original.instructions.map(([i, a]) => [i, c.action(a)])),
+    });
+  }
+  const duplicate = entry();
+  const symbol = duplicate.scene.tiles.get(x.decodeCell(original.signal.output));
+  duplicate.scene.tiles.set('other', structuredClone(symbol));
+  assert.equal(await prepare(duplicate), undefined);
+  withheld.push('ambiguousOutput');
+  if (process.argv.includes('--save')) save('variantes', { original, variants, withheld });
+  console.log(
+    original.cost,
+    variants.map((r) => [r.cost, r.equivalent]),
+    withheld.length,
   );
-  assert.equal(r.signal.output, c.cell(original.signal.output));
-  assert.equal(r.cost, original.cost);
-  variants.push({
-    ...r,
-    equivalent:
-      JSON.stringify(r.instructions) ===
-      JSON.stringify(original.instructions.map(([i, a]) => [i, c.action(a)])),
-  });
 }
-const duplicate = entry();
-const symbol = duplicate.scene.tiles.get(x.decodeCell(original.signal.output));
-duplicate.scene.tiles.set('other', structuredClone(symbol));
-assert.equal(await prepare(duplicate), undefined);
-withheld.push('ambiguousOutput');
-save('variantes', { original, variants, withheld });
-console.log(
-  original.cost,
-  variants.map((r) => [r.cost, r.equivalent]),
-  withheld.length,
-);

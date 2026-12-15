@@ -69,6 +69,8 @@ test('Two pushers, one light and no reflective mechanism use the same conditiona
     t = route[0]!;
   assert.equal(route.length, 1);
   assert.equal(t.actor, 1);
+  assert.deepEqual(j.replacements, []);
+  assert.equal(j.rules.includes('C19'), false);
   assert.deepEqual(
     j.choices.scored.map((c) => [c.cost, c.viable]),
     [
@@ -121,4 +123,46 @@ test('A missing return, contrary signal or lost holder never releases the next m
   );
   assert.equal(await planCoincidence(input, { ...mark, sites: [66, 66] }, 'entry', 40), undefined);
   assert.equal(await planCoincidence(input, mark, 'entry', 1), undefined);
+});
+test('C19 distinguishes an occupied site from a maintained signal and binds two actual endpoints', async () => {
+  const p = await planCoincidence(input, mark, 'entry', 40);
+  assert.ok(p);
+  const j = p.reason;
+  const start = { ...first, actors: [66, 194], loads: [65, 193] };
+  const moved = { ...start, actors: [65, 194], loads: [66, 193] };
+  const litPose = { ...moved, actors: [65, 195] };
+  const held = { ...litPose, actors: [65, 193], loads: [66, 195] };
+  const firstChange = { ...p.route[0]!, actor: 0, before: start, after: moved };
+  const activation = { ...p.route[0]!, actor: 1, before: moved, after: litPose };
+  const replacement = { ...p.route[0]!, actor: 1, before: litPose, after: held };
+  j.replacements = [
+    { actor: 0, site: 66, from: 65 },
+    { actor: 1, site: 195, from: 193 },
+  ];
+  for (const actual of [undefined, start, { ...moved, actors: [67, 194] }, { ...moved, loads: [193] }]) {
+    assert.equal(receiveSignal(j, firstChange, mark.initial, 'entry', 'r1', actual), false);
+    assert.equal(j.replacements[0]!.receipt, undefined);
+  }
+  assert.equal(receiveSignal(j, firstChange, mark.initial, 'entry', 'r1', moved), true);
+  assert.deepEqual(j.replacements[0]!.receipt, {
+    before: 'entry',
+    after: 'r1',
+    active: false,
+    maintained: false,
+  });
+  assert.equal(receiveSignal(j, firstChange, mark.initial, 'entry', 'r1', moved), false);
+  assert.equal(receiveSignal(j, activation, lit, 'r1', 'r2', litPose), true);
+  for (const actual of [undefined, litPose, { ...held, loads: [195] }, { ...held, actors: [65, 194] }]) {
+    assert.equal(receiveSignal(j, replacement, lit, 'r2', 'r3', actual), false);
+    assert.equal(j.replacements[1]!.receipt, undefined);
+  }
+  assert.equal(receiveSignal(j, replacement, undefined, 'r2', 'r3', held), false);
+  assert.equal(receiveSignal(j, replacement, mark.initial, 'r2', 'r3', held), false);
+  assert.equal(j.held, undefined);
+  assert.equal(receiveSignal(j, replacement, lit, 'r2', 'r3', held), true);
+  assert.deepEqual(j.replacements[1]!.receipt, { before: 'r2', after: 'r3', active: true, maintained: true });
+  assert.equal(j.held, 'r3');
+  assert.ok(await continueSignal(j, base, held, 1, 'r3', 35));
+  delete j.replacements[0]!.receipt;
+  assert.equal(await continueSignal(j, base, held, 1, 'r3', 35), undefined);
 });

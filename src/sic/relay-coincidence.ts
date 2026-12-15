@@ -3,6 +3,7 @@ import type { Coherence } from './coherence-library.ts';
 import { expectationFor } from './expected-coherences.ts';
 import type { RelayModel, RelayState, RelayStep } from './observed-relay-plan.ts';
 import { accessibleCells, relaySuffix } from './relay-requirements.ts';
+import { explainHandover, handoverObserved } from './inner-voice-passage.ts';
 import { motionVariant } from './visible-motion-experiments.ts';
 import { compareExperiments, reviseModels, type Prospect } from './inner-voice-experiment-choice.ts';
 import { inferControlTable, type ControlReading } from './inner-voice-control-table.ts';
@@ -36,6 +37,12 @@ export type JointSignal = {
   choices: ReturnType<typeof compareExperiments>;
   tests: Prospect[];
   observations: ControlReading[];
+  replacements: {
+    actor: number;
+    site: number;
+    from: number;
+    receipt?: { before: string; after: string; active: boolean; maintained: boolean };
+  }[];
   remainingTables: number;
   crossings: { actor: number; ref: string }[];
   revision?: ReturnType<typeof reviseModels>;
@@ -122,6 +129,9 @@ export async function planCoincidence(
   const choices = compareExperiments(domain, tests);
   if (choices.selected !== test) return;
   const questions = [...input.questions, joint, contrast];
+  // A joint activation can also be achieved by two independent pushes.
+  // Only a genuine exchange binds the substitution question to both ends.
+  const replacements = route.flatMap((t) => explainHandover(source, signal.sites, t) ?? []);
   const observations = [{ inputs: initial, output: false, ref: source }];
   const reason: JointSignal = {
     source,
@@ -132,8 +142,15 @@ export async function planCoincidence(
     choices,
     observations,
     crossings: [],
+    replacements,
     remainingTables: inferControlTable(initial.length, observations).remaining,
-    rules: [...new Set<Coherence>(['C24', ...questions.map((q) => q.id as Coherence)])],
+    rules: [
+      ...new Set<Coherence>([
+        'C24',
+        ...questions.map((q) => q.id as Coherence),
+        ...(replacements.length ? ['C19' as const] : []),
+      ]),
+    ],
   };
   return { reason, route };
 }
@@ -157,6 +174,7 @@ export function receiveSignal(
   pixels: readonly number[] | undefined,
   before: string,
   after: string,
+  actual?: RelayState,
 ) {
   const { signal } = j,
     z = step.after;
@@ -165,7 +183,8 @@ export function receiveSignal(
     !after ||
     before === after ||
     j.observations.some((r) => r.ref === after) ||
-    j.crossings.some((c) => c.ref === after)
+    j.crossings.some((c) => c.ref === after) ||
+    j.replacements.some((r) => r.receipt?.after === after)
   )
     return false;
   if (j.held && !full(z, signal)) return false;
@@ -186,6 +205,25 @@ export function receiveSignal(
   }
   if (output === null || output !== inputs.every(Boolean)) return false;
   const last = j.observations.at(-1);
+  const changes = j.replacements.filter(
+    (r) =>
+      !r.receipt &&
+      step.before.actors[r.actor] === r.site &&
+      step.before.loads.includes(r.from) &&
+      z.loads.includes(r.site) &&
+      z.actors[r.actor] === r.from,
+  );
+  if (changes.length) {
+    if (
+      !actual ||
+      !handoverObserved(changes, actual) ||
+      !last ||
+      readings(actual, signal).some((value, i) => value !== inputs[i])
+    )
+      return false;
+    for (const change of changes)
+      change.receipt = { before, after, active: output, maintained: last.output === true && output };
+  }
   const replacement = !j.held && full(z, signal);
   if (last?.inputs.join() !== inputs.join() || replacement || step.projected.length) {
     const sample = { inputs, output, ref: after };
@@ -212,6 +250,12 @@ export async function continueSignal(
 ) {
   const { signal } = j;
   if (!source || !j.changed || !j.held || !full(s, signal) || !j.revision?.measured || remaining < 1) return;
+  if (
+    j.replacements.some((r) => !r.receipt || !s.loads.includes(r.site)) ||
+    !j.observations.some((t) => t.ref === j.changed && t.output && t.inputs.every(Boolean)) ||
+    !j.observations.some((t) => t.ref === j.held && t.output && t.inputs.every(Boolean))
+  )
+    return;
   const model = signalModel(base, j.operator, active);
   const floor = new Set([...model.floor, signal.output]);
   const goals = model.goals;

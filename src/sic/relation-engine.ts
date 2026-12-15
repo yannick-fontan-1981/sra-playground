@@ -19,6 +19,7 @@ import { readCatalogue, verifyChange, type CatalogueAcquisition } from './visibl
 import type { SpanState } from './staged-marks.ts';
 import { assessSpanStep, nextSpanStep, readSpanPose, reconsiderSpan, spanStock } from './supported-span.ts';
 import { peerChange, peerExperiment, readPeers } from './visible-peer-change.ts';
+import { DecisionPhases } from './decision-phases.ts';
 import { relationImpact, type PositiveReading } from './relation-impact.ts';
 import { CoverageObserver } from './coverage-observer.ts';
 import { VoiceProofs } from './inner-voice-proofs.ts';
@@ -206,6 +207,11 @@ type Receipt = {
 // the action frontier. Count only witnessed decisions, never speculative calls.
 export class RelationEngine {
   readonly proofs = new VoiceProofs();
+  private phases = new DecisionPhases();
+  expire() {
+    this.proofs.expire();
+    this.phases.expire();
+  }
   private readonly coverage = new CoverageObserver();
   inspectCoverage() { return this.coverage.inspect(); }
 
@@ -223,6 +229,7 @@ export class RelationEngine {
         experiments.push({domain,action,attributed:p.relationSource===at && command===action});
       }
     }
+    this.phases.release(o,p,family,index,order);
     this.proofs.release({at,command,family,index,order,level:o.level_epoch,revision:o.revision},experiments,
       p.kind === family ? p.inputTrial : undefined,
       p.kind === family && p.binding?.level_epoch === o.level_epoch && (index || p.binding?.observation_ref === at)
@@ -283,7 +290,9 @@ export class RelationEngine {
     for (const id of active) this.counts[id]!.activated++;
     return this.frame;
   }
-  returned(b:NativeObservation,a:NativeObservation,command:NativeCommand,index:number) {
+  returned(b:NativeObservation,a:NativeObservation,command:NativeCommand,index:number,
+    result:Pick<import('../logos-engine/v6-native-types.ts').NativeAfterResult,'matched'|'seal_prefix'>={matched:null,seal_prefix:true}) {
+    this.phases.returned(b,a,command,index,result);
     this.proofs.settle(b,a,observedCommandKey(command),index);
   }
   observe(
@@ -374,6 +383,7 @@ export class RelationEngine {
   }
   report() {
     const proofs = this.proofs.report();
+    const phases = this.phases.report();
     return structuredClone({
       mode: this.mode,
       scanned: this.scanned,
@@ -382,7 +392,8 @@ export class RelationEngine {
       counts: this.counts,
       receipts: this.receipts,
       proofs,
-      impact: relationImpact(this.readings,this.receipts,proofs),
+      phases,
+      impact: relationImpact(this.readings,this.receipts,proofs,phases),
       coverage: this.coverage.report(),
     });
   }

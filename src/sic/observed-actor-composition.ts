@@ -4,6 +4,7 @@ import { continueHandover, startHandover } from './observed-handover.ts';
 import { readStraightExchange, retainStraightExchange } from './observed-exchange-range.ts';
 import { planExchange, exchangeSpan, checkExchange, type RangeInquiry } from './relay-range-inquiry.ts';
 import type { SpanReceipt } from './inner-voice-span.ts';
+import { relayPhases } from './relay-phases.ts';
 import { sharedMark, bindMarkedMotion } from './visible-shared-mark.ts';
 import { planCoincidence, continueSignal, receiveSignal, signalAgrees, type JointSignal } from './relay-coincidence.ts';
 import { planConstruction, checkConstruction, type Construction } from './relay-construction.ts';
@@ -5575,7 +5576,7 @@ function actorRouteForecast(step: Step, h: History): ActorRouteForecast | undefi
   }
 }
 
-function proposed(o: NativeObservation, offer: Offer, steps: (Step & { point_binding?: unknown })[], evidence:string[], h: History, scene: Scene) {
+function proposed(o: NativeObservation, offer: Offer, steps: (Step & { point_binding?: unknown })[], evidence:string[], h: History, scene: Scene, link=false) {
   const strategy=offer.testsAccessTo?'test_effect_to_open_observed_access':offer.kind;
   const actions=steps.map(step=>step.action), reason=offer.experiment ? describeRiskExperiment(offer, steps[0]!, h).purpose : offer.phaseContrast
     ? 'compare the same command at two distances to test local and distant effects, then verify what releasing the control restores'
@@ -5647,7 +5648,9 @@ function proposed(o: NativeObservation, offer: Offer, steps: (Step & { point_bin
     return { ...step, expected_after: step.to ? point(step.to) : null,
       resolutionExplanation: explanation || plannedTest || why || choice ? { ...explanation, ...(why ? { why } : {}), ...(plannedTest ? { plannedTest } : {}), ...(choice ? { choice } : {}) } : null };
   });
+  const attribution=link?relayPhases(h.relayField,observedActorCompositionId,o.observation_ref,steps):undefined;
   return {status:'proposed',kind:observedActorCompositionId,actions,steps:explainedSteps,offer,
+    ...(attribution?{phasePlan:attribution}:{}),
     binding:{observation_ref:o.observation_ref,level_epoch:o.level_epoch},routeStartFrame:o.frame_hash,
     question:{reason,hypothesis_refs:evidence},route_refs:evidence,
     compositions:[{id,observed:false,open_question:reason,relations:['contributes_to:G_official_completion']}],
@@ -7861,9 +7864,9 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       const first=steps[0]!;
       if(first.select!==undefined){
         const locus:Point=[first.action.data.x!,first.action.data.y!];
-        return proposed(o,offer,[{...first,point_binding:await ObservedInputDomain.makeLocusWitness(o,rows,locus,{reason:'Test which visible actor the click selects',evidence})}],evidence,h,scene);
+        return proposed(o,offer,[{...first,point_binding:await ObservedInputDomain.makeLocusWitness(o,rows,locus,{reason:'Test which visible actor the click selects',evidence})}],evidence,h,scene,offer===linked);
       }
-      return proposed(o,offer,steps,evidence,h,scene);
+      return proposed(o,offer,steps,evidence,h,scene,offer===linked);
     },
     before(p,index,packet,o) {
       if (h.rejectedGameOverChoices?.includes(materialChoice(o,p.steps[index]!.action))) {
@@ -8637,8 +8640,9 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         }
         if(reason&&'signal' in reason){
           const observed=after.tiles.get(decodeCell(reason.signal.output))?.pixels;
-          proceed=sameRelayPose(relayPose(after,h),step.relay.after)&&
-            receiveSignal(reason,step.relay,observed,b.observation_ref,a.observation_ref);
+          const returned=relayPose(after,h);
+          proceed=sameRelayPose(returned,step.relay.after)&&
+            receiveSignal(reason,step.relay,observed,b.observation_ref,a.observation_ref,returned);
           if(proceed&&(reason.observations.at(-1)?.ref===a.observation_ref||
               reason.crossings.at(-1)?.ref===a.observation_ref||
               reason.signal.sites.some(p=>step.relay!.before.loads.includes(p)!==step.relay!.after.loads.includes(p))))
