@@ -41,6 +41,7 @@ jobs:
             docs/diagnostics/sic-raisonnement-symbolique/rs10n
             docs/diagnostics/sic-raisonnement-symbolique/rs10o
             docs/diagnostics/sic-raisonnement-symbolique/rs10p
+            docs/diagnostics/gsr
             docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts
             docs/diagnostics/sic-clarity-lot-3/evidence-7bd42b/SMLP
       - uses: actions/setup-node@v4

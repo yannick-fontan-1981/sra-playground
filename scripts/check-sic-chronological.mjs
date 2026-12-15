@@ -58,12 +58,14 @@ async function run(code,requestedTarget,parallelWorkers) {
   const recoveries = { reset: 0, undo: 0 };
   const trajectory=createHash('sha256');
   const start=performance.now();
+  if (recorder) transport.request = observeTransport(transport.request,recorder,()=>solver,recoveries);
   const agent=new BrowserV6Agent({transport,targetLevels:target,levelBudgets,parallelWorkers,
     resetLevel:async()=>{recoveries.reset++;return board=await game({type:'reset'});},
     canUndoAction:()=>!!board.canUndo,undoAction:async()=>{recoveries.undo++;return board=await game({type:'undo'});},
     recoveryConfiguration:()=>pack,getObservation:()=>board,canDispatch:()=>true,onState:()=>{},
     dispatch:async action=>{
       if (board.levelsCompleted >= target || board.level > target) throw new Error('Dispatch past the requested level');
+      const observeReturn = recorder ? await recorder.before(board,agent.snapshot,action) : undefined;
       const issued=performance.now(); if(effects.length%25===0)console.log(JSON.stringify({progress:effects.length,level:board.level})); const plan=agent.snapshot.trace.findLast(e=>e.kind==='sic_native_plan'); if(plan){const kind=action.id===6?"click":action.id>=1&&action.id<=4?"move":"other"; const types=pathKinds.get(plan.id)??new Set();types.add(kind);pathKinds.set(plan.id,types);series.set(plan.id,(series.get(plan.id)??0)+1);if(priorDispatch){(priorDispatch.plan===plan.id?continuedGaps:boundaryGaps).push(issued-priorDispatch.at);}priorDispatch={plan:plan.id,at:issued};}
       first??=issued-start;
       const previous=board; board=await game({type:'action',actionId:action.id,...(action.id===6?{data:action.data}:{})});
@@ -73,6 +75,7 @@ async function run(code,requestedTarget,parallelWorkers) {
       const family=agent.snapshot.trace.findLast(e=>e.kind==='sic_native_plan')?.family??'unbound'; usage.set(family,(usage.get(family)??0)+1); const strategy=agent.snapshot.trace.findLast(e=>e.kind==='sic_native_plan')?.strategy??'unbound'; decisions.set(strategy,(decisions.get(strategy)??0)+1);
       gameMs+=executionMs;
       trajectory.update(JSON.stringify([action,board.frame,board.frames,board.level,board.levelsCompleted,board.state]));
+      if (observeReturn) await observeReturn(board);
       return {observation:board,executionMs};
     }});
   try {
@@ -121,11 +124,26 @@ const parallelWorkers=Number(process.argv[5]);
 if ((target!==undefined && (!Number.isInteger(target)||target<1||target>10))
   || !Number.isInteger(parallelWorkers) || parallelWorkers<1) throw new Error('Invalid chronological campaign configuration');
 const codes=process.argv[2].split(',');
+// Observe the existing session, including its actual returns. No second agent.
+let recorder;
+function observeTransport(request, monitor, current, recoveries) {
+  return async operation => {
+    const response=await request(operation);
+    monitor.observe(operation,response,current(),recoveries.reset);
+    return response;
+  };
+}
 if (replayChild) {
   const [code]=codes;
   let result;
   try {
+    const {ordinary}=await import('./sic-active-receipts.mjs');
+    if (ordinary(mode,relationMode,parallelWorkers)) {
+      const { journalFor }=await import('./gsr-development.mjs');
+      recorder=await journalFor(code);
+    }
     result = await run(code,target,parallelWorkers);
+    if (recorder) result.measured=recorder.result();
   } catch (error) {
     result={code,target,status:'harness_error',message:String(error)};
   }
@@ -136,7 +154,9 @@ if (replayChild) {
   if(!row)requireExecutionAllowed(code);
   console.log(JSON.stringify({game:code,target,status:row?'reused':'started',origin}));
   const result=row??await superviseSicReplay(fileURLToPath(import.meta.url),[code,...process.argv.slice(3)],code);
-  if(remember)remember(result);
+  const measured=result.measured;
+  delete result.measured;
+  if(remember)await remember(result,measured,process.argv[4]);
   if(result.levelStats?.length) {
     await appendFile(process.argv[4]+'.levels',result.levelStats.map(level=>JSON.stringify({code,level})).join('\n')+'\n');
   }

@@ -35,7 +35,7 @@ const producers = {
 };
 const historical = 'docs/architecture/sic-v8-level6-campaign-7bb9f152.json';
 const reference = 'docs/architecture/sic-replay-reference-levels-20261126.json';
-const targets = {
+export const targets = {
   CGWL: 6,
   DC22: 6,
   ETAG: 6,

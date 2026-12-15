@@ -34,6 +34,7 @@ jobs:
             experiments
             reference/v6
             reference/v7
+            docs/diagnostics/gsr
             docs/diagnostics/sic-raisonnement-symbolique/rs10t/receipts
             public
             architecture
