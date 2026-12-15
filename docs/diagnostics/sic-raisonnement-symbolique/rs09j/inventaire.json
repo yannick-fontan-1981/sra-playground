@@ -1443,7 +1443,7 @@
     {
       "id": "P04",
       "name": "Restauration",
-      "shared": false,
+      "shared": true,
       "rules": [
         "C17",
         "C04"

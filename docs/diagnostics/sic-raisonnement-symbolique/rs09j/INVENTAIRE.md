@@ -46,14 +46,14 @@ Les trois premières colonnes chiffrées donnent des nombres de jeux. Pour 06M, 
 
 ## Principes
 
-**14 sur 32** disposent d’un calcul classé partagé dans la [revue des opérations](../rs05k7/operations.md). Les 18 autres restent ouverts, même lorsqu’un lecteur possède déjà une solution locale. Les associations ci-dessous sont des expériences proposées. Elles ne comptent pas comme utilisations constatées.
+**15 sur 32** disposent d’un calcul classé partagé dans la [revue des opérations](../rs05k7/operations.md). Les 17 autres restent ouverts, même lorsqu’un lecteur possède déjà une solution locale. Les associations ci-dessous sont des expériences proposées. Elles ne comptent pas comme utilisations constatées.
 
 | Principe | Calcul partagé | Cohérences à éprouver | Épreuve discriminante |
 | --- | --- | --- | --- |
 | P01 · Départager | oui | C13 | Opposer la moindre dépense immédiate au premier retour réellement discriminant. |
 | P02 · Choix commun | oui | C15, C13 | Comparer les choix encore viables dans chaque modèle. Conserver l’ambiguïté lorsque le geste est commun. |
 | P03 · Appartenance | ouvert | C01, C03, C20 | Déplacer l’objet, garder le fond. Inverser ensuite les deux variations pour séparer marque et substrat. |
-| P04 · Restauration | ouvert | C17, C04 | Vérifier le retour de l’acteur, des charges et du contrôle avant de répéter une expérience. |
+| P04 · Restauration | oui | C17, C04 | Vérifier le retour de l’acteur, des charges et du contrôle avant de répéter une expérience. |
 | P05 · Prémisse commune | ouvert | C24, C15 | Retirer une source et toutes ses copies dans deux stratégies de la même décision. |
 | P06 · Possibilité créée | oui | C09, C26 | Établir quelle opération nouvelle devient admissible et contrôler son premier effet. |
 | P07 · Information conservée | ouvert | C13, C24 | Rétablir la scène et comparer le coût avec et sans le fait appris pendant le détour. |
@@ -90,5 +90,6 @@ Les trois premières colonnes chiffrées donnent des nombres de jeux. Pour 06M, 
 - [09M · P21, P22 et limite de C12](../rs09m/README.md) · Les décisions sur le temps d’un détour s’étendent aux commandes de durée variable. EVAS conserve ses 86 gestes, les 14 clics chronométrés passent sous six décisions. La projection d’une phase seule ne justifie aucun crédit pour C12.
 - [09N · C16, C13 et P23](../rs09n/README.md) · Sur GARE, 21 attentes de réciprocité, quatre testables, trois éprouvées et aucun choix modifié. Le retrait de C16 ou de C13 change le choix dans trois dispositions construites à effort égal.
 - [09O · P23 et C13](../rs09o/README.md) · FUIT conserve ses six niveaux en 182 gestes contre 190. La préférence pour un test séparant les prédictions au geste 12 économise huit gestes au premier niveau. Sur 37 réponses comparables, 30 admettent les deux modèles et deux restent ambiguës.
+- [09P · C17 et P04](../rs09p/README.md) · REGN donne six retours compatibles et trois répétitions probantes. SKBN ramène trois fois le personnage sans rétablir les charges. Seule la preuve de la commande testée est réutilisable.
 
 La séparation des phases de P09 est mesurée sur [09J](README.md). Les dossiers de chaque étape précisent les contrôles et les limites du transfert.

@@ -1,4 +1,4 @@
-# Revue des 18 opérations ouvertes et des 14 calculs partagés
+# Revue des 17 opérations ouvertes et des 15 calculs partagés
 
 [Feuille de route](../CHANTIER-COMMUN.md) · [Définition des opérations](../../sic-causal-111/architecture/fiches.md) · [Expériences initiales](../../sic-causal-111/architecture/raccordement.md)
 
@@ -7,7 +7,6 @@ Cette revue reprend le bilan de K.2 à K.7 et les validations ultérieures. Elle
 | Opération | Preuve disponible | Décision |
 |---|---|---|
 | P03 · Appartenance | [K.2](../rs05k2/README.md) · Une observation et sa copie rattachées au même geste. | Garder la filiation. [08W](../rs08w/README.md) contrôle les positions des deux motifs et préserve les effets indépendants. L’identité individuelle de deux objets indiscernables reste à vérifier. |
-| P04 · Restauration | [SS10 et WA30](../rs05k5/README.md) · Revenir à l’état antérieur peut coûter moins cher que le reconstruire. | [W](../rs06w/README.md) partage la transition entre deux stratégies. Les trois mouvements inverses de SKBN restaurent seulement la position de l’acteur. |
 | P05 · Prémisse commune | [Graphe](../rs05k3/supports.json) · 87 décisions, 189 retraits locaux. [06K](../rs06k/README.md) rattache deux sources et trois règles au même clic sur ONDE. | [06N](../rs06n/README.md) change le geste envoyé et retrouve un gain de cinq gestes sur COMB et treize sur TEQU. [06O](../rs06o/README.md) calcule les implications et protège les retraits sur trois représentations. [08O](../rs08o/README.md) isole deux retraits nécessaires et une ouverture redondante avant le geste 7 de SS15 L4. [08P](../rs08p/README.md) retire séparément une preuve du L1 et le retour du L4 pour le même essai. |
 | P07 · Information conservée | [K.5](../rs05k5/README.md) · Le souvenir départage certains choix sans économie nette sur K.5. [06D](../rs06d/README.md) économise 15 gestes sur DICO grâce au groupe mémorisé. | Pas de changement sur LP85 dans le contrôle 06D. |
 | P09 · Étapes | [K.2](../rs05k2/README.md) · Proposition et exécution attribuées séparément. | [09J](../rs09j/README.md) distingue sélection, préparation et intervention sur 38 gestes natifs et 153 gestes relus. Tester séparément le débit et la réception retardée. |
@@ -31,6 +30,7 @@ Cette revue reprend le bilan de K.2 à K.7 et les validations ultérieures. Elle
 |---|---|
 | P01 · Départager | CWSE distingue cinq prédictions au geste 3. Deux prédisent la même image immédiate. [06F](../rs06f/README.md) partage C13 entre deux familles. [06H](../rs06h/README.md) compare des essais encore sans modèle sur LP85. [06P](../rs06p/README.md) départage les commandes essayées dans une autre scène. [06R](../rs06r/README.md) distingue l’ordre de la colonne cinq fois sur MIND sans geste supplémentaire. |
 | P02 · Choix commun | [09K](../rs09k/README.md) partage l’examen des premiers gestes viables entre navigation et effets conditionnels. Trois cartes construites récupèrent un choix précédemment perdu. Sur RSRV L3 un accord cache une suite impossible à choisir. Les parcours de GMAP, RLAI et RSRV conservent leurs crédits au même coût. La sécurité à plusieurs coups reste à établir sur les cartes. |
+| P04 · Restauration | [09P](../rs09p/README.md) vérifie les conditions de l’essai, la disponibilité et l’effet de sa commande témoin. REGN distingue trois effets reproduits après une inversion, trois retours sans témoin, et un contrôle préparé. SKBN refuse les trois restaurations de charge. La portée est limitée aux propriétés explicitement déclarées. |
 | P06 · Possibilité créée | [SS10](../rs05k4/README.md) et [HANO](../rs06v/README.md) ont préparé le contrôle des appuis. [08S](../rs08s/README.md) relie une condition nouvellement satisfaite à une interaction dans deux familles. Le passage au lecteur de compartiments conserve ses preuves et la mesure directionnelle change sur SS15. Le bénéfice global reste à démontrer. |
 | P08 · Transfert de rôle | [SNAR](../rs05k6/README.md) et [08O](../rs08o/README.md) ont préparé la réapplication hors ligne. [08P](../rs08p/README.md) et [08Q](../rs08q/README.md) transmettent les preuves dans une famille. [08R](../rs08r/README.md) partage la réattribution entre les commandes ponctuelles et les projections, avec deux tests locaux sur UPST et deux sur SS13 et SS15. Parité avec la règle directe informée. [08X](../rs08x/README.md) transporte trois effets de SS15 L4 à L5. Les six observations d’origine sont référencées dans les tickets. Les conditions physiques restent propres aux lecteurs. |
 | P14 · Relève | [08V](../rs08v/README.md) et [09D](../rs09d/README.md) partagent l’identification de la substitution. [09E](../rs09e/README.md) contrôle la couverture de l’effet avec deux lecteurs. SS15 L4 l’atteste jusqu’au passage. Sur SS11 L7 une sortie reste incertaine pendant l’échange. Une interruption insérée invalide la suite dépendante. [09J](../rs09j/README.md) distingue le changement d’occupant et le maintien du signal de SS13. Transfert hors de cette famille à mesurer. |
@@ -46,7 +46,7 @@ Cette revue reprend le bilan de K.2 à K.7 et les validations ultérieures. Elle
 
 ## Prochaine expérience proposée
 
-[RS-09O](../rs09o/README.md) transfère le calcul de réaction à une cible mobile. Le [tableau](../rs09j/INVENTAIRE.md) suit les 28 conditions minimales et les 32 principes. P04 et C17 doivent maintenant distinguer le retour de l’acteur de celui des conditions de l’essai.
+[RS-09P](../rs09p/README.md) vérifie le retour à une situation testable. Le [tableau](../rs09j/INVENTAIRE.md) suit les 28 conditions minimales et les 32 principes. La prochaine question est celle des ressources requises pour terminer la suite retenue.
 
 ## Protocole antérieur de la relève
 

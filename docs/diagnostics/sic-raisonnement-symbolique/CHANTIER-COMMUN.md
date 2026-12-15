@@ -230,7 +230,9 @@ Le bilan distingue les résultats sur traces, les parties autonomes depuis L1 et
 
 **[RS-09O · Départager deux modèles du mouvement](rs09o/README.md)** · P23 est partagé entre les transferts et le déplacement d’une cible. Sur FUIT, le retrait de la préférence C13 ramène L1 de 40 à 48 gestes. Avec cette préférence, 182 gestes contre 190 de L1 à L6. Les 142 gestes après L1 sont conservés. Le geste 22 isole une question pour P26.
 
-**Priorité · RS-09P** · C17 et P04. Distinguer la réversibilité du déplacement et le rétablissement des conditions d’un essai. Éprouver un témoin opérant, un témoin inactif et les effets irréversibles conservés. Puis traiter C18 et la réserve de ressources, et la réfutation locale P26.
+**[RS-09P · Rétablir les conditions de l’essai](rs09p/README.md)** · C17 envisage l’inverse. P04 vérifie le retour fonctionnel. REGN retrouve six configurations et trois témoins après inversion. SKBN refuse trois restaurations de charge. Les 241 gestes sont inchangés.
+
+**Priorité · RS-09Q** · Articuler C18 et P13. Distinguer la compensation immédiate de la réserve qui permettra de réaliser une suite complète. Garder les obligations des différentes suites séparées. Ensuite, traiter la réfutation locale P26.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 
