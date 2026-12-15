@@ -1,0 +1,92 @@
+name: GSR development evidence
+on:
+  workflow_dispatch:
+  push:
+    branches: ['validation/gsr-*']
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.list.outputs.matrix }}
+      needed: ${{ steps.list.outputs.needed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - id: list
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          matrix="$(node scripts/gsr-development-batches.mjs)"
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+          echo "needed=$(jq '.include|length' <<< "$matrix")" >> "$GITHUB_OUTPUT"
+          jq -r '.include[].games[].code' <<< "$matrix" >> "$GITHUB_STEP_SUMMARY"
+  measure:
+    needs: inventory
+    if: needs.inventory.outputs.needed != '0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJSON(needs.inventory.outputs.matrix) }}
+    name: GSR / ${{ matrix.label }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir evidence
+          git rev-parse HEAD > evidence/source.sha
+          npm ci --no-audit --no-fund
+          node scripts/prepare-python.mjs
+      - name: Measure missing games from level 1
+        env:
+          GSR_EXPORT_RECEIPTS: '1'
+          GAMES: ${{ toJSON(matrix.games) }}
+        run: |
+          failed=0
+          while read -r code reference; do
+            SIC_REPLAY_REFERENCES="$reference" node scripts/check-sic-chronological.mjs "$code" auto evidence/run.jsonl 1 sic active </dev/null || failed=1
+            test -s "evidence/run.jsonl.$code.gsr.json.gz" || failed=1
+          done < <(jq -r '.[] | [.code,.reference] | @tsv' <<< "$GAMES")
+          exit "$failed"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gsr-${{ matrix.label }}
+          path: evidence/
+          retention-days: 14
+  verify:
+    needs: [inventory, measure]
+    if: always() && needs.inventory.result == 'success'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        if: needs.inventory.outputs.needed != '0'
+        with:
+          pattern: gsr-lot-*
+          path: parts
+      - run: |
+          mkdir -p parts
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          for file in parts/*/source.sha; do
+            if test -f "$file"; then test "$(cat "$file")" = "$GITHUB_SHA"; fi
+          done
+          node scripts/gsr-delivery.mjs --from parts --prepare
+          SIC_REUSE_ONLY=1 npm run test:sic-continuity
