@@ -46,7 +46,7 @@ Cette revue reprend le bilan de K.2 à K.7 et les validations ultérieures. Elle
 
 ## Prochaine expérience proposée
 
-[RS-09F](../rs09f/PROTOCOLE.md) reprend la portée des échanges sur les régions séparées de SS11. Le transfert du maintien à un premier usage hors de cette famille est réservé sur HANO.
+[RS-09J](../rs09j/PROTOCOLE.md) part des lacunes des 28 cohérences et des 32 principes. P09 sépare la sélection, la préparation et la transaction. C24 exige un lien avec la bonne décision. Le bilan doit distinguer les commandes retenues et la validation de l’effet attendu.
 
 ## Protocole antérieur de la relève
 

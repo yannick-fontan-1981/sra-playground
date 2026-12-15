@@ -6,8 +6,8 @@ import { loadRun } from '../rs09d/cadres.mjs';
 export const save = (name, data) =>
   writeFileSync(new URL(name + '.json', import.meta.url), JSON.stringify(data, null, 2) + '\n');
 export const read = (name) => JSON.parse(readFileSync(new URL(name + '.json', import.meta.url)));
-export function frameFrom(run) {
-  const { o, rows, h, remaining } = run.starts.find((t) => t.o.level_epoch === 8);
+export function frameFrom(run, epoch = 8) {
+  const { o, rows, h, remaining } = run.starts.find((t) => t.o.level_epoch === epoch);
   const shape = run.records.find((t) => t.kind === 'scene' && t.o === o.observation_ref).shape;
   const { entities, provenance, unknowns, ...stamp } = o;
   const compact = rows.map((r) => r.map((c) => c.toString(16)).join(''));

@@ -1,0 +1,176 @@
+[
+  {
+    "v": 0,
+    "rule": null,
+    "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:281:frame:37fcaa5083ddd7c9",
+    "legal": true,
+    "action": {
+      "action_ref": "ACTION6",
+      "data": {
+        "x": 15,
+        "y": 24
+      }
+    },
+    "offer": "select_actor_for_relay_plan"
+  },
+  {
+    "v": 0,
+    "rule": "C13",
+    "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:281:frame:37fcaa5083ddd7c9",
+    "legal": true,
+    "action": {
+      "action_ref": "ACTION3",
+      "data": {}
+    },
+    "offer": "test_observed_object_interaction"
+  },
+  {
+    "v": 0,
+    "rule": "C20",
+    "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:281:frame:37fcaa5083ddd7c9",
+    "legal": true,
+    "action": {
+      "action_ref": "ACTION3",
+      "data": {}
+    },
+    "offer": "test_observed_object_interaction"
+  },
+  {
+    "v": 0,
+    "rule": "C23",
+    "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:281:frame:37fcaa5083ddd7c9",
+    "legal": true,
+    "action": {
+      "action_ref": "ACTION3",
+      "data": {}
+    },
+    "offer": "test_observed_object_interaction"
+  },
+  {
+    "v": 0,
+    "rule": "C24",
+    "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:281:frame:37fcaa5083ddd7c9",
+    "legal": true,
+    "action": {
+      "action_ref": "ACTION3",
+      "data": {}
+    },
+    "offer": "test_observed_object_interaction"
+  },
+  {
+    "v": 1,
+    "rule": null,
+    "ref": "variant-1:epoch:15:revision:281:frame:26c9ec8b72600294",
+    "legal": true,
+    "action": {
+      "action_ref": "ACTION6",
+      "data": {
+        "x": 48,
+        "y": 24
+      }
+    },
+    "offer": "select_actor_for_relay_plan"
+  },
+  {
+    "v": 1,
+    "rule": "C13",
+    "ref": "variant-1:epoch:15:revision:281:frame:26c9ec8b72600294",
+    "legal": true,
+    "action": {
+      "action_ref": "ACTION4",
+      "data": {}
+    },
+    "offer": "test_observed_object_interaction"
+  },
+  {
+    "v": 1,
+    "rule": "C20",
+    "ref": "variant-1:epoch:15:revision:281:frame:26c9ec8b72600294",
+    "legal": true,
+    "action": {
+      "action_ref": "ACTION4",
+      "data": {}
+    },
+    "offer": "test_observed_object_interaction"
+  },
+  {
+    "v": 1,
+    "rule": "C23",
+    "ref": "variant-1:epoch:15:revision:281:frame:26c9ec8b72600294",
+    "legal": true,
+    "action": {
+      "action_ref": "ACTION4",
+      "data": {}
+    },
+    "offer": "test_observed_object_interaction"
+  },
+  {
+    "v": 1,
+    "rule": "C24",
+    "ref": "variant-1:epoch:15:revision:281:frame:26c9ec8b72600294",
+    "legal": true,
+    "action": {
+      "action_ref": "ACTION4",
+      "data": {}
+    },
+    "offer": "test_observed_object_interaction"
+  },
+  {
+    "v": 2,
+    "rule": null,
+    "ref": "variant-2:epoch:25:revision:281:frame:a8c1917ac1379002",
+    "legal": true,
+    "action": {
+      "action_ref": "ACTION6",
+      "data": {
+        "x": 39,
+        "y": 15
+      }
+    },
+    "offer": "select_actor_for_relay_plan"
+  },
+  {
+    "v": 2,
+    "rule": "C13",
+    "ref": "variant-2:epoch:25:revision:281:frame:a8c1917ac1379002",
+    "legal": true,
+    "action": {
+      "action_ref": "ACTION5",
+      "data": {}
+    },
+    "offer": "test_observed_object_interaction"
+  },
+  {
+    "v": 2,
+    "rule": "C20",
+    "ref": "variant-2:epoch:25:revision:281:frame:a8c1917ac1379002",
+    "legal": true,
+    "action": {
+      "action_ref": "ACTION5",
+      "data": {}
+    },
+    "offer": "test_observed_object_interaction"
+  },
+  {
+    "v": 2,
+    "rule": "C23",
+    "ref": "variant-2:epoch:25:revision:281:frame:a8c1917ac1379002",
+    "legal": true,
+    "action": {
+      "action_ref": "ACTION5",
+      "data": {}
+    },
+    "offer": "test_observed_object_interaction"
+  },
+  {
+    "v": 2,
+    "rule": "C24",
+    "ref": "variant-2:epoch:25:revision:281:frame:a8c1917ac1379002",
+    "legal": true,
+    "action": {
+      "action_ref": "ACTION5",
+      "data": {}
+    },
+    "offer": "test_observed_object_interaction"
+  }
+]

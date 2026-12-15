@@ -134,6 +134,8 @@ Une cohérence ouvre une question à partir de faits visibles. Un principe indiq
 
 [RS-09H](rs09h/README.md) · SS10 retrouve huit crédits depuis L1 en 563 gestes. Les 410 premiers sont conservés. Au L8, 153 gestes dont 25 sélections et cinq dépôts contrôlés. Les deux premiers rendent chacun le suivant réalisable sans réduire la distance aux buts. La parité avec le pilote est obtenue sous 160, le plafond de 150 reste ouvert. Les versions successives couvrent 30 des 31 crédits historiques, le bilan figé de G en couvre 29.
 
+[RS-09I](rs09i/README.md) · SS13 conserve 280 gestes puis retrouve le L5 en 38. C23 envisage l’occupation conjointe, C13 la départage au geste 5. C20 et C24 contribuent au choix. Retirer séparément chacune des quatre questions change la première proposition sur les trois présentations. Quatre tables logiques restent possibles. L6 ouvert. Sur les versions successives 31/31, mesure figée de G inchangée à 29/31.
+
 ## Lecture rapide
 
 - [RS-06M](rs06m/README.md) mesure les 28 conditions codées sur les 111 jeux. Le suivi historique de M rattache 8 cohérences à 137 gestes sur 10 jeux. Le retrait local modifie 42 choix distincts sur 43 comparés dans 6 jeux. Aucun gain individuel ne peut être déduit pour les 20 autres cohérences.

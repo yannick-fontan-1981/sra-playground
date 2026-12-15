@@ -9,8 +9,11 @@ const hook = registerHooks({
       return {
         ...mod,
         source:
-          String(mod.source) +
-          '\nexport {fresh,restoreRoles,decode,learnDirectionalExchange,prepareSeparatedAccess,prepareReflectedExchange,relayPose,relayAgreement,encode,decodeCell,relayReflectors,resumeControlledExchange,unplannedMaterialLoss};',
+          String(mod.source).replace(
+            'let h=fresh(-1);',
+            'let h=fresh(-1);if(globalThis.injectTransfer)h.transfer=structuredClone(globalThis.injectTransfer);globalThis.actorHistory=()=>h;',
+          ) +
+          '\nexport {fresh,restoreRoles,decode,learnDirectionalExchange,prepareSharedMark,relayOffer,resumeSharedMark,prepareSeparatedAccess,prepareReflectedExchange,relayPose,relayAgreement,encode,decodeCell,relayReflectors,resumeControlledExchange,unplannedMaterialLoss};',
       };
     if (url.endsWith('/sic/inner-voice-joint-assignments.ts')) {
       const s = String(mod.source),
@@ -100,9 +103,11 @@ export function sceneFrom(frame, variant = 0, adapt) {
         return [color(k), r];
       }),
     );
-    memory.support.pattern = glyph(memory.support.pattern).map(color);
-    memory.support.medium = color(memory.support.medium);
-    memory.support.evidence = stamp(memory.support.evidence);
+    if (memory.support) {
+      memory.support.pattern = glyph(memory.support.pattern).map(color);
+      memory.support.medium = color(memory.support.medium);
+      memory.support.evidence = stamp(memory.support.evidence);
+    }
     memory.goalColor = color(memory.goalColor);
     memory.projectionColor = color(memory.projectionColor);
     memory.trigger = action(memory.trigger);
