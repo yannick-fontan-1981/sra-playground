@@ -20,6 +20,7 @@ export type RelayModel = {
   pull?: boolean[];
   parallel?: (number | undefined)[];
   jointMotion?: readonly ({ peerReach: number; pieceReach: number } | undefined)[];
+  fixedSupports?: ReadonlySet<number>;
   mobileSupports?: (number | undefined)[];
   jointActorsRequireSupport?: boolean;
   rayTransparent?: ReadonlySet<number>;
@@ -198,7 +199,7 @@ function translateUnoccupiedSupports(model:RelayModel,pose:RelayState,at:number,
   for(const source of pose.supports){
     const landing=source+axis;
     const distance=Math.max(Math.abs(source%64-at%64),Math.abs((source>>6)-(at>>6)));
-    if(distance<=radius&&source!==at+axis&&!occupied(pose,source)
+    if(!model.fixedSupports?.has(source)&&distance<=radius&&source!==at+axis&&!occupied(pose,source)
       &&model.water.has(landing)&&!closedGate(model,pose,landing)) moves.set(source,landing);
   }
   return closeParallelTranslation(new Set(pose.supports),moves);

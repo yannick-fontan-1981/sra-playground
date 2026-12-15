@@ -15,6 +15,13 @@ import {
   type ContactTrial,
 } from './motion-contact.ts';
 import { compareSubject, subjectChange, subjectModel, type SubjectMemory } from './motion-subjects.ts';
+import {
+  rememberSurface,
+  surfaceContrast,
+  type SurfaceProof,
+  type SurfaceReading,
+  type SurfaceProbe,
+} from './motion-surface.ts';
 import { tile } from './motion-corner.ts';
 import { preparePassage, routeCost, type Passage, type PassageUse } from './motion-passage.ts';
 import { explainHandover, type MeasuredDirection } from './inner-voice-passage.ts';
@@ -94,6 +101,7 @@ export type MotionInstruction = {
   selection: boolean;
   trial?: ReleaseTrial;
   pressure?: PressureTest;
+  surfaceProbe?: SurfaceProbe;
   phaseTest?: PhaseTest;
   impulse?: number;
   tracked?: { before: number[]; after: number[]; kind?: ReturnType<typeof subjectChange> };
@@ -106,6 +114,8 @@ export type MotionInstruction = {
 };
 export type MotionStudy = {
   gates?: MotionGate[];
+  surfaceProof?: SurfaceProof;
+  surfaceReading?: SurfaceReading;
   phase?: PhaseEvidence;
   surfaces?: { control: number; cell: number; source: string; pixels: number[]; crossed?: string }[];
   release?: NonNullable<ReturnType<typeof observeRelease>>;
@@ -200,9 +210,13 @@ export function readMotion(m: MotionStudy, rows: NativeRows) {
         axis = (mark % g.pitch) - center + 64 * (Math.floor(mark / g.pitch) - center);
       }
       if (water.has(n)) supports.push(n);
+    } else if (water.has(n) && m.surfaceReading?.pixels.every((c, k) => v(k) === c)) {
+      supports.push(n);
     } else if (marks.filter((c) => c === motif[0]).length >= marks.length - 2) {
-      if (water.has(n)) supports.push(n);
-      else if (v(mid) === motif[mid]) loads.push(n);
+      if (water.has(n)) {
+        if (m.surfaceReading) return;
+        supports.push(n);
+      } else if (v(mid) === motif[mid]) loads.push(n);
     }
   }
   if (
@@ -243,6 +257,7 @@ function modelFor(m: MotionStudy, roles: MotionModel[], actor?: number, input?: 
   const base: RelayModel = {
     floor: new Set([...m.floor, ...m.position.state.reflectors]),
     water: new Set(m.water),
+    ...(m.surfaceReading?.fixed.length ? { fixedSupports: new Set(m.surfaceReading.fixed) } : {}),
     goals: m.goals,
     gates: (m.gates ?? []).map((g) => ({
       cell: g.cell,
@@ -340,7 +355,12 @@ const contours = (m: MotionStudy, rows: NativeRows, targets: number[]) =>
   );
 export function admitMotion(m: MotionStudy, s: MotionInstruction, rows: NativeRows) {
   const p = readMotion(m, rows);
-  if (m.phase?.mirror && !mirrorVisible(m, rows, m.position.state.reflectors[0]!, m.position.state.actors))
+  if (
+    s.surfaceProbe &&
+    (s.surfaceProbe.source !== m.latest || !m.surfaceReading?.pending.includes(s.surfaceProbe.from))
+  )
+    return false;
+  if (m.phase?.mirror && (!p || !mirrorVisible(m, rows, m.position.state.reflectors[0]!, p.state.actors)))
     return false;
   if (s.tracked && p?.state.subjects?.join() !== s.tracked.before.join()) return false;
   if (s.passage?.beforeSubjects && p?.state.subjects?.join() !== s.passage.beforeSubjects.join())
@@ -717,6 +737,13 @@ function issueMotion(
           { model: 'reflect', outcome: motionOutcome(reflected.after, actor) },
         ]
       : forecast(m, before, actor, input);
+    const surfaceProbe =
+      model && step && !reflected ? surfaceContrast(m, model, actor, input, before, step.after) : undefined;
+    if (surfaceProbe === false) break;
+    if (surfaceProbe) {
+      if (i || forecasts.length !== 1) break;
+      forecasts.push({ model: 'stationary', outcome: surfaceProbe.stationary });
+    }
     if (m.pending && JSON.stringify(m.pending.forecasts) !== JSON.stringify(forecasts)) break;
     const uncertain = new Set(forecasts.map((f) => f.outcome)).size > 1;
     // Never open a question on a frame that is only predicted by an earlier leg.
@@ -765,6 +792,7 @@ function issueMotion(
       input,
       ...(trial ? { trial } : {}),
       ...(pressure ? { pressure } : {}),
+      ...(surfaceProbe ? { surfaceProbe } : {}),
       ...(probe ? { phaseTest: probe } : {}),
       ...(impulse ? { impulse: step!.after.reflectors[0]! } : {}),
       ...(m.rebound
@@ -1043,7 +1071,24 @@ export function recordMotion(
     if (later) m.later = later;
     const decision = reviseMotion(forecasts, before, after, later ? later.intermediate : observed);
     const kept = decision.propose.keep;
-    if (s.corner) {
+    if (s.surfaceProbe) {
+      const probe = s.surfaceProbe,
+        r = m.surfaceReading;
+      if (
+        !r ||
+        probe.source !== before ||
+        !r.pending.includes(probe.from) ||
+        kept.length !== 1 ||
+        later ||
+        (observed !== s.expected && observed !== probe.stationary)
+      ) {
+        m.suspended = true;
+        return;
+      }
+      r.pending = r.pending.filter((n) => n !== probe.from);
+      if (observed === probe.stationary) r.fixed.push(probe.from);
+      r.refs.push(before, after);
+    } else if (s.corner) {
       if (kept.length !== 1) {
         m.suspended = true;
         return;
@@ -1088,6 +1133,7 @@ export function recordMotion(
     for (const site of m.surfaces ?? []) {
       if (p.state.actors.includes(site.cell) && !site.crossed) site.crossed = after;
     }
+  if (!m.suspended && s.targets.length && observed === s.expected) rememberSurface(m, s, p.state, rows, a);
   if (!m.suspended && s.phaseTest && !recordPhase(m, s.phaseTest, s.actor, p.state, rows, a))
     m.suspended = true;
   if (!m.suspended && m.phase && (s.impulse || s.targets.length)) m.phase.refs.push(before, after);

@@ -7320,7 +7320,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
           const evidence=[...new Set([o.observation_ref,study.initial,...study.proofs.flat(),
             ...(sequence[0]?.passage?.refs??[]),...(sequence[0]?.contact?.refs??[]),...(study.contactResult?[study.contactResult.source,study.contactResult.after]:[]),
             ...(sequence[0]?.reuse?.refs??[]),...(sequence[0]?.corner?.refs??[]),...(study.corner?.tested?[study.corner.tested]:[]),
-            ...(study.inherited?[study.inherited,...study.directions]:[]),...(study.rebound?.refs??[]),...(study.phase?.refs??[]),
+            ...(study.inherited?[study.inherited,...study.directions]:[]),...(study.rebound?.refs??[]),...(study.phase?.refs??[]),...(study.surfaceReading?.refs??[]),
             ...(study.gates??[]).flatMap(g=>[...(g.group?.proofs??[]),...(g.opened?[g.opened]:[]),...(g.closed?[g.closed]:[])]),
             ...(study.surfaces??[]).flatMap(s=>s.crossed?[s.crossed]:[]),...(study.occluded?[study.occluded]:[]),...(study.later?[study.later.source]:[]),...(study.reflection?[study.reflection]:[])])];
           const kind=study.pending||sequence[0]!.contrast?'compare_visible_motion_hypotheses':'bring_actors_to_joint_destinations';

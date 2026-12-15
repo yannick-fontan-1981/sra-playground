@@ -32,12 +32,12 @@ export type MotionTransfer = {
   boundary: string;
   directions: string[];
   subjects?: SubjectMemory;
+  surfaceProof?: SurfaceProof;
 };
-const appearance = (o: NativeObservation, n: number) => o.palette?.[n] ?? String(n);
+import { appearance, pattern, recoverSurfaces, type SurfaceProof } from './motion-surface.ts';
 const signature = (s: Shape) => JSON.stringify([s.pitch, s.mask]);
 const input = (o: NativeObservation) => [...o.available_action_refs].sort().join(',');
-const pattern = (o: NativeObservation, p: readonly number[]) =>
-  JSON.stringify(p.map((n) => appearance(o, n)));
+
 export function preserveMotion(
   m: MotionStudy,
   b: NativeObservation,
@@ -72,6 +72,7 @@ export function preserveMotion(
     verified: [...m.verified],
     directions: [...m.directions],
     boundary: a.observation_ref,
+    ...(m.surfaceProof ? { surfaceProof: m.surfaceProof } : {}),
     ...(m.subjectMemory ? { subjects: m.subjectMemory } : {}),
   };
 }
@@ -262,7 +263,10 @@ export function transferMotion(
       state.subjects = [...cells].sort((a, b) => a - b);
     }
   }
+  const surfaceReading = memory.surfaceProof && recoverSurfaces(memory.surfaceProof, scene, base, state, o);
   return {
+    ...(memory.surfaceProof ? { surfaceProof: memory.surfaceProof } : {}),
+    ...(surfaceReading ? { surfaceReading } : {}),
     initial: source,
     latest: source,
     shape,
