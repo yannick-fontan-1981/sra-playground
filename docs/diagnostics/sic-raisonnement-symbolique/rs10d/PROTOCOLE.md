@@ -1,0 +1,18 @@
+# RS-10D · Une annulation utile avant de la payer
+
+## Premier désaccord
+
+[Mesure antérieure](avant.json) sur le [premier clic exécuté dans une salle de RLAI](avant.mjs). La réponse distingue le câblage. Les quatre copies altérées de la projection effacent le test, déplacent son origine, remplacent la commande ou inversent les réponses prévues. L’arbitre conserve quatre fois le verdict d’annuler. P07 refuserait quatre fois la reprise. Les altérations visent l’accord interne des calculs. Elles n’ont pas été constatées pendant une partie ordinaire.
+
+## Modèle
+
+P27 compare deux suites vers le même objectif. Le coût de l’expérience est déjà payé après le geste. Poursuivre garde l’état et ne paie que les gestes restants. Revenir coûte le contrôle puis la suite projetée sur la position restaurée. L’égalité favorise la poursuite. Un retour ne peut pas promettre un succès qui dépend d’une source perdue. Comparer dans le pire cas admis, en incluant si nécessaire le trajet de secours après un contrôle sans effet ou après une perte de preuve. Ne pas inventer une probabilité.
+
+C17 s’envisage après une transition observée, si une commande opposée est disponible. Pour le contrôle public d’annulation, elle porte sur le seul geste exécuté, pas sur un préfixe plus long. C24 vérifie les lectures nécessaires au réemploi. La possibilité de payer ou la durée du trajet n’entre pas dans l’ouverture de ces questions. Le transport natif garantit une restauration contrôlée ou refuse la grille incohérente. La vérification après retour reste obligatoire.
+
+## Épreuves
+
+- Garder la décision sur la projection intacte et refuser les quatre reprises que P07 ne saurait effectuer. Séparer l’effet d’un retrait de C17 et celui d’une perte de provenance. Vérifier séparément les coûts, la disponibilité, l’égalité et les solutions de secours.
+- Les compteurs et le circuit doivent appliquer le même calcul. Reprendre les commandes ordinaires depuis L1. Mesurer les effets sur de nouvelles salles dont la graine n’a pas été retenue en 10C, avec les deux câblages et un budget commun. Comparer à la règle directe informée sur les cas où le contrôle disponible est fiable.
+- Dans SS10 L2, conserver le passage direct. Provoquer séparément l’essai facultatif de la première plaque dans les mêmes conditions qu’en 10C. Mesurer le choix entre annulation, trajet et remise à zéro et le coût réel quand la reprise est impossible. Le test provoqué ne vaut pas un progrès sur le parcours ordinaire.
+- Un contrôle qui échoue réellement dans le transport ne peut pas être traité comme une commande réussie. Éprouver cette branche en simulation et distinguer les réponses du service natif des coûts symboliques.

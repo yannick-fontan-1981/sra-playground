@@ -1,0 +1,30 @@
+{
+  "revision": "4e02e9c1be0d753f2e8248adc29dac36092c63fb",
+  "data": [
+    {
+      "change": "intact",
+      "decision": "undo",
+      "reusable": true
+    },
+    {
+      "change": "missing",
+      "decision": "undo",
+      "reusable": false
+    },
+    {
+      "change": "earlier",
+      "decision": "undo",
+      "reusable": false
+    },
+    {
+      "change": "otherClick",
+      "decision": "undo",
+      "reusable": false
+    },
+    {
+      "change": "otherResponse",
+      "decision": "undo",
+      "reusable": false
+    }
+  ]
+}
