@@ -4,7 +4,9 @@ import { axes, lattices, readHandleScene, type HandleScene } from './handle-obse
 import { patternPixels, tile } from './handle-layers.ts';
 import { jointAssignments } from './inner-voice-joint-assignments.ts';
 import { admitGroup, crew, shift } from './handle-crew.ts';
-import { pairedMovement, pairedVerdict } from './inner-voice-paired-movement.ts';
+import { feasible, networkPath } from './handle-allocation.ts';
+import { changedSwitches, forecastNetwork, reviseNetwork, type Network } from './handle-network.ts';
+import { pairedMovement, movementTrial, pairedVerdict } from './inner-voice-paired-movement.ts';
 import { relation } from './handle-transform.ts';
 import { expectationFor } from './expected-coherences.ts';
 import { dependency, interpretPassage, checkPassage, type Access } from './inner-voice-terrain.ts';
@@ -19,6 +21,7 @@ import {
   type Transfer,
 } from './handle-circuit.ts';
 export type AccessStudy = {
+  network?: Network;
   circuit?: Circuit;
   passage?: {
     sites: number[];
@@ -187,18 +190,31 @@ export function accessPose(m: HandleStudy, p: Pose, rows: NativeRows) {
         ),
       );
       const station = m.surfaces.find((t) => t.at === n);
-      const onButton = m.access!.circuit?.group.sites.includes(n) ?? n === link.control;
+      const panel = m.access!.network?.links.find((t) => t.link.control === n);
+      const onButton = !!panel || (m.access!.circuit?.group.sites.includes(n) ?? n === link.control);
       const exposed = m.access!.silhouette.filter(
         (j) =>
           !covered.has(j) &&
           !(onButton && !border(j, d)) &&
-          !((n === link.site || m.access!.passage?.sites.includes(n)) && border(j, d)) &&
+          !(
+            (n === link.site ||
+              m.access!.network?.links.some((t) => t.link.site === n) ||
+              m.access!.passage?.sites.includes(n)) &&
+            border(j, d)
+          ) &&
           station?.pattern[j] !== '1',
       );
       if (exposed.length < 2 || !exposed.every((j) => v[j] === m.ink)) return false;
       if (
         onButton &&
-        !m.access!.button.every((x, j) => j === mid || border(j, d) || covered.has(j) || v[j] === x)
+        !(panel?.button ?? m.access!.button).every(
+          (x, j) =>
+            (panel && !panel.exposed.includes(j)) ||
+            j === mid ||
+            border(j, d) ||
+            covered.has(j) ||
+            v[j] === x,
+        )
       )
         return false;
       return true;
@@ -207,17 +223,33 @@ export function accessPose(m: HandleStudy, p: Pose, rows: NativeRows) {
       const v = tile(rows, m.grid, n);
       return (
         v.filter((x) => x === m.colors[i]).length >= d &&
-        (n !== link.control || !!m.access!.circuit || !!m.access!.passage || v[mid] === marker)
+        (n !== link.control ||
+          !!m.access!.network ||
+          !!m.access!.circuit ||
+          !!m.access!.passage ||
+          v[mid] === marker)
       );
     })
   );
 }
+function networkState(m: HandleStudy, p: Pose, rows: NativeRows) {
+  return m.access!.network!.links.every(({ link: l, proof }) =>
+    occupied(p, l.site) ? !!proof && occupied(p, l.control) : pad(m, rows, l.site) === occupied(p, l.control),
+  );
+}
 export function accessGuard(m: HandleStudy, s: HandleStep, rows: NativeRows) {
   if (!accessPose(m, s.before, rows)) return false;
-  if (!m.access!.passage) return true;
-  if (!readPassage(m, s.before, rows)) return false;
+  if (m.access!.network) {
+    if (!networkState(m, s.before, rows)) return false;
+    for (const { link, proof } of m.access.network.links) {
+      if (occupied(s.after, link.site) && (!proof || !s.proofs.includes(proof))) return false;
+    }
+  } else {
+    if (!m.access!.passage) return true;
+    if (!readPassage(m, s.before, rows)) return false;
+  }
   if (!s.activation) return true;
-  const learned = m.access!.passage.transfer;
+  const learned = m.access!.network?.transfer ?? m.access!.passage?.transfer;
   return (
     !!learned &&
     s.input === learned.input &&
@@ -240,6 +272,7 @@ function readPassage(m: HandleStudy, pose: Pose, rows: NativeRows) {
 
 export function accessAfter(m: HandleStudy, s: HandleStep, rows: NativeRows) {
   if (!accessPose(m, s.after, rows)) return false;
+  if (m.access!.network) return networkState(m, s.after, rows);
   if (m.access!.passage) return readPassage(m, s.after, rows);
   const { control, site } = m.access!.link;
   const circuit = m.access!.circuit;
@@ -260,7 +293,7 @@ function transitions(m: HandleStudy, p: Pose, ground: Set<number>, preserve: num
   const out: HandleStep[] = [];
   const actor = p.active,
     here = p.actors[actor]!;
-  const mark = occupiedContact(m, p, here);
+  const first = occupiedContact(m, p, here);
   const { control, site } = m.access!.link;
   for (const [i, d] of axes.entries()) {
     const to = here + d;
@@ -269,6 +302,10 @@ function transitions(m: HandleStudy, p: Pose, ground: Set<number>, preserve: num
     if (m.rejected.includes(fingerprint(p) + '/' + input)) continue;
     const after = { active: actor, actors: [...p.actors], bodies: [...p.bodies] };
     after.actors[actor] = to;
+    const mark =
+      m.access!.network && p.bodies.includes(to)
+        ? m.marks.find((t) => p.bodies[t.index] === to && t.direction === -d)
+        : first;
     const role = mark && relation(mark, d);
     // A rigid translation supported by peers at equivalent contacts is
     // testable even where the individual grip has never been used.
@@ -303,7 +340,9 @@ function transitions(m: HandleStudy, p: Pose, ground: Set<number>, preserve: num
     }
     if (after.bodies.includes(to)) continue;
     const circuit = m.access!.circuit;
-    if (circuit) {
+    if (m.access!.network) {
+      if (!feasible(m, p, after)) continue;
+    } else if (circuit) {
       if (preserve.some((n) => !occupied(after, n))) continue;
       if (occupied(after, site) && !circuit.group.sites.every((n) => occupied(after, n))) continue;
       if (circuit.group.sites.filter((n) => occupied(p, n) !== occupied(after, n)).length > 1) continue;
@@ -538,6 +577,9 @@ function circuitPath(m: HandleStudy, ground: Set<number>) {
   return transport(m, ground, observed);
 }
 
+function motionContext(s: HandleStep, source: string) {
+  return { source, input: s.input, subject: fingerprint(s.before) + '>' + fingerprint(s.after) };
+}
 export function accessPlan(m: HandleStudy, rows: NativeRows, remaining: number) {
   const a = m.access!,
     { control, site } = a.link;
@@ -545,7 +587,10 @@ export function accessPlan(m: HandleStudy, rows: NativeRows, remaining: number) 
   const ground = new Set(m.floor);
   ground.add(site);
   let path: HandleStep[] | undefined;
-  if (a.passage) {
+  if (a.network) {
+    if (!networkState(m, m.pose, rows)) return;
+    path = networkPath(m, ground, remaining, transitions);
+  } else if (a.passage) {
     for (const n of a.passage.sites) ground.add(n);
     if (!readPassage(m, m.pose, rows)) return;
     if (
@@ -619,6 +664,38 @@ export function accessPlan(m: HandleStudy, rows: NativeRows, remaining: number) 
     t.proofs.push(
       ...[a.proof?.after, a.entered, a.replaced, a.transit, a.carried].filter((s): s is string => !!s),
     );
+    if (a.network) {
+      const net = a.network;
+      if (changedSwitches(net, t).length) {
+        if (steps.length) break;
+        t.trial = forecastNetwork(net, t, m.latest);
+        if (!t.trial) return;
+      }
+      for (const { link, proof } of net.links) {
+        if (occupied(t.after, link.site) && !proof) return;
+        if (proof) t.proofs.push(proof);
+      }
+      if (t.activation) {
+        if (steps.length) break;
+        const prior = net.transfer;
+        if (
+          !expectationFor(
+            'C24',
+            m.latest,
+            ['origine', 'carry/' + prior.pattern, prior.cargo],
+            ['utilisation', t.input, 'carry/' + prior.pattern],
+          ) ||
+          !expectationFor(
+            'C13',
+            m.latest,
+            ['disponible', t.input],
+            ['prévoit', 'paired', t.input, fingerprint(t.after)],
+            ['prévoit', 'blocked', t.input, fingerprint(t.before)],
+          )
+        )
+          return;
+      }
+    }
     if (a.circuit) {
       t.proofs.push(...a.circuit.group.proofs);
       if (contactChange(a.circuit.group, t).length) {
@@ -645,8 +722,16 @@ export function accessPlan(m: HandleStudy, rows: NativeRows, remaining: number) 
       )
         return;
     }
+    if (
+      (t.activation && (a.network || a.passage)) ||
+      (a.passage && t.contact !== undefined && crew(m, t.before, t.contact).length > 1)
+    ) {
+      if (steps.length) break;
+      t.trial = movementTrial(motionContext(t, m.latest));
+    }
     steps.push(t);
     if (
+      t.trial ||
       (a.passage &&
         (occupied(t.before, control) !== occupied(t.after, control) ||
           a.passage.sites.some((n) => occupied(t.after, n)))) ||
@@ -676,19 +761,34 @@ export function recordAccess(
     attempted = !occupied(s.before, site) && s.after.actors.includes(site);
   const match = accessPose(m, s.after, right);
   const actual = accessPose(m, s.before, right);
-  if (a.passage) {
-    if (s.activation || (s.contact !== undefined && crew(m, s.before, s.contact).length > 1)) {
+  if (a.passage || a.network) {
+    if (s.activation || (a.passage && s.contact !== undefined && crew(m, s.before, s.contact).length > 1)) {
+      const read = a.network ? networkState : readPassage;
       const verdict = pairedVerdict(
-        match && readPassage(m, s.after, right),
-        actual && readPassage(m, s.before, right),
+        s.trial,
+        motionContext(s, before),
+        after,
+        match && read(m, s.after, right),
+        actual && read(m, s.before, right),
       );
       if (verdict === 'blocked') {
+        if (a.network) delete a.network.route;
         m.rejected.push(fingerprint(s.before) + '/' + s.input);
         m.latest = after;
         return true;
       }
       if (verdict !== 'movement') return false;
     }
+  }
+  if (a.network) {
+    if (
+      !match ||
+      !reviseNetwork(m, s, left, right, before, after, (rows, n) => pad(m, rows, n)) ||
+      !networkState(m, s.after, right)
+    )
+      return false;
+    a.network.route?.shift();
+  } else if (a.passage) {
     if (!match || !readPassage(m, s.after, right)) return false;
     if (!occupied(s.before, control) && held) {
       const proofs = [];
@@ -750,7 +850,7 @@ export function recordAccess(
     );
     if (a.proof?.event !== 'opening') return false;
   }
-  if (!a.circuit && !a.passage && ((held && !occupied(s.after, site)) || attempted)) {
+  if (!a.network && !a.circuit && !a.passage && ((held && !occupied(s.after, site)) || attempted)) {
     const evidence = checkPassage(
       held && !!a.proof,
       pad(m, right),
@@ -779,6 +879,7 @@ export function recordAccess(
     m.known[s.test] = { moves, source: after };
   }
   if (
+    !a.network &&
     !a.circuit &&
     !a.passage &&
     s.after.bodies.includes(control) &&

@@ -1,5 +1,5 @@
 import { jointAssignments } from './inner-voice-joint-assignments.ts';
-import { review } from './inner-voice-common.ts';
+import { adjudicate, type Trial } from './inner-voice-refutations.ts';
 
 // Solve for distinct destinations before testing a move. A single occupied
 // end can move into a vacancy. Two occupied ends must vacate together.
@@ -47,17 +47,20 @@ export function pairedMovement(
 
 // The two projections need distinguishable observations. Failure to read a
 // pose does not count as evidence that the transaction was blocked.
-export function pairedVerdict(moved: boolean, unchanged: boolean) {
-  const readable = moved !== unchanged;
-  const result = review({
-    premises: { readable },
-    claims: [
-      { id: 'movement', needs: ['readable'], tested: true, witness: moved },
-      { id: 'blocked', needs: ['readable'], tested: true, witness: unchanged },
-    ],
-    goal: 'movement',
-    boundary: true,
-    handled: false,
-  });
-  return result.propose.keep[0];
+export function movementTrial(context: Trial) {
+  return { ...context, predictions: ['movement', 'blocked'].map((model) => ({ model, values: [model] })) };
+}
+export function pairedVerdict(
+  test: Parameters<typeof adjudicate>[0] | undefined,
+  context: Trial,
+  after: string,
+  moved: boolean,
+  unchanged: boolean,
+) {
+  if (!test || JSON.stringify(test) !== JSON.stringify(movementTrial(context))) return;
+  return adjudicate(test, {
+    ...context,
+    after,
+    value: moved === unchanged ? null : moved ? 'movement' : 'blocked',
+  })?.unique;
 }
