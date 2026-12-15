@@ -157,12 +157,23 @@ export async function planExchange(
   }
   const limit = 120000,
     budget = { left: limit };
+  // Preserve the abort check every 64 nodes. A controller schedules a full
+  // frame per yield, so share that yield across small adjacent subgoals.
+  let slice = 0;
+  const scheduling = host
+    ? {
+        signal: host.signal,
+        yieldControl: async () => {
+          if (slice++ % 8 === 0) await host.yieldControl();
+        },
+      }
+    : undefined;
   const candidates: Candidate[] = [];
   for (const plan of plans) {
     for (const prefix of alternatives) {
       if (host?.signal?.aborted) return;
       if (!budget.left) break;
-      const ready = await materializeExchange(m, s, plan, remaining, budget, prefix, host);
+      const ready = await materializeExchange(m, s, plan, remaining, budget, prefix, scheduling);
       if (!ready) continue;
       const tests = questions(m, plan.z, inquiry, ready.route);
       if (!tests) continue;

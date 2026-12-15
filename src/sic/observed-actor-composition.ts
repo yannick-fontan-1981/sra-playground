@@ -844,7 +844,12 @@ function learnDirectionalExchange(h:History,before:Scene,after:Scene,action:stri
   exchange[roleKey]??=o.observation_ref;
   if(bent)exchange.bent??=o.observation_ref;
   if(h.transfer)h.transfer.roles[color(o,actor.ink)]=role;
-  if(h.relayField&&(newRole||h.relayField.platforms)){
+  // A first local measurement may confirm an already projected exchange.
+  // In that case checkExchange and relayAgreement own the full return check.
+  const range=rangeOf(h.relayField), planned=h.relay?.[0];
+  const forecast=range&&planned&&!bent&&planned.action===action&&h.shape!.inks[planned.actor]===actor.ink
+    ? exchangeSpan(range.actor,planned,new Set(h.relayField!.water)) : undefined;
+  if(h.relayField&&(newRole||h.relayField.platforms)&&forecast?.span.class!==roleKey){
     delete h.relay;
     h.relayChecked=[];
   }
