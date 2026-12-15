@@ -128,6 +128,8 @@ Une cohérence ouvre une question à partir de faits visibles. Un principe indiq
 
 [RS-09E](rs09e/README.md) · P14 porte le décompte à dix calculs partagés sur 32. SS15 L4 conserve l’ouverture sur 227 images avant le passage. SS11 L7 laisse une phase indéterminée. Les 919 tickets de contrôle restent identiques.
 
+[RS-09F](rs09f/README.md) · À la révision `a00b6012a`, SIC actif retrouve huit crédits de SS11 en 325 gestes. Les 258 premiers tickets restent identiques. Un essai réversible avance le premier résultat discriminant du geste 9 au 4. Le témoin direct termine en 323 gestes et identifie la dernière hypothèse deux commandes plus tôt. Sur les scènes reconstruites, le retrait de C13 retrouve ce témoin, C20 ne change que le domaine comparé et C28 conditionne la proposition. Résultats internes sur un niveau connu.
+
 ## Lecture rapide
 
 - [RS-06M](rs06m/README.md) mesure les 28 conditions codées sur les 111 jeux. Le suivi historique de M rattache 8 cohérences à 137 gestes sur 10 jeux. Le retrait local modifie 42 choix distincts sur 43 comparés dans 6 jeux. Aucun gain individuel ne peut être déduit pour les 20 autres cohérences.

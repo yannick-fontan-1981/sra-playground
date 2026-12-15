@@ -208,7 +208,9 @@ Le bilan distingue les résultats sur traces, les parties autonomes depuis L1 et
 
 **[RS-09E · Contrôler le maintien pendant la relève](rs09e/README.md)** · P14 porte le décompte à dix calculs partagés sur 32. SS15 L4 conserve l’ouverture sur 227 images avant le passage. SS11 L7 laisse une phase indéterminée. Les 919 tickets de contrôle restent identiques.
 
-**Priorité · RS-09F** · Reprendre SS11 L8 depuis L1. Distinguer la portée d’un échange selon la cible et le terrain. Utiliser les observations acquises au lieu de redécouvrir les effets établis. Comparer la décision au témoin direct à savoir égal et les prévisions au retour du jeu. Viser huit crédits en conservant les 258 premiers gestes. Contrôler ensuite les terrains voisins et le transfert hors de cette famille.
+**[RS-09F · Mesurer la portée des échanges selon la cible](rs09f/README.md)** · À la révision `a00b6012a`, SIC actif retrouve huit crédits de SS11 en 325 gestes. Les 258 premiers tickets restent identiques. Un essai réversible avance le premier résultat discriminant du geste 9 au 4. Le témoin direct termine en 323 gestes et identifie la dernière hypothèse deux commandes plus tôt. Sur les scènes reconstruites, le retrait de C13 retrouve ce témoin, C20 ne change que le domaine comparé et C28 conditionne la proposition. Résultats internes sur un niveau connu.
+
+**Priorité · RS-09G** · Figer cette révision et mesurer ensemble les sept parcours de développement. Réutiliser SS11. Distinguer les crédits des pilotes retrouvés, les niveaux supplémentaires, les gestes et les expériences. Isoler les premières décisions encore manquantes et vérifier la portée de la relève P14 sur HANO, en dehors de Sinking Star.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

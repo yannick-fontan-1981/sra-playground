@@ -10,7 +10,7 @@ const hook = registerHooks({
         ...mod,
         source:
           String(mod.source) +
-          '\nexport {fresh,restoreRoles,decode,prepareReflectedExchange,relayPose,relayAgreement,encode,decodeCell,relayReflectors,resumeControlledExchange,unplannedMaterialLoss};',
+          '\nexport {fresh,restoreRoles,decode,learnDirectionalExchange,prepareReflectedExchange,relayPose,relayAgreement,encode,decodeCell,relayReflectors,resumeControlledExchange,unplannedMaterialLoss};',
       };
     if (url.endsWith('/sic/inner-voice-joint-assignments.ts')) {
       const s = String(mod.source),
@@ -82,6 +82,16 @@ export function sceneFrom(frame, variant = 0) {
     }));
     memory.roles = Object.fromEntries(
       Object.entries(memory.roles).map(([k, r]) => {
+        if (r.spans)
+          r.spans = r.spans.map((entry) => ({
+            ...entry,
+            before: stamp(entry.before),
+            after: stamp(entry.after),
+            control: stamp(entry.control),
+            ...(entry.surface ? { surface: stamp(entry.surface) } : {}),
+            action: action(entry.action),
+            medium: entry.medium ? color(entry.medium) : null,
+          }));
         if (r.transpose) {
           r.transpose.pattern = glyph(r.transpose.pattern).map(ink);
           r.transpose.reference = stamp(r.transpose.reference);
