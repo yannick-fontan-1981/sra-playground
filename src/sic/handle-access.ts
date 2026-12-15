@@ -166,7 +166,7 @@ export function accessScene(rows: NativeRows, source: string, policy: HandlePoli
   if (candidates.length === 1) return candidates[0];
 }
 
-function pad(m: HandleStudy, rows: NativeRows, site = m.access!.link.site) {
+export function pad(m: HandleStudy, rows: NativeRows, site = m.access!.link.site) {
   const { terrain } = m.access!.link;
   const pixels = tile(rows, m.grid, site);
   const exposed = pixels.filter((x, i) => !border(i, m.grid.pitch) && !m.colors.includes(x));

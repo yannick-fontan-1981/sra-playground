@@ -88,7 +88,7 @@ export function readChoices(rows: NativeRows): Scene | undefined {
 const same = (a: readonly number[], b: readonly number[]) =>
   a.length === b.length && a.every((x, i) => x === b[i]);
 const goal = (scene: Scene, v: number[]) => same(scene.capacity, v);
-function advance(scene: Scene, v: number[], index: number, m: Model) {
+export function advance(scene: Scene, v: number[], index: number, m: Model) {
   const result = v.slice();
   for (const i of scene.offers[index]!.effects[m]) result[i] = (result[i]! + 1) % (scene.capacity[i]! + 1);
   return result;

@@ -167,7 +167,7 @@ export function groupFor(
 }
 export const agreedOpen = (g: PressureGroup, state: RelayState) =>
   g.live.length > 0 && g.live.every((r) => holds(r, state));
-function predictions(group: PressureGroup, state: RelayState): Forecast[] {
+export function predictions(group: PressureGroup, state: RelayState): Forecast[] {
   return group.live.map((r) => ({ model: r.id, outcome: holds(r, state) ? 'open' : 'closed' }));
 }
 export type PressureTest = {

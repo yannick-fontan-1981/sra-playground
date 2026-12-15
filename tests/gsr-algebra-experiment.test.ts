@@ -8,6 +8,7 @@ import { campaign } from '../src/games/signal/round.ts';
 import { createConditionalExperiment, type ExperimentPilot } from '../src/sic/conditional-experiment.ts';
 import { chooseExperiment, reviewExperiment, type Experiment } from '../src/sic/algebra/experiment.ts';
 import { predictExperiment } from '../src/sic/inner-voice-experiment-comparison.ts';
+import type { TransitionPilot } from '../src/sic/algebra/transitions.ts';
 
 test('require a reachable, affordable, complete split and a gain over the common policy', () => {
   const q = { source: 's', goal: 'g', available: ['a'], models: [0,1], remaining: 2,
@@ -36,13 +37,13 @@ test('require a reachable, affordable, complete split and a gain over the common
 });
 
 async function run(code: 'RLAI' | 'RSRV', level: number, side: 0 | 1,
-  mode?: ExperimentPilot['mode'], unreadable = false) {
+  mode?: ExperimentPilot['mode'], unreadable = false, transitions?: TransitionPilot) {
   const room = createSignalBackend(code, level ? {level, seed:campaign[level-1]!, side} : undefined);
   const plans: Experiment[] = [], reviews: ReturnType<typeof reviewExperiment>[] = [];
   const family = createConditionalExperiment(mode && {mode,
     observe: (_, plan) => { if (plan) plans.push(plan); },
     review: result => { reviews.push(result); },
-  });
+  },transitions);
   const sessionId = code + level;
   const service = new V6AgentService(() => new NativeV6Runtime({
     families:[family], sourceDigest:'conditional-lab', maxPointOccurrences:250, now:()=>0,
@@ -67,7 +68,7 @@ async function run(code: 'RLAI' | 'RSRV', level: number, side: 0 | 1,
     if (reply.kind === 'boundary' && packet.state === 'NOT_FINISHED')
       reply = await service.handle({type:'resume',sessionId,sequence});
   }
-  return {initial, first, tickets, plans, reviews, state:packet.state, memory:family.state(),
+  return {initial, first, tickets, plans, reviews, state:packet.state, memory:family.state(),reply,
     completed:packet.levelsCompleted, reason:reply.snapshot.reason};
 }
 
@@ -76,6 +77,16 @@ for (const [code,level] of [['RLAI',2],['RSRV',5]] as const) {
     const off = await run(code,0,0);
     const observed = await run(code,0,0,'observe');
     const active = await run(code,0,0,'activate');
+    const checked: string[] = [];
+    const projected = await run(code,0,0,'activate',false,{
+      planned(p) { assert.equal(p.status,'complete'); assert.ok(p.steps.length>=2); },
+      checked(_p,_i,_after,status) { checked.push(status); },
+    });
+    const path = (r:typeof active) => r.tickets.map(t=>[t.frameHash,t.data]);
+    assert.deepEqual(path(projected),path(active));
+    assert.equal(projected.completed,campaign.length);
+    assert.deepEqual(checked,Array.from({length:5},(_,i)=>
+      code==='RSRV' && i>=3 ? ['confirmed','confirmed','boundary'] : ['confirmed','boundary']).flat());
     assert.deepEqual(observed.tickets,off.tickets);
     for (const result of [off,observed,active]) {
       assert.equal(result.reason,'target_levels_completed');
@@ -121,4 +132,16 @@ test('no pilot intervention when a common route suffices, no inference on an unr
   assert.equal(broken.reviews.length,1);
   assert.equal(broken.reviews[0]?.unique,null);
   assert.equal(broken.memory.memory?.belief,undefined);
+});
+
+test('a contrary first reading closes a two-click prefix before ticket two',async()=>{
+  const events: string[] = [];
+  const result = await run('RLAI',1,0,'activate',true,{
+    planned(p) { events.push('planned/'+p.steps.length); },
+    checked(_p,i,_after,status) { events.push(i+'/'+status); },
+  });
+  assert.deepEqual(events,['planned/2','0/contradicted']);
+  assert.equal(result.reply.snapshot.actions,1);
+  assert.equal(result.reply.kind,'boundary');
+  assert.ok(!result.reply.ticket);
 });

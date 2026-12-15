@@ -261,6 +261,9 @@ import { startMotionStudy, motionCell, nextMotion, passageMotion, relayProjectio
 
 import {loadHandlePolicy,type HandlePolicy} from '../logos-engine/v6-handle.ts';
 import { clearancePhases } from './handle-joint.ts';
+import { canonical } from '../logos-engine/canonical.ts';
+import { reviewStep, type Projection as Series, type TransitionPilot } from './algebra/transitions.ts';
+import { observedHandles, projectHandles } from './transition-readers.ts';
 import {compareTurnRoutes,recoverTurn} from './contour-recovery.ts';
 import {startHandles,nextHandles,recordHandle,handleGuard,handleCheck,type HandleStep,type HandleStudy} from './handle-study.ts';
 import {handlePoint} from './handle-observations.ts';
@@ -572,7 +575,7 @@ type Offer = {
   resumedApproach?: InterruptedApproach;
   alternativeTo?: InterruptedApproach;
 };
-type Proposal = ReturnType<typeof proposed>;
+type Proposal = ReturnType<typeof proposed> & { series?: Series };
 type Path = {
   cell: Cell;
   route: Step[];
@@ -7483,7 +7486,7 @@ function showObservedCells(shape: Shape, scene: Scene, cells: readonly Cell[], f
 }
 
 
-export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy>=measuredPhasePolicy,handoff=true): NativeFamily<Proposal> {
+export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy>=measuredPhasePolicy,handoff=true,transitions?:TransitionPilot): NativeFamily<Proposal> {
   let h=fresh(-1);
   let handlePolicy:HandlePolicy|undefined;
   // One observation can be read twice. Keep the failing guard separate
@@ -7540,7 +7543,14 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
           }
           const actors=study.pose.actors.map(n=>({ink:study.ink,cell:motionCell(n),marker:null}));
           const view:Scene={active:actors[study.pose.active]!,actors,goals:study.goals.map(g=>motionCell(g.at)),plates:[],tiles:new Map(),destinationGroups:[]};
-          return proposed(o,{kind,steps,ink:study.ink,score:220,evidence,cargoDestinations:view.goals},steps,evidence,h,view);
+          const proposal = proposed(o,{kind,steps,ink:study.ink,score:220,evidence,cargoDestinations:view.goals},steps,evidence,h,view);
+          if (transitions && (steps.length > 1 || trial[0]?.pressures?.length)) {
+            const series = projectHandles(o.observation_ref,study,rows,trial,proposal.actions);
+            transitions.planned(series);
+            // A single unresolved pressure test is still a native experiment.
+            if (steps.length > 1 || series.status === 'complete') return {...proposal,series};
+          }
+          return proposal;
         }
         study.suspended=true;
       }
@@ -7881,6 +7891,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         o.observation_ref, [controlledRole(scene)], inputKey(step.action))))
         return {admitted:false,reason:'selected_control_changed'};
       if(step.handle){
+        if (p.series && !p.series.steps[index]) return {admitted:false,reason:'missing_contact_projection'};
         const admitted=!!h.handles&&!h.handles.suspended&&!!handlePolicy&&handleGuard(h.handles,step.handle,packet.frame_rows,o.observation_ref,handlePolicy);
         return {admitted,reason:admitted?'visible_contact_pose':'contact_pose_changed'};
       }
@@ -7957,6 +7968,13 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       if(contact&&h.handles&&handlePolicy){
         const boundary=a.levels_completed>b.levels_completed;
         const matched=boundary||handleCheck(h.handles,contact,second,a.observation_ref,handlePolicy);
+        if (p.series) {
+          const seen = boundary ? null : matched ? observedHandles(h.handles,contact.after,second) : 'contradicted';
+          const status = reviewStep(p.series,index,canonical(p.actions[index]),b.observation_ref,a.observation_ref,seen,boundary);
+          transitions?.checked(p.series,index,a.observation_ref,status);
+          if (matched && (status === 'unknown' || status === 'contradicted'))
+            return {matched:status === 'unknown' ? null : false,seal_prefix:true,reason:'contact_projection_'+status};
+        }
         if(!boundary&&matched&&contact.orientation&&controls){
           const returnReview=compareTurnRoutes(h.handles,contact,b,a,first,second,undoAvailable===true,controls.reset,controls.budget);
           if(returnReview)return {matched,seal_prefix:true,reason:'observed_contact_pose',returnReview};

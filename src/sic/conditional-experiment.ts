@@ -1,4 +1,7 @@
 import { sicReversibleProbe } from '../logos-engine/v6-native-types.ts';
+import { canonical } from '../logos-engine/canonical.ts';
+import { reviewStep, type Projection, type TransitionPilot } from './algebra/transitions.ts';
+import { counters, projectCounters } from './transition-readers.ts';
 import { chooseExperiment, reviewExperiment, type Experiment } from './algebra/experiment.ts';
 import { recoverInference } from './inner-voice-return.ts';
 import type { NativeFamily, NativeProposal, NativeObservation, NativeRows } from '../logos-engine/v6-native-types.ts';
@@ -28,6 +31,7 @@ export const conditionalStrategies = {
 } as const;
 type Leg = { scene: Scene; ranking: ReturnType<typeof rankChoices> };
 type Trial = NativeProposal & {
+  series?: Projection;
   experiment?: Experiment;
   budget: number;
   reversible: boolean;
@@ -66,7 +70,7 @@ export type ExperimentPilot = {
   review: (result: ReturnType<typeof reviewExperiment>) => void;
 };
 
-export function createConditionalExperiment(pilot?: ExperimentPilot): NativeFamily<Trial> {
+export function createConditionalExperiment(pilot?: ExperimentPilot, transitions?: TransitionPilot): NativeFamily<Trial> {
   const scope = (frame: NativeObservation) =>
     frame.frame_hash &&
     JSON.stringify([frame.level_epoch, frame.levels_completed, frame.state, frame.frame_hash]);
@@ -218,6 +222,8 @@ export function createConditionalExperiment(pilot?: ExperimentPilot): NativeFami
         plan = rank(visible, remaining - i - 1);
       }
       const actions = steps.map((step) => step.action);
+      const series = transitions && actions.length > 1 ? projectCounters(ref,scene,belief,actions) : undefined;
+      if (series) transitions!.planned(series);
       const parent = 'G_official_completion';
       const goal = {
         kind: strategy,
@@ -232,6 +238,7 @@ export function createConditionalExperiment(pilot?: ExperimentPilot): NativeFami
         status: 'proposed',
         kind: conditionalId,
         ...(experiment ? { experiment } : {}),
+        ...(series ? { series } : {}),
         ...(contrasts.some(Boolean) ? { contrasts } : {}),
         ...(ranking.viability ? {viability:ranking.viability} : {}),
         budget: remaining,
@@ -271,6 +278,9 @@ export function createConditionalExperiment(pilot?: ExperimentPilot): NativeFami
       };
     },
     before(p, i, packet, current) {
+      if (p.series && !p.series.steps[i] && !(i === p.actions.length-1 &&
+          p.series.status === 'ambiguous' && p.legs[i]?.ranking.chosen.informative))
+        return {admitted:false,reason:'missing_counter_projection'};
       const admitted =
         i === 0
           ? p.binding?.observation_ref === current.observation_ref
@@ -280,6 +290,15 @@ export function createConditionalExperiment(pilot?: ExperimentPilot): NativeFami
       return { admitted, reason: admitted ? 'choice_bound' : 'choice_changed' };
     },
     after(p, i, before, after, rows, returned, _frames, undoAvailable) {
+      if (p.series?.steps[i]) {
+        const boundary = before.level_epoch !== after.level_epoch || before.levels_completed !== after.levels_completed;
+        const scene = boundary ? undefined : readChoices(returned);
+        const status = reviewStep(p.series,i,canonical(p.actions[i]),before.observation_ref,after.observation_ref,
+          scene ? counters(scene) : null,boundary);
+        transitions?.checked(p.series,i,after.observation_ref,status);
+        if (status === 'unknown' || status === 'contradicted')
+          return {matched:status === 'unknown' ? null : false,seal_prefix:true,reason:'counter_projection_'+status};
+      }
       if (after.levels_completed > before.levels_completed)
         return {
           matched: true,
