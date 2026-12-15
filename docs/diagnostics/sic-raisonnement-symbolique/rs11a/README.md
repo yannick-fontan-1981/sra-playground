@@ -50,3 +50,9 @@ Avec Node 24 dans ce dossier, `node verify.mjs` contrôle les images, les comman
 Sur la [première image du L3 et la réponse à un essai isolé](premiere-decision-L3.json), le lecteur retrouve les deux stations sous deux caisses, trois porteurs et les deux cibles. Les deux motifs correspondent à celui du L1. La mémoire rétablie à partir des observations du parcours n’entraîne aucune proposition de ce planificateur.
 
 Une sonde séparée, depuis la salle initiale du L3, a comparé les deux affectations injectives des charges aux deux stations avec P18. Pour chaque option, les porteurs conservent leur décalage par rapport à leur charge. L’essai de la commande apprise au L1 confirme l’échange des deux charges et les trois positions prédites. Il reste à faire proposer cette expérience par GSR, à traiter les trois sorties du même circuit et à valider la partie continue. Cette sonde ne rapporte aucun crédit.
+
+## Contrôles de développement
+
+La [campagne du moteur figé](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/49593806325) conserve les 35 empreintes des trajectoires témoins, 244 niveaux et 11 162 gestes. SS10 et SS11 conservent huit niveaux en 562 et 325 gestes, PRSM six en 26. Le contrôle de continuité a repris 31 parties, sans en lancer. Le périmètre est celui des 34 jeux protégés et de PRSM.
+
+Le workflow a duré 10 min 45 s jusqu’au contrôle final. Les vingt lots ont pris 8 min 06 s du premier départ à la dernière fin, avec un pic de vingt lots simultanés et 87 min 52 s cumulées, installation comprise.
