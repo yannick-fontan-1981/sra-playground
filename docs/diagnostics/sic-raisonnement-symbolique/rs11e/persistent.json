@@ -1,0 +1,90 @@
+{
+  "C01": {
+    "turn": 1,
+    "expected": "ACTION1",
+    "proposed": null,
+    "phase": "plan"
+  },
+  "C07": {
+    "turn": 7,
+    "expected": "ACTION4",
+    "proposed": null,
+    "phase": "plan"
+  },
+  "C08": {
+    "turn": 10,
+    "expected": "ACTION6",
+    "proposed": null,
+    "phase": "plan"
+  },
+  "C09": {
+    "turn": 9,
+    "expected": "ACTION5",
+    "proposed": null,
+    "phase": "plan"
+  },
+  "C11": {
+    "turn": 10,
+    "expected": "ACTION6",
+    "proposed": null,
+    "phase": "plan"
+  },
+  "C13": {
+    "turn": 1,
+    "expected": "ACTION1",
+    "proposed": null,
+    "phase": "plan"
+  },
+  "C14": {
+    "turn": 7,
+    "expected": "ACTION4",
+    "proposed": null,
+    "phase": "plan"
+  },
+  "C21": {
+    "turn": 10,
+    "expected": "ACTION6",
+    "proposed": null,
+    "phase": "plan"
+  },
+  "C23": {
+    "turn": 10,
+    "expected": "ACTION6",
+    "proposed": null,
+    "phase": "plan"
+  },
+  "C24": {
+    "turn": 1,
+    "expected": "ACTION1",
+    "proposed": null,
+    "phase": "plan"
+  },
+  "C25": {
+    "turn": 10,
+    "expected": "ACTION6",
+    "proposed": null,
+    "phase": "plan"
+  },
+  "C26": {
+    "turn": 10,
+    "expected": "ACTION6",
+    "proposed": null,
+    "phase": "plan"
+  },
+  "C28": {
+    "turn": 4,
+    "expected": "ACTION6",
+    "proposed": null,
+    "phase": "plan"
+  },
+  "P26": {
+    "turn": 1,
+    "phase": "return"
+  },
+  "P24": {
+    "turn": 1,
+    "expected": "ACTION1",
+    "proposed": null,
+    "phase": "plan"
+  }
+}

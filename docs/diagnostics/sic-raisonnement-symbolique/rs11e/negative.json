@@ -1,0 +1,30 @@
+[
+  {
+    "name": "no-occupant",
+    "questions": [
+      "outline"
+    ],
+    "after": 2,
+    "next": "ACTION4"
+  },
+  {
+    "name": "no-hidden-goal",
+    "questions": []
+  },
+  {
+    "name": "separate-switch",
+    "questions": [
+      "outline"
+    ],
+    "after": 3,
+    "next": "ACTION4"
+  },
+  {
+    "name": "missing-attachment",
+    "questions": [
+      "outline"
+    ],
+    "after": 2,
+    "next": "ACTION4"
+  }
+]

@@ -39,7 +39,17 @@ import {
 } from './handle-access.ts';
 import { readNetwork } from './handle-network.ts';
 import { readCircuit, type Transfer } from './handle-circuit.ts';
+import {
+  occlusions,
+  revealPlan,
+  revealGuard,
+  revealReview,
+  recordReveal,
+  type Occlusions,
+} from './handle-exposure.ts';
+import { compose, composedGuard, composedCheck, recordComposition } from './handle-composition.ts';
 export type HandleStudy = {
+  occlusions?: Occlusions;
   joint?: import('./inner-voice-proof-transfer.ts').Schema;
   transfer?: Transfer;
   access?: AccessStudy;
@@ -128,10 +138,15 @@ export function startHandles(
     s.goals = recovered.goals;
     s.surfaces = recovered.surfaces;
   }
+  const probe =
+    s && !extra && !recovered && prior && prior.commands.every((v, i) => v === 'ACTION' + (i + 1))
+      ? occlusions(s, rows, origin, prior.known)
+      : undefined;
   if (
     !s ||
     s.goals.length < 2 ||
-    (!recovered &&
+    (!probe &&
+      !recovered &&
       (s.goals.length !== s.bodies.length ||
         sorted(s.goals.map((g) => String(g.ink))) !== sorted(s.bodies.map((b) => String(b.ink))) ||
         !s.bodies.every((b, i) => s.marks.some((t) => t.body === b.at))))
@@ -176,6 +191,7 @@ export function startHandles(
     rejected: [],
     verified: [],
   };
+  if (probe) m.occlusions = probe;
   if (extra) {
     m.access = extra.access;
     m.marks.push(...extra.hidden);
@@ -290,6 +306,10 @@ export function nextHandles(
 ) {
   const ref = o.observation_ref;
   if (m.suspended || ref !== m.latest || remaining <= 0) return;
+  if (m.occlusions) {
+    const step = m.occlusions.pending.length ? revealPlan(m, rows) : compose(m, rows);
+    return step && o.available_action_refs.includes(step.input) ? [step] : undefined;
+  }
   if (m.access) {
     const path = accessPlan(m, rows, remaining);
     if (path?.every((t) => o.available_action_refs.includes(t.input))) return path;
@@ -415,6 +435,8 @@ export function handleGuard(
   ref: string,
   policy: HandlePolicy,
 ) {
+  if (m.occlusions)
+    return m.occlusions.pending.length === 0 ? composedGuard(m, s, rows, ref) : revealGuard(m, s, rows, ref);
   if (m.access) return accessGuard(m, s, rows);
   if (m.linked) return observedPose(m, s.before, rows);
   const current = read(m, rows, ref, policy);
@@ -451,6 +473,10 @@ export function handleCheck(
   ref: string,
   policy: HandlePolicy,
 ) {
+  if (m.occlusions)
+    return m.occlusions.pending.length === 0
+      ? composedCheck(m, s, rows, ref, policy)
+      : !!revealReview(m, s, rows, ref)?.unique;
   if (m.access) return accessAfter(m, s, rows);
   if (m.linked) return observedPose(m, s.after, rows);
   const after = read(m, rows, ref, policy);
@@ -467,6 +493,16 @@ export function recordHandle(
 ) {
   const old = b.observation_ref,
     ref = a.observation_ref;
+  if (m.occlusions) {
+    if (
+      a.level_epoch !== b.level_epoch ||
+      !(m.occlusions.pending.length
+        ? recordReveal(m, s, first, last, old, ref)
+        : recordComposition(m, s, first, last, old, ref, policy))
+    )
+      m.suspended = true;
+    return;
+  }
   if (m.access) {
     if (a.level_epoch !== b.level_epoch || !recordAccess(m, s, first, last, old, ref)) m.suspended = true;
     return;

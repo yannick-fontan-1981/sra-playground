@@ -85,7 +85,7 @@ export function carry(
   if (
     !all.every((n) => ground.has(n)) ||
     new Set(all).size !== all.length ||
-    (!!m.access!.network && !feasible(m, p, after)) ||
+    (!!m.access?.network && !feasible(m, p, after)) ||
     m.marks.some((t) => after.bodies.includes(after.bodies[t.index]! + t.direction))
   )
     return;
