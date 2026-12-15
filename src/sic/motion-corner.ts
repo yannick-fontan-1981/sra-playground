@@ -8,7 +8,7 @@ import {
   type RelayModel,
   type RelayStep,
 } from './observed-relay-plan.ts';
-import { weighted, pressureTest } from './pressure-hypotheses.ts';
+import { weighted, pressureTest, pressureRequirements } from './pressure-hypotheses.ts';
 import { motionOutcome } from './visible-motion-experiments.ts';
 
 export type Corner = {
@@ -116,11 +116,7 @@ export function challengeAccess(
     if (!g || g.open || !g.live.length || !gate.source || g.proofs[0] !== gate.source) continue;
     const missing = g.sites.filter((n) => !weighted(state, n));
     const site = missing[0];
-    if (
-      missing.length !== 1 ||
-      site === undefined ||
-      !g.live.every((r) => r.count === r.sites.length && r.sites.includes(site))
-    )
+    if (missing.length !== 1 || site === undefined || !pressureRequirements(g)?.mandatory.includes(site))
       continue;
     const sample = g.samples.at(-1);
     if (

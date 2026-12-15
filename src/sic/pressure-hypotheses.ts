@@ -48,6 +48,37 @@ export function pressureAssignments(group: PressureGroup) {
     2048,
   );
 }
+// Necessary pressure and robust success are separate questions. Re-attest
+// the model against its receipts before recommending an occupied contact.
+export function pressureRequirements(group: PressureGroup) {
+  const last = group.samples.at(-1);
+  if (
+    !last ||
+    last.ref !== group.proofs.at(-1) ||
+    (last.gate === 'open') !== group.open ||
+    group.live.some(
+      (r) =>
+        !Number.isInteger(r.count) ||
+        r.count < 1 ||
+        r.count > r.sites.length ||
+        new Set(r.sites).size !== r.sites.length,
+    ) ||
+    group.samples.some(
+      (sample) =>
+        !sample.ref ||
+        !group.proofs.includes(sample.ref) ||
+        sample.active.some((n) => !group.sites.includes(n)) ||
+        group.live.some((r) => threshold(r, (n) => sample.active.includes(n)) !== (sample.gate === 'open')),
+    )
+  )
+    return;
+  const joint = pressureAssignments(group);
+  if (joint?.status !== 'supported') return;
+  const filled = joint.possible.find((option) => option.values.every((value) => value === 1));
+  if (!filled || filled.counter) return;
+  return { mandatory: joint.fixed.filter((t) => t.value === 1).map((t) => group.sites[t.index]!), filled };
+}
+
 function sample(sites: number[], state: RelayState, open: boolean, ref: string): JointSample {
   return { active: sites.filter((n) => weighted(state, n)), gate: open ? 'open' : 'closed', ref };
 }

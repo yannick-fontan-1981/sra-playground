@@ -8,7 +8,7 @@ import {
 } from './inner-voice-remote-contact.ts';
 import { sameCorner, tile } from './motion-corner.ts';
 import { relaySingleSteps, type RelayModel, type RelayStep, type RelayState } from './observed-relay-plan.ts';
-import { weighted, pressureTest } from './pressure-hypotheses.ts';
+import { weighted, pressureTest, pressureRequirements } from './pressure-hypotheses.ts';
 import { visibleGate } from './motion-transfer.ts';
 import { expectationFor } from './expected-coherences.ts';
 
@@ -48,7 +48,7 @@ export function contactRoute(
     sample.gate !== 'closed' ||
     !g.sites.every((n) => sample.active.includes(n) === weighted(state, n)) ||
     !g.live.length ||
-    !g.live.every((r) => r.count === r.sites.length && r.sites.includes(c.site))
+    !pressureRequirements(g)?.mandatory.includes(c.site)
   )
     return;
   const patch = (cell: number) => ({ cell, pixels: tile(m, rows, cell) });
