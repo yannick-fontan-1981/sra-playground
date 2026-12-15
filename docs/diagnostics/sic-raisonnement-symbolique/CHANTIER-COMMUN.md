@@ -196,7 +196,9 @@ Le bilan distingue les résultats sur traces, les parties autonomes depuis L1 et
 
 **[RS-08Y · Une fermeture transmet un déplacement](rs08y/README.md)** · SS15 L6 crédité en 58 gestes, soit 410 depuis L1. Le calcul commun du sens d’ouverture remplace trois comparaisons locales. Au 19, C22 et C24 conditionnent la transmission au miroir. L7 plafonne à 240 actions dont 225 répétitions.
 
-**Priorité · RS-08Z** · Conserver la preuve de création du support et la réutiliser sur une autre disposition. Distinguer surface mobile, objet et décor. Vérifier la première commande modifiée au geste 5 de SS15 L7, expliquer l’arrêt après 38 gestes de la reconstitution et viser le crédit depuis L1. Préférer le calcul commun à parité vérifiée. Vérifier au L6 la position courante des acteurs pour éviter la reprise du geste 48.
+**[RS-08Z · Reconnaître une surface et vérifier sa mobilité](rs08z/README.md)** · La surface créée au 4 du L6 est reconnue au L7. Au 5, les prévisions mobile et fixe sont départagées. L’autre acteur traverse au 11. Les six crédits restent à 410 gestes, la garde du L6 évite une décision. L7 reste au plafond avec 73 répétitions contre 225. La charge est consommée au 35. Un essai guidé conserve la charge pour l’appui isolé et passe au L8 en 122 gestes, hors crédits autonomes.
+
+**Priorité · RS-09A** · Viser le crédit autonome SS15 L7 en continu. Avant de consommer la dernière charge, comparer les affectations d’une double projection et leur coût pour les acteurs encore requis. Contrôler la fermeture sous le miroir et sa poussée sur un appui. Tester les effets conjoints, les ambiguïtés et les contradictions sur deux autres dispositions en réutilisant les mêmes transitions à parité.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

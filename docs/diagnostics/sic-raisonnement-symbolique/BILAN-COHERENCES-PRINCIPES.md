@@ -116,6 +116,8 @@ Une cohérence ouvre une question à partir de faits visibles. Un principe indiq
 
 [RS-08Y](rs08y/README.md) · SS15 L6 crédité en 58 gestes, soit 410 depuis L1. Le calcul commun du sens d’ouverture remplace trois comparaisons locales. Au 19, C22 et C24 conditionnent la transmission au miroir. L7 plafonne à 240 actions dont 225 répétitions.
 
+[RS-08Z](rs08z/README.md) · La surface créée au 4 du L6 est reconnue au L7. Au 5, les prévisions mobile et fixe sont départagées. L’autre acteur traverse au 11. Les six crédits restent à 410 gestes, la garde du L6 évite une décision. L7 reste au plafond avec 73 répétitions contre 225. La charge est consommée au 35. Un essai guidé conserve la charge pour l’appui isolé et passe au L8 en 122 gestes, hors crédits autonomes.
+
 ## Lecture rapide
 
 - [RS-06M](rs06m/README.md) mesure les 28 conditions codées sur les 111 jeux. Le suivi historique de M rattache 8 cohérences à 137 gestes sur 10 jeux. Le retrait local modifie 42 choix distincts sur 43 comparés dans 6 jeux. Aucun gain individuel ne peut être déduit pour les 20 autres cohérences.
