@@ -29,7 +29,7 @@ Une caisse posée sur une cible de sa couleur montre un **carré blanc central d
 
 `K` représente le rose, indice 7. `X` est la couleur d'association d'un circuit : cette couleur est identique sur chaque plaque et sur chaque porte du circuit. Plusieurs circuits peuvent coexister. La couleur d'association n'est ni la couleur rose de la structure ni une indication de poids de caisse.
 
-La porte a une bordure alternant `X` et `K`. Son intérieur de 3 × 3 pixels est gris clair lorsqu'elle est ouverte et gris foncé lorsqu'elle est fermée. La plaque a une bordure de sol et un centre de 3 × 3 pixels : quatre coins `X`, le reste rose. Les marques de circuit restent observables lorsqu'une plaque est occupée.
+La porte a une bordure alternant `X` et `K`. Son intérieur de 3 × 3 pixels est gris clair lorsqu'elle est ouverte et gris foncé lorsqu'elle est fermée. La plaque a une bordure de sol et un centre de 3 × 3 pixels : quatre coins `X`, le reste rose. Les marques de circuit restent observables lorsqu'une plaque est occupée. Si une caisse atteint une cible superposée à une plaque, le carré blanc central reste intégral ; les quatre coins de la bordure conservent la couleur du circuit et les milieux de ses côtés restent roses.
 
 Une plaque est pressée par **le corps d'une caisse ou un acteur**, quelle que soit sa couleur. Une poignée seule ne presse rien. Une porte est ouverte si, et seulement si, **toutes les plaques de son circuit sont occupées simultanément**. Toutes les portes d'un même circuit utilisent cette condition. Les plaques sont évaluées après chaque transaction ; Espace n'est pas nécessaire pour ouvrir une porte.
 
@@ -53,7 +53,7 @@ Les huit salles utilisent des couloirs, des embranchements, des emplacements de 
 
 | Salle | Construction |
 | --- | --- |
-| The crossing | Couloir commandé, puis transfert vers une chambre séparée |
+| The replacement | Caisse à tirer sur la plaque pour libérer les deux acteurs, puis transfert vers une chambre séparée |
 | Two weights | Deux plaques d'un même circuit et récupération du poids temporaire |
 | Opposite banks | Échange réel entre deux caisses et passage coopératif |
 | The two locks | Deux circuits successifs et détour autour des caisses servant de poids |
@@ -62,7 +62,7 @@ Les huit salles utilisent des couloirs, des embranchements, des emplacements de 
 | The three-porters foundry | Ajout de poignée, transport à trois et rotation avant livraison |
 | The interlocked depot | Quatre quartiers, échange bleu/brun, parking intermédiaire et ordre des livraisons |
 
-Les [notes de conception des salles](../../../docs/games/hdl2-design.md) documentent les accès prévus et les dépendances. Elles ne sont pas chargées par le jeu et ne constituent pas un rejeu exécuté.
+Les [notes de conception des salles](../../../docs/games/hdl2-design.md) documentent les accès prévus et les dépendances. Elles ne sont pas chargées par le jeu. Les [témoins de résolution](../../../docs/games/hdl2-witnesses.json), séparés des données de production, ont été rejoués à la demande explicite de Yannick ; leur [bilan](../../../docs/games/hdl2-feasibility.md) distingue cette preuve de faisabilité de toute qualification SRA.
 
 Le chargement normal ou `level=1` commence la campagne entière. Lorsque toutes les cibles sont occupées par la bonne couleur, le moteur attribue le crédit et produit la dernière image de la salle puis la première image de la suivante dans le même appel. La huitième réussite produit `WIN`. Un choix de salle dans le sélecteur ou un chargement explicite avec `level>1` ouvre une salle d'entraînement indépendante, dont la réussite seule produit `WIN`. Restart revient toujours à la campagne entière. Aucun chronomètre ni limite de coups n'impose un échec automatique.
 
@@ -73,3 +73,9 @@ Le backend expose uniquement les images et les métadonnées publiques de progre
 ## Livraison sans campagne
 
 Conformément à la consigne permanente de Yannick, la fusion et la publication de ce nouveau jeu reposent sur la compilation, l'inscription dans Experimental et le chargement initial. Aucune campagne SIC, aucun rejeu intégral des niveaux et aucune qualification du catalogue n'est requis ni lancé. La conception des salles ne constitue pas une preuve de résolution par SRA.
+
+## Itération et faisabilité — 15 décembre 2026
+
+À la demande explicite de Yannick, les huit salles corrigées ont été résolues en une campagne continue de 452 commandes publiques, depuis le niveau 1 jusqu'à `WIN`, sans chargement intermédiaire ni état injecté. Les sorties latérales de deux porteurs sont effectivement exécutées dans chacune des salles 5 à 8. Au niveau 7, la fermeture du circuit sous une poignée de la caisse brune est également acceptée : seules les présences de corps sur les portes peuvent bloquer la fermeture.
+
+La [démo HTML autonome](../../../public/demos/HDL2-demo.html) embarque exactement le même moteur, les mêmes salles et le même rendu. Ses commandes et explications restent hors du plateau. Le panneau facultatif de vérification contient les parcours témoins ; le backend natif du Playground ne les charge pas. Le bouton d'export conserve les commandes d'une partie pour reproduire un blocage sans transmission réseau.
