@@ -16,7 +16,7 @@ Cette revue reprend le bilan de K.2 à K.7 et les validations ultérieures. Elle
 | P11 · Viabilité | [K.4](../rs05k4/native.json) · Le retrait de la recherche fait perdre deux crédits. | [08T](../rs08t/README.md) vérifie un prérequis visible et le budget avant une sélection. Le calcul complet de viabilité reste ouvert. |
 | P12 · État intermédiaire | [SS10](../rs05k4/relay.json) · Les étapes de construction guident la recherche. | [08V](../rs08v/README.md) reconnaît une rive intermédiaire en mesurant les cases d’eau restant à traverser. [08W](../rs08w/README.md) calcule un emplacement de support qui relie les régions quand les objets peuvent changer de place. Généralisation à d’autres terrains à tester. |
 | P13 · Réserve | [RSRV](../rs05k4/README.md) · 5 488 états développés contre 6 657 à gestes égaux. | Gain de calcul limité au modèle fourni. |
-| P14 · Relève | [RS-04E](../rs04/revision/README.md) · Une charge remplace un acteur. | [08V](../rs08v/README.md) raccorde la relève à C19 sur SS15 L4. Le moteur vérifie le changement d’occupant et la persistance de l’effet. Le transfert à SS11 L7 reste à isoler. |
+| P14 · Relève | [RS-04E](../rs04/revision/README.md) · Une charge remplace un acteur. | [08V](../rs08v/README.md) raccorde la relève à C19 sur SS15 L4. Le moteur vérifie le changement d’occupant et la persistance de l’effet. [09D](../rs09d/README.md) reprend ce calcul sur SS11 L7. Il reste à contrôler la continuité dans les phases intermédiaires. |
 | P16 · Correction | [K.5](../rs05k5/pressure.json) · Le test suivi d’une réparation coûte 114 gestes au L2. | Préférer le passage direct dans ce cas. Aucune règle générale de correction établie. |
 | P19 · Réception | [CWSE](../rs05k3/cwse.json) · Un retour local distingue les effets prédits. | [08Y](../rs08y/README.md) le changement inverse doit rétablir le dessin initial. Un miroir déplacé impose une seconde lecture distincte. Transfert non établi sur CGWL et ESCT. |
 | P20 · Effet et information | [K.5](../rs05k5/README.md) · L’essai ajoute une mesure au prix de 24 gestes après annulation. | Mesurer un réemploi futur avant de payer. |
@@ -46,7 +46,7 @@ Cette revue reprend le bilan de K.2 à K.7 et les validations ultérieures. Elle
 
 ## Prochaine expérience proposée
 
-[RS-09D](../rs09d/PROTOCOLE.md) revient sur ces objectifs en examinant d’abord le premier blocage du moteur sans pilote au L6.
+[RS-09D](../rs09d/README.md) remplit les objectifs de parcours sur SS11. Deux acteurs et une charge échangent leurs rôles avec un premier but à préserver. [RS-09E](../rs09e/PROTOCOLE.md) confronte les phases de relève et les conditions de maintien avant le contrôle des autres terrains.
 
 Le [journal SS11](../rs05k4/native.json) contient une recherche au L6 et aucune autre jusqu’à l’arrêt du L7. Le [lecteur raccordé](../rs04/ss11/adaptateur.mjs) attend une plaque unique. Le [pilote de révision](../rs04/revision/pilote.mjs) ouvre aussi les scènes à plusieurs plaques. Son parcours historique en 258 gestes jusqu’au L7 constitue un témoin de faisabilité.
 

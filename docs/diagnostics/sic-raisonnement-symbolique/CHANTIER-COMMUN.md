@@ -204,7 +204,9 @@ Le bilan distingue les résultats sur traces, les parties autonomes depuis L1 et
 
 **[RS-09C · Résoudre plusieurs contraintes sur un même état](rs09c/README.md)** · P18 est le neuvième calcul partagé sur 32. SS15 reste à huit crédits en 661 gestes et LOGI à six en 30. C28 change le clic sur la scène réfléchie. Sur MIND, la comparaison des 34 ensembles est hors ligne.
 
-**Priorité · RS-09D** · Réexaminer SS11 depuis L1 avec le moteur commun. Localiser la première divergence au L6, puis viser la relève au L7. Partager la vérification des appuis obligatoires entre les lecteurs de contact, y compris le cas inverse. Comparer à savoir égal, sans injecter le pilote historique. Isoler l’effet de P18 et de C19 avant de conclure au transfert de P14.
+**[RS-09D · Réunir les accès et relever un occupant](rs09d/README.md)** · SS11 passe de cinq à sept crédits en 258 gestes depuis L1. L6 coûte 34 au lieu de 43 avec l’exclusivité des ressources. L7 coûte 44, à parité avec le pilote. Les deux sorties sont ouvertes après la relève. La continuité pendant les phases reste à qualifier. Le L8 est ouvert.
+
+**Priorité · RS-09E** · Qualifier la relève pendant la transition et lors du premier usage. Comparer les observations de SS11 L7 et SS15 L4, une interruption au milieu, une image masquée et une commande sans effet. Distinguer une continuité prouvée d’une prise de relais constatée aux deux extrémités. Partager ce calcul avant de recompter P14. Préparer ensuite le L8 de SS11 et le contrôle des autres terrains.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

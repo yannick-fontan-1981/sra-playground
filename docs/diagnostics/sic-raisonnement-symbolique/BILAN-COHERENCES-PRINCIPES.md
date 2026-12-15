@@ -124,6 +124,8 @@ Une cohérence ouvre une question à partir de faits visibles. Un principe indiq
 
 [RS-09C](rs09c/README.md) · P18 est le neuvième calcul partagé sur 32. SS15 reste à huit crédits en 661 gestes et LOGI à six en 30. C28 change le clic sur la scène réfléchie. Sur MIND, la comparaison des 34 ensembles est hors ligne.
 
+[RS-09D](rs09d/README.md) · SS11 passe de cinq à sept crédits en 258 gestes depuis L1. L6 coûte 34 au lieu de 43 avec l’exclusivité des ressources. L7 coûte 44, à parité avec le pilote. Les deux sorties sont ouvertes après la relève. La continuité pendant les phases reste à qualifier. Le L8 est ouvert.
+
 ## Lecture rapide
 
 - [RS-06M](rs06m/README.md) mesure les 28 conditions codées sur les 111 jeux. Le suivi historique de M rattache 8 cohérences à 137 gestes sur 10 jeux. Le retrait local modifie 42 choix distincts sur 43 comparés dans 6 jeux. Aucun gain individuel ne peut être déduit pour les 20 autres cohérences.
