@@ -1,0 +1,177 @@
+import assert from 'node:assert/strict';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { expectationFor } from '../../../../src/sic/expected-coherences.ts';
+
+const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8').replaceAll('\r', '');
+const data = (p) => JSON.parse(read(p + '.json'));
+const write = (name, body) => writeFileSync(new URL(name, import.meta.url), body.trimEnd() + '\n');
+const catalog = data('../rs04/catalogue'),
+  witnesses = data('../rs07d/temoins').witnesses;
+const wide = data('../rs06m/resultats').rules,
+  local = data('../rs09g/comparaison').matrix;
+const withdrawals = data('../rs09i/retraits');
+const examples = read('../rs07d/README.md')
+  .split('\n')
+  .filter((l) => /^\| C\d\d · /.test(l))
+  .map((l) => l.split('|').map((c) => c.trim()));
+const matrix = read('../rs05k7/operations.md').split('## Calculs partagés');
+assert.equal(matrix.length, 2);
+const shared = (m) =>
+  m
+    .split('\n')
+    .filter((l) => /^\| P\d\d · /.test(l))
+    .map((l) => l.split('|')[1].trim());
+const operations = matrix
+  .flatMap((m, i) => shared(m).map((n) => ({ id: n.slice(0, 3), name: n.slice(6), shared: i === 1 })))
+  .sort((a, b) => a.id.localeCompare(b.id));
+const trials = read('questions.csv')
+  .trim()
+  .split('\n')
+  .slice(1)
+  .map((line) => {
+    const [, id, ids, text] = line.match(/^(P\d\d),([^,]+),(.+)$/);
+    return { id, rules: ids.split(' '), test: JSON.parse(text) };
+  });
+const numbers = (p, n) => Array.from({ length: n }, (_, i) => p + String(i + 1).padStart(2, '0'));
+const handlers = numbers('P', 32),
+  ids = numbers('C', 28);
+assert.deepEqual(
+  operations.map((t) => t.id),
+  handlers,
+);
+assert.deepEqual(
+  trials.map((t) => t.id),
+  handlers,
+);
+assert.deepEqual([...new Set(trials.flatMap((t) => t.rules))].sort(), ids);
+for (const table of [catalog, wide, local])
+  assert.deepEqual(
+    table.map((t) => t.id),
+    ids,
+  );
+assert.equal(examples.length, 28);
+let cuts = 0;
+const coherences = catalog.map(({ id, nom, minimum, concurrent, verification }, i) => {
+  const { question: q } = witnesses[i],
+    old = wide[i],
+    recent = local[i];
+  assert.equal(id, q.id);
+  const terms = q.evidence.map((f) => f.terms);
+  assert.deepEqual(expectationFor(id, q.source, ...terms), q);
+  for (const k of terms.keys()) {
+    assert.equal(expectationFor(id, q.source, ...terms.filter((_, j) => k !== j)), undefined);
+    cuts++;
+  }
+  assert.ok(examples[i][1].startsWith(id));
+  const changes = withdrawals.filter(
+    (x) =>
+      x.rule === id &&
+      x.legal &&
+      withdrawals.some(
+        (b) =>
+          b.rule === null &&
+          b.legal &&
+          b.v === x.v &&
+          b.ref === x.ref &&
+          JSON.stringify(b.action) !== JSON.stringify(x.action),
+      ),
+  ).length;
+  return {
+    id,
+    nom,
+    minimum,
+    concurrent,
+    verification,
+    example: examples[i][2],
+    facts: terms,
+    formalCuts: terms.length,
+    history111: {
+      consulted: old.readGames,
+      proposed: old.proposedGames,
+      executed: old.executedGames,
+      compared: old.comparedGames,
+      changed: old.decisiveGames,
+    },
+    panel7: { opened: recent.opened.games, proposed: recent.proposed.games },
+    localChangeI: changes,
+    planned: trials.filter((t) => t.rules.includes(id)).map((t) => t.id),
+  };
+});
+assert.equal(cuts, 75);
+const principles = operations.map((r, i) => ({ ...r, ...trials[i] }));
+const count = (criterion) => coherences.filter(criterion).length;
+const n = principles.filter((t) => t.shared).length;
+const lines = [
+  '# Les 28 cohérences présupposées et les 32 principes',
+  '',
+  '[Conditions et témoins](../rs07d/README.md) · [111 jeux](../rs06m/README.md) · [Sept parcours](../rs09g/README.md) · [Retraits locaux](../rs09i/README.md) · [Tests proposés](questions.csv) · [Faits détaillés](inventaire.json)',
+  '',
+  'La BCA ouvre une question dès que les relations minimales sont visibles. Une occurrence ne vaut ni confirmation ni preuve de son influence. Les principes décrivent des opérations que le moteur peut exercer sur ces questions.',
+  '',
+  '## Cohérences',
+  '',
+  '- ' +
+    coherences.length +
+    ' témoins reproduits et ' +
+    cuts +
+    ' retraits de prémisse. Plusieurs versions, y compris des observations guidées. Le retrait vérifie le minimum du témoin fourni.',
+  '- Sur les 111 jeux de 06M, ' +
+    count((t) => t.history111.executed) +
+    ' cohérences reliées à une exécution et ' +
+    count((t) => t.history111.changed) +
+    ' reliées à une différence de commande par retrait.',
+  '- Sur les sept parcours de 09G, ' +
+    count((t) => t.panel7.opened.length) +
+    ' cohérences ouvertes et ' +
+    count((t) => t.panel7.proposed.length) +
+    ' reconnues dans une proposition. Les absentes sont ' +
+    coherences
+      .filter((t) => !t.panel7.opened.length)
+      .map((t) => t.id)
+      .join(', ') +
+    '.',
+  '- Sur la décision de 09I, ' +
+    count((t) => t.localChangeI) +
+    ' retraits changent le choix de la famille sur les trois présentations du même niveau. Le crédit sans chaque cohérence reste à mesurer.',
+  '',
+  'Les trois premières colonnes chiffrées donnent des nombres de jeux. Pour 06M, il s’agit de commandes différentes lors du retrait. Pour 09G, il s’agit de questions ouvertes puis de propositions identifiées. La dernière colonne compte les présentations modifiées. Un tiret indique une absence de mesure dans ce périmètre. Zéro indique que le compteur du protocole est nul.',
+  '',
+  '| Cohérence | Condition minimale | Exemple | 06M · choix /111 | 09G · ouverture /7 | 09G · offre /7 | 09I · choix /3 |',
+  '| --- | --- | --- | ---: | ---: | ---: | ---: |',
+  ...coherences.map(
+    (t) =>
+      '| ' +
+      [
+        t.id + ' · ' + t.nom,
+        t.minimum,
+        t.example,
+        t.history111.compared ? t.history111.changed : '—',
+        t.panel7.opened.length,
+        t.panel7.proposed.length,
+        t.localChangeI || '—',
+      ].join(' | ') +
+      ' |',
+  ),
+  '',
+  '## Principes',
+  '',
+  '**' +
+    n +
+    ' sur 32** disposent d’un calcul classé partagé dans la [revue des opérations](../rs05k7/operations.md). Les ' +
+    (32 - n) +
+    ' autres restent ouverts, même lorsqu’un lecteur possède déjà une solution locale. Les associations ci-dessous sont des expériences proposées. Elles ne comptent pas comme utilisations constatées.',
+  '',
+  '| Principe | Calcul partagé | Cohérences à éprouver | Épreuve discriminante |',
+  '| --- | --- | --- | --- |',
+  ...principles.map(
+    (t) =>
+      '| ' +
+      [t.id + ' · ' + t.name, t.shared ? 'oui' : 'ouvert', t.rules.join(', '), t.test].join(' | ') +
+      ' |',
+  ),
+  '',
+  'Les dossiers de chaque étape apportent les preuves d’emploi et les réserves de transfert. La priorité de travail commence par P09 et C24. La première capacité décisionnelle à étendre est C15 avec P02, puis les relations temporelles, la réciprocité, la réversibilité et la compensation.',
+];
+write('INVENTAIRE.md', lines.join('\n'));
+write('inventaire.json', JSON.stringify({ coherences, principles }, null, 2));
+console.log({ cuts, coherences: coherences.length, principles: principles.length, shared: n });

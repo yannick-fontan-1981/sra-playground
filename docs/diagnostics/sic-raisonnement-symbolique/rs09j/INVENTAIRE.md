@@ -1,0 +1,86 @@
+# Les 28 cohérences présupposées et les 32 principes
+
+[Conditions et témoins](../rs07d/README.md) · [111 jeux](../rs06m/README.md) · [Sept parcours](../rs09g/README.md) · [Retraits locaux](../rs09i/README.md) · [Tests proposés](questions.csv) · [Faits détaillés](inventaire.json)
+
+La BCA ouvre une question dès que les relations minimales sont visibles. Une occurrence ne vaut ni confirmation ni preuve de son influence. Les principes décrivent des opérations que le moteur peut exercer sur ces questions.
+
+## Cohérences
+
+- 28 témoins reproduits et 75 retraits de prémisse. Plusieurs versions, y compris des observations guidées. Le retrait vérifie le minimum du témoin fourni.
+- Sur les 111 jeux de 06M, 8 cohérences reliées à une exécution et 5 reliées à une différence de commande par retrait.
+- Sur les sept parcours de 09G, 23 cohérences ouvertes et 11 reconnues dans une proposition. Les absentes sont C12, C15, C16, C17, C18.
+- Sur la décision de 09I, 4 retraits changent le choix de la famille sur les trois présentations du même niveau. Le crédit sans chaque cohérence reste à mesurer.
+
+Les trois premières colonnes chiffrées donnent des nombres de jeux. Pour 06M, il s’agit de commandes différentes lors du retrait. Pour 09G, il s’agit de questions ouvertes puis de propositions identifiées. La dernière colonne compte les présentations modifiées. Un tiret indique une absence de mesure dans ce périmètre. Zéro indique que le compteur du protocole est nul.
+
+| Cohérence | Condition minimale | Exemple | 06M · choix /111 | 09G · ouverture /7 | 09G · offre /7 | 09I · choix /3 |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| C01 · Correspondance | Deux éléments distincts portent un même signe discriminant. | COMB | — | 6 | 0 | — |
+| C02 · Complétude | Un motif se répète et une place attendue de ce motif est visible et vide. | CONN | 1 | 6 | 0 | — |
+| C03 · Symétrie | Un axe est repérable et un élément se trouve hors de cet axe. | SYME | — | 1 | 0 | — |
+| C04 · Conservation | Une grandeur mesurable est attachée à une entité qui peut être transformée. | HANO | — | 2 | 1 | — |
+| C05 · Continuité | Deux segments distincts présentent des extrémités en contact et compatibles. | GARE | — | 2 | 0 | — |
+| C06 · Exclusivité | Deux candidats distincts visent la même ressource délimitée. | HANO | — | 1 | 1 | — |
+| C07 · Complémentarité | Un résultat a deux composantes distinctes et deux contributions disponibles couvrent ces composantes. | SMLP | — | 2 | 1 | — |
+| C08 · Dépendance | Une commande variable et un élément à deux états partagent un indice. | SS10 | 1 | 5 | 1 | — |
+| C09 · Utilité fonctionnelle | Un élément devient accessible et offre une interaction possible. | KEYD | — | 1 | 0 | — |
+| C10 · Progression | Un acquis est observable et il reste une obligation ouverte du même but. | SYME | — | 1 | 0 | — |
+| C11 · Cohérence causale | Une intervention datée précède un changement observable dans le même intervalle. | COMB | — | 2 | 0 | — |
+| C12 · Cohérence temporelle | Une même transition de phase est observée deux fois à intervalles comparables. | SMLP | — | 0 | 0 | — |
+| C13 · Cohérence informationnelle | Deux modèles compatibles prédisent des observations différentes pour le même essai disponible. | COMB | 6 | 4 | 1 | 3 |
+| C14 · Cohérence du but | Un but présumé présente au moins deux contraintes distinctes. | SMLP | — | 4 | 0 | — |
+| C15 · Consensus | Deux modèles encore possibles recommandent indépendamment le même geste. | MIND | — | 0 | 0 | — |
+| C16 · Réciprocité | Un effet orienté de A vers B a été observé et B peut agir en retour. | GARE | — | 0 | 0 | — |
+| C17 · Réversibilité | Une transition est attestée et une opération de sens opposé est disponible. | SKBN | — | 0 | 0 | — |
+| C18 · Compensation | Deux contributions jouent sur une même grandeur bornée et l’une peut varier. | RECR | — | 0 | 0 | — |
+| C19 · Substitution | Un corps occupe un contact et un autre corps de gabarit compatible est visible. | HANO | — | 2 | 1 | — |
+| C20 · Équivalence fonctionnelle | Deux formes différentes offrent la même interface observable. | UPST | 2 | 3 | 1 | 3 |
+| C21 · Composition | La sortie possible d’une opération correspond à l’entrée d’une autre. | KEYD | — | 1 | 0 | — |
+| C22 · Propagation | Une impulsion est plausible et un chemin de contact prolonge sa direction vers une cible distincte. | SK48 | — | 1 | 0 | — |
+| C23 · Synchronisation | Deux conditions variables distinctes concernent le même événement. | SMLP | — | 1 | 0 | 3 |
+| C24 · Provenance | Un fait a une source identifiée et une utilisation ultérieure est possible. | COMB | — | 3 | 0 | 3 |
+| C25 · Persistance conditionnelle | Un effet actif coexiste avec une condition active dont on peut provoquer la fin. | SS10 | 1 | 4 | 1 | — |
+| C26 · Déblocage | Un accès est indisponible et une commande modifiable porte un indice lié à cet accès. | KEYD | — | 1 | 1 | — |
+| C27 · Minimalité | Un même ensemble comporte une relation satisfaite et une relation insatisfaite. | SYME | — | 2 | 1 | — |
+| C28 · Hiérarchie des contraintes | Une opération envisagée requiert une condition manquante qu’une autre opération pourrait produire. | KEYD | — | 2 | 1 | — |
+
+## Principes
+
+**10 sur 32** disposent d’un calcul classé partagé dans la [revue des opérations](../rs05k7/operations.md). Les 22 autres restent ouverts, même lorsqu’un lecteur possède déjà une solution locale. Les associations ci-dessous sont des expériences proposées. Elles ne comptent pas comme utilisations constatées.
+
+| Principe | Calcul partagé | Cohérences à éprouver | Épreuve discriminante |
+| --- | --- | --- | --- |
+| P01 · Départager | oui | C13 | Opposer la moindre dépense immédiate au premier retour réellement discriminant. |
+| P02 · Choix commun | ouvert | C15, C13 | Comparer les choix encore viables dans chaque modèle. Conserver l’ambiguïté lorsque le geste est commun. |
+| P03 · Appartenance | ouvert | C01, C03, C20 | Déplacer l’objet, garder le fond. Inverser ensuite les deux variations pour séparer marque et substrat. |
+| P04 · Restauration | ouvert | C17, C04 | Vérifier le retour de l’acteur, des charges et du contrôle avant de répéter une expérience. |
+| P05 · Prémisse commune | ouvert | C24, C15 | Retirer une source et toutes ses copies dans deux stratégies de la même décision. |
+| P06 · Possibilité créée | oui | C09, C26 | Établir quelle opération nouvelle devient admissible et contrôler son premier effet. |
+| P07 · Information conservée | ouvert | C13, C24 | Rétablir la scène et comparer le coût avec et sans le fait appris pendant le détour. |
+| P08 · Transfert de rôle | oui | C20, C24 | Changer la forme et les commandes. Vérifier le réemploi au premier geste utile et la révision locale. |
+| P09 · Étapes | ouvert | C24, C21 | Distinguer le choix d’un acteur, la préparation et l’intervention sur le même plan interrompu. |
+| P10 · Obligation créée | ouvert | C02, C28, C10 | Provoquer un besoin par sa propre action, puis vérifier que le besoin expire au retour adéquat. |
+| P11 · Viabilité | ouvert | C28, C06 | Rejeter une option qui condamne la suite. Distinguer limite de recherche et impossibilité. |
+| P12 · État intermédiaire | ouvert | C21, C28 | Vérifier qu’une étape sans gain immédiat permet la suivante sur un terrain d’une autre famille. |
+| P13 · Réserve | ouvert | C04, C18 | Comparer deux usages de réserve, dont un seul permet de satisfaire les obligations à venir. |
+| P14 · Relève | oui | C19, C25 | Distinguer un effet continu d’un effet perdu puis rétabli pendant la relève. |
+| P15 · Accès | oui | C26, C05 | Comparer l’ouverture visible, l’accès depuis la bonne position et la traversée. |
+| P16 · Correction | ouvert | C27, C17 | Corriger un défaut tout en mesurant séparément chaque acquis préservé. |
+| P17 · Composition | oui | C21, C07 | Permuter l’ordre des opérations et vérifier l’effet de chacune en gardant les autres conditions fixes. |
+| P18 · Contraintes conjointes | oui | C06, C07, C14 | Chercher une affectation conjointe quand plusieurs solutions locales sont incompatibles. |
+| P19 · Réception | ouvert | C11, C22 | Comparer deux récepteurs plausibles. Exiger l’effet sur la bonne cible et suspendre en cas de masquage. |
+| P20 · Effet et information | ouvert | C13, C10 | Séparer la valeur d’un effet visible de la réduction d’incertitude pour un choix futur. |
+| P21 · Détour et attente | ouvert | C12, C28 | Comparer deux détours de durées différentes à destination et ressources égales. |
+| P22 · Synchronisation | ouvert | C12, C23 | Déplacer l’arrivée d’un instant avant et après la fenêtre prévue, sans changer la géométrie. |
+| P23 · Réaction | ouvert | C16, C22 | Prédire quel partenaire réagit. Distinguer réaction provoquée et simple mouvement concomitant. |
+| P24 · Histoires compatibles | ouvert | C11, C15 | Garder séparés deux historiques de même image qui prévoient des suites différentes. |
+| P25 · Effet tardif | ouvert | C12, C11 | Rattacher le retour retardé à la bonne impulsion en présence de deux causes candidates. |
+| P26 · Réfutation locale | ouvert | C13, C20 | Contredire une seule propriété. Garder les autres preuves quand le sujet est retrouvé. |
+| P27 · Option d’annulation | ouvert | C17, C24 | Comparer annulation, réparation et abandon à information conservée égale. |
+| P28 · Interruption | oui | C24, C28 | Vérifier que l’interruption suspend le plan sans transformer une absence de témoin en réfutation. |
+| P29 · Comparaison appariée | ouvert | C08, C25 | Isoler une condition libre dans deux interventions dont tous les autres effets restent comparables. |
+| P30 · Qualification | oui | C11, C24 | Distinguer le retour observé, le retour contradictoire et l’absence de mesure. |
+| P31 · Progrès utile | ouvert | C09, C10 | Comparer deux effets confirmés dont un seul donne accès à la suite. |
+| P32 · Valeur de l’information | oui | C13, C15 | Mesurer combien de décisions ultérieures réutilisent une distinction qui a coûté des gestes. |
+
+Les dossiers de chaque étape apportent les preuves d’emploi et les réserves de transfert. La priorité de travail commence par P09 et C24. La première capacité décisionnelle à étendre est C15 avec P02, puis les relations temporelles, la réciprocité, la réversibilité et la compensation.
