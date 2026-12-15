@@ -1,0 +1,225 @@
+{
+  "SB26": {
+    "levels": [
+      {
+        "level": 1,
+        "observed": [
+          1,
+          1,
+          6,
+          1
+        ],
+        "continued": 5
+      },
+      {
+        "level": 2,
+        "observed": [
+          1,
+          1,
+          12,
+          1
+        ],
+        "continued": 11
+      },
+      {
+        "level": 3,
+        "observed": [
+          1,
+          1,
+          12,
+          1
+        ],
+        "continued": 11
+      },
+      {
+        "level": 4,
+        "observed": [
+          1,
+          1,
+          2,
+          1,
+          1,
+          8,
+          1
+        ],
+        "continued": 8
+      },
+      {
+        "level": 5,
+        "observed": [
+          1,
+          1,
+          1,
+          1,
+          12,
+          1
+        ],
+        "continued": 11
+      },
+      {
+        "level": 6,
+        "observed": [
+          1,
+          1,
+          1,
+          1,
+          14,
+          1
+        ],
+        "continued": 13
+      },
+      {
+        "level": 7,
+        "observed": [
+          1,
+          1,
+          1,
+          1,
+          12,
+          1
+        ],
+        "continued": 11
+      },
+      {
+        "level": 8,
+        "observed": [
+          1,
+          1,
+          4,
+          1,
+          1,
+          8,
+          1
+        ],
+        "continued": 10
+      }
+    ],
+    "actions": 124,
+    "decisions": 44,
+    "series": 10,
+    "cuts": {
+      "C04": 80,
+      "C18": 80,
+      "receipts": 80,
+      "short": 80
+    },
+    "selection": 45,
+    "placements": 58,
+    "duplicates": 8
+  },
+  "RECR": {
+    "actions": 53,
+    "decisionsRanked": 39,
+    "candidates": 1240,
+    "assignments": 17,
+    "visibleQuota": 6,
+    "sameCost": [
+      {
+        "level": 3,
+        "order": 11,
+        "options": 3,
+        "selected": 1,
+        "replaced": false
+      },
+      {
+        "level": 3,
+        "order": 12,
+        "options": 3,
+        "selected": 1,
+        "replaced": true
+      },
+      {
+        "level": 3,
+        "order": 14,
+        "options": 3,
+        "selected": 1,
+        "replaced": true
+      },
+      {
+        "level": 4,
+        "order": 19,
+        "options": 3,
+        "selected": 1,
+        "replaced": true
+      },
+      {
+        "level": 4,
+        "order": 20,
+        "options": 3,
+        "selected": 1,
+        "replaced": false
+      },
+      {
+        "level": 4,
+        "order": 22,
+        "options": 3,
+        "selected": 1,
+        "replaced": true
+      },
+      {
+        "level": 4,
+        "order": 23,
+        "options": 3,
+        "selected": 1,
+        "replaced": false
+      },
+      {
+        "level": 5,
+        "order": 28,
+        "options": 3,
+        "selected": 1,
+        "replaced": false
+      },
+      {
+        "level": 5,
+        "order": 29,
+        "options": 3,
+        "selected": 1,
+        "replaced": false
+      },
+      {
+        "level": 5,
+        "order": 31,
+        "options": 3,
+        "selected": 1,
+        "replaced": true
+      },
+      {
+        "level": 5,
+        "order": 32,
+        "options": 3,
+        "selected": 1,
+        "replaced": true
+      },
+      {
+        "level": 6,
+        "order": 41,
+        "options": 3,
+        "selected": 1,
+        "replaced": true
+      },
+      {
+        "level": 6,
+        "order": 44,
+        "options": 3,
+        "selected": 1,
+        "replaced": true
+      },
+      {
+        "level": 6,
+        "order": 46,
+        "options": 3,
+        "selected": 1,
+        "replaced": false
+      },
+      {
+        "level": 6,
+        "order": 49,
+        "options": 3,
+        "selected": 1,
+        "replaced": true
+      }
+    ],
+    "orderOnlyDifferences": 9
+  }
+}

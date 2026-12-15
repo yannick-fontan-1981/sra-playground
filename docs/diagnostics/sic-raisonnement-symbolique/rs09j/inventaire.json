@@ -1534,7 +1534,7 @@
     {
       "id": "P13",
       "name": "Réserve",
-      "shared": false,
+      "shared": true,
       "rules": [
         "C04",
         "C18"

@@ -1,4 +1,4 @@
-# Revue des 17 opérations ouvertes et des 15 calculs partagés
+# Revue des 16 opérations ouvertes et des 16 calculs partagés
 
 [Feuille de route](../CHANTIER-COMMUN.md) · [Définition des opérations](../../sic-causal-111/architecture/fiches.md) · [Expériences initiales](../../sic-causal-111/architecture/raccordement.md)
 
@@ -13,7 +13,6 @@ Cette revue reprend le bilan de K.2 à K.7 et les validations ultérieures. Elle
 | P10 · Obligation créée | [K.3a](../rs05k3/RESULTATS.md) · Les besoins d’un plan et un vide géométrique ont des sources distinctes. | Étendre les lecteurs, vérifier l’expiration du besoin. |
 | P11 · Viabilité | [K.4](../rs05k4/native.json) · Le retrait de la recherche fait perdre deux crédits. | [08T](../rs08t/README.md) vérifie un prérequis visible et le budget avant une sélection. Le calcul complet de viabilité reste ouvert. |
 | P12 · État intermédiaire | [SS10](../rs05k4/relay.json) · Les étapes de construction guident la recherche. | [08V](../rs08v/README.md) reconnaît une rive intermédiaire en mesurant les cases d’eau restant à traverser. [08W](../rs08w/README.md) calcule un emplacement de support qui relie les régions quand les objets peuvent changer de place. Généralisation à d’autres terrains à tester. |
-| P13 · Réserve | [RSRV](../rs05k4/README.md) · 5 488 états développés contre 6 657 à gestes égaux. | Gain de calcul limité au modèle fourni. |
 | P16 · Correction | [K.5](../rs05k5/pressure.json) · Le test suivi d’une réparation coûte 114 gestes au L2. | Préférer le passage direct dans ce cas. Aucune règle générale de correction établie. |
 | P19 · Réception | [CWSE](../rs05k3/cwse.json) · Un retour local distingue les effets prédits. | [08Y](../rs08y/README.md) le changement inverse doit rétablir le dessin initial. Un miroir déplacé impose une seconde lecture distincte. Transfert non établi sur CGWL et ESCT. |
 | P20 · Effet et information | [K.5](../rs05k5/README.md) · L’essai ajoute une mesure au prix de 24 gestes après annulation. | Mesurer un réemploi futur avant de payer. |
@@ -33,6 +32,7 @@ Cette revue reprend le bilan de K.2 à K.7 et les validations ultérieures. Elle
 | P04 · Restauration | [09P](../rs09p/README.md) vérifie les conditions de l’essai, la disponibilité et l’effet de sa commande témoin. REGN distingue trois effets reproduits après une inversion, trois retours sans témoin, et un contrôle préparé. SKBN refuse les trois restaurations de charge. La portée est limitée aux propriétés explicitement déclarées. |
 | P06 · Possibilité créée | [SS10](../rs05k4/README.md) et [HANO](../rs06v/README.md) ont préparé le contrôle des appuis. [08S](../rs08s/README.md) relie une condition nouvellement satisfaite à une interaction dans deux familles. Le passage au lecteur de compartiments conserve ses preuves et la mesure directionnelle change sur SS15. Le bénéfice global reste à démontrer. |
 | P08 · Transfert de rôle | [SNAR](../rs05k6/README.md) et [08O](../rs08o/README.md) ont préparé la réapplication hors ligne. [08P](../rs08p/README.md) et [08Q](../rs08q/README.md) transmettent les preuves dans une famille. [08R](../rs08r/README.md) partage la réattribution entre les commandes ponctuelles et les projections, avec deux tests locaux sur UPST et deux sur SS13 et SS15. Parité avec la règle directe informée. [08X](../rs08x/README.md) transporte trois effets de SS15 L4 à L5. Les six observations d’origine sont référencées dans les tickets. Les conditions physiques restent propres aux lecteurs. |
+| P13 · Réserve | [09Q](../rs09q/README.md) calcule le stock minimal de chaque suite avant consommation et restitution. SB26 conserve les 124 gestes en 44 décisions. Sur RECR le même calcul retrouve le classement de 1 240 routes sur 39 décisions. Le nombre ne remplace ni la marque ni l’ordre. |
 | P14 · Relève | [08V](../rs08v/README.md) et [09D](../rs09d/README.md) partagent l’identification de la substitution. [09E](../rs09e/README.md) contrôle la couverture de l’effet avec deux lecteurs. SS15 L4 l’atteste jusqu’au passage. Sur SS11 L7 une sortie reste incertaine pendant l’échange. Une interruption insérée invalide la suite dépendante. [09J](../rs09j/README.md) distingue le changement d’occupant et le maintien du signal de SS13. Transfert hors de cette famille à mesurer. |
 | P15 · Accès | Les lecteurs de K.4 fournissent la géométrie. [U](../rs06u/README.md) distingue accès nouveau et suite possible sur ETAG. |
 | P17 · Composition | Une même recherche accepte plusieurs modèles. [U](../rs06u/README.md) partage la préparation entre HOLE et TEQU. [08U](../rs08u/README.md) réutilise les transitions et unifie le calcul d’occupation pour éprouver un contact distant. Les transitions dépendent toujours d’adaptateurs. |
@@ -46,7 +46,7 @@ Cette revue reprend le bilan de K.2 à K.7 et les validations ultérieures. Elle
 
 ## Prochaine expérience proposée
 
-[RS-09P](../rs09p/README.md) vérifie le retour à une situation testable. Le [tableau](../rs09j/INVENTAIRE.md) suit les 28 conditions minimales et les 32 principes. La prochaine question est celle des ressources requises pour terminer la suite retenue.
+[RS-09Q](../rs09q/README.md) distingue compensation et réserve. Le [tableau](../rs09j/INVENTAIRE.md) suit les 28 conditions minimales et les 32 principes. Prochaine expérience sur P26, conserver les explications dont les preuves restent valables après une prédiction démentie.
 
 ## Protocole antérieur de la relève
 

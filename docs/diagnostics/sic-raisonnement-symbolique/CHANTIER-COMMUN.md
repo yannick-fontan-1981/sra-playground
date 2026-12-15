@@ -232,7 +232,9 @@ Le bilan distingue les résultats sur traces, les parties autonomes depuis L1 et
 
 **[RS-09P · Rétablir les conditions de l’essai](rs09p/README.md)** · C17 envisage l’inverse. P04 vérifie le retour fonctionnel. REGN retrouve six configurations et trois témoins après inversion. SKBN refuse trois restaurations de charge. Les 241 gestes sont inchangés.
 
-**Priorité · RS-09Q** · Articuler C18 et P13. Distinguer la compensation immédiate de la réserve qui permettra de réaliser une suite complète. Garder les obligations des différentes suites séparées. Ensuite, traiter la réfutation locale P26.
+**[RS-09Q · Réserver les ressources de chaque suite](rs09q/README.md)** · P13 devient le seizième calcul partagé. SB26 garde 124 gestes pour huit niveaux et passe de 124 à 44 décisions. Le retrait local de C04 ou C18 supprime les 80 continuations et garde le premier clic. RECR retrouve le classement de 1 240 routes, six niveaux en 53 gestes.
+
+**Priorité · RS-09R** · Relier P26 à C13 et C16. Quand deux modèles divergent sur un déplacement, identifier la prédiction démentie et les preuves toujours valables. Vérifier le retrait de la bonne source, le maintien des autres et le coût de la reprise.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

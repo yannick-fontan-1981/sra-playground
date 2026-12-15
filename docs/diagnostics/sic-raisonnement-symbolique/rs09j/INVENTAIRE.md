@@ -46,7 +46,7 @@ Les trois premières colonnes chiffrées donnent des nombres de jeux. Pour 06M, 
 
 ## Principes
 
-**15 sur 32** disposent d’un calcul classé partagé dans la [revue des opérations](../rs05k7/operations.md). Les 17 autres restent ouverts, même lorsqu’un lecteur possède déjà une solution locale. Les associations ci-dessous sont des expériences proposées. Elles ne comptent pas comme utilisations constatées.
+**16 sur 32** disposent d’un calcul classé partagé dans la [revue des opérations](../rs05k7/operations.md). Les 16 autres restent ouverts, même lorsqu’un lecteur possède déjà une solution locale. Les associations ci-dessous sont des expériences proposées. Elles ne comptent pas comme utilisations constatées.
 
 | Principe | Calcul partagé | Cohérences à éprouver | Épreuve discriminante |
 | --- | --- | --- | --- |
@@ -62,7 +62,7 @@ Les trois premières colonnes chiffrées donnent des nombres de jeux. Pour 06M, 
 | P10 · Obligation créée | ouvert | C02, C28, C10 | Provoquer un besoin par sa propre action, puis vérifier que le besoin expire au retour adéquat. |
 | P11 · Viabilité | ouvert | C28, C06 | Rejeter une option qui condamne la suite. Distinguer limite de recherche et impossibilité. |
 | P12 · État intermédiaire | ouvert | C21, C28 | Vérifier qu’une étape sans gain immédiat permet la suivante sur un terrain d’une autre famille. |
-| P13 · Réserve | ouvert | C04, C18 | Comparer deux usages de réserve, dont un seul permet de satisfaire les obligations à venir. |
+| P13 · Réserve | oui | C04, C18 | Comparer deux usages de réserve, dont un seul permet de satisfaire les obligations à venir. |
 | P14 · Relève | oui | C19, C25 | Distinguer un effet continu d’un effet perdu puis rétabli pendant la relève. |
 | P15 · Accès | oui | C26, C05 | Comparer l’ouverture visible, l’accès depuis la bonne position et la traversée. |
 | P16 · Correction | ouvert | C27, C17 | Corriger un défaut tout en mesurant séparément chaque acquis préservé. |
@@ -91,5 +91,6 @@ Les trois premières colonnes chiffrées donnent des nombres de jeux. Pour 06M, 
 - [09N · C16, C13 et P23](../rs09n/README.md) · Sur GARE, 21 attentes de réciprocité, quatre testables, trois éprouvées et aucun choix modifié. Le retrait de C16 ou de C13 change le choix dans trois dispositions construites à effort égal.
 - [09O · P23 et C13](../rs09o/README.md) · FUIT conserve ses six niveaux en 182 gestes contre 190. La préférence pour un test séparant les prédictions au geste 12 économise huit gestes au premier niveau. Sur 37 réponses comparables, 30 admettent les deux modèles et deux restent ambiguës.
 - [09P · C17 et P04](../rs09p/README.md) · REGN donne six retours compatibles et trois répétitions probantes. SKBN ramène trois fois le personnage sans rétablir les charges. Seule la preuve de la commande testée est réutilisable.
+- [09Q · P13, C04 et C18](../rs09q/README.md) · SB26 conserve ses 124 gestes en 44 décisions. Sans la conservation de la marque ou sans la compensation, les dix séries se limitent chacune au premier clic. RECR reprend le même calcul de réserve sur 39 décisions et reproduit le classement antérieur.
 
 La séparation des phases de P09 est mesurée sur [09J](README.md). Les dossiers de chaque étape précisent les contrôles et les limites du transfert.
