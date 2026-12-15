@@ -241,7 +241,7 @@ export function accessGuard(m: HandleStudy, s: HandleStep, rows: NativeRows) {
   if (!accessPose(m, s.before, rows)) return false;
   if (m.access!.network) {
     if (!networkState(m, s.before, rows)) return false;
-    for (const { link, proof } of m.access.network.links) {
+    for (const { link, proof } of m.access!.network.links) {
       if (occupied(s.after, link.site) && (!proof || !s.proofs.includes(proof))) return false;
     }
   } else {
