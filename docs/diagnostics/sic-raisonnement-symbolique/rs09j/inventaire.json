@@ -1453,7 +1453,7 @@
     {
       "id": "P05",
       "name": "Prémisse commune",
-      "shared": false,
+      "shared": true,
       "rules": [
         "C24",
         "C15"

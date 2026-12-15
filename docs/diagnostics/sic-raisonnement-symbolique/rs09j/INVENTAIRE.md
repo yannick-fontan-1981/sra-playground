@@ -46,7 +46,7 @@ Les trois premières colonnes chiffrées donnent des nombres de jeux. Pour 06M, 
 
 ## Principes
 
-**19 sur 32** disposent d’un calcul classé partagé dans la [revue des opérations](../rs05k7/operations.md). Les 13 autres restent ouverts, même lorsqu’un lecteur possède déjà une solution locale. Les associations ci-dessous sont des expériences proposées. Elles ne comptent pas comme utilisations constatées.
+**20 sur 32** disposent d’un calcul classé partagé dans la [revue des opérations](../rs05k7/operations.md). Les 12 autres restent ouverts, même lorsqu’un lecteur possède déjà une solution locale. Les associations ci-dessous sont des expériences proposées. Elles ne comptent pas comme utilisations constatées.
 
 | Principe | Calcul partagé | Cohérences à éprouver | Épreuve discriminante |
 | --- | --- | --- | --- |
@@ -54,7 +54,7 @@ Les trois premières colonnes chiffrées donnent des nombres de jeux. Pour 06M, 
 | P02 · Choix commun | oui | C15, C13 | Comparer les choix encore viables dans chaque modèle. Conserver l’ambiguïté lorsque le geste est commun. |
 | P03 · Appartenance | ouvert | C01, C03, C20 | Déplacer l’objet, garder le fond. Inverser ensuite les deux variations pour séparer marque et substrat. |
 | P04 · Restauration | oui | C17, C04 | Vérifier le retour de l’acteur, des charges et du contrôle avant de répéter une expérience. |
-| P05 · Prémisse commune | ouvert | C24, C15 | Retirer une source et toutes ses copies dans deux stratégies de la même décision. |
+| P05 · Prémisse commune | oui | C24, C15 | Retirer une source et toutes ses copies dans deux stratégies de la même décision. |
 | P06 · Possibilité créée | oui | C09, C26 | Établir quelle opération nouvelle devient admissible et contrôler son premier effet. |
 | P07 · Information conservée | ouvert | C13, C24 | Rétablir la scène et comparer le coût avec et sans le fait appris pendant le détour. |
 | P08 · Transfert de rôle | oui | C20, C24 | Changer la forme et les commandes. Vérifier le réemploi au premier geste utile et la révision locale. |
@@ -94,5 +94,6 @@ Les trois premières colonnes chiffrées donnent des nombres de jeux. Pour 06M, 
 - [09Q · P13, C04 et C18](../rs09q/README.md) · SB26 conserve ses 124 gestes en 44 décisions. Sans la conservation de la marque ou sans la compensation, les dix séries se limitent chacune au premier clic. RECR reprend le même calcul de réserve sur 39 décisions et reproduit le classement antérieur.
 - [09R · P26 et C13](../rs09r/README.md) · FUIT conserve le modèle conditionnel après un désaccord. Le geste 24 change, 16 décisions au lieu de 19 et cinq écarts au lieu de sept en 40 gestes. Retirer la justification retrouve le parcours de 09O. Sur GARE trois réponses sont départagées, 18 restent sans essai.
 - [09S · P09 et P19](../rs09s/README.md) · 107 réceptions observées, 96 départs vérifiés et 11 quotas illisibles sur trois jeux. C11 et C24 soutiennent chacun les 80 continuations de SB26 pour les mêmes dix séries. Six crédits de COLM ont aussi un témoin de réception distinct.
+- [09T · P05 et C15](../rs09t/README.md) · Sur 13 gestes communs, dix questions C15 et toujours une lecture de départ. Dans les grilles, 27 retraits sur 192 changent la justification d’un réemploi. Quatorze duplications auraient gonflé le compteur antérieur sur des décisions distinctes.
 
 La séparation des phases de P09 est mesurée sur [09J](README.md). Les dossiers de chaque étape précisent les contrôles et les limites du transfert.

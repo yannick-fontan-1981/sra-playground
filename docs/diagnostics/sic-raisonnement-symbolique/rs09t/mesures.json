@@ -1,0 +1,432 @@
+{
+  "projected": [
+    {
+      "code": "DNOI",
+      "actions": 59,
+      "reuse": 18,
+      "tests": 31,
+      "uses": 85,
+      "cuts": 85,
+      "changed": 15,
+      "aliases": 9,
+      "first": {
+        "level": 2,
+        "order": 9,
+        "removed": 8,
+        "prior": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      }
+    },
+    {
+      "code": "SYME",
+      "actions": 78,
+      "reuse": 16,
+      "tests": 40,
+      "uses": 107,
+      "cuts": 107,
+      "changed": 12,
+      "aliases": 5,
+      "first": {
+        "level": 2,
+        "order": 19,
+        "removed": 10,
+        "prior": [
+          10,
+          15,
+          17
+        ]
+      }
+    },
+    {
+      "code": "RSRV",
+      "actions": 18,
+      "agreements": 6,
+      "c15": 5
+    },
+    {
+      "code": "GMAP",
+      "actions": 69,
+      "agreements": 1,
+      "c15": 0
+    },
+    {
+      "code": "RLAI",
+      "actions": 16,
+      "agreements": 6,
+      "c15": 5
+    }
+  ],
+  "transfers": [
+    {
+      "game": "SYME",
+      "variant": 0,
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 7,
+          "y": 35
+        }
+      },
+      "size": [
+        5,
+        5
+      ],
+      "before": 11,
+      "expected": 9,
+      "records": [
+        {
+          "kind": "one",
+          "returns": 1,
+          "strategy": "test_local_repair",
+          "actions": 9
+        },
+        {
+          "kind": "copied",
+          "returns": 1,
+          "strategy": "test_local_repair",
+          "actions": 9
+        },
+        {
+          "kind": "reversed",
+          "returns": 1,
+          "strategy": "test_local_repair",
+          "actions": 9
+        },
+        {
+          "kind": "noOrigin",
+          "returns": 1,
+          "strategy": "test_local_repair",
+          "actions": 9
+        },
+        {
+          "kind": "conflict",
+          "returns": 0,
+          "strategy": "test_local_repair",
+          "actions": 1
+        },
+        {
+          "kind": "separate",
+          "returns": 2,
+          "strategy": "apply_local_repair",
+          "actions": 9
+        },
+        {
+          "kind": "withdrawn",
+          "returns": 1,
+          "strategy": "test_local_repair",
+          "actions": 9
+        }
+      ]
+    },
+    {
+      "game": "SYME",
+      "variant": 1,
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 7,
+          "y": 38
+        }
+      },
+      "size": [
+        5,
+        4
+      ],
+      "before": 14,
+      "expected": 12,
+      "records": [
+        {
+          "kind": "one",
+          "returns": 1,
+          "strategy": "test_local_repair",
+          "actions": 9
+        },
+        {
+          "kind": "copied",
+          "returns": 1,
+          "strategy": "test_local_repair",
+          "actions": 9
+        },
+        {
+          "kind": "reversed",
+          "returns": 1,
+          "strategy": "test_local_repair",
+          "actions": 9
+        },
+        {
+          "kind": "noOrigin",
+          "returns": 1,
+          "strategy": "test_local_repair",
+          "actions": 9
+        },
+        {
+          "kind": "conflict",
+          "returns": 0,
+          "strategy": "test_local_repair",
+          "actions": 1
+        },
+        {
+          "kind": "separate",
+          "returns": 2,
+          "strategy": "apply_local_repair",
+          "actions": 9
+        },
+        {
+          "kind": "withdrawn",
+          "returns": 1,
+          "strategy": "test_local_repair",
+          "actions": 9
+        }
+      ]
+    },
+    {
+      "game": "SYME",
+      "variant": 2,
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 13,
+          "y": 37
+        }
+      },
+      "size": [
+        4,
+        5
+      ],
+      "before": 1,
+      "expected": 14,
+      "records": [
+        {
+          "kind": "one",
+          "returns": 1,
+          "strategy": "test_local_repair",
+          "actions": 9
+        },
+        {
+          "kind": "copied",
+          "returns": 1,
+          "strategy": "test_local_repair",
+          "actions": 9
+        },
+        {
+          "kind": "reversed",
+          "returns": 1,
+          "strategy": "test_local_repair",
+          "actions": 9
+        },
+        {
+          "kind": "noOrigin",
+          "returns": 1,
+          "strategy": "test_local_repair",
+          "actions": 9
+        },
+        {
+          "kind": "conflict",
+          "returns": 0,
+          "strategy": "test_local_repair",
+          "actions": 1
+        },
+        {
+          "kind": "separate",
+          "returns": 2,
+          "strategy": "apply_local_repair",
+          "actions": 9
+        },
+        {
+          "kind": "withdrawn",
+          "returns": 1,
+          "strategy": "test_local_repair",
+          "actions": 9
+        }
+      ]
+    },
+    {
+      "game": "DNOI",
+      "variant": 0,
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 25,
+          "y": 5
+        }
+      },
+      "size": [
+        5,
+        5
+      ],
+      "before": 11,
+      "expected": 8,
+      "records": [
+        {
+          "kind": "one",
+          "returns": 1,
+          "strategy": "test_local_repair",
+          "actions": 3
+        },
+        {
+          "kind": "copied",
+          "returns": 1,
+          "strategy": "test_local_repair",
+          "actions": 3
+        },
+        {
+          "kind": "reversed",
+          "returns": 1,
+          "strategy": "test_local_repair",
+          "actions": 3
+        },
+        {
+          "kind": "noOrigin",
+          "returns": 1,
+          "strategy": "test_local_repair",
+          "actions": 3
+        },
+        {
+          "kind": "conflict",
+          "returns": 0,
+          "strategy": "test_local_repair",
+          "actions": 1
+        },
+        {
+          "kind": "separate",
+          "returns": 2,
+          "strategy": "apply_local_repair",
+          "actions": 3
+        },
+        {
+          "kind": "withdrawn",
+          "returns": 1,
+          "strategy": "test_local_repair",
+          "actions": 3
+        }
+      ]
+    },
+    {
+      "game": "DNOI",
+      "variant": 1,
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 25,
+          "y": 13
+        }
+      },
+      "size": [
+        5,
+        4
+      ],
+      "before": 14,
+      "expected": 11,
+      "records": [
+        {
+          "kind": "one",
+          "returns": 1,
+          "strategy": "test_local_repair",
+          "actions": 3
+        },
+        {
+          "kind": "copied",
+          "returns": 1,
+          "strategy": "test_local_repair",
+          "actions": 3
+        },
+        {
+          "kind": "reversed",
+          "returns": 1,
+          "strategy": "test_local_repair",
+          "actions": 3
+        },
+        {
+          "kind": "noOrigin",
+          "returns": 1,
+          "strategy": "test_local_repair",
+          "actions": 3
+        },
+        {
+          "kind": "conflict",
+          "returns": 0,
+          "strategy": "test_local_repair",
+          "actions": 1
+        },
+        {
+          "kind": "separate",
+          "returns": 2,
+          "strategy": "apply_local_repair",
+          "actions": 3
+        },
+        {
+          "kind": "withdrawn",
+          "returns": 1,
+          "strategy": "test_local_repair",
+          "actions": 3
+        }
+      ]
+    },
+    {
+      "game": "DNOI",
+      "variant": 2,
+      "command": {
+        "action_ref": "ACTION6",
+        "data": {
+          "x": 13,
+          "y": 25
+        }
+      },
+      "size": [
+        4,
+        5
+      ],
+      "before": 1,
+      "expected": 14,
+      "records": [
+        {
+          "kind": "one",
+          "returns": 1,
+          "strategy": "test_local_repair",
+          "actions": 3
+        },
+        {
+          "kind": "copied",
+          "returns": 1,
+          "strategy": "test_local_repair",
+          "actions": 3
+        },
+        {
+          "kind": "reversed",
+          "returns": 1,
+          "strategy": "test_local_repair",
+          "actions": 3
+        },
+        {
+          "kind": "noOrigin",
+          "returns": 1,
+          "strategy": "test_local_repair",
+          "actions": 3
+        },
+        {
+          "kind": "conflict",
+          "returns": 0,
+          "strategy": "test_local_repair",
+          "actions": 1
+        },
+        {
+          "kind": "separate",
+          "returns": 2,
+          "strategy": "apply_local_repair",
+          "actions": 3
+        },
+        {
+          "kind": "withdrawn",
+          "returns": 1,
+          "strategy": "test_local_repair",
+          "actions": 3
+        }
+      ]
+    }
+  ]
+}

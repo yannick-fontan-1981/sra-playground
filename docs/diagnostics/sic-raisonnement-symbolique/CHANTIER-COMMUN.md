@@ -238,7 +238,9 @@ Le bilan distingue les résultats sur traces, les parties autonomes depuis L1 et
 
 **[RS-09S · Séparer départ, réception et crédit](rs09s/README.md)** · P09 et P19 partagent la vérification des étapes sur trois jeux. 107 réceptions sont observées, 96 départs vérifiés, onze quotas restent illisibles. C11 et C24 soutiennent les mêmes dix séries de SB26 que C04 et C18.
 
-**Priorité · RS-09T** · Relier P05 à C24 et C15. Deux conclusions peuvent provenir de la même observation. Identifier cette filiation avant de compter les appuis. Retirer le fait et toutes ses copies sans perdre les preuves étrangères.
+**[RS-09T · Identifier la lecture commune aux recommandations](rs09t/README.md)** · Sur les cinq jeux, P05 conserve les 30 crédits et 240 gestes. Chacun des dix accords C15 repose sur une seule lecture. Dans les grilles, 27 retraits sur 192 font perdre la justification du réemploi et quatorze duplications auraient suffi à tromper l’ancien compteur.
+
+**Priorité · RS-09U** · P29, C08 et C25. Construire deux essais qui ne diffèrent que par une condition. Mesurer ce qui est resté constant, le changement observé et les facteurs qui empêchent de conclure.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 
