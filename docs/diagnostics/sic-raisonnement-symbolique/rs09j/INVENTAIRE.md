@@ -46,7 +46,7 @@ Les trois premières colonnes chiffrées donnent des nombres de jeux. Pour 06M, 
 
 ## Principes
 
-**16 sur 32** disposent d’un calcul classé partagé dans la [revue des opérations](../rs05k7/operations.md). Les 16 autres restent ouverts, même lorsqu’un lecteur possède déjà une solution locale. Les associations ci-dessous sont des expériences proposées. Elles ne comptent pas comme utilisations constatées.
+**17 sur 32** disposent d’un calcul classé partagé dans la [revue des opérations](../rs05k7/operations.md). Les 15 autres restent ouverts, même lorsqu’un lecteur possède déjà une solution locale. Les associations ci-dessous sont des expériences proposées. Elles ne comptent pas comme utilisations constatées.
 
 | Principe | Calcul partagé | Cohérences à éprouver | Épreuve discriminante |
 | --- | --- | --- | --- |
@@ -75,7 +75,7 @@ Les trois premières colonnes chiffrées donnent des nombres de jeux. Pour 06M, 
 | P23 · Réaction | oui | C16, C22 | Prédire quel partenaire réagit. Distinguer réaction provoquée et simple mouvement concomitant. |
 | P24 · Histoires compatibles | ouvert | C11, C15 | Garder séparés deux historiques de même image qui prévoient des suites différentes. |
 | P25 · Effet tardif | ouvert | C12, C11 | Rattacher le retour retardé à la bonne impulsion en présence de deux causes candidates. |
-| P26 · Réfutation locale | ouvert | C13, C20 | Contredire une seule propriété. Garder les autres preuves quand le sujet est retrouvé. |
+| P26 · Réfutation locale | oui | C13, C20 | Contredire une seule propriété. Garder les autres preuves quand le sujet est retrouvé. |
 | P27 · Option d’annulation | ouvert | C17, C24 | Comparer annulation, réparation et abandon à information conservée égale. |
 | P28 · Interruption | oui | C24, C28 | Vérifier que l’interruption suspend le plan sans transformer une absence de témoin en réfutation. |
 | P29 · Comparaison appariée | ouvert | C08, C25 | Isoler une condition libre dans deux interventions dont tous les autres effets restent comparables. |
@@ -92,5 +92,6 @@ Les trois premières colonnes chiffrées donnent des nombres de jeux. Pour 06M, 
 - [09O · P23 et C13](../rs09o/README.md) · FUIT conserve ses six niveaux en 182 gestes contre 190. La préférence pour un test séparant les prédictions au geste 12 économise huit gestes au premier niveau. Sur 37 réponses comparables, 30 admettent les deux modèles et deux restent ambiguës.
 - [09P · C17 et P04](../rs09p/README.md) · REGN donne six retours compatibles et trois répétitions probantes. SKBN ramène trois fois le personnage sans rétablir les charges. Seule la preuve de la commande testée est réutilisable.
 - [09Q · P13, C04 et C18](../rs09q/README.md) · SB26 conserve ses 124 gestes en 44 décisions. Sans la conservation de la marque ou sans la compensation, les dix séries se limitent chacune au premier clic. RECR reprend le même calcul de réserve sur 39 décisions et reproduit le classement antérieur.
+- [09R · P26 et C13](../rs09r/README.md) · FUIT conserve le modèle conditionnel après un désaccord. Le geste 24 change, 16 décisions au lieu de 19 et cinq écarts au lieu de sept en 40 gestes. Retirer la justification retrouve le parcours de 09O. Sur GARE trois réponses sont départagées, 18 restent sans essai.
 
 La séparation des phases de P09 est mesurée sur [09J](README.md). Les dossiers de chaque étape précisent les contrôles et les limites du transfert.

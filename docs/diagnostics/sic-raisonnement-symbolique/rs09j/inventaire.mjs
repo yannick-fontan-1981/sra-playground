@@ -193,6 +193,7 @@ const lines = [
   '- [09O · P23 et C13](../rs09o/README.md) · FUIT conserve ses six niveaux en 182 gestes contre 190. La préférence pour un test séparant les prédictions au geste 12 économise huit gestes au premier niveau. Sur 37 réponses comparables, 30 admettent les deux modèles et deux restent ambiguës.',
   '- [09P · C17 et P04](../rs09p/README.md) · REGN donne six retours compatibles et trois répétitions probantes. SKBN ramène trois fois le personnage sans rétablir les charges. Seule la preuve de la commande testée est réutilisable.',
   '- [09Q · P13, C04 et C18](../rs09q/README.md) · SB26 conserve ses 124 gestes en 44 décisions. Sans la conservation de la marque ou sans la compensation, les dix séries se limitent chacune au premier clic. RECR reprend le même calcul de réserve sur 39 décisions et reproduit le classement antérieur.',
+  '- [09R · P26 et C13](../rs09r/README.md) · FUIT conserve le modèle conditionnel après un désaccord. Le geste 24 change, 16 décisions au lieu de 19 et cinq écarts au lieu de sept en 40 gestes. Retirer la justification retrouve le parcours de 09O. Sur GARE trois réponses sont départagées, 18 restent sans essai.',
   '',
   'La séparation des phases de P09 est mesurée sur [09J](README.md). Les dossiers de chaque étape précisent les contrôles et les limites du transfert.',
 ];

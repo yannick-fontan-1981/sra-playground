@@ -1665,7 +1665,7 @@
     {
       "id": "P26",
       "name": "Réfutation locale",
-      "shared": false,
+      "shared": true,
       "rules": [
         "C13",
         "C20"

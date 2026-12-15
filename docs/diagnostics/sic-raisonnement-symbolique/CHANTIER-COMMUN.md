@@ -234,7 +234,9 @@ Le bilan distingue les résultats sur traces, les parties autonomes depuis L1 et
 
 **[RS-09Q · Réserver les ressources de chaque suite](rs09q/README.md)** · P13 devient le seizième calcul partagé. SB26 garde 124 gestes pour huit niveaux et passe de 124 à 44 décisions. Le retrait local de C04 ou C18 supprime les 80 continuations et garde le premier clic. RECR retrouve le classement de 1 240 routes, six niveaux en 53 gestes.
 
-**Priorité · RS-09R** · Relier P26 à C13 et C16. Quand deux modèles divergent sur un déplacement, identifier la prédiction démentie et les preuves toujours valables. Vérifier le retrait de la bonne source, le maintien des autres et le coût de la reprise.
+**[RS-09R · Réfuter une prévision et garder les autres](rs09r/README.md)** · P26 relie les réponses C16 de GARE et la comparaison C13 de FUIT. À gestes égaux, le L1 de FUIT passe de 19 à 16 décisions, avec cinq écarts au lieu de sept. Le retrait de l’appui C13 de cette seule révision restaure le trajet de 09O.
+
+**Priorité · RS-09S** · Relier P09 et P19 à C11, C18 et C24. Distinguer sélection, préparation, débit, réception à la bonne destination et crédit officiel. Quand une quantité cesse d’être visible, ne pas conclure à son débit à partir de la seule réception.
 
 **[RS-05L · Relève des ressources](rs05l/README.md)** · Le septième crédit de SS11 revient au geste 258 depuis L1. Les six autres parcours gardent leurs trajectoires. Sur CGWL, le jugement et la règle informée retrouvent les mêmes 94 décisions sur 100. La recherche libre justifie encore une comparaison à connaissances égales sur SS11 L8. [Suivi des sept parcours](rs05l/niveaux.csv) · [Faits et phrases composées](rs05l/phrases.json).
 

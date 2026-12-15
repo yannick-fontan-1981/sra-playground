@@ -1,0 +1,230 @@
+{
+  "disagreements": [
+    {
+      "order": 1,
+      "orders": 24,
+      "contrast": false,
+      "unique": null,
+      "answers": [
+        [
+          "route",
+          "refuted"
+        ],
+        [
+          "conditional",
+          "compatible"
+        ],
+        [
+          "independent",
+          "compatible"
+        ]
+      ]
+    },
+    {
+      "order": 14,
+      "orders": 4,
+      "contrast": false,
+      "unique": null,
+      "answers": [
+        [
+          "route",
+          "refuted"
+        ],
+        [
+          "conditional",
+          "compatible"
+        ],
+        [
+          "independent",
+          "refuted"
+        ]
+      ]
+    },
+    {
+      "order": 16,
+      "orders": 1,
+      "contrast": false,
+      "unique": null,
+      "answers": [
+        [
+          "conditional",
+          "compatible"
+        ],
+        [
+          "independent",
+          "compatible"
+        ],
+        [
+          "route",
+          "refuted"
+        ]
+      ]
+    },
+    {
+      "order": 19,
+      "orders": 1,
+      "contrast": false,
+      "unique": null,
+      "answers": [
+        [
+          "conditional",
+          "compatible"
+        ],
+        [
+          "independent",
+          "compatible"
+        ],
+        [
+          "route",
+          "refuted"
+        ]
+      ]
+    },
+    {
+      "order": 22,
+      "orders": 1,
+      "contrast": true,
+      "unique": "conditional",
+      "answers": [
+        [
+          "conditional",
+          "compatible"
+        ],
+        [
+          "independent",
+          "refuted"
+        ],
+        [
+          "route",
+          "refuted"
+        ]
+      ]
+    },
+    {
+      "order": 29,
+      "orders": 1,
+      "contrast": false,
+      "unique": null,
+      "answers": [
+        [
+          "conditional",
+          "compatible"
+        ],
+        [
+          "independent",
+          "compatible"
+        ],
+        [
+          "route",
+          "refuted"
+        ]
+      ]
+    },
+    {
+      "order": 32,
+      "orders": 1,
+      "contrast": false,
+      "unique": null,
+      "answers": [
+        [
+          "conditional",
+          "compatible"
+        ],
+        [
+          "independent",
+          "compatible"
+        ],
+        [
+          "route",
+          "refuted"
+        ]
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "turn": 0,
+      "pitch": 5,
+      "size": 3,
+      "offset": [
+        3,
+        4
+      ],
+      "actor": 1,
+      "peer": 4,
+      "obstacle": 6,
+      "input": "ACTION2",
+      "observed": [
+        28,
+        9
+      ],
+      "predicted": [
+        28,
+        19
+      ],
+      "first": "ACTION1",
+      "admissible": [
+        "ACTION1",
+        "ACTION3"
+      ],
+      "length": 18,
+      "explanation": "The earlier route predicted pixel (29, 20). The autonomous model predicted pixel (29, 20). The conditional model predicted pixel (29, 10). The moving target reached pixel (29, 10) so the measured return supports the conditional model. The modeled route may reach the contact over 18 commands."
+    },
+    {
+      "turn": 1,
+      "pitch": 3,
+      "size": 2,
+      "offset": [
+        8,
+        10
+      ],
+      "actor": 7,
+      "peer": 12,
+      "obstacle": 2,
+      "input": "ACTION3",
+      "observed": [
+        32,
+        25
+      ],
+      "predicted": [
+        26,
+        25
+      ],
+      "first": "ACTION1",
+      "admissible": [
+        "ACTION1",
+        "ACTION4"
+      ],
+      "length": 18,
+      "explanation": "The earlier route predicted pixel (27, 26). The autonomous model predicted pixel (27, 26). The conditional model predicted pixel (33, 26). The moving target reached pixel (33, 26) so the measured return supports the conditional model. The modeled route may reach the contact over 18 commands."
+    },
+    {
+      "turn": 2,
+      "pitch": 4,
+      "size": 1,
+      "offset": [
+        5,
+        11
+      ],
+      "actor": 9,
+      "peer": 8,
+      "obstacle": 13,
+      "input": "ACTION4",
+      "observed": [
+        9,
+        27
+      ],
+      "predicted": [
+        17,
+        27
+      ],
+      "first": "ACTION2",
+      "admissible": [
+        "ACTION2",
+        "ACTION3"
+      ],
+      "length": 18,
+      "explanation": "The earlier route predicted pixel (18, 28). The autonomous model predicted pixel (18, 28). The conditional model predicted pixel (10, 28). The moving target reached pixel (10, 28) so the measured return supports the conditional model. The modeled route may reach the contact over 18 commands."
+    }
+  ]
+}
