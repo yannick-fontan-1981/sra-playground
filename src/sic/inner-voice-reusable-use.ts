@@ -1,7 +1,7 @@
 import { learnRole, transferRole } from './inner-voice-role-transfer.ts';
 import type { Preparation } from './inner-voice-use-chain.ts';
 
-export type Interface = { shape: string; port: string };
+export type Interface = { shape: string; port: string; mark?: string };
 function describe(use: Preparation, profile: Interface) {
   const { producer, condition, consumer } = use;
   const subject = JSON.stringify([use.start, consumer]);

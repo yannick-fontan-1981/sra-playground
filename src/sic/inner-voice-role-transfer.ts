@@ -6,7 +6,7 @@ import {
   type Observation,
 } from './inner-voice-proof-transfer.ts';
 
-export type Appearance = { subject: string; shape: string; port: string };
+export type Appearance = { subject: string; shape: string; port: string; mark?: string };
 type Use = { input: string; subject: string; site: string };
 const goal = ({ input, subject, site }: Use) => ['try', input, subject, site];
 
@@ -26,6 +26,12 @@ export function learnRole(before: string, use: Use, relations: string[][]) {
 }
 
 export function roleQuestion(source: string, a: Appearance, b: Appearance) {
+  // Equal extents alone establish neither identity nor equivalence.
+  // Only readers supplying independent, exact marks can use C01 here.
+  if (a.shape === b.shape) {
+    if (!a.shape || !a.mark || !b.mark || !a.port || a.port !== b.port) return;
+    return expectationFor('C01', source, ['marque', a.subject, a.mark], ['marque', b.subject, b.mark]);
+  }
   return expectationFor(
     'C20',
     source,

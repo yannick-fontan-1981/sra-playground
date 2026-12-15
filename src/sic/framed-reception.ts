@@ -1,6 +1,8 @@
+import { phasePlan } from './decision-phases.ts';
+import { supportReception, type ReceptionOrigins } from './framed-reception-transfer.ts';
 import { framedChoice } from './choice-framed-rationale.ts';
 import { compareUnicode } from '../logos-engine/canonical.ts';
-import { candidates, extract, transition, type FramedOffer, type FramedRecord } from '../logos-engine/v6-framed-transfer-observation.ts';
+import { candidates, extract, measureFramedMaskCorrespondences, transition, type FramedOffer, type FramedRecord } from '../logos-engine/v6-framed-transfer-observation.ts';
 import { FramedPolicy } from '../logos-engine/v6-framed-transfer-policy.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativeObservation, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
@@ -35,7 +37,7 @@ const graph = compileStrategyGraph({
   },
 }, ['analogy', 'matching', 'prepare', 'offset', 'probe']);
 
-type State = { epoch: number; spans: FramedRecord[]; receipts: FramedRecord[]; attempts: string[];
+type State = { epoch: number; origins?: ReceptionOrigins; spans: FramedRecord[]; receipts: FramedRecord[]; attempts: string[];
   evidence: string[]; emptyReturns: number };
 type ReceptionView = { source: NativeBox; marker: NativeBox };
 type Proposal = NativeProposal & { local: State; offer: FramedOffer; needId: string; reception?: ReceptionView };
@@ -101,16 +103,22 @@ function applicableOffers(offers: readonly FramedOffer[]) {
 async function measureReturn(first: NativeRows, second: NativeRows, before: NativeObservation, after: NativeObservation,
   command: NativeCommand, measurement: FramedPolicy, local: State) {
   const [motion, replacement] = await transition(first, second, before, after, command, measurement, local.spans);
-  const spans = [...local.spans], receipts = [...local.receipts];
+  const spans = [...local.spans], receipts = [...local.receipts], origins = { ...local.origins };
   const records: readonly [string, FramedRecord[], FramedRecord[]][] = [
     ['policy.record_observed_point_motion_span', motion.point_motion_span_rows, spans],
     ['policy.record_observed_framed_replacement', replacement.framed_replacement_rows, receipts],
   ];
   for (const [policy, factsByTransition, target] of records) for (const facts of factsByTransition) {
     const result = measurement.projectRecord({ policy, facts });
-    if (result.status === 'derived' && !target.some(record => record.source_claim_ref === result.record.source_claim_ref)) target.push(result.record);
+    if (result.status !== 'derived' || target.some(record => record.source_claim_ref === result.record.source_claim_ref)) continue;
+    target.push(result.record);
+    if (target === receipts && command.action_ref === 'ACTION6'
+      && Number.isSafeInteger(command.data.x) && Number.isSafeInteger(command.data.y)) {
+      origins[result.record.source_claim_ref] = { before: before.observation_ref, after: after.observation_ref,
+        input: 'point/' + [command.data.x,command.data.y].join(',') };
+    }
   }
-  return { spans, receipts, learned: spans.length > local.spans.length || receipts.length > local.receipts.length };
+  return { spans, receipts, origins, learned: spans.length > local.spans.length || receipts.length > local.receipts.length };
 }
 
 function framedBounds(value: unknown): NativeBox | undefined {
@@ -168,15 +176,24 @@ export function createSicFramedReception(family = framedReceptionId): NativeFami
           const result = await measureReturn(first, rows, before, observation, command, policy, local);
           if (!result.learned) return null;
           const attempt = previous.find(offer => offer.point_x === command.data.x && offer.point_y === command.data.y);
-          return { spans: result.spans, receipts: result.receipts, attempts: attempt ? [attempt.candidate_ref] : [] };
+          return { spans: result.spans, receipts: result.receipts, origins: result.origins, attempts: attempt ? [attempt.candidate_ref] : [] };
         });
         if (!receipt || receipt.afterRef !== ref || receipt.levelEpoch !== observation.level_epoch) return null;
         local = { ...local, ...receipt.scene, evidence: [receipt.beforeRef, ref] };
       }
       const offers = await candidates(rows, observation, policy, local.spans, local.receipts,
         Object.fromEntries(local.attempts.map(key => [key, { unchanged: true }])));
-      const choices = applicableOffers(offers);
-      const evidence: [string, ...string[]] = [ref, ...local.evidence.filter(value => value !== ref)];
+      const measured = !learns && offers.some(o => o.facts.framed_reception_analogy === true)
+        ? await extract(rows, ref) : null;
+      const pairs = measured ? measureFramedMaskCorrespondences(measured[0], measured[1], policy.mask).framed_mask_pairs : [];
+      const choices = applicableOffers(!measured ? offers : offers.flatMap(o => {
+        if (!o.facts.framed_reception_analogy) return [o];
+        const proved = supportReception(o, ref, observation.level_epoch, pairs ?? [],
+          local.receipts, local.spans, local.origins ?? {});
+        return proved ? [proved] : [];
+      }));
+      const proof = choices.analogy?.facts.analogy_proof as string[] | undefined;
+      const evidence: [string, ...string[]] = [ref, ...(proof ?? local.evidence).filter(value => value !== ref)];
       const { selected, entries } = resolveStrategyGraph({
         graph, mode: 'active',
         facts: {
@@ -213,7 +230,7 @@ export function createSicFramedReception(family = framedReceptionId): NativeFami
       const sourceRef = offer.facts.framed_reception_locus_source_ref, markerRef = offer.facts.framed_reception_locus_marker_ref;
       let source: NativeBox | null = null, marker: NativeBox | null = null;
       if (typeof sourceRef === 'string' || typeof markerRef === 'string') {
-        const [, components] = await extract(rows, ref);
+        const [, components] = measured ?? await extract(rows, ref);
         const componentBox = (id: unknown): NativeBox | null => {
           const box = components.find(component => component.component_id === id)?.bbox;
           return box ? [box.left, box.top, box.right, box.bottom] : null;
@@ -222,7 +239,12 @@ export function createSicFramedReception(family = framedReceptionId): NativeFami
         marker = componentBox(markerRef);
       }
       const choice = framedChoice(strategy, offer, ref, local.spans, local.receipts, source, marker);
+      const phases = proof && strategy === 'test_reception_by_analogy'
+        ? phasePlan(family, ref, proof[0]!, evidence, actions, [
+          { phase: 'intervention', question: 'test_observed_shape', rules: ['C01', 'C24'] },
+        ]) : undefined;
       return { status: 'proposed', kind: family, actions, local, offer, needId: need.id, binding,
+        ...(phases ? { phasePlan: phases } : {}),
         ...(source && marker ? { reception: { source, marker } } : {}),
         steps: [{ action, expected_after: null, point_binding: pointBinding, resolutionExplanation: {
           ...explainReception(strategy, offer), ...(choice ? { choice, evidence: choice.evidence } : {}) } }],
@@ -260,8 +282,8 @@ export function createSicFramedReception(family = framedReceptionId): NativeFami
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
       const { local } = proposal, measurement = await getMeasurement();
-      const { spans, receipts, learned } = await measureReturn(first, second, before, after, command, measurement, local);
-      state = { ...local, spans, receipts, attempts: [...local.attempts, proposal.offer.candidate_ref],
+      const { spans, receipts, origins, learned } = await measureReturn(first, second, before, after, command, measurement, local);
+      state = { ...local, spans, receipts, origins, attempts: [...local.attempts, proposal.offer.candidate_ref],
         evidence: [...local.evidence.slice(-5), after.observation_ref], emptyReturns: learned ? 0 : local.emptyReturns + 1 };
       const receipt = receipts[local.receipts.length], span = spans[local.spans.length];
       const effect = frameReturnEvidence(receipt, span);

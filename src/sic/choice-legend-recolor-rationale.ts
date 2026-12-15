@@ -27,6 +27,8 @@ export interface LegendRecolorChoiceFacts {
   applications?: number;
   preparedInPrefix?: boolean;
   preparedBy?: string;
+  roleBasis?: 'C01' | 'C20';
+  selectorColumn?: readonly Box[];
 }
 
 const at = ([x, y]: readonly number[]) => site(x! + 1, y! + 1, 'pixel');
@@ -67,8 +69,12 @@ export function legendRecolorRegionChoice(facts: LegendRecolorChoiceFacts, evide
   if (facts.shellPriority) why.push(action('give', { subject: such('SIC'), object: noun('priority', { article: undefined }),
     destination: { preposition: 'to', term: count('outline', facts.pending, undefined, 'unfinished') } }));
   if (facts.retainedAfter && evidence.includes(facts.retainedAfter) && facts.applications) {
-    why.push(action('stay', { subject: noun('pigment', { modifier: 'observed', evidenceActionRef: facts.retainedAfter }),
-      state: 'active', tense: 'past' }));
+    if (facts.roleBasis) why.push(action('match', {
+      subject: noun('shape', { of: region }), object: noun('shape', { of: noun('region', { modifier: 'earlier' }) }),
+      ...(facts.roleBasis === 'C20' ? { negative: true } : {}),
+    }));
+    why.push(action('keep', { subject: noun('action', { modifier: 'earlier', evidenceActionRef: facts.retainedAfter }),
+      object: noun('pigment', { modifier: 'selected' }), state: 'active', tense: 'past' }));
     if (facts.selecting) why.push(action('prepare', { subject: noun('selection', { of: swatch }),
       object: count('region', facts.applications, undefined, 'unfinished'), tense: 'may' }));
   }
@@ -77,6 +83,8 @@ export function legendRecolorRegionChoice(facts: LegendRecolorChoiceFacts, evide
       object: swatch, tense: 'past' }));
   }
   if (facts.selecting) {
+    if (facts.selectorColumn) why.push(action('form', { subject: count('swatch', facts.selectorColumn.length),
+      object: noun('column', { article: 'a' }) }));
     if (facts.active === null) why.push(action('remain', { subject: noun('pigment', { modifier: 'active' }), state: 'unconfirmed' }));
     else if (facts.active !== facts.target) why.push(action('differ', {
       subject: noun('pigment', { modifier: 'active', ink: facts.active }),
@@ -96,7 +104,9 @@ export function legendRecolorRegionChoice(facts: LegendRecolorChoiceFacts, evide
     action('use', { object: input(6, facts.click), purpose: action('paint', { object: region, instrument: color(facts.target) }) }));
   }
   why.push(action('need', { subject: count('region', facts.unfinished, undefined, 'unfinished'),
-    object: noun('color', { plural: true, modifier: 'matching', of: noun('example', { article: 'their', plural: true }) }) }));
+    object: facts.unfinished === 1
+      ? noun('color', { modifier: 'matching', of: noun('example', { article: 'its' }) })
+      : noun('color', { plural: true, modifier: 'matching', of: noun('example', { article: 'their', plural: true }) }) }));
 
   const expected = facts.selecting
     ? sentences(check(action('mark', { subject: noun('border', { modifier: 'selection' }), object: swatch })),

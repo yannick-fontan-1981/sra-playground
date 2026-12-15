@@ -7,10 +7,10 @@ import { effectHandoff } from './effect-handoff.ts';
 import { opportunity, type AccessQuestion } from './access-questions.ts';
 import { preparationOrder } from './preparation-order.ts';
 import { legendRecolorRegionChoice } from './choice-legend-recolor-rationale.ts';
-import { measure } from '../logos-engine/v6-topological-recolor-geometry.ts';
+import { legendLayout, type Scene, type Body, type Region } from './legend-layout.ts';
 import { isJsonObject } from '../logos-engine/canonical.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
-import type { NativeBox, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import type { NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
 import { colorName } from './contact-discoveries.ts';
@@ -33,10 +33,6 @@ const graph = compileStrategyGraph({ id: 'match_region_topology_to_visible_legen
   },
 }, ['needsColor', 'ready']);
 
-type Region = { bbox: NativeBox; cells: NativePoint[]; value: number };
-type Body = Region & { target: number; partial_topology: boolean; relation_kind: 'shell' | 'surround' | 'pocket';
-  pocket_count: number | null; example?: NativeBox; evidence?: NativeRecord };
-type Scene = { field: NativeBox; legend: NativeBox; wells: Region[]; bodies: Body[]; reduced_examples?: true };
 type State = { epoch: number; scene: Scene; active: number | null; count: number; stopped: boolean; evidence: string[];
   selectionRef?: string; uses?: Preparation[] };
 type Leg = { body: Body; selecting: boolean };
@@ -48,7 +44,9 @@ function applicationInterface(well: Region | undefined, target: Body) {
   const [l,t,r,b] = well.bbox, width = r-l+1, height = b-t+1;
   if (width * height !== well.cells.length || width < 1 || height < 1) return;
   const [x,y,right,bottom] = target.bbox;
-  return { shape: [right-x+1,bottom-y+1,target.cells.length].join('/'),
+  const shape = [right-x+1,bottom-y+1,target.cells.length].join('/');
+  const mark = shape + '/' + target.cells.map(([u,v]) => (v-y)*(right-x+1) + (u-x)).sort((a,b)=>a-b).join('.');
+  return { shape, mark,
     port: 'point/rim/' + [Math.min(width,height), Math.max(width,height)].join('/') };
 }
 function stepAt(p: Proposal, index: number) {
@@ -117,7 +115,7 @@ export function createSicLegendRecolor(family = legendRecolorId): NativeFamily<P
       if (remaining < 1 || !observation.available_action_refs.includes('ACTION6')) return null;
       const prior = state?.epoch === observation.level_epoch ? state : null;
       if (prior?.stopped || (prior?.count ?? 0) >= 32) return null;
-      const scene = prior?.scene ?? (measure(rows, observation, [], { examples: true }) as Scene | null);
+      const scene = prior?.scene ?? legendLayout(rows, observation, !declarative);
       if (!scene || scene.bodies.length > 32 || scene.bodies.filter(body => body.relation_kind !== 'pocket').length > 12) return null;
       const active = activePigment(rows, scene.wells);
       const local = prior ?? { epoch: observation.level_epoch, scene, active, count: 0, stopped: false, evidence: [] };
@@ -177,12 +175,14 @@ export function createSicLegendRecolor(family = legendRecolorId): NativeFamily<P
       const offers = selecting && profile ? group.map(g => g.use) : [];
       const cited = !selecting && citePreparation(local.uses ?? [], ref, consumes(body), needs(body));
       const limit = Math.min(maximumCommittedActions, remaining, 32 - local.count);
-      const proofs = profile && offers.length && limit > 1
-        ? group.map(g => tryReusableUse(lesson, g.use, applicationInterface(wells[0], g.option)!)) : [];
+      const profiles = profile && offers.length && limit > 1
+        ? group.slice(0,limit-1).map(g => applicationInterface(wells[0], g.option)!) : [];
+      const proofs = profiles.map((p,i) => tryReusableUse(lesson, group[i]!.use, p));
       const transfer = proofs.length && proofs.every(Boolean) ? [...new Set(proofs.flatMap(p => p!))] : undefined;
+      const roles = profiles.map(item => item.shape === lesson?.appearance.shape ? 'C01' as const : 'C20' as const);
       const legs: Leg[] = [{ body, selecting }, ...(transfer ? group.slice(0, limit - 1).map(g =>
         ({ body: g.option, selecting: false })) : [])];
-      const evidence: [string, ...string[]] = [ref, ...new Set([...local.evidence, ...(transfer ?? []),
+      const evidence: [string, ...string[]] = [ref, ...new Set([...local.evidence, ...(transfer ?? []), ...(scene.column ? [scene.column.source] : []),
         ...(cited ? cited.refs : [])].filter(value => value !== ref))];
       const steps = [];
       let topology = '';
@@ -210,7 +210,8 @@ export function createSicLegendRecolor(family = legendRecolorId): NativeFamily<P
             partialTopology: !!body.partial_topology, target: body.target, active: index ? body.target : active, selecting,
             retainedActive: index ? body.target : local.active,
             ...(transfer && lesson ? { retainedAfter: lesson.after, applications: legs.length - 1,
-              preparedInPrefix: index > 0 } : {}),
+              preparedInPrefix: index > 0, roleBasis: roles[Math.max(0,index-1)] } : {}),
+            ...(scene.column ? { selectorColumn: scene.column.boxes } : {}),
             ...(cited ? { preparedBy: cited.use.observations[0] } : {}),
             shellPriority: shells.length > 0, unfinished: unfinished.length - done, pending: pending.length - done,
             regionBounds: body.bbox, regionAnchor: selecting ? body.cells[0]! : point, regionCells: body.cells,
@@ -235,7 +236,8 @@ export function createSicLegendRecolor(family = legendRecolorId): NativeFamily<P
       const need = { ...goal, id: sicNeedId(goal), status: 'assigned', evidence };
       const id = `legend-recolor:${need.id}`;
       const rules = new Set(access.map(q => q.id).filter((id): id is Coherence => Object.hasOwn(coherences, id)));
-      if (transfer) rules.add('C20');
+      if (scene.column) rules.add('C03');
+      if (transfer) for (const role of roles) rules.add(role);
       if (transfer || cited) rules.add('C24');
       const phases = rules.size ? phasePlan(family, ref, transfer ? lesson!.before : cited ? cited.use.start : ref,
         evidence, actions, legs.map(leg => ({ phase: leg.selecting ? 'preparation' : 'intervention',

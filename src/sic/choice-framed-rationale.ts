@@ -78,7 +78,7 @@ export function framedChoice(strategy: Strategy, offer: FramedOffer, ref: string
     strategy, point: [x, y], bands: patches, support, source, marker,
     ...(probe ? {} : { axis, delta }), unique: f.parallel_solid_band_mutually_unique,
     attempts: f.candidate_execution_count, ...(analogy ? { hypotheses: f.analogy_hypotheses } : {}),
-  }, [ref, ...support.map(s => s.ref)], { expected,
+  }, [ref, ...support.map(s => s.ref), ...(analogy && Array.isArray(f.analogy_proof) ? f.analogy_proof : [])], { expected,
     goal: action('test', { object: noun('control', { location: at }),
       purpose: action('identify', { object: noun(probe || offset ? 'movement' : 'reception') }) }) });
 }
