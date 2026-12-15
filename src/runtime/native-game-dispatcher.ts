@@ -23,6 +23,11 @@ export function createGameDispatcher(loadLegacy: () => Promise<GameBackend>, loa
         const code = request.code.trim().toUpperCase();
         let backend: GameBackend;
         switch (code) {
+          case 'HDL3': {
+            const { createHdl3Backend } = await import('../games/hdl3/backend.ts');
+            backend = createHdl3Backend();
+            break;
+          }
           case 'HDL2': {
             const { createHdl2Backend } = await import('../games/hdl2/backend.ts');
             backend = createHdl2Backend();

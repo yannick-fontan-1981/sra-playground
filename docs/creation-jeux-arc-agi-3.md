@@ -38,6 +38,7 @@ Pour chaque nouveau jeu, fixer les règles ci-dessous dans sa fiche avant de con
 
 ## 4. Fiches de jeu
 
+- [Handle Interlock — HDL3](../src/games/hdl3/specification.md)
 - [Handle Labyrinth — HDL2](../src/games/hdl2/specification.md)
 - [Handle — HDLE](../src/games/hdle/specification.md)
 - [Les Relais et La Réserve](../src/games/signal/specification.md)
